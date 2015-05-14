@@ -1,4 +1,3 @@
-@using Microsoft.IdentityModel.Protocols.WSTrust
 @using Nato.Cms.App.Web.Helpers
 @using Nato.Cms.Domain.Services.DocumentService.Enums
 @model Nato.Cms.App.Web.Models.NewChangeProposalViewModel
@@ -261,9 +260,9 @@
     function onMultiLinkNumberChange() {
         /// <summary>Updates required fields depending on selected multi link number.</summary>
 
-        $.ajax("@Url.Action("GetExistingCisForMultiDocumentGroup", "DocumentGeneration")",
+        $.ajax("@Url.Action("GetMultiDocumentGroupDetails", "DocumentGeneration")",
             {
-                data: JSON.stringify({ id: $(multiLinkNumberInput).val() }),
+                data: JSON.stringify({ id: multiLinkNumberInput.val() }),
                 contentType: "application/json",
                 method: "POST"
             })

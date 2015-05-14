@@ -52,6 +52,18 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Gets the title of the Change Proposal with the highest number.
+        /// </summary>
+        public string LatestTitle
+        {
+            get
+            {
+                var latestCp = ChangeProposals.OrderByDescending(proposal => proposal.Number).FirstOrDefault();
+                return latestCp == null ? string.Empty : latestCp.Title;
+            }
+        }
+
+        /// <summary>
         /// EF constructor
         /// </summary>
         protected ChangeProposalGroupBase()

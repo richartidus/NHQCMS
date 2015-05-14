@@ -394,24 +394,25 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets a list of Configuration Items that are already part of the passed Multi Document group.
+        /// Gets a information about an existing Multi Document group.
         /// </summary>
         /// <param name="id">The database ID of the multi document group.</param>
-        /// <returns>JSON container containing IDs of existing CIs in the multi document group.</returns>
+        /// <returns>JSON container containing information about the multi document group.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
         [RequireUserInGroup("id", GroupIdSource.ChangeProposalGroupId)]
-        public JsonResult GetExistingCisForMultiDocumentGroup(int id)
+        public JsonResult GetMultiDocumentGroupDetails(int id)
         {
             var multiDocumentGroup = GetRepository<MultiDocumentGroup>().Get(id);
 
+            var latestTitle = multiDocumentGroup.LatestTitle;
             var existingConfigurationItems = multiDocumentGroup.ConfigurationItems
                 .Select(configurationItem => configurationItem.Id);
 
             var jsonContainer = new JsonContainer
             {
                 Success = true,
-                Values = existingConfigurationItems
+                Values = new { latestTitle, existingConfigurationItems }
             };
 
             return Json(jsonContainer);
