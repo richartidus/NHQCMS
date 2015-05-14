@@ -151,6 +151,9 @@
     /// <field name="documentNumberAjaxRequest" type="Object">jQuery AJAX object used when getting document numbers.</field>
     var documentNumberAjaxRequest = null;
 
+    /// <field name="multiDocumentDetailsAjaxRequest" type="Object">jQuery AJAX object used when getting details for a multi document group.</field>
+    var multiDocumentDetailsAjaxRequest = null;
+
     /// <field name="newCpForm" type="Object">jQuery object of the New Change Proposal form element.</field>
     var newCpForm;
 
@@ -260,14 +263,24 @@
     function onMultiLinkNumberChange() {
         /// <summary>Updates required fields depending on selected multi link number.</summary>
 
-        $.ajax("@Url.Action("GetMultiDocumentGroupDetails", "DocumentGeneration")",
+        if (multiDocumentDetailsAjaxRequest !== null) {
+            multiDocumentDetailsAjaxRequest.abort();
+        }
+
+        titleInput.val("");
+
+        multiDocumentDetailsAjaxRequest = $.ajax("@Url.Action("GetMultiDocumentGroupDetails", "DocumentGeneration")",
             {
                 data: JSON.stringify({ id: multiLinkNumberInput.val() }),
                 contentType: "application/json",
                 method: "POST"
             })
             .done(function (response) {
-                console.log(response);
+                if (response.Success === true) {
+                    if (titleInput.val() === "") {
+                        titleInput.val(response.Values.LatestTitle);
+                    }
+                }
             });
 
         updateDocumentNumber();

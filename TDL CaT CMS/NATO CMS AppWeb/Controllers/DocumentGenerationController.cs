@@ -412,7 +412,7 @@ namespace Nato.Cms.App.Web.Controllers
             var jsonContainer = new JsonContainer
             {
                 Success = true,
-                Values = new { latestTitle, existingConfigurationItems }
+                Values = new { LatestTitle = latestTitle, ExistingConfigurationItems = existingConfigurationItems }
             };
 
             return Json(jsonContainer);
