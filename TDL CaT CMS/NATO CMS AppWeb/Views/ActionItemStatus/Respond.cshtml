@@ -183,9 +183,9 @@ else
                     var data = {
                         id: '@Model.ActionItem.Id'
                     };
-                    $.getJSON('@Url.Action("GetDocumentsForActionItem", "ActionItemStatus")', data, function (response) {
+                $.getJSON('@Url.Action("GetDocumentsForActionItemForRespond", "ActionItemStatus")', data, function (response) {
                         $.each(response, function (key, value) {
-                            $('#responsesReceived ul').append($('<li/>').text(value));
+                        $('#responsesReceived ul').append($(value));
                         });
                     });
                 };
@@ -246,9 +246,9 @@ else
                     var data = {
                         id: '@Model.ActionItem.Id'
                     };
-                    $.getJSON('@Url.Action("GetDocumentsForActionItem", "ActionItemStatus")', data, function(response) {
+                $.getJSON('@Url.Action("GetDocumentsForActionItemForRespond", "ActionItemStatus")', data, function (response) {
                         $.each(response, function(key, value) {
-                            $('#responsesReceived ul').append($('<li/>').text(value));
+                        $('#responsesReceived ul').append($(value));
                         });
                     });
                 });

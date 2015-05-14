@@ -130,7 +130,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                             <ul>
                                 @foreach (var document in actionItem.DocumentNames)
                                 {
-                                    <li>@document</li>
+                                    <li><a href="/Documents/ViewRevision/@document.Revision.Id">@document.Revision.Document.Title</a></li>
                                 }
                             </ul>
                         }
