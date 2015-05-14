@@ -22,6 +22,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         }
 
+        [HttpGet]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
         public ActionResult Close(int id)
@@ -42,6 +43,24 @@ namespace Nato.Cms.App.Web.Controllers
                 returnable = View(viewModel);
             }
             return returnable;
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        public ActionResult Close(CloseMeetingViewModel viewModel)
+        {
+            var result = default(ActionResult);
+            if (ModelState.IsValid)
+            {
+
+            }
+            else
+            {
+                result = View("Close", viewModel);
+            }
+            return result;
         }
 
         /// <summary>
