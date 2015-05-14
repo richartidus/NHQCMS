@@ -36,7 +36,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var viewModel = new CloseMeetingViewModel
                 {
-                    Meeting = GetRepository<Meeting>().Get(m =>m.Id == id).FirstOrDefault()
+                    Meeting = GetRepository<Meeting>().Get(m =>m.Id == id).FirstOrDefault(),
+                    EndDate = DateTime.Now
                 };
                 returnable = View(viewModel);
             }
