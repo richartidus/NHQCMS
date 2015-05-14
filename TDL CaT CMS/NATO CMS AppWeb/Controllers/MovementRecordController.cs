@@ -159,7 +159,7 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.SDChangeProposals = new List<MovementRecordChangeProposalItemViewModel>();
             viewModel.Meetings = GetMeetingsSinceGivenTime(filterDate, meeting.Group.Id);
             viewModel.CurrentMeetingId = id;
-            viewModel.DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name + " Meeting DLCP Movement Record";
+            viewModel.DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name + " Meeting Change Proposal Movement Record";
             GetPreviousMeeting(meeting);
             PopulateMovementRecord(viewModel, GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault());
             return viewModel;
@@ -246,7 +246,8 @@ namespace Nato.Cms.App.Web.Controllers
                     ConfigurationItemName = changeProposal.ConfigurationItem.Name,
                     OnlineVotingStatus = vote,
                     CommentSheets = new List<MovementRecordCommentSheetViewModel>(),
-                    LastMovementInMeetingPeriod = changeProposal.Movements.First(c => c.MovedTime == lastMovementDate).Section.Name
+                    LastMovementInMeetingPeriod = changeProposal.Movements.First(c => c.MovedTime == lastMovementDate).Section.Name,
+                    DocumentUrl = "/Documents/ViewRevision/" + changeProposal.GetLatestRevision().Id
                 };
 
                 //add comment sheets to change proposal
