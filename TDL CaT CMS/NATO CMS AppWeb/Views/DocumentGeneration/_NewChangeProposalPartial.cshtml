@@ -261,7 +261,7 @@
     function onMultiLinkNumberChange() {
         /// <summary>Updates required fields depending on selected multi link number.</summary>
 
-        $.ajax("@Url.Action("GetAvailableCisForMultiDocumentGroup", "DocumentGeneration")",
+        $.ajax("@Url.Action("GetExistingCisForMultiDocumentGroup", "DocumentGeneration")",
             {
                 data: JSON.stringify({ id: $(multiLinkNumberInput).val() }),
                 contentType: "application/json",

@@ -1,6 +1,6 @@
-
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -38,6 +38,17 @@ namespace Nato.Cms.Models.Domain
         {
             get { return m_commentSheets; }
             private set { m_commentSheets = value; }
+        }
+
+        /// <summary>
+        /// List of Configuration Items that are a part of this document group.
+        /// </summary>
+        public IEnumerable<ConfigurationItem> ConfigurationItems
+        {
+            get
+            {
+                return ChangeProposals.Select(changeProposal => changeProposal.ConfigurationItem);
+            }
         }
 
         /// <summary>
