@@ -1,6 +1,7 @@
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Common.Logging;
 using System;
+using System.Net;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Filters
@@ -45,6 +46,7 @@ namespace Nato.Cms.App.Web.Filters
             if (filterContext.RequestContext.HttpContext.Request.ContentType.StartsWith("application/json",
                 StringComparison.OrdinalIgnoreCase))
             {
+                filterContext.HttpContext.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
                 filterContext.Result = errorAlert.ErrorJsonResult;
             }
             else if (filterContext.RequestContext.HttpContext.Request.IsAjaxRequest())

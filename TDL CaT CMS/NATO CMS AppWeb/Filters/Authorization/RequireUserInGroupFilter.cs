@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
     /// <summary>
     /// Authorization attribute that requires a user to be in a specific group.
     /// </summary>
-    public class RequireUserInGroupAttribute : AuthorizeAttribute
+    public class RequireUserInGroupFilter : AuthorizeAttribute
     {
         /// <summary>
         /// The ID value to resolve the group from.
@@ -37,17 +37,25 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// </summary>
         private readonly Account.Roles m_requiredRole;
 
+        private readonly UnitOfWork m_unitOfWork;
+        private readonly IMembershipService m_membershipService;
+        private readonly IProfileService m_profileService;
+
         /// <summary>
         /// Requires a user to be in the passed group.
         /// </summary>
         /// <param name="idProperty">The name of the property which holds the ID of the object to get the required group from.</param>
         /// <param name="groupIdSource">The source to resolve the group ID from.</param>
         /// <param name="requiredRole">The required role in the group (if any).</param>
-        public RequireUserInGroupAttribute(string idProperty, GroupIdSource groupIdSource = GroupIdSource.GroupId, Account.Roles requiredRole = Account.Roles.None)
+        public RequireUserInGroupFilter(UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService,
+            string idProperty, GroupIdSource groupIdSource, Account.Roles requiredRole)
         {
             m_idProperty = idProperty;
             m_groupIdSource = groupIdSource;
             m_requiredRole = requiredRole;
+            m_unitOfWork = unitOfWork;
+            m_membershipService = membershipService;
+            m_profileService = profileService;
         }
 
         /// <summary>
@@ -58,15 +66,12 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         {
             base.OnAuthorization(filterContext);
 
-            //Services are injected here; injecting in constructor causes caching issue.
-            var kernel = NinjectHelper.GetDbResolverWithTransientScope();
-            var unitOfWork = kernel.Get<UnitOfWork>();
             var currentUser = SystemUser.GetCurrentUser(
-                    kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<UnitOfWork>());
+                    m_membershipService, m_profileService, m_unitOfWork);
 
             UpdateIdValue(filterContext);
 
-            var groupResolverFactory = new GroupResolverFactory(unitOfWork);
+            var groupResolverFactory = new GroupResolverFactory(m_unitOfWork);
             var groupResolver = groupResolverFactory.GetGroupSource(m_groupIdSource);
 
             try

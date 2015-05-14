@@ -393,17 +393,30 @@ namespace Nato.Cms.App.Web.Controllers
             return populatedModel;
         }
 
+        /// <summary>
+        /// Gets a list of Configuration Items that are available for the passed Multi Document group.
+        /// </summary>
+        /// <param name="id">The database ID of the multi document group.</param>
+        /// <returns>JSON container containing available CIs for the multi document group.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        public JsonResult GetCiForMultiDocumentGroup(int id)
+        [RequireUserInGroup("id", GroupIdSource.ChangeProposalGroupId)]
+        public JsonResult GetAvailableCisForMultiDocumentGroup(int id)
         {
             var multiDocumentGroup = GetRepository<MultiDocumentGroup>().Get(id);
 
             var availableConfigurationItems = GetRepository<ConfigurationItem>()
-                    .GetAvailableConfigurationItemsForMultiDocumentGroup(multiDocumentGroup)
-                    .Select(configurationItem => configurationItem.Name)
-                    .OrderBy(configurationItem => configurationItem);
-            return Json(availableConfigurationItems);
+                .GetAvailableConfigurationItemsForMultiDocumentGroup(multiDocumentGroup)
+                .Select(configurationItem => new { configurationItem.Id, configurationItem.Name })
+                .OrderBy(configurationItem => configurationItem.Name);
+
+            var jsonContainer = new JsonContainer
+            {
+                Success = true,
+                Values = availableConfigurationItems
+            };
+
+            return Json(jsonContainer);
         }
 
         /// <summary>
@@ -515,6 +528,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="configurationItemId">The database ID of the configuration item the editions belong to.</param>
         /// <returns>JSON object with results stored in the Values parameter.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireUserInGroup("configurationItemId", GroupIdSource.ConfigurationItemId)]
         public JsonResult GetConfigurationItemEditions(int configurationItemId)
         {
             var jsonContainer = new JsonContainer
