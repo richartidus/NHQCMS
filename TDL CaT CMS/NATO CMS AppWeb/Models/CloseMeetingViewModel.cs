@@ -19,5 +19,7 @@ namespace Nato.Cms.App.Web.Models
         public string EndDate { get; set; }
 
         public List<string> Error { get; set; }
+
+        public bool DateValidationError { get; set; }
     }
 }

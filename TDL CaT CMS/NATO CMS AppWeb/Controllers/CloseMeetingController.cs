@@ -73,9 +73,174 @@ namespace Nato.Cms.App.Web.Controllers
             catch (FormatException)
             {
                 viewModel.Error.Add("The information provided was not valid");
+                viewModel.DateValidationError = true;
                 result = View("Close", viewModel);
             }
+
+            try
+            {
+                CopyOverChangeProposalsToNewMeeting(viewModel.Meeting.Id, viewModel.EndDate);
+            }
+            catch (Exception)
+            {
+                viewModel.Error.Add("Change Proposals failed to copy over to the new meeting");
+                result = View("Close", viewModel);
+            }
+
+            CreateNewMeetingAgenda(viewModel.Meeting.Id);
+
             return result;
+        }
+
+        /// <summary>
+        /// Gets the new meeting and creates an agenda based on it.
+        /// </summary>
+        /// <param name="previousMeetingId"></param>
+        private void CreateNewMeetingAgenda(int previousMeetingId)
+        {
+            var recordOfMeeting = GetRepository<Report>().Get(r => r.Meeting.Id == previousMeetingId).FirstOrDefault();
+            var nextMeeting = GetGroupsNextMeeting(previousMeetingId);
+            CreateAgendaObject(nextMeeting);
+            CreateAgenda(nextMeeting, recordOfMeeting.ReportSectionHeaders);
+        }
+
+        /// <summary>
+        /// Creates the new agenda for the meeting.
+        /// Only those items that are stated as either "not deleted" or "carry over" are carried over to the new Agenda.
+        /// </summary>
+        /// <param name="nextMeeting">The new meeting for the group.</param>
+        /// <param name="reportSectionHeaders">The record of meeting from the last meeting.</param>
+        private void CreateAgenda(Meeting nextMeeting, ICollection<ReportSectionHeader> reportSectionHeaders)
+        {
+            foreach (var reportSectionHeader in reportSectionHeaders.Where(r=>r.IsDeleted == false))
+            {
+                var sectionHeader = new SectionHeader
+                {
+                    MeetingId = nextMeeting.Id,
+                    Name = reportSectionHeader.Name,
+                    Position = reportSectionHeader.Position
+                };
+                GetRepository<SectionHeader>().Save(sectionHeader);
+
+                foreach (var reportAgendaItem in reportSectionHeader.ReportAgendaItems.Where(r=>r.IsDeleted == false))
+                {
+                    var agendaItem = new AgendaItem
+                    {
+                        SectionHeaderId = sectionHeader.Id,
+                        Name = reportAgendaItem.Name,
+                        Position = reportAgendaItem.Position
+                    };
+                    GetRepository<AgendaItem>().Save(agendaItem);
+
+                    //references.
+                    foreach (var reference in reportAgendaItem.ReportReferences.Where(r=>r.IsDeleted == false))
+                    {
+                        var agendaReference = new AgendaReferences
+                        {
+                            AgendaItemId = agendaItem.Id,
+                            Position = reference.Order,
+                            RevisionId = reference.RevisionId,
+                        };
+                        GetRepository<AgendaReferences>().Save(agendaReference);
+                    }
+
+                    //actions.
+                    foreach (var action in reportAgendaItem.ReportActions.Where(r=>r.IsDeleted == false))
+                    {
+                        var agendaAction = new AgendaAction
+                        {
+                            Agenda_Item_Id = agendaItem.Id,
+                            Position = action.Order,
+                            Description = action.Description
+                        };
+                        GetRepository<AgendaAction>().Save(agendaAction);
+                    }
+
+                    //action items.
+                    var recordOfMeetingActionItems = GetRepository<MeetingActionItem>()
+                        .Get()
+                        .Where(ai => ai.ReportAgendaItem.Id == reportAgendaItem.Id && ai.CarryOver == true);
+                    foreach (var recordOfMeetingActionItem in recordOfMeetingActionItems)
+                    {
+                        var actionItem = new MeetingActionItem
+                        {
+                            AgendaItemId = agendaItem.Id,
+                            Deadline = recordOfMeetingActionItem.Deadline,
+                            Description = recordOfMeetingActionItem.Description,
+                            SilenceProcedure = recordOfMeetingActionItem.SilenceProcedure,
+                            ActionItemId = recordOfMeetingActionItem.ActionItemId,
+                            MeetingId = nextMeeting.Id,
+                            All = recordOfMeetingActionItem.All,
+                            Status = recordOfMeetingActionItem.Status,
+                            CarryOver = recordOfMeetingActionItem.CarryOver,
+                            OpenClosed = recordOfMeetingActionItem.OpenClosed
+                        };
+                        GetRepository<MeetingActionItem>().Save(actionItem);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Creates the new agenda for the meeting.
+        /// </summary>
+        /// <param name="nextMeeting"></param>
+        /// <returns></returns>
+        private void CreateAgendaObject(Meeting nextMeeting)
+        {
+            var agenda = new Agenda
+            {
+                MeetingId = nextMeeting.Id
+            };
+            GetRepository<Agenda>().Save(agenda);
+        }
+
+        /// <summary>
+        /// Gets the next meeting by selecting the top date from a list of groups meetings.
+        /// </summary>
+        /// <param name="meetingId">The previous meeting for a group.</param>
+        /// <returns>The latest meeting for a group.</returns>
+        public Meeting GetGroupsNextMeeting(int meetingId)
+        {
+            var group = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault().Group;
+            return GetRepository<Meeting>().Get(m => m.Group.Id == group.Id).OrderBy(m => m.Start).Max();
+        }
+
+        /// <summary>
+        /// Copy over the change proposals that have not reached F to the new meeting.
+        /// </summary>
+        private void CopyOverChangeProposalsToNewMeeting(int meetingId, string movedTime)
+        {
+            var validSectionIds = GetRepository<Section>()
+                .Get(s => s.Name == "B" || s.Name == "C" || s.Name == "D" || s.Name == "E" || s.Name == "H")
+                .Select(s => s.Id);
+
+            var activeChangeProposals = GetRepository<Movement>()
+                .Get(movement => movement.Meeting.Id == meetingId)
+                .GroupBy(movement => movement.ChangeProposal.Id)
+                .Select(eh => eh.OrderByDescending(wuh => wuh.MovedTime)
+                .FirstOrDefault())
+                .Where(movement => validSectionIds.Contains(movement.Section.Id))
+                .Select(movement => movement.ChangeProposal);
+
+            using (var transaction = GetRepository<Movement>().BeginTransaction())
+            {
+                try
+                {
+                    foreach (var changeProposal in activeChangeProposals)
+                    {
+                        var movement = new Movement(changeProposal.Id, changeProposal.CurrentSection().Id, meetingId);
+                        GetRepository<Movement>().Save(movement);
+                    }
+                    transaction.Commit();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
+
         }
 
         /// <summary>
