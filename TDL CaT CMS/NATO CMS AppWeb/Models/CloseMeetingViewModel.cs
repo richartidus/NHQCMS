@@ -14,8 +14,8 @@ namespace Nato.Cms.App.Web.Models
 
         public Meeting Meeting { get; set; }
 
-        public int MeetingId { get; set; }
+        public int Id { get; set; }
 
-        public DateTime EndDate { get; set; }
+        public string EndDate { get; set; }
     }
 }

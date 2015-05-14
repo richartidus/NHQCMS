@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var viewModel = new CloseMeetingViewModel
                 {
                     Meeting = GetRepository<Meeting>().Get(m =>m.Id == id).FirstOrDefault(),
-                    EndDate = DateTime.Now
+                    EndDate = DateTime.Today.ToShortDateString()
                 };
                 returnable = View(viewModel);
             }
@@ -47,17 +47,18 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [GroupSideBar("MeetingId", GroupIdSource.MeetingId)]
+        [RequireUserInGroup("MeetingId", GroupIdSource.MeetingId, Account.Roles.Manager)]
         public ActionResult Close(CloseMeetingViewModel viewModel)
         {
             var result = default(ActionResult);
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-
+                
             }
             else
             {
+                viewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == viewModel.Id).FirstOrDefault();
                 result = View("Close", viewModel);
             }
             return result;
