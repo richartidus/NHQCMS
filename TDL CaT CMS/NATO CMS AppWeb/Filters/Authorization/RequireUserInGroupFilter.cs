@@ -8,7 +8,6 @@ using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
-using Ninject;
 
 namespace Nato.Cms.App.Web.Filters.Authorization
 {
@@ -17,6 +16,21 @@ namespace Nato.Cms.App.Web.Filters.Authorization
     /// </summary>
     public class RequireUserInGroupFilter : AuthorizeAttribute
     {
+        /// <summary>
+        /// Unit of Work for database access.
+        /// </summary>
+        private readonly UnitOfWork m_unitOfWork;
+
+        /// <summary>
+        /// Membership service for ASP.NET membership.
+        /// </summary>
+        private readonly IMembershipService m_membershipService;
+
+        /// <summary>
+        /// Profile service for working with ASP.NET profiles.
+        /// </summary>
+        private readonly IProfileService m_profileService;
+
         /// <summary>
         /// The ID value to resolve the group from.
         /// </summary>
@@ -37,13 +51,12 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// </summary>
         private readonly Account.Roles m_requiredRole;
 
-        private readonly UnitOfWork m_unitOfWork;
-        private readonly IMembershipService m_membershipService;
-        private readonly IProfileService m_profileService;
-
         /// <summary>
         /// Requires a user to be in the passed group.
         /// </summary>
+        /// <param name="unitOfWork">Unit of Work for database access.</param>
+        /// <param name="membershipService">Membership service for ASP.NET membership.</param>
+        /// <param name="profileService">Profile service for working with ASP.NET profiles.</param>
         /// <param name="idProperty">The name of the property which holds the ID of the object to get the required group from.</param>
         /// <param name="groupIdSource">The source to resolve the group ID from.</param>
         /// <param name="requiredRole">The required role in the group (if any).</param>
