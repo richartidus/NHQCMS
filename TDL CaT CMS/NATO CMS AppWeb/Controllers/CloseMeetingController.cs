@@ -75,6 +75,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 CreateNewMeetingAgenda(viewModel.Meeting.Id);
+                viewModel.NewMeetingNumber = GetGroupsNextMeeting(viewModel.Meeting.Id).Number;
 
                 result = View("Success", viewModel);
             }
