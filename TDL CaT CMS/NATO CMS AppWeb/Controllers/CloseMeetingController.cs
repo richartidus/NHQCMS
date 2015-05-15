@@ -63,7 +63,18 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                SetVotingPeriodEndDate(viewModel.Id, viewModel.EndDate);
+                SetVotingPeriodEndDate(GetGroupsNextMeeting(viewModel.Id).Id, viewModel.EndDate);
+                try
+                {
+                    CopyOverChangeProposalsToNewMeeting(viewModel.Meeting.Id, viewModel.EndDate);
+                }
+                catch (Exception)
+                {
+                    viewModel.Error.Add("Change Proposals failed to copy over to the new meeting");
+                    result = View("Close", viewModel);
+                }
+
+                CreateNewMeetingAgenda(viewModel.Meeting.Id);
             }
             catch (InvalidOperationException)
             {
@@ -76,18 +87,6 @@ namespace Nato.Cms.App.Web.Controllers
                 viewModel.DateValidationError = true;
                 result = View("Close", viewModel);
             }
-
-            try
-            {
-                CopyOverChangeProposalsToNewMeeting(viewModel.Meeting.Id, viewModel.EndDate);
-            }
-            catch (Exception)
-            {
-                viewModel.Error.Add("Change Proposals failed to copy over to the new meeting");
-                result = View("Close", viewModel);
-            }
-
-            CreateNewMeetingAgenda(viewModel.Meeting.Id);
 
             return result;
         }
@@ -159,6 +158,7 @@ namespace Nato.Cms.App.Web.Controllers
                     //action items.
                     var recordOfMeetingActionItems = GetRepository<MeetingActionItem>()
                         .Get()
+                        .Where(ai => ai.ReportAgendaItem != null)
                         .Where(ai => ai.ReportAgendaItem.Id == reportAgendaItem.Id && ai.CarryOver == true);
                     foreach (var recordOfMeetingActionItem in recordOfMeetingActionItems)
                     {
@@ -203,7 +203,7 @@ namespace Nato.Cms.App.Web.Controllers
         public Meeting GetGroupsNextMeeting(int meetingId)
         {
             var group = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault().Group;
-            return GetRepository<Meeting>().Get(m => m.Group.Id == group.Id).OrderBy(m => m.Start).Max();
+            return GetRepository<Meeting>().Get(m => m.Group.Id == group.Id).OrderByDescending(m => m.Start).First();
         }
 
         /// <summary>
