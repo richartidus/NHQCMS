@@ -75,7 +75,9 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 CreateNewMeetingAgenda(viewModel.Meeting.Id);
-                viewModel.NewMeetingNumber = GetGroupsNextMeeting(viewModel.Meeting.Id).Number;
+                var newMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
+                viewModel.NewMeetingNumber = newMeeting.Number;
+                viewModel.Meeting = newMeeting;
 
                 MarkMeetingAsClosed(viewModel);
 
