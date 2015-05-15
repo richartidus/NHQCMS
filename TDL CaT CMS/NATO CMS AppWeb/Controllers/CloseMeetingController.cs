@@ -57,6 +57,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroup("MeetingId", GroupIdSource.MeetingId, Account.Roles.Manager)]
         public ActionResult Close(CloseMeetingViewModel viewModel)
         {
+            var oldMeeting = viewModel.Id;
             viewModel.Error = new List<string>();
             viewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == viewModel.Id).FirstOrDefault();
             var result = default(ActionResult);
@@ -77,7 +78,10 @@ namespace Nato.Cms.App.Web.Controllers
                 CreateNewMeetingAgenda(viewModel.Meeting.Id);
                 var newMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
                 viewModel.NewMeetingNumber = newMeeting.Number;
-                viewModel.Meeting = newMeeting;
+                viewModel.NewMeetingId = newMeeting.Id;
+                viewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == oldMeeting).FirstOrDefault();
+                viewModel.Meeting.ChangesDates(viewModel.Meeting.Start, DateTime.Today);
+                GetRepository<Meeting>().Save(viewModel.Meeting);
 
                 MarkMeetingAsClosed(viewModel);
 
