@@ -112,7 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="reportSectionHeaders">The record of meeting from the last meeting.</param>
         private void CreateAgenda(Meeting nextMeeting, ICollection<ReportSectionHeader> reportSectionHeaders)
         {
-            foreach (var reportSectionHeader in reportSectionHeaders.Where(r=>r.IsDeleted == false))
+            foreach (var reportSectionHeader in reportSectionHeaders.Where(r=>r.AddToNextAgenda == true))
             {
                 var sectionHeader = new SectionHeader
                 {
@@ -122,7 +122,7 @@ namespace Nato.Cms.App.Web.Controllers
                 };
                 GetRepository<SectionHeader>().Save(sectionHeader);
 
-                foreach (var reportAgendaItem in reportSectionHeader.ReportAgendaItems.Where(r=>r.IsDeleted == false))
+                foreach (var reportAgendaItem in reportSectionHeader.ReportAgendaItems.Where(r=>r.AddToNextAgenda == true))
                 {
                     var agendaItem = new AgendaItem
                     {
@@ -145,7 +145,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     //actions.
-                    foreach (var action in reportAgendaItem.ReportActions.Where(r=>r.IsDeleted == false))
+                    foreach (var action in reportAgendaItem.ReportActions.Where(r=>r.AddToNextAgenda == true))
                     {
                         var agendaAction = new AgendaAction
                         {
