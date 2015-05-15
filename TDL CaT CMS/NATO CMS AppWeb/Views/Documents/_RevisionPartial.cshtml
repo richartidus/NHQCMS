@@ -24,7 +24,12 @@
                         <td>@Html.DisplayFor(m => revision.RevisionNumber)</td>
                         <td>@Html.DisplayFor(m => revision.MeetingNumber)</td>
                         <td>@Html.DisplayFor(m => revision.Date)</td>
-                        <td>@Html.ActionLink(revision.FileName, "ViewRevision", new { id = revision.Id })</td>
+                        <td>
+                            @if (revision.FileName != null)
+                            {
+                                @Html.ActionLink(revision.FileName, "ViewRevision", new { id = revision.Id })
+                            }
+                        </td>
                     </tr>
                 }
                 </tbody>
