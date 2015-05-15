@@ -5,6 +5,7 @@ using Moq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Web.Security;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Data;
@@ -332,7 +333,7 @@ namespace Nato.Cms.App.Web.Tests
         private Mock<GenericRepository<User>> GetMockUserRepoWithUser()
         {
             var mockUserRepo = new Mock<GenericRepository<User>> { DefaultValue = DefaultValue.Mock };
-            mockUserRepo.Setup(userRepo => userRepo.Get(false)).Returns(new List<User> { GetMockUser() });
+            mockUserRepo.Setup(userRepo => userRepo.Get(It.IsAny<Expression<Func<User,bool>>>(), false)).Returns(new List<User> { GetMockUser() });
 
             return mockUserRepo;
         }

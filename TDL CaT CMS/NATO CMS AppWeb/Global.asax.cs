@@ -13,6 +13,7 @@ using System.Web;
 using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
+using Nato.Cms.App.Web.Filters.Authorization;
 
 namespace Nato.Cms.App.Web
 {
@@ -49,7 +50,13 @@ namespace Nato.Cms.App.Web
             kernal.BindFilter<SharePointAuthorizeFilter>(FilterScope.Global, 0);
             kernal.BindFilter<UnhandledExceptionLogFilterAttribute>(FilterScope.Global, 1);
             kernal.BindFilter<GlobalActionLogFilterAttribute>(FilterScope.Global, 2);
-            
+
+            kernal.BindFilter<RequireUserInGroupFilter>(FilterScope.Action, 0)
+                .WhenActionMethodHas<RequireUserInGroupAttribute>()
+                .WithConstructorArgumentFromActionAttribute<RequireUserInGroupAttribute>("idProperty", attribute => attribute.IdProperty)
+                .WithConstructorArgumentFromActionAttribute<RequireUserInGroupAttribute>("groupIdSource", attribute => attribute.GroupIdSource)
+                .WithConstructorArgumentFromActionAttribute<RequireUserInGroupAttribute>("requiredRole", attribute => attribute.RequiredRole);
+
             return kernal;
         }
     }

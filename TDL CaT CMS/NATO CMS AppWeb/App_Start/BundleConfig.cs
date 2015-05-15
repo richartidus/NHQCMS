@@ -1,4 +1,3 @@
-using System.Web;
 using System.Web.Optimization;
 
 namespace Nato.Cms.App.Web
@@ -13,28 +12,6 @@ namespace Nato.Cms.App.Web
 
             bundles.Add(new ScriptBundle("~/bundles/jquery-ui").Include(
                 "~/Scripts/jquery-ui-{version}.js"));
-
-            bundles.Add(new ScriptBundle("~/bundles/jqueryval").Include(
-                "~/Scripts/jquery.validate*"));
-
-            bundles.Add(new ScriptBundle("~/bundles/jqueryajax").Include(
-                "~/Scripts/jquery.unobtrusive-ajax*"));
-
-            // Use the development version of Modernizr to develop with and learn from. Then, when you're
-            // ready for production, use the build tool at http://modernizr.com to pick only the tests you need.
-            bundles.Add(new ScriptBundle("~/bundles/modernizr").Include(
-                "~/Scripts/modernizr-*"));
-
-            bundles.Add(new ScriptBundle("~/bundles/bootstrap").Include(
-                "~/Scripts/bootstrap.js"));
-
-            bundles.Add(new ScriptBundle("~/bundles/spcontext").Include(
-                "~/Scripts/spcontext.js"));
-
-            bundles.Add(new StyleBundle("~/Content/css").Include(
-                "~/Content/bootstrap.css",
-                "~/Content/site.css"));
-
             bundles.Add(new StyleBundle("~/Content/jquery-ui").Include(
                 "~/Content/themes/base/core.css",
                 "~/Content/themes/base/accordion.css",
@@ -55,6 +32,25 @@ namespace Nato.Cms.App.Web
                 "~/Content/themes/base/tooltip.css",
                 "~/Content/themes/base/theme.css"));
 
+            bundles.Add(new ScriptBundle("~/bundles/jqueryval").Include(
+                "~/Scripts/jquery.validate*"));
+
+            bundles.Add(new ScriptBundle("~/bundles/jqueryajax").Include(
+                "~/Scripts/jquery.unobtrusive-ajax*"));
+
+            // Use the development version of Modernizr to develop with and learn from. Then, when you're
+            // ready for production, use the build tool at http://modernizr.com to pick only the tests you need.
+            bundles.Add(new ScriptBundle("~/bundles/modernizr").Include(
+                "~/Scripts/modernizr-*"));
+
+            bundles.Add(new ScriptBundle("~/bundles/bootstrap").Include(
+                "~/Scripts/bootstrap.js"));
+            bundles.Add(new StyleBundle("~/Content/bootstrap").Include(
+                "~/Content/bootstrap.css"));
+
+            bundles.Add(new StyleBundle("~/Content/css").Include(
+                "~/Content/site.css"));
+
             bundles.Add(new ScriptBundle("~/bundles/formatter").Include(
                 "~/Scripts/firstopinion-formatter.js-51c068b/dist/jquery.formatter.js"));
 
@@ -66,8 +62,6 @@ namespace Nato.Cms.App.Web
                 "~/Scripts/DataTables-1.10.4/dataTables.bootstrap.js",
                 "~/Scripts/DataTables-Plugins/sorting/datetime-moment.js",
                 "~/Scripts/DataTable-GenericInit.js"));
-
-
             bundles.Add(new ScriptBundle("~/bundles/DataTables-Basic").Include(
                 "~/Scripts/moment.min.js",
                 "~/Scripts/DataTables-1.10.4/jquery.dataTables.min.js",
@@ -78,8 +72,8 @@ namespace Nato.Cms.App.Web
                 "~/Scripts/html5shiv.js",
                 "~/Scripts/respond.js"));
 
-            bundles.Add(new StyleBundle("~/Content/BootstrapExtensions").Include(
-              ));
+            bundles.Add(new ScriptBundle("~/bundles/helpers").Include(
+                "~/Scripts/Helpers/*.js"));
         }
     }
 }
