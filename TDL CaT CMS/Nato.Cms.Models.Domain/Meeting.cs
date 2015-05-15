@@ -105,6 +105,11 @@ namespace Nato.Cms.Models.Domain
         /// Database id of the group
         /// </summary>
         public int GroupId { get; set; }
+
+        /// <summary>
+        /// Determines whether a meeting has been closed by a manager.
+        /// </summary>
+        public bool Closed { get; set; }
         
         /// <summary>
         /// Group holding the meeting       

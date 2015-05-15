@@ -638,6 +638,10 @@
     <Compile Include="Migrations\201504240915553_AddRevisionBackIn.Designer.cs">
       <DependentUpon>201504240915553_AddRevisionBackIn.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201505151451144_AddedClosedToMeeting.cs" />
+    <Compile Include="Migrations\201505151451144_AddedClosedToMeeting.Designer.cs">
+      <DependentUpon>201505151451144_AddedClosedToMeeting.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1276,6 +1280,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201504240915553_AddRevisionBackIn.resx">
       <DependentUpon>201504240915553_AddRevisionBackIn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201505151451144_AddedClosedToMeeting.resx">
+      <DependentUpon>201505151451144_AddedClosedToMeeting.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

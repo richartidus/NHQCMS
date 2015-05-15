@@ -77,6 +77,8 @@ namespace Nato.Cms.App.Web.Controllers
                 CreateNewMeetingAgenda(viewModel.Meeting.Id);
                 viewModel.NewMeetingNumber = GetGroupsNextMeeting(viewModel.Meeting.Id).Number;
 
+                MarkMeetingAsClosed(viewModel);
+
                 result = View("Success", viewModel);
             }
             catch (InvalidOperationException)
@@ -92,6 +94,17 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Sets the old meeting to closed.
+        /// </summary>
+        /// <param name="viewModel">Containing the meeting to be marked as closed.</param>
+        private void MarkMeetingAsClosed(CloseMeetingViewModel viewModel)
+        {
+            var meeting = GetRepository<Meeting>().Get(m => m.Id == viewModel.Meeting.Id).FirstOrDefault();
+            meeting.Closed = true;
+            GetRepository<Meeting>().Save(meeting);
         }
 
         /// <summary>
