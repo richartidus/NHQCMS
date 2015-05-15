@@ -195,7 +195,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return paper.Id;
         }
 
-        public GenerateDocumentResult GenerateNewChangeProposal(ChangeProposalModel changeProposalDetails, ClientContext sharePointContext)
+        public int GenerateNewChangeProposal(ChangeProposalModel changeProposalDetails, ClientContext sharePointContext)
         {
 
             var changeProposalType = GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType();
@@ -242,7 +242,45 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, revision, changeProposalCreator.GenerateDocumentStream(), GetRepository<FileType>().GetDocx());
             sharePointDraftCreator.SaveDraft();
 
-            return new GenerateDocumentResult(file,changeProposalCreator.GenerateDocumentStream());
+            return changeProposal.Id;
+        }
+
+        public int CreateNewChangeProposal(ChangeProposalModel changeProposalDetails)
+        {
+            var changeProposalType = GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType();
+            var cpLongNumber = NewChangeProposalNumber(changeProposalDetails.ChangeProposalType, changeProposalDetails.ConfigurationItem,
+                changeProposalDetails.Meeting, changeProposalDetails.Author.GetParticipatingEntity(), changeProposalDetails.MultiDocumentGroup);
+
+            var cpNumber = m_proposalNumberBuilder.GetNextChangeProposalNumber(changeProposalDetails.ConfigurationItem, changeProposalDetails.Meeting);
+
+            var changeProposal = new ChangeProposal(cpLongNumber, changeProposalDetails.Author.GetParticipatingEntity(),
+                changeProposalDetails.ConfigurationItem, cpNumber, changeProposalType);
+
+            changeProposal.NewRevision(changeProposalDetails.Meeting, changeProposalDetails.Classification, changeProposalDetails.Releasability);
+
+            changeProposal.CoordinatedImplementationRequired = changeProposalDetails.CoordinatedImplementation;
+            changeProposal.NatoEffectiveDate = changeProposalDetails.Ned;
+            changeProposal.TargetEdition = changeProposalDetails.TargetEdition;
+            changeProposal.Title = changeProposalDetails.Title;
+
+            if (changeProposalDetails.ChangeProposalType == ChangeProposalType.MultiLink)
+            {
+                if (changeProposalDetails.MultiDocumentGroup != null)
+                {
+                    changeProposal.ChangeProposalGroup = changeProposalDetails.MultiDocumentGroup;
+                }
+                else
+                {
+                    var nextDocumentGroupNumber =
+                        m_proposalNumberBuilder.GetNextMultiLinkNumber(changeProposalDetails.Meeting.Group);
+                    var newDocumentGroup = new MultiDocumentGroup(changeProposalDetails.Meeting.Group, nextDocumentGroupNumber);
+                    changeProposal.ChangeProposalGroup = newDocumentGroup;
+                }
+            }
+
+            GetRepository<ChangeProposal>().Save(changeProposal);
+
+            return changeProposal.Id;
         }
 
 

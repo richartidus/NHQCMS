@@ -1035,7 +1035,7 @@ namespace Nato.Cms.App.Web.Controllers
         private bool UserExistsInCmsDb(string email)
         {
             const int ONE_USER = 1;
-            return GetRepository<User>().Get().Count(user => user.Email.ToLower() == email.ToLower()) == ONE_USER;
+            return GetRepository<User>().Get(user => user.Email.ToLower() == email.ToLower()).Count() == ONE_USER;
         }
 
         /// <summary>
