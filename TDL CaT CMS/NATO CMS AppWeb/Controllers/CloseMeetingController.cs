@@ -68,24 +68,22 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     CopyOverChangeProposalsToNewMeeting(viewModel.Meeting.Id, viewModel.EndDate);
+
+                    CreateNewMeetingAgenda(viewModel.Meeting.Id);
+                    var newMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
+                    viewModel.NewMeetingNumber = newMeeting.Number;
+                    viewModel.NewMeetingId = newMeeting.Id;
+                    viewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == oldMeeting).FirstOrDefault();
+                    viewModel.Meeting.Close();
+                    GetRepository<Meeting>().Save(viewModel.Meeting);
+
+                    result = View("Success", viewModel);
                 }
                 catch (Exception)
                 {
                     viewModel.Error.Add("Change Proposals failed to copy over to the new meeting");
                     result = View("Close", viewModel);
                 }
-
-                CreateNewMeetingAgenda(viewModel.Meeting.Id);
-                var newMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
-                viewModel.NewMeetingNumber = newMeeting.Number;
-                viewModel.NewMeetingId = newMeeting.Id;
-                viewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == oldMeeting).FirstOrDefault();
-                viewModel.Meeting.ChangesDates(viewModel.Meeting.Start, DateTime.Today);
-                GetRepository<Meeting>().Save(viewModel.Meeting);
-
-                MarkMeetingAsClosed(viewModel);
-
-                result = View("Success", viewModel);
             }
             catch (InvalidOperationException)
             {
@@ -100,17 +98,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
-        }
-
-        /// <summary>
-        /// Sets the old meeting to closed.
-        /// </summary>
-        /// <param name="viewModel">Containing the meeting to be marked as closed.</param>
-        private void MarkMeetingAsClosed(CloseMeetingViewModel viewModel)
-        {
-            var meeting = GetRepository<Meeting>().Get(m => m.Id == viewModel.Meeting.Id).FirstOrDefault();
-            meeting.Closed = true;
-            GetRepository<Meeting>().Save(meeting);
         }
 
         /// <summary>
@@ -133,7 +120,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="reportSectionHeaders">The record of meeting from the last meeting.</param>
         private void CreateAgenda(Meeting nextMeeting, ICollection<ReportSectionHeader> reportSectionHeaders)
         {
-            foreach (var reportSectionHeader in reportSectionHeaders.Where(r=>r.AddToNextAgenda == true))
+            foreach (var reportSectionHeader in reportSectionHeaders.Where(r => r.AddToNextAgenda == true))
             {
                 var sectionHeader = new SectionHeader
                 {
@@ -143,7 +130,7 @@ namespace Nato.Cms.App.Web.Controllers
                 };
                 GetRepository<SectionHeader>().Save(sectionHeader);
 
-                foreach (var reportAgendaItem in reportSectionHeader.ReportAgendaItems.Where(r=>r.AddToNextAgenda == true))
+                foreach (var reportAgendaItem in reportSectionHeader.ReportAgendaItems.Where(r => r.AddToNextAgenda == true))
                 {
                     var agendaItem = new AgendaItem
                     {
@@ -154,7 +141,7 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<AgendaItem>().Save(agendaItem);
 
                     //references.
-                    foreach (var reference in reportAgendaItem.ReportReferences.Where(r=>r.IsDeleted == false))
+                    foreach (var reference in reportAgendaItem.ReportReferences.Where(r => r.IsDeleted == false))
                     {
                         var agendaReference = new AgendaReferences
                         {
@@ -166,7 +153,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     //actions.
-                    foreach (var action in reportAgendaItem.ReportActions.Where(r=>r.AddToNextAgenda == true))
+                    foreach (var action in reportAgendaItem.ReportActions.Where(r => r.AddToNextAgenda == true))
                     {
                         var agendaAction = new AgendaAction
                         {

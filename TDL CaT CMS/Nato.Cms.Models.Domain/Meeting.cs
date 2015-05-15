@@ -107,17 +107,17 @@ namespace Nato.Cms.Models.Domain
         public int GroupId { get; set; }
 
         /// <summary>
-        /// Determines whether a meeting has been closed by a manager.
-        /// </summary>
-        public bool Closed { get; set; }
-        
-        /// <summary>
         /// Group holding the meeting       
         /// </summary>
         public virtual Group Group
         {
             get;
             protected set;
+        }
+
+        public void Close()
+        {
+            End = DateTime.Now;
         }
 
         /// <summary>
