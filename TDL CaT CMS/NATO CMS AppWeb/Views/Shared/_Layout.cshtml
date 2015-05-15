@@ -20,6 +20,10 @@
         @Scripts.Render("~/bundles/ltIE9helpers")
     <![endif]-->
     @Scripts.Render("~/bundles/modernizr")
+
+    @* TODO: Move jQuery scripts to the Scripts area at the bottom of the layout. *@
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jquery-ui")
 </head>
 
 <body>
@@ -43,9 +47,6 @@
         NATO CMS @ViewContext.Controller.GetType().Assembly.GetName().Version
     </div>
 </footer>
-
-    @Scripts.Render("~/bundles/jquery")
-    @Scripts.Render("~/bundles/jquery-ui")
     @Scripts.Render("~/bundles/bootstrap")
     @Scripts.Render("~/bundles/helpers")
     <script type="text/javascript">
