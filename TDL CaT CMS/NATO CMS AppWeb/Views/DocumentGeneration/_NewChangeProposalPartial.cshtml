@@ -460,6 +460,7 @@
         /// <param name="idValuesToRemove" type="Array">Array of IDs to remove from the Configuration Items.</param>
 
         configurationItemInput.empty();
+        configurationItemInput.append($("<option/>"));
 
         initialConfigurationItems.forEach(function (initialItem) {
             if ($.inArray(initialItem.id, idValuesToRemove) === -1) {
@@ -473,7 +474,8 @@
 
         configurationItemInput.children("option").each(function () {
             var itemId = inputHelpers.getValueAsInt($(this));
-            if (itemId !== NaN) {
+            if (!isNaN(itemId)) {
+                console.log(itemId);
                 initialConfigurationItems.push({
                     id: itemId,
                     name: $(this).text()
