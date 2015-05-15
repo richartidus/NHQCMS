@@ -75,6 +75,8 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 CreateNewMeetingAgenda(viewModel.Meeting.Id);
+
+                result = View("Success", viewModel);
             }
             catch (InvalidOperationException)
             {
