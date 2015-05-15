@@ -1,0 +1,66 @@
+@model Nato.Cms.App.Web.Models.CloseMeetingViewModel
+
+<h2>Close @Model.Meeting.Group.Name Meeting @Model.Meeting.Number</h2>
+<hr />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Close Meeting Check</h3>
+    </div>
+    <div class="panel-body">
+
+        <p>Before the current meeting can be closed, the following checks must pass:</p>
+
+        <div class="row">
+            <div class="col-md-6 col-md-offset-3">
+                <table class="table table-bordered">
+                    <tr>
+
+                        @if (Model.AllReportActionsClosed)
+                        {
+                            <td class="alert-success">
+                                <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
+                                All current Record of Meeting Report Actions have been marked as discussed.
+                            </td>
+                        }
+                        else
+                        {
+                            <td class="alert alert-warning">
+                                <span class="glyphicon glyphicon-warning-sign" aria-hidden="true"></span>
+                                There are Record of Meeting Report Actions that have <strong>not</strong> been marked as Discussed.
+                            </td>
+                        }
+
+                    </tr>
+                    <tr>
+                        @if (Model.ANewMeetingHasBeenOpened)
+                        {
+                            <td class="alert-success">
+                                <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
+                                The next meeting has been opened.
+                            </td>
+                        }
+                        else
+                        {
+                            <td class="alert alert-warning">
+                                <span class="glyphicon glyphicon-warning-sign" aria-hidden="true"></span>
+                                You must first <strong>@Html.ActionLink("open a new meeting", "New", "Meeting", new { id = Model.Meeting.Group.Id }, new { @class = "alert-link" })</strong> before closing the current meeting.
+                            </td>
+                        }
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <center>
+            @if (Model.AllReportActionsClosed && Model.ANewMeetingHasBeenOpened)
+            {
+                @Html.ActionLink("Close Meeting", "Close", "CloseMeeting", new { id = Model.Meeting.Id }, new { @class = "btn btn-danger btn-lg" })
+            }
+            else
+            {
+                <h2 class="alert alert-warning">The meeting cannot be closed at this time.</h2>
+            }
+        </center>
+
+    </div>
+</div>

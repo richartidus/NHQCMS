@@ -1,0 +1,346 @@
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Common.Logging;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+
+namespace Nato.Cms.App.Web.Controllers
+{
+    public class CloseMeetingController : CmsController
+    {
+        public CloseMeetingController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+
+        }
+
+        [HttpGet]
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        public ActionResult Close(int id)
+        {
+            var returnable = default(ActionResult);
+            if (!AreAllMeetingActionsClosed(id) || !HasANewMeetingBeenOpened(id))
+            {
+                var url = "/CloseMeeting/CloseMeeting/" + id;
+                returnable = new RedirectResult(url, false);
+            }
+            else
+            {
+                var viewModel = new CloseMeetingViewModel
+                {
+                    Error = new List<string>(),
+                    Meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault(),
+                    EndDate = DateTime.Today.ToShortDateString()
+                };
+                returnable = View(viewModel);
+            }
+            return returnable;
+        }
+
+        /// <summary>
+        /// The post back from the meeting closure.
+        /// </summary>
+        /// <param name="viewModel">Containing the meeting id and the close date for the meetings voting period.</param>
+        /// <returns>The same view if the model state is not valid. Success view is it is.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [GroupSideBar("MeetingId", GroupIdSource.MeetingId)]
+        [RequireUserInGroup("MeetingId", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        public ActionResult Close(CloseMeetingViewModel viewModel)
+        {
+            var oldMeeting = viewModel.Id;
+            viewModel.Error = new List<string>();
+            viewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == viewModel.Id).FirstOrDefault();
+            var result = default(ActionResult);
+
+            try
+            {
+                SetVotingPeriodEndDate(GetGroupsNextMeeting(viewModel.Id).Id, viewModel.EndDate);
+                try
+                {
+                    CopyOverChangeProposalsToNewMeeting(viewModel.Meeting.Id, viewModel.EndDate);
+
+                    CreateNewMeetingAgenda(viewModel.Meeting.Id);
+                    var newMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
+                    viewModel.NewMeetingNumber = newMeeting.Number;
+                    viewModel.NewMeetingId = newMeeting.Id;
+                    viewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == oldMeeting).FirstOrDefault();
+                    viewModel.Meeting.Close();
+                    GetRepository<Meeting>().Save(viewModel.Meeting);
+
+                    result = View("Success", viewModel);
+                }
+                catch (Exception)
+                {
+                    viewModel.Error.Add("Change Proposals failed to copy over to the new meeting");
+                    result = View("Close", viewModel);
+                }
+            }
+            catch (InvalidOperationException)
+            {
+                viewModel.Error.Add("A Voting Period does not exist for the current meeting");
+                result = View("Close", viewModel);
+            }
+            catch (FormatException)
+            {
+                viewModel.Error.Add("The information provided was not valid");
+                viewModel.DateValidationError = true;
+                result = View("Close", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the new meeting and creates an agenda based on it.
+        /// </summary>
+        /// <param name="previousMeetingId"></param>
+        private void CreateNewMeetingAgenda(int previousMeetingId)
+        {
+            var recordOfMeeting = GetRepository<Report>().Get(r => r.Meeting.Id == previousMeetingId).FirstOrDefault();
+            var nextMeeting = GetGroupsNextMeeting(previousMeetingId);
+            CreateAgendaObject(nextMeeting);
+            CreateAgenda(nextMeeting, recordOfMeeting.ReportSectionHeaders);
+        }
+
+        /// <summary>
+        /// Creates the new agenda for the meeting.
+        /// Only those items that are stated as either "not deleted" or "carry over" are carried over to the new Agenda.
+        /// </summary>
+        /// <param name="nextMeeting">The new meeting for the group.</param>
+        /// <param name="reportSectionHeaders">The record of meeting from the last meeting.</param>
+        private void CreateAgenda(Meeting nextMeeting, ICollection<ReportSectionHeader> reportSectionHeaders)
+        {
+            foreach (var reportSectionHeader in reportSectionHeaders.Where(r => r.AddToNextAgenda == true))
+            {
+                var sectionHeader = new SectionHeader
+                {
+                    MeetingId = nextMeeting.Id,
+                    Name = reportSectionHeader.Name,
+                    Position = reportSectionHeader.Position
+                };
+                GetRepository<SectionHeader>().Save(sectionHeader);
+
+                foreach (var reportAgendaItem in reportSectionHeader.ReportAgendaItems.Where(r => r.AddToNextAgenda == true))
+                {
+                    var agendaItem = new AgendaItem
+                    {
+                        SectionHeaderId = sectionHeader.Id,
+                        Name = reportAgendaItem.Name,
+                        Position = reportAgendaItem.Position
+                    };
+                    GetRepository<AgendaItem>().Save(agendaItem);
+
+                    //references.
+                    foreach (var reference in reportAgendaItem.ReportReferences.Where(r => r.IsDeleted == false))
+                    {
+                        var agendaReference = new AgendaReferences
+                        {
+                            AgendaItemId = agendaItem.Id,
+                            Position = reference.Order,
+                            RevisionId = reference.RevisionId,
+                        };
+                        GetRepository<AgendaReferences>().Save(agendaReference);
+                    }
+
+                    //actions.
+                    foreach (var action in reportAgendaItem.ReportActions.Where(r => r.AddToNextAgenda == true))
+                    {
+                        var agendaAction = new AgendaAction
+                        {
+                            Agenda_Item_Id = agendaItem.Id,
+                            Position = action.Order,
+                            Description = action.Description
+                        };
+                        GetRepository<AgendaAction>().Save(agendaAction);
+                    }
+
+                    //action items.
+                    var recordOfMeetingActionItems = GetRepository<MeetingActionItem>()
+                        .Get()
+                        .Where(ai => ai.ReportAgendaItem != null)
+                        .Where(ai => ai.ReportAgendaItem.Id == reportAgendaItem.Id && ai.CarryOver == true);
+                    foreach (var recordOfMeetingActionItem in recordOfMeetingActionItems)
+                    {
+                        var actionItem = new MeetingActionItem
+                        {
+                            AgendaItemId = agendaItem.Id,
+                            Deadline = recordOfMeetingActionItem.Deadline,
+                            Description = recordOfMeetingActionItem.Description,
+                            SilenceProcedure = recordOfMeetingActionItem.SilenceProcedure,
+                            ActionItemId = recordOfMeetingActionItem.ActionItemId,
+                            MeetingId = nextMeeting.Id,
+                            All = recordOfMeetingActionItem.All,
+                            Status = recordOfMeetingActionItem.Status,
+                            CarryOver = recordOfMeetingActionItem.CarryOver,
+                            OpenClosed = recordOfMeetingActionItem.OpenClosed
+                        };
+                        GetRepository<MeetingActionItem>().Save(actionItem);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Creates the new agenda for the meeting.
+        /// </summary>
+        /// <param name="nextMeeting"></param>
+        /// <returns></returns>
+        private void CreateAgendaObject(Meeting nextMeeting)
+        {
+            var agenda = new Agenda
+            {
+                MeetingId = nextMeeting.Id
+            };
+            GetRepository<Agenda>().Save(agenda);
+        }
+
+        /// <summary>
+        /// Gets the next meeting by selecting the top date from a list of groups meetings.
+        /// </summary>
+        /// <param name="meetingId">The previous meeting for a group.</param>
+        /// <returns>The latest meeting for a group.</returns>
+        public Meeting GetGroupsNextMeeting(int meetingId)
+        {
+            var group = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault().Group;
+            return GetRepository<Meeting>().Get(m => m.Group.Id == group.Id).OrderByDescending(m => m.Start).First();
+        }
+
+        /// <summary>
+        /// Copy over the change proposals that have not reached F to the new meeting.
+        /// </summary>
+        private void CopyOverChangeProposalsToNewMeeting(int meetingId, string movedTime)
+        {
+            var validSectionIds = GetRepository<Section>()
+                .Get(s => s.Name == "B" || s.Name == "C" || s.Name == "D" || s.Name == "E" || s.Name == "H")
+                .Select(s => s.Id);
+
+            var activeChangeProposals = GetRepository<Movement>()
+                .Get(movement => movement.Meeting.Id == meetingId)
+                .GroupBy(movement => movement.ChangeProposal.Id)
+                .Select(eh => eh.OrderByDescending(wuh => wuh.MovedTime)
+                .FirstOrDefault())
+                .Where(movement => validSectionIds.Contains(movement.Section.Id))
+                .Select(movement => movement.ChangeProposal);
+
+            using (var transaction = GetRepository<Movement>().BeginTransaction())
+            {
+                try
+                {
+                    foreach (var changeProposal in activeChangeProposals)
+                    {
+                        var movement = new Movement(changeProposal.Id, changeProposal.CurrentSection().Id, meetingId);
+                        GetRepository<Movement>().Save(movement);
+                    }
+                    transaction.Commit();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
+
+        }
+
+        /// <summary>
+        /// Sets the End Date of the Meeting Voting Period.
+        /// </summary>
+        /// <param name="meetingId">The meeting that is being closed.</param>
+        /// <param name="endDate">The date to set the Meeting's Voting Period to.</param>
+        private void SetVotingPeriodEndDate(int meetingId, string endDate)
+        {
+            try
+            {
+                var votingPeriodForMeeting = GetRepository<VotingPeriod>()
+                .Get(vp => vp.Meeting.Id == meetingId)
+                .First();
+                var newEndDate = DateTime.Parse(endDate + " 23:59:59");
+                votingPeriodForMeeting.ChangePeriodEnd(newEndDate);
+                GetRepository<VotingPeriod>().Save(votingPeriodForMeeting);
+            }
+            catch (InvalidOperationException)
+            {
+                throw;
+            }
+            catch (FormatException)
+            {
+                throw;
+            }
+
+        }
+
+        /// <summary>
+        /// Given a Meeting Id, close a meeting.
+        /// - Check that all Meeting Actions are closed.
+        /// - Check that all active Change Proposals have a Movement Record.
+        /// - The Next Meeting has been entered.
+        /// </summary>
+        /// <param name="id">The meeting to be closed.</param>
+        /// <returns>Model containing validation information.</returns>
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        public ActionResult CloseMeeting(int id)
+        {
+            var viewModel = new CloseMeetingViewModel();
+            viewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
+            viewModel.AllReportActionsClosed = AreAllMeetingActionsClosed(id);
+            viewModel.ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
+            return View(viewModel);
+        }
+
+        /// <summary>
+        /// Returns whether all meeting actions are closed for the given meeting
+        /// as the meeting cannot be closed unless all Record of Meeting Actions have been discussed.
+        /// </summary>
+        /// <param name="id">The Id of the meeting to return Report Meeting Actions for.</param>
+        /// <returns>True if all the Report Actions are closed.</returns>
+        private bool AreAllMeetingActionsClosed(int id)
+        {
+            var result = true;
+            var reportActions = GetRepository<ReportAction>()
+                .Get(r => r.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id == id)
+                .Select(a => a.IsDeleted);
+            var reportActionItems = GetRepository<MeetingActionItem>()
+                .Get(r => r.Meeting.Id == id)
+                .Where(r => r.Status == "NotDiscussed");
+            if (reportActions.Contains(false) || reportActionItems.Count() > uint.MinValue)
+            {
+                result = false;
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// Checks (for the given meeting group) to see whether there is a meeting that is newer than the current meeting, if so
+        /// then return true.
+        /// </summary>
+        /// <param name="id">The Id of the meeting to check against (the meeting that is going to be closed).</param>
+        /// <returns>True for a newer meeting being in existence.</returns>
+        private bool HasANewMeetingBeenOpened(int id)
+        {
+            var newMeetingExists = default(bool);
+            var group = GetRepository<Meeting>()
+                .Get(m => m.Id == id).Select(m => m.Group).FirstOrDefault();
+            var currentMeeting = GetRepository<Meeting>()
+                .Get(m => m.Id == id).FirstOrDefault();
+            var currentMeetingEndDate = currentMeeting.End;
+            var meetingsNewerThatCurrent = GetRepository<Meeting>()
+                .Get(m => m.Start >= currentMeetingEndDate && m.Group.Id == group.Id);
+            if (meetingsNewerThatCurrent.Count() > uint.MinValue)
+            {
+                newMeetingExists = true;
+            }
+            return newMeetingExists;
+        }
+    }
+}

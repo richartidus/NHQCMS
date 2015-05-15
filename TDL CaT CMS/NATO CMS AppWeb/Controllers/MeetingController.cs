@@ -242,6 +242,7 @@ namespace Nato.Cms.App.Web.Controllers
             meetingViewModel.MeetingId = id;
             meetingViewModel.ReportId = GetReportIdFromMeetingId(id);
             meetingViewModel.IsAgendaClosedAndAgreed = HasAgendaBeenAgreed(id);
+            meetingViewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
 
             return View("ManageMeeting", meetingViewModel);
         }
