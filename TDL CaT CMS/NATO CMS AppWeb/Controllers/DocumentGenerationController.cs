@@ -340,10 +340,17 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var documentGeneratedResults = m_documentsService.GenerateNewChangeProposal(changeProposalModel,sharePointFactory.GetSharePointContext());
 
-                result = new FileStreamResult(documentGeneratedResults.DocumentStream, BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
+                var newDocumentId = default(int);
+                if (model.CreateTemplate)
                 {
-                    FileDownloadName = documentGeneratedResults.File.FullFileName
-                };
+                    newDocumentId = m_documentsService.GenerateNewChangeProposal(changeProposalModel, sharePointFactory.GetSharePointContext());
+                }
+                else
+                {
+                    newDocumentId = m_documentsService.CreateNewChangeProposal(changeProposalModel);
+                }
+
+                result = RedirectToAction("Document", "Documents", new { id = newDocumentId });
             }
             else
             {
