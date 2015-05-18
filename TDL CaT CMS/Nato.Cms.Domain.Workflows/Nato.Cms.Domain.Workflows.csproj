@@ -47,6 +47,7 @@
     <Compile Include="Documents\BaseDocumentWorkflow.cs" />
     <Compile Include="Documents\ChangeProposalWorkflow.cs" />
     <Compile Include="Documents\DocumentWorkflowFactory.cs" />
+    <Compile Include="Documents\Exceptions\NoDraftDocumentException.cs" />
     <Compile Include="Documents\IDocumentWorkflow.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="AccessRequests\AccessRequest.cs" />

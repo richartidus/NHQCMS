@@ -10,6 +10,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Workflows.Documents.Exceptions;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Workflows.Documents
@@ -62,6 +63,11 @@ namespace Nato.Cms.Domain.Workflows.Documents
         public virtual Revision Publish()
         {
             var revisionToPublish = m_document.GetDraft();
+
+            if (revisionToPublish == null)
+            {
+                throw new NoDraftDocumentException("Document does not contain a draft revision.");
+            }
 
             var documentSharePointConnector = new DocumentSharePointConnector(m_sharePointContext, m_logger);
             var publishedFile = documentSharePointConnector.PublishDraft(revisionToPublish);
