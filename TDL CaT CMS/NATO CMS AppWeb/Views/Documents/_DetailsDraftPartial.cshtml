@@ -106,7 +106,7 @@
                 <span><!-- Empty span to space buttons out. --></span>
                 if (Model.UsersRole == Account.Roles.HeadOfDelegation)
                 {
-                    @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+                    @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..." })
                 }
                 else
                 {
@@ -116,7 +116,7 @@
             else if (Model.RevisionStatus == RevisionStatus.ApprovalPending && Model.UsersRole == Account.Roles.HeadOfDelegation)
             {
                 <span><!-- Empty span to space buttons out. --></span>
-                @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+                @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..." })
                 <span><!-- Empty span to space buttons out. --></span>
                 @Html.ActionLink("Reject", "RejectDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
             }
@@ -133,3 +133,9 @@
         }
     </div>
 </div>
+
+<script type="text/javascript">
+    $("#PublishButton").click(function() {
+        $(this).attr("disabled", "disabled").button("publishing");
+    });
+</script>
