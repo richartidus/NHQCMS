@@ -10,18 +10,42 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using Nato.Cms.Domain.Repositories.Extensions;
-using File = Microsoft.SharePoint.Client.File;
+using SharePointFile = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Workflows.Documents
 {
+    /// <summary>
+    /// Base work flow which all documents share.
+    /// </summary>
     public class BaseDocumentWorkflow : IDocumentWorkflow
     {
-        private ClientContext m_sharePointContext;
-        protected UnitOfWork UnitOfWork;
-        private ILogger m_logger;
+        /// <summary>
+        /// SharePoint context to use for SharePoint operations.
+        /// </summary>
+        private readonly ClientContext m_sharePointContext;
 
-        private Document m_document;
+        /// <summary>
+        /// Unit of Work to use for database access.
+        /// </summary>
+        protected readonly UnitOfWork UnitOfWork;
 
+        /// <summary>
+        /// Logger to use for writing log messages.
+        /// </summary>
+        private readonly ILogger m_logger;
+
+        /// <summary>
+        /// The document the work flow is operating on.
+        /// </summary>
+        private readonly Document m_document;
+
+        /// <summary>
+        /// Creates a new instance of the base document work flow.
+        /// </summary>
+        /// <param name="sharePointContext">SharePoint context to use for SharePoint operations.</param>
+        /// <param name="unitOfWork">Unit of Work to use for database access.</param>
+        /// <param name="logger">Logger to use for writing log messages.</param>
+        /// <param name="document">The document the work flow is operating on.</param>
         public BaseDocumentWorkflow(ClientContext sharePointContext, UnitOfWork unitOfWork, ILogger logger, Document document)
         {
             m_sharePointContext = sharePointContext;
@@ -31,6 +55,10 @@ namespace Nato.Cms.Domain.Workflows.Documents
             m_document = document;
         }
 
+        /// <summary>
+        /// Publishes a document to its group.
+        /// </summary>
+        /// <returns>The revision that has been published.</returns>
         public virtual Revision Publish()
         {
             var revisionToPublish = m_document.GetDraft();
@@ -44,7 +72,10 @@ namespace Nato.Cms.Domain.Workflows.Documents
                 {
                     VerifyPdfConversion(revisionToPublish, publishedFile);
                 }
-                catch (PdfConversionTimeoutException) { }
+                catch (PdfConversionTimeoutException)
+                {
+                    //TODO: Handle this.
+                }
             }
 
             revisionToPublish.Status = RevisionStatus.Approved;
@@ -58,7 +89,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// </summary>
         /// <param name="revision">The revision that has been published.</param>
         /// <param name="originalFile">The current file that has been published but has not been converted.</param>
-        private void VerifyPdfConversion(Revision revision, File originalFile)
+        private void VerifyPdfConversion(Revision revision, SharePointFile originalFile)
         {
             //Time (seconds) to wait before the PDF conversion is considered to have failed.
             const int PDF_CONVERSION_TIMEOUT = 30;
