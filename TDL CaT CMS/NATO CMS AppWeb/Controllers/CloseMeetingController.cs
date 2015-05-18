@@ -232,13 +232,15 @@ namespace Nato.Cms.App.Web.Controllers
                 .Where(movement => validSectionIds.Contains(movement.Section.Id))
                 .Select(movement => movement.ChangeProposal);
 
+            var meeting = GetRepository<Meeting>().Get(meetingId);
+
             using (var transaction = GetRepository<Movement>().BeginTransaction())
             {
                 try
                 {
                     foreach (var changeProposal in activeChangeProposals)
                     {
-                        var movement = new Movement(changeProposal.Id, changeProposal.CurrentSection().Id, meetingId);
+                        var movement = new Movement(changeProposal, changeProposal.CurrentSection(), meeting);
                         GetRepository<Movement>().Save(movement);
                     }
                     transaction.Commit();

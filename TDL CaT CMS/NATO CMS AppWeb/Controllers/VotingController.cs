@@ -259,10 +259,10 @@ namespace Nato.Cms.App.Web.Controllers
 
 
                 List<int> nonVotableDocs = (from mh in GetRepository<Movement>().Get()
-                                            join fr in GetRepository<Revision>().Get() on mh.ChangeProposalId equals fr.Document.Id
+                                            join fr in GetRepository<Revision>().Get() on mh.ChangeProposal.Id equals fr.Document.Id
                                             where latestRevisions.Contains(fr.Id)
                                             where !mh.Section.VoteFrom
-                                            select mh.ChangeProposalId).Distinct().ToList();
+                                            select mh.ChangeProposal.Id).Distinct().ToList();
 
                 var votableDocs = GetRepository<Revision>().Get(fr => latestRevisions.Contains(fr.Id) && !docList.Contains(fr.Id))
                         .Where(fr => !nonVotableDocs.Contains(fr.Document.Id) && fr.Status.Equals(RevisionStatus.Approved) && fr.Document.Type.Id.Equals(changePropDocTypeId)).ToList();
@@ -625,7 +625,7 @@ namespace Nato.Cms.App.Web.Controllers
             result.DocId = docDetails.RevisionId;
             result.Nations = nations;
             result.Votes = GetRepository<VotingHistory>().Get().Where(vh => vh.DocumentVotingId.Equals(documentVotingLinkId)).ToDictionary(k => k.NationId, v => v.Section);
-            result.SectionName = GetRepository<Movement>().Get(m => m.ChangeProposal.Id.Equals(docDetails.DocumentId) && m.MeetingId <= meetingId).Last().Section.Name;
+            result.SectionName = GetRepository<Movement>().Get(m => m.ChangeProposal.Id.Equals(docDetails.DocumentId) && m.Meeting.Id <= meetingId).Last().Section.Name;
 
             return result;
 
