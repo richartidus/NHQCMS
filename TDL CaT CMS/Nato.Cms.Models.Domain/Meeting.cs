@@ -105,7 +105,7 @@ namespace Nato.Cms.Models.Domain
         /// Database id of the group
         /// </summary>
         public int GroupId { get; set; }
-        
+
         /// <summary>
         /// Group holding the meeting       
         /// </summary>
@@ -113,6 +113,11 @@ namespace Nato.Cms.Models.Domain
         {
             get;
             protected set;
+        }
+
+        public void Close()
+        {
+            End = DateTime.Now;
         }
 
         /// <summary>

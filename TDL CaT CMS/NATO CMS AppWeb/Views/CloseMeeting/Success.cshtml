@@ -1,0 +1,7 @@
+@model Nato.Cms.App.Web.Models.CloseMeetingViewModel
+
+<h2>
+    Meeting @Model.NewMeetingNumber Agenda created!
+</h2>
+
+@Html.ActionLink("View Agenda", "Manage", "Agenda", new { id = @Model.NewMeetingId }, new { @class = "btn btn-success" })

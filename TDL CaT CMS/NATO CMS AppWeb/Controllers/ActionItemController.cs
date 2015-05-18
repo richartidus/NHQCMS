@@ -64,7 +64,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// If the action item number is null, the <see cref="MeetingActionItem"/> is new,
         /// the <see cref="NextMeetingActionItemNumber"/> will be automatically incremented
         /// based on the previous Meeting Action Item data.
-        /// 
         /// If the action item number is NOT null, then the actionItem is fetched from the 
         /// Database as the Meeting Action Item should belong to the existing Action Item.
         /// </param>
@@ -148,8 +147,7 @@ namespace Nato.Cms.App.Web.Controllers
                 MeetingId = viewModel.MeetingId,
                 SilenceProcedure = viewModel.SilenceProcedure,
                 All = viewModel.All,
-                AgendaItemId = viewModel.AgendaItemId,
-
+                AgendaItemId = viewModel.AgendaItemId
             };
             EditActionItem(viewModel, returnable, meetingActionItem);
             return Json(returnable, JsonRequestBehavior.AllowGet);
