@@ -260,9 +260,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// Get the next position for the Section Headers.
         /// </summary>
         /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
-        public JsonResult GetNextSectionHeaderPosition()
+        public JsonResult GetNextSectionHeaderPosition(int id)
         {
-            var model = GetRepository<SectionHeader>().Get();
+            var model = GetRepository<SectionHeader>().Get(s=>s.Meeting.Id == id);
             var nextPosition = default(int);
             if (model.Count() == 0)
             {
