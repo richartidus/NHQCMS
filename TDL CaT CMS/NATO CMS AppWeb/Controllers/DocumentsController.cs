@@ -24,6 +24,7 @@ using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Models.Domain.Exceptions;
 using Group = Nato.Cms.Models.Domain.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
@@ -564,25 +565,13 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult PublishDraft(int id)
         {
-            var revisionToPublish = GetRepository<Document>().Get(id).GetDraft();
-
-            var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
-            var publishedFile = documentSharePointConnector.PublishDraft(revisionToPublish);
-
-            if (publishedFile.ConvertsToPdf())
-            {
-                try
-                {
-                    VerifyPdfConversion(revisionToPublish, publishedFile);
-                }
-                catch (PdfConversionTimeoutException) { }
-            }
-
-            revisionToPublish.Status = RevisionStatus.Approved;
-            GetRepository<Revision>().Save(revisionToPublish);
-
+            var document = GetRepository<Document>().Get(id);
+            
+            var documentWorkflow = DocumentWorkflowFactory.GetDocumentWorkflow(GetSharePointContext(), UnitOfWork, Logger, document);
+            documentWorkflow.Publish();
+            
             var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
-            notificationService.NotifyDraftPublish(revisionToPublish.Document);
+            notificationService.NotifyDraftPublish(document);
 
             TempData["PublishSuccess"] = true;
             return RedirectToAction("Document", new { id });
