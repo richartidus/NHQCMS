@@ -41,5 +41,7 @@ namespace Nato.Cms.App.Web.Models
         public int ReportId { get; set; }
 
         public Meeting Meeting { get; set; }
+
+        public bool Closed { get; set; }
     }
 }
