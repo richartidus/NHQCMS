@@ -48,6 +48,23 @@
                             </td>
                         }
                     </tr>
+                    <tr>
+                        @if (Model.VotingPeriodExists)
+                        {
+                            <td class="alert-success">
+                                <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
+                                A Voting Period is open for the current meeting
+                            </td>
+
+                        }
+                        else
+                        {
+                            <td class="alert-warning">
+                                <span class="glyphicon glyphicon-warning-sign" aria-hidden="true"></span>
+                                A Voting Period does not exist for the current meeting.
+                            </td>
+                        }
+                    </tr>
                 </table>
             </div>
         </div>
