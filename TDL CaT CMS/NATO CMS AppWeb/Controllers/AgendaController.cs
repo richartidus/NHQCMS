@@ -849,7 +849,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Description = action.Description,
                     Order = action.Position,
-                    AddToNextAgenda = true
+                    AddToNextAgenda = true,
+                    Status = "NotDiscussed"
                 });
             }
             return reportAgendaActions;
