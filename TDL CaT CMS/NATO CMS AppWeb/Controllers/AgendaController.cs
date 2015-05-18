@@ -760,7 +760,8 @@ namespace Nato.Cms.App.Web.Controllers
                                 ActionItemId = ai.ActionItemId,
                                 MeetingId = ai.MeetingId,
                                 All = ai.All,
-                                ReportAgendaItemId = agendaItem.Id
+                                ReportAgendaItemId = agendaItem.Id,
+                                CarryOver = true
                             };
                             GetRepository<MeetingActionItem>().Save(meetingActionItem);
                         }
@@ -783,7 +784,8 @@ namespace Nato.Cms.App.Web.Controllers
                         Name = sectionHeader.Name,
                         Position = sectionHeader.Position,
                         ReportId = reportId,
-                        ReportAgendaItems = PopulateAgendaItems(agendaItems).ToList()
+                        ReportAgendaItems = PopulateAgendaItems(agendaItems).ToList(),
+                        AddToNextAgenda = true
                     });
 
             }
@@ -811,6 +813,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Position = agendaItem.Position,
                     ReportReferences = PopulateReferences(agendaReferences).ToList(),
                     ReportActions = PopulateActions(agendaActions).ToList(),
+                    AddToNextAgenda = true
                 };
 
                 if (agendaActionItem.Count() > 0)
@@ -831,7 +834,7 @@ namespace Nato.Cms.App.Web.Controllers
                 reportAgendaReferences.Add(new ReportReference
                 {
                     RevisionId = reference.RevisionId,
-                    Order = reference.Position,
+                    Order = reference.Position
                 });
             }
             return reportAgendaReferences;
@@ -845,7 +848,8 @@ namespace Nato.Cms.App.Web.Controllers
                 reportAgendaActions.Add(new ReportAction
                 {
                     Description = action.Description,
-                    Order = action.Position
+                    Order = action.Position,
+                    AddToNextAgenda = true
                 });
             }
             return reportAgendaActions;
