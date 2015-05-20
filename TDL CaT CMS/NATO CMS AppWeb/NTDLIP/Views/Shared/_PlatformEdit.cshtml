@@ -95,7 +95,7 @@
             <div class="form-group">
                 @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.Priority, new {@class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
-                    <input id="Priority" class="form-control" type="text"/>
+                    <input id="Priority" class="form-control" type="text" readonly="readonly"/>
                 </div>
             </div>
         </div>
@@ -103,7 +103,7 @@
             <div class="form-group">
                 @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.StartDate, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
-                    <input id="StartYear" class="form-control" type="text" />
+                    <input id="StartYear" class="form-control" type="text" readonly="readonly" />
                 </div>
             </div>
         </div>
@@ -111,7 +111,7 @@
             <div class="form-group">
                 @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.EndDate, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
-                    <input id="EndYear" class="form-control" type="text"/>
+                    <input id="EndYear" class="form-control" type="text" readonly="readonly" />
                 </div>
             </div>
         </div>
@@ -143,7 +143,7 @@
     $('#add').click(function()
     {
         $.ajax({
-            url: '@Url.Action("NewLink", "Platform")',
+            url: '@Url.Action("NewLinkImplementation", "DataLink")',
             datatype: 'json',
             type: 'POST',
             success: function(returnData){
@@ -203,7 +203,7 @@
         $('#EndYear').val(data['EndYear']);
     }
 
-    $(document).on("change","#DataLinks",function()
+    $(document).on("change","#lstDataLinks",function()
     {
         PopulateDataLink(this.value);
     }

@@ -105,10 +105,36 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 ImplementationDetail = NewDataLinkImplementationViewModel(platformId, priorities)
                
             };
-
+            ViewData["DataLinkMessage"] = "New Data Link Implementation";
             return View("../../NTDLIP/Views/Platform/EditDataLink", newDataLink);
         }
 
+        /// <summary>
+        /// Delete a data link implementation
+        /// </summary>
+        /// <param name="model">Model containing the data link implementation id</param>
+        /// <returns>View of Platform Details</returns>
+        [RequireUserInGroup(3)]
+        [HttpPost]
+        public ActionResult DeleteLink(DataLinkViewModel model)
+        {
+            var result = default(ActionResult);
+            var implementationRepo = GetRepository<DataLinkImplementationDetail>();
+            var group = GetRepository<Group>().Get(3);
+            var currentUser = GetCurrentUser();
+
+            if(UserHasRoleInGroup(currentUser,group, Account.Roles.HeadOfDelegation) 
+                || UserHasRoleInGroup(currentUser, group, Account.Roles.Manager) )
+            {
+              implementationRepo.Delete(model.ImplementationDetail.Id);
+              result = new RedirectResult(Url.Action("Index") + "#platformId=" + model.ImplementationDetail.PlatformID);
+            }
+            else
+            {
+                result = View("../../NTDLIP/Views/Platform/EditDataLink");
+            }
+            return result;
+        }
     
         [HttpGet]
         public ActionResult EditLink(int linkId, int platformId)
@@ -122,6 +148,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 .Where(i => i.PlatformId == platformId).ToList();
 
             var dataLinkViewModel = CreateDataLinkModels(implementationDetails).First();
+            ViewData["DataLinkMessage"] = "Edit Data Link Implementation";
             return View("../../NTDLIP/Views/Platform/EditDataLink", dataLinkViewModel);
         }
 
@@ -216,7 +243,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var user = GetCurrentUser();
             var platformNation = GetPlatformOwner(platform);
 
-            return IsHodOfGroup(user, tdlGroup) && IsOfNationality(user, platformNation);
+            return UserHasRoleInGroup(user, tdlGroup, Account.Roles.HeadOfDelegation) && IsOfNationality(user, platformNation);
              
         }
 
@@ -239,10 +266,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="user">System User to check for role</param>
         /// <param name="group">Group to check for role in</param>
         /// <returns>Boolean value as to whehter the System User is a Head of Delegatation within the provided group</returns>
-        private bool IsHodOfGroup(SystemUser user, Group group)
+        private bool UserHasRoleInGroup(SystemUser user, Group group, Account.Roles role)
         {
             var userRole = user.GetRoleInGroup(group);
-            return userRole == Account.Roles.HeadOfDelegation;
+            return userRole == role;
         }
 
         /// <summary>
@@ -343,7 +370,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     Version = platform.Version,
                     Service = platform.Service.Name,
                     ServiceID = platform.ServiceId,
-                    RoleID = platform.Role.Id,
+                    RoleID = platform.Role == null ? 0 : platform.Role.Id,
                     RoleName = platform.Role == null ? "" : platform.Role.Name,
                     DataLinks = CreateDataLinkModels(platform.DataLinks),
                     Comment = platform.Comment,
