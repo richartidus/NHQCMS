@@ -177,8 +177,8 @@
             $('#AddSectionHeader').show();
             DisplayAddSectionElement();
             $("#Add_sectionTitle").focus();
-            $.getJSON('@Url.Action("GetNextSectionHeaderPosition", "Agenda")', null, function(response){
-                console.log(response.Position);
+
+            $.getJSON('@Url.Action("GetNextSectionHeaderPosition", "Agenda", new { id = Model.MeetingId })', function(response){
                 $("#Add_positionInAgenda").val(response.Position);
                 $("#Add_sectionTitle").focus();
             });

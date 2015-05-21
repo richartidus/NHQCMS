@@ -21,14 +21,14 @@ else
 
 
 <h3>View Meeting Reports</h3>
-@Html.ActionLink("Meeting Agenda", "Action", "MeetingDocument", new { id = @Model.MeetingId }, new { @class = "btn btn-sm btn-default" })
+@Html.ActionLink("Meeting Agenda", "Action", "MeetingDocument", new { id = @Model.MeetingId }, new { @class = "btn btn-sm btn-primary" })
 
 @if (Model.IsAgendaClosedAndAgreed)
 {
-    @Html.ActionLink("Record of Meeting", "RecordOfMeeting", "MeetingDocument", new { id = @Model.MeetingId }, new { @class = "btn btn-sm btn-default" })
+    @Html.ActionLink("Record of Meeting", "RecordOfMeeting", "MeetingDocument", new { id = @Model.MeetingId }, new { @class = "btn btn-sm btn-primary" })
 }
 
-@Html.ActionLink("Movement Record", "MovementRecord", "MovementRecord", new { id = @Model.MeetingId }, new { @class = "btn btn-sm btn-default" })
+@Html.ActionLink("Movement Record", "MovementRecord", "MovementRecord", new { id = @Model.MeetingId }, new { @class = "btn btn-sm btn-primary" })
 
 <h3>Additional</h3>
-@Html.ActionLink("Zip Folder", "GenerateMeetingZipFolder", "MeetingFile", new { id = @Model.MeetingId }, new { @class = "btn btn-sm btn-default" })
+@Html.ActionLink("Zip Folder", "GenerateMeetingZipFolder", "MeetingFile", new { id = @Model.MeetingId }, new { @class = "btn btn-sm btn-success" })

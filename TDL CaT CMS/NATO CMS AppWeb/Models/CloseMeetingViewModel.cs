@@ -26,5 +26,9 @@ namespace Nato.Cms.App.Web.Models
 
         public bool DateValidationError { get; set; }
 
+        public VotingPeriod VotingPeriod { get; set; }
+
+        public bool VotingPeriodExists { get; set; }
+
     }
 }

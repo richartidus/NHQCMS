@@ -39,7 +39,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Error = new List<string>(),
                     Meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault(),
-                    EndDate = DateTime.Today.ToShortDateString()
+                    EndDate = DateTime.Today.ToShortDateString(),
+                    VotingPeriod = GetRepository<VotingPeriod>().Get(vp => vp.Meeting.Id == id).FirstOrDefault()
                 };
                 returnable = View(viewModel);
             }
@@ -64,7 +65,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                SetVotingPeriodEndDate(GetGroupsNextMeeting(viewModel.Id).Id, viewModel.EndDate);
+                SetVotingPeriodEndDate(oldMeeting, viewModel.EndDate);
+
                 try
                 {
                     CopyOverChangeProposalsToNewMeeting(viewModel.Meeting.Id, viewModel.EndDate);
@@ -75,7 +77,9 @@ namespace Nato.Cms.App.Web.Controllers
                     viewModel.NewMeetingId = newMeeting.Id;
                     viewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == oldMeeting).FirstOrDefault();
                     viewModel.Meeting.Close();
+                    viewModel.VotingPeriod = GetRepository<VotingPeriod>().Get(v => v.Meeting.Id == oldMeeting).FirstOrDefault();
                     GetRepository<Meeting>().Save(viewModel.Meeting);
+
 
                     result = View("Success", viewModel);
                 }
@@ -297,7 +301,26 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
             viewModel.AllReportActionsClosed = AreAllMeetingActionsClosed(id);
             viewModel.ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
+            viewModel.VotingPeriodExists = DoesVotingPeriodExistForMeeting(id);
             return View(viewModel);
+        }
+
+        /// <summary>
+        /// Determined whether a voting period exists for the current meeting.
+        /// </summary>
+        /// <param name="id">The id of the meeting</param>
+        /// <returns>true if exists, else false</returns>
+        private bool DoesVotingPeriodExistForMeeting(int id)
+        {
+            var votingPeriod = GetRepository<VotingPeriod>().Get(vp => vp.Meeting.Id == id);
+            if (votingPeriod.Count() > uint.MinValue)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
 
         /// <summary>

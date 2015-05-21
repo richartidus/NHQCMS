@@ -260,9 +260,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// Get the next position for the Section Headers.
         /// </summary>
         /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
-        public JsonResult GetNextSectionHeaderPosition()
+        public JsonResult GetNextSectionHeaderPosition(int id)
         {
-            var model = GetRepository<SectionHeader>().Get();
+            var model = GetRepository<SectionHeader>().Get(s=>s.Meeting.Id == id);
             var nextPosition = default(int);
             if (model.Count() == 0)
             {
@@ -612,7 +612,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public JsonResult SaveAgendaReference(AgendaReferenceViewModel newReference)
         {
-            var elementAlreadyExists =  GetRepository<AgendaReferences>().Get(r => r.RevisionId == newReference.RevisionId);
+            var elementAlreadyExists =  GetRepository<AgendaReferences>().Get(r => r.RevisionId == newReference.RevisionId && r.AgendaItem.Id == newReference.AgendaId);
             if (elementAlreadyExists.Count() == uint.MinValue)
             {
                 var reference = new AgendaReferences
@@ -760,7 +760,8 @@ namespace Nato.Cms.App.Web.Controllers
                                 ActionItemId = ai.ActionItemId,
                                 MeetingId = ai.MeetingId,
                                 All = ai.All,
-                                ReportAgendaItemId = agendaItem.Id
+                                ReportAgendaItemId = agendaItem.Id,
+                                CarryOver = true
                             };
                             GetRepository<MeetingActionItem>().Save(meetingActionItem);
                         }
@@ -783,7 +784,8 @@ namespace Nato.Cms.App.Web.Controllers
                         Name = sectionHeader.Name,
                         Position = sectionHeader.Position,
                         ReportId = reportId,
-                        ReportAgendaItems = PopulateAgendaItems(agendaItems).ToList()
+                        ReportAgendaItems = PopulateAgendaItems(agendaItems).ToList(),
+                        AddToNextAgenda = true
                     });
 
             }
@@ -811,6 +813,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Position = agendaItem.Position,
                     ReportReferences = PopulateReferences(agendaReferences).ToList(),
                     ReportActions = PopulateActions(agendaActions).ToList(),
+                    AddToNextAgenda = true
                 };
 
                 if (agendaActionItem.Count() > 0)
@@ -831,7 +834,7 @@ namespace Nato.Cms.App.Web.Controllers
                 reportAgendaReferences.Add(new ReportReference
                 {
                     RevisionId = reference.RevisionId,
-                    Order = reference.Position,
+                    Order = reference.Position
                 });
             }
             return reportAgendaReferences;
@@ -845,7 +848,9 @@ namespace Nato.Cms.App.Web.Controllers
                 reportAgendaActions.Add(new ReportAction
                 {
                     Description = action.Description,
-                    Order = action.Position
+                    Order = action.Position,
+                    AddToNextAgenda = true,
+                    Status = "NotDiscussed"
                 });
             }
             return reportAgendaActions;
