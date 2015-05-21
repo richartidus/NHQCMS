@@ -177,13 +177,10 @@
             $('#AddSectionHeader').show();
             DisplayAddSectionElement();
             $("#Add_sectionTitle").focus();
-            
-            console.log($);
 
             $.getJSON('@Url.Action("GetNextSectionHeaderPosition", "Agenda", new { id = Model.MeetingId })', function(response){
-                console.log(response);
-                //$("#Add_positionInAgenda").val(response.Position);
-                //$("#Add_sectionTitle").focus();
+                $("#Add_positionInAgenda").val(response.Position);
+                $("#Add_sectionTitle").focus();
             });
         });
 
