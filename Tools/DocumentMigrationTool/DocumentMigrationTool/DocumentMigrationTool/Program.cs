@@ -1,8 +1,6 @@
 using Nato.Cms.Data;
-using Nato.Cms.SharePoint;
 using System;
 using System.Linq;
-using System.Configuration;
 using System.IO;
 using System.Collections.Generic;
 using System.Web.Security;
@@ -17,19 +15,24 @@ namespace DocumentMigrationTool
     class Program
     {
         private const string TEMPLATE_NAME = "NCMS";
+        private const string LOG_FILENAME = "Log.txt";
+        private const string SYSTEM_ACCOUNT_USERNAME = "CMS_System";
 
         static UnitOfWork m_unitOfWork;
 
-        private static Uri m_SharePointAddress;
-        private static ClientContext m_SharePointContext;
+        private static Uri m_sharePointAddress;
+        private static ClientContext m_sharePointContext;
         private static StreamWriter m_logStream;
 
-        static void Main(string[] args)
+        static void Main()
         {
             try
             {
                 InitLogging();
+
+                WriteTitle("Getting repositories");
                 GetRepositories();
+                WriteTitle("Got repositories");
 
                 WriteTitle("Connecting to SharePoint site");
                 VerifySite();
@@ -39,23 +42,19 @@ namespace DocumentMigrationTool
                 CreateSites();
                 WriteTitle("Finished creating group sites");
 
-                //TODO: Finish this once documents are ready.
-                //WriteTitle("Migrating documents");
-                //MigrateDocuments();
-                //WriteTitle("Finished migrating documents");
-
-                //WriteTitle("Creating initial user");
-                //CreateInitialUser();
-                //WriteTitle("Finished creating initial user");
+                WriteTitle("Creating initial user");
+                CreateInitialUser();
+                WriteTitle("Finished creating initial user");
 
                 Console.Write("Cleaning up... ");
-                m_SharePointContext.Dispose();
+                m_sharePointContext.Dispose();
                 m_logStream.Close();
+
                 WriteSuccessString("Done");
             }
             catch (Exception exception)
             {
-                m_SharePointContext.Dispose();
+                m_sharePointContext.Dispose();
                 m_logStream.Close();
 
                 Console.BackgroundColor = ConsoleColor.Red;
@@ -68,156 +67,7 @@ namespace DocumentMigrationTool
             Console.ReadLine();
         }
 
-        static void InitLogging()
-        {
-            var siteLogPath = ConfigurationManager.AppSettings["LogDirectoryPath"] + "Site Creation Log.txt";
-            m_logStream = new StreamWriter(new FileStream(siteLogPath, FileMode.OpenOrCreate, FileAccess.Write));
-        }
-
-        static void VerifySite()
-        {
-            Console.Write("URL of the top-level SharePoint site: ");
-            var enteredUrl = Console.ReadLine();
-
-            if (!Uri.TryCreate(enteredUrl, UriKind.Absolute, out m_SharePointAddress))
-            {
-                throw new Exception("Entered URL is in an invalid format.");
-            }
-
-            var loginInfo = GetFormsAuthenticationLoginInfo();
-
-            m_SharePointContext = new ClientContext(m_SharePointAddress);
-            m_SharePointContext.AuthenticationMode = ClientAuthenticationMode.FormsAuthentication;
-            m_SharePointContext.FormsAuthenticationLoginInfo = loginInfo;
-
-            Console.Write("\nGetting SharePoint site... ");
-            var topLevelSite = m_SharePointContext.Web;
-            m_SharePointContext.Load(topLevelSite);
-            m_SharePointContext.ExecuteQuery();
-            WriteSuccessString("Done");
-
-            Console.Write("Verifying top-level site template... ");
-            if (topLevelSite.WebTemplate != TEMPLATE_NAME)
-            {
-                throw new Exception("Top level site is not using the correct NATO CMS site template.");
-            }
-            WriteSuccessString("OK");
-        }
-
-        static void WriteSuccessString(string str)
-        {
-            Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine(str);
-            Console.ResetColor();
-        }
-
-        static FormsAuthenticationLoginInfo GetFormsAuthenticationLoginInfo()
-        {
-            Console.Write("Enter CMS system account user name: ");
-            var systemAccountUsername = Console.ReadLine();
-
-            Console.Write("Enter CMS system account password: ");
-            var systemAccountPassword = ReadPassword();
-
-            var loginInfo = new FormsAuthenticationLoginInfo(systemAccountUsername, systemAccountPassword);
-            return loginInfo;
-        }
-
-        /// <summary>
-        /// http://stackoverflow.com/questions/3404421/password-masking-console-application
-        /// </summary>
-        /// <returns></returns>
-        static string ReadPassword()
-        {
-            var key = default(ConsoleKeyInfo);
-            var password = string.Empty;
-
-            do
-            {
-                key = Console.ReadKey(true);
-
-                // Backspace Should Not Work
-                if (key.Key != ConsoleKey.Backspace && key.Key != ConsoleKey.Enter)
-                {
-                    password += key.KeyChar;
-                    Console.Write("*");
-                }
-                else
-                {
-                    if (key.Key == ConsoleKey.Backspace && password.Length > 0)
-                    {
-                        password = password.Substring(0, (password.Length - 1));
-                        Console.Write("\b \b");
-                    }
-                }
-            } while (key.Key != ConsoleKey.Enter);
-
-            return password;
-        }
-
-        static void MigrateDocuments()
-        {
-            //var fileNames = m_unitOfWork.GetRepository<File>().Get().Select(f => string.Format("{0}{1}", f.Name, f.FileType.FileExtension));
-            //Directory.CreateDirectory(ConfigurationManager.AppSettings["LogDirectoryPath"]);
-            //var logger = new NLogProxy(ConfigurationManager.AppSettings["LogDirectoryPath"], "TestScope");
-            //var spAuthCookie = SharePointHelper.GetAuthCookie("CMS_System", ConfigurationManager.AppSettings["SystemAccountPassword"], logger);
-            //var connection = ConfigurationManager.AppSettings["FileDirectoryPath"];
-            //var goodfile = new StreamWriter(new FileStream(ConfigurationManager.AppSettings["LogDirectoryPath"] + "CompletedFiles.txt", FileMode.OpenOrCreate, FileAccess.Write));
-            //var badFile = new StreamWriter(new FileStream(ConfigurationManager.AppSettings["LogDirectoryPath"] + "MissingFiles.txt", FileMode.OpenOrCreate, FileAccess.Write));
-            //var missingfile = new StreamWriter(new FileStream(ConfigurationManager.AppSettings["LogDirectoryPath"] + "extraFiles.txt", FileMode.OpenOrCreate, FileAccess.Write));
-            //int i = 0;
-            //int goodFiles = 0;
-            //int badFiles = 0;
-            //bool notGood = true;
-
-            //Stopwatch timer = new Stopwatch();
-            //timer.Start();
-
-            //Console.Write(string.Format("\r{0} documents out of {1} Completed", i, fileNames.Count()));
-            //List<string> dirs = Directory.GetDirectories(connection, "*", SearchOption.AllDirectories).ToList();
-            //dirs.Add(connection);
-
-            //foreach (string name in fileNames)
-            //{
-            //    foreach (var dir in dirs)
-            //    {
-            //        if (File.Exists(string.Format("{0}/{1}", dir, name)))
-            //        {
-            //            goodfile.WriteLine(name);
-            //            SharePointFileHandler.CreateNewFile(name, "TDL CaT", dir, spAuthCookie, logger);
-            //            goodFiles++;
-            //            notGood = false;
-
-            //            File.Delete(string.Format("{0}/{1}", dir, name));
-            //        }
-            //    }
-            //    if (notGood)
-            //    {
-            //        badFile.WriteLine(name);
-            //        badFiles++;
-            //    }
-            //    i++;
-            //    Console.Write(string.Format("\r{0} documents out of {1} Completed", i, fileNames.Count()));
-            //    notGood = true;
-            //}
-            //foreach (var dir in dirs)
-            //{
-            //    var files = Directory.GetFiles(dir).ToList();
-            //    foreach (string file in files)
-            //    {
-            //        missingfile.WriteLine(file);
-            //    }
-            //}
-            //goodfile.Close();
-            //badFile.Close();
-            //missingfile.Close();
-            //timer.Stop();
-
-            //Console.WriteLine(string.Format("\n\nDocument time taken: {0}", timer.Elapsed.ToString()));
-            //Console.WriteLine(string.Format("\n\n{0} Files successfully transferred", goodFiles));
-            //Console.WriteLine(string.Format("\n\n{0} Files failed to transfer", badFiles));
-        }
-
+        #region UserCreation
         static void CreateInitialUser()
         {
             var nationality = m_unitOfWork.GetRepository<Nation>().Get(10);
@@ -275,7 +125,7 @@ namespace DocumentMigrationTool
                 Console.WriteLine("CMS user exists, skipping creation.");
             }
 
-            if (m_unitOfWork.GetRepository<Account>().Get(account => account.UserId == cmsUser.Id).Count() == 0)
+            if (!m_unitOfWork.GetRepository<Account>().Get(account => account.UserId == cmsUser.Id).Any())
             {
                 Console.Write("Adding new user to TDL CaT... ");
                 var account = new Account
@@ -298,10 +148,20 @@ namespace DocumentMigrationTool
             }
 
             Console.Write("Granting new user SharePoint permissions... ");
-            SharePointAdmin.AddUserToSiteAsOwner("KernchenA01");
+
+            var spUser = m_sharePointContext.Web.EnsureUser("KernchenA01");
+            m_sharePointContext.Web.SiteUsers.AddUser(spUser);
+
+            var ownerGroup = m_sharePointContext.Web.AssociatedOwnerGroup;
+            ownerGroup.Users.AddUser(spUser);
+
+            m_sharePointContext.ExecuteQuery();
+
             WriteSuccessString("Done");
         }
+        #endregion
 
+        #region SiteCreation
         static void CreateSites()
         {
             m_logStream.WriteLine("=== Site creation started @ {0} ===", DateTime.Now);
@@ -311,33 +171,6 @@ namespace DocumentMigrationTool
             CreateNatoBodySites(topLevelSites.First(web => web.Title == "NATO Bodies"));
             CreateSupportStaffSites(topLevelSites.First(web => web.Title == "Support Staffs"));
             CreateGroupSites(topLevelSites.First(web => web.Title == "Groups"));
-
-            //var groups = m_repositoryFacade.GroupRepository.Get();
-
-            //var currentGroup = 0;
-            //foreach (var group in groups)
-            //{
-            //    currentGroup++;
-            //    Console.Write("({0}/{1}) Creating site for group: {2}... ", currentGroup, groups.Count(), group.Name);
-
-            //    try
-            //    {
-            //        SharePointAdmin.CreateWeb(group.Name, string.Format("Site for the {0} group.", group.Name));
-
-            //        WriteSuccessString("Done");
-
-            //        m_logStream.WriteLine("Site for group {0} created successfully.", group.Name);
-            //    }
-            //    catch (Exception exception)
-            //    {
-            //        Console.BackgroundColor = ConsoleColor.Red;
-            //        Console.ForegroundColor = ConsoleColor.White;
-            //        Console.Write("Failed!\n{0}\n\n", exception.Message);
-            //        Console.ResetColor();
-
-            //        m_logStream.WriteLine("Unable to create site for group {0}: {1}", group.Name, exception.Message);
-            //    }
-            //}
 
             m_logStream.WriteLine("=== Group site creation finished @ {0} ===", DateTime.Now);
         }
@@ -362,7 +195,7 @@ namespace DocumentMigrationTool
                 };
 
                 var resultingWeb = groupContainerWeb.Webs.Add(webCreationInformation);
-                m_SharePointContext.ExecuteQuery();
+                m_sharePointContext.ExecuteQuery();
 
                 if (resultingWeb == null)
                 {
@@ -393,7 +226,7 @@ namespace DocumentMigrationTool
                 };
 
                 var resultingWeb = nationContainerWeb.Webs.Add(webCreationInformation);
-                m_SharePointContext.ExecuteQuery();
+                m_sharePointContext.ExecuteQuery();
 
                 if (resultingWeb == null)
                 {
@@ -424,7 +257,7 @@ namespace DocumentMigrationTool
                 };
 
                 var resultingWeb = natoBodiesContainerWeb.Webs.Add(webCreationInformation);
-                m_SharePointContext.ExecuteQuery();
+                m_sharePointContext.ExecuteQuery();
 
                 if (resultingWeb == null)
                 {
@@ -455,7 +288,7 @@ namespace DocumentMigrationTool
                 };
 
                 var resultingWeb = supportStaffContainerWeb.Webs.Add(webCreationInformation);
-                m_SharePointContext.ExecuteQuery();
+                m_sharePointContext.ExecuteQuery();
 
                 if (resultingWeb == null)
                 {
@@ -484,8 +317,8 @@ namespace DocumentMigrationTool
                     UseSamePermissionsAsParentSite = true
                 };
 
-                var resultingWeb = m_SharePointContext.Web.Webs.Add(webCreationInformation);
-                m_SharePointContext.ExecuteQuery();
+                var resultingWeb = m_sharePointContext.Web.Webs.Add(webCreationInformation);
+                m_sharePointContext.ExecuteQuery();
 
                 if (resultingWeb == null)
                 {
@@ -498,8 +331,56 @@ namespace DocumentMigrationTool
 
             return createdWebs;
         }
+        #endregion
 
-        static public string GetUrlOfString(string str)
+        #region Helpers
+        static void VerifySite()
+        {
+            Console.Write("URL of the top-level SharePoint site: ");
+            var enteredUrl = Console.ReadLine();
+
+            if (!Uri.TryCreate(enteredUrl, UriKind.Absolute, out m_sharePointAddress))
+            {
+                throw new Exception("Entered URL is in an invalid format.");
+            }
+
+            var loginInfo = GetFormsAuthenticationLoginInfo();
+
+            m_sharePointContext = new ClientContext(m_sharePointAddress);
+            m_sharePointContext.AuthenticationMode = ClientAuthenticationMode.FormsAuthentication;
+            m_sharePointContext.FormsAuthenticationLoginInfo = loginInfo;
+
+            Console.Write("\nGetting SharePoint site... ");
+            var topLevelSite = m_sharePointContext.Web;
+            m_sharePointContext.Load(topLevelSite);
+            m_sharePointContext.ExecuteQuery();
+            WriteSuccessString("Done");
+
+            Console.Write("Verifying top-level site template... ");
+            if (topLevelSite.WebTemplate != TEMPLATE_NAME)
+            {
+                throw new Exception("Top level site is not using the correct NATO CMS site template.");
+            }
+            WriteSuccessString("OK");
+        }
+
+        static void WriteSuccessString(string str)
+        {
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine(str);
+            Console.ResetColor();
+        }
+
+        static FormsAuthenticationLoginInfo GetFormsAuthenticationLoginInfo()
+        {
+            Console.Write("Enter CMS_System account password: ");
+            var systemAccountPassword = ReadPassword();
+
+            var loginInfo = new FormsAuthenticationLoginInfo(SYSTEM_ACCOUNT_USERNAME, systemAccountPassword);
+            return loginInfo;
+        }
+
+        private static string GetUrlOfString(string str)
         {
             var url = HttpUtility.UrlEncode(str.Replace(' ', '_').Replace('&', '_').Replace('/', '_'));
 
@@ -515,10 +396,50 @@ namespace DocumentMigrationTool
             Console.ResetColor();
         }
 
+        /// <summary>
+        /// http://stackoverflow.com/questions/3404421/password-masking-console-application
+        /// </summary>
+        /// <returns>Password string.</returns>
+        static string ReadPassword()
+        {
+            var key = default(ConsoleKeyInfo);
+            var password = string.Empty;
+
+            do
+            {
+                key = Console.ReadKey(true);
+
+                // Backspace Should Not Work
+                if (key.Key != ConsoleKey.Backspace && key.Key != ConsoleKey.Enter)
+                {
+                    password += key.KeyChar;
+                    Console.Write("*");
+                }
+                else
+                {
+                    if (key.Key == ConsoleKey.Backspace && password.Length > 0)
+                    {
+                        password = password.Substring(0, (password.Length - 1));
+                        Console.Write("\b \b");
+                    }
+                }
+            } while (key.Key != ConsoleKey.Enter);
+
+            return password;
+        }
+        #endregion
+
+        #region Init
         static void GetRepositories()
         {
             var context = new CmsDbContext("CmsDbContext");
             m_unitOfWork = new UnitOfWork(context);
         }
+
+        static void InitLogging()
+        {
+            m_logStream = new StreamWriter(new FileStream(LOG_FILENAME, FileMode.OpenOrCreate, FileAccess.Write));
+        }
+        #endregion
     }
 }

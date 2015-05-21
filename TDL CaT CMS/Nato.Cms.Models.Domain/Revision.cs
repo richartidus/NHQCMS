@@ -1,7 +1,5 @@
 using System;
 
-
-
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
@@ -9,6 +7,11 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class Revision : DataStoreEntityBase
     {
+        /// <summary>
+        /// The number of the first revision of a document.
+        /// </summary>
+        private const int INITIAL_REVISION_NUMBER = 0;
+
         private Meeting m_meeting;
         private File m_file;
         private Classification m_classification;
@@ -123,6 +126,12 @@ namespace Nato.Cms.Models.Domain
             File = file;
         }
 
-
+        /// <summary>
+        /// Checks if the revision is the first revision for a document.
+        /// </summary>
+        public bool IsInitialRevision
+        {
+            get { return RevisionNumber == INITIAL_REVISION_NUMBER; }
+        }
     }
 }

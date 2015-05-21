@@ -84,6 +84,7 @@
     <Compile Include="ConfigurationItem.cs" />
     <Compile Include="ConfigurationItemEdition.cs" />
     <Compile Include="DocumentType.cs" />
+    <Compile Include="Enums\SectionCode.cs" />
     <Compile Include="Exceptions\CannotReviseDocumentException.cs" />
     <Compile Include="Exceptions\CyclicHeirarchyException.cs" />
     <Compile Include="Classification.cs" />

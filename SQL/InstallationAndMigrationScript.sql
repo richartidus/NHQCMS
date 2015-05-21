@@ -814,7 +814,7 @@ END
 ---- migrate the movement history data -------------------------------------------------------------------------------------
 IF NOT EXISTS (SELECT Id FROM [cms].[dbo].[Movement])
 BEGIN
-	INSERT INTO [cms].[dbo].[Movement](ChangeProposalId,SectionId,MovedTime,MeetingId,Archived)
+	INSERT INTO [cms].[dbo].[Movement](ChangeProposal_Id,Section_Id,MovedTime,Meeting_Id,Archived)
 		SELECT cp.Id,m.SectionID,m.MovementDate,m.MeetingID,0
 		FROM [DLWGCMDB].[dbo].[DLCPMovement] m
 			LEFT JOIN [CMS].[dbo].[ChangeProposal] cp on m.DLCPID = cp.cmdbid
