@@ -639,6 +639,10 @@
     <Compile Include="Migrations\201504240915553_AddRevisionBackIn.Designer.cs">
       <DependentUpon>201504240915553_AddRevisionBackIn.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201505181529509_ChangeNatoRankTitleMaxLength.cs" />
+    <Compile Include="Migrations\201505181529509_ChangeNatoRankTitleMaxLength.Designer.cs">
+      <DependentUpon>201505181529509_ChangeNatoRankTitleMaxLength.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201505180853272_ChangeMovementsToVirtuals.cs" />
     <Compile Include="Migrations\201505180853272_ChangeMovementsToVirtuals.Designer.cs">
       <DependentUpon>201505180853272_ChangeMovementsToVirtuals.cs</DependentUpon>
@@ -1281,6 +1285,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201504240915553_AddRevisionBackIn.resx">
       <DependentUpon>201504240915553_AddRevisionBackIn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201505181529509_ChangeNatoRankTitleMaxLength.resx">
+      <DependentUpon>201505181529509_ChangeNatoRankTitleMaxLength.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201505180853272_ChangeMovementsToVirtuals.resx">
       <DependentUpon>201505180853272_ChangeMovementsToVirtuals.cs</DependentUpon>

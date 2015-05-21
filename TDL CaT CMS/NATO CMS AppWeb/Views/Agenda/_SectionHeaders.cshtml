@@ -106,7 +106,7 @@
 
     </form>
     <button class="btn btn-info" id="UpdateSectionHeader"><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
-    <button class="btn btn-danger" id="DeleteSectionHeader"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>
+    <button class="btn btn-danger" id="DeleteSectionHeader">Delete</button>
     <br />
     <br />
 </script>
@@ -348,7 +348,7 @@
                     $('#AddNewSectionHeaderCloseButton').click();
                 }
                 else {
-                    $("#SectionHeaderButtonSave").addClass("btn-danger").html('<span class="glyphicon glyphicon-remove"></span> Failed!');
+                    $("#SectionHeaderButtonSave").addClass("btn-danger").html('Failed!');
                     $("#ErrorMessage").html("Warning!" + data.Exception);
                     setTimeout(function () {
                         $("#SectionHeaderButtonSave")
@@ -400,7 +400,7 @@
                         $("#EditSectionHeaderCloseButton").trigger("click");
                     }
                     else{
-                        $("#UpdateSectionHeader").addClass("btn-danger").html('<span class="glyphicon glyphicon-remove"></span> Failed!');
+                        $("#UpdateSectionHeader").addClass("btn-danger").html('Failed!');
                         setTimeout(function () {
                             $("#UpdateSectionHeader")
                                 .removeClass("btn-danger")
@@ -412,7 +412,7 @@
 
                 },
                 fail: function (data) {
-                    $("#UpdateSectionHeader").addClass("btn-danger").html('<span class="glyphicon glyphicon-remove"></span> Failed!');
+                    $("#UpdateSectionHeader").addClass("btn-danger").html('Failed!');
                     setTimeout(function () {
                         $("#UpdateSectionHeader")
                             .removeClass("btn-danger")

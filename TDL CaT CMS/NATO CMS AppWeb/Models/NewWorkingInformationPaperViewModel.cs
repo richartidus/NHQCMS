@@ -39,11 +39,22 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("Releasability")]
         public int? ReleasabilityId { get; set; }
 
+        private string m_title = string.Empty;
+
         /// <summary>
         /// The Title of the new working paper.
         /// </summary>
         [Required]
-        public string Title { get; set; }
+        public string Title {
+            get
+            {
+                return m_title;
+            }
+            set
+            {
+                m_title = value.Trim();
+            }
+        }
 
         /// <summary>
         /// Whether a template should be created for the new document.

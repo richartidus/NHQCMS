@@ -69,7 +69,7 @@
 
     </form>
     <button class="btn btn-info" id="UpdateAgendaItem"><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
-    <button class="btn btn-danger" id="DeleteAgendaItem"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>
+    <button class="btn btn-danger" id="DeleteAgendaItem">Delete</button>
     <br />
     <br />
 </script>
@@ -233,7 +233,7 @@
                     $("#EditAgendaArea .btn").removeAttr("disabled");
                 }
                 else {
-                    $("#AgendaItemButtonSave").addClass("btn-danger").html('<span class="glyphicon glyphicon-remove"></span> Failed!');
+                    $("#AgendaItemButtonSave").addClass("btn-danger").html('Failed!');
                     $("#ErrorMessage").html("Warning!" + data.Exception);
                     setTimeout(function () {
                         $("#AgendaItemButtonSave")
@@ -285,7 +285,7 @@
                     $("#EditAgendaCloseButton").trigger("click");
                 }
                 else{
-                    $("#UpdateAgendaItem").addClass("btn-danger").html('<span class="glyphicon glyphicon-remove"></span> Failed!');
+                    $("#UpdateAgendaItem").addClass("btn-danger").html('Failed!');
                     setTimeout(function () {
                         $("#UpdateAgendaItem")
                             .removeClass("btn-danger")
@@ -297,7 +297,7 @@
 
             },
             fail: function (data) {
-                $("#UpdateAgendaItem").addClass("btn-danger").html('<span class="glyphicon glyphicon-remove"></span> Failed!');
+                $("#UpdateAgendaItem").addClass("btn-danger").html('Failed!');
                 setTimeout(function () {
                     $("#UpdateAgendaItem")
                         .removeClass("btn-danger")

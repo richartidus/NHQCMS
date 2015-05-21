@@ -21,12 +21,12 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Max length for the Name property.
         /// </summary>
-        public const int NAME_MAX_LENGTH = 5;
+        public const int NAME_MAX_LENGTH = 12;
 
         /// <summary>
         /// Allowed regex in the Name property.
         /// </summary>
-        public const string NAME_ALLOWED_REGEX = @"^[a-zA-Z0-9\-]*$";
+        public const string NAME_ALLOWED_REGEX = @"^[a-zA-Z0-9\s\-]*$";
 
         /// <summary>
         /// Member variable for <see cref="Name"/> property.
