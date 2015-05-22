@@ -622,7 +622,7 @@ namespace Nato.Cms.App.Web.Controllers
             string extension = !docDetails.CurrentFileTypeId.Equals(0) ? fileTypes[docDetails.CurrentFileTypeId] : string.Empty;
 
             result.DlcpNumber = docDetails.Name.Replace(extension, string.Empty);
-            result.DocId = docDetails.RevisionId;
+            result.DocId = docDetails.DocumentId;
             result.Nations = nations;
             result.Votes = GetRepository<VotingHistory>().Get().Where(vh => vh.DocumentVotingId.Equals(documentVotingLinkId)).ToDictionary(k => k.NationId, v => v.Section);
             result.SectionName = GetRepository<Movement>().Get(m => m.ChangeProposal.Id.Equals(docDetails.DocumentId) && m.Meeting.Id <= meetingId).Last().Section.Name;
