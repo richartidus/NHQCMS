@@ -1,3 +1,4 @@
+using System.Linq;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -43,8 +44,22 @@ namespace Nato.Cms.Domain.Workflows.Documents
             {
                 MoveToSectionB(publishedRevision.Meeting);
             }
-            
+
+            AddToActiveVotingPeriod(publishedRevision);
+
             return publishedRevision;
+        }
+
+        private void AddToActiveVotingPeriod(Revision publishedRevision)
+        {
+            var activeVotingPeriod = UnitOfWork.GetRepository<VotingPeriod>().Get(period =>
+                period.Meeting.Id == publishedRevision.Meeting.Id).FirstOrDefault();
+            if (activeVotingPeriod != null)
+            {
+                var votingLink = new DocumentVotingLink(publishedRevision.Id, activeVotingPeriod.Id,
+                    activeVotingPeriod.PeriodEnd);
+                UnitOfWork.GetRepository<DocumentVotingLink>().Save(votingLink);
+            }
         }
 
         /// <summary>

@@ -133,7 +133,5 @@ namespace Nato.Cms.Models.Domain
         {
             get { return RevisionNumber == INITIAL_REVISION_NUMBER; }
         }
-
-        public virtual DocumentVotingLink VotingLink { get; set; }
     }
 }
