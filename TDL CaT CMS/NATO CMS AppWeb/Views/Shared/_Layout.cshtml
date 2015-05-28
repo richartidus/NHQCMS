@@ -1,3 +1,5 @@
+@using Nato.Cms.App.Web.Helpers
+@{ var antiForgeryHelper = new AntiForgeryHelper(Request); }
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,40 +10,48 @@
 
     <title>@ViewBag.Title - NHQC3S CMS</title>
 
+    @Styles.Render("~/Content/jquery-ui")
+    @Styles.Render("~/Content/bootstrap")
+    @Styles.Render("~/Content/DataTables")
     @Styles.Render("~/Content/css")
-    @RenderSection("styles", required: false)
+    @RenderSection("styles", false)
 
     <!--[if lt IE 9]>
         @Scripts.Render("~/bundles/ltIE9helpers")
     <![endif]-->
     @Scripts.Render("~/bundles/modernizr")
+
+    @* TODO: Move jQuery scripts to the Scripts area at the bottom of the layout. *@
     @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jquery-ui")
 </head>
 
 <body>
-    @{Html.RenderAction("NavBar", "Navigation", null);}
+@{Html.RenderAction("NavBar", "Navigation", null);}
 
-    <div class="content-wrapper">
-        @if (User.Identity.IsAuthenticated)
-        {
-            <div class="left-nav">
-                @{ Html.RenderAction("SideBar", "Navigation", null); }
-            </div>
-        }
-        
-        <div class="page-content">
-            @RenderBody()
+<div class="content-wrapper">
+    @if (User.Identity.IsAuthenticated)
+    {
+        <div class="left-nav">
+            @{ Html.RenderAction("SideBar", "Navigation", null); }
         </div>
+    }
+
+    <div class="page-content">
+        @RenderBody()
     </div>
+</div>
 
-    <footer class="footer">
-        <div class="container-fluid">
-            NATO CMS @ViewContext.Controller.GetType().Assembly.GetName().Version
-        </div>
-    </footer>
-
+<footer class="footer">
+    <div class="container-fluid">
+        NATO CMS @ViewContext.Controller.GetType().Assembly.GetName().Version
+    </div>
+</footer>
     @Scripts.Render("~/bundles/bootstrap")
-    @Scripts.Render("~/bundles/spcontext")
-    @RenderSection("scripts", required: false)
+    @Scripts.Render("~/bundles/helpers")
+    <script type="text/javascript">
+        ajaxHelpers.addHeaderToAjaxPosts("@antiForgeryHelper.GetHeaderName()", "@antiForgeryHelper.GetFormToken()");
+    </script>
+    @RenderSection("scripts", false)
 </body>
 </html>

@@ -91,105 +91,108 @@ else
 
 @if (Model.ActionItem.CanRespond)
 {
-    <script>
-        (function () {
-            $(document).ready(function () {
-                var exemptSelfSure = false;
-                $('#exemptSelf').on("click", function () {
-                    $(this).text("Are You Sure?");
-                    if (exemptSelfSure) {
-                        var data = {
-                            id: '@Model.ActionItem.Id'
+    @section scripts {
+        <script>
+            (function () {
+                $(document).ready(function () {
+                    var exemptSelfSure = false;
+                    $('#exemptSelf').on("click", function () {
+                        $(this).text("Are You Sure?");
+                        if (exemptSelfSure) {
+                            var data = {
+                                id: '@Model.ActionItem.Id'
+                            };
+                            $.post('@Url.Action("ExemptSelf", "ActionItemStatus")', data, function (response) {
+                                if (response.Success) {
+                                    location.reload();
+                                }
+                            });
                         };
-                        $.post('@Url.Action("ExemptSelf", "ActionItemStatus")', data, function (response) {
-                            if (response.Success) {
-                                location.reload();
-                            }
-                        });
-                    };
-                    exemptSelfSure = true;
-                });
-                GetExistingDocumentResponseDisplayed();
-                $('#documentGroups').val('@Model.CurrentGroup');
-                $('#documentGroups').change(function () {
+                        exemptSelfSure = true;
+                    });
+                    GetExistingDocumentResponseDisplayed();
+                    $('#documentGroups').val('@Model.CurrentGroup');
+                    $('#documentGroups').change(function () {
+                        PopulateDocumentDropdown();
+                    });
+                    $('#documentTypes').change(function () {
+                        PopulateDocumentDropdown();
+                    });
+                    $('#documents').change(function () {
+                        $('#saveMessage').empty();
+                        $('#documentConformation').empty();
+                        $('#documentConformation').append($('#documents :selected').text());
+                    });
                     PopulateDocumentDropdown();
-                });
-                $('#documentTypes').change(function () {
-                    PopulateDocumentDropdown();
-                });
-                $('#documents').change(function () {
-                    $('#saveMessage').empty();
-                    $('#documentConformation').empty();
-                    $('#documentConformation').append($('#documents :selected').text());
-                });
-                PopulateDocumentDropdown();
-                $('#addResponse').on("click", function () {
-                    AddResponse();
-                });
-            });
-
-            function PopulateDocumentDropdown() {
-                $('.documentSelector').hide();
-                $('#noDocumentsFound').hide();
-                $('#loading').show();
-                var data = {
-                    ActionItemId: '@Model.ActionItem.Id',
-                    DocumentType: $('#documentTypes :selected').val(),
-                    DocumentGroup: $('#documentGroups :selected').val()
-                };
-                $.getJSON('@Url.Action("GetDocumentsBasedOnGroupAndType", "ActionItemStatus")', data, function (response) {
-                    $('#documents').empty();
-                    if (response.length === 0) {
-                        $('#loading').hide();
-                        $('#documents').hide();
-                        $('#noDocumentsFound').show();
-                    } else {
-                        $.each(response, function (key, value) {
-                            $('#noDocumentsFound').hide();
-                            $('#documents').show();
-                            var option = $('<option/>').val(value.FileRevisionId).text(value.FileRevisionTitle);
-                            $('#documents').append(option);
-                        });
-                        $('#loading').hide();
-                        $('.documentSelector').show();
-                        $('#documents').trigger("change");
-                    };
-                });
-            };
-
-            function AddResponse() {
-                $('#saveMessage').empty();
-                var data = {
-                    ActionItemId: '@Model.ActionItem.Id',
-                    RevisionId: $('#documents :selected').val(),
-                };
-                $.post('@Url.Action("AddResponse", "ActionItemStatus")', data, function (response) {
-                    console.log(response);
-                    if (response.Success) {
-                        AddResponseToResponsesReceived();
-                    } else {
-                        $('#addDocumentPanel #saveMessage').text(response.ExceptionMessage + ".");
-                    };
-                });
-            };
-
-            function AddResponseToResponsesReceived(responseData) {
-                var document = $('<li/>').text($('#documentConformation').text());
-                $('#responsesReceived ul').append(document);
-            };
-
-            function GetExistingDocumentResponseDisplayed() {
-                var data = {
-                    id: '@Model.ActionItem.Id'
-                };
-                $.getJSON('@Url.Action("GetDocumentsForActionItem", "ActionItemStatus")', data, function (response) {
-                    $.each(response, function (key, value) {
-                        $('#responsesReceived ul').append($('<li/>').text(value));
+                    $('#addResponse').on("click", function () {
+                        AddResponse();
                     });
                 });
-            };
-        }());
-    </script>
+
+                function PopulateDocumentDropdown() {
+                    $('.documentSelector').hide();
+                    $('#noDocumentsFound').hide();
+                    $('#loading').show();
+                    var data = {
+                        ActionItemId: '@Model.ActionItem.Id',
+                        DocumentType: $('#documentTypes :selected').val(),
+                        DocumentGroup: $('#documentGroups :selected').val()
+                    };
+                    $.getJSON('@Url.Action("GetDocumentsBasedOnGroupAndType", "ActionItemStatus")', data, function (response) {
+                        $('#documents').empty();
+                        if (response.length === 0) {
+                            $('#loading').hide();
+                            $('#documents').hide();
+                            $('#noDocumentsFound').show();
+                        } else {
+                            $.each(response, function (key, value) {
+                                $('#noDocumentsFound').hide();
+                                $('#documents').show();
+                                var option = $('<option/>').val(value.FileRevisionId).text(value.FileRevisionTitle);
+                                $('#documents').append(option);
+                            });
+                            $('#loading').hide();
+                            $('.documentSelector').show();
+                            $('#documents').trigger("change");
+                        };
+                    });
+                };
+
+                function AddResponse() {
+                    $('#saveMessage').empty();
+                    var data = {
+                        ActionItemId: '@Model.ActionItem.Id',
+                        RevisionId: $('#documents :selected').val(),
+                    };
+                    $.post('@Url.Action("AddResponse", "ActionItemStatus")', data, function (response) {
+                        console.log(response);
+                        if (response.Success) {
+                            AddResponseToResponsesReceived();
+                        } else {
+                            $('#addDocumentPanel #saveMessage').text(response.ExceptionMessage + ".");
+                        };
+                    });
+                };
+
+                function AddResponseToResponsesReceived(responseData) {
+                    var document = $('<li/>').text($('#documentConformation').text());
+                    $('#responsesReceived ul').append(document);
+                };
+
+                function GetExistingDocumentResponseDisplayed() {
+                    var data = {
+                        id: '@Model.ActionItem.Id'
+                    };
+                $.getJSON('@Url.Action("GetDocumentsForActionItemForRespond", "ActionItemStatus")', data, function (response) {
+                        $.each(response, function (key, value) {
+                        $('#responsesReceived ul').append($(value));
+                        });
+                    });
+                };
+            }());
+</script>
+    }
+    
 
     <div class="col-sm-4">
         <div class="panel panel-default">
@@ -236,18 +239,20 @@ else
 }
 else
 {
-    <script>
-        (function () {
-            $(document).ready(function () {
-                var data = {
-                    id: '@Model.ActionItem.Id'
-                };
-                $.getJSON('@Url.Action("GetDocumentsForActionItem", "ActionItemStatus")', data, function (response) {
-                    $.each(response, function (key, value) {
-                        $('#responsesReceived ul').append($('<li/>').text(value));
+    @section scripts {
+        <script>
+            (function() {
+                $(document).ready(function() {
+                    var data = {
+                        id: '@Model.ActionItem.Id'
+                    };
+                $.getJSON('@Url.Action("GetDocumentsForActionItemForRespond", "ActionItemStatus")', data, function (response) {
+                        $.each(response, function(key, value) {
+                        $('#responsesReceived ul').append($(value));
+                        });
                     });
                 });
-            });
-        }());
-    </script>
+            }());
+        </script>
+    }
 }

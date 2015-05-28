@@ -411,9 +411,35 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (44, N'Ens', 0, 0);
 	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (45, N'Capt', 0, 0);
 	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (46, N'SSgt', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (47, N'FltLt', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (47, N'Flt Lt', 0, 0);
 	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (48, N'WgCdr', 0, 0);
 	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (49, N'Miss', 1, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (50, N'1st Lt', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (51, N'2nd Lt', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (52, N'Adm', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (53, N'Air Cdre', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (54, N'Air Mshl', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (55, N'Air Chf Mshl', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (56, N'AVM', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (57, N'BrigGen', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (58, N'Cdre', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (59, N'Cdte', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (60, N'Col', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (61, N'CPO', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (62, N'Gen', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (63, N'LtCol', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (64, N'LtGen', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (65, N'Maj', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (66, N'MajGen', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (67, N'MCPO', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (68, N'PO', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (69, N'RAdm', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (70, N'SCPO', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (71, N'SFC', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (72, N'SGM', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (73, N'SMSgt', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (74, N'Sqn Ldr', 0, 0);
+	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (75, N'VAdm', 0, 0);
 	SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] OFF;
 
 	SET IDENTITY_INSERT [cms].[dbo].[Releasability] ON;
@@ -788,7 +814,7 @@ END
 ---- migrate the movement history data -------------------------------------------------------------------------------------
 IF NOT EXISTS (SELECT Id FROM [cms].[dbo].[Movement])
 BEGIN
-	INSERT INTO [cms].[dbo].[Movement](ChangeProposalId,SectionId,MovedTime,MeetingId,Archived)
+	INSERT INTO [cms].[dbo].[Movement](ChangeProposal_Id,Section_Id,MovedTime,Meeting_Id,Archived)
 		SELECT cp.Id,m.SectionID,m.MovementDate,m.MeetingID,0
 		FROM [DLWGCMDB].[dbo].[DLCPMovement] m
 			LEFT JOIN [CMS].[dbo].[ChangeProposal] cp on m.DLCPID = cp.cmdbid

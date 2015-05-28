@@ -1,10 +1,6 @@
-using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using Nato.Cms.App.Web.Models.Documents;
-using System.Linq;
-using System.Web;
-
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -12,11 +8,18 @@ namespace Nato.Cms.App.Web.Models
     {
         private IEnumerable<RevisionViewModel> m_revisions = new List<RevisionViewModel>();
 
+        private string m_title = string.Empty;
 
         public int Id { get; set; }
         [DisplayName("Document Number")]
         public string DocumentNumber { get; set; }
-        public string Title { get; set; }
+
+        public string Title
+        {
+            get { return m_title; }
+            set { m_title = value.Trim(); }
+        }
+
         [DisplayName("Security Classification")]
         public string SecurityClassification { get; set; }
         public string Releasability { get; set; }

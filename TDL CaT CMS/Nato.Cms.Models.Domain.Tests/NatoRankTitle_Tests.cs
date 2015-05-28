@@ -18,10 +18,8 @@ namespace Nato.Cms.Models.Domain.Tests
             var invalidValues = new string[]
             {
                 "OR-1!",
-                "OR 2",
                 "Mr.",
-                "Prof.",
-                "B 1"
+                "Prof."
             };
 
             foreach (var value in invalidValues)

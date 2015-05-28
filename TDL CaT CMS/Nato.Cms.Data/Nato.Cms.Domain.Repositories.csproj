@@ -62,6 +62,7 @@
     <Compile Include="Extensions\DocumentRepository.cs" />
     <Compile Include="Extensions\FileTypeRepository.cs" />
     <Compile Include="Extensions\MeetingRepository.cs" />
+    <Compile Include="Extensions\SectionRepository.cs" />
     <Compile Include="GenericRepository.cs" />
     <Compile Include="EntityNotFoundException.cs" />
     <Compile Include="IRepository.cs" />
@@ -637,6 +638,14 @@
     <Compile Include="Migrations\201504240915553_AddRevisionBackIn.cs" />
     <Compile Include="Migrations\201504240915553_AddRevisionBackIn.Designer.cs">
       <DependentUpon>201504240915553_AddRevisionBackIn.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201505181529509_ChangeNatoRankTitleMaxLength.cs" />
+    <Compile Include="Migrations\201505181529509_ChangeNatoRankTitleMaxLength.Designer.cs">
+      <DependentUpon>201505181529509_ChangeNatoRankTitleMaxLength.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201505180853272_ChangeMovementsToVirtuals.cs" />
+    <Compile Include="Migrations\201505180853272_ChangeMovementsToVirtuals.Designer.cs">
+      <DependentUpon>201505180853272_ChangeMovementsToVirtuals.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -1276,6 +1285,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201504240915553_AddRevisionBackIn.resx">
       <DependentUpon>201504240915553_AddRevisionBackIn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201505181529509_ChangeNatoRankTitleMaxLength.resx">
+      <DependentUpon>201505181529509_ChangeNatoRankTitleMaxLength.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201505180853272_ChangeMovementsToVirtuals.resx">
+      <DependentUpon>201505180853272_ChangeMovementsToVirtuals.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

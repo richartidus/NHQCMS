@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Web.Security;
 using Moq;
 using Nato.Cms.Data;
@@ -182,6 +183,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             userRepo.Setup(u => u.Get(user.Id)).Returns(user);
 
             userRepo.Setup(u => u.Get(false)).Returns(new List<User> { user });
+            userRepo.Setup(u => u.Get(It.IsAny<Expression<Func<User, bool>>>(), false)).Returns(new List<User> { user });
 
             return userRepo;
         }

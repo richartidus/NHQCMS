@@ -40,11 +40,9 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return GetPublishedRevisions().Any() ? string.Format("{0}-R{1}", DocumentNumberBase, GetLatestRevision().RevisionNumber) : string.Format("{0}-R0",DocumentNumberBase);
+                return GetPublishedRevisions().Any() ? string.Format("{0}", DocumentNumberBase) : string.Format("{0}-R0",DocumentNumberBase);
             }
         }
-
-        
 
         /// <summary>
         /// The configuration item the change proposal is being raised against

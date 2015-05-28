@@ -70,6 +70,11 @@
     </div>
 </div>
 
+@if (Model.Draft != null)
+{
+    Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
+}
+
 @{ Html.RenderPartial("_RevisionPartial", Model); }
 
 
@@ -187,7 +192,7 @@
                             @if (Model.IsGroupManager)
                             {
                                 <a href="@Url.Action("Delete", "Movements", new {id = movement.Id})" class="btn btn-danger">
-                                    <span class="glyphicon glyphicon-trash"></span>
+                                    Delete
                                 </a>
                             }
                         </td>

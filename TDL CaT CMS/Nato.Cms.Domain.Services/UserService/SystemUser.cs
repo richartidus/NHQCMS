@@ -1101,7 +1101,7 @@ namespace Nato.Cms.Domain.Services.UserService
         private static User GetCmsUserByMembershipUser(IRepository<User> userRepository, MembershipUser membershipUser)
         {
             var providerKey = GetProviderUserKeyAsGuid(membershipUser);
-            var cmsUser = userRepository.Get().FirstOrDefault(user => user.AspNetMembershipId == providerKey);
+            var cmsUser = userRepository.Get(user => user.AspNetMembershipId == providerKey).FirstOrDefault();
 
             return cmsUser;
         }

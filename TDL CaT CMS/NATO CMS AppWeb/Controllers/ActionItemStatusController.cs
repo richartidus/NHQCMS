@@ -165,6 +165,12 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [RequireUserInGroup("id", GroupIdSource.ActionItemId, Account.Roles.HeadOfDelegation)]
+        public JsonResult GetDocumentsForActionItemForRespond(int id)
+        {
+            return Json(GetDocumentNamesSubmittedForActionItem(id), JsonRequestBehavior.AllowGet);
+        }
+
+        [RequireUserInGroup("id", GroupIdSource.ActionItemId, Account.Roles.HeadOfDelegation)]
         public JsonResult ExemptSelf(int id)
         {
             var response = new SaveResultViewModel();
@@ -311,14 +317,32 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="actionItemId">The Id of the Action Item the Meeting Action Item belongs to.</param>
         /// <returns>All the submitted documents for an Action Item.</returns>
-        private List<string> GetDocumentsSubmittedForActionItem(int actionItemId)
+        private List<ActionItemResponse> GetDocumentsSubmittedForActionItem(int actionItemId)
         {
             var user = GetCurrentLogedInUser();
             return GetRepository<ActionItemResponse>()
                 .Get(air => air.MeetingActionItem.ActionItem.Id == actionItemId)
                 .OrderBy(air => air.Revision.Document.Title)
-                .Select(air => air.Revision.Document.Title)
                 .ToList();
+        }
+
+        /// <summary>
+        /// All documents submitted for all the Meetings that the Action Item has been open for.
+        /// Selects only the name of the document.
+        /// </summary>
+        private List<string> GetDocumentNamesSubmittedForActionItem(int actionItemId)
+        {
+            var returnable = new List<string>();
+            var user = GetCurrentLogedInUser();
+            var result = GetRepository<ActionItemResponse>()
+                .Get(air => air.MeetingActionItem.ActionItem.Id == actionItemId)
+                .OrderBy(air => air.Revision.Document.Title)
+                .ToList();
+            foreach (var item in result)
+            {
+                returnable.Add(@"<li><a href='/Documents/ViewRevision/" + item.Revision.Id + @"'>" + item.Revision.Document.Title + @"</a></li>");
+            }
+            return returnable;
         }
 
         /// <summary>

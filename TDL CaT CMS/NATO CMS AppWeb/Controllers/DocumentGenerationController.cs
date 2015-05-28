@@ -340,10 +340,17 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var documentGeneratedResults = m_documentsService.GenerateNewChangeProposal(changeProposalModel,sharePointFactory.GetSharePointContext());
 
-                result = new FileStreamResult(documentGeneratedResults.DocumentStream, BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
+                var newDocumentId = default(int);
+                if (model.CreateTemplate)
                 {
-                    FileDownloadName = documentGeneratedResults.File.FullFileName
-                };
+                    newDocumentId = m_documentsService.GenerateNewChangeProposal(changeProposalModel, sharePointFactory.GetSharePointContext());
+                }
+                else
+                {
+                    newDocumentId = m_documentsService.CreateNewChangeProposal(changeProposalModel);
+                }
+
+                result = RedirectToAction("Document", "Documents", new { id = newDocumentId });
             }
             else
             {
@@ -394,15 +401,49 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets a information about an existing Multi Document group.
+        /// </summary>
+        /// <param name="id">The database ID of the multi document group.</param>
+        /// <returns>JSON container containing information about the multi document group.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireUserInGroup("id", GroupIdSource.ChangeProposalGroupId)]
+        public JsonResult GetMultiDocumentGroupDetails(int id)
+        {
+            var multiDocumentGroup = GetRepository<MultiDocumentGroup>().Get(id);
+
+            var latestTitle = multiDocumentGroup.LatestTitle;
+            var existingConfigurationItems = multiDocumentGroup.ConfigurationItems
+                .Select(configurationItem => configurationItem.Id);
+
+            var jsonContainer = new JsonContainer
+            {
+                Success = true,
+                Values = new { LatestTitle = latestTitle, ExistingConfigurationItems = existingConfigurationItems }
+            };
+
+            return Json(jsonContainer);
+        }
+
+        /// <summary>
         /// Gets a SelectList of configuration items ordered by name.
         /// </summary>
         /// <param name="groupId">The ID of the group the configuration items belong to.</param>
         /// <returns>SelectList of configuration items ordered by name.</returns>
-        private SelectList GetConfigurationItemsSelectList(int groupId)
+        private SelectList GetConfigurationItemsSelectList(int groupId, MultiDocumentGroup multiDocumentGroup = null)
         {
-            var configurationItemsList = new SelectList(GetRepository<ConfigurationItem>()
-                .Get(configurationItem => configurationItem.Group.Id == groupId)
-                .OrderBy(configurationItem => configurationItem.Name), "Id", "Name");
+            var configurationItems = GetRepository<ConfigurationItem>()
+                .Get(configurationItem => configurationItem.Group.Id == groupId);
+
+            if (multiDocumentGroup != null)
+            {
+                var existingConfigurationItems = multiDocumentGroup.ChangeProposals.Select(cp => cp.ConfigurationItem).ToList();
+                configurationItems = configurationItems.Except(existingConfigurationItems);
+            }
+
+            var configurationItemsList = new SelectList(
+                configurationItems.OrderBy(configurationItem => configurationItem.Name),
+                "Id", "Name");
             return configurationItemsList;
         }
 
@@ -493,6 +534,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="configurationItemId">The database ID of the configuration item the editions belong to.</param>
         /// <returns>JSON object with results stored in the Values parameter.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireUserInGroup("configurationItemId", GroupIdSource.ConfigurationItemId)]
         public JsonResult GetConfigurationItemEditions(int configurationItemId)
         {
             var jsonContainer = new JsonContainer

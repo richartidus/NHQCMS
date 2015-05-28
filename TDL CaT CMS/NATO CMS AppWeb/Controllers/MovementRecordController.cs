@@ -71,9 +71,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         internal MovementRecordWordDocument GenerateMovementRecordWordDocument(int meetingId)
         {
+            var group = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault().Group;
             var movementRecordViewModel = PopulateViewModel(meetingId);
             var movementRecordXml = WriteMovementRecordWordDocument(movementRecordViewModel);
-            var wordDoc = MovementRecordDocumentFactory.GenerateStandardWordDocument(movementRecordXml);
+            var wordDoc = MovementRecordDocumentFactory.GenerateStandardWordDocument(movementRecordXml, group);
             return wordDoc;
         }
 
@@ -158,7 +159,7 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.SDChangeProposals = new List<MovementRecordChangeProposalItemViewModel>();
             viewModel.Meetings = GetMeetingsSinceGivenTime(filterDate, meeting.Group.Id);
             viewModel.CurrentMeetingId = id;
-            viewModel.DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name + " Meeting DLCP Movement Record";
+            viewModel.DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name + " Meeting Change Proposal Movement Record";
             GetPreviousMeeting(meeting);
             PopulateMovementRecord(viewModel, GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault());
             return viewModel;
@@ -216,7 +217,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var votingPeriod = GetRepository<VotingPeriod>().Get(p => p.Meeting.Id == meeting.Id).FirstOrDefault();
                 if (votingPeriod != null)
                 {
-                    var votingHistories = GetRepository<VotingHistory>().Get(h => h.DocumentVoting.Revision.Id == changeProposal.GetLatestRevision().Id);
+                    var changeProposalLatestRevisionId = changeProposal.GetLatestRevision().Id;
+                    var votingHistories = GetRepository<VotingHistory>().Get(h => h.DocumentVoting.Revision.Id == changeProposalLatestRevisionId);
                     var voteFromOwnerIsE = default(bool);
                     foreach (var votingHistory in votingHistories)
                     {
@@ -244,7 +246,8 @@ namespace Nato.Cms.App.Web.Controllers
                     ConfigurationItemName = changeProposal.ConfigurationItem.Name,
                     OnlineVotingStatus = vote,
                     CommentSheets = new List<MovementRecordCommentSheetViewModel>(),
-                    LastMovementInMeetingPeriod = changeProposal.Movements.First(c => c.MovedTime == lastMovementDate).Section.Name
+                    LastMovementInMeetingPeriod = changeProposal.Movements.First(c => c.MovedTime == lastMovementDate).Section.Name,
+                    DocumentUrl = "/Documents/ViewRevision/" + changeProposal.GetLatestRevision().Id
                 };
 
                 //add comment sheets to change proposal

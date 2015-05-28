@@ -161,10 +161,12 @@
     <Compile Include="Controllers\ActionItemController.cs" />
     <Compile Include="Controllers\ActionItemStatusController.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
+    <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
     <Compile Include="Controllers\MovementRecordController.cs" />
     <Compile Include="Controllers\SubmissionsController.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ChangeProposalGroupResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\GroupResolverFactory.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\ActionItemResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\BaseGroupResolver.cs" />
@@ -177,9 +179,13 @@
     <Compile Include="Filters\Authorization\GroupResolver\IGroupResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\VotingPeriodResolver.cs" />
     <Compile Include="Filters\Authorization\RequireUserInGroupAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireUserInGroupFilter.cs" />
     <Compile Include="Filters\GroupIdSource.cs" />
     <Compile Include="Filters\RequireUserInEitherGroupWithRoleFromMeetingAttribute.cs" />
+    <Compile Include="Filters\ValidateAjaxAntiForgeryTokenAttribute.cs" />
+    <Compile Include="Helpers\AntiForgeryHelper.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
+    <Compile Include="Models\CloseMeetingViewModel.cs" />
     <Compile Include="Models\Documents\DocumentCheckInViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsDraftViewModel.cs" />
     <Compile Include="Models\DocumentDraftListItemViewModel.cs" />
@@ -608,7 +614,7 @@
     <Content Include="Scripts\respond.matchmedia.addListener.js" />
     <Content Include="Scripts\respond.matchmedia.addListener.min.js" />
     <Content Include="Scripts\respond.min.js" />
-    <Content Include="Scripts\spcontext.js" />
+    <Content Include="Scripts\Helpers\ajaxHelpers.js" />
     <Content Include="Scripts\_references.js" />
     <Content Include="Views\Home\TravelersInfo.cshtml" />
     <Content Include="Views\Home\Disclaimer.cshtml" />
@@ -761,6 +767,9 @@
     <Content Include="Views\Documents\Drafts.cshtml" />
     <Content Include="Views\MovementRecord\MovementRecord.cshtml" />
     <Content Include="Views\Documents\NewRevision.cshtml" />
+    <Content Include="Views\CloseMeeting\CloseMeeting.cshtml" />
+    <Content Include="Views\CloseMeeting\Close.cshtml" />
+    <Content Include="Views\CloseMeeting\Success.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

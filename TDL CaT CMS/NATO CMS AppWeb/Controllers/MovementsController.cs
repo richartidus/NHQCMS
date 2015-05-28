@@ -138,8 +138,8 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     Movement history = ConvertToMovementHistory(model);
-                    history.Section = GetRepository<Section>().Get(history.SectionId);
-                    history.ChangeProposal = GetRepository<ChangeProposal>().Get(history.ChangeProposalId);
+                    history.Section = GetRepository<Section>().Get(history.Section.Id);
+                    history.ChangeProposal = GetRepository<ChangeProposal>().Get(history.ChangeProposal.Id);
                     
                     GetRepository<Movement>().Save(history);
 
@@ -154,10 +154,14 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
                      
-        private static Movement ConvertToMovementHistory(MovementHistoryViewModel movehist)
+        private Movement ConvertToMovementHistory(MovementHistoryViewModel movehist)
         {
-            Movement history = new Movement(movehist.ChangeProposalId, movehist.MovementId, movehist.MeetingId);
-            history.ChangeTime(movehist.MovedTime);
+            var changeProposal = GetRepository<ChangeProposal>().Get(movehist.ChangeProposalId);
+            var section = GetRepository<Section>().Get(movehist.MovementId);
+            var meeting = GetRepository<Meeting>().Get(movehist.MeetingId);
+
+            Movement history = new Movement(changeProposal, section, meeting);
+            history.MovedTime = movehist.MovedTime;
 
             return history;
         }
