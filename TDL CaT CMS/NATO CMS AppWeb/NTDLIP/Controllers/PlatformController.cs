@@ -78,6 +78,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpPost]
         public ActionResult Edit(PlatformDetailsViewModel model)
         {
+            var count = model.DataLinks.Count();
+             RemoveDateValidation(count);
+
+
             var platformRepo = GetRepository<Platform>();
             var dataLinksDomainModels = platformRepo.Get(model.ID).DataLinks;
             var dataLinkImplementationView = new List<DataLinkViewModel>();
@@ -89,7 +93,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             model.DataLinks = dataLinkImplementationView;
             model = AppendModelLists(model);
-            var domainModel = ConvertToDomainModel(model);
+             var domainModel = ConvertToDomainModel(model);
 
 
             if (ModelState.IsValid)
@@ -103,6 +107,18 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
     
+        /// <summary>
+        /// Remove date validation, due to unwanted ids being placed within view
+        /// </summary>
+        /// <param name="implementationCount">Number of Data link implementations associated with dates</param>
+        private void RemoveDateValidation(int implementationCount)
+        {
+            for(int i = 0; i < implementationCount; i++)
+            {
+                ModelState.Remove(string.Format("DataLinks[{0}].ImplementationDetail.StartDate", i));
+                ModelState.Remove(string.Format("DataLinks[{0}].ImplementationDetail.EndDate", i));
+            }
+        }
 
         /// <summary>
         /// Return a view for adding a data link to the Platform model

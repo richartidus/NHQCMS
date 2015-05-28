@@ -83,11 +83,15 @@
             <div class="form-group">
                 @Html.LabelFor(m => m.DataLinks, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
-                    @Html.ListBoxFor(m => m.DataLinks, Model.DataLinks.Select(m => new SelectListItem()
-       {
-           Text = m.DataLinkName,
-           Value = m.DataLinkID.ToString()
-       }), new { @class = "form-control input-lg", id = "lstDataLinks"})
+
+                @{
+                    var dataLinksList = Model.DataLinks.Select(m => new SelectListItem()
+                   {
+                   Text = m.DataLinkName,
+                   Value = m.DataLinkID.ToString()
+                   });
+                   }
+                    @Html.ListBox("Data Links",dataLinksList, new { @class = "form-control input-lg", id = "lstDataLinks"})
                 </div>
             </div>
         </div>
