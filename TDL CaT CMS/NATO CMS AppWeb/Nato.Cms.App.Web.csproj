@@ -182,6 +182,7 @@
     <Compile Include="Filters\Authorization\RequireUserInGroupFilter.cs" />
     <Compile Include="Filters\GroupIdSource.cs" />
     <Compile Include="Filters\RequireUserInEitherGroupWithRoleFromMeetingAttribute.cs" />
+    <Compile Include="Filters\RequireUserInTdlCat.cs" />
     <Compile Include="Filters\ValidateAjaxAntiForgeryTokenAttribute.cs" />
     <Compile Include="Helpers\AntiForgeryHelper.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />

@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="groupId">Id of the group </param>
         /// <returns>Action result appropriate for the carried out action</returns>
-        [RequireUserInGroup(3)]
+        [RequireUserInTdlCat()]
         [GroupSideBar("id")]
         public ActionResult Index()
         {
@@ -114,7 +114,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="model">Model containing the data link implementation id</param>
         /// <returns>View of Platform Details</returns>
-        [RequireUserInGroup(3)]
+        [RequireUserInTdlCat()]
         [HttpPost]
         public ActionResult DeleteLink(DataLinkViewModel model)
         {
@@ -293,7 +293,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns></returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireUserInGroup(3)]
+        [RequireUserInTdlCat()]
         [GroupSideBar("groupId")]
         public ActionResult Index(SearchBarViewModel model, int groupId)
         {

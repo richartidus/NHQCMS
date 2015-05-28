@@ -72,19 +72,6 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         }
 
         /// <summary>
-        /// Requires a user to be in the passed group.
-        /// </summary>
-        /// <param name="groupId">The group ID of the group that is required.</param>
-        /// <param name="groupIdSource">The source to resolve the group ID from.</param>
-        /// <param name="requiredRole">The required role in the group (if any).</param>
-        public RequireUserInGroupAttribute(int groupId, GroupIdSource groupIdSource = GroupIdSource.GroupId, Account.Roles requiredRole = Account.Roles.None)
-        {
-            m_id = groupId;
-            m_groupIdSource = groupIdSource;
-            m_requiredRole = requiredRole;
-        }
-
-        /// <summary>
         /// Adds group check to the standard MVC authorization method.
         /// </summary>
         /// <param name="filterContext">The context the authorization is running in.</param>
