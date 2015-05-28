@@ -153,6 +153,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Views\DataLink\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
@@ -309,6 +310,7 @@
     <Compile Include="Models\ParticipantsViewModel.cs" />
     <Compile Include="Models\AccessRequestViewModel.cs" />
     <Compile Include="Ninject\FormsAuthenticationServiceDependancyResolver.cs" />
+    <Compile Include="NTDLIP\Controllers\DataLinkController.cs" />
     <Compile Include="NTDLIP\Controllers\PlatformController.cs" />
     <Compile Include="NTDLIP\Models\DataLinkImplementationViewModel.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
@@ -515,6 +517,7 @@
     <Content Include="NTDLIP\Views\Shared\_PlatformDisplayTablePartial.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_PlatformDetailsView.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_PlatformEdit.cshtml" />
+    <Content Include="NTDLIP\Views\DataLink\Add.cshtml" />
     <None Include="Properties\PublishProfiles\NCMS-STAGE-IIS.pubxml" />
     <Content Include="Views\Shared\EditorTemplates\DataLinkViewModel.cshtml" />
     <Content Include="NTDLIP\Views\Platform\EditDataLink.cshtml" />
