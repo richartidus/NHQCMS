@@ -139,6 +139,20 @@
 
     var editLink = '@Url.Action("EditLink","Platform")';
 
+    $(function()
+    {
+        selectFirstDataLinkOption();
+    });
+
+    function selectFirstDataLinkOption()
+    {
+        var sel = document.getElementById('lstDataLinks');
+        if(sel.length > 0)
+        {
+            sel.selectedIndex = 0;
+            PopulateDataLink(sel.options[0].value);
+        }
+    }
 
     $('#add').click(function()
     {
