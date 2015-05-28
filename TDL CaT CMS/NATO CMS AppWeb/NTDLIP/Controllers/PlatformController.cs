@@ -70,12 +70,28 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
        
 
+        /// <summary>
+        /// Post the details of the platform
+        /// </summary>
+        /// <param name="model">Platform model</param>
+        /// <returns>Model with data</returns>
         [HttpPost]
         public ActionResult Edit(PlatformDetailsViewModel model)
         {
             var platformRepo = GetRepository<Platform>();
-            var domainModel = ConvertToDomainModel(model);
+            var dataLinksDomainModels = platformRepo.Get(model.ID).DataLinks;
+            var dataLinkImplementationView = new List<DataLinkViewModel>();
+            foreach(var dataLinkImp in dataLinksDomainModels)
+            {
+                var dataLinkViewModel = ConvertDataLinkToViewModel(dataLinkImp.DataLink, model.ID);
+                dataLinkImplementationView.Add(dataLinkViewModel);
+            }
+
+            model.DataLinks = dataLinkImplementationView;
             model = AppendModelLists(model);
+            var domainModel = ConvertToDomainModel(model);
+
+
             if (ModelState.IsValid)
             {
                 platformRepo.Save(domainModel);
@@ -635,5 +651,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             return domainModel;
         }
+
+  
     }
 }
