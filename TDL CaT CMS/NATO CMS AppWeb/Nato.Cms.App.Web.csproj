@@ -182,6 +182,7 @@
     <Compile Include="Filters\Authorization\RequireUserInGroupAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireUserInGroupFilter.cs" />
     <Compile Include="Filters\GroupIdSource.cs" />
+    <Compile Include="Filters\TdlCatGroupSideBarAttribute.cs" />
     <Compile Include="Filters\RequireUserInEitherGroupWithRoleFromMeetingAttribute.cs" />
     <Compile Include="Filters\RequireUserInTdlCat.cs" />
     <Compile Include="Filters\ValidateAjaxAntiForgeryTokenAttribute.cs" />
@@ -518,6 +519,8 @@
     <Content Include="NTDLIP\Views\Shared\_PlatformDetailsView.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_PlatformEdit.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\Add.cshtml" />
+    <Content Include="NTDLIP\Views\DataLink\Manage.cshtml" />
+    <Content Include="NTDLIP\Views\DataLink\Edit.cshtml" />
     <None Include="Properties\PublishProfiles\NCMS-STAGE-IIS.pubxml" />
     <Content Include="Views\Shared\EditorTemplates\DataLinkViewModel.cshtml" />
     <Content Include="NTDLIP\Views\Platform\EditDataLink.cshtml" />

@@ -1,0 +1,29 @@
+@using System.Web.Mvc.Html
+@using Nato.Cms.App.Web.NTDLIP.Models
+@model IEnumerable<DataLinkViewModel>
+
+<h3>Manage Data Links</h3>
+<table class="table table-condensed table-hover">
+    @foreach (var dataLink in Model)
+    {
+        <tr>
+            <td>
+                @Html.Label(dataLink.DataLinkName)
+            </td>
+            <td>
+                @if(string.IsNullOrWhiteSpace(dataLink.CategoryName))
+                    {
+                    @Html.Label(dataLink.CategoryName, "N/A")
+                    }
+                    else
+                    {
+                @Html.Label(dataLink.CategoryName)
+                }
+            </td>
+            <td>
+                @Html.ActionLink("Manage", "Edit", new { @dataLinkId = dataLink.DataLinkID})
+            </td>
+        </tr>
+        
+    }
+</table>

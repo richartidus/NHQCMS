@@ -1,4 +1,6 @@
 using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -27,9 +29,70 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
        /// </summary>
        /// <returns>View for managing data links</returns>
         [HttpGet]
-        public ActionResult Index()
+        [TdlCatGroupSideBar()]
+        public ActionResult Manage()
         {
-            return View();
+            var dataLinkRepository = GetRepository<DataLink>();
+            var DataLinks = dataLinkRepository.Get();
+            var dataViewModels = new List<DataLinkViewModel>();
+
+            
+            foreach(var dataLink in DataLinks)
+            {
+                var viewModel = ConvertDataLinkToViewModel(dataLink);
+                dataViewModels.Add(viewModel);
+            }
+
+            return View("../../NTDLIP/Views/DataLink/Manage",dataViewModels
+                );
+        }
+
+        /// <summary>
+        /// Returns a view for the editing of a single data link
+        /// </summary>
+        /// <param name="dataLinkId">Id of the data link to be edited</param>
+        /// <returns></returns>
+        [HttpGet]
+        [RequireUserInTdlCat()]
+        [TdlCatGroupSideBar()]
+        public ActionResult Edit(int dataLinkId)
+        {
+            var dataLinkRepo = GetRepository<DataLink>();
+            var dataLink = dataLinkRepo.Get(dataLinkId);
+            var viewModel = ConvertDataLinkToViewModel(dataLink);
+            viewModel.Categories = CreateCategoriesList();
+            return View("../../NTDLIP/Views/DataLink/Edit", viewModel);
+        }
+
+        [HttpPost]
+        [RequireUserInTdlCat()]
+        public ActionResult Edit(DataLinkViewModel model)
+        {
+            var returnView = default(ActionResult);
+            var dataLinkRepo = GetRepository<DataLink>();
+            if(ModelState.IsValid)
+            {
+                var domainModel = ConvertDataLinkViewToDomainModel(model);
+                dataLinkRepo.Save(domainModel);
+                returnView = RedirectToAction("Manage", new { @groupId = 3 });
+            }
+
+            return returnView;
+        }
+
+
+        /// <summary>
+        /// Deletes Data link and redirects the user to the 'Manage' view
+        /// </summary>
+        /// <param name="model">Model containing data required to delete data link</param>
+        /// <returns>Manage view</returns>
+        [HttpPost]
+        [RequireUserInTdlCat()]
+        public ActionResult Delete(DataLinkViewModel model)
+        {
+            var dataLinkRepo = GetRepository<DataLink>();
+            dataLinkRepo.Delete(model.DataLinkID);
+            return RedirectToAction("Manage");
         }
 
         /// <summary>
@@ -37,6 +100,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <returns>View for the adding of a new data link</returns>
         [HttpGet]
+        [RequireUserInTdlCat()]
+        [TdlCatGroupSideBar()]
         public ActionResult Add()
         {
             var model = NewDataLinkViewModel();
@@ -49,6 +114,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">Model to save to the database</param>
         /// <returns></returns>
         [HttpPost]
+        [RequireUserInTdlCat()]
         public ActionResult Add(DataLinkViewModel model)
         {
             if(ModelState.IsValid)
@@ -73,7 +139,38 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             var category = GetRepository<DataLinkCategory>().Get(model.CategoryID);
             var domainModel = new DataLink(model.DataLinkName, category, model.DataLinkID);
+            domainModel.CategoryId = category.Id;
             return domainModel;
+        }
+
+        /// <summary>
+        /// Converts a Data Link to a view model to be displayed within the view
+        /// </summary>
+        /// <param name="dataLink">Data link to convert to a view model</param>
+        /// <returns>Data link view model</returns>
+        private DataLinkViewModel ConvertDataLinkToViewModel(DataLink dataLink)
+        {
+            
+            var viewModel = new DataLinkViewModel()
+            {
+                DataLinkID = dataLink.Id,
+                DataLinkName = dataLink.Name
+            };
+
+            if(dataLink.CategoryId != null)
+            {
+                var categoryId = Convert.ToInt32(dataLink.CategoryId);
+                var category = GetRepository<DataLinkCategory>().Get(categoryId);
+                viewModel.CategoryID = category.Id;
+                viewModel.CategoryName = category.Name;
+            }
+            else
+            {
+                viewModel.CategoryName = "N/A";
+            }
+          
+
+            return viewModel;
         }
 
         /// <summary>

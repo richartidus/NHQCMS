@@ -14,7 +14,6 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
-using Nato.Cms.App.Web.Services;
 using Nato.Cms.Domain.Services.UserService;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
