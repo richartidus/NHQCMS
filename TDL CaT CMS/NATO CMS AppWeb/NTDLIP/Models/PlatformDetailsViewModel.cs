@@ -51,6 +51,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
     [DisplayName("Source Release Date")]
         public int SourceReleaseDate { get; set; }
 
+        /// <summary>
+        /// Used for displaying message to user
+        /// </summary>
+        public string FeedbackMessage { get; set; }
+
       
     }
 }

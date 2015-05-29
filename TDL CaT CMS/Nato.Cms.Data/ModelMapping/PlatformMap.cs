@@ -15,7 +15,9 @@ namespace Nato.Cms.Data.ModelMapping
             Property(p => p.ServiceId).IsRequired();
             Property(p => p.PlatformRoleId).IsOptional();
             Property(p => p.RetirementDate).IsOptional();
-            Property(p => p.ReviewDate).IsRequired();
+            Property(p => p.ReviewDate).IsOptional();
+            Property(p => p.StartDate).IsOptional();
+            Property(p => p.EndDate).IsOptional();
         }
     }
 }

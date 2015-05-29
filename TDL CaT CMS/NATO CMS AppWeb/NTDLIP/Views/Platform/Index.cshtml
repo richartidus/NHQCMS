@@ -4,7 +4,10 @@
 
 @{ ViewBag.Title = "NTDLIP"; }
 
-<h1>@ViewBag.Title</h1>
+<h1>@ViewBag.Title 
+    <input type="button" class="col-sm-offset-1 btn btn-primary" value="New Platform" onclick="window.location='@Url.Action("New","Platform")'" />
+    <input type="button" class="btn btn-primary" value="Manage Data Links" onclick="window.location='@Url.Action("Manage","DataLink")'" />
+    </h1>
 
 <div class="row-fluid">
     @{Html.RenderPartial("../../NTDLIP/Views/Shared/_SearchBarPartial", Model.SearchModel);}

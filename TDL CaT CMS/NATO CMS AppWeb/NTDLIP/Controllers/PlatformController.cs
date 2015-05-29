@@ -77,10 +77,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpPost]
         public ActionResult Edit(PlatformDetailsViewModel model)
         {
-            var count = model.DataLinks.Count();
-             RemoveDateValidation(count);
-
-
+            var returnView = default(ActionResult);
+            var count = 0;
+            if(model.DataLinks != null)
+            {
+                count = model.DataLinks.Count();
+            }
+     
+            RemoveDateValidation(count);
             var platformRepo = GetRepository<Platform>();
             var dataLinksDomainModels = platformRepo.Get(model.ID).DataLinks;
             var dataLinkImplementationView = new List<DataLinkViewModel>();
@@ -92,17 +96,17 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             model.DataLinks = dataLinkImplementationView;
             model = AppendModelLists(model);
-             var domainModel = ConvertToDomainModel(model);
-
-
             if (ModelState.IsValid)
             {
+             var domainModel = ConvertToDomainModel(model);
                 platformRepo.Save(domainModel);
+                model.FeedbackMessage = "Saved Succesfully.";
             }
             else
-            {
+            {        
             }
-            return PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model);
+            returnView = PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model); 
+            return returnView;
         }
 
     
@@ -184,6 +188,47 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
+        /// Return the view for creating a new platform
+        /// </summary>
+        /// <returns>View for creating a new platform</returns>
+        [HttpGet]
+        public ActionResult New ()
+        {
+            var viewModel = NewPlatformDetailsViewModel();
+            var user = GetCurrentUser();
+            var nation = user.CmsUser.GetParticipatingEntity();
+            viewModel.Nation = nation.Name;
+            viewModel.NationID = nation.Id;
+            return View("../../NTDLIP/Views/Platform/Add", viewModel);
+
+        }
+
+
+        /// <summary>
+        /// Save the model when creating a new platform
+        /// </summary>
+        /// <param name="model">Model to save to the database</param>
+        /// <returns>View after saving</returns>
+        [HttpPost]
+        public ActionResult New(PlatformDetailsViewModel model)
+        {
+            var returnView = default(ActionResult);
+            var platformRepo = GetRepository<Platform>();
+            if(ModelState.IsValid)
+            {
+                var domainModel = ConvertToDomainModel(model);
+                platformRepo.Save(domainModel);
+                returnView = RedirectToAction("Index");
+            }
+            else
+            {
+                model = AppendModelLists(model);
+                returnView = View("../../NTDLIP/Views/Platform/Add", model);
+            }
+            return returnView;
+        }
+
+        /// <summary>
         /// Edit a Data Link Implementation
         /// </summary>
         /// <param name="model">Data Link View Model, containing the implementation model</param>
@@ -238,7 +283,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             if (PlatformExists(platformId))
             {
 
-                PlatformDetailsViewModel model = CreateDetailsViewModel(platformId);
+                PlatformDetailsViewModel model = GetDetailsViewModel(platformId);
 
                 if (IsHodOfPlatformNation(platformId))
                 {
@@ -387,7 +432,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="platformID">Id of the platform to retrieve</param>
         /// <returns>new PlatformDetails Model</returns>
-        private PlatformDetailsViewModel CreateDetailsViewModel(int platformID)
+        private PlatformDetailsViewModel GetDetailsViewModel(int platformID)
         {
      
             var platform = GetRepository<Platform>().Get(platformID);
@@ -580,18 +625,31 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
         private Platform ConvertToDomainModel(PlatformDetailsViewModel model)
         {
-            var domainModel = GetRepository<Platform>().Get(model.ID);
+  
             var role = GetRepository<PlatformRole>().Get(model.RoleID);
             var documentOwner = GetRepository<DocumentOwner>().Get(model.NationID);
             var service = GetRepository<Service>().Get(model.ServiceID);
+            var domainModel = default(Platform);
+            if(model.ID == 0)
+            {
+                domainModel = new Platform(model.Name, documentOwner, service, model.ID);
+            }
+            else
+            {
+                domainModel = GetRepository<Platform>().Get(model.ID);
+            }
 
             domainModel.Comment = model.Comment;
             domainModel.Name = model.Name;
             domainModel.Role = role;
             domainModel.Service = service;
+
             domainModel.Owner = documentOwner;
             domainModel.Version = model.Version;
-
+            domainModel.LastModifiedById = GetCurrentUser().CmsUser.Id;
+            domainModel.RetirementDate = new DateTime(model.RetirementYear, 1, 1);
+            domainModel.SourceReleaseDate = new DateTime(model.SourceReleaseDate, 1, 1);
+        
             return domainModel;
            
 
@@ -667,6 +725,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return domainModel;
         }
 
+        /// <summary>
+        /// Create a new platform details view model
+        /// </summary>
+        /// <returns>A new platform details view model, with corresponding select lists</returns>
+        public PlatformDetailsViewModel NewPlatformDetailsViewModel()
+        {
+            var platformViewModel = new PlatformDetailsViewModel();
+            platformViewModel = AppendModelLists(platformViewModel);
+            return platformViewModel;
+        }
   
     }
 }

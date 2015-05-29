@@ -2,23 +2,39 @@
 @using Nato.Cms.App.Web.NTDLIP.Models
 @model IEnumerable<DataLinkViewModel>
 
-<h3>Manage Data Links</h3>
+<div class="row">
+    <div class="col-md-5">
+        <h3>Manage Data Links <input type="button" class="btn btn-primary" value="New" onclick="window.location='@Url.Action("Add","DataLink")'" /></h3> 
+    </div>
+</div>
 <table class="table table-condensed table-hover">
+    <tr>
+        <th>
+            Data Link Name
+        </th>
+        <th>
+            Category
+        </th>
+        <th>
+           
+        </th>
+    </tr>
     @foreach (var dataLink in Model)
     {
+        
         <tr>
             <td>
-                @Html.Label(dataLink.DataLinkName)
+                <span>@dataLink.DataLinkName</span>
             </td>
             <td>
                 @if(string.IsNullOrWhiteSpace(dataLink.CategoryName))
                     {
-                    @Html.Label(dataLink.CategoryName, "N/A")
+                    <span>N/A</span>
                     }
                     else
                     {
-                @Html.Label(dataLink.CategoryName)
-                }
+                    <span>@dataLink.CategoryName</span>
+                    }
             </td>
             <td>
                 @Html.ActionLink("Manage", "Edit", new { @dataLinkId = dataLink.DataLinkID})

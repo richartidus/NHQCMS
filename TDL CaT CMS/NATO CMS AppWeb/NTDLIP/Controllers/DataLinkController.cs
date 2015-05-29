@@ -117,16 +117,18 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [RequireUserInTdlCat()]
         public ActionResult Add(DataLinkViewModel model)
         {
+            var returnView = default(ActionResult);
             if(ModelState.IsValid)
             {
                 var dataLinkRepo = GetRepository<DataLink>();
                 var domainModel = ConvertDataLinkViewToDomainModel(model);
                 dataLinkRepo.Save(domainModel);
+                returnView = RedirectToAction("Manage");
             }
 
             model.Categories = CreateCategoriesList();
 
-            return View("../../NTDLIP/Views/DataLink/Add",model);
+            return returnView;
         }
 
 
