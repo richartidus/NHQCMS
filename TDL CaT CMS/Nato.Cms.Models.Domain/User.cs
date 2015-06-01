@@ -374,6 +374,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Constructor for Mock
+        /// </summary>
+        public User()
+        {
+
+        }
+
+        /// <summary>
         /// The users phone number in international format.
         /// </summary>
         public string Phone
@@ -691,9 +699,7 @@ namespace Nato.Cms.Models.Domain
             return participatingEntity;
         }
 
-        //constructor for EF
-        public User() { }
-
+      
         /// <summary>
         /// constructor
         /// </summary>

@@ -15,6 +15,7 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.App.Web.Tests.TestShared;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -129,13 +130,13 @@ namespace Nato.Cms.App.Web.Tests
         public void JoinGroupAsUser_Test()
         {
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
-            var mockMembershipService = GetMockMembershipService();
+            var mockMembershipService = UserMocks.GetMockMembershipService();
             var mockProfile = new Mock<IProfileService>();
             var mockUrlService = new Mock<IUrlService>();
             var mockMail = new Mock<IMailHandler>();
 
-            mockRepository.RegisterMockRepository(GetMockGroupRepoWithGroup(false).Object);
-            mockRepository.RegisterMockRepository(GetMockUserRepoWithUser().Object);
+            mockRepository.RegisterMockRepository(UserMocks.GetMockGroupRepoWithGroup(false).Object);
+            mockRepository.RegisterMockRepository(UserMocks.GetMockUserRepoWithUser().Object);
 
             var mockAccountRepo = GetMockAccountRepoWithAccountAndCallback();
             mockRepository.RegisterMockRepository(mockAccountRepo.Object);
@@ -163,13 +164,13 @@ namespace Nato.Cms.App.Web.Tests
         public void JoinGroupAsHoD_Test()
         {
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
-            var mockMembershipService = GetMockMembershipService();
+            var mockMembershipService = UserMocks.GetMockMembershipService();
             var mockProfile = new Mock<IProfileService>();
             var mockMail = new Mock<IMailHandler>();
             var mockUrlService = new Mock<IUrlService>();
 
-            mockRepository.RegisterMockRepository(GetMockGroupRepoWithGroup(false).Object);
-            mockRepository.RegisterMockRepository(GetMockUserRepoWithUser().Object);
+            mockRepository.RegisterMockRepository(UserMocks.GetMockGroupRepoWithGroup(false).Object);
+            mockRepository.RegisterMockRepository(UserMocks.GetMockUserRepoWithUser().Object);
 
             var mockAccountRepo = GetMockAccountRepoWithAccountAndCallback();
             mockRepository.RegisterMockRepository(mockAccountRepo.Object);
@@ -199,8 +200,8 @@ namespace Nato.Cms.App.Web.Tests
             var mockAccountRepo = new Mock<GenericRepository<Account>> { DefaultValue = DefaultValue.Mock };
             mockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback((Account account) =>
             {
-                Assert.AreEqual(GetMockGroup().Id, account.Group.Id);
-                Assert.AreEqual(GetMockUser().Id, account.User.Id);
+                Assert.AreEqual(UserMocks.GetMockGroup().Id, account.Group.Id);
+                Assert.AreEqual(UserMocks.GetMockUser().Id, account.User.Id);
             });
 
             return mockAccountRepo;
@@ -238,13 +239,13 @@ namespace Nato.Cms.App.Web.Tests
         private GroupController GetGroupControllerWithNoGroups()
         {
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
-            var mockMembershipService = GetMockMembershipService();
+            var mockMembershipService = UserMocks.GetMockMembershipService();
             var mockProfile = new Mock<IProfileService>();
             var mockMail = new Mock<IMailHandler>();
             var mockUrlService = new Mock<IUrlService>();
 
             mockRepository.RegisterMockRepository(GetGroupRepoWithNoGroup().Object);
-            mockRepository.RegisterMockRepository(GetMockUserRepoWithUser().Object);
+            mockRepository.RegisterMockRepository(UserMocks.GetMockUserRepoWithUser().Object);
 
             var mockLogger = new Mock<ILogger>();
 
@@ -272,13 +273,13 @@ namespace Nato.Cms.App.Web.Tests
         private GroupController GetGroupControllerWithExistingAccountForCurrentUser()
         {
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
-            var mockMembershipService = GetMockMembershipService();
+            var mockMembershipService = UserMocks.GetMockMembershipService();
             var mockProfile = new Mock<IProfileService>();
             var mockMail = new Mock<IMailHandler>();
             var mockUrlService = new Mock<IUrlService>();
 
-            mockRepository.RegisterMockRepository(GetMockGroupRepoWithGroup(true).Object);
-            mockRepository.RegisterMockRepository(GetMockUserRepoWithUser().Object);
+            mockRepository.RegisterMockRepository(UserMocks.GetMockGroupRepoWithGroup(true).Object);
+            mockRepository.RegisterMockRepository(UserMocks.GetMockUserRepoWithUser().Object);
 
             var mockLogger = new Mock<ILogger>();
 
@@ -293,13 +294,13 @@ namespace Nato.Cms.App.Web.Tests
         private GroupController GetGroupController()
         {
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
-            var mockMembershipService = GetMockMembershipService();
+            var mockMembershipService = UserMocks.GetMockMembershipService();
             var mockProfile = new Mock<IProfileService>();
             var mockMail = new Mock<IMailHandler>();
             var mockUrlService = new Mock<IUrlService>();
 
-            mockRepository.RegisterMockRepository(GetMockGroupRepoWithGroup(false).Object);
-            mockRepository.RegisterMockRepository(GetMockUserRepoWithUser().Object);
+            mockRepository.RegisterMockRepository(UserMocks.GetMockGroupRepoWithGroup(false).Object);
+            mockRepository.RegisterMockRepository(UserMocks.GetMockUserRepoWithUser().Object);
 
             var mockLogger = new Mock<ILogger>();
 
@@ -307,165 +308,6 @@ namespace Nato.Cms.App.Web.Tests
             return controller;
         }
 
-        /// <summary>
-        /// Gets a mock group repository with a mocked group in it.
-        /// </summary>
-        /// <param name="includeUserInGroup">Whether the mock group should include a mock account.</param>
-        /// <returns>Mock group repository containing a mocked group.</returns>
-        private Mock<GenericRepository<Group>> GetMockGroupRepoWithGroup(bool includeUserInGroup)
-        {
-            var mockGroup = GetMockGroup();
-            if (includeUserInGroup)
-            {
-                mockGroup.Accounts.Add(GetMockAccount());
-            }
-
-            var mockGroupRepo = new Mock<GenericRepository<Group>> { DefaultValue = DefaultValue.Mock };
-            mockGroupRepo.Setup(groupRepo => groupRepo.Get(1)).Returns(mockGroup);
-
-            return mockGroupRepo;
-        }
-
-        /// <summary>
-        /// Gets a mock user repository with a mock user in it.
-        /// </summary>
-        /// <returns>Mock of a UserRepository with a user in it.</returns>
-        private Mock<GenericRepository<User>> GetMockUserRepoWithUser()
-        {
-            var mockUserRepo = new Mock<GenericRepository<User>> { DefaultValue = DefaultValue.Mock };
-            mockUserRepo.Setup(userRepo => userRepo.Get(It.IsAny<Expression<Func<User,bool>>>(), false)).Returns(new List<User> { GetMockUser() });
-
-            return mockUserRepo;
-        }
-
-        /// <summary>
-        /// GUID to use for the mock users.
-        /// </summary>
-        private const string MOCK_USER_GUID = "12341234-1234-1234-1234-123412341234";
-
-        /// <summary>
-        /// Gets a mock NATO rank or title.
-        /// </summary>
-        /// <returns>Mock title for Mr.</returns>
-        private NatoRankTitle GetMockNatoRankTitle()
-        {
-            var mockNatoRankTitle = new NatoRankTitle("Mr", 1)
-            {
-                RankOrTitle = NatoRankTitle.RankTitle.Title
-            };
-
-            return mockNatoRankTitle;
-        }
-
-        /// <summary>
-        /// Gets a mock community.
-        /// </summary>
-        /// <returns>Mock community for NATO Full.</returns>
-        private Community GetMockCommunity()
-        {
-            var mockCommunity = new Community("NATO Full", 1);
-            
-            return mockCommunity;
-        }
-
-        /// <summary>
-        /// Gets a mock nation.
-        /// </summary>
-        /// <returns>Mock nation for the United Kingdom.</returns>
-        private Nation GetMockNation()
-        {
-            var mockNation = new Nation("United Kingdom", 1)
-            {
-                Abbreviation = "GBR",
-                ShortAbbreviation = "UK",
-                Community = GetMockCommunity()
-            };
-
-            return mockNation;
-        }
-
-        /// <summary>
-        /// Gets a mock user.
-        /// </summary>
-        /// <returns>Mock user with same ASP GUID as the mock membership user.</returns>
-        private User GetMockUser()
-        {
-            var mockUser = new User(1)
-            {
-                LastName = "Smith",
-                FirstName = "John",
-                NatoRankTitle = GetMockNatoRankTitle(),
-                Nationality = GetMockNation(),
-                Status = User.Statuses.Industry,
-                Email = "john@smith.com",
-                AspNetMembershipId = new Guid(MOCK_USER_GUID),
-                AddressLine2 = "1A",
-                AddressLine3 = "Main Street",
-                City = "Johnsville",
-                State = "Johnshire",
-                ZipCode = "AB12 3CD",
-                Country = GetMockNation()
-            };
-
-            return mockUser;
-        }
-
-        /// <summary>
-        /// Gets a mock account.
-        /// </summary>
-        /// <returns>Mock account for a mock user.</returns>
-        private Account GetMockAccount()
-        {
-            var mockAccount = new Account(1)
-            {
-                User = GetMockUser(),
-                Approved = true,
-                Activated = true
-            };
-
-            var mockGroup = GetMockGroup();
-            mockGroup.Accounts.Add(mockAccount);
-            mockAccount.Group = mockGroup;
-
-            return mockAccount;
-        }
-
-        /// <summary>
-        /// Gets a mock group.
-        /// </summary>
-        /// <returns>Mocked group for TDL CaT.</returns>
-        private Group GetMockGroup()
-        {
-            var mockGroup = new Group(1, "TDL CaT")
-            {
-                Accounts = new List<Account>()
-            };
-
-            return mockGroup;
-        }
-
-        /// <summary>
-        /// Gets a mocked membership user.
-        /// </summary>
-        /// <returns>Mock membership user.</returns>
-        private MembershipUser GetMockMembershipUser()
-        {
-            var mockMembershipUser = new Mock<MembershipUser> { DefaultValue = DefaultValue.Mock };
-            mockMembershipUser.Setup(user => user.ProviderUserKey).Returns(MOCK_USER_GUID);
-
-            return mockMembershipUser.Object;
-        }
-
-        /// <summary>
-        /// Gets a mock membership service with a mock user.
-        /// </summary>
-        /// <returns>Gets a mock membership service with a mock current user in it.</returns>
-        private Mock<IMembershipService> GetMockMembershipService()
-        {
-            var mockMembershipService = new Mock<IMembershipService>();
-            mockMembershipService.Setup(membership => membership.GetUser()).Returns(GetMockMembershipUser());
-
-            return mockMembershipService;
-        }
+        
     }
 }

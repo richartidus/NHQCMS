@@ -315,7 +315,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var groupRepo = GetRepository<Group>();
 
             var platform = platformRepo.Get(platformId);
-            var tdlGroup = groupRepo.Get(m => m.Name == tdlName).First();
+            var tdlGroup = groupRepo.Get(m => m.Name == tdlName).FirstOrDefault();
+      
             var user = GetCurrentUser();
             var platformNation = GetPlatformOwner(platform);
 
