@@ -23,7 +23,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         /// <summary>
         /// Review Date of the platform
         /// </summary>
-        public DateTime ReviewDate { get; set; }
+        public DateTime? ReviewDate { get; set; }
         
         /// <summary>
         /// Source release date of the platform
@@ -53,7 +53,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         /// <summary>
         /// Data links implemented on this platform
         /// </summary>
-        public virtual ICollection<DataLinkImplementationDetail> DataLinks { get; private set; }
+        public virtual ICollection<DataLinkImplementationDetail> DataLinks { get; set; }
 
         /// <summary>
         /// Version of the property
@@ -104,7 +104,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         public int OwnerId { get; private set; }
 
         [ForeignKey("LastModifiedBy")]
-        public int LastModifiedById { get; private set; }
+        public int LastModifiedById { get; set; }
 
         [ForeignKey("Role")]
         public int? PlatformRoleId { get; private set; }

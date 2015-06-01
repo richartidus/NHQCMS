@@ -53,8 +53,11 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         public DataLinkImplementationDetail(Platform platform, DataLink dataLink, DataLinkImplementationPriority priority,int id = default(int)) : base(id)
         {                    
             Platform = platform;
+            PlatformId = platform.Id;
+            DataLinkId = dataLink.Id;
             DataLink = dataLink;
             DataLinkImplementationPriority = priority;
+            PriorityId = priority.Id;
         }
 
         /// <summary>

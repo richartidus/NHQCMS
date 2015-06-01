@@ -377,3 +377,8 @@ input[type="checkbox"].input-validation-error {
 .no-margin {
     margin: 0;
 }
+
+.top-margin {
+margin-top: 2.5%;
+}
+

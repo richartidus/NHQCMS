@@ -124,5 +124,7 @@ namespace Nato.Cms.App.Web.Tests
             var controller = new UserController(mockLogger.Object, mock.Object, mockMembershipService.Object, mockProfileService.Object, mockUrlService.Object, mockMailHandler.Object);
             return controller;
         }
+
+        
     }
 }

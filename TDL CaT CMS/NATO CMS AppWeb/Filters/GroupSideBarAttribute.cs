@@ -1,5 +1,4 @@
 using Nato.Cms.Data;
-
 using Nato.Cms.Models.Domain;
 using Ninject;
 using System;
@@ -14,12 +13,21 @@ namespace Nato.Cms.App.Web.Filters
     {
         private IKernel m_kernel;
 
+        private int m_Id;
+
         /// <summary>
         /// The name of the property containing the database ID of the group the sidebar is for.
         /// </summary>
         public string IdProperty { get; set; }
 
         public GroupIdSource SourceType { get; set; }
+
+        public GroupSideBarAttribute(int id, GroupIdSource sourceType = GroupIdSource.GroupId)
+        {
+            m_Id = id;
+            SourceType = sourceType;
+            m_kernel = NinjectHelper.GetDbResolverWithTransientScope();
+        }
 
         /// <summary>
         /// Constructor which prepares the attribute.
@@ -42,37 +50,41 @@ namespace Nato.Cms.App.Web.Filters
 
             if (groupIdProperty != null)
             {
-                var entityId = Convert.ToInt32(groupIdProperty.AttemptedValue);
+                if (!string.IsNullOrEmpty(IdProperty))
+                {
+                    m_Id = Convert.ToInt32(groupIdProperty.AttemptedValue);
+                }
+
                 var groupId = default(int);
 
                 switch (SourceType)
                 {
                     case GroupIdSource.GroupId:
-                        groupId = entityId;
+                        groupId = m_Id;
                         break;
                     case GroupIdSource.MeetingId:
-                        groupId = GetGroupId_ViaMeeting(entityId);
+                        groupId = GetGroupId_ViaMeeting(m_Id);
                         break;
                     case GroupIdSource.ConfigurationItemId:
-                        groupId = GetGroupId_ViaConfigurationItemId(entityId);
+                        groupId = GetGroupId_ViaConfigurationItemId(m_Id);
                         break;
                     case GroupIdSource.ConfigurationItemEditionId:
-                        groupId = GetGroupId_ViaConfigurationItemEditionId(entityId);
+                        groupId = GetGroupId_ViaConfigurationItemEditionId(m_Id);
                         break;
                     case GroupIdSource.DocumentId:
-                        groupId = GetGroupId_ViaDocumentFileId(entityId);
+                        groupId = GetGroupId_ViaDocumentFileId(m_Id);
                         break;
                     case GroupIdSource.ReportId:
-                        groupId = GetGroupId_ViaReportId(entityId);
+                        groupId = GetGroupId_ViaReportId(m_Id);
                         break;
                     case GroupIdSource.MovementId:
-                        groupId = GetGroupId_ViaMovementId(entityId);
+                        groupId = GetGroupId_ViaMovementId(m_Id);
                         break;
                     case GroupIdSource.ActionItemId:
-                        groupId = GetGroupId_ViaActionItemId(entityId);
+                        groupId = GetGroupId_ViaActionItemId(m_Id);
                         break;
                     case GroupIdSource.VotingPeriodId:
-                        groupId = GetGroupId_ViaVotingPeriodId(entityId);
+                        groupId = GetGroupId_ViaVotingPeriodId(m_Id);
                         break;
                     default:
                         throw new NotImplementedException("The passed group source type has not been implemented.");

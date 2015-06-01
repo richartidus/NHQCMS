@@ -13,6 +13,11 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.App.Web.Tests.TestShared;
+using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Data.Tests;
+using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Tests.NTDLIP
 {
@@ -26,38 +31,18 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
 
         [TestInitialize]
         public void TestInitialize()
+      
         {
             mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            var platformRepository = new Mock<GenericRepository<Platform>>();
-            platformRepository.Setup(repo => repo.Get(28)).Returns(CreateTestPlatform());
-            platformRepository.Setup(repo => repo.Get(40000)).Throws<EntityNotFoundException>();
-            mockUnitOfWork.RegisterMockRepository(platformRepository.Object);
-            controller = new PlatformController(MockObject.Get<ILogger>(), mockUnitOfWork.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockGroupSetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockAccountSetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockPlatformSetup().Object);
+       
+            var mockMembershipService = UserMocks.GetMockMembershipService();
+            controller = new PlatformController(MockObject.Get<ILogger>(), mockUnitOfWork.Object, mockMembershipService.Object, MockObject.Get<IProfileService>());
         }
 
-        /// <summary>
-        /// Create a test platform object for use within this test enviornment
-        /// </summary>
-        /// <returns>Platform object for use within this test enviornment</returns>
-        private Platform CreateTestPlatform()
-        {
-            var platform = new Platform("Test Platform",
-                new Nation("Test Nation", 8000),
-                new Service("Test Service", 8000),
-                28)
-                {
-                    Version = "1.0.0",
-                    Role = new PlatformRole("Test Role", 48),
-                    Comment = "Test Comment",
-                    RetirementDate = new DateTime(2016, 01, 20),
-                    SourceReleaseDate = new DateTime(2013, 01, 20),
-
-                };
-
-
-            return platform;
-
-        }
 
         /// <summary>
         /// Test that requesting a platform that does not exist returns a HTTP Not found
@@ -76,7 +61,8 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
         [TestMethod]
         public void PlatformExists()
         {
-            var result = controller.ViewDetails(28) as PartialViewResult;
+            var platController = GetPlatformController();
+            var result = platController.ViewDetails(1) as PartialViewResult;
             Assert.IsNotNull(result);
             var model = result.Model as PlatformDetailsViewModel;
             Assert.IsNotNull(model);
@@ -88,11 +74,12 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
         [TestMethod]
         public void PlatformExistWithData()
         {
-            var result = controller.ViewDetails(28) as PartialViewResult;
+            var platController = GetPlatformController();
+            var result = platController.ViewDetails(1) as PartialViewResult;
             Assert.IsNotNull(result);
             var model = result.Model as PlatformDetailsViewModel;
             Assert.IsNotNull(model);
-            var expectedPlatform = mockUnitOfWork.Object.GetRepository<Platform>().Get(28);
+            var expectedPlatform = mockUnitOfWork.Object.GetRepository<Platform>().Get(1);
 
             AssertDataDisplayedIsCorrect(expectedPlatform, model);
 
@@ -104,13 +91,13 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
         [TestMethod]
         public void PlatformNullRole()
         {
-            var expectedPlatform = CreateTestPlatform();
-            expectedPlatform.Role.Name = "";
-            mockUnitOfWork.Object.GetRepository<Platform>().Get(28).Role = null;
-
-            var result = controller.ViewDetails(28) as PartialViewResult;
+            var platController = GetPlatformController();
+            var expectedPlatform = mockUnitOfWork.Object.GetRepository<Platform>().Get(1);
+            mockUnitOfWork.Object.GetRepository<Platform>().Get(1).Role = null;
+            var result = platController.ViewDetails(1) as PartialViewResult;
+            expectedPlatform.Role = new PlatformRole("", 1);
             var model = result.Model as PlatformDetailsViewModel;
-            AssertDataDisplayedIsCorrect(expectedPlatform, model);
+            Assert.AreEqual(expectedPlatform.Role.Name, model.RoleName);
          
         }
 
@@ -121,11 +108,11 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
         [TestMethod]
         public void PlatformNullRetirementDate()
         {
-            var expectedPlatform = CreateTestPlatform();
+            var expectedPlatform = mockUnitOfWork.Object.GetRepository<Platform>().Get(1);
             expectedPlatform.RetirementDate = null;
-            mockUnitOfWork.Object.GetRepository<Platform>().Get(28).RetirementDate = null;
+            mockUnitOfWork.Object.GetRepository<Platform>().Get(1).RetirementDate = null;
 
-            var result = controller.ViewDetails(28) as PartialViewResult;
+            var result = controller.ViewDetails(1) as PartialViewResult;
             var model = result.Model as PlatformDetailsViewModel;
             AssertDataDisplayedIsCorrect(expectedPlatform, model);
 
@@ -148,13 +135,24 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
             Assert.AreEqual(expectedPlatform.Comment, model.Comment);
             if (expectedPlatform.RetirementDate == null)
             {
-                Assert.AreEqual(expectedPlatform.RetirementDate, model.RetirementYear);
+                Assert.AreEqual(0, model.RetirementYear);
             }
             else
             {
                 Assert.AreEqual(expectedPlatform.RetirementDate.Value.Year.ToString(), model.RetirementYear);
             }
-            Assert.AreEqual(expectedPlatform.SourceReleaseDate.Year.ToString(), model.SourceReleaseDate);
+            Assert.AreEqual(expectedPlatform.SourceReleaseDate.Year.ToString(), model.SourceReleaseDate.ToString());
+        }
+
+        private PlatformController GetPlatformController()
+        {
+
+            var mockMembershipService = UserMocks.GetMockMembershipService();
+            var mockProfile = new Mock<IProfileService>();
+            var mockLogger = new Mock<ILogger>();
+
+            var platformController = new PlatformController(mockLogger.Object, mockUnitOfWork.Object, mockMembershipService.Object, mockProfile.Object);
+            return platformController;
         }
     }
 }

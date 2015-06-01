@@ -647,6 +647,10 @@
     <Compile Include="Migrations\201505180853272_ChangeMovementsToVirtuals.Designer.cs">
       <DependentUpon>201505180853272_ChangeMovementsToVirtuals.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201505291343084_PlatformOptionalDates.cs" />
+    <Compile Include="Migrations\201505291343084_PlatformOptionalDates.Designer.cs">
+      <DependentUpon>201505291343084_PlatformOptionalDates.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1291,6 +1295,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201505180853272_ChangeMovementsToVirtuals.resx">
       <DependentUpon>201505180853272_ChangeMovementsToVirtuals.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201505291343084_PlatformOptionalDates.resx">
+      <DependentUpon>201505291343084_PlatformOptionalDates.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

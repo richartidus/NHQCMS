@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var facade = UnitOfWorkMocker.MockUnitOfWork();
             var controller = new PlatformController(MockObject.Get<ILogger>(), facade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
-            var result = controller.Index(3);
+            var result = controller.Index(new SearchBarViewModel(), 3);
 
             Assert.IsInstanceOfType(result,typeof(ActionResult));
         }
@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var controller = new PlatformController(MockObject.Get<ILogger>(), unitOfWorkMock.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
-            var result = controller.Index(3) as ViewResult;
+            var result = controller.Index(new SearchBarViewModel(), 3) as ViewResult;
 
             Assert.IsNotNull(result);
 
