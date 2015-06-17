@@ -1,3 +1,5 @@
+using System;
+using System.Linq;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -43,8 +45,44 @@ namespace Nato.Cms.Domain.Workflows.Documents
             {
                 MoveToSectionB(publishedRevision.Meeting);
             }
-            
+
+            EndExistingVotingLinksForDocument(publishedRevision.Document);
+            AddToActiveVotingPeriod(publishedRevision);
+
             return publishedRevision;
+        }
+
+        /// <summary>
+        /// Ends any existing voting periods for a document.
+        /// </summary>
+        /// <param name="document">The document to end existing voting periods for.</param>
+        private void EndExistingVotingLinksForDocument(Document document)
+        {
+            var existingVotingLinks = UnitOfWork.GetRepository<DocumentVotingLink>().Get(votingLink =>
+                votingLink.Revision.Document.Id == document.Id
+                && votingLink.VotingEnded > DateTime.Now);
+            foreach (var existingLink in existingVotingLinks)
+            {
+                existingLink.EndVoting();
+            }
+        }
+
+        /// <summary>
+        /// Adds the passed revision to the active voting period.
+        /// </summary>
+        /// <param name="publishedRevision">The revision to add to an active voting period.</param>
+        private void AddToActiveVotingPeriod(Revision publishedRevision)
+        {
+            var activeVotingPeriod = UnitOfWork.GetRepository<VotingPeriod>().Get(period =>
+                period.Meeting.Id == publishedRevision.Meeting.Id
+                && period.Active)
+                .FirstOrDefault();
+            if (activeVotingPeriod != null)
+            {
+                var votingLink = new DocumentVotingLink(publishedRevision.Id, activeVotingPeriod.Id,
+                    activeVotingPeriod.PeriodEnd);
+                UnitOfWork.GetRepository<DocumentVotingLink>().Save(votingLink);
+            }
         }
 
         /// <summary>
