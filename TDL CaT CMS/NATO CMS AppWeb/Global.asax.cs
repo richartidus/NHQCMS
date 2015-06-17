@@ -14,6 +14,7 @@ using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
 using Nato.Cms.App.Web.Filters.Authorization;
+using System.Web.Configuration;
 
 namespace Nato.Cms.App.Web
 {
@@ -43,7 +44,7 @@ namespace Nato.Cms.App.Web
             kernal.Bind<ILogger>().ToMethod(x =>
             {
                 var scope = x.Request.ParentRequest.Service.FullName;
-                var log = new NLogProxy(AppDomain.CurrentDomain.GetData("DataDirectory").ToString(), scope);
+                var log = new NLogProxy(WebConfigurationManager.AppSettings["LogFolder"], scope);
                 return log;
             });
 
