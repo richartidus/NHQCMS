@@ -654,6 +654,14 @@ BEGIN
 	AND M.Active=1
 
 	INSERT INTO @TempMeeting
+	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,107,@TDLCatId
+	FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
+	WHERE m.HostNationID =57
+	AND m.StartDate IS NOT NULL
+	AND m.StartDate IS NOT NULL
+	AND M.Active=1
+
+	INSERT INTO @TempMeeting
 	SELECT m.MeetingID,m.MeetingNumber,@DefaultDate,@DefaultDate,'',308,@TDLCatId
 	FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
 	WHERE m.HostNationID IS NULL
