@@ -647,7 +647,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             domainModel.Owner = documentOwner;
             domainModel.Version = model.Version;
-            domainModel.LastModifiedById = GetCurrentUser().CmsUser.Id;
             domainModel.RetirementDate = new DateTime(model.RetirementYear, 1, 1);
             domainModel.SourceReleaseDate = new DateTime(model.SourceReleaseDate, 1, 1);
         

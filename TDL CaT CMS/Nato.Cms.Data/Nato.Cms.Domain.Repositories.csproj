@@ -660,6 +660,10 @@
     <Compile Include="Migrations\201505291343084_PlatformOptionalDates.Designer.cs">
       <DependentUpon>201505291343084_PlatformOptionalDates.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201507160832020_RemoveLastModifiedByFromPlatform.cs" />
+    <Compile Include="Migrations\201507160832020_RemoveLastModifiedByFromPlatform.Designer.cs">
+      <DependentUpon>201507160832020_RemoveLastModifiedByFromPlatform.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1307,6 +1311,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201505291343084_PlatformOptionalDates.resx">
       <DependentUpon>201505291343084_PlatformOptionalDates.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201507160832020_RemoveLastModifiedByFromPlatform.resx">
+      <DependentUpon>201507160832020_RemoveLastModifiedByFromPlatform.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

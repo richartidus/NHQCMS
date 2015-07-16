@@ -9,7 +9,6 @@ namespace Nato.Cms.Data.ModelMapping
         {
             ToTable("Platform");
             HasKey(p => p.Id);
-            Property(p => p.LastModifiedById).IsRequired();
             Property(p => p.Name).IsRequired();
             Property(p => p.OwnerId).IsRequired();
             Property(p => p.ServiceId).IsRequired();

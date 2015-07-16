@@ -41,11 +41,6 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         public virtual DocumentOwner Owner { get; set; }
 
         /// <summary>
-        /// User to last modify the platform
-        /// </summary>
-        public virtual User LastModifiedBy { get; private set; }
-
-        /// <summary>
         /// Role of the platform
         /// </summary>
         public virtual PlatformRole Role { get; set; }
@@ -102,9 +97,6 @@ namespace Nato.Cms.Models.Domain.NTDLIP
 
         [ForeignKey("Owner")]
         public int OwnerId { get; private set; }
-
-        [ForeignKey("LastModifiedBy")]
-        public int LastModifiedById { get; set; }
 
         [ForeignKey("Role")]
         public int? PlatformRoleId { get; private set; }
