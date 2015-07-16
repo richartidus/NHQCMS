@@ -2,7 +2,7 @@
 
 @model IEnumerable<VotingPeriodViewModel>
 
-<table class="table">
+<table class="table sortable-table">
     <tr>
         <th>@Html.DisplayNameFor(model => model.First().StartDate)</th>
         <th>@Html.DisplayNameFor(model => model.First().EndDate)</th>
@@ -55,3 +55,10 @@
         });
     });
 </script>
+
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}
