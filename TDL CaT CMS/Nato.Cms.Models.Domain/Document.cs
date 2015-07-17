@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using Nato.Cms.Models.Domain.Exceptions;
+using System;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -174,7 +175,7 @@ namespace Nato.Cms.Models.Domain
         {
             CheckIsRevisable(meetingRaisedAt);
             var newRevisionNumber = Revisions.Any() ? Revisions.Count() : 0;
-            var newRevision = new Revision(newRevisionNumber, meetingRaisedAt, classification, releasability);
+            var newRevision = new Revision(DateTime.Now, newRevisionNumber, meetingRaisedAt, classification, releasability);
             Revisions.Add(newRevision);
 
             return newRevision;
