@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Tests
         /// <summary>
         /// The date that a revision was approved for.
         /// </summary>
-        public DateTime RevisionApproivedDate 
+        public static DateTime RevisionApproivedDate 
         {
             get { return new DateTime(1998, 12, 24); }
         }
@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Tests
             var meeting = new Meeting(meetingNumber, meetingStart, meetingEnd, new Group("Test Group"), meetingId);
             var classification = new Classification("Test Classification", true);
             var releasability = new Releasability("Test Releasability");
-            var revisionUnderTest = new Revision(revisionNumber, meeting, classification, releasability);
+            var revisionUnderTest = new Revision(RevisionApproivedDate, revisionNumber, meeting, classification, releasability);
 
             return revisionUnderTest;
         }
