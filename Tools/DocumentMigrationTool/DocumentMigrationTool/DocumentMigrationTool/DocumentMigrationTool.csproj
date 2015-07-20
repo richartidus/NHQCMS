@@ -46,21 +46,17 @@
     <Reference Include="Microsoft.SharePoint.Client.Runtime, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
       <Private>True</Private>
     </Reference>
-    <Reference Include="Nato.Cms.Common, Version=1.0.0.30790, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\TDL CaT CMS\Nato.Cms.Data\bin\Release\Nato.Cms.Common.dll</HintPath>
+    <Reference Include="Nato.Cms.Common">
+      <HintPath>references\Nato.Cms.Common.dll</HintPath>
     </Reference>
-    <Reference Include="Nato.Cms.Domain.Repositories, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\TDL CaT CMS\Nato.Cms.Data\bin\Release\Nato.Cms.Domain.Repositories.dll</HintPath>
+    <Reference Include="Nato.Cms.Domain.Repositories">
+      <HintPath>references\Nato.Cms.Domain.Repositories.dll</HintPath>
     </Reference>
-    <Reference Include="Nato.Cms.Models.Domain, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\TDL CaT CMS\Nato.Cms.Data\bin\Release\Nato.Cms.Models.Domain.dll</HintPath>
+    <Reference Include="Nato.Cms.Models.Domain">
+      <HintPath>references\Nato.Cms.Models.Domain.dll</HintPath>
     </Reference>
-    <Reference Include="Nato.Cms.SharePoint, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\TDL CaT CMS\Nato.Cms.SharePoint\bin\Release\Nato.Cms.SharePoint.dll</HintPath>
+    <Reference Include="Nato.Cms.SharePoint">
+      <HintPath>references\Nato.Cms.SharePoint.dll</HintPath>
     </Reference>
     <Reference Include="NLog, Version=3.2.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
