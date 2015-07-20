@@ -75,8 +75,14 @@ namespace DocumentMigrationTool
             }
             finally
             {
-                m_sharePointContext.Dispose();
-                m_logStream.Close();
+                if (m_sharePointContext != null)
+                {
+                    m_sharePointContext.Dispose();
+                }
+                if (m_logStream != null)
+                {
+                    m_logStream.Close();
+                }
             }
 
             Console.ResetColor();
