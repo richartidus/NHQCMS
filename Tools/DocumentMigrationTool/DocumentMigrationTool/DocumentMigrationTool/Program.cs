@@ -53,17 +53,33 @@ namespace DocumentMigrationTool
 
                 WriteSuccessString("Done");
             }
+            catch (ServerException spException)
+            {
+                Console.BackgroundColor = ConsoleColor.Red;
+                Console.ForegroundColor = ConsoleColor.White;
+
+                Console.WriteLine(spException.Message);
+                Console.WriteLine("HRESULT: {0}", spException.HResult);
+                Console.WriteLine("Server error code: {0}", spException.ServerErrorCode);
+                Console.WriteLine("Server error details: {0}", spException.ServerErrorDetails);
+                Console.WriteLine("Server error trace correlation ID: {0}", spException.ServerErrorTraceCorrelationId);
+                Console.WriteLine("Server error type name: {0}", spException.ServerErrorTypeName);
+                Console.WriteLine("Server error value: {0}", spException.ServerErrorValue);
+                Console.WriteLine("Server stack trace: {0}", spException.ServerStackTrace);
+            }
             catch (Exception exception)
             {
-                m_sharePointContext.Dispose();
-                m_logStream.Close();
-
                 Console.BackgroundColor = ConsoleColor.Red;
                 Console.ForegroundColor = ConsoleColor.White;
                 Console.WriteLine(exception.Message);
-                Console.ResetColor();
+            }
+            finally
+            {
+                m_sharePointContext.Dispose();
+                m_logStream.Close();
             }
 
+            Console.ResetColor();
             Console.Write("Press enter to exit.");
             Console.ReadLine();
         }
