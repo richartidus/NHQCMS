@@ -9,6 +9,7 @@ using Nato.Cms.Models.Domain;
 using User = Nato.Cms.Models.Domain.User;
 using System.Web;
 using Nato.Cms.Domain.Repositories;
+using System.Configuration;
 
 namespace DocumentMigrationTool
 {
@@ -52,17 +53,39 @@ namespace DocumentMigrationTool
 
                 WriteSuccessString("Done");
             }
+            catch (ServerException spException)
+            {
+                Console.BackgroundColor = ConsoleColor.Red;
+                Console.ForegroundColor = ConsoleColor.White;
+
+                Console.WriteLine(spException.Message);
+                Console.WriteLine("HRESULT: {0}", spException.HResult);
+                Console.WriteLine("Server error code: {0}", spException.ServerErrorCode);
+                Console.WriteLine("Server error details: {0}", spException.ServerErrorDetails);
+                Console.WriteLine("Server error trace correlation ID: {0}", spException.ServerErrorTraceCorrelationId);
+                Console.WriteLine("Server error type name: {0}", spException.ServerErrorTypeName);
+                Console.WriteLine("Server error value: {0}", spException.ServerErrorValue);
+                Console.WriteLine("Server stack trace: {0}", spException.ServerStackTrace);
+            }
             catch (Exception exception)
             {
-                m_sharePointContext.Dispose();
-                m_logStream.Close();
-
                 Console.BackgroundColor = ConsoleColor.Red;
                 Console.ForegroundColor = ConsoleColor.White;
                 Console.WriteLine(exception.Message);
-                Console.ResetColor();
+            }
+            finally
+            {
+                if (m_sharePointContext != null)
+                {
+                    m_sharePointContext.Dispose();
+                }
+                if (m_logStream != null)
+                {
+                    m_logStream.Close();
+                }
             }
 
+            Console.ResetColor();
             Console.Write("Press enter to exit.");
             Console.ReadLine();
         }
@@ -336,8 +359,7 @@ namespace DocumentMigrationTool
         #region Helpers
         static void VerifySite()
         {
-            Console.Write("URL of the top-level SharePoint site: ");
-            var enteredUrl = Console.ReadLine();
+            var enteredUrl = ConfigurationManager.AppSettings["SharePoint_Site_Url"];
 
             if (!Uri.TryCreate(enteredUrl, UriKind.Absolute, out m_sharePointAddress))
             {
@@ -373,8 +395,7 @@ namespace DocumentMigrationTool
 
         static FormsAuthenticationLoginInfo GetFormsAuthenticationLoginInfo()
         {
-            Console.Write("Enter CMS_System account password: ");
-            var systemAccountPassword = ReadPassword();
+            var systemAccountPassword = ConfigurationManager.AppSettings["CMS_System_Password"];
 
             var loginInfo = new FormsAuthenticationLoginInfo(SYSTEM_ACCOUNT_USERNAME, systemAccountPassword);
             return loginInfo;
@@ -394,38 +415,6 @@ namespace DocumentMigrationTool
             Console.WriteLine("=== {0} ===", title);
             Console.WriteLine(new string('=', title.Length + (4 * 2)));
             Console.ResetColor();
-        }
-
-        /// <summary>
-        /// http://stackoverflow.com/questions/3404421/password-masking-console-application
-        /// </summary>
-        /// <returns>Password string.</returns>
-        static string ReadPassword()
-        {
-            var key = default(ConsoleKeyInfo);
-            var password = string.Empty;
-
-            do
-            {
-                key = Console.ReadKey(true);
-
-                // Backspace Should Not Work
-                if (key.Key != ConsoleKey.Backspace && key.Key != ConsoleKey.Enter)
-                {
-                    password += key.KeyChar;
-                    Console.Write("*");
-                }
-                else
-                {
-                    if (key.Key == ConsoleKey.Backspace && password.Length > 0)
-                    {
-                        password = password.Substring(0, (password.Length - 1));
-                        Console.Write("\b \b");
-                    }
-                }
-            } while (key.Key != ConsoleKey.Enter);
-
-            return password;
         }
         #endregion
 
