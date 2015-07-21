@@ -63,7 +63,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// The draft is published to Share Point.
         /// The published file is then converted to PDF.
         /// The <see cref="RevisionStatus"/> is then set to Approved.
-        /// The published date of the draft document is then set not now.
+        /// The published date of the draft document is then set to now.
         /// The <see cref="Revision"/> is then saved.
         /// </summary>
         /// <returns>The revision that has been published.</returns>
