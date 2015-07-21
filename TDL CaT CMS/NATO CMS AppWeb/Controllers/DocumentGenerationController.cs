@@ -338,7 +338,6 @@ namespace Nato.Cms.App.Web.Controllers
                     TargetEdition = edition
                 };
 
-                var documentGeneratedResults = m_documentsService.GenerateNewChangeProposal(changeProposalModel,sharePointFactory.GetSharePointContext());
 
                 var newDocumentId = default(int);
                 if (model.CreateTemplate)
