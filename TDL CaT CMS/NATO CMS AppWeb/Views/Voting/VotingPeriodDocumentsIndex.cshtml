@@ -11,6 +11,8 @@
 
 <h2>@ViewBag.Title</h2>
 
+@Html.ValidationMessage("noVotesCasted")
+
 <div class="row-fluid">
     <div class="form-inline">
         @Html.ActionLink("New Voting Period", "NewVotingPeriod", new { groupId = Model.GroupId }, new { @class = "btn btn-primary",style="margin-right:30px" })

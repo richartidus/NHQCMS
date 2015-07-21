@@ -343,23 +343,17 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="model"></param>
-        /// <returns></returns>
         [HttpPost]
         public ActionResult ActiveVotingPeriodIndex(ActiveVotingPeriodViewModel model)
         {
-            Session.Add("confirmvote", model);
-            return RedirectToAction("ConfirmVotes", new { groupId = model.GroupId });
+            if (model.VotedMovementIds == null)
+            {
+                ModelState.AddModelError("noVotesCasted", "You must cast votes to be able to proceed");
+                return View("VotingPeriodDocumentsIndex", new { groupId = model.GroupId });
+            }
+            return View("ConfirmVotes", model);
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="model"></param>
-        /// <returns></returns>
         [HttpPost]
         public ActionResult ConfirmVotes(ActiveVotingPeriodViewModel model)
         {
