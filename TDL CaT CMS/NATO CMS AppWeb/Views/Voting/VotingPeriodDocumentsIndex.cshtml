@@ -5,9 +5,11 @@
     ViewBag.Title = string.Format("Voting Management for {0}", Model.GroupName);
 }
 
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+
 <h2>@ViewBag.Title</h2>
-
-
 
 <div class="row-fluid">
     <div class="form-inline">
@@ -55,3 +57,4 @@
         });
     });
 </script>
+
