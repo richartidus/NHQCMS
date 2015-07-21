@@ -258,9 +258,9 @@
         <td><span id="actionFreeText"><button class="btn btn-default btn-xs freeText" id="{{comment}}" data-ident="Report_Action" data-toggle="modal" data-target="#freeTextModal">Insert Meeting Comments</button></span></td>
         <td>
             <select id="actionStatus{{action-status-id}}" class="MeetingActionStatus" data-meeting-action-status-id="{{data-action-status-id}}">
-                <option class="Discussed">Discussed</option>
-                <option class="NotDiscussed">Not Discussed</option>
-                <option class="Revisited">Revisited</option>
+                <option class="Discussed">Closed</option>
+                <option class="NotDiscussed">Open</option>
+                <option class="Revisited">Revisit</option>
             </select>
         </td>
         <td><input type="checkbox" {{checked}} class="AddActionToNextAgenda" data-reference-id="{{reference-id}}" /></td>
@@ -276,9 +276,9 @@
         <td><button class="btn btn-xs btn-default ActionItemEdit" data-toggle="modal" data-target="#newActionItem" data-edit-reference-id="{{edit-action-item}}">Edit</button></td>
         <td>
             <select id="actionItemStatus{{action-item-status-id}}" class="MeetingActionItemStatus" data-meeting-action-item-status-id="{{data-action-item-status-id}}">
-                <option class="Discussed">Discussed</option>
-                <option class="NotDiscussed">Not Discussed</option>
-                <option class="Revisited">Revisited</option>
+                <option class="Discussed">Closed</option>
+                <option class="NotDiscussed">Open</option>
+                <option class="Revisited">Revisit</option>
             </select>
         </td>
         @*<td><button class="btn btn-xs btn-danger ActionItemDelete" data-toggle="modal" data-target="#deleteActionItem" data-reference-id="{{delete-action-item}}">Delete</button></td>*@
