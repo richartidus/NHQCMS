@@ -23,7 +23,8 @@ namespace Nato.Cms.App.Web.Tests
 
         /// <summary>
         /// There should be a method that returns a JSON representation of all the 
-        /// Section Headers for a given report.
+        /// 
+        /// s for a given report.
         /// </summary>
         [TestMethod]
         public void Report_Returns_List_Of_Section_Headers_Based_On_Report_Id()
