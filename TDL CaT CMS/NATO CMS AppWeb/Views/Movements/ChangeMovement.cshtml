@@ -8,8 +8,7 @@
         {
             @Html.AntiForgeryToken()
 
-            
-            @Html.HiddenFor(m=>m.ChangeProposalId);
+            @Html.HiddenFor(m=>m.ChangeProposalId)
             <div class="form-horizontal">
                 <hr/>
                 @Html.ValidationSummary(true, "Unable to create Movement.", new {@class = "alert alert-danger"}, "strong")
@@ -37,16 +36,6 @@
             </div>             
         }
     </div>
-    
-
-    @section Scripts {
-        <script type="text/javascript">
-            $(document).ready((function () {
-                $(".datepicker").datepicker({ dateFormat: 'dd/mm/yy' });
-            }));
-        </script>
-    }
-
 }
 else
 {
