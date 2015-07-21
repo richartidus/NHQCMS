@@ -41,11 +41,23 @@ namespace Nato.Cms.App.Web.Tests
         /// Given a revision, ensure that the time can be set when the revision is approved.
         /// </summary>
         [TestMethod]
-        public void Revision_MustBeCreatedWithDateTime_TimeIsSet()
+        public void Approve_MustBeCreatedWithDateTime_TimeIsSet()
         {
             var revisionUnderTest = GetARevisionObject();
-            revisionUnderTest.SetApprovedDate(ApprovedRevisionDate);
+            revisionUnderTest.Approve(ApprovedRevisionDate);
             Assert.AreEqual(ApprovedRevisionDate, revisionUnderTest.ApprovedDate);
+        }
+
+        /// <summary>
+        /// Given a revision, ensure that when the revision is approved, that the <see cref="RevisionStatus"/>
+        /// is set to Approved.
+        /// </summary>
+        [TestMethod]
+        public void Approve_SetsStatus_StatusSetToApproved()
+        {
+            var revisionUnderTest = GetARevisionObject();
+            revisionUnderTest.Approve(ApprovedRevisionDate);
+            Assert.AreEqual(RevisionStatus.Approved, revisionUnderTest.Status);
         }
     }
 }
