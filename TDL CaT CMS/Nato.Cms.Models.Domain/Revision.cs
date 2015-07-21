@@ -130,7 +130,7 @@ namespace Nato.Cms.Models.Domain
 
         /// <summary>
         /// Sets the date the revision was approved.
-        /// As this date is set when the <see cref="RevisionStatus"/> is set to approved, the <see cref="Status"/>
+        /// As the date is set when the <see cref="RevisionStatus"/> is set to approved, the <see cref="Status"/>
         /// is also set to Approved.
         /// </summary>
         /// <param name="approvedDate">The date that the revision was approved.</param>
