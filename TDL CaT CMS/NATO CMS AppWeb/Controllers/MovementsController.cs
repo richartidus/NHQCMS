@@ -42,9 +42,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Sections =  sections,
                     ChangeProposalId = changeProposal.Id,
                     ChangeProposalName = changeProposal.DocumentNumber,
-                    MovedTime = DateTime.UtcNow,                    
                     Meetings = meetings,
-                  
                 };
             }
             else
@@ -131,7 +129,9 @@ namespace Nato.Cms.App.Web.Controllers
             model.Sections = BuildSectionSelectList();
             model.Meetings = 
                  new SelectList(GetRepository<Meeting>().Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End),"Id","Number");
- 
+
+            // Set the date and time of the Movement Record.
+            model.MovedTime = DateTime.Now;
 
             if (ModelState.IsValid)
             {
