@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Tests
         /// <summary>
         /// The date that a revision was approved for.
         /// </summary>
-        public static DateTime RevisionApproivedDate 
+        public static DateTime ApprovedRevisionDate
         {
             get { return new DateTime(1998, 12, 24); }
         }
@@ -32,19 +32,20 @@ namespace Nato.Cms.App.Web.Tests
             var meeting = new Meeting(meetingNumber, meetingStart, meetingEnd, new Group("Test Group"), meetingId);
             var classification = new Classification("Test Classification", true);
             var releasability = new Releasability("Test Releasability");
-            var revisionUnderTest = new Revision(RevisionApproivedDate, revisionNumber, meeting, classification, releasability);
+            var revisionUnderTest = new Revision(revisionNumber, meeting, classification, releasability);
 
             return revisionUnderTest;
         }
 
         /// <summary>
-        /// Given a revision, ensure that the time is set.
+        /// Given a revision, ensure that the time can be set when the revision is approved.
         /// </summary>
         [TestMethod]
         public void Revision_MustBeCreatedWithDateTime_TimeIsSet()
         {
             var revisionUnderTest = GetARevisionObject();
-            Assert.AreEqual(new DateTime(1998, 12, 24), revisionUnderTest.ApprovedDate);
+            revisionUnderTest.SetApprovedDate(ApprovedRevisionDate);
+            Assert.AreEqual(ApprovedRevisionDate, revisionUnderTest.ApprovedDate);
         }
     }
 }

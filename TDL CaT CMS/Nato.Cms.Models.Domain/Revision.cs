@@ -114,19 +114,26 @@ namespace Nato.Cms.Models.Domain
         /// that the revision belongs to, the Classification, Releasability and the Id which
         /// is passed to the base constructor <see cref="DataStoreEntityBase"/>.
         /// </summary>
-        /// <param name="approvedDate">The UTC now time and date. A Revision is only approved when this is called.</param>
         /// <param name="revsionNumber">Containing the new revision of the <see cref="Document"/>.</param>
         /// <param name="meeting">The Meeting object that this Revision of the Document belongs to.</param>
         /// <param name="classification">The Classification for this Document's revision.</param>
         /// <param name="releasability">The Releasability of the Document.</param>
         /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
-        public Revision(DateTime approvedDate, int revsionNumber, Meeting meeting, Classification classification, Releasability releasability,int id = default (int))
+        public Revision(int revsionNumber, Meeting meeting, Classification classification, Releasability releasability,int id = default (int))
             : base(id)
         {          
             Meeting = meeting;
             RevisionNumber = revsionNumber;
             Classification = classification;
             Releasability = releasability;
+        }
+
+        /// <summary>
+        /// Sets the date the revision was approved.
+        /// </summary>
+        /// <param name="approvedDate">The date that the revision was approved.</param>
+        public void SetApprovedDate(DateTime approvedDate)
+        {
             ApprovedDate = approvedDate;
         }
 
