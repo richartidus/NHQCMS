@@ -1,3 +1,4 @@
+@using DocumentFormat.OpenXml.Office.CustomUI
 @using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.UserViewModel
 @{
@@ -37,6 +38,10 @@
         <tr>
             <th>Name</th>
             <th>User Type</th>
+            @if (Model.IsCurrentUser)
+            {
+                <th>Email Notifications</th>
+            }
             <th style="width: 300px;" class="dt-no-sort"></th>
         </tr>
         </thead>
@@ -48,10 +53,14 @@
             <tr>
                 <td>@Html.DisplayName(item.Group.Name)</td>
                 <td>@roleName</td>
+                @if (Model.IsCurrentUser)
+                {
+                    <td>@Html.CheckBoxFor(m=>item.RecieveEmailNotifications,new{data_toggle="toggle"})</td>
+                }
                 <td style="text-align: right;">
                     @if (Model.IsCurrentUser)
                     {
-                        @Html.ActionLink("Remove Group", "Remove", "Group", new { id = item.Group.Id }, new { @class = "btn btn-sm btn-danger" })
+                        @Html.ActionLink("Remove Group", "Remove", "Group", new {id = item.Group.Id}, new {@class = "btn btn-sm btn-danger"})
                     }
                 </td>
             </tr>
@@ -59,3 +68,8 @@
         </tbody>
     </table>
 </div>
+
+@section styles
+{@Styles.Render("~/Content/bootstraptoggle")}
+@section scripts
+{@Scripts.Render("~/bundles/bootstraptoggle")}
