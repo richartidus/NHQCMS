@@ -15,7 +15,7 @@ namespace Nato.Cms.Models.Domain
     public enum GroupType:byte
     {
         /// <summary>
-        /// For groups that have a type that does not match anyother criteria
+        /// For groups that have a type that does not match any other criteria
         /// </summary>
         [Display(Name ="None")]
         None=0,
