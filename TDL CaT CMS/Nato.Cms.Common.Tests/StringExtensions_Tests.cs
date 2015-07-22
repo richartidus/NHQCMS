@@ -10,6 +10,11 @@ namespace Nato.Cms.Common.Tests
     public class StringExtensions_Tests
     {
         /// <summary>
+        /// A null string for use in tests.
+        /// </summary>
+        private const string NULL_STRING = null;
+
+        /// <summary>
         /// Tests if the contains extension works with up and lower case values
         /// </summary>
         [TestMethod]
@@ -82,8 +87,38 @@ namespace Nato.Cms.Common.Tests
         [TestMethod]
         public void IsWhiteSpace_Null_Test()
         {
-            const string NULL_STRING = null;
             Assert.IsFalse(NULL_STRING.IsWhiteSpace());
+        }
+
+        /// <summary>
+        /// Ensures that TrimIfNotNull returns a trimmed string when a valid string is passed.
+        /// </summary>
+        [TestMethod]
+        public void TrimIfNotNull_TrimmableString_Test()
+        {
+            const string EXPECTED_VALUE = "Sample value.";
+
+            var untrimmedValues = new[]
+            {
+                "     Sample value.      ",
+                "\nSample value.",
+                "\r\t\nSample value.\r",
+                "      Sample value."
+            };
+
+            foreach (var untrimmedValue in untrimmedValues)
+            {
+                Assert.AreEqual(EXPECTED_VALUE, untrimmedValue.TrimIfNotNull());
+            }
+        }
+
+        /// <summary>
+        /// Ensures that TrimIfNotNull returns null if null is passed in.
+        /// </summary>
+        [TestMethod]
+        public void TrimIfNotNull_NullString_Test()
+        {
+            Assert.AreEqual(null, NULL_STRING.TrimIfNotNull());
         }
     }
 }

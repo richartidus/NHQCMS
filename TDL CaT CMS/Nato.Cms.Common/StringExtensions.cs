@@ -32,5 +32,20 @@ namespace Nato.Cms.Common
         {
             return source != null && string.IsNullOrWhiteSpace(source);
         }
+
+        /// <summary>
+        /// Trims a string if it is not null.
+        /// </summary>
+        /// <param name="source">String to trim whitespace from.</param>
+        /// <returns>Source string without whitespace.</returns>
+        public static string TrimIfNotNull(this string source)
+        {
+            if (source != null)
+            {
+                source = source.Trim();
+            }
+
+            return source;
+        }
     }
 }
