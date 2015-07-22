@@ -15,6 +15,7 @@ using System.Web;
 using System.Web.Mvc;
 using System.Web.Routing;
 using System.Linq;
+using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -77,6 +78,25 @@ namespace Nato.Cms.App.Web.Tests
             };
         }
 
+        /// <summary>
+        /// Provides a view model with the option to specify the vote.
+        /// </summary>
+        /// <returns></returns>
+        private static ActiveVotingPeriodViewModel CreateActiveVotingPeriodViewModel(int vote1, int vote2)
+        {
+            var model = new ActiveVotingPeriodViewModel 
+            { 
+                VotedMovementIds = new Dictionary<int, int>(),
+                Documents = new Dictionary<int,VotingDocumentData>()
+            };
+
+            model.VotedMovementIds.Add(1, vote1);
+            model.VotedMovementIds.Add(2, vote2);
+            model.Documents.Add(1, new VotingDocumentData());
+            model.Documents.Add(2, new VotingDocumentData());
+            return model;
+        }
+
         [TestMethod]
         public void IndexTest()
         {
@@ -137,8 +157,6 @@ namespace Nato.Cms.App.Web.Tests
             Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpResult.StatusCode);
         }
 
-
-
         [TestMethod]
         public void EditPeriodGetTest()
         {
@@ -162,19 +180,71 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
+        /// Simple test.
         /// When clicking "Cast Vote", ensure that at least one item has a vote selected.
         /// If not, then there should be an error returned to the user.
         /// </summary>
         [TestMethod]
-        public void ActiveVotingPeriodIndex_ShouldEnsureThatVotesHaveBeenCasted_ReturnsError()
+        public void SubmitActiveVotingPeriodIndex_ShouldEnsureThatVotesHaveBeenCasted_ReturnsError()
         {
-            var model = new ActiveVotingPeriodViewModel { GroupId = 6 };
-            _controller.ActiveVotingPeriodIndex(model);
+            var model = CreateActiveVotingPeriodViewModel(0, 0); // 0 = no vote casted.
+            _controller.SubmitActiveVotingPeriodIndex(model);
 
             var actual = _controller.ViewData.ModelState.GetErrorMessageForKey("noVotesCasted");
 
-            Assert.AreEqual("You must cast votes to be able to proceed", actual);
+            Assert.AreEqual("You must cast at least 1 vote to continue", actual);
         }
 
+
+        /// <summary>
+        /// Given one of two tests, the no votes casted error should not be thrown.
+        /// The test will fail if the model state contains an error with the key noVotesCasted.
+        /// </summary>
+        [TestMethod]
+        public void SubmitActiveVotingPeriodIndex_AllowsPartialVoting_DoesNotHaveNoVotesCastedError()
+        {
+            var model = CreateActiveVotingPeriodViewModel(0, 2); // 2 = B vote casted.
+            _controller.SubmitActiveVotingPeriodIndex(model);
+            try
+            {
+                var actual = _controller.ViewData.ModelState.GetErrorMessageForKey("noVotesCasted");
+                Assert.Fail("Votes were casted but the no votes casted error was observed.");
+            }
+            catch(NullReferenceException)
+            {
+                // Nothing to do here, expected behavior was observed.
+            }
+        }
+
+        /// <summary>
+        /// Given a list of Change Proposals with votes <see cref="ActiveVotingPeriodViewModel"/>
+        /// Return only the Change Proposals with votes.
+        /// </summary>
+        [TestMethod]
+        public void RemoveChangeProposalsWithNoVotes_OnlyShowVotedOnChangeProposals_ReturnsFilterdList()
+        {
+            // There is only one valid vote here (0 is not a valid vote, but 2 (B) is).
+            var model = CreateActiveVotingPeriodViewModel(0, 2);
+            var numberOfValidVotes = 1;
+            var result = _controller.SubmitActiveVotingPeriodIndex(model) as ViewResult;
+            var actual = result.ViewData.Model as ActiveVotingPeriodViewModel;
+
+            Assert.AreEqual(numberOfValidVotes, actual.VotedMovementIds.Count());
+        }
+
+        /// <summary>
+        /// If there are no documents that can be voted on, and a request is made to make a vote,
+        /// then the system should handle this request and return an error to the user.
+        /// </summary>
+        [TestMethod]
+        public void SubmitActiveVotingPeriodIndex_ReturnsErrorOnNoChangeProposals_HandlesNoDocuments()
+        {
+            var model = new ActiveVotingPeriodViewModel();
+            _controller.SubmitActiveVotingPeriodIndex(model);
+
+            var actual = _controller.ViewData.ModelState.GetErrorMessageForKey("noDocuments");
+
+            Assert.AreEqual("There are no documents to vote on", actual);
+        }
     }
 }
