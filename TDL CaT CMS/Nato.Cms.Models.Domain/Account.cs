@@ -133,6 +133,11 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Whether user wants to receive notifications from this  
+        /// </summary>
+        public bool RecieveEmailNotifications { get; set; }
+
+        /// <summary>
         /// Creates a new Account.
         /// </summary>
         public Account() { }
