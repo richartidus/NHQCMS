@@ -12,6 +12,7 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class AccessRequestViewModel : IAccessRequest
     {
+        #region Properties
         /// <summary>
         /// The ID of the group the user is requesting an account in.
         /// </summary>
@@ -191,6 +192,15 @@ namespace Nato.Cms.App.Web.Models
         public int? AssociatedBodyId { get; set; }
 
         /// <summary>
+        /// The reason the user is requesting access.
+        /// </summary>
+        [Required]
+        [DisplayName("Reason for Request")]
+        public string Reason { get; set; }
+        #endregion
+
+        #region SelectLists
+        /// <summary>
         /// List of groups for group drop-down.
         /// </summary>
         public SelectList Groups { get; set; }
@@ -224,5 +234,6 @@ namespace Nato.Cms.App.Web.Models
         /// List of support staff for the support staff drop-down.
         /// </summary>
         public SelectList SupportStaffs { get; set; }
+        #endregion
     }
 }
