@@ -42,7 +42,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 UserType = Account.Roles.User,
                 GroupId = GetSampleGroups()[0].Id,
                 Email = "Ben.Newman@borwell.com",
-                Phone = "441684377980"
+                Phone = "441684377980",
+                Reason = "Sample reason."
             };
 
             return validRequest;
