@@ -42,7 +42,8 @@ namespace Nato.Cms.App.Web.Helpers
                 User = requestingUser,
                 Group = requestedGroup,
                 Status = pendingStatus,
-                Role = model.UserType
+                Role = model.UserType,
+                RequestReason = model.Reason
             };
 
             unitOfWork.GetRepository<Account>().Save(pendingAccount);
