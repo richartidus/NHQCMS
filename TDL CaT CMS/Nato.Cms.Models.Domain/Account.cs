@@ -133,6 +133,12 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// The users reason for requesting access to the group.
+        /// Set to null if account has been activated.
+        /// </summary>
+        public string RequestReason { get; set; }
+
+        /// <summary>
         /// Creates a new Account.
         /// </summary>
         public Account() { }

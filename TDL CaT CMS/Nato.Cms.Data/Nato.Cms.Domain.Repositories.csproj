@@ -664,6 +664,10 @@
     <Compile Include="Migrations\201507160832020_RemoveLastModifiedByFromPlatform.Designer.cs">
       <DependentUpon>201507160832020_RemoveLastModifiedByFromPlatform.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201507221003555_AddRequestReasonToAccount.cs" />
+    <Compile Include="Migrations\201507221003555_AddRequestReasonToAccount.Designer.cs">
+      <DependentUpon>201507221003555_AddRequestReasonToAccount.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1314,6 +1318,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201507160832020_RemoveLastModifiedByFromPlatform.resx">
       <DependentUpon>201507160832020_RemoveLastModifiedByFromPlatform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201507221003555_AddRequestReasonToAccount.resx">
+      <DependentUpon>201507221003555_AddRequestReasonToAccount.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
