@@ -281,7 +281,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             Assert.AreEqual(Account.Roles.User, passedAccount.Role);
             Assert.AreEqual(false, passedAccount.Approved);
             Assert.AreEqual(false, passedAccount.Activated);
-            Assert.IsNull(passedAccount.AccountRejection);
         }
 
         /// <summary>

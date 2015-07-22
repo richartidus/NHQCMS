@@ -49,7 +49,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Notification>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<VotingPeriod>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DocumentVotingLink>>().Object);
-            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AccountRejection>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<VotingHistory>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<File>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<SectionHeader>>().Object);
