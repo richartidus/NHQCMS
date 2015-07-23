@@ -33,7 +33,14 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
         /// <returns>The user if the passed key exists, null otherwise.</returns>
         public MembershipUser GetUser(object providerUserKey)
         {
-            return Membership.GetUser(providerUserKey);
+            var membershipUser = default(MembershipUser);
+
+            if (providerUserKey != null)
+            {
+                membershipUser = Membership.GetUser(providerUserKey);
+            }
+
+            return membershipUser;
         }
 
         /// <summary>
