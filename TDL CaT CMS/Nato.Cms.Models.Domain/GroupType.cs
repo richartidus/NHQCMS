@@ -29,8 +29,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// For groups at the CaT level
         /// </summary>
-        [Display(Name = "CaT Level")]
-        
+        [Display(Name = "CaT Level")]        
         CATLevel=3,
 
         /// <summary>
