@@ -45,10 +45,10 @@ namespace Nato.Cms.Models.Domain
         NHQC3S=4,
 
         /// <summary>
-        /// For ISTAM group
+        /// For IMS group
         /// </summary>
-        [Display(Name = "ISTAM")]
-        ISTAM=5,
+        [Display(Name = "IMS")]
+        IMS=5,
 
     }
 }
