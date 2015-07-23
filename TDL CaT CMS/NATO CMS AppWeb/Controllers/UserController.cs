@@ -658,21 +658,14 @@ namespace Nato.Cms.App.Web.Controllers
                         var email = GetRejectionEmail(rejectedAccount, userRejecting, model.Reason);
 
                         var rejectedUser = rejectedAccount.User;
-                        var isUsersLastAccount = rejectedUser.Accounts.Count == 1;
-
+                        
                         GetRepository<Account>().Delete(rejectedAccount.Id);
 
-                        if (isUsersLastAccount)
+                        if (rejectedUser.AspNetMembershipId == null)
                         {
-                            var membershipUser = MembershipService.GetUser(rejectedUser.AspNetMembershipId);
                             GetRepository<User>().Delete(rejectedUser.Id);
-
-                            if (membershipUser != null)
-                            {
-                                MembershipService.DeleteUser(membershipUser.UserName);
-                            }
                         }
-                        
+                                                
                         m_mailHandler.SendMessage(email);
 
                         transaction.Commit();
