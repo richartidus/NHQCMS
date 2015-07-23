@@ -22,9 +22,11 @@ else
             <tr>
                 <th>Title</th>
                 <th>Document Number</th>
+                <th>Status</th>
                 <th>Owner</th>
                 <th>Document Type</th>
                 <th>Classification</th>
+                
             </tr>
         </thead>
         <tbody>
@@ -33,9 +35,11 @@ else
                 <tr>
                     <td>@Html.ActionLink(draft.Title, "Document", new { id = draft.DocumentId })</td>
                     <td>@draft.DocumentNumber</td>
+                    <td>@Html.DisplayFor(m => draft.Status)</td>
                     <td>@draft.Owner</td>
                     <td>@draft.Type</td>
                     <td>@draft.Classification</td>
+                 
                 </tr>
             }
         </tbody>

@@ -31,7 +31,12 @@ namespace Nato.Cms.App.Web.Models
         /// The type of paper the document is.
         /// </summary>
         public string Type { get; set; }
-   
+
+        /// <summary>
+        /// Status of the revision
+        /// </summary>
+        public RevisionStatus Status { get; set; }
+    
         /// <summary>
         /// The classification of the document.
         /// </summary>

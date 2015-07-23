@@ -517,6 +517,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Classification = revision.Classification.Name,
                 Owner = revision.Document.Originator.Abbreviation,
                 Type = revision.Document.Type.Name,
+                Status = revision.Status
             });
 
             return viewModels;
