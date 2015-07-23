@@ -668,7 +668,13 @@ namespace Nato.Cms.App.Web.Controllers
 
                         if (isUsersLastAccount)
                         {
+                            var membershipUser = MembershipService.GetUser(rejectedUser.AspNetMembershipId);
                             GetRepository<User>().Delete(rejectedUser.Id);
+
+                            if (membershipUser != null)
+                            {
+                                MembershipService.DeleteUser(membershipUser.UserName);
+                            }
                         }
                         
                         m_mailHandler.SendMessage(email);
