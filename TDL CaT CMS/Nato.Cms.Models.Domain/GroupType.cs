@@ -1,17 +1,12 @@
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
     /// Enum of different document number generation methods possible
     /// </summary>
-    [DefaultValue(GroupType.CATLevel)]
+    [DefaultValue(CATLevel)]
     public enum GroupType:byte
     {
         /// <summary>
