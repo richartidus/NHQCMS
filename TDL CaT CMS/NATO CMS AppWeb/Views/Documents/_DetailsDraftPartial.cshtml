@@ -1,4 +1,5 @@
 @using Microsoft.SharePoint.Client
+@using Nato.Cms.App.Web.Models.Documents
 @using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.Documents.DocumentsDraftViewModel
 
@@ -118,7 +119,9 @@
                 <span><!-- Empty span to space buttons out. --></span>
                 @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..." })
                 <span><!-- Empty span to space buttons out. --></span>
-                @Html.ActionLink("Reject", "RejectDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+                @*@Html.ActionLink("Reject", "RejectDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })*@
+                <button type="button" class="btn btn-default" data-toggle="modal" data-target="#reject-draft-modal">Reject</button>
+                @Html.Partial("_RejectDraftModalPartial", new DraftRejectionViewModel())
             }
         }
         else if (Model.CheckedOutToCurrentUser)

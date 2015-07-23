@@ -1,0 +1,39 @@
+@model Nato.Cms.App.Web.Models.Documents.DraftRejectionViewModel
+<div id="reject-draft-modal" class="modal modal-vcenter">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Reject Draft Revision</h4>
+            </div>
+            @using (Html.BeginForm("RejectDraft", "Documents"))
+            {
+                @Html.HiddenFor(model => model.Id)
+                
+                <div class="modal-body">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Reason)
+                        @Html.TextAreaFor(model => model.Reason, new { @class = "form-control", rows = 3, style = "max-width: 100%;" })
+                        @Html.ValidationMessageFor(model => model.Reason)
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-danger">Reject</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@Scripts.Render("~/bundles/jqueryval")
+<script type="text/javascript">
+    $(document).ready(function() {
+        var reasonInput = $("#@Html.IdFor(model => model.Reason)");
+
+        $("#reject-draft-modal").on("shown.bs.modal", function () {
+            reasonInput.focus();
+        });
+    });
+</script>
