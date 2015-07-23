@@ -30,15 +30,15 @@ else
             </tr>
         </thead>
         <tbody>
-            @foreach (var draft in Model.UnpublishedDocuments)
+            @foreach (var unpublishedDocument in Model.UnpublishedDocuments)
             {
                 <tr>
-                    <td>@Html.ActionLink(draft.Title, "Document", new { id = draft.DocumentId })</td>
-                    <td>@draft.DocumentNumber</td>
-                    <td>@Html.DisplayFor(m => draft.Status)</td>
-                    <td>@draft.Owner</td>
-                    <td>@draft.Type</td>
-                    <td>@draft.Classification</td>
+                    <td>@Html.ActionLink(unpublishedDocument.Title, "Document", new { id = unpublishedDocument.DocumentId })</td>
+                    <td>@unpublishedDocument.DocumentNumber</td>
+                    <td>@Html.DisplayFor(m => unpublishedDocument.Status)</td>
+                    <td>@unpublishedDocument.Owner</td>
+                    <td>@unpublishedDocument.Type</td>
+                    <td>@unpublishedDocument.Classification</td>
                  
                 </tr>
             }
