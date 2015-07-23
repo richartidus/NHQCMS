@@ -34,8 +34,7 @@
             <span class="header">@Model.GroupName HoD</span>
             <ul>
                 <li><a href="@Url.Action("Pending", "User", new { id = Model.GroupId })">Pending Access Requests</a></li>
-                <li><a href="@Url.Action("ActiveVotingPeriodIndex", "Voting", new { groupId = Model.GroupId })">Cast Votes</a></li>
-                <li class="disabled">@*<a href="@Url.Action("PendingDocuments", "Documents", new { groupId = Model.GroupId })">*@Pending Documents@*</a>*@</li>
+                <li><a href="@Url.Action("ActiveVotingPeriodIndex", "Voting", new { groupId = Model.GroupId })">Cast Votes</a></li>               
             </ul>
             break;
     }
