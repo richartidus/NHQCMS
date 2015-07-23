@@ -654,25 +654,23 @@ namespace Nato.Cms.App.Web.Controllers
 
                         var currentUser = GetCurrentUser();
 
-                        var accountRejection = new AccountRejection
-                        {
-                            Account = account,
-                            Reason = model.Reason,
-                            Rejector = currentUser.CmsUser,
-                            RejectorRole = currentUser.GetRoleInGroup(account.Group)
-                        };
-                        GetRepository<AccountRejection>().Save(accountRejection);
-
-                        account.Status = Account.AccountStatus.Rejected;
-                        account.AccountRejection = accountRejection;
-                        GetRepository<Account>().Save(account);
-
                         var email = m_mailHandler.NewMailMessageFromSystem(account.User.Email, account.User.AdditionalEmail);
                         email.Subject = "CMS Account Rejected";
                         email.Body = String.Format(
                             "Your request for access to the {0} group has been rejected by a group {1}. The reason was:" + Environment.NewLine + "{2}",
-                            account.Group.Name, accountRejection.RejectorRole, accountRejection.Reason
+                            account.Group.Name, currentUser.GetRoleInGroup(account.Group), model.Reason
                         );
+
+                        var rejectedUser = account.User;
+                        var isUsersLastAccount = rejectedUser.Accounts.Count == 1;
+
+                        GetRepository<Account>().Delete(account.Id);
+
+                        if (isUsersLastAccount)
+                        {
+                            GetRepository<User>().Delete(rejectedUser.Id);
+                        }
+                        
                         m_mailHandler.SendMessage(email);
 
                         transaction.Commit();
