@@ -249,7 +249,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 User = User,
                 Group = requestedGroup,
                 Role = GetRole(request),
-                Status = GetPendingStatus(request, requestedGroup, User.Nationality)
+                Status = GetPendingStatus(request, requestedGroup, User.Nationality),
+                RecieveEmailNotifications = true               
             };
 
             return account;
