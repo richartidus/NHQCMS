@@ -477,7 +477,7 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<VotingHistory>().Save(record);
             }
 
-            return RedirectToAction("Index", new { groupId = model.GroupId });
+            return RedirectToAction("ActiveVotingPeriodIndex", new { groupId = model.GroupId, success = true });
         }
 
         /// <summary>
@@ -662,11 +662,11 @@ namespace Nato.Cms.App.Web.Controllers
                 SectionId = movement.Section.Id,
                 Section = movement.Section.Name,
                 Name = doc.File.Name.Replace(extension, string.Empty),
-                MoveOrder = movement.Section.MovementOrder
+                MoveOrder = movement.Section.MovementOrder,
+                DocumentTitle = doc.Document.Title
             };
 
             return data;
-
         }
 
         /// <summary>

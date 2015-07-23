@@ -22,6 +22,7 @@ namespace Nato.Cms.App.Web.Models
         public int SectionId { get; set; }
         public string Name { get; set; }
         public int MoveOrder { get; set; }
+        public string DocumentTitle { get; set; }
     }
 
     public class MovementData

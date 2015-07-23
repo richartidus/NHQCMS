@@ -5,8 +5,13 @@
     ViewBag.Title = string.Format("Documents Awaiting Votes from {0} in {1}", Model.NationName, Model.GroupName);
 }
 
-
 <div class="row-fluid">
+
+    <div id="votingWasSuccessful" class="alert alert-success" role="alert" hidden>
+        <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
+        &nbsp;
+        <strong>Vote(s) casted successfully</strong>
+    </div>
 
     @Html.ValidationMessage("noVotesCasted", new { @class = "alert alert-danger col-md-12" }, "strong")
     @Html.ValidationMessage("noDocuments", new { @class = "alert alert-danger col-md-12" }, "strong")
@@ -16,6 +21,8 @@
     @using (Html.BeginForm("SubmitActiveVotingPeriodIndex", "Voting"))
     {
         @Html.AntiForgeryToken()
+
+        @Html.ValidationMessage("noConfirmedVotes", new { @class = "alert alert-danger col-md-12" }, "strong")
 
         @Html.HiddenFor(model => model.GroupName)
         @Html.HiddenFor(model => model.NationName)
@@ -45,8 +52,8 @@
                                 <input class="hidden" name="Documents[@i].Value.Name" value="@Model.Documents.ElementAt(i).Value.Name" />
                             </td>
                             <td>
-                                @Model.Documents.ElementAt(i).Value.Title
-                                <input class="hidden" name="Documents[@i].Value.Title" value="@Model.Documents.ElementAt(i).Value.Title" />
+                                @Model.Documents.ElementAt(i).Value.DocumentTitle
+                                <input class="hidden" name="Documents[@i].Value.DocumentTitle" value="@Model.Documents.ElementAt(i).Value.DocumentTitle" />
                                 <input class="hidden" name="Documents[@i].Value.DocId" value="@Model.Documents.ElementAt(i).Value.DocId" />
                             </td>
                             <td class="middle">
@@ -108,6 +115,19 @@
     }
 </div>
 <script type="text/javascript">
+    // Read a page's GET URL variables and return them as an associative array.
+    function getUrlVars() {
+        var vars = [], hash;
+        var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
+        for (var i = 0; i < hashes.length; i++) {
+            hash = hashes[i].split('=');
+            vars.push(hash[0]);
+            vars[hash[0]] = hash[1];
+        }
+
+        return vars;
+    };
+
     $(document).ready(function () {
         $('td span').parent().addClass('grey');
 
@@ -117,5 +137,10 @@
 
             $('#moveKey_' + id).attr('value', val);
         });
+
+        var queryTail = getUrlVars();
+        if (queryTail.success) {
+            $('#votingWasSuccessful').show();
+        };
     });
 </script>

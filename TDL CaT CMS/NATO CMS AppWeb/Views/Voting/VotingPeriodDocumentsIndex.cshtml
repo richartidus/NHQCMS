@@ -11,8 +11,6 @@
 
 <h2>@ViewBag.Title</h2>
 
-
-
 <div class="row-fluid">
     <div class="form-inline">
         @Html.ActionLink("New Voting Period", "NewVotingPeriod", new { groupId = Model.GroupId }, new { @class = "btn btn-primary",style="margin-right:30px" })
@@ -25,12 +23,10 @@
                     {
                         <option id="@meeting.Id">@meeting.Number</option>
                     }
-                </select>           
+                </select>
         </div>
     </div>
 </div>
-
-
 
 <div class="row-fluid" id="VotingPeriodsList">
     @{
