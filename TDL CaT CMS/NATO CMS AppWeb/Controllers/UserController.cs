@@ -12,6 +12,7 @@ using System.Net;
 using System.Net.Mail;
 using System.Web.Mvc;
 using System.Web.Security;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
@@ -580,6 +581,24 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Changes the email notification setting for the specified acccount
+        /// </summary>
+        /// <param name="id">Account Id</param>
+        /// <param name="value">Value for the setting</param>
+        /// <returns></returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireUserIsCurrentUserFromAccount("id")]
+        public JsonResult ChangeEmailNotificationSettingForAccount(int id, bool value)
+        {
+            var accountRepository = UnitOfWork.GetRepository<Account>();
+            var account = accountRepository.Get(id);
+            account.RecieveEmailNotifications = value;
+            accountRepository.Save(account);
+            return Json(account.RecieveEmailNotifications);
         }
 
         [HttpGet]
