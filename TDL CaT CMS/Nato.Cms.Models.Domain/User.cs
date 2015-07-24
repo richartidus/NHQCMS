@@ -1,5 +1,6 @@
 using Nato.Cms.Common;
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Text.RegularExpressions;
 
@@ -678,6 +679,11 @@ namespace Nato.Cms.Models.Domain
         /// The participating entity the user is associated with.
         /// </summary>
         public virtual DocumentOwner AssociatedBody { get; set; }
+
+        /// <summary>
+        /// The accounts that belong to the user.
+        /// </summary>
+        public virtual ICollection<Account> Accounts { get; set; }
 
         /// <summary>
         /// Gets the users participating entity.
