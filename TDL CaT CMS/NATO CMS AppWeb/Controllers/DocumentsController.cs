@@ -582,26 +582,47 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Model containing data about the draft to reject.</param>
         /// <returns>Redirect to document details with outcome in TempData.</returns>
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireUserInGroup("Id", GroupIdSource.DocumentId, Account.Roles.HeadOfDelegation)]
         public PartialViewResult RejectDraft(DraftRejectionViewModel model)
         {
             var result = default(PartialViewResult);
-
-            if (ModelState.IsValid)
+            
+            using (var transaction = GetRepository<Revision>().BeginTransaction())
             {
-                var draftToReject = GetRepository<Document>().Get(model.Id).GetDraft();
+                try
+                {
+                    if (!ModelState.IsValid)
+                    {
+                        throw new ModelStateException();
+                    }
 
-                draftToReject.Status = RevisionStatus.Draft;
-                GetRepository<Revision>().Save(draftToReject);
+                    var draftToReject = GetRepository<Document>().Get(model.Id).GetDraft();
 
-                var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
-                notificationService.NotifyDraftRejection(draftToReject.Document, GetCurrentUser(), model.Reason);
+                    draftToReject.Status = RevisionStatus.Draft;
+                    GetRepository<Revision>().Save(draftToReject);
 
-                result = PartialView("RejectDraftModal/_RejectDraftModalSuccessPartial", model);
-            }
-            else
-            {
-                result = PartialView("RejectDraftModal/_RejectDraftModalFormPartial", model);
+                    var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
+                    notificationService.NotifyDraftRejection(draftToReject.Document, GetCurrentUser(), model.Reason);
+
+                    transaction.Commit();
+
+                    result = PartialView("RejectDraftModal/_RejectDraftModalSuccessPartial", model);
+                }
+                catch (ModelStateException)
+                {
+                    result = PartialView("RejectDraftModal/_RejectDraftModalFormPartial", model);
+                }
+                catch (Exception exception)
+                {
+                    transaction.Rollback();
+
+                    var errorId = Logger.LogUnhandledException(exception);
+                    ModelState.AddModelError(string.Empty, "An unknown error occurred. If problems persist contact system support. Error reference: " + errorId);
+
+                    result = PartialView("RejectDraftModal/_RejectDraftModalFormPartial", model);
+                }
             }
 
             return result;

@@ -7,16 +7,17 @@
 </div>
 @using (Html.BeginForm("RejectDraft", "Documents", FormMethod.Post, new { id = "reject-draft-form" }))
 {
-    @Html.HiddenFor(model => model.Id)
-                
     <div class="modal-body">
+        @Html.ValidationSummary(true, "Unable to reject draft revision.", new { @class = "alert alert-danger" }, "strong")
+        @Html.HiddenFor(model => model.Id)
+
         <div class="form-group">
             @Html.LabelFor(model => model.Reason)
             @Html.TextAreaFor(model => model.Reason, new { @class = "form-control", rows = 3, style = "max-width: 100%;" })
             @Html.ValidationMessageFor(model => model.Reason)
         </div>
     </div>
-                
+    
     <div class="modal-footer">
         <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
         <button type="submit" class="btn btn-danger">Reject Draft</button>
