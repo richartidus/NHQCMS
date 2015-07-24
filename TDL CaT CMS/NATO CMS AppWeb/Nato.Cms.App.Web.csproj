@@ -191,8 +191,8 @@
     <Compile Include="Models\CloseMeetingViewModel.cs" />
     <Compile Include="Models\Documents\DocumentCheckInViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsDraftViewModel.cs" />
-    <Compile Include="Models\DocumentDraftListItemViewModel.cs" />
-    <Compile Include="Models\DocumentDraftListViewModel.cs" />
+    <Compile Include="Models\UnpublishedDocumentListItemViewModel.cs" />
+    <Compile Include="Models\UnpublishedDocumentListViewModel.cs" />
     <Compile Include="Models\Documents\ChangeProposalDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\DocumentViewModelBuilderBase.cs" />
     <Compile Include="Models\Documents\DocumentViewModelBuilderFactory.cs" />
@@ -772,7 +772,7 @@
     <Content Include="Views\Movements\Delete.cshtml" />
     <Content Include="Views\Submissions\MeetingList.cshtml" />
     <Content Include="Views\Documents\_DetailsDraftPartial.cshtml" />
-    <Content Include="Views\Documents\Drafts.cshtml" />
+    <Content Include="Views\Documents\Unpublished.cshtml" />
     <Content Include="Views\MovementRecord\MovementRecord.cshtml" />
     <Content Include="Views\Documents\NewRevision.cshtml" />
     <Content Include="Views\CloseMeeting\CloseMeeting.cshtml" />

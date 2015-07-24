@@ -58,7 +58,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var draftRevisions = m_unitOfWork.GetRepository<Revision>().Get(revision =>
                 revision.Meeting.Group.Id == group.Id
-                && revision.Status == RevisionStatus.Draft);
+                && (revision.Status == RevisionStatus.Draft||revision.Status == RevisionStatus.ApprovalPending));
 
             draftRevisions = FilterDraftRevisionsForRole(draftRevisions, user.GetRoleInGroup(group), user.ParticipatingEntity.Id);
 

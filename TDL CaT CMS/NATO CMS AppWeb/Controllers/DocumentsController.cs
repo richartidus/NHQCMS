@@ -91,7 +91,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         [RequireUserInGroup("id")]
         [GroupSideBar("id")]
-        public ActionResult Drafts(int id)
+        public ActionResult Unpublished(int id)
         {
             var result = default(ActionResult);
 
@@ -104,7 +104,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var draftRevisions = documentLoader.GetDraftRevisionsForUser(group, GetCurrentUser());
                 draftRevisions = draftRevisions.OrderBy(revision => revision.Document.Title);
 
-                result = View("Drafts", GetDocumentDraftListViewModel(group, draftRevisions));
+                result = View("Unpublished", GetDocumentDraftListViewModel(group, draftRevisions));
             }
             catch (EntityNotFoundException)
             {
@@ -491,12 +491,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="group">The group the drafts table is for.</param>
         /// <param name="draftRevisions">Draft revisions to use in the table.</param>
         /// <returns>View model containing passed draft revisions.</returns>
-        private DocumentDraftListViewModel GetDocumentDraftListViewModel(Group group, IEnumerable<Revision> draftRevisions)
+        private UnpublishedDocumentListViewModel GetDocumentDraftListViewModel(Group group, IEnumerable<Revision> draftRevisions)
         {
-            var viewModel = new DocumentDraftListViewModel
+            var viewModel = new UnpublishedDocumentListViewModel
             {
                 Group = group.Name,
-                Drafts = ConvertRevisionsToDocumentDraftViewModels(draftRevisions)
+                UnpublishedDocuments = ConvertRevisionsToDocumentDraftViewModels(draftRevisions)
             };
 
             return viewModel;
@@ -507,16 +507,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="draftRevisions">Draft revisions to convert to view models.</param>
         /// <returns>IEnumerable of view models for each draft revision.</returns>
-        private IEnumerable<DocumentDraftListItemViewModel> ConvertRevisionsToDocumentDraftViewModels(IEnumerable<Revision> draftRevisions)
+        private IEnumerable<UnpublishedDocumentListItemViewModel> ConvertRevisionsToDocumentDraftViewModels(IEnumerable<Revision> draftRevisions)
         {
-            var viewModels = draftRevisions.Select(revision => new DocumentDraftListItemViewModel
+            var viewModels = draftRevisions.Select(revision => new UnpublishedDocumentListItemViewModel
             {
                 DocumentId = revision.Document.Id,
                 Title = revision.Document.Title,
-                DraftDocumentNumber = string.Format("{0}-R{1}", revision.Document.DocumentNumberBase, revision.RevisionNumber),
+                DocumentNumber = string.Format("{0}-R{1}", revision.Document.DocumentNumberBase, revision.RevisionNumber),
                 Classification = revision.Classification.Name,
                 Owner = revision.Document.Originator.Abbreviation,
-                Type = revision.Document.Type.Name
+                Type = revision.Document.Type.Name,
+                Status = revision.Status
             });
 
             return viewModels;
