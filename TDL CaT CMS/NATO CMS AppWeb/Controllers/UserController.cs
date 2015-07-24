@@ -605,7 +605,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 result = HttpNotFound();
             }
-            else if (!CurrentUserCanApproveOrRejectAccount(account) || !AccountIsAwaitingApproval(account))
+            else if (!UserCanApproveOrRejectAccount(GetCurrentUser(), account) ||
+                     !AccountIsAwaitingApproval(account))
             {
                 result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
@@ -639,40 +640,32 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        var account = GetRepository<Account>().Get(model.AccountId);
-                        model.Account = account;
+                        var rejectedAccount = GetRepository<Account>().Get(model.AccountId);
 
-                        if (account == null)
+                        if (rejectedAccount == null)
                         {
                             throw new EntityNotFoundException();
                         }
 
-                        if (!CurrentUserCanApproveOrRejectAccount(account) || !AccountIsAwaitingApproval(account))
+                        var userRejecting = GetCurrentUser();
+
+                        if (!UserCanApproveOrRejectAccount(userRejecting, rejectedAccount) ||
+                            !AccountIsAwaitingApproval(rejectedAccount))
                         {
                             throw new UnauthorizedAccessException("Current user cannot reject this account.");
                         }
 
-                        var currentUser = GetCurrentUser();
+                        var email = GetRejectionEmail(rejectedAccount, userRejecting, model.Reason);
 
-                        var accountRejection = new AccountRejection
+                        var rejectedUser = rejectedAccount.User;
+                        
+                        GetRepository<Account>().Delete(rejectedAccount.Id);
+
+                        if (rejectedUser.AspNetMembershipId == null)
                         {
-                            Account = account,
-                            Reason = model.Reason,
-                            Rejector = currentUser.CmsUser,
-                            RejectorRole = currentUser.GetRoleInGroup(account.Group)
-                        };
-                        GetRepository<AccountRejection>().Save(accountRejection);
-
-                        account.Status = Account.AccountStatus.Rejected;
-                        account.AccountRejection = accountRejection;
-                        GetRepository<Account>().Save(account);
-
-                        var email = m_mailHandler.NewMailMessageFromSystem(account.User.Email, account.User.AdditionalEmail);
-                        email.Subject = "CMS Account Rejected";
-                        email.Body = String.Format(
-                            "Your request for access to the {0} group has been rejected by a group {1}. The reason was:" + Environment.NewLine + "{2}",
-                            account.Group.Name, accountRejection.RejectorRole, accountRejection.Reason
-                        );
+                            GetRepository<User>().Delete(rejectedUser.Id);
+                        }
+                                                
                         m_mailHandler.SendMessage(email);
 
                         transaction.Commit();
@@ -701,27 +694,43 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets the email message to send to the user who's account has been rejected.
+        /// </summary>
+        /// <param name="rejectedAccount">The account being rejected.</param>
+        /// <param name="userRejecting">The user which is performing the rejection.</param>
+        /// <param name="reason">The reason the account has been rejected.</param>
+        /// <returns>MailMessage to send to the user which owns the rejected account.</returns>
+        private MailMessage GetRejectionEmail(Account rejectedAccount, SystemUser userRejecting, string reason)
+        {
+            var email = m_mailHandler.NewMailMessageFromSystem(rejectedAccount.User.Email, rejectedAccount.User.AdditionalEmail);
+            email.Subject = "CMS Account Rejected";
+            email.Body = String.Format(
+                "Your request for access to the {0} group has been rejected by a group {1}." +
+                " The reason was:" + Environment.NewLine + "{2}",
+                rejectedAccount.Group.Name, userRejecting.GetRoleInGroup(rejectedAccount.Group), reason);
+            return email;
+        }
+
+        /// <summary>
         /// Checks to see if the currently logged in user has permission to approve or reject the passed account.
         /// </summary>
         /// <param name="account">The account to check.</param>
         /// <returns>True if user can approve/reject account, false otherwise.</returns>
-        private bool CurrentUserCanApproveOrRejectAccount(Account account)
+        private bool UserCanApproveOrRejectAccount(SystemUser userRejecting, Account account)
         {
             var canApproveRejectAccount = false;
 
-            var currentUser = GetCurrentUser();
-
-            if (account.Status == Account.AccountStatus.AwaitingApproval
-                && currentUser.UserHasRoleInGroup(Account.Roles.HeadOfDelegation, account.Group))
+            if (account.Status == Account.AccountStatus.AwaitingApproval &&
+                userRejecting.UserHasRoleInGroup(Account.Roles.HeadOfDelegation, account.Group))
             {
                 canApproveRejectAccount = true;
             }
-            else if (account.Status == Account.AccountStatus.AwaitingActivation
-                && currentUser.UserHasRoleInGroup(Account.Roles.Manager, account.Group))
+            else if (account.Status == Account.AccountStatus.AwaitingActivation &&
+                     userRejecting.UserHasRoleInGroup(Account.Roles.Manager, account.Group))
             {
                 canApproveRejectAccount = true;
             }
-            else if (GetPendingSupportStaff(currentUser).Contains(account))
+            else if (GetPendingSupportStaff(userRejecting).Contains(account))
             {
                 canApproveRejectAccount = true;
             }
