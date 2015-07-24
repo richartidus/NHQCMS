@@ -42,7 +42,8 @@ namespace Nato.Cms.App.Web.Helpers
                 User = requestingUser,
                 Group = requestedGroup,
                 Status = pendingStatus,
-                Role = model.UserType
+                Role = model.UserType,
+                RecieveEmailNotifications = true,
             };
 
             unitOfWork.GetRepository<Account>().Save(pendingAccount);
@@ -76,7 +77,7 @@ namespace Nato.Cms.App.Web.Helpers
                 if (isSupportStaff)
                 {
                     var notificationService = new NotificationService(unitOfWork, mailHandler, urlService);
-                    notificationService.CreateNotification(userToNotify.CmsUser, Notification.Categories.Action,
+                    notificationService.CreateNotification(userToNotify.CmsUser,pendingAccount.Group, Notification.Categories.Action,
                     String.Format("A new access request to your support staff group has been submitted by {0} {1}.",
                         pendingAccount.User.FirstName, pendingAccount.User.LastName),
                     "User", "Pending");
@@ -84,7 +85,7 @@ namespace Nato.Cms.App.Web.Helpers
                 else
                 {
                     var notificationService = new NotificationService(unitOfWork, mailHandler, urlService);
-                    notificationService.CreateNotification(userToNotify.CmsUser, Notification.Categories.Action,
+                    notificationService.CreateNotification(userToNotify.CmsUser,pendingAccount.Group, Notification.Categories.Action,
                     String.Format("A new access request for the group {0} has been submitted by {1} {2}.",
                         pendingAccount.Group.Name, pendingAccount.User.FirstName, pendingAccount.User.LastName),
                     "User", "Pending");

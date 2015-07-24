@@ -664,6 +664,10 @@
     <Compile Include="Migrations\201507160832020_RemoveLastModifiedByFromPlatform.Designer.cs">
       <DependentUpon>201507160832020_RemoveLastModifiedByFromPlatform.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201507221251151_AddRecieveEmailNotificationProperty.cs" />
+    <Compile Include="Migrations\201507221251151_AddRecieveEmailNotificationProperty.Designer.cs">
+      <DependentUpon>201507221251151_AddRecieveEmailNotificationProperty.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201507221511061_RemoveAccountRejection.cs" />
     <Compile Include="Migrations\201507221511061_RemoveAccountRejection.Designer.cs">
       <DependentUpon>201507221511061_RemoveAccountRejection.cs</DependentUpon>
@@ -1317,6 +1321,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201507160832020_RemoveLastModifiedByFromPlatform.resx">
       <DependentUpon>201507160832020_RemoveLastModifiedByFromPlatform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201507221251151_AddRecieveEmailNotificationProperty.resx">
+      <DependentUpon>201507221251151_AddRecieveEmailNotificationProperty.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201507221511061_RemoveAccountRejection.resx">
       <DependentUpon>201507221511061_RemoveAccountRejection.cs</DependentUpon>
