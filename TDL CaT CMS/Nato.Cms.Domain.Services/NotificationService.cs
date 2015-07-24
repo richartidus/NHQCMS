@@ -2,10 +2,12 @@ using Nato.Cms.Common.Mail;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
+using Document = Nato.Cms.Models.Domain.Document;
 
 namespace Nato.Cms.Domain.Services
 {
@@ -57,7 +59,7 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage = string.Format("The check out on draft document '{0}' has been discarded by {1} {2}.",
                     document.Title, userDiscardingCheckOut.FirstName, userDiscardingCheckOut.LastName);
 
-                CreateNotification(userToNotify, Notification.Categories.Information, notificationMessage,
+                CreateNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
                     "Documents", "Document", document.Id);
             }
         }
@@ -77,7 +79,7 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage = string.Format("Draft document '{0}' has been checked out by {1} {2}.",
                     document.Title, userCheckingOut.FirstName, userCheckingOut.LastName);
 
-                CreateNotification(userToNotify, Notification.Categories.Information, notificationMessage,
+                CreateNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
                     "Documents", "Document", document.Id);
             }
         }
@@ -97,7 +99,7 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage = string.Format("Draft document '{0}' has been checked in by {1} {2}.",
                     document.Title, userCheckingIn.FirstName, userCheckingIn.LastName);
 
-                CreateNotification(userToNotify, Notification.Categories.Information, notificationMessage,
+                CreateNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
                     "Documents", "Document", document.Id);
             }
         }
@@ -118,7 +120,7 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage = string.Format("{1} {2} has requested that draft document '{0}' should be published.",
                     document.Title, userRequestingPublish.FirstName, userRequestingPublish.LastName);
 
-                CreateNotification(userToNotify, Notification.Categories.Information, notificationMessage,
+                CreateNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
                     "Documents", "Document", document.Id);
             }
         }
@@ -138,7 +140,7 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage = string.Format("The {0} has published '{1}' ({2}) to the {3} group.",
                     document.Originator.Name, document.Title, document.DocumentNumber, latestRevision.Meeting.Group.Name);
 
-                CreateNotification(userToNotify, Notification.Categories.Information, notificationMessage,
+                CreateNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
                     "Documents", "Document", document.Id);
             }
         }
@@ -159,7 +161,7 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage = string.Format("{1} {2} has rejected the request to publish the draft document '{0}'. The reason was:" + Environment.NewLine + "{3}",
                     document.Title, userRejectingDraft.FirstName, userRejectingDraft.LastName, reason);
 
-                CreateNotification(userToNotify, Notification.Categories.Information, notificationMessage,
+                CreateNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
                     "Documents", "Document", document.Id);
             }
         }
@@ -229,11 +231,12 @@ namespace Nato.Cms.Domain.Services
         /// Creates a new notification for a single user. Also sends an email if the category is Action.
         /// </summary>
         /// <param name="user">The user the notification will appear for.</param>
+        /// <param name="source">Group notification is from</param>
         /// <param name="category">The category the notification belongs to.</param>
         /// <param name="message">The content of the notification.</param>
         /// <param name="controller">The controller the notification is related to. Used in links.</param>
         /// <param name="action">The action the notification is related to. Used in links.</param>
-        public void CreateNotification(User user, Notification.Categories category, string message, string controller = null, string action = null, int? actionId = null)
+        public void CreateNotification(User user,Group source, Notification.Categories category, string message, string controller = null, string action = null, int? actionId = null)
         {
             var notification = new Notification
             {
@@ -247,7 +250,33 @@ namespace Nato.Cms.Domain.Services
             };
 
             m_unitOfWork.GetRepository<Notification>().Save(notification);
-            SendNotificationEmail(notification);
+            if (IsRecieveEmailNotificationsOn(user, source))
+            {
+                SendNotificationEmail(notification);
+            }
+        }
+
+        /// <summary>
+        /// Checks if the user wishes to receive email notifications for the specified group
+        /// </summary>
+        /// <param name="user"></param>
+        /// <param name="group"></param>
+        /// <returns></returns>
+        private bool IsRecieveEmailNotificationsOn(User user, Group group)
+        {
+            // default to true as fail safe.  If the user isn't part of the group send email anyway
+            var emailNotificationOn = true;
+                        
+            var groupAccountMatches =
+                m_unitOfWork.GetRepository<Account>()
+                    .Get(account => account.User.Id == user.Id && account.Group.Id == group.Id);
+
+            if (groupAccountMatches.Any())
+            {
+                emailNotificationOn =  groupAccountMatches.First().RecieveEmailNotifications;
+            }
+          
+                return emailNotificationOn;
         }
 
         /// <summary>
