@@ -150,7 +150,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="document">The document containing the draft that the user is rejecting.</param>
         /// <param name="userRejectingDraft">The user that is rejecting the draft.</param>
-        public void NotifyDraftRejection(Document document, SystemUser userRejectingDraft)
+        public void NotifyDraftRejection(Document document, SystemUser userRejectingDraft, string reason)
         {
             var draftRevision = document.GetDraft();
 
@@ -158,8 +158,8 @@ namespace Nato.Cms.Domain.Services
 
             foreach (var userToNotify in usersToNotify)
             {
-                var notificationMessage = string.Format("{1} {2} has rejected the request to publish the draft document '{0}'.",
-                    document.Title, userRejectingDraft.FirstName, userRejectingDraft.LastName);
+                var notificationMessage = string.Format("{1} {2} has rejected the request to publish the draft document '{0}'. The reason was:" + Environment.NewLine + "{3}",
+                    document.Title, userRejectingDraft.FirstName, userRejectingDraft.LastName, reason);
 
                 CreateNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
                     "Documents", "Document", document.Id);
