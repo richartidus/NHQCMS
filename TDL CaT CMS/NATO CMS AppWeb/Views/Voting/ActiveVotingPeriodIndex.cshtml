@@ -28,7 +28,7 @@
         @Html.HiddenFor(model => model.NationName)
 
         <div class="form-horizontal">
-            @if (Model.Documents.Count != 0)
+            @if (Model.Documents != null)
             {
                 <table class="table table-bordered">
                     <tr>
