@@ -30,7 +30,6 @@ namespace Nato.Cms.Models.Domain
             AwaitingUserCreation = 2, //Used when user needs to create/verify their account via email link
             Activated = 3,
             Deactivated = 4,
-            Rejected = 5,
             [Display(Name = "Awaiting Support Staff Activation")]
             AwaitingSupportStaffActivation = 6,
         };
@@ -78,11 +77,6 @@ namespace Nato.Cms.Models.Domain
         /// Member variable for <see cref="RequestReason"/> property.
         /// </summary>
         private string m_requestReason = null;
-
-        /// <summary>
-        /// Reason for the accounts rejection (if rejected).
-        /// </summary>
-        public virtual AccountRejection AccountRejection { get; set; }
 
         /// <summary>
         /// Id of the user the account is for. Used by EF for navigation.

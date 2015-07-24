@@ -43,10 +43,6 @@
                             case Nato.Cms.Models.Domain.Account.AccountStatus.AwaitingActivation:
                                 <button class="btn btn-warning btn-sm" disabled>Awaiting Manager Activation</button>
                                 break;
-                            case Nato.Cms.Models.Domain.Account.AccountStatus.Rejected:
-                                <button class="btn btn-danger btn-sm" disabled><span class="glyphicon glyphicon-exclamation-sign"></span> Rejected</button>
-                                <a href="@Url.Action("Join", new { id = item.Id })" class="btn btn-primary btn-sm">Request Access</a>
-                                break;
                             default:
                                 <a href="@Url.Action("Join", new { id = item.Id })" class="btn btn-primary btn-sm">Request Access</a>
                                 break;
