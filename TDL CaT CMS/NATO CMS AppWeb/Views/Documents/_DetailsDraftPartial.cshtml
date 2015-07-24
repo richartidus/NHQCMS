@@ -119,9 +119,14 @@
                 <span><!-- Empty span to space buttons out. --></span>
                 @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..." })
                 <span><!-- Empty span to space buttons out. --></span>
-                @*@Html.ActionLink("Reject", "RejectDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })*@
                 <button type="button" class="btn btn-default" data-toggle="modal" data-target="#reject-draft-modal">Reject</button>
-                @Html.Partial("_RejectDraftModalPartial", new DraftRejectionViewModel())
+                <div id="reject-draft-modal" class="modal modal-vcenter">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            @Html.Partial("RejectDraftModal/_RejectDraftModalFormPartial", Model.DraftRejectionViewModel)
+                        </div>
+                    </div>
+                </div>
             }
         }
         else if (Model.CheckedOutToCurrentUser)
