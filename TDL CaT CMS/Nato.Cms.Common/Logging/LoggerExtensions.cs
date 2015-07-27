@@ -106,5 +106,22 @@ namespace Nato.Cms.Common.Logging
 
             logger.Log(entry);
         }
+
+        /// <summary>
+        /// Logs an unhandled exception, and returns the reference that has been associated with the log entry.
+        /// </summary>
+        /// <param name="logger">The logger service the entry will be stored using.</param>
+        /// <param name="unhandledException">The exception that was unhandled.</param>
+        /// <returns>GUID of the error reference assigned to the log entry.</returns>
+        public static Guid LogUnhandledException(this ILogger logger, Exception unhandledException)
+        {
+            var logMessage = String.Format("Uncaught exception | {0}\n{1}",
+                unhandledException.Message, unhandledException.StackTrace ?? "Null stack trace");
+            var errorId = Guid.NewGuid();
+
+            logger.Log(logMessage, LogEntry.LogType.Fatal, errorId.ToString());
+
+            return errorId;
+        }
     }
 }

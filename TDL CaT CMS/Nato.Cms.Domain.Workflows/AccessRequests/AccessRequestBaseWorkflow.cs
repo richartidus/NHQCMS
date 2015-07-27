@@ -249,7 +249,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 User = User,
                 Group = requestedGroup,
                 Role = GetRole(request),
-                Status = GetPendingStatus(request, requestedGroup, User.Nationality)
+                Status = GetPendingStatus(request, requestedGroup, User.Nationality),
+                RecieveEmailNotifications = true               
             };
 
             return account;
@@ -352,7 +353,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         protected void ActivateAccount()
         {
             var notificationService = new NotificationService(UnitOfWork, MailHandler, UrlService);
-            notificationService.CreateNotification(User, Notification.Categories.Information,
+            notificationService.CreateNotification(User,Account.Group, Notification.Categories.Information,
                 String.Format("Your request for access to the {0} group has been activated. " +
                     "You can now access the group in the CMS.",
                     Account.Group.Name),

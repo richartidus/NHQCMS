@@ -26,6 +26,9 @@ namespace Nato.Cms.Data.ModelMapping
 
             Property(account => account.Status)
                 .IsRequired();
+
+            Property(account => account.RecieveEmailNotifications)
+                .IsRequired();
         }
     }
 }

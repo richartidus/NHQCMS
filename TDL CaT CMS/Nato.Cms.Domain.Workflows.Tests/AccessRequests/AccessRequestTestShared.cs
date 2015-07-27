@@ -114,21 +114,24 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                     Role = Account.Roles.HeadOfDelegation,
                     Group = GetSampleGroups()[0],
                     User = GetSampleUsers()[0],
-                    Status = Account.AccountStatus.Activated
+                    Status = Account.AccountStatus.Activated,
+                    RecieveEmailNotifications = true,
                 },
                 new Account(2)
                 {
                     Role = Account.Roles.Manager,
                     Group = GetSampleGroups()[0],
                     User = GetSampleUsers()[1],
-                    Status = Account.AccountStatus.Activated
+                    Status = Account.AccountStatus.Activated,
+                    RecieveEmailNotifications = true,
                 },
                 new Account(3)
                 {
                     Role = Account.Roles.Manager,
                     Group = GetSampleGroups()[1],
                     User = GetSampleUsers()[2],
-                    Status = Account.AccountStatus.Activated
+                    Status = Account.AccountStatus.Activated,
+                    RecieveEmailNotifications = true,
                 }
             };
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Remoting.Messaging;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -64,6 +65,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             return draftRevisions;
         }
+
+       
+
+        
 
         /// <summary>
         /// Filters an enumerable of draft revisions to contain only drafts a user has permission to work with.

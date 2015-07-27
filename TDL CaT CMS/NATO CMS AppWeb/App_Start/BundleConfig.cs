@@ -1,4 +1,5 @@
 using System.Web.Optimization;
+using Nato.Cms.App.Web.App_Start;
 
 namespace Nato.Cms.App.Web
 {
@@ -74,6 +75,15 @@ namespace Nato.Cms.App.Web
 
             bundles.Add(new ScriptBundle("~/bundles/helpers").Include(
                 "~/Scripts/Helpers/*.js"));
+
+            var bootStrapToggleBundle = new Bundle("~/Content/bootstraptoggle").Include("~/Content/less/bootstrap-toggle.less");
+            bootStrapToggleBundle.Transforms.Add(new LessTransform());
+            bootStrapToggleBundle.Transforms.Add(new CssMinify());
+            bundles.Add(bootStrapToggleBundle);
+
+            bundles.Add(new ScriptBundle("~/bundles/bootstraptoggle")
+                .Include("~/Scripts/bootstrap-toggle.js"));
+
         }
     }
 }
