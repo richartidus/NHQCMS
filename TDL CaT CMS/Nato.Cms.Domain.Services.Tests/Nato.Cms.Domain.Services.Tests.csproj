@@ -67,6 +67,14 @@
       <Project>{bc9368d2-4c87-46b8-afaa-44fedb78e3a7}</Project>
       <Name>Nato.Cms.Domain.Services</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Models.Domain.Tests\Nato.Cms.Models.Domain.Tests.csproj">
+      <Project>{2efe49b0-00e3-4fc2-8a6c-7b569b7ffc50}</Project>
+      <Name>Nato.Cms.Models.Domain.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Models.Domain\Nato.Cms.Models.Domain.csproj">
+      <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
+      <Name>Nato.Cms.Models.Domain</Name>
+    </ProjectReference>
   </ItemGroup>
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">

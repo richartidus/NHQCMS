@@ -1,5 +1,6 @@
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Services.Tests.PermissionService
 {
@@ -15,7 +16,8 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         [TestMethod]
         public void UserNotInGroupThrows_Test()
         {
-
+            var user = UserModels.GetIndustryUser();
+            throw new NotImplementedException("ADD ACTUAL TEST HERE.");
         }
     }
 }

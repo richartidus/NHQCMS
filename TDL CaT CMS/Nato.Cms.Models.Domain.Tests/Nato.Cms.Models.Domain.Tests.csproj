@@ -70,6 +70,9 @@
     <Compile Include="Group_Tests.cs" />
     <Compile Include="MeetingDateValidator_Tests.cs" />
     <Compile Include="Meeting_Tests.cs" />
+    <Compile Include="MockModels\CommunityModels.cs" />
+    <Compile Include="MockModels\NationModels.cs" />
+    <Compile Include="MockModels\UserModels.cs" />
     <Compile Include="Mocks\DatabaseEntityBaseMock.cs" />
     <Compile Include="NatoWorkingStructureEntity_TestsBase.cs" />
     <Compile Include="NatoWorkingStructureSpecification.cs" />
