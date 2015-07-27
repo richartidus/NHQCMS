@@ -82,6 +82,8 @@
     <Compile Include="DocumentService\Enums\ChangeProposalType.cs" />
     <Compile Include="DocumentService\IDocumentCreator.cs" />
     <Compile Include="DocumentService\XDocumentExtensions.cs" />
+    <Compile Include="PermissionService\DocumentPermissionService.cs" />
+    <Compile Include="PermissionService\Exceptions\BasePermissionException.cs" />
     <Compile Include="UserService\AspNet\MembershipService\IMembershipService.cs" />
     <Compile Include="UserService\AspNet\MembershipService\AspMembershipService.cs" />
     <Compile Include="UserService\AspNet\ProfileService\IProfileService.cs" />
@@ -114,6 +116,7 @@
       <Name>Nato.Cms.SharePoint</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
