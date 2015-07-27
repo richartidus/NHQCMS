@@ -52,6 +52,9 @@
     <Reference Include="CodeKicker.BBCode">
       <HintPath>Content\BBConverter\CodeKicker.BBCode.dll</HintPath>
     </Reference>
+    <Reference Include="dotless.Core">
+      <HintPath>..\packages\dotless.1.5.0\lib\dotless.Core.dll</HintPath>
+    </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\EntityFramework.6.1.1\lib\net45\EntityFramework.dll</HintPath>
@@ -158,6 +161,7 @@
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\LessTransform.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\ActionItemController.cs" />
     <Compile Include="Controllers\ActionItemStatusController.cs" />
@@ -181,6 +185,7 @@
     <Compile Include="Filters\Authorization\GroupResolver\VotingPeriodResolver.cs" />
     <Compile Include="Filters\Authorization\RequireUserInGroupAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireUserInGroupFilter.cs" />
+    <Compile Include="Filters\Authorization\RequireUserIsCurrentUserFromAccount.cs" />
     <Compile Include="Filters\GroupIdSource.cs" />
     <Compile Include="Filters\TdlCatGroupSideBarAttribute.cs" />
     <Compile Include="Filters\RequireUserInEitherGroupWithRoleFromMeetingAttribute.cs" />
@@ -190,9 +195,10 @@
     <Compile Include="Models\ChangeProposalViewModel.cs" />
     <Compile Include="Models\CloseMeetingViewModel.cs" />
     <Compile Include="Models\Documents\DocumentCheckInViewModel.cs" />
+    <Compile Include="Models\Documents\DraftRejectionViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsDraftViewModel.cs" />
-    <Compile Include="Models\DocumentDraftListItemViewModel.cs" />
-    <Compile Include="Models\DocumentDraftListViewModel.cs" />
+    <Compile Include="Models\UnpublishedDocumentListItemViewModel.cs" />
+    <Compile Include="Models\UnpublishedDocumentListViewModel.cs" />
     <Compile Include="Models\Documents\ChangeProposalDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\DocumentViewModelBuilderBase.cs" />
     <Compile Include="Models\Documents\DocumentViewModelBuilderFactory.cs" />
@@ -508,6 +514,7 @@
     <Content Include="Content\wysibb\theme\fonts\wysibbiconfont-wb.ttf" />
     <Content Include="Content\wysibb\theme\fonts\wysibbiconfont-wb.woff" />
     <Content Include="Content\wysibb\wysibb.jquery.json" />
+    <Content Include="Content\less\bootstrap-toggle.less" />
     <None Include="NLog.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -523,6 +530,7 @@
     <Content Include="NTDLIP\Views\DataLink\Edit.cshtml" />
     <Content Include="NTDLIP\Views\Platform\Add.cshtml" />
     <None Include="Properties\PublishProfiles\NCMS-STAGE-IIS.pubxml" />
+    <Content Include="Scripts\bootstrap-toggle.js" />
     <Content Include="Views\Shared\EditorTemplates\DataLinkViewModel.cshtml" />
     <Content Include="NTDLIP\Views\Platform\EditDataLink.cshtml" />
     <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
@@ -772,12 +780,14 @@
     <Content Include="Views\Movements\Delete.cshtml" />
     <Content Include="Views\Submissions\MeetingList.cshtml" />
     <Content Include="Views\Documents\_DetailsDraftPartial.cshtml" />
-    <Content Include="Views\Documents\Drafts.cshtml" />
+    <Content Include="Views\Documents\Unpublished.cshtml" />
     <Content Include="Views\MovementRecord\MovementRecord.cshtml" />
     <Content Include="Views\Documents\NewRevision.cshtml" />
     <Content Include="Views\CloseMeeting\CloseMeeting.cshtml" />
     <Content Include="Views\CloseMeeting\Close.cshtml" />
     <Content Include="Views\CloseMeeting\Success.cshtml" />
+    <Content Include="Views\Documents\RejectDraftModal\_RejectDraftModalFormPartial.cshtml" />
+    <Content Include="Views\Documents\RejectDraftModal\_RejectDraftModalSuccessPartial.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

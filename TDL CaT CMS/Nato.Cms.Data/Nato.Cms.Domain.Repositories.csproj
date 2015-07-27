@@ -664,6 +664,14 @@
     <Compile Include="Migrations\201507160832020_RemoveLastModifiedByFromPlatform.Designer.cs">
       <DependentUpon>201507160832020_RemoveLastModifiedByFromPlatform.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201507221251151_AddRecieveEmailNotificationProperty.cs" />
+    <Compile Include="Migrations\201507221251151_AddRecieveEmailNotificationProperty.Designer.cs">
+      <DependentUpon>201507221251151_AddRecieveEmailNotificationProperty.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201507221511061_RemoveAccountRejection.cs" />
+    <Compile Include="Migrations\201507221511061_RemoveAccountRejection.Designer.cs">
+      <DependentUpon>201507221511061_RemoveAccountRejection.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -747,7 +755,6 @@
     <Compile Include="ModelMapping\HomePageLinkMap.cs" />
     <Compile Include="ModelMapping\RevisionMap.cs" />
     <Compile Include="ModelMapping\LogEntryMap.cs" />
-    <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
     <Compile Include="ModelMapping\AgendaItemMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.Designer.cs">
@@ -1314,6 +1321,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201507160832020_RemoveLastModifiedByFromPlatform.resx">
       <DependentUpon>201507160832020_RemoveLastModifiedByFromPlatform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201507221251151_AddRecieveEmailNotificationProperty.resx">
+      <DependentUpon>201507221251151_AddRecieveEmailNotificationProperty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201507221511061_RemoveAccountRejection.resx">
+      <DependentUpon>201507221511061_RemoveAccountRejection.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

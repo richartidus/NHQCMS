@@ -62,7 +62,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             foreach (var user in usersToNotify)
             {
                 var notificationService = new NotificationService(UnitOfWork, MailHandler, UrlService);
-                notificationService.CreateNotification(user, Notification.Categories.Action,
+                notificationService.CreateNotification(user,Account.Group, Notification.Categories.Action,
                     String.Format("A new access request to the support staff group {0} has been submitted by {1} {2}.",
                         Account.Group.SupportStaff.Name, User.FirstName, User.LastName),
                     "User", "Pending");
