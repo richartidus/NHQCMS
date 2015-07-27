@@ -180,14 +180,26 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.HeadOfDelegation)]
         [GroupSideBar("groupId")]
-        public ActionResult ActiveVotingPeriodIndex(ActiveVotingPeriodViewModel ViewModel)
+        public ActionResult ActiveVotingPeriodIndex(ActiveVotingPeriodViewModel viewModel)
+        {
+            var model = BuildVotingViewModel(viewModel.GroupId);
+
+            return View("ActiveVotingPeriodIndex", model);
+        }
+
+        /// <summary>
+        /// Builds an <see cref="ActiveVotingPeriodViewModel"/> model.
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
+        public ActiveVotingPeriodViewModel BuildVotingViewModel(int groupId)
         {
             Nation nation = GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser().CmsUser)).Nationality;
-            Group group = GetRepository<Group>().Get(ViewModel.GroupId);
+            Group group = GetRepository<Group>().Get(groupId);
 
             ActiveVotingPeriodViewModel model = new ActiveVotingPeriodViewModel
             {
-                GroupId = ViewModel.GroupId,
+                GroupId = groupId,
                 GroupName = group.Name,
                 NationName = nation.Name
             };
@@ -211,7 +223,8 @@ namespace Nato.Cms.App.Web.Controllers
                     model.VotedMovementIds = model.Documents.Keys.ToDictionary(k => k, v => 0);
                 }
             }
-            return View("ActiveVotingPeriodIndex", model);
+
+            return model;
         }
 
         /// <summary>
@@ -428,8 +441,9 @@ namespace Nato.Cms.App.Web.Controllers
         private ActionResult ReturnWithNoVotesCastedError(ActiveVotingPeriodViewModel model)
         {
             ModelState.AddModelError("noVotesCasted", "You must cast at least 1 vote to continue");
+            var rebuiltModel = BuildVotingViewModel(model.GroupId);
 
-            return View("ActiveVotingPeriodIndex", model);
+            return View("ActiveVotingPeriodIndex", rebuiltModel);
         }
 
         /// <summary>
