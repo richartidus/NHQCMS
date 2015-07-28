@@ -1,5 +1,4 @@
 using System;
-using Moq;
 
 namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
@@ -14,8 +13,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// <returns>Mocked user that belongs to the Industry status.</returns>
         public static User GetIndustryUser()
         {
-            var mockUser = new Mock<User>(1);
-            mockUser.SetupAllProperties();
+            var mockUser = MockModelHelpers.GetStrictMockRepository().Create<User>(1);
             mockUser.Object.AspNetMembershipId = new Guid("8d465d02-0cdc-43ee-b7fa-c85eeebbd33d");
             mockUser.Object.FirstName = "Ben";
             mockUser.Object.LastName = "Newman";

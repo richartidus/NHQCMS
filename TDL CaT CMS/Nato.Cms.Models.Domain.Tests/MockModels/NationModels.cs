@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Moq;
 
 namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
@@ -28,10 +27,10 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// <returns>United Kingdom nation for use in tests.</returns>
         public static Nation GetUnitedKingdom()
         {
-            
-            var mockNation = new Mock<Nation>("United Kingdom", 28);
-            mockNation.SetupGet(nation => nation.Community).Returns(CommunityModels.GetNato);
+            var mockNation = MockModelHelpers.GetStrictMockRepository().Create<Nation>(
+                "United Kingdom", 28);
             mockNation.Object.ShortAbbreviation = "UK";
+            mockNation.SetupGet(nation => nation.Community).Returns(CommunityModels.GetNato);
 
             return mockNation.Object;
         }
