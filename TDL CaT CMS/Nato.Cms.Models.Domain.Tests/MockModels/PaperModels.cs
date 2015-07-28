@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Moq;
 
 namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
@@ -13,7 +14,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// <returns>Mocked TDL CaT working paper.</returns>
         public static Paper GetTdlCatWorkingPaper()
         {
-            var mockPaper = MockModelHelpers.GetStrictMockRepository().Create<Paper>(
+            var mockPaper = new Mock<Paper>(
                 "GBR-M11-WP08-ATDLP-7 33(A)(1)-CI-Baseline", NationModels.GetUnitedKingdom(), DocumentTypeModels.GetWorkingPaper(), 7105);
             mockPaper.SetupGet(paper => paper.Revisions).Returns(GetTdlCatWorkingPaperRevisions);
             
@@ -40,7 +41,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// <returns>Revision for the GetTdlCatWorkingPaper.</returns>
         private static Revision GetTdlCatWorkingPaperRevision()
         {
-            var mockRevision = MockModelHelpers.GetStrictMockRepository().Create<Revision>(
+            var mockRevision = new Mock<Revision>(
                 1, MeetingModels.GetTdlCatMeeting(),
                 ClassificationModels.GetNatoUnclassified(), ReleasabilityModels.GetEapcAndAustraliaReleasability(), 10528);
 

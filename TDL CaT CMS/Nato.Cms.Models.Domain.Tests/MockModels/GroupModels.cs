@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Moq;
 
 namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
@@ -13,7 +14,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// <returns>Mocked C3 Board group.</returns>
         private static Group GetC3Board()
         {
-            var mockGroup = MockModelHelpers.GetStrictMockRepository().Create<Group>(4, "C3 Board");
+            var mockGroup = new Mock<Group>(4, "C3 Board");
             mockGroup.Object.GroupType = GroupType.Board;
             mockGroup.Object.DocumentPrefix = "AC/322";
             mockGroup.SetupGet(group => group.SupportStaff)
@@ -43,7 +44,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// <returns>Mocked CaP/1 CIS group.</returns>
         private static Group GetCaP1Cis()
         {
-            var mockGroup = MockModelHelpers.GetStrictMockRepository().Create<Group>(11, "CaP/1 CIS");
+            var mockGroup = new Mock<Group>(11, "CaP/1 CIS");
             mockGroup.Object.GroupType = GroupType.CAP;
             mockGroup.Object.DocumentPrefix = "AC/322(CP1)";
             mockGroup.SetupGet(group => group.SupportStaff)
@@ -74,7 +75,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// <returns>Mocked TDL CaT group.</returns>
         public static Group GetTdlCat()
         {
-            var mockGroup = MockModelHelpers.GetStrictMockRepository().Create<Group>(3, "TDL CaT");
+            var mockGroup = new Mock<Group>(3, "TDL CaT");
             mockGroup.Object.GroupType = GroupType.CATLevel;
             mockGroup.Object.DocumentPrefix = "TDL";
             mockGroup.SetupGet(group => group.SupportStaff).Returns(SupportStaffModels.GetDataLinkSupportStaff);

@@ -1,3 +1,5 @@
+using Moq;
+
 namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
     /// <summary>
@@ -14,7 +16,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// <returns>Mocked support staff object.</returns>
         public static SupportStaff GetMockedSupportStaff(int id, string name, string abbreviation)
         {
-            var mockSupportStaff = MockModelHelpers.GetStrictMockRepository().Create<SupportStaff>(name, id);
+            var mockSupportStaff = new Mock<SupportStaff>(name, id);
             mockSupportStaff.Object.Abbreviation = abbreviation;
 
             return mockSupportStaff.Object;

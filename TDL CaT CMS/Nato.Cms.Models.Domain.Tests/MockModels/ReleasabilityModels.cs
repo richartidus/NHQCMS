@@ -1,3 +1,5 @@
+using Moq;
+
 namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
     /// <summary>
@@ -11,7 +13,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// <returns>Mocked EAPC/Australia releasability.</returns>
         public static Releasability GetEapcAndAustraliaReleasability()
         {
-            var mockReleasability = MockModelHelpers.GetStrictMockRepository().Create<Releasability>(
+            var mockReleasability = new Mock<Releasability>(
                 "EAPC and Australia", 1);
             return mockReleasability.Object;
         }

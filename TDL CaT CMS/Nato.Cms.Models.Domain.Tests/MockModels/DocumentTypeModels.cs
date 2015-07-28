@@ -1,3 +1,5 @@
+using Moq;
+
 namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
     /// <summary>
@@ -11,7 +13,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// <returns>Mock Working Paper document type.</returns>
         public static PaperDocumentType GetWorkingPaper()
         {
-            var mockDocumentType = MockModelHelpers.GetStrictMockRepository().Create<PaperDocumentType>(
+            var mockDocumentType = new Mock<PaperDocumentType>(
                 "Working Paper", false);
             mockDocumentType.Object.CanCreate = true;
 

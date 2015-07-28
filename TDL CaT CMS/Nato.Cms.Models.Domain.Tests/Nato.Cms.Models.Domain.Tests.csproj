@@ -73,7 +73,7 @@
     <Compile Include="MockModels\ClassificationModels.cs" />
     <Compile Include="MockModels\CommunityModels.cs" />
     <Compile Include="MockModels\MeetingModels.cs" />
-    <Compile Include="MockModels\MockModelHelpers.cs" />
+    <Compile Include="MockModels\NatoRankTitleModels.cs" />
     <Compile Include="MockModels\PaperModels.cs" />
     <Compile Include="MockModels\DocumentTypeModels.cs" />
     <Compile Include="MockModels\NationModels.cs" />

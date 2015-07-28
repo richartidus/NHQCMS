@@ -1,4 +1,5 @@
 using System;
+using Moq;
 
 namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
@@ -13,7 +14,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// <returns>Mock meeting for the TDL CaT.</returns>
         public static Meeting GetTdlCatMeeting()
         {
-            var mockMeeting = MockModelHelpers.GetStrictMockRepository().Create<Meeting>(
+            var mockMeeting = new Mock<Meeting>(
                 11, new DateTime(2015, 2, 24), new DateTime(2015, 2, 27), GroupModels.GetTdlCat(), 7132);
             mockMeeting.SetupAllProperties();
             mockMeeting.Object.Location = "NATO HQ Brussels, BEL";
