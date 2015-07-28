@@ -96,9 +96,22 @@
                     -->
                     <br />
                     <label for="actionItemDescripton" class="control-label">Action:</label><br />
+                    <span id="actionItemActionError" class="text-danger ActionItemErrors" hidden>
+                        <strong>Action needs to be filled in</strong>
+                        <br />
+                    </span>
+
                     <textarea rows="4" cols="50" id="actionItemDescripton" name="actionItemDescripton"></textarea>
                     <br />
+
                     <label for="actionItemDeadline" class="control-label">Deadline:</label>
+                    <span id="actionItemDeadlineError" class="text-danger ActionItemErrors" hidden>
+                        <br />
+                        <strong>Deadline is required</strong>
+                        <br />
+                    </span>
+
+
                     <input class="form-control" id="actionItemDeadline" name="actionItemDeadline" />
                     <br />
                     <label for="allNations" class="control-label">Manage Actionees:</label><br />
@@ -158,9 +171,11 @@
 
                     <!--This is populated via Ajax-->
                     <br />
-                    <label for="silentProcedure" class="control-label">Silent Procedure:</label>
+                    <label for="silentProcedure" class="control-label ">Silent Procedure:</label>
                     <br />
-                    <input name="silentProcedure" id="silentProcedure" type="checkbox">
+                    <input name="silentProcedure" id="silentProcedure" type="checkbox" data-toggle="tooltip" data-placement="right" title="If you tick Silent Procedure, please verify that the deadline is correct">
+
+
                     <br />
                     <label for="openClosed" class="control-label">Open/Closed:</label>
                     <br />
@@ -767,9 +782,6 @@
             $("#selectAllActionees").on("click", function (item) {
                 item.preventDefault();
             });
-
-
-
 
             // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
             // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
@@ -1957,8 +1969,14 @@
         });
 
         $("#saveActionItem").on("click", function () {
-            var id = $(this).data('edit-id');
-            SaveActionItem(id, $('select[id="dropDownAgenda"]').val());
+            var actionItemsAreValid = ValidateActionItems();
+            console.log(actionItemsAreValid);
+            if (actionItemsAreValid) {
+
+
+                var id = $(this).data('edit-id');
+                SaveActionItem(id, $('select[id="dropDownAgenda"]').val());
+            }
         });
 
         $("#toggleActionee").on("click", function (e) {
@@ -2470,6 +2488,26 @@
             };
             $.post('@Url.Action("AddMeetingActionToNextAgenda", "Report")', data)
         });
+
+        function ValidateActionItems() {
+            $(".ActionItemErrors").hide();
+            var returnValue = true;
+
+            if ($('#actionItemDescripton').val() == "") {
+                $('#actionItemActionError').show();
+                returnValue = false;
+            };
+
+            if ($('#actionItemDeadline').val() == "") {
+                $('#actionItemDeadlineError').show();
+                $('#actionItemDeadline').addClass('')
+                returnValue = false;
+            };
+
+            return returnValue;
+        };
+
+        $('#silentProcedure').tooltip();
 
     }());
 </script>
