@@ -169,6 +169,12 @@
                         </div>
                     </div>
 
+                    <span id="actionItemActioneesError" class="text-danger ActionItemErrors" hidden>
+                        <br />
+                        <strong>You must include at lease one actionee</strong>
+                        <br />
+                    </span>
+
                     <!--This is populated via Ajax-->
                     <br />
                     <label for="silentProcedure" class="control-label ">Silent Procedure:</label>
@@ -1970,10 +1976,7 @@
 
         $("#saveActionItem").on("click", function () {
             var actionItemsAreValid = ValidateActionItems();
-            console.log(actionItemsAreValid);
             if (actionItemsAreValid) {
-
-
                 var id = $(this).data('edit-id');
                 SaveActionItem(id, $('select[id="dropDownAgenda"]').val());
             }
@@ -2131,6 +2134,7 @@
                 OpenClosed: $('#openClosed :selected').val()
             };
             $.post('@Url.Action("SaveActionItem", "ActionItem")', data, function (response) {
+                $(".actionItemHideable").show();
                 $('.close').click();
                 GetActionItems('@Model.MeetingId', $('select[id="dropDownAgenda"]').val());
             });
@@ -2415,6 +2419,7 @@
                 $("#addNationToIncludedActionees").prop("disabled", true);
                 $("#selectActionees").empty();
                 $(".actionItemHideable").hide();
+                $('#actionItemActioneesError').hide();
             } else {
                 $("#addNationToIncludedActionees").prop("disabled", false);
                 $(".actionItemHideable").show();
@@ -2503,6 +2508,11 @@
                 $('#actionItemDeadline').addClass('')
                 returnValue = false;
             };
+
+            if ($("#selectActionees option:selected")[0] == null  && $('#allNationsSCs').prop("checked") == false) {
+                $('#actionItemActioneesError').show();
+                returnValue = false;
+            }
 
             return returnValue;
         };
