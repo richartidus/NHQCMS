@@ -1,6 +1,13 @@
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Models.Domain.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Services.Tests.PermissionService
 {
@@ -16,8 +23,18 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         [TestMethod]
         public void UserNotInGroupThrows_Test()
         {
-            var user = UserModels.GetIndustryUser();
-            throw new NotImplementedException("ADD ACTUAL TEST HERE.");
+            var document = PaperModels.GetTdlCatWorkingPaper();
+
+            var mockMembershipService = new Mock<IMembershipService>();
+            var mockProfileService = new Mock<IProfileService>();
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            var user = SystemUser.GetByUser(UserModels.GetIndustryUser(), mockMembershipService.Object, mockProfileService.Object, mockUnitOfWork.Object);
+
+            var documentPermissionService = new DocumentPermissionService(document);
+
+            var userCanViewDocument = documentPermissionService.CheckUserCanView(user);
+
+            Assert.IsFalse(userCanViewDocument);
         }
     }
 }

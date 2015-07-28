@@ -5,7 +5,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
     /// <summary>
     /// Sample paper models for use in tests.
     /// </summary>
-    static class PaperModels
+    public static class PaperModels
     {
         /// <summary>
         /// Gets a TDL CaT working paper.
@@ -14,9 +14,9 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         public static Paper GetTdlCatWorkingPaper()
         {
             var mockPaper = MockModelHelpers.GetStrictMockRepository().Create<Paper>(
-                "GBR-M11-WP08-ATDLP-7 33(A)(1)-CI-Baseline", NationModels.GetUnitedKingdom(), DocumentTypeModels.GetWorkingPaper());
+                "GBR-M11-WP08-ATDLP-7 33(A)(1)-CI-Baseline", NationModels.GetUnitedKingdom(), DocumentTypeModels.GetWorkingPaper(), 7105);
             mockPaper.SetupGet(paper => paper.Revisions).Returns(GetTdlCatWorkingPaperRevisions);
-
+            
             return mockPaper.Object;
         }
 
@@ -41,7 +41,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         private static Revision GetTdlCatWorkingPaperRevision()
         {
             var mockRevision = MockModelHelpers.GetStrictMockRepository().Create<Revision>(
-                0, MeetingModels.GetTdlCatMeeting(),
+                1, MeetingModels.GetTdlCatMeeting(),
                 ClassificationModels.GetNatoUnclassified(), ReleasabilityModels.GetEapcAndAustraliaReleasability(), 10528);
 
             return mockRevision.Object;

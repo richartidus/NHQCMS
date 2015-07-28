@@ -16,11 +16,6 @@ namespace Nato.Cms.Domain.Services.PermissionService
     public class DocumentPermissionService
     {
         /// <summary>
-        /// Unit of Work to use for data access.
-        /// </summary>
-        private UnitOfWork m_unitOfWork;
-
-        /// <summary>
         /// The document to check permissions against.
         /// </summary>
         private readonly Document m_document;
@@ -30,9 +25,8 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// </summary>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         /// <param name="document">Document to check permissions against.</param>
-        public DocumentPermissionService(UnitOfWork unitOfWork, Document document)
+        public DocumentPermissionService(Document document)
         {
-            m_unitOfWork = unitOfWork;
             m_document = document;
         }
 
@@ -41,9 +35,19 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// </summary>
         /// <param name="user">User to check permissions for.</param>
         /// <returns>True if passed user can view the document, false otherwise.</returns>
-        public void CheckUserCanView(SystemUser user)
+        public bool CheckUserCanView(SystemUser user)
         {
-            ValidateUserInDocumentGroup(user);
+            var userCanView = false;
+
+            try
+            {
+                ValidateUserInDocumentGroup(user);
+
+                userCanView = true;
+            }
+            catch (BasePermissionException) { }
+
+            return userCanView;
         }
 
         /// <summary>
