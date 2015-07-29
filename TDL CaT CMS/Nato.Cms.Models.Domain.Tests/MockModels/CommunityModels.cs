@@ -13,8 +13,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// <returns>A mocked NATO community.</returns>
         public static Community GetNato()
         {
-            var mockCommunity = new Mock<Community>(
-                "North Atlantic Treaty Organisation (NATO)", 1);
+            var mockCommunity = new Mock<Community>("North Atlantic Treaty Organisation (NATO)", 1);
             mockCommunity.SetupGet(community => community.Nations).Returns(NationModels.GetAllNations);
 
             return mockCommunity.Object;

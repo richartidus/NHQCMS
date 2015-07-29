@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Moq;
 
 namespace Nato.Cms.Models.Domain.Tests.MockModels
@@ -35,6 +36,8 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
             mockUser.Object.AddressLine1 = "Unit 32";
             mockUser.Object.AddressLine2 = "Malvern Hills Science Park";
             mockUser.Object.AddressLine3 = "Geraldine Road";
+
+            mockUser.SetupGet(user => user.Accounts).Returns(() => AccountModels.GetAllMockAccounts().Where(account => account.User.Id == mockUser.Object.Id).ToList());
 
             return mockUser.Object;
         }

@@ -70,6 +70,7 @@
     <Compile Include="Group_Tests.cs" />
     <Compile Include="MeetingDateValidator_Tests.cs" />
     <Compile Include="Meeting_Tests.cs" />
+    <Compile Include="MockModels\AccountModels.cs" />
     <Compile Include="MockModels\ClassificationModels.cs" />
     <Compile Include="MockModels\CommunityModels.cs" />
     <Compile Include="MockModels\MeetingModels.cs" />

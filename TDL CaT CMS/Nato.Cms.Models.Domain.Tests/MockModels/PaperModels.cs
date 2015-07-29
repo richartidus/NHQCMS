@@ -8,6 +8,13 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
     /// </summary>
     public static class PaperModels
     {
+        public static Paper GetLosCommsCatWorkingPaper()
+        {
+            var mockPaper = new Mock<Paper>(
+                "GBR-M11-WP08-ATDLP-7 33(A)(1)-CI-Baseline", NationModels.GetUnitedKingdom(), DocumentTypeModels.GetWorkingPaper(), 6000);
+            mockPaper.SetupGet(paper => paper.Revisions).Returns()
+        }
+
         /// <summary>
         /// Gets a TDL CaT working paper.
         /// </summary>
@@ -44,6 +51,8 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
             var mockRevision = new Mock<Revision>(
                 1, MeetingModels.GetTdlCatMeeting(),
                 ClassificationModels.GetNatoUnclassified(), ReleasabilityModels.GetEapcAndAustraliaReleasability(), 10528);
+            mockRevision.Object.Status = RevisionStatus.Approved;
+            mockRevision.SetupGet(revision => revision.Meeting).Returns(MeetingModels.GetTdlCatMeeting);
 
             return mockRevision.Object;
         }

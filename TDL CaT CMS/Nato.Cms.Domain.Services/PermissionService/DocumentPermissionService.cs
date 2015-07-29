@@ -56,7 +56,7 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// <param name="user">The user to check </param>
         private void ValidateUserInDocumentGroup(SystemUser user)
         {
-            if (user.IsActiveInGroup(m_document.GetLatestRevision().Meeting.Group))
+            if (!user.IsActiveInGroup(m_document.GetLatestRevision().Meeting.Group))
             {
                 throw new BasePermissionException("User is not in the document's group.");
             }

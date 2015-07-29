@@ -13,8 +13,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// <returns>Mock NATO Unclassified classification.</returns>
         public static Classification GetNatoUnclassified()
         {
-            var mockClassification = new Mock<Classification>(
-                "NATO Unclassified", true, 1);
+            var mockClassification = new Mock<Classification>("NATO Unclassified", true, 1);
             return mockClassification.Object;
         }
     }

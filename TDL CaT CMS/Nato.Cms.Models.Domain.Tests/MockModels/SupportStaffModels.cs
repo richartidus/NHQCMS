@@ -30,5 +30,10 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         {
             return GetMockedSupportStaff(308, "Data Link Support Staff", "DLS");
         }
+
+        public static SupportStaff GetLosCommsCatSupportStaff()
+        {
+            return GetMockedSupportStaff(315, "LOS Comms CaT Support Staff", "LCS");
+        }
     }
 }

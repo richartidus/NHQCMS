@@ -84,5 +84,21 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
 
             return mockGroup.Object;
         }
+
+        /// <summary>
+        /// Gets a mocked LOS Comms CaT group.
+        /// </summary>
+        /// <returns>Mocked LOS Comms CaT group.</returns>
+        public static Group GetLosCommsCat()
+        {
+            var mockGroup = new Mock<Group>(18, "LOS Comms CaT");
+            mockGroup.Object.GroupType = GroupType.CATLevel;
+            mockGroup.Object.DocumentPrefix = "LOS Comms";
+            mockGroup.SetupGet(group => group.SupportStaff).Returns(SupportStaffModels.GetLosCommsCatSupportStaff);
+            mockGroup.SetupGet(group => group.Parent).Returns(GetCaP1Cis);
+            mockGroup.SetupGet(group => group.Children).Returns(new List<Group>()); //LOS Comms CaT has no children, return empty list.
+
+            return mockGroup.Object;
+        }
     }
 }

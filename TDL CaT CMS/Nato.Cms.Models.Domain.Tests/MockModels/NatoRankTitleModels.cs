@@ -1,14 +1,16 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Moq;
 
 namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
+    /// <summary>
+    /// Mock NATO ranks & titles for use in tests.
+    /// </summary>
     static class NatoRankTitleModels
     {
+        /// <summary>
+        /// Gets a mock Mr. title.
+        /// </summary>
+        /// <returns>Mocked Mr. NatoRankTitle.</returns>
         public static NatoRankTitle GetMr()
         {
             var mockNatoRankTitle = new Mock<NatoRankTitle>("Mr", 1);
