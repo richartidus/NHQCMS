@@ -5,7 +5,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
     /// <summary>
     /// Gets mocked Classifications for use in tests.
     /// </summary>
-    static class ClassificationModels
+    public static class ClassificationModels
     {
         /// <summary>
         /// Gets a mocked NATO Unclassified classification.

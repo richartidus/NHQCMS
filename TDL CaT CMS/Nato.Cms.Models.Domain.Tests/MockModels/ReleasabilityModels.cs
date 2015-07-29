@@ -5,7 +5,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
     /// <summary>
     /// Mock releasabilities for use in tests.
     /// </summary>
-    static class ReleasabilityModels
+    public static class ReleasabilityModels
     {
         /// <summary>
         /// Gets a mock EAPC/Australia releasability.

@@ -42,12 +42,21 @@ namespace Nato.Cms.Domain.Services.PermissionService
             try
             {
                 ValidateUserInDocumentGroup(user);
+                ValidateUserInDocumentReleasability(user);
 
                 userCanView = true;
             }
             catch (BasePermissionException) { }
 
             return userCanView;
+        }
+
+        private void ValidateUserInDocumentReleasability(SystemUser user)
+        {
+            if (!user.Nationality.Releasabilities.Contains(m_document.Releasability))
+            {
+                throw new BasePermissionException("Users nationality is not in the document's releasability.");
+            }
         }
 
         /// <summary>

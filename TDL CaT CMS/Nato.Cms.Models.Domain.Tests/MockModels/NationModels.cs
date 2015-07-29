@@ -32,6 +32,8 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
                 "United Kingdom", 28);
             mockNation.Object.ShortAbbreviation = "UK";
             mockNation.SetupGet(nation => nation.Community).Returns(CommunityModels.GetNato);
+            mockNation.SetupGet(nation => nation.Releasabilities)
+                .Returns(() => new List<Releasability>{ ReleasabilityModels.GetEapcAndAustraliaReleasability() });
 
             return mockNation.Object;
         }

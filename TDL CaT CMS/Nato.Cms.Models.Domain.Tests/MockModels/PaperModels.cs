@@ -8,13 +8,6 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
     /// </summary>
     public static class PaperModels
     {
-        public static Paper GetLosCommsCatWorkingPaper()
-        {
-            var mockPaper = new Mock<Paper>(
-                "GBR-M11-WP08-ATDLP-7 33(A)(1)-CI-Baseline", NationModels.GetUnitedKingdom(), DocumentTypeModels.GetWorkingPaper(), 6000);
-            mockPaper.SetupGet(paper => paper.Revisions).Returns()
-        }
-
         /// <summary>
         /// Gets a TDL CaT working paper.
         /// </summary>
