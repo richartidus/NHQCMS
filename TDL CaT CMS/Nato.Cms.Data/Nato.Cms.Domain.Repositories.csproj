@@ -668,6 +668,10 @@
     <Compile Include="Migrations\201507221003555_AddRequestReasonToAccount.Designer.cs">
       <DependentUpon>201507221003555_AddRequestReasonToAccount.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201507221251151_AddRecieveEmailNotificationProperty.cs" />
+    <Compile Include="Migrations\201507221251151_AddRecieveEmailNotificationProperty.Designer.cs">
+      <DependentUpon>201507221251151_AddRecieveEmailNotificationProperty.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201507221511061_RemoveAccountRejection.cs" />
     <Compile Include="Migrations\201507221511061_RemoveAccountRejection.Designer.cs">
       <DependentUpon>201507221511061_RemoveAccountRejection.cs</DependentUpon>
@@ -1324,6 +1328,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201507221003555_AddRequestReasonToAccount.resx">
       <DependentUpon>201507221003555_AddRequestReasonToAccount.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201507221251151_AddRecieveEmailNotificationProperty.resx">
+      <DependentUpon>201507221251151_AddRecieveEmailNotificationProperty.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201507221511061_RemoveAccountRejection.resx">
       <DependentUpon>201507221511061_RemoveAccountRejection.cs</DependentUpon>

@@ -383,3 +383,24 @@ input[type="checkbox"].input-validation-error {
 margin-top: 2.5%;
 }
 
+/* .modal-vcenter can be added to .modal to vertically center them */
+/* Based on http://stackoverflow.com/a/31358103 */
+.modal-vcenter {
+    text-align: center;
+}
+
+@media screen and (min-width: 768px) {
+    .modal-vcenter:before {
+        display: inline-block;
+        vertical-align: middle;
+        content: " ";
+        height: 100%;
+    }
+}
+
+.modal-vcenter .modal-dialog {
+    display: inline-block;
+    text-align: left;
+    vertical-align: middle;
+}
+/* End modal-vcenter */

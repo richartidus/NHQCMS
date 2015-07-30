@@ -1,9 +1,11 @@
+using Nato.Cms.Models.Domain;
+
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
-    /// View model for a single draft in the draft documents list.
+    /// View model for a single unpublished document.
     /// </summary>
-    public class DocumentDraftListItemViewModel
+    public class UnpublishedDocumentListItemViewModel
     {
         /// <summary>
         /// Database ID of the document containing a draft.
@@ -18,7 +20,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The document number of the draft revision.
         /// </summary>
-        public string DraftDocumentNumber { get; set; }
+        public string DocumentNumber { get; set; }
 
         /// <summary>
         /// The name of the documents owner.
@@ -30,6 +32,11 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public string Type { get; set; }
 
+        /// <summary>
+        /// Status of the revision
+        /// </summary>
+        public RevisionStatus Status { get; set; }
+    
         /// <summary>
         /// The classification of the document.
         /// </summary>
