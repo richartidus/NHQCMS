@@ -352,12 +352,9 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new Exception("No draft revision.");
                 }
 
-                if (
-                    !DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group,
-                        document.Originator))
+                if (!DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
                 {
-                    throw new UnauthorizedAccessException(
-                        "User does not have the correct permissions to download the draft.");
+                    throw new UnauthorizedAccessException("User does not have the correct permissions to download the draft.");
                 }
 
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);

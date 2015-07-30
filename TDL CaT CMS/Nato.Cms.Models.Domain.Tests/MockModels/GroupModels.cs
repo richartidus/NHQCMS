@@ -15,6 +15,10 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
             return new Group(VALID_GROUP_ID, "Valid Group");
         }
 
+        /// <summary>
+        /// Gets a group that is considered to be invalid for use in tests.
+        /// </summary>
+        /// <returns>Invalid group model.</returns>
         public static Group GetInvalidGroup()
         {
             const int INVALID_GROUP_ID = 2;
