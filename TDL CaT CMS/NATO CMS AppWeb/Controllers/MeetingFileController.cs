@@ -20,8 +20,6 @@ using System.Linq;
 using System.Web.Mvc;
 using System.Xml.Linq;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -354,11 +352,18 @@ namespace Nato.Cms.App.Web.Controllers
         private Stream GetDocumentFromSharepoint(Revision revision)
         {
             var document = default(Stream);
-
-            var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
-            document = documentSharePointConnector.GetRevisionStream(revision, GetCurrentUser());
-
+            try
+            {
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
+                document = documentSharePointConnector.GetRevisionStream(revision);
+            }
+            catch (RevisionFileNotFoundException)
+            {
+                throw;
+            }
             return document;
         }
+
+        
     }
 }
