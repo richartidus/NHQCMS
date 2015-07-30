@@ -37,11 +37,7 @@
                     <button id="document-type-change" class="btn btn-default btn-xs"><span class="glyphicon glyphicon-pencil"></span> Change</button>
                 </span>
             </div>
-            <div class="list-group hide">
-                @foreach (var documentType in Model.AvailableDocumentTypes)
-                {
-                    <a href="#" class="list-group-item" data-documenttypeid="@documentType.Id">@documentType.Name</a>
-                }
+            <div class="list-group hide">              
             </div>
             <div class="panel-body">Select a Group first.</div>
         </div>
@@ -90,7 +86,7 @@
                     GroupId: getDataValueFromActiveItemInList(groupPanelElement.children(".list-group"), "groupid"),
                     DocumentTypeId: getDataValueFromActiveItemInList(documentTypePanelElement.children(".list-group"), "documenttypeid")
                 })
-                .done(function(response) {
+                .done(function (response) {
                     setPanelBodyContent(documentDetailsPanelElement, response);
                 });
         }
@@ -117,25 +113,44 @@
 
         function setupDocumentTypePanelForGroup(groupId) {
             ///<summary>Sets up the document type selection panel for supplied group</summary>
-            $.ajax({
-                    data: JSON.stringify({ "id": groupId }),
-                    method: "POST",
-                    url: "@Url.Action("GetSupportedDocumentTypesForGroup", "DocumentGeneration")",
-                    contentType: "application/json"
-                }).done(function(data) {                        
-                    if (data.length > 0) {
 
-                            setPanelBodyVisibility(documentTypePanelElement, false);
-                            setPanelListVisibility(documentTypePanelElement, true);
-                        } else {
-                            setPanelBodyVisibility(documentTypePanelElement, true);
-                            setPanelListVisibility(documentTypePanelElement, false);
-                            setPanelBodyContent(documentTypePanelElement, "No supported document types for group");
-                        }
+
+            $(documentTypePanelElement.children(".list-group"))
+                            .empty();
+            $.ajax({
+                data: JSON.stringify({ "id": groupId }),
+                method: "POST",
+                url: "@Url.Action("GetSupportedDocumentTypesForGroup", "DocumentGeneration")",
+                contentType: "application/json"
+            }).done(function (data) {
+                if (data.length > 0) {
+
+                    setPanelBodyVisibility(documentTypePanelElement, false);
+                    setPanelListVisibility(documentTypePanelElement, true);
+                    $(documentTypePanelElement.children(".list-group"))
+                        .empty();
+                    for (var i = 0; i < data.length; i += 1) {
+                        $(documentTypePanelElement.children(".list-group"))
+                        .append($("<a>", {
+                            href: "#",
+                            "class": "list-group-item",
+                            "data-documenttypeid": data[i].id,
+                            text: data[i].typeName
+                        }));
+
+                        bindDocumentTypeEventHandler();
+
                     }
+
+                } else {
+                    setPanelBodyVisibility(documentTypePanelElement, true);
+                    setPanelListVisibility(documentTypePanelElement, false);
+                    setPanelBodyContent(documentTypePanelElement, "No supported document types for group");
+                }
+            }
                 )
                 .fail(
-                    function() {
+                    function () {
                         setPanelBodyContent(documentTypePanelElement, "Error retrieving supported document types for the group.  Please try again.  If the problem persists contact support.");
                         setPanelBodyVisibility(documentTypePanelElement, true);
                         setPanelListVisibility(documentTypePanelElement, false);
@@ -150,14 +165,14 @@
             $(".left-nav").empty();
 
             $.ajax("@Url.Action("SideBarAjax", "Navigation")",
-                {
-                    data: { GroupId: groupId },
-                    method: "POST",
-                    contentType: "application/x-www-form-urlencoded"
-                })
-                .done(function(response) {
-                    $(".left-nav").html(response);
-                });
+            {
+                data: { GroupId: groupId },
+                method: "POST",
+                contentType: "application/x-www-form-urlencoded"
+            })
+            .done(function (response) {
+                $(".left-nav").html(response);
+            });
         }
 
         function onDocumentTypeSelection(selectedTypeElement) {
@@ -298,19 +313,23 @@
         function bindEventHandlers() {
             /// <summary>Attaches event handlers to DOM objects that need them.</summary>
 
-            getAllListItemLinks(groupPanelElement).bind("click", function(event) {
+            getAllListItemLinks(groupPanelElement).bind("click", function (event) {
                 event.preventDefault();
                 onGroupSelection($(this));
             });
 
-            getAllListItemLinks(documentTypePanelElement).bind("click", function(event) {
-                event.preventDefault();
-                onDocumentTypeSelection($(this));
-            });
+            bindDocumentTypeEventHandler();
 
             groupChangeButton.click(onGroupChangeButton);
 
             documentTypeChangeButton.click(onDocumentTypeChangeButton);
+        }
+
+        function bindDocumentTypeEventHandler() {
+            getAllListItemLinks(documentTypePanelElement).bind("click", function (event) {
+                event.preventDefault();
+                onDocumentTypeSelection($(this));
+            });
         }
 
         function onGroupChangeButton() {
@@ -392,7 +411,7 @@
             return window.location.hash.substring(1);
         }
 
-        $(document).ready(function() {
+        $(document).ready(function () {
             /// <summary>Runs initialisation functions once the DOM is ready.</summary>
 
             assignInputsToVars();

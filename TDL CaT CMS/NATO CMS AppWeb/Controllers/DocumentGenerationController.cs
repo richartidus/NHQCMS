@@ -67,7 +67,8 @@ namespace Nato.Cms.App.Web.Controllers
                 type.IsDeprecated == false
                 && type.CanCreate
                 && type.GroupTypeSubmissibleTo == group.GroupType)
-                .OrderBy(type=>type.Name);
+                .OrderBy(type=>type.Name)
+                .Select(type =>new {typeName = type.Name,id=type.Id});
                                        
             return Json(documentTypes);
         }
