@@ -10,5 +10,10 @@ namespace Nato.Cms.App.Web.Models
     {
         public IEnumerable<Group> AvailableGroups { get; set; }
         public IEnumerable<DocumentType> AvailableDocumentTypes { get; set; }
+
+        public DocumentGenerationIndexViewModel()
+        {
+            AvailableDocumentTypes = new List<DocumentType>();
+        }
     }
 }

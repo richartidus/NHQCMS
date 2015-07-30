@@ -89,7 +89,7 @@
                     GroupId: getDataValueFromActiveItemInList(groupPanelElement.children(".list-group"), "groupid"),
                     DocumentTypeId: getDataValueFromActiveItemInList(documentTypePanelElement.children(".list-group"), "documenttypeid")
                 })
-                .done(function (response) {
+                .done(function(response) {
                     setPanelBodyContent(documentDetailsPanelElement, response);
                 });
         }
@@ -108,8 +108,26 @@
             updateSidebar(getDataValueFromObject(selectedGroupElement, "groupid"));
 
             setPanelActive(documentTypePanelElement, true);
+            setupDocumentTypePanelForGroup($(selectedGroupElement).data("groupid"));
             setPanelBodyVisibility(documentTypePanelElement, false);
             setPanelListVisibility(documentTypePanelElement, true);
+        }
+
+
+        function setupDocumentTypePanelForGroup(groupId) {
+            ///<summary>Sets up the document type selection panel for supplied group</summary>
+            $.ajax({
+                data: JSON.stringify({ "id":groupId  }),
+                method: "POST",
+                url:"@Url.Action("GetSupportedDocumentTypesForGroup", "DocumentGeneration")",
+                contentType:"application/json"
+            }).fail(
+            function () {
+                setPanelBodyContent(documentTypePanelElement,"Error retrieving supported document types for the group.  Please try again.  If the problem persists contact support.");
+                setPanelBodyVisibility(documentTypePanelElement, true);
+                setPanelListVisibility(documentTypePanelElement, false);
+            }
+        );
         }
 
         function updateSidebar(groupId) {
@@ -119,14 +137,14 @@
             $(".left-nav").empty();
 
             $.ajax("@Url.Action("SideBarAjax", "Navigation")",
-            {
-                data: { GroupId: groupId },
-                method: "POST",
-                contentType: "application/x-www-form-urlencoded"
-            })
-            .done(function (response) {
-                $(".left-nav").html(response);
-            });
+                {
+                    data: { GroupId: groupId },
+                    method: "POST",
+                    contentType: "application/x-www-form-urlencoded"
+                })
+                .done(function(response) {
+                    $(".left-nav").html(response);
+                });
         }
 
         function onDocumentTypeSelection(selectedTypeElement) {
@@ -267,12 +285,12 @@
         function bindEventHandlers() {
             /// <summary>Attaches event handlers to DOM objects that need them.</summary>
 
-            getAllListItemLinks(groupPanelElement).bind("click", function (event) {
+            getAllListItemLinks(groupPanelElement).bind("click", function(event) {
                 event.preventDefault();
                 onGroupSelection($(this));
             });
 
-            getAllListItemLinks(documentTypePanelElement).bind("click", function (event) {
+            getAllListItemLinks(documentTypePanelElement).bind("click", function(event) {
                 event.preventDefault();
                 onDocumentTypeSelection($(this));
             });
@@ -294,8 +312,9 @@
             removeActiveFromListItems(documentTypePanelElement);
             setPanelListVisibility(documentTypePanelElement, false);
             setPanelActive(documentTypePanelElement, false);
+            setPanelBodyContent(documentTypePanelElement, "Select a Group first.");
 
-            setPanelActive(documentDetailsPanelElement, false);
+            setPanelActive(documentDetailsPanelElement, false);            
             setPanelBodyContent(documentDetailsPanelElement, "Select a Document Type first.");
 
             updateSidebar();
@@ -308,7 +327,7 @@
             removeActiveFromListItems(documentTypePanelElement);
             setPanelListVisibility(documentTypePanelElement, true);
             setPanelActive(documentTypePanelElement, true);
-
+            
             setPanelActive(documentDetailsPanelElement, false);
             setPanelBodyContent(documentDetailsPanelElement, "Select a Document Type first.");
         }
@@ -360,7 +379,7 @@
             return window.location.hash.substring(1);
         }
 
-        $(document).ready(function () {
+        $(document).ready(function() {
             /// <summary>Runs initialisation functions once the DOM is ready.</summary>
 
             assignInputsToVars();
