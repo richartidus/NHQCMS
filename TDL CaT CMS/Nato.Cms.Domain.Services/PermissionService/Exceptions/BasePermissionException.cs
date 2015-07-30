@@ -1,38 +1,21 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Runtime.Serialization;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Exceptions
 {
+    /// <summary>
+    /// Exception for when a user does not meet the permission requirements of a document.
+    /// Other more specific exceptions extend this class.
+    /// </summary>
     [Serializable]
     public class BasePermissionException : Exception
     {
-        //
-        // For guidelines regarding the creation of new exception types, see
-        //    http://msdn.microsoft.com/library/default.asp?url=/library/en-us/cpgenref/html/cpconerrorraisinghandlingguidelines.asp
-        // and
-        //    http://msdn.microsoft.com/library/default.asp?url=/library/en-us/dncscol/html/csharp07192001.asp
-        //
+        /// <summary>
+        /// Exception thrown when user requests a document they do not have permission for.
+        /// </summary>
+        protected BasePermissionException(string message) : base(message) { }
 
-        public BasePermissionException()
-        {
-        }
-
-        public BasePermissionException(string message) : base(message)
-        {
-        }
-
-        public BasePermissionException(string message, Exception inner) : base(message, inner)
-        {
-        }
-
-        protected BasePermissionException(
-            SerializationInfo info,
-            StreamingContext context) : base(info, context)
-        {
-        }
+        protected BasePermissionException(SerializationInfo info, StreamingContext context)
+            : base(info, context) { }
     }
 }
