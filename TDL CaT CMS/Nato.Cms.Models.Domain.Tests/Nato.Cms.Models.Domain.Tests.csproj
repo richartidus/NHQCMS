@@ -72,7 +72,7 @@
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="MockModels\AccountModels.cs" />
     <Compile Include="MockModels\MeetingModels.cs" />
-    <Compile Include="MockModels\PaperModels.cs" />
+    <Compile Include="MockModels\DocumentModels.cs" />
     <Compile Include="MockModels\NationModels.cs" />
     <Compile Include="MockModels\ReleasabilityModels.cs" />
     <Compile Include="MockModels\RevisionModels.cs" />

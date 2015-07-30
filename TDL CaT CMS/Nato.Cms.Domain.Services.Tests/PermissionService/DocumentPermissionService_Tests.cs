@@ -1,11 +1,7 @@
-using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Moq;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Services.Tests.MockModels;
 using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Services.Tests.PermissionService
@@ -23,7 +19,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         public void UserGroupValid_Test()
         {
             var documentPermissionService = new DocumentPermissionService(
-                DocumentModels.GetValidPaper(), GetValidSystemUser());
+                DocumentModels.GetValidPaper(), SystemUserModels.GetValidSystemUser());
 
             documentPermissionService.CheckUserCanView();
             //If an exception is not thrown, user's group is valid.
@@ -37,7 +33,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         {
             var document = DocumentModels.GetValidPaper();
             DocumentModels.SetMockDocumentGroup(document, GroupModels.GetInvalidGroup());
-            var documentPermissionService = new DocumentPermissionService(document, GetValidSystemUser());
+            var documentPermissionService = new DocumentPermissionService(document, SystemUserModels.GetValidSystemUser());
 
             try
             {
@@ -54,7 +50,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         public void UserReleasabilityValid_Test()
         {
             var documentPermissionService = new DocumentPermissionService(
-                DocumentModels.GetValidPaper(), GetValidSystemUser());
+                DocumentModels.GetValidPaper(), SystemUserModels.GetValidSystemUser());
 
             documentPermissionService.CheckUserCanView();
             //If an exception is not thrown, user's releasability is valid.
@@ -69,7 +65,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
             var document = DocumentModels.GetValidPaper();
             DocumentModels.SetMockDocumentReleasability(document, ReleasabilityModels.GetInvalidReleasability());
 
-            var documentPermissionService = new DocumentPermissionService(document, GetValidSystemUser());
+            var documentPermissionService = new DocumentPermissionService(document, SystemUserModels.GetValidSystemUser());
 
             try
             {
@@ -77,24 +73,6 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
                 Assert.Fail("ReleasabilityPermissionException was not thrown.");
             }
             catch (ReleasabilityPermissionException) { } //This should happen.
-        }
-
-        private SystemUser GetValidSystemUser()
-        {
-            return new SystemUser(null, null, UserModels.GetValidUser(), GetValidUnitOfWork());
-        }
-
-        private UnitOfWork GetValidUnitOfWork()
-        {
-            var mockAccounts = new List<Account>
-            {
-                AccountModels.GetValidAccount()
-            };
-
-            var mockUnitOfWork = new Mock<UnitOfWork>();
-            mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Get(false)).Returns(mockAccounts);
-
-            return mockUnitOfWork.Object;
         }
     }
 }
