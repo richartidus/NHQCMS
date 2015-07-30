@@ -5,6 +5,7 @@ using Moq;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Models;
 using System.Collections.Generic;
+using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -64,7 +65,7 @@ namespace Nato.Cms.App.Web.Tests
             var passedObject = new Releasability("TemporaryName"); //Will hold the object passed to repository.Save()
 
             //When m_repository.Save is called using a Releasability object, run the callback.
-            //Callback captures paramater passed to m_repository.Save and stores it in local variable.
+            //Callback captures parameter passed to m_repository.Save and stores it in local variable.
             mockReleasabilityContext.Setup(repository => repository.Save(It.IsAny<Releasability>()))
                 .Callback<Releasability>(passedToMethod => passedObject = passedToMethod);
 
@@ -92,15 +93,15 @@ namespace Nato.Cms.App.Web.Tests
         {
             var testViewModels = new[]{
                 new ReleasabilityViewModel(){ Name = "EAPC",
-                    CommunitiesList = new List<CheckableListTableViewModel>(){
+                    Members = { CommunitiesList = new List<CheckableListTableViewModel>(){
                         new CheckableListTableViewModel(){ Id = 1, Label = "EAPC", Checked = true },
-                        new CheckableListTableViewModel(){ Id = 2, Label = "Full NATO" }
+                        new CheckableListTableViewModel(){ Id = 2, Label = "Full NATO" }}
                     }
                 },
                 new ReleasabilityViewModel(){ Name = "PfP",
-                    CommunitiesList = new List<CheckableListTableViewModel>(){
+                    Members = { CommunitiesList = new List<CheckableListTableViewModel>(){
                         new CheckableListTableViewModel(){ Id = 1, Label = "PfP" },
-                        new CheckableListTableViewModel(){ Id = 2, Label = "Full NATO", Checked = true }
+                        new CheckableListTableViewModel(){ Id = 2, Label = "Full NATO", Checked = true }}
                     }
                 }
             };
@@ -112,7 +113,7 @@ namespace Nato.Cms.App.Web.Tests
             var passedObject = new Releasability("TemporaryName"); //Will hold the object passed to repository.Save()
 
             //When m_repository.Save is called using a Releasability object, run the callback.
-            //Callback captures paramater passed to m_repository.Save and stores it in local variable.
+            //Callback captures parameter passed to m_repository.Save and stores it in local variable.
             mockReleasabilityContext.Setup(repository => repository.Save(It.IsAny<Releasability>()))
                 .Callback<Releasability>(passedToMethod => passedObject = passedToMethod);
 
@@ -141,15 +142,15 @@ namespace Nato.Cms.App.Web.Tests
         {
             var testViewModels = new[]{
                 new ReleasabilityViewModel(){ Name = "EAPC",
-                    NationsList = new List<LinkedCheckableListTableViewModel>(){
+                    Members = { NationsList = new List<LinkedCheckableListTableViewModel>(){
                         new LinkedCheckableListTableViewModel(){ Id = 1, Label = "United Kingdom", LinkedId = 2 },
-                        new LinkedCheckableListTableViewModel(){ Id = 2, Label = "Belgium", LinkedId = 1, Checked = true }
+                        new LinkedCheckableListTableViewModel(){ Id = 2, Label = "Belgium", LinkedId = 1, Checked = true }}
                     }
                 },
                 new ReleasabilityViewModel(){ Name = "PfP",
-                    NationsList = new List<LinkedCheckableListTableViewModel>(){
+                    Members = { NationsList = new List<LinkedCheckableListTableViewModel>(){
                         new LinkedCheckableListTableViewModel(){ Id = 1, Label = "United Kingdom", LinkedId = 2, Checked = true },
-                        new LinkedCheckableListTableViewModel(){ Id = 2, Label = "Belgium", LinkedId = 1 }
+                        new LinkedCheckableListTableViewModel(){ Id = 2, Label = "Belgium", LinkedId = 1 }}
                     }
                 }
             };
@@ -160,7 +161,7 @@ namespace Nato.Cms.App.Web.Tests
             var passedObject = new Releasability("TemporaryName"); //Will hold the object passed to repository.Save()
 
             //When m_repository.Save is called using a Releasability object, run the callback.
-            //Callback captures paramater passed to m_repository.Save and stores it in local variable.
+            //Callback captures parameter passed to m_repository.Save and stores it in local variable.
             mockReleasabilityContext.Setup(repository => repository.Save(It.IsAny<Releasability>()))
                 .Callback<Releasability>(passedToMethod => passedObject = passedToMethod);
 
@@ -186,24 +187,30 @@ namespace Nato.Cms.App.Web.Tests
             var testViewModels = new[]{
                 new ReleasabilityViewModel(){
                     Id = 1, Name = "EAPC",
-                    CommunitiesList = new List<CheckableListTableViewModel>(){
-                        new CheckableListTableViewModel(){ Id = 1, Label = "PfP" },
-                        new CheckableListTableViewModel(){ Id = 2, Label = "Full NATO", Checked = true }
-                    },
-                    NationsList = new List<LinkedCheckableListTableViewModel>(){
-                        new LinkedCheckableListTableViewModel(){ Id = 1, Label = "United Kingdom", LinkedId = 2, Checked = true },
-                        new LinkedCheckableListTableViewModel(){ Id = 2, Label = "Belgium", LinkedId = 1 }
+                    Members =
+                    {
+                        CommunitiesList = new List<CheckableListTableViewModel>(){
+                            new CheckableListTableViewModel(){ Id = 1, Label = "PfP" },
+                            new CheckableListTableViewModel(){ Id = 2, Label = "Full NATO", Checked = true }
+                        },
+                        NationsList = new List<LinkedCheckableListTableViewModel>(){
+                            new LinkedCheckableListTableViewModel(){ Id = 1, Label = "United Kingdom", LinkedId = 2, Checked = true },
+                            new LinkedCheckableListTableViewModel(){ Id = 2, Label = "Belgium", LinkedId = 1 }
+                        }
                     }
                 },
                 new ReleasabilityViewModel(){
                     Id = 2, Name = "PfP",
-                    CommunitiesList = new List<CheckableListTableViewModel>(){
-                        new CheckableListTableViewModel(){ Id = 1, Label = "PfP", Checked = true },
-                        new CheckableListTableViewModel(){ Id = 2, Label = "Full NATO", Checked = true }
-                    },
-                    NationsList = new List<LinkedCheckableListTableViewModel>(){
-                        new LinkedCheckableListTableViewModel(){ Id = 1, Label = "United Kingdom", LinkedId = 2, Checked = true },
-                        new LinkedCheckableListTableViewModel(){ Id = 2, Label = "Belgium", LinkedId = 1, Checked = true }
+                    Members =
+                    {
+                        CommunitiesList = new List<CheckableListTableViewModel>(){
+                            new CheckableListTableViewModel(){ Id = 1, Label = "PfP", Checked = true },
+                            new CheckableListTableViewModel(){ Id = 2, Label = "Full NATO", Checked = true }
+                        },
+                        NationsList = new List<LinkedCheckableListTableViewModel>(){
+                            new LinkedCheckableListTableViewModel(){ Id = 1, Label = "United Kingdom", LinkedId = 2, Checked = true },
+                            new LinkedCheckableListTableViewModel(){ Id = 2, Label = "Belgium", LinkedId = 1, Checked = true }
+                        }
                     }
                 },
             };
@@ -215,7 +222,7 @@ namespace Nato.Cms.App.Web.Tests
             var passedObject = new Releasability("TemporaryName"); //Will hold the object passed to repository.Save()
 
             //When m_repository.Save is called using a Releasability object, run the callback.
-            //Callback captures paramater passed to m_repository.Save and stores it in local variable.
+            //Callback captures parameter passed to m_repository.Save and stores it in local variable.
             mockReleasabilityContext.Setup(repository => repository.Save(It.IsAny<Releasability>()))
                 .Callback<Releasability>(passedToMethod => passedObject = passedToMethod);
 
@@ -249,7 +256,7 @@ namespace Nato.Cms.App.Web.Tests
         /// <param name="model">The model used to determine if the community was selected or not</param>
         private static void AssertIfCommunityExists(Releasability passedObject, ReleasabilityViewModel model)
         {
-            foreach (var community in model.CommunitiesList)
+            foreach (var community in model.Members.CommunitiesList)
             {
                 var exists = false;
 
@@ -279,7 +286,7 @@ namespace Nato.Cms.App.Web.Tests
         /// <param name="model">The model used to determine if the nation was selected or not</param>
         private static void AssertIfNationExists(Releasability passedObject, ReleasabilityViewModel model)
         {
-            foreach (var nation in model.NationsList)
+            foreach (var nation in model.Members.NationsList)
             {
                 var exists = false;
 

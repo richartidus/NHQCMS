@@ -1,15 +1,11 @@
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data;
-
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net;
 using System.Web.Mvc;
-using System.Web.UI.WebControls;
-using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -51,8 +47,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new ReleasabilityViewModel();
 
-            viewModel.CommunitiesList = CommunitiesToCheckableList(GetRepository<Community>().Get().OrderBy(community => community.Name).ToList());
-            viewModel.NationsList = NationsToCheckableList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name).ToList());
+            viewModel.Members.CommunitiesList = CommunitiesToCheckableList(GetRepository<Community>().Get().OrderBy(community => community.Name).ToList());
+            viewModel.Members.NationsList = NationsToCheckableList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name).ToList());
 
             return View("New", viewModel);
         }
@@ -75,10 +71,10 @@ namespace Nato.Cms.App.Web.Controllers
                     var releasability = GetRepository<Releasability>().Get(model.Id);
                     ClearExistingCommunitiesAndNations(releasability);
 
-                    //Set new name & communites and nations
+                    //Set new name & communities and nations
                     releasability.Name = model.Name;
 
-                    foreach (var community in model.CommunitiesList)
+                    foreach (var community in model.Members.CommunitiesList)
                     {
                         if (community.Checked)
                         {
@@ -87,7 +83,7 @@ namespace Nato.Cms.App.Web.Controllers
                         }
                     }
 
-                    foreach (var nation in model.NationsList)
+                    foreach (var nation in model.Members.NationsList)
                     {
                         if (nation.Checked)
                         {
@@ -172,8 +168,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Converts a ReleasabilityViewModel to a Releasability entity
         /// </summary>
-        /// <param name="model">CommunityViewModel to convert</param>
-        /// <returns>Community entity</returns>
+        /// <param name="viewModel">ReleasabilityViewModel to convert</param>
+        /// <returns>Releasability entity</returns>
         protected override Releasability ConvertToDomainModel(ReleasabilityViewModel viewModel)
         {
             var releasability = new Releasability(viewModel.Name, viewModel.Id)
@@ -182,7 +178,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Nations = new List<Nation>()
             };
 
-            foreach (var community in viewModel.CommunitiesList)
+            foreach (var community in viewModel.Members.CommunitiesList)
             {
                 if (community.Checked)
                 {
@@ -191,7 +187,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
 
-            foreach (var nation in viewModel.NationsList)
+            foreach (var nation in viewModel.Members.NationsList)
             {
                 if (nation.Checked)
                 {
@@ -210,22 +206,27 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Classification view model.</returns>
         protected override ReleasabilityViewModel ConvertToViewModel(Releasability entity)
         {
-            var model = new ReleasabilityViewModel
+            var membersModel = new ReleasabilityMembersViewModel()
             {
-                Id = entity.Id,
-                Name = entity.Name,
                 CommunitiesList = CommunitiesToCheckableList(GetRepository<Community>().Get().OrderBy(community => community.Name).ToList()),
                 NationsList = NationsToCheckableList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name).ToList())
             };
 
+            var model = new ReleasabilityViewModel
+            {
+                Id = entity.Id,
+                Name = entity.Name,
+                Members = membersModel
+            };
+
             foreach (var community in entity.Communities)
             {
-                model.CommunitiesList.First(listItem => listItem.Id == community.Id).Checked = true;
+                model.Members.CommunitiesList.First(listItem => listItem.Id == community.Id).Checked = true;
             }
 
             foreach (var nation in entity.Nations)
             {
-                model.NationsList.First(listItem => listItem.Id == nation.Id).Checked = true;
+                model.Members.NationsList.First(listItem => listItem.Id == nation.Id).Checked = true;
             }
 
             return model;
