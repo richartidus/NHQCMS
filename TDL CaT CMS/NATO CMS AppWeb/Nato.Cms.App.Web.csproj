@@ -789,6 +789,7 @@
     <Content Include="Views\CloseMeeting\Success.cshtml" />
     <Content Include="Views\Documents\RejectDraftModal\_RejectDraftModalFormPartial.cshtml" />
     <Content Include="Views\Documents\RejectDraftModal\_RejectDraftModalSuccessPartial.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModel.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

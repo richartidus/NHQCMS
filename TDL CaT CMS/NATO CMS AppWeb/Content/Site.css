@@ -403,3 +403,7 @@ margin-top: 2.5%;
     vertical-align: middle;
 }
 /* End modal-vcenter */
+
+.releasability-members-editor {
+    overflow: auto;
+}

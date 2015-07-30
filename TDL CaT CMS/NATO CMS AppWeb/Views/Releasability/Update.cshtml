@@ -26,33 +26,9 @@
                 </div>
             </div>
 
-            <div class="col-md-6">
-                <table class="table community-table">
-                    <thead>
-                        <tr>
-                            <th>Community</th>
-                            <th style="width: 100px;">Included</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @Html.EditorFor(model => model.Members.CommunitiesList)
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="col-md-6">
-                <table class="table nation-table">
-                    <thead>
-                        <tr>
-                            <th>Nations</th>
-                            <th style="width: 100px;">Included</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @Html.EditorFor(model => model.Members.NationsList)
-                    </tbody>
-                </table>
-            </div>
+            @Html.EditorFor(model => model.Members)
+            @Html.EditorFor(model => model.Members)
+            @Html.EditorFor(model => model.Members)
 
             <div class="form-group">
                 <div class="col-md-offset-2 col-md-10">
@@ -71,6 +47,20 @@
 
         <script>
             $(document).ready(function () {
+                initAllReleasabilityMembersEditors();
+
+                
+            });
+
+            function initAllReleasabilityMembersEditors() {
+                var editors = $(".releasability-members-editor");
+
+                editors.each(function(index, editor) {
+                    initReleasabilityMembersEditor(editor);
+                });
+            }
+
+            function initReleasabilityMembersEditor(editor) {
                 $(".community-table :checked").each(function (e) {
                     $(".nation-table").find("[data-linked_id=" + $(this).data("id") + "]").each(function () {
                         $(this).toggle();
@@ -78,13 +68,13 @@
                     });
                 });
 
-                $(".community-table :checkbox").click(function (e) {
-                    $(".nation-table").find("[data-linked_id=" + $(this).data("id") + "]").each(function () {
+                $(editor).find(".community-table :checkbox").click(function (e) {
+                    $(editor).find(".nation-table").find("[data-linked_id=" + $(this).data("id") + "]").each(function () {
                         $(this).toggle();
                         $(this).find(":checkbox").prop("checked", false);
                     });
                 });
-            });
+            }
         </script>
     }
 </div>
