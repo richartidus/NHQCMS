@@ -1,21 +1,28 @@
-using Moq;
-
 namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
     /// <summary>
-    /// Mock releasabilities for use in tests.
+    /// Sample releasabilities for use in tests.
     /// </summary>
     public static class ReleasabilityModels
     {
         /// <summary>
-        /// Gets a mock EAPC/Australia releasability.
+        /// Gets a releasability considered to be valid in tests.
         /// </summary>
-        /// <returns>Mocked EAPC/Australia releasability.</returns>
-        public static Releasability GetEapcAndAustraliaReleasability()
+        /// <returns>Releasability named "Valid Releasability".</returns>
+        public static Releasability GetValidReleasability()
         {
-            var mockReleasability = new Mock<Releasability>(
-                "EAPC and Australia", 1);
-            return mockReleasability.Object;
+            const int VALID_RELEASABILITY_ID = 1;
+            return new Releasability("Valid Releasability", VALID_RELEASABILITY_ID);
+        }
+
+        /// <summary>
+        /// Gets a releasability considered to be invalid in tests.
+        /// </summary>
+        /// <returns>Releasability named "Invalid Releasability".</returns>
+        public static Releasability GetInvalidReleasability()
+        {
+            const int INVALID_RELEASABILITY_ID = 2;
+            return new Releasability("Invalid Releasability", INVALID_RELEASABILITY_ID);
         }
     }
 }

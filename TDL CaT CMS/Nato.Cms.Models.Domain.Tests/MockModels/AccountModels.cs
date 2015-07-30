@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Moq;
 
 namespace Nato.Cms.Models.Domain.Tests.MockModels
@@ -9,32 +8,17 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
     public static class AccountModels
     {
         /// <summary>
-        /// Gets an enumerable of all mock accounts.
+        /// Gets an account which is considered to be valid in tests.
         /// </summary>
-        /// <returns>All mock accounts.</returns>
-        public static IEnumerable<Account> GetAllMockAccounts()
+        /// <returns>Account that is considered valid in tests.</returns>
+        public static Account GetValidAccount()
         {
-            var allAccounts = new List<Account>
-            {
-                GetIndustryTdlCatAccount()
-            };
+            const int VALID_ACCOUNT_ID = 1;
 
-            return allAccounts;
-        }
-
-        /// <summary>
-        /// Gets a mock account for the mock industry user in UserModels in the mock TDL CaT group.
-        /// </summary>
-        /// <returns>Mock User account for industry user in TDL CaT.</returns>
-        public static Account GetIndustryTdlCatAccount()
-        {
-            var mockAccount = new Mock<Account>(1);
-            mockAccount.SetupGet(account => account.Group).Returns(GroupModels.GetTdlCat);
-            mockAccount.SetupGet(account => account.User).Returns(UserModels.GetIndustryUser);
-            mockAccount.Object.Role = Account.Roles.User;
+            var mockAccount = new Mock<Account>(VALID_ACCOUNT_ID);
             mockAccount.Object.Status = Account.AccountStatus.Activated;
-            mockAccount.Object.Activated = true;
-            mockAccount.Object.Approved = true;
+            mockAccount.SetupGet(account => account.Group).Returns(GroupModels.GetValidGroup);
+            mockAccount.SetupGet(account => account.User).Returns(UserModels.GetValidUser);
 
             return mockAccount.Object;
         }

@@ -1,4 +1,3 @@
-using System;
 using Moq;
 
 namespace Nato.Cms.Models.Domain.Tests.MockModels
@@ -6,19 +5,16 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
     /// <summary>
     /// Mocked meetings for use in tests.
     /// </summary>
-    static class MeetingModels
+    public static class MeetingModels
     {
         /// <summary>
-        /// Gets a mocked TDL CaT meeting.
+        /// Gets a meeting that is considered valid in tests.
         /// </summary>
-        /// <returns>Mock meeting for the TDL CaT.</returns>
-        public static Meeting GetTdlCatMeeting()
+        /// <returns>Meeting that is valid in tests.</returns>
+        public static Meeting GetValidMeeting()
         {
-            var mockMeeting = new Mock<Meeting>(
-                11, new DateTime(2015, 2, 24), new DateTime(2015, 2, 27), GroupModels.GetTdlCat(), 7132);
-            mockMeeting.SetupAllProperties();
-            mockMeeting.Object.Location = "NATO HQ Brussels, BEL";
-            mockMeeting.SetupGet(meeting => meeting.Host).Returns(SupportStaffModels.GetDataLinkSupportStaff);
+            var mockMeeting = new Mock<Meeting>();
+            mockMeeting.SetupGet(meeting => meeting.Group).Returns(GroupModels.GetValidGroup);
 
             return mockMeeting.Object;
         }

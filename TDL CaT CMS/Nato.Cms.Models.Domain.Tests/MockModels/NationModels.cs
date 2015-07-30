@@ -6,34 +6,21 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
     /// <summary>
     /// Mocked nation models for using in tests.
     /// </summary>
-    static class NationModels
+    public static class NationModels
     {
         /// <summary>
-        /// Gets a collection of all mocked nations.
+        /// Gets a nation considered valid in tests.
         /// </summary>
-        /// <returns>Collection of mocked nations.</returns>
-        public static ICollection<Nation> GetAllNations()
+        /// <returns>Valid nation.</returns>
+        public static Nation GetValidNation()
         {
-            var mockNations = new List<Nation>
+            var mockReleasabilities = new List<Releasability>
             {
-                GetUnitedKingdom()
+                ReleasabilityModels.GetValidReleasability()
             };
 
-            return mockNations;
-        } 
-
-        /// <summary>
-        /// Mocked nation for the United Kingdom.
-        /// </summary>
-        /// <returns>United Kingdom nation for use in tests.</returns>
-        public static Nation GetUnitedKingdom()
-        {
-            var mockNation = new Mock<Nation>(
-                "United Kingdom", 28);
-            mockNation.Object.ShortAbbreviation = "UK";
-            mockNation.SetupGet(nation => nation.Community).Returns(CommunityModels.GetNato);
-            mockNation.SetupGet(nation => nation.Releasabilities)
-                .Returns(() => new List<Releasability>{ ReleasabilityModels.GetEapcAndAustraliaReleasability() });
+            var mockNation = new Mock<Nation>();
+            mockNation.SetupGet(nation => nation.Releasabilities).Returns(mockReleasabilities);
 
             return mockNation.Object;
         }

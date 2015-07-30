@@ -71,15 +71,11 @@
     <Compile Include="MeetingDateValidator_Tests.cs" />
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="MockModels\AccountModels.cs" />
-    <Compile Include="MockModels\ClassificationModels.cs" />
-    <Compile Include="MockModels\CommunityModels.cs" />
     <Compile Include="MockModels\MeetingModels.cs" />
-    <Compile Include="MockModels\NatoRankTitleModels.cs" />
     <Compile Include="MockModels\PaperModels.cs" />
-    <Compile Include="MockModels\DocumentTypeModels.cs" />
     <Compile Include="MockModels\NationModels.cs" />
     <Compile Include="MockModels\ReleasabilityModels.cs" />
-    <Compile Include="MockModels\SupportStaffModels.cs" />
+    <Compile Include="MockModels\RevisionModels.cs" />
     <Compile Include="MockModels\UserModels.cs" />
     <Compile Include="Mocks\DatabaseEntityBaseMock.cs" />
     <Compile Include="NatoWorkingStructureEntity_TestsBase.cs" />

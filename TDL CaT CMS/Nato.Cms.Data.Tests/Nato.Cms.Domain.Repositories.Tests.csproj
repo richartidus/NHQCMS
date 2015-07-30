@@ -75,7 +75,6 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
-    <Compile Include="MockRepositories\MockAccountRepository.cs" />
     <Compile Include="SpecificationBuilder_Tests.cs" />
     <Compile Include="Specification_Tests.cs" />
     <Compile Include="SqlServerObjectIdentifierBracketer_Tests.cs" />

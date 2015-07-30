@@ -1,9 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
@@ -16,58 +10,63 @@ namespace Nato.Cms.Domain.Services.PermissionService
     public class DocumentPermissionService
     {
         /// <summary>
-        /// The document to check permissions against.
+        /// The document to check user permissions against.
         /// </summary>
         private readonly Document m_document;
 
         /// <summary>
+        /// The user to check document permissions against.
+        /// </summary>
+        private readonly SystemUser m_user;
+
+        /// <summary>
         /// Gets a document permission service for a document.
         /// </summary>
-        /// <param name="unitOfWork">Unit of Work to use for data access.</param>
-        /// <param name="document">Document to check permissions against.</param>
-        public DocumentPermissionService(Document document)
+        /// <param name="document">The document to check the permissions of.</param>
+        /// <param name="user">The user to check the permission of.</param>
+        public DocumentPermissionService(Document document, SystemUser user)
         {
             m_document = document;
+            m_user = user;
         }
 
         /// <summary>
-        /// Checks if a user can view the document this service is for.
+        /// Checks if the user can view the document this service is for.
+        /// Throws if the user cannot view the document.
         /// </summary>
-        /// <param name="user">User to check permissions for.</param>
-        /// <returns>True if passed user can view the document, false otherwise.</returns>
-        public bool CheckUserCanView(SystemUser user)
+        /// <exception cref="BasePermissionException">User does not have permission to view the document.</exception>
+        public void CheckUserCanView()
         {
-            var userCanView = false;
-
-            try
-            {
-                ValidateUserInDocumentGroup(user);
-                ValidateUserInDocumentReleasability(user);
-
-                userCanView = true;
-            }
-            catch (BasePermissionException) { }
-
-            return userCanView;
+            ValidateUserInDocumentGroup();
+            ValidateUserInDocumentReleasability();
         }
 
-        private void ValidateUserInDocumentReleasability(SystemUser user)
+        /// <summary>
+        /// Checks to make sure the document is releasable to the user's nationality.
+        /// </summary>
+        /// <exception cref="ReleasabilityPermissionException">Thrown if the document is not releasable to the user's nationality.</exception>
+        private void ValidateUserInDocumentReleasability()
         {
-            if (!user.Nationality.Releasabilities.Contains(m_document.Releasability))
+            if (!m_user.Nationality.Releasabilities.Contains(m_document.Releasability))
             {
-                throw new BasePermissionException("Users nationality is not in the document's releasability.");
+                throw new ReleasabilityPermissionException(string.Format(
+                    "User's nationality of '{0}' does not belong to the document's releasability of '{1}'.",
+                    m_user.Nationality.Name, m_document.Releasability));
             }
         }
 
         /// <summary>
         /// Checks to make sure that the passed user is in the same group as the document.
         /// </summary>
-        /// <param name="user">The user to check </param>
-        private void ValidateUserInDocumentGroup(SystemUser user)
+        /// <exception cref="GroupPermissionException">Thrown if user does not have permission within the document's group.</exception>
+        private void ValidateUserInDocumentGroup()
         {
-            if (!user.IsActiveInGroup(m_document.GetLatestRevision().Meeting.Group))
+            var documentGroup = m_document.GetLatestRevision().Meeting.Group;
+
+            if (!m_user.IsActiveInGroup(documentGroup))
             {
-                throw new BasePermissionException("User is not in the document's group.");
+                throw new GroupPermissionException(string.Format(
+                    "User does not have an active account for the document's group '{0}'.", documentGroup));
             }
         }
     }

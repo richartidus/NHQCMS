@@ -9,45 +9,20 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
     public static class PaperModels
     {
         /// <summary>
-        /// Gets a TDL CaT working paper.
+        /// Gets a paper that is considered valid in tests.
         /// </summary>
-        /// <returns>Mocked TDL CaT working paper.</returns>
-        public static Paper GetTdlCatWorkingPaper()
+        /// <returns>Paper that is valid in tests.</returns>
+        public static Paper GetValidPaper()
         {
-            var mockPaper = new Mock<Paper>(
-                "GBR-M11-WP08-ATDLP-7 33(A)(1)-CI-Baseline", NationModels.GetUnitedKingdom(), DocumentTypeModels.GetWorkingPaper(), 7105);
-            mockPaper.SetupGet(paper => paper.Revisions).Returns(GetTdlCatWorkingPaperRevisions);
-            
-            return mockPaper.Object;
-        }
-
-        /// <summary>
-        /// Gets a collection of revisions for the GetTdlCatWorkingPaper() document.
-        /// </summary>
-        /// <returns>Collection of revisions for the paper.</returns>
-        private static ICollection<Revision> GetTdlCatWorkingPaperRevisions()
-        {
-            var paperRevisions = new List<Revision>
+            var mockRevisions = new List<Revision>
             {
-                GetTdlCatWorkingPaperRevision()
+                RevisionModels.GetValidRevision()
             };
 
-            return paperRevisions;
-        }
+            var mockPaper = new Mock<Paper>();
+            mockPaper.SetupGet(paper => paper.Revisions).Returns(mockRevisions);
 
-        /// <summary>
-        /// Gets a single revision for the working paper returned by GetTdlCatWorkingPaper()
-        /// </summary>
-        /// <returns>Revision for the GetTdlCatWorkingPaper.</returns>
-        private static Revision GetTdlCatWorkingPaperRevision()
-        {
-            var mockRevision = new Mock<Revision>(
-                1, MeetingModels.GetTdlCatMeeting(),
-                ClassificationModels.GetNatoUnclassified(), ReleasabilityModels.GetEapcAndAustraliaReleasability(), 10528);
-            mockRevision.Object.Status = RevisionStatus.Approved;
-            mockRevision.SetupGet(revision => revision.Meeting).Returns(MeetingModels.GetTdlCatMeeting);
-
-            return mockRevision.Object;
+            return mockPaper.Object;
         }
     }
 }
