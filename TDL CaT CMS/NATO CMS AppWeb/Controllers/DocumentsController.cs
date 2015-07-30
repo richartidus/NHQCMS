@@ -21,6 +21,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
@@ -351,18 +352,31 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new Exception("No draft revision.");
                 }
 
-                if (!DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
+                if (
+                    !DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group,
+                        document.Originator))
                 {
-                    throw new UnauthorizedAccessException("User does not have the correct permissions to download the draft.");
+                    throw new UnauthorizedAccessException(
+                        "User does not have the correct permissions to download the draft.");
                 }
 
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
-                var documentStream = documentSharePointConnector.GetDraftStream(revision);
+                var documentStream = documentSharePointConnector.GetDraftStream(revision, GetCurrentUser());
 
                 result = new FileStreamResult(documentStream, revision.File.Type.ContentType)
                 {
                     FileDownloadName = revision.File.FullFileName
                 };
+            }
+            catch (BasePermissionException exception)
+            {
+                Logger.Info("Permission error getting document. Exception message: " + exception.Message);
+                var error = new ErrorAlertView
+                {
+                    Title = "Permission Error",
+                    Message = "You do not have permission to view this document."
+                };
+                result = error.ErrorViewResult;
             }
             catch (EntityNotFoundException)
             {
@@ -382,12 +396,22 @@ namespace Nato.Cms.App.Web.Controllers
                 var revision = GetRepository<Revision>().Get(id);
 
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
-                var documentStream = documentSharePointConnector.GetRevisionStream(revision);
+                var documentStream = documentSharePointConnector.GetRevisionStream(revision, GetCurrentUser());
 
                 result = new FileStreamResult(documentStream, revision.File.Type.ContentType)
                 {
                     FileDownloadName = revision.File.FullFileName
                 };
+            }
+            catch (BasePermissionException exception)
+            {
+                Logger.Info("Permission error getting document. Exception message: " + exception.Message);
+                var error = new ErrorAlertView
+                {
+                    Title = "Permission Error",
+                    Message = "You do not have permission to view this document."
+                };
+                result = error.ErrorViewResult;
             }
             catch (EntityNotFoundException)
             {
