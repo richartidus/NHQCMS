@@ -23,7 +23,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         public void UserGroupValid_Test()
         {
             var documentPermissionService = new DocumentPermissionService(
-                PaperModels.GetValidPaper(), GetValidSystemUser());
+                DocumentModels.GetValidPaper(), GetValidSystemUser());
 
             documentPermissionService.CheckUserCanView();
             //If an exception is not thrown, user's group is valid.
@@ -35,8 +35,8 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         [TestMethod]
         public void UserGroupInvalid_Test()
         {
-            var document = PaperModels.GetValidPaper();
-            SetMockDocumentGroup(document, GroupModels.GetInvalidGroup());
+            var document = DocumentModels.GetValidPaper();
+            DocumentModels.SetMockDocumentGroup(document, GroupModels.GetInvalidGroup());
             var documentPermissionService = new DocumentPermissionService(document, GetValidSystemUser());
 
             try
@@ -54,7 +54,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         public void UserReleasabilityValid_Test()
         {
             var documentPermissionService = new DocumentPermissionService(
-                PaperModels.GetValidPaper(), GetValidSystemUser());
+                DocumentModels.GetValidPaper(), GetValidSystemUser());
 
             documentPermissionService.CheckUserCanView();
             //If an exception is not thrown, user's releasability is valid.
@@ -66,8 +66,8 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         [TestMethod]
         public void UserReleasabilityInvalid_Test()
         {
-            var document = PaperModels.GetValidPaper();
-            SetMockDocumentReleasability(document, ReleasabilityModels.GetInvalidReleasability());
+            var document = DocumentModels.GetValidPaper();
+            DocumentModels.SetMockDocumentReleasability(document, ReleasabilityModels.GetInvalidReleasability());
 
             var documentPermissionService = new DocumentPermissionService(document, GetValidSystemUser());
 
@@ -77,32 +77,6 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
                 Assert.Fail("ReleasabilityPermissionException was not thrown.");
             }
             catch (ReleasabilityPermissionException) { } //This should happen.
-        }
-
-        /// <summary>
-        /// Sets the releasability on the latest revision of a mock document.
-        /// </summary>
-        /// <param name="document">The document to change the releasability of.</param>
-        /// <param name="newReleasability">Releasability to use for the document.</param>
-        private void SetMockDocumentReleasability(Document document, Releasability newReleasability)
-        {
-            Mock.Get(document.GetLatestRevision())
-                .Setup(revision => revision.Releasability)
-                .Returns(newReleasability);
-        }
-
-        /// <summary>
-        /// Replaces the meeting on a mock document with a new meeting for the passed group.
-        /// </summary>
-        /// <param name="document">The document to change the group of.</param>
-        /// <param name="newGroup">The group to use for the document.</param>
-        private void SetMockDocumentGroup(Document document, Group newGroup)
-        {
-            var meetingWithNewGroupMock = Mock.Get(MeetingModels.GetValidMeeting());
-            meetingWithNewGroupMock.Setup(meeting => meeting.Group).Returns(newGroup);
-            Mock.Get(document.GetLatestRevision())
-                .Setup(revision => revision.Meeting)
-                .Returns(meetingWithNewGroupMock.Object);
         }
 
         private SystemUser GetValidSystemUser()
