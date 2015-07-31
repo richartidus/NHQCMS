@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Remoting.Messaging;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -58,12 +59,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var draftRevisions = m_unitOfWork.GetRepository<Revision>().Get(revision =>
                 revision.Meeting.Group.Id == group.Id
-                && revision.Status == RevisionStatus.Draft);
+                && (revision.Status == RevisionStatus.Draft||revision.Status == RevisionStatus.ApprovalPending));
 
             draftRevisions = FilterDraftRevisionsForRole(draftRevisions, user.GetRoleInGroup(group), user.ParticipatingEntity.Id);
 
             return draftRevisions;
         }
+
+       
+
+        
 
         /// <summary>
         /// Filters an enumerable of draft revisions to contain only drafts a user has permission to work with.

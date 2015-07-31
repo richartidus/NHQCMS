@@ -70,6 +70,12 @@
     <Compile Include="Group_Tests.cs" />
     <Compile Include="MeetingDateValidator_Tests.cs" />
     <Compile Include="Meeting_Tests.cs" />
+    <Compile Include="MockModels\AccountModels.cs" />
+    <Compile Include="MockModels\MeetingModels.cs" />
+    <Compile Include="MockModels\NationModels.cs" />
+    <Compile Include="MockModels\ReleasabilityModels.cs" />
+    <Compile Include="MockModels\RevisionModels.cs" />
+    <Compile Include="MockModels\UserModels.cs" />
     <Compile Include="Mocks\DatabaseEntityBaseMock.cs" />
     <Compile Include="NatoWorkingStructureEntity_TestsBase.cs" />
     <Compile Include="NatoWorkingStructureSpecification.cs" />
@@ -125,7 +131,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Compile Include="MockModels\GroupModels.cs" />
+  </ItemGroup>
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">
       <ItemGroup>

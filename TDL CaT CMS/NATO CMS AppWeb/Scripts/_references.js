@@ -67,3 +67,4 @@
 /// <reference path="../content/wysibb/lang/vn.js" />
 /// <reference path="../content/wysibb/preset/phpbb3.js" />
 /// <reference path="helpers/ajaxhelpers.js" />
+/// <reference path="bootstrap-toggle.js" />

@@ -846,8 +846,8 @@ namespace Nato.Cms.Domain.Services.UserService
         public bool IsActiveInGroup(Group group)
         {
             var groupAccount = m_unitOfWork.GetRepository<Account>().Get().FirstOrDefault(account =>
-                Equals(account.User, m_cmsUser)
-                && Equals(account.Group, @group)
+                account.User.Id == m_cmsUser.Id
+                && account.Group.Id == group.Id
                 && account.Status == Account.AccountStatus.Activated);
 
             return groupAccount != null;

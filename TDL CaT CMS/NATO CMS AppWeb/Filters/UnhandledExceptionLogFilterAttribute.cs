@@ -31,16 +31,13 @@ namespace Nato.Cms.App.Web.Filters
         /// <param name="filterContext">The context the exception was in.</param>
         public override void OnException(ExceptionContext filterContext)
         {
-            var logMessage = String.Format("Uncaught exception | {0}\n{1}",
-                filterContext.Exception.Message, filterContext.Exception.StackTrace ?? "Null stack trace");
-            var errorId = Guid.NewGuid().ToString();
-            m_logger.Log(logMessage, LogEntry.LogType.Fatal, errorId);
+            var assignedErrorId = m_logger.LogUnhandledException(filterContext.Exception);
 
             var errorAlert = new ErrorAlertView
             {
                 Title = "System Error",
                 Message = "An unknown error has occurred within the system.",
-                Description = "Error Reference: " + errorId
+                Description = "Error Reference: " + assignedErrorId
             };
 
             if (filterContext.RequestContext.HttpContext.Request.ContentType.StartsWith("application/json",

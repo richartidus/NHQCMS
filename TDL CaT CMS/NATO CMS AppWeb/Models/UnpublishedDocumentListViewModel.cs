@@ -5,7 +5,7 @@ namespace Nato.Cms.App.Web.Models
     /// <summary>
     /// View model for a list of draft documents in a group.
     /// </summary>
-    public class DocumentDraftListViewModel
+    public class UnpublishedDocumentListViewModel
     {
         /// <summary>
         /// The group the draft documents are for.
@@ -13,8 +13,8 @@ namespace Nato.Cms.App.Web.Models
         public string Group { get; set; }
 
         /// <summary>
-        /// Enumerable of draft documents.
+        /// Enumerable of unpublished documents.
         /// </summary>
-        public IEnumerable<DocumentDraftListItemViewModel> Drafts { get; set; }
+        public IEnumerable<UnpublishedDocumentListItemViewModel> UnpublishedDocuments { get; set; }
     }
 }

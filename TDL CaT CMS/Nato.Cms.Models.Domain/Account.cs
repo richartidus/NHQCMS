@@ -1,6 +1,9 @@
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Nato.Cms.Common;
+using Nato.Cms.Models.Domain.Exceptions;
+
 namespace Nato.Cms.Models.Domain
 {
     [AttributeUsage(System.AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
@@ -71,6 +74,11 @@ namespace Nato.Cms.Models.Domain
         private bool m_activated = false;
 
         /// <summary>
+        /// Member variable for <see cref="RequestReason"/> property.
+        /// </summary>
+        private string m_requestReason = null;
+
+        /// <summary>
         /// Id of the user the account is for. Used by EF for navigation.
         /// </summary>
         public int UserId { get; set; }
@@ -92,11 +100,19 @@ namespace Nato.Cms.Models.Domain
 
         /// <summary>
         /// The status of the users account for this group.
+        /// When changing to a status that is not a request the RequestReason property will be set to null.
         /// </summary>
         public AccountStatus Status
         {
             get { return m_Status; }
-            set { m_Status = value; }
+            set
+            {
+                m_Status = value;
+                if (!AccountIsRequest())
+                {
+                    m_requestReason = null;
+                }
+            }
         }
 
         /// <summary>
@@ -125,6 +141,48 @@ namespace Nato.Cms.Models.Domain
             get { return m_activated; }
             set { m_activated = value; }
         }
+
+        /// <summary>
+        /// The users reason for requesting access to the group.
+        /// Set to null if account has been activated.
+        /// </summary>
+        public string RequestReason
+        {
+            get
+            {
+                return m_requestReason;
+            }
+            set
+            {
+                if (!AccountIsRequest() && value != null)
+                {
+                    throw new InvalidStatusException("Request reason can only be set on accounts that are pending approval/activation.");
+                }
+
+                if (AccountIsRequest() && string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Request reason cannot be null/whitespace for accounts pending approval/activation.");
+                }
+
+                m_requestReason = value.TrimIfNotNull();
+            }
+        }
+
+        /// <summary>
+        /// Checks if the account is a request for access.
+        /// </summary>
+        /// <returns>True if the account is non-active and a request, false otherwise.</returns>
+        private bool AccountIsRequest()
+        {
+            return Status == AccountStatus.AwaitingApproval ||
+                   Status == AccountStatus.AwaitingActivation ||
+                   Status == AccountStatus.AwaitingSupportStaffActivation;
+        }
+
+        /// <summary>
+        /// Whether user wants to receive notifications from this  
+        /// </summary>
+        public bool RecieveEmailNotifications { get; set; }
 
         /// <summary>
         /// Creates a new Account.

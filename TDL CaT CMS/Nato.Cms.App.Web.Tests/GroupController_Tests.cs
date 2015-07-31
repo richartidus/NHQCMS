@@ -148,7 +148,8 @@ namespace Nato.Cms.App.Web.Tests
             var viewModel = new RequestAccountViewModel
             {
                 GroupId = 1,
-                UserType = Account.Roles.User
+                UserType = Account.Roles.User,
+                Reason = "I need access to the group."
             };
 
             var result = controller.Join(viewModel) as RedirectToRouteResult;
@@ -182,7 +183,8 @@ namespace Nato.Cms.App.Web.Tests
             var viewModel = new RequestAccountViewModel
             {
                 GroupId = 1,
-                UserType = Account.Roles.HeadOfDelegation
+                UserType = Account.Roles.HeadOfDelegation,
+                Reason = "I am a HoD. Let me in."
             };
 
             var result = controller.Join(viewModel) as RedirectToRouteResult;
