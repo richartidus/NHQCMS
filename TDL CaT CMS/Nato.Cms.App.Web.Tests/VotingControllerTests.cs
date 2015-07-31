@@ -94,6 +94,7 @@ namespace Nato.Cms.App.Web.Tests
             model.VotedMovementIds.Add(2, vote2);
             model.Documents.Add(1, new VotingDocumentData());
             model.Documents.Add(2, new VotingDocumentData());
+            model.GroupId = 1;
             return model;
         }
 
@@ -178,6 +179,23 @@ namespace Nato.Cms.App.Web.Tests
             Assert.IsNotNull(view);
             Assert.AreEqual("EditPeriod", view.ViewName);
         }
+
+        /// <summary>
+        /// Simple test.
+        /// When clicking "Cast Vote", ensure that at least one item has a vote selected.
+        /// If not, then there should be an error returned to the user.
+        /// </summary>
+        [TestMethod]
+        public void SubmitActiveVotingPeriodIndex_ShouldEnsureThatVotesHaveBeenCasted_ReturnsError()
+        {
+            var model = CreateActiveVotingPeriodViewModel(0, 0); // 0 = no vote casted.
+            _controller.SubmitActiveVotingPeriodIndex(model);
+
+            var actual = _controller.ViewData.ModelState.GetErrorMessageForKey("noVotesCasted");
+
+            Assert.AreEqual("You must cast at least 1 vote to continue", actual);
+        }
+
 
         /// <summary>
         /// Given one of two tests, the no votes casted error should not be thrown.
