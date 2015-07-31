@@ -164,7 +164,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         [HttpGet]
         [RequireUserInGroup("id", GroupIdSource.VotingPeriodId, Account.Roles.Manager)]
-        [GroupSideBar("id",GroupIdSource.VotingPeriodId)]
+        [GroupSideBar("id", GroupIdSource.VotingPeriodId)]
         public ActionResult EditPeriod(int id)
         {
             VotingPeriodViewModel model = ConvertToVotingPeriodViewModel(GetRepository<VotingPeriod>().Get(id));
@@ -180,7 +180,19 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.HeadOfDelegation)]
         [GroupSideBar("groupId")]
-        public ActionResult ActiveVotingPeriodIndex(int groupId)
+        public ActionResult ActiveVotingPeriodIndex(ActiveVotingPeriodViewModel viewModel)
+        {
+            var model = BuildVotingViewModel(viewModel.GroupId);
+
+            return View("ActiveVotingPeriodIndex", model);
+        }
+
+        /// <summary>
+        /// Builds an <see cref="ActiveVotingPeriodViewModel"/> model.
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
+        public ActiveVotingPeriodViewModel BuildVotingViewModel(int groupId)
         {
             Nation nation = GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser().CmsUser)).Nationality;
             Group group = GetRepository<Group>().Get(groupId);
@@ -211,7 +223,8 @@ namespace Nato.Cms.App.Web.Controllers
                     model.VotedMovementIds = model.Documents.Keys.ToDictionary(k => k, v => 0);
                 }
             }
-            return View("ActiveVotingPeriodIndex", model);
+
+            return model;
         }
 
         /// <summary>
@@ -322,7 +335,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [RequireUserInGroup("id", GroupIdSource.VotingPeriodId, Account.Roles.Manager)]
         [ValidateAntiForgeryToken]
-        [GroupSideBar("id",GroupIdSource.VotingPeriodId)]
+        [GroupSideBar("id", GroupIdSource.VotingPeriodId)]
         public ActionResult EditPeriod(VotingPeriodViewModel model)
         {
             ActionResult view = View("EditPeriod", model);
@@ -344,26 +357,130 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// If there are no Change Proposals, then an error is returned to the user stating that there 
+        /// is nothing to vote on.
         /// 
+        /// Else If no votes were casted, then an error is returned to the user stating that You must cast 
+        /// at least 1 vote to continue.
+        /// 
+        /// If one or more Change Proposals were voted on, then any Change Proposals and related 
+        /// Documents are removed from the model.
         /// </summary>
-        /// <param name="model"></param>
-        /// <returns></returns>
+        /// <param name="model">Any voted on Change Proposals and documents.</param>
+        /// <returns>
+        /// To the <see cref="ConfirmVotes"/> page if successful, 
+        /// otherwise back to the <see cref="ActiveVotingPeriodIndex"/> page with errors.
+        /// </returns>
         [HttpPost]
-        public ActionResult ActiveVotingPeriodIndex(ActiveVotingPeriodViewModel model)
+        [GroupSideBar("groupId")]
+        [ValidateAntiForgeryToken]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.HeadOfDelegation)]
+        public ActionResult SubmitActiveVotingPeriodIndex(ActiveVotingPeriodViewModel model)
         {
-            Session.Add("confirmvote", model);
-            return RedirectToAction("ConfirmVotes", new { groupId = model.GroupId });
+            var returnValue = default(ActionResult);
+            if (model.VotedMovementIds == null)
+            {
+                returnValue = ReturnWithNoChangeProposalError(model);
+            }
+            else if (!CheckIfAnyVotesWereCasted(model))
+            {
+                returnValue = ReturnWithNoVotesCastedError(model);
+            }
+            else
+            {
+                model = RemoveChangeProposalsWithNoVotes(model);
+                returnValue = View("ConfirmVotes", model);
+            }
+
+            return returnValue;
         }
 
         /// <summary>
-        /// 
+        /// Adds a 'no documents' error to the view.
         /// </summary>
-        /// <param name="model"></param>
-        /// <returns></returns>
+        /// <param name="model">The model from the view.</param>
+        /// <returns>Back to the <see cref="ActiveVotingPeriodIndex"/> with the model state error.</returns>
+        private ActionResult ReturnWithNoChangeProposalError(ActiveVotingPeriodViewModel model)
+        {
+            ModelState.AddModelError("noDocuments", "There are no documents to vote on");
+
+            return View("ActiveVotingPeriodIndex", model);
+        }
+
+        /// <summary>
+        /// Removes any Change Proposals that have not been voted on.
+        /// </summary>
+        /// <param name="model">Model containing Change Proposals and pertaining voting state.</param>
+        /// <returns>An updated model with only the Change Proposals needed for voting. (i.e. not containing those with no votes)</returns>
+        private ActiveVotingPeriodViewModel RemoveChangeProposalsWithNoVotes(ActiveVotingPeriodViewModel model)
+        {
+            var listOfKeysToRemove = new List<int>();
+            foreach (var vote in model.VotedMovementIds)
+            {
+                if (!VoteIsGreaterThanZero(vote.Value))
+                {
+                    listOfKeysToRemove.Add(vote.Key);
+                }
+            }
+            foreach (var key in listOfKeysToRemove)
+            {
+                model.Documents.Remove(key);
+                model.VotedMovementIds.Remove(key);
+            }
+
+            return model;
+        }
+
+        /// <summary>
+        /// If no votes were casted, then the appropriate error is attached to the model state,
+        /// the views model is rebuilt and the view is as such that the user is returned to the 
+        /// page they came from.
+        /// </summary>
+        /// <param name="model">The model sent from the user containing the Group Id.</param>
+        /// <returns>Back to the page the user was on <see cref="ActiveVotingPeriodIndex"/></returns>
+        private ActionResult ReturnWithNoVotesCastedError(ActiveVotingPeriodViewModel model)
+        {
+            ModelState.AddModelError("noVotesCasted", "You must cast at least 1 vote to continue");
+            var rebuiltModel = BuildVotingViewModel(model.GroupId);
+
+            return View("ActiveVotingPeriodIndex", rebuiltModel);
+        }
+
+        /// <summary>
+        /// Given an <see cref="ActiveVotingPeriodViewModel"/>, if any votes were casted then true is returned.
+        /// If no votes were casted, then false is returned.
+        /// </summary>
+        /// <param name="model">The data from the page <see cref="ActiveVotingPeriodIndex"/>.</param>
+        /// <returns>True if votes were casted.</returns>
+        private static bool CheckIfAnyVotesWereCasted(ActiveVotingPeriodViewModel model)
+        {
+            var votesWereCasted = false;
+            foreach (var vote in model.VotedMovementIds)
+            {
+                if (VoteIsGreaterThanZero(vote.Value))
+                {
+                    votesWereCasted = true;
+                }
+            }
+
+            return votesWereCasted;
+        }
+
+        /// <summary>
+        /// If a number is greater than zero, return true. Else return false.
+        /// </summary>
+        /// <param name="vote">The Value of the vote. (0 </param>
+        /// <returns>True if <see cref="vote"/> is greater than 0.</returns>
+        private static bool VoteIsGreaterThanZero(int vote)
+        {
+            return vote > 0;
+        }
+
         [HttpPost]
         public ActionResult ConfirmVotes(ActiveVotingPeriodViewModel model)
         {
             List<int> confirmedDLCPs = model.ConfirmedVotes.Where(v => v.Value.Equals(true)).Select(v => v.Key).ToList();
+
             Nation nation = GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser().CmsUser)).Nationality;
 
             foreach (int dlcp in confirmedDLCPs)
@@ -374,7 +491,7 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<VotingHistory>().Save(record);
             }
 
-            return RedirectToAction("Index", new { groupId = model.GroupId });
+            return RedirectToAction("ActiveVotingPeriodIndex", new { groupId = model.GroupId, success = true });
         }
 
         /// <summary>
@@ -486,7 +603,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 GetRepository<DocumentVotingLink>().Save(docLinks);
 
-                view = RedirectToAction("VotingPeriodDocumentsIndex", new {groupId= activePeriod.Meeting.Group.Id });
+                view = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = activePeriod.Meeting.Group.Id });
             }
 
             return view;
@@ -559,11 +676,11 @@ namespace Nato.Cms.App.Web.Controllers
                 SectionId = movement.Section.Id,
                 Section = movement.Section.Name,
                 Name = doc.File.Name.Replace(extension, string.Empty),
-                MoveOrder = movement.Section.MovementOrder
+                MoveOrder = movement.Section.MovementOrder,
+                DocumentTitle = doc.Document.Title
             };
 
             return data;
-
         }
 
         /// <summary>

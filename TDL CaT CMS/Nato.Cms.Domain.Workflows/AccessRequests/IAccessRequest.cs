@@ -131,5 +131,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Country user is in.
         /// </summary>
         int CountryId { get; set; }
+
+        /// <summary>
+        /// The reason the user is requesting access.
+        /// </summary>
+        string Reason { get; set; }
     }
 }

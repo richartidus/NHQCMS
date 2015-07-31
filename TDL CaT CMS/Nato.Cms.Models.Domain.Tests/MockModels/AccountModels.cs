@@ -1,0 +1,26 @@
+using Moq;
+
+namespace Nato.Cms.Models.Domain.Tests.MockModels
+{
+    /// <summary>
+    /// Mock account models for use in tests.
+    /// </summary>
+    public static class AccountModels
+    {
+        /// <summary>
+        /// Gets an account which is considered to be valid in tests.
+        /// </summary>
+        /// <returns>Account that is considered valid in tests.</returns>
+        public static Account GetValidAccount()
+        {
+            const int VALID_ACCOUNT_ID = 1;
+
+            var mockAccount = new Mock<Account>(VALID_ACCOUNT_ID);
+            mockAccount.Object.Status = Account.AccountStatus.Activated;
+            mockAccount.SetupGet(account => account.Group).Returns(GroupModels.GetValidGroup);
+            mockAccount.SetupGet(account => account.User).Returns(UserModels.GetValidUser);
+
+            return mockAccount.Object;
+        }
+    }
+}

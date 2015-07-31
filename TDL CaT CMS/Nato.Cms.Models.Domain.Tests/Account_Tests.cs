@@ -53,5 +53,64 @@ namespace Nato.Cms.Models.Domain.Tests
 
             Assert.AreEqual(role, account.Role);
         }
+
+        /// <summary>
+        /// Ensures that the RequestReason property throws if an invalid value is passed in.
+        /// </summary>
+        [TestMethod]
+        public void RequestReasonInvalidThrows_Test()
+        {
+            var invalidValues = new[]
+            {
+                " ",
+                "\t",
+                "\n",
+                " \t \n \r "
+            };
+
+            //RequestReason can only be set on accounts awaiting approval/activation.
+            var account = GetAccountAwaitingApproval();
+
+            foreach (var invalidValue in invalidValues)
+            {
+                try
+                {
+                    account.RequestReason = invalidValue;
+                    Assert.Fail("ArgumentException not thrown.");
+                }
+                catch (ArgumentException) { } //Expected exception
+            }
+        }
+
+        /// <summary>
+        /// Ensures the request reason property does not throw if the passed value is valid.
+        /// </summary>
+        [TestMethod]
+        public void RequestReasonValid_Test()
+        {
+            var validValues = new[]
+            {
+                "A valid reason.",
+                " Yet another valid reason. ",
+                "Still valid.\n"
+            };
+
+            //RequestReason can only be set on accounts awaiting approval/activation.
+            var account = GetAccountAwaitingApproval();
+
+            foreach (var validValue in validValues)
+            {
+                account.RequestReason = validValue;
+            }
+        }
+
+        /// <summary>
+        /// Gets an account which has the status of AwaitingApproval.
+        /// </summary>
+        /// <returns>An account that is awaiting approval.</returns>
+        private static Account GetAccountAwaitingApproval()
+        {
+            return new Account { Status = Account.AccountStatus.AwaitingApproval };
+        }
     }
 }
