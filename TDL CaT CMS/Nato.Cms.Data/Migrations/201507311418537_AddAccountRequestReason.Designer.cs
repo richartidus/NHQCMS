@@ -7,13 +7,13 @@ namespace Nato.Cms.Data.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.1-30610")]
-    public sealed partial class AddRequestReasonToAccount : IMigrationMetadata
+    public sealed partial class AddAccountRequestReason : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddRequestReasonToAccount));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AddAccountRequestReason));
         
         string IMigrationMetadata.Id
         {
-            get { return "201507221003555_AddRequestReasonToAccount"; }
+            get { return "201507311418537_AddAccountRequestReason"; }
         }
         
         string IMigrationMetadata.Source
