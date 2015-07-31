@@ -1,5 +1,6 @@
 using System.Web.Optimization;
 using Nato.Cms.App.Web.App_Start;
+using Nato.Cms.App.Web.Helpers;
 
 namespace Nato.Cms.App.Web
 {
@@ -13,7 +14,7 @@ namespace Nato.Cms.App.Web
 
             bundles.Add(new ScriptBundle("~/bundles/jquery-ui").Include(
                 "~/Scripts/jquery-ui-{version}.js"));
-            bundles.Add(new StyleBundle("~/Content/jquery-ui").Include(
+            bundles.Add(new StyleBundle("~/Content/jquery-ui").IncludeWithCssRewriteUrlTransform(
                 "~/Content/themes/base/core.css",
                 "~/Content/themes/base/accordion.css",
                 "~/Content/themes/base/autocomplete.css",
