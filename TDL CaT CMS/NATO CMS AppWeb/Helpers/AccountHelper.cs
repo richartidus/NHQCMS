@@ -44,6 +44,7 @@ namespace Nato.Cms.App.Web.Helpers
                 Status = pendingStatus,
                 Role = model.UserType,
                 RecieveEmailNotifications = true,
+                RequestReason = model.Reason
             };
 
             unitOfWork.GetRepository<Account>().Save(pendingAccount);

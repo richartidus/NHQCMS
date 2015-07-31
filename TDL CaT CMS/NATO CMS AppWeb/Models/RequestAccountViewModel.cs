@@ -28,6 +28,13 @@ namespace Nato.Cms.App.Web.Models
         public Account.Roles UserType { get; set; }
 
         /// <summary>
+        /// The reason the user is requesting access to a group.
+        /// </summary>
+        [Required]
+        [DisplayName("Reason for Request")]
+        public string Reason { get; set; }
+
+        /// <summary>
         /// The name of the group the request is for. Only used in the view.
         /// </summary>
         public string GroupName { get; set; }
