@@ -2124,8 +2124,6 @@
                 nations.push(nation);
             });
 
-            console.log($('#openClosed :selected').val());
-
             var data = {
                 Id: id,
                 MeetingId: '@Model.MeetingId',
@@ -2516,15 +2514,13 @@
 
             var date = $('#actionItemDeadline').val();
 
-            console.log(validateDate(date));
-
             if (!validateDate(date)) {
                     $('#actionItemDeadlineError').show();
                     $('#actionItemDeadline').addClass('')
                     returnValue = false; 
             };
 
-            if ($("#selectActionees option:selected")[0] == null && $('#allNationsSCs').prop("checked") == false) {
+            if ($("#selectActionees option:selected")[0] === null && $('#allNationsSCs').prop("checked") === false) {
                 $('#actionItemActioneesError').show();
                 returnValue = false;
             }
@@ -2535,12 +2531,11 @@
         // Something quick to check that a date is valid. Returns true if it is valid, and false if it isn't.
         function validateDate(date) {
             if (date === "") return false;
-            try { jQuery.datepicker.parseDate('dd-mm-yy', date); return true; }
+            try { $.datepicker.parseDate('dd-mm-yy', date); return true; }
             catch (e) {
                 return false;
             }
         }
-
 
         $('#silentProcedure').tooltip();
 
