@@ -5,6 +5,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using DocumentFormat.OpenXml.Wordprocessing;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -47,8 +49,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new ReleasabilityViewModel();
 
-            viewModel.Members.CommunitiesList = CommunitiesToCheckableList(GetRepository<Community>().Get().OrderBy(community => community.Name).ToList());
-            viewModel.Members.NationsList = NationsToCheckableList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name).ToList());
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
+            viewModel.Members = releasabilityMembersHelper.PopulateCommunityNations(viewModel.Members);
 
             return View("New", viewModel);
         }
@@ -206,17 +208,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Classification view model.</returns>
         protected override ReleasabilityViewModel ConvertToViewModel(Releasability entity)
         {
-            var membersModel = new ReleasabilityMembersViewModel()
-            {
-                CommunitiesList = CommunitiesToCheckableList(GetRepository<Community>().Get().OrderBy(community => community.Name).ToList()),
-                NationsList = NationsToCheckableList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name).ToList())
-            };
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
 
             var model = new ReleasabilityViewModel
             {
                 Id = entity.Id,
                 Name = entity.Name,
-                Members = membersModel
+                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel())
             };
 
             foreach (var community in entity.Communities)
@@ -230,51 +228,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return model;
-        }
-
-        /// <summary>
-        /// Convert passed communities to a list of CheckableListTableViewModel
-        /// </summary>
-        /// <param name="communities">The communities to convert</param>
-        /// <returns>List of CheckableListTableViewModel for use in views</returns>
-        private List<CheckableListTableViewModel> CommunitiesToCheckableList(List<Community> communities)
-        {
-            var checkableList = new List<CheckableListTableViewModel>();
-
-            foreach (var community in communities)
-            {
-                checkableList.Add(new CheckableListTableViewModel
-                {
-                    Id = community.Id,
-                    Label = community.Name,
-                    Checked = false
-                });
-            }
-
-            return checkableList;
-        }
-
-        /// <summary>
-        /// Convert passed nations to a list of LinkedCheckableListTableViewModel
-        /// </summary>
-        /// <param name="nations">The nations to convert</param>
-        /// <returns>List of LinkedCheckableListTableViewModel for use in views</returns>
-        private List<LinkedCheckableListTableViewModel> NationsToCheckableList(List<Nation> nations)
-        {
-            var checkableList = new List<LinkedCheckableListTableViewModel>();
-
-            foreach (var nation in nations)
-            {
-                checkableList.Add(new LinkedCheckableListTableViewModel
-                {
-                    Id = nation.Id,
-                    LinkedId = nation.CommunityId,
-                    Label = nation.Name,
-                    Checked = false
-                });
-            }
-
-            return checkableList;
         }
 
         /// <summary>

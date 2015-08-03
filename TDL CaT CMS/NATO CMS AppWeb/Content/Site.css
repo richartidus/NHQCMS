@@ -408,3 +408,12 @@ margin-top: 2.5%;
 .releasability-members-editor {
     overflow: auto;
 }
+
+#originators-choice-modal > .modal-dialog {
+    width: 1000px;
+    overflow-y: initial !important;
+}
+#originators-choice-modal > .modal-dialog > .modal-body {
+    overflow-y: auto;
+    max-height: 500px;
+}
