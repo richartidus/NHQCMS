@@ -532,6 +532,7 @@
     <Content Include="NTDLIP\Views\Platform\Add.cshtml" />
     <None Include="Properties\PublishProfiles\NCMS-STAGE-IIS.pubxml" />
     <Content Include="Scripts\bootstrap-toggle.js" />
+    <Content Include="Scripts\Editors\ReleasabilityMembersEditor.js" />
     <Content Include="Views\Shared\EditorTemplates\DataLinkViewModel.cshtml" />
     <Content Include="NTDLIP\Views\Platform\EditDataLink.cshtml" />
     <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />

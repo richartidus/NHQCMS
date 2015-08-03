@@ -84,6 +84,8 @@ namespace Nato.Cms.App.Web
             bundles.Add(new ScriptBundle("~/bundles/bootstraptoggle")
                 .Include("~/Scripts/bootstrap-toggle.js"));
 
+            bundles.Add(new ScriptBundle("~/bundles/editors").Include(
+                "~/Scripts/Editors/*.js"));
         }
     }
 }
