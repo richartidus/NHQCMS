@@ -347,7 +347,7 @@ namespace Nato.Cms.App.Web.Controllers
                 homeGroupRepo.Save(domainModel);
             }
 
-            return RedirectToAction("Index", new {id = model.GroupId });
+            return RedirectToAction("Index", new { id = model.GroupId });
         }
 
         /// <summary>
