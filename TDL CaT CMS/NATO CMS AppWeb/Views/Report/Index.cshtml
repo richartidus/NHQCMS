@@ -5,6 +5,12 @@
 <script src="//code.jquery.com/ui/1.11.3/jquery-ui.js"></script>
 <script src="~/Scripts/jquery.validate.min.js"></script>
 <!--Styling for the jQuery Validator.-->
+
+
+
+
+
+
 <style type="text/css">
     label.error {
         i: navy;
@@ -107,7 +113,7 @@
                     <label for="actionItemDeadline" class="control-label">Deadline:</label>
                     <span id="actionItemDeadlineError" class="text-danger ActionItemErrors" hidden>
                         <br />
-                        <strong>Deadline is required</strong>
+                        <strong>Please enter a valid date</strong>
                         <br />
                     </span>
 
@@ -784,6 +790,7 @@
             getPreview();
 
             $("#actionItemDeadline").datepicker({ dateFormat: 'dd-mm-yy' });
+
 
             $("#selectAllActionees").on("click", function (item) {
                 item.preventDefault();
@@ -2495,6 +2502,10 @@
         });
 
         function ValidateActionItems() {
+
+            $('#actionItemDeadline').valid();
+
+
             $(".ActionItemErrors").hide();
             var returnValue = true;
 
@@ -2503,19 +2514,33 @@
                 returnValue = false;
             };
 
-            if ($('#actionItemDeadline').val() == "") {
-                $('#actionItemDeadlineError').show();
-                $('#actionItemDeadline').addClass('')
-                returnValue = false;
+            var date = $('#actionItemDeadline').val();
+
+            console.log(validateDate(date));
+
+            if (!validateDate(date)) {
+                    $('#actionItemDeadlineError').show();
+                    $('#actionItemDeadline').addClass('')
+                    returnValue = false; 
             };
 
-            if ($("#selectActionees option:selected")[0] == null  && $('#allNationsSCs').prop("checked") == false) {
+            if ($("#selectActionees option:selected")[0] == null && $('#allNationsSCs').prop("checked") == false) {
                 $('#actionItemActioneesError').show();
                 returnValue = false;
             }
 
             return returnValue;
         };
+
+        // Something quick to check that a date is valid. Returns true if it is valid, and false if it isn't.
+        function validateDate(date) {
+            if (date === "") return false;
+            try { jQuery.datepicker.parseDate('dd-mm-yy', date); return true; }
+            catch (e) {
+                return false;
+            }
+        }
+
 
         $('#silentProcedure').tooltip();
 
