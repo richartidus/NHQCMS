@@ -7,9 +7,17 @@
 
 <h2>@ViewBag.Title</h2>
 <div class="row-fluid">
-    @using (Html.BeginForm())
+
+    <div id="noConfirmedVotes" class="alert alert-danger" hidden>
+        <strong>You must confirm at least 1 vote to continue</strong>
+    </div>
+
+    @using (Html.BeginForm("ConfirmVotes", "Voting"))
     {
         @Html.AntiForgeryToken()
+
+        @Html.HiddenFor(m => m.GroupId)
+
         <div class="form-horizontal">
             <table class="table table-bordered">
                 <tr>
@@ -23,45 +31,45 @@
                     <th>Confirmed</th>
                 </tr>
                 @{
-                    for (int i = 0; i < Model.Documents.Count; i++)
+        for (int i = 0; i < Model.VotedMovementIds.Count; i++)
+        {
+            <tr id="@Model.Documents.ElementAt(i).Key">
+                <td>
+                    @Model.Documents.ElementAt(i).Value.Name
+                    <input class="hidden" name="Documents[@i].Key" value="@Model.Documents.ElementAt(i).Key" />
+                </td>
+                <td>
+                    @Model.Documents.ElementAt(i).Value.DocumentTitle
+                    <input class="hidden" name="Documents[@i].Value.DocumentTitle" value="@Model.Documents.ElementAt(i).Value.DocumentTitle" />
+                    <input class="hidden" name="Documents[@i].Value.DocId" value="@Model.Documents.ElementAt(i).Value.DocId" />
+                </td>
+                <td class="middle">
+                    @Model.Documents.ElementAt(i).Value.Section
+                    <input class="hidden" name="Documents[@i].Value.Section" value="@Model.Documents.ElementAt(i).Value.Section" />
+                    <input class="hidden" name="Documents[@i].Value.MovementId" value="@Model.Documents.ElementAt(i).Value.SectionId" />
+                </td>
+                @foreach (MovementData move in Model.Movements)
+                {
+                    <td class="middle move">
+                        @{
+                    if (move.AllowVote && Model.VotedMovementIds[Model.VotedMovementIds.ElementAt(i).Key] == move.Id)
                     {
-                        <tr id="@Model.Documents.ElementAt(i).Key">
-                            <td>
-                                @Model.Documents.ElementAt(i).Value.Name
-                                <input class="hidden" name="Documents[@i].Key" value="@Model.Documents.ElementAt(i).Key" />
-                            </td>
-                            <td>
-                                @Model.Documents.ElementAt(i).Value.Title
-                                <input class="hidden" name="Documents[@i].Value.Title" value="@Model.Documents.ElementAt(i).Value.Title" />
-                                <input class="hidden" name="Documents[@i].Value.DocId" value="@Model.Documents.ElementAt(i).Value.DocId" />
-                            </td>
-                            <td class="middle">
-                                @Model.Documents.ElementAt(i).Value.Section
-                                <input class="hidden" name="Documents[@i].Value.Section" value="@Model.Documents.ElementAt(i).Value.Section" />
-                                <input class="hidden" name="Documents[@i].Value.MovementId" value="@Model.Documents.ElementAt(i).Value.SectionId" />
-                            </td>
-                            @foreach (MovementData move in Model.Movements)
-                            {
-                                <td class="middle move">
-                                    @{
-                                        if (move.AllowVote && Model.VotedMovementIds[Model.Documents.ElementAt(i).Key] == move.Id)
-                                        {
-                                            <div class="img-circle"></div>
-                                        }
-                                        else
-                                        {
-                                            <span></span>
-                                        }
-                                    }
-                                </td>
-                            }
-                            <td class="middle form-group">
-                                <input class="hidden" name="ConfirmedVotes[@i].Key" value="@Model.Documents.ElementAt(i).Key" />
-                                <input type="checkbox" name="ConfirmedVotes[@i].Value" value="true"/>
-                                <input type="hidden" name="ConfirmedVotes[@i].Value" value="false"/>
-                            </td>
-                        </tr>
+                        <div class="img-circle"></div>
                     }
+                    else
+                    {
+                        <span></span>
+                    }
+                        }
+                    </td>
+                }
+                <td class="middle form-group">
+                    <input class="hidden" name="ConfirmedVotes[@i].Key" value="@Model.Documents.ElementAt(i).Key" />
+                    <input type="checkbox" name="ConfirmedVotes[@i].Value" value="true" />
+                    <input type="hidden" name="ConfirmedVotes[@i].Value" value="false" />
+                </td>
+            </tr>
+        }
                 }
             </table>
             <div class="form-group">
@@ -71,15 +79,76 @@
                     <input id="@Model.VotedMovementIds.ElementAt(i).Key" class="hidden" name="VotedMovementIds[@i].Value" value="@Model.VotedMovementIds.ElementAt(i).Value" />
                 }
             </div>
-
-            <div class="form-group">
-                <input type="submit" value="Confirm Vote(s)" class="btn btn-primary" />
-            </div>
         </div>
     }
 </div>
+
+<div class="pull-right">
+    <button id="confirmVotes" class="btn btn-primary">Confirm Vote(s)</button>
+</div>
+
+<div id="confirmVoteModal" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Confirm Vote</h4>
+            </div>
+            <div class="modal-body">
+                <div id="confirmVoteBody">
+                    <!--populated by confirmVoteBodyTemplate-->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <h4>
+                    Continue? &nbsp;
+                    <button type="button" class="btn btn-default" data-dismiss="modal">No</button>
+                    <button id="submitForm" type="button" class="btn btn-primary">Yes</button>
+                </h4>
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<script id="confirmVoteBodyTemplate" type="application/html-template">
+    <p>
+        You have voted <strong>{{number-of-selections}}</strong> and confirmed <strong>{{number-of-confirmations}}</strong>, do you want to Continue?
+    </p>
+</script>
+
 <script type="text/javascript">
-    $(document).ready(function() {
+    $(document).ready(function () {
         $('td span').parent().addClass('grey');
     });
+
+    $('#confirmVotes').on("click", function () {
+        var votesWereConfirmed = $('input:checkbox:checked').length > 0;
+        if (votesWereConfirmed) {
+            GetModal();
+        }
+        else {
+            $('#noConfirmedVotes').show();
+            $('input:checkbox').on("click", function () {
+                $('#noConfirmedVotes').hide();
+            })
+        }
+    });
+
+    $('#submitForm').on("click", function () {
+        $('form').submit();
+    });
+
+    // Finds all the votes and all the confirmed votes and displays this in a modal.
+    function GetModal() {
+        var numberOfVotes = $('input:checkbox').length;
+        var numberOfConfirmedVotes = $('input:checkbox:checked').length;
+        var template = $('#confirmVoteBodyTemplate').clone().html();
+
+        var body = template
+            .replace("{{number-of-selections}}", numberOfVotes)
+            .replace("{{number-of-confirmations}}", numberOfConfirmedVotes);
+
+        $('#confirmVoteBody').empty().append(body);
+        $('#confirmVoteModal').modal().show();
+    };
 </script>

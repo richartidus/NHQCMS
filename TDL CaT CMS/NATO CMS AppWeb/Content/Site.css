@@ -37,8 +37,9 @@ textarea {
 /* /// End login styles /// */
 
 /* /// Request access styles /// */
-/* Override intl-tel-input to display as block */
-.request-access-form input, .request-access-form select {
+.request-access-form input,
+.request-access-form select,
+.request-access-form textarea {
     max-width: 100%;
 }
 
