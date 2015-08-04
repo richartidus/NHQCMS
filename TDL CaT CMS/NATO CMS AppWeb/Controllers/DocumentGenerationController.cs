@@ -393,6 +393,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Classifications = GetClassificationsSelectList(),
                 Releasabilities = GetReleasabilitiesSelectList(),
+                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
                 GroupId = group.Id,
                 GroupName = group.Name,
                 ExistingMultiLinkNumbers = GetExistingMultiLinkNumbersSelectList(),
@@ -500,6 +501,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Classifications = GetClassificationsSelectList(),
                 Releasabilities = GetReleasabilitiesSelectList(),
+                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
                 GroupId = group.Id,
                 GroupName = group.Name,
                 DocumentNumberPrefix = string.Format("{0}-", m_documentsService.NextWorkingInformationPaperNumber(documentType, currentMeeting,currentUser.GetParticipatingEntity()))

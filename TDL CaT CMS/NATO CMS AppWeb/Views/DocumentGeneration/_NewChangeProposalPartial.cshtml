@@ -76,21 +76,7 @@
     <div class="form-group">
         <label class="col-sm-5 control-label">Originators Choice</label>
         <div class="col-sm-7">
-            <p class="form-control-static">The created change proposal will be releasable to:</p>
-            <dl style="margin-bottom: 7px;">
-                <dt>Communities</dt>
-                <dd>
-                    EAPC<br/>
-                    EAPC and Australia
-                </dd>
-
-                <dt>Nations</dt>
-                <dd>
-                    United Kingdom<br/>
-                    United States
-                </dd>
-            </dl>
-            <button type="button" data-toggle="modal" class="btn btn-default" data-target="#originators-choice-modal">Change Communities & Nations</button>
+            <button type="button" data-toggle="modal" class="btn btn-default" data-target="#originators-choice-modal">View/Change Communities & Nations</button>
         </div>
     </div>
 
@@ -160,6 +146,9 @@
     /// <field name="configurationItemEditionInput" type="Object">jQuery object of the Configuration Item Edition input element.</field>
     var configurationItemEditionInput;
 
+    /// <field name="configurationItemEditionInput" type="Object">jQuery object of the Releasability input element.</field>
+    var releasabilityInput;
+
     /// <field name="cirInput" type="Object">jQuery object of the CIR check box element.</field>
     var cirInput;
 
@@ -190,6 +179,7 @@
         titleInput = $("#@Html.IdFor(model => model.Title)");
         configurationItemInput = $("#@Html.IdFor(model => model.ConfigurationItemId)");
         configurationItemEditionInput = $("#@Html.IdFor(model => model.ConfigurationItemEditionId)");
+        releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
         cirInput = $("#@Html.IdFor(model => model.Cir)");
         nedInput = $("#@Html.IdFor(model => model.Ned)");
         documentNumberSpan = $("#DocumentNumber");
@@ -211,6 +201,8 @@
             onMultiLinkNumberChange();
         });
 
+        releasabilityInput.change(onReleasabilityChange);
+
         $(configurationItemInput).change(function () {
             onConfigurationItemChange();
         });
@@ -222,6 +214,13 @@
         $(newCpForm).submit(function () {
             onFormSubmit();
         });
+    }
+
+    function onReleasabilityChange() {
+        /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
+
+        var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
+        console.log($(this));
     }
 
     function onFormSubmit() {

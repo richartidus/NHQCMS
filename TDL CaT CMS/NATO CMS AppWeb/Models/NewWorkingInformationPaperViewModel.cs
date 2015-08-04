@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -72,6 +73,11 @@ namespace Nato.Cms.App.Web.Models
         /// Drop down list of Releasabilities.
         /// </summary>
         public SelectList Releasabilities { get; set; }
+
+        /// <summary>
+        /// Originators Choice releasability, used in JS to work out when Originators Choice has been selected.
+        /// </summary>
+        public Releasability OriginatorsChoiceReleasability { get; set; }
 
         /// <summary>
         /// Constructor
