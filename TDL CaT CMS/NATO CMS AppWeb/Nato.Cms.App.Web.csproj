@@ -167,6 +167,7 @@
     <Compile Include="Controllers\ActionItemStatusController.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\CloseMeetingController.cs" />
+    <Compile Include="Controllers\CollaborationController.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
     <Compile Include="Controllers\MovementRecordController.cs" />
@@ -197,6 +198,7 @@
     <Compile Include="Models\Documents\DocumentCheckInViewModel.cs" />
     <Compile Include="Models\Documents\DraftRejectionViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsDraftViewModel.cs" />
+    <Compile Include="Models\StartCollaborationViewModel.cs" />
     <Compile Include="Models\UnpublishedDocumentListItemViewModel.cs" />
     <Compile Include="Models\UnpublishedDocumentListViewModel.cs" />
     <Compile Include="Models\Documents\ChangeProposalDocumentViewModelBuilder.cs" />
@@ -788,6 +790,7 @@
     <Content Include="Views\CloseMeeting\Success.cshtml" />
     <Content Include="Views\Documents\RejectDraftModal\_RejectDraftModalFormPartial.cshtml" />
     <Content Include="Views\Documents\RejectDraftModal\_RejectDraftModalSuccessPartial.cshtml" />
+    <Content Include="Views\Collaboration\_StartCollaborationModal.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

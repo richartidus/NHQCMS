@@ -70,7 +70,7 @@
                     <div class="form-group">
                         <label class="col-sm-2 control-label">Checked Out To</label>
                         <div class="col-sm-10">
-                            <p class="form-control-static">@Html.ActionLink(Model.CheckedOutTo, "Details", "User", new { id = Model.CheckedOutToCmsId }, null)</p>
+                            <p class="form-control-static">@Html.ActionLink(Model.CheckedOutTo, "Details", "User", new {id = Model.CheckedOutToCmsId}, null)</p>
                         </div>
                     </div>
                 }
@@ -99,25 +99,32 @@
         }
         else if (Model.CheckOutType == CheckOutType.None)
         {
-            @Html.ActionLink("View", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+            @Html.ActionLink("View", "ViewDraft", new {id = Model.DocumentId}, new {@class = "btn btn-default"})
             if (Model.RevisionStatus != RevisionStatus.ApprovalPending)
             {
                 <span><!-- Empty span to space buttons out. --></span>
-                @Html.ActionLink("Check Out", "DraftCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+                @Html.ActionLink("Check Out", "DraftCheckOut", new {id = Model.DocumentId}, new {@class = "btn btn-default"})
                 <span><!-- Empty span to space buttons out. --></span>
                 if (Model.UsersRole == Account.Roles.HeadOfDelegation)
                 {
-                    @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..." })
+                    @Html.ActionLink("Publish", "PublishDraft", new {id = Model.DocumentId}, new {id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..."})
                 }
                 else
                 {
-                    @Html.ActionLink("Request Publish", "RequestPublish", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+                    @Html.ActionLink("Request Publish", "RequestPublish", new {id = Model.DocumentId}, new {@class = "btn btn-default"})
+                }
+
+                if (Model.RevisionStatus == RevisionStatus.Draft)
+                {
+                    <span><!-- Empty span to space buttons out. --></span>
+                    <button id="startCollaboration-button" data-toggle="modal" data-target="#startCollaboration-modal" class="btn btn-default">Start Collaboration</button>                        
+                    <span><!-- Empty span to space buttons out. --></span>
                 }
             }
             else if (Model.RevisionStatus == RevisionStatus.ApprovalPending && Model.UsersRole == Account.Roles.HeadOfDelegation)
             {
                 <span><!-- Empty span to space buttons out. --></span>
-                @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..." })
+                @Html.ActionLink("Publish", "PublishDraft", new {id = Model.DocumentId}, new {id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..."})
                 <span><!-- Empty span to space buttons out. --></span>
                 <button type="button" class="btn btn-default" data-toggle="modal" data-target="#reject-draft-modal">Reject</button>
                 <div id="reject-draft-modal" class="modal modal-vcenter">
@@ -131,19 +138,42 @@
         }
         else if (Model.CheckedOutToCurrentUser)
         {
-            @Html.ActionLink("Edit", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+            @Html.ActionLink("Edit", "ViewDraft", new {id = Model.DocumentId}, new {@class = "btn btn-default"})
             <a class="btn btn-default" data-toggle="modal" data-target="#check-in-modal">Check In</a>
-            @Html.ActionLink("Discard Check Out", "DraftDiscardCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+            @Html.ActionLink("Discard Check Out", "DraftDiscardCheckOut", new {id = Model.DocumentId}, new {@class = "btn btn-default"})
         }
         else
         {
-            @Html.ActionLink("View", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+            @Html.ActionLink("View", "ViewDraft", new {id = Model.DocumentId}, new {@class = "btn btn-default"})
         }
     </div>
 </div>
 
+<div id="startCollaboration-modal" class="modal modal-vcenter">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Collaboration Details</h4>
+            </div>
+            <div id="startCollaboration-modalBody" class="modal-body">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
 <script type="text/javascript">
-    $("#PublishButton").click(function() {
+
+    $(function() {
+        $("#startCollaboration-button").click(function () {
+            $("#startCollaboration-modalBody").load("@Url.Action("Start","Collaboration",new{id = Model.DocumentId})", function() {              
+            });
+        });
+    });
+
+    $("#PublishButton").click(function () {
         $(this).attr("disabled", "disabled").button("publishing");
     });
 </script>
