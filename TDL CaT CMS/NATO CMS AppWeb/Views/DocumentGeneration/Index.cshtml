@@ -55,23 +55,26 @@
     </div>
 </div>
 
-<div id="originators-choice-modal" class="modal modal-vcenter">
-    <div class="modal-dialog">
+<div id="originators-choice-modal" class="modal modal-body-scroll modal-vcenter">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title">Originators Choice Selection</h4>
+                <h4 class="modal-title">Originators Choice</h4>
             </div>
-            <div class="modal-body" style="overflow-y: auto; max-height: 500px;">
+
+            <div class="modal-body">
+                <p>Select the communities and/or nations that this item should be releasable to.</p>
                 @Html.EditorFor(model => model.ReleasabilityMembersViewModel)
             </div>
+
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary">Save changes</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary btn-save">Save Changes</button>
             </div>
-        </div><!-- /.modal-content -->
-    </div><!-- /.modal-dialog -->
-</div><!-- /.modal -->
+        </div>
+    </div>
+</div>
 
 @section scripts {
     <script type="text/javascript">
@@ -90,6 +93,12 @@
         /// <field name="documentDetailsPanelElement" type="Object">jQuery object of the panel element for document details.</field>
         var documentDetailsPanelElement;
 
+        /// <field name="originatorsChoiceModal" type="Object">jQuery object of the originators choice modal.</field>
+        var originatorsChoiceModal;
+
+        /// <field name="originatorsChoiceSaveButton" type="Object">jQuery object of the originators choice save button.</field>
+        var originatorsChoiceSaveButton;
+
         function assignInputsToVars() {
             /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
 
@@ -98,6 +107,9 @@
             documentTypePanelElement = $("#documentType-panel");
             documentTypeChangeButton = $("#document-type-change");
             documentDetailsPanelElement = $("#documentDetails-panel");
+
+            originatorsChoiceModal = $("#originators-choice-modal");
+            originatorsChoiceSaveButton = originatorsChoiceModal.find(".btn-save");
         }
 
         function loadDocumentDetailsPartial() {
@@ -299,6 +311,8 @@
             groupChangeButton.click(onGroupChangeButton);
 
             documentTypeChangeButton.click(onDocumentTypeChangeButton);
+
+            originatorsChoiceSaveButton.click(onOriginatorsChoiceSaveButton);
         }
 
         function onGroupChangeButton() {
@@ -330,6 +344,12 @@
 
             setPanelActive(documentDetailsPanelElement, false);
             setPanelBodyContent(documentDetailsPanelElement, "Select a Document Type first.");
+        }
+
+        function onOriginatorsChoiceSaveButton() {
+            /// <summary>Event handler for when the Save Changes button is clicked in the originators choice modal is clicked.</summary>
+
+            console.log(originatorsChoiceModal.find(":checked"));
         }
 
         function oneGroupCheck() {
