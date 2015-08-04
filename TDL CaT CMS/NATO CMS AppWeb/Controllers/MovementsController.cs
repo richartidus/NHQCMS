@@ -19,27 +19,27 @@ namespace Nato.Cms.App.Web.Controllers
     {
         public MovementsController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
-     
-      
+
+
         [HttpGet]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         [RequireUserInGroup("id", GroupIdSource.DocumentId, Account.Roles.Manager)]
-        public ActionResult UpdateMovementHistory(int id)
-        { 
+        public PartialViewResult UpdateMovementHistory(int id)
+        {
             ChangeProposal changeProposal = GetRepository<ChangeProposal>().Get(id);
-            MovementHistoryViewModel viewModel = default (MovementHistoryViewModel);
+            MovementHistoryViewModel viewModel = default(MovementHistoryViewModel);
 
             var groupId = changeProposal.Revisions.First().Meeting.Group.Id;
 
             var meetings =
-                 new SelectList(GetRepository<Meeting>().Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End),"Id","Number");
+                 new SelectList(GetRepository<Meeting>().Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End), "Id", "Number");
             var sections = BuildSectionSelectList();
 
             if (meetings.Any())
             {
                 viewModel = new MovementHistoryViewModel
                 {
-                    Sections =  sections,
+                    Sections = sections,
                     ChangeProposalId = changeProposal.Id,
                     ChangeProposalName = changeProposal.DocumentNumber,
                     Meetings = meetings,
@@ -47,9 +47,9 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-               ModelState.AddModelError("","No meetings exists Cannot add movement without meeting");
+                ModelState.AddModelError("", "No meetings exists Cannot add movement without meeting");
             }
-            return View("ChangeMovement", viewModel);
+            return PartialView("ChangeMovement", viewModel);
         }
 
         /// <summary>
@@ -58,7 +58,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id"></param>
         /// <returns></returns>
         [HttpGet]
-        [GroupSideBar("id", GroupIdSource.MovementId)]    
+        [GroupSideBar("id", GroupIdSource.MovementId)]
         public ActionResult Delete(int id)
         {
             var viewModel = default(MovementViewModel);
@@ -73,13 +73,13 @@ namespace Nato.Cms.App.Web.Controllers
                     Meeting = movement.Meeting.Number,
                     Section = movement.Section.Name,
                     ChangeProposalNumber = movement.ChangeProposal.DocumentNumberBase,
-                    ChangeProposalId =  movement.ChangeProposal.Id
+                    ChangeProposalId = movement.ChangeProposal.Id
                 };
 
             }
             catch (EntityNotFoundException)
             {
-                ModelState.AddModelError("","No movement found");
+                ModelState.AddModelError("", "No movement found");
             }
             return View(viewModel);
         }
@@ -90,19 +90,18 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroup("ChangeProposalId", GroupIdSource.DocumentId, Account.Roles.Manager)]
         public ActionResult Delete(MovementViewModel model)
         {
-            var viewResult = default (ActionResult);
+            var viewResult = default(ActionResult);
 
-            //var viewModel = default(MovementViewModel);
             try
-            {     
+            {
                 var movement = GetRepository<Movement>().Get(model.Id);
-                viewResult = RedirectToActionPermanent("Document", "Documents", new {id = movement.ChangeProposal.Id});
+                viewResult = RedirectToActionPermanent("Document", "Documents", new { id = movement.ChangeProposal.Id });
                 GetRepository<Movement>().Delete(model.Id);
 
-            }           
+            }
             catch (Exception)
             {
-               ModelState.AddModelError("","Unable to delete movement");
+                ModelState.AddModelError("", "Unable to delete movement");
                 viewResult = View(model);
             }
             return viewResult;
@@ -115,45 +114,35 @@ namespace Nato.Cms.App.Web.Controllers
             return sections;
         }
 
+        /// <summary>
+        /// Given 
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [GroupSideBar("ChangeProposalId", GroupIdSource.DocumentId)]
         [RequireUserInGroup("ChangeProposalId", GroupIdSource.DocumentId, Account.Roles.Manager)]
-        public ActionResult UpdateMovementHistory(MovementHistoryViewModel model)
+        public JsonResult UpdateMovementHistory(MovementHistoryViewModel model)
         {
-            ActionResult view = View("ChangeMovement",model);
-
-            ChangeProposal changeProposal = GetRepository<ChangeProposal>().Get(model.ChangeProposalId);
-            var groupId = changeProposal.Revisions.First().Meeting.Group.Id;
-
-            model.Sections = BuildSectionSelectList();
-            model.Meetings = 
-                 new SelectList(GetRepository<Meeting>().Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End),"Id","Number");
-
-            // Set the date and time of the Movement Record.
-            model.MovedTime = DateTime.Now;
-
-            if (ModelState.IsValid)
+            var success = true;
+            var error   = string.Empty;
+            try
             {
-                try
-                {
-                    Movement history = ConvertToMovementHistory(model);
-                    history.Section = GetRepository<Section>().Get(history.Section.Id);
-                    history.ChangeProposal = GetRepository<ChangeProposal>().Get(history.ChangeProposal.Id);
-                    
-                    GetRepository<Movement>().Save(history);
-
-                    view = RedirectToAction("Document", "Documents", new {id = model.ChangeProposalId });
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                }
+                model.MovedTime = DateTime.Now;
+                Movement history = ConvertToMovementHistory(model);
+                history.Section = GetRepository<Section>().Get(history.Section.Id);
+                history.ChangeProposal = GetRepository<ChangeProposal>().Get(history.ChangeProposal.Id);
+                GetRepository<Movement>().Save(history);
             }
-            
-            return view;
+            catch (Exception)
+            {
+                error = "Your request was not able to be processed at this time.";
+                success = false;
+            }
+
+            return Json(new { Success = success, Error = error }, JsonRequestBehavior.AllowGet);
         }
-                     
+
         private Movement ConvertToMovementHistory(MovementHistoryViewModel movehist)
         {
             var changeProposal = GetRepository<ChangeProposal>().Get(movehist.ChangeProposalId);

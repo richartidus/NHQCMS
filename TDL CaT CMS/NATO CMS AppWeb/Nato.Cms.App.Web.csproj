@@ -699,7 +699,6 @@
     <Content Include="Views\Documents\PendingDocuments.cshtml" />
     <Content Include="Views\Shared\ErrorAlert.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_WaitingDisplayPartial.cshtml" />
-    <Content Include="Views\Movements\ChangeMovement.cshtml" />
     <Content Include="Views\Agenda\Manage.cshtml" />
     <Content Include="Views\Agenda\_SectionHeaders.cshtml" />
     <Content Include="Views\Agenda\_QuickReports.cshtml" />
@@ -788,6 +787,7 @@
     <Content Include="Views\CloseMeeting\Success.cshtml" />
     <Content Include="Views\Documents\RejectDraftModal\_RejectDraftModalFormPartial.cshtml" />
     <Content Include="Views\Documents\RejectDraftModal\_RejectDraftModalSuccessPartial.cshtml" />
+    <Content Include="Views\Movements\ChangeMovement.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
