@@ -69,8 +69,7 @@
             </div>
 
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-primary btn-save">Save Changes</button>
+                <button type="button" class="btn btn-primary">Continue</button>
             </div>
         </div>
     </div>
@@ -96,9 +95,6 @@
         /// <field name="originatorsChoiceModal" type="Object">jQuery object of the originators choice modal.</field>
         var originatorsChoiceModal;
 
-        /// <field name="originatorsChoiceSaveButton" type="Object">jQuery object of the originators choice save button.</field>
-        var originatorsChoiceSaveButton;
-
         function assignInputsToVars() {
             /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
 
@@ -107,9 +103,7 @@
             documentTypePanelElement = $("#documentType-panel");
             documentTypeChangeButton = $("#document-type-change");
             documentDetailsPanelElement = $("#documentDetails-panel");
-
             originatorsChoiceModal = $("#originators-choice-modal");
-            originatorsChoiceSaveButton = originatorsChoiceModal.find(".btn-save");
         }
 
         function loadDocumentDetailsPartial() {
@@ -311,8 +305,6 @@
             groupChangeButton.click(onGroupChangeButton);
 
             documentTypeChangeButton.click(onDocumentTypeChangeButton);
-
-            originatorsChoiceSaveButton.click(onOriginatorsChoiceSaveButton);
         }
 
         function onGroupChangeButton() {
