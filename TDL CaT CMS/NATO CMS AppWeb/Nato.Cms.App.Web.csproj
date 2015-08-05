@@ -199,6 +199,7 @@
     <Compile Include="Models\Documents\DraftRejectionViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsDraftViewModel.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityMembersViewModel.cs" />
+    <Compile Include="Models\Releasabilities\ReleasabilityMembersViewModelModal.cs" />
     <Compile Include="Models\UnpublishedDocumentListItemViewModel.cs" />
     <Compile Include="Models\UnpublishedDocumentListViewModel.cs" />
     <Compile Include="Models\Documents\ChangeProposalDocumentViewModelBuilder.cs" />
@@ -792,7 +793,7 @@
     <Content Include="Views\Documents\RejectDraftModal\_RejectDraftModalFormPartial.cshtml" />
     <Content Include="Views\Documents\RejectDraftModal\_RejectDraftModalSuccessPartial.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModel.cshtml" />
-    <Content Include="Views\Shared\EditorTemplates\_ReleasabilityMembersModalPartial.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModelModal.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

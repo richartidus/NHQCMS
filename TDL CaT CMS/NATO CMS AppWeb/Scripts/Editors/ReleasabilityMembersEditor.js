@@ -1,6 +1,7 @@
 "use strict";
 function ReleasabilityMembersEditor(editor) {
     /// <summary>Functions needed for the ReleasabilityMembersViewModel editors.</summary>
+    /// <param name="editor" type="Object">jQuery object of the editor container.</param>
 
     /// <field name="m_self" type="Object">Reference to this object for use in event callbacks.</field>
     var m_self = this;
@@ -54,21 +55,13 @@ function ReleasabilityMembersEditor(editor) {
     }
 }
 
-var releasabilityMembersEditorHelpers = {
-    initialiseAll: function () {
-        /// <summary>Initialises all ReleasabilityMembersViewModel editors on the page.</summary>
+ReleasabilityMembersEditor.initialise = function (container) {
+    /// <summary>Initialises all ReleasabilityMembersViewModel editors on the page.</summary>
+    /// <param name="container" type="Object">jQuery object of the editor container.</param>
+    /// <returns type="Object">The created editor JS object.</returns>
 
-        var EDITOR_SELECTOR = ".releasability-members-editor";
-        var allEditors = $(EDITOR_SELECTOR);
+    var editorJsInstance = new ReleasabilityMembersEditor(container);
+    editorJsInstance.initialiseEditor();
 
-        allEditors.each(function (index, editor) {
-            var editorJsInstance = new ReleasabilityMembersEditor(editor);
-            editorJsInstance.initialiseEditor();
-        });
-    }
-};
-
-$(document).ready(function () {
-    //Initialise all ReleasabilityMembersViewModel editors once the page is ready.
-    releasabilityMembersEditorHelpers.initialiseAll();
-});
+    return editorJsInstance;
+}

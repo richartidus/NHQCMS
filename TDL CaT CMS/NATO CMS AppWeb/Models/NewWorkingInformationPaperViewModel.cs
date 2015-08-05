@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Models
         /// Selected communities/nations for Originators Choice (if selected as a releasability).
         /// </summary>
         [DisplayName("Originators Choice")]
-        public ReleasabilityMembersViewModel OriginatorsChoice { get; set; }
+        public ReleasabilityMembersViewModelModal OriginatorsChoice { get; set; }
 
         /// <summary>
         /// Constructor
@@ -94,7 +94,7 @@ namespace Nato.Cms.App.Web.Models
             //Start create template as true.
             CreateTemplate = true;
 
-            OriginatorsChoice = new ReleasabilityMembersViewModel();
+            OriginatorsChoice = new ReleasabilityMembersViewModelModal();
         }
     }
 }

@@ -390,12 +390,16 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
+            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
+            {
+                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel())
+            };
             var populatedModel = new NewChangeProposalViewModel
             {
                 Classifications = GetClassificationsSelectList(),
                 Releasabilities = GetReleasabilitiesSelectList(),
                 OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
-                OriginatorsChoice = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel()),
+                OriginatorsChoice = originatorsChoiceViewModelModal,
                 GroupId = group.Id,
                 GroupName = group.Name,
                 ExistingMultiLinkNumbers = GetExistingMultiLinkNumbersSelectList(),
@@ -500,12 +504,16 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
+            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
+            {
+                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel())
+            };
             var populatedModel = new NewWorkingInformationPaperViewModel
             {
                 Classifications = GetClassificationsSelectList(),
                 Releasabilities = GetReleasabilitiesSelectList(),
                 OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
-                OriginatorsChoice = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel()),
+                OriginatorsChoice = originatorsChoiceViewModelModal,
                 GroupId = group.Id,
                 GroupName = group.Name,
                 DocumentNumberPrefix = string.Format("{0}-", m_documentsService.NextWorkingInformationPaperNumber(documentType, currentMeeting,currentUser.GetParticipatingEntity()))

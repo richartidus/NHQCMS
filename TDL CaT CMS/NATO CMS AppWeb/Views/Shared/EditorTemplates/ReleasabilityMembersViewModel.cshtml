@@ -1,7 +1,11 @@
 @using Nato.Cms.App.Web.Models.Releasabilities
 @model ReleasabilityMembersViewModel
+@{
+    //Unique ID for use in view and JS; used to identify the editor instance.
+    var editorHtmlId = string.Format("releasability-members-editor-{0}", Guid.NewGuid().ToString().ToLower());
+}
 
-<div class="releasability-members-editor">
+<div id="@editorHtmlId" class="releasability-members-editor">
     <div class="col-md-6">
         <table class="table community-table">
             <thead>
@@ -31,4 +35,8 @@
     </div>
 </div>
 
-@* JavaScript for this view is in Scripts/Editors/ReleasabilityMembersEditor.js *@
+<script type="text/javascript">
+    $(document).ready(function() {
+        ReleasabilityMembersEditor.initialise($("#@editorHtmlId"));
+    });
+</script>

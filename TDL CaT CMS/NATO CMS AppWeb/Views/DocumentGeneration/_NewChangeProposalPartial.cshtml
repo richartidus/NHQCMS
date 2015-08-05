@@ -1,5 +1,4 @@
 @using Nato.Cms.App.Web.Helpers
-@using Nato.Cms.App.Web.Models.Releasabilities
 @using Nato.Cms.Domain.Services.DocumentService.Enums
 @model Nato.Cms.App.Web.Models.NewChangeProposalViewModel
 
@@ -77,8 +76,7 @@
     <div class="form-group show">
         @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "col-sm-5 control-label" })
         <div class="col-sm-7">
-            @* Have to use Partial instead of EditorFor, see http://stackoverflow.com/q/6811717 *@
-            @Html.Partial("EditorTemplates/_ReleasabilityMembersModalPartial", Model.OriginatorsChoice)
+            @Html.EditorFor(model => model.OriginatorsChoice)
             @Html.ValidationMessageFor(model => model.OriginatorsChoice)
         </div>
     </div>
