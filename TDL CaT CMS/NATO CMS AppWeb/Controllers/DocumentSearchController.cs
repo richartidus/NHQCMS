@@ -65,7 +65,7 @@ namespace Nato.Cms.App.Web.Controllers
                 DocumentNumber = paper.DocumentNumber,    
                 DateSubmitted = paper.GetLatestRevision().ApprovedDate != null ? paper.GetLatestRevision().ApprovedDate.Value.Date : DateTime.MinValue,
                 DocumentType = paper.Type.Name,
-                MeetingNumber = paper.GetLatestRevision().Meeting.Number.ToString(),
+                MeetingNumber = paper.GetLatestRevision().Meeting.Number,
                 MeetingSubmittedAtId = paper.GetLatestRevision().Meeting.Id,
                 SubmittingNation = paper.Originator.Abbreviation,
                 Classification = paper.GetLatestRevision().Classification.Name
