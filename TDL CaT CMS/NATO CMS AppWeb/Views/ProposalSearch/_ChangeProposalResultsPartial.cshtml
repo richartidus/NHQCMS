@@ -1,17 +1,28 @@
 @model IEnumerable<Nato.Cms.App.Web.Models.ChangeProposalSearchHitViewModel>
 
-<table class="table table-hover table-middle sortable-table" style="max-width: 60%">
+<table class="table table-hover table-middle sortable-table">
     <thead>
         <tr>
             <th>
                 Change Proposal Number
             </th>
-            <th class="title">
+            <th>
                 Title
             </th>
+            
             <th>
                 Date Submitted
             </th>
+            <th>
+                Nation
+            </th>
+            <th>
+                Meeting
+            </th>
+            <th>
+                Classification
+            </th>
+
             <th>
                 Section
             </th>
@@ -28,7 +39,16 @@
                 </td>
 
                 <td>
-                    @Html.DisplayFor(m => )
+                    @Html.DisplayFor(m => changeProposal.DateSubmitted)
+                </td>
+                <td>
+                    @Html.DisplayFor(m => changeProposal.SubmittingNation)
+                </td>
+                <td>
+                    @Html.DisplayFor(m => changeProposal.MeetingNumber)
+                </td>
+                <td>
+                    @Html.DisplayFor(m => changeProposal.Classification)
                 </td>
 
                 <td>
