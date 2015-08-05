@@ -78,6 +78,7 @@ namespace Nato.Cms.App.Web.Controllers
                 DateSubmitted = document.GetLatestRevision().ApprovedDate,
                 SubmittingNation = document.Originator.Abbreviation,
                 MeetingSubmittedAtId = document.GetLatestRevision().Meeting.Id,
+                MeetingNumber = document.GetLatestRevision().Meeting.Number,
                 Classification = document.GetLatestRevision().Classification.Name
             };
         }
