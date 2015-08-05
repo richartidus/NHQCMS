@@ -38,7 +38,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Status of the revision
         /// </summary>
-        public RevisionStatus Status { get; set; }
+        public RevisionStatus Status { get; private set; }
 
         /// <summary>
         /// Meeting Revision was raised
@@ -138,6 +138,22 @@ namespace Nato.Cms.Models.Domain
         {
             Status = RevisionStatus.Approved;
             ApprovedDate = approvedDate;
+        }
+
+        /// <summary>
+        /// Rejects the revision sending it back to draft
+        /// </summary>
+        public void Reject()
+        {
+            Status = RevisionStatus.Draft;
+        }
+
+        /// <summary>
+        /// Request that the document is published
+        /// </summary>
+        public void RequestPublish()
+        {
+            Status = RevisionStatus.ApprovalPending;
         }
 
         /// <summary>

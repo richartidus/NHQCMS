@@ -569,7 +569,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult RequestPublish(int id)
         {
             var draftRevision = GetRepository<Document>().Get(id).GetDraft();
-            draftRevision.Status = RevisionStatus.ApprovalPending;
+            draftRevision.RequestPublish();
             GetRepository<Revision>().Save(draftRevision);
 
             var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
@@ -622,7 +622,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     var draftToReject = GetRepository<Document>().Get(model.Id).GetDraft();
 
-                    draftToReject.Status = RevisionStatus.Draft;
+                    draftToReject.Reject();
                     GetRepository<Revision>().Save(draftToReject);
 
                     var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
