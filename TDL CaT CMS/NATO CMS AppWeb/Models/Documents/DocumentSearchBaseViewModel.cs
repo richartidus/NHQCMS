@@ -1,4 +1,6 @@
+using System;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -17,7 +19,8 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Contains the date of the Documents latest revision.
         /// </summary>
         [DisplayName("Date Submitted")]
-        public string DateSubmitted { get; set; }
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}")]
+        public DateTime? DateSubmitted { get; set; }
 
         /// <summary>
         /// The nation that owns/created the document.
@@ -29,7 +32,13 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// The Meeting that the document was initially submitted at.
         /// </summary>
         [DisplayName("Meeting")]
-        public int MeetingSubmittedAt { get; set; }
+        public int MeetingSubmittedAtId { get; set; }
+
+        /// <summary>
+        /// The number of the <see cref="Meeting"/>.
+        /// </summary>
+        [DisplayName("Meeting Number")]
+        public int MeetingNumber { get; set; }
 
         /// <summary>
         /// The classification of the Document.
