@@ -62,7 +62,11 @@ namespace Nato.Cms.App.Web.Controllers
             ViewModel.Sections = new SelectList(GetRepository<Section>().Get().OrderBy(s => s.MovementOrder), "Id", "Name");
         }
 
-
+        /// <summary>
+        /// Given a document, create a view model containing the information required on the Change Proposal search view.
+        /// </summary>
+        /// <param name="document">The Document to convert to a view model.</param>
+        /// <returns>A view model for a Document, including the CP specific properties: Change Proposal Number and Section.</returns>
         protected override ChangeProposalSearchHitViewModel ConvertToSearchHitViewModel(ChangeProposal document)
         {
             return new ChangeProposalSearchHitViewModel()
@@ -70,7 +74,11 @@ namespace Nato.Cms.App.Web.Controllers
                 Id = document.Id,
                 ChangeProposalNumber = document.DocumentNumber,
                 Title = document.Title,
-                Section = document.CurrentSection()!=null?document.CurrentSection().Name:"-"
+                Section = document.CurrentSection()!=null ? document.CurrentSection().Name : "-",
+                DateSubmitted = document.GetLatestRevision().ApprovedDate,
+                SubmittingNation = document.Originator.Abbreviation,
+                MeetingSubmittedAtId = document.GetLatestRevision().Meeting.Id,
+                Classification = document.GetLatestRevision().Classification.Name
             };
         }
 
