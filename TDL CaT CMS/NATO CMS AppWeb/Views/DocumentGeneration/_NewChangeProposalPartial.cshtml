@@ -1,4 +1,5 @@
 @using Nato.Cms.App.Web.Helpers
+@using Nato.Cms.App.Web.Models.Releasabilities
 @using Nato.Cms.Domain.Services.DocumentService.Enums
 @model Nato.Cms.App.Web.Models.NewChangeProposalViewModel
 
@@ -73,10 +74,12 @@
         </div>
     </div>
 
-    <div id="originators-choice-input" class="form-group hide">
-        <label class="col-sm-5 control-label">Originators Choice</label>
+    <div class="form-group show">
+        @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "col-sm-5 control-label" })
         <div class="col-sm-7">
-            <button id="originators-choice-button" type="button" data-toggle="modal" class="btn btn-default" data-target="#originators-choice-modal">View/Change Communities & Nations</button>
+            @* Have to use Partial instead of EditorFor, see http://stackoverflow.com/q/6811717 *@
+            @Html.Partial("EditorTemplates/_ReleasabilityMembersModalPartial", Model.OriginatorsChoice)
+            @Html.ValidationMessageFor(model => model.OriginatorsChoice)
         </div>
     </div>
 
@@ -148,9 +151,6 @@
 
     /// <field name="configurationItemEditionInput" type="Object">jQuery object of the Releasability input element.</field>
     var releasabilityInput;
-
-    /// <field name="configurationItemEditionInput" type="Object">jQuery object of the Originators Choice button element.</field>
-    var originatorsChoiceButton;
 
     /// <field name="cirInput" type="Object">jQuery object of the CIR check box element.</field>
     var cirInput;

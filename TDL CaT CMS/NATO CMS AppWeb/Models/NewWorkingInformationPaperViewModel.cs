@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
@@ -80,12 +81,19 @@ namespace Nato.Cms.App.Web.Models
         public Releasability OriginatorsChoiceReleasability { get; set; }
 
         /// <summary>
+        /// Selected communities/nations for Originators Choice (if selected as a releasability).
+        /// </summary>
+        public ReleasabilityMembersViewModel OriginatorsChoice { get; set; }
+
+        /// <summary>
         /// Constructor
         /// </summary>
         public NewWorkingInformationPaperViewModel()
         {
             //Start create template as true.
             CreateTemplate = true;
+
+            OriginatorsChoice = new ReleasabilityMembersViewModel();
         }
     }
 }

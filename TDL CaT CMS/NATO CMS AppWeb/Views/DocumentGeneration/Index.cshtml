@@ -55,26 +55,6 @@
     </div>
 </div>
 
-<div id="originators-choice-modal" class="modal modal-body-scroll modal-vcenter">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title">Originators Choice</h4>
-            </div>
-
-            <div class="modal-body">
-                <p>Select the communities and/or nations that this item should be releasable to.</p>
-                @Html.EditorFor(model => model.ReleasabilityMembersViewModel)
-            </div>
-
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary">Continue</button>
-            </div>
-        </div>
-    </div>
-</div>
-
 @section scripts {
     <script type="text/javascript">
         /// <field name="groupPanelElement" type="Object">jQuery object of the panel element for group selection.</field>
@@ -92,9 +72,6 @@
         /// <field name="documentDetailsPanelElement" type="Object">jQuery object of the panel element for document details.</field>
         var documentDetailsPanelElement;
 
-        /// <field name="originatorsChoiceModal" type="Object">jQuery object of the originators choice modal.</field>
-        var originatorsChoiceModal;
-
         function assignInputsToVars() {
             /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
 
@@ -103,7 +80,6 @@
             documentTypePanelElement = $("#documentType-panel");
             documentTypeChangeButton = $("#document-type-change");
             documentDetailsPanelElement = $("#documentDetails-panel");
-            originatorsChoiceModal = $("#originators-choice-modal");
         }
 
         function loadDocumentDetailsPartial() {

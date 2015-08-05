@@ -389,11 +389,13 @@ namespace Nato.Cms.App.Web.Controllers
                 throw new NoCurrentMeetingException("There is no current meeting for the group.");
             }
 
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
             var populatedModel = new NewChangeProposalViewModel
             {
                 Classifications = GetClassificationsSelectList(),
                 Releasabilities = GetReleasabilitiesSelectList(),
                 OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
+                OriginatorsChoice = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel()),
                 GroupId = group.Id,
                 GroupName = group.Name,
                 ExistingMultiLinkNumbers = GetExistingMultiLinkNumbersSelectList(),
@@ -497,11 +499,13 @@ namespace Nato.Cms.App.Web.Controllers
                 throw new NoCurrentMeetingException("There is no current meeting for the group.");
             }
 
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
             var populatedModel = new NewWorkingInformationPaperViewModel
             {
                 Classifications = GetClassificationsSelectList(),
                 Releasabilities = GetReleasabilitiesSelectList(),
                 OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
+                OriginatorsChoice = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel()),
                 GroupId = group.Id,
                 GroupName = group.Name,
                 DocumentNumberPrefix = string.Format("{0}-", m_documentsService.NextWorkingInformationPaperNumber(documentType, currentMeeting,currentUser.GetParticipatingEntity()))
