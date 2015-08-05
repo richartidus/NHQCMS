@@ -16,6 +16,8 @@ namespace Nato.Cms.App.Web.Models
         /// The date the collaboration will be set to end
         /// </summary>
         [Required]
+        [Display(Name = "End Date")]
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
         public DateTime EndDate { get; set; }
 
         /// <summary>

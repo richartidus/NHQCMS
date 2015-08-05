@@ -117,7 +117,7 @@
                 if (Model.RevisionStatus == RevisionStatus.Draft)
                 {
                     <span><!-- Empty span to space buttons out. --></span>
-                    <button id="startCollaboration-button" data-toggle="modal" data-target="#startCollaboration-modal" class="btn btn-default">Start Collaboration</button>                        
+                    <button id="startCollaboration-button" class="btn btn-default">Start Collaboration</button>
                     <span><!-- Empty span to space buttons out. --></span>
                 }
             }
@@ -149,31 +149,20 @@
     </div>
 </div>
 
-<div id="startCollaboration-modal" class="modal modal-vcenter">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title">Collaboration Details</h4>
-            </div>
-            <div id="startCollaboration-modalBody" class="modal-body">
+<div id="collaborationModal-Target"></div>
 
-            </div>
-        </div>
-    </div>
-</div>
+@Scripts.Render("~/bundles/jqueryajax")
+    <script type="text/javascript">
 
-
-<script type="text/javascript">
-
-    $(function() {
-        $("#startCollaboration-button").click(function () {
-            $("#startCollaboration-modalBody").load("@Url.Action("Start","Collaboration",new{id = Model.DocumentId})", function() {              
+        $(function() {
+            $("#startCollaboration-button").click(function() {
+                $("#collaborationModal-Target").load("@Url.Action("Start", "Collaboration", new {id = Model.DocumentId})", function () {
+                    $("#startCollaboration-modal").modal("show");
+                });
             });
         });
-    });
 
-    $("#PublishButton").click(function () {
-        $(this).attr("disabled", "disabled").button("publishing");
-    });
-</script>
+        $("#PublishButton").click(function() {
+            $(this).attr("disabled", "disabled").button("publishing");
+        });
+    </script>

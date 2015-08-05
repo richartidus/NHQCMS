@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -24,7 +25,29 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Start(int id)
         {
-            return PartialView("_StartCollaborationModal",new StartCollaborationViewModel(){DocumentId=id});
+            var viewModel = new StartCollaborationViewModel()
+            {
+                DocumentId = id,
+                EndDate = DateTime.UtcNow.Date
+            };
+            return PartialView("_StartCollaborationModal",viewModel);
+        }
+
+        /// <summary>
+        /// Starts a collaboration phase using the data returned in the model.
+        /// </summary>
+        /// <param name="model">Model being returned to the controller</param>
+        /// <returns></returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Start(StartCollaborationViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                //start collaboration
+                return Json(new {success = true});
+            }
+            return PartialView("_StartCollaborationModalBody",model);
         }
 
 

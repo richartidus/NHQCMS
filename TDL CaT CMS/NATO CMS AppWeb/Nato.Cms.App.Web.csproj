@@ -791,6 +791,7 @@
     <Content Include="Views\Documents\RejectDraftModal\_RejectDraftModalFormPartial.cshtml" />
     <Content Include="Views\Documents\RejectDraftModal\_RejectDraftModalSuccessPartial.cshtml" />
     <Content Include="Views\Collaboration\_StartCollaborationModal.cshtml" />
+    <Content Include="Views\Collaboration\_StartCollaborationModalBody.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
