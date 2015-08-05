@@ -83,6 +83,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Selected communities/nations for Originators Choice (if selected as a releasability).
         /// </summary>
+        [DisplayName("Originators Choice")]
         public ReleasabilityMembersViewModel OriginatorsChoice { get; set; }
 
         /// <summary>
