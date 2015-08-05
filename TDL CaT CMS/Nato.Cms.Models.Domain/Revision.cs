@@ -140,6 +140,10 @@ namespace Nato.Cms.Models.Domain
             ApprovedDate = approvedDate;
         }
 
+        /// <summary>
+        /// Attaches a file to the revision
+        /// </summary>
+        /// <param name="file">File to be attached</param>
         public void AttachFile(File file)
         {
             if (file == null)
