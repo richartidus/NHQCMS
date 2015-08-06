@@ -66,6 +66,7 @@
     <Compile Include="CmsDbContextFactory.cs" />
     <Compile Include="Conventions\DateConvention.cs" />
     <Compile Include="Extensions\DocumentOwnerRepository.cs" />
+    <Compile Include="Extensions\CommunityRepository.cs" />
     <Compile Include="Extensions\ReleasabilityRepository.cs" />
     <Compile Include="Extensions\DocumentTypeRepository.cs" />
     <Compile Include="Extensions\DocumentVotingLinkRepository.cs" />

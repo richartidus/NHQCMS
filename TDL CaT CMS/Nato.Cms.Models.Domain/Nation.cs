@@ -105,5 +105,14 @@ namespace Nato.Cms.Models.Domain
         /// <param name="id">database id of the nation</param>
         public Nation(string name,int id= default(int)):base(name,ABBREVIATION_LENGTH, ABBREVIATION_LENGTH_TYPE, VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, VALID_NAME_CHARACTERS_REGULAR_EXPRESSION,id)
         {}
+
+        /// <summary>
+        /// Returns the nations name.
+        /// </summary>
+        /// <returns>The name of the nation.</returns>
+        public override string ToString()
+        {
+            return Name;
+        }
     }
 }

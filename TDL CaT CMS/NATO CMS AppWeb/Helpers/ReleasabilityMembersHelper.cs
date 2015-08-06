@@ -1,17 +1,31 @@
-using System.Collections.Generic;
 using System.Linq;
-using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Helpers
 {
+    /// <summary>
+    /// Helper methods for use working with members in a releasability.
+    /// </summary>
     public class ReleasabilityMembersHelper
     {
-        private GenericRepository<Community> m_communityRepository;
-        private GenericRepository<Nation> m_nationRepository; 
+        /// <summary>
+        /// Repository to use for accessing communities.
+        /// </summary>
+        private readonly GenericRepository<Community> m_communityRepository;
 
+        /// <summary>
+        /// Repository to use for accessing nations.
+        /// </summary>
+        private readonly GenericRepository<Nation> m_nationRepository;
+
+        /// <summary>
+        /// Creates a new helper using the passed data sources.
+        /// </summary>
+        /// <param name="communityRepository">Repository to use for community data.</param>
+        /// <param name="nationRepository">Repository to use for nation data.</param>
         public ReleasabilityMembersHelper(GenericRepository<Community> communityRepository,
             GenericRepository<Nation> nationRepository)
         {
@@ -19,58 +33,24 @@ namespace Nato.Cms.App.Web.Helpers
             m_nationRepository = nationRepository;
         }
 
+        /// <summary>
+        /// Populates the CommunitiesList and NationsList fields within a ReleasabilityMembersViewModel.
+        /// </summary>
+        /// <param name="viewModel">View model containing lists to populate.</param>
+        /// <returns>Passed view model with properties filled.</returns>
         public ReleasabilityMembersViewModel PopulateCommunityNations(ReleasabilityMembersViewModel viewModel)
         {
-            viewModel.CommunitiesList = CommunitiesToCheckableList(m_communityRepository.Get().OrderBy(community => community.Name).ToList());
-            viewModel.NationsList = NationsToCheckableList(m_nationRepository.Get().OrderBy(nation => nation.Name).ToList());
+            viewModel.CommunitiesList = CheckableListTableHelpers.EntitiesToCheckableList(
+                    m_communityRepository.Get().OrderBy(community => community.Name),
+                    community => community.Name);
+            CheckableListTableHelpers.MarkListItemAsForcedFromDbItem(viewModel.CommunitiesList, m_communityRepository.GetNatoCommunity());
+
+            viewModel.NationsList = CheckableListTableHelpers.EntitiesToLinkedCheckableList(
+                    m_nationRepository.Get().OrderBy(nation => nation.Name),
+                    nation => nation.Name,
+                    nation => nation.Community);
 
             return viewModel;
         }
-
-        /// <summary>
-        /// Convert passed communities to a list of CheckableListTableViewModel
-        /// </summary>
-        /// <param name="communities">The communities to convert</param>
-        /// <returns>List of CheckableListTableViewModel for use in views</returns>
-        private List<CheckableListTableViewModel> CommunitiesToCheckableList(List<Community> communities)
-        {
-            var checkableList = new List<CheckableListTableViewModel>();
-
-            foreach (var community in communities)
-            {
-                checkableList.Add(new CheckableListTableViewModel
-                {
-                    Id = community.Id,
-                    Label = community.Name,
-                    Forced = true
-                });
-            }
-
-            return checkableList;
-        }
-
-        /// <summary>
-        /// Convert passed nations to a list of LinkedCheckableListTableViewModel
-        /// </summary>
-        /// <param name="nations">The nations to convert</param>
-        /// <returns>List of LinkedCheckableListTableViewModel for use in views</returns>
-        private List<LinkedCheckableListTableViewModel> NationsToCheckableList(List<Nation> nations)
-        {
-            var checkableList = new List<LinkedCheckableListTableViewModel>();
-
-            foreach (var nation in nations)
-            {
-                checkableList.Add(new LinkedCheckableListTableViewModel
-                {
-                    Id = nation.Id,
-                    LinkedId = nation.CommunityId,
-                    Label = nation.Name,
-                    Checked = false
-                });
-            }
-
-            return checkableList;
-        }
-
     }
 }
