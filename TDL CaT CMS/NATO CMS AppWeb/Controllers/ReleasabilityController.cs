@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = new ReleasabilityViewModel();
 
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
-            viewModel.Members = releasabilityMembersHelper.PopulateCommunityNations(viewModel.Members);
+            viewModel.Members = releasabilityMembersHelper.PopulateCommunityNations(viewModel.Members, GetCurrentUser().Nationality);
 
             return View("New", viewModel);
         }
@@ -214,7 +214,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Id = entity.Id,
                 Name = entity.Name,
-                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel())
+                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetCurrentUser().Nationality)
             };
 
             foreach (var community in entity.Communities)

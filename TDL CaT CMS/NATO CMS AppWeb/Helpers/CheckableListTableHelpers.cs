@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="entities">The entities to convert.</param>
         /// <param name="labelProperty">The property to use as a label in views.</param>
         /// <returns>List of CheckableListTableViewModel for use in views.</returns>
-        public static IEnumerable<CheckableListTableViewModel> EntitiesToCheckableList<T>(IEnumerable<T> entities,
+        public static List<CheckableListTableViewModel> EntitiesToCheckableList<T>(IEnumerable<T> entities,
             Func<T, string> labelProperty)
             where T : IDataStoreEntity
         {
@@ -28,7 +28,7 @@ namespace Nato.Cms.App.Web.Helpers
                 Label = labelProperty(entity)
             });
 
-            return linkedCheckableList;
+            return linkedCheckableList.ToList();
         }
 
         /// <summary>
@@ -39,7 +39,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="labelProperty">The property to use as a label in views.</param>
         /// <param name="linkedEntityProperty">The property containing the object the source object is linked to.</param>
         /// <returns>List of LinkedCheckableListTableViewModel for use in views.</returns>
-        public static IEnumerable<LinkedCheckableListTableViewModel> EntitiesToLinkedCheckableList<T>(IEnumerable<T> entities,
+        public static List<LinkedCheckableListTableViewModel> EntitiesToLinkedCheckableList<T>(IEnumerable<T> entities,
             Func<T, string> labelProperty, Func<T, IDataStoreEntity> linkedEntityProperty)
             where T : IDataStoreEntity
         {
@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Helpers
                 Label = labelProperty(entity)
             });
 
-            return linkedCheckableList;
+            return linkedCheckableList.ToList();
         }
 
         /// <summary>
@@ -58,8 +58,9 @@ namespace Nato.Cms.App.Web.Helpers
         /// </summary>
         /// <param name="checkableListTableViewModel">The list view model to mark an item as forced within.</param>
         /// <param name="itemToForce">The item to mark as forced.</param>
-        public static void MarkListItemAsForcedFromDbItem(IEnumerable<CheckableListTableViewModel> checkableListTableViewModel,
+        public static void MarkListItemAsForcedFromDbItem<T>(List<T> checkableListTableViewModel,
             IDataStoreEntity itemToForce)
+            where T : CheckableListTableViewModel
         {
             var unforcedListItem = checkableListTableViewModel.FirstOrDefault(listItem => listItem.Id == itemToForce.Id);
 

@@ -39,7 +39,7 @@ function ReleasabilityMembersEditor(editor) {
         var nationRows = m_self.getNationsInCommunity($(this).data("id"));
         nationRows.each(function () {
             $(this).toggle();
-            $(this).find(":checkbox").prop("checked", false);
+            $(this).find(":checkbox:not(:disabled)").prop("checked", false);
         });
     }
 

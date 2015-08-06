@@ -38,17 +38,23 @@ namespace Nato.Cms.App.Web.Helpers
         /// </summary>
         /// <param name="viewModel">View model containing lists to populate.</param>
         /// <returns>Passed view model with properties filled.</returns>
-        public ReleasabilityMembersViewModel PopulateCommunityNations(ReleasabilityMembersViewModel viewModel)
+        public ReleasabilityMembersViewModel PopulateCommunityNations(ReleasabilityMembersViewModel viewModel, Nation forcedNation)
         {
+            var communities = m_communityRepository.Get()
+                .OrderBy(community => community.Name)
+                .ToList();
             viewModel.CommunitiesList = CheckableListTableHelpers.EntitiesToCheckableList(
-                    m_communityRepository.Get().OrderBy(community => community.Name),
-                    community => community.Name);
+                communities, community => community.Name);
             CheckableListTableHelpers.MarkListItemAsForcedFromDbItem(viewModel.CommunitiesList, m_communityRepository.GetNatoCommunity());
 
+            var nations = m_nationRepository.Get()
+                .OrderBy(nation => nation.Name)
+                .ToList();
             viewModel.NationsList = CheckableListTableHelpers.EntitiesToLinkedCheckableList(
-                    m_nationRepository.Get().OrderBy(nation => nation.Name),
-                    nation => nation.Name,
-                    nation => nation.Community);
+                nations,
+                nation => nation.Name,
+                nation => nation.Community);
+            CheckableListTableHelpers.MarkListItemAsForcedFromDbItem(viewModel.NationsList, forcedNation);
 
             return viewModel;
         }

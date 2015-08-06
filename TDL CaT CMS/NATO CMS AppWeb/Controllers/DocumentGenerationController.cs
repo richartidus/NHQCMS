@@ -57,7 +57,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 AvailableGroups = activeGroups,
                 AvailableDocumentTypes = availableDocumentTypes,
-                ReleasabilityMembersViewModel = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel())
+                ReleasabilityMembersViewModel = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetCurrentUser().Nationality)
             };
 
             return View("Index", model);
@@ -392,7 +392,7 @@ namespace Nato.Cms.App.Web.Controllers
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
             var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
             {
-                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel())
+                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetCurrentUser().Nationality)
             };
             var populatedModel = new NewChangeProposalViewModel
             {
@@ -506,7 +506,7 @@ namespace Nato.Cms.App.Web.Controllers
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
             var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
             {
-                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel())
+                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetCurrentUser().Nationality)
             };
             var populatedModel = new NewWorkingInformationPaperViewModel
             {
