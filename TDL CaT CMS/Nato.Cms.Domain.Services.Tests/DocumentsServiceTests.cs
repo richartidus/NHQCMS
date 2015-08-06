@@ -58,11 +58,22 @@ namespace Nato.Cms.Domain.Services.Tests
         /// Ensure that collaboration setup on a document has been set up with provided revision
         /// </summary>
         [TestMethod]
-        public void StartCollaboration_DocumentCollaborationDocumentSet_DocumentRevisionSetToProvidedDocument()
+        public void StartCollaboration_DocumentCollaborationDocumentSet_RevisionSetToProvidedDocument()
         {         
             var collaboration = DocumentsService.StartCollaboration(EndDateForCollaboration, Revision);
 
             Assert.AreEqual(Revision,collaboration.Revision);
+        }
+
+        /// <summary>
+        /// Ensure state of revision has been updated to under collaboration
+        /// </summary>
+        [TestMethod]
+        public void StartCollaboration_EnsureRevisionStateChanged_RevisionStateChangedToUnderCollaboration()
+        {
+            var collaboration = DocumentsService.StartCollaboration(EndDateForCollaboration, Revision);
+
+            Assert.AreEqual(RevisionStatus.UnderCollaboration,collaboration.Revision.Status);
         }
 
     }

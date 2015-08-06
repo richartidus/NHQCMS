@@ -158,6 +158,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Set to start collaboration
+        /// </summary>
+        public void SetToUnderCollaboration()
+        {
+            Status = RevisionStatus.UnderCollaboration;
+        }
+
+        /// <summary>
         /// Attaches a file to the revision
         /// </summary>
         /// <param name="file">File to be attached</param>
