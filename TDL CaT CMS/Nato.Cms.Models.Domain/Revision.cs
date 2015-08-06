@@ -1,4 +1,5 @@
 using System;
+using DocumentFormat.OpenXml.Bibliography;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -134,7 +135,7 @@ namespace Nato.Cms.Models.Domain
         /// is also set to Approved.
         /// </summary>
         /// <param name="approvedDate">The date that the revision was approved.</param>
-        public void Approve(DateTime approvedDate)
+        public void SetToApproved(DateTime approvedDate)
         {
             Status = RevisionStatus.Approved;
             ApprovedDate = approvedDate;
@@ -143,7 +144,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Rejects the revision sending it back to draft
         /// </summary>
-        public void Reject()
+        public void SetToDraft()
         {
             Status = RevisionStatus.Draft;
         }
@@ -151,7 +152,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Request that the document is published
         /// </summary>
-        public void RequestPublish()
+        public void SetToApprovalPending()
         {
             Status = RevisionStatus.ApprovalPending;
         }

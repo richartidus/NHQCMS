@@ -92,7 +92,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
                 }
             }
 
-            revisionToPublish.Approve(DateTime.Now);
+            revisionToPublish.SetToApproved(DateTime.Now);
 
             UnitOfWork.GetRepository<Revision>().Save(revisionToPublish);
 
