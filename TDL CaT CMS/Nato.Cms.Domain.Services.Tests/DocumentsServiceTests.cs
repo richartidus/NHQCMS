@@ -76,6 +76,9 @@ namespace Nato.Cms.Domain.Services.Tests
             Assert.AreEqual(RevisionStatus.UnderCollaboration,collaboration.Revision.Status);
         }
 
+        /// <summary>
+        /// Ensure the revision for the collaboration cannot be set to null.
+        /// </summary>
         [TestMethod]
         public void StartCollaboration_EnsureRevisionNotNull_ArgumentNullExceptionThrown()
         {
