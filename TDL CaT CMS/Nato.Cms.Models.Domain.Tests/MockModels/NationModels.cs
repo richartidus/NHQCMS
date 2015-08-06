@@ -14,15 +14,8 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// <returns>Valid nation.</returns>
         public static Nation GetValidNation()
         {
-            var mockReleasabilities = new List<Releasability>
-            {
-                ReleasabilityModels.GetValidReleasability()
-            };
-
-            var mockNation = new Mock<Nation>();
-            mockNation.SetupGet(nation => nation.Releasabilities).Returns(mockReleasabilities);
-
-            return mockNation.Object;
+            var nation = new Nation("United Kingdom",1);
+            return nation;
         }
     }
 }
