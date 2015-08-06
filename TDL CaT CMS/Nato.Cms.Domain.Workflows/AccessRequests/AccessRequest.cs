@@ -150,5 +150,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// ID of the associated body the user is associated with.
         /// </summary>
         public int? AssociatedBodyId { get; set; }
+
+        /// <summary>
+        /// The reason the user is requesting access.
+        /// </summary>
+        public string Reason { get; set; }
     }
 }

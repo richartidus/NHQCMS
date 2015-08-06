@@ -264,5 +264,14 @@ namespace Nato.Cms.Models.Domain
                 m_ConfigurationItems.Add(item);
 
         }
+
+        /// <summary>
+        /// Gets the name of the Group.
+        /// </summary>
+        /// <returns>The group's name.</returns>
+        public override string ToString()
+        {
+            return Name;
+        }
     }
 }

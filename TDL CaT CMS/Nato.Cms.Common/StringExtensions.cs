@@ -22,5 +22,30 @@ namespace Nato.Cms.Common
         {
             return source.IndexOf(toCheck, comp) >= 0;
         }
+
+        /// <summary>
+        /// Same as IsNullOrWhiteSpace, but ignores null.
+        /// </summary>
+        /// <param name="source">The string to check for empty/whitespace.</param>
+        /// <returns>True if string contains whitespace or is empty, false if null or contains no whitespace.</returns>
+        public static bool IsWhiteSpace(this string source)
+        {
+            return source != null && string.IsNullOrWhiteSpace(source);
+        }
+
+        /// <summary>
+        /// Trims a string if it is not null.
+        /// </summary>
+        /// <param name="source">String to trim whitespace from.</param>
+        /// <returns>Source string without whitespace.</returns>
+        public static string TrimIfNotNull(this string source)
+        {
+            if (source != null)
+            {
+                source = source.Trim();
+            }
+
+            return source;
+        }
     }
 }

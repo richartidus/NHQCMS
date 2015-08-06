@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Linq.Expressions;
 using System.Web.Security;
 using Moq;
@@ -112,7 +113,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             Nation nation = new Nation("United Kingdom", 1)
             {
                 Abbreviation = "GBR",
-                ShortAbbreviation = "GB"
+                ShortAbbreviation = "GB",
+                Community = MockCommunitySetup().Object.Get().First()
             };
 
             var nationRepo = new Mock<GenericRepository<Nation>>();

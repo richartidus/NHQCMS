@@ -6,6 +6,8 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
@@ -439,8 +441,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
         }
 
-        public Stream GetDraftStream(Revision draftRevision)
+        public Stream GetDraftStream(Revision draftRevision, SystemUser userRequesting)
         {
+            var documentPermissionService = new RevisionPermissionService(draftRevision, userRequesting);
+            documentPermissionService.CheckUserCanView();
+
             var file = GetDraftRevisionFile(draftRevision);
 
             var streamResult = file.OpenBinaryStream();
@@ -452,11 +457,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Given a document revision, return the document from SharePoint.
         /// </summary>
-        /// <param name="revision"></param>
-        /// <returns></returns>
+        /// <param name="revision">The revision to get from SharePoint.</param>
+        /// <param name="userRequesting">The user requesting the file.</param>
+        /// <returns>The file requested from SharePoint.</returns>
         /// <exception cref="RevisionFileNotFoundException">File does not exist in SharePoint.</exception>
-        public Stream GetRevisionStream(Revision revision)
+        /// <exception cref="BasePermissionException">Thrown if requesting user does not have permission to access the file.</exception>
+        public Stream GetRevisionStream(Revision revision, SystemUser userRequesting)
         {
+            var documentPermissionService = new RevisionPermissionService(revision, userRequesting);
+            documentPermissionService.CheckUserCanView();
+
             var file = GetPublishedRevisionFile(revision);
 
             var streamResult = file.OpenBinaryStream();
