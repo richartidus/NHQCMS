@@ -65,5 +65,14 @@ namespace Nato.Cms.Models.Domain
             Communities = new List<Community>();
             Nations = new List<Nation>();
         }
+
+        /// <summary>
+        /// Returns the name of the revision.
+        /// </summary>
+        /// <returns>The name of the revision.</returns>
+        public override string ToString()
+        {
+            return Name;
+        }
     }
 }

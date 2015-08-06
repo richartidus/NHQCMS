@@ -355,7 +355,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
-                document = documentSharePointConnector.GetRevisionStream(revision);
+                document = documentSharePointConnector.GetRevisionStream(revision, GetCurrentUser());
             }
             catch (RevisionFileNotFoundException)
             {

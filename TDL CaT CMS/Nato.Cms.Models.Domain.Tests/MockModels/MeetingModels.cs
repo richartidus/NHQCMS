@@ -1,0 +1,22 @@
+using Moq;
+
+namespace Nato.Cms.Models.Domain.Tests.MockModels
+{
+    /// <summary>
+    /// Mocked meetings for use in tests.
+    /// </summary>
+    public static class MeetingModels
+    {
+        /// <summary>
+        /// Gets a meeting that is considered valid in tests.
+        /// </summary>
+        /// <returns>Meeting that is valid in tests.</returns>
+        public static Meeting GetValidMeeting()
+        {
+            var mockMeeting = new Mock<Meeting>();
+            mockMeeting.SetupGet(meeting => meeting.Group).Returns(GroupModels.GetValidGroup);
+
+            return mockMeeting.Object;
+        }
+    }
+}

@@ -672,6 +672,10 @@
     <Compile Include="Migrations\201507221511061_RemoveAccountRejection.Designer.cs">
       <DependentUpon>201507221511061_RemoveAccountRejection.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201507311418537_AddAccountRequestReason.cs" />
+    <Compile Include="Migrations\201507311418537_AddAccountRequestReason.Designer.cs">
+      <DependentUpon>201507311418537_AddAccountRequestReason.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1327,6 +1331,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201507221511061_RemoveAccountRejection.resx">
       <DependentUpon>201507221511061_RemoveAccountRejection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201507311418537_AddAccountRequestReason.resx">
+      <DependentUpon>201507311418537_AddAccountRequestReason.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
