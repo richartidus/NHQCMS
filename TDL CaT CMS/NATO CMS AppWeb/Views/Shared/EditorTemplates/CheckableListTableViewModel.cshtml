@@ -9,6 +9,13 @@
     </td>
 
     <td>
-        @Html.CheckBoxFor(model => model.Checked, new { data_id = Model.Id })
+        @if (Model.Forced)
+        {
+            @Html.CheckBoxFor(model => model.Checked, new { data_id = Model.Id, disabled = "disabled" })
+        }
+        else
+        {
+            @Html.CheckBoxFor(model => model.Checked, new { data_id = Model.Id })
+        }
     </td>
 </tr>

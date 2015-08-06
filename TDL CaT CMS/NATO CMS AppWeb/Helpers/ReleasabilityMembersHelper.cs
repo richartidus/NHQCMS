@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Helpers
                 {
                     Id = community.Id,
                     Label = community.Name,
-                    Checked = false
+                    Forced = true
                 });
             }
 
