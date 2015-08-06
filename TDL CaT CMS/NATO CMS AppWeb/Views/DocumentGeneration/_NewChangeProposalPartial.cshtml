@@ -181,7 +181,6 @@
         configurationItemInput = $("#@Html.IdFor(model => model.ConfigurationItemId)");
         configurationItemEditionInput = $("#@Html.IdFor(model => model.ConfigurationItemEditionId)");
         releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
-        originatorsChoiceButton = $("#originators-choice-button");
         cirInput = $("#@Html.IdFor(model => model.Cir)");
         nedInput = $("#@Html.IdFor(model => model.Ned)");
         documentNumberSpan = $("#DocumentNumber");
@@ -226,9 +225,9 @@
         var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
 
         if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
-            inputHelpers.showInput(originatorsChoiceButton);
+            //TODO: SHOW ORIGINATORS CHOICE HERE.
         } else {
-            inputHelpers.hideInput(originatorsChoiceButton);
+            //TODO: HIDE ORIGINATORS CHOICE HERE.
         }
     }
 
