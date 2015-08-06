@@ -76,5 +76,20 @@ namespace Nato.Cms.Domain.Services.Tests
             Assert.AreEqual(RevisionStatus.UnderCollaboration,collaboration.Revision.Status);
         }
 
+        [TestMethod]
+        public void StartCollaboration_EnsureRevisionNotNull_ArgumentNullExceptionThrown()
+        {
+            try
+            {
+                DocumentsService.StartCollaboration(EndDateForCollaboration, null);
+            }
+            catch (ArgumentNullException)
+            {
+                return;
+            }
+            
+            Assert.Fail();
+        }
+
     }
 }

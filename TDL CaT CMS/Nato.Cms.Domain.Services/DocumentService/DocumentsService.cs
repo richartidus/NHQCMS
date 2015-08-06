@@ -298,6 +298,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Created collaboration document</returns>
         public DocumentCollaboration StartCollaboration(DateTime endDate,Revision revision)
         {
+            if(revision==null)
+                throw new ArgumentNullException("revision");
+            
             var collaboration = new DocumentCollaboration(endDate, revision);
             collaboration.Revision.SetToUnderCollaboration();
             return collaboration;                       
