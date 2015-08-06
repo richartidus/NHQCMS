@@ -83,6 +83,7 @@
     <Compile Include="ChangeProposal.cs" />
     <Compile Include="CommentSheet.cs" />
     <Compile Include="CompanionSetChangeProposalGroup.cs" />
+    <Compile Include="DocumentCollaboration.cs" />
     <Compile Include="DocumentFileGenerator.cs" />
     <Compile Include="DocumentFilter.cs" />
     <Compile Include="ChangeProposalGroupBase.cs" />

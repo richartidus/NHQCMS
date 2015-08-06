@@ -290,5 +290,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return m_unitOfWork.GetRepository<TEntity>();
         }
 
+        /// <summary>
+        /// Starts a phase of a collaboration on a document revision
+        /// </summary>
+        /// <param name="endDate">End date for the collaboration</param>
+        /// <param name="revision">Revision to be collaborated on</param>
+        /// <returns>Created collaboration document</returns>
+        public DocumentCollaboration StartCollaboration(DateTime endDate,Revision revision)
+        {
+            return new DocumentCollaboration(endDate,revision);                       
+        }
+
     }
 }

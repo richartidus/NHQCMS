@@ -66,6 +66,7 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="DocumentsServiceTests.cs" />
     <Compile Include="MockModels\SystemUserModels.cs" />
     <Compile Include="PermissionService\RevisionPermissionService_Tests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
