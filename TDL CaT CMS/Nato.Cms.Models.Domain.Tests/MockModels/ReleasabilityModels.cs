@@ -12,7 +12,9 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         public static Releasability GetValidReleasability()
         {
             const int VALID_RELEASABILITY_ID = 1;
-            return new Releasability("Valid Releasability", VALID_RELEASABILITY_ID);
+            var validReleasability = new Releasability("Valid Releasability", VALID_RELEASABILITY_ID);
+            validReleasability.Nations.Add(NationModels.GetValidNation());
+            return validReleasability;
         }
 
         /// <summary>
