@@ -12,7 +12,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
 
         $('#currentMeeting').on("change", function () {
             var selectedMeeting = $('#currentMeeting :selected').val();
-            window.location.href = "/MovementRecord/MovementRecord/" + selectedMeeting;
+            window.location.href = @Html.Action("MovementRecord", "MovementRecord") +selectedMeeting;
         });
 
         $(document).ready(function () {
