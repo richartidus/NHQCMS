@@ -46,19 +46,33 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUser = GetCurrentUser();
             var activeGroups = currentUser.GetActiveGroups().OrderBy(group => group.Name);
 
-            var availableDocumentTypes = GetRepository<DocumentType>().Get(documentType =>
-                documentType.IsDeprecated == false
-                && documentType.CanCreate)
-                .OrderBy(type => type.Name);
-
             var model = new DocumentGenerationIndexViewModel()
             {
                 AvailableGroups = activeGroups,
-                AvailableDocumentTypes = availableDocumentTypes
             };
 
             return View("Index", model);
         }
+
+        /// <summary>
+        /// Document types supported by the group matching the supplied id
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        public JsonResult GetSupportedDocumentTypesForGroup(int id)
+        {
+            var group = GetRepository<Group>().Get(id);
+
+            var documentTypes = GetRepository<DocumentType>().Get(type =>
+                type.IsDeprecated == false
+                && type.CanCreate
+                && type.GroupTypeSubmissibleTo == group.GroupType)
+                .OrderBy(type=>type.Name)
+                .Select(type =>new {typeName = type.Name,id=type.Id});
+                                       
+            return Json(documentTypes);
+        }
+
 
         /// <summary>
         /// Gets a view to create a new working paper document.

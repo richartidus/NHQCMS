@@ -8,6 +8,9 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Repositories.Extensions
 {
+    /// <summary>
+    /// Extension methods for generic repositories for document types
+    /// </summary>
     public static class DocumentTypeRepository
     {
 
@@ -18,9 +21,6 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         private const string PRESENTATION ="Presentation";
         private const string CHANGE_PROPOSAL="Change Proposal";
         private const string COMMENT_SHEET = "Comment Sheet";
-
-
-
 
         public static PaperDocumentType GetInformationPaperType(this GenericRepository<PaperDocumentType> repository)
         {
