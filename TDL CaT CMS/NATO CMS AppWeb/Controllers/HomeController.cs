@@ -77,7 +77,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 GetRepository<HomeGroupModel>().Save(domainModel);
             }
-            return View("Edit", model);
+            return RedirectToAction("Index");
         }
 
     
