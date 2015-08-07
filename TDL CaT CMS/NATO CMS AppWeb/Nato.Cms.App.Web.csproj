@@ -196,6 +196,7 @@
     <Compile Include="Models\ChangeProposalViewModel.cs" />
     <Compile Include="Models\CloseMeetingViewModel.cs" />
     <Compile Include="Models\Documents\DocumentCheckInViewModel.cs" />
+    <Compile Include="Models\Documents\DocumentSearchBaseViewModel.cs" />
     <Compile Include="Models\Documents\DraftRejectionViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsDraftViewModel.cs" />
     <Compile Include="Models\UnpublishedDocumentListItemViewModel.cs" />
