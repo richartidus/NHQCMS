@@ -1,21 +1,16 @@
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
     /// Enum of different document number generation methods possible
     /// </summary>
-    [DefaultValue(GroupType.CATLevel)]
+    [DefaultValue(CATLevel)]
     public enum GroupType:byte
     {
         /// <summary>
-        /// For groups that have a type that does not match anyother criteria
+        /// For groups that have a type that does not match any other criteria
         /// </summary>
         [Display(Name ="None")]
         None=0,
@@ -34,8 +29,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// For groups at the CaT level
         /// </summary>
-        [Display(Name = "CaT Level")]
-        
+        [Display(Name = "CaT Level")]        
         CATLevel=3,
 
         /// <summary>
@@ -45,10 +39,10 @@ namespace Nato.Cms.Models.Domain
         NHQC3S=4,
 
         /// <summary>
-        /// For ISTAM group
+        /// For IMS group
         /// </summary>
-        [Display(Name = "ISTAM")]
-        ISTAM=5,
+        [Display(Name = "IMS")]
+        IMS=5,
 
     }
 }
