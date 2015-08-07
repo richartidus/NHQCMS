@@ -1,17 +1,22 @@
-using System;
-using System.Collections.Generic;
+using Nato.Cms.App.Web.Models.Documents;
 using System.ComponentModel;
-using System.Linq;
-using System.Web;
 
 namespace Nato.Cms.App.Web.Models
 {
-    public class ChangeProposalSearchHitViewModel
+    /// <summary>
+    /// Specific view model belonging to the Change Proposal Search view.
+    /// </summary>
+    public class ChangeProposalSearchHitViewModel : DocumentSearchBaseViewModel
     {
-        public int Id { get; set; }
+        /// <summary>
+        /// The change proposal number, looks similar to: SL-033-5501-ACO-M02.
+        /// </summary>
         [DisplayName("Change Proposal number")]
         public string ChangeProposalNumber { get; set; }
-        public string Title { get; set; }
-        public string Section { get; set; }  
+
+        /// <summary>
+        /// The <see cref="Section"/> that the Change Proposal Document has been voted to.
+        /// </summary>
+        public string Section { get; set; }
     }
 }

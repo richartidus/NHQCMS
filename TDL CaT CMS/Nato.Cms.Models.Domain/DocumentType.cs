@@ -21,6 +21,11 @@ namespace Nato.Cms.Models.Domain
         public bool CanCreate { get; set; }
 
         /// <summary>
+        /// Group type that documents of this type can be submitted to
+        /// </summary>
+        public GroupType GroupTypeSubmissibleTo { get; private set; }
+
+        /// <summary>
         /// Constructor for EF
         /// </summary>
         protected DocumentType()
