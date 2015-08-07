@@ -115,7 +115,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Given 
+        /// Updates the movement history for a Change Proposal.
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
