@@ -4,6 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Tests.MockModels;
@@ -33,6 +36,11 @@ namespace Nato.Cms.Domain.Services.Tests
         private DocumentsService DocumentsService { get; set; }
 
         /// <summary>
+        /// Document collaboration mock used by the document service.
+        /// </summary>
+        private Mock<GenericRepository<DocumentCollaboration>> MockDocumentCollaborationRepository { get; set; }
+
+        /// <summary>
         /// Initialise tests
         /// </summary>
         [TestInitialize]
@@ -40,7 +48,17 @@ namespace Nato.Cms.Domain.Services.Tests
         {
             EndDateForCollaboration =new DateTime(2015, 6, 25);
             Revision =RevisionModels.GetValidRevision();
-            DocumentsService = new DocumentsService(null);
+            Revision.SetToDraft();
+            MockDocumentCollaborationRepository = new Mock<GenericRepository<DocumentCollaboration>>();
+            
+            
+            var unitOfWorkMock = new Mock<UnitOfWork>();
+            unitOfWorkMock.Setup(unitOfWork => unitOfWork.GetRepository<DocumentCollaboration>())
+                .Returns(MockDocumentCollaborationRepository.Object);
+
+            MockDocumentCollaborationRepository.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()));
+
+            DocumentsService = new DocumentsService(unitOfWorkMock.Object);
         }
 
         /// <summary>
@@ -92,6 +110,22 @@ namespace Nato.Cms.Domain.Services.Tests
             }
             
             Assert.Fail();
+        }
+
+        /// <summary>
+        /// Test to ensure that a repository call to save the document collaboration is made
+        /// </summary>
+        [TestMethod]
+        public void StartCollaboration_EnsureCollaborationSaved_DocumentCollaborationRepositorySaveCalled()
+        {
+            bool saveMethodCalled = false;
+            MockDocumentCollaborationRepository.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()))
+                .Callback(() => saveMethodCalled = true);
+           
+            DocumentsService.StartCollaboration(EndDateForCollaboration, Revision);
+
+            Assert.IsTrue(saveMethodCalled);
+
         }
 
     }
