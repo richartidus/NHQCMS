@@ -13,5 +13,10 @@ namespace Nato.Cms.App.Web.Models
         /// View model used by the originators choice releasability selection.
         /// </summary>
         public ReleasabilityMembersViewModel ReleasabilityMembersViewModel { get; set; }
+        
+        public DocumentGenerationIndexViewModel()
+        {
+            AvailableDocumentTypes = new List<DocumentType>();
+        }
     }
 }
