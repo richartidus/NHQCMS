@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Models;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Web.Security;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
@@ -46,11 +47,18 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionReturnsNewView_Test()
         {
             var mockContext = UnitOfWorkMocker.MockUnitOfWork();
+            mockContext.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
+
             var mockCommunities = new List<Community> { new Community("North Atlantic Treaty Organisation (NATO)", 1) };
             var mockCommunityRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Community>, Community>(mockCommunities);
             mockContext.RegisterMockRepository(mockCommunityRepo.Object);
 
-            var controller = new ReleasabilityController(MockObject.Get<ILogger>(), mockContext.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var mockNation = new Nation("United Kingdom", 1) { Community = mockCommunities.First() };
+            var mockNations = new List<Nation> { mockNation };
+            var mockNationsRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(mockNations);
+            mockContext.RegisterMockRepository(mockNationsRepo.Object);
+
+            var controller = new ReleasabilityController(MockObject.Get<ILogger>(), mockContext.Object, UnitOfWorkMocker.MockMembershipService().Object, MockObject.Get<IProfileService>());
             var view = controller.New() as ViewResult;
 
             Assert.AreEqual("New", view.ViewName);
