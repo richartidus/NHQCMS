@@ -12,7 +12,7 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
 
         $('#currentMeeting').on("change", function () {
             var selectedMeeting = $('#currentMeeting :selected').val();
-            window.location.href = "/MovementRecord/MovementRecord/" + selectedMeeting;
+            window.location.href = '@Url.Action("MovementRecord", "MovementRecord", new { ID = "" })' + "/" + selectedMeeting;
         });
 
         $(document).ready(function () {
