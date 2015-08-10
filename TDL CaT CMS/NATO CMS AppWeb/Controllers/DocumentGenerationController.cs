@@ -51,7 +51,6 @@ namespace Nato.Cms.App.Web.Controllers
             var model = new DocumentGenerationIndexViewModel()
             {
                 AvailableGroups = activeGroups,
-                AvailableDocumentTypes = availableDocumentTypes,
                 ReleasabilityMembersViewModel = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetCurrentUser().Nationality)
             };
 
