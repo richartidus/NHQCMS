@@ -66,7 +66,10 @@ namespace Nato.Cms.App.Web.Helpers
             ReleasabilityMembersViewModel viewModel)
         {
             var releasabilityName = string.Format("Originators Choice - {0}", Guid.NewGuid());
-            var releasability = new Releasability(releasabilityName);
+            var releasability = new Releasability(releasabilityName)
+            {
+                OriginatorsChoice = true
+            };
 
             AddCheckedCommunitiesToReleasability(releasability, viewModel.CommunitiesList);
             AddCheckedNationsToReleasability(releasability, viewModel.NationsList);
