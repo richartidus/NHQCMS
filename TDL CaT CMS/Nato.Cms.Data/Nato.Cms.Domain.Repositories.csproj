@@ -676,9 +676,9 @@
     <Compile Include="Migrations\201507311418537_AddAccountRequestReason.Designer.cs">
       <DependentUpon>201507311418537_AddAccountRequestReason.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201508061352552_AddDocumentCollaboration.cs" />
-    <Compile Include="Migrations\201508061352552_AddDocumentCollaboration.Designer.cs">
-      <DependentUpon>201508061352552_AddDocumentCollaboration.cs</DependentUpon>
+    <Compile Include="Migrations\201508061521367_AddDocumentCollaboration.cs" />
+    <Compile Include="Migrations\201508061521367_AddDocumentCollaboration.Designer.cs">
+      <DependentUpon>201508061521367_AddDocumentCollaboration.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -1340,8 +1340,8 @@
     <EmbeddedResource Include="Migrations\201507311418537_AddAccountRequestReason.resx">
       <DependentUpon>201507311418537_AddAccountRequestReason.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201508061352552_AddDocumentCollaboration.resx">
-      <DependentUpon>201508061352552_AddDocumentCollaboration.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201508061521367_AddDocumentCollaboration.resx">
+      <DependentUpon>201508061521367_AddDocumentCollaboration.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
