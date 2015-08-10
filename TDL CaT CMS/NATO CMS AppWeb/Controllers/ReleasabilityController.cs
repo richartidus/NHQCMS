@@ -180,23 +180,10 @@ namespace Nato.Cms.App.Web.Controllers
                 Nations = new List<Nation>()
             };
 
-            foreach (var community in viewModel.Members.CommunitiesList)
-            {
-                if (community.Checked)
-                {
-                    var communityObject = GetRepository<Community>().Get(community.Id);
-                    releasability.Communities.Add(communityObject);
-                }
-            }
-
-            foreach (var nation in viewModel.Members.NationsList)
-            {
-                if (nation.Checked)
-                {
-                    var nationObject = GetRepository<Nation>().Get(nation.Id);
-                    releasability.Nations.Add(nationObject);
-                }
-            }
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
+                GetRepository<Nation>());
+            releasabilityMembersHelper.AddCheckedCommunitiesToReleasability(releasability, viewModel.Members.CommunitiesList);
+            releasabilityMembersHelper.AddCheckedNationsToReleasability(releasability, viewModel.Members.NationsList);
 
             return releasability;
         }
