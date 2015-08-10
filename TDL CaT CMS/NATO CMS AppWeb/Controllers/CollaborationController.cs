@@ -9,6 +9,8 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Common.Logging;
+using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -17,6 +19,11 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class CollaborationController : CmsController
     {
+        /// <summary>
+        /// Document service the controller will use
+        /// </summary>
+        private DocumentsService DocumentsService { get; set; }
+            
         /// <summary>
         /// Returns view for starting a collaboration phase for the document
         /// </summary>
@@ -42,14 +49,26 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Start(StartCollaborationViewModel model)
         {
-            if (ModelState.IsValid)
-            {
-                //start collaboration
-                return Json(new {success = true});
-            }
-            return PartialView("_StartCollaborationModalBody",model);
-        }
+            ActionResult returnAction = PartialView("_StartCollaborationModalBody",model);
 
+            if (ModelState.IsValid)
+            {                
+                var document = GetRepository<Document>().Get(model.DocumentId);
+
+                if (document.GetDraft() != null)
+                {
+                    DocumentsService.StartCollaboration(model.EndDate, document.GetDraft());
+                    returnAction = Json(new {success = true});
+                }
+                else
+                {
+                    ModelState.AddModelError(string.Empty,"Document does not have a draft revision.  Cannot start collaboration");
+                }
+
+            }
+          
+            return returnAction;
+        }
 
         /// <summary>
         /// Standard constructor
@@ -61,7 +80,7 @@ namespace Nato.Cms.App.Web.Controllers
         public CollaborationController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService,
             IProfileService profileService) : base(logger, unitOfWork, membershipService, profileService)
         {
-
+            DocumentsService = new DocumentsService(unitOfWork);
         }
     }
 }
