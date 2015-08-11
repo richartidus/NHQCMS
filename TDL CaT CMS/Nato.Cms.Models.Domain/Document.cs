@@ -159,9 +159,9 @@ namespace Nato.Cms.Models.Domain
             return latestRevision;
         }
 
-        public Revision GetDraft()
+        public Revision GetUnpublishedRevision()
         {
-            return Revisions.FirstOrDefault(r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending);
+            return Revisions.FirstOrDefault(r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending || r.Status == RevisionStatus.UnderCollaboration);
         }
 
         protected bool HasDraft()

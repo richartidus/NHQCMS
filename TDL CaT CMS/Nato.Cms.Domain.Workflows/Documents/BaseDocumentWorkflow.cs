@@ -70,7 +70,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// <exception cref="NoDraftDocumentException">Thrown if a draft document does not contain a revision.</exception>
         public virtual Revision Publish()
         {
-            var revisionToPublish = m_document.GetDraft();
+            var revisionToPublish = m_document.GetUnpublishedRevision();
 
             if (revisionToPublish == null)
             {

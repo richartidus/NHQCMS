@@ -51,7 +51,7 @@ namespace Nato.Cms.Domain.Services
         /// <param name="userDiscardingCheckOut">The user that has discarded the check out.</param>
         public void NotifyDraftCheckOutDiscarded(Document document, SystemUser userDiscardingCheckOut)
         {
-            var draftRevision = document.GetDraft();
+            var draftRevision = document.GetUnpublishedRevision();
 
             var usersToNotify = GetUsersToNotifyForDraft(draftRevision);
             foreach (var userToNotify in usersToNotify)
@@ -71,7 +71,7 @@ namespace Nato.Cms.Domain.Services
         /// <param name="userCheckingOut">The user that the document has been checked out to.</param>
         public void NotifyDraftCheckedOut(Document document, SystemUser userCheckingOut)
         {
-            var draftRevision = document.GetDraft();
+            var draftRevision = document.GetUnpublishedRevision();
 
             var usersToNotify = GetUsersToNotifyForDraft(draftRevision);
             foreach (var userToNotify in usersToNotify)
@@ -91,7 +91,7 @@ namespace Nato.Cms.Domain.Services
         /// <param name="userCheckingIn">The user that the document was checked out to.</param>
         public void NotifyDraftCheckedIn(Document document, SystemUser userCheckingIn)
         {
-            var draftRevision = document.GetDraft();
+            var draftRevision = document.GetUnpublishedRevision();
 
             var usersToNotify = GetUsersToNotifyForDraft(draftRevision);
             foreach (var userToNotify in usersToNotify)
@@ -111,7 +111,7 @@ namespace Nato.Cms.Domain.Services
         /// <param name="userRequestingPublish">The user that is requesting a draft be publish.</param>
         public void NotifyDraftPublishRequest(Document document, SystemUser userRequestingPublish)
         {
-            var draftRevision = document.GetDraft();
+            var draftRevision = document.GetUnpublishedRevision();
 
             var usersToNotify = GetUsersToNotifyForDraftPublishRequest(draftRevision);
 
@@ -152,7 +152,7 @@ namespace Nato.Cms.Domain.Services
         /// <param name="userRejectingDraft">The user that is rejecting the draft.</param>
         public void NotifyDraftRejection(Document document, SystemUser userRejectingDraft, string reason)
         {
-            var draftRevision = document.GetDraft();
+            var draftRevision = document.GetUnpublishedRevision();
 
             var usersToNotify = GetUsersToNotifyForDraft(draftRevision);
 

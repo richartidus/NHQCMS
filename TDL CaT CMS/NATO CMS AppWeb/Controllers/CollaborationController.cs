@@ -55,9 +55,9 @@ namespace Nato.Cms.App.Web.Controllers
             {                
                 var document = GetRepository<Document>().Get(model.DocumentId);
 
-                if (document.GetDraft() != null)
+                if (document.GetUnpublishedRevision() != null)
                 {
-                    DocumentsService.StartCollaboration(model.EndDate, document.GetDraft());
+                    DocumentsService.StartCollaboration(model.EndDate, document.GetUnpublishedRevision());
                     returnAction = Json(new {success = true});
                 }
                 else
