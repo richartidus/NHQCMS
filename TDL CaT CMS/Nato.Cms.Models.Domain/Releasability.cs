@@ -59,6 +59,10 @@ namespace Nato.Cms.Models.Domain
             }
         }
 
+        /// <summary>
+        /// Gets the display name for use on originator choice releasabilities.
+        /// </summary>
+        /// <returns>The names of the communities and nations within an originators choice releasability.</returns>
         private string GetOriginatorsChoiceDisplayName()
         {
             var communityNames = Communities.Select(community => community.Name).OrderBy(name => name).ToList();
@@ -68,6 +72,7 @@ namespace Nato.Cms.Models.Domain
             allNames.AddRange(communityNames);
             allNames.AddRange(nationNames);
 
+            //List string formatting based on http://stackoverflow.com/a/14123442
             var listOfNames = string.Join(", ", allNames.Take(allNames.Count() - 1)) + (allNames.Count() > 1 ? " and " : "") + allNames.LastOrDefault();
             return string.Format("Releasable to {0}", listOfNames);
         }
