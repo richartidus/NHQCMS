@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Helpers
             {
                 virtualPaths.ToList().ForEach(path =>
                 {
-                    bundle.Include(path, new CssRewriteUrlTransform());
+                    bundle.Include(path, new CssRewriteUrlTransformWrapper());
                 });
             }
 
