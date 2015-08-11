@@ -86,10 +86,12 @@ namespace Nato.Cms.Models.Domain
         /// Constructor for Community
         /// </summary>
         /// <param name="name">Name of Community</param>
+        /// <param name="abbreviation">Abbreviation of the community.</param>
         /// <param name="id">Database ID of Community</param>
-        public Community(string name, int id = default(int)) : base(id)
+        public Community(string name, string abbreviation, int id = default(int)) : base(id)
         {
             Name = name;
+            Abbreviation = abbreviation;
         }
 
         public bool CanVote()

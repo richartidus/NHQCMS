@@ -12,7 +12,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <summary>
         /// Name of the NATO community within the database.
         /// </summary>
-        private const string NATO_COMMUNITY_NAME = "North Atlantic Treaty Organisation (NATO)";
+        private const string NATO_COMMUNITY_NAME = "North Atlantic Treaty Organisation";
         
         /// <summary>
         /// Gets the NATO community from the repository.
@@ -27,7 +27,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
 
             if (natoCommunity == null)
             {
-                throw new EntityNotFoundException("The 'North Atlantic Treaty Organisation (NATO)' community could not be found in the repository.");
+                throw new EntityNotFoundException("The 'North Atlantic Treaty Organisation' community could not be found in the repository.");
             }
 
             return natoCommunity;

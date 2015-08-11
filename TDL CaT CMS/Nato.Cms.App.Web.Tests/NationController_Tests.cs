@@ -149,7 +149,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockNationRepo = new Mock<GenericRepository<Nation>>();
 
-            var nato = new Community("NATO");
+            var nato = new Community("North Atlantic Treaty Organisation", "NATO");
 
             mockNationRepo.Setup(m => m.Get(false)).Returns
                 (

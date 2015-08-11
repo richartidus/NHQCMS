@@ -15,10 +15,13 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void CommunityConstructorTest()
         {
-            var communityName = "PfP";
+            const string COMMUNITY_NAME = "Partnership for Peace";
+            const string COMMUNITY_ABBREVIATION = "PfP";
 
-            var community = new Community(communityName);
-            Assert.AreEqual(communityName, community.Name);
+            var community = new Community(COMMUNITY_NAME, COMMUNITY_ABBREVIATION);
+
+            Assert.AreEqual(COMMUNITY_NAME, community.Name);
+            Assert.AreEqual(COMMUNITY_ABBREVIATION, community.Abbreviation);
         }
 
         /// <summary>
@@ -27,8 +30,8 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void SetCommunityName_Test()
         {
-            var communityNames = new string[] { "EAPC", "PfP" };
-            var community = new Community("Test");
+            var communityNames = new string[] { "European Atlantic Partnership Council", "Partnership for Peace" };
+            var community = new Community("Test", "Abbrev");
             TestHelpers.AssignValidValuesToProperty_TestHelper(community, communityNames, x => x.Name);
         }
 
@@ -49,7 +52,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var testValue in testValues)
             {
-                var community = new Community(testValue);
+                var community = new Community(testValue, "Abbrev");
                 Assert.AreEqual(expectedValue, community.Name);
             }
         }
@@ -70,10 +73,91 @@ namespace Nato.Cms.Models.Domain.Tests
             {
                 try
                 {
-                    var community = new Community(test);
+                    var community = new Community(test, "Abbrev");
                     Assert.Fail("Exception not thrown!");
                 }
                 catch (ArgumentException) { }
+            }
+        }
+
+        /// <summary>
+        /// Make sure valid abbreviations are set on communities.
+        /// </summary>
+        [TestMethod]
+        public void SetCommunityAbbreviation_Test()
+        {
+            var communityAbbreviations = new string[] { "EAPC", "PfP" };
+            var community = new Community("Test", "Abbrev");
+            TestHelpers.AssignValidValuesToProperty_TestHelper(community, communityAbbreviations, x => x.Abbreviation);
+        }
+
+        /// <summary>
+        /// Make sure that white space is correctly removed from ends of abbreviations.
+        /// </summary>
+        [TestMethod]
+        public void TrimWhiteSpaceOnAbbreviationSet_Test()
+        {
+            const string EXPECTED_ABBREVIATION = "EAPC";
+            var testValues = new[]
+            {
+                " EAPC ",
+                " EAPC",
+                "EAPC ",
+                "  EAPC "
+            };
+
+            foreach (var testValue in testValues)
+            {
+                var community = new Community("Name", testValue);
+                Assert.AreEqual(EXPECTED_ABBREVIATION, community.Abbreviation);
+            }
+        }
+
+        /// <summary>
+        /// Make sure an exception is thrown if the abbreviation is too long.
+        /// </summary>
+        [TestMethod]
+        public void AbbreviationLengthException_Test()
+        {
+            var invalidAbbreviations = new[]
+            {
+                "Far Too Long",
+                "TOOOOOO LONG",
+                "Wayyyyyyyy to long."
+            };
+
+            foreach (var test in invalidAbbreviations)
+            {
+                try
+                {
+                    var community = new Community("Name", test);
+                    Assert.Fail("Exception not thrown.");
+                }
+                catch (ArgumentException) { } //This exception is expected.
+            }
+        }
+
+        /// <summary>
+        /// Make sure an exception is thrown if a blank abbreviation is passed.
+        /// </summary>
+        [TestMethod]
+        public void BlankAbbreviationException_Test()
+        {
+            var emptyStrings = new[]
+            {
+                string.Empty,
+                "",
+                "      "
+            };
+
+            foreach (var test in emptyStrings)
+            {
+                try
+                {
+                    var community = new Community("Name", test);
+                    Assert.Fail("Exception not thrown.");
+                }
+                catch (ArgumentException) { } //This exception is expected.
             }
         }
     }

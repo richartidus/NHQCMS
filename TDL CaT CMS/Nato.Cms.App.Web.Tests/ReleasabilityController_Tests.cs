@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockContext = UnitOfWorkMocker.MockUnitOfWork();
             mockContext.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
 
-            var mockCommunities = new List<Community> { new Community("North Atlantic Treaty Organisation (NATO)", 1) };
+            var mockCommunities = new List<Community> { new Community("North Atlantic Treaty Organisation", "NATO", 1) };
             var mockCommunityRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Community>, Community>(mockCommunities);
             mockContext.RegisterMockRepository(mockCommunityRepo.Object);
 
@@ -134,7 +134,7 @@ namespace Nato.Cms.App.Web.Tests
                 .Callback<Releasability>(passedToMethod => passedObject = passedToMethod);
 
             mockCommunityContext.Setup(repository => repository.Get(It.IsAny<int>()))
-                .Returns((int id) => new Community("test", id));
+                .Returns((int id) => new Community("test", "test", id));
 
             mockFacade.RegisterMockRepository(mockCommunityContext.Object);
             mockFacade.RegisterMockRepository(mockReleasabilityContext.Object);
@@ -246,7 +246,7 @@ namespace Nato.Cms.App.Web.Tests
             mockReleasabilityContext.Setup(repository => repository.Get(It.IsAny<int>()))
                 .Returns((int id) => new Releasability("test", id));
             mockCommunityContext.Setup(repository => repository.Get(It.IsAny<int>()))
-                .Returns((int id) => new Community("test", id));
+                .Returns((int id) => new Community("test", "test", id));
             mockNationContext.Setup(repository => repository.Get(It.IsAny<int>()))
                 .Returns((int id) => new Nation("test", id));
             mockFacade.RegisterMockRepository(mockNationContext.Object);
