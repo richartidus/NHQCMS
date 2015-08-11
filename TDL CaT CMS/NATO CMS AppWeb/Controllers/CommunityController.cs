@@ -34,7 +34,8 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(community => new CommunityViewModel
                 {
                     Id = community.Id,
-                    Name = community.Name
+                    Name = community.Name,
+                    Abbreviation = community.Abbreviation
                 })
                 .OrderBy(community => community.Name);
             

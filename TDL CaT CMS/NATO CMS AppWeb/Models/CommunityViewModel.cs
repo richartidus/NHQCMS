@@ -26,7 +26,8 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The abbreviation of the community.
         /// </summary>
-        [Required, MaxLength(Community.ABBREVIATION_MAX_LENGTH)]
+        [Required]
+        [MaxLength(Community.ABBREVIATION_MAX_LENGTH, ErrorMessage = "Abbreviation cannot exceed {1} characters.")]
         public string Abbreviation { get; set; }
     }
 }
