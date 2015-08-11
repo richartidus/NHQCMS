@@ -690,6 +690,10 @@
     <Compile Include="Migrations\201508101536083_AddOriginatorsChoiceToReleasability.Designer.cs">
       <DependentUpon>201508101536083_AddOriginatorsChoiceToReleasability.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201508110946556_AddAbbreviationToCommunity.cs" />
+    <Compile Include="Migrations\201508110946556_AddAbbreviationToCommunity.Designer.cs">
+      <DependentUpon>201508110946556_AddAbbreviationToCommunity.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1357,6 +1361,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201508101536083_AddOriginatorsChoiceToReleasability.resx">
       <DependentUpon>201508101536083_AddOriginatorsChoiceToReleasability.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201508110946556_AddAbbreviationToCommunity.resx">
+      <DependentUpon>201508110946556_AddAbbreviationToCommunity.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

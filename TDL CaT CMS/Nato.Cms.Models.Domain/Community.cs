@@ -12,9 +12,19 @@ namespace Nato.Cms.Models.Domain
     public class Community : DataStoreEntityBase
     {
         /// <summary>
+        /// The maximum length of abbreviations.
+        /// </summary>
+        public const int ABBREVIATION_MAX_LENGTH = 8;
+
+        /// <summary>
         /// Member variable for <see cref="Name"/> property
         /// </summary>
         private string m_Name = string.Empty;
+
+        /// <summary>
+        /// Member variable for the <see cref="Abbreviation"/> property.
+        /// </summary>
+        private string m_abbreviation = string.Empty;
 
         /// <summary>
         /// The name of the community
@@ -33,6 +43,30 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Name");
 
                 m_Name = value;
+            }
+        }
+
+        /// <summary>
+        /// The abbreviation of the community.
+        /// </summary>
+        public string Abbreviation
+        {
+            get { return m_abbreviation; }
+            set
+            {
+                value = value.Trim();
+
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Abbreviation is required.");
+                }
+                if (value.Length > ABBREVIATION_MAX_LENGTH)
+                {
+                    throw new ArgumentException(
+                        string.Format("Abbreviation cannot exceed {0} characters.", ABBREVIATION_MAX_LENGTH));
+                }
+
+                m_abbreviation = value;
             }
         }
 

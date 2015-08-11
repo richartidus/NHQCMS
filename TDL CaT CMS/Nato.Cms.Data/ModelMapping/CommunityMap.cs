@@ -24,6 +24,11 @@ namespace Nato.Cms.Data.ModelMapping
                 .IsRequired()
                 .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }))
                 .HasMaxLength(60);
+
+            this.Property(community => community.Abbreviation)
+                .IsRequired()
+                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_Abbreviation") { IsUnique = true }))
+                .HasMaxLength(Community.ABBREVIATION_MAX_LENGTH);
         }
     }
 }
