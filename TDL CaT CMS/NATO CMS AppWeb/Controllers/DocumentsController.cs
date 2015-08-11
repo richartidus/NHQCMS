@@ -102,10 +102,10 @@ namespace Nato.Cms.App.Web.Controllers
                 
                 var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork, Logger);
 
-                var draftRevisions = documentLoader.GetDraftRevisionsForUser(group, GetCurrentUser());
-                draftRevisions = draftRevisions.OrderBy(revision => revision.Document.Title);
+                var unpublishedRevisions = documentLoader.GetUnpublishedRevisionsForUser(group, GetCurrentUser());
+                unpublishedRevisions = unpublishedRevisions.OrderBy(revision => revision.Document.Title);
 
-                result = View("Unpublished", GetDocumentDraftListViewModel(group, draftRevisions));
+                result = View("Unpublished", GetDocumentDraftListViewModel(group, unpublishedRevisions));
             }
             catch (EntityNotFoundException)
             {
