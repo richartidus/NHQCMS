@@ -73,7 +73,7 @@
         </div>
     </div>
 
-    <div class="form-group show">
+    <div class="form-group hide">
         @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "col-sm-5 control-label" })
         <div class="col-sm-7">
             @Html.EditorFor(model => model.OriginatorsChoice)
@@ -150,6 +150,9 @@
     /// <field name="configurationItemEditionInput" type="Object">jQuery object of the Releasability input element.</field>
     var releasabilityInput;
 
+    /// <field name="originatorsChoiceInput" type="Object">jQuery object of the Originators Choice input element.</field>
+    var originatorsChoiceInput;
+
     /// <field name="cirInput" type="Object">jQuery object of the CIR check box element.</field>
     var cirInput;
 
@@ -181,6 +184,7 @@
         configurationItemInput = $("#@Html.IdFor(model => model.ConfigurationItemId)");
         configurationItemEditionInput = $("#@Html.IdFor(model => model.ConfigurationItemEditionId)");
         releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
+        originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
         cirInput = $("#@Html.IdFor(model => model.Cir)");
         nedInput = $("#@Html.IdFor(model => model.Ned)");
         documentNumberSpan = $("#DocumentNumber");
@@ -225,9 +229,10 @@
         var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
 
         if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
-            //TODO: SHOW ORIGINATORS CHOICE HERE.
+            inputHelpers.showInput(originatorsChoiceInput, false);
+            $(originatorsChoiceInput).parent().find("#@Html.IdFor(model => model.OriginatorsChoice)-modal").modal("show");
         } else {
-            //TODO: HIDE ORIGINATORS CHOICE HERE.
+            inputHelpers.hideInput(originatorsChoiceInput);
         }
     }
 

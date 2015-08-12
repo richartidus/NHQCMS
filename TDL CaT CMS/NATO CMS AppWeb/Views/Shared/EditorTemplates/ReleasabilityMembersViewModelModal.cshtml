@@ -2,10 +2,10 @@
 @model  ReleasabilityMembersViewModelModal
 @{
     //Unique ID for use in view and JS; used to identify the modal instance.
-    var modalHtmlId = string.Format("originators-choice-modal-{0}", Guid.NewGuid().ToString().ToLower());
+    var modalHtmlId = string.Format("{0}-modal", Html.IdForModel());
 }
 
-<button type="button" class="btn btn-default" data-toggle="modal" data-target="#@modalHtmlId">Change Communities/Nations</button>
+<button id="@Html.IdForModel()" type="button" class="btn btn-default" data-toggle="modal" data-target="#@modalHtmlId">Change Communities/Nations</button>
 
 <div id="@modalHtmlId" class="modal modal-body-scroll modal-vcenter">
     <div class="modal-dialog modal-lg">
