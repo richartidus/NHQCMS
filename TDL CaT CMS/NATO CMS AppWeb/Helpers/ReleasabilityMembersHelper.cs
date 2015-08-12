@@ -121,9 +121,23 @@ namespace Nato.Cms.App.Web.Helpers
                 if (nation.Checked)
                 {
                     var nationObject = m_nationRepository.Get(nation.Id);
-                    releasability.Nations.Add(nationObject);
+                    if (!NationIsIncludedViaCommunity(releasability.Communities, nationObject))
+                    {
+                        releasability.Nations.Add(nationObject);
+                    }
                 }
             }
+        }
+
+        /// <summary>
+        /// Checks if a nation is included in any of the passed communities.
+        /// </summary>
+        /// <param name="communities">List of communities to look for a nation within.</param>
+        /// <param name="nation">The nation to look for.</param>
+        /// <returns>True if the nation is included within one of the passed communities, false otherwise.</returns>
+        private static bool NationIsIncludedViaCommunity(IEnumerable<Community> communities, Nation nation)
+        {
+            return communities.Any(community => community.Nations.Contains(nation));
         }
     }
 }
