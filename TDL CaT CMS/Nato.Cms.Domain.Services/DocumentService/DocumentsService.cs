@@ -177,7 +177,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
            
             var paper = BuildDomainModel(type);
-            var revision = paper.GetDraft();
+            var revision = paper.GetUnpublishedRevision();
             var fileType = GetRepository<FileType>().GetDocx();
 
             var file = new Models.Domain.File(paper.DocumentNumber + "-R" + revision.RevisionNumber, fileType, m_documentModel.Author);
@@ -233,7 +233,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var changeProposalCreator = DocumentCreatorFactory.GetChangeProposalDocumentCreator(
                   sharePointContext, changeProposal);
 
-            var revision = changeProposal.GetDraft();
+            var revision = changeProposal.GetUnpublishedRevision();
             var fileType = GetRepository<FileType>().GetDocx();
             var file = new Models.Domain.File(changeProposal.DocumentNumber, fileType, changeProposalDetails.Author);
             revision.AttachFile(file);

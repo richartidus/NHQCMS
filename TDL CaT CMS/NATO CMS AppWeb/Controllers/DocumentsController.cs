@@ -345,7 +345,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var document = GetRepository<Document>().Get(id);
-                var revision = document.GetDraft();
+                var revision = document.GetUnpublishedRevision();
 
                 if (revision == null)
                 {
@@ -443,7 +443,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var document = GetRepository<Document>().Get(model.Id);
-                var revision = document.GetDraft();
+                var revision = document.GetUnpublishedRevision();
 
                 if (revision == null)
                 {
@@ -568,7 +568,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult RequestPublish(int id)
         {
-            var draftRevision = GetRepository<Document>().Get(id).GetDraft();
+            var draftRevision = GetRepository<Document>().Get(id).GetUnpublishedRevision();
             draftRevision.SetToApprovalPending();
             GetRepository<Revision>().Save(draftRevision);
 
@@ -620,7 +620,7 @@ namespace Nato.Cms.App.Web.Controllers
                         throw new ModelStateException();
                     }
 
-                    var draftToReject = GetRepository<Document>().Get(model.Id).GetDraft();
+                    var draftToReject = GetRepository<Document>().Get(model.Id).GetUnpublishedRevision();
 
                     draftToReject.SetToDraft();
                     GetRepository<Revision>().Save(draftToReject);
