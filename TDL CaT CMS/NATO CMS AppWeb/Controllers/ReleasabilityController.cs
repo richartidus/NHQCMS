@@ -10,6 +10,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 
@@ -30,7 +31,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing the Index page.</returns>
         public ActionResult Index()
         {
-            var releasabilities = GetRepository<Releasability>().Get()
+            var releasabilities = GetRepository<Releasability>().GetDisplayableReleasabilities()
                 .Select(releasability => new ReleasabilityViewModel
                 {
                     Id = releasability.Id,
@@ -50,7 +51,7 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = new ReleasabilityViewModel();
 
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
-            viewModel.Members = releasabilityMembersHelper.PopulateCommunityNations(viewModel.Members, GetCurrentUser().Nationality);
+            viewModel.Members = releasabilityMembersHelper.PopulateCommunityNations(viewModel.Members);
 
             return View("New", viewModel);
         }
@@ -201,7 +202,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Id = entity.Id,
                 Name = entity.Name,
-                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetCurrentUser().Nationality)
+                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel())
             };
 
             foreach (var community in entity.Communities)

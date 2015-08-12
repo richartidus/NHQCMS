@@ -51,7 +51,7 @@ namespace Nato.Cms.App.Web.Controllers
             var model = new DocumentGenerationIndexViewModel()
             {
                 AvailableGroups = activeGroups,
-                ReleasabilityMembersViewModel = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetCurrentUser().Nationality)
+                ReleasabilityMembersViewModel = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
             };
 
             return View("Index", model);
@@ -415,7 +415,7 @@ namespace Nato.Cms.App.Web.Controllers
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
             var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
             {
-                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetCurrentUser().Nationality)
+                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
             };
             var populatedModel = new NewChangeProposalViewModel
             {
@@ -529,7 +529,7 @@ namespace Nato.Cms.App.Web.Controllers
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
             var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
             {
-                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetCurrentUser().Nationality)
+                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
             };
             var populatedModel = new NewWorkingInformationPaperViewModel
             {
@@ -562,7 +562,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>SelectList of releasabilities ordered by name.</returns>
         private SelectList GetReleasabilitiesSelectList()
         {
-            var releasabilitiesList = new SelectList(GetRepository<Releasability>().Get()
+            var releasabilitiesList = new SelectList(GetRepository<Releasability>().GetDisplayableReleasabilities()
                 .Where(releasability => releasability.Name != "None") //Exclude none from select list. Blank option represents none.
                 .OrderBy(releasability => releasability.Name), "Id", "Name");
             return releasabilitiesList;

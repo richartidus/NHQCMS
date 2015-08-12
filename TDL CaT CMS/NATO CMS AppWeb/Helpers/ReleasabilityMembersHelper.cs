@@ -40,15 +40,21 @@ namespace Nato.Cms.App.Web.Helpers
         /// Populates the CommunitiesList and NationsList fields within a ReleasabilityMembersViewModel.
         /// </summary>
         /// <param name="viewModel">View model containing lists to populate.</param>
+        /// <param name="forcedCommunity">The community to force, if any.</param>
+        /// <param name="forcedNation">The nation to force, if any.</param>
         /// <returns>Passed view model with properties filled.</returns>
-        public ReleasabilityMembersViewModel PopulateCommunityNations(ReleasabilityMembersViewModel viewModel, Nation forcedNation)
+        public ReleasabilityMembersViewModel PopulateCommunityNations(
+            ReleasabilityMembersViewModel viewModel, Community forcedCommunity = null, Nation forcedNation = null)
         {
             var communities = m_communityRepository.Get()
                 .OrderBy(community => community.Name)
                 .ToList();
             viewModel.CommunitiesList = CheckableListTableHelpers.EntitiesToCheckableList(
                 communities, community => community.Name);
-            CheckableListTableHelpers.MarkListItemAsForcedFromDbItem(viewModel.CommunitiesList, m_communityRepository.GetNatoCommunity());
+            if (forcedCommunity != null)
+            {
+                CheckableListTableHelpers.MarkListItemAsForcedFromDbItem(viewModel.CommunitiesList, forcedCommunity);
+            }
 
             var nations = m_nationRepository.Get()
                 .OrderBy(nation => nation.Name)
@@ -57,7 +63,10 @@ namespace Nato.Cms.App.Web.Helpers
                 nations,
                 nation => nation.Name,
                 nation => nation.Community);
-            CheckableListTableHelpers.MarkListItemAsForcedFromDbItem(viewModel.NationsList, forcedNation);
+            if (forcedNation != null)
+            {
+                CheckableListTableHelpers.MarkListItemAsForcedFromDbItem(viewModel.NationsList, forcedNation);
+            }
 
             return viewModel;
         }
