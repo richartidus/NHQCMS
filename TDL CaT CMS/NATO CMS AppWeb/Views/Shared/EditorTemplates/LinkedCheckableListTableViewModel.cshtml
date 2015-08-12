@@ -12,6 +12,8 @@
     <td>
         @if (Model.Forced)
         {
+            @* Hidden for is required because disabled inputs don't submit. *@
+            @Html.HiddenFor(model => model.Checked)
             @Html.CheckBoxFor(model => model.Checked, new { data_id = Model.Id, disabled = "disabled" })
         }
         else
