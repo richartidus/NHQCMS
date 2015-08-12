@@ -128,7 +128,16 @@ namespace Nato.Cms.App.Web.Controllers
                 var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
 
-                if (model.ReleasabilityId == null)
+                if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
+                {
+                    var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
+                        GetRepository<Nation>());
+                    var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
+                        .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(model.OriginatorsChoice.Members);
+                    GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
+                    model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
+                }
+                else if (model.ReleasabilityId == null)
                 {
                     model.ReleasabilityId = GetRepository<Releasability>().Get(releasabilty => releasabilty.Name == "None").First().Id;
                 }
@@ -233,7 +242,16 @@ namespace Nato.Cms.App.Web.Controllers
                 var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
 
-                if (model.ReleasabilityId == null)
+                if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
+                {
+                    var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
+                        GetRepository<Nation>());
+                    var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
+                        .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(model.OriginatorsChoice.Members);
+                    GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
+                    model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
+                }
+                else if (model.ReleasabilityId == null)
                 {
                     model.ReleasabilityId = GetRepository<Releasability>().Get(releasabilty => releasabilty.Name == "None").First().Id;
                 }
