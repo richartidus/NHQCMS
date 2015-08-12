@@ -4,7 +4,6 @@ using System.Linq;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Data;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Helpers
@@ -71,6 +70,11 @@ namespace Nato.Cms.App.Web.Helpers
             return viewModel;
         }
 
+        /// <summary>
+        /// Converts a ReleasabilityMembersViewModel to an originators choice Releasability.
+        /// </summary>
+        /// <param name="viewModel">The members to convert to a generated originators choice releasability.</param>
+        /// <returns>The generated originators choice releasability.</returns>
         public Releasability ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(
             ReleasabilityMembersViewModel viewModel)
         {
@@ -86,6 +90,11 @@ namespace Nato.Cms.App.Web.Helpers
             return releasability;
         }
 
+        /// <summary>
+        /// Iterates over a list of communities and adds the checked ones to a releasability.
+        /// </summary>
+        /// <param name="releasability">The releasability to add communities to.</param>
+        /// <param name="communitiesViewModel">The view model containing the communities to add to the releasability.</param>
         public void AddCheckedCommunitiesToReleasability(Releasability releasability,
             List<CheckableListTableViewModel> communitiesViewModel)
         {
@@ -99,6 +108,11 @@ namespace Nato.Cms.App.Web.Helpers
             }
         }
 
+        /// <summary>
+        /// Iterates over a list of nations and adds the checked ones to a releasability.
+        /// </summary>
+        /// <param name="releasability">The releasability to add nations to.</param>
+        /// <param name="nationsViewModel">The view model containing the nations to add to the releasability.</param>
         public void AddCheckedNationsToReleasability(Releasability releasability,
             List<LinkedCheckableListTableViewModel> nationsViewModel)
         {
