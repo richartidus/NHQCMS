@@ -65,7 +65,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns>The names of the communities and nations within an originators choice releasability.</returns>
         private string GetOriginatorsChoiceDisplayName()
         {
-            var communityNames = Communities.Select(community => community.Name).OrderBy(name => name).ToList();
+            var communityNames = Communities.Select(community => community.Abbreviation).OrderBy(abbreviation => abbreviation).ToList();
             var nationNames = Nations.Select(nation => nation.Name).OrderBy(name => name).ToList();
 
             var allNames = new List<string>();
