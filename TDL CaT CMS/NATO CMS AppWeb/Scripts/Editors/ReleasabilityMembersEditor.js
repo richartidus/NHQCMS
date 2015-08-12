@@ -1,7 +1,6 @@
 "use strict";
 function ReleasabilityMembersEditor(editor) {
     /// <summary>Functions needed for the ReleasabilityMembersViewModel editors.</summary>
-    /// <param name="editor" type="Object">jQuery object of the editor container.</param>
 
     /// <field name="m_self" type="Object">Reference to this object for use in event callbacks.</field>
     var m_self = this;
