@@ -38,6 +38,7 @@
     function closeModalOnSuccess(data) {
         if (data.success) {
             $("#startCollaboration-modal").modal("hide");
+            location.reload(true);
         }
     }
 </script>

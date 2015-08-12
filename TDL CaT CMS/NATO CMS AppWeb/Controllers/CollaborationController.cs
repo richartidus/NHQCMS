@@ -44,7 +44,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Starts a collaboration phase using the data returned in the model.
         /// </summary>
         /// <param name="model">Model being returned to the controller</param>
-        /// <returns></returns>
+        /// <returns>Result of the start collaboration action</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Start(StartCollaborationViewModel model)
@@ -71,6 +71,19 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Manual closing of document collaboration phase
+        /// </summary>
+        /// <param name="id">Id of document to stop collaboration on</param>
+        /// <returns>Result of the stop collaboration action</returns>
+        [HttpGet]
+        [ValidateAntiForgeryToken]
+        public ActionResult Stop(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+
+        /// <summary>
         /// Standard constructor
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
@@ -82,5 +95,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             DocumentsService = new DocumentsService(unitOfWork);
         }
+
+        
     }
 }
