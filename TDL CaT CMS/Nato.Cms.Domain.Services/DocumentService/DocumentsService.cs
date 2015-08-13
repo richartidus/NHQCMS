@@ -300,7 +300,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             if(revision==null)
                 throw new ArgumentNullException("revision");
-            else if(revision.Status !=RevisionStatus.Draft)
+            if(revision.Status !=RevisionStatus.Draft)
                 throw new ArgumentException("Revision must be in draft to start collaboration");
             
             var collaboration = new DocumentCollaboration(endDate, revision);
