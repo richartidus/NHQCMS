@@ -16,6 +16,9 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public DateTime TargetEndDate { get; private set; }
 
+        /// <summary>
+        /// Revision of the document being collaborated on.
+        /// </summary>
         public Revision Revision { get; private set; }
         
         /// <summary>
