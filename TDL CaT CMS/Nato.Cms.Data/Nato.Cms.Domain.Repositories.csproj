@@ -72,6 +72,7 @@
     <Compile Include="Extensions\FileTypeRepository.cs" />
     <Compile Include="Extensions\MeetingRepository.cs" />
     <Compile Include="Extensions\SectionRepository.cs" />
+    <Compile Include="Extensions\UserRepository.cs" />
     <Compile Include="GenericRepository.cs" />
     <Compile Include="EntityNotFoundException.cs" />
     <Compile Include="IRepository.cs" />
