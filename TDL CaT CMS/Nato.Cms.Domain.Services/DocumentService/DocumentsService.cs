@@ -311,21 +311,5 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             return collaboration;                       
         }
-
-        /// <summary>
-        /// Stops a phase of collaboration on a document revision
-        /// </summary>
-        /// <param name="revision">Revision to end collaboration on</param>
-        /// <returns></returns>
-        public void StopCollaboration(Revision revision)
-        {
-            throw new NotImplementedException();
-
-
-
-
-
-        }
-
     }
 }
