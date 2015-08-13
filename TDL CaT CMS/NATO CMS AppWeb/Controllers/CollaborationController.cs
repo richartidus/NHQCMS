@@ -9,6 +9,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Common.Logging;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Models.Domain;
 
@@ -83,6 +84,60 @@ namespace Nato.Cms.App.Web.Controllers
             DocumentsService = new DocumentsService(unitOfWork);
         }
 
-        
+        /// <summary>
+        /// Search list of users for names matching search text
+        /// Filters out users who would not be able to work on the document due to releasability clauses
+        /// </summary>
+        /// <param name="documentId">Document to be collaborated on</param>
+        /// <param name="searchText">Text to search for</param>
+        /// <returns>Results of the search</returns>
+        [HttpGet]        
+        public JsonResult SearchForCollaborator(int documentId, string searchText)
+        {
+            var revision = GetRepository<Document>().Get(documentId)
+                .GetUnpublishedRevision();
+
+            var activeUsers = GetActiveUsersMatchingSearchText(searchText);
+
+            var collaborators = FilterUsersByReleasability(revision.Releasability,activeUsers)                
+                        .Select(u=> new
+                        {
+                            title=u.NatoRankTitle.Name,
+                            name=string.Format("{0} {1}",u.FirstName,u.LastName),
+                            nation = u.Nationality.Abbreviation
+                        });
+
+            return Json(collaborators,JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Filters out users who would not be able to view the document based on their releasability.
+        /// </summary>
+        /// <param name="releasability">Releasability to filter by</param>
+        /// <param name="users">List of users to filter</param>
+        /// <returns>Filtered user list</returns>
+        private IEnumerable<User>FilterUsersByReleasability (Releasability releasability, IEnumerable<User> users)
+        {
+            return users.Where(
+                u =>
+                    releasability.Communities.Contains(u.Nationality.Community) ||
+                    releasability.Nations.Contains(u.Nationality));
+        }
+
+        /// <summary>
+        /// Returns list of users matching the supplied search text
+        /// </summary>
+        /// <param name="searchText"></param>
+        /// <returns></returns>
+        /// <remarks>Case insensitive</remarks>
+        private IEnumerable<User> GetActiveUsersMatchingSearchText(string searchText)
+        {
+            var activeUsers = GetRepository<User>()
+                .GetAllActiveUsers()
+                .Where(u => string.Format("{0} {1}", u.FirstName, u.LastName)
+                    .ToLower()
+                    .Contains(searchText.ToLower()));
+            return activeUsers;
+        }
     }
 }
