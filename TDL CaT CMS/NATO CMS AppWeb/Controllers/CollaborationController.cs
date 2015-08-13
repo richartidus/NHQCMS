@@ -71,19 +71,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Manual closing of document collaboration phase
-        /// </summary>
-        /// <param name="id">Id of document to stop collaboration on</param>
-        /// <returns>Result of the stop collaboration action</returns>
-        [HttpGet]
-        [ValidateAntiForgeryToken]
-        public ActionResult Stop(int id)
-        {
-            throw new NotImplementedException();
-        }
-
-
-        /// <summary>
         /// Standard constructor
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>

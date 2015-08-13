@@ -125,13 +125,7 @@
                     <span><!-- Empty span to space buttons out. --></span>
                     <button id="startCollaboration-button" class="btn btn-default">Start Collaboration</button>
                     <span><!-- Empty span to space buttons out. --></span>
-                }
-                else if (Model.RevisionStatus == RevisionStatus.UnderCollaboration)
-                {
-                    <span><!-- Empty span to space buttons out. --></span>
-                    @Html.ActionLink("End Collaboration", "Stop", "Collaboration", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
-                    <span><!-- Empty span to space buttons out. --></span>
-                }
+                }            
             }
             else if (Model.RevisionStatus == RevisionStatus.ApprovalPending && Model.UsersRole == Account.Roles.HeadOfDelegation)
             {
