@@ -33,13 +33,13 @@ BEGIN
 	SET IDENTITY_INSERT [cms].[dbo].[Classification] OFF;
 
 	SET IDENTITY_INSERT [cms].[dbo].[Community] ON;
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Archived]) VALUES (1, N'North Atlantic Treaty Organisation (NATO)', 0);
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Archived]) VALUES (3, N'European Atlantic Parntership Council (EAPC)', 0);
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Archived]) VALUES (4, N'Partnership for Peace (PfP)', 0);
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Archived]) VALUES (5, N'Partners Across the Globe (PatG)', 0);
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Archived]) VALUES (6, N'Mediterranean Dialouge (Med D)', 0);
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Archived]) VALUES (7, N'Contact Countries (CC)', 0);
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Archived]) VALUES (8, N'Istanbul Cooperation Initiative (ICI)', 0);
+	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (1, N'North Atlantic Treaty Organisation', N'NATO', 0);
+	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (3, N'European Atlantic Partnership Council', N'EAPC', 0);
+	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (4, N'Partnership for Peace', N'PfP', 0);
+	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (5, N'Partners Across the Globe', N'PatG', 0);
+	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (6, N'Mediterranean Dialouge', N'Med D', 0);
+	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (7, N'Contact Countries', N'CC', 0);
+	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (8, N'Istanbul Cooperation Initiative', N'ICI', 0);
 	SET IDENTITY_INSERT [cms].[dbo].[Community] OFF;
 
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentOwner] ON;
@@ -447,7 +447,7 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 	SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] OFF;
 
 	SET IDENTITY_INSERT [cms].[dbo].[Releasability] ON;
-	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (1, N'EAPC AND Australia', 0);
+	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (1, N'EAPC and Australia', 0);
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (2, N'EAPC', 0);
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (3, N'PfP', 0);
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (4, N'Australia', 0);
@@ -456,7 +456,7 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (7, N'ICI', 0);
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (8, N'MD', 0);
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (9, N'Partners Around the Globe', 0);
-	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (10, N'Orignators Choice', 0);
+	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (10, N'Originators Choice', 0);
 	SET IDENTITY_INSERT [cms].[dbo].[Releasability] OFF;
 	INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (1, 30);
 	INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (4, 30);

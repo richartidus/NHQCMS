@@ -1,4 +1,4 @@
-@model Nato.Cms.App.Web.Models.ReleasabilityViewModel
+@model Nato.Cms.App.Web.Models.Releasabilities.ReleasabilityViewModel
 
 @{
     ViewBag.Title = "Update";
@@ -10,12 +10,12 @@
     @using (Html.BeginForm())
     {
         @Html.AntiForgeryToken()
-    
+
         @Html.HiddenFor(model => model.Id)
-    
+
         <div class="form-horizontal">
             <h4>Releasability</h4>
-            <hr />
+            <hr/>
             @Html.ValidationSummary(true)
 
             <div class="form-group">
@@ -26,37 +26,11 @@
                 </div>
             </div>
 
-            <div class="col-md-6">
-                <table class="table community-table">
-                    <thead>
-                        <tr>
-                            <th>Community</th>
-                            <th style="width: 100px;">Included</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @Html.EditorFor(model => model.CommunitiesList)
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="col-md-6">
-                <table class="table nation-table">
-                    <thead>
-                        <tr>
-                            <th>Nations</th>
-                            <th style="width: 100px;">Included</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @Html.EditorFor(model => model.NationsList)
-                    </tbody>
-                </table>
-            </div>
+            @Html.EditorFor(model => model.Members)
 
             <div class="form-group">
                 <div class="col-md-offset-2 col-md-10">
-                    <input type="submit" value="Save" class="btn btn-primary" />
+                    <input type="submit" value="Save" class="btn btn-primary"/>
                 </div>
             </div>
         </div>
@@ -65,26 +39,8 @@
     <div>
         @Html.ActionLink("Back to List", "Index")
     </div>
-
-    @section Scripts {
-        @Scripts.Render("~/bundles/jqueryval")
-
-        <script>
-            $(document).ready(function () {
-                $(".community-table :checked").each(function (e) {
-                    $(".nation-table").find("[data-linked_id=" + $(this).data("id") + "]").each(function () {
-                        $(this).toggle();
-                        $(this).find(":checkbox").prop("checked", false);
-                    });
-                });
-
-                $(".community-table :checkbox").click(function (e) {
-                    $(".nation-table").find("[data-linked_id=" + $(this).data("id") + "]").each(function () {
-                        $(this).toggle();
-                        $(this).find(":checkbox").prop("checked", false);
-                    });
-                });
-            });
-        </script>
-    }
 </div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

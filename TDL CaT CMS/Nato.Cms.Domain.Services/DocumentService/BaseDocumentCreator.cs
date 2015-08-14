@@ -104,7 +104,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var properties = new Dictionary<string, string>
             {
                 { "Classification", m_document.Classification.Name },
-                { "Releasability", m_document.Releasability.Name },
+                { "Releasability", m_document.Releasability.DisplayName },
                 { "DocumentDate", string.Format("{0:s}Z",DateTime.UtcNow   ) },
                 { "DocumentNumber", m_document.DocumentNumber },
                 { "Meeting", m_document.GetRevision(m_document.RevisionNumber).Meeting.Number.ToString() },

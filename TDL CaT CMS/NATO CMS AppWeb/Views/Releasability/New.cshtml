@@ -1,4 +1,4 @@
-@model Nato.Cms.App.Web.Models.ReleasabilityViewModel
+@model Nato.Cms.App.Web.Models.Releasabilities.ReleasabilityViewModel
 
 @{
     ViewBag.Title = "New";
@@ -18,7 +18,7 @@
             <hr />
             @Html.ValidationSummary(true)
 
-            <div class="form-group">
+            <div class="form-group"> 
                 @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
                     @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @autofocus = "autofocus" })
@@ -35,7 +35,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @Html.EditorFor(model => model.CommunitiesList)
+                        @Html.EditorFor(model => model.Members.CommunitiesList)
                     </tbody>
                 </table>
             </div>
@@ -49,7 +49,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @Html.EditorFor(model => model.NationsList)
+                        @Html.EditorFor(model => model.Members.NationsList)
                     </tbody>
                 </table>
             </div>

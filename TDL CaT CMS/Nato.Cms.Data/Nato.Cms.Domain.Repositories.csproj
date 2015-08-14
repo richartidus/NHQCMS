@@ -66,6 +66,8 @@
     <Compile Include="CmsDbContextFactory.cs" />
     <Compile Include="Conventions\DateConvention.cs" />
     <Compile Include="Extensions\DocumentOwnerRepository.cs" />
+    <Compile Include="Extensions\CommunityRepository.cs" />
+    <Compile Include="Extensions\ReleasabilityRepository.cs" />
     <Compile Include="Extensions\DocumentTypeRepository.cs" />
     <Compile Include="Extensions\DocumentVotingLinkRepository.cs" />
     <Compile Include="Extensions\DocumentRepository.cs" />
@@ -683,6 +685,14 @@
     <Compile Include="Migrations\201508070952595_MergeFix.cs" />
     <Compile Include="Migrations\201508070952595_MergeFix.Designer.cs">
       <DependentUpon>201508070952595_MergeFix.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201508101536083_AddOriginatorsChoiceToReleasability.cs" />
+    <Compile Include="Migrations\201508101536083_AddOriginatorsChoiceToReleasability.Designer.cs">
+      <DependentUpon>201508101536083_AddOriginatorsChoiceToReleasability.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201508110946556_AddAbbreviationToCommunity.cs" />
+    <Compile Include="Migrations\201508110946556_AddAbbreviationToCommunity.Designer.cs">
+      <DependentUpon>201508110946556_AddAbbreviationToCommunity.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -1348,6 +1358,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201508070952595_MergeFix.resx">
       <DependentUpon>201508070952595_MergeFix.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201508101536083_AddOriginatorsChoiceToReleasability.resx">
+      <DependentUpon>201508101536083_AddOriginatorsChoiceToReleasability.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201508110946556_AddAbbreviationToCommunity.resx">
+      <DependentUpon>201508110946556_AddAbbreviationToCommunity.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

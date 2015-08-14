@@ -404,3 +404,16 @@ margin-top: 2.5%;
     vertical-align: middle;
 }
 /* End modal-vcenter */
+
+.releasability-members-editor {
+    overflow: auto;
+}
+
+/* CSS for modals containing originators choice */
+.modal-body-scroll > .modal-dialog {
+    overflow-y: initial !important;
+}
+.modal-body-scroll > .modal-dialog > .modal-content > .modal-body {
+    overflow-y: auto;
+    max-height: 500px;
+}
