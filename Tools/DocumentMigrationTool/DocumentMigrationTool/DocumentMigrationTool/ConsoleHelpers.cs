@@ -6,12 +6,8 @@ namespace DocumentMigrationTool
     {
         public static void WriteTitle(string title)
         {
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
-            Console.WriteLine(new string('=', title.Length + (4 * 2)));
-            Console.WriteLine("=== {0} ===", title);
-            Console.WriteLine(new string('=', title.Length + (4 * 2)));
-            Console.ResetColor();
+            Output.WriteLine();
+            Output.WriteLine("=== {0} ===", title);
         }
 
         public static void WriteSuccessString(string str)

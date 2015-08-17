@@ -31,8 +31,9 @@ namespace DocumentMigrationTool
             {
                 Console.WriteLine("NATO CMS Document Migration Tool v{0}", Assembly.GetExecutingAssembly().GetName().Version);
                 Console.WriteLine("Using configuration file '{0}'.", Path.GetFileName(AppDomain.CurrentDomain.SetupInformation.ConfigurationFile));
+                Console.WriteLine();
 
-                Logging.Initialise();
+                Output.Initialise();
 
                 ConsoleHelpers.WriteTitle("Getting repositories");
                 GetRepositories();
@@ -52,7 +53,7 @@ namespace DocumentMigrationTool
 
                 Console.Write("Cleaning up... ");
                 m_sharePointContext.Dispose();
-                Logging.Close();
+                //Logging.Close();
 
                 ConsoleHelpers.WriteSuccessString("Done");
             }
@@ -82,7 +83,7 @@ namespace DocumentMigrationTool
                 {
                     m_sharePointContext.Dispose();
                 }
-                Logging.Close();
+                //Logging.Close();
             }
 
             Console.ResetColor();
@@ -187,7 +188,7 @@ namespace DocumentMigrationTool
         #region SiteCreation
         static void CreateSites()
         {
-            Logging.WriteLine("=== Site creation started @ {0} ===", DateTime.Now);
+            //Logging.WriteLine("=== Site creation started @ {0} ===", DateTime.Now);
 
             var topLevelSites = CreateContainerSites();
             CreateNationSites(topLevelSites.First(web => web.Title == "Nations"));
@@ -195,7 +196,7 @@ namespace DocumentMigrationTool
             CreateSupportStaffSites(topLevelSites.First(web => web.Title == "Support Staffs"));
             CreateGroupSites(topLevelSites.First(web => web.Title == "Groups"));
 
-            Logging.WriteLine("=== Group site creation finished @ {0} ===", DateTime.Now);
+            //Logging.WriteLine("=== Group site creation finished @ {0} ===", DateTime.Now);
         }
 
         static void CreateGroupSites(Web groupContainerWeb)
