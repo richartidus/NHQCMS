@@ -117,7 +117,7 @@ namespace Nato.Cms.App.Web.Models
         /// The users NSN or DSN number.
         /// </summary>
         [MaxLength(User.PHONE_MAX_LENGTH)]
-        [RegularExpression(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION, ErrorMessage = "NATO / National Communications Network can only contain numbers and spaces.")]
+        [RegularExpression(CommonRegex.ALPHA_NUMERIC_SPACE_REGULAR_EXPRESSION, ErrorMessage = "NATO / National Communications Network can only contain numbers, letters and spaces.")]
         [DisplayName("NATO / National Communications Network")]
         public string NsnDsn { get; set; }
 
