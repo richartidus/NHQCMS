@@ -61,6 +61,8 @@ namespace DocumentMigrationTool
                 ConsoleHelpers.SetErrorColours();
 
                 Output.WriteLine(spException.Message);
+                Output.WriteLine(spException.StackTrace);
+
                 Output.WriteLine("HRESULT: {0}", spException.HResult);
                 Output.WriteLine("Server error code: {0}", spException.ServerErrorCode);
                 Output.WriteLine("Server error details: {0}", spException.ServerErrorDetails);
@@ -73,6 +75,7 @@ namespace DocumentMigrationTool
             {
                 ConsoleHelpers.SetErrorColours();
                 Output.WriteLine(exception.Message);
+                Output.WriteLine(exception.StackTrace);
             }
             finally
             {
