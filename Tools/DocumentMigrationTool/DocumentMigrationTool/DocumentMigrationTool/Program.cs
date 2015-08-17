@@ -1,4 +1,3 @@
-using Nato.Cms.Data;
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -7,10 +6,10 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Models.Domain;
 using User = Nato.Cms.Models.Domain.User;
 using System.Web;
-using Nato.Cms.Domain.Repositories;
 using System.Configuration;
 using System.IO;
 using System.Reflection;
+using Nato.Cms.App.Web.Controllers;
 
 namespace DocumentMigrationTool
 {
@@ -20,8 +19,6 @@ namespace DocumentMigrationTool
         
         private const string SYSTEM_ACCOUNT_USERNAME = "CMS_System";
 
-        static UnitOfWork m_unitOfWork;
-
         private static Uri m_sharePointAddress;
         private static ClientContext m_sharePointContext;
 
@@ -29,15 +26,12 @@ namespace DocumentMigrationTool
         {
             try
             {
-                Console.WriteLine("NATO CMS Document Migration Tool v{0}", Assembly.GetExecutingAssembly().GetName().Version);
+                Console.WriteLine("NATO Document Migration Tool for CMS v{0}", typeof(Nato.Cms.App.Web.BundleConfig).Assembly.GetName().Version);
                 Console.WriteLine("Using configuration file '{0}'.", Path.GetFileName(AppDomain.CurrentDomain.SetupInformation.ConfigurationFile));
                 Console.WriteLine();
 
                 Output.Initialise();
-
-                ConsoleHelpers.WriteTitle("Getting repositories");
-                GetRepositories();
-                ConsoleHelpers.WriteTitle("Got repositories");
+                Repositories.Initialise();
 
                 ConsoleHelpers.WriteTitle("Connecting to SharePoint site");
                 VerifySite();
@@ -83,7 +77,6 @@ namespace DocumentMigrationTool
                 {
                     m_sharePointContext.Dispose();
                 }
-                //Logging.Close();
             }
 
             Console.ResetColor();
@@ -94,8 +87,8 @@ namespace DocumentMigrationTool
         #region UserCreation
         static void CreateInitialUser()
         {
-            var nationality = m_unitOfWork.GetRepository<Nation>().Get(10);
-            var country = m_unitOfWork.GetRepository<Nation>().Get(3);
+            var nationality = Repositories.GetRepository<Nation>().Get(10);
+            var country = Repositories.GetRepository<Nation>().Get(3);
 
             var aspUser = Membership.GetUser("KernchenA01");
 
@@ -111,7 +104,7 @@ namespace DocumentMigrationTool
                 Output.WriteLine("Extranet user exists, skipping creation.");
             }
 
-            var cmsUser = m_unitOfWork.GetRepository<User>().Get(user => user.Email == "kernchen.andreas@hq.nato.int").FirstOrDefault();
+            var cmsUser = Repositories.GetRepository<User>().Get(user => user.Email == "kernchen.andreas@hq.nato.int").FirstOrDefault();
             if (cmsUser == null)
             {
                 Output.Write("Creating user in CMS database... ");
@@ -137,7 +130,7 @@ namespace DocumentMigrationTool
                     Status = User.Statuses.NATO,
                     SubStatus = User.SubStatuses.Military
                 };
-                m_unitOfWork.GetRepository<User>().Save(cmsUser);
+                Repositories.GetRepository<User>().Save(cmsUser);
                 ConsoleHelpers.WriteSuccessString("Done");
             }
             else
@@ -145,7 +138,7 @@ namespace DocumentMigrationTool
                 Output.WriteLine("CMS user exists, skipping creation.");
             }
 
-            if (!m_unitOfWork.GetRepository<Account>().Get(account => account.UserId == cmsUser.Id).Any())
+            if (!Repositories.GetRepository<Account>().Get(account => account.UserId == cmsUser.Id).Any())
             {
                 Output.Write("Adding new user to TDL CaT... ");
                 var account = new Account
@@ -153,11 +146,11 @@ namespace DocumentMigrationTool
                     Approved = true,
                     Activated = true,
                     User = cmsUser,
-                    Group = m_unitOfWork.GetRepository<Nato.Cms.Models.Domain.Group>().Get(group => group.Name == "TDL CaT").First(),
+                    Group = Repositories.GetRepository<Nato.Cms.Models.Domain.Group>().Get(group => group.Name == "TDL CaT").First(),
                     Role = Account.Roles.Manager,
                     Status = Account.AccountStatus.Activated
                 };
-                m_unitOfWork.GetRepository<Account>().Save(account);
+                Repositories.GetRepository<Account>().Save(account);
                 ConsoleHelpers.WriteSuccessString("Done");
             }
             else
@@ -196,38 +189,53 @@ namespace DocumentMigrationTool
         static void CreateGroupSites(Web groupContainerWeb)
         {
             Output.Write("Getting \"Groups\" from CMS DB... ");
-            var groups = m_unitOfWork.GetRepository<Nato.Cms.Models.Domain.Group>().Get();
+            var groups = Repositories.GetRepository<Nato.Cms.Models.Domain.Group>().Get();
             ConsoleHelpers.WriteSuccessString("Done");
 
             foreach (var group in groups)
             {
-                Output.Write("Creating group site \"{0}\"... ", group.Name);
-
-                var webCreationInformation = new WebCreationInformation()
+                try
                 {
-                    Title = group.Name,
-                    Description = string.Format("Site for {0} documents within the NATO CMS application.", group.Name),
-                    WebTemplate = TEMPLATE_NAME + "#0",
-                    Url = GetUrlOfString(group.Name),
-                    UseSamePermissionsAsParentSite = true
-                };
+                    Output.Write("Creating group site \"{0}\"... ", group.Name);
 
-                var resultingWeb = groupContainerWeb.Webs.Add(webCreationInformation);
-                m_sharePointContext.ExecuteQuery();
+                    var webCreationInformation = new WebCreationInformation()
+                    {
+                        Title = group.Name,
+                        Description =
+                            string.Format("Site for {0} documents within the NATO CMS application.", group.Name),
+                        WebTemplate = TEMPLATE_NAME + "#0",
+                        Url = GetUrlOfString(group.Name),
+                        UseSamePermissionsAsParentSite = true
+                    };
 
-                if (resultingWeb == null)
-                {
-                    throw new Exception(string.Format("Unable to create group site '{0}'.", group.Name));
+                    var resultingWeb = groupContainerWeb.Webs.Add(webCreationInformation);
+                    m_sharePointContext.ExecuteQuery();
+
+                    if (resultingWeb == null)
+                    {
+                        throw new Exception(string.Format("Unable to create group site '{0}'.", group.Name));
+                    }
+
+                    ConsoleHelpers.WriteSuccessString("Done");
                 }
-
-                ConsoleHelpers.WriteSuccessString("Done");
+                catch (ServerException spException)
+                {
+                    if (spException.ServerErrorCode == -2147024713)
+                    {
+                        ConsoleHelpers.WriteWarningString("Site already exists, skipping.");
+                    }
+                    else
+                    {
+                        throw;
+                    }
+                }
             }
         }
 
         static void CreateNationSites(Web nationContainerWeb)
         {
             Output.Write("Getting \"Nations\" from CMS DB... ");
-            var nations = m_unitOfWork.GetRepository<Nation>().Get();
+            var nations = Repositories.GetRepository<Nation>().Get();
             ConsoleHelpers.WriteSuccessString("Done");
 
             foreach (var nation in nations)
@@ -258,7 +266,7 @@ namespace DocumentMigrationTool
         static void CreateNatoBodySites(Web natoBodiesContainerWeb)
         {
             Output.Write("Getting \"NATO Bodies\" from CMS DB... ");
-            var natoBodies = m_unitOfWork.GetRepository<NatoBody>().Get();
+            var natoBodies = Repositories.GetRepository<NatoBody>().Get();
             ConsoleHelpers.WriteSuccessString("Done");
 
             foreach (var natoBody in natoBodies)
@@ -289,7 +297,7 @@ namespace DocumentMigrationTool
         static void CreateSupportStaffSites(Web supportStaffContainerWeb)
         {
             Output.Write("Getting \"Support Staff groups\" from CMS DB... ");
-            var supportStaffs = m_unitOfWork.GetRepository<SupportStaff>().Get();
+            var supportStaffs = Repositories.GetRepository<SupportStaff>().Get();
             ConsoleHelpers.WriteSuccessString("Done");
 
             foreach (var supportStaff in supportStaffs)
@@ -324,27 +332,42 @@ namespace DocumentMigrationTool
 
             foreach (var containerSite in containerSites)
             {
-                Output.Write("Creating container site \"{0}\"... ", containerSite);
-
-                var webCreationInformation = new WebCreationInformation()
+                try
                 {
-                    Title = containerSite,
-                    Description = string.Format("Container site for {0} within the NATO CMS application.", containerSite),
-                    WebTemplate = TEMPLATE_NAME + "#1",
-                    Url = GetUrlOfString(containerSite),
-                    UseSamePermissionsAsParentSite = true
-                };
+                    Output.Write("Creating container site \"{0}\"... ", containerSite);
 
-                var resultingWeb = m_sharePointContext.Web.Webs.Add(webCreationInformation);
-                m_sharePointContext.ExecuteQuery();
+                    var webCreationInformation = new WebCreationInformation()
+                    {
+                        Title = containerSite,
+                        Description =
+                            string.Format("Container site for {0} within the NATO CMS application.", containerSite),
+                        WebTemplate = TEMPLATE_NAME + "#1",
+                        Url = GetUrlOfString(containerSite),
+                        UseSamePermissionsAsParentSite = true
+                    };
 
-                if (resultingWeb == null)
-                {
-                    throw new Exception(string.Format("Unable to create container site '{0}'.", containerSite));
+                    var resultingWeb = m_sharePointContext.Web.Webs.Add(webCreationInformation);
+                    m_sharePointContext.ExecuteQuery();
+
+                    if (resultingWeb == null)
+                    {
+                        throw new Exception(string.Format("Unable to create container site '{0}'.", containerSite));
+                    }
+
+                    createdWebs.Add(resultingWeb);
+                    ConsoleHelpers.WriteSuccessString("Done");
                 }
-
-                createdWebs.Add(resultingWeb);
-                ConsoleHelpers.WriteSuccessString("Done");
+                catch (ServerException spException)
+                {
+                    if (spException.ServerErrorCode == -2147024713)
+                    {
+                        ConsoleHelpers.WriteWarningString("Site exists, skipping.");
+                    }
+                    else
+                    {
+                        throw;
+                    }
+                }
             }
 
             return createdWebs;
@@ -394,14 +417,6 @@ namespace DocumentMigrationTool
             var url = HttpUtility.UrlEncode(str.Replace(' ', '_').Replace('&', '_').Replace('/', '_'));
 
             return url;
-        }
-        #endregion
-
-        #region Init
-        static void GetRepositories()
-        {
-            var context = new CmsDbContext("CmsDbContext");
-            m_unitOfWork = new UnitOfWork(context);
         }
         #endregion
     }

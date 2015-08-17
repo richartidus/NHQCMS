@@ -15,7 +15,7 @@ namespace DocumentMigrationTool
             Console.ForegroundColor = ConsoleColor.White;
 
             Output.WriteLine();
-            Output.WriteLine("=== {0} ===", title);
+            Output.WriteLine("=== {0}", title);
 
             Console.ResetColor();
         }
@@ -23,6 +23,15 @@ namespace DocumentMigrationTool
         public static void WriteSuccessString(string str)
         {
             Console.ForegroundColor = ConsoleColor.Green;
+
+            Output.WriteLine(str);
+
+            Console.ResetColor();
+        }
+
+        public static void WriteWarningString(string str)
+        {
+            Console.ForegroundColor = ConsoleColor.Yellow;
 
             Output.WriteLine(str);
 

@@ -12,7 +12,7 @@ namespace DocumentMigrationTool
         static public void Initialise()
         {
             Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine("=== Initialising logging ===");
+            Console.WriteLine("=== Initialising logging");
             Console.ResetColor();
 
             Trace.Listeners.Clear();
