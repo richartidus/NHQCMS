@@ -94,12 +94,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var natoRankTitle = GetRepository<NatoRankTitle>().Get(id);
 
-                var model = new NatoRankTitleViewModel
-                {
-                    Id = natoRankTitle.Id,
-                    Name = natoRankTitle.Name,
-                    RankOrTitle = natoRankTitle.RankOrTitle
-                };
+                var model = ConvertToViewModel(natoRankTitle);
 
                 view = View(model);
             }
@@ -148,6 +143,92 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return returnView;
+        }
+
+        /// <summary>
+        /// Gets a view to confirm to delete a rank/title.
+        /// </summary>
+        /// <param name="id">Database ID of the rank/title to delete.</param>
+        /// <returns>View containing confirmation form if rank/title is found.</returns>
+        [HttpGet]
+        public virtual ActionResult Delete(int id)
+        {
+            ActionResult view;
+            var model = default(NatoRankTitleViewModel);
+
+            try
+            {
+                var entity = GetRepository<NatoRankTitle>().Get(id);
+                model = ConvertToViewModel(entity);
+
+                view = View(model);
+            }
+            catch (EntityNotFoundException)
+            {
+                view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError(string.Empty, ex.Message);
+                view = View(model);
+            }
+
+            return view;
+        }
+
+        /// <summary>
+        /// Deletes a NATO Rank / title.
+        /// </summary>
+        /// <param name="model">View model from the confirmation form.</param>
+        /// <returns>Redirect to rank/title index page on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public virtual ActionResult Delete(NatoRankTitleViewModel model)
+        {
+            ActionResult view;
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var entity = ConvertToEntity(model);
+                    GetRepository<NatoRankTitle>().Archive(entity.Id);
+
+                    view = RedirectToAction("Index");
+                }
+                catch (EntityNotFoundException)
+                {
+                    view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                    view = View(model);
+                }
+            }
+            else
+            {
+                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
+            return view;
+        }
+
+        /// <summary>
+        /// Converts a NATO Rank / Title domain model to a view model.
+        /// </summary>
+        /// <param name="domainModel">The domain model to convert from.</param>
+        /// <returns>View model of the domain model.</returns>
+        private static NatoRankTitleViewModel ConvertToViewModel(NatoRankTitle domainModel)
+        {
+            var model = new NatoRankTitleViewModel
+            {
+                Id = domainModel.Id,
+                Name = domainModel.Name,
+                RankOrTitle = domainModel.RankOrTitle
+            };
+
+            return model;
         }
 
         /// <summary>
