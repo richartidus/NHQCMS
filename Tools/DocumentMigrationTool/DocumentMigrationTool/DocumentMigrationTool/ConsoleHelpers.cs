@@ -4,16 +4,28 @@ namespace DocumentMigrationTool
 {
     static class ConsoleHelpers
     {
+        public static void SetErrorColours()
+        {
+            Console.BackgroundColor = ConsoleColor.Red;
+            Console.ForegroundColor = ConsoleColor.White;
+        }
+
         public static void WriteTitle(string title)
         {
+            Console.ForegroundColor = ConsoleColor.White;
+
             Output.WriteLine();
             Output.WriteLine("=== {0} ===", title);
+
+            Console.ResetColor();
         }
 
         public static void WriteSuccessString(string str)
         {
             Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine(str);
+
+            Output.WriteLine(str);
+
             Console.ResetColor();
         }
     }

@@ -11,7 +11,9 @@ namespace DocumentMigrationTool
 
         static public void Initialise()
         {
+            Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine("=== Initialising logging ===");
+            Console.ResetColor();
 
             Trace.Listeners.Clear();
 
@@ -32,6 +34,17 @@ namespace DocumentMigrationTool
             Trace.AutoFlush = true;
 
             Trace.WriteLine(string.Format("Logging initialised. Logs will be saved to '{0}'.", logFilename));
+        }
+
+        public static void Write(string str = "")
+        {
+            Trace.Write(str);
+        }
+
+        public static void Write(string str, params object[] args)
+        {
+            var formattedString = string.Format(str, args);
+            Trace.Write(formattedString);
         }
 
         public static void WriteLine(string str = "")

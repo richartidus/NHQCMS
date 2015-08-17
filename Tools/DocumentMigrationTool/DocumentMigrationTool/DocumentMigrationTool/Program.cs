@@ -51,31 +51,28 @@ namespace DocumentMigrationTool
                 CreateInitialUser();
                 ConsoleHelpers.WriteTitle("Finished creating initial user");
 
-                Console.Write("Cleaning up... ");
+                Output.Write("Cleaning up... ");
                 m_sharePointContext.Dispose();
-                //Logging.Close();
 
-                ConsoleHelpers.WriteSuccessString("Done");
+                Output.WriteLine("Done");
             }
             catch (ServerException spException)
             {
-                Console.BackgroundColor = ConsoleColor.Red;
-                Console.ForegroundColor = ConsoleColor.White;
+                ConsoleHelpers.SetErrorColours();
 
-                Console.WriteLine(spException.Message);
-                Console.WriteLine("HRESULT: {0}", spException.HResult);
-                Console.WriteLine("Server error code: {0}", spException.ServerErrorCode);
-                Console.WriteLine("Server error details: {0}", spException.ServerErrorDetails);
-                Console.WriteLine("Server error trace correlation ID: {0}", spException.ServerErrorTraceCorrelationId);
-                Console.WriteLine("Server error type name: {0}", spException.ServerErrorTypeName);
-                Console.WriteLine("Server error value: {0}", spException.ServerErrorValue);
-                Console.WriteLine("Server stack trace: {0}", spException.ServerStackTrace);
+                Output.WriteLine(spException.Message);
+                Output.WriteLine("HRESULT: {0}", spException.HResult);
+                Output.WriteLine("Server error code: {0}", spException.ServerErrorCode);
+                Output.WriteLine("Server error details: {0}", spException.ServerErrorDetails);
+                Output.WriteLine("Server error trace correlation ID: {0}", spException.ServerErrorTraceCorrelationId);
+                Output.WriteLine("Server error type name: {0}", spException.ServerErrorTypeName);
+                Output.WriteLine("Server error value: {0}", spException.ServerErrorValue);
+                Output.WriteLine("Server stack trace: {0}", spException.ServerStackTrace);
             }
             catch (Exception exception)
             {
-                Console.BackgroundColor = ConsoleColor.Red;
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.WriteLine(exception.Message);
+                ConsoleHelpers.SetErrorColours();
+                Output.WriteLine(exception.Message);
             }
             finally
             {
@@ -101,22 +98,20 @@ namespace DocumentMigrationTool
 
             if (aspUser == null)
             {
-                Console.Write("Creating user in Extranet Database... ");
+                Output.Write("Creating user in Extranet Database... ");
                 
                 aspUser = Membership.CreateUser("KernchenA01", "xY047X6u", "kernchen.andreas@hq.nato.int");
-                Console.ForegroundColor = ConsoleColor.Green;
-                Console.WriteLine("Done");
-                Console.ResetColor();
+                ConsoleHelpers.WriteSuccessString("Done");
             }
             else
             {
-                Console.WriteLine("Extranet user exists, skipping creation.");
+                Output.WriteLine("Extranet user exists, skipping creation.");
             }
 
             var cmsUser = m_unitOfWork.GetRepository<User>().Get(user => user.Email == "kernchen.andreas@hq.nato.int").FirstOrDefault();
             if (cmsUser == null)
             {
-                Console.Write("Creating user in CMS database... ");
+                Output.Write("Creating user in CMS database... ");
                 cmsUser = new User
                 {
                     AspNetMembershipId = Guid.Parse(aspUser.ProviderUserKey.ToString()),
@@ -140,18 +135,16 @@ namespace DocumentMigrationTool
                     SubStatus = User.SubStatuses.Military
                 };
                 m_unitOfWork.GetRepository<User>().Save(cmsUser);
-                Console.ForegroundColor = ConsoleColor.Green;
-                Console.WriteLine("Done");
-                Console.ResetColor();
+                ConsoleHelpers.WriteSuccessString("Done");
             }
             else
             {
-                Console.WriteLine("CMS user exists, skipping creation.");
+                Output.WriteLine("CMS user exists, skipping creation.");
             }
 
             if (!m_unitOfWork.GetRepository<Account>().Get(account => account.UserId == cmsUser.Id).Any())
             {
-                Console.Write("Adding new user to TDL CaT... ");
+                Output.Write("Adding new user to TDL CaT... ");
                 var account = new Account
                 {
                     Approved = true,
@@ -162,16 +155,14 @@ namespace DocumentMigrationTool
                     Status = Account.AccountStatus.Activated
                 };
                 m_unitOfWork.GetRepository<Account>().Save(account);
-                Console.ForegroundColor = ConsoleColor.Green;
-                Console.WriteLine("Done");
-                Console.ResetColor();
+                ConsoleHelpers.WriteSuccessString("Done");
             }
             else
             {
-                Console.WriteLine("User exists in TDL CaT, skipping addition.");
+                Output.WriteLine("User exists in TDL CaT, skipping addition.");
             }
 
-            Console.Write("Granting new user SharePoint permissions... ");
+            Output.Write("Granting new user SharePoint permissions... ");
 
             var spUser = m_sharePointContext.Web.EnsureUser("KernchenA01");
             m_sharePointContext.Web.SiteUsers.AddUser(spUser);
@@ -201,13 +192,13 @@ namespace DocumentMigrationTool
 
         static void CreateGroupSites(Web groupContainerWeb)
         {
-            Console.Write("Getting \"Groups\" from CMS DB... ");
+            Output.Write("Getting \"Groups\" from CMS DB... ");
             var groups = m_unitOfWork.GetRepository<Nato.Cms.Models.Domain.Group>().Get();
             ConsoleHelpers.WriteSuccessString("Done");
 
             foreach (var group in groups)
             {
-                Console.Write("Creating group site \"{0}\"... ", group.Name);
+                Output.Write("Creating group site \"{0}\"... ", group.Name);
 
                 var webCreationInformation = new WebCreationInformation()
                 {
@@ -232,13 +223,13 @@ namespace DocumentMigrationTool
 
         static void CreateNationSites(Web nationContainerWeb)
         {
-            Console.Write("Getting \"Nations\" from CMS DB... ");
+            Output.Write("Getting \"Nations\" from CMS DB... ");
             var nations = m_unitOfWork.GetRepository<Nation>().Get();
             ConsoleHelpers.WriteSuccessString("Done");
 
             foreach (var nation in nations)
             {
-                Console.Write("Creating nation site \"{0}\"... ", nation.Name);
+                Output.Write("Creating nation site \"{0}\"... ", nation.Name);
 
                 var webCreationInformation = new WebCreationInformation()
                 {
@@ -263,13 +254,13 @@ namespace DocumentMigrationTool
 
         static void CreateNatoBodySites(Web natoBodiesContainerWeb)
         {
-            Console.Write("Getting \"NATO Bodies\" from CMS DB... ");
+            Output.Write("Getting \"NATO Bodies\" from CMS DB... ");
             var natoBodies = m_unitOfWork.GetRepository<NatoBody>().Get();
             ConsoleHelpers.WriteSuccessString("Done");
 
             foreach (var natoBody in natoBodies)
             {
-                Console.Write("Creating NATO body site \"{0}\"... ", natoBody.Name);
+                Output.Write("Creating NATO body site \"{0}\"... ", natoBody.Name);
 
                 var webCreationInformation = new WebCreationInformation()
                 {
@@ -294,13 +285,13 @@ namespace DocumentMigrationTool
 
         static void CreateSupportStaffSites(Web supportStaffContainerWeb)
         {
-            Console.Write("Getting \"Support Staff groups\" from CMS DB... ");
+            Output.Write("Getting \"Support Staff groups\" from CMS DB... ");
             var supportStaffs = m_unitOfWork.GetRepository<SupportStaff>().Get();
             ConsoleHelpers.WriteSuccessString("Done");
 
             foreach (var supportStaff in supportStaffs)
             {
-                Console.Write("Creating Support Staff site \"{0}\"... ", supportStaff.Name);
+                Output.Write("Creating Support Staff site \"{0}\"... ", supportStaff.Name);
 
                 var webCreationInformation = new WebCreationInformation()
                 {
@@ -330,7 +321,7 @@ namespace DocumentMigrationTool
 
             foreach (var containerSite in containerSites)
             {
-                Console.Write("Creating container site \"{0}\"... ", containerSite);
+                Output.Write("Creating container site \"{0}\"... ", containerSite);
 
                 var webCreationInformation = new WebCreationInformation()
                 {
@@ -373,13 +364,13 @@ namespace DocumentMigrationTool
             m_sharePointContext.AuthenticationMode = ClientAuthenticationMode.FormsAuthentication;
             m_sharePointContext.FormsAuthenticationLoginInfo = loginInfo;
 
-            Console.Write("\nGetting SharePoint site... ");
+            Output.Write("\nGetting SharePoint site... ");
             var topLevelSite = m_sharePointContext.Web;
             m_sharePointContext.Load(topLevelSite);
             m_sharePointContext.ExecuteQuery();
             ConsoleHelpers.WriteSuccessString("Done");
 
-            Console.Write("Verifying top-level site template... ");
+            Output.Write("Verifying top-level site template... ");
             if (topLevelSite.WebTemplate != TEMPLATE_NAME)
             {
                 throw new Exception("Top level site is not using the correct NATO CMS site template.");
