@@ -1,7 +1,6 @@
 using Nato.Cms.Data;
 using System;
 using System.Linq;
-using System.IO;
 using System.Collections.Generic;
 using System.Web.Security;
 using Microsoft.SharePoint.Client;
@@ -10,48 +9,52 @@ using User = Nato.Cms.Models.Domain.User;
 using System.Web;
 using Nato.Cms.Domain.Repositories;
 using System.Configuration;
+using System.IO;
+using System.Reflection;
 
 namespace DocumentMigrationTool
 {
-    class Program
+    static class Program
     {
         private const string TEMPLATE_NAME = "NCMS";
-        private const string LOG_FILENAME = "Log.txt";
+        
         private const string SYSTEM_ACCOUNT_USERNAME = "CMS_System";
 
         static UnitOfWork m_unitOfWork;
 
         private static Uri m_sharePointAddress;
         private static ClientContext m_sharePointContext;
-        private static StreamWriter m_logStream;
 
         static void Main()
         {
             try
             {
-                InitLogging();
+                Console.WriteLine("NATO CMS Document Migration Tool v{0}", Assembly.GetExecutingAssembly().GetName().Version);
+                Console.WriteLine("Using configuration file '{0}'.", Path.GetFileName(AppDomain.CurrentDomain.SetupInformation.ConfigurationFile));
 
-                WriteTitle("Getting repositories");
+                Logging.Initialise();
+
+                ConsoleHelpers.WriteTitle("Getting repositories");
                 GetRepositories();
-                WriteTitle("Got repositories");
+                ConsoleHelpers.WriteTitle("Got repositories");
 
-                WriteTitle("Connecting to SharePoint site");
+                ConsoleHelpers.WriteTitle("Connecting to SharePoint site");
                 VerifySite();
-                WriteTitle("Connected to SharePoint site");
+                ConsoleHelpers.WriteTitle("Connected to SharePoint site");
 
-                WriteTitle("Creating group sites");
+                ConsoleHelpers.WriteTitle("Creating group sites");
                 CreateSites();
-                WriteTitle("Finished creating group sites");
+                ConsoleHelpers.WriteTitle("Finished creating group sites");
 
-                WriteTitle("Creating initial user");
+                ConsoleHelpers.WriteTitle("Creating initial user");
                 CreateInitialUser();
-                WriteTitle("Finished creating initial user");
+                ConsoleHelpers.WriteTitle("Finished creating initial user");
 
                 Console.Write("Cleaning up... ");
                 m_sharePointContext.Dispose();
-                m_logStream.Close();
+                Logging.Close();
 
-                WriteSuccessString("Done");
+                ConsoleHelpers.WriteSuccessString("Done");
             }
             catch (ServerException spException)
             {
@@ -79,10 +82,7 @@ namespace DocumentMigrationTool
                 {
                     m_sharePointContext.Dispose();
                 }
-                if (m_logStream != null)
-                {
-                    m_logStream.Close();
-                }
+                Logging.Close();
             }
 
             Console.ResetColor();
@@ -180,14 +180,14 @@ namespace DocumentMigrationTool
 
             m_sharePointContext.ExecuteQuery();
 
-            WriteSuccessString("Done");
+            ConsoleHelpers.WriteSuccessString("Done");
         }
         #endregion
 
         #region SiteCreation
         static void CreateSites()
         {
-            m_logStream.WriteLine("=== Site creation started @ {0} ===", DateTime.Now);
+            Logging.WriteLine("=== Site creation started @ {0} ===", DateTime.Now);
 
             var topLevelSites = CreateContainerSites();
             CreateNationSites(topLevelSites.First(web => web.Title == "Nations"));
@@ -195,14 +195,14 @@ namespace DocumentMigrationTool
             CreateSupportStaffSites(topLevelSites.First(web => web.Title == "Support Staffs"));
             CreateGroupSites(topLevelSites.First(web => web.Title == "Groups"));
 
-            m_logStream.WriteLine("=== Group site creation finished @ {0} ===", DateTime.Now);
+            Logging.WriteLine("=== Group site creation finished @ {0} ===", DateTime.Now);
         }
 
         static void CreateGroupSites(Web groupContainerWeb)
         {
             Console.Write("Getting \"Groups\" from CMS DB... ");
             var groups = m_unitOfWork.GetRepository<Nato.Cms.Models.Domain.Group>().Get();
-            WriteSuccessString("Done");
+            ConsoleHelpers.WriteSuccessString("Done");
 
             foreach (var group in groups)
             {
@@ -225,7 +225,7 @@ namespace DocumentMigrationTool
                     throw new Exception(string.Format("Unable to create group site '{0}'.", group.Name));
                 }
 
-                WriteSuccessString("Done");
+                ConsoleHelpers.WriteSuccessString("Done");
             }
         }
 
@@ -233,7 +233,7 @@ namespace DocumentMigrationTool
         {
             Console.Write("Getting \"Nations\" from CMS DB... ");
             var nations = m_unitOfWork.GetRepository<Nation>().Get();
-            WriteSuccessString("Done");
+            ConsoleHelpers.WriteSuccessString("Done");
 
             foreach (var nation in nations)
             {
@@ -256,7 +256,7 @@ namespace DocumentMigrationTool
                     throw new Exception(string.Format("Unable to create nation site '{0}'.", nation.Name));
                 }
 
-                WriteSuccessString("Done");
+                ConsoleHelpers.WriteSuccessString("Done");
             }
         }
 
@@ -264,7 +264,7 @@ namespace DocumentMigrationTool
         {
             Console.Write("Getting \"NATO Bodies\" from CMS DB... ");
             var natoBodies = m_unitOfWork.GetRepository<NatoBody>().Get();
-            WriteSuccessString("Done");
+            ConsoleHelpers.WriteSuccessString("Done");
 
             foreach (var natoBody in natoBodies)
             {
@@ -287,7 +287,7 @@ namespace DocumentMigrationTool
                     throw new Exception(string.Format("Unable to create NATO body site '{0}'.", natoBody.Name));
                 }
 
-                WriteSuccessString("Done");
+                ConsoleHelpers.WriteSuccessString("Done");
             }
         }
 
@@ -295,7 +295,7 @@ namespace DocumentMigrationTool
         {
             Console.Write("Getting \"Support Staff groups\" from CMS DB... ");
             var supportStaffs = m_unitOfWork.GetRepository<SupportStaff>().Get();
-            WriteSuccessString("Done");
+            ConsoleHelpers.WriteSuccessString("Done");
 
             foreach (var supportStaff in supportStaffs)
             {
@@ -318,7 +318,7 @@ namespace DocumentMigrationTool
                     throw new Exception(string.Format("Unable to create Support Staff site '{0}'.", supportStaff.Name));
                 }
 
-                WriteSuccessString("Done");
+                ConsoleHelpers.WriteSuccessString("Done");
             }
         }
 
@@ -349,7 +349,7 @@ namespace DocumentMigrationTool
                 }
 
                 createdWebs.Add(resultingWeb);
-                WriteSuccessString("Done");
+                ConsoleHelpers.WriteSuccessString("Done");
             }
 
             return createdWebs;
@@ -376,21 +376,14 @@ namespace DocumentMigrationTool
             var topLevelSite = m_sharePointContext.Web;
             m_sharePointContext.Load(topLevelSite);
             m_sharePointContext.ExecuteQuery();
-            WriteSuccessString("Done");
+            ConsoleHelpers.WriteSuccessString("Done");
 
             Console.Write("Verifying top-level site template... ");
             if (topLevelSite.WebTemplate != TEMPLATE_NAME)
             {
                 throw new Exception("Top level site is not using the correct NATO CMS site template.");
             }
-            WriteSuccessString("OK");
-        }
-
-        static void WriteSuccessString(string str)
-        {
-            Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine(str);
-            Console.ResetColor();
+            ConsoleHelpers.WriteSuccessString("OK");
         }
 
         static FormsAuthenticationLoginInfo GetFormsAuthenticationLoginInfo()
@@ -407,15 +400,6 @@ namespace DocumentMigrationTool
 
             return url;
         }
-
-        static void WriteTitle(string title)
-        {
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine(new string('=', title.Length + (4 * 2)));
-            Console.WriteLine("=== {0} ===", title);
-            Console.WriteLine(new string('=', title.Length + (4 * 2)));
-            Console.ResetColor();
-        }
         #endregion
 
         #region Init
@@ -423,11 +407,6 @@ namespace DocumentMigrationTool
         {
             var context = new CmsDbContext("CmsDbContext");
             m_unitOfWork = new UnitOfWork(context);
-        }
-
-        static void InitLogging()
-        {
-            m_logStream = new StreamWriter(new FileStream(LOG_FILENAME, FileMode.OpenOrCreate, FileAccess.Write));
         }
         #endregion
     }
