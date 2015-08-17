@@ -110,7 +110,7 @@ namespace Nato.Cms.App.Web.Models
         /// The users NATO / National Communications Network number.
         /// </summary>
         [MaxLength(User.PHONE_MAX_LENGTH)]
-        [RegularExpression(CommonRegex.ALPHA_NUMERIC_SPACE_REGULAR_EXPRESSION, ErrorMessage = "NATO / National Communications Network can only contain numbers, letters and spaces.")]
+        [RegularExpression(CommonRegex.ALPHA_NUMERIC_HYPHEN_SPACE_REGULAR_EXPRESSION, ErrorMessage = "NATO / National Communications Network can only contain numbers, letters, hyphens and spaces.")]
         [DisplayName("NATO / National Communications Network")]
         public string NsnDsn { get; set; }
 

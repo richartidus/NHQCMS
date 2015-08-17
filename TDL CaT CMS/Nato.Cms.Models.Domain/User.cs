@@ -438,7 +438,7 @@ namespace Nato.Cms.Models.Domain
                         throw new ArgumentException("NATO Communications Network cannot exceed " + PHONE_MAX_LENGTH + " characters.");
                     }
 
-                    var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPACE_REGULAR_EXPRESSION);
+                    var regex = new Regex(CommonRegex.ALPHA_NUMERIC_HYPHEN_SPACE_REGULAR_EXPRESSION);
                     if (!regex.IsMatch(value))
                     {
                         throw new ArgumentException("NATO Communications Network contains invalid characters.");
