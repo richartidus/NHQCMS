@@ -1,27 +1,15 @@
 using System;
 using System.Linq;
-using System.Collections.Generic;
 using System.Web.Security;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Models.Domain;
 using User = Nato.Cms.Models.Domain.User;
-using System.Web;
-using System.Configuration;
 using System.IO;
-using System.Reflection;
-using Nato.Cms.App.Web.Controllers;
 
 namespace DocumentMigrationTool
 {
     static class Program
     {
-        private const string TEMPLATE_NAME = "NCMS";
-        
-        private const string SYSTEM_ACCOUNT_USERNAME = "CMS_System";
-
-        private static Uri m_sharePointAddress;
-        private static ClientContext m_sharePointContext;
-
         static void Main()
         {
             try
@@ -33,22 +21,20 @@ namespace DocumentMigrationTool
                 Output.Initialise();
                 Repositories.Initialise();
 
-                ConsoleHelpers.WriteTitle("Connecting to SharePoint site");
-                VerifySite();
-                ConsoleHelpers.WriteTitle("Connected to SharePoint site");
+                SharePoint.Initialise();
+                SharePoint.VerifySite();
 
-                ConsoleHelpers.WriteTitle("Creating group sites");
-                CreateSites();
-                ConsoleHelpers.WriteTitle("Finished creating group sites");
+                SharePointSites.CreateSites();
 
                 ConsoleHelpers.WriteTitle("Creating initial user");
                 CreateInitialUser();
                 ConsoleHelpers.WriteTitle("Finished creating initial user");
 
                 Output.Write("Cleaning up... ");
-                m_sharePointContext.Dispose();
+                SharePoint.Dispose();
+                ConsoleHelpers.WriteSuccessString("Done");
 
-                Output.WriteLine("Done");
+                ConsoleHelpers.WriteSuccessString("Migration completed successfully.");
             }
             catch (ServerException spException)
             {
@@ -73,10 +59,7 @@ namespace DocumentMigrationTool
             }
             finally
             {
-                if (m_sharePointContext != null)
-                {
-                    m_sharePointContext.Dispose();
-                }
+                SharePoint.Dispose();
             }
 
             Console.ResetColor();
@@ -160,263 +143,15 @@ namespace DocumentMigrationTool
 
             Output.Write("Granting new user SharePoint permissions... ");
 
-            var spUser = m_sharePointContext.Web.EnsureUser("KernchenA01");
-            m_sharePointContext.Web.SiteUsers.AddUser(spUser);
+            var spUser = SharePoint.Context.Web.EnsureUser("KernchenA01");
+            SharePoint.Context.Web.SiteUsers.AddUser(spUser);
 
-            var ownerGroup = m_sharePointContext.Web.AssociatedOwnerGroup;
+            var ownerGroup = SharePoint.Context.Web.AssociatedOwnerGroup;
             ownerGroup.Users.AddUser(spUser);
 
-            m_sharePointContext.ExecuteQuery();
+            SharePoint.Context.ExecuteQuery();
 
             ConsoleHelpers.WriteSuccessString("Done");
-        }
-        #endregion
-
-        #region SiteCreation
-        static void CreateSites()
-        {
-            //Logging.WriteLine("=== Site creation started @ {0} ===", DateTime.Now);
-
-            var topLevelSites = CreateContainerSites();
-            CreateNationSites(topLevelSites.First(web => web.Title == "Nations"));
-            CreateNatoBodySites(topLevelSites.First(web => web.Title == "NATO Bodies"));
-            CreateSupportStaffSites(topLevelSites.First(web => web.Title == "Support Staffs"));
-            CreateGroupSites(topLevelSites.First(web => web.Title == "Groups"));
-
-            //Logging.WriteLine("=== Group site creation finished @ {0} ===", DateTime.Now);
-        }
-
-        static void CreateGroupSites(Web groupContainerWeb)
-        {
-            Output.Write("Getting \"Groups\" from CMS DB... ");
-            var groups = Repositories.GetRepository<Nato.Cms.Models.Domain.Group>().Get();
-            ConsoleHelpers.WriteSuccessString("Done");
-
-            foreach (var group in groups)
-            {
-                try
-                {
-                    Output.Write("Creating group site \"{0}\"... ", group.Name);
-
-                    var webCreationInformation = new WebCreationInformation()
-                    {
-                        Title = group.Name,
-                        Description =
-                            string.Format("Site for {0} documents within the NATO CMS application.", group.Name),
-                        WebTemplate = TEMPLATE_NAME + "#0",
-                        Url = GetUrlOfString(group.Name),
-                        UseSamePermissionsAsParentSite = true
-                    };
-
-                    var resultingWeb = groupContainerWeb.Webs.Add(webCreationInformation);
-                    m_sharePointContext.ExecuteQuery();
-
-                    if (resultingWeb == null)
-                    {
-                        throw new Exception(string.Format("Unable to create group site '{0}'.", group.Name));
-                    }
-
-                    ConsoleHelpers.WriteSuccessString("Done");
-                }
-                catch (ServerException spException)
-                {
-                    if (spException.ServerErrorCode == -2147024713)
-                    {
-                        ConsoleHelpers.WriteWarningString("Site already exists, skipping.");
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-            }
-        }
-
-        static void CreateNationSites(Web nationContainerWeb)
-        {
-            Output.Write("Getting \"Nations\" from CMS DB... ");
-            var nations = Repositories.GetRepository<Nation>().Get();
-            ConsoleHelpers.WriteSuccessString("Done");
-
-            foreach (var nation in nations)
-            {
-                Output.Write("Creating nation site \"{0}\"... ", nation.Name);
-
-                var webCreationInformation = new WebCreationInformation()
-                {
-                    Title = nation.Name,
-                    Description = string.Format("Site for {0} draft documents within the NATO CMS application.", nation.Name),
-                    WebTemplate = TEMPLATE_NAME + "#1",
-                    Url = GetUrlOfString(nation.Name),
-                    UseSamePermissionsAsParentSite = true
-                };
-
-                var resultingWeb = nationContainerWeb.Webs.Add(webCreationInformation);
-                m_sharePointContext.ExecuteQuery();
-
-                if (resultingWeb == null)
-                {
-                    throw new Exception(string.Format("Unable to create nation site '{0}'.", nation.Name));
-                }
-
-                ConsoleHelpers.WriteSuccessString("Done");
-            }
-        }
-
-        static void CreateNatoBodySites(Web natoBodiesContainerWeb)
-        {
-            Output.Write("Getting \"NATO Bodies\" from CMS DB... ");
-            var natoBodies = Repositories.GetRepository<NatoBody>().Get();
-            ConsoleHelpers.WriteSuccessString("Done");
-
-            foreach (var natoBody in natoBodies)
-            {
-                Output.Write("Creating NATO body site \"{0}\"... ", natoBody.Name);
-
-                var webCreationInformation = new WebCreationInformation()
-                {
-                    Title = natoBody.Name,
-                    Description = string.Format("Site for {0} draft documents within the NATO CMS application.", natoBody.Name),
-                    WebTemplate = TEMPLATE_NAME + "#1",
-                    Url = GetUrlOfString(natoBody.Name),
-                    UseSamePermissionsAsParentSite = true
-                };
-
-                var resultingWeb = natoBodiesContainerWeb.Webs.Add(webCreationInformation);
-                m_sharePointContext.ExecuteQuery();
-
-                if (resultingWeb == null)
-                {
-                    throw new Exception(string.Format("Unable to create NATO body site '{0}'.", natoBody.Name));
-                }
-
-                ConsoleHelpers.WriteSuccessString("Done");
-            }
-        }
-
-        static void CreateSupportStaffSites(Web supportStaffContainerWeb)
-        {
-            Output.Write("Getting \"Support Staff groups\" from CMS DB... ");
-            var supportStaffs = Repositories.GetRepository<SupportStaff>().Get();
-            ConsoleHelpers.WriteSuccessString("Done");
-
-            foreach (var supportStaff in supportStaffs)
-            {
-                Output.Write("Creating Support Staff site \"{0}\"... ", supportStaff.Name);
-
-                var webCreationInformation = new WebCreationInformation()
-                {
-                    Title = supportStaff.Name,
-                    Description = string.Format("Site for {0} draft documents within the NATO CMS application.", supportStaff.Name),
-                    WebTemplate = TEMPLATE_NAME + "#1",
-                    Url = GetUrlOfString(supportStaff.Name),
-                    UseSamePermissionsAsParentSite = true
-                };
-
-                var resultingWeb = supportStaffContainerWeb.Webs.Add(webCreationInformation);
-                m_sharePointContext.ExecuteQuery();
-
-                if (resultingWeb == null)
-                {
-                    throw new Exception(string.Format("Unable to create Support Staff site '{0}'.", supportStaff.Name));
-                }
-
-                ConsoleHelpers.WriteSuccessString("Done");
-            }
-        }
-
-        static List<Web> CreateContainerSites()
-        {
-            var containerSites = new[] { "Nations", "NATO Bodies", "Support Staffs", "Groups" };
-            var createdWebs = new List<Web>();
-
-            foreach (var containerSite in containerSites)
-            {
-                try
-                {
-                    Output.Write("Creating container site \"{0}\"... ", containerSite);
-
-                    var webCreationInformation = new WebCreationInformation()
-                    {
-                        Title = containerSite,
-                        Description =
-                            string.Format("Container site for {0} within the NATO CMS application.", containerSite),
-                        WebTemplate = TEMPLATE_NAME + "#1",
-                        Url = GetUrlOfString(containerSite),
-                        UseSamePermissionsAsParentSite = true
-                    };
-
-                    var resultingWeb = m_sharePointContext.Web.Webs.Add(webCreationInformation);
-                    m_sharePointContext.ExecuteQuery();
-
-                    if (resultingWeb == null)
-                    {
-                        throw new Exception(string.Format("Unable to create container site '{0}'.", containerSite));
-                    }
-
-                    createdWebs.Add(resultingWeb);
-                    ConsoleHelpers.WriteSuccessString("Done");
-                }
-                catch (ServerException spException)
-                {
-                    if (spException.ServerErrorCode == -2147024713)
-                    {
-                        ConsoleHelpers.WriteWarningString("Site exists, skipping.");
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-            }
-
-            return createdWebs;
-        }
-        #endregion
-
-        #region Helpers
-        static void VerifySite()
-        {
-            var enteredUrl = ConfigurationManager.AppSettings["SharePoint_Site_Url"];
-
-            if (!Uri.TryCreate(enteredUrl, UriKind.Absolute, out m_sharePointAddress))
-            {
-                throw new Exception("Entered URL is in an invalid format.");
-            }
-
-            var loginInfo = GetFormsAuthenticationLoginInfo();
-
-            m_sharePointContext = new ClientContext(m_sharePointAddress);
-            m_sharePointContext.AuthenticationMode = ClientAuthenticationMode.FormsAuthentication;
-            m_sharePointContext.FormsAuthenticationLoginInfo = loginInfo;
-
-            Output.Write("\nGetting SharePoint site... ");
-            var topLevelSite = m_sharePointContext.Web;
-            m_sharePointContext.Load(topLevelSite);
-            m_sharePointContext.ExecuteQuery();
-            ConsoleHelpers.WriteSuccessString("Done");
-
-            Output.Write("Verifying top-level site template... ");
-            if (topLevelSite.WebTemplate != TEMPLATE_NAME)
-            {
-                throw new Exception("Top level site is not using the correct NATO CMS site template.");
-            }
-            ConsoleHelpers.WriteSuccessString("OK");
-        }
-
-        static FormsAuthenticationLoginInfo GetFormsAuthenticationLoginInfo()
-        {
-            var systemAccountPassword = ConfigurationManager.AppSettings["CMS_System_Password"];
-
-            var loginInfo = new FormsAuthenticationLoginInfo(SYSTEM_ACCOUNT_USERNAME, systemAccountPassword);
-            return loginInfo;
-        }
-
-        private static string GetUrlOfString(string str)
-        {
-            var url = HttpUtility.UrlEncode(str.Replace(' ', '_').Replace('&', '_').Replace('/', '_'));
-
-            return url;
         }
         #endregion
     }
