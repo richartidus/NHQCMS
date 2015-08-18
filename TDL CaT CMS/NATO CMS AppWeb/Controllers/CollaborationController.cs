@@ -91,7 +91,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentId">Document to be collaborated on</param>
         /// <param name="searchText">Text to search for</param>
         /// <returns>Results of the search</returns>
-        [HttpGet]        
+        [HttpPost]        
         public JsonResult SearchForCollaborator(int documentId, string searchText)
         {
             var revision = GetRepository<Document>().Get(documentId)
@@ -102,6 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
             var collaborators = FilterUsersByReleasability(revision.Releasability,activeUsers)                
                         .Select(u=> new
                         {
+                            id = u.Id,
                             title=u.NatoRankTitle.Name,
                             name=string.Format("{0} {1}",u.FirstName,u.LastName),
                             nation = u.Nationality.Abbreviation
