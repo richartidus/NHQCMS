@@ -6,8 +6,6 @@ namespace DocumentMigrationTool
 {
     static class SharePoint
     {
-        private const string SYSTEM_ACCOUNT_USERNAME = "CMS_System";
-        
         public const string TEMPLATE_NAME = "NCMS";
         public static ClientContext Context { get; private set; }
 
@@ -66,9 +64,10 @@ namespace DocumentMigrationTool
 
         static FormsAuthenticationLoginInfo GetFormsAuthenticationLoginInfo()
         {
+            var systemAccountUsername = ConfigurationManager.AppSettings["CMS_System_Username"];
             var systemAccountPassword = ConfigurationManager.AppSettings["CMS_System_Password"];
 
-            var loginInfo = new FormsAuthenticationLoginInfo(SYSTEM_ACCOUNT_USERNAME, systemAccountPassword);
+            var loginInfo = new FormsAuthenticationLoginInfo(systemAccountUsername, systemAccountPassword);
             return loginInfo;
         }
     }

@@ -89,6 +89,7 @@
     <Compile Include="Repositories.cs" />
     <Compile Include="SharePoint.cs" />
     <Compile Include="SharePointSites.cs" />
+    <Compile Include="UserCreator.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config">
