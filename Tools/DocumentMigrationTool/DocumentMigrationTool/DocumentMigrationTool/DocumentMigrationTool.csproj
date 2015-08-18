@@ -58,6 +58,9 @@
     <Reference Include="Nato.Cms.Domain.Repositories">
       <HintPath>references\Nato.Cms.Domain.Repositories.dll</HintPath>
     </Reference>
+    <Reference Include="Nato.Cms.Domain.Services">
+      <HintPath>references\Nato.Cms.Domain.Services.dll</HintPath>
+    </Reference>
     <Reference Include="Nato.Cms.Models.Domain">
       <HintPath>references\Nato.Cms.Models.Domain.dll</HintPath>
     </Reference>
@@ -82,6 +85,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ConsoleHelpers.cs" />
+    <Compile Include="Documents.cs" />
     <Compile Include="Exceptions\SiteExistsException.cs" />
     <Compile Include="Output.cs" />
     <Compile Include="Program.cs" />

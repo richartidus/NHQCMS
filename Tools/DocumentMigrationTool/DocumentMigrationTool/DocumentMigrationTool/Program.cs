@@ -22,6 +22,8 @@ namespace DocumentMigrationTool
 
                 SharePointSites.CreateSites();
 
+                Documents.MigrateAll();
+
                 UserCreator.CreateInitialUser();
 
                 ConsoleHelpers.WriteTitle("Finishing");
