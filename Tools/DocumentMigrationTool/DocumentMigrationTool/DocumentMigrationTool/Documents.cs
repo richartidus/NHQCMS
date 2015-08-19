@@ -3,6 +3,9 @@ using System.Configuration;
 using System.IO;
 using System.Linq;
 using System.Threading;
+using Microsoft.SharePoint.Client;
+using Moq;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Models.Domain;
@@ -38,11 +41,25 @@ namespace DocumentMigrationTool
                 {
                     var fileStream = new FileStream(fileSystemFile, FileMode.Open, FileAccess.Read);
                     var sharePointDraftCreator = new SharePointDraftCreator(SharePoint.Context, dbFile.Revision, fileStream, Repositories.GetRepository<FileType>().GetDocx());
-                    //TODO: UPLOAD FILE TO SHAREPOINT HERE
-                }
+                    
+                    try
+                    {
+                        sharePointDraftCreator.SaveDraftAndCheckIn("Migration from CMDB.");
+                    }
+                    catch (ServerException spException)
+                    {
+                        if (spException.ServerErrorCode != -2130575257)
+                        {
+                            throw;
+                        }
+                    }
 
-                
-                
+                    if (dbFile.Revision.Status == RevisionStatus.Approved)
+                    {
+                        var documentSharePointConnector = new DocumentSharePointConnector(SharePoint.Context, new Mock<ILogger>().Object);
+                        documentSharePointConnector.PublishDraft(dbFile.Revision);
+                    }
+                }
                 
                 if (filesProcessedCounter >= totalDbFiles)
                 {
