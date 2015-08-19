@@ -1,15 +1,13 @@
-using System;
 using System.Configuration;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Threading;
 using Microsoft.SharePoint.Client;
 using Moq;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.SharePoint;
 using File = Nato.Cms.Models.Domain.File;
 
 namespace DocumentMigrationTool
@@ -20,44 +18,56 @@ namespace DocumentMigrationTool
         {
             ConsoleHelpers.WriteTitle("Migrating documents");
 
-            var sharePointFileHandler = new SharePointFileHandler(SharePoint.Context);
-            
-
             var documentsRootFolder = ConfigurationManager.AppSettings["Documents_Root_Folder"];
 
-            var remainingDbFiles = Repositories.GetRepository<File>().Get().OrderBy(file => file.FullFileName);
-            var remainingFileSystemDocuments = Directory.GetFiles(documentsRootFolder, "*.*", SearchOption.AllDirectories);
+            var logDocumentsMigrated = new StreamWriter(Output.GenerateLogFilename("Documents_Migrated"));
+            var logDocumentsLeftInDb = new StreamWriter(Output.GenerateLogFilename("Documents_LeftInDatabase"));
+            var logDocumentsLeftInFileSystem = new StreamWriter(Output.GenerateLogFilename("Documents_LeftInFileSystem"));
+
+            var remainingDbFiles = Repositories.GetRepository<File>().Get().OrderBy(file => file.FullFileName).ToList();
+            var remainingFileSystemDocuments = Directory.GetFiles(documentsRootFolder, "*.*", SearchOption.AllDirectories).ToList();
 
             var filesProcessedCounter = 0;
             var totalDbFiles = remainingDbFiles.Count();
-            
-            foreach (var dbFile in remainingDbFiles)
+
+            for (var index = totalDbFiles - 1; index >= 0; index--)
             {
+                var dbFile = remainingDbFiles[index];
+
                 filesProcessedCounter++;
                 Output.Write("Migrating document {0}/{1}... ", filesProcessedCounter, totalDbFiles);
 
                 var fileSystemFile = remainingFileSystemDocuments.FirstOrDefault(file => Path.GetFileName(file) == dbFile.FullFileName);
                 if (fileSystemFile != null)
                 {
-                    var fileStream = new FileStream(fileSystemFile, FileMode.Open, FileAccess.Read);
-                    var sharePointDraftCreator = new SharePointDraftCreator(SharePoint.Context, dbFile.Revision, fileStream, Repositories.GetRepository<FileType>().GetDocx());
-                    
                     try
                     {
+                        var fileStream = new FileStream(fileSystemFile, FileMode.Open, FileAccess.Read);
+                        var sharePointDraftCreator = new SharePointDraftCreator(SharePoint.Context, dbFile.Revision, fileStream, Repositories.GetRepository<FileType>().GetDocx());
+
+                        var migrated = false;
+                        var published = false;
+
                         sharePointDraftCreator.SaveDraftAndCheckIn("Migration from CMDB.");
+                        migrated = true;
+
+                        if (dbFile.Revision.Status == RevisionStatus.Approved)
+                        {
+                            var documentSharePointConnector = new DocumentSharePointConnector(SharePoint.Context,
+                                new Mock<ILogger>().Object);
+                            documentSharePointConnector.PublishDraft(dbFile.Revision);
+                        }
+                        published = true;
+
+                            logDocumentsMigrated.WriteLine("DB File ID: {0} | Filename: {1}", dbFile.Id, dbFile.FullFileName);
+                            logDocumentsMigrated.Flush();
+                            remainingDbFiles.Remove(dbFile);
+                            remainingFileSystemDocuments.Remove(dbFile.FullFileName);
+                        
                     }
                     catch (ServerException spException)
                     {
-                        if (spException.ServerErrorCode != -2130575257)
-                        {
-                            throw;
-                        }
-                    }
-
-                    if (dbFile.Revision.Status == RevisionStatus.Approved)
-                    {
-                        var documentSharePointConnector = new DocumentSharePointConnector(SharePoint.Context, new Mock<ILogger>().Object);
-                        documentSharePointConnector.PublishDraft(dbFile.Revision);
+                        ConsoleHelpers.WriteWarningString(string.Format("Exception while migrating DB File ID: {0}\n{1}", dbFile.Id, spException.Message));
                     }
                 }
                 
@@ -70,6 +80,22 @@ namespace DocumentMigrationTool
                     Output.Write("\r");
                 }
             }
+
+            foreach (var remainingDbFile in remainingDbFiles)
+            {
+                logDocumentsLeftInDb.WriteLine("DB File ID: {0} | Expected file: {1}", remainingDbFile.Id, remainingDbFile.FullFileName);
+            }
+            logDocumentsLeftInDb.Flush();
+            logDocumentsLeftInDb.Close();
+
+            foreach (var remainingFileSystemFile in remainingFileSystemDocuments)
+            {
+                logDocumentsLeftInFileSystem.WriteLine("File not matched: {0}", remainingFileSystemFile);
+            }
+            logDocumentsLeftInFileSystem.Flush();
+            logDocumentsLeftInFileSystem.Close();
+
+            logDocumentsMigrated.Close();
         }
     }
 }

@@ -17,7 +17,7 @@ namespace DocumentMigrationTool
 
             Trace.Listeners.Clear();
 
-            var logFilename = GenerateLogFilename();
+            var logFilename = GenerateLogFilename(LOG_FILENAME_PREFIX);
             var logFileTraceListener = new TextWriterTraceListener(logFilename)
             {
                 Name = "FileLogger",
@@ -58,10 +58,10 @@ namespace DocumentMigrationTool
             Trace.WriteLine(formattedString);
         }
 
-        private static string GenerateLogFilename()
+        public static string GenerateLogFilename(string prefix)
         {
             return string.Format("{0}_{1}{2}",
-                LOG_FILENAME_PREFIX,
+                prefix,
                 DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss", CultureInfo.InvariantCulture),
                 LOG_FILENAME_EXTENSION);
         }
