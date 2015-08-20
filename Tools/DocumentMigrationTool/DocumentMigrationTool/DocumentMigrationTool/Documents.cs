@@ -8,6 +8,7 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.SharePoint;
 using File = Nato.Cms.Models.Domain.File;
 
 namespace DocumentMigrationTool
@@ -66,7 +67,13 @@ namespace DocumentMigrationTool
                         {
                             var documentSharePointConnector = new DocumentSharePointConnector(SharePoint.Context,
                                 new Mock<ILogger>().Object);
-                            documentSharePointConnector.PublishDraft(dbFile.Revision);
+                            var publishSharePointFile = documentSharePointConnector.PublishDraft(dbFile.Revision);
+
+                            if (WasValidator.CanConvertFile(publishSharePointFile))
+                            {
+                                dbFile.Type = Repositories.GetRepository<FileType>().GetPdf();
+                                Repositories.GetRepository<File>().Save(dbFile);
+                            }
                         }
 
                         m_logDocumentsMigrated.WriteLine("DB File ID: {0} | Filename: {1}", dbFile.Id,
