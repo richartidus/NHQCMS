@@ -140,7 +140,7 @@
                         }));
 
                         bindDocumentTypeEventHandler();
-
+                        selectDocumentTypeFromUrl();
                     }
 
                 } else {
@@ -398,11 +398,29 @@
         function selectGroupFromUrl() {
             /// <summary>Attempts to set the initial group via any URL hash parameters.</summary>
 
-            var hashKeyValues = parseParms(getUrlHashValue());
-            if (hashKeyValues.group !== undefined) {
-                var groupListItem = $(document).find('[data-groupid="' + hashKeyValues.group + '"]');
+            var initialGroupId = getUrlHashValueForKey("group");
+            if (getUrlHashValueForKey("group") !== undefined) {
+                var groupListItem = $(document).find('[data-groupid="' + initialGroupId + '"]');
                 onGroupSelection(groupListItem);
             }
+        }
+
+        function selectDocumentTypeFromUrl() {
+            /// <summary>Attempts to set the initial document type via any URL hash parameters.</summary>
+
+            var initialDocumentTypeId = getUrlHashValueForKey("initialDocumentType");
+            if (initialDocumentTypeId !== undefined) {
+                var documentTypeListItem = $(document).find('[data-documenttypeid="' + initialDocumentTypeId + '"]');
+                onDocumentTypeSelection(documentTypeListItem);
+            }
+        }
+
+        function getUrlHashValueForKey(key) {
+            /// <summary>Gets the specified key from a URL hash.</summary>
+            /// <returns type="String">Hash value for the passed key.</returns>
+
+            var hashKeyValues = parseParms(getUrlHashValue());
+            return hashKeyValues[key];
         }
 
         function getUrlHashValue() {
