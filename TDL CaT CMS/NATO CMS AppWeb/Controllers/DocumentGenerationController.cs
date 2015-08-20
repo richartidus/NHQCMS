@@ -581,7 +581,9 @@ namespace Nato.Cms.App.Web.Controllers
         private SelectList GetReleasabilitiesSelectList()
         {
             var releasabilitiesList = new SelectList(GetRepository<Releasability>().GetDisplayableReleasabilities()
-                .Where(releasability => releasability.Name != "None") //Exclude none from select list. Blank option represents none.
+                .Where(releasability =>
+                    releasability.Name != "None" //Exclude none from select list. Blank option represents none.
+                    && GetCurrentUser().Nationality.IsInReleasability(releasability))
                 .OrderBy(releasability => releasability.Name), "Id", "Name");
             return releasabilitiesList;
         }
