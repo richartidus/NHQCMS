@@ -47,5 +47,14 @@ namespace Nato.Cms.Models.Domain
         {
 
         }
+
+        /// <summary>
+        /// Gets the name of the support staff group.
+        /// </summary>
+        /// <returns>The name of the support staff group.</returns>
+        public override string ToString()
+        {
+            return Name;
+        }
     }
 }
