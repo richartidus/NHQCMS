@@ -44,5 +44,14 @@ namespace Nato.Cms.Models.Domain
         /// Entity framework constructor
         /// </summary>
         protected NatoBody() : this(string.Empty) { }
+
+        /// <summary>
+        /// Returns the name of the NATO body.
+        /// </summary>
+        /// <returns>The name of the body.</returns>
+        public override string ToString()
+        {
+            return Name;
+        }
     }
 }

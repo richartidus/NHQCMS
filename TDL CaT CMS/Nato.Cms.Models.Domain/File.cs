@@ -49,6 +49,11 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// The revision this file belongs to.
+        /// </summary>
+        public virtual Revision Revision { get; set; }
+
+        /// <summary>
         /// Constructor for EF
         /// </summary>
         protected File(){}
