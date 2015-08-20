@@ -6,8 +6,10 @@ namespace DocumentMigrationTool
 {
     static class Output
     {
-        private const string LOG_FILENAME_PREFIX = "Log";
+        private const string LOG_FILENAME_SUFFIX = "Main";
         private const string LOG_FILENAME_EXTENSION = ".txt";
+
+        private static DateTime m_initialDateTime = DateTime.Now;
 
         static public void Initialise()
         {
@@ -17,7 +19,7 @@ namespace DocumentMigrationTool
 
             Trace.Listeners.Clear();
 
-            var logFilename = GenerateLogFilename(LOG_FILENAME_PREFIX);
+            var logFilename = GenerateLogFilename(LOG_FILENAME_SUFFIX);
             var logFileTraceListener = new TextWriterTraceListener(logFilename)
             {
                 Name = "FileLogger",
@@ -58,11 +60,11 @@ namespace DocumentMigrationTool
             Trace.WriteLine(formattedString);
         }
 
-        public static string GenerateLogFilename(string prefix)
+        public static string GenerateLogFilename(string suffix)
         {
-            return string.Format("{0}_{1}{2}",
-                prefix,
-                DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss", CultureInfo.InvariantCulture),
+            return string.Format("Log_{0}_{1}{2}",
+                m_initialDateTime.ToString("yyyy-MM-dd_HH-mm-ss", CultureInfo.InvariantCulture),
+                suffix,
                 LOG_FILENAME_EXTENSION);
         }
     }

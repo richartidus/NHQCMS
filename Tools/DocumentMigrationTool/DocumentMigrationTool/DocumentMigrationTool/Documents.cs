@@ -1,5 +1,5 @@
+using System.Collections.Generic;
 using System.Configuration;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using Microsoft.SharePoint.Client;
@@ -14,42 +14,53 @@ namespace DocumentMigrationTool
 {
     static class Documents
     {
+        private static List<File> m_databaseFiles;
+        private static int m_totalDatabaseFiles;
+        private static List<string> m_fileSystemFiles;
+
+        private static StreamWriter m_logDocumentsMigrated;
+        private static StreamWriter m_logDocumentsLeftInDatabase;
+        private static StreamWriter m_logDocumentsLeftInFileSystem;
+
+        private static int m_filesProcessedCounter = 0;
+
         public static void MigrateAll()
         {
             ConsoleHelpers.WriteTitle("Migrating documents");
 
             var documentsRootFolder = ConfigurationManager.AppSettings["Documents_Root_Folder"];
-
-            var logDocumentsMigrated = new StreamWriter(Output.GenerateLogFilename("Documents_Migrated"));
-            var logDocumentsLeftInDb = new StreamWriter(Output.GenerateLogFilename("Documents_LeftInDatabase"));
-            var logDocumentsLeftInFileSystem = new StreamWriter(Output.GenerateLogFilename("Documents_LeftInFileSystem"));
-
-            var remainingDbFiles = Repositories.GetRepository<File>().Get().OrderBy(file => file.FullFileName).ToList();
-            var remainingFileSystemDocuments = Directory.GetFiles(documentsRootFolder, "*.*", SearchOption.AllDirectories).ToList();
-
-            var filesProcessedCounter = 0;
-            var totalDbFiles = remainingDbFiles.Count();
-
-            for (var index = totalDbFiles - 1; index >= 0; index--)
+            if (string.IsNullOrWhiteSpace(documentsRootFolder))
             {
-                var dbFile = remainingDbFiles[index];
+                ConsoleHelpers.WriteWarningString("Document root folder not specified, skipping document migration.");
+                return;
+            }
 
-                filesProcessedCounter++;
-                Output.Write("Migrating document {0}/{1}... ", filesProcessedCounter, totalDbFiles);
+            InitialiseLogs();
 
-                var fileSystemFile = remainingFileSystemDocuments.FirstOrDefault(file => Path.GetFileName(file) == dbFile.FullFileName);
-                if (fileSystemFile != null)
+            m_databaseFiles = Repositories.GetRepository<File>().Get().OrderBy(file => file.FullFileName).ToList();
+            m_totalDatabaseFiles = m_databaseFiles.Count; //Need to store separately, we modify the databaseFiles list so the count changes.
+            m_fileSystemFiles = Directory.GetFiles(documentsRootFolder, "*.*", SearchOption.AllDirectories).ToList();
+
+            var totalDbFiles = m_databaseFiles.Count();
+
+            for (var dbFileIndex = totalDbFiles - 1; dbFileIndex >= 0; dbFileIndex--)
+            {
+                var dbFile = m_databaseFiles[dbFileIndex];
+
+                try
                 {
-                    try
+                    m_filesProcessedCounter++;
+                    Output.Write("Migrating document {0}/{1}... ", m_filesProcessedCounter, totalDbFiles);
+
+                    var fileSystemFile =
+                        m_fileSystemFiles.FirstOrDefault(file => Path.GetFileName(file) == dbFile.FullFileName);
+                    if (fileSystemFile != null)
                     {
                         var fileStream = new FileStream(fileSystemFile, FileMode.Open, FileAccess.Read);
-                        var sharePointDraftCreator = new SharePointDraftCreator(SharePoint.Context, dbFile.Revision, fileStream, Repositories.GetRepository<FileType>().GetDocx());
-
-                        var migrated = false;
-                        var published = false;
+                        var sharePointDraftCreator = new SharePointDraftCreator(SharePoint.Context, dbFile.Revision,
+                            fileStream, Repositories.GetRepository<FileType>().GetDocx());
 
                         sharePointDraftCreator.SaveDraftAndCheckIn("Migration from CMDB.");
-                        migrated = true;
 
                         if (dbFile.Revision.Status == RevisionStatus.Approved)
                         {
@@ -57,45 +68,92 @@ namespace DocumentMigrationTool
                                 new Mock<ILogger>().Object);
                             documentSharePointConnector.PublishDraft(dbFile.Revision);
                         }
-                        published = true;
 
-                            logDocumentsMigrated.WriteLine("DB File ID: {0} | Filename: {1}", dbFile.Id, dbFile.FullFileName);
-                            logDocumentsMigrated.Flush();
-                            remainingDbFiles.Remove(dbFile);
-                            remainingFileSystemDocuments.Remove(dbFile.FullFileName);
-                        
+                        m_logDocumentsMigrated.WriteLine("DB File ID: {0} | Filename: {1}", dbFile.Id,
+                            dbFile.FullFileName);
+                        m_logDocumentsMigrated.Flush();
+                        m_databaseFiles.Remove(dbFile);
+                        m_fileSystemFiles.Remove(fileSystemFile);
                     }
-                    catch (ServerException spException)
-                    {
-                        ConsoleHelpers.WriteWarningString(string.Format("Exception while migrating DB File ID: {0}\n{1}", dbFile.Id, spException.Message));
-                    }
+
+                    CheckAndWriteIfFinished();
                 }
-                
-                if (filesProcessedCounter >= totalDbFiles)
+                catch (ServerException spException)
                 {
-                    ConsoleHelpers.WriteSuccessString("Done");
-                }
-                else
-                {
-                    Output.Write("\r");
+                    ConsoleHelpers.WriteWarningString(string.Format("\rError migrating DB File ID: {0}\n{1}", dbFile.Id,
+                        spException.Message));
                 }
             }
 
-            foreach (var remainingDbFile in remainingDbFiles)
-            {
-                logDocumentsLeftInDb.WriteLine("DB File ID: {0} | Expected file: {1}", remainingDbFile.Id, remainingDbFile.FullFileName);
-            }
-            logDocumentsLeftInDb.Flush();
-            logDocumentsLeftInDb.Close();
+            LogRemainingDatabaseFiles();
+            LogRemainingFileSystemFiles();
+            
+            CloseLogs();
+        }
 
-            foreach (var remainingFileSystemFile in remainingFileSystemDocuments)
+        private static void LogRemainingDatabaseFiles()
+        {
+            Output.WriteLine("{0} files in database could not be migrated.", m_databaseFiles.Count);
+            Output.Write("Logging remaining database files... ");
+            foreach (var remainingDbFile in m_databaseFiles)
             {
-                logDocumentsLeftInFileSystem.WriteLine("File not matched: {0}", remainingFileSystemFile);
+                m_logDocumentsLeftInDatabase.WriteLine("DB File ID: {0} | File Name: {1}", remainingDbFile.Id, remainingDbFile.FullFileName);
             }
-            logDocumentsLeftInFileSystem.Flush();
-            logDocumentsLeftInFileSystem.Close();
+            ConsoleHelpers.WriteSuccessString("Done");
+        }
 
-            logDocumentsMigrated.Close();
+        private static void LogRemainingFileSystemFiles()
+        {
+            Output.WriteLine("{0} files on file system could not be migrated.", m_fileSystemFiles.Count);
+            Output.Write("Logging remaining file system files... ");
+            foreach (var remainingFileSystemFile in m_fileSystemFiles)
+            {
+                m_logDocumentsLeftInFileSystem.WriteLine("File: {0}", remainingFileSystemFile);
+            }
+            ConsoleHelpers.WriteSuccessString("Done");
+        }
+
+        private static void CheckAndWriteIfFinished()
+        {
+            if (m_filesProcessedCounter >= m_totalDatabaseFiles)
+            {
+                ConsoleHelpers.WriteSuccessString("Done");
+                Output.WriteLine();
+            }
+            else
+            {
+                Output.Write("\r");
+            }
+        }
+
+        private static void InitialiseLogs()
+        {
+            Output.Write("Initialising document logs... ");
+
+            m_logDocumentsMigrated = GetAutoFlushStreamWriter("Documents_Migrated");
+            m_logDocumentsLeftInDatabase = GetAutoFlushStreamWriter("Documents_LeftInDatabase");
+            m_logDocumentsLeftInFileSystem = GetAutoFlushStreamWriter("Documents_LeftInFileSystem");
+
+            ConsoleHelpers.WriteSuccessString("Done");
+        }
+
+        private static StreamWriter GetAutoFlushStreamWriter(string logFileName)
+        {
+            return new StreamWriter(Output.GenerateLogFilename(logFileName))
+            {
+                AutoFlush = true
+            };
+        }
+
+        private static void CloseLogs()
+        {
+            Output.Write("Closing document logs... ");
+
+            m_logDocumentsMigrated.Close();
+            m_logDocumentsLeftInDatabase.Close();
+            m_logDocumentsLeftInFileSystem.Close();
+
+            ConsoleHelpers.WriteSuccessString("Done");
         }
     }
 }
