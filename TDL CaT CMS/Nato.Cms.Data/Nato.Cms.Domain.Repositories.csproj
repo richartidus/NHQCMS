@@ -694,6 +694,10 @@
     <Compile Include="Migrations\201508110946556_AddAbbreviationToCommunity.Designer.cs">
       <DependentUpon>201508110946556_AddAbbreviationToCommunity.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201508211357326_AgendaReleasability.cs" />
+    <Compile Include="Migrations\201508211357326_AgendaReleasability.Designer.cs">
+      <DependentUpon>201508211357326_AgendaReleasability.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -769,6 +773,7 @@
     <Compile Include="ModelMapping\ActionMap.cs" />
     <Compile Include="ModelMapping\AgendaMap.cs" />
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
+    <Compile Include="ModelMapping\AgendaReleasabilityMap.cs" />
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
     <Compile Include="ModelMapping\FileMap.cs" />
     <Compile Include="ModelMapping\ChangeProposalGroupMapping.cs" />
@@ -1364,6 +1369,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201508110946556_AddAbbreviationToCommunity.resx">
       <DependentUpon>201508110946556_AddAbbreviationToCommunity.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201508211357326_AgendaReleasability.resx">
+      <DependentUpon>201508211357326_AgendaReleasability.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

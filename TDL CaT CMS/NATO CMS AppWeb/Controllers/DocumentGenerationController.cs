@@ -431,6 +431,7 @@ namespace Nato.Cms.App.Web.Controllers
                 throw new NoCurrentMeetingException("There is no current meeting for the group.");
             }
 
+            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
             var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
             {
@@ -439,7 +440,7 @@ namespace Nato.Cms.App.Web.Controllers
             var populatedModel = new NewChangeProposalViewModel
             {
                 Classifications = GetClassificationsSelectList(),
-                Releasabilities = GetReleasabilitiesSelectList(),
+                Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
                 OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
                 OriginatorsChoice = originatorsChoiceViewModelModal,
                 GroupId = group.Id,
@@ -545,6 +546,7 @@ namespace Nato.Cms.App.Web.Controllers
                 throw new NoCurrentMeetingException("There is no current meeting for the group.");
             }
 
+            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
             var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
             {
@@ -553,7 +555,7 @@ namespace Nato.Cms.App.Web.Controllers
             var populatedModel = new NewWorkingInformationPaperViewModel
             {
                 Classifications = GetClassificationsSelectList(),
-                Releasabilities = GetReleasabilitiesSelectList(),
+                Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
                 OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
                 OriginatorsChoice = originatorsChoiceViewModelModal,
                 GroupId = group.Id,
@@ -575,31 +577,7 @@ namespace Nato.Cms.App.Web.Controllers
             return classificationsList;
         }
 
-        /// <summary>
-        /// Gets a SelectList of releasabilities ordered by name.
-        /// </summary>
-        /// <returns>SelectList of releasabilities ordered by name.</returns>
-        private SelectList GetReleasabilitiesSelectList()
-        {
-            var releasabilitiesList = new SelectList(GetReleasabilitiesChoicesForCurrentUser(), "Id", "Name");
-            return releasabilitiesList;
-        }
 
-        /// <summary>
-        /// Gets a list of releasabilities that the current user can choose from when creating a document.
-        /// </summary>
-        /// <returns>List of releasabilities the user can choose.</returns>
-        private IEnumerable<Releasability> GetReleasabilitiesChoicesForCurrentUser()
-        {
-            var choices = GetRepository<Releasability>().GetDisplayableReleasabilities()
-                .Where(releasability =>
-                    releasability.Name != "None" //Exclude none from select list. Blank option represents none.
-                    && (GetCurrentUser().Nationality.IsInReleasability(releasability) ||
-                        releasability.Id == GetRepository<Releasability>().GetOriginatorsChoice().Id))
-                .OrderBy(releasability => releasability.Name);
-
-            return choices;
-        }
       
         /// <summary>
         /// Gets a JSON object of configuration item editions for the passed configuration item.

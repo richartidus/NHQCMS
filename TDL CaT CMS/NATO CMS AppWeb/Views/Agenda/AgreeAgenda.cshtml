@@ -1,0 +1,22 @@
+@model Nato.Cms.App.Web.Models.AgreeAgendaViewModel
+
+@{
+    ViewBag.Title = "Agree Agneda";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div class="alert alert-warning" role="alert">
+    <strong>Warning</strong> Agreeing the Agenda will Freeze the Meeting Agenda and Create the Meeting Report.
+</div>
+
+<div class="form-group">
+    @Html.LabelFor(model => model.Releasabilities)
+    @Html.DropDownList("Releasabilities", Model.Releasabilities)
+</div>
+
+<div class="form-group">
+    @Html.EditorFor(model => model.OriginatorsChoice)
+</div>
+
+    @Html.ActionLink("Agree Agenda", "CreateReport", new { Id = @Model.MeetingId }, new { @class = "btn btn-sm btn-success" })

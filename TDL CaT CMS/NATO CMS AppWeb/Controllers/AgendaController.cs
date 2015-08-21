@@ -15,6 +15,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Models.Domain.Interfaces;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.App.Web.Helpers;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -854,6 +855,18 @@ namespace Nato.Cms.App.Web.Controllers
                 });
             }
             return reportAgendaActions;
+        }
+
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        public ViewResult AgreeAgenda(int id)
+        {
+            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
+
+            var model = new AgreeAgendaViewModel
+            {
+                Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList()   
+            };
+            return View("AgreeAgenda", model);
         }
 
     }

@@ -194,8 +194,10 @@
     <Compile Include="Helpers\AntiForgeryHelper.cs" />
     <Compile Include="Helpers\CheckableListTableHelpers.cs" />
     <Compile Include="Helpers\BundleExtensions.cs" />
+    <Compile Include="Helpers\ReleasabilityHelper.cs" />
     <Compile Include="Helpers\ReleasabilityMembersHelper.cs" />
     <Compile Include="Helpers\CssRewriteUrlTransformWrapper.cs" />
+    <Compile Include="Models\AgreeAgendaViewModel.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
     <Compile Include="Models\CloseMeetingViewModel.cs" />
     <Compile Include="Models\Documents\DocumentCheckInViewModel.cs" />
@@ -798,6 +800,7 @@
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModel.cshtml" />
     <Content Include="Views\Movements\ChangeMovement.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModelModal.cshtml" />
+    <Content Include="Views\Agenda\AgreeAgenda.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

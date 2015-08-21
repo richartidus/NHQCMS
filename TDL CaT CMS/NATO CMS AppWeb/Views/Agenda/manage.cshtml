@@ -277,7 +277,7 @@
         }
         else
         {
-            <button class="pull-right btn btn-success reportButton" data-toggle="modal" data-target="#agendaAgreed">Agree Agenda <span class="glyphicon glyphicon-ok" aria-hidden="true"></span> </button>
+            @Html.ActionLink("Agree the Agenda", "AgreeAgenda", "Agenda", new { Id = @Model.MeetingId }, new { @class = "btn btn-success pull-right reportButton" })
         }
     </header>
     <br />
