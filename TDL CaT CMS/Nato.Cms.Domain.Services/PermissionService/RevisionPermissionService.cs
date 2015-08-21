@@ -47,7 +47,7 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// <exception cref="ReleasabilityPermissionException">Thrown if the revision is not releasable to the user's nationality.</exception>
         private void ValidateUserInRevisionReleasability()
         {
-            if (!(m_revision.Releasability.Communities.Contains(m_user.Nationality.Community) || m_revision.Releasability.Nations.Contains(m_user.Nationality)))               
+            if (!m_user.Nationality.IsInReleasability(m_revision.Releasability))
             {
                 throw new ReleasabilityPermissionException(string.Format(
                     "User's nationality of '{0}' does not belong to the revision's releasability of '{1}'.",

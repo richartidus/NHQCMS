@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
@@ -580,10 +581,24 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>SelectList of releasabilities ordered by name.</returns>
         private SelectList GetReleasabilitiesSelectList()
         {
-            var releasabilitiesList = new SelectList(GetRepository<Releasability>().GetDisplayableReleasabilities()
-                .Where(releasability => releasability.Name != "None") //Exclude none from select list. Blank option represents none.
-                .OrderBy(releasability => releasability.Name), "Id", "Name");
+            var releasabilitiesList = new SelectList(GetReleasabilitiesChoicesForCurrentUser(), "Id", "Name");
             return releasabilitiesList;
+        }
+
+        /// <summary>
+        /// Gets a list of releasabilities that the current user can choose from when creating a document.
+        /// </summary>
+        /// <returns>List of releasabilities the user can choose.</returns>
+        private IEnumerable<Releasability> GetReleasabilitiesChoicesForCurrentUser()
+        {
+            var choices = GetRepository<Releasability>().GetDisplayableReleasabilities()
+                .Where(releasability =>
+                    releasability.Name != "None" //Exclude none from select list. Blank option represents none.
+                    && (GetCurrentUser().Nationality.IsInReleasability(releasability) ||
+                        releasability.Id == GetRepository<Releasability>().GetOriginatorsChoice().Id))
+                .OrderBy(releasability => releasability.Name);
+
+            return choices;
         }
       
         /// <summary>
