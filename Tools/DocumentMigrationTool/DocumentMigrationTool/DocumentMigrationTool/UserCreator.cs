@@ -106,7 +106,7 @@ namespace DocumentMigrationTool
 
             Output.Write("Granting new user SharePoint permissions... ");
 
-            var spUser = SharePoint.Context.Web.EnsureUser("KernchenA01");
+            var spUser = SharePoint.Context.Web.EnsureUser(username);
             SharePoint.Context.Web.SiteUsers.AddUser(spUser);
 
             var ownerGroup = SharePoint.Context.Web.AssociatedOwnerGroup;
