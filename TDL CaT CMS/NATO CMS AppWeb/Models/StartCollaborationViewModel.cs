@@ -25,6 +25,20 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         public int DocumentId { get; set; }
+
+        /// <summary>
+        /// Collaborators to work on document
+        /// </summary>
+        public List<CollaboratorViewModel> Collaborators { get; set; }
+
+        /// <summary>
+        /// Constructor for view model
+        /// </summary>
+        public StartCollaborationViewModel()
+        {
+            Collaborators = new List<CollaboratorViewModel>();
+        }
+    
     
     }
 }

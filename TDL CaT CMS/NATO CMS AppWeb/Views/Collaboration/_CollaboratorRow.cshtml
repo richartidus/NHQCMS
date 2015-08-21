@@ -1,10 +1,14 @@
 @model Nato.Cms.App.Web.Models.CollaboratorViewModel
 
-<div class="row collaborator-row">    
-    @Html.HiddenFor(m => m.UserId)
-    @Html.HiddenFor(m=>m.CollaborationRight)
-    <div class="col-md-6">@Html.DisplayFor(m => m.DisplayName, new { @class = "control-label" })</div>
-    <div class="col-md-6">
-        @Html.DisplayFor(m=>m.CollaborationRight,new{@class="control-label"})
-    </div>
+<div class="row collaborator-row">
+    @using (Html.BeginCollectionItem("Collaborators"))
+    {
+        @Html.HiddenFor(m => m.UserId)
+        @Html.HiddenFor(m => m.CollaborationRight)
+        @Html.HiddenFor(m=>m.DisplayName)
+        <div class="col-md-6">@Html.DisplayFor(m => m.DisplayName, new {@class = "control-label"})</div>
+        <div class="col-md-6">
+            @Html.DisplayFor(m => m.CollaborationRight, new {@class = "control-label"})
+        </div>
+    }
 </div>
