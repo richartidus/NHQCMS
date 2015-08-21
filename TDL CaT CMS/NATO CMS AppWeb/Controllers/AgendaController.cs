@@ -16,6 +16,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Models.Domain.Interfaces;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.Releasabilities;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -861,10 +862,18 @@ namespace Nato.Cms.App.Web.Controllers
         public ViewResult AgreeAgenda(int id)
         {
             var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
+
+            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
+            {
+                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
+            };
 
             var model = new AgreeAgendaViewModel
             {
-                Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList()   
+                Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
+                OriginatorsChoice = originatorsChoiceViewModelModal,
+                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice()
             };
             return View("AgreeAgenda", model);
         }
