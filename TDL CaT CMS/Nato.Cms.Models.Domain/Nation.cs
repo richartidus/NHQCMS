@@ -93,6 +93,16 @@ namespace Nato.Cms.Models.Domain
         public virtual ICollection<Releasability> Releasabilities { get; set; }
 
         /// <summary>
+        /// Checks to see if this nationality belongs to the passed releasability.
+        /// </summary>
+        /// <param name="releasability">The releasability to check if this nation is a part of.</param>
+        /// <returns>True if the nation is in the releasability, false otherwise.</returns>
+        public bool IsInReleasability(Releasability releasability)
+        {
+            return releasability.Communities.Contains(Community) || releasability.Nations.Contains(this);
+        }
+
+        /// <summary>
         /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
         /// </summary>
         protected Nation():this(string.Empty)
