@@ -7,7 +7,6 @@ using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -67,7 +66,15 @@ namespace Nato.Cms.App.Web.Controllers
                         throw new NotUniqueException(String.Format("The name \"{0}\" already exists.", model.Name));
                     }
 
-                    GetRepository<NatoRankTitle>().Save(ConvertToEntity(model));
+                    if (CheckNameIsArchived(model.Name))
+                    {
+                        var archivedEntity = GetRepository<NatoRankTitle>().Get(rankTitle => rankTitle.Name == model.Name).First();
+                        UnarchiveEntity(archivedEntity);
+                    }
+                    else
+                    {
+                        GetRepository<NatoRankTitle>().Save(ConvertToEntity(model));
+                    }
 
                     returnResult = RedirectToAction("Index");
                 }
@@ -253,6 +260,29 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var nameIsUnique = !GetRepository<NatoRankTitle>().Get().Any(rankTitle => rankTitle.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
             return nameIsUnique;
+        }
+
+        /// <summary>
+        /// Checks to see if the passed name already exists, but is in an archived state.
+        /// </summary>
+        /// <param name="name">The name to check for.</param>
+        /// <returns>True if the name exists in the DB in an archived state, false otherwise.</returns>
+        private bool CheckNameIsArchived(string name)
+        {
+            var nameIsArchived = !GetRepository<NatoRankTitle>().Get(true).Any(rankTitle =>
+                rankTitle.Name.Equals(name, StringComparison.OrdinalIgnoreCase)
+                && rankTitle.Archived);
+            return nameIsArchived;
+        }
+
+        /// <summary>
+        /// Removed the archived bit from the passed NatoRankTitle.
+        /// </summary>
+        /// <param name="rankTitle">The NatoRankTitle to unarchive.</param>
+        private void UnarchiveEntity(NatoRankTitle rankTitle)
+        {
+            rankTitle.Archived = false;
+            GetRepository<NatoRankTitle>().Save(rankTitle);
         }
     }
 }
