@@ -81,6 +81,7 @@
     <Compile Include="AgendaReferences.cs" />
     <Compile Include="CapabilityTeamDocumentType.cs" />
     <Compile Include="ChangeProposal.cs" />
+    <Compile Include="CollaborationRight.cs" />
     <Compile Include="CommentSheet.cs" />
     <Compile Include="CompanionSetChangeProposalGroup.cs" />
     <Compile Include="DocumentCollaboration.cs" />

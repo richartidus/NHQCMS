@@ -1,3 +1,4 @@
+@using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.StartCollaborationViewModel
 <div class="row">
     <div class="col-md-12">
@@ -10,12 +11,24 @@
     </div>
     <div class="col-md-6">
         @Html.HiddenFor(m => m.DocumentId)
-        @Html.EditorFor(m => m.EndDate, new { htmlAttributes = new { @class = "datepicker form-control" } })
+        @Html.EditorFor(m => m.EndDate, new {htmlAttributes = new {@class = "datepicker form-control"}})
         @Html.ValidationMessageFor(m => m.EndDate)
+       
+    </div>
+</div>
+<div class="row">
+
+    <div class="col-md-6">
         <div class="ui-front">
-            <input id="search" type="text" class="form-control" />
+            <input id="search" type="text" class="form-control"/>
         </div>
     </div>
+    <div class="col-md-6">
+        @Html.DropDownList("UserAccess",EnumHelper.GetSelectList(typeof(CollaborationRight)),new{@class="form-control"})
+    </div>
+    <div class="col-md-6">
+        <p class="btn btn-primary">Add Collaborator</p>
+    </div>    
 </div>
 <script type="text/javascript">
 
@@ -41,7 +54,7 @@
         };
         $("#search").autocomplete(
             {
-                minLength: 3,
+                minLength: 1,
                 delay: 200,
                 source: _autoCompleteRetrieveAction});
     });
