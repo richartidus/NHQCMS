@@ -11,28 +11,50 @@
     </div>
     <div class="col-md-6">
         @Html.HiddenFor(m => m.DocumentId)
-        @Html.EditorFor(m => m.EndDate, new {htmlAttributes = new {@class = "datepicker form-control"}})
+        @Html.EditorFor(m => m.EndDate, new { htmlAttributes = new { @class = "datepicker form-control" } })
         @Html.ValidationMessageFor(m => m.EndDate)
-       
+
     </div>
 </div>
-<div class="row">
+<div class="row row-margin">
 
-    <div class="col-md-6">
+    <div class="col-md-5">
         <div class="ui-front">
             <input id="search" type="text" class="form-control"/>
         </div>
     </div>
-    <div class="col-md-6">
-        @Html.DropDownList("UserAccess",EnumHelper.GetSelectList(typeof(CollaborationRight)),new{@class="form-control"})
+    <div class="col-md-4">
+        @Html.DropDownList("UserAccess", EnumHelper.GetSelectList(typeof (CollaborationRight)), new {id = "collaborationRight", @class = "form-control"})
     </div>
-    <div class="col-md-6">
-        <p class="btn btn-primary">Add Collaborator</p>
-    </div>    
+    <div class="col-md-3">
+        <p id="addCollaborator" class="btn btn-primary">Add Collaborator</p>
+    </div>
+</div>
+<div id="collaboratorList">
+
+
 </div>
 <script type="text/javascript">
 
     $(function() {
+
+        $("#addCollaborator").click(function() {
+            $.ajax({
+                method: "POST",
+                contentType: "application/json",
+                url: '@Url.Action("GetCollaboratorRow","Collaboration")',
+                data: JSON.stringify({
+                    userId: $("#search").val(),
+                    collaborationRight:$("#collaborationRight").val()
+                })
+            }
+            ).done(function(html) {
+                $("#collaboratorList").append(html);
+            }
+                );
+        });
+
+
         var _autoCompleteRetrieveAction = function(request, response) {
 
             var _userSearchSuccess = function(data) {

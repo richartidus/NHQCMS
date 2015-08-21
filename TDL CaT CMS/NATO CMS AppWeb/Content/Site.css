@@ -404,3 +404,7 @@ margin-top: 2.5%;
     vertical-align: middle;
 }
 /* End modal-vcenter */
+
+.row-margin {
+    margin: 5px 0;
+}

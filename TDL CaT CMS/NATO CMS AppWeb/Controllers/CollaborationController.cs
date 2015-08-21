@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Document service the controller will use
         /// </summary>
         private DocumentsService DocumentsService { get; set; }
-            
+
         /// <summary>
         /// Returns view for starting a collaboration phase for the document
         /// </summary>
@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Controllers
                 DocumentId = id,
                 EndDate = DateTime.UtcNow.Date
             };
-            return PartialView("_StartCollaborationModal",viewModel);
+            return PartialView("_StartCollaborationModal", viewModel);
         }
 
         /// <summary>
@@ -50,24 +50,24 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Start(StartCollaborationViewModel model)
         {
-            ActionResult returnAction = PartialView("_StartCollaborationModalBody",model);
+            ActionResult returnAction = PartialView("_StartCollaborationModalBody", model);
 
             if (ModelState.IsValid)
-            {                
+            {
                 var document = GetRepository<Document>().Get(model.DocumentId);
 
                 if (document.GetUnpublishedRevision() != null)
                 {
                     DocumentsService.StartCollaboration(model.EndDate, document.GetUnpublishedRevision());
-                    returnAction = Json(new {success = true});
+                    returnAction = Json(new { success = true });
                 }
                 else
                 {
-                    ModelState.AddModelError(string.Empty,"Document does not have a draft revision.  Cannot start collaboration");
+                    ModelState.AddModelError(string.Empty, "Document does not have a draft revision.  Cannot start collaboration");
                 }
 
             }
-          
+
             return returnAction;
         }
 
@@ -79,7 +79,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
         /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
         public CollaborationController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService,
-            IProfileService profileService) : base(logger, unitOfWork, membershipService, profileService)
+            IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
         {
             DocumentsService = new DocumentsService(unitOfWork);
         }
@@ -91,7 +92,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentId">Document to be collaborated on</param>
         /// <param name="searchText">Text to search for</param>
         /// <returns>Results of the search</returns>
-        [HttpPost]        
+        [HttpPost]
         public JsonResult SearchForCollaborator(int documentId, string searchText)
         {
             var revision = GetRepository<Document>().Get(documentId)
@@ -99,16 +100,16 @@ namespace Nato.Cms.App.Web.Controllers
 
             var activeUsers = GetActiveUsersMatchingSearchText(searchText);
 
-            var collaborators = FilterUsersByReleasability(revision.Releasability,activeUsers)                
-                        .Select(u=> new
+            var collaborators = FilterUsersByReleasability(revision.Releasability, activeUsers)
+                        .Select(u => new
                         {
                             id = u.Id,
-                            title=u.NatoRankTitle.Name,
-                            name=string.Format("{0} {1}",u.FirstName,u.LastName),
+                            title = u.NatoRankTitle.Name,
+                            name = string.Format("{0} {1}", u.FirstName, u.LastName),
                             nation = u.Nationality.Abbreviation
                         });
 
-            return Json(collaborators,JsonRequestBehavior.AllowGet);
+            return Json(collaborators, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
@@ -117,7 +118,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="releasability">Releasability to filter by</param>
         /// <param name="users">List of users to filter</param>
         /// <returns>Filtered user list</returns>
-        private IEnumerable<User>FilterUsersByReleasability (Releasability releasability, IEnumerable<User> users)
+        private IEnumerable<User> FilterUsersByReleasability(Releasability releasability, IEnumerable<User> users)
         {
             return users.Where(
                 u =>
@@ -139,6 +140,27 @@ namespace Nato.Cms.App.Web.Controllers
                     .ToLower()
                     .Contains(searchText.ToLower()));
             return activeUsers;
+        }
+
+        /// <summary>
+        /// Returns a row for a collaborator
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <returns></returns>
+        public PartialViewResult GetCollaboratorRow(int userId, CollaborationRight collaborationRight)
+        {
+            var user = GetRepository<User>()
+                .Get(userId);
+
+            var model = new CollaboratorViewModel()
+            {
+                UserId = user.Id,
+                DisplayName =
+                    string.Format("{0} {1} {2}, {3}", user.NatoRankTitle.Name, user.FirstName, user.LastName,
+                        user.Nationality.Abbreviation),
+                CollaborationRight = collaborationRight
+            };
+            return PartialView("_CollaboratorRow", model);
         }
     }
 }
