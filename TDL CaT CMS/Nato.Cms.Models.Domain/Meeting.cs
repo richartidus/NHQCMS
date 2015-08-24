@@ -136,8 +136,8 @@ namespace Nato.Cms.Models.Domain
         {
             Number = number;
             Group = group;
-            ChangesDates(start,end);
-            
+            ChangesDates(start, end);
+
         }
 
     }
