@@ -5,5 +5,6 @@
     <ProjectItemFile Source="Templates\ChangeProposal.docx" Target="OfficeDocuments\Templates\" Type="ElementFile" />
     <ProjectItemFile Source="Templates\WorkingPaper.docx" Target="OfficeDocuments\Templates\" Type="ElementFile" />
     <ProjectItemFile Source="Templates\InformationPaper.docx" Target="OfficeDocuments\Templates\" Type="ElementFile" />
+    <ProjectItemFile Source="Templates\CommentSheet.docx" Target="OfficeDocuments\Templates\" Type="ElementFile" />
   </Files>
 </ProjectItem>
