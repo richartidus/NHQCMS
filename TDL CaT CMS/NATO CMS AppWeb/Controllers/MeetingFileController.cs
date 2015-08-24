@@ -46,6 +46,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">A Meeting Id.</param>
         /// <returns>The MemoryStream zip file which is directly downloaded to the user.</returns>
         [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [EnforceManageMeetingReleasability("id")]
         public ActionResult GenerateMeetingZipFolder(int id)
         {
             var memoryStream = new MemoryStream();
@@ -69,6 +70,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">A meeting Id</param>
         /// <returns>The Meeting Action Item status list Word document for the given meeting.</returns>
         [RequireUserInEitherGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager, Account.Roles.HeadOfDelegation)]
+        [EnforceManageMeetingReleasability("id")]
         public ActionResult GetActionItemStatusWordDocument(int id)
         {
             AiStatusListWordDocument wordDoc = GenerateActionItemStatusWordDocument(id);

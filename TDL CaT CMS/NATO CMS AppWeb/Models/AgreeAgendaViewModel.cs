@@ -23,13 +23,11 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Drop down list of Releasabilities.
         /// </summary>
-        [Required]        
         public SelectList Releasabilities { get; set; }
 
         /// <summary>
         /// Originators Choice releasability, used in JS to work out when Originators Choice has been selected.
         /// </summary>
-        [Required]
         public Releasability OriginatorsChoiceReleasability { get; set; }
 
         /// <summary>

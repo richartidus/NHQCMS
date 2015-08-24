@@ -37,6 +37,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
 
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
 
+
             var accountRepository = kernel.Get<UnitOfWork>().GetRepository<Account>();
             var account = accountRepository.Get(accountId);
 

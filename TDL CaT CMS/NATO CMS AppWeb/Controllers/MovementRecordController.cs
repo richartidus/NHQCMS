@@ -32,6 +32,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Meeting Id.</param>
         /// <returns>Returns the Movement Record for the given meeting via the <see cref="MovementRecord"/> action.</returns>
+        [EnforceManageMeetingReleasability("id")]
         public ActionResult Index(int groupId)
         {
             var newestMeetingForGroup = GetRepository<Meeting>()
@@ -46,6 +47,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [RequireUserInGroup("id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
+        [EnforceManageMeetingReleasability("id")]
         public ActionResult MovementRecord(int id)
         {
             var viewModel = PopulateViewModel(id);
@@ -54,6 +56,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [RequireUserInGroup("id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
+        [EnforceManageMeetingReleasability("id")]
         public ActionResult MovementRecordWordDocument(int id)
         {
             var wordDoc = GenerateMovementRecordWordDocument(id);

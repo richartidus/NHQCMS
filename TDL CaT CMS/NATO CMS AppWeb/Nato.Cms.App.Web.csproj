@@ -187,6 +187,7 @@
     <Compile Include="Filters\Authorization\RequireUserInGroupFilter.cs" />
     <Compile Include="Filters\Authorization\RequireUserIsCurrentUserFromAccount.cs" />
     <Compile Include="Filters\GroupIdSource.cs" />
+    <Compile Include="Filters\EnforceManageMeetingReleasability.cs" />
     <Compile Include="Filters\TdlCatGroupSideBarAttribute.cs" />
     <Compile Include="Filters\RequireUserInEitherGroupWithRoleFromMeetingAttribute.cs" />
     <Compile Include="Filters\RequireUserInTdlCat.cs" />

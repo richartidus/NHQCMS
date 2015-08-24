@@ -236,6 +236,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
+        [EnforceManageMeetingReleasability("id")]
         public ActionResult Manage(int id)
         {
             var meetingViewModel = new AgendaViewModel();
