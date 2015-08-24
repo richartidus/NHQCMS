@@ -6,24 +6,34 @@
 
 <h2>@ViewBag.Title</h2>
 
-<div class="alert alert-warning" role="alert">
-    <strong>Warning</strong> Agreeing the Agenda will Freeze the Meeting Agenda and Create the Meeting Report.
+<div class="alert alert-info" role="alert">
+    <strong>Please Note:</strong> Agreeing the Agenda will Freeze the Meeting Agenda and Create the Meeting Report.
 </div>
 
-<div class="form-group">
-    @Html.LabelFor(model => model.ReleasabilityId)
-    @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
-    @Html.ValidationMessageFor(model => model.ReleasabilityId)
+<div class="container-fluid">
+
+    @using (Html.BeginForm("CreateReport", "Agenda", FormMethod.Post, new { @class = "form-horizontal" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.MeetingId)
+        
+        <div class="form-group">
+            @Html.LabelFor(model => model.ReleasabilityId)
+            @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ReleasabilityId)
+        </div>
+
+        <div class="form-group hide">
+            @Html.LabelFor(model => model.OriginatorsChoice)<br />
+            @Html.EditorFor(model => model.OriginatorsChoice)
+            @Html.ValidationMessageFor(model => model.OriginatorsChoice)
+        </div>
+
+        <div class="form-group">
+            <button type="submit" class="btn btn-primary"> Create Record of Meeting</button>
+        </div>
+    }
 </div>
-
-<div class="form-group hide">
-    @Html.LabelFor(model => model.OriginatorsChoice)
-    @Html.EditorFor(model => model.OriginatorsChoice)
-    @Html.ValidationMessageFor(model => model.OriginatorsChoice)
-</div>
-
-@Html.ActionLink("Agree Agenda", "CreateReport", new { Id = @Model.MeetingId }, new { @class = "btn btn-sm btn-success" })
-
 @Scripts.Render("~/bundles/jqueryval")
 
 <script>
