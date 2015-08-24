@@ -57,7 +57,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingForGroup"></param>
         private void CreateAgendaReport(int id)
         {
-            var agenda =  GetRepository<Agenda>().Get(r => r.MeetingId == id);
+            var agenda = GetRepository<Agenda>().Get(r => r.MeetingId == id);
             if (agenda.Count() == uint.MinValue)
             {
                 var newAgenda = new Agenda
@@ -91,7 +91,7 @@ namespace Nato.Cms.App.Web.Controllers
         private int GetReportIdFromMeetingId(int meetingId)
         {
             var returnable = default(int);
-            returnable =  GetRepository<Report>()
+            returnable = GetRepository<Report>()
             .Get(rr => rr.MeetingId == meetingId)
             .Select(rr => rr.Id)
             .FirstOrDefault();
@@ -105,7 +105,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public JsonResult GetSectionHeaders(int meetingId)
         {
-            var sectionHeaders =  GetRepository<SectionHeader>().Get()
+            var sectionHeaders = GetRepository<SectionHeader>().Get()
                 .Where(headers => headers.MeetingId == meetingId);
             var FormattedSectionHeaders = new List<GetSectionHeadersViewModel>();
 
@@ -152,7 +152,7 @@ namespace Nato.Cms.App.Web.Controllers
                     MeetingId = saveSectionHeader.Section_Header_Meeting_Id,
                 };
 
-                 GetRepository<SectionHeader>().Save(newSectionHeader);
+                GetRepository<SectionHeader>().Save(newSectionHeader);
                 success = true; // We were able to save, thus we were successful.
             }
             catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
@@ -264,7 +264,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
         public JsonResult GetNextSectionHeaderPosition(int id)
         {
-            var model = GetRepository<SectionHeader>().Get(s=>s.Meeting.Id == id);
+            var model = GetRepository<SectionHeader>().Get(s => s.Meeting.Id == id);
             var nextPosition = default(int);
             if (model.Count() == 0)
             {
@@ -383,7 +383,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                 GetRepository<SectionHeader>().Delete(Id);
+                GetRepository<SectionHeader>().Delete(Id);
                 success = true; // We were able to save, thus we were successful.
             }
             catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
@@ -509,7 +509,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Partial view with the model existing populated with the existing properties.</returns>
         public PartialViewResult EditAction(int id)
         {
-            var ActionToBeEdited =  GetRepository<AgendaAction>().Get().Where(a => a.Id == id);
+            var ActionToBeEdited = GetRepository<AgendaAction>().Get().Where(a => a.Id == id);
             var ViewModel = new List<AgendaActionViewModel>();
             foreach (var item in ActionToBeEdited)
             {
@@ -554,7 +554,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public JsonResult GetListOfGroups()
         {
-            var groups =  GetRepository<Group>().Get();
+            var groups = GetRepository<Group>().Get();
             var groupViewModel = new List<GroupViewModel>();
             foreach (var item in groups)
             {
@@ -602,11 +602,11 @@ namespace Nato.Cms.App.Web.Controllers
             matchingReferences = matchingReferences.OrderBy(r => r.RevisionName);
             return Json(matchingReferences, JsonRequestBehavior.AllowGet);
         }
-         
+
         /// <summary>
-            //return repository.FileBaseRepository.Get<FileRevision>(file => file.Meeting.GroupId == groupId);
-            //var documentsWithMatchingType = repository.DocumentRepository
-            //return repository.DocumentRepository
+        //return repository.FileBaseRepository.Get<FileRevision>(file => file.Meeting.GroupId == groupId);
+        //var documentsWithMatchingType = repository.DocumentRepository
+        //return repository.DocumentRepository
         /// Save a Reference to an Agenda Item.
         ///     Exceptions: Throws ArgumentException on RevisionName for string.IsNullOrWhiteSpace.
         /// </summary>
@@ -614,7 +614,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public JsonResult SaveAgendaReference(AgendaReferenceViewModel newReference)
         {
-            var elementAlreadyExists =  GetRepository<AgendaReferences>().Get(r => r.RevisionId == newReference.RevisionId && r.AgendaItem.Id == newReference.AgendaId);
+            var elementAlreadyExists = GetRepository<AgendaReferences>().Get(r => r.RevisionId == newReference.RevisionId && r.AgendaItem.Id == newReference.AgendaId);
             if (elementAlreadyExists.Count() == uint.MinValue)
             {
                 var reference = new AgendaReferences
@@ -696,7 +696,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                     GetRepository<AgendaReferences>().Delete(ReferenceIdToDelete);
+                    GetRepository<AgendaReferences>().Delete(ReferenceIdToDelete);
                     deleteWasSuccessful = true;
                 }
                 catch (Exception) // Unable to access EF exceptions.
@@ -712,29 +712,7 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(new { Success = deleteWasSuccessful, Exception = exceptionMessage }, JsonRequestBehavior.AllowGet);
         }
 
-        [HttpGet]
-        public ActionResult CreateReport(int id)
-        {
-            var reportId = default(int);
-            if (HasAgendaBeenAgreed(id))
-            {
-                reportId = GetReportIdFromMeetingId(id);
-            }
-            else
-            {
-                var agenda =  GetRepository<Agenda>().Get(ar => ar.MeetingId == id).FirstOrDefault();
-                agenda.IsClosed = true;
-                GetRepository<Agenda>().Save(agenda);
 
-                var report = new Report();
-                report.MeetingId = id;
-                GetRepository<Report>().Save(report);
-                PopulateReport(report);
-                reportId = report.Id;
-            }
-
-            return RedirectToAction("Index", "Report", new { id = reportId });
-        }
 
         private void PopulateReport(Report report)
         {
@@ -873,9 +851,63 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
                 OriginatorsChoice = originatorsChoiceViewModelModal,
-                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice()
+                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
+                MeetingId = id
             };
             return View("AgreeAgenda", model);
+        }
+
+        [ValidateAntiForgeryToken]
+        [RequireUserInGroup("MeetingId", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        public ActionResult CreateReport(AgreeAgendaViewModel viewModel)
+        {
+            var reportId = default(int);
+            var returnValue = default(ActionResult);
+            if (ModelState.IsValid)
+            {
+                if (viewModel.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
+                {
+                    var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
+                        GetRepository<Nation>());
+                    var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
+                        .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(viewModel.OriginatorsChoice.Members);
+                    GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
+                    viewModel.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
+                }
+                else if (viewModel.ReleasabilityId == null)
+                {
+                    viewModel.ReleasabilityId = GetRepository<Releasability>().Get(releasabilty => releasabilty.Name == "None").First().Id;
+                }
+
+                GetRepository<AgendaReleasability>().Save(new AgendaReleasability
+                {
+                    Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.MeetingId),
+                    Releasability = GetRepository<Releasability>().Get().FirstOrDefault(r => r.Id == viewModel.ReleasabilityId)
+                });
+
+                if (HasAgendaBeenAgreed(viewModel.MeetingId))
+                {
+                    reportId = GetReportIdFromMeetingId(viewModel.MeetingId);
+                }
+                else
+                {
+                    var agenda = GetRepository<Agenda>().Get(ar => ar.MeetingId == viewModel.MeetingId).FirstOrDefault();
+                    agenda.IsClosed = true;
+                    GetRepository<Agenda>().Save(agenda);
+                    var report = new Report();
+                    report.MeetingId = viewModel.MeetingId;
+                    GetRepository<Report>().Save(report);
+                    PopulateReport(report);
+                    reportId = report.Id;
+                }
+                returnValue = RedirectToAction("Index", "Report", new { id = reportId });
+            }
+            else
+            {
+                returnValue = RedirectToAction("AgreeAgenda", "Agenda", new { id = viewModel.MeetingId });
+            }
+
+            return returnValue;
         }
 
     }
