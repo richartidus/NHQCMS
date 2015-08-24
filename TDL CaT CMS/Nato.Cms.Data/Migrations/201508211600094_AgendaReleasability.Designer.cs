@@ -13,7 +13,7 @@ namespace Nato.Cms.Data.Migrations
         
         string IMigrationMetadata.Id
         {
-            get { return "201508211357326_AgendaReleasability"; }
+            get { return "201508211600094_AgendaReleasability"; }
         }
         
         string IMigrationMetadata.Source

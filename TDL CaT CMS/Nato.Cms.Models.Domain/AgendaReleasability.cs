@@ -18,8 +18,8 @@ namespace Nato.Cms.Models.Domain
         public Meeting Meeting { get; set; }
 
         /// <summary>
-        /// The Classification that has been given to this item.
+        /// The Releasability that has been given to this item.
         /// </summary>
-        public Classification Classification { get; set; }
+        public Releasability Releasability { get; set; }
     }
 }

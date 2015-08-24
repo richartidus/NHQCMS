@@ -13,23 +13,23 @@ namespace Nato.Cms.Data.Migrations
                     {
                         Id = c.Int(nullable: false, identity: true),
                         Archived = c.Boolean(nullable: false),
-                        Classification_Id = c.Int(),
                         Meeting_Id = c.Int(),
+                        Releasability_Id = c.Int(),
                     })
                 .PrimaryKey(t => t.Id)
-                .ForeignKey("dbo.Classification", t => t.Classification_Id)
                 .ForeignKey("dbo.Meeting", t => t.Meeting_Id)
-                .Index(t => t.Classification_Id)
-                .Index(t => t.Meeting_Id);
+                .ForeignKey("dbo.Releasability", t => t.Releasability_Id)
+                .Index(t => t.Meeting_Id)
+                .Index(t => t.Releasability_Id);
             
         }
         
         public override void Down()
         {
+            DropForeignKey("dbo.AgendaReleasabilities", "Releasability_Id", "dbo.Releasability");
             DropForeignKey("dbo.AgendaReleasabilities", "Meeting_Id", "dbo.Meeting");
-            DropForeignKey("dbo.AgendaReleasabilities", "Classification_Id", "dbo.Classification");
+            DropIndex("dbo.AgendaReleasabilities", new[] { "Releasability_Id" });
             DropIndex("dbo.AgendaReleasabilities", new[] { "Meeting_Id" });
-            DropIndex("dbo.AgendaReleasabilities", new[] { "Classification_Id" });
             DropTable("dbo.AgendaReleasabilities");
         }
     }
