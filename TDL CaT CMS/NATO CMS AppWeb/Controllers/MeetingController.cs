@@ -16,6 +16,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -47,7 +48,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var group = GetRepository<Group>().Get(id);
 
-                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
+                var currentMeeting = GetGroupCurrentMeetingIfExists(group);
 
                 var viewModel = new MeetingIndexViewModel {GroupId = @group.Id, GroupName = @group.Name};
                 view = View("Index", viewModel);
@@ -61,6 +62,24 @@ namespace Nato.Cms.App.Web.Controllers
                 view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
             return view;
+        }
+
+        /// <summary>
+        /// Gets the current group for a meeting if it exists.
+        /// </summary>
+        /// <param name="group">The group to get the current meeting of.</param>
+        /// <returns>The current meeting, or null if one doesn't exist.</returns>
+        private Meeting GetGroupCurrentMeetingIfExists(Group group)
+        {
+            var currentMeeting = default(Meeting);
+
+            try
+            {
+                currentMeeting = group.CurrentMeeting;
+            }
+            catch (NoCurrentMeetingException) { } //Do nothing, leave currentMeeting null.
+
+            return currentMeeting;
         }
 
         public IEnumerable<MeetingViewModel> ProcessMeetingStates(Meeting currentMeeting, IEnumerable<MeetingViewModel> meetings)

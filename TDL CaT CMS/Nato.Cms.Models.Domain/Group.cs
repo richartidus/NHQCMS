@@ -37,7 +37,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Meetings that are run by the group.
         /// </summary>
-        public virtual ICollection<Meeting> Meetings { protected get; set; }
+        public virtual ICollection<Meeting> Meetings { get; set; }
 
         /// <summary>
         /// Member variable for the <see cref="Name"/> property

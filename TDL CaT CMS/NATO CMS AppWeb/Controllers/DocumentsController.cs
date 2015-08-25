@@ -130,9 +130,8 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var document = GetRepository<Document>().Get(id);
-                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(document.SubmittedTo());
 
-                document.CheckIsRevisable(currentMeeting);
+                document.CheckIsRevisable(document.SubmittedTo().CurrentMeeting);
 
                 var viewModel = new NewRevisionViewModel
                 {
@@ -150,6 +149,15 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Title = "Document Not Revisable",
                     Message = "The document already has a document in the draft/pending process."
+                };
+                result = errorView.ErrorViewResult;
+            }
+            catch (NoCurrentMeetingException)
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "No Current Meeting",
+                    Message = "The group this document belongs to does not have a current meeting."
                 };
                 result = errorView.ErrorViewResult;
             }

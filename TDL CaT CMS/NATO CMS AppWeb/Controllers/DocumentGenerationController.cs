@@ -15,6 +15,7 @@ using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Exceptions;
 using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -127,7 +128,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var currentUser = GetCurrentUser().CmsUser;
                 var group = GetRepository<Group>().Get(model.GroupId);
-                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
+                var currentMeeting = group.CurrentMeeting;
 
                 if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
                 {
@@ -179,7 +180,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var currentUser = GetCurrentUser().CmsUser;
             var configurationItem = GetRepository<ConfigurationItem>().Get(request.ConfigurationItemId);
-            var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(configurationItem.Group);
+            var currentMeeting = configurationItem.Group.CurrentMeeting;
 
             var existingMultiDocumentGroup = default(MultiDocumentGroup);
             if (request.MultiLinkId != null)
@@ -241,7 +242,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var currentUser = GetCurrentUser().CmsUser;
                 var group = GetRepository<Group>().Get(model.GroupId);
-                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
+                var currentMeeting = group.CurrentMeeting;
 
                 if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
                 {
@@ -348,7 +349,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
 
-                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(configurationItem.Group);
+                var currentMeeting = configurationItem.Group.CurrentMeeting;
                 var existingMultiLink = default(MultiDocumentGroup);
                 if (model.ExistingMultilinkId != null)
                 {
@@ -424,7 +425,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var group = GetRepository<Group>().Get(model.GroupId);
 
-            var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
+            var currentMeeting = group.CurrentMeeting;
 
             if (currentMeeting == null)
             {
@@ -538,12 +539,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var currentUser = GetCurrentUser().CmsUser;
 
-            var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
-
-            if (currentMeeting == null)
-            {
-                throw new NoCurrentMeetingException("There is no current meeting for the group.");
-            }
+            var currentMeeting = group.CurrentMeeting;
 
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
             var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
