@@ -35,9 +35,18 @@ namespace Nato.Cms.Models.Domain
         public virtual ICollection<Account> Accounts { get; set; }
 
         /// <summary>
+        /// Member variable for <see cref="Meetings"/>.
+        /// </summary>
+        private ICollection<Meeting> m_meetings = new Collection<Meeting>();
+
+        /// <summary>
         /// Meetings that are run by the group.
         /// </summary>
-        public virtual ICollection<Meeting> Meetings { get; set; }
+        public virtual ICollection<Meeting> Meetings
+        {
+            get { return m_meetings; }
+            set { m_meetings = value; }
+        }
 
         /// <summary>
         /// Member variable for the <see cref="Name"/> property
@@ -107,7 +116,7 @@ namespace Nato.Cms.Models.Domain
             get
             {
                 return m_ConfigurationItems;
-            }         
+            }
         }
 
         /// <summary>
