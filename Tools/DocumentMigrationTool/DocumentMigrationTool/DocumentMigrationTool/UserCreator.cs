@@ -12,69 +12,51 @@ namespace DocumentMigrationTool
         {
             var username = ConfigurationManager.AppSettings["InitialUser_Username"];
             var password = ConfigurationManager.AppSettings["InitialUser_Password"];
-            var superUser = Convert.ToBoolean(ConfigurationManager.AppSettings["InitialUser_SuperUser"]);
-            var firstName = ConfigurationManager.AppSettings["InitialUser_FirstName"];
-            var lastName = ConfigurationManager.AppSettings["InitialUser_LastName"];
-            var organisation = ConfigurationManager.AppSettings["InitialUser_Organisation"];
-            var position = ConfigurationManager.AppSettings["InitialUser_Position"];
-            var email = ConfigurationManager.AppSettings["InitialUser_Email"];
-            var additionalEmail = ConfigurationManager.AppSettings["InitialUser_AdditionalEmail"];
-            var phone = ConfigurationManager.AppSettings["InitialUser_Phone"];
-            var nsnDsn = ConfigurationManager.AppSettings["InitialUser_NsnDsn"];
-            var addressLine1 = ConfigurationManager.AppSettings["InitialUser_AddressLine1"];
-            var addressLine2 = ConfigurationManager.AppSettings["InitialUser_AddressLine2"];
-            var city = ConfigurationManager.AppSettings["InitialUser_City"];
-            var zipCode = ConfigurationManager.AppSettings["InitialUser_ZipCode"];
-            var state = ConfigurationManager.AppSettings["InitialUser_State"];
-            var countryId = Convert.ToInt32(ConfigurationManager.AppSettings["InitialUser_Country"]);
-            var nationalityId = Convert.ToInt32(ConfigurationManager.AppSettings["InitialUser_Nationality"]);
-            var status = (User.Statuses) Convert.ToInt32(ConfigurationManager.AppSettings["InitialUser_Status"]);
-            var subStatus = (User.SubStatuses) Convert.ToInt32(ConfigurationManager.AppSettings["InitialUser_SubStatus"]);
 
             ConsoleHelpers.WriteTitle("Creating initial user");
 
-            var country = Repositories.GetRepository<Nation>().Get(countryId);
-            var nationality = Repositories.GetRepository<Nation>().Get(nationalityId);
+            var country = Repositories.GetRepository<Nation>().Get(3);
+            var nationality = Repositories.GetRepository<Nation>().Get(10);
 
             var aspUser = Membership.GetUser(username);
 
-            Output.Write("Creating user in Extranet Database... ");
+            Output.Write("Creating user {0} in Extranet Database... ", username);
             if (aspUser == null)
             {
-                aspUser = Membership.CreateUser(username, password, email);
+                aspUser = Membership.CreateUser(username, password, username);
                 ConsoleHelpers.WriteSuccessString("Done");
             }
             else
             {
-                ConsoleHelpers.WriteWarningString("Extranet user already exists");
+                ConsoleHelpers.WriteWarningString(string.Format("Extranet user {0} already exists", username));
             }
 
-            var cmsUser = Repositories.GetRepository<User>().Get(user => user.Email == email).FirstOrDefault();
-            Output.Write("Creating user in CMS database... ");
+            var cmsUser = Repositories.GetRepository<User>().Get(user => user.Email == username).FirstOrDefault();
+            Output.Write("Creating user in CMS database using ASP.NET membership ID {0}... ", aspUser.ProviderUserKey.ToString());
 
             if (cmsUser == null)
             {
                 cmsUser = new User
                 {
                     AspNetMembershipId = Guid.Parse(aspUser.ProviderUserKey.ToString()),
-                    SuperUser = superUser,
-                    Organisation = organisation,
-                    Position = position,
-                    FirstName = firstName,
-                    LastName = lastName,
-                    Email = email,
-                    AdditionalEmail = additionalEmail,
-                    Phone = phone,
-                    NsnDsn = nsnDsn,
-                    AddressLine1 = addressLine1,
-                    AddressLine2 = addressLine2,
-                    City = city,
-                    ZipCode = zipCode,
-                    State = state,
+                    SuperUser = true,
+                    Organisation = "Data Link Support Staff",
+                    Position = "DLSS",
+                    FirstName = "Andreas",
+                    LastName = "Kernchen",
+                    Email = username,
+                    AdditionalEmail = "andreaskernchen@yahoo.de",
+                    Phone = "3227075433",
+                    NsnDsn = "255 5433",
+                    AddressLine1 = "NATO HQ",
+                    AddressLine2 = "Boulevard Leopold III",
+                    City = "Brussels",
+                    ZipCode = "3080",
+                    State = "Flanders",
                     Country = country,
                     Nationality = nationality,
-                    Status = status,
-                    SubStatus = subStatus
+                    Status = User.Statuses.NATO,
+                    SubStatus = User.SubStatuses.Military
                 };
                 Repositories.GetRepository<User>().Save(cmsUser);
                 ConsoleHelpers.WriteSuccessString("Done");
@@ -104,16 +86,49 @@ namespace DocumentMigrationTool
                 ConsoleHelpers.WriteWarningString("User already exists in TDL CaT");
             }
 
-            Output.Write("Granting new user SharePoint permissions... ");
+            if (SharePoint.Context == null)
+            {
+                throw new NullReferenceException("SharePoint.Context is null.");
+            }
 
-            var spUser = SharePoint.Context.Web.EnsureUser(username);
-            SharePoint.Context.Web.SiteUsers.AddUser(spUser);
-
-            var ownerGroup = SharePoint.Context.Web.AssociatedOwnerGroup;
-            ownerGroup.Users.AddUser(spUser);
-
+            Output.Write("Loading context web from SharePoint... ");
+            var contextWeb = SharePoint.Context.Web;
+            SharePoint.Context.Load(contextWeb);
             SharePoint.Context.ExecuteQuery();
+            if (contextWeb == null)
+            {
+                throw new NullReferenceException("contextWeb is null.");
+            }
+            ConsoleHelpers.WriteSuccessString(string.Format("Done, got web {0}", contextWeb.Title));
 
+            Output.Write("Loading user {0} from SharePoint... ", username);
+            var spUser = contextWeb.EnsureUser(username);
+            SharePoint.Context.Load(spUser);
+            SharePoint.Context.ExecuteQuery();
+            if (spUser == null)
+            {
+                throw new NullReferenceException("spUser is null.");
+            }
+            ConsoleHelpers.WriteSuccessString(string.Format("Done, got user {0}", spUser.UserId.NameId));
+            
+            Output.Write("Adding {0} to web {1} as a site user... ", spUser.UserId.NameId, contextWeb.Title);
+            contextWeb.SiteUsers.AddUser(spUser);
+            SharePoint.Context.ExecuteQuery();
+            ConsoleHelpers.WriteSuccessString("Done");
+
+            Output.Write("Loading web {0} owner group... ", contextWeb.Title);
+            var ownerGroup = contextWeb.AssociatedOwnerGroup;
+            SharePoint.Context.Load(ownerGroup);
+            SharePoint.Context.ExecuteQuery();
+            if (ownerGroup == null)
+            {
+                throw new NullReferenceException("ownerGroup is null.");
+            }
+            ConsoleHelpers.WriteSuccessString(string.Format("Done, got owner group {0}", ownerGroup.Title));
+
+            Output.Write("Adding user {0} to {1}... ", spUser.UserId.NameId, ownerGroup.Title);
+            ownerGroup.Users.AddUser(spUser);
+            SharePoint.Context.ExecuteQuery();
             ConsoleHelpers.WriteSuccessString("Done");
         }
     }
