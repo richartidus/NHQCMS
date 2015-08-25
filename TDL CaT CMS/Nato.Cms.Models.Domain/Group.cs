@@ -35,6 +35,11 @@ namespace Nato.Cms.Models.Domain
         public virtual ICollection<Account> Accounts { get; set; }
 
         /// <summary>
+        /// Meetings that are run by the group.
+        /// </summary>
+        public virtual ICollection<Meeting> Meetings { protected get; set; }
+
+        /// <summary>
         /// Member variable for the <see cref="Name"/> property
         /// </summary>
         private string m_Name = string.Empty;
@@ -263,6 +268,29 @@ namespace Nato.Cms.Models.Domain
             if(!m_ConfigurationItems.Contains(item))
                 m_ConfigurationItems.Add(item);
 
+        }
+
+        /// <summary>
+        /// The current meeting for the group.
+        /// </summary>
+        /// <exception cref="NoCurrentMeetingException">Thrown if the group does not have a current meeting.</exception>
+        public Meeting CurrentMeeting
+        {
+            get
+            {
+                var currentMeeting = Meetings
+                    .Where(meeting =>
+                        meeting.End > DateTime.Now)
+                    .OrderBy(meeting => meeting.End)
+                    .FirstOrDefault();
+
+                if (currentMeeting == null)
+                {
+                    throw new NoCurrentMeetingException(string.Format("{0} does not have a current meeting.", Name));
+                }
+
+                return currentMeeting;
+            }
         }
 
         /// <summary>

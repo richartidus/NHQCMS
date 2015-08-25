@@ -98,6 +98,7 @@
     <Compile Include="Classification.cs" />
     <Compile Include="DocumentVotingLink.cs" />
     <Compile Include="Exceptions\InvalidStatusException.cs" />
+    <Compile Include="Exceptions\NoCurrentMeetingException.cs" />
     <Compile Include="Interfaces\IMovementRecordDLCPWriter.cs" />
     <Compile Include="Interfaces\IMovementRecordSubmissionWriter.cs" />
     <Compile Include="Paper.cs" />
