@@ -145,7 +145,7 @@
                 {
                     <tr>
                         <td colspan="5">
-                            <button class="btn btn-success">New Comment</button>
+                            @Html.ActionLink("New Comment", "NewComment", "Documents", new { id = Model.Id }, new { @class = "btn btn-success" })
                         </td>
                     </tr>
                 }

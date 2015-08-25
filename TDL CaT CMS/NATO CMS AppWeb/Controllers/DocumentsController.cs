@@ -209,6 +209,48 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        [HttpGet]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [GroupSideBar("id", GroupIdSource.DocumentId)]
+        public ActionResult NewComment(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var document = GetRepository<ChangeProposal>().Get(id);
+
+                var viewModel = new NewCommentViewModel
+                {
+                    DocumentId = document.Id,
+                    ClassificationId = document.Classification.Id,
+                    ReleasabilityId = document.Releasability.Id
+                };
+                PopulateNewCommentViewModelCommonFields(viewModel, document);
+
+                result = View("NewComment", viewModel);
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("The requested Change Proposal could not be found.");
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Populates NewCommentViewModel properties which are not sent back by the browser.
+        /// </summary>
+        /// <param name="model">The view model to populate.</param>
+        /// <param name="document">The document to use to populate document properties.</param>
+        private void PopulateNewCommentViewModelCommonFields(NewCommentViewModel model, Document document)
+        {
+            model.DocumentId = document.Id;
+            model.DocumentNumber = document.DocumentNumber;
+            model.Classifications = GetClassificationsSelectList();
+            model.Releasabilities = GetReleasabilitiesSelectList();
+        }
+
         /// <summary>
         /// Populates NewRevisionViewModel properties which are not sent back by the browser.
         /// </summary>
