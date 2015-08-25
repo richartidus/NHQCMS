@@ -10,7 +10,6 @@ namespace DocumentMigrationTool
         {
             try
             {
-                Console.WriteLine("NATO Document Migration Tool for CMS v{0}", typeof(Nato.Cms.App.Web.BundleConfig).Assembly.GetName().Version);
                 Console.WriteLine("Using configuration file '{0}'.", Path.GetFileName(AppDomain.CurrentDomain.SetupInformation.ConfigurationFile));
                 Console.WriteLine();
 

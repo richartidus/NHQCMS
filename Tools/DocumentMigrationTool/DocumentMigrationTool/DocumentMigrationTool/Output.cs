@@ -36,6 +36,7 @@ namespace DocumentMigrationTool
             Trace.AutoFlush = true;
 
             Trace.WriteLine(string.Format("Logging initialised. Logs will be saved to '{0}'.", logFilename));
+            Trace.WriteLine(string.Format("NATO Document Migration Tool for CMS v{0}", typeof(Nato.Cms.App.Web.BundleConfig).Assembly.GetName().Version));
         }
 
         public static void Write(string str = "")
