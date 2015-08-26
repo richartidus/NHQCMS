@@ -66,21 +66,17 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 SetVotingPeriodEndDate(oldMeeting, viewModel.EndDate);
-
                 try
                 {
                     CopyOverChangeProposalsToNewMeeting(viewModel.Meeting.Id, viewModel.EndDate);
-
                     CreateNewMeetingAgenda(viewModel.Meeting.Id);
                     var newMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
                     viewModel.NewMeetingNumber = newMeeting.Number;
                     viewModel.NewMeetingId = newMeeting.Id;
-                    viewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == oldMeeting).FirstOrDefault();
+                    viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == oldMeeting);
                     viewModel.Meeting.Close();
-                    viewModel.VotingPeriod = GetRepository<VotingPeriod>().Get(v => v.Meeting.Id == oldMeeting).FirstOrDefault();
+                    viewModel.VotingPeriod = GetRepository<VotingPeriod>().Get().FirstOrDefault(v => v.Meeting.Id == oldMeeting);
                     GetRepository<Meeting>().Save(viewModel.Meeting);
-
-
                     result = View("Success", viewModel);
                 }
                 catch (Exception)

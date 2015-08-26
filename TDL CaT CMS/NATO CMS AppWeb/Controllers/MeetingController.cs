@@ -47,52 +47,17 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var group = GetRepository<Group>().Get(id);
-
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
-
                 var viewModel = new MeetingIndexViewModel {GroupId = @group.Id, GroupName = @group.Name};
                 view = View("Index", viewModel);
-
                 var meetingsForGroup = GetRepository<Meeting>().Get(group);
-                var viewMeetingViewModels = meetingsForGroup.Select(ConvertToViewModel);
-                viewModel.Meetings = ProcessMeetingStates(currentMeeting, viewMeetingViewModels);
+                viewModel.Meetings = meetingsForGroup.Select(ConvertToViewModel);
             }
             catch(EntityNotFoundException)
             {
                 view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
             return view;
-        }
-
-        public IEnumerable<MeetingViewModel> ProcessMeetingStates(Meeting currentMeeting, IEnumerable<MeetingViewModel> meetings)
-        {
-            var processedMeetingViewModels = new List<MeetingViewModel>();
-            
-            var anyReportsExistForMeeting = GetRepository<Agenda>().Get();
-
-            foreach (var meeting in meetings)
-            {
-                var existingReport = anyReportsExistForMeeting.Select(a => a.MeetingId == meeting.Id);
-                if (existingReport.Contains(true))
-                {
-                    meeting.HasExistingReports = true;
-                }
-                if (currentMeeting!=null && meeting.Id == currentMeeting.Id)
-                {
-                    meeting.MeetingState = MeetingStatus.Open;
-                }
-                else if (meeting.End < DateTime.UtcNow)
-                {
-                    meeting.MeetingState = MeetingStatus.Closed;
-                }
-                else if (meeting.End > DateTime.Now)
-                {
-                    meeting.MeetingState = MeetingStatus.Planned;
-                }
-                
-                processedMeetingViewModels.Add(meeting);
-            }
-            return processedMeetingViewModels;
         }
 
         /// <summary>
@@ -121,6 +86,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         /// <summary>
         /// Ovveride the New method so we can use attributes on it.
+        /// Sets the meeting status to planned and then proceeds to save.
         /// </summary>
         /// <param name="model">The view model to pass to the base New method.</param>
         /// <returns>Result of inherited classes New method.</returns>
@@ -129,6 +95,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id")]
         public override ActionResult New(MeetingViewModel model)
         {
+            model.MeetingState = MeetingStatus.Planned;
             return base.New(model);
         }
 
