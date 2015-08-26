@@ -124,6 +124,7 @@ namespace Nato.Cms.Models.Domain
         public void Close()
         {
             End = DateTime.Now;
+            Status = MeetingStatus.Closed;
         }
 
         /// <summary>
