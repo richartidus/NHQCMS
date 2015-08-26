@@ -1,10 +1,12 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
@@ -46,19 +48,35 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUser = GetCurrentUser();
             var activeGroups = currentUser.GetActiveGroups().OrderBy(group => group.Name);
 
-            var availableDocumentTypes = GetRepository<DocumentType>().Get(documentType =>
-                documentType.IsDeprecated == false
-                && documentType.CanCreate)
-                .OrderBy(type => type.Name);
-
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
             var model = new DocumentGenerationIndexViewModel()
             {
                 AvailableGroups = activeGroups,
-                AvailableDocumentTypes = availableDocumentTypes
+                ReleasabilityMembersViewModel = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
             };
 
             return View("Index", model);
         }
+
+        /// <summary>
+        /// Document types supported by the group matching the supplied id
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        public JsonResult GetSupportedDocumentTypesForGroup(int id)
+        {
+            var group = GetRepository<Group>().Get(id);
+
+            var documentTypes = GetRepository<DocumentType>().Get(type =>
+                type.IsDeprecated == false
+                && type.CanCreate
+                && type.GroupTypeSubmissibleTo == group.GroupType)
+                .OrderBy(type=>type.Name)
+                .Select(type =>new {typeName = type.Name,id=type.Id});
+                                       
+            return Json(documentTypes);
+        }
+
 
         /// <summary>
         /// Gets a view to create a new working paper document.
@@ -111,7 +129,16 @@ namespace Nato.Cms.App.Web.Controllers
                 var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
 
-                if (model.ReleasabilityId == null)
+                if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
+                {
+                    var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
+                        GetRepository<Nation>());
+                    var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
+                        .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(model.OriginatorsChoice.Members);
+                    GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
+                    model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
+                }
+                else if (model.ReleasabilityId == null)
                 {
                     model.ReleasabilityId = GetRepository<Releasability>().Get(releasabilty => releasabilty.Name == "None").First().Id;
                 }
@@ -216,7 +243,16 @@ namespace Nato.Cms.App.Web.Controllers
                 var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
 
-                if (model.ReleasabilityId == null)
+                if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
+                {
+                    var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
+                        GetRepository<Nation>());
+                    var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
+                        .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(model.OriginatorsChoice.Members);
+                    GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
+                    model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
+                }
+                else if (model.ReleasabilityId == null)
                 {
                     model.ReleasabilityId = GetRepository<Releasability>().Get(releasabilty => releasabilty.Name == "None").First().Id;
                 }
@@ -319,7 +355,16 @@ namespace Nato.Cms.App.Web.Controllers
                     existingMultiLink = GetRepository<MultiDocumentGroup>().Get((int)model.ExistingMultilinkId);
                 }
 
-                if (model.ReleasabilityId == null)
+                if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
+                {
+                    var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
+                        GetRepository<Nation>());
+                    var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
+                        .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(model.OriginatorsChoice.Members);
+                    GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
+                    model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
+                }
+                else if (model.ReleasabilityId == null)
                 {
                     model.ReleasabilityId = GetRepository<Releasability>().Get(releasabilty => releasabilty.Name == "None").First().Id;
                 }
@@ -386,10 +431,17 @@ namespace Nato.Cms.App.Web.Controllers
                 throw new NoCurrentMeetingException("There is no current meeting for the group.");
             }
 
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
+            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
+            {
+                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
+            };
             var populatedModel = new NewChangeProposalViewModel
             {
                 Classifications = GetClassificationsSelectList(),
                 Releasabilities = GetReleasabilitiesSelectList(),
+                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
+                OriginatorsChoice = originatorsChoiceViewModelModal,
                 GroupId = group.Id,
                 GroupName = group.Name,
                 ExistingMultiLinkNumbers = GetExistingMultiLinkNumbersSelectList(),
@@ -493,10 +545,17 @@ namespace Nato.Cms.App.Web.Controllers
                 throw new NoCurrentMeetingException("There is no current meeting for the group.");
             }
 
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
+            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
+            {
+                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
+            };
             var populatedModel = new NewWorkingInformationPaperViewModel
             {
                 Classifications = GetClassificationsSelectList(),
                 Releasabilities = GetReleasabilitiesSelectList(),
+                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
+                OriginatorsChoice = originatorsChoiceViewModelModal,
                 GroupId = group.Id,
                 GroupName = group.Name,
                 DocumentNumberPrefix = string.Format("{0}-", m_documentsService.NextWorkingInformationPaperNumber(documentType, currentMeeting,currentUser.GetParticipatingEntity()))
@@ -522,10 +581,24 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>SelectList of releasabilities ordered by name.</returns>
         private SelectList GetReleasabilitiesSelectList()
         {
-            var releasabilitiesList = new SelectList(GetRepository<Releasability>().Get()
-                .Where(releasability => releasability.Name != "None") //Exclude none from select list. Blank option represents none.
-                .OrderBy(releasability => releasability.Name), "Id", "Name");
+            var releasabilitiesList = new SelectList(GetReleasabilitiesChoicesForCurrentUser(), "Id", "Name");
             return releasabilitiesList;
+        }
+
+        /// <summary>
+        /// Gets a list of releasabilities that the current user can choose from when creating a document.
+        /// </summary>
+        /// <returns>List of releasabilities the user can choose.</returns>
+        private IEnumerable<Releasability> GetReleasabilitiesChoicesForCurrentUser()
+        {
+            var choices = GetRepository<Releasability>().GetDisplayableReleasabilities()
+                .Where(releasability =>
+                    releasability.Name != "None" //Exclude none from select list. Blank option represents none.
+                    && (GetCurrentUser().Nationality.IsInReleasability(releasability) ||
+                        releasability.Id == GetRepository<Releasability>().GetOriginatorsChoice().Id))
+                .OrderBy(releasability => releasability.Name);
+
+            return choices;
         }
       
         /// <summary>

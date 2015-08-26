@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// <returns>Mock community for NATO Full.</returns>
         static public Community GetMockCommunity()
         {
-            var mockCommunity = new Community("NATO Full", 1);
+            var mockCommunity = new Community("NATO Full", "NATO", 1);
 
             return mockCommunity;
         }

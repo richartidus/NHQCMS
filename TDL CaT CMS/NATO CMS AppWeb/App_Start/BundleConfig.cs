@@ -1,5 +1,6 @@
 using System.Web.Optimization;
 using Nato.Cms.App.Web.App_Start;
+using Nato.Cms.App.Web.Helpers;
 
 namespace Nato.Cms.App.Web
 {
@@ -13,7 +14,7 @@ namespace Nato.Cms.App.Web
 
             bundles.Add(new ScriptBundle("~/bundles/jquery-ui").Include(
                 "~/Scripts/jquery-ui-{version}.js"));
-            bundles.Add(new StyleBundle("~/Content/jquery-ui").Include(
+            bundles.Add(new StyleBundle("~/Content/jquery-ui").IncludeWithCssRewriteUrlTransform(
                 "~/Content/themes/base/core.css",
                 "~/Content/themes/base/accordion.css",
                 "~/Content/themes/base/autocomplete.css",
@@ -46,16 +47,16 @@ namespace Nato.Cms.App.Web
 
             bundles.Add(new ScriptBundle("~/bundles/bootstrap").Include(
                 "~/Scripts/bootstrap.js"));
-            bundles.Add(new StyleBundle("~/Content/bootstrap").Include(
+            bundles.Add(new StyleBundle("~/Content/bootstrap").IncludeWithCssRewriteUrlTransform(
                 "~/Content/bootstrap.css"));
 
-            bundles.Add(new StyleBundle("~/Content/css").Include(
+            bundles.Add(new StyleBundle("~/Content/css").IncludeWithCssRewriteUrlTransform(
                 "~/Content/site.css"));
 
             bundles.Add(new ScriptBundle("~/bundles/formatter").Include(
                 "~/Scripts/firstopinion-formatter.js-51c068b/dist/jquery.formatter.js"));
 
-            bundles.Add(new StyleBundle("~/Content/DataTables").Include(
+            bundles.Add(new StyleBundle("~/Content/DataTables").IncludeWithCssRewriteUrlTransform(
                 "~/Content/DataTables-1.10.4/css/dataTables.bootstrap.css"));
             bundles.Add(new ScriptBundle("~/bundles/DataTables-Generic").Include(
                 "~/Scripts/moment.min.js",
@@ -84,6 +85,8 @@ namespace Nato.Cms.App.Web
             bundles.Add(new ScriptBundle("~/bundles/bootstraptoggle")
                 .Include("~/Scripts/bootstrap-toggle.js"));
 
+            bundles.Add(new ScriptBundle("~/bundles/editors").Include(
+                "~/Scripts/Editors/*.js"));
         }
     }
 }

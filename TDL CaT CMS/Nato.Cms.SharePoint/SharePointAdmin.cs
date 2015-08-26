@@ -18,7 +18,7 @@ namespace Nato.Cms.SharePoint
         /// <summary>
         /// The username of the SharePoint account to be used for system administrative tasks.
         /// </summary>
-        private const string SYSTEM_ACCOUNT_LOGINNAME = "CMS_System";
+        private static string SYSTEM_ACCOUNT_LOGINNAME = WebConfigurationManager.AppSettings["SystemAccountUsername"];
 
         /// <summary>
         /// The password of the SharePoint account to be used for system administrative tasks.

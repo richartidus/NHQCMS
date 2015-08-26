@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
@@ -60,9 +61,14 @@ namespace Nato.Cms.App.Web.Controllers
             ViewModel.ConfigurationItems = new SelectList(
                  GetRepository<ConfigurationItem>().Get(c => c.Group.Id == Group.Id).OrderBy(c => c.CiOrder), "Id", "Name");
             ViewModel.Sections = new SelectList(GetRepository<Section>().Get().OrderBy(s => s.MovementOrder), "Id", "Name");
+            ViewModel.ChangeProposalTypeId = GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType().Id;
         }
 
-
+        /// <summary>
+        /// Given a document, create a view model containing the information required on the Change Proposal search view.
+        /// </summary>
+        /// <param name="document">The Document to convert to a view model.</param>
+        /// <returns>A view model for a Document, including the CP specific properties: Change Proposal Number and Section.</returns>
         protected override ChangeProposalSearchHitViewModel ConvertToSearchHitViewModel(ChangeProposal document)
         {
             return new ChangeProposalSearchHitViewModel()
@@ -70,7 +76,12 @@ namespace Nato.Cms.App.Web.Controllers
                 Id = document.Id,
                 ChangeProposalNumber = document.DocumentNumber,
                 Title = document.Title,
-                Section = document.CurrentSection()!=null?document.CurrentSection().Name:"-"
+                Section = document.CurrentSection()!=null ? document.CurrentSection().Name : "-",
+                DateSubmitted = document.GetLatestRevision().ApprovedDate,
+                SubmittingNation = document.Originator.Abbreviation,
+                MeetingSubmittedAtId = document.GetLatestRevision().Meeting.Id,
+                MeetingNumber = document.GetLatestRevision().Meeting.Number,
+                Classification = document.GetLatestRevision().Classification.Name
             };
         }
 

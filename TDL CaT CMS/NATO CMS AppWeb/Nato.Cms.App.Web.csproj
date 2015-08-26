@@ -196,13 +196,20 @@
     <Compile Include="Filters\RequireUserInTdlCat.cs" />
     <Compile Include="Filters\ValidateAjaxAntiForgeryTokenAttribute.cs" />
     <Compile Include="Helpers\AntiForgeryHelper.cs" />
+    <Compile Include="Helpers\CheckableListTableHelpers.cs" />
+    <Compile Include="Helpers\BundleExtensions.cs" />
+    <Compile Include="Helpers\ReleasabilityMembersHelper.cs" />
+    <Compile Include="Helpers\CssRewriteUrlTransformWrapper.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
     <Compile Include="Models\CloseMeetingViewModel.cs" />
     <Compile Include="Models\CollaboratorViewModel.cs" />
     <Compile Include="Models\Documents\DocumentCheckInViewModel.cs" />
+    <Compile Include="Models\Documents\DocumentSearchBaseViewModel.cs" />
     <Compile Include="Models\Documents\DraftRejectionViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsDraftViewModel.cs" />
     <Compile Include="Models\StartCollaborationViewModel.cs" />
+    <Compile Include="Models\Releasabilities\ReleasabilityMembersViewModel.cs" />
+    <Compile Include="Models\Releasabilities\ReleasabilityMembersViewModelModal.cs" />
     <Compile Include="Models\UnpublishedDocumentListItemViewModel.cs" />
     <Compile Include="Models\UnpublishedDocumentListViewModel.cs" />
     <Compile Include="Models\Documents\ChangeProposalDocumentViewModelBuilder.cs" />
@@ -376,7 +383,7 @@
     <Compile Include="Models\RevisionHistoryViewModel.cs" />
     <Compile Include="Models\NatoRankTitleViewModel.cs" />
     <Compile Include="Models\NavBarModel.cs" />
-    <Compile Include="Models\ReleasabilityViewModel.cs" />
+    <Compile Include="Models\Releasabilities\ReleasabilityViewModel.cs" />
     <Compile Include="Models\UserViewModel.cs" />
     <Compile Include="Ninject\ProfileServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MembershipServiceDependancyResolver.cs" />
@@ -537,6 +544,7 @@
     <Content Include="NTDLIP\Views\Platform\Add.cshtml" />
     <None Include="Properties\PublishProfiles\NCMS-STAGE-IIS.pubxml" />
     <Content Include="Scripts\bootstrap-toggle.js" />
+    <Content Include="Scripts\Editors\ReleasabilityMembersEditor.js" />
     <Content Include="Views\Shared\EditorTemplates\DataLinkViewModel.cshtml" />
     <Content Include="NTDLIP\Views\Platform\EditDataLink.cshtml" />
     <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
@@ -705,7 +713,6 @@
     <Content Include="Views\Documents\PendingDocuments.cshtml" />
     <Content Include="Views\Shared\ErrorAlert.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_WaitingDisplayPartial.cshtml" />
-    <Content Include="Views\Movements\ChangeMovement.cshtml" />
     <Content Include="Views\Agenda\Manage.cshtml" />
     <Content Include="Views\Agenda\_SectionHeaders.cshtml" />
     <Content Include="Views\Agenda\_QuickReports.cshtml" />
@@ -798,6 +805,9 @@
     <Content Include="Views\Collaboration\_StartCollaborationModalBody.cshtml" />
     <Content Include="Views\Collaboration\_CollaboratorRow.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\Collection.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModel.cshtml" />
+    <Content Include="Views\Movements\ChangeMovement.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModelModal.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

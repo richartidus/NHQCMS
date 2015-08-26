@@ -1,0 +1,42 @@
+@using Nato.Cms.App.Web.Models.Releasabilities
+@model ReleasabilityMembersViewModel
+@{
+    //Unique ID for use in view and JS; used to identify the editor instance.
+    var editorHtmlId = string.Format("{0}-editor", Html.IdForModel());
+}
+
+<div id="@editorHtmlId" class="releasability-members-editor">
+    <div class="col-md-6">
+        <table class="table community-table">
+            <thead>
+                <tr>
+                    <th>Community</th>
+                    <th style="width: 100px;">Included</th>
+                </tr>
+            </thead>
+            <tbody>
+                @Html.EditorFor(model => model.CommunitiesList)
+            </tbody>
+        </table>
+    </div>
+
+    <div class="col-md-6">
+        <table class="table nation-table">
+            <thead>
+                <tr>
+                    <th>Nations</th>
+                    <th style="width: 100px;">Included</th>
+                </tr>
+            </thead>
+            <tbody>
+                @Html.EditorFor(model => model.NationsList)
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        ReleasabilityMembersEditor.initialise($("#@editorHtmlId"));
+    });
+</script>

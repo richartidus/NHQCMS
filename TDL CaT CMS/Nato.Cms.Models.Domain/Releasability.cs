@@ -15,7 +15,7 @@ namespace Nato.Cms.Models.Domain
         /// Member variable for <see cref="Name"/> property
         /// </summary>
         private string m_name = string.Empty;
-        
+
         /// <summary>
         /// The name of this Releasability
         /// </summary>
@@ -37,6 +37,47 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Whether or not this releasability is an originators choice.
+        /// </summary>
+        public bool OriginatorsChoice { get; set; }
+
+        /// <summary>
+        /// Gets the display name of the releasability.
+        /// </summary>
+        public string DisplayName
+        {
+            get
+            {
+                var displayName = Name;
+
+                if (OriginatorsChoice)
+                {
+                    displayName = GetOriginatorsChoiceDisplayName();
+                }
+                
+                return displayName;
+            }
+        }
+
+        /// <summary>
+        /// Gets the display name for use on originator choice releasabilities.
+        /// </summary>
+        /// <returns>The names of the communities and nations within an originators choice releasability.</returns>
+        private string GetOriginatorsChoiceDisplayName()
+        {
+            var communityNames = Communities.Select(community => community.Abbreviation).OrderBy(abbreviation => abbreviation).ToList();
+            var nationNames = Nations.Select(nation => nation.Name).OrderBy(name => name).ToList();
+
+            var allNames = new List<string>();
+            allNames.AddRange(communityNames);
+            allNames.AddRange(nationNames);
+
+            //List string formatting based on http://stackoverflow.com/a/14123442
+            var listOfNames = string.Join(", ", allNames.Take(allNames.Count() - 1)) + (allNames.Count() > 1 ? " and " : "") + allNames.LastOrDefault();
+            return string.Format("Releasable to {0}", listOfNames);
+        }
+
+        /// <summary>
         /// Communities that belong to this Releasability
         /// </summary>
         public virtual ICollection<Community> Communities { get; set; }
@@ -49,7 +90,10 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Constructor used for loading from EF. Cannot be private else lazy loading breaks!
         /// </summary>
-        protected Releasability() { }
+        protected Releasability()
+        {
+            OriginatorsChoice = false;
+        }
 
         /// <summary>
         /// Constructor for Releasability
@@ -60,6 +104,7 @@ namespace Nato.Cms.Models.Domain
         public Releasability(string name, int id = default(int))
             : base(id)
         {
+            OriginatorsChoice = false;
             Name = name;
 
             Communities = new List<Community>();

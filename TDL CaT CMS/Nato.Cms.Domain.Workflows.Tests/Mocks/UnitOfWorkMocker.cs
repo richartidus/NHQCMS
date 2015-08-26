@@ -239,9 +239,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             List<Community> communities = new List<Community>()
             {
-                new Community("NATO"),
-                new Community("EAPC"),
-                new Community("PfP")
+                new Community("North Atlantic Treaty Organisation", "NATO"),
+                new Community("European Atlantic Partnership Council", "EAPC"),
+                new Community("Partnership for Peace", "PfP")
             };
 
             var mockCommunityRepo = new Mock<GenericRepository<Community>>();

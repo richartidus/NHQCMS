@@ -184,13 +184,13 @@ input[type="checkbox"].input-validation-error {
 
 /* /// NavBar styles /// */
 .navbar-nato {
-    background: url(/Content/img/nato_compass.png) no-repeat center bottom;
+    background: url("img/nato_compass.png") no-repeat center bottom;
     background-color: #4798C5;
-    background: url(/Content/img/nato_compass.png) no-repeat center bottom, -moz-linear-gradient(top, #4798C5, #C7E1EE);
-    background: url(/Content/img/nato_compass.png) no-repeat center bottom, -o-linear-gradient(top, #4798C5, #C7E1EE);
-    background: url(/Content/img/nato_compass.png) no-repeat center bottom, -webkit-gradient(linear, left top, left bottom, from(#4798C5), to(#C7E1EE));
-    background: url(/Content/img/nato_compass.png) no-repeat center bottom, -webkit-linear-gradient(top, #4798C5, #C7E1EE);
-    background: url(/Content/img/nato_compass.png) no-repeat center bottom, linear-gradient(to bottom, #4798C5, #C7E1EE);
+    background: url("img/nato_compass.png") no-repeat center bottom, -moz-linear-gradient(top, #4798C5, #C7E1EE);
+    background: url("img/nato_compass.png") no-repeat center bottom, -o-linear-gradient(top, #4798C5, #C7E1EE);
+    background: url("img/nato_compass.png") no-repeat center bottom, -webkit-gradient(linear, left top, left bottom, from(#4798C5), to(#C7E1EE));
+    background: url("img/nato_compass.png") no-repeat center bottom, -webkit-linear-gradient(top, #4798C5, #C7E1EE);
+    background: url("img/nato_compass.png") no-repeat center bottom, linear-gradient(to bottom, #4798C5, #C7E1EE);
     border-bottom: 3px solid #07B2EA;
     font-size: 18px;
     min-height: 73px;
@@ -404,7 +404,18 @@ margin-top: 2.5%;
     vertical-align: middle;
 }
 /* End modal-vcenter */
-
 .row-margin {
     margin: 5px 0;
+}
+.releasability-members-editor {
+    overflow: auto;
+}
+
+/* CSS for modals containing originators choice */
+.modal-body-scroll > .modal-dialog {
+    overflow-y: initial !important;
+}
+.modal-body-scroll > .modal-dialog > .modal-content > .modal-body {
+    overflow-y: auto;
+    max-height: 500px;
 }

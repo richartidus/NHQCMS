@@ -1,5 +1,5 @@
 @model Nato.Cms.App.Web.Models.ActionItemListViewModel
-Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.Meetings)
+Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
 
 <div class="pull-right">
 @Html.ActionLink("Download as Word Document", "GetActionItemStatusWordDocument", "MeetingFile", new { id = (ViewContext.RouteData.Values["Id"]) }, new { @class = "btn btn-sm btn-primary" })
