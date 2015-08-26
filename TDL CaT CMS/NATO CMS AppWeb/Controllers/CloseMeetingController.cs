@@ -6,6 +6,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -30,8 +31,7 @@ namespace Nato.Cms.App.Web.Controllers
             var returnable = default(ActionResult);
             if (!AreAllMeetingActionsClosed(id) || !HasANewMeetingBeenOpened(id))
             {
-                var url = "/CloseMeeting/CloseMeeting/" + id;
-                returnable = new RedirectResult(url, false);
+                returnable = RedirectToAction("CloseMeeting", new { id = id });
             }
             else
             {
@@ -58,14 +58,13 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroup("MeetingId", GroupIdSource.MeetingId, Account.Roles.Manager)]
         public ActionResult Close(CloseMeetingViewModel viewModel)
         {
-            var oldMeeting = viewModel.Id;
+            var oldMeeting = viewModel.MeetingId;
             viewModel.Error = new List<string>();
-            viewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == viewModel.Id).FirstOrDefault();
+            viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.MeetingId);
             var result = default(ActionResult);
-
+            viewModel.VotingPeriodStartDate = viewModel.Meeting.End.AddDays(1).ToShortDateString();
             try
             {
-                SetVotingPeriodEndDate(oldMeeting, viewModel.EndDate);
                 try
                 {
                     CopyOverChangeProposalsToNewMeeting(viewModel.Meeting.Id, viewModel.EndDate);
@@ -75,7 +74,7 @@ namespace Nato.Cms.App.Web.Controllers
                     viewModel.NewMeetingId = newMeeting.Id;
                     viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == oldMeeting);
                     viewModel.Meeting.Close();
-                    viewModel.VotingPeriod = GetRepository<VotingPeriod>().Get().FirstOrDefault(v => v.Meeting.Id == oldMeeting);
+                    viewModel.VotingPeriod = DoesVotingPeriodExistForMeeting()
                     GetRepository<Meeting>().Save(viewModel.Meeting);
                     result = View("Success", viewModel);
                 }
@@ -206,13 +205,24 @@ namespace Nato.Cms.App.Web.Controllers
 
         /// <summary>
         /// Gets the next meeting by selecting the top date from a list of groups meetings.
+        /// Handles the idea of there being many pending meeting for a group.
         /// </summary>
         /// <param name="meetingId">The previous meeting for a group.</param>
         /// <returns>The latest meeting for a group.</returns>
         public Meeting GetGroupsNextMeeting(int meetingId)
         {
-            var group = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault().Group;
-            return GetRepository<Meeting>().Get(m => m.Group.Id == group.Id).OrderByDescending(m => m.Start).First();
+            var returnValue = default(Meeting);
+            GetRepository<Meeting>().Get(m => m.Id == meetingId)
+                .ToList()
+                .ForEach(m =>
+            {
+                returnValue = GetRepository<Meeting>().Get(meeting => meeting.Group.Id == m.Group.Id)
+                    .Where(meeting => meeting.Status == MeetingStatus.Planned)
+                    .OrderBy(meeting => meeting.Number)
+                    .First();
+            });
+
+            return returnValue;
         }
 
         /// <summary>
@@ -294,10 +304,13 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult CloseMeeting(int id)
         {
             var viewModel = new CloseMeetingViewModel();
-            viewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
+            var meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id);
+            viewModel.Meeting = meeting;
+            viewModel.MeetingId = meeting.Id;
             viewModel.AllReportActionsClosed = AreAllMeetingActionsClosed(id);
             viewModel.ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
-            viewModel.VotingPeriodExists = DoesVotingPeriodExistForMeeting(id);
+            viewModel.VotingPeriodStartDate = meeting.End.AddDays(1).ToShortDateString();
+            viewModel.VotingPeriodEndDate = meeting.End.AddDays(7).ToShortDateString();
             return View(viewModel);
         }
 
