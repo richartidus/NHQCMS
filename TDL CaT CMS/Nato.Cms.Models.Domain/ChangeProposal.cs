@@ -114,22 +114,17 @@ namespace Nato.Cms.Models.Domain
             //TODO: Check in correct section
         }
 
-        public Revision AddCommentSheet(DocumentOwner documentOwner, Meeting meeting, Classification classification, Releasability releasability)
-        {
-            var commentSheet = GetLatestCommentSheet(documentOwner, meeting);
-            if (commentSheet == null)
-            {
-                commentSheet = new CommentSheet(DocumentNumber, documentOwner, null);
-                CommentSheets.Add(commentSheet);
-            }
-
-            return commentSheet.NewRevision(meeting, classification, releasability);
-        }
-
-        private CommentSheet GetLatestCommentSheet(DocumentOwner documentOwner, Meeting meeting)
+        /// <summary>
+        /// Gets the latest comment sheet for the passed owner & meeting.
+        /// </summary>
+        /// <param name="documentOwner">The originator of the comment sheet.</param>
+        /// <param name="meeting">The meeting the comment sheet was raised at.</param>
+        /// <returns>The latest published comment sheet for the change proposal and passed parameters.</returns>
+        public CommentSheet GetLatestCommentSheet(DocumentOwner documentOwner, Meeting meeting)
         {
             var documentOwnerCommentSheets = CommentSheets
                 .Where(commentSheet => commentSheet.Originator.Id == documentOwner.Id 
+                    && commentSheet.GetLatestRevision() != null
                     && commentSheet.GetLatestRevision().Meeting.Id == meeting.Id
                     && commentSheet.DocumentNumber.Contains(DocumentNumber));
 

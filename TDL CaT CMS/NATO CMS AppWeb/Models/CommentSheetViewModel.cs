@@ -4,15 +4,36 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
-    public class CommentSheetViewModel
+    /// <summary>
+    /// View model for comment sheets.
+    /// </summary>
+    public class CommentSheetViewModel : DocumentViewModel
     {
+        /// <summary>
+        /// The meeting the comment sheet was raised at.
+        /// </summary>
         [DisplayFormat(DataFormatString = "{0:D2}")]
         public int MeetingNumber { get; set; }
-        public string Nation { get; set; }
-        public string Name { get; set; }
-        public RevisionStatus Status { get; set; }
+
+        /// <summary>
+        /// The name of the entity that created the comment sheet.
+        /// </summary>
+        public string Originator { get; set; }
+
+        /// <summary>
+        /// The status of the latest revision of the comment sheet.
+        /// </summary>
+        public RevisionStatus LatestRevisionStatus { get; set; }
+
+        /// <summary>
+        /// The date the latest revision of the comment sheet was approved.
+        /// </summary>
         [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}")]
         public DateTime? AcceptedDate { get; set; }
+
+        /// <summary>
+        /// The database ID of the file of the comment sheet (if one exists).
+        /// </summary>
         public int? FileId { get; set; }
     }
 }
