@@ -32,13 +32,13 @@
         {
             <tr>
                 <td>
-                    @if ((int)item.MeetingState == 0 || (int)item.MeetingState == 2)
+                    @if ((int)item.MeetingState == 0)
                     {
                         @item.Number
                     }
                     else
                     {
-                        @Html.ActionLink(item.Number.ToString("00"), "Update", new { id = item.Id })
+                        @Html.ActionLink(item.Number.ToString(), "Update", new { id = item.Id })
                     }
                 </td>
                 <td>
