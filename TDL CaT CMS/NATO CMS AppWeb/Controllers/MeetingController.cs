@@ -211,8 +211,9 @@ namespace Nato.Cms.App.Web.Controllers
             meetingViewModel.MeetingId = id;
             meetingViewModel.ReportId = GetReportIdFromMeetingId(id);
             meetingViewModel.IsAgendaClosedAndAgreed = HasAgendaBeenAgreed(id);
-            meetingViewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
-            if (meetingViewModel.Meeting.End < DateTime.Now)
+            meetingViewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id);
+            if (meetingViewModel.Meeting.Status == MeetingStatus.Planned ||
+                meetingViewModel.Meeting.Status == MeetingStatus.Closed)
             {
                 meetingViewModel.Closed = true;
             }
