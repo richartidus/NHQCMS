@@ -694,6 +694,10 @@
     <Compile Include="Migrations\201508110946556_AddAbbreviationToCommunity.Designer.cs">
       <DependentUpon>201508110946556_AddAbbreviationToCommunity.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201508260929394_AddStatusToMeeting.cs" />
+    <Compile Include="Migrations\201508260929394_AddStatusToMeeting.Designer.cs">
+      <DependentUpon>201508260929394_AddStatusToMeeting.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1364,6 +1368,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201508110946556_AddAbbreviationToCommunity.resx">
       <DependentUpon>201508110946556_AddAbbreviationToCommunity.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201508260929394_AddStatusToMeeting.resx">
+      <DependentUpon>201508260929394_AddStatusToMeeting.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

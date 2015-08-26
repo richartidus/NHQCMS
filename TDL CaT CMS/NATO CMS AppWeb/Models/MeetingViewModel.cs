@@ -1,3 +1,4 @@
+using Nato.Cms.Models.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -87,14 +88,5 @@ namespace Nato.Cms.App.Web.Models
         public bool HasExistingReports { get; set; }
     }
 
-    /// <summary>
-    /// The various states of the Meeting.
-    /// </summary>
-    public enum MeetingStatus
-    {
-        Planned,
-        Open,
-        Closed,
 
-    };
 }
