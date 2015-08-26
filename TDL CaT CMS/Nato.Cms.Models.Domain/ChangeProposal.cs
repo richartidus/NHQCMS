@@ -113,5 +113,27 @@ namespace Nato.Cms.Models.Domain
         {
             //TODO: Check in correct section
         }
+
+        public Revision AddCommentSheet(DocumentOwner documentOwner, Meeting meeting, Classification classification, Releasability releasability)
+        {
+            var commentSheet = GetLatestCommentSheet(documentOwner, meeting);
+            if (commentSheet == null)
+            {
+                commentSheet = new CommentSheet(DocumentNumber, documentOwner, null);
+                CommentSheets.Add(commentSheet);
+            }
+
+            return commentSheet.NewRevision(meeting, classification, releasability);
+        }
+
+        private CommentSheet GetLatestCommentSheet(DocumentOwner documentOwner, Meeting meeting)
+        {
+            var documentOwnerCommentSheets = CommentSheets
+                .Where(commentSheet => commentSheet.Originator.Id == documentOwner.Id 
+                    && commentSheet.GetLatestRevision().Meeting.Id == meeting.Id
+                    && commentSheet.DocumentNumber.Contains(DocumentNumber));
+
+            return documentOwnerCommentSheets.FirstOrDefault();
+        }
     }
 }
