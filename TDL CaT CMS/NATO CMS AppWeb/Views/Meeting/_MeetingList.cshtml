@@ -57,7 +57,7 @@
                     @item.MeetingState
                 </td>
                 <td>
-                    @if ((int)item.MeetingState == 1)
+                    @if ((int)item.MeetingState == 2)
                     {
                         @Html.ActionLink("View Meeting Reports", "Manage", "Meeting", new { id = item.Id }, new { })
                     }

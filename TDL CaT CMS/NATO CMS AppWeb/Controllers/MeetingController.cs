@@ -131,7 +131,8 @@ namespace Nato.Cms.App.Web.Controllers
             var newMeeting = new Meeting(model.Number, model.Start, model.End, group,model.Id)
             {
                 Host = model.HostId !=null? GetRepository<DocumentOwner>().Get(model.HostId.Value):null,
-                Location = model.Location
+                Location = model.Location,
+                Status = model.MeetingState
             };
             return newMeeting;
         }
