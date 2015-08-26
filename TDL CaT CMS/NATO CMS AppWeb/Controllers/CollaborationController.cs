@@ -58,8 +58,15 @@ namespace Nato.Cms.App.Web.Controllers
 
                 if (document.GetUnpublishedRevision() != null)
                 {
-                    DocumentsService.StartCollaboration(model.EndDate, document.GetUnpublishedRevision());
-                    returnAction = Json(new { success = true });
+                    try
+                    {
+                        DocumentsService.StartCollaboration(model.EndDate, document.GetUnpublishedRevision(), ConvertCollaboratorViewModels(model.Collaborators));
+                        returnAction = Json(new { success = true });
+                    }
+                    catch (Exception ex)
+                    {
+                        ModelState.AddModelError(string.Empty, ex.Message);
+                    }
                 }
                 else
                 {
@@ -69,6 +76,25 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return returnAction;
+        }
+
+        /// <summary>
+        /// Converts the provided collaborator view models into a corresponding collaborator domain object
+        /// </summary>
+        /// <param name="collaboratorViewModels"></param>
+        /// <returns></returns>
+        private IEnumerable<Collaborator> ConvertCollaboratorViewModels(IEnumerable<CollaboratorViewModel> collaboratorViewModels)
+        {
+            var collaborators = new List<Collaborator>();
+
+            foreach (var collaboratorViewModel in collaboratorViewModels)
+            {
+                var user = GetRepository<User>().Get(collaboratorViewModel.UserId);
+                var collaborator = new Collaborator(user, collaboratorViewModel.CollaborationRight);
+                collaborators.Add(collaborator);
+            }
+
+            return collaborators;
         }
 
         /// <summary>

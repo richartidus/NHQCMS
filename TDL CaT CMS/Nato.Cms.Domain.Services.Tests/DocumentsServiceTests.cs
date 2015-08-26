@@ -35,18 +35,20 @@ namespace Nato.Cms.Domain.Services.Tests
         /// </summary>
         private DocumentsService DocumentsService { get; set; }
 
+        private IEnumerable<Collaborator> Collaborators { get; set; } 
+       
         /// <summary>
         /// Document collaboration mock used by the document service.
         /// </summary>
         private Mock<GenericRepository<DocumentCollaboration>> MockDocumentCollaborationRepository { get; set; }
-
+       
         /// <summary>
         /// Initialise tests
         /// </summary>
         [TestInitialize]
         public void InitaliseTestObjects()
         {
-            EndDateForCollaboration =new DateTime(2015, 6, 25);
+            EndDateForCollaboration = DateTime.UtcNow.AddDays(2);
             Revision =RevisionModels.GetValidRevision();
             Revision.SetToDraft();
             MockDocumentCollaborationRepository = new Mock<GenericRepository<DocumentCollaboration>>();
@@ -58,6 +60,13 @@ namespace Nato.Cms.Domain.Services.Tests
 
             MockDocumentCollaborationRepository.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()));
 
+
+            Collaborators = new List<Collaborator>()
+            {
+                new Collaborator(new User(),CollaborationRight.Read )
+            };
+            
+
             DocumentsService = new DocumentsService(unitOfWorkMock.Object);
         }
 
@@ -67,7 +76,7 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void StartCollaboration_DocumentCollaborationTargetEndDateCorrect_TargetEndDateTimeSetToEndOfDay()
         {                     
-            var collaboration = DocumentsService.StartCollaboration(EndDateForCollaboration,Revision);
+            var collaboration = DocumentsService.StartCollaboration(EndDateForCollaboration,Revision,Collaborators);
             
             Assert.AreEqual(EndDateForCollaboration, collaboration.TargetEndDate);
         }
@@ -78,7 +87,7 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void StartCollaboration_DocumentCollaborationDocumentSet_RevisionSetToProvidedDocument()
         {         
-            var collaboration = DocumentsService.StartCollaboration(EndDateForCollaboration, Revision);
+            var collaboration = DocumentsService.StartCollaboration(EndDateForCollaboration, Revision,Collaborators);
 
             Assert.AreEqual(Revision,collaboration.Revision);
         }
@@ -89,7 +98,7 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void StartCollaboration_EnsureRevisionStateChanged_RevisionStateChangedToUnderCollaboration()
         {
-            var collaboration = DocumentsService.StartCollaboration(EndDateForCollaboration, Revision);
+            var collaboration = DocumentsService.StartCollaboration(EndDateForCollaboration, Revision,Collaborators);
 
             Assert.AreEqual(RevisionStatus.UnderCollaboration,collaboration.Revision.Status);
         }
@@ -102,10 +111,11 @@ namespace Nato.Cms.Domain.Services.Tests
         {
             try
             {
-                DocumentsService.StartCollaboration(EndDateForCollaboration, null);
+                DocumentsService.StartCollaboration(EndDateForCollaboration, null,Collaborators);
             }
-            catch (ArgumentNullException)
+            catch (ArgumentNullException ex)
             {
+                Assert.AreEqual("revision",ex.ParamName);
                 return;
             }
             
@@ -122,11 +132,74 @@ namespace Nato.Cms.Domain.Services.Tests
             MockDocumentCollaborationRepository.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()))
                 .Callback(() => saveMethodCalled = true);
            
-            DocumentsService.StartCollaboration(EndDateForCollaboration, Revision);
+            DocumentsService.StartCollaboration(EndDateForCollaboration, Revision,Collaborators);
 
             Assert.IsTrue(saveMethodCalled);
 
         }
 
+        /// <summary>
+        /// Test to ensure null collaborator list results in an exception being thrown
+        /// </summary>
+        [TestMethod]
+        public void StartCollaboration_EnsureCollaboratorsNotNull_ArugmentNullExceptionThrown()
+        {
+            try
+            {
+                DocumentsService.StartCollaboration(EndDateForCollaboration, Revision, null);
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("collaborators",ex.ParamName);
+                return;
+            }
+
+            Assert.Fail();
+        }
+
+
+        /// <summary>
+        /// Test to ensure empty list of collaborators throws an argument exception
+        /// </summary>
+        [TestMethod]
+        public void StartCollaboration_EnsureCollaboratorsListNotEmpty_ArgumentExcpetionThrown()
+        {
+
+            var collaborators = new List<Collaborator>();
+                     
+            try
+            {
+                DocumentsService.StartCollaboration(EndDateForCollaboration, Revision, collaborators);
+            }
+            catch (ArgumentException ex)
+            {
+                Assert.AreEqual("collaborators",ex.ParamName);
+                return;                
+            }
+
+            Assert.Fail();
+
+        }
+
+        /// <summary>
+        /// Ensure that collaborations can not be started where the end date is before todays date
+        /// </summary>
+        [TestMethod]
+        public void StartCollaboration_EndDateBeforeTodaysDate_ArgumentExceptionThrown()
+        {
+            var badDate = DateTime.UtcNow.Date.Subtract(new TimeSpan(1, 0, 0, 0));
+
+            try
+            {
+                DocumentsService.StartCollaboration(badDate, Revision, Collaborators);
+            }
+            catch (ArgumentException ex)
+            {
+                Assert.AreEqual("endDate",ex.ParamName);
+                return;
+            }
+
+            Assert.Fail();
+        }
     }
 }

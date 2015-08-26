@@ -295,21 +295,39 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="endDate">End date for the collaboration</param>
         /// <param name="revision">Revision to be collaborated on</param>
+        /// <param name="collaborators">People to collaborate on document</param>
         /// <returns>Created collaboration document</returns>
-        public DocumentCollaboration StartCollaboration(DateTime endDate,Revision revision)
+        public DocumentCollaboration StartCollaboration(DateTime endDate,Revision revision,IEnumerable<Collaborator>collaborators)
         {
-            if(revision==null)
-                throw new ArgumentNullException("revision");
-            if(revision.Status !=RevisionStatus.Draft)
-                throw new ArgumentException("Revision must be in draft to start collaboration");
-            
+            ValidateStartCollaborationParameters(endDate,revision, collaborators);
+
             var collaboration = new DocumentCollaboration(endDate, revision);
             collaboration.Revision.SetToUnderCollaboration();
-
+           
             GetRepository<DocumentCollaboration>()
                 .Save(collaboration);
 
             return collaboration;                       
+        }
+
+        /// <summary>
+        /// Ensures the values for starting a collaboration are valid
+        /// </summary>
+        /// <param name="endDate">End date of collaboration to be validated</param>
+        /// <param name="revision">Revision to be validated</param>
+        /// <param name="collaborators">Collaborators to be validated</param>
+        private static void ValidateStartCollaborationParameters(DateTime endDate,Revision revision, IEnumerable<Collaborator> collaborators)
+        {
+            if (endDate.Date < DateTime.UtcNow.Date)
+                throw new ArgumentException("Collaboration cannot be set to end before today","endDate");
+            if (revision == null)
+                throw new ArgumentNullException("revision");
+            if (revision.Status != RevisionStatus.Draft)
+                throw new ArgumentException("Revision must be in draft to start collaboration", "revision");
+            if (collaborators == null)
+                throw new ArgumentNullException("collaborators");
+            if (!collaborators.Any())
+                throw new ArgumentException("Cannot start collaboration without collaborators", "collaborators");
         }
     }
 }
