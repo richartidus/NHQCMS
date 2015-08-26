@@ -246,6 +246,43 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        [HttpPost]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [GroupSideBar("id", GroupIdSource.DocumentId)]
+        [ValidateAntiForgeryToken]
+        public ActionResult NewComment(NewCommentViewModel model)
+        {
+            var result = default(ActionResult);
+            var document = default(ChangeProposal);
+
+            try
+            {
+                document = GetRepository<ChangeProposal>().Get(model.DocumentId);
+
+                if (!ModelState.IsValid)
+                {
+                    throw new ModelStateException();
+                }
+
+                var classification = GetRepository<Classification>().Get(model.ClassificationId);
+                var releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId);
+                document.AddCommentSheet(GetCurrentUser().ParticipatingEntity, document.SubmittedTo().CurrentMeeting, classification, releasability);
+                //var documentRevisioner = new DocumentRevisioner(document, UnitOfWork, GetSharePointContext(), Logger);
+                //documentRevisioner.NewRevisionAtCurrentMeeting(classification, releasability, GetCurrentUser());
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("The requested Change Proposal could not be found.");
+            }
+            catch (ModelStateException)
+            {
+                PopulateNewCommentViewModelCommonFields(model, document);
+                result = View("NewComment", model);
+            }
+
+            return result;
+        }
+
         /// <summary>
         /// Populates NewCommentViewModel properties which are not sent back by the browser.
         /// </summary>
