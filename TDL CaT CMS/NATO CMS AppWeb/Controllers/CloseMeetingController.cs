@@ -38,9 +38,9 @@ namespace Nato.Cms.App.Web.Controllers
                 var viewModel = new CloseMeetingViewModel
                 {
                     Error = new List<string>(),
-                    Meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault(),
+                    Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id),
                     EndDate = DateTime.Today.ToShortDateString(),
-                    VotingPeriod = GetRepository<VotingPeriod>().Get(vp => vp.Meeting.Id == id).FirstOrDefault()
+                    VotingPeriod = GetRepository<VotingPeriod>().Get().FirstOrDefault(vp => vp.Meeting.Id == id)
                 };
                 returnable = View(viewModel);
             }
@@ -74,8 +74,10 @@ namespace Nato.Cms.App.Web.Controllers
                     viewModel.NewMeetingId = newMeeting.Id;
                     viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == oldMeeting);
                     viewModel.Meeting.Close();
-                    viewModel.VotingPeriod = DoesVotingPeriodExistForMeeting()
+                    viewModel.VotingPeriod = CreateVotingPeriodForMeeting(viewModel.Meeting.Id, viewModel.VotingPeriodEndDate, viewModel.VotingPeriodStartDate);
                     GetRepository<Meeting>().Save(viewModel.Meeting);
+                    newMeeting.Status = MeetingStatus.Open;
+                    GetRepository<Meeting>().Save(newMeeting);
                     result = View("Success", viewModel);
                 }
                 catch (Exception)
@@ -218,7 +220,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnValue = GetRepository<Meeting>().Get(meeting => meeting.Group.Id == m.Group.Id)
                     .Where(meeting => meeting.Status == MeetingStatus.Planned)
-                    .OrderBy(meeting => meeting.Number)
+                    .OrderBy(meeting => meeting.Start)
                     .First();
             });
 
@@ -265,33 +267,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Sets the End Date of the Meeting Voting Period.
-        /// </summary>
-        /// <param name="meetingId">The meeting that is being closed.</param>
-        /// <param name="endDate">The date to set the Meeting's Voting Period to.</param>
-        private void SetVotingPeriodEndDate(int meetingId, string endDate)
-        {
-            try
-            {
-                var votingPeriodForMeeting = GetRepository<VotingPeriod>()
-                .Get(vp => vp.Meeting.Id == meetingId)
-                .First();
-                var newEndDate = DateTime.Parse(endDate + " 23:59:59");
-                votingPeriodForMeeting.ChangePeriodEnd(newEndDate);
-                GetRepository<VotingPeriod>().Save(votingPeriodForMeeting);
-            }
-            catch (InvalidOperationException)
-            {
-                throw;
-            }
-            catch (FormatException)
-            {
-                throw;
-            }
-
-        }
-
-        /// <summary>
         /// Given a Meeting Id, close a meeting.
         /// - Check that all Meeting Actions are closed.
         /// - Check that all active Change Proposals have a Movement Record.
@@ -318,18 +293,29 @@ namespace Nato.Cms.App.Web.Controllers
         /// Determined whether a voting period exists for the current meeting.
         /// </summary>
         /// <param name="id">The id of the meeting</param>
+        /// <param name="endDate">The end date of the change proposal.</param>
+        /// <param name="startDate">The start date of the change proposal.</param>
         /// <returns>true if exists, else false</returns>
-        private bool DoesVotingPeriodExistForMeeting(int id)
+        private VotingPeriod CreateVotingPeriodForMeeting(int id, string endDate, string startDate)
         {
+            var returnValue = default(VotingPeriod);
+            var start = DateTime.Parse(startDate);
+            var end = DateTime.Parse(endDate);
             var votingPeriod = GetRepository<VotingPeriod>().Get(vp => vp.Meeting.Id == id);
             if (votingPeriod.Count() > uint.MinValue)
             {
-                return true;
+                returnValue = votingPeriod.FirstOrDefault();
+                returnValue.ChangePeriodStart(start);
+                returnValue.ChangePeriodEnd(end);
             }
             else
             {
-                return false;
+                returnValue = new VotingPeriod(start, end, id);
             }
+            returnValue.ActivatePeriod();
+            GetRepository<VotingPeriod>().Save(returnValue);
+
+            return returnValue;
         }
 
         /// <summary>

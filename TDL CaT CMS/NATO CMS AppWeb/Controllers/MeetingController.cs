@@ -90,9 +90,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The view model to pass to the base New method.</param>
         /// <returns>Result of inherited classes New method.</returns>
-        [RequireUserInGroup("id", GroupIdSource.GroupId, Account.Roles.Manager)]
         [HttpPost]
         [GroupSideBar("id")]
+        [RequireUserInGroup("id", GroupIdSource.GroupId, Account.Roles.Manager)]
         public override ActionResult New(MeetingViewModel model)
         {
             model.MeetingState = MeetingStatus.Planned;
