@@ -694,6 +694,7 @@
     <Compile Include="Migrations\201508110946556_AddAbbreviationToCommunity.cs" />
     <Compile Include="Migrations\201508110946556_AddAbbreviationToCommunity.Designer.cs">
       <DependentUpon>201508110946556_AddAbbreviationToCommunity.cs</DependentUpon>
+      </Compile>
     <Compile Include="Migrations\201508061521367_AddDocumentCollaboration.cs" />
     <Compile Include="Migrations\201508061521367_AddDocumentCollaboration.Designer.cs">
       <DependentUpon>201508061521367_AddDocumentCollaboration.cs</DependentUpon>
