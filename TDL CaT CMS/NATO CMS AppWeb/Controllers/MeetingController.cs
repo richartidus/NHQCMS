@@ -87,6 +87,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Ovveride the New method so we can use attributes on it.
         /// Sets the meeting status to planned and then proceeds to save.
+        /// If the meeting end date is less than or equal to the current time then the meeting <see cref="Status"/>
+        /// is set to Closed. Else, the meeting is set to Planned.
         /// </summary>
         /// <param name="model">The view model to pass to the base New method.</param>
         /// <returns>Result of inherited classes New method.</returns>
@@ -95,7 +97,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroup("id", GroupIdSource.GroupId, Account.Roles.Manager)]
         public override ActionResult New(MeetingViewModel model)
         {
-            model.MeetingState = MeetingStatus.Planned;
+            model.MeetingState = model.End.Date <= DateTime.UtcNow.Date ? MeetingStatus.Closed : MeetingStatus.Planned;
             return base.New(model);
         }
 
