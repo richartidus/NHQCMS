@@ -70,6 +70,12 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             m_changeProposalView.Comments =
                 comments.OrderByDescending(c => c.MeetingNumber).ThenByDescending(c => c.AcceptedDate).ThenBy(c => c.Originator);
+
+            if (m_changeProposalView.Comments.Any(comment =>
+                comment.LatestRevisionStatus == RevisionStatus.Draft || comment.LatestRevisionStatus == RevisionStatus.ApprovalPending))
+            {
+                m_changeProposalView.HasDraftCommentSheet = true;
+            }
         }
 
         private List<MovementViewModel> ConvertMovementsToViewModels(ChangeProposal changeProposal)
@@ -97,6 +103,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 {
                     var commentViewModel = new CommentSheetViewModel()
                     {
+                        Id = comment.Id,
                         MeetingNumber = comment.GetLatestRevision().Meeting.Number,
                         Originator = comment.Originator.Abbreviation,
                         AcceptedDate = comment.GetLatestRevision().ApprovedDate,
@@ -107,6 +114,25 @@ namespace Nato.Cms.App.Web.Models.Documents
                     if (comment.GetLatestRevision().File != null)
                     {
                         commentViewModel.FileId = comment.GetLatestRevision().File.Id;
+                    }
+                    comments.Add(commentViewModel);
+                }
+                else if (comment.GetDraft() != null
+                    && comment.UserCanWorkWithDrafts(m_User.CmsUser))
+                {
+                    var commentViewModel = new CommentSheetViewModel()
+                    {
+                        Id = comment.Id,
+                        MeetingNumber = comment.GetDraft().Meeting.Number,
+                        Originator = comment.Originator.Abbreviation,
+                        AcceptedDate = comment.GetDraft().ApprovedDate,
+                        Title = comment.DocumentNumber,
+                        LatestRevisionStatus = comment.GetDraft().Status
+                    };
+
+                    if (comment.GetDraft().File != null)
+                    {
+                        commentViewModel.FileId = comment.GetDraft().File.Id;
                     }
                     comments.Add(commentViewModel);
                 }

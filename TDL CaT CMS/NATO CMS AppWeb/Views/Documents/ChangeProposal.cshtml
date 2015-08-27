@@ -1,3 +1,4 @@
+@using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.ChangeProposalViewModel
 
 @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "__AjaxAntiForgeryForm" }))
@@ -136,12 +137,18 @@
                         <td>@Html.DisplayFor(m => comment.Originator)</td>
                         <td>@Html.DisplayFor(m => comment.AcceptedDate)</td>
                         <td>@Html.DisplayFor(m => comment.Title)</td>
-                        <td>@Html.DisplayFor(m => comment.LatestRevisionStatus)</td>
+                        <td>
+                            @Html.DisplayFor(m => comment.LatestRevisionStatus)
+                            @if (comment.LatestRevisionStatus == RevisionStatus.Draft || comment.LatestRevisionStatus == RevisionStatus.ApprovalPending)
+                            {
+                                @Html.ActionLink("Details", "Document", new { id = comment.Id }, new { @class = "btn btn-default btn-xs" })
+                            }
+                        </td>
                     </tr>
                 }
             </tbody>
             <tfoot>
-                @if (Model.IsFromOriginator)
+                @if (!Model.HasDraftCommentSheet && Model.IsFromOriginator)
                 {
                     <tr>
                         <td colspan="5">
@@ -180,7 +187,7 @@
                     }
                 </tbody>
                 <tfoot>
-                    @if (Model.IsFromOriginator)
+                    @if (!Model.HasDraftCommentSheet && Model.IsFromOriginator)
                     {
                         <tr>
                             <td colspan="5">

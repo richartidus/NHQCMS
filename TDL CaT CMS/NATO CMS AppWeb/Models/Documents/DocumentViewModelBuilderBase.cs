@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         protected Document m_Document;
-        private SystemUser m_User;
+        protected SystemUser m_User;
         protected DocumentViewModel m_ViewModel;
         protected ClientContext m_sharePointContext;
         protected UnitOfWork m_unitOfWork;

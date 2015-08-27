@@ -192,5 +192,15 @@ namespace Nato.Cms.Models.Domain
         }
 
         protected abstract void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt);
+
+        /// <summary>
+        /// Checks if a user can work with draft documents.
+        /// </summary>
+        /// <param name="user">The user to check if they can work with drafts of this document.</param>
+        /// <returns>True if the user can work with drafts of the document, false otherwise.</returns>
+        public bool UserCanWorkWithDrafts(User user)
+        {
+            return user.GetParticipatingEntity().Id == Originator.Id;
+        }
     }
 }
