@@ -19,16 +19,6 @@ namespace Nato.Cms.App.Web.Filters
         string MeetingId { get; set; }
 
         /// <summary>
-        /// Access to the Database.
-        /// </summary>
-        UnitOfWork Repository;
-
-        /// <summary>
-        /// Access to the current user.
-        /// </summary>
-        SystemUser User;
-
-        /// <summary>
         /// In order to check the Releasability for a component relating to the Meeting Management, the Meeting is required.
         /// </summary>
         public EnforceManageMeetingReleasability(string meetingId)
@@ -38,10 +28,6 @@ namespace Nato.Cms.App.Web.Filters
                 throw new NullReferenceException();
             }
 
-            var kernel = NinjectHelper.GetDbResolverWithTransientScope();
-            Repository = kernel.Get<UnitOfWork>();
-            User = SystemUser
-                .GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), Repository);
             MeetingId = meetingId;
         }
 
@@ -52,14 +38,19 @@ namespace Nato.Cms.App.Web.Filters
         /// <param name="filterContext">The action that is currently executing.</param>
         public override void OnActionExecuting(ActionExecutingContext filterContext)
         {
+            var kernel = NinjectHelper.GetDbResolverWithTransientScope();
+            var repository = kernel.Get<UnitOfWork>();
+            var user = SystemUser
+                .GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), repository);
+
             var meetingId = Convert.ToInt32(filterContext.Controller.ValueProvider.GetValue(MeetingId).AttemptedValue);
-            Repository.GetRepository<AgendaReleasability>()
+            repository.GetRepository<AgendaReleasability>()
                 .Get(ar => ar.Meeting.Id == meetingId)
                 .ToList()
                 .ForEach(ar =>
                 {
-                    var theReleasability = Repository.GetRepository<Releasability>().Get().FirstOrDefault(r => r.Id == ar.Id);
-                    if (!User.Nationality.IsInReleasability(theReleasability))
+                    var theReleasability = repository.GetRepository<Releasability>().Get().FirstOrDefault(r => r.Id == ar.Id);
+                    if (!user.Nationality.IsInReleasability(theReleasability))
                     {
                         var errorAlert = new ErrorAlertView
                         {
