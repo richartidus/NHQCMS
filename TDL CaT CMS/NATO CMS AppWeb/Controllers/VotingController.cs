@@ -124,28 +124,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         #region Getters
-        /// <summary>
-        /// New Voting Period View
-        /// </summary>
-        /// <param name="groupId"></param>
-        /// <returns></returns>
-        [HttpGet]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
-        [GroupSideBar("groupId")]
-        public ActionResult NewVotingPeriod(int groupId)
-        {
-            Group group = GetRepository<Group>().Get(groupId);
-            var meetings = CreateMeetingSelectList(group);
-
-
-            if (!meetings.Any())
-                ModelState.AddModelError("", "No current or planned meetings to create voting period for");
-
-
-            VotingPeriodViewModel model = new VotingPeriodViewModel { Meetings = meetings, StartDate = DateTime.UtcNow, EndDate = DateTime.UtcNow.AddDays(1), GroupName = group.Name };
-
-            return View("NewVotingPeriod", model);
-        }
 
         private SelectList CreateMeetingSelectList(Group @group)
         {
@@ -294,39 +272,6 @@ namespace Nato.Cms.App.Web.Controllers
         #endregion
 
         #region PostBacks
-        /// <summary>
-        /// create a New Voting Period from data returned from the View
-        /// </summary>
-        /// <param name="model"></param>
-        /// <returns></returns>
-        [HttpPost]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
-        [ValidateAntiForgeryToken]
-        [GroupSideBar("groupId")]
-        public ActionResult NewVotingPeriod([Bind(Exclude = "Id")]VotingPeriodViewModel model)
-        {
-            ActionResult result = View("NewVotingPeriod", model);
-
-            VerifyRestraints(model);
-
-            if (ModelState.IsValid)
-            {
-                VotingPeriod period = ConvertToVotingPeriodDomainModel(model);
-                var meeting = GetRepository<Meeting>().Get(model.MeetingId);
-                GetRepository<VotingPeriod>().Save(period);
-
-                result = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = model.GroupId });
-            }
-            else
-            {
-                var group = GetRepository<Group>().Get(model.GroupId);
-                model.GroupName = group.Name;
-                model.Meetings = CreateMeetingSelectList(group);
-            }
-
-            return result;
-        }
-
         /// <summary>
         /// Update the Voting Period with the data from the View
         /// </summary>
