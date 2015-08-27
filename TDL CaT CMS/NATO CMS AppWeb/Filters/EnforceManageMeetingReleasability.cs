@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Filters
                 .ToList()
                 .ForEach(ar =>
                 {
-                    var theReleasability = repository.GetRepository<Releasability>().Get().FirstOrDefault(r => r.Id == ar.Id);
+                    var theReleasability = repository.GetRepository<Releasability>().Get().FirstOrDefault(r => r.Id == ar.Releasability.Id);
                     if (!user.Nationality.IsInReleasability(theReleasability))
                     {
                         var errorAlert = new ErrorAlertView
