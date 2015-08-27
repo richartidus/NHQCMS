@@ -265,7 +265,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
-                var releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId);
+                var releasability = GetRepository<Releasability>().Get((int) model.ReleasabilityId);
 
                 var commentRevision = document.RaiseCommentSheet(GetCurrentUser().CmsUser.Nationality,
                     document.SubmittedTo().CurrentMeeting, classification, releasability,
@@ -281,6 +281,12 @@ namespace Nato.Cms.App.Web.Controllers
             catch (ModelStateException)
             {
                 PopulateNewCommentViewModelCommonFields(model, document);
+                result = View("NewComment", model);
+            }
+            catch (CannotReviseDocumentException exception)
+            {
+                PopulateNewCommentViewModelCommonFields(model, document);
+                ModelState.AddModelError(string.Empty, exception.Message);
                 result = View("NewComment", model);
             }
 
