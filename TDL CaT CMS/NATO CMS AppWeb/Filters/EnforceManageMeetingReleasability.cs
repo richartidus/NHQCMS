@@ -36,7 +36,7 @@ namespace Nato.Cms.App.Web.Filters
         /// contexts result to the error alert.
         /// </summary>
         /// <param name="filterContext">The action that is currently executing.</param>
-        public override void OnActionExecuting(ActionExecutingContext filterContext)
+        public override void OnAuthorization(AuthorizationContext filterContext)
         {
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var repository = kernel.Get<UnitOfWork>();
@@ -61,7 +61,6 @@ namespace Nato.Cms.App.Web.Filters
                         filterContext.Result = errorAlert.ErrorViewResult;
                     }
                 });
-
         }
     }
 }
