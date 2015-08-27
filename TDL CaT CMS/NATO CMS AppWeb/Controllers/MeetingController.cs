@@ -85,7 +85,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Ovveride the New method so we can use attributes on it.
+        /// Override the New method so we can use attributes on it.
         /// Sets the meeting status to planned and then proceeds to save.
         /// If the meeting end date is less than or equal to the current time then the meeting <see cref="Status"/>
         /// is set to Closed. Else, the meeting is set to Planned.
