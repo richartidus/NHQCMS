@@ -123,12 +123,45 @@ namespace Nato.Cms.Models.Domain
         public CommentSheet GetLatestCommentSheet(DocumentOwner documentOwner, Meeting meeting)
         {
             var documentOwnerCommentSheets = CommentSheets
-                .Where(commentSheet => commentSheet.Originator.Id == documentOwner.Id 
-                    && commentSheet.GetLatestRevision() != null
-                    && commentSheet.GetLatestRevision().Meeting.Id == meeting.Id
+                .Where(commentSheet =>
+                    commentSheet.Originator.Id == documentOwner.Id
+                    && commentSheet.GetLatestPublishedRevision() != null
+                    && commentSheet.GetLatestPublishedRevision().Meeting.Id == meeting.Id
                     && commentSheet.DocumentNumber.Contains(DocumentNumber));
 
             return documentOwnerCommentSheets.FirstOrDefault();
+        }
+
+        public Revision RaiseCommentSheet(DocumentOwner documentOwner, Meeting meeting, Classification classification, Releasability releasability, CapabilityTeamDocumentType documentType)
+        {
+            var latestCommentSheet = GetLatestCommentSheet(documentOwner, meeting);
+            if (latestCommentSheet == null)
+            {
+                latestCommentSheet = new CommentSheet(GetNewCommentSheetNumber(documentOwner, meeting), documentOwner, documentType)
+                {
+                    Title = Title
+                };
+                CommentSheets.Add(latestCommentSheet);
+            }
+
+            var newRevision = latestCommentSheet.NewRevision(meeting, classification, releasability);
+            return newRevision;
+        }
+
+        /// <summary>
+        /// Generates the document number for a new comment sheet (not a comment sheet revision).
+        /// </summary>
+        /// <param name="originator">The owner raising the comment sheet.</param>
+        /// <param name="meetingRaisedAt">The meeting the comment sheet is being raised at.</param>
+        /// <returns>New comment sheet number for the current published revision of the Change Proposal.</returns>
+        private string GetNewCommentSheetNumber(DocumentOwner originator, Meeting meetingRaisedAt)
+        {
+            var commentSheetNumber = string.Format("{0}-{1}-C-M{2}",
+                GetLatestPublishedRevision().RevisionNumberName,
+                originator.Abbreviation,
+                meetingRaisedAt.Number);
+
+            return commentSheetNumber;
         }
     }
 }

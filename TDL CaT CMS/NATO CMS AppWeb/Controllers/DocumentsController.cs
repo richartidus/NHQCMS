@@ -267,9 +267,12 @@ namespace Nato.Cms.App.Web.Controllers
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
                 var releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId);
 
-                var commentorService = new ChangeProposalCommentor(document, UnitOfWork);
-                var commentSheetRevision = commentorService.NewCommentSheet(GetCurrentUser().ParticipatingEntity, document.SubmittedTo().CurrentMeeting, classification, releasability);
-                result = RedirectToAction("Document", new { id = commentSheetRevision.Document.Id });
+                var commentRevision = document.RaiseCommentSheet(GetCurrentUser().CmsUser.Nationality,
+                    document.SubmittedTo().CurrentMeeting, classification, releasability,
+                    GetRepository<CapabilityTeamDocumentType>().GetCommentSheetType());
+
+                GetRepository<ChangeProposal>().Save(document);
+                result = RedirectToAction("Document", new { id = commentRevision.Document.Id });
             }
             catch (EntityNotFoundException)
             {
