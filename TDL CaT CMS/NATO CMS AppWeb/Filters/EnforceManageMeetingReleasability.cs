@@ -11,7 +11,7 @@ using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Filters
 {
-    public class EnforceManageMeetingReleasability : ActionFilterAttribute
+    public class EnforceManageMeetingReleasability : AuthorizeAttribute
     {
         /// <summary>
         /// The Meeting Id, used to get the Releasability for a meeting.
