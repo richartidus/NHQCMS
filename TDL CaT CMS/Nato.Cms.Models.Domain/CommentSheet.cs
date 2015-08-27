@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -27,7 +28,10 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public override string DocumentNumber
         {
-            get {return Title; }
+            get
+            {
+                return string.Format("{0}", DocumentNumberBase);
+            }
         }
 
         protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
