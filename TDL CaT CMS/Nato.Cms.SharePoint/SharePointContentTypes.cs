@@ -29,6 +29,12 @@ namespace Nato.Cms.SharePoint
             new SharePointContentTypes("0x010100A4227B11226946D3AE103A1282F39DF300471F83D7744A4CEAAB493A23C4F6C944");
 
         /// <summary>
+        /// Content type of Comment Sheets.
+        /// </summary>
+        public static readonly SharePointContentTypes COMMENT_SHEET =
+            new SharePointContentTypes("0x010100A4227B11226946D3AE103A1282F39DF3004637D9AD934D44AE896B15AF4608E5EA");
+
+        /// <summary>
         /// Creates a new SharePoint Content Type.
         /// </summary>
         /// <param name="contentTypeId">The ID of the content type within SharePoint.</param>
