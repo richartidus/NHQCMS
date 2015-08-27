@@ -92,21 +92,21 @@ namespace Nato.Cms.App.Web.Models.Documents
             var comments = new List<CommentSheetViewModel>();
             foreach (var comment in commentSheets)
             {
-                if (comment.GetLatestPublishedRevision() != null 
-                    && comment.GetLatestPublishedRevision().Status == RevisionStatus.Approved)
+                if (comment.GetLatestRevision() != null 
+                    && comment.GetLatestRevision().Status == RevisionStatus.Approved)
                 {
                     var commentViewModel = new CommentSheetViewModel()
                     {
-                        MeetingNumber = comment.GetLatestPublishedRevision().Meeting.Number,
+                        MeetingNumber = comment.GetLatestRevision().Meeting.Number,
                         Originator = comment.Originator.Abbreviation,
-                        AcceptedDate = comment.GetLatestPublishedRevision().ApprovedDate,
+                        AcceptedDate = comment.GetLatestRevision().ApprovedDate,
                         Title = comment.DocumentNumber,
-                        LatestRevisionStatus = comment.GetLatestPublishedRevision().Status
+                        LatestRevisionStatus = comment.GetLatestRevision().Status
                     };
 
-                    if (comment.GetLatestPublishedRevision().File != null)
+                    if (comment.GetLatestRevision().File != null)
                     {
-                        commentViewModel.FileId = comment.GetLatestPublishedRevision().File.Id;
+                        commentViewModel.FileId = comment.GetLatestRevision().File.Id;
                     }
                     comments.Add(commentViewModel);
                 }

@@ -77,11 +77,11 @@ namespace Nato.Cms.App.Web.Controllers
                 ChangeProposalNumber = document.DocumentNumber,
                 Title = document.Title,
                 Section = document.CurrentSection()!=null ? document.CurrentSection().Name : "-",
-                DateSubmitted = document.GetLatestPublishedRevision().ApprovedDate,
+                DateSubmitted = document.GetLatestRevision().ApprovedDate,
                 SubmittingNation = document.Originator.Abbreviation,
-                MeetingSubmittedAtId = document.GetLatestPublishedRevision().Meeting.Id,
-                MeetingNumber = document.GetLatestPublishedRevision().Meeting.Number,
-                Classification = document.GetLatestPublishedRevision().Classification.Name
+                MeetingSubmittedAtId = document.GetLatestRevision().Meeting.Id,
+                MeetingNumber = document.GetLatestRevision().Meeting.Number,
+                Classification = document.GetLatestRevision().Classification.Name
             };
         }
 

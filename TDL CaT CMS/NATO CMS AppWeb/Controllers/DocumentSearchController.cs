@@ -63,12 +63,12 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Id = paper.Id,
                 DocumentNumber = paper.DocumentNumber,    
-                DateSubmitted = paper.GetLatestPublishedRevision().ApprovedDate != null ? paper.GetLatestPublishedRevision().ApprovedDate.Value.Date : DateTime.MinValue,
+                DateSubmitted = paper.GetLatestRevision().ApprovedDate != null ? paper.GetLatestRevision().ApprovedDate.Value.Date : DateTime.MinValue,
                 DocumentType = paper.Type.Name,
-                MeetingNumber = paper.GetLatestPublishedRevision().Meeting.Number,
-                MeetingSubmittedAtId = paper.GetLatestPublishedRevision().Meeting.Id,
+                MeetingNumber = paper.GetLatestRevision().Meeting.Number,
+                MeetingSubmittedAtId = paper.GetLatestRevision().Meeting.Id,
                 SubmittingNation = paper.Originator.Abbreviation,
-                Classification = paper.GetLatestPublishedRevision().Classification.Name
+                Classification = paper.GetLatestRevision().Classification.Name
             };
         }
 

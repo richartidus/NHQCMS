@@ -61,7 +61,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_logger = logger;
             m_ViewModel = ConstructViewModel();
 
-            m_latestRevision = m_Document.GetLatestPublishedRevision() ?? m_Document.GetDraft();
+            m_latestRevision = m_Document.GetLatestRevision() ?? m_Document.GetDraft();
             if (m_latestRevision == null)
             {
                 throw new NoRevisionsException("Document contains no published or draft revisions.");

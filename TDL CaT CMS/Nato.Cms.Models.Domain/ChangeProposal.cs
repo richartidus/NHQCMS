@@ -125,8 +125,8 @@ namespace Nato.Cms.Models.Domain
             var documentOwnerCommentSheets = CommentSheets
                 .Where(commentSheet =>
                     commentSheet.Originator.Id == documentOwner.Id
-                    && commentSheet.GetLatestPublishedRevision() != null
-                    && commentSheet.GetLatestPublishedRevision().Meeting.Id == meeting.Id
+                    && commentSheet.GetLatestRevision() != null
+                    && commentSheet.GetLatestRevision().Meeting.Id == meeting.Id
                     && commentSheet.DocumentNumber.Contains(DocumentNumber));
 
             return documentOwnerCommentSheets.FirstOrDefault();
@@ -157,7 +157,7 @@ namespace Nato.Cms.Models.Domain
         private string GetNewCommentSheetNumber(DocumentOwner originator, Meeting meetingRaisedAt)
         {
             var commentSheetNumber = string.Format("{0}-{1}-C-M{2}",
-                GetLatestPublishedRevision().RevisionNumberName,
+                GetLatestRevision().RevisionNumberName,
                 originator.Abbreviation,
                 meetingRaisedAt.Number);
 
