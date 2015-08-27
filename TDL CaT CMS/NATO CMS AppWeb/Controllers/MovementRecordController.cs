@@ -30,9 +30,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// If no Meeting Id is supplied to the Index route, then the user is redirected to the latest meeting.
         /// </summary>
-        /// <param name="id">Meeting Id.</param>
+        /// <param name="id">Group Id.</param>
         /// <returns>Returns the Movement Record for the given meeting via the <see cref="MovementRecord"/> action.</returns>
-        [EnforceManageMeetingReleasability("id")]
         public ActionResult Index(int groupId)
         {
             var newestMeetingForGroup = GetRepository<Meeting>()
