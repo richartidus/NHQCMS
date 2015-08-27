@@ -69,8 +69,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     var newRevision = m_document.NewRevision(currentMeeting, classification, releasability);
                     documentRepository.Save(m_document);
 
-                    var latestDraftStream = GetDraftStreamOfRevision(m_document.GetLatestRevision());
-                    m_documentSharePointConnector.CheckInDraft(newRevision, DocumentSharePointConnector.GetDraftFileName(m_document.GetLatestRevision().File),
+                    var latestDraftStream = GetDraftStreamOfRevision(m_document.GetLatestPublishedRevision());
+                    m_documentSharePointConnector.CheckInDraft(newRevision, DocumentSharePointConnector.GetDraftFileName(m_document.GetLatestPublishedRevision().File),
                         latestDraftStream, "", m_unitOfWork, author);
 
                     transaction.Commit();

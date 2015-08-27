@@ -143,10 +143,21 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Used to find the latest version of a Document for displaying in the Reference view.
+        /// Gets the latest revision (of any status) of the document.
+        /// </summary>
+        /// <returns>The latest revision of the document if one exists.</returns>
+        public Revision GetLatestRevision()
+        {
+            return Revisions
+                .OrderByDescending(revision => revision.RevisionNumber)
+                .FirstOrDefault();
+        }
+
+        /// <summary>
+        /// Used to find the latest published version of a Document for displaying in the Reference view.
         /// </summary>
         /// <returns></returns>
-        public Revision GetLatestRevision()
+        public Revision GetLatestPublishedRevision()
         {
             Revision latestRevision = default(Revision);
             var publishedRevisions = GetPublishedRevisions();

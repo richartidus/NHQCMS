@@ -594,8 +594,8 @@ namespace Nato.Cms.App.Web.Controllers
             var matchingReferences = publishedGroupDocuments
                 .Select(document => new AgendaReferenceViewModel()
                     {
-                        RevisionId = document.GetLatestRevision().Id,
-                        RevisionName = document.GetLatestRevision().File.Name
+                        RevisionId = document.GetLatestPublishedRevision().Id,
+                        RevisionName = document.GetLatestPublishedRevision().File.Name
                     });
             matchingReferences = matchingReferences.OrderBy(r => r.RevisionName);
             return Json(matchingReferences, JsonRequestBehavior.AllowGet);
