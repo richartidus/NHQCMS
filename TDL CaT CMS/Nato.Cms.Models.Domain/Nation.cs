@@ -93,6 +93,16 @@ namespace Nato.Cms.Models.Domain
         public virtual ICollection<Releasability> Releasabilities { get; set; }
 
         /// <summary>
+        /// Checks to see if this nationality belongs to the passed releasability.
+        /// </summary>
+        /// <param name="releasability">The releasability to check if this nation is a part of.</param>
+        /// <returns>True if the nation is in the releasability, false otherwise.</returns>
+        public bool IsInReleasability(Releasability releasability)
+        {
+            return releasability.Communities.Contains(Community) || releasability.Nations.Contains(this);
+        }
+
+        /// <summary>
         /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
         /// </summary>
         protected Nation():this(string.Empty)
@@ -105,5 +115,14 @@ namespace Nato.Cms.Models.Domain
         /// <param name="id">database id of the nation</param>
         public Nation(string name,int id= default(int)):base(name,ABBREVIATION_LENGTH, ABBREVIATION_LENGTH_TYPE, VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, VALID_NAME_CHARACTERS_REGULAR_EXPRESSION,id)
         {}
+
+        /// <summary>
+        /// Returns the nations name.
+        /// </summary>
+        /// <returns>The name of the nation.</returns>
+        public override string ToString()
+        {
+            return Name;
+        }
     }
 }

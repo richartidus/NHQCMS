@@ -79,7 +79,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_ViewModel.Title = m_Document.Title;
             m_ViewModel.DocumentNumber = GetDocumentNumber();
             m_ViewModel.SecurityClassification = m_latestRevision.Classification.Name;
-            m_ViewModel.Releasability = m_latestRevision.Releasability.Name;
+            m_ViewModel.Releasability = m_latestRevision.Releasability.DisplayName;
             AddRevisionsToViewModel();
             AddDraftsToViewModel();
         }

@@ -54,12 +54,12 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionModelSaving_Test()
         {
             var testViewModels = new[]{
-                new CommunityViewModel { Name = "EAPC" },
-                new CommunityViewModel { Name = "PfP" }
+                new CommunityViewModel { Name = "European Atlantic Partnership Council", Abbreviation = "EAPC"},
+                new CommunityViewModel { Name = "Partnership for Peace", Abbreviation = "PfP" }
             };
 
             var mockContext = UnitOfWorkMocker.MockCommunitySetup();
-            var passedObject = new Community("TemporaryName"); //Will hold the object passed to repository.Save()
+            var passedObject = new Community("TemporaryName", "Abbrev"); //Will hold the object passed to repository.Save()
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
 
             //When m_repository.Save is called using a Community object, run the callback.
@@ -86,13 +86,13 @@ namespace Nato.Cms.App.Web.Tests
         public void UpdateActionModelSaving_Test()
         {
             var testViewModels = new[]{
-                new CommunityViewModel { Id = 1, Name = "EAPC" },
-                new CommunityViewModel { Id = 2, Name = "PfP" }
+                new CommunityViewModel { Name = "European Atlantic Partnership Council", Abbreviation = "EAPC"},
+                new CommunityViewModel { Name = "Partnership for Peace", Abbreviation = "PfP" }
             };
 
             var mockRepository = UnitOfWorkMocker.MockCommunitySetup();
                 var mockUnitOfWork=UnitOfWorkMocker.MockUnitOfWork();
-            var passedObject = new Community("TemporaryName"); //Will hold the object passed to repository.Save()
+            var passedObject = new Community("TemporaryName", "Abbrev"); //Will hold the object passed to repository.Save()
 
             //When m_repository.Save is called using a Community object, run the callback.
             //Callback captures parameter passed to m_repository.Save and stores it in local variable.

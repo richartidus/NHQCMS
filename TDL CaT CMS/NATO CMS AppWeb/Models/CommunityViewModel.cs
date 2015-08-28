@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -21,5 +22,12 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required, MaxLength(60)]
         public string Name { get; set; }
+
+        /// <summary>
+        /// The abbreviation of the community.
+        /// </summary>
+        [Required]
+        [MaxLength(Community.ABBREVIATION_MAX_LENGTH, ErrorMessage = "Abbreviation cannot exceed {1} characters.")]
+        public string Abbreviation { get; set; }
     }
 }

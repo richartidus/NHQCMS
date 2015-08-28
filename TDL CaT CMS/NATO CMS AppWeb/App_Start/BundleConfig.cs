@@ -48,7 +48,7 @@ namespace Nato.Cms.App.Web
             bundles.Add(new ScriptBundle("~/bundles/bootstrap").Include(
                 "~/Scripts/bootstrap.js"));
             bundles.Add(new StyleBundle("~/Content/bootstrap").IncludeWithCssRewriteUrlTransform(
-                "~/Content/bootstrap.min.css"));
+                "~/Content/bootstrap.css"));
 
             bundles.Add(new StyleBundle("~/Content/css").IncludeWithCssRewriteUrlTransform(
                 "~/Content/site.css"));
@@ -85,6 +85,8 @@ namespace Nato.Cms.App.Web
             bundles.Add(new ScriptBundle("~/bundles/bootstraptoggle")
                 .Include("~/Scripts/bootstrap-toggle.js"));
 
+            bundles.Add(new ScriptBundle("~/bundles/editors").Include(
+                "~/Scripts/Editors/*.js"));
         }
     }
 }

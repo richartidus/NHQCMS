@@ -267,7 +267,7 @@ namespace Nato.Cms.App.Web.Controllers
             Response.Add(new XElement("DocumentName", actionItemResponse.Revision.Document.Title));
             Response.Add(new XElement("FileName", actionItemResponse.Revision.File.Name));
             Response.Add(new XElement("Classification", actionItemResponse.Revision.Document.Classification.Name));
-            Response.Add(new XElement("Releasability", actionItemResponse.Revision.Document.Releasability.Name));
+            Response.Add(new XElement("Releasability", actionItemResponse.Revision.Document.Releasability.DisplayName));
             Response.Add(new XElement("MeetingSubmitted", actionItemResponse.MeetingActionItem.MeetingId));
             return Response;
         }

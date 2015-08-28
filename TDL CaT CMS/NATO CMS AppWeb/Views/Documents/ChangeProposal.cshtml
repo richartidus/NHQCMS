@@ -242,12 +242,16 @@
     </div>
 </div>
 
+@if (Model.IsGroupManager)
+{
+    <script>
+        $(document).ready(function () {
+            $('#newMovementBody').load("@Url.Action("UpdateMovementHistory", "Movements", new { Id = Model.Id })");
+        });
+    </script>
+}
 
 <script>
-    $(document).ready(function () {
-        $('#newMovementBody').load("@Url.Action("UpdateMovementHistory", "Movements", new { Id = Model.Id })");
-    });
-
     $('#addNewMovementRecord').on("click", function ($modal) {
         var form = $('#__AjaxAntiForgeryForm');
         var token = $('input[name="__RequestVerificationToken"]', form).val();

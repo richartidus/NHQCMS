@@ -15,6 +15,9 @@ namespace Nato.Cms.Data.ModelMapping
             Property(f => f.UploadedDate).IsRequired();
             HasRequired(f => f.Type);
             Ignore(f => f.FullFileName);
+
+            //Maps the Revision navigation property to the revision the file belongs to.
+            HasOptional(file => file.Revision).WithOptionalPrincipal(revision => revision.File);
         }
     }
 }

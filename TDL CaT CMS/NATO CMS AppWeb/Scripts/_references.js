@@ -68,3 +68,4 @@
 /// <reference path="../content/wysibb/preset/phpbb3.js" />
 /// <reference path="helpers/ajaxhelpers.js" />
 /// <reference path="bootstrap-toggle.js" />
+/// <reference path="editors/ReleasabilityMembersEditor.js" />
