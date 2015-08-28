@@ -36,30 +36,8 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration
             return standardDocument;
         }
 
-        public static AgendaWordDocument CreateZipArchiveAgendaDocument(Agenda agenda, Dictionary<string, string> zipFileResourceLocations)
-        {
-            //AgendaDocumentBodyWriterSetUpParameters setUpParameters = new AgendaDocumentBodyWriterSetUpParameters();
-
-            //WordprocessingDocumentFacade wordDocument = new WordprocessingDocumentFacade();
-            //setUpParameters.MeetingActionWriter = new HyperlinkedAgendaMeetingActionWriter(agenda, wordDocument);
-            //setUpParameters.AgendaItemWriter = new StandardAgendaItemWriter();
-            //setUpParameters.ReferenceWriter = new HyperlinkedAgendaReferenceWriter(agenda, wordDocument, zipFileResourceLocations);
-            //setUpParameters.SectionHeaderWriter = new StandardAgendaSectionHeaderWriter();
-            //AgendaDocumentBodyWriter documentBodyWriter = new AgendaDocumentBodyWriter(setUpParameters);
-
-            //IWordDocumentStyler styler = new ZipFolderAgendaDocumentStyler();
-            //string documentName = DetermineWordFileName(agenda);
-            //AgendaWordDocument standardDocument = new AgendaWordDocument(agenda, documentName, styler, documentBodyWriter, wordDocument);
-            //standardDocument.WriteAgendaDocument();
-
-            //return standardDocument;
-
-            throw new NotImplementedException();
-        }
-
         private static string DetermineWordFileName(Agenda agenda)
         {
-
             string meetingNumber = agenda.Meeting.Number.ToString();
 
             return DetermineWordFileName(meetingNumber, agenda.Meeting.Group);
