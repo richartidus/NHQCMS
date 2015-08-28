@@ -15,7 +15,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration
     public static class AgendaDocumentFactory
     {
 
-        public static AgendaWordDocument CreateStandardAgendaDocument(Agenda agenda, IEnumerable<MeetingActionItem> meetingActionItem)
+        public static AgendaWordDocument CreateStandardAgendaDocument(Agenda agenda, string releasability, IEnumerable<MeetingActionItem> meetingActionItem)
         {
 
             AgendaDocumentBodyWriterSetUpParameters setUpParameters = new AgendaDocumentBodyWriterSetUpParameters();
@@ -30,7 +30,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration
             IWordDocumentStyler styler = new StandardAgendaWordDocumentStyler();
             WordprocessingDocumentFacade wordDocument = new WordprocessingDocumentFacade();
             string documentName = DetermineWordFileName(agenda);
-            AgendaWordDocument standardDocument = new AgendaWordDocument(agenda, meetingActionItem, documentName, styler, documentBodyWriter, wordDocument);
+            AgendaWordDocument standardDocument = new AgendaWordDocument(agenda, releasability, meetingActionItem, documentName, styler, documentBodyWriter, wordDocument);
             standardDocument.WriteAgendaDocument(agenda.Meeting.Group);
 
             return standardDocument;

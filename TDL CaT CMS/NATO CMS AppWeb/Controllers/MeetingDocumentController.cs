@@ -162,13 +162,23 @@ namespace Nato.Cms.App.Web.Controllers
 
             document.SectionHeaders = GetAgendaMeeting(id).ToList();
 
-            AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document, meetingActionItem);
+            var releasability = GetAgendaWordDocumentReleasability(id);
+
+            AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document, releasability, meetingActionItem);
 
             return new FileStreamResult(wordDoc.GetStream(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
             {
                 FileDownloadName = wordDoc.DocumentName + ".docx"
             };
 
+        }
+
+        private string GetAgendaWordDocumentReleasability(int meetingId)
+        {
+            var agendaReleasability = GetRepository<AgendaReleasability>().Get()
+                .FirstOrDefault(ar => ar.Meeting.Id == meetingId);
+
+            return agendaReleasability.Releasability.DisplayName;
         }
 
         private int GetPreviousMeeting(int id)
