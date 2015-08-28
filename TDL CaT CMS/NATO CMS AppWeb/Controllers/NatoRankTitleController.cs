@@ -68,8 +68,9 @@ namespace Nato.Cms.App.Web.Controllers
 
                     if (CheckNameIsArchived(model.Name))
                     {
-                        var archivedEntity = GetRepository<NatoRankTitle>().Get(true).First(rankTitle => rankTitle.Name == model.Name);
+                        var archivedEntity = GetRepository<NatoRankTitle>().Get(true).First(rankTitle => rankTitle.Name.Equals(model.Name, StringComparison.OrdinalIgnoreCase));
 
+                        archivedEntity.Name = model.Name;
                         archivedEntity.Archived = false;
                         archivedEntity.RankOrTitle = model.RankOrTitle;
 
