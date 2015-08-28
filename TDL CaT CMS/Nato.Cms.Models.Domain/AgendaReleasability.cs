@@ -15,11 +15,11 @@ namespace Nato.Cms.Models.Domain
         /// This releasability is then used for agenda, record of meeting, action item list, and movement record.
         /// These all relate back to a meeting.
         /// </summary>
-        public Meeting Meeting { get; set; }
+        public virtual Meeting Meeting { get; set; }
 
         /// <summary>
         /// The Releasability that has been given to this item.
         /// </summary>
-        public Releasability Releasability { get; set; }
+        public virtual Releasability Releasability { get; set; }
     }
 }
