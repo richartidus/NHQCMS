@@ -217,5 +217,26 @@ namespace Nato.Cms.Domain.Services.Tests
                                 
         }
 
+        /// <summary>
+        /// Ensure that if the supplied list of collaborators contains the same collaborator twice that it fails
+        /// </summary>
+        [TestMethod]
+        public void StartCollaboration_NoDuplicateCollaboratorsAllowed_ArgumentExceptionThrown()
+        {
+            var badCollaboratorList = new List<Collaborator> {Collaborators.First(), Collaborators.First()};
+
+            try
+            {
+                DocumentsService.StartCollaboration(EndDateForCollaboration, Revision, badCollaboratorList);
+            }
+            catch (ArgumentException ex)
+            {
+                Assert.AreEqual("collaborators",ex.ParamName);
+                return;
+            }
+
+            Assert.Fail();
+        }
+
     }
 }

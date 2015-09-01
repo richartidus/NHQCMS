@@ -57,10 +57,7 @@
     $(function() {
 
 
-        $("a.deleteRow").on("click", function() {
-            $(this).parents("div.collaboratorRow:first").remove();
-            return false;
-        });
+       
 
         $("#addCollaborator").click(function() {
             $.ajax({

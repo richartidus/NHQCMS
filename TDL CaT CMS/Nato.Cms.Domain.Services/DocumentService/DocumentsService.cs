@@ -333,6 +333,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 throw new ArgumentNullException("collaborators");
             if (!collaborators.Any())
                 throw new ArgumentException("Cannot start collaboration without collaborators", "collaborators");
+
+            var numberOfDuplicatedCollaborators = collaborators.GroupBy(collaborator => collaborator.User.Id)
+                .Count(x => x.Count()>1);
+
+            if (numberOfDuplicatedCollaborators > 0)
+                throw new ArgumentException("The list of collaborators contains duplicates","collaborators");
+               
+            
+
+
         }
     }
 }
