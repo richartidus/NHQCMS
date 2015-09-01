@@ -83,19 +83,28 @@
                                 <p class="form-control-static">Not Published</p>
                                 break;
                             case RevisionStatus.ApprovalPending:
-                                <p class="form-control-static">Awaiting Head of Delegation Approval</p>
+                            <p class="form-control-static">Awaiting Head of Delegation Approval</p>
                                 break;
                             case RevisionStatus.UnderCollaboration:
-                                <p class="form-control-static">Under collaboration</p>
+                            <p class="form-control-static">Under collaboration</p>
                                 break;
                         }
                     </div>
                 </div>
-                if(Model.RevisionStatus == RevisionStatus.UnderCollaboration)
-                { 
-                <div class="form-group">
-                    <label class="col-sm-2 control-label">Collaborators</label>
-                </div>
+                if (Model.RevisionStatus == RevisionStatus.UnderCollaboration)
+                {
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Collaborators</label>
+                        <div class="col-sm-10">
+                            @foreach (var collaborator in Model.Collaborators)
+                            {
+
+                                <p class="form-control-static">@collaborator.DisplayName
+                               (@Html.DisplayFor(m=>collaborator.CollaborationRight))
+                            </p>
+                            }
+                        </div>
+                    </div>
                 }
             }
         </div>
@@ -119,11 +128,11 @@
                 {
                     if (Model.UsersRole == Account.Roles.HeadOfDelegation)
                     {
-                        @Html.ActionLink("Publish", "PublishDraft", new {id = Model.DocumentId}, new {id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..."})
+                        @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..." })
                     }
                     else
                     {
-                        @Html.ActionLink("Request Publish", "RequestPublish", new {id = Model.DocumentId}, new {@class = "btn btn-default"})
+                        @Html.ActionLink("Request Publish", "RequestPublish", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
                     }
                 }
                 if (Model.RevisionStatus == RevisionStatus.Draft)
@@ -131,7 +140,7 @@
                     <span><!-- Empty span to space buttons out. --></span>
                     <button id="startCollaboration-button" class="btn btn-default">Start Collaboration</button>
                     <span><!-- Empty span to space buttons out. --></span>
-                }            
+                }
             }
             else if (Model.RevisionStatus == RevisionStatus.ApprovalPending && Model.UsersRole == Account.Roles.HeadOfDelegation)
             {

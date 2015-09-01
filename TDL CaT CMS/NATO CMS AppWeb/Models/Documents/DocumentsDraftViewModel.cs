@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Models.Domain;
 
@@ -47,5 +48,15 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// The users role in the group.
         /// </summary>
         public Account.Roles UsersRole { get; set; }
+
+        public ICollection<CollaboratorViewModel> Collaborators { get; set; }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        public DocumentsDraftViewModel()
+        {
+            Collaborators = new List<CollaboratorViewModel>();
+        }
     }
 }

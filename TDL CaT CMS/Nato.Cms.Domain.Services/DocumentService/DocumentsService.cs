@@ -339,10 +339,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             if (numberOfDuplicatedCollaborators > 0)
                 throw new ArgumentException("The list of collaborators contains duplicates","collaborators");
-               
-            
-
-
+                           
         }
     }
 }

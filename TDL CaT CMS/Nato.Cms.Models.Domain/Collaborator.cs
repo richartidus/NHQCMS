@@ -14,7 +14,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The user participating in the collaboration
         /// </summary>
-        public User User { get; private set; }
+        public virtual User User { get; private set; }
 
         /// <summary>
         /// Collaboration rights of the collaborator

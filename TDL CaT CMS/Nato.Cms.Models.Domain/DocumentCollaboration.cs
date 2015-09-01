@@ -19,12 +19,12 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Revision of the document being collaborated on.
         /// </summary>
-        public Revision Revision { get; private set; }
+        public virtual Revision Revision { get; private set; }
 
         /// <summary>
         /// Collaborators working on the document
         /// </summary>
-        public ICollection<Collaborator> Collaborators { get; private set; }
+        public virtual ICollection<Collaborator> Collaborators { get; private set; }
 
         /// <summary>
         /// Constructor for EF

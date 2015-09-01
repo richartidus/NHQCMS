@@ -5,7 +5,9 @@ using System.Web.UI;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.Common.Logging;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
@@ -102,6 +104,11 @@ namespace Nato.Cms.App.Web.Models.Documents
                 UsersRole = m_User.GetRoleInGroup(m_latestRevision.Meeting.Group)
             };
 
+            if (draftRevision.Status == RevisionStatus.UnderCollaboration)
+            {
+                AddCollaboratorsToViewModel(draftRevision, draftViewModel);
+            }
+
             try
             {
                 sharePointFile = documentLoader.GetRevisionSharePointFile(draftRevision);
@@ -123,6 +130,9 @@ namespace Nato.Cms.App.Web.Models.Documents
                     draftViewModel.CheckedOutToCmsId = checkedOutSystemUser.CmsUser.Id;
                     draftViewModel.CheckedOutTo = checkedOutSystemUser.FullName;
                 }
+
+
+
             }
             catch (RevisionFileNotFoundException) { }
             catch (ServerException exception)
@@ -134,6 +144,25 @@ namespace Nato.Cms.App.Web.Models.Documents
             }
 
             m_ViewModel.Draft = draftViewModel;
+        }
+
+        private void AddCollaboratorsToViewModel(Revision draftRevision, DocumentsDraftViewModel draftViewModel)
+        {
+            var collaborationRepository = m_unitOfWork.GetRepository<DocumentCollaboration>();
+            var collaboration = collaborationRepository.GetActiveCollaborationForRevision(draftRevision);
+
+            foreach (var collaborator in collaboration.Collaborators)
+            {
+                draftViewModel.Collaborators.Add(new CollaboratorViewModel()
+                {
+                    UserId = collaborator.User.Id,
+                    DisplayName =
+                        string.Format("{0} {1} {2}, {3}", collaborator.User.NatoRankTitle.Name, collaborator.User.FirstName,
+                            collaborator.User.LastName,
+                            collaborator.User.Nationality.Abbreviation),
+                    CollaborationRight = collaborator.CollaborationRight
+                });
+            }
         }
 
         private void AddUserInformationToViewModel()
