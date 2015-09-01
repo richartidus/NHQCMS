@@ -5,6 +5,12 @@
 <script src="//code.jquery.com/ui/1.11.3/jquery-ui.js"></script>
 <script src="~/Scripts/jquery.validate.min.js"></script>
 <!--Styling for the jQuery Validator.-->
+
+
+
+
+
+
 <style type="text/css">
     label.error {
         i: navy;
@@ -96,9 +102,22 @@
                     -->
                     <br />
                     <label for="actionItemDescripton" class="control-label">Action:</label><br />
+                    <span id="actionItemActionError" class="text-danger ActionItemErrors" hidden>
+                        <strong>Action needs to be filled in</strong>
+                        <br />
+                    </span>
+
                     <textarea rows="4" cols="50" id="actionItemDescripton" name="actionItemDescripton"></textarea>
                     <br />
+
                     <label for="actionItemDeadline" class="control-label">Deadline:</label>
+                    <span id="actionItemDeadlineError" class="text-danger ActionItemErrors" hidden>
+                        <br />
+                        <strong>Please enter a valid date</strong>
+                        <br />
+                    </span>
+
+
                     <input class="form-control" id="actionItemDeadline" name="actionItemDeadline" />
                     <br />
                     <label for="allNations" class="control-label">Manage Actionees:</label><br />
@@ -156,11 +175,19 @@
                         </div>
                     </div>
 
+                    <span id="actionItemActioneesError" class="text-danger ActionItemErrors" hidden>
+                        <br />
+                        <strong>You must include at lease one actionee</strong>
+                        <br />
+                    </span>
+
                     <!--This is populated via Ajax-->
                     <br />
-                    <label for="silentProcedure" class="control-label">Silent Procedure:</label>
+                    <label for="silentProcedure" class="control-label ">Silent Procedure:</label>
                     <br />
-                    <input name="silentProcedure" id="silentProcedure" type="checkbox">
+                    <input name="silentProcedure" id="silentProcedure" type="checkbox" data-toggle="tooltip" data-placement="right" title="If you tick Silent Procedure, please verify that the deadline is correct">
+
+
                     <br />
                     <label for="openClosed" class="control-label">Open/Closed:</label>
                     <br />
@@ -764,12 +791,10 @@
 
             $("#actionItemDeadline").datepicker({ dateFormat: 'dd-mm-yy' });
 
+
             $("#selectAllActionees").on("click", function (item) {
                 item.preventDefault();
             });
-
-
-
 
             // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
             // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
@@ -1957,8 +1982,11 @@
         });
 
         $("#saveActionItem").on("click", function () {
-            var id = $(this).data('edit-id');
-            SaveActionItem(id, $('select[id="dropDownAgenda"]').val());
+            var actionItemsAreValid = ValidateActionItems();
+            if (actionItemsAreValid) {
+                var id = $(this).data('edit-id');
+                SaveActionItem(id, $('select[id="dropDownAgenda"]').val());
+            }
         });
 
         $("#toggleActionee").on("click", function (e) {
@@ -2096,8 +2124,6 @@
                 nations.push(nation);
             });
 
-            console.log($('#openClosed :selected').val());
-
             var data = {
                 Id: id,
                 MeetingId: '@Model.MeetingId',
@@ -2113,6 +2139,7 @@
                 OpenClosed: $('#openClosed :selected').val()
             };
             $.post('@Url.Action("SaveActionItem", "ActionItem")', data, function (response) {
+                $(".actionItemHideable").show();
                 $('.close').click();
                 GetActionItems('@Model.MeetingId', $('select[id="dropDownAgenda"]').val());
             });
@@ -2397,6 +2424,7 @@
                 $("#addNationToIncludedActionees").prop("disabled", true);
                 $("#selectActionees").empty();
                 $(".actionItemHideable").hide();
+                $('#actionItemActioneesError').hide();
             } else {
                 $("#addNationToIncludedActionees").prop("disabled", false);
                 $(".actionItemHideable").show();
@@ -2470,6 +2498,46 @@
             };
             $.post('@Url.Action("AddMeetingActionToNextAgenda", "Report")', data)
         });
+
+        function ValidateActionItems() {
+
+            $('#actionItemDeadline').valid();
+
+
+            $(".ActionItemErrors").hide();
+            var returnValue = true;
+
+            if ($('#actionItemDescripton').val() == "") {
+                $('#actionItemActionError').show();
+                returnValue = false;
+            };
+
+            var date = $('#actionItemDeadline').val();
+
+            if (!validateDate(date)) {
+                    $('#actionItemDeadlineError').show();
+                    $('#actionItemDeadline').addClass('')
+                    returnValue = false; 
+            };
+
+            if ($("#selectActionees option:selected")[0] === null && $('#allNationsSCs').prop("checked") === false) {
+                $('#actionItemActioneesError').show();
+                returnValue = false;
+            }
+
+            return returnValue;
+        };
+
+        // Something quick to check that a date is valid. Returns true if it is valid, and false if it isn't.
+        function validateDate(date) {
+            if (date === "") return false;
+            try { $.datepicker.parseDate('dd-mm-yy', date); return true; }
+            catch (e) {
+                return false;
+            }
+        }
+
+        $('#silentProcedure').tooltip();
 
     }());
 </script>

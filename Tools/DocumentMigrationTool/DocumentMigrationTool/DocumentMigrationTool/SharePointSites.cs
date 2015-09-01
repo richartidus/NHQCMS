@@ -14,10 +14,10 @@ namespace DocumentMigrationTool
         {
             var topLevelSites = CreateContainerSites();
 
-            CreateSitesForType<Nation>(topLevelSites.First(web => web.Title == "Nations"));
-            CreateSitesForType<NatoBody>(topLevelSites.First(web => web.Title == "NATO Bodies"));
-            CreateSitesForType<SupportStaff>(topLevelSites.First(web => web.Title == "Support Staffs"));
-            CreateSitesForType<Nato.Cms.Models.Domain.Group>(topLevelSites.First(web => web.Title == "Groups"));
+            CreateSitesForType<Nation>(topLevelSites.First(web => web.Title == "Nations"), SharePoint.TEMPLATE_NAME + "#1");
+            CreateSitesForType<NatoBody>(topLevelSites.First(web => web.Title == "NATO Bodies"), SharePoint.TEMPLATE_NAME + "#1");
+            CreateSitesForType<SupportStaff>(topLevelSites.First(web => web.Title == "Support Staffs"), SharePoint.TEMPLATE_NAME + "#1");
+            CreateSitesForType<Nato.Cms.Models.Domain.Group>(topLevelSites.First(web => web.Title == "Groups"), SharePoint.TEMPLATE_NAME + "#0");
         }
 
         private static List<Web> CreateContainerSites()
@@ -74,7 +74,7 @@ namespace DocumentMigrationTool
             return containerSites;
         }
 
-        private static void CreateSitesForType<T>(Web containerWeb) where T : DataStoreEntityBase
+        private static void CreateSitesForType<T>(Web containerWeb, string webTemplateName) where T : DataStoreEntityBase
         {
             var typeName = typeof (T).Name;
             ConsoleHelpers.WriteTitle(string.Format("Creating {0} sites", typeName));
@@ -102,7 +102,7 @@ namespace DocumentMigrationTool
                     {
                         Title = entity.ToString(),
                         Description = string.Format("Site for {0} draft documents within the NATO CMS application.", entity),
-                        WebTemplate = SharePoint.TEMPLATE_NAME + "#1",
+                        WebTemplate = webTemplateName,
                         Url = GetUrlOfString(entity.ToString()),
                         UseSamePermissionsAsParentSite = true
                     };
