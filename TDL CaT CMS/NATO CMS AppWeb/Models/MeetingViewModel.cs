@@ -86,7 +86,10 @@ namespace Nato.Cms.App.Web.Models
         /// Is populated when a meeting has a Record of Meeting or Agenda Item.
         /// </summary>
         public bool HasExistingReports { get; set; }
+
+        /// <summary>
+        /// If true, then the option to open the meeting should be given.
+        /// </summary>
+        public bool OpenMeeting { get; set; }
     }
-
-
 }
