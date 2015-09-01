@@ -282,8 +282,8 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                votingPeriod.PeriodStart = newVotingPeriod.StartDate;
-                votingPeriod.PeriodEnd = newVotingPeriod.EndDate;
+                votingPeriod.ChangePeriodStart(newVotingPeriod.StartDate);
+                votingPeriod.ChangePeriodEnd(newVotingPeriod.EndDate);
             }
             GetRepository<VotingPeriod>().Save(votingPeriod);
         }
