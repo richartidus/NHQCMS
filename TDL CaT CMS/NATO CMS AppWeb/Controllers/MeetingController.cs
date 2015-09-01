@@ -268,14 +268,23 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Opens a Voting Period for a given meeting.
+        /// Opens a Voting Period for a given meeting. Checks to see if a voting period already exists for a meeting.
         /// Sets the end date to the end of the day (59:59:59).
         /// </summary>
         /// <param name="newVotingPeriod">Containing the Start, End and Meeting Id.</param>
         private void CreateVotingPeriod(VotingPeriodViewModel newVotingPeriod)
         {
+            var votingPeriod = GetRepository<VotingPeriod>().Get().FirstOrDefault(v => v.Meeting.Id == newVotingPeriod.MeetingId);
             newVotingPeriod.EndDate = newVotingPeriod.EndDate.AddDays(1).AddSeconds(-1);
-            var votingPeriod = new VotingPeriod(newVotingPeriod.StartDate, newVotingPeriod.EndDate, newVotingPeriod.MeetingId);
+            if (votingPeriod == null)
+            {
+                votingPeriod = new VotingPeriod(newVotingPeriod.StartDate, newVotingPeriod.EndDate, newVotingPeriod.MeetingId);
+            }
+            else
+            {
+                votingPeriod.PeriodStart = newVotingPeriod.StartDate;
+                votingPeriod.PeriodEnd = newVotingPeriod.EndDate;
+            }
             GetRepository<VotingPeriod>().Save(votingPeriod);
         }
 
