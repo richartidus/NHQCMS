@@ -172,10 +172,29 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 document.SectionHeaders = GetAgendaSectionHeaders(meetingId).ToList();
                 var meetingActionItem = GetRepository<MeetingActionItem>().Get(mai => mai.MeetingId == meetingId);
-                AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document, meetingActionItem);
+                AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document, GetReleasability(meetingId), meetingActionItem);
                 string agendaLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_Agenda, wordDoc.DocumentName);
                 zipFile.AddFile(wordDoc.GetStream(), agendaLocationInZip);
             }
+        }
+
+        private string GetReleasability(int meetingId)
+        {
+            var returnValue = default(string);
+
+            var agendaReleasability = GetRepository<AgendaReleasability>().Get()
+                .FirstOrDefault(ar => ar.Meeting.Id == meetingId);
+
+            if (agendaReleasability == null)
+            {
+                returnValue = "Agenda Releasability not yet set";
+            }
+            else
+            {
+                returnValue = agendaReleasability.Releasability.DisplayName;
+            }
+
+            return returnValue;
         }
 
         private void PopulateActionItemStatusListFolder(int meetingId, DotNetZipWrapper zipFile)
@@ -193,7 +212,7 @@ namespace Nato.Cms.App.Web.Controllers
             var meeting = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault();
             var meetingActionItems = GetRepository<MeetingActionItem>().Get(mai => mai.Meeting.Id == meetingId);
             var xmlDocument = GenerateXMLForActionList(meetingActionItems, meeting);
-            AiStatusListWordDocument wordDoc = ActionItemDocumentFactory.GenerateStandardWordDocument(xmlDocument, meeting.Group);
+            AiStatusListWordDocument wordDoc = ActionItemDocumentFactory.GenerateStandardWordDocument(xmlDocument, meeting.Group, GetReleasability(meetingId));
             return wordDoc;
         }
 

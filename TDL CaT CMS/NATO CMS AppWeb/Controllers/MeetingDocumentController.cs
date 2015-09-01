@@ -175,10 +175,21 @@ namespace Nato.Cms.App.Web.Controllers
 
         private string GetAgendaWordDocumentReleasability(int meetingId)
         {
+            var returnValue = default(string);
+
             var agendaReleasability = GetRepository<AgendaReleasability>().Get()
                 .FirstOrDefault(ar => ar.Meeting.Id == meetingId);
 
-            return agendaReleasability.Releasability.DisplayName;
+            if (agendaReleasability == null)
+            {
+                returnValue = "Agenda Releasability not yet set";
+            }
+            else
+            {
+                returnValue = agendaReleasability.Releasability.DisplayName;
+            }
+
+            return returnValue;
         }
 
         private int GetPreviousMeeting(int id)

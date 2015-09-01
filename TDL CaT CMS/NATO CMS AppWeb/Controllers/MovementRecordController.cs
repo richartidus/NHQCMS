@@ -76,8 +76,27 @@ namespace Nato.Cms.App.Web.Controllers
             var group = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault().Group;
             var movementRecordViewModel = PopulateViewModel(meetingId);
             var movementRecordXml = WriteMovementRecordWordDocument(movementRecordViewModel);
-            var wordDoc = MovementRecordDocumentFactory.GenerateStandardWordDocument(movementRecordXml, group);
+            var wordDoc = MovementRecordDocumentFactory.GenerateStandardWordDocument(movementRecordXml, group, GetReleasability(meetingId));
             return wordDoc;
+        }
+
+        private string GetReleasability(int meetingId)
+        {
+            var returnValue = default(string);
+
+            var agendaReleasability = GetRepository<AgendaReleasability>().Get()
+                .FirstOrDefault(ar => ar.Meeting.Id == meetingId);
+
+            if (agendaReleasability == null)
+            {
+                returnValue = "Agenda Releasability not yet set";
+            }
+            else
+            {
+                returnValue = agendaReleasability.Releasability.DisplayName;
+            }
+
+            return returnValue;
         }
 
         private XDocument WriteMovementRecordWordDocument(MovementRecordViewModel movementRecord)
