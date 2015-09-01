@@ -12,7 +12,7 @@ using Nato.Cms.SharePoint;
 namespace Nato.Cms.Domain.Services.DocumentService
 {
     /// <summary>
-    /// Service for information papers
+    /// Service for documents
     /// </summary>
     public class DocumentsService
     {

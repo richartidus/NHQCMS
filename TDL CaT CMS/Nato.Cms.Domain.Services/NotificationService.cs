@@ -14,7 +14,7 @@ namespace Nato.Cms.Domain.Services
     /// <summary>
     /// Helpers for working with notifications.
     /// </summary>
-    public class NotificationService
+    public class NotificationService : INotificationService
     {
         /// <summary>
         /// Unit of Work to use for database operations.
@@ -59,7 +59,7 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage = string.Format("The check out on draft document '{0}' has been discarded by {1} {2}.",
                     document.Title, userDiscardingCheckOut.FirstName, userDiscardingCheckOut.LastName);
 
-                CreateNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
+                SendNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
                     "Documents", "Document", document.Id);
             }
         }
@@ -79,7 +79,7 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage = string.Format("Draft document '{0}' has been checked out by {1} {2}.",
                     document.Title, userCheckingOut.FirstName, userCheckingOut.LastName);
 
-                CreateNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
+                SendNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
                     "Documents", "Document", document.Id);
             }
         }
@@ -99,7 +99,7 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage = string.Format("Draft document '{0}' has been checked in by {1} {2}.",
                     document.Title, userCheckingIn.FirstName, userCheckingIn.LastName);
 
-                CreateNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
+                SendNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
                     "Documents", "Document", document.Id);
             }
         }
@@ -120,7 +120,7 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage = string.Format("{1} {2} has requested that draft document '{0}' should be published.",
                     document.Title, userRequestingPublish.FirstName, userRequestingPublish.LastName);
 
-                CreateNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
+                SendNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
                     "Documents", "Document", document.Id);
             }
         }
@@ -140,7 +140,7 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage = string.Format("The {0} has published '{1}' ({2}) to the {3} group.",
                     document.Originator.Name, document.Title, document.DocumentNumber, latestRevision.Meeting.Group.Name);
 
-                CreateNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
+                SendNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
                     "Documents", "Document", document.Id);
             }
         }
@@ -161,7 +161,7 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage = string.Format("{1} {2} has rejected the request to publish the draft document '{0}'. The reason was:" + Environment.NewLine + "{3}",
                     document.Title, userRejectingDraft.FirstName, userRejectingDraft.LastName, reason);
 
-                CreateNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
+                SendNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
                     "Documents", "Document", document.Id);
             }
         }
@@ -236,7 +236,7 @@ namespace Nato.Cms.Domain.Services
         /// <param name="message">The content of the notification.</param>
         /// <param name="controller">The controller the notification is related to. Used in links.</param>
         /// <param name="action">The action the notification is related to. Used in links.</param>
-        public void CreateNotification(User user,Group source, Notification.Categories category, string message, string controller = null, string action = null, int? actionId = null)
+        public void SendNotification(User user,Group source, Notification.Categories category, string message, string controller = null, string action = null, int? actionId = null)
         {
             var notification = new Notification
             {
