@@ -201,5 +201,21 @@ namespace Nato.Cms.Domain.Services.Tests
 
             Assert.Fail();
         }
+
+        /// <summary>
+        /// Ensure that when the collaboration is created the provided collaborators have also been added
+        /// </summary>
+        [TestMethod]
+        public void StartCollaboration_CollaboratorsAddedToCollaboration_ReturnedCollaborationContainsCollaborators()
+        {
+            var collaboration = DocumentsService.StartCollaboration(EndDateForCollaboration, Revision, Collaborators);
+
+            foreach (var collaborator in Collaborators)
+            {
+                Assert.IsTrue(collaboration.Collaborators.Contains(collaborator));
+            }
+                                
+        }
+
     }
 }

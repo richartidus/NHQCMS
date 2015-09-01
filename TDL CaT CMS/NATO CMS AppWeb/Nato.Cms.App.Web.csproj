@@ -528,6 +528,7 @@
     <Content Include="Content\wysibb\theme\fonts\wysibbiconfont-wb.woff" />
     <Content Include="Content\wysibb\wysibb.jquery.json" />
     <Content Include="Content\less\bootstrap-toggle.less" />
+    <Content Include="ClassDiagram1.cd" />
     <None Include="NLog.xsd">
       <SubType>Designer</SubType>
     </None>

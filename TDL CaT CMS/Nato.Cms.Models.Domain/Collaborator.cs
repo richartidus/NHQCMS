@@ -9,7 +9,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Collaborator working on a document
     /// </summary>
-    public class Collaborator
+    public class Collaborator:DataStoreEntityBase
     {
         /// <summary>
         /// The user participating in the collaboration

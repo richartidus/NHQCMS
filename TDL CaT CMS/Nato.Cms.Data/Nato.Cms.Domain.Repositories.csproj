@@ -694,10 +694,14 @@
     <Compile Include="Migrations\201508110946556_AddAbbreviationToCommunity.cs" />
     <Compile Include="Migrations\201508110946556_AddAbbreviationToCommunity.Designer.cs">
       <DependentUpon>201508110946556_AddAbbreviationToCommunity.cs</DependentUpon>
-      </Compile>
+    </Compile>
     <Compile Include="Migrations\201508061521367_AddDocumentCollaboration.cs" />
     <Compile Include="Migrations\201508061521367_AddDocumentCollaboration.Designer.cs">
       <DependentUpon>201508061521367_AddDocumentCollaboration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201508261051092_Add-Collaborators-To-Collaboration.cs" />
+    <Compile Include="Migrations\201508261051092_Add-Collaborators-To-Collaboration.Designer.cs">
+      <DependentUpon>201508261051092_Add-Collaborators-To-Collaboration.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -1361,7 +1365,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201508061521367_AddDocumentCollaboration.resx">
       <DependentUpon>201508061521367_AddDocumentCollaboration.cs</DependentUpon>
-      </EmbeddedResource>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201507271330366_AddGroupTypeSubmissibleToProperty.resx">
       <DependentUpon>201507271330366_AddGroupTypeSubmissibleToProperty.cs</DependentUpon>
     </EmbeddedResource>
@@ -1373,6 +1377,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201508110946556_AddAbbreviationToCommunity.resx">
       <DependentUpon>201508110946556_AddAbbreviationToCommunity.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201508261051092_Add-Collaborators-To-Collaboration.resx">
+      <DependentUpon>201508261051092_Add-Collaborators-To-Collaboration.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

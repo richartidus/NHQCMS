@@ -303,6 +303,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var collaboration = new DocumentCollaboration(endDate, revision);
             collaboration.Revision.SetToUnderCollaboration();
+
+            foreach (var collaborator in collaborators)
+            {
+                collaboration.Collaborators.Add(collaborator);
+            }
            
             GetRepository<DocumentCollaboration>()
                 .Save(collaboration);

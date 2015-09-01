@@ -22,6 +22,19 @@ namespace Nato.Cms.Models.Domain
         public Revision Revision { get; private set; }
 
         /// <summary>
+        /// Collaborators working on the document
+        /// </summary>
+        public ICollection<Collaborator> Collaborators { get; private set; }
+
+        /// <summary>
+        /// Constructor for EF
+        /// </summary>
+        protected DocumentCollaboration()
+        {
+           
+        }
+
+        /// <summary>
         /// Constructor
         /// </summary>  
         /// <param name="endDate">End date of the collaboration</param>
@@ -31,6 +44,7 @@ namespace Nato.Cms.Models.Domain
         {
             TargetEndDate = endDate;
             Revision = revision;
+            Collaborators = new List<Collaborator>();
         }
 
     }

@@ -1,14 +1,25 @@
 @model Nato.Cms.App.Web.Models.CollaboratorViewModel
 
-<div class="row collaborator-row">
+<div class="collaboratorRow row row-margin">
+
     @using (Html.BeginCollectionItem("Collaborators"))
     {
         @Html.HiddenFor(m => m.UserId)
         @Html.HiddenFor(m => m.CollaborationRight)
-        @Html.HiddenFor(m=>m.DisplayName)
-        <div class="col-md-6">@Html.DisplayFor(m => m.DisplayName, new {@class = "control-label"})</div>
-        <div class="col-md-6">
-            @Html.DisplayFor(m => m.CollaborationRight, new {@class = "control-label"})
+        @Html.HiddenFor(m => m.DisplayName)
+        <div class="col-md-6">@Html.DisplayFor(m => m.DisplayName, new { @class = "control-label" })</div>
+        <div class="col-md-5">
+            @Html.DisplayFor(m => m.CollaborationRight, new { @class = "control-label" })
+        </div>
+        <div class="col-md-1">
+            <a href="#" class="deleteRow"><span class="glyphicon glyphicon-minus"></span></a>
         </div>
     }
+    <script type="text/javascript">
+        $("a.deleteRow").on("click", function () {
+            $(this).parents("div.collaboratorRow:first").remove();
+            return false;
+        });
+    </script>
+
 </div>

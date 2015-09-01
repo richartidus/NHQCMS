@@ -14,6 +14,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         public DocumentCollaborationMap()
         {
             HasRequired(collaboration => collaboration.Revision);
+            HasMany(collaboration => collaboration.Collaborators);
+
         }
 
     }
