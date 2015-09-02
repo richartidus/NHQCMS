@@ -79,9 +79,33 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New(int id)
         {
             var suggestedNumber = GetSuggestedNextMeetingNumber(id);
-            var model = new MeetingViewModel { Number = suggestedNumber, GroupId = id, Start = DateTime.Now, End = DateTime.Now };
+
+            var model = new MeetingViewModel { Number = suggestedNumber, GroupId = id, Start = GetNextAvailableDate(id), End = GetNextAvailableDate(id).AddDays(1) };
             var view = PrepareNewView(model);
             return view;
+        }
+
+        /// <summary>
+        /// Gets all the meetings for a group, then takes the newest end date.
+        /// Adds one day to this (next day). This is the suggested start date for the new meeting.
+        /// </summary>
+        /// <param name="id">Group Id.</param>
+        /// <returns>If there are no meetings, then the current datetime is returned.</returns>
+        private DateTime GetNextAvailableDate(int id)
+        {
+            var nextMeetingDate = default(DateTime);
+            nextMeetingDate = GetRepository<Meeting>()
+                .Get(m => m.Group.Id == id)
+                .OrderByDescending(m => m.End)
+                .FirstOrDefault()
+                .End
+                .AddDays(1);
+            if (nextMeetingDate == null)
+            {
+                nextMeetingDate = DateTime.UtcNow;
+            }
+
+            return nextMeetingDate;
         }
 
         /// <summary>
