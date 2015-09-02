@@ -17,6 +17,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.App.Web.Helpers;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -240,30 +241,15 @@ namespace Nato.Cms.App.Web.Controllers
             var returnValue = default(ViewResult);
             if (ShouldMeetingBeOpened(id))
             {
+                var votingPeriodEndDateCalculator = new VotingPeriodEndDateCalculator();
                 var model = new VotingPeriodViewModel();
                 model.StartDate = DateTime.UtcNow.Date;
-                model.EndDate = GetVotingPeriodEndDate(model.StartDate).Date;
+                model.EndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(model.StartDate).Date;
                 model.MeetingId = id;
                 returnValue = View("CreateVotingPeriodForMeeting", model);
             }
 
             return returnValue;
-        }
-
-        /// <summary>
-        /// Gets the suggested closing date for the voting period two weeks in the future on a Friday.
-        /// The suggested date will always be the closest Friday.
-        /// </summary>
-        /// <param name="start">Start date of the voting period.</param>
-        /// <returns>Date two weeks from the <see cref="start"/>, to the closest Friday.</returns>
-        private DateTime GetVotingPeriodEndDate(DateTime start)
-        {
-            var dateTwoWeeksFromNow = start.AddDays(14);
-            var daysToAlterBy = ((int)DayOfWeek.Friday - (int)start.DayOfWeek) % 7;
-            if (daysToAlterBy > 3)
-                daysToAlterBy = 7 - daysToAlterBy * -1;
-
-            return dateTwoWeeksFromNow.AddDays(daysToAlterBy);
         }
 
         /// <summary>

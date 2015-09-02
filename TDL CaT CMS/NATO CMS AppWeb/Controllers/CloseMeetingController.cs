@@ -1,5 +1,6 @@
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -278,6 +279,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
         public ActionResult CloseMeeting(int id)
         {
+            var votingPeriodEndDateCalculator = new VotingPeriodEndDateCalculator();
             var viewModel = new CloseMeetingViewModel();
             var meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id);
             viewModel.Meeting = meeting;
@@ -285,7 +287,7 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.AllReportActionsClosed = AreAllMeetingActionsClosed(id);
             viewModel.ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
             viewModel.VotingPeriodStartDate = meeting.End.AddDays(1).ToShortDateString();
-            viewModel.VotingPeriodEndDate = meeting.End.AddDays(7).ToShortDateString();
+            viewModel.VotingPeriodEndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(DateTime.Parse(viewModel.VotingPeriodStartDate)).ToShortDateString();
             return View(viewModel);
         }
 
