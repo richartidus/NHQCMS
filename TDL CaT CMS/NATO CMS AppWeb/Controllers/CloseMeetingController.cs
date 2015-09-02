@@ -64,25 +64,25 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.MeetingId);
             var result = default(ActionResult);
             viewModel.VotingPeriodStartDate = viewModel.Meeting.End.AddDays(1).ToShortDateString();
-            try
-            {
-                CopyOverChangeProposalsToNewMeeting(viewModel.Meeting.Id, viewModel.EndDate);
-                CreateNewMeetingAgenda(viewModel.Meeting.Id);
-                var newMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
-                viewModel.NewMeetingNumber = newMeeting.Number;
-                viewModel.NewMeetingId = newMeeting.Id;
-                viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == oldMeeting);
-                viewModel.Meeting.Close();
-                viewModel.VotingPeriod = CreateVotingPeriodForMeeting(viewModel.Meeting.Id, viewModel.VotingPeriodEndDate, viewModel.VotingPeriodStartDate);
-                GetRepository<Meeting>().Save(viewModel.Meeting);
-                newMeeting.Status = MeetingStatus.Open;
-                GetRepository<Meeting>().Save(newMeeting);
-                result = View("Success", viewModel);
-            }
-            catch (Exception)
-            {
-                result = View("CloseMeeting", viewModel);
-            }
+                try
+                {
+                    CopyOverChangeProposalsToNewMeeting(viewModel.Meeting.Id, viewModel.EndDate);
+                    CreateNewMeetingAgenda(viewModel.Meeting.Id);
+                    var newMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
+                    viewModel.NewMeetingNumber = newMeeting.Number;
+                    viewModel.NewMeetingId = newMeeting.Id;
+                    viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == oldMeeting);
+                    viewModel.Meeting.Close();
+                    viewModel.VotingPeriod = CreateVotingPeriodForMeeting(viewModel.Meeting.Id, viewModel.VotingPeriodEndDate, viewModel.VotingPeriodStartDate);
+                    GetRepository<Meeting>().Save(viewModel.Meeting);
+                    newMeeting.Status = MeetingStatus.Open;
+                    GetRepository<Meeting>().Save(newMeeting);
+                    result = View("Success", viewModel);
+                }
+                catch (Exception)
+                {
+                    result = View("CloseMeeting", viewModel);
+                }
 
             return result;
         }
