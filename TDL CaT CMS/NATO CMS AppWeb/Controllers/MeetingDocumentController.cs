@@ -180,14 +180,7 @@ namespace Nato.Cms.App.Web.Controllers
             var agendaReleasability = GetRepository<AgendaReleasability>().Get()
                 .FirstOrDefault(ar => ar.Meeting.Id == meetingId);
 
-            if (agendaReleasability == null)
-            {
-                returnValue = "Agenda Releasability not yet set";
-            }
-            else
-            {
-                returnValue = agendaReleasability.Releasability.DisplayName;
-            }
+            returnValue = agendaReleasability.Releasability.DisplayName;
 
             return returnValue;
         }
