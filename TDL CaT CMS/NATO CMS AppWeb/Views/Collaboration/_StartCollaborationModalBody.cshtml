@@ -55,29 +55,12 @@
 <script type="text/javascript">
 
     $(function() {
+        SetUpAddCollaboratorButton();
+        SetUpCollaboratorSearchBox();
+    });
 
-
-       
-
-        $("#addCollaborator").click(function() {
-            $.ajax({
-                method: "POST",
-                contentType: "application/json",
-                url: '@Url.Action("GetCollaboratorRow","Collaboration")',
-                data: JSON.stringify({
-                    userId: $("#search").data("collaborator"),
-                    collaborationRight:$("#collaborationRight").val()
-                })
-            }
-            ).done(function(html) {
-                $("#collaboratorList").append(html);
-                $("#search").val("");
-                $("#search").data("collaborator", "");
-            }
-                );
-        });
-
-
+    function SetUpCollaboratorSearchBox() {
+        ///<summary>Sets up the collaborator search box to return user names</summary>
         var _autoCompleteRetrieveAction = function(request, response) {
 
             var _userSearchSuccess = function(data) {
@@ -114,7 +97,30 @@
                     $("#search").data("collaborator", ui.item.value);
                 }
             });
-    });
+    }
+
+    function SetUpAddCollaboratorButton() {
+        ///<summary>Sets up the handler for the add collaborator button click event</summary>
+        $("#addCollaborator").click(function() {
+            $.ajax({
+                method: "POST",
+                contentType: "application/json",
+                url: '@Url.Action("GetCollaboratorRow","Collaboration")',
+                data: JSON.stringify({
+                    userId: $("#search").data("collaborator"),
+                    collaborationRight:$("#collaborationRight").val()
+                })
+            }
+            ).done(function(html) {
+                $("#collaboratorList").append(html);
+                $("#search").val("");
+                $("#search").data("collaborator", "");
+            }
+                );
+        });
+
+
+    }
 
 
 </script>
