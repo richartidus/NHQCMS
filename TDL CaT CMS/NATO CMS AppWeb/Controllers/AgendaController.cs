@@ -840,19 +840,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
         public ViewResult AgreeAgenda(int id)
         {
-            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
-
-            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
-            {
-                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
-            };
-
             var model = new AgreeAgendaViewModel
             {
-                Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
-                OriginatorsChoice = originatorsChoiceViewModelModal,
-                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
                 MeetingId = id
             };
             return View("AgreeAgenda", model);
@@ -866,26 +855,6 @@ namespace Nato.Cms.App.Web.Controllers
             var returnValue = default(ActionResult);
             if (ModelState.IsValid)
             {
-                if (viewModel.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
-                {
-                    var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
-                        GetRepository<Nation>());
-                    var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
-                        .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(viewModel.OriginatorsChoice.Members);
-                    GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
-                    viewModel.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
-                }
-                else if (viewModel.ReleasabilityId == null)
-                {
-                    viewModel.ReleasabilityId = GetRepository<Releasability>().Get(releasabilty => releasabilty.Name == "None").First().Id;
-                }
-
-                GetRepository<AgendaReleasability>().Save(new AgendaReleasability
-                {
-                    Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.MeetingId),
-                    Releasability = GetRepository<Releasability>().Get().FirstOrDefault(r => r.Id == viewModel.ReleasabilityId)
-                });
-
                 if (HasAgendaBeenAgreed(viewModel.MeetingId))
                 {
                     reportId = GetReportIdFromMeetingId(viewModel.MeetingId);

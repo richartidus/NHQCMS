@@ -16,6 +16,8 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.Releasabilities;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -113,13 +115,33 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New(int id)
         {
             var suggestedNumber = GetSuggestedNextMeetingNumber(id);
-            var model = new MeetingViewModel { Number=suggestedNumber, GroupId = id, Start = DateTime.Now, End = DateTime.Now };     
+
+            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
+
+            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
+            {
+                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
+            };
+
+            var model = new MeetingViewModel 
+            { 
+                Number=suggestedNumber, 
+                GroupId = id, 
+                Start = DateTime.Now,
+                End = DateTime.Now,
+                Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
+                OriginatorsChoice = originatorsChoiceViewModelModal,
+                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice()
+            };
+
             var view = PrepareNewView(model);            
             return view;
         }
 
         /// <summary>
-        /// Ovveride the New method so we can use attributes on it.
+        /// Override the New method so we can use attributes on it.
+        /// Saves a meeting, then uses that meeting to set the Releasability.
         /// </summary>
         /// <param name="model">The view model to pass to the base New method.</param>
         /// <returns>Result of inherited classes New method.</returns>
@@ -128,7 +150,29 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id")]
         public override ActionResult New(MeetingViewModel model)
         {
-            return base.New(model);
+            var returnValue = base.New(model);
+
+            if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
+            {
+                var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
+                    GetRepository<Nation>());
+                var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
+                    .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(model.OriginatorsChoice.Members);
+                GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
+                model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
+            }
+            else if (model.ReleasabilityId == null)
+            {
+                model.ReleasabilityId = GetRepository<Releasability>().Get(releasabilty => releasabilty.Name == "None").First().Id;
+            }
+
+            GetRepository<AgendaReleasability>().Save(new AgendaReleasability
+            {
+                Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == NewEntityId),
+                Releasability = GetRepository<Releasability>().Get().FirstOrDefault(r => r.Id == model.ReleasabilityId)
+            });
+
+            return returnValue;
         }
 
         /// <summary>

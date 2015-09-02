@@ -25,6 +25,11 @@ namespace Nato.Cms.App.Web.Controllers
         private bool m_disposed = false;
 
         /// <summary>
+        /// Contains the Id of a new entity that was saved.
+        /// </summary>
+        protected int NewEntityId { get; set; }
+
+        /// <summary>
         /// Action for creating a new object of type <see cref="TEntity"/> in the datastore
         /// </summary>
         /// <param name="model">Model containing details of new entity</param>
@@ -42,6 +47,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var entity = ConvertToDomainModel(model);   
                     GetRepository<TEntity>().Save(entity);
+                    NewEntityId = entity.Id;
                     view = PrepareNewActionSuccessRedirect(model);
                 }
                 catch (Exception ex)
