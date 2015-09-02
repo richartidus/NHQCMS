@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using DocumentFormat.OpenXml.Presentation;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -33,7 +35,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View for starting collaboration</returns>
         [HttpGet]
         public ActionResult Start(int id)
-        {
+        {                     
             var viewModel = new StartCollaborationViewModel()
             {
                 DocumentId = id,
@@ -50,34 +52,58 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Start(StartCollaborationViewModel model)
-        {
+        {                                    
             ActionResult returnAction = PartialView("_StartCollaborationModalBody", model);
 
             if (ModelState.IsValid)
             {
                 var document = GetRepository<Document>().Get(model.DocumentId);
 
-                if (document.GetUnpublishedRevision() != null)
+                if (CanCurrentUserStartCollaborationOnDocument(document))
                 {
-                    try
+
+                    if (document.GetUnpublishedRevision() != null)
                     {
-                        DocumentsService.StartCollaboration(model.EndDate, document.GetUnpublishedRevision(), ConvertCollaboratorViewModels(model.Collaborators));
-                        returnAction = Json(new { success = true });
+                        try
+                        {
+                            DocumentsService.StartCollaboration(model.EndDate, document.GetUnpublishedRevision(),
+                                ConvertCollaboratorViewModels(model.Collaborators));
+                            returnAction = Json(new {success = true});
+                        }
+                        catch (Exception ex)
+                        {
+                            ModelState.AddModelError(string.Empty, ex.Message);
+                        }
                     }
-                    catch (Exception ex)
+                    else
                     {
-                        ModelState.AddModelError(string.Empty, ex.Message);
+                        ModelState.AddModelError(string.Empty,
+                            "Document does not have a draft revision.  Cannot start collaboration");
                     }
                 }
                 else
                 {
-                    ModelState.AddModelError(string.Empty, "Document does not have a draft revision.  Cannot start collaboration");
+                    ModelState.AddModelError(string.Empty,
+                        "You don't have permission to start collaboration on this document");
                 }
 
             }
 
             return returnAction;
         }
+
+        /// <summary>
+        /// Query method that determines if current user can start a collaboration phase on a document
+        /// </summary>
+        /// <param name="document"></param>
+        /// <returns></returns>
+        private bool CanCurrentUserStartCollaborationOnDocument(Document document)
+        {
+            var currentUser = GetCurrentUser();
+            return currentUser.IsActiveInGroup(document.SubmittedTo()) &&
+                   currentUser.ParticipatingEntity.Equals(document.Originator);
+        }
+
 
         /// <summary>
         /// Converts the provided collaborator view models into a corresponding collaborator domain object
