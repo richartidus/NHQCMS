@@ -140,7 +140,6 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(collaborators, JsonRequestBehavior.AllowGet);
         }
 
-
         /// <summary>
         /// Returns a list of user who have the right accessibility access.
         /// Will also filter out users who are from the same participating entity who have access to the group already
@@ -160,7 +159,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             return elgiblieUsers;
         }
-
 
         /// <summary>
         /// Returns a row for a collaborator
