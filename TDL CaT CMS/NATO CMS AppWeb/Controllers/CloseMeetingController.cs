@@ -84,19 +84,19 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (Exception)
                 {
                     viewModel.Error.Add("Change Proposals failed to copy over to the new meeting");
-                    result = View("Close", viewModel);
+                    result = View("CloseMeeting", viewModel);
                 }
             }
             catch (InvalidOperationException)
             {
                 viewModel.Error.Add("A Voting Period does not exist for the current meeting");
-                result = View("Close", viewModel);
+                result = View("CloseMeeting", viewModel);
             }
             catch (FormatException)
             {
                 viewModel.Error.Add("The information provided was not valid");
                 viewModel.DateValidationError = true;
-                result = View("Close", viewModel);
+                result = View("CloseMeeting", viewModel);
             }
 
             return result;

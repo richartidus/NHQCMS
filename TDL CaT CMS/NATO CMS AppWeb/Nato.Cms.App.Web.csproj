@@ -792,7 +792,6 @@
     <Content Include="Views\MovementRecord\MovementRecord.cshtml" />
     <Content Include="Views\Documents\NewRevision.cshtml" />
     <Content Include="Views\CloseMeeting\CloseMeeting.cshtml" />
-    <Content Include="Views\CloseMeeting\Close.cshtml" />
     <Content Include="Views\CloseMeeting\Success.cshtml" />
     <Content Include="Views\Documents\RejectDraftModal\_RejectDraftModalFormPartial.cshtml" />
     <Content Include="Views\Documents\RejectDraftModal\_RejectDraftModalSuccessPartial.cshtml" />
