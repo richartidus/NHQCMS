@@ -84,24 +84,33 @@
     </div>
 </div>
 
-@section Scripts {
-    <script type="text/javascript">
-        $(document).ready((function () {
-            $(".datepicker").datepicker({ dateFormat: 'dd/mm/yy' });
-        }));
-
-    </script>
-}
-
 
 @Scripts.Render("~/bundles/jqueryval")
 
 <script>
     $(document).ready(function () {
-        /// <summary>Initialise the page once the DOM is ready.</summary>
 
+        /// <summary>Initialise the page once the DOM is ready.</summary>
+        $(".datepicker").datepicker({ dateFormat: 'dd/mm/yy' });
         assignInputsToGlobals();
         assignEventHandlers();
+
+        $.validator.addMethod('date',
+            function (value, element, params) {
+                if (this.optional(element)) {
+                    return true;
+                }
+
+            var ok = true;
+            try {
+                $.datepicker.parseDate('dd/mm/yy', value);
+            }
+            catch (err) {
+                ok = false;
+            }
+            return ok;
+        });
+
     });
 
     /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
