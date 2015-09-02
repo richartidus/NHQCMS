@@ -100,7 +100,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .FirstOrDefault()
                 .End
                 .AddDays(1);
-            if (nextMeetingDate == null)
+            if (nextMeetingDate == null || nextMeetingDate < DateTime.UtcNow)
             {
                 nextMeetingDate = DateTime.UtcNow;
             }
@@ -208,13 +208,23 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>If the meeting is the next logical meeting to be opened, then return true.</returns>
         private bool ShouldMeetingBeOpened(int id)
         {
+            var returnValue = false;
             var group = GetRepository<Meeting>().Get(id).Group;
-            var thereAreNoOpenMeetings = !GetRepository<Meeting>()
+            var openMeetings = GetRepository<Meeting>()
                 .Get(m => m.Group.Id == group.Id)
-                .Select(m => m.Status == MeetingStatus.Open)
-                .FirstOrDefault();
+                .Where(m => m.Status == MeetingStatus.Open);
+            if (openMeetings.Count() == 0)
+            {
+                var meetingThatCanBeOpened = GetRepository<Meeting>()
+                   .Get(m => m.Group.Id == group.Id)
+                   .Where(m => m.Status == MeetingStatus.Planned)
+                   .OrderBy(m => m.Start)
+                   .FirstOrDefault();
 
-            return thereAreNoOpenMeetings ? GetRepository<Meeting>().GetCurrentMeetingForGroup(group).Id == id : false;
+                returnValue = meetingThatCanBeOpened.Id == id;
+            }
+
+            return returnValue;
         }
 
         /// <summary>
@@ -338,6 +348,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
+                model.MeetingState = model.End.Date <= DateTime.UtcNow.Date ? MeetingStatus.Planned : MeetingStatus.Closed;
                 try
                 {
                     var meetingToUpdate = GetRepository<Meeting>().Get(model.Id);
