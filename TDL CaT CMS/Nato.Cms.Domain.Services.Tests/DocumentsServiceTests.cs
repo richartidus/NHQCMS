@@ -1,8 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Nato.Cms.Common.Logging;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Data;
@@ -35,13 +34,21 @@ namespace Nato.Cms.Domain.Services.Tests
         /// </summary>
         private DocumentsService DocumentsService { get; set; }
 
-        private IEnumerable<Collaborator> Collaborators { get; set; } 
-       
+        /// <summary>
+        /// Mock notification service for use in tests
+        /// </summary>
+        private Mock<INotificationService> MockNotificationService { get; set; }
+
+        /// <summary>
+        /// Collaborators to use in test
+        /// </summary>
+        private ICollection<Collaborator> Collaborators { get; set; }
+
         /// <summary>
         /// Document collaboration mock used by the document service.
         /// </summary>
         private Mock<GenericRepository<DocumentCollaboration>> MockDocumentCollaborationRepository { get; set; }
-       
+
         /// <summary>
         /// Initialise tests
         /// </summary>
@@ -49,25 +56,83 @@ namespace Nato.Cms.Domain.Services.Tests
         public void InitaliseTestObjects()
         {
             EndDateForCollaboration = DateTime.UtcNow.AddDays(2);
-            Revision =RevisionModels.GetValidRevision();
+            SetUpRevision();
+            SetUpCollaborators();
+            SetUpMockCollaborationRepository();
+            SetUpDocumentService();
+        }
+
+        /// <summary>
+        /// Setsup the collaborators for the tests
+        /// </summary>
+        private void SetUpCollaborators()
+        {
+            Collaborators = new List<Collaborator>()
+            {
+                CreateCollaborator(1, "Simon", "Green", CollaborationRight.Read),
+            };
+        }
+
+        /// <summary>
+        /// Sets up the revision for tests
+        /// </summary>
+        private void SetUpRevision()
+        {
+            var revisionMock = RevisionModels.GetValidRevisionMock();
+            revisionMock.Setup(r => r.Document)
+                .Returns(new Paper("TDL-GBR-M13-IP03", null, null, 1)
+                {Title = "Wind and the Willows"});
+            Revision = revisionMock.Object;
             Revision.SetToDraft();
+        }
+
+        /// <summary>
+        /// Sets up mock collaboration repository for use in tests
+        /// </summary>
+        private void SetUpMockCollaborationRepository()
+        {
+            var mockDbTransaction = new Mock<ITransaction>();
+            mockDbTransaction.Setup(t => t.Commit());
+            mockDbTransaction.Setup(t => t.Rollback());
             MockDocumentCollaborationRepository = new Mock<GenericRepository<DocumentCollaboration>>();
-            
-            
+            MockDocumentCollaborationRepository.Setup(service => service.BeginTransaction())
+                .Returns(mockDbTransaction.Object);
+            MockDocumentCollaborationRepository.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()));
+        }
+
+        /// <summary>
+        /// Sets up the document service for use in tests
+        /// </summary>
+        private void SetUpDocumentService()
+        {
             var unitOfWorkMock = new Mock<UnitOfWork>();
             unitOfWorkMock.Setup(unitOfWork => unitOfWork.GetRepository<DocumentCollaboration>())
                 .Returns(MockDocumentCollaborationRepository.Object);
 
-            MockDocumentCollaborationRepository.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()));
+            MockNotificationService = new Mock<INotificationService>();
 
+            MockNotificationService.Setup(
+                service => service.SendNotification(It.IsAny<User>(), It.IsAny<Group>(), It.IsAny<Notification.Categories>(),
+                    It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()));
 
-            Collaborators = new List<Collaborator>()
+            var mockLogger = new Mock<ILogger>();
+            DocumentsService = new DocumentsService(unitOfWorkMock.Object, MockNotificationService.Object, mockLogger.Object);
+        }
+
+        /// <summary>
+        /// Factory method to create a collaborator for use in tests
+        /// </summary>
+        /// <param name="firstName"></param>
+        /// <param name="surname"></param>
+        /// <param name="right"></param>
+        /// <returns></returns>
+        private Collaborator CreateCollaborator(int id, string firstName, string surname, CollaborationRight right)
+        {
+            return new Collaborator(new User(id)
             {
-                new Collaborator(new User(),CollaborationRight.Read )
-            };
-            
-
-            DocumentsService = new DocumentsService(unitOfWorkMock.Object);
+                FirstName = firstName,
+                LastName = surname
+            }, right);
         }
 
         /// <summary>
@@ -75,9 +140,9 @@ namespace Nato.Cms.Domain.Services.Tests
         /// </summary>
         [TestMethod]
         public void StartCollaboration_DocumentCollaborationTargetEndDateCorrect_TargetEndDateTimeSetToEndOfDay()
-        {                     
-            var collaboration = DocumentsService.StartCollaboration(EndDateForCollaboration,Revision,Collaborators);
-            
+        {
+            var collaboration = DocumentsService.StartCollaboration(EndDateForCollaboration, Revision, Collaborators);
+
             Assert.AreEqual(EndDateForCollaboration, collaboration.TargetEndDate);
         }
 
@@ -86,10 +151,10 @@ namespace Nato.Cms.Domain.Services.Tests
         /// </summary>
         [TestMethod]
         public void StartCollaboration_DocumentCollaborationDocumentSet_RevisionSetToProvidedDocument()
-        {         
-            var collaboration = DocumentsService.StartCollaboration(EndDateForCollaboration, Revision,Collaborators);
+        {
+            var collaboration = DocumentsService.StartCollaboration(EndDateForCollaboration, Revision, Collaborators);
 
-            Assert.AreEqual(Revision,collaboration.Revision);
+            Assert.AreEqual(Revision, collaboration.Revision);
         }
 
         /// <summary>
@@ -98,9 +163,9 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void StartCollaboration_EnsureRevisionStateChanged_RevisionStateChangedToUnderCollaboration()
         {
-            var collaboration = DocumentsService.StartCollaboration(EndDateForCollaboration, Revision,Collaborators);
+            var collaboration = DocumentsService.StartCollaboration(EndDateForCollaboration, Revision, Collaborators);
 
-            Assert.AreEqual(RevisionStatus.UnderCollaboration,collaboration.Revision.Status);
+            Assert.AreEqual(RevisionStatus.UnderCollaboration, collaboration.Revision.Status);
         }
 
         /// <summary>
@@ -111,14 +176,14 @@ namespace Nato.Cms.Domain.Services.Tests
         {
             try
             {
-                DocumentsService.StartCollaboration(EndDateForCollaboration, null,Collaborators);
+                DocumentsService.StartCollaboration(EndDateForCollaboration, null, Collaborators);
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("revision",ex.ParamName);
+                Assert.AreEqual("revision", ex.ParamName);
                 return;
             }
-            
+
             Assert.Fail();
         }
 
@@ -131,8 +196,8 @@ namespace Nato.Cms.Domain.Services.Tests
             bool saveMethodCalled = false;
             MockDocumentCollaborationRepository.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()))
                 .Callback(() => saveMethodCalled = true);
-           
-            DocumentsService.StartCollaboration(EndDateForCollaboration, Revision,Collaborators);
+
+            DocumentsService.StartCollaboration(EndDateForCollaboration, Revision, Collaborators);
 
             Assert.IsTrue(saveMethodCalled);
 
@@ -150,7 +215,7 @@ namespace Nato.Cms.Domain.Services.Tests
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("collaborators",ex.ParamName);
+                Assert.AreEqual("collaborators", ex.ParamName);
                 return;
             }
 
@@ -166,15 +231,15 @@ namespace Nato.Cms.Domain.Services.Tests
         {
 
             var collaborators = new List<Collaborator>();
-                     
+
             try
             {
                 DocumentsService.StartCollaboration(EndDateForCollaboration, Revision, collaborators);
             }
             catch (ArgumentException ex)
             {
-                Assert.AreEqual("collaborators",ex.ParamName);
-                return;                
+                Assert.AreEqual("collaborators", ex.ParamName);
+                return;
             }
 
             Assert.Fail();
@@ -195,7 +260,7 @@ namespace Nato.Cms.Domain.Services.Tests
             }
             catch (ArgumentException ex)
             {
-                Assert.AreEqual("endDate",ex.ParamName);
+                Assert.AreEqual("endDate", ex.ParamName);
                 return;
             }
 
@@ -214,7 +279,7 @@ namespace Nato.Cms.Domain.Services.Tests
             {
                 Assert.IsTrue(collaboration.Collaborators.Contains(collaborator));
             }
-                                
+
         }
 
         /// <summary>
@@ -223,7 +288,7 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void StartCollaboration_NoDuplicateCollaboratorsAllowed_ArgumentExceptionThrown()
         {
-            var badCollaboratorList = new List<Collaborator> {Collaborators.First(), Collaborators.First()};
+            var badCollaboratorList = new List<Collaborator> { Collaborators.First(), Collaborators.First() };
 
             try
             {
@@ -231,11 +296,50 @@ namespace Nato.Cms.Domain.Services.Tests
             }
             catch (ArgumentException ex)
             {
-                Assert.AreEqual("collaborators",ex.ParamName);
+                Assert.AreEqual("collaborators", ex.ParamName);
                 return;
             }
 
             Assert.Fail();
+        }
+
+        /// <summary>
+        /// Ensure notification is sent to the collaborator with correct text
+        /// </summary>
+        [TestMethod]
+        public void StartCollaboration_NotificationSentToCollaborator_CorrectCallToSendNotificationMade()
+        {
+            var collaborator = Collaborators.First();
+            bool sendNotificationCollaboratorCalled = false;
+
+            string messageContent = String.Format(@"You've been invited to collaborate on document: {0}. Collaboration on this document will end on the {1}. You have been allocated Read only access to the document.",
+                Revision.Document.DocumentNumber, EndDateForCollaboration.ToLongDateString());
+
+            MockNotificationService.Setup(service => service.SendNotification(collaborator.User, Revision.Meeting.Group, Notification.Categories.Action,
+                messageContent, "Documents", "Document", Revision.Document.Id))
+                .Callback(() => sendNotificationCollaboratorCalled = true);
+
+            DocumentsService.StartCollaboration(EndDateForCollaboration, Revision, Collaborators);
+            Assert.IsTrue(sendNotificationCollaboratorCalled);
+        }
+
+        /// <summary>
+        /// Ensure that notifications are sent to each of the collaborators
+        /// </summary>
+        [TestMethod]
+        public void StartCollaboration_NotificationsSentToEachCollaborators_SendNotificationCallCountMatchesCollaboratorCount()
+        {
+            int notificationCallCount = 0;
+
+            Collaborators.Add(CreateCollaborator(2, "John", "Smith", CollaborationRight.ReadWrite));
+
+            MockNotificationService.Setup(service => service.SendNotification(It.IsAny<User>(), It.IsAny<Group>(), It.IsAny<Notification.Categories>(),
+                It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()))
+                .Callback(() => notificationCallCount++);
+
+            DocumentsService.StartCollaboration(EndDateForCollaboration, Revision, Collaborators);
+
+            Assert.AreEqual(Collaborators.Count(), notificationCallCount);
         }
 
     }

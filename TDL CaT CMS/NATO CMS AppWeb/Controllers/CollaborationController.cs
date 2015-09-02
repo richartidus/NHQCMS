@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Models.Domain;
 
@@ -104,11 +105,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork">Primary controller repository</param>
         /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
         /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
-        public CollaborationController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService,
+        public CollaborationController(ILogger logger, UnitOfWork unitOfWork,INotificationService notificationService, IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
-            DocumentsService = new DocumentsService(unitOfWork);
+            DocumentsService = new DocumentsService(unitOfWork,notificationService,logger);
         }
 
         /// <summary>
@@ -124,9 +125,10 @@ namespace Nato.Cms.App.Web.Controllers
             var revision = GetRepository<Document>().Get(documentId)
                 .GetUnpublishedRevision();
 
-            var activeUsers = GetActiveUsersMatchingSearchText(searchText);
 
-            var collaborators = FilterUsersByReleasability(revision.Releasability, activeUsers)
+            var eligibleUsers = GetEligibleUsers(revision, searchText);
+    
+            var collaborators = eligibleUsers
                         .Select(u => new
                         {
                             id = u.Id,
@@ -138,35 +140,27 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(collaborators, JsonRequestBehavior.AllowGet);
         }
 
-        /// <summary>
-        /// Filters out users who would not be able to view the document based on their releasability.
-        /// </summary>
-        /// <param name="releasability">Releasability to filter by</param>
-        /// <param name="users">List of users to filter</param>
-        /// <returns>Filtered user list</returns>
-        private IEnumerable<User> FilterUsersByReleasability(Releasability releasability, IEnumerable<User> users)
-        {
-            return users.Where(
-                u =>
-                    releasability.Communities.Contains(u.Nationality.Community) ||
-                    releasability.Nations.Contains(u.Nationality));
-        }
 
         /// <summary>
-        /// Returns list of users matching the supplied search text
+        /// Returns a list of user who have the right accessibility access.
+        /// Will also filter out users who are from the same participating entity who have access to the group already
         /// </summary>
+        /// <param name="revision"></param>
         /// <param name="searchText"></param>
         /// <returns></returns>
-        /// <remarks>Case insensitive</remarks>
-        private IEnumerable<User> GetActiveUsersMatchingSearchText(string searchText)
-        {
-            var activeUsers = GetRepository<User>()
-                .GetAllActiveUsers()
-                .Where(u => string.Format("{0} {1}", u.FirstName, u.LastName)
-                    .ToLower()
-                    .Contains(searchText.ToLower()));
-            return activeUsers;
+        private IEnumerable<User> GetEligibleUsers(Revision revision, string searchText)
+        {           
+            var elgiblieUsers = GetRepository<User>().GetAllActiveUsers()
+                .Where(u =>
+                    string.Format("{0} {1}", u.FirstName, u.LastName).ToLower().Contains(searchText.ToLower())) //filter out users whose name don't match
+                .Where(u => revision.Releasability.Communities.Contains(u.Nationality.Community) ||
+                            revision.Releasability.Nations.Contains(u.Nationality))  //filter out users whose nations community prevents them from seeing the document based on releasability
+                 .Where(u=>!u.GetParticipatingEntity().Equals(revision.Document.Originator)
+                 ||u.Accounts.Count(a=>a.Group.Id == revision.Meeting.Group.Id) ==0); //filter out users who would already be able to collaborate (they are from same nation and in the group)
+
+            return elgiblieUsers;
         }
+
 
         /// <summary>
         /// Returns a row for a collaborator

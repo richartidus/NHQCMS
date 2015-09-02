@@ -5,7 +5,7 @@ namespace Nato.Cms.Domain.Services
     /// <summary>
     /// Notification services are responsible for raising and sending notifications to the user
     /// </summary>
-    interface INotificationService
+    public interface INotificationService
     {
         /// <summary>
         /// Sends notification to user 

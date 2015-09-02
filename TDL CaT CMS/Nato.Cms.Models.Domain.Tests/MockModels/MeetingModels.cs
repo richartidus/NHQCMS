@@ -15,7 +15,6 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         {
             var mockMeeting = new Mock<Meeting>();
             mockMeeting.SetupGet(meeting => meeting.Group).Returns(GroupModels.GetValidGroup);
-
             return mockMeeting.Object;
         }
     }
