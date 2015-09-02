@@ -350,19 +350,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>True for a newer meeting being in existence.</returns>
         private bool HasANewMeetingBeenOpened(int id)
         {
-            var newMeetingExists = default(bool);
             var group = GetRepository<Meeting>()
-                .Get(m => m.Id == id).Select(m => m.Group).FirstOrDefault();
-            var currentMeeting = GetRepository<Meeting>()
-                .Get(m => m.Id == id).FirstOrDefault();
-            var currentMeetingEndDate = currentMeeting.End;
-            var meetingsNewerThatCurrent = GetRepository<Meeting>()
-                .Get(m => m.Start >= currentMeetingEndDate && m.Group.Id == group.Id);
-            if (meetingsNewerThatCurrent.Count() > uint.MinValue)
-            {
-                newMeetingExists = true;
-            }
-            return newMeetingExists;
+                .Get().FirstOrDefault(m => m.Id == id)
+                .Group;
+
+            return GetRepository<Meeting>()
+                .Get(m => m.Group.Id == group.Id)
+                .Where(m => m.Status == MeetingStatus.Planned)
+                .Any();
         }
     }
 }
