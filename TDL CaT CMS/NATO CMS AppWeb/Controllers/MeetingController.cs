@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for meeting views
     /// </summary>
-    public class MeetingController : StandardMvcControllerBase<MeetingViewModel,Meeting>
+    public class MeetingController : StandardMvcControllerBase<MeetingViewModel, Meeting>
     {
         private readonly MeetingModelConverter m_meetingModelConverter;
 
@@ -51,14 +51,14 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
 
-                var viewModel = new MeetingIndexViewModel {GroupId = @group.Id, GroupName = @group.Name};
+                var viewModel = new MeetingIndexViewModel { GroupId = @group.Id, GroupName = @group.Name };
                 view = View("Index", viewModel);
 
                 var meetingsForGroup = GetRepository<Meeting>().Get(group);
                 var viewMeetingViewModels = meetingsForGroup.Select(ConvertToViewModel);
                 viewModel.Meetings = ProcessMeetingStates(currentMeeting, viewMeetingViewModels);
             }
-            catch(EntityNotFoundException)
+            catch (EntityNotFoundException)
             {
                 view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
@@ -68,7 +68,7 @@ namespace Nato.Cms.App.Web.Controllers
         public IEnumerable<MeetingViewModel> ProcessMeetingStates(Meeting currentMeeting, IEnumerable<MeetingViewModel> meetings)
         {
             var processedMeetingViewModels = new List<MeetingViewModel>();
-            
+
             var anyReportsExistForMeeting = GetRepository<Agenda>().Get();
 
             foreach (var meeting in meetings)
@@ -78,7 +78,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     meeting.HasExistingReports = true;
                 }
-                if (currentMeeting!=null && meeting.Id == currentMeeting.Id)
+                if (currentMeeting != null && meeting.Id == currentMeeting.Id)
                 {
                     meeting.MeetingState = MeetingStatus.Open;
                 }
@@ -90,7 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     meeting.MeetingState = MeetingStatus.Planned;
                 }
-                
+
                 processedMeetingViewModels.Add(meeting);
             }
             return processedMeetingViewModels;
@@ -124,10 +124,10 @@ namespace Nato.Cms.App.Web.Controllers
                 Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
             };
 
-            var model = new MeetingViewModel 
-            { 
-                Number=suggestedNumber, 
-                GroupId = id, 
+            var model = new MeetingViewModel
+            {
+                Number = suggestedNumber,
+                GroupId = id,
                 Start = DateTime.Now,
                 End = DateTime.Now,
                 Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
@@ -135,7 +135,7 @@ namespace Nato.Cms.App.Web.Controllers
                 OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice()
             };
 
-            var view = PrepareNewView(model);            
+            var view = PrepareNewView(model);
             return view;
         }
 
@@ -150,27 +150,32 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id")]
         public override ActionResult New(MeetingViewModel model)
         {
+            // Is set up with the error if the model state is not valid.
             var returnValue = base.New(model);
 
-            if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
+            if (ModelState.IsValid)
             {
-                var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
-                    GetRepository<Nation>());
-                var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
-                    .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(model.OriginatorsChoice.Members);
-                GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
-                model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
-            }
-            else if (model.ReleasabilityId == null)
-            {
-                model.ReleasabilityId = GetRepository<Releasability>().Get(releasabilty => releasabilty.Name == "None").First().Id;
-            }
 
-            GetRepository<AgendaReleasability>().Save(new AgendaReleasability
-            {
-                Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == NewEntityId),
-                Releasability = GetRepository<Releasability>().Get().FirstOrDefault(r => r.Id == model.ReleasabilityId)
-            });
+                if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
+                {
+                    var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
+                        GetRepository<Nation>());
+                    var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
+                        .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(model.OriginatorsChoice.Members);
+                    GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
+                    model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
+                }
+                else if (model.ReleasabilityId == null)
+                {
+                    model.ReleasabilityId = GetRepository<Releasability>().Get(releasabilty => releasabilty.Name == "None").First().Id;
+                }
+
+                GetRepository<AgendaReleasability>().Save(new AgendaReleasability
+                {
+                    Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == NewEntityId),
+                    Releasability = GetRepository<Releasability>().Get().FirstOrDefault(r => r.Id == model.ReleasabilityId)
+                });
+            }
 
             return returnValue;
         }
@@ -185,10 +190,10 @@ namespace Nato.Cms.App.Web.Controllers
             int suggestedNumber = 1;
             var group = GetRepository<Group>().Get(groupId);
             var meetingsForGroup = GetRepository<Meeting>().Get(group);
-            var latestScheduledMeeting = meetingsForGroup.OrderByDescending(m=>m.End).FirstOrDefault();
+            var latestScheduledMeeting = meetingsForGroup.OrderByDescending(m => m.End).FirstOrDefault();
 
-            if(latestScheduledMeeting != null && !(latestScheduledMeeting.Equals(default(Meeting))))
-                suggestedNumber = latestScheduledMeeting.Number+1;
+            if (latestScheduledMeeting != null && !(latestScheduledMeeting.Equals(default(Meeting))))
+                suggestedNumber = latestScheduledMeeting.Number + 1;
 
             return suggestedNumber;
 
@@ -204,9 +209,9 @@ namespace Nato.Cms.App.Web.Controllers
             model.Start = model.Start.ChangeKindToUTC();
             model.End = model.End.ChangeKindToUTC();
             var group = GetRepository<Group>().Get(model.GroupId);
-            var newMeeting = new Meeting(model.Number, model.Start, model.End, group,model.Id)
+            var newMeeting = new Meeting(model.Number, model.Start, model.End, group, model.Id)
             {
-                Host = model.HostId !=null? GetRepository<DocumentOwner>().Get(model.HostId.Value):null,
+                Host = model.HostId != null ? GetRepository<DocumentOwner>().Get(model.HostId.Value) : null,
                 Location = model.Location
             };
             return newMeeting;
@@ -251,7 +256,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ActionResult view;
 
-            if(ModelState.IsValid)
+            if (ModelState.IsValid)
             {
                 try
                 {
@@ -264,7 +269,7 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<Meeting>().Save(meetingToUpdate);
                     view = PrepareUpdateActionSuccessRedirect(model);
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     view = PrepareUpdateView(model);
                     ModelState.AddModelError("", ex.Message);
@@ -348,7 +353,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to route action</returns>
         protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(MeetingViewModel model)
         {
-            return RedirectToAction("Index", new {id = model.GroupId});
+            return RedirectToAction("Index", new { id = model.GroupId });
         }
 
         /// <summary>
@@ -358,7 +363,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(MeetingViewModel model)
         {
-            return RedirectToAction("Index", new {id = model.GroupId});        
+            return RedirectToAction("Index", new { id = model.GroupId });
         }
 
         protected override ActionResult PrepareDeleteView(MeetingViewModel model)
