@@ -97,11 +97,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="document"></param>
         /// <returns></returns>
-        private bool CanCurrentUserStartCollaborationOnDocument(Document document)
+        protected bool CanCurrentUserStartCollaborationOnDocument(Document document)
         {
             var currentUser = GetCurrentUser();
-            return currentUser.IsActiveInGroup(document.SubmittedTo()) &&
-                   currentUser.ParticipatingEntity.Equals(document.Originator);
+            return currentUser.CanCollaborateOnDocument(document);
         }
 
 

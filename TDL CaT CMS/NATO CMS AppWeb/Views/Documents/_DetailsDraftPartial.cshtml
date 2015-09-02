@@ -135,7 +135,7 @@
                         @Html.ActionLink("Request Publish", "RequestPublish", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
                     }
                 }
-                if (Model.RevisionStatus == RevisionStatus.Draft)
+                if (Model.RevisionStatus == RevisionStatus.Draft && Model.UserCanPermissionToStartCollaborationOnDocument)
                 {
                     <span><!-- Empty span to space buttons out. --></span>
                     <button id="startCollaboration-button" class="btn btn-default">Start Collaboration</button>
