@@ -54,7 +54,6 @@ namespace Nato.Cms.App.Web.Models
         /// Display name of the host
         /// </summary>
         [DisplayName("Host")]
-        [Required]
         public string HostName { get; set; }
 
         /// <summary>

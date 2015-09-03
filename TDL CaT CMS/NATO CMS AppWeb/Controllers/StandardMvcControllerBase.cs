@@ -42,7 +42,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                                           
                 try
                 {
                     var entity = ConvertToDomainModel(model);   

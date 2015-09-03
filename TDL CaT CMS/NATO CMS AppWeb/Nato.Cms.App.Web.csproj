@@ -156,6 +156,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Views\AgrgeeAgenda\" />
     <Folder Include="Views\DataLink\" />
   </ItemGroup>
   <ItemGroup>
@@ -166,6 +167,7 @@
     <Compile Include="Controllers\ActionItemController.cs" />
     <Compile Include="Controllers\ActionItemStatusController.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
+    <Compile Include="Controllers\AgreeAgendaController.cs" />
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />

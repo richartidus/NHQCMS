@@ -114,6 +114,14 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id")]
         public ActionResult New(int id)
         {
+            var model = GenerateNewMeetingModel(id);
+
+            var view = PrepareNewView(model);
+            return view;
+        }
+
+        private MeetingViewModel GenerateNewMeetingModel(int id)
+        {
             var suggestedNumber = GetSuggestedNextMeetingNumber(id);
 
             var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
@@ -134,9 +142,7 @@ namespace Nato.Cms.App.Web.Controllers
                 OriginatorsChoice = originatorsChoiceViewModelModal,
                 OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice()
             };
-
-            var view = PrepareNewView(model);
-            return view;
+            return model;
         }
 
         /// <summary>
@@ -307,8 +313,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The prepared view</returns>
         protected override ActionResult PrepareNewView(MeetingViewModel model)
         {
-            var view = View("New", model);
+            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
+
             model.AvailableHosts = BuildAvailableHostsSelectList();
+            model.Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList();
+            model.OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice();
+
+            var view = View("New", model);
             return view;
         }
 

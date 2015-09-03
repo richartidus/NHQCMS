@@ -847,25 +847,28 @@ namespace Nato.Cms.App.Web.Controllers
             return View("AgreeAgenda", model);
         }
 
-        [ValidateAntiForgeryToken]
-        [RequireUserInGroup("MeetingId", GroupIdSource.MeetingId, Account.Roles.Manager)]
-        public ActionResult CreateReport(AgreeAgendaViewModel viewModel)
+
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [HttpGet]
+        public ActionResult CreateReport(int id)
         {
-            var reportId = default(int);
             var returnValue = default(ActionResult);
-            if (ModelState.IsValid)
+            var meeting = GetRepository<Meeting>().Get(id);
+            if (DateTime.UtcNow.Date >= meeting.Start.Date)
             {
-                if (HasAgendaBeenAgreed(viewModel.MeetingId))
+                var reportId = default(int);
+                if (HasAgendaBeenAgreed(id))
                 {
-                    reportId = GetReportIdFromMeetingId(viewModel.MeetingId);
+                    reportId = GetReportIdFromMeetingId(id);
                 }
                 else
                 {
-                    var agenda = GetRepository<Agenda>().Get(ar => ar.MeetingId == viewModel.MeetingId).FirstOrDefault();
+                    var agenda = GetRepository<Agenda>().Get(ar => ar.MeetingId == id).FirstOrDefault();
                     agenda.IsClosed = true;
                     GetRepository<Agenda>().Save(agenda);
+
                     var report = new Report();
-                    report.MeetingId = viewModel.MeetingId;
+                    report.MeetingId = id;
                     GetRepository<Report>().Save(report);
                     PopulateReport(report);
                     reportId = report.Id;
@@ -874,11 +877,12 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                returnValue = RedirectToAction("AgreeAgenda", "Agenda", new { id = viewModel.MeetingId });
+                returnValue = RedirectToAction("Manage", "Agenda", new { id = id });
             }
 
             return returnValue;
         }
+
 
     }
 }
