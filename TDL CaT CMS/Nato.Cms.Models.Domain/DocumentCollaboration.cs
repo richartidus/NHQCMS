@@ -1,0 +1,51 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Nato.Cms.Models.Domain
+{
+    /// <summary>
+    /// Details on a phase of collaboration on a document
+    /// </summary>
+    public class DocumentCollaboration:DataStoreEntityBase
+    {
+        /// <summary>
+        /// Date when collaboration is intended to end
+        /// </summary>
+        public DateTime TargetEndDate { get; private set; }
+
+        /// <summary>
+        /// Revision of the document being collaborated on.
+        /// </summary>
+        public virtual Revision Revision { get; private set; }
+
+        /// <summary>
+        /// Collaborators working on the document
+        /// </summary>
+        public virtual ICollection<Collaborator> Collaborators { get; private set; }
+
+        /// <summary>
+        /// Constructor for EF
+        /// </summary>
+        protected DocumentCollaboration()
+        {
+           
+        }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>  
+        /// <param name="endDate">End date of the collaboration</param>
+        /// <param name="revision">Revision of document to be collaborated on</param>
+        /// <param name="collaborators">Collaborators working on the document</param>
+        public DocumentCollaboration( DateTime endDate, Revision revision)
+        {
+            TargetEndDate = endDate;
+            Revision = revision;
+            Collaborators = new List<Collaborator>();
+        }
+
+    }
+}
