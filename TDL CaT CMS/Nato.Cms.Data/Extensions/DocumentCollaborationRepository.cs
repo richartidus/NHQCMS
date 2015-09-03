@@ -17,10 +17,11 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <param name="repository"></param>
         /// <param name="revision"></param>
         /// <returns></returns>
-        public static DocumentCollaboration GetActiveCollaborationForRevision(this GenericRepository<DocumentCollaboration> repository, Revision revision)
+        public static DocumentCollaboration GetLatestCollaborationForRevision(this GenericRepository<DocumentCollaboration> repository, Revision revision)
         {
             var activeCollaboration = repository.Get(collaboration => collaboration.Revision.Id==revision.Id)
-                .FirstOrDefault(collaboration => collaboration.TargetEndDate.Date>=DateTime.UtcNow.Date);
+                .OrderByDescending(collaboration=>collaboration.TargetEndDate)
+                .FirstOrDefault();
             return activeCollaboration;
         }
     }
