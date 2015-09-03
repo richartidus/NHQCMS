@@ -571,6 +571,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 catch (Exception ex)
                 {
+                    Logger.LogUnhandledException(ex);
                     ModelState.AddModelError("", ex.Message);
                     result = View("CreateFromEmailVerification", model);
                 }
