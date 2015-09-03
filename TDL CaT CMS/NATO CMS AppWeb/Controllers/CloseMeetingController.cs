@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Controllers
                     viewModel.NewMeetingId = newMeeting.Id;
                     viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == oldMeeting);
                     viewModel.Meeting.Close();
-                    viewModel.VotingPeriod = CreateVotingPeriodForMeeting(viewModel.Meeting.Id, viewModel.VotingPeriodEndDate, viewModel.VotingPeriodStartDate);
+                    viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(viewModel.Meeting.Id, viewModel.VotingPeriodEndDate, viewModel.VotingPeriodStartDate);
                     GetRepository<Meeting>().Save(viewModel.Meeting);
                     newMeeting.Status = MeetingStatus.Open;
                     GetRepository<Meeting>().Save(newMeeting);
@@ -283,8 +283,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="endDate">The end date of the change proposal.</param>
         /// <param name="startDate">The start date of the change proposal.</param>
         /// <returns>true if exists, else false</returns>
-        private VotingPeriod CreateVotingPeriodForMeeting(int id, string endDate, string startDate)
+        private VotingPeriod CreateVotingPeriodForNextMeeting(int id, string endDate, string startDate)
         {
+
+
             var returnValue = default(VotingPeriod);
             var start = DateTime.Parse(startDate);
             var end = DateTime.Parse(endDate);
@@ -303,6 +305,15 @@ namespace Nato.Cms.App.Web.Controllers
             GetRepository<VotingPeriod>().Save(returnValue);
 
             return returnValue;
+        }
+
+        private Meeting GetNextMeeting()
+        {
+            var nextMeeting = GetRepository<Meeting>()
+                .Get(m => m.Status == MeetingStatus.Planned)
+                .OrderByDescending(m => m.Start)
+                .FirstOrDefault();
+
         }
 
         /// <summary>
