@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Flag as to whether user is allowed to start collaboration on a document
         /// </summary>
-        public bool UserCanPermissionToStartCollaborationOnDocument { get; set; }
+        public bool UserHasPermissionToStartOrCancelCollaborationOnDocument { get; set; }
     
         /// <summary>
         /// The users role in the group.

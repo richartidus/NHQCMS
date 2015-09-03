@@ -102,7 +102,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 DocumentId = m_Document.Id,
                 RevisionStatus = draftRevision.Status,
                 UsersRole = m_User.GetRoleInGroup(m_latestRevision.Meeting.Group),
-                UserCanPermissionToStartCollaborationOnDocument = m_User.CanCollaborateOnDocument(m_Document)
+                UserHasPermissionToStartOrCancelCollaborationOnDocument = m_User.CanCollaborateOnDocument(m_Document)
             };
 
             if (draftRevision.Status == RevisionStatus.UnderCollaboration)
