@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Models.Domain;
@@ -55,6 +56,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         public Account.Roles UsersRole { get; set; }
 
         public ICollection<CollaboratorViewModel> Collaborators { get; set; }
+
+        /// <summary>
+        /// Date the collaboration is set to end
+        /// </summary>
+        public DateTime CollaborationTargetEndDate { get; set; }
 
         /// <summary>
         /// Constructor

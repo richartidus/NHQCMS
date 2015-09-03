@@ -107,7 +107,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             if (draftRevision.Status == RevisionStatus.UnderCollaboration)
             {
-                AddCollaboratorsToViewModel(draftRevision, draftViewModel);
+                AddCollaboratorDataToViewModel(draftRevision, draftViewModel);          
             }
 
             try
@@ -147,10 +147,12 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_ViewModel.Draft = draftViewModel;
         }
 
-        private void AddCollaboratorsToViewModel(Revision draftRevision, DocumentsDraftViewModel draftViewModel)
+        private void AddCollaboratorDataToViewModel(Revision draftRevision, DocumentsDraftViewModel draftViewModel)
         {
             var collaborationRepository = m_unitOfWork.GetRepository<DocumentCollaboration>();
-            var collaboration = collaborationRepository.GetActiveCollaborationForRevision(draftRevision);
+            var collaboration = collaborationRepository.GetLatestCollaborationForRevision(draftRevision);
+
+            draftViewModel.CollaborationTargetEndDate = collaboration.TargetEndDate;
 
             foreach (var collaborator in collaboration.Collaborators)
             {
