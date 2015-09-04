@@ -31,7 +31,7 @@
                 @foreach (var revisionVotingPeriod in model.Documents)
                 {
                     <tr>
-                        <td>@Html.ActionLink(revisionVotingPeriod.ChangeProposalNumber, "Document", "Documents", new { docId = revisionVotingPeriod.Id }, null)</td>
+                        <td>@Html.ActionLink(revisionVotingPeriod.ChangeProposalNumber, "Document", "Documents", new { id = revisionVotingPeriod.DocumentId }, null)</td>
                         <td>@Html.DisplayFor(m => revisionVotingPeriod.RevisionNumber)</td>
                         <td>@Html.DisplayFor(m => revisionVotingPeriod.VotingStarted)</td>
                         <td>@Html.DisplayFor(m => revisionVotingPeriod.VotingEnded)</td>

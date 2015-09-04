@@ -674,8 +674,8 @@ BEGIN
 	AND m.Active=1
 
 	SET IDENTITY_INSERT [cms].[dbo].[Meeting] ON;
-	INSERT INTO [cms].[dbo].[Meeting] ("Id","Number","Start","End","Location","HostId","GroupId")
-	SELECT * FROM @TempMeeting
+	INSERT INTO [cms].[dbo].[Meeting] ("Id","Number","Start","End","Location","HostId","GroupId","Status")
+	SELECT *,0 FROM @TempMeeting
 	SET IDENTITY_INSERT [cms].[dbo].[Meeting] OFF;
 END
 --------------------------------------------------------------------------------------------------------------------------
