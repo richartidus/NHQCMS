@@ -13,6 +13,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Nato.Cms.Domain.Repositories.Extensions;
+using System.Diagnostics;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -64,25 +66,25 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.MeetingId);
             var result = default(ActionResult);
             viewModel.VotingPeriodStartDate = viewModel.Meeting.End.AddDays(1).ToShortDateString();
-                try
-                {
-                    CopyOverChangeProposalsToNewMeeting(viewModel.Meeting.Id, viewModel.EndDate);
-                    CreateNewMeetingAgenda(viewModel.Meeting.Id);
-                    var newMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
-                    viewModel.NewMeetingNumber = newMeeting.Number;
-                    viewModel.NewMeetingId = newMeeting.Id;
-                    viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == oldMeeting);
-                    viewModel.Meeting.Close();
-                    GetRepository<Meeting>().Save(viewModel.Meeting);
-                    newMeeting.Status = MeetingStatus.Open;
-                    GetRepository<Meeting>().Save(newMeeting);
-                    viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(newMeeting.Id, viewModel.VotingPeriodEndDate, viewModel.VotingPeriodStartDate);
-                    result = View("Success", viewModel);
-                }
-                catch (Exception)
-                {
-                    result = View("CloseMeeting", viewModel);
-                }
+            try
+            {
+                CopyOverChangeProposalsToNewMeeting(viewModel.Meeting.Id, viewModel.EndDate);
+                CreateNewMeetingAgenda(viewModel.Meeting.Id);
+                var newMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
+                viewModel.NewMeetingNumber = newMeeting.Number;
+                viewModel.NewMeetingId = newMeeting.Id;
+                viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == oldMeeting);
+                viewModel.Meeting.Close();
+                GetRepository<Meeting>().Save(viewModel.Meeting);
+                newMeeting.Status = MeetingStatus.Open;
+                GetRepository<Meeting>().Save(newMeeting);
+                viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(newMeeting.Id, viewModel.VotingPeriodEndDate, viewModel.VotingPeriodStartDate);
+                result = View("Success", viewModel);
+            }
+            catch (Exception)
+            {
+                result = View("CloseMeeting", viewModel);
+            }
 
             return result;
         }
@@ -275,8 +277,10 @@ namespace Nato.Cms.App.Web.Controllers
 
             var group = meeting.Group;
             var nextMeeting = GetNextMeeting(group);
-
-            viewModel.VotingPeriodEndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(nextMeeting.End).ToShortDateString();
+            if (viewModel.ANewMeetingHasBeenOpened)
+            {
+                viewModel.VotingPeriodEndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(nextMeeting.End).ToShortDateString();
+            }
             return View(viewModel);
         }
 
@@ -289,15 +293,35 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>true if exists, else false</returns>
         private VotingPeriod CreateVotingPeriodForNextMeeting(int id, string endDate, string startDate)
         {
-            var returnValue = default(VotingPeriod);
+            var newVotingPeriod = default(VotingPeriod);
             var start = DateTime.Parse(startDate);
             var end = DateTime.Parse(endDate);
-            returnValue = new VotingPeriod(start, end, id);
+            newVotingPeriod = new VotingPeriod(start, end, id);
 
-            returnValue.ActivatePeriod();
-            GetRepository<VotingPeriod>().Save(returnValue);
+            newVotingPeriod.ActivatePeriod();
+            GetRepository<VotingPeriod>().Save(newVotingPeriod);
 
-            return returnValue;
+            AddDocumentsToVotingPeriod(newVotingPeriod);
+
+            return newVotingPeriod;
+        }
+
+
+        private void AddDocumentsToVotingPeriod(VotingPeriod votingPeriod)
+        {
+            var voteableChangeProposal = GetVoteableChangeProposals(votingPeriod).ToList();
+            var documentVotingLinks = voteableChangeProposal.Select(cp => new DocumentVotingLink(cp.GetLatestRevision().Id, votingPeriod.Id, votingPeriod.PeriodStart,votingPeriod.PeriodEnd));
+            GetRepository<DocumentVotingLink>().Save(documentVotingLinks);
+
+        }
+
+        private IEnumerable<ChangeProposal> GetVoteableChangeProposals(VotingPeriod votingPeriod)
+        {
+            var voteableChangeProposal = GetRepository<ChangeProposal>()
+               .Get(cp => cp.Revisions.FirstOrDefault().Meeting.Group.Id == votingPeriod.Meeting.Group.Id &&
+                   cp.Revisions.OrderByDescending(r => r.RevisionNumber).FirstOrDefault().Status == RevisionStatus.Approved &&
+                   cp.Movements.OrderByDescending(m => m.MovedTime).ThenByDescending(m => m.Section.MovementOrder).FirstOrDefault().Section.VoteFrom);
+            return voteableChangeProposal;
         }
 
         private Meeting GetNextMeeting(Group group)
