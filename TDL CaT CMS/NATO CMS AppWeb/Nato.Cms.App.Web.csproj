@@ -813,6 +813,8 @@
     <Content Include="Views\Movements\ChangeMovement.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModelModal.cshtml" />
     <Content Include="Views\NatoRankTitle\Delete.cshtml" />
+    <Content Include="Views\Collaboration\_RevisionNotCheckedOutStopCollaborationModal.cshtml" />
+    <Content Include="Views\Collaboration\_RevisionCheckedOutCollaborationModal.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

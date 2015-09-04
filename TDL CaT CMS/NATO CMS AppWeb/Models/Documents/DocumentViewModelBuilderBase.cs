@@ -153,7 +153,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             var collaboration = collaborationRepository.GetLatestCollaborationForRevision(draftRevision);
 
             draftViewModel.CollaborationTargetEndDate = collaboration.TargetEndDate;
-
+       
             foreach (var collaborator in collaboration.Collaborators)
             {
                 draftViewModel.Collaborators.Add(new CollaboratorViewModel()

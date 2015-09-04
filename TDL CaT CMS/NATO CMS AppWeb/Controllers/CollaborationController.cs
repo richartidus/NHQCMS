@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using DocumentFormat.OpenXml.Presentation;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
@@ -15,6 +16,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Models.Domain;
+using User = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -205,5 +207,44 @@ namespace Nato.Cms.App.Web.Controllers
             };
             return PartialView("_CollaboratorRow", model);
         }
+
+        /// <summary>
+        /// Cancels a collaboration
+        /// </summary>
+        /// <param name="id">Id of the document to stop collaboration on</param>
+        /// <returns>View for stopping collaboration</returns>
+        public ActionResult Stop(int id)
+        {
+            var document = GetRepository<Document>().Get(id);
+            var revision = document.GetUnpublishedRevision();
+
+            var result = default(PartialViewResult);
+            
+
+            if (IsRevisionCheckedOut(revision))
+            {
+                result = PartialView("_RevisionCheckedOutCollaborationModal");
+            }
+            else
+            {
+                //Simple dialog confirmation
+                result = PartialView("_RevisionNotCheckedOutStopCollaborationModal");
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Determines whether a supplied revision is checked out in SharePoint
+        /// </summary>
+        /// <param name="revision"></param>
+        /// <returns></returns>
+        private bool IsRevisionCheckedOut(Revision revision)
+        {
+            var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork, Logger);
+            var sharePointFile = documentLoader.GetRevisionSharePointFile(revision);
+            return sharePointFile.CheckOutType != CheckOutType.None;
+        }
+    
     }
 }

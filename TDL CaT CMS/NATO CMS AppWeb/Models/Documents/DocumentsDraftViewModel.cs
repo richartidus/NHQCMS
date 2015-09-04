@@ -61,7 +61,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Date the collaboration is set to end
         /// </summary>
         public DateTime CollaborationTargetEndDate { get; set; }
-
+    
         /// <summary>
         /// Constructor
         /// </summary>
