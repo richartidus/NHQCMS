@@ -24,7 +24,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Start = meeting.Start,
                 End= meeting.End,
                 GroupId = meeting.Group.Id,
-                Location = meeting.Location
+                Location = meeting.Location,
+                MeetingState = meeting.Status
             };
 
             return viewModel;

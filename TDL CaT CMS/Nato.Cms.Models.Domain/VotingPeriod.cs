@@ -18,6 +18,13 @@ namespace Nato.Cms.Models.Domain
 
         protected VotingPeriod() { }
 
+        public VotingPeriod(DateTime start, DateTime end, int meetingId) 
+        {
+            PeriodStart = start;
+            PeriodEnd = end;
+            MeetingId = meetingId;
+        }
+
         public VotingPeriod(DateTime start, DateTime end, int meetingId, int id): base(id)
         {
             PeriodStart = start;

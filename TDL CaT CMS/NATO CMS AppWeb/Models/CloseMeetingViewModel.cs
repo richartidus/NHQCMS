@@ -1,6 +1,7 @@
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web;
 
@@ -13,6 +14,8 @@ namespace Nato.Cms.App.Web.Models
         public bool ANewMeetingHasBeenOpened { get; set; }
 
         public Meeting Meeting { get; set; }
+
+        public int MeetingId { get; set; }
 
         public int NewMeetingNumber { get; set; }
 
@@ -28,7 +31,12 @@ namespace Nato.Cms.App.Web.Models
 
         public VotingPeriod VotingPeriod { get; set; }
 
-        public bool VotingPeriodExists { get; set; }
+        [Display(Name = "Voting Period Start Date")]
+        public string VotingPeriodStartDate { get; set; }
+
+        [Required]
+        [Display(Name = "Voting Period End Date")]
+        public string VotingPeriodEndDate { get; set; }
 
     }
 }

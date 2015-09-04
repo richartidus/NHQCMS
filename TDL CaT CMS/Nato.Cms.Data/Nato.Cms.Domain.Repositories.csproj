@@ -1382,6 +1382,10 @@
     <EmbeddedResource Include="Migrations\201508261051092_Add-Collaborators-To-Collaboration.resx">
       <DependentUpon>201508261051092_Add-Collaborators-To-Collaboration.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201508260929394_AddStatusToMeeting.resx">
+      <DependentUpon>201508260929394_AddStatusToMeeting.cs</DependentUpon>
+    </EmbeddedResource>
+    
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
