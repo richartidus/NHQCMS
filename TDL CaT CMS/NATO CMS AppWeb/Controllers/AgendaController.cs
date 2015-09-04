@@ -713,25 +713,35 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult CreateReport(int id)
         {
-            var reportId = default(int);
-            if (HasAgendaBeenAgreed(id))
+            var returnValue = default(ActionResult);
+            var meeting = GetRepository<Meeting>().Get(id);
+            if (DateTime.UtcNow.Date >= meeting.Start.Date)
             {
-                reportId = GetReportIdFromMeetingId(id);
+                var reportId = default(int);
+                if (HasAgendaBeenAgreed(id))
+                {
+                    reportId = GetReportIdFromMeetingId(id);
+                }
+                else
+                {
+                    var agenda = GetRepository<Agenda>().Get(ar => ar.MeetingId == id).FirstOrDefault();
+                    agenda.IsClosed = true;
+                    GetRepository<Agenda>().Save(agenda);
+
+                    var report = new Report();
+                    report.MeetingId = id;
+                    GetRepository<Report>().Save(report);
+                    PopulateReport(report);
+                    reportId = report.Id;
+                }
+                returnValue = RedirectToAction("Index", "Report", new { id = reportId });
             }
             else
             {
-                var agenda =  GetRepository<Agenda>().Get(ar => ar.MeetingId == id).FirstOrDefault();
-                agenda.IsClosed = true;
-                GetRepository<Agenda>().Save(agenda);
-
-                var report = new Report();
-                report.MeetingId = id;
-                GetRepository<Report>().Save(report);
-                PopulateReport(report);
-                reportId = report.Id;
+                returnValue =  RedirectToAction("Manage", "Agenda", new { id = id });
             }
 
-            return RedirectToAction("Index", "Report", new { id = reportId });
+            return returnValue;
         }
 
         private void PopulateReport(Report report)
