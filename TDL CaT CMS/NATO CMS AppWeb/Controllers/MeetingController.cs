@@ -244,7 +244,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var votingPeriodEndDateCalculator = new VotingPeriodEndDateCalculator();
                 var model = new VotingPeriodViewModel();
                 model.StartDate = DateTime.UtcNow.Date;
-                model.EndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(model.StartDate).Date;
+                model.EndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(GetRepository<Meeting>().Get(id).End).Date;
                 model.MeetingId = id;
                 returnValue = View("CreateVotingPeriodForMeeting", model);
             }

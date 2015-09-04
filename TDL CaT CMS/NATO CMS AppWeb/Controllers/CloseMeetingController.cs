@@ -73,10 +73,10 @@ namespace Nato.Cms.App.Web.Controllers
                     viewModel.NewMeetingId = newMeeting.Id;
                     viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == oldMeeting);
                     viewModel.Meeting.Close();
-                    viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(viewModel.Meeting.Id, viewModel.VotingPeriodEndDate, viewModel.VotingPeriodStartDate);
                     GetRepository<Meeting>().Save(viewModel.Meeting);
                     newMeeting.Status = MeetingStatus.Open;
                     GetRepository<Meeting>().Save(newMeeting);
+                    viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(newMeeting.Id, viewModel.VotingPeriodEndDate, viewModel.VotingPeriodStartDate);
                     result = View("Success", viewModel);
                 }
                 catch (Exception)
@@ -272,7 +272,11 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.AllReportActionsClosed = AreAllMeetingActionsClosed(id);
             viewModel.ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
             viewModel.VotingPeriodStartDate = meeting.End.AddDays(1).ToShortDateString();
-            viewModel.VotingPeriodEndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(DateTime.Parse(viewModel.VotingPeriodStartDate)).ToShortDateString();
+
+            var group = meeting.Group;
+            var nextMeeting = GetNextMeeting(group);
+
+            viewModel.VotingPeriodEndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(nextMeeting.End).ToShortDateString();
             return View(viewModel);
         }
 
@@ -285,35 +289,25 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>true if exists, else false</returns>
         private VotingPeriod CreateVotingPeriodForNextMeeting(int id, string endDate, string startDate)
         {
-
-
             var returnValue = default(VotingPeriod);
             var start = DateTime.Parse(startDate);
             var end = DateTime.Parse(endDate);
-            var votingPeriod = GetRepository<VotingPeriod>().Get(vp => vp.Meeting.Id == id);
-            if (votingPeriod.Count() > uint.MinValue)
-            {
-                returnValue = votingPeriod.FirstOrDefault();
-                returnValue.ChangePeriodStart(start);
-                returnValue.ChangePeriodEnd(end);
-            }
-            else
-            {
-                returnValue = new VotingPeriod(start, end, id);
-            }
+            returnValue = new VotingPeriod(start, end, id);
+
             returnValue.ActivatePeriod();
             GetRepository<VotingPeriod>().Save(returnValue);
 
             return returnValue;
         }
 
-        private Meeting GetNextMeeting()
+        private Meeting GetNextMeeting(Group group)
         {
             var nextMeeting = GetRepository<Meeting>()
-                .Get(m => m.Status == MeetingStatus.Planned)
+                .Get(m => (m.Status == MeetingStatus.Planned) && (m.Group.Id == group.Id))
                 .OrderByDescending(m => m.Start)
                 .FirstOrDefault();
 
+            return nextMeeting;
         }
 
         /// <summary>
