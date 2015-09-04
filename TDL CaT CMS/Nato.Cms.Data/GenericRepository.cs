@@ -210,6 +210,7 @@ namespace Nato.Cms.Data
                 if (disposing)
                 {
                     //managed resources
+                    //TODO: review the disposal of this context.  This context is passed to the repository and so shouldn't being disposing by it. Check there is no negative consequences to removing the call                     
                     context.Dispose();
                 }
                 //unmanaged resources

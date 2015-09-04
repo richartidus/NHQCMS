@@ -46,6 +46,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
     </Reference>
+    <Reference Include="BeginCollectionItem">
+      <HintPath>..\packages\BeginCollectionItem.1.2.1.0\lib\net35\BeginCollectionItem.dll</HintPath>
+    </Reference>
     <Reference Include="DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <Private>True</Private>
     </Reference>
@@ -169,6 +172,7 @@
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\AgreeAgendaController.cs" />
     <Compile Include="Controllers\CloseMeetingController.cs" />
+    <Compile Include="Controllers\CollaborationController.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
     <Compile Include="Controllers\MovementRecordController.cs" />
@@ -201,10 +205,12 @@
     <Compile Include="Helpers\VotingPeriodEndDateCalculator.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
     <Compile Include="Models\CloseMeetingViewModel.cs" />
+    <Compile Include="Models\CollaboratorViewModel.cs" />
     <Compile Include="Models\Documents\DocumentCheckInViewModel.cs" />
     <Compile Include="Models\Documents\DocumentSearchBaseViewModel.cs" />
     <Compile Include="Models\Documents\DraftRejectionViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsDraftViewModel.cs" />
+    <Compile Include="Models\StartCollaborationViewModel.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityMembersViewModel.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityMembersViewModelModal.cs" />
     <Compile Include="Models\UnpublishedDocumentListItemViewModel.cs" />
@@ -303,6 +309,7 @@
     <Compile Include="Models\RemoveGroupViewModel.cs" />
     <Compile Include="Models\SubmissionMeetingListViewModel.cs" />
     <Compile Include="Models\ZipFileErrorLogViewModel.cs" />
+    <Compile Include="Ninject\NotificationServiceDependancyResolver.cs" />
     <Compile Include="Ninject\UrlServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
     <Compile Include="Models\ReportReferencesViewModel.cs" />
@@ -525,6 +532,7 @@
     <Content Include="Content\wysibb\theme\fonts\wysibbiconfont-wb.woff" />
     <Content Include="Content\wysibb\wysibb.jquery.json" />
     <Content Include="Content\less\bootstrap-toggle.less" />
+    <Content Include="ClassDiagram1.cd" />
     <None Include="NLog.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -797,6 +805,10 @@
     <Content Include="Views\CloseMeeting\Success.cshtml" />
     <Content Include="Views\Documents\RejectDraftModal\_RejectDraftModalFormPartial.cshtml" />
     <Content Include="Views\Documents\RejectDraftModal\_RejectDraftModalSuccessPartial.cshtml" />
+    <Content Include="Views\Collaboration\_StartCollaborationModal.cshtml" />
+    <Content Include="Views\Collaboration\_StartCollaborationModalBody.cshtml" />
+    <Content Include="Views\Collaboration\_CollaboratorRow.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Collection.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModel.cshtml" />
     <Content Include="Views\Movements\ChangeMovement.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModelModal.cshtml" />

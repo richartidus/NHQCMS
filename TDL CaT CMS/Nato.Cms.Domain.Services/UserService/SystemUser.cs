@@ -1165,5 +1165,11 @@ namespace Nato.Cms.Domain.Services.UserService
 
             return propertyKeys;
         }
+
+        public bool CanCollaborateOnDocument(Document document)
+        {
+            return IsActiveInGroup(document.SubmittedTo()) &&
+                   ParticipatingEntity.Equals(document.Originator);
+        }
     }
 }

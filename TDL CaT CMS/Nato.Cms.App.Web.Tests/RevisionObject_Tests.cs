@@ -44,7 +44,7 @@ namespace Nato.Cms.App.Web.Tests
         public void Approve_MustBeCreatedWithDateTime_TimeIsSet()
         {
             var revisionUnderTest = GetARevisionObject();
-            revisionUnderTest.Approve(ApprovedRevisionDate);
+            revisionUnderTest.SetToApproved(ApprovedRevisionDate);
             Assert.AreEqual(ApprovedRevisionDate, revisionUnderTest.ApprovedDate);
         }
 
@@ -56,7 +56,7 @@ namespace Nato.Cms.App.Web.Tests
         public void Approve_SetsStatus_StatusSetToApproved()
         {
             var revisionUnderTest = GetARevisionObject();
-            revisionUnderTest.Approve(ApprovedRevisionDate);
+            revisionUnderTest.SetToApproved(ApprovedRevisionDate);
             Assert.AreEqual(RevisionStatus.Approved, revisionUnderTest.Status);
         }
     }

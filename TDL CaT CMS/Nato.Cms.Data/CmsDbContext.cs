@@ -89,6 +89,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new ActionItemResponseMap());
             modelBuilder.Configurations.Add(new FileTypeMap());
             modelBuilder.Configurations.Add(new ChangeProposalGroupMapping());
+            modelBuilder.Configurations.Add(new DocumentCollaborationMap());
 
         }
 

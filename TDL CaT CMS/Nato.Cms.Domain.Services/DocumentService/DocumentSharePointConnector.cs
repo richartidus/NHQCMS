@@ -223,7 +223,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         private Revision GetDraftRevision(Document document)
         {
-            var revision = document.GetDraft();
+            var revision = document.GetUnpublishedRevision();
 
             if (revision == null)
             {
