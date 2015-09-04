@@ -273,7 +273,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                SaveReleasability(model);
                 try
                 {
                     var meetingToUpdate = GetRepository<Meeting>().Get(model.Id);
@@ -283,6 +282,7 @@ namespace Nato.Cms.App.Web.Controllers
                     meetingToUpdate.Number = model.Number;
 
                     GetRepository<Meeting>().Save(meetingToUpdate);
+                    SaveReleasability(model);
                     view = PrepareUpdateActionSuccessRedirect(model);
                 }
                 catch (Exception ex)

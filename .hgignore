@@ -1,0 +1,3 @@
+syntax: glob
+TDL CaT CMS/TestResults/NATO CMS.TE.Tests_log.ldf
+TDL CaT CMS/TestResults/NATO CMS.TE.Tests.mdf
