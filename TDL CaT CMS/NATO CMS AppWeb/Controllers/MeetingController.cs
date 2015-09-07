@@ -5,7 +5,6 @@ using System.Linq;
 using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.Common;
-
 using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Filters;
 using System.Collections.Generic;
@@ -161,6 +160,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
+                model.Id = NewEntityId;
                 SaveReleasability(model);
             }
 

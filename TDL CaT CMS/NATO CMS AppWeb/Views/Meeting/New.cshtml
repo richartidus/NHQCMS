@@ -14,6 +14,7 @@
             @Html.ValidationSummary(true, "Unable to create Meeting.", new { @class = "alert alert-danger" }, "strong")
             @Html.HiddenFor(model => model.GroupId)
 
+
             <div class="form-group">
                 @Html.LabelFor(model => model.Number, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">

@@ -25,7 +25,11 @@ namespace Nato.Cms.App.Web.Tests
     [TestClass]
     public class MeetingController_Tests
     {
-
+        /// <summary>
+        /// Mocks various parts of the system used by the tests below.
+        /// </summary>
+        /// <param name="mockMeetingRepo"></param>
+        /// <returns></returns>
         private MeetingController MeetingControllerFactory(Mock<GenericRepository<Meeting>> mockMeetingRepo)
         {
             var mockMembershipService = new Mock<IMembershipService>();
@@ -61,12 +65,10 @@ namespace Nato.Cms.App.Web.Tests
             mockCommunityRepository.Setup(c => c.Get(It.IsAny<bool>()))
                 .Returns(communities);
 
-
             MockRepositoryFacade.RegisterMockRepository(mockMeetingRepo.Object);
             MockRepositoryFacade.RegisterMockRepository(mockReleasability.Object);
             MockRepositoryFacade.RegisterMockRepository(mockAgendaReleasability.Object);
             MockRepositoryFacade.RegisterMockRepository(mockCommunityRepository.Object);
-
            
             return new MeetingController(MockObject.Get<ILogger>(), MockRepositoryFacade.Object, mockMembershipService.Object, MockObject.Get<IProfileService>());
         }
@@ -246,15 +248,9 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateMeetingModelFailsValidation_Test()
         {
-
-
             var viewModel = new MeetingViewModel { HostId = m_sampleHostNation.Id, GroupId = m_SampleGroup.Id, Start = DateTime.Parse("17/10/2011"), End = DateTime.Parse("20/10/2011"), Location = "Spain" };
-
-
             var mockMeetingRepo = new Mock<GenericRepository<Meeting>>();
-
             var controller = MeetingControllerFactory(mockMeetingRepo);
-
             controller.ModelState.AddModelError("test", "test");
 
             var actionResult = controller.Update(viewModel) as ViewResult;
@@ -262,7 +258,6 @@ namespace Nato.Cms.App.Web.Tests
             Assert.IsNotNull(actionResult);
             Assert.AreEqual(0, m_SampleMeetingRepositorySaveCallCount);
             Assert.AreEqual(actionResult.Model, viewModel);
-
         }
 
         /// <summary>

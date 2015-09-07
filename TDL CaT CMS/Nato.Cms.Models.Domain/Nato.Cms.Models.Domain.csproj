@@ -79,7 +79,6 @@
     <Compile Include="AgendaAction.cs" />
     <Compile Include="AgendaItem.cs" />
     <Compile Include="AgendaReferences.cs" />
-    <Compile Include="AgendaReleasability.cs" />
     <Compile Include="CapabilityTeamDocumentType.cs" />
     <Compile Include="ChangeProposal.cs" />
     <Compile Include="CommentSheet.cs" />
@@ -101,6 +100,9 @@
     <Compile Include="Exceptions\InvalidStatusException.cs" />
     <Compile Include="Interfaces\IMovementRecordDLCPWriter.cs" />
     <Compile Include="Interfaces\IMovementRecordSubmissionWriter.cs" />
+    <Compile Include="AgendaReleasability.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Paper.cs" />
     <Compile Include="AgendaMeetingDocument.cs" />
     <Compile Include="Interfaces\IAgendaModel.cs" />
