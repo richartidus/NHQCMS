@@ -132,6 +132,15 @@ namespace Nato.Cms.Models.Domain
             return documentOwnerCommentSheets.FirstOrDefault();
         }
 
+        /// <summary>
+        /// Raises a new comment sheet revision. Creates the comment sheet if necessary.
+        /// </summary>
+        /// <param name="documentOwner">The owner of the comment sheet.</param>
+        /// <param name="meeting">The meeting the comment sheet is being raised at.</param>
+        /// <param name="classification">The classification of the new comment sheet.</param>
+        /// <param name="releasability">The releasability of the new comment sheet.</param>
+        /// <param name="documentType">The document type (should always be a comment sheet).</param>
+        /// <returns>The created comment sheet revision.</returns>
         public Revision RaiseCommentSheet(DocumentOwner documentOwner, Meeting meeting, Classification classification, Releasability releasability, CapabilityTeamDocumentType documentType)
         {
             var latestCommentSheet = GetLatestCommentSheet(documentOwner, meeting);
