@@ -116,19 +116,19 @@
                 };
             });
         };
-                }
 
-                var ok = true;
-                try {
-                    $.datepicker.parseDate('dd/mm/yy', value);
-                }
-                catch (err) {
-                    ok = false;
-                }
-                return ok;
-            });
 
+        var ok = true;
+        try {
+            $.datepicker.parseDate('dd/mm/yy', value);
+        }
+        catch (err) {
+            ok = false;
+        }
+        return ok;
     });
+
+
 
     /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
     var releasabilityInput;

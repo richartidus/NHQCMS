@@ -59,11 +59,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
+
             return view;
         }
-
-
-                if (currentMeeting != null && meeting.Id == currentMeeting.Id)
 
         /// <summary>
         /// Conversion from meeting entity to view model.
@@ -84,8 +82,6 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New(int id)
         {
             var model = GenerateNewMeetingModel(id);
-
-            var model = new MeetingViewModel { Number = suggestedNumber, GroupId = id, Start = GetNextAvailableDate(id), End = GetNextAvailableDate(id).AddDays(1) };
             var view = PrepareNewView(model);
             return view;
         }
@@ -106,8 +102,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Number = suggestedNumber,
                 GroupId = id,
-                Start = DateTime.Now,
-                End = DateTime.Now,
+                Start = GetNextAvailableDate(id),
+                End = GetNextAvailableDate(id).AddDays(1),
                 Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
                 OriginatorsChoice = originatorsChoiceViewModelModal,
                 OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice()
@@ -151,6 +147,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroup("id", GroupIdSource.GroupId, Account.Roles.Manager)]
         public override ActionResult New(MeetingViewModel model)
         {
+            model.MeetingState = model.End.Date > DateTime.UtcNow.Date ? MeetingStatus.Planned : MeetingStatus.Closed;
             // Is set up with the error if the model state is not valid.
             var returnValue = base.New(model);
 
