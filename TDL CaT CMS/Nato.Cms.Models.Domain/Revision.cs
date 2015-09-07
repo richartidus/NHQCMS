@@ -1,4 +1,5 @@
 using System;
+using DocumentFormat.OpenXml.Bibliography;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -38,7 +39,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Status of the revision
         /// </summary>
-        public RevisionStatus Status { get; set; }
+        public RevisionStatus Status { get; private set; }
 
         /// <summary>
         /// Meeting Revision was raised
@@ -134,12 +135,40 @@ namespace Nato.Cms.Models.Domain
         /// is also set to Approved.
         /// </summary>
         /// <param name="approvedDate">The date that the revision was approved.</param>
-        public void Approve(DateTime approvedDate)
+        public void SetToApproved(DateTime approvedDate)
         {
             Status = RevisionStatus.Approved;
             ApprovedDate = approvedDate;
         }
 
+        /// <summary>
+        /// Rejects the revision sending it back to draft
+        /// </summary>
+        public void SetToDraft()
+        {
+            Status = RevisionStatus.Draft;
+        }
+
+        /// <summary>
+        /// Request that the document is published
+        /// </summary>
+        public void SetToApprovalPending()
+        {
+            Status = RevisionStatus.ApprovalPending;
+        }
+
+        /// <summary>
+        /// Set to start collaboration
+        /// </summary>
+        public void SetToUnderCollaboration()
+        {
+            Status = RevisionStatus.UnderCollaboration;
+        }
+
+        /// <summary>
+        /// Attaches a file to the revision
+        /// </summary>
+        /// <param name="file">File to be attached</param>
         public void AttachFile(File file)
         {
             if (file == null)

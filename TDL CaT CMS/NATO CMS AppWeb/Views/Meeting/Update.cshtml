@@ -5,7 +5,10 @@
 }
 
 <h2>@ViewBag.Title</h2>
+
+
 <div class="row-fluid">
+
     @using (Html.BeginForm())
     {
         @Html.AntiForgeryToken()
@@ -79,11 +82,18 @@
         </div>
     }
 
+    <div id="openMeeting" class="form-horizontal" hidden>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                @Html.ActionLink("Open Meeting", "CreateVotingPeriodForMeeting", "Meeting", new { id = Model.Id }, new { @class = "btn btn-success" })
+            </div>
+        </div>
+    </div>
+
     <div>
         @Html.ActionLink("Back to List", "Index", new { id = Model.GroupId })
     </div>
 </div>
-
 
 @Scripts.Render("~/bundles/jqueryval")
 
@@ -95,10 +105,17 @@
         assignInputsToGlobals();
         assignEventHandlers();
 
-        $.validator.addMethod('date',
-            function (value, element, params) {
-                if (this.optional(element)) {
-                    return true;
+        var postData = {
+            id : '@Model.Id'
+        };
+
+        function CheckIfMeetingCanBeOpened() {
+            $.getJSON('@Url.Action("CheckIfMeetingCanBeOpened", "Meeting")', postData, function (response) {
+                if (response.OpenMeeting) {
+                    $('#openMeeting').show();
+                };
+            });
+        };
                 }
 
                 var ok = true;

@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem;
 
 namespace Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItemStatusDocument
 {

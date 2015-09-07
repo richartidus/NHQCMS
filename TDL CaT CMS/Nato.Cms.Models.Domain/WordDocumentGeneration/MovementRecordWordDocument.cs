@@ -1,4 +1,3 @@
-using BusinessLogicLayer.Reporting.WordDocumentGeneration.MovementRecord;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
@@ -8,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord;
 
 namespace Nato.Cms.Models.Domain.WordDocumentGeneration
 {

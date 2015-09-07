@@ -1,4 +1,3 @@
-using BusinessLogicLayer.Reporting.WordDocumentGeneration.MovementRecord;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;

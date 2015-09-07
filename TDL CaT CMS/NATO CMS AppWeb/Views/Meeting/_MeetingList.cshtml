@@ -32,13 +32,13 @@
         {
             <tr>
                 <td>
-                    @if (item.MeetingState == MeetingStatus.Closed)
+                    @if ((int)item.MeetingState == 0)
                     {
                         @item.Number
                     }
                     else
                     {
-                        @Html.ActionLink(item.Number < 10 ? item.Number.ToString("00") : item.Number.ToString(), "Update", new {id = item.Id})
+                        @Html.ActionLink(item.Number.ToString(), "Update", new { id = item.Id })
                     }
                 </td>
                 <td>
@@ -57,11 +57,11 @@
                     @item.MeetingState
                 </td>
                 <td>
-                    @if ((int)item.MeetingState == 1 || item.HasExistingReports)
+                    @if ((int)item.MeetingState == 2)
                     {
                         @Html.ActionLink("View Meeting Reports", "Manage", "Meeting", new { id = item.Id }, new { })
                     }
-                    
+
                 </td>
             </tr>
         }

@@ -102,10 +102,10 @@ namespace Nato.Cms.App.Web.Controllers
                 
                 var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork, Logger);
 
-                var draftRevisions = documentLoader.GetDraftRevisionsForUser(group, GetCurrentUser());
-                draftRevisions = draftRevisions.OrderBy(revision => revision.Document.Title);
+                var unpublishedRevisions = documentLoader.GetUnpublishedRevisionsForUser(group, GetCurrentUser());
+                unpublishedRevisions = unpublishedRevisions.OrderBy(revision => revision.Document.Title);
 
-                result = View("Unpublished", GetDocumentDraftListViewModel(group, draftRevisions));
+                result = View("Unpublished", GetDocumentDraftListViewModel(group, unpublishedRevisions));
             }
             catch (EntityNotFoundException)
             {
@@ -345,7 +345,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var document = GetRepository<Document>().Get(id);
-                var revision = document.GetDraft();
+                var revision = document.GetUnpublishedRevision();
 
                 if (revision == null)
                 {
@@ -443,7 +443,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var document = GetRepository<Document>().Get(model.Id);
-                var revision = document.GetDraft();
+                var revision = document.GetUnpublishedRevision();
 
                 if (revision == null)
                 {
@@ -568,8 +568,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult RequestPublish(int id)
         {
-            var draftRevision = GetRepository<Document>().Get(id).GetDraft();
-            draftRevision.Status = RevisionStatus.ApprovalPending;
+            var draftRevision = GetRepository<Document>().Get(id).GetUnpublishedRevision();
+            draftRevision.SetToApprovalPending();
             GetRepository<Revision>().Save(draftRevision);
 
             var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
@@ -620,9 +620,9 @@ namespace Nato.Cms.App.Web.Controllers
                         throw new ModelStateException();
                     }
 
-                    var draftToReject = GetRepository<Document>().Get(model.Id).GetDraft();
+                    var draftToReject = GetRepository<Document>().Get(model.Id).GetUnpublishedRevision();
 
-                    draftToReject.Status = RevisionStatus.Draft;
+                    draftToReject.SetToDraft();
                     GetRepository<Revision>().Save(draftToReject);
 
                     var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);

@@ -1,5 +1,4 @@
 using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
-using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters;
 using System;
 using System.Collections.Generic;
 using System.Linq;

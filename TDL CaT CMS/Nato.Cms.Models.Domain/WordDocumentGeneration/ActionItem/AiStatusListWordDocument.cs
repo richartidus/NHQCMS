@@ -1,14 +1,10 @@
-using DocumentFormat.OpenXml.Wordprocessing;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Xml.Linq;
+using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 
-namespace Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem.AIDocumentWriters
+namespace Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem
 {
     public class AiStatusListWordDocument : DocumentWriterBase, IDocumentWriter, IDisposable
     {

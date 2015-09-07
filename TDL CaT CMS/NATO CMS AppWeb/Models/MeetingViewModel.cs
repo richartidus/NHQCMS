@@ -1,4 +1,5 @@
 using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
@@ -108,16 +109,10 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Releasability")]
         public int? ReleasabilityId { get; set; }
+
+        /// <summary>
+        /// If true, then the option to open the meeting should be given.
+        /// </summary>
+        public bool OpenMeeting { get; set; }
     }
-
-    /// <summary>
-    /// The various states of the Meeting.
-    /// </summary>
-    public enum MeetingStatus
-    {
-        Planned,
-        Open,
-        Closed,
-
-    };
 }

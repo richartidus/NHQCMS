@@ -17,6 +17,8 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.App.Web.Helpers;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -47,15 +49,11 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var group = GetRepository<Group>().Get(id);
-
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
-
                 var viewModel = new MeetingIndexViewModel { GroupId = @group.Id, GroupName = @group.Name };
                 view = View("Index", viewModel);
-
                 var meetingsForGroup = GetRepository<Meeting>().Get(group);
-                var viewMeetingViewModels = meetingsForGroup.Select(ConvertToViewModel);
-                viewModel.Meetings = ProcessMeetingStates(currentMeeting, viewMeetingViewModels);
+                viewModel.Meetings = meetingsForGroup.Select(ConvertToViewModel);
             }
             catch (EntityNotFoundException)
             {
@@ -64,36 +62,8 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
-        public IEnumerable<MeetingViewModel> ProcessMeetingStates(Meeting currentMeeting, IEnumerable<MeetingViewModel> meetings)
-        {
-            var processedMeetingViewModels = new List<MeetingViewModel>();
 
-            var anyReportsExistForMeeting = GetRepository<Agenda>().Get();
-
-            foreach (var meeting in meetings)
-            {
-                var existingReport = anyReportsExistForMeeting.Select(a => a.MeetingId == meeting.Id);
-                if (existingReport.Contains(true))
-                {
-                    meeting.HasExistingReports = true;
-                }
                 if (currentMeeting != null && meeting.Id == currentMeeting.Id)
-                {
-                    meeting.MeetingState = MeetingStatus.Open;
-                }
-                else if (meeting.End < DateTime.UtcNow)
-                {
-                    meeting.MeetingState = MeetingStatus.Closed;
-                }
-                else if (meeting.End > DateTime.Now)
-                {
-                    meeting.MeetingState = MeetingStatus.Planned;
-                }
-
-                processedMeetingViewModels.Add(meeting);
-            }
-            return processedMeetingViewModels;
-        }
 
         /// <summary>
         /// Conversion from meeting entity to view model.
@@ -115,6 +85,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var model = GenerateNewMeetingModel(id);
 
+            var model = new MeetingViewModel { Number = suggestedNumber, GroupId = id, Start = GetNextAvailableDate(id), End = GetNextAvailableDate(id).AddDays(1) };
             var view = PrepareNewView(model);
             return view;
         }
@@ -145,14 +116,39 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets all the meetings for a group, then takes the newest end date.
+        /// Adds one day to this (next day). This is the suggested start date for the new meeting.
+        /// </summary>
+        /// <param name="id">Group Id.</param>
+        /// <returns>If there are no meetings, then the current datetime is returned.</returns>
+        private DateTime GetNextAvailableDate(int id)
+        {
+            var nextMeetingDate = default(DateTime);
+            nextMeetingDate = GetRepository<Meeting>()
+                .Get(m => m.Group.Id == id)
+                .OrderByDescending(m => m.End)
+                .FirstOrDefault()
+                .End
+                .AddDays(1);
+            if (nextMeetingDate == null || nextMeetingDate < DateTime.UtcNow)
+            {
+                nextMeetingDate = DateTime.UtcNow;
+            }
+
+            return nextMeetingDate;
+        }
+
+        /// <summary>
         /// Override the New method so we can use attributes on it.
-        /// Saves a meeting, then uses that meeting to set the Releasability.
+        /// Sets the meeting status to planned and then proceeds to save.
+        /// If the meeting end date is less than or equal to the current time then the meeting <see cref="Status"/>
+        /// is set to Closed. Else, the meeting is set to Planned.
         /// </summary>
         /// <param name="model">The view model to pass to the base New method.</param>
         /// <returns>Result of inherited classes New method.</returns>
-        [RequireUserInGroup("id", GroupIdSource.GroupId, Account.Roles.Manager)]
         [HttpPost]
         [GroupSideBar("id")]
+        [RequireUserInGroup("id", GroupIdSource.GroupId, Account.Roles.Manager)]
         public override ActionResult New(MeetingViewModel model)
         {
             // Is set up with the error if the model state is not valid.
@@ -199,7 +195,8 @@ namespace Nato.Cms.App.Web.Controllers
             var newMeeting = new Meeting(model.Number, model.Start, model.End, group, model.Id)
             {
                 Host = model.HostId != null ? GetRepository<DocumentOwner>().Get(model.HostId.Value) : null,
-                Location = model.Location
+                Location = model.Location,
+                Status = model.MeetingState
             };
             return newMeeting;
         }
@@ -259,6 +256,135 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Returns whether the option to open the meeting should be given in JSON form.
+        /// </summary>
+        /// <param name="id">The Id of the meeting to check.</param>
+        /// <returns>True if the meeting is the next logical meeting to open and there are no open meetings for that group.</returns>
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        public JsonResult CheckIfMeetingCanBeOpened(int id)
+        {
+            return Json(new { OpenMeeting = ShouldMeetingBeOpened(id) }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Given a meeting Id, check if there are any open meetings in the group, and if there are none,
+        /// check if that meeting is the next logical meeting to be opened.
+        /// </summary>
+        /// <param name="id">Meeting Id to check.</param>
+        /// <returns>If the meeting is the next logical meeting to be opened, then return true.</returns>
+        private bool ShouldMeetingBeOpened(int id)
+        {
+            var returnValue = false;
+            var group = GetRepository<Meeting>().Get(id).Group;
+            var openMeetings = GetRepository<Meeting>()
+                .Get(m => m.Group.Id == group.Id)
+                .Where(m => m.Status == MeetingStatus.Open);
+            if (openMeetings.Count() == 0)
+            {
+                var meetingThatCanBeOpened = GetRepository<Meeting>()
+                   .Get(m => m.Group.Id == group.Id)
+                   .Where(m => m.Status == MeetingStatus.Planned)
+                   .OrderBy(m => m.Start)
+                   .FirstOrDefault();
+
+                returnValue = meetingThatCanBeOpened.Id == id;
+            }
+
+            return returnValue;
+        }
+
+        /// <summary>
+        /// If the meeting meets the criteria for being opened <see cref="ShouldMeetingBeOpened()"/>
+        /// then the view for setting the end date for that meetings Voting Period is returned to the user.
+        /// </summary>
+        /// <param name="id">The Id of the meeting to be opened.</param>
+        /// <returns>View for editing that meetings Voting Period.</returns>
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        public ViewResult CreateVotingPeriodForMeeting(int id)
+        {
+            var group = GetRepository<Meeting>().Get(id).Group;
+            var returnValue = default(ViewResult);
+            if (ShouldMeetingBeOpened(id))
+            {
+                var votingPeriodEndDateCalculator = new VotingPeriodEndDateCalculator();
+                var model = new VotingPeriodViewModel();
+                model.StartDate = DateTime.UtcNow.Date;
+                model.EndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(GetRepository<Meeting>().Get(id).End).Date;
+                model.MeetingId = id;
+                returnValue = View("CreateVotingPeriodForMeeting", model);
+            }
+
+            return returnValue;
+        }
+
+        /// <summary>
+        /// Once the date of the Voting Period end has been chosen by the user, the request comes into here.
+        /// The Voting Period for that meeting is then created, then the meeting <see cref="Status"/> is set.
+        /// There is yet another check to ensure that this meeting meets the criteria for being opened.
+        /// </summary>
+        /// <param name="viewModel">Containing both the Meeting Id and the Voting Period start and end dates.</param>
+        /// <returns>Back to the Manage Meeting view if no errors are found, else back to the CreateVotingPeriodForMeeting view.</returns>
+        [RequireUserInGroup("meetingId", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        public RedirectToRouteResult OpenMeeting(VotingPeriodViewModel viewModel)
+        {
+            var returnValue = default(RedirectToRouteResult);
+            var group = GetRepository<Meeting>().Get(viewModel.MeetingId).Group;
+            try
+            {
+                if (ShouldMeetingBeOpened(viewModel.MeetingId))
+                {
+                    CreateVotingPeriod(viewModel);
+                    OpenMeeting(viewModel.MeetingId);
+                    returnValue = RedirectToAction("Index", new { id = group.Id });
+                }
+                else
+                {
+                    viewModel.MeetingId = GetRepository<Meeting>()
+                        .GetCurrentMeetingForGroup(group).Id;
+                    throw new Exception();
+                }
+            }
+            catch
+            {
+                returnValue = RedirectToAction("CreateVotingPeriodForMeeting", new { id = viewModel.MeetingId });
+            }
+
+            return returnValue;
+        }
+
+        /// <summary>
+        /// Opens a Voting Period for a given meeting. Checks to see if a voting period already exists for a meeting.
+        /// Sets the end date to the end of the day (59:59:59).
+        /// </summary>
+        /// <param name="newVotingPeriod">Containing the Start, End and Meeting Id.</param>
+        private void CreateVotingPeriod(VotingPeriodViewModel newVotingPeriod)
+        {
+            var votingPeriod = GetRepository<VotingPeriod>().Get().FirstOrDefault(v => v.Meeting.Id == newVotingPeriod.MeetingId);
+            newVotingPeriod.EndDate = newVotingPeriod.EndDate.AddDays(1).AddSeconds(-1);
+            if (votingPeriod == null)
+            {
+                votingPeriod = new VotingPeriod(newVotingPeriod.StartDate, newVotingPeriod.EndDate, newVotingPeriod.MeetingId);
+            }
+            else
+            {
+                votingPeriod.ChangePeriodStart(newVotingPeriod.StartDate);
+                votingPeriod.ChangePeriodEnd(newVotingPeriod.EndDate);
+            }
+            GetRepository<VotingPeriod>().Save(votingPeriod);
+        }
+
+        /// <summary>
+        /// Sets a Meeting's status to open.
+        /// </summary>
+        /// <param name="meetingId">The Meeting to change status of.</param>
+        private void OpenMeeting(int meetingId)
+        {
+            var meetingToOpen = GetRepository<Meeting>().Get(meetingId);
+            meetingToOpen.Status = MeetingStatus.Open;
+            GetRepository<Meeting>().Save(meetingToOpen);
+        }
+
+        /// <summary>
         /// Updates the meeting in the database
         /// </summary>
         /// <param name="model">Model to update meeting with</param>
@@ -273,6 +399,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
+                model.MeetingState = model.End.Date <= DateTime.UtcNow.Date ? MeetingStatus.Planned : MeetingStatus.Closed;
                 try
                 {
                     var meetingToUpdate = GetRepository<Meeting>().Get(model.Id);
@@ -342,8 +469,9 @@ namespace Nato.Cms.App.Web.Controllers
             meetingViewModel.MeetingId = id;
             meetingViewModel.ReportId = GetReportIdFromMeetingId(id);
             meetingViewModel.IsAgendaClosedAndAgreed = HasAgendaBeenAgreed(id);
-            meetingViewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
-            if (meetingViewModel.Meeting.End < DateTime.Now)
+            meetingViewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id);
+            if (meetingViewModel.Meeting.Status == MeetingStatus.Planned ||
+                meetingViewModel.Meeting.Status == MeetingStatus.Closed)
             {
                 meetingViewModel.Closed = true;
             }

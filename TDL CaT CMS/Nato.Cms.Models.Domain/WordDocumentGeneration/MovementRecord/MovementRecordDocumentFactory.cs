@@ -1,4 +1,3 @@
-using BusinessLogicLayer.Reporting.WordDocumentGeneration.MovementRecord;
 using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Models.Domain.Interfaces;
