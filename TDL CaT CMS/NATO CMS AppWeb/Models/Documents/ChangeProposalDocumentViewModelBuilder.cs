@@ -117,22 +117,22 @@ namespace Nato.Cms.App.Web.Models.Documents
                     }
                     comments.Add(commentViewModel);
                 }
-                else if (comment.GetDraft() != null
+                else if (comment.GetUnpublishedRevision() != null
                     && comment.UserCanWorkWithDrafts(m_User.CmsUser))
                 {
                     var commentViewModel = new CommentSheetViewModel()
                     {
                         Id = comment.Id,
-                        MeetingNumber = comment.GetDraft().Meeting.Number,
+                        MeetingNumber = comment.GetUnpublishedRevision().Meeting.Number,
                         Originator = comment.Originator.Abbreviation,
-                        AcceptedDate = comment.GetDraft().ApprovedDate,
+                        AcceptedDate = comment.GetUnpublishedRevision().ApprovedDate,
                         Title = comment.DocumentNumber,
-                        LatestRevisionStatus = comment.GetDraft().Status
+                        LatestRevisionStatus = comment.GetUnpublishedRevision().Status
                     };
 
-                    if (comment.GetDraft().File != null)
+                    if (comment.GetUnpublishedRevision().File != null)
                     {
-                        commentViewModel.FileId = comment.GetDraft().File.Id;
+                        commentViewModel.FileId = comment.GetUnpublishedRevision().File.Id;
                     }
                     comments.Add(commentViewModel);
                 }

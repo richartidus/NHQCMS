@@ -126,7 +126,7 @@ namespace Nato.Cms.Models.Domain
                 .Where(commentSheet =>
                     commentSheet.Originator.Id == documentOwner.Id
                     && ((commentSheet.GetLatestRevision() != null && commentSheet.GetLatestRevision().Meeting.Id == meeting.Id)
-                        || (commentSheet.GetDraft() != null && commentSheet.GetDraft().Meeting.Id == meeting.Id))
+                        || (commentSheet.GetUnpublishedRevision() != null && commentSheet.GetUnpublishedRevision().Meeting.Id == meeting.Id))
                     && commentSheet.DocumentNumber.Contains(DocumentNumber));
 
             return documentOwnerCommentSheets.FirstOrDefault();

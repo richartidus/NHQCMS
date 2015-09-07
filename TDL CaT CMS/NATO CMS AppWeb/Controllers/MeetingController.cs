@@ -293,8 +293,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 else
                 {
-                    viewModel.MeetingId = GetRepository<Meeting>()
-                        .GetCurrentMeetingForGroup(group).Id;
+                    viewModel.MeetingId = group.CurrentMeeting.Id;
                     throw new Exception();
                 }
             }
