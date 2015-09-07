@@ -98,26 +98,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             var comments = new List<CommentSheetViewModel>();
             foreach (var comment in commentSheets)
             {
-                if (comment.GetLatestRevision() != null 
-                    && comment.GetLatestRevision().Status == RevisionStatus.Approved)
-                {
-                    var commentViewModel = new CommentSheetViewModel()
-                    {
-                        Id = comment.Id,
-                        MeetingNumber = comment.GetLatestRevision().Meeting.Number,
-                        Originator = comment.Originator.Abbreviation,
-                        AcceptedDate = comment.GetLatestRevision().ApprovedDate,
-                        Title = comment.DocumentNumber,
-                        LatestRevisionStatus = comment.GetLatestRevision().Status
-                    };
-
-                    if (comment.GetLatestRevision().File != null)
-                    {
-                        commentViewModel.FileId = comment.GetLatestRevision().File.Id;
-                    }
-                    comments.Add(commentViewModel);
-                }
-                else if (comment.GetUnpublishedRevision() != null
+                if (comment.GetUnpublishedRevision() != null
                     && comment.UserCanWorkWithDrafts(m_User.CmsUser))
                 {
                     var commentViewModel = new CommentSheetViewModel()
@@ -133,6 +114,25 @@ namespace Nato.Cms.App.Web.Models.Documents
                     if (comment.GetUnpublishedRevision().File != null)
                     {
                         commentViewModel.FileId = comment.GetUnpublishedRevision().File.Id;
+                    }
+                    comments.Add(commentViewModel);
+                }
+                else if (comment.GetLatestRevision() != null 
+                    && comment.GetLatestRevision().Status == RevisionStatus.Approved)
+                {
+                    var commentViewModel = new CommentSheetViewModel()
+                    {
+                        Id = comment.Id,
+                        MeetingNumber = comment.GetLatestRevision().Meeting.Number,
+                        Originator = comment.Originator.Abbreviation,
+                        AcceptedDate = comment.GetLatestRevision().ApprovedDate,
+                        Title = comment.DocumentNumber,
+                        LatestRevisionStatus = comment.GetLatestRevision().Status
+                    };
+
+                    if (comment.GetLatestRevision().File != null)
+                    {
+                        commentViewModel.FileId = comment.GetLatestRevision().File.Id;
                     }
                     comments.Add(commentViewModel);
                 }
