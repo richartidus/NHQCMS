@@ -228,6 +228,11 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var document = GetRepository<ChangeProposal>().Get(id);
 
+                if (!document.SubmittedTo().HasCurrentMeeting)
+                {
+                    throw new NoCurrentMeetingException();
+                }
+
                 var viewModel = new NewCommentViewModel
                 {
                     DocumentId = document.Id,
@@ -241,6 +246,15 @@ namespace Nato.Cms.App.Web.Controllers
             catch (EntityNotFoundException)
             {
                 result = HttpNotFound("The requested Change Proposal could not be found.");
+            }
+            catch (NoCurrentMeetingException)
+            {
+                var errorAlertView = new ErrorAlertView
+                {
+                    Title = "No current meeting",
+                    Message = "Cannot create a new comment sheet when the group does not have an active meeting."
+                };
+                result = errorAlertView.ErrorViewResult;
             }
 
             return result;

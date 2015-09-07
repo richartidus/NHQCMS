@@ -287,11 +287,7 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                var currentMeeting = Meetings
-                    .Where(meeting =>
-                        meeting.End > DateTime.Now)
-                    .OrderBy(meeting => meeting.End)
-                    .FirstOrDefault();
+                var currentMeeting = GetCurrentMeeting();
 
                 if (currentMeeting == null)
                 {
@@ -300,6 +296,29 @@ namespace Nato.Cms.Models.Domain
 
                 return currentMeeting;
             }
+        }
+
+        /// <summary>
+        /// Whether the group has an active current meeting.
+        /// </summary>
+        public bool HasCurrentMeeting
+        {
+            get
+            {
+                return GetCurrentMeeting() != null;
+            }
+        }
+
+        /// <summary>
+        /// Gets the current meeting for the group.
+        /// </summary>
+        /// <returns>The current meeting for the group, or null if there isn't one.</returns>
+        private Meeting GetCurrentMeeting()
+        {
+            return Meetings
+                    .Where(meeting => meeting.End > DateTime.Now)
+                    .OrderBy(meeting => meeting.End)
+                    .FirstOrDefault();
         }
 
         /// <summary>
