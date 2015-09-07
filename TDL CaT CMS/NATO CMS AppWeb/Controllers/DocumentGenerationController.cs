@@ -25,19 +25,22 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class DocumentGenerationController : CmsController
     {
+        
         private readonly DocumentsService m_documentsService;
 
         /// <summary>
         /// Creates a new DocumentGenerationController.
         /// </summary>
         /// <param name="unitOfWork">UnitOfWork to use for accessing database data.</param>
+        /// <param name="notificationService">Notification service this controller will use</param>
         /// <param name="membershipService">Service to use for accessing ASP.NET Membership information.</param>
         /// <param name="profileService">Service to use for accessing ASP.NET Profile information.</param>
         /// <param name="logger">Logger to write event messages to.</param>
-        public DocumentGenerationController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+        public DocumentGenerationController(ILogger logger, UnitOfWork unitOfWork,INotificationService notificationService, IMembershipService membershipService,
+            IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
-        {
-            m_documentsService= new DocumentsService(unitOfWork);
+        {           
+            m_documentsService= new DocumentsService(unitOfWork,notificationService,logger);
         }
 
         /// <summary>

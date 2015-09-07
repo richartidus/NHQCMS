@@ -5,7 +5,9 @@ using System.Web.UI;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.Common.Logging;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
@@ -61,7 +63,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_logger = logger;
             m_ViewModel = ConstructViewModel();
 
-            m_latestRevision = m_Document.GetLatestRevision() ?? m_Document.GetDraft();
+            m_latestRevision = m_Document.GetLatestRevision() ?? m_Document.GetUnpublishedRevision();
             if (m_latestRevision == null)
             {
                 throw new NoRevisionsException("Document contains no published or draft revisions.");
@@ -86,7 +88,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         private void AddDraftsToViewModel()
         {
-            var draftRevision = m_Document.GetDraft();
+            var draftRevision = m_Document.GetUnpublishedRevision();
             if (draftRevision == null)
             {
                 return;
@@ -99,8 +101,14 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 DocumentId = m_Document.Id,
                 RevisionStatus = draftRevision.Status,
-                UsersRole = m_User.GetRoleInGroup(m_latestRevision.Meeting.Group)
+                UsersRole = m_User.GetRoleInGroup(m_latestRevision.Meeting.Group),
+                UserCanPermissionToStartCollaborationOnDocument = m_User.CanCollaborateOnDocument(m_Document)
             };
+
+            if (draftRevision.Status == RevisionStatus.UnderCollaboration)
+            {
+                AddCollaboratorsToViewModel(draftRevision, draftViewModel);
+            }
 
             try
             {
@@ -123,6 +131,9 @@ namespace Nato.Cms.App.Web.Models.Documents
                     draftViewModel.CheckedOutToCmsId = checkedOutSystemUser.CmsUser.Id;
                     draftViewModel.CheckedOutTo = checkedOutSystemUser.FullName;
                 }
+
+
+
             }
             catch (RevisionFileNotFoundException) { }
             catch (ServerException exception)
@@ -134,6 +145,25 @@ namespace Nato.Cms.App.Web.Models.Documents
             }
 
             m_ViewModel.Draft = draftViewModel;
+        }
+
+        private void AddCollaboratorsToViewModel(Revision draftRevision, DocumentsDraftViewModel draftViewModel)
+        {
+            var collaborationRepository = m_unitOfWork.GetRepository<DocumentCollaboration>();
+            var collaboration = collaborationRepository.GetActiveCollaborationForRevision(draftRevision);
+
+            foreach (var collaborator in collaboration.Collaborators)
+            {
+                draftViewModel.Collaborators.Add(new CollaboratorViewModel()
+                {
+                    UserId = collaborator.User.Id,
+                    DisplayName =
+                        string.Format("{0} {1} {2}, {3}", collaborator.User.NatoRankTitle.Name, collaborator.User.FirstName,
+                            collaborator.User.LastName,
+                            collaborator.User.Nationality.Abbreviation),
+                    CollaborationRight = collaborator.CollaborationRight
+                });
+            }
         }
 
         private void AddUserInformationToViewModel()

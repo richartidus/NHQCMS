@@ -81,8 +81,11 @@
     <Compile Include="AgendaReferences.cs" />
     <Compile Include="CapabilityTeamDocumentType.cs" />
     <Compile Include="ChangeProposal.cs" />
+    <Compile Include="CollaborationRight.cs" />
+    <Compile Include="Collaborator.cs" />
     <Compile Include="CommentSheet.cs" />
     <Compile Include="CompanionSetChangeProposalGroup.cs" />
+    <Compile Include="DocumentCollaboration.cs" />
     <Compile Include="DocumentFileGenerator.cs" />
     <Compile Include="DocumentFilter.cs" />
     <Compile Include="ChangeProposalGroupBase.cs" />
@@ -92,6 +95,7 @@
     <Compile Include="ConfigurationItem.cs" />
     <Compile Include="ConfigurationItemEdition.cs" />
     <Compile Include="DocumentType.cs" />
+    <Compile Include="Enums\MeetingStatus.cs" />
     <Compile Include="Enums\SectionCode.cs" />
     <Compile Include="Exceptions\CannotReviseDocumentException.cs" />
     <Compile Include="Exceptions\CyclicHeirarchyException.cs" />

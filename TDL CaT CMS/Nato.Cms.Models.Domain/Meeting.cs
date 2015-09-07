@@ -1,3 +1,4 @@
+using Nato.Cms.Models.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -12,6 +13,11 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class Meeting : DataStoreEntityBase
     {
+        /// <summary>
+        /// Contains the status used to determine whether a meeting is open, closed or pending.
+        /// </summary>
+        public MeetingStatus Status { get; set; }
+
         /// <summary>
         /// Member variable for property <see cref="Start"/>
         /// </summary>
@@ -118,6 +124,7 @@ namespace Nato.Cms.Models.Domain
         public void Close()
         {
             End = DateTime.Now;
+            Status = MeetingStatus.Closed;
         }
 
         /// <summary>

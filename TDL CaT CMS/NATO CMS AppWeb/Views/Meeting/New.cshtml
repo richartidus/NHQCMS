@@ -70,7 +70,7 @@
 @section Scripts {
     <script type="text/javascript">
         $(document).ready((function () {
-            $(".datepicker").datepicker({ dateFormat: 'dd/mm/yy' });
+            $(".datepicker").datepicker({ dateFormat: 'dd/mm/yy', minDate: '@Model.Start' });
         }));
     </script>
 }

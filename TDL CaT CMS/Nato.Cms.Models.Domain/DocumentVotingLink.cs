@@ -28,6 +28,14 @@ namespace Nato.Cms.Models.Domain
             VotingEnded = periodEnd;
         }
 
+        public DocumentVotingLink(int revId, int votePeriodId,DateTime periodStart, DateTime periodEnd)
+        {
+            RevisionId = revId;
+            VotingPeriodId = votePeriodId;
+            VotingStarted = periodStart;
+            VotingEnded = periodEnd;
+        }
+
         public void EndVoting()
         {
             VotingEnded = DateTime.UtcNow;
