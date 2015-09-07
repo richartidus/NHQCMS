@@ -99,22 +99,24 @@
 
 <script>
     $(document).ready(function () {
-
-        /// <summary>Initialise the page once the DOM is ready.</summary>
-        $(".datepicker").datepicker({ dateFormat: 'dd/mm/yy' });
-        assignInputsToGlobals();
-        assignEventHandlers();
         CheckIfMeetingCanBeOpened();
 
+        /// <summary>Initialise the page once the DOM is ready.</summary>
+        assignInputsToGlobals();
+        assignEventHandlers();
+
         // Fixes datepicker validation for Google Chrome.
-        var ok = true;
-        try {
-            $.datepicker.parseDate('dd/mm/yy', value);
-        }
-        catch (err) {
-            ok = false;
-        }
-        return ok;
+        $(".datepicker").datepicker({ dateFormat: 'dd/mm/yy' });
+
+        jQuery.validator.methods.date = function (value, element) {
+            var isChrome = /Chrome/.test(navigator.userAgent) && /Google Inc/.test(navigator.vendor);
+            if (isChrome) {
+                var d = new Date();
+                return this.optional(element) || !/Invalid|NaN/.test(new Date(d.toLocaleDateString(value)));
+            } else {
+                return this.optional(element) || !/Invalid|NaN/.test(new Date(value));
+            }
+        };
     });
 
     var postData = {

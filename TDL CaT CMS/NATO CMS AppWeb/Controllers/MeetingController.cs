@@ -299,7 +299,6 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
         public ViewResult CreateVotingPeriodForMeeting(int id)
         {
-            var group = GetRepository<Meeting>().Get(id).Group;
             var returnValue = default(ViewResult);
             if (ShouldMeetingBeOpened(id))
             {
