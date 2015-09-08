@@ -59,19 +59,6 @@ namespace Nato.Cms.SharePoint
         }
 
         /// <summary>
-        /// Gets the SharePoint User for the passed logon name.
-        /// </summary>
-        /// <param name="userLogonName">The logon name of the user to get.</param>
-        /// <returns>SharePoint user for the passed logon name.</returns>
-        public static User GetUser(string userLogonName)
-        {
-            var context = GetAdministrativeContext();
-
-            var user = context.Web.EnsureUser(userLogonName);
-            return user;
-        }
-
-        /// <summary>
         /// Adds the passed user to the applications SharePoint site as an owner.
         /// </summary>
         /// <param name="userName">Username of the user to add to the site.</param>
