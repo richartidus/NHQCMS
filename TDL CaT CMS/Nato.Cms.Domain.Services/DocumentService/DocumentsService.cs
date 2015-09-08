@@ -12,6 +12,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
+using User = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -443,6 +444,61 @@ namespace Nato.Cms.Domain.Services.DocumentService
             if (numberOfDuplicatedCollaborators > 0)
                 throw new ArgumentException("The list of collaborators contains duplicates", "collaborators");
 
+        }
+
+        /// <summary>
+        /// Raises a new comment sheet revision. Creates a comment sheet if one does not already exist.
+        /// </summary>
+        /// <param name="changeProposal">The change proposal the comment sheet is for.</param>
+        /// <param name="raisingUser">The user raising the comment sheet.</param>
+        /// <param name="classification">The classification for the comment sheet.</param>
+        /// <param name="releasability">The releasability of the comment sheet.</param>
+        /// <param name="sharePointContext">Context to use when working with SharePoint.</param>
+        /// <returns>ID of the comment sheet the comment sheet revision belongs to.</returns>
+        public int RaiseCommentSheet(ChangeProposal changeProposal, User raisingUser, Classification classification, Releasability releasability, ClientContext sharePointContext)
+        {
+            var commentSheetType = GetRepository<CapabilityTeamDocumentType>().GetCommentSheetType();
+
+            return GenerateNewCommentSheet(commentSheetType, changeProposal,
+                raisingUser, classification, releasability,
+                sharePointContext, SharePointContentTypes.COMMENT_SHEET);
+        }
+
+        /// <summary>
+        /// Generates a new comment sheet revision. Creates a comment sheet if one does not already exist.
+        /// </summary>
+        /// <param name="commentSheetType">Should always be the comment sheet type.</param>
+        /// <param name="changeProposal">The change proposal the comment sheet is for.</param>
+        /// <param name="raisingUser">The user raising the comment sheet.</param>
+        /// <param name="classification">The classification for the comment sheet.</param>
+        /// <param name="releasability">The releasability of the comment sheet.</param>
+        /// <param name="sharePointContext">Context to use when working with SharePoint.</param>
+        /// <param name="contentType">The SharePoint content type for a comment sheet.</param>
+        /// <returns>ID of the comment sheet the comment sheet revision belongs to.</returns>
+        private int GenerateNewCommentSheet(CapabilityTeamDocumentType commentSheetType, ChangeProposal changeProposal,
+            User raisingUser, Classification classification, Releasability releasability,
+            ClientContext sharePointContext, SharePointContentTypes contentType)
+        {
+            var commentSheetRevision = changeProposal.RaiseCommentSheet(
+                raisingUser.GetParticipatingEntity(), changeProposal.SubmittedTo().CurrentMeeting, classification, releasability, commentSheetType);
+            
+            GetRepository<ChangeProposal>().Save(changeProposal);
+            var commentSheet = commentSheetRevision.Document;
+
+            var docxFileType = GetRepository<FileType>().GetDocx();
+
+            var file = new Models.Domain.File(commentSheet.DocumentNumber + "-R" + commentSheetRevision.RevisionNumber, docxFileType, raisingUser);
+            commentSheetRevision.AttachFile(file);
+
+            var documentCreator = new BaseDocumentCreator(sharePointContext, contentType, commentSheet);
+            var result = new GenerateDocumentResult(file, documentCreator.GenerateDocumentStream());
+
+            GetRepository<ChangeProposal>().Save(changeProposal);
+
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, commentSheetRevision, documentCreator.GenerateDocumentStream(), docxFileType);
+            sharePointDraftCreator.SaveDraft();
+
+            return commentSheet.Id;
         }
     }
 }

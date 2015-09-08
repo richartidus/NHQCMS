@@ -48,6 +48,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IUrlService m_urlService;
 
         /// <summary>
+        /// Service to use when working with documents.
+        /// </summary>
+        private readonly DocumentsService m_documentsService;
+
+        /// <summary>
         /// Creates a new instance of the Documents controller.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -56,13 +61,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="profileService">Service to use for interacting with ASP.NET profiles.</param>
         /// <param name="mailHandler">Service to use for sending emails.</param>
         /// <param name="urlService">Service to use for creating URLs to the system.</param>
+        /// <param name="notificationService">Service to use for creating notifications.</param>
         public DocumentsController(ILogger logger, UnitOfWork unitOfWork,
             IMembershipService membershipService, IProfileService profileService,
-            IMailHandler mailHandler, IUrlService urlService)
+            IMailHandler mailHandler, IUrlService urlService,
+            INotificationService notificationService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
             m_mailHandler = mailHandler;
             m_urlService = urlService;
+            m_documentsService = new DocumentsService(UnitOfWork, notificationService, Logger);
         }
 
         /// <summary>
@@ -267,11 +275,11 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult NewComment(NewCommentViewModel model)
         {
             var result = default(ActionResult);
-            var document = default(ChangeProposal);
+            var changeProposal = default(ChangeProposal);
 
             try
             {
-                document = GetRepository<ChangeProposal>().Get(model.DocumentId);
+                changeProposal = GetRepository<ChangeProposal>().Get(model.DocumentId);
 
                 if (!ModelState.IsValid)
                 {
@@ -281,12 +289,10 @@ namespace Nato.Cms.App.Web.Controllers
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
                 var releasability = GetRepository<Releasability>().Get((int) model.ReleasabilityId);
 
-                var commentRevision = document.RaiseCommentSheet(GetCurrentUser().CmsUser.Nationality,
-                    document.SubmittedTo().CurrentMeeting, classification, releasability,
-                    GetRepository<CapabilityTeamDocumentType>().GetCommentSheetType());
+                var commentSheetId = m_documentsService.RaiseCommentSheet(changeProposal, GetCurrentUser().CmsUser,
+                    classification, releasability, GetSharePointContext());
 
-                GetRepository<ChangeProposal>().Save(document);
-                result = RedirectToAction("Document", new { id = commentRevision.Document.Id });
+                result = RedirectToAction("Document", new { id = commentSheetId });
             }
             catch (EntityNotFoundException)
             {
@@ -294,12 +300,12 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (ModelStateException)
             {
-                PopulateNewCommentViewModelCommonFields(model, document);
+                PopulateNewCommentViewModelCommonFields(model, changeProposal);
                 result = View("NewComment", model);
             }
             catch (CannotReviseDocumentException exception)
             {
-                PopulateNewCommentViewModelCommonFields(model, document);
+                PopulateNewCommentViewModelCommonFields(model, changeProposal);
                 ModelState.AddModelError(string.Empty, exception.Message);
                 result = View("NewComment", model);
             }
