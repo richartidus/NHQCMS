@@ -189,7 +189,7 @@ namespace Nato.Cms.App.Web.Controllers
                     SharePointAdmin.RenameSite(model.ExistingName, group.Name);
 
                     GetRepository<Group>().Save(group);
-                    
+
                     view = RedirectToAction("Manage");
                 }
                 catch (Exception ex)
@@ -233,7 +233,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Id = group.Id,
                 Name = group.Name,
                 ParentId = group.Parent != null ? (int?)group.Parent.Id : null,
-                ParentName = group.Parent!=null ? group.Parent.Name:string.Empty,
+                ParentName = group.Parent != null ? group.Parent.Name : string.Empty,
                 DocumentPrefix = @group.DocumentPrefix ?? string.Empty,
                 GroupType = group.GroupType,
                 ExistingName = group.Name,
@@ -293,7 +293,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             homeModel = homeGroupRepo.Get(m => m.GroupId == id).FirstOrDefault();
 
-            if(homeModel != null)
+            if (homeModel != null)
             {
                 homeModel.WelcomeMessage = HomeViewHelper.ParseBBCode(homeModel.WelcomeMessage);
             }
@@ -337,10 +337,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var homeGroupRepo = GetRepository<HomeGroupModel>();
             var homelinksRepo = GetRepository<HomeGroupLinkModel>();
-            if(ModelState.IsValid)
+            if (ModelState.IsValid)
             {
                 var domainModel = model.ConvertToDomainModel();
-                foreach(var link in domainModel.QuickLinks)
+                foreach (var link in domainModel.QuickLinks)
                 {
                     homelinksRepo.Save(link);
                 }
@@ -358,7 +358,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         [HttpGet]
         public PartialViewResult AddLink(string linkText, string linkUrl, int? groupID)
-        {    
+        {
             var model = GetRepository<HomeGroupModel>().Get(m => m.GroupId == groupID).First();
             if (!string.IsNullOrWhiteSpace(linkText) && !string.IsNullOrWhiteSpace(linkUrl))
             {
@@ -370,8 +370,8 @@ namespace Nato.Cms.App.Web.Controllers
                 model.QuickLinks.Add(newLink);
                 GetRepository<HomeGroupModel>().Save(model);
             }
-        
-            
+
+
             var viewModel = HomeViewHelper.ConvertToViewModel(model);
             return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
         }
@@ -472,19 +472,19 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var groupPosition = account.Role;
             var user = account.User;
-            
+
             var participantViewModel = new ParticipantsViewModel
             {
-                UserId        = user.Id,
-                Nation        = user.Nationality.Name,
-                Status        = user.Status.ToString(),
-                Name          = string.Format("{0} {1} {2}", user.NatoRankTitle.Name, user.FirstName, user.LastName),
+                UserId = user.Id,
+                Nation = user.Nationality.Name,
+                Status = user.Status.ToString(),
+                Name = string.Format("{0} {1} {2}", user.NatoRankTitle.Name, user.FirstName, user.LastName),
                 GroupPosition = EnumHelper.GetValueDisplayName<Account.Roles>(groupPosition),
-                Email         = user.Email,
-                Phone         = user.Phone,
-                Organisation  = user.Organisation,
-                Position      = user.Position,
-                AccountId     = account.Id
+                Email = user.Email,
+                Phone = user.Phone,
+                Organisation = user.Organisation,
+                Position = user.Position,
+                AccountId = account.Id
             };
 
             return participantViewModel;
@@ -495,11 +495,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the account associating the user with the group</param>
         /// <returns></returns>
-        [HttpGet]
+        [HttpPost]
         public PartialViewResult GetRemoveParticipantModal(int id)
         {
-            var account = GetRepository<Account>().Get(id);                       
-            throw new NotImplementedException();
+            var account = GetRepository<Account>().Get(id);
+            var user = account.User;
+            var viewModel = new RemoveParticipantViewModel()
+            {
+                AccountId = account.Id,
+                UserDisplayName = string.Format("{0} {1} {2}", user.NatoRankTitle.Name, user.FirstName, user.LastName)
+            };
+
+            return PartialView("_RemoveParticipantModal", viewModel);
         }
 
         /// <summary>
@@ -508,12 +515,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model containing data needed to remove </param>
         /// <returns>Result of the action</returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult RemoveParticipant(RemoveParticipantViewModel model)
         {
             var accountRepository = GetRepository<Account>();
             var account = accountRepository.Get(model.AccountId);
-            accountRepository.Archive(account);
-            return RedirectToAction("Participants", new {id = account.Group.Id});
+            int groupRedirectId = account.Group.Id;
+            accountRepository.Delete(account.Id);
+            return RedirectToAction("Participants", new { id = groupRedirectId });
         }
 
         /// <summary>
@@ -575,7 +584,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", ex.Message);
             }
-            
+
             return result;
         }
 
@@ -621,7 +630,7 @@ namespace Nato.Cms.App.Web.Controllers
                     result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", ex.Message);
                 }
             }
-            
+
             return result;
         }
 

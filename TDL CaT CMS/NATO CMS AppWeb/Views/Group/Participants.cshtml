@@ -45,7 +45,7 @@
                     <td>@item.Position</td>
                     @if ((bool)TempData["AllowMoreUserDetails"])
                     {
-                        <td><span class="glyphicon glyphicon-remove-circle"></span></td>
+                        <td><span data-accountid="@item.AccountId" class="removeParticipant glyphicon glyphicon-remove-circle"></span></td>
                     }
                 </tr>
             }
@@ -53,12 +53,22 @@
     </table>
 </div>
 
+
+@if ((bool)TempData["AllowMoreUserDetails"])
+{
+    <div id="removeParticipant-modalTarget"></div>
+}
+
 @section styles{
     @Styles.Render("~/Content/DataTables")
     @if ((bool)TempData["AllowMoreUserDetails"])
     {
         <style>
-            .table-urlrows tr >td:not(:last-child) {
+            .table-urlrows tr > td:not(:last-child) {
+                cursor: pointer;
+            }
+
+            .removeParticipant {
                 cursor: pointer;
             }
         </style>
@@ -69,9 +79,19 @@
     @if ((bool)TempData["AllowMoreUserDetails"])
     {
         <script>
-            $(".table-urlrows tbody > tr > td:not(:last-child)").click(function() {
+            $(".table-urlrows tbody > tr > td:not(:last-child)").click(function () {
                 window.location.href = $(this).parent().data("url");
             });
+
+            $(".removeParticipant").click(function () {
+
+                $("#removeParticipant-modalTarget").load('@Url.Action("GetRemoveParticipantModal", "Group")',
+                    { "id": $(this).data("accountid") },
+                    function () {
+                        $("#removeParticipant-modal").modal("show");
+                    });
+            });
+
         </script>
     }
 }
