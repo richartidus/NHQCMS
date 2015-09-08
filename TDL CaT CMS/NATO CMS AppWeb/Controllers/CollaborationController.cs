@@ -209,35 +209,49 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Cancels a collaboration
+        /// Produces a modal to confirm user wants to stop the collaboration
         /// </summary>
         /// <param name="id">Id of the document to stop collaboration on</param>
         /// <returns>View for stopping collaboration</returns>
-        public ActionResult Stop(int id)
+        public ActionResult ConfirmStopModal(int id)
         {
             var document = GetRepository<Document>().Get(id);
             var revision = document.GetUnpublishedRevision();
 
             var result = default(PartialViewResult);
-            
 
+            var viewModel = new StopCollaborationViewModel()
+            {
+                DocumentId = document.Id
+            };
+
+            
             if (IsRevisionCheckedOut(revision))
             {
-                result = PartialView("_RevisionCheckedOutCollaborationModal");
+                result = PartialView("_StopCollaborationRevisionCheckedOutModal",viewModel);
             }
             else
             {
-                //Simple dialog confirmation
-                result = PartialView("_RevisionNotCheckedOutStopCollaborationModal");
+                result = PartialView("_StopCollaborationRevisionNotCheckedOutModal",viewModel);
             }
 
             return result;
         }
 
         /// <summary>
+        /// Stops the collaboration and produces an appropriate action result
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        public ActionResult Stop(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// Determines whether a supplied revision is checked out in SharePoint
         /// </summary>
-        /// <param name="revision"></param>
+        /// <param name="revision">Revision make check on</param>
         /// <returns></returns>
         private bool IsRevisionCheckedOut(Revision revision)
         {
