@@ -106,19 +106,28 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var group = ConvertToDomainModel(model);
 
-                try
+                using (var transaction = GetRepository<Group>().BeginTransaction())
                 {
-                    GetRepository<Group>().Save(group);
+                    try
+                    {
+                        GetRepository<Group>().Save(group);
 
-                    SharePointAdmin.CreateWeb(model.Name, string.Empty);
+                        SharePointAdmin.CreateWeb(model.Name, string.Empty);
 
-                    returnResult = RedirectToAction("Index");
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                    AddAvailableParentsToViewBag();
-                    AddSupportGroupsToViewBag();
+                        transaction.Commit();
+                        returnResult = RedirectToAction("Index");
+                    }
+                    catch (Exception ex)
+                    {
+                        transaction.Rollback();
+
+                        var errorReference = Logger.LogUnhandledException(ex);
+                        ModelState.AddModelError(string.Empty,
+                            "An unknown error occurred. If problems persist contact system support. Error reference: " + errorReference);
+
+                        AddAvailableParentsToViewBag();
+                        AddSupportGroupsToViewBag();
+                    }
                 }
             }
             else
