@@ -14,10 +14,14 @@ namespace DocumentMigrationTool
         {
             var topLevelSites = CreateContainerSites();
 
-            CreateSitesForType<Nation>(topLevelSites.First(web => web.Title == "Nations"), SharePoint.TEMPLATE_NAME + "#1");
-            CreateSitesForType<NatoBody>(topLevelSites.First(web => web.Title == "NATO Bodies"), SharePoint.TEMPLATE_NAME + "#1");
-            CreateSitesForType<SupportStaff>(topLevelSites.First(web => web.Title == "Support Staffs"), SharePoint.TEMPLATE_NAME + "#1");
-            CreateSitesForType<Nato.Cms.Models.Domain.Group>(topLevelSites.First(web => web.Title == "Groups"), SharePoint.TEMPLATE_NAME + "#0");
+            CreateSitesForType<Nation>(topLevelSites.First(web => web.Title == "Nations"),
+                Nato.Cms.SharePoint.SharePointSiteDefinitions.CONFIGURATION_SITE_COLLECTION);
+            CreateSitesForType<NatoBody>(topLevelSites.First(web => web.Title == "NATO Bodies"),
+                Nato.Cms.SharePoint.SharePointSiteDefinitions.CONFIGURATION_SITE_COLLECTION);
+            CreateSitesForType<SupportStaff>(topLevelSites.First(web => web.Title == "Support Staffs"),
+                Nato.Cms.SharePoint.SharePointSiteDefinitions.CONFIGURATION_SITE_COLLECTION);
+            CreateSitesForType<Nato.Cms.Models.Domain.Group>(topLevelSites.First(web => web.Title == "Groups"),
+                Nato.Cms.SharePoint.SharePointSiteDefinitions.CONFIGURATION_GROUP_SITE);
         }
 
         private static List<Web> CreateContainerSites()
@@ -45,7 +49,7 @@ namespace DocumentMigrationTool
                         Title = containerSiteName,
                         Description =
                             string.Format("Container site for {0} within the NATO CMS application.", containerSiteName),
-                        WebTemplate = SharePoint.TEMPLATE_NAME + "#1",
+                        WebTemplate = Nato.Cms.SharePoint.SharePointSiteDefinitions.CONFIGURATION_SITE_COLLECTION,
                         Url = GetUrlOfString(containerSiteName),
                         UseSamePermissionsAsParentSite = true
                     };
