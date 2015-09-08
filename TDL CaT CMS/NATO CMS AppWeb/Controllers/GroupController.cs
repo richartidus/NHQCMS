@@ -1,8 +1,6 @@
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Services;
-using Nato.Cms.App.Web.Users;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
@@ -18,18 +16,10 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
-    /// <summary>
-    /// Exception thrown when the user already has an account in a group.
-    /// </summary>
-    [Serializable]
-    public class GroupAccountExistsException : Exception
-    {
-        public GroupAccountExistsException(string message) : base(message) { }
-    }
-
     /// <summary>
     /// Controller for the group entity
     /// </summary>
