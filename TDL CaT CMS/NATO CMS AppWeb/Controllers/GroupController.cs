@@ -454,7 +454,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var account in accounts)
             {
-                var participantViewModel = GetParticipantViewModelFromUser(account.User, account.Role);
+                var participantViewModel = GetParticipantViewModelFromUser(account);
                 participantsList.Add(participantViewModel);
             }
 
@@ -468,8 +468,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="user">The user domain model to convert from.</param>
         /// <param name="groupPosition">The users account role (position in group).</param>
         /// <returns>Participant view model with passed users data in it.</returns>
-        private ParticipantsViewModel GetParticipantViewModelFromUser(User user, Account.Roles groupPosition)
+        private ParticipantsViewModel GetParticipantViewModelFromUser(Account account)
         {
+            var groupPosition = account.Role;
+            var user = account.User;
+            
             var participantViewModel = new ParticipantsViewModel
             {
                 UserId        = user.Id,
@@ -480,10 +483,37 @@ namespace Nato.Cms.App.Web.Controllers
                 Email         = user.Email,
                 Phone         = user.Phone,
                 Organisation  = user.Organisation,
-                Position      = user.Position
+                Position      = user.Position,
+                AccountId     = account.Id
             };
 
             return participantViewModel;
+        }
+
+        /// <summary>
+        /// Returns a view to remove the participant from a group
+        /// </summary>
+        /// <param name="id">Id of the account associating the user with the group</param>
+        /// <returns></returns>
+        [HttpGet]
+        public PartialViewResult GetRemoveParticipantModal(int id)
+        {
+            var account = GetRepository<Account>().Get(id);                       
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Removes the participant from the group
+        /// </summary>
+        /// <param name="model">Model containing data needed to remove </param>
+        /// <returns>Result of the action</returns>
+        [HttpPost]
+        public ActionResult RemoveParticipant(RemoveParticipantViewModel model)
+        {
+            var accountRepository = GetRepository<Account>();
+            var account = accountRepository.Get(model.AccountId);
+            accountRepository.Archive(account);
+            return RedirectToAction("Participants", new {id = account.Group.Id});
         }
 
         /// <summary>

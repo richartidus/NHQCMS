@@ -18,6 +18,12 @@
                 <th>@Html.DisplayNameFor(model => model.Phone)</th>
                 <th>@Html.DisplayNameFor(model => model.Organisation)</th>
                 <th>@Html.DisplayNameFor(model => model.Position)</th>
+                @if ((bool)TempData["AllowMoreUserDetails"])
+                {
+                    <th class="dt-no-sort"></th>
+                }
+
+
             </tr>
         </thead>
         <tbody>
@@ -37,6 +43,10 @@
                     <td>@item.Phone</td>
                     <td>@item.Organisation</td>
                     <td>@item.Position</td>
+                    @if ((bool)TempData["AllowMoreUserDetails"])
+                    {
+                        <td><span class="glyphicon glyphicon-remove-circle"></span></td>
+                    }
                 </tr>
             }
         </tbody>
@@ -48,7 +58,7 @@
     @if ((bool)TempData["AllowMoreUserDetails"])
     {
         <style>
-            .table-urlrows tr {
+            .table-urlrows tr >td:not(:last-child) {
                 cursor: pointer;
             }
         </style>
@@ -59,8 +69,8 @@
     @if ((bool)TempData["AllowMoreUserDetails"])
     {
         <script>
-            $(".table-urlrows tbody > tr").click(function() {
-                window.location.href = $(this).data("url");
+            $(".table-urlrows tbody > tr > td:not(:last-child)").click(function() {
+                window.location.href = $(this).parent().data("url");
             });
         </script>
     }

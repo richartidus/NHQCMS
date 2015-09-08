@@ -56,5 +56,10 @@ namespace Nato.Cms.App.Web.Models
         /// The users phone number.
         /// </summary>
         public string Phone { get; set; }
+
+        /// <summary>
+        /// The id of the account that associates the user with the group
+        /// </summary>
+        public int AccountId { get; set; }
     }
 }
