@@ -274,6 +274,7 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.AllReportActionsClosed = AreAllMeetingActionsClosed(id);
             viewModel.ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
             viewModel.VotingPeriodStartDate = meeting.End.AddDays(1).ToShortDateString();
+            viewModel.ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(meeting);
 
             var group = meeting.Group;
             var nextMeeting = GetNextMeeting(group);
@@ -282,6 +283,39 @@ namespace Nato.Cms.App.Web.Controllers
                 viewModel.VotingPeriodEndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(nextMeeting.End).ToShortDateString();
             }
             return View(viewModel);
+        }
+
+        /// <summary>
+        /// Get all the change proposals for the meeting.
+        /// For each change proposal, check that it has a movement record.
+        /// If no movement record is found, throw an exception.
+        /// when this is caught, return false,
+        /// otherwise, return true.
+        /// </summary>
+        /// <param name="meeting">The meeting to check for.</param>
+        /// <returns>True if all change proposals for a meeting have a movement record, otherwise false.</returns>
+        private IEnumerable<ChangeProposal> GetListOfChangeProposalsWithNoMovements(Meeting meeting)
+        {
+            var changeProposalsWithNoMovementsThisMeeting = new List<ChangeProposal>();
+
+            // get the voting period for the meeting
+            var votingPeriodForTheMeeting = GetRepository<VotingPeriod>()
+                .Get(vp => vp.Meeting.Id == meeting.Id)
+                .FirstOrDefault();
+
+            // get all votable change proposals for a meeting
+            var votableChangeProposalsForAMeeting = GetVoteableChangeProposals(votingPeriodForTheMeeting);
+
+            // check all change proposals for a movement record.
+            foreach (var changeProposal in votableChangeProposalsForAMeeting)
+            {
+                var movementsThisMeeting = changeProposal.Movements
+                    .Where(m => m.Meeting.Id == meeting.Id);
+                if (movementsThisMeeting.Count() == 0)
+                    changeProposalsWithNoMovementsThisMeeting.Add(changeProposal);
+            }
+
+            return changeProposalsWithNoMovementsThisMeeting;
         }
 
         /// <summary>
@@ -310,7 +344,7 @@ namespace Nato.Cms.App.Web.Controllers
         private void AddDocumentsToVotingPeriod(VotingPeriod votingPeriod)
         {
             var voteableChangeProposal = GetVoteableChangeProposals(votingPeriod).ToList();
-            var documentVotingLinks = voteableChangeProposal.Select(cp => new DocumentVotingLink(cp.GetLatestRevision().Id, votingPeriod.Id, votingPeriod.PeriodStart,votingPeriod.PeriodEnd));
+            var documentVotingLinks = voteableChangeProposal.Select(cp => new DocumentVotingLink(cp.GetLatestRevision().Id, votingPeriod.Id, votingPeriod.PeriodStart, votingPeriod.PeriodEnd));
             GetRepository<DocumentVotingLink>().Save(documentVotingLinks);
 
         }
