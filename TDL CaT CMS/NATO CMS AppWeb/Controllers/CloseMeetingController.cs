@@ -68,6 +68,8 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.VotingPeriodStartDate = viewModel.Meeting.End.AddDays(1).ToShortDateString();
             try
             {
+                if (GetListOfChangeProposalsWithNoMovements(viewModel.Meeting).Count() > 0)
+                    throw new Exception();
                 CopyOverChangeProposalsToNewMeeting(viewModel.Meeting.Id, viewModel.EndDate);
                 CreateNewMeetingAgenda(viewModel.Meeting.Id);
                 var newMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
