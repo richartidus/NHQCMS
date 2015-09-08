@@ -225,6 +225,11 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Gets a form to create a new comment sheet.
+        /// </summary>
+        /// <param name="id">Database ID of the Change Proposal the comment sheet is for.</param>
+        /// <returns>Form to create a comment sheet.</returns>
         [HttpGet]
         [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
@@ -268,6 +273,11 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Creates a new comment sheet revision.
+        /// </summary>
+        /// <param name="model">Details to use to create the comment sheet.</param>
+        /// <returns>Redirect to created comment sheet, or error with form on failure.</returns>
         [HttpPost]
         [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
