@@ -11,10 +11,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
+using System.Net.Mail;
+using System.Runtime.CompilerServices;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
@@ -45,16 +48,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly IMailHandler m_mailHandler;
 
+        private readonly INotificationService m_notificationService;
+
         /// <summary>
         /// Group controller constructor
         /// </summary>
         public GroupController(ILogger logger, UnitOfWork unitOfWork,
             IMembershipService membershipService, IProfileService profileService,
-            IUrlService urlService, IMailHandler mailHandler)
+            IUrlService urlService, IMailHandler mailHandler,INotificationService notificationService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
             m_urlService = urlService;
             m_mailHandler = mailHandler;
+            m_notificationService = notificationService;
+
         }
 
         /// <summary>
@@ -520,9 +527,47 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var accountRepository = GetRepository<Account>();
             var account = accountRepository.Get(model.AccountId);
-            int groupRedirectId = account.Group.Id;
-            accountRepository.Delete(account.Id);
-            return RedirectToAction("Participants", new { id = groupRedirectId });
+            ActionResult actionResult = PartialView("_RemoveParticipantModalBody",model);
+
+            try
+            {
+                using (var transaction = accountRepository.BeginTransaction())
+                {                 
+                    //once the delete has been actioned the properties on the account object become null. These variables store the objects temporarily so they can be used
+                    //later
+                    var group = account.Group;
+                    var user = account.User;
+                   
+                    accountRepository.Delete(account.Id);
+                    var notificationMessage =
+                       string.Format(
+                           "You have been removed from the group: {0}. Please contact the group manager if this has been done in error.", group.Name);
+                    m_notificationService.SendNotification(user, group, Notification.Categories.Information, notificationMessage);
+                    transaction.Commit();
+                    actionResult = Json(new { success = true });
+                }
+            }
+            catch (SmtpException smtpException)
+            {
+                HandleRemoveParticipantExceptionHelper(smtpException,"Unable to send email to participant.  If the problem persists contact system support.");
+            }
+            catch (Exception exception)
+            {
+                HandleRemoveParticipantExceptionHelper(exception,"Error when moving participant. Please contact system support with error reference:");
+            }
+            return actionResult;
+        }
+
+        /// <summary>
+        /// Helper function that will log an exception and add a message to the model error for user to see
+        /// </summary>
+        /// <param name="exception"></param>
+        /// <param name="userMessage"></param>
+        private void HandleRemoveParticipantExceptionHelper(Exception exception, string userMessage)
+        {
+            var errorId = Logger.LogUnhandledException(exception);
+            var modelErrorMessage = string.Format("{0} {1}", userMessage, errorId);
+            ModelState.AddModelError("",modelErrorMessage);
         }
 
         /// <summary>
