@@ -71,6 +71,7 @@
     <Compile Include="SharePointFileHandler.cs" />
     <Compile Include="SharePointContextFactory.cs" />
     <Compile Include="SharePointHelper.cs" />
+    <Compile Include="SharePointSiteDefinitions.cs" />
     <Compile Include="WasValidator.cs" />
   </ItemGroup>
   <ItemGroup>
