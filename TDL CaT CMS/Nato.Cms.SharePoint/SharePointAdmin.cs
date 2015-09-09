@@ -24,20 +24,20 @@ namespace Nato.Cms.SharePoint
         /// <summary>
         /// Client context for performing administrative actions.
         /// </summary>
-        private static ClientContext m_Context = null;
+        private static ClientContext m_context;
 
         /// <summary>
         /// Gets an initialised SharePoint ClientContext with administrative privileges if one exists, or creates a new one.
         /// </summary>
         /// <returns>SharePoint ClientContext with administrative privileges.</returns>
-        public static ClientContext GetAdministrativeContext()
+        private static ClientContext GetAdministrativeContext()
         {
-            if (m_Context == null)
+            if (m_context == null)
             {
-                m_Context = InitialiseContext();
+                m_context = InitialiseContext();
             }
 
-            return m_Context;
+            return m_context;
         }
 
         /// <summary>
@@ -46,10 +46,12 @@ namespace Nato.Cms.SharePoint
         /// <returns>A new ClientContext with administrative privileges.</returns>
         private static ClientContext InitialiseContext()
         {
-            var context = new ClientContext(SharePointHelper.SHAREPOINT_URL);
-
-            context.AuthenticationMode = ClientAuthenticationMode.FormsAuthentication;
-            context.FormsAuthenticationLoginInfo = new FormsAuthenticationLoginInfo(SYSTEM_ACCOUNT_LOGINNAME, SYSTEM_ACCOUNT_PASSWORD);
+            var context = new ClientContext(SharePointHelper.SHAREPOINT_URL)
+            {
+                AuthenticationMode = ClientAuthenticationMode.FormsAuthentication,
+                FormsAuthenticationLoginInfo = new FormsAuthenticationLoginInfo(
+                    SYSTEM_ACCOUNT_LOGINNAME, SYSTEM_ACCOUNT_PASSWORD)
+            };
 
             return context;
         }
@@ -70,7 +72,6 @@ namespace Nato.Cms.SharePoint
 
             context.ExecuteQuery();
         }
-
         
         /// <summary>
         /// Creates a SharePoint site within the group container site.
@@ -100,23 +101,6 @@ namespace Nato.Cms.SharePoint
         }
 
         /// <summary>
-        /// Gets the requested container web from a base context.
-        /// </summary>
-        /// <param name="baseContext">ClientContext in the context of the NCMS top-level site.</param>
-        /// <param name="containerName">The name of the container site to get.</param>
-        /// <returns>The requested container site.</returns>
-        private static Web GetContainerWeb(ClientContext baseContext, string containerName)
-        {
-            //Only load Webs if they aren't already loaded.
-            if (!baseContext.Web.IsObjectPropertyInstantiated("Webs"))
-            {
-                baseContext.LoadAndExecute(baseContext.Web.Webs);
-            }
-            
-            return baseContext.Web.Webs.First(web => web.Title == containerName);
-        }
-
-        /// <summary>
         /// Renames a SharePoint site title and URL based on an existing title.
         /// </summary>
         /// <param name="oldTitle">The title of the existing SharePoint site.</param>
@@ -135,6 +119,23 @@ namespace Nato.Cms.SharePoint
             existingWeb.Update();
 
             context.ExecuteQuery();
+        }
+
+        /// <summary>
+        /// Gets the requested container web from a base context.
+        /// </summary>
+        /// <param name="baseContext">ClientContext in the context of the NCMS top-level site.</param>
+        /// <param name="containerName">The name of the container site to get.</param>
+        /// <returns>The requested container site.</returns>
+        private static Web GetContainerWeb(ClientContext baseContext, string containerName)
+        {
+            //Only load Webs if they aren't already loaded.
+            if (!baseContext.Web.IsObjectPropertyInstantiated("Webs"))
+            {
+                baseContext.LoadAndExecute(baseContext.Web.Webs);
+            }
+
+            return baseContext.Web.Webs.First(web => web.Title == containerName);
         }
     }
 }
