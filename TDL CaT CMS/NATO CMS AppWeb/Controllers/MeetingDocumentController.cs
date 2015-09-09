@@ -155,8 +155,12 @@ namespace Nato.Cms.App.Web.Controllers
         [EnforceManageMeetingReleasability("id")]
         public ActionResult GetAgendaWordDocument(int id)
         {
-
             var document = GetRepository<Agenda>().Get(a => a.MeetingId == id).FirstOrDefault();
+
+            if (document == null)
+            {
+                document = new Agenda { Meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault() };
+            }
 
             var meetingActionItem = GetRepository<MeetingActionItem>().Get(mai => mai.MeetingId == id && mai.AgendaItemId != null);
 
@@ -180,7 +184,14 @@ namespace Nato.Cms.App.Web.Controllers
             var agendaReleasability = GetRepository<AgendaReleasability>().Get()
                 .FirstOrDefault(ar => ar.Meeting.Id == meetingId);
 
-            returnValue = agendaReleasability.Releasability.DisplayName;
+            if (agendaReleasability == null)
+            {
+                returnValue = "NATO Only";
+            }
+            else
+            {
+                returnValue = agendaReleasability.Releasability.DisplayName;
+            }
 
             return returnValue;
         }
@@ -474,8 +485,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private IEnumerable<SectionHeader> GetAgendaMeeting(int meetingId)
         {
-            return GetRepository<SectionHeader>()
+            var sectionHeader = GetRepository<SectionHeader>()
                 .Get(sh => sh.MeetingId == meetingId);
+            if (sectionHeader == null)
+            {
+                sectionHeader = new List<SectionHeader>();
+            }
+            return sectionHeader;
         }
 
         /// <summary>

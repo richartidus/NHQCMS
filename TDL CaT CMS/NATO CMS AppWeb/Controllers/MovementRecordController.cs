@@ -86,7 +86,14 @@ namespace Nato.Cms.App.Web.Controllers
             var agendaReleasability = GetRepository<AgendaReleasability>().Get()
                 .FirstOrDefault(ar => ar.Meeting.Id == meetingId);
 
-            returnValue = agendaReleasability.Releasability.DisplayName;
+            if (returnValue == null)
+            {
+                returnValue = "NATO Only";
+            }
+            else
+            {
+                returnValue = agendaReleasability.Releasability.DisplayName;
+            }
 
             return returnValue;
         }
