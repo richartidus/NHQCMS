@@ -1,7 +1,6 @@
 using Microsoft.SharePoint.Client;
 using System.Linq;
 using System.Web.Configuration;
-using Nato.Cms.SharePoint.Exceptions;
 using Nato.Cms.SharePoint.Extensions;
 
 namespace Nato.Cms.SharePoint
@@ -13,14 +12,14 @@ namespace Nato.Cms.SharePoint
     public static class SharePointAdmin
     {
         /// <summary>
-        /// The username of the SharePoint account to be used for system administrative tasks.
+        /// The user name of the SharePoint account to be used for system administrative tasks.
         /// </summary>
-        private static string SYSTEM_ACCOUNT_LOGINNAME = WebConfigurationManager.AppSettings["SystemAccountUsername"];
+        private static readonly string SYSTEM_ACCOUNT_LOGINNAME = WebConfigurationManager.AppSettings["SystemAccountUsername"];
 
         /// <summary>
         /// The password of the SharePoint account to be used for system administrative tasks.
         /// </summary>
-        private static string SYSTEM_ACCOUNT_PASSWORD = WebConfigurationManager.AppSettings["SystemAccountPassword"];
+        private static readonly string SYSTEM_ACCOUNT_PASSWORD = WebConfigurationManager.AppSettings["SystemAccountPassword"];
 
         /// <summary>
         /// Client context for performing administrative actions.
@@ -58,7 +57,7 @@ namespace Nato.Cms.SharePoint
         /// <summary>
         /// Adds the passed user to the applications SharePoint site as an owner.
         /// </summary>
-        /// <param name="userName">Username of the user to add to the site.</param>
+        /// <param name="logonName">User name of the user to add to the site.</param>
         public static void AddUserToSiteAsOwner(string logonName)
         {
             var context = GetAdministrativeContext();
