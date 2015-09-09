@@ -1,14 +1,12 @@
+using System;
+using System.Collections.Generic;
+using System.Xml.Linq;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Models.Domain.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Xml.Linq;
 
-namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.MovementRecord
+namespace Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord
 {
     /// <summary>
     /// Responsible for writing the body of the movement record word document

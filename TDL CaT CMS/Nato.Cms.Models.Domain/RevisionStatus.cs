@@ -29,11 +29,18 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         [Display(Name = "Approved")]
         Approved = 2,
+
         /// <summary>
         /// The document has been withdrawn from the community
         /// </summary>
         [Display(Name="Withdrawn")]
         Withdrawn = 3,
+
+        /// <summary>
+        /// The document is under collaboration with other members of the community.
+        /// </summary>
+        [Display(Name="Under Collaboration")]
+        UnderCollaboration = 4,
       
     }
 }

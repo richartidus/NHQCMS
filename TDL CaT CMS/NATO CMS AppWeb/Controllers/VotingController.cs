@@ -433,6 +433,7 @@ namespace Nato.Cms.App.Web.Controllers
             return new RevisionVotingPeriodViewModel()
             {
                 Id = dvl.Revision.Id,
+                DocumentId = dvl.Revision.Document.Id,
                 ChangeProposalNumber = proposalNumber,
                 RevisionNumber = dvl.Revision.RevisionNumber,
                 VotingStarted = dvl.VotingStarted,
