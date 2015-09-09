@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
+using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -143,6 +144,12 @@ namespace Nato.Cms.Models.Domain
         /// <returns>The created comment sheet revision.</returns>
         public Revision RaiseCommentSheet(DocumentOwner documentOwner, Meeting meeting, Classification classification, Releasability releasability, CapabilityTeamDocumentType documentType)
         {
+            var currentPublishedRevision = GetLatestRevision();
+            if (currentPublishedRevision == null)
+            {
+                throw new CannotCommentOnDraftException("Cannot comment on a Change Proposal that has no published revisions.");
+            }
+
             var latestCommentSheet = GetLatestCommentSheet(documentOwner, meeting);
             if (latestCommentSheet == null)
             {
