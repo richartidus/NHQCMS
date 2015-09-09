@@ -19,18 +19,6 @@ namespace Nato.Cms.SharePoint
         public const string COOKIE_SESSION_VARIABLE = "SPAuthCookie";
 
         /// <summary>
-        /// Gets the URL of a SharePoint site based on the sites title.
-        /// </summary>
-        /// <param name="title">The title of the SharePoint site.</param>
-        /// <returns>Full URL to the SharePoint site, including the host name.</returns>
-        static public string GetSiteUrl(string title)
-        {
-            var site = SHAREPOINT_URL + GetUrlOfString(title);
-
-            return site;
-        }
-
-        /// <summary>
         /// Gets URL encoded version of passed string. Characters ' ', '&amp;' and '/' are first replaced with '_'.
         /// </summary>
         /// <param name="str">The string to convert.</param>
