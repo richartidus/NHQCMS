@@ -6,7 +6,7 @@ namespace Nato.Cms.SharePoint
     /// <summary>
     /// Helpers methods for interacting with a SharePoint site.
     /// </summary>
-    public class SharePointHelper
+    public static class SharePointHelper
     {
         /// <summary>
         /// The URL of the SharePoint site this application is installed to. Must include trailing slash.
