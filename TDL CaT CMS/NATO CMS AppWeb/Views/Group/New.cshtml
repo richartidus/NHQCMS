@@ -86,17 +86,11 @@
             /// <summary>Checks if the form is valid and shows a loading button if necessary.</summary>
 
             var submittedForm = $(this);
-            if (formIsValid(submittedForm)) {
+            if (inputHelpers.formIsValid(submittedForm)) {
+                inputHelpers.disableForm(submittedForm);
                 var submitButton = submittedForm.find(":submit");
-                submitButton.attr("disabled", "disabled").html('<i class="fa fa-spinner fa-spin"></i> Creating...');
+                inputHelpers.setButtonProcessingState(submitButton);
             }
-        }
-
-        function formIsValid(form) {
-            /// <summary>Checks with jQuery validate to see if the passed form is valid.</summary>
-            /// <param name="form" type="object">jQuery object of the form to validate.</param>
-
-            return form.validate().errorList.length === 0;
         }
     </script>
 }
