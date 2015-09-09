@@ -59,7 +59,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration
             secondLineRun.RunProperties = new RunProperties();
             secondLineRun.RunProperties.AppendChild<RunFonts>(new RunFonts { Ascii = "Arial" });
             secondLineRun.RunProperties.AppendChild<FontSize>(new FontSize { Val = "22" });
-            secondLineRun.AppendChild<Text>(new Text(releasability));
+            secondLineRun.AppendChild<Text>(new Text("Releasable to " + releasability));
             secondLineParagraph.AppendChild<Run>(secondLineRun);
             return secondLineParagraph;
         }
