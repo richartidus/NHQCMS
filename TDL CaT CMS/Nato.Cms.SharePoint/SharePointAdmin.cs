@@ -101,24 +101,31 @@ namespace Nato.Cms.SharePoint
         }
 
         /// <summary>
-        /// Renames a SharePoint site title and URL based on an existing title.
+        /// Renames a SharePoint site within the group container site.
         /// </summary>
-        /// <param name="oldTitle">The title of the existing SharePoint site.</param>
+        /// <param name="currentTitle">The title of the existing SharePoint site.</param>
         /// <param name="newTitle">The new title for the existing SharePoint site.</param>
-        public static void RenameSite(string oldTitle, string newTitle)
+        /// <param name="newDescription">A new description for the site.</param>
+        public static void RenameGroupSite(string currentTitle, string newTitle, string newDescription = null)
         {
-            var context = GetAdministrativeContext();
+            using (var context = GetAdministrativeContext())
+            {
+                var containerWeb = GetContainerWeb(context, "Groups");
+                context.LoadAndExecute(containerWeb);
+                context.LoadAndExecute(containerWeb.Webs);
 
-            var webs = context.Web.Webs;
-            context.Load(webs);
-            context.ExecuteQuery();
-
-            var existingWeb = webs.First(w => w.Title == oldTitle);
-            existingWeb.Title = newTitle;
-            existingWeb.ServerRelativeUrl = SharePointHelper.GetUrlOfString(newTitle);
-            existingWeb.Update();
-
-            context.ExecuteQuery();
+                var existingWeb = containerWeb.Webs.First(web => web.Title == currentTitle);
+                existingWeb.Title = newTitle;
+                existingWeb.ServerRelativeUrl = SharePointHelper.GetUrlOfString(newTitle);
+                
+                if (newDescription != null)
+                {
+                    existingWeb.Description = newDescription;
+                }
+                
+                existingWeb.Update();
+                context.ExecuteQuery();
+            }
         }
 
         /// <summary>

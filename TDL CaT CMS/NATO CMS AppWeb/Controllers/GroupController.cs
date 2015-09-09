@@ -116,15 +116,17 @@ namespace Nato.Cms.App.Web.Controllers
                             "Site for the {0} group within the NATO CMS application.", group.Name));
 
                         transaction.Commit();
-                        returnResult = RedirectToAction("Index");
+                        returnResult = RedirectToAction("Manage");
                     }
                     catch (Exception ex)
                     {
                         transaction.Rollback();
 
                         var errorReference = Logger.LogUnhandledException(ex);
+                        //TODO: Add handling of exceptions instead of catching all. On uncaught exceptions don't show user exception message.
                         ModelState.AddModelError(string.Empty,
-                            "An unknown error occurred. If problems persist contact system support. Error reference: " + errorReference);
+                            "An unknown error occurred. If problems persist contact system support. Error reference: "
+                            + errorReference + " | " + ex.Message);
 
                         AddAvailableParentsToViewBag();
                         AddSupportGroupsToViewBag();
@@ -179,24 +181,38 @@ namespace Nato.Cms.App.Web.Controllers
 
             ValidateAlgorithmAndPrefixChoice(model);
 
-
             if (ModelState.IsValid)
             {
-                try
+                using (var transaction = GetRepository<Group>().BeginTransaction())
                 {
-                    var group = ConvertToDomainModel(model);
+                    try
+                    {
+                        var group = ConvertToDomainModel(model);
 
-                    SharePointAdmin.RenameSite(model.ExistingName, group.Name);
+                        if (model.ExistingName != group.Name)
+                        {
+                            SharePointAdmin.RenameGroupSite(model.ExistingName, group.Name, string.Format(
+                                "Site for the {0} group within the NATO CMS application.", group.Name));
+                        }
 
-                    GetRepository<Group>().Save(group);
-                    
-                    view = RedirectToAction("Manage");
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                    AddAvailableParentsToViewBag();
-                    AddSupportGroupsToViewBag();
+                        GetRepository<Group>().Save(group);
+                        transaction.Commit();
+
+                        view = RedirectToAction("Manage");
+                    }
+                    catch (Exception ex)
+                    {
+                        transaction.Rollback();
+
+                        var errorReference = Logger.LogUnhandledException(ex);
+                        //TODO: Add handling of exceptions instead of catching all. On uncaught exceptions don't show user exception message.
+                        ModelState.AddModelError(string.Empty,
+                            "An unknown error occurred. If problems persist contact system support. Error reference: "
+                            + errorReference + " | " + ex.Message);
+
+                        AddAvailableParentsToViewBag();
+                        AddSupportGroupsToViewBag();
+                    }
                 }
             }
             else
