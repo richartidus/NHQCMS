@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using DocumentMigrationTool.Exceptions;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.SharePoint.Exceptions;
 
 namespace DocumentMigrationTool
 {
@@ -41,7 +41,7 @@ namespace DocumentMigrationTool
 
                     if (SharePoint.Context.Web.Webs.Any(web => web.Title == containerSiteName))
                     {
-                        throw new SiteExistsException(string.Format("Container site {0} already exists.", containerSiteName));
+                        throw new SharePointSiteExistsException(string.Format("Container site {0} already exists.", containerSiteName));
                     }
 
                     var webCreationInformation = new WebCreationInformation()
@@ -65,7 +65,7 @@ namespace DocumentMigrationTool
                     containerSites.Add(resultingWeb);
                     ConsoleHelpers.WriteSuccessString("Done");
                 }
-                catch (SiteExistsException)
+                catch (SharePointSiteExistsException)
                 {
                     ConsoleHelpers.WriteWarningString("Already exists");
                     var existingSite = SharePoint.Context.Web.Webs.FirstOrDefault(web => web.Title == containerSiteName);
@@ -99,7 +99,7 @@ namespace DocumentMigrationTool
 
                     if (containerWeb.Webs.Any(web => web.Title == entity.ToString()))
                     {
-                        throw new SiteExistsException(string.Format("{0} site {1} already exists.", typeName, entity));
+                        throw new SharePointSiteExistsException(string.Format("{0} site {1} already exists.", typeName, entity));
                     }
 
                     var webCreationInformation = new WebCreationInformation
@@ -121,7 +121,7 @@ namespace DocumentMigrationTool
 
                     ConsoleHelpers.WriteSuccessString("Done");
                 }
-                catch (SiteExistsException)
+                catch (SharePointSiteExistsException)
                 {
                     ConsoleHelpers.WriteWarningString("Already exists");
                 }
