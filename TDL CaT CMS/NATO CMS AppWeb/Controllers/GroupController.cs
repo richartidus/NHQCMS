@@ -112,7 +112,8 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         GetRepository<Group>().Save(group);
 
-                        SharePointAdmin.CreateWeb(model.Name, string.Empty);
+                        SharePointAdmin.CreateGroupSite(model.Name, string.Format(
+                            "Site for the {0} group within the NATO CMS application.", group.Name));
 
                         transaction.Commit();
                         returnResult = RedirectToAction("Index");

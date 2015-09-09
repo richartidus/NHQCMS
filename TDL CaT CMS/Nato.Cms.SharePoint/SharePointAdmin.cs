@@ -1,11 +1,8 @@
 using Microsoft.SharePoint.Client;
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Web;
 using System.Web.Configuration;
+using Nato.Cms.SharePoint.Exceptions;
+using Nato.Cms.SharePoint.Extensions;
 
 namespace Nato.Cms.SharePoint
 {
@@ -76,26 +73,35 @@ namespace Nato.Cms.SharePoint
         }
 
         //TODO: Finish this for groups/roles integration in SharePoint.
-        public static Web CreateWeb(string title, string description)
+        public static void CreateGroupSite(string title, string description)
         {
-            var web = default(Web);
-
             using (var context = GetAdministrativeContext())
             {
-                var url = SharePointHelper.GetUrlOfString(title);
+                var containerWeb = GetContainerWeb(context, "Groups");
+                context.LoadAndExecute(containerWeb);
+
                 var webCreationInformation = new WebCreationInformation
                 {
                     Title = title,
                     Description = description,
-                    Url = url,
+                    WebTemplate = SharePointSiteDefinitions.CONFIGURATION_GROUP_SITE,
+                    Url = SharePointHelper.GetUrlOfString(title),
                     UseSamePermissionsAsParentSite = true
                 };
-                web = context.Web.Webs.Add(webCreationInformation);
 
+                containerWeb.Webs.Add(webCreationInformation);
                 context.ExecuteQuery();
             }
+        }
 
-            return web;
+        private static Web GetContainerWeb(ClientContext baseContext, string containerName)
+        {
+            if (!baseContext.Web.IsObjectPropertyInstantiated("Webs"))
+            {
+                baseContext.LoadAndExecute(baseContext.Web.Webs);
+            }
+            
+            return baseContext.Web.Webs.First(web => web.Title == containerName);
         }
 
         /// <summary>
