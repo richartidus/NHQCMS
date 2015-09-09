@@ -1,7 +1,15 @@
 @model Nato.Cms.App.Web.Models.RemoveParticipantViewModel
 
-    @Html.AntiForgeryToken()
+@Html.AntiForgeryToken()
+
+@Html.ValidationSummary(true, "Unable to remove participant.", new { @class = "alert alert-danger" }, "strong")
+
+
+@if (Model != null)
+{
     @Html.HiddenFor(m => m.AccountId)
     @Html.HiddenFor(m => m.UserDisplayName)
-    @Html.ValidationSummary(true, "Unable to remove participant.", new { @class = "alert alert-danger" }, "strong")
-    Are you sure you want to delete @Model.UserDisplayName from this group?
+    <p>
+        Are you sure you want to delete @Model.UserDisplayName from this group?
+    </p>
+}

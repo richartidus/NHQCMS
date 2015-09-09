@@ -505,14 +505,28 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public PartialViewResult GetRemoveParticipantModal(int id)
         {
-            var account = GetRepository<Account>().Get(id);
-            var user = account.User;
-            var viewModel = new RemoveParticipantViewModel()
-            {
-                AccountId = account.Id,
-                UserDisplayName = string.Format("{0} {1} {2}", user.NatoRankTitle.Name, user.FirstName, user.LastName)
-            };
+            var viewModel = default(RemoveParticipantViewModel);
 
+            try
+            {
+                var account = GetRepository<Account>().Get(id);
+                var user = account.User;
+                viewModel = new RemoveParticipantViewModel()
+                {
+                    AccountId = account.Id,
+                    UserDisplayName =
+                        string.Format("{0} {1} {2}", user.NatoRankTitle.Name, user.FirstName, user.LastName)
+                };
+            }
+            catch (EntityNotFoundException entityNotFoundException)
+            {
+                HandleRemoveParticipantExceptionHelper(entityNotFoundException,"Participant not found. They may have already been removed.  Refresh the list and try again.");
+            }
+            catch (Exception exception)
+            {
+
+                HandleRemoveParticipantExceptionHelper(exception, "Error preparing the remove user from group modal. Please try again");
+            }                      
             return PartialView("_RemoveParticipantModal", viewModel);
         }
 
@@ -524,32 +538,40 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult RemoveParticipant(RemoveParticipantViewModel model)
-        {
-            var accountRepository = GetRepository<Account>();
-            var account = accountRepository.Get(model.AccountId);
+        {            
             ActionResult actionResult = PartialView("_RemoveParticipantModalBody",model);
 
             try
             {
+                var accountRepository = GetRepository<Account>();
+                var account = accountRepository.Get(model.AccountId);
+
                 using (var transaction = accountRepository.BeginTransaction())
-                {                 
+                {
                     //once the delete has been actioned the properties on the account object become null. These variables store the objects temporarily so they can be used
                     //later
                     var group = account.Group;
                     var user = account.User;
-                   
+
                     accountRepository.Delete(account.Id);
                     var notificationMessage =
-                       string.Format(
-                           "You have been removed from the group: {0}. Please contact the group manager if this has been done in error.", group.Name);
-                    m_notificationService.SendNotification(user, group, Notification.Categories.Information, notificationMessage);
+                        string.Format(
+                            "You have been removed from the group: {0}. Please contact the group manager if this has been done in error.",
+                            group.Name);
+                    m_notificationService.SendNotification(user, group, Notification.Categories.Information,
+                        notificationMessage);
                     transaction.Commit();
-                    actionResult = Json(new { success = true });
+                    actionResult = Json(new {success = true});
                 }
             }
             catch (SmtpException smtpException)
             {
-                HandleRemoveParticipantExceptionHelper(smtpException,"Unable to send email to participant.  If the problem persists contact system support.");
+                HandleRemoveParticipantExceptionHelper(smtpException,
+                    "Unable to send email to participant.  If the problem persists contact system support.");
+            }
+            catch (EntityNotFoundException entityNotFoundException)
+            {
+                HandleRemoveParticipantExceptionHelper(entityNotFoundException,"Participant not found. They may already have been removed.  Refresh the page and try again.  If the problem persists please contact system support with the error reference:");
             }
             catch (Exception exception)
             {
