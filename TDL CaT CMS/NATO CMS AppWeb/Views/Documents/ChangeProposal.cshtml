@@ -117,45 +117,54 @@
         @if (Model.MultiDocumentGroup != null)
         {
             @:<b>Comment Sheets For This Multi Document Component</b>
-            }
+        }
         <table class="table table-condensed">
             <thead>
-                <tr>
-                    <th>Meeting</th>
-                    <th>Nation</th>
-                    <th>Accepted Date</th>
-                    <th>Electronic Copy</th>
-                    <th>Status</th>
-                </tr>
+            <tr>
+                <th>Meeting</th>
+                <th>Nation</th>
+                <th>Accepted Date</th>
+                <th>Latest Published Electronic Copy</th>
+                <th>Status</th>
+            </tr>
             </thead>
             <tbody>
 
-                @foreach (var comment in Model.Comments)
-                {
-                    <tr>
-                        <td>@Html.DisplayFor(m => comment.MeetingNumber)</td>
-                        <td>@Html.DisplayFor(m => comment.Originator)</td>
-                        <td>@Html.DisplayFor(m => comment.AcceptedDate)</td>
-                        <td>@Html.DisplayFor(m => comment.Title)</td>
-                        <td>
-                            @Html.DisplayFor(m => comment.LatestRevisionStatus)
-                            @if (comment.LatestRevisionStatus == RevisionStatus.Draft || comment.LatestRevisionStatus == RevisionStatus.ApprovalPending)
-                            {
-                                @Html.ActionLink("Details", "Document", new { id = comment.Id }, new { @class = "btn btn-default btn-xs" })
-                            }
-                        </td>
-                    </tr>
-                }
+            @foreach (var comment in Model.Comments)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(m => comment.MeetingNumber)</td>
+                    <td>@Html.DisplayFor(m => comment.Originator)</td>
+                    <td>@Html.DisplayFor(m => comment.AcceptedDate)</td>
+                    <td>
+                        @if (comment.LatestPublishedRevison != null)
+                        {
+                            @Html.ActionLink(comment.LatestPublishedRevison.RevisionNumberName, "ViewRevision", new { id = comment.LatestPublishedRevison.Id })
+                        }
+                        else
+                        {
+                            @:Unavailable (revision not published)
+                        }
+                    </td>
+                    <td>
+                        @Html.DisplayFor(m => comment.LatestRevision.Status)
+                        @if (comment.LatestRevision.Status == RevisionStatus.Draft || comment.LatestRevision.Status == RevisionStatus.ApprovalPending)
+                        {
+                            @Html.ActionLink("Details", "Document", new { id = comment.Id }, new { @class = "btn btn-default btn-xs" })
+                        }
+                    </td>
+                </tr>
+            }
             </tbody>
             <tfoot>
-                @if (!Model.HasDraftCommentSheet)
-                {
-                    <tr>
-                        <td colspan="5">
-                            @Html.ActionLink("New Comment", "NewComment", "Documents", new { id = Model.Id }, new { @class = "btn btn-success" })
-                        </td>
-                    </tr>
-                }
+            @if (!Model.HasDraftCommentSheet)
+            {
+                <tr>
+                    <td colspan="5">
+                        @Html.ActionLink("New Comment", "NewComment", "Documents", new { id = Model.Id }, new { @class = "btn btn-success" })
+                    </td>
+                </tr>
+            }
             </tfoot>
 
         </table>
@@ -165,36 +174,51 @@
             @:<b>Comment Sheets For Entire Multi Document Group</b>
             <table class="table table-condensed">
                 <thead>
-                    <tr>
-                        <th>Meeting</th>
-                        <th>Nation</th>
-                        <th>Accepted Date</th>
-                        <th>Electronic Copy</th>
-                        <th>Status</th>
-                    </tr>
+                <tr>
+                    <th>Meeting</th>
+                    <th>Nation</th>
+                    <th>Accepted Date</th>
+                    <th>Latest Published Electronic Copy</th>
+                    <th>Status</th>
+                </tr>
                 </thead>
                 <tbody>
 
-                    @foreach (var comment in Model.MultiDocumentGroup.Comments)
-                    {
-                        <tr>
-                            <td>@Html.DisplayFor(m => comment.MeetingNumber)</td>
-                            <td>@Html.DisplayFor(m => comment.Originator)</td>
-                            <td>@Html.DisplayFor(m => comment.AcceptedDate)</td>
-                            <td>@Html.DisplayFor(m => comment.Title)</td>
-                            <td>@Html.DisplayFor(m => comment.LatestRevisionStatus)</td>
-                        </tr>
-                    }
+                @foreach (var comment in Model.MultiDocumentGroup.Comments)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(m => comment.MeetingNumber)</td>
+                        <td>@Html.DisplayFor(m => comment.Originator)</td>
+                        <td>@Html.DisplayFor(m => comment.AcceptedDate)</td>
+                        <td>
+                            @if (comment.LatestPublishedRevison != null)
+                            {
+                                @Html.ActionLink(comment.LatestPublishedRevison.RevisionNumberName, "ViewRevision", new { id = comment.LatestPublishedRevison.Id })
+                            }
+                            else
+                            {
+                                @:Unavailable (revision not published)
+                        }
+                        </td>
+                        <td>
+                            @Html.DisplayFor(m => comment.LatestRevision.Status)
+                            @if (comment.LatestRevision.Status == RevisionStatus.Draft || comment.LatestRevision.Status == RevisionStatus.ApprovalPending)
+                            {
+                                @Html.ActionLink("Details", "Document", new { id = comment.Id }, new { @class = "btn btn-default btn-xs" })
+                            }
+                        </td>
+                    </tr>
+                }
                 </tbody>
                 <tfoot>
-                    @if (!Model.HasDraftCommentSheet)
-                    {
-                        <tr>
-                            <td colspan="5">
-                                <button class="btn btn-success">New Comment</button>
-                            </td>
-                        </tr>
-                    }
+                @if (!Model.HasDraftCommentSheet)
+                {
+                    <tr>
+                        <td colspan="5">
+                            <button class="btn btn-success">New Comment</button>
+                        </td>
+                    </tr>
+                }
                 </tfoot>
 
             </table>
@@ -202,6 +226,7 @@
         }
     </div>
 </div>
+
 <div class="panel panel-primary">
     <div class="panel-heading">
         <h3 class="panel-title">Movements</h3>

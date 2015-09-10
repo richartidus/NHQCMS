@@ -1,7 +1,5 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.Documents
@@ -72,7 +70,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 comments.OrderByDescending(c => c.MeetingNumber).ThenByDescending(c => c.AcceptedDate).ThenBy(c => c.Originator);
 
             if (m_changeProposalView.Comments.Any(comment =>
-                comment.LatestRevisionStatus == RevisionStatus.Draft || comment.LatestRevisionStatus == RevisionStatus.ApprovalPending))
+                comment.LatestRevision.Status == RevisionStatus.Draft || comment.LatestRevision.Status == RevisionStatus.ApprovalPending))
             {
                 m_changeProposalView.HasDraftCommentSheet = true;
             }
@@ -108,7 +106,8 @@ namespace Nato.Cms.App.Web.Models.Documents
                         Originator = comment.Originator.Abbreviation,
                         AcceptedDate = comment.GetUnpublishedRevision().ApprovedDate,
                         Title = comment.DocumentNumber,
-                        LatestRevisionStatus = comment.GetUnpublishedRevision().Status
+                        LatestRevision = comment.GetUnpublishedRevision(),
+                        LatestPublishedRevison = comment.GetLatestRevision()
                     };
 
                     if (comment.GetUnpublishedRevision().File != null)
@@ -127,7 +126,8 @@ namespace Nato.Cms.App.Web.Models.Documents
                         Originator = comment.Originator.Abbreviation,
                         AcceptedDate = comment.GetLatestRevision().ApprovedDate,
                         Title = comment.DocumentNumber,
-                        LatestRevisionStatus = comment.GetLatestRevision().Status
+                        LatestRevision = comment.GetLatestRevision(),
+                        LatestPublishedRevison = comment.GetLatestRevision()
                     };
 
                     if (comment.GetLatestRevision().File != null)

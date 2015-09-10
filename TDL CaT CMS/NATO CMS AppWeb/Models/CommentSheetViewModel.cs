@@ -21,9 +21,14 @@ namespace Nato.Cms.App.Web.Models
         public string Originator { get; set; }
 
         /// <summary>
-        /// The status of the latest revision of the comment sheet.
+        /// The latest revision (including drafts) of the comment sheet.
         /// </summary>
-        public RevisionStatus LatestRevisionStatus { get; set; }
+        public Revision LatestRevision { get; set; }
+
+        /// <summary>
+        /// The latest published revision of the comment sheet.
+        /// </summary>
+        public Revision LatestPublishedRevison { get; set; }
 
         /// <summary>
         /// The date the latest revision of the comment sheet was approved.
