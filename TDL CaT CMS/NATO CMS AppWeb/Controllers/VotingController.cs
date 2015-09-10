@@ -36,6 +36,25 @@ namespace Nato.Cms.App.Web.Controllers
             return View("Index", model);
         }
 
+        /// <summary>
+        /// Returns the documents for a given voting period.
+        /// </summary>
+        /// <param name="votingPeriod">The voting period to search for</param>
+        /// <returns>all the documents for that voting period.</returns>
+        private void UpdateDocumentDates(VotingPeriod votingPeriod, DateTime oldDate, DateTime newDate)
+        {
+            var documentVotingLinksForVotingPeriod = GetRepository<DocumentVotingLink>()
+                .Get(dvl => dvl.VotingPeriodId == votingPeriod.Id);
+            foreach (var link in documentVotingLinksForVotingPeriod)
+            {
+                if (link.VotingEnded.Date == oldDate.Date)
+                {
+                    link.ChangeVotingEnd(newDate);
+                    GetRepository<DocumentVotingLink>().Save(link);
+                }
+            }
+        }
+
         [GroupSideBar("groupId")]
         public ActionResult VotingPeriodsIndex(int groupId)
         {
@@ -228,7 +247,9 @@ namespace Nato.Cms.App.Web.Controllers
             ActionResult view = View("EditPeriod", model);
             if (ModelState.IsValid)
             {
+                model.EndDate = model.EndDate.AddDays(1).AddSeconds(-1);
                 VotingPeriod period = GetRepository<VotingPeriod>().Get(model.Id);
+                UpdateDocumentDates(period, period.PeriodEnd, model.EndDate);
                 period.ChangePeriodEnd(model.EndDate);
                 GetRepository<VotingPeriod>().Save(period);
                 view = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = period.Meeting.GroupId });
