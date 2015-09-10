@@ -36,8 +36,8 @@ namespace Nato.Cms.Domain.Services.UrlService
             {
                 absoluteUrl = absoluteUrl.Replace(" ", "%20");
             }
-            
-            return absoluteUrl;            
+
+            return absoluteUrl;
         }
     }
 }
