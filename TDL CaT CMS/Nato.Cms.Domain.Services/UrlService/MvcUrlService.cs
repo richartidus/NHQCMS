@@ -1,4 +1,3 @@
-using System.Web;
 using System.Web.Mvc;
 
 namespace Nato.Cms.Domain.Services.UrlService
@@ -7,15 +6,14 @@ namespace Nato.Cms.Domain.Services.UrlService
     {
         private readonly UrlHelper m_urlHelper;
 
-        public MvcUrlService(HttpContext context)
+        public MvcUrlService(UrlHelper urlHelper)
         {
-            m_urlHelper = new UrlHelper(context.Request.RequestContext);
+            m_urlHelper = urlHelper;
         }
 
         public string GetAbsoluteUrl(string controller, string action, object routeValues = null)
         {
-            var absoluteUrl = m_urlHelper.Action(action, controller, routeValues, "https");
-
+            var absoluteUrl = m_urlHelper.Action(action, controller, routeValues, "https");            
             return absoluteUrl;
         }
     }
