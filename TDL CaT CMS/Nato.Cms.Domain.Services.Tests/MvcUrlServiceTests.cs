@@ -15,7 +15,7 @@ namespace Nato.Cms.Domain.Services.Tests
         public void GetAbsouluteUrl_SpacesAreEscaped_SpacesReplacedWithPercent20()
         {
             var urlHelperMock = new Mock<UrlHelper>();
-            urlHelperMock.Setup(url => url.Action("Open", "Notification", null, "https"))
+            urlHelperMock.Setup(url => url.Action("Open", "Notification", It.IsAny<object>(), "https"))
                 .Returns("https://customers.borwell.com/nato/CMS App Web/Notification/Open/64");
 
             var mvcUrlService = new MvcUrlService(urlHelperMock.Object);
