@@ -13,8 +13,14 @@ namespace Nato.Cms.Domain.Services.UrlService
 
         public string GetAbsoluteUrl(string controller, string action, object routeValues = null)
         {
-            var absoluteUrl = m_urlHelper.Action(action, controller, routeValues, "https");            
-            return absoluteUrl;
+            var absoluteUrl = m_urlHelper.Action(action, controller, routeValues, "https");
+
+            if (absoluteUrl != null)
+            {
+                absoluteUrl = absoluteUrl.Replace(" ", "%20");
+            }
+            
+            return absoluteUrl;            
         }
     }
 }
