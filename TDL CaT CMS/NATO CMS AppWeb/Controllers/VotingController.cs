@@ -36,6 +36,36 @@ namespace Nato.Cms.App.Web.Controllers
             return View("Index", model);
         }
 
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
+        public ActionResult EditDocumentVotingEndDate(int revisionId, int groupId)
+        {
+            var revision = GetRepository<DocumentVotingLink>().Get(r => r.Revision.Id == revisionId).FirstOrDefault();
+            var viewModel = new EditVotingRevisionViewModel
+            {
+                DateTime = revision.VotingEnded,
+                RevisionId = GetRepository<Revision>().Get(revisionId).Id,
+                GroupId = groupId,
+                DocumentName = revision.Revision.File.Name
+            };
+            return View(viewModel);
+        }
+
+        [ValidateAntiForgeryToken]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
+        public ActionResult SaveDocumentVotingEndDate(EditVotingRevisionViewModel viewModel)
+        {
+            if (ModelState.IsValid)
+            {
+                var documentToSave = GetRepository<DocumentVotingLink>()
+                    .Get(r => r.RevisionId == viewModel.RevisionId)
+                    .FirstOrDefault();
+                documentToSave.ChangeVotingEnd(viewModel.DateTime.AddDays(1).AddSeconds(-1));
+                GetRepository<DocumentVotingLink>().Save(documentToSave);
+            }
+
+            return RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = viewModel.GroupId });
+        }
+
         /// <summary>
         /// Returns the documents for a given voting period.
         /// </summary>

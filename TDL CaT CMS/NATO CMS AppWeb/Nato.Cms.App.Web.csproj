@@ -211,6 +211,7 @@
     <Compile Include="Models\Documents\DocumentSearchBaseViewModel.cs" />
     <Compile Include="Models\Documents\DraftRejectionViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsDraftViewModel.cs" />
+    <Compile Include="Models\EditVotingRevisionViewModel.cs" />
     <Compile Include="Models\MeetingLogRevisionsForDate.cs" />
     <Compile Include="Models\MeetingLogViewModel.cs" />
     <Compile Include="Models\StartCollaborationViewModel.cs" />
@@ -817,6 +818,7 @@
     <Content Include="Views\NatoRankTitle\Delete.cshtml" />
     <Content Include="Views\SubmissionLog\Log.cshtml" />
     <Content Include="Views\SubmissionLog\Error.cshtml" />
+    <Content Include="Views\Voting\EditDocumentVotingEndDate.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
