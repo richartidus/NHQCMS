@@ -395,30 +395,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Activate or Deactivate the Voting period
-        /// </summary>
-        /// <returns>Returns the appropriate Partial View, depending on which page the Request came from</returns>
-        [HttpPost]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
-        [GroupSideBar("groupId")]
-        public ActionResult ChangeStatus(int periodId, bool docs, int groupId)
-        {
-            VotingPeriod period = GetRepository<VotingPeriod>().Get(periodId);
-            if (period.Active)
-            {
-                period.CloseVotingPeriod();
-            }
-            else if (period.PeriodEnd > DateTime.UtcNow)
-            {
-                period.ActivatePeriod();
-            }
-            GetRepository<VotingPeriod>().Save(period);
-            var result = docs ? DocumentsByVotingPeriodByMeeting(period.MeetingId) : VotingPeriodByMeeting(period.MeetingId);
-
-            return result;
-        }
-
-        /// <summary>
         /// Partial View for Voting Periods filtered by Meeting
         /// </summary>
         [HttpPost]
