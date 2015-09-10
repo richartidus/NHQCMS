@@ -155,7 +155,9 @@
     <Content Include="Lists\DraftRevisions\Repair.aspx" />
     <Content Include="Lists\DraftRevisions\Schema.xml" />
     <Content Include="Lists\DraftRevisions\Upload.aspx" />
-    <Content Include="OfficeDocuments\Elements.xml" />
+    <Content Include="OfficeDocuments\Elements.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="EventReceivers\PublishedDocumentToPdfEventReceiver\Elements.xml" />
     <Content Include="SiteColumns\ConfigurationItemVersion\Elements.xml" />
     <Content Include="SiteColumns\CoordinatedImplementation\Elements.xml" />
