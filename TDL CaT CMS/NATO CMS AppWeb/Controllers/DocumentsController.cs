@@ -252,7 +252,7 @@ namespace Nato.Cms.App.Web.Controllers
                     ClassificationId = document.Classification.Id,
                     ReleasabilityId = document.Releasability.Id
                 };
-                PopulateNewCommentViewModelCommonFields(viewModel, document);
+                PopulateNewCommentViewModelFields(viewModel, document);
 
                 result = View("NewComment", viewModel);
             }
@@ -310,12 +310,111 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (ModelStateException)
             {
-                PopulateNewCommentViewModelCommonFields(model, changeProposal);
+                PopulateNewCommentViewModelFields(model, changeProposal);
                 result = View("NewComment", model);
             }
             catch (CannotReviseDocumentException exception)
             {
-                PopulateNewCommentViewModelCommonFields(model, changeProposal);
+                PopulateNewCommentViewModelFields(model, changeProposal);
+                ModelState.AddModelError(string.Empty, exception.Message);
+                result = View("NewComment", model);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets a form to create a new comment sheet for a multi-link group.
+        /// </summary>
+        /// <param name="id">Database ID of the Change Proposal Group the comment sheet is for.</param>
+        /// <returns>Form to create a comment sheet.</returns>
+        [HttpGet]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [GroupSideBar("id", GroupIdSource.DocumentId)]
+        public ActionResult NewMultiLinkComment(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var changeProposalGroup = GetRepository<ChangeProposalGroupBase>().Get(id);
+
+                if (!changeProposalGroup.ChangeProposals.First().SubmittedTo().HasCurrentMeeting)
+                {
+                    throw new NoCurrentMeetingException();
+                }
+
+                var viewModel = new NewMultiLinkCommentViewModel
+                {
+                    MultiLinkGroupId = changeProposalGroup.Id,
+                    MultiLinkGroupNumber = changeProposalGroup.DocumentNumberPrefix,
+                    ClassificationId = changeProposalGroup.ChangeProposals.First().Classification.Id,
+                    ReleasabilityId = changeProposalGroup.ChangeProposals.First().Releasability.Id
+                };
+                PopulateNewMultiLinkCommentViewModelFields(viewModel, changeProposalGroup);
+
+                result = View("NewMultiLinkComment", viewModel);
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("The requested Multi Link Group could not be found.");
+            }
+            catch (NoCurrentMeetingException)
+            {
+                var errorAlertView = new ErrorAlertView
+                {
+                    Title = "No current meeting",
+                    Message = "Cannot create a new comment sheet when the group does not have an active meeting."
+                };
+                result = errorAlertView.ErrorViewResult;
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creates a new multi link comment sheet revision.
+        /// </summary>
+        /// <param name="model">Details to use to create the comment sheet.</param>
+        /// <returns>Redirect to created comment sheet, or error with form on failure.</returns>
+        [HttpPost]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [GroupSideBar("id", GroupIdSource.DocumentId)]
+        [ValidateAntiForgeryToken]
+        public ActionResult NewMultiLinkComment(NewMultiLinkCommentViewModel model)
+        {
+            var result = default(ActionResult);
+            var changeProposalGroup = default(ChangeProposalGroupBase);
+
+            try
+            {
+                changeProposalGroup = GetRepository<ChangeProposalGroupBase>().Get(model.MultiLinkGroupId);
+
+                if (!ModelState.IsValid)
+                {
+                    throw new ModelStateException();
+                }
+
+                var classification = GetRepository<Classification>().Get(model.ClassificationId);
+                var releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId);
+
+                var commentSheetId = m_documentsService.RaiseMultiLinkCommentSheet(changeProposalGroup,
+                    GetCurrentUser().CmsUser, classification, releasability, GetSharePointContext());
+
+                result = RedirectToAction("Document", new { id = commentSheetId });
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("The requested Change Proposal could not be found.");
+            }
+            catch (ModelStateException)
+            {
+                PopulateNewMultiLinkCommentViewModelFields(model, changeProposalGroup);
+                result = View("NewComment", model);
+            }
+            catch (CannotReviseDocumentException exception)
+            {
+                PopulateNewMultiLinkCommentViewModelFields(model, changeProposalGroup);
                 ModelState.AddModelError(string.Empty, exception.Message);
                 result = View("NewComment", model);
             }
@@ -328,10 +427,31 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The view model to populate.</param>
         /// <param name="document">The document to use to populate document properties.</param>
-        private void PopulateNewCommentViewModelCommonFields(NewCommentViewModel model, Document document)
+        private void PopulateNewCommentViewModelFields(NewCommentViewModel model, Document document)
         {
             model.DocumentId = document.Id;
             model.DocumentNumber = document.DocumentNumber;
+            PopulateNewCommentBaseViewModelFields(model);
+        }
+
+        /// <summary>
+        /// Populates NewMultiLinkCommentViewModel properties which are not sent back by the browser.
+        /// </summary>
+        /// <param name="model">The view model to populate.</param>
+        /// <param name="group">The group to use to populate multi link properties.</param>
+        private void PopulateNewMultiLinkCommentViewModelFields(NewMultiLinkCommentViewModel model, ChangeProposalGroupBase group)
+        {
+            model.MultiLinkGroupId = group.Id;
+            model.MultiLinkGroupNumber = group.DocumentNumberPrefix;
+            PopulateNewCommentBaseViewModelFields(model);
+        }
+
+        /// <summary>
+        /// Populates NewCommentBaseViewModel properties which are not sent back by the browser.
+        /// </summary>
+        /// <param name="model">The view model to populate.</param>
+        private void PopulateNewCommentBaseViewModelFields(NewCommentBaseViewModel model)
+        {
             model.Classifications = GetClassificationsSelectList();
             model.Releasabilities = GetReleasabilitiesSelectList();
         }

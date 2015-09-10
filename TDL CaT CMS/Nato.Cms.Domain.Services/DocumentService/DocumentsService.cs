@@ -500,5 +500,63 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             return commentSheet.Id;
         }
+
+        /// <summary>
+        /// Raises a new comment sheet revision for a multi document.
+        /// Creates a comment sheet if one does not already exist.
+        /// </summary>
+        /// <param name="multiGroupBase">The multi document group the comment sheet is for.</param>
+        /// <param name="raisingUser">The user raising the comment sheet.</param>
+        /// <param name="classification">The classification for the comment sheet.</param>
+        /// <param name="releasability">The releasability of the comment sheet.</param>
+        /// <param name="sharePointContext">Context to use when working with SharePoint.</param>
+        /// <returns>ID of the comment sheet the comment sheet revision belongs to.</returns>
+        public int RaiseMultiLinkCommentSheet(ChangeProposalGroupBase multiGroupBase, User raisingUser,
+            Classification classification, Releasability releasability, ClientContext sharePointContext)
+        {
+            var commentSheetType = GetRepository<CapabilityTeamDocumentType>().GetCommentSheetType();
+
+            return GenerateNewMultiLinkCommentSheet(commentSheetType, multiGroupBase,
+                raisingUser, classification, releasability,
+                sharePointContext, SharePointContentTypes.COMMENT_SHEET);
+        }
+
+        /// <summary>
+        /// Raises a new comment sheet revision for a multi document.
+        /// Creates a comment sheet if one does not already exist.
+        /// </summary>
+        /// <param name="commentSheetType">Should always be the comment sheet type.</param>
+        /// <param name="multiGroupBase">The multi document group the comment sheet is for.</param>
+        /// <param name="raisingUser">The user raising the comment sheet.</param>
+        /// <param name="classification">The classification for the comment sheet.</param>
+        /// <param name="releasability">The releasability of the comment sheet.</param>
+        /// <param name="sharePointContext">Context to use when working with SharePoint.</param>
+        /// <param name="contentType">The SharePoint content type for a comment sheet.</param>
+        /// <returns>ID of the comment sheet the comment sheet revision belongs to.</returns>
+        private int GenerateNewMultiLinkCommentSheet(CapabilityTeamDocumentType commentSheetType, ChangeProposalGroupBase multiGroupBase,
+            User raisingUser, Classification classification, Releasability releasability,
+            ClientContext sharePointContext, SharePointContentTypes contentType)
+        {
+            var commentSheetRevision = multiGroupBase.RaiseCommentSheet(
+                raisingUser.GetParticipatingEntity(), multiGroupBase.Group.CurrentMeeting, classification, releasability, commentSheetType);
+
+            GetRepository<ChangeProposalGroupBase>().Save(multiGroupBase);
+            var commentSheet = commentSheetRevision.Document;
+
+            var docxFileType = GetRepository<FileType>().GetDocx();
+
+            var file = new Models.Domain.File(commentSheet.DocumentNumber + "-R" + commentSheetRevision.RevisionNumber, docxFileType, raisingUser);
+            commentSheetRevision.AttachFile(file);
+
+            var documentCreator = new BaseDocumentCreator(sharePointContext, contentType, commentSheet);
+            var result = new GenerateDocumentResult(file, documentCreator.GenerateDocumentStream());
+
+            GetRepository<ChangeProposalGroupBase>().Save(multiGroupBase);
+
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, commentSheetRevision, documentCreator.GenerateDocumentStream(), docxFileType);
+            sharePointDraftCreator.SaveDraft();
+
+            return commentSheet.Id;
+        }
     }
 }

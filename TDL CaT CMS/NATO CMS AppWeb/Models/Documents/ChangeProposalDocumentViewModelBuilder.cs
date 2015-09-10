@@ -50,9 +50,12 @@ namespace Nato.Cms.App.Web.Models.Documents
                     }
                 );
 
-            m_changeProposalView.MultiDocumentGroup = new MultiDocumentViewModel();
-            m_changeProposalView.MultiDocumentGroup.Comments = mlCommments;
-            m_changeProposalView.MultiDocumentGroup.Components = mlComponents;
+            m_changeProposalView.MultiDocumentGroup = new MultiDocumentViewModel
+            {
+                Id = m_changePropsal.ChangeProposalGroup.Id,
+                Comments = mlCommments,
+                Components = mlComponents
+            };
         }
 
         private void AddMovementsToViewModel()
