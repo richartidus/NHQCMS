@@ -36,13 +36,30 @@ namespace Nato.Cms.App.Web.Controllers
         public SubmissionLogController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
 
+        /// <summary>
+        /// For a given group, resolve the Meeting for Meeting status either being open or closed.
+        /// If this is not null, return the Log, else return the error page.
+        /// </summary>
+        /// <param name="id">The Id of the group that the user has selected.</param>
         public ActionResult Index(int id)
         {
             var latestMeetingForGroup = GetRepository<Meeting>()
-                .Get(m => m.Group.Id == id && m.Status == MeetingStatus.Open)
+                .Get(m => m.Group.Id == id && m.Status == MeetingStatus.Open || m.Status == MeetingStatus.Closed)
+                .OrderByDescending(m => m.End)
                 .FirstOrDefault();
 
-            return RedirectToAction("Log", "SubmissionLog", new { id = latestMeetingForGroup.Id });
+            if (latestMeetingForGroup == null)
+                return RedirectToAction("Error", "SubmissionLog");
+            else
+                return RedirectToAction("Log", "SubmissionLog", new { id = latestMeetingForGroup.Id });
+        }
+
+        /// <summary>
+        /// Displays the error page for no open or closed meetings.
+        /// </summary>
+        public ActionResult Error()
+        {
+            return View("Error");
         }
 
         /// <summary>

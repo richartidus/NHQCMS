@@ -817,6 +817,7 @@
     <Content Include="Views\Meeting\CreateVotingPeriodForMeeting.cshtml" />
     <Content Include="Views\NatoRankTitle\Delete.cshtml" />
     <Content Include="Views\SubmissionLog\Log.cshtml" />
+    <Content Include="Views\SubmissionLog\Error.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
