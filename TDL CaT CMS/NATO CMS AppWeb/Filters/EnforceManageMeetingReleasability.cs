@@ -44,23 +44,43 @@ namespace Nato.Cms.App.Web.Filters
                 .GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), repository);
 
             var meetingId = Convert.ToInt32(filterContext.Controller.ValueProvider.GetValue(MeetingId).AttemptedValue);
-            repository.GetRepository<AgendaReleasability>()
+            var agendaReleasability = repository.GetRepository<AgendaReleasability>()
                 .Get(ar => ar.Meeting.Id == meetingId)
-                .ToList()
-                .ForEach(ar =>
+                .ToList();
+
+            if (!agendaReleasability.Any())
+            {
+                var releasability = new Releasability("NATO")
                 {
-                    var theReleasability = repository.GetRepository<Releasability>().Get().FirstOrDefault(r => r.Id == ar.Releasability.Id);
-                    if (!user.Nationality.IsInReleasability(theReleasability))
-                    {
-                        var errorAlert = new ErrorAlertView
-                        {
-                            Title = "You do not have permission to access this document.",
-                            Message = "You cannot access this document.",
-                            Description = "Access has been restricted based on your account information."
-                        };
-                        filterContext.Result = errorAlert.ErrorViewResult;
-                    }
-                });
+                    Communities = repository.GetRepository<Community>().Get(c => c.Abbreviation == "NATO").ToList()
+                };
+                CheckUserIsInReleasability(filterContext, user, releasability);
+            }
+            else
+            {
+                foreach (var ar in agendaReleasability)
+                {
+                    var releasability = repository.GetRepository<Releasability>().Get().FirstOrDefault(r => r.Id == ar.Releasability.Id);
+                    CheckUserIsInReleasability(filterContext, user, releasability);
+                };
+            }
+        }
+
+        /// <summary>
+        /// Checks that the requested document is accessible to a given user.
+        /// </summary>
+        private void CheckUserIsInReleasability(AuthorizationContext filterContext, SystemUser user, Releasability releasability)
+        {
+            if (!user.Nationality.IsInReleasability(releasability))
+            {
+                var errorAlert = new ErrorAlertView
+                {
+                    Title = "You do not have permission to access this document.",
+                    Message = "You cannot access this document.",
+                    Description = "Access has been restricted based on your account information."
+                };
+                filterContext.Result = errorAlert.ErrorViewResult;
+            }
         }
     }
 }
