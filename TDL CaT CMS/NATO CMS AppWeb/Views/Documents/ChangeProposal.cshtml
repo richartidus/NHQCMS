@@ -157,14 +157,11 @@
             }
             </tbody>
             <tfoot>
-            @if (!Model.HasDraftCommentSheet)
-            {
                 <tr>
                     <td colspan="5">
                         @Html.ActionLink("New Comment", "NewComment", "Documents", new { id = Model.Id }, new { @class = "btn btn-success" })
                     </td>
                 </tr>
-            }
             </tfoot>
 
         </table>
@@ -211,14 +208,11 @@
                 }
                 </tbody>
                 <tfoot>
-                @if (!Model.HasDraftCommentSheet)
-                {
                     <tr>
                         <td colspan="5">
                             <button class="btn btn-success">New Comment</button>
                         </td>
                     </tr>
-                }
                 </tfoot>
 
             </table>
