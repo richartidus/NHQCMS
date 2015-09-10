@@ -5,6 +5,9 @@ using Nato.Cms.Domain.Services.UrlService;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
+    /// <summary>
+    /// Test class for <see cref="MvcUrlService"/>class
+    /// </summary>
     [TestClass]
     public class MvcUrlServiceTests
     {
