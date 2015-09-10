@@ -44,12 +44,14 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index(int id)
         {
             var latestMeetingForGroup = GetRepository<Meeting>()
-                .Get(m => m.Group.Id == id && m.Status == MeetingStatus.Open || m.Status == MeetingStatus.Closed)
+                .Get(m => 
+                    m.Group.Id  == id 
+                    && m.Status == MeetingStatus.Open || m.Status == MeetingStatus.Closed)
                 .OrderByDescending(m => m.End)
                 .FirstOrDefault();
 
             if (latestMeetingForGroup == null)
-                return RedirectToAction("Error", "SubmissionLog");
+                return RedirectToAction("Error", "SubmissionLog", new { id = id });
             else
                 return RedirectToAction("Log", "SubmissionLog", new { id = latestMeetingForGroup.Id });
         }
@@ -57,7 +59,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Displays the error page for no open or closed meetings.
         /// </summary>
-        public ActionResult Error()
+        [GroupSideBar("id", GroupIdSource.GroupId)]
+        public ActionResult Error(int id)
         {
             return View("Error");
         }
