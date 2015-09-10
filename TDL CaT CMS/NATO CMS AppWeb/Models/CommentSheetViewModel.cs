@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Models.Domain;
 
@@ -40,5 +41,11 @@ namespace Nato.Cms.App.Web.Models
         /// The database ID of the file of the comment sheet (if one exists).
         /// </summary>
         public int? FileId { get; set; }
+
+        /// <summary>
+        /// The Change Proposal the Comment Sheet is for.
+        /// </summary>
+        [DisplayName("Associated Change Proposal")]
+        public ChangeProposal AssociatedChangeProposal { get; set; }
     }
 }

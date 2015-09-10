@@ -9,7 +9,10 @@ namespace Nato.Cms.Data.ModelMapping
         {
             ToTable("CommentSheet");
             HasKey(cs => cs.Id);
-           
+
+            //Maps the ChangeProposal property to the proposal the comment sheet is for.
+            HasOptional(commentSheet => commentSheet.ChangeProposal)
+                .WithMany(changeProposal => changeProposal.CommentSheets);
         }
     }
 }

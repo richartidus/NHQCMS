@@ -21,6 +21,14 @@ namespace Nato.Cms.App.Web.Models.Documents
         private CommentSheet m_commentSheet { get { return m_Document as CommentSheet; } }
 
         /// <summary>
+        /// Gets the view model casted to a CommentSheetViewModel.
+        /// </summary>
+        private CommentSheetViewModel CommentSheetViewModel
+        {
+            get { return m_ViewModel as CommentSheetViewModel; }
+        }
+
+        /// <summary>
         /// Builds the view model.
         /// </summary>
         /// <returns>Populated view model for the document this builder is for.</returns>
@@ -39,8 +47,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
-        /// Not used, but has to be overridden.
+        /// Adds properties relevant to Comment Sheets.
         /// </summary>
-        public override void AddConcretePropertiesToViewModel() { }
+        public override void AddConcretePropertiesToViewModel()
+        {
+            CommentSheetViewModel.AssociatedChangeProposal = m_commentSheet.ChangeProposal;
+        }
     }
 }

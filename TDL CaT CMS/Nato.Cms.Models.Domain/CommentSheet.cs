@@ -15,6 +15,11 @@ namespace Nato.Cms.Models.Domain
         protected CommentSheet() { }
 
         /// <summary>
+        /// The Change Proposal the Comment Sheet is for.
+        /// </summary>
+        public virtual ChangeProposal ChangeProposal { get; set; }
+
+        /// <summary>
         /// Constructor
         /// </summary>        
         public CommentSheet(string documentNumberBase, DocumentOwner originator, CapabilityTeamDocumentType type, int id = default(int))
