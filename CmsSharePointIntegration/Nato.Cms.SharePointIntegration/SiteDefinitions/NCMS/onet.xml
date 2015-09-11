@@ -84,6 +84,8 @@
         <Feature ID="00BFEA71-1C5E-4A24-B310-BA51C3EB7A57" />
         <!-- Three-state Workflow Feature -->
         <Feature ID="FDE5D850-671E-4143-950A-87B473922DC7" />
+        <!-- NATO CMS Site Integration Feature -->
+        <Feature ID="851133EC-6716-42B2-98C1-33C4A0A6F7E4" />
       </SiteFeatures>
       <WebFeatures>
         <!-- TeamCollab Feature -->
