@@ -23,8 +23,8 @@ Select a meeting to generate report: @Html.DropDownListFor(m => m.Id, Model.Othe
                     displayHeading = false;
                     <h3>@documentType.Name</h3>
                 }
-                string uri = Url.Action("ViewRevision", "Documents", new { id = revision.Document.Id });
-                <a href="@uri"> @revision.Document.DocumentNumber</a> <br />
+                string uri = Url.Action("ViewRevision", "Documents", new { id = revision.Id });
+                <a href="@uri"> @revision.RevisionNumberName</a> <br />
             }
         }
     }

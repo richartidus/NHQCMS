@@ -34,5 +34,10 @@ namespace Nato.Cms.App.Web.Models
             get { return m_movements; }
             set { m_movements = value; }
         }
+
+        /// <summary>
+        /// Whether the user requesting the page has access to a draft comment sheet for the CP.
+        /// </summary>
+        public bool HasDraftCommentSheet { get; set; }
     }
 }

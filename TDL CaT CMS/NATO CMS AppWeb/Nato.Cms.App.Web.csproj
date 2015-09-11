@@ -208,11 +208,15 @@
     <Compile Include="Helpers\VotingPeriodEndDateCalculator.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
     <Compile Include="Models\CloseMeetingViewModel.cs" />
+    <Compile Include="Models\Documents\CommentSheetDocumentViewModelBuilder.cs" />
     <Compile Include="Models\CollaboratorViewModel.cs" />
     <Compile Include="Models\Documents\DocumentCheckInViewModel.cs" />
     <Compile Include="Models\Documents\DocumentSearchBaseViewModel.cs" />
     <Compile Include="Models\Documents\DraftRejectionViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsDraftViewModel.cs" />
+    <Compile Include="Models\Documents\NewCommentViewModel.cs" />
+    <Compile Include="Models\Documents\NewMultiLinkCommentViewModel.cs" />
+    <Compile Include="Models\Documents\NewCommentBaseViewModel.cs" />
     <Compile Include="Models\EditVotingRevisionViewModel.cs" />
     <Compile Include="Models\RemoveParticipantViewModel.cs" />
     <Compile Include="Models\MeetingLogRevisionsForDate.cs" />
@@ -258,7 +262,6 @@
     <Compile Include="Filters\SharePointAuthorizeFilter.cs" />
     <Compile Include="Controllers\NatoBodyController.cs" />
     <Compile Include="Helpers\ModelStateExtensions.cs" />
-    <Compile Include="Helpers\NoCurrentMeetingException.cs" />
     <Compile Include="Models\AccountRejectionViewModel.cs" />
     <Compile Include="Helpers\NotUniqueException.cs" />
     <Compile Include="Filters\RequireAnonymousAttribute.cs" />
@@ -828,6 +831,9 @@
     <Content Include="Views\Group\_RemoveParticipantModalBody.cshtml" />
     <Content Include="Views\SubmissionLog\Log.cshtml" />
     <Content Include="Views\SubmissionLog\Error.cshtml" />
+    <Content Include="Views\Documents\NewComment.cshtml" />
+    <Content Include="Views\Documents\CommentSheet.cshtml" />
+    <Content Include="Views\Documents\NewMultiLinkComment.cshtml" />
     <Content Include="Views\Voting\EditDocumentVotingEndDate.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
