@@ -137,7 +137,7 @@ namespace Nato.Cms.Domain.Services
 
             foreach (var userToNotify in usersToNotify)
             {
-                var notificationMessage = string.Format("The {0} has published '{1}' ({2}) to the {3} group.",
+                var notificationMessage = string.Format("{0} has published '{1}' ({2}) to the {3} group.",
                     document.Originator.Name, document.Title, document.DocumentNumber, latestRevision.Meeting.Group.Name);
 
                 SendNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,

@@ -89,7 +89,6 @@
   <ItemGroup>
     <Compile Include="ConsoleHelpers.cs" />
     <Compile Include="Documents.cs" />
-    <Compile Include="Exceptions\SiteExistsException.cs" />
     <Compile Include="Output.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

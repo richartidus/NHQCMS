@@ -213,6 +213,8 @@
     <Compile Include="Models\Documents\DocumentSearchBaseViewModel.cs" />
     <Compile Include="Models\Documents\DraftRejectionViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsDraftViewModel.cs" />
+    <Compile Include="Models\EditVotingRevisionViewModel.cs" />
+    <Compile Include="Models\RemoveParticipantViewModel.cs" />
     <Compile Include="Models\MeetingLogRevisionsForDate.cs" />
     <Compile Include="Models\MeetingLogViewModel.cs" />
     <Compile Include="Models\StartCollaborationViewModel.cs" />
@@ -464,6 +466,7 @@
     <Content Include="Content\DataTables-1.10.4\images\xls_hover.png" />
     <Content Include="Content\DataTables-1.10.4\swf\copy_csv_xls.swf" />
     <Content Include="Content\DataTables-1.10.4\swf\copy_csv_xls_pdf.swf" />
+    <Content Include="Content\font-awesome.css" />
     <Content Include="Content\img\C3_Staff.png" />
     <Content Include="Content\img\FileTypeIcons\acrobat.ico" />
     <Content Include="Content\img\FileTypeIcons\word.ico" />
@@ -519,6 +522,7 @@
     <Content Include="Content\wysibb\preset\phpbb3.js" />
     <Content Include="Content\wysibb\theme\default\wbbtheme.css" />
     <Content Include="favicon.ico" />
+    <Content Include="fonts\fontawesome-webfont.svg" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
@@ -537,6 +541,10 @@
     <Content Include="Content\wysibb\theme\fonts\wysibbiconfont-wb.woff" />
     <Content Include="Content\wysibb\wysibb.jquery.json" />
     <Content Include="Content\less\bootstrap-toggle.less" />
+    <Content Include="fonts\fontawesome-webfont.woff" />
+    <Content Include="fonts\fontawesome-webfont.ttf" />
+    <Content Include="fonts\fontawesome-webfont.eot" />
+    <Content Include="fonts\FontAwesome.otf" />
     <None Include="NLog.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -732,7 +740,6 @@
     <Content Include="Views\Shared\DisplayTemplates\_VotingPeriodDetailsPartialView.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_VotingPeriodDocumentsPartialView.cshtml" />
     <Content Include="Views\Voting\VotingPeriodDocumentsIndex.cshtml" />
-    <Content Include="Views\Voting\NewVotingPeriod.cshtml" />
     <Content Include="Views\Releasability\Delete.cshtml" />
     <Content Include="Views\ConfigurationItem\Delete.cshtml" />
     <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />
@@ -818,8 +825,11 @@
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModelModal.cshtml" />
     <Content Include="Views\Agenda\AgreeAgenda.cshtml" />
     <Content Include="Views\Meeting\CreateVotingPeriodForMeeting.cshtml" />
+    <Content Include="Views\Group\_RemoveParticipantModal.cshtml" />
+    <Content Include="Views\Group\_RemoveParticipantModalBody.cshtml" />
     <Content Include="Views\SubmissionLog\Log.cshtml" />
     <Content Include="Views\SubmissionLog\Error.cshtml" />
+    <Content Include="Views\Voting\EditDocumentVotingEndDate.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
