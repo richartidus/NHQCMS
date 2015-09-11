@@ -73,49 +73,41 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                try
+                using (var transaction = GetRepository<Meeting>().BeginTransaction())
                 {
-                    CopyOverChangeProposalsToNewMeeting(viewModel.Meeting.Id, viewModel.EndDate);
-                    CreateNewMeetingAgenda(viewModel.Meeting.Id);
-                    var newMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
-                    viewModel.NewMeetingNumber = newMeeting.Number;
-                    viewModel.NewMeetingId = newMeeting.Id;
-                    viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == oldMeeting);
-                    viewModel.Meeting.Close();
-
-                    using (var transaction = GetRepository<Meeting>().BeginTransaction())
+                    try
                     {
-                        try
+                        CopyOverChangeProposalsToNewMeeting(viewModel.Meeting.Id, viewModel.EndDate);
+                        CreateNewMeetingAgenda(viewModel.Meeting.Id);
+                        var newMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
+                        viewModel.NewMeetingNumber = newMeeting.Number;
+                        viewModel.NewMeetingId = newMeeting.Id;
+                        viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == oldMeeting);
+                        viewModel.Meeting.Close();
+                        GetRepository<Meeting>().Save(viewModel.Meeting);
+                        newMeeting.Status = MeetingStatus.Open;
+                        GetRepository<Meeting>().Save(newMeeting);
+                        viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(newMeeting.Id, viewModel.VotingPeriodEndDate, viewModel.VotingPeriodStartDate);
+                        result = View("Success", viewModel);
+                        transaction.Commit();
+                    }
+                    catch (Exception ex)
+                    {
+                        transaction.Rollback();
+                        var logId = Logger.LogUnhandledException(ex);
+                        ModelState.AddModelError(string.Empty, "The system was unable to close the Meeting. If problems persist contact system support. Error reference: " + logId);
+                        var rebuiltViewModel = new CloseMeetingViewModel
                         {
-                            GetRepository<Meeting>().Save(viewModel.Meeting);
-                            newMeeting.Status = MeetingStatus.Open;
-                            GetRepository<Meeting>().Save(newMeeting);
-                            viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(newMeeting.Id, viewModel.VotingPeriodEndDate, viewModel.VotingPeriodStartDate);
-                            result = View("Success", viewModel);
-                        }
-                        catch (Exception)
-                        {
-                            transaction.Rollback();
-                            throw;
-                        }
+                            Error = new List<string>(),
+                            Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.Meeting.Id),
+                            EndDate = DateTime.Today.ToShortDateString(),
+                            VotingPeriod = GetRepository<VotingPeriod>().Get().FirstOrDefault(vp => vp.Meeting.Id == viewModel.Meeting.Id),
+                            ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(viewModel.Meeting)
+                        };
+                        rebuiltViewModel.Error.Add(logId.ToString());
+                        result = View("CloseMeeting", rebuiltViewModel);
                     }
                 }
-                catch (Exception ex)
-                {
-                    var logId = Logger.LogUnhandledException(ex);
-                    ModelState.AddModelError(string.Empty, "The system was unable to close the Meeting. If problems persist contact system support. Error reference: " + logId);
-                    var rebuiltViewModel = new CloseMeetingViewModel
-                    {
-                        Error = new List<string>(),
-                        Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.Meeting.Id),
-                        EndDate = DateTime.Today.ToShortDateString(),
-                        VotingPeriod = GetRepository<VotingPeriod>().Get().FirstOrDefault(vp => vp.Meeting.Id == viewModel.Meeting.Id),
-                        ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(viewModel.Meeting)
-                    };
-                    rebuiltViewModel.Error.Add(logId.ToString());
-                    result = View("CloseMeeting", rebuiltViewModel);
-                }
-
             }
 
             return result;
@@ -266,25 +258,14 @@ namespace Nato.Cms.App.Web.Controllers
 
             var meeting = GetRepository<Meeting>().Get(meetingId);
 
-            using (var transaction = GetRepository<Movement>().BeginTransaction())
-            {
-                try
-                {
-                    foreach (var changeProposal in activeChangeProposals)
-                    {
-                        var movement = new Movement(changeProposal, changeProposal.CurrentSection(), meeting);
-                        GetRepository<Movement>().Save(movement);
-                    }
-                    transaction.Commit();
-                }
-                catch (Exception)
-                {
-                    transaction.Rollback();
-                    throw;
-                }
-            }
 
+            foreach (var changeProposal in activeChangeProposals)
+            {
+                var movement = new Movement(changeProposal, changeProposal.CurrentSection(), meeting);
+                GetRepository<Movement>().Save(movement);
+            }
         }
+
 
         /// <summary>
         /// Given a Meeting Id, close a meeting.
