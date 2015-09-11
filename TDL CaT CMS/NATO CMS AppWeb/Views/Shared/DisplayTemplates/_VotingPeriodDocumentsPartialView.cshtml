@@ -34,7 +34,7 @@
                         <td>@Html.ActionLink(revisionVotingPeriod.ChangeProposalNumber, "Document", "Documents", new { id = revisionVotingPeriod.DocumentId }, null)</td>
                         <td>@Html.DisplayFor(m => revisionVotingPeriod.RevisionNumber)</td>
                         <td>@Html.DisplayFor(m => revisionVotingPeriod.VotingStarted)</td>
-                        <td>@Html.DisplayFor(m => revisionVotingPeriod.VotingEnded)</td>
+                        <td>@Html.DisplayFor(m => revisionVotingPeriod.VotingEnded) &nbsp; @Html.ActionLink("edit", "EditDocumentVotingEndDate", "Voting", new { revisionId = revisionVotingPeriod.Id, groupId = model.VotingPeriod.GroupId }, new { @class = "btn btn-default btn-xs" })</td>
                     </tr>
                 }
             </tbody>
