@@ -1,0 +1,24 @@
+@model Nato.Cms.App.Web.Models.AgreeAgendaViewModel
+
+@{
+    ViewBag.Title = "Agree Agenda";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div class="alert alert-info" role="alert">
+    <strong>Please Note:</strong> Agreeing the Agenda will Freeze the Meeting Agenda and Create the Meeting Report.
+</div>
+
+<div class="container-fluid">
+
+    @using (Html.BeginForm("CreateReport", "Agenda", FormMethod.Post, new { @class = "form-horizontal" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.MeetingId)
+        
+        <div class="form-group">
+            <button type="submit" class="btn btn-primary"> Create Record of Meeting</button>
+        </div>
+    }
+</div>

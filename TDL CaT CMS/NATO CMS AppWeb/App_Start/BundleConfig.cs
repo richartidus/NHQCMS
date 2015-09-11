@@ -87,6 +87,9 @@ namespace Nato.Cms.App.Web
 
             bundles.Add(new ScriptBundle("~/bundles/editors").Include(
                 "~/Scripts/Editors/*.js"));
+
+            bundles.Add(new StyleBundle("~/Content/font-awesome")
+                .IncludeWithCssRewriteUrlTransform("~/Content/font-awesome.css"));
         }
     }
 }

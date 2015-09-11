@@ -45,6 +45,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [RequireUserInGroup("id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
+        [EnforceManageMeetingReleasability("id")]
         public ActionResult Action(int id)
         {
             ViewBag.MeetingId = id;
@@ -58,6 +59,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Whole view, e.g. for linking to from the navigation.</returns>
         [RequireUserInGroup("id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
+        [EnforceManageMeetingReleasability("id")]
         public ActionResult RecordOfMeeting(int id)
         {
             ViewBag.MeetingId = id;
@@ -70,6 +72,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingId">The Meeting pertaining to the Agenda.</param>
         /// <returns>Responsible for returning a partial view with the converted domain to view model.</returns>
         [RequireUserInGroup("id", GroupIdSource.MeetingId)]
+        [EnforceManageMeetingReleasability("id")]
         public ActionResult ActionPartial(int id)
         {
             ViewBag.MeetingId = id;
@@ -96,6 +99,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingId">The Meeting pertaining to the Agenda.</param>
         /// <returns>Responsible for returning a partial view with the converted domain to view model.</returns>
         [RequireUserInGroup("id", GroupIdSource.MeetingId)]
+        [EnforceManageMeetingReleasability("id")]
         public ActionResult GetRecordOfMeetingDocumentPartial(int id)
         {
             ViewBag.MeetingId = id;
@@ -122,6 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns></returns>
         [RequireUserInGroup("id", GroupIdSource.MeetingId)]
+        [EnforceManageMeetingReleasability("id")]
         public JsonResult GetMeetings(int id)
         {
             var meetingsViewModel = new List<MeetingViewModel>();
@@ -147,23 +152,48 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingId"></param>
         /// <returns></returns>
         [RequireUserInGroup("id", GroupIdSource.MeetingId)]
+        [EnforceManageMeetingReleasability("id")]
         public ActionResult GetAgendaWordDocument(int id)
         {
-
             var document = GetRepository<Agenda>().Get(a => a.MeetingId == id).FirstOrDefault();
+
+            if (document == null)
+            {
+                document = new Agenda { Meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault() };
+            }
 
             var meetingActionItem = GetRepository<MeetingActionItem>().Get(mai => mai.MeetingId == id && mai.AgendaItemId != null);
 
             document.SectionHeaders = GetAgendaMeeting(id).ToList();
 
-            AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document, meetingActionItem);
+            var releasability = GetAgendaWordDocumentReleasability(id);
 
+            AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document, releasability, meetingActionItem);
 
             return new FileStreamResult(wordDoc.GetStream(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
             {
                 FileDownloadName = wordDoc.DocumentName + ".docx"
             };
 
+        }
+
+        private string GetAgendaWordDocumentReleasability(int meetingId)
+        {
+            var returnValue = default(string);
+
+            var agendaReleasability = GetRepository<AgendaReleasability>().Get()
+                .FirstOrDefault(ar => ar.Meeting.Id == meetingId);
+
+            if (agendaReleasability == null)
+            {
+                returnValue = "NATO Only";
+            }
+            else
+            {
+                returnValue = agendaReleasability.Releasability.DisplayName;
+            }
+
+            return returnValue;
         }
 
         private int GetPreviousMeeting(int id)
@@ -455,8 +485,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private IEnumerable<SectionHeader> GetAgendaMeeting(int meetingId)
         {
-            return GetRepository<SectionHeader>()
+            var sectionHeader = GetRepository<SectionHeader>()
                 .Get(sh => sh.MeetingId == meetingId);
+            if (sectionHeader == null)
+            {
+                sectionHeader = new List<SectionHeader>();
+            }
+            return sectionHeader;
         }
 
         /// <summary>

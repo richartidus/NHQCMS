@@ -50,6 +50,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [RequireUserInGroup("id", GroupIdSource.ActionItemId, Account.Roles.HeadOfDelegation)]
         [GroupSideBar("id", GroupIdSource.ActionItemId)]
+        [EnforceManageMeetingReleasability("id")]
         public ActionResult Respond(int id)
         {
             // Required to see if user is still valid to respond.
@@ -96,6 +97,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>An ActionItemResponse view model.</returns>
         [RequireUserInGroup("id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
+        [EnforceManageMeetingReleasability("id")]
         public ActionResult Index(int id)
         {
             DetermineUser(id);

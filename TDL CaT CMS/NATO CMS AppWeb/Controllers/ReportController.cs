@@ -34,6 +34,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns> Returns the Report's Index.cshtml view.</returns>
         [GroupSideBar("id", GroupIdSource.ReportId)]
         [RequireUserInGroup("id", GroupIdSource.ReportId, Account.Roles.Manager)]
+        [EnforceManageMeetingReleasability("id")]
         public ActionResult Index(int id)
         {
             var report = GetRepository<Report>().Get(id);
