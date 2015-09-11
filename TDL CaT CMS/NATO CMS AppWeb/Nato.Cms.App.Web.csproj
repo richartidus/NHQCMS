@@ -211,6 +211,7 @@
     <Compile Include="Models\Documents\DocumentSearchBaseViewModel.cs" />
     <Compile Include="Models\Documents\DraftRejectionViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsDraftViewModel.cs" />
+    <Compile Include="Models\RemoveParticipantViewModel.cs" />
     <Compile Include="Models\MeetingLogRevisionsForDate.cs" />
     <Compile Include="Models\MeetingLogViewModel.cs" />
     <Compile Include="Models\StartCollaborationViewModel.cs" />
@@ -822,6 +823,8 @@
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModelModal.cshtml" />
     <Content Include="Views\Meeting\CreateVotingPeriodForMeeting.cshtml" />
     <Content Include="Views\NatoRankTitle\Delete.cshtml" />
+    <Content Include="Views\Group\_RemoveParticipantModal.cshtml" />
+    <Content Include="Views\Group\_RemoveParticipantModalBody.cshtml" />
     <Content Include="Views\SubmissionLog\Log.cshtml" />
     <Content Include="Views\SubmissionLog\Error.cshtml" />
     <None Include="Web.Staging.config">
