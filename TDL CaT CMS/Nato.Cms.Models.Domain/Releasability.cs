@@ -74,7 +74,7 @@ namespace Nato.Cms.Models.Domain
 
             //List string formatting based on http://stackoverflow.com/a/14123442
             var listOfNames = string.Join(", ", allNames.Take(allNames.Count() - 1)) + (allNames.Count() > 1 ? " and " : "") + allNames.LastOrDefault();
-            return string.Format("Releasable to {0}", listOfNames);
+            return string.Format("{0}", listOfNames);
         }
 
         /// <summary>
