@@ -9,6 +9,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -83,34 +84,6 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<DocumentVotingLink>().Save(link);
                 }
             }
-        }
-
-        [GroupSideBar("groupId")]
-        public ActionResult VotingPeriodsIndex(int groupId)
-        {
-            Group group = GetRepository<Group>().Get(groupId);
-            VotingPeriodIndexViewModel model = new VotingPeriodIndexViewModel
-            {
-                GroupName = group.Name,
-                Meetings = GetRepository<Meeting>().Get(group).OrderByDescending(m => m.Id).ToList(),
-            };
-
-            return View("VotingPeriodsIndex", model);
-        }
-
-        [GroupSideBar("groupId")]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
-        public ActionResult VotingPeriodDocumentsIndex(int groupId)
-        {
-            Group group = GetRepository<Group>().Get(groupId);
-            VotingPeriodIndexViewModel model = new VotingPeriodIndexViewModel
-            {
-                GroupName = group.Name,
-                Meetings = GetRepository<Meeting>().Get(group).OrderByDescending(m => m.Id).ToList(),
-                GroupId = group.Id
-            };
-
-            return View("VotingPeriodDocumentsIndex", model);
         }
 
         /// <summary>
@@ -436,12 +409,24 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Partial View for Voting Periods and Documents within those periods filtered by Meeting
+        /// Returns the voting management for the latest meeting.
         /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        [GroupSideBar("groupId")]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
         [HttpPost]
-        public PartialViewResult DocumentsByVotingPeriodByMeeting(int meetingId)
+        public ViewResult DocumentsByVotingPeriodByMeeting(int id)
         {
-            List<VotingPeriod> votingPeriods = GetRepository<VotingPeriod>().Get().Where(v => v.MeetingId.Equals(meetingId)).ToList();
+            var group = GetRepository<Group>().Get(id);
+            var groupsLatestMeeting = GetRepository<Meeting>()
+                .Get(m => m.Group.Id == group.Id 
+                    && m.Status == MeetingStatus.Open
+                    || )
+                .FirstOrDefault();
+            ViewBag.GroupName = group.Name;
+
+            List<VotingPeriod> votingPeriods = GetRepository<VotingPeriod>().Get().Where(v => v.MeetingId.Equals(groupsLatestMeeting.Id)).ToList();
             List<VotingPeriodDocumentsViewModel> periodDocuments = new List<VotingPeriodDocumentsViewModel>();
             foreach (VotingPeriod period in votingPeriods)
             {
@@ -450,7 +435,7 @@ namespace Nato.Cms.App.Web.Controllers
                 periodDocuments.Add(new VotingPeriodDocumentsViewModel { Documents = documents, VotingPeriod = ConvertToVotingPeriodViewModel(period) });
             }
 
-            return PartialView("DisplayTemplates/_VotingPeriodDocumentsPartialView", periodDocuments);
+            return View("VotingPeriodDocumentIndex", periodDocuments);
         }
 
         private static RevisionVotingPeriodViewModel ConvertToRevisionVotingPeriodViewModel(DocumentVotingLink dvl)

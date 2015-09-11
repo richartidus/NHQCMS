@@ -1,57 +1,48 @@
 @using Nato.Cms.App.Web.Models;
-@model VotingPeriodIndexViewModel
+@model IEnumerable<VotingPeriodDocumentsViewModel>
 
 @{
-    ViewBag.Title = string.Format("Voting Management for {0}", Model.GroupName);
+    ViewBag.Title = string.Format("Voting Management for {0}", ViewBag.GroupName);
 }
 
-@section styles{
-    @Styles.Render("~/Content/DataTables")
-}
 
-<h2>@ViewBag.Title</h2>
+@foreach (var model in Model)
+{
+    <h3>Details</h3>
+    Html.RenderPartial("DisplayTemplates/_VotingPeriodDetailsPartialView", new List<VotingPeriodViewModel> { model.VotingPeriod });
 
-<div class="row-fluid">
-    <div class="form-inline">
-        <div class="form-group">
-            <label >Meeting</label>
-            
-                <select id="meetings" class="form-control">
-                    <option id="0">Choose Meeting</option>
-                    @foreach (var meeting in Model.Meetings)
-                    {
-                        <option id="@meeting.Id">@meeting.Number</option>
-                    }
-                </select>
-        </div>
-    </div>
-</div>
+    <h3>
+        Documents
+        @if (model.VotingPeriod.Status == "Active")
+        {
+            @Html.ActionLink("Add Document to Voting Period", "SuggestedVotingItems", "Voting", new { groupId = model.VotingPeriod.GroupId }, new { @class = "btn btn-primary" })
+        }
+    </h3>
 
-<div class="row-fluid" id="VotingPeriodsList">
-    @{
-        Html.RenderPartial("DisplayTemplates/_VotingPeriodDocumentsPartialView", new List<VotingPeriodDocumentsViewModel>());
-    }
-</div>
-@{Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial");}
-
-<script type="text/javascript">
-    $(document).ready(function () {
-        $('#meetings').change(function () {
-            $('#waitingModalTrigger').click();
-            var postData = {
-                meetingId: $('#meetings option:selected').attr('id')
-            };
-            $.ajax({
-                url: '@Url.Action("DocumentsByVotingPeriodByMeeting")',
-                type: 'POST',
-                datatype: 'json',
-                data: postData,
-                success: function (returnData) {
-                    $('#VotingPeriodsList').html(returnData);
-                    $('#waitingModalTrigger').click();
+    <div class="row-fluid">
+        <table class="table sortable-table">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.Documents.First().ChangeProposalNumber)</th>
+                    <th>@Html.DisplayNameFor(m => m.Documents.First().RevisionNumber)</th>
+                    <th>@Html.DisplayNameFor(m => m.Documents.First().VotingStarted)</th>
+                    <th>@Html.DisplayNameFor(m => m.Documents.First().VotingEnded)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var revisionVotingPeriod in model.Documents)
+                {
+                    <tr>
+                        <td>@Html.ActionLink(revisionVotingPeriod.ChangeProposalNumber, "Document", "Documents", new { id = revisionVotingPeriod.DocumentId }, null)</td>
+                        <td>@Html.DisplayFor(m => revisionVotingPeriod.RevisionNumber)</td>
+                        <td>@Html.DisplayFor(m => revisionVotingPeriod.VotingStarted)</td>
+                        <td>@Html.DisplayFor(m => revisionVotingPeriod.VotingEnded) &nbsp; @Html.ActionLink("edit", "EditDocumentVotingEndDate", "Voting", new { revisionId = revisionVotingPeriod.Id, groupId = model.VotingPeriod.GroupId }, new { @class = "btn btn-default btn-xs" })</td>
+                    </tr>
                 }
-            });
-        });
-    });
-</script>
+            </tbody>
+        </table>
+    </div>
+    <div class="hidden" id="docs">true</div>
+}
 
+@Scripts.Render("~/bundles/DataTables-Generic")
