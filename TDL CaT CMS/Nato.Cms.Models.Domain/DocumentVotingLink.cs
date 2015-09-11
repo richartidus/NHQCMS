@@ -46,6 +46,11 @@ namespace Nato.Cms.Models.Domain
             VotingStarted = newDate;
         }
 
+        public void ChangeVotingEnd(DateTime newDate)
+        {
+            VotingEnded = newDate;
+        }
+
         public virtual Revision Revision { get; set; }
     }
 }

@@ -211,6 +211,7 @@
     <Compile Include="Models\Documents\DocumentSearchBaseViewModel.cs" />
     <Compile Include="Models\Documents\DraftRejectionViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsDraftViewModel.cs" />
+    <Compile Include="Models\EditVotingRevisionViewModel.cs" />
     <Compile Include="Models\RemoveParticipantViewModel.cs" />
     <Compile Include="Models\MeetingLogRevisionsForDate.cs" />
     <Compile Include="Models\MeetingLogViewModel.cs" />
@@ -737,7 +738,6 @@
     <Content Include="Views\Shared\DisplayTemplates\_VotingPeriodDetailsPartialView.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_VotingPeriodDocumentsPartialView.cshtml" />
     <Content Include="Views\Voting\VotingPeriodDocumentsIndex.cshtml" />
-    <Content Include="Views\Voting\NewVotingPeriod.cshtml" />
     <Content Include="Views\Releasability\Delete.cshtml" />
     <Content Include="Views\ConfigurationItem\Delete.cshtml" />
     <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />
@@ -827,6 +827,7 @@
     <Content Include="Views\Group\_RemoveParticipantModalBody.cshtml" />
     <Content Include="Views\SubmissionLog\Log.cshtml" />
     <Content Include="Views\SubmissionLog\Error.cshtml" />
+    <Content Include="Views\Voting\EditDocumentVotingEndDate.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

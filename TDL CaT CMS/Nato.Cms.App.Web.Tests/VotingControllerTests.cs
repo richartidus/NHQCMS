@@ -158,28 +158,6 @@ namespace Nato.Cms.App.Web.Tests
             Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpResult.StatusCode);
         }
 
-        [TestMethod]
-        public void EditPeriodGetTest()
-        {
-            var view = _controller.EditPeriod(2) as ViewResult;
-            var endDate = DateTime.UtcNow.AddMonths(2);
-            Assert.IsNotNull(view);
-            Assert.AreEqual("EditPeriod", view.ViewName);
-
-            var model = new VotingPeriodViewModel
-            {
-                EndDate = endDate,
-                Id = 2,
-                MeetingId = 2,
-                StartDate = DateTime.UtcNow
-            };
-
-            view = _controller.EditPeriod(model) as ViewResult;
-
-            Assert.IsNotNull(view);
-            Assert.AreEqual("EditPeriod", view.ViewName);
-        }
-
         /// <summary>
         /// Simple test.
         /// When clicking "Cast Vote", ensure that at least one item has a vote selected.
