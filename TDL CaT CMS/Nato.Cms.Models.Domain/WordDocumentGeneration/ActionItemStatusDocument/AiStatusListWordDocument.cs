@@ -15,14 +15,16 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItemStatusDocument
     class AiStatusListWordDocument : DocumentWriterBase
     {
         XDocument m_aiReport = default(XDocument);
+        private readonly string m_releasability;
 
         private readonly ActionItemDocumentBodyWriter bodyWriter;
 
-        public AiStatusListWordDocument(string documentName, XDocument aiReport, WordprocessingDocumentFacade wordDocument, ActionItemDocumentBodyWriter writer)
+        public AiStatusListWordDocument(string documentName, string releasability, XDocument aiReport, WordprocessingDocumentFacade wordDocument, ActionItemDocumentBodyWriter writer)
             : base(documentName, wordDocument)
         {
             m_aiReport = aiReport;
             bodyWriter = writer;
+            m_releasability = releasability;
         }
 
 
@@ -32,7 +34,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItemStatusDocument
             StandardNatoDocumentFooterCreator footerCreator = new StandardNatoDocumentFooterCreator();
             WordDocumentFacade.AppendFooter(footerCreator.CreateFooter());
             StandardNatoDocumentHeaderCreator headerCreator = new StandardNatoDocumentHeaderCreator();
-            WordDocumentFacade.AppendHeader(headerCreator.CreateHeader());
+            WordDocumentFacade.AppendHeader(headerCreator.CreateHeader(m_releasability));
 
             WordDocumentFacade.AppendStyle(new Style(new ParagraphProperties() { Justification = new Justification() { Val = JustificationValues.Center } }, new RunProperties() { Bold = new Bold() { Val = true }, FontSize = new FontSize() { Val = "48" } }) { StyleId = "header" });
             //Add document information to top of document

@@ -21,13 +21,16 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 
         private IWordDocumentStyler m_documentStyler = default(IWordDocumentStyler);
 
-        internal AgendaWordDocument(Agenda agenda, IEnumerable<MeetingActionItem> meetingActionItem, string documentName, IWordDocumentStyler documentStyler, AgendaDocumentBodyWriter documentBodyWriter, WordprocessingDocumentFacade wordDocument)
+        private readonly string m_releasability;
+
+        internal AgendaWordDocument(Agenda agenda, string releasability, IEnumerable<MeetingActionItem> meetingActionItem, string documentName, IWordDocumentStyler documentStyler, AgendaDocumentBodyWriter documentBodyWriter, WordprocessingDocumentFacade wordDocument)
             : base(documentName, wordDocument)
         {
             m_documentBodyWriter = documentBodyWriter;
             m_Agenda = agenda;
             m_documentStyler = documentStyler;
             m_meetingActionItem = meetingActionItem;
+            m_releasability = releasability;
         }
 
         /// <summary>
@@ -39,7 +42,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
             StandardNatoDocumentFooterCreator footerCreator = new StandardNatoDocumentFooterCreator();
             WordDocumentFacade.AppendFooter(footerCreator.CreateFooter());
             StandardNatoDocumentHeaderCreator headerCreator = new StandardNatoDocumentHeaderCreator();
-            WordDocumentFacade.AppendHeader(headerCreator.CreateHeader());
+            WordDocumentFacade.AppendHeader(headerCreator.CreateHeader(m_releasability));
             //append styles
             m_documentStyler.AppendStylesToWordDocument(WordDocumentFacade);
             //append numbering

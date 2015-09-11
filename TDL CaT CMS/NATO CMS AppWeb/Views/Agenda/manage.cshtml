@@ -667,14 +667,14 @@
 </script>
 
 <script>
-    (function(){
+    (function () {
         var postData = {
-            id : '@Model.MeetingId'
+            id: '@Model.MeetingId'
         };
-        $.getJSON('@Url.Action("CanAgendaBeAgreed", "AgreeAgenda")', postData, function(response) {
+        $.getJSON('@Url.Action("CanAgendaBeAgreed", "AgreeAgenda")', postData, function (response) {
             if (response.AgendaCanBeAgreed) {
                 $('#agreeTheAgendaButton').show();
-            } else{
+            } else {
                 $('#agreeTheAgendaButton').hide();
             };
         });
