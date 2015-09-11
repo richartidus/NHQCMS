@@ -21,35 +21,6 @@ namespace Nato.Cms.App.Web.Controllers
         public VotingController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
 
-        [GroupSideBar("groupId")]
-        public ActionResult Index(int groupId)
-        {
-            Group group = GetRepository<Group>().Get(groupId);
-            Account account = GetRepository<Account>().Get().First(a => a.User.Equals(GetCurrentUser().CmsUser));
-            VotingIndexViewModel model = new VotingIndexViewModel
-            {
-                GroupId = group.Id,
-                GroupName = group.Name,
-                Role = account.Role,
-            };
-
-            return View("Index", model);
-        }
-
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
-        public ActionResult EditDocumentVotingEndDate(int revisionId, int groupId)
-        {
-            var revision = GetRepository<DocumentVotingLink>().Get(r => r.Revision.Id == revisionId).FirstOrDefault();
-            var viewModel = new EditVotingRevisionViewModel
-            {
-                DateTime = revision.VotingEnded,
-                RevisionId = GetRepository<Revision>().Get(revisionId).Id,
-                GroupId = groupId,
-                DocumentName = revision.Revision.File.Name
-            };
-            return View(viewModel);
-        }
-
         [ValidateAntiForgeryToken]
         [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
         public ActionResult SaveDocumentVotingEndDate(EditVotingRevisionViewModel viewModel)
@@ -86,19 +57,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [GroupSideBar("groupId")]
-        public ActionResult VotingPeriodsIndex(int groupId)
-        {
-            Group group = GetRepository<Group>().Get(groupId);
-            VotingPeriodIndexViewModel model = new VotingPeriodIndexViewModel
-            {
-                GroupName = group.Name,
-                Meetings = GetRepository<Meeting>().Get(group).OrderByDescending(m => m.Id).ToList(),
-            };
-
-            return View("VotingPeriodsIndex", model);
-        }
-
-        [GroupSideBar("groupId")]
         [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
         public ActionResult VotingPeriodDocumentsIndex(int groupId)
         {
@@ -106,7 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
             VotingPeriodIndexViewModel model = new VotingPeriodIndexViewModel
             {
                 GroupName = group.Name,
-                Meetings = GetRepository<Meeting>().Get(group).OrderByDescending(m => m.Id).ToList(),
+                Meeting = GetRepository<Meeting>().Get(group).OrderByDescending(m => m.Id).FirstOrDefault(),
                 GroupId = group.Id
             };
 
