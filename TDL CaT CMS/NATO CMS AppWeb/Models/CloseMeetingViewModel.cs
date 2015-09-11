@@ -38,5 +38,10 @@ namespace Nato.Cms.App.Web.Models
         [Display(Name = "Voting Period End Date")]
         public string VotingPeriodEndDate { get; set; }
 
+        /// <summary>
+        /// Contains a list of all the change proposals without a Movement Record for 
+        /// the meeting that is about to be closed.
+        /// </summary>
+        public IEnumerable<ChangeProposal> ChangeProposalsWithNoMovementsThisMeeting { get; set; }
     }
 }
