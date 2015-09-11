@@ -96,7 +96,6 @@
     </div>
 }
 
-
 <center>
 
     @Html.ValidationSummary(String.Empty)
@@ -117,7 +116,7 @@
     <div class="panel panel-primary">
         <!-- Default panel contents -->
         <div class="panel-heading">Change Proposals without a movement for the closing meeting</div>
-        <table class="table table-condensed table-striped">
+        <table class="table table-condensed table-striped sortable-table">
             <thead>
                 <tr>
                     <th>
@@ -176,17 +175,22 @@
     </div>
 }
 
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
 
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+    <script>
+        $(function () {
+            $("#datepicker").datepicker({
+                dateFormat: "dd/mm/yy",
+                minDate: '@Model.VotingPeriodStartDate'
+            });
 
-<script>
-    $(function () {
-        $("#datepicker").datepicker({
-            dateFormat: "dd/mm/yy",
-            minDate: '@Model.VotingPeriodStartDate'
+            $('#closeMeeting').click(function () {
+                $('#closeMeetingForm').submit();
+            });
         });
-
-        $('#closeMeeting').click(function () {
-            $('#closeMeetingForm').submit();
-        });
-    });
-</script>
+    </script>
+}
