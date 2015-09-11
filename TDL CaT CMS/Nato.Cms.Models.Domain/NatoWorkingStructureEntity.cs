@@ -72,5 +72,14 @@ namespace Nato.Cms.Models.Domain
                 Name = name;
             }          
         }
+
+        /// <summary>
+        /// Gets the name of the entity.
+        /// </summary>
+        /// <returns>The Name property of the structure entity.</returns>
+        public override string ToString()
+        {
+            return Name;
+        }
     }
 }

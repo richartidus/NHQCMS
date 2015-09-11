@@ -97,11 +97,13 @@
     <Compile Include="DocumentType.cs" />
     <Compile Include="Enums\MeetingStatus.cs" />
     <Compile Include="Enums\SectionCode.cs" />
+    <Compile Include="Exceptions\CannotCommentOnDraftException.cs" />
     <Compile Include="Exceptions\CannotReviseDocumentException.cs" />
     <Compile Include="Exceptions\CyclicHeirarchyException.cs" />
     <Compile Include="Classification.cs" />
     <Compile Include="DocumentVotingLink.cs" />
     <Compile Include="Exceptions\InvalidStatusException.cs" />
+    <Compile Include="Exceptions\NoCurrentMeetingException.cs" />
     <Compile Include="Interfaces\IMovementRecordDLCPWriter.cs" />
     <Compile Include="Interfaces\IMovementRecordSubmissionWriter.cs" />
     <Compile Include="AgendaReleasability.cs">

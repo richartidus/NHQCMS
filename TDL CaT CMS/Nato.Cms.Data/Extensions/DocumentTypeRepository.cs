@@ -32,6 +32,11 @@ namespace Nato.Cms.Domain.Repositories.Extensions
             return GetDocumentType(repository, WORKING_PAPER);
         }
 
+        public static CapabilityTeamDocumentType GetCommentSheetType(this GenericRepository<CapabilityTeamDocumentType> repository)
+        {
+            return repository.Get(type => type.Name == COMMENT_SHEET).FirstOrDefault();
+        }
+
         private static PaperDocumentType GetDocumentType(GenericRepository<PaperDocumentType> repository, string documentTypeName)
         {
             return repository.Get(type => type.Name == documentTypeName).FirstOrDefault();

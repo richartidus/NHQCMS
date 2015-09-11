@@ -105,6 +105,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockMembershipService = new Mock<IMembershipService>();
             var mockProfileService = new Mock<IProfileService>();
             var mockRepositories = UnitOfWorkMocker.MockUnitOfWork();
+            mockRepositories.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
 
             var mockMembershipUser = new Mock<MembershipUser>();
             mockMembershipUser.SetupGet(x => x.ProviderUserKey).Returns("12341234-1234-1234-1234-123412341234");
