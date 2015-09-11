@@ -1,8 +1,6 @@
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Services;
-using Nato.Cms.App.Web.Users;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
@@ -21,18 +19,10 @@ using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
-    /// <summary>
-    /// Exception thrown when the user already has an account in a group.
-    /// </summary>
-    [Serializable]
-    public class GroupAccountExistsException : Exception
-    {
-        public GroupAccountExistsException(string message) : base(message) { }
-    }
-
     /// <summary>
     /// Controller for the group entity
     /// </summary>
@@ -123,19 +113,31 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var group = ConvertToDomainModel(model);
 
-                try
+                using (var transaction = GetRepository<Group>().BeginTransaction())
                 {
-                    GetRepository<Group>().Save(group);
+                    try
+                    {
+                        GetRepository<Group>().Save(group);
 
-                    SharePointAdmin.CreateWeb(model.Name, string.Empty);
+                        SharePointAdmin.CreateGroupSite(model.Name, string.Format(
+                            "Site for the {0} group within the NATO CMS application.", group.Name));
 
-                    returnResult = RedirectToAction("Index");
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                    AddAvailableParentsToViewBag();
-                    AddSupportGroupsToViewBag();
+                        transaction.Commit();
+                        returnResult = RedirectToAction("Manage");
+                    }
+                    catch (Exception ex)
+                    {
+                        transaction.Rollback();
+
+                        var errorReference = Logger.LogUnhandledException(ex);
+                        //TODO: Add handling of exceptions instead of catching all. On uncaught exceptions don't show user exception message.
+                        ModelState.AddModelError(string.Empty,
+                            "An unknown error occurred. If problems persist contact system support. Error reference: "
+                            + errorReference + " | " + ex.Message);
+
+                        AddAvailableParentsToViewBag();
+                        AddSupportGroupsToViewBag();
+                    }
                 }
             }
             else
@@ -186,24 +188,38 @@ namespace Nato.Cms.App.Web.Controllers
 
             ValidateAlgorithmAndPrefixChoice(model);
 
-
             if (ModelState.IsValid)
             {
-                try
+                using (var transaction = GetRepository<Group>().BeginTransaction())
                 {
-                    var group = ConvertToDomainModel(model);
+                    try
+                    {
+                        var group = ConvertToDomainModel(model);
 
-                    SharePointAdmin.RenameSite(model.ExistingName, group.Name);
+                        if (model.ExistingName != group.Name)
+                        {
+                            SharePointAdmin.RenameGroupSite(model.ExistingName, group.Name, string.Format(
+                                "Site for the {0} group within the NATO CMS application.", group.Name));
+                        }
 
-                    GetRepository<Group>().Save(group);
+                        GetRepository<Group>().Save(group);
+                        transaction.Commit();
 
-                    view = RedirectToAction("Manage");
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                    AddAvailableParentsToViewBag();
-                    AddSupportGroupsToViewBag();
+                        view = RedirectToAction("Manage");
+                    }
+                    catch (Exception ex)
+                    {
+                        transaction.Rollback();
+
+                        var errorReference = Logger.LogUnhandledException(ex);
+                        //TODO: Add handling of exceptions instead of catching all. On uncaught exceptions don't show user exception message.
+                        ModelState.AddModelError(string.Empty,
+                            "An unknown error occurred. If problems persist contact system support. Error reference: "
+                            + errorReference + " | " + ex.Message);
+
+                        AddAvailableParentsToViewBag();
+                        AddSupportGroupsToViewBag();
+                    }
                 }
             }
             else
