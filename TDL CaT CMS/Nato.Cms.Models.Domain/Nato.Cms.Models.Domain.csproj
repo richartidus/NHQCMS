@@ -104,6 +104,9 @@
     <Compile Include="Exceptions\InvalidStatusException.cs" />
     <Compile Include="Interfaces\IMovementRecordDLCPWriter.cs" />
     <Compile Include="Interfaces\IMovementRecordSubmissionWriter.cs" />
+    <Compile Include="AgendaReleasability.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Paper.cs" />
     <Compile Include="AgendaMeetingDocument.cs" />
     <Compile Include="Interfaces\IAgendaModel.cs" />

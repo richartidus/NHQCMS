@@ -696,6 +696,10 @@
     <Compile Include="Migrations\201508110946556_AddAbbreviationToCommunity.Designer.cs">
       <DependentUpon>201508110946556_AddAbbreviationToCommunity.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201509071111504_201508101536083_AddOriginatorsChoiceToReleasability.cs" />
+    <Compile Include="Migrations\201509071111504_201508101536083_AddOriginatorsChoiceToReleasability.Designer.cs">
+      <DependentUpon>201509071111504_201508101536083_AddOriginatorsChoiceToReleasability.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201508061521367_AddDocumentCollaboration.cs" />
     <Compile Include="Migrations\201508061521367_AddDocumentCollaboration.Designer.cs">
       <DependentUpon>201508061521367_AddDocumentCollaboration.cs</DependentUpon>
@@ -783,6 +787,7 @@
     <Compile Include="ModelMapping\ActionMap.cs" />
     <Compile Include="ModelMapping\AgendaMap.cs" />
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
+    <Compile Include="ModelMapping\AgendaReleasabilityMap.cs" />
     <Compile Include="ModelMapping\DocumentCollaborationMap.cs" />
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
     <Compile Include="ModelMapping\FileMap.cs" />
@@ -1382,6 +1387,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201508110946556_AddAbbreviationToCommunity.resx">
       <DependentUpon>201508110946556_AddAbbreviationToCommunity.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201509071111504_201508101536083_AddOriginatorsChoiceToReleasability.resx">
+      <DependentUpon>201509071111504_201508101536083_AddOriginatorsChoiceToReleasability.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201508261051092_Add-Collaborators-To-Collaboration.resx">
       <DependentUpon>201508261051092_Add-Collaborators-To-Collaboration.cs</DependentUpon>

@@ -46,6 +46,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">A Meeting Id.</param>
         /// <returns>The MemoryStream zip file which is directly downloaded to the user.</returns>
         [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [EnforceManageMeetingReleasability("id")]
         public ActionResult GenerateMeetingZipFolder(int id)
         {
             var memoryStream = new MemoryStream();
@@ -69,6 +70,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">A meeting Id</param>
         /// <returns>The Meeting Action Item status list Word document for the given meeting.</returns>
         [RequireUserInEitherGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager, Account.Roles.HeadOfDelegation)]
+        [EnforceManageMeetingReleasability("id")]
         public ActionResult GetActionItemStatusWordDocument(int id)
         {
             AiStatusListWordDocument wordDoc = GenerateActionItemStatusWordDocument(id);
@@ -170,10 +172,29 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 document.SectionHeaders = GetAgendaSectionHeaders(meetingId).ToList();
                 var meetingActionItem = GetRepository<MeetingActionItem>().Get(mai => mai.MeetingId == meetingId);
-                AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document, meetingActionItem);
+                AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document, GetReleasability(meetingId), meetingActionItem);
                 string agendaLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_Agenda, wordDoc.DocumentName);
                 zipFile.AddFile(wordDoc.GetStream(), agendaLocationInZip);
             }
+        }
+
+        private string GetReleasability(int meetingId)
+        {
+            var returnValue = default(string);
+
+            var agendaReleasability = GetRepository<AgendaReleasability>().Get()
+                .FirstOrDefault(ar => ar.Meeting.Id == meetingId);
+
+            if (agendaReleasability == null)
+            {
+                returnValue = "NATO Only";
+            }
+            else
+            {
+                returnValue = agendaReleasability.Releasability.DisplayName;
+            }
+
+            return returnValue;
         }
 
         private void PopulateActionItemStatusListFolder(int meetingId, DotNetZipWrapper zipFile)
@@ -191,7 +212,7 @@ namespace Nato.Cms.App.Web.Controllers
             var meeting = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault();
             var meetingActionItems = GetRepository<MeetingActionItem>().Get(mai => mai.Meeting.Id == meetingId);
             var xmlDocument = GenerateXMLForActionList(meetingActionItems, meeting);
-            AiStatusListWordDocument wordDoc = ActionItemDocumentFactory.GenerateStandardWordDocument(xmlDocument, meeting.Group);
+            AiStatusListWordDocument wordDoc = ActionItemDocumentFactory.GenerateStandardWordDocument(xmlDocument, meeting.Group, GetReleasability(meetingId));
             return wordDoc;
         }
 

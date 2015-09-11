@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// If no Meeting Id is supplied to the Index route, then the user is redirected to the latest meeting.
         /// </summary>
-        /// <param name="id">Meeting Id.</param>
+        /// <param name="id">Group Id.</param>
         /// <returns>Returns the Movement Record for the given meeting via the <see cref="MovementRecord"/> action.</returns>
         public ActionResult Index(int groupId)
         {
@@ -45,6 +45,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [RequireUserInGroup("id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
+        [EnforceManageMeetingReleasability("id")]
         public ActionResult MovementRecord(int id)
         {
             var viewModel = PopulateViewModel(id);
@@ -53,6 +54,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [RequireUserInGroup("id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
+        [EnforceManageMeetingReleasability("id")]
         public ActionResult MovementRecordWordDocument(int id)
         {
             var wordDoc = GenerateMovementRecordWordDocument(id);
@@ -73,8 +75,27 @@ namespace Nato.Cms.App.Web.Controllers
             var group = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault().Group;
             var movementRecordViewModel = PopulateViewModel(meetingId);
             var movementRecordXml = WriteMovementRecordWordDocument(movementRecordViewModel);
-            var wordDoc = MovementRecordDocumentFactory.GenerateStandardWordDocument(movementRecordXml, group);
+            var wordDoc = MovementRecordDocumentFactory.GenerateStandardWordDocument(movementRecordXml, group, GetReleasability(meetingId));
             return wordDoc;
+        }
+
+        private string GetReleasability(int meetingId)
+        {
+            var returnValue = default(string);
+
+            var agendaReleasability = GetRepository<AgendaReleasability>().Get()
+                .FirstOrDefault(ar => ar.Meeting.Id == meetingId);
+
+            if (returnValue == null)
+            {
+                returnValue = "NATO Only";
+            }
+            else
+            {
+                returnValue = agendaReleasability.Releasability.DisplayName;
+            }
+
+            return returnValue;
         }
 
         private XDocument WriteMovementRecordWordDocument(MovementRecordViewModel movementRecord)

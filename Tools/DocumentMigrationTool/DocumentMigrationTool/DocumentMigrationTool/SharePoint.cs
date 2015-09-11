@@ -6,7 +6,6 @@ namespace DocumentMigrationTool
 {
     static class SharePoint
     {
-        public const string TEMPLATE_NAME = "NCMS";
         public static ClientContext Context { get; private set; }
 
         public static void Initialise()
@@ -39,7 +38,7 @@ namespace DocumentMigrationTool
             ConsoleHelpers.WriteSuccessString("Done");
 
             Output.Write("Verifying top-level site template... ");
-            if (topLevelSite.WebTemplate != TEMPLATE_NAME)
+            if (topLevelSite.WebTemplate != Nato.Cms.SharePoint.SharePointSiteDefinitions.SITE_DEFINITION)
             {
                 throw new Exception("Top level site is not using the correct NATO CMS site template.");
             }
