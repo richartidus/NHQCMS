@@ -1,5 +1,6 @@
 using System.Web;
 using System.Web.Configuration;
+using System.Web.Mvc;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
@@ -15,7 +16,7 @@ namespace Nato.Cms.App.Web.Ninject
         public override void Load()
         {
             Bind<IUrlService>()
-                .ToMethod(context => new MvcUrlService(HttpContext.Current));
+                .ToMethod(context => new MvcUrlService(new UrlHelper(HttpContext.Current.Request.RequestContext)));
         }
     }
 }
