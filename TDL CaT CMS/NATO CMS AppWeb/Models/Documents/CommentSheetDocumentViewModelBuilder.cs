@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.Documents
@@ -51,7 +52,19 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         public override void AddConcretePropertiesToViewModel()
         {
-            CommentSheetViewModel.AssociatedChangeProposal = m_commentSheet.ChangeProposal;
+            var associatedChangeProposals = new List<ChangeProposal>();
+            
+            if (m_commentSheet.ChangeProposal != null)
+            {
+                associatedChangeProposals.Add(m_commentSheet.ChangeProposal);
+            }
+
+            if (m_commentSheet.ChangeProposalGroupBase != null)
+            {
+                associatedChangeProposals.AddRange(m_commentSheet.ChangeProposalGroupBase.ChangeProposals);
+            }
+
+            CommentSheetViewModel.AssociatedChangeProposals = associatedChangeProposals;
         }
     }
 }

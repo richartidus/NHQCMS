@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Models.Domain;
@@ -45,7 +46,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The Change Proposal the Comment Sheet is for.
         /// </summary>
-        [DisplayName("Associated Change Proposal")]
-        public ChangeProposal AssociatedChangeProposal { get; set; }
+        [DisplayName("Associated Change Proposal(s)")]
+        public IEnumerable<ChangeProposal> AssociatedChangeProposals { get; set; }
     }
 }

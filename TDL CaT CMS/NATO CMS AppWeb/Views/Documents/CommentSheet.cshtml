@@ -37,14 +37,15 @@
                 </div>
             </div>
 
-            @if (Model.AssociatedChangeProposal != null)
+            @if (Model.AssociatedChangeProposals != null)
             {
                 <div class="form-group">
-                    @Html.LabelFor(m => m.AssociatedChangeProposal, new { @class = "col-sm-2 control-label" })
+                    @Html.LabelFor(m => m.AssociatedChangeProposals, new { @class = "col-sm-2 control-label" })
                     <div class="col-sm-10">
-                        <p class="form-control-static">
-                            @Html.ActionLink(Model.AssociatedChangeProposal.Title, "Document", new { id = Model.AssociatedChangeProposal.Id })
-                        </p>
+                        @foreach (var changeProposal in Model.AssociatedChangeProposals)
+                        {
+                            <p class="form-control-static">@Html.ActionLink(changeProposal.Title, "Document", new { id = changeProposal.Id })</p>
+                        }
                     </div>
                 </div>
             }

@@ -15,9 +15,14 @@ namespace Nato.Cms.Models.Domain
         protected CommentSheet() { }
 
         /// <summary>
-        /// The Change Proposal the Comment Sheet is for.
+        /// The Change Proposal the Comment Sheet is for (if single-link comment sheet).
         /// </summary>
         public virtual ChangeProposal ChangeProposal { get; set; }
+
+        /// <summary>
+        /// The Change Proposal Group Base the Comment Sheet is for (if multi-document comment sheet).
+        /// </summary>
+        public virtual ChangeProposalGroupBase ChangeProposalGroupBase { get; set; }
 
         /// <summary>
         /// Constructor
