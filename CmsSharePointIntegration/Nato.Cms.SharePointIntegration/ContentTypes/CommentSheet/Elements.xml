@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+  <!-- Parent ContentType: Document Revision (SharePointTemplates\DocumentRevision) (0x010100A4227B11226946D3AE103A1282F39DF3) -->
+  <ContentType ID="0x010100A4227B11226946D3AE103A1282F39DF3004637D9AD934D44AE896B15AF4608E5EA"
+               Name="Comment Sheet"
+               Group="NATO CMS Types"
+               Description="A Comment Sheet within the NATO CMS application."
+               Inherits="TRUE"
+               Version="0"
+               ReadOnly="TRUE">
+    <DocumentTemplate TargetName="~site/OfficeDocuments/Templates/CommentSheet.docx" />
+  </ContentType>
+</Elements>

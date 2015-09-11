@@ -16,6 +16,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using System.Web.Security;
 using System.Collections.Generic;
+using Nato.Cms.Data.Tests;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -69,7 +70,8 @@ namespace Nato.Cms.App.Web.Tests
             MockRepositoryFacade.RegisterMockRepository(mockReleasability.Object);
             MockRepositoryFacade.RegisterMockRepository(mockAgendaReleasability.Object);
             MockRepositoryFacade.RegisterMockRepository(mockCommunityRepository.Object);
-           
+            MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
+
             return new MeetingController(MockObject.Get<ILogger>(), MockRepositoryFacade.Object, mockMembershipService.Object, MockObject.Get<IProfileService>());
         }
 
