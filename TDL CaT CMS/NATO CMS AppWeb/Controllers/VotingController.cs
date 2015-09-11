@@ -9,6 +9,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -64,7 +65,10 @@ namespace Nato.Cms.App.Web.Controllers
             VotingPeriodIndexViewModel model = new VotingPeriodIndexViewModel
             {
                 GroupName = group.Name,
-                Meeting = GetRepository<Meeting>().Get(group).OrderByDescending(m => m.Id).FirstOrDefault(),
+                Meeting = GetRepository<Meeting>().Get(group)
+                    .Where(m => m.Status == MeetingStatus.Open || m.Status == MeetingStatus.Closed)
+                    .OrderByDescending(m => m.Id)
+                    .FirstOrDefault(),
                 GroupId = group.Id
             };
 
