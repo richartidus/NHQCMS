@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
+using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -112,6 +113,72 @@ namespace Nato.Cms.Models.Domain
         protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
         {
             //TODO: Check in correct section
+        }
+
+        /// <summary>
+        /// Gets the latest comment sheet for the passed owner, meeting and Change Proposal revision.
+        /// </summary>
+        /// <param name="documentOwner">The originator of the comment sheet.</param>
+        /// <param name="meeting">The meeting the comment sheet was raised at.</param>
+        /// <param name="changeProposalRevision">The Change Proposal revision the comment sheet is for.</param>
+        /// <returns>The latest published comment sheet for the change proposal and passed parameters.</returns>
+        public CommentSheet GetLatestCommentSheet(DocumentOwner documentOwner, Meeting meeting, Revision changeProposalRevision)
+        {
+            var documentOwnerCommentSheets = CommentSheets
+                .Where(commentSheet =>
+                    commentSheet.Originator.Id == documentOwner.Id
+                    && ((commentSheet.GetLatestRevision() != null && commentSheet.GetLatestRevision().Meeting.Id == meeting.Id)
+                        || (commentSheet.GetUnpublishedRevision() != null && commentSheet.GetUnpublishedRevision().Meeting.Id == meeting.Id))
+                    && commentSheet.DocumentNumber.Contains(changeProposalRevision.RevisionNumberName));
+
+            return documentOwnerCommentSheets.FirstOrDefault();
+        }
+
+        /// <summary>
+        /// Raises a new comment sheet revision. Creates the comment sheet if necessary.
+        /// </summary>
+        /// <param name="documentOwner">The owner of the comment sheet.</param>
+        /// <param name="meeting">The meeting the comment sheet is being raised at.</param>
+        /// <param name="classification">The classification of the new comment sheet.</param>
+        /// <param name="releasability">The releasability of the new comment sheet.</param>
+        /// <param name="documentType">The document type (should always be a comment sheet).</param>
+        /// <returns>The created comment sheet revision.</returns>
+        public Revision RaiseCommentSheet(DocumentOwner documentOwner, Meeting meeting, Classification classification, Releasability releasability, CapabilityTeamDocumentType documentType)
+        {
+            var currentPublishedRevision = GetLatestRevision();
+            if (currentPublishedRevision == null)
+            {
+                throw new CannotCommentOnDraftException("Cannot comment on a Change Proposal that has no published revisions.");
+            }
+
+            var latestCommentSheet = GetLatestCommentSheet(documentOwner, meeting, currentPublishedRevision);
+            if (latestCommentSheet == null)
+            {
+                latestCommentSheet = new CommentSheet(GetNewCommentSheetNumber(documentOwner, meeting), documentOwner, documentType)
+                {
+                    Title = Title
+                };
+                CommentSheets.Add(latestCommentSheet);
+            }
+
+            var newRevision = latestCommentSheet.NewRevision(meeting, classification, releasability);
+            return newRevision;
+        }
+
+        /// <summary>
+        /// Generates the document number for a new comment sheet (not a comment sheet revision).
+        /// </summary>
+        /// <param name="originator">The owner raising the comment sheet.</param>
+        /// <param name="meetingRaisedAt">The meeting the comment sheet is being raised at.</param>
+        /// <returns>New comment sheet number for the current published revision of the Change Proposal.</returns>
+        private string GetNewCommentSheetNumber(DocumentOwner originator, Meeting meetingRaisedAt)
+        {
+            var commentSheetNumber = string.Format("{0}-{1}-C-M{2}",
+                GetLatestRevision().RevisionNumberName,
+                originator.Abbreviation,
+                meetingRaisedAt.Number);
+
+            return commentSheetNumber;
         }
     }
 }

@@ -9,6 +9,11 @@ namespace Nato.Cms.App.Web.Models
         private IEnumerable<MultiDocumentComponentsViewModel> m_components =
             new List<MultiDocumentComponentsViewModel>();
 
+        /// <summary>
+        /// The database ID of the multi document group.
+        /// </summary>
+        public int Id { get; set; }
+
         public IEnumerable<CommentSheetViewModel> Comments
         {
             get { return m_comments; }

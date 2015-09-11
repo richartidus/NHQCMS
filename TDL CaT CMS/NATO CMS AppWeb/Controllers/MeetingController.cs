@@ -16,6 +16,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.Models.Domain.Exceptions;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.App.Web.Helpers;
@@ -49,7 +50,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var group = GetRepository<Group>().Get(id);
-                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
+                var currentMeeting = GetGroupCurrentMeetingIfExists(group);
                 var viewModel = new MeetingIndexViewModel { GroupId = @group.Id, GroupName = @group.Name };
                 view = View("Index", viewModel);
                 var meetingsForGroup = GetRepository<Meeting>().Get(group);
@@ -61,6 +62,24 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return view;
+        }
+
+        /// <summary>
+        /// Gets the current group for a meeting if it exists.
+        /// </summary>
+        /// <param name="group">The group to get the current meeting of.</param>
+        /// <returns>The current meeting, or null if one doesn't exist.</returns>
+        private Meeting GetGroupCurrentMeetingIfExists(Group group)
+        {
+            var currentMeeting = default(Meeting);
+
+            try
+            {
+                currentMeeting = group.CurrentMeeting;
+            }
+            catch (NoCurrentMeetingException) { } //Do nothing, leave currentMeeting null.
+
+            return currentMeeting;
         }
 
         /// <summary>
@@ -335,8 +354,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 else
                 {
-                    viewModel.MeetingId = GetRepository<Meeting>()
-                        .GetCurrentMeetingForGroup(group).Id;
+                    viewModel.MeetingId = group.CurrentMeeting.Id;
                     throw new Exception();
                 }
             }
