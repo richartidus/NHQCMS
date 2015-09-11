@@ -15,6 +15,7 @@ using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Repositories.Extensions;
 using System.Diagnostics;
+using System.Data.Common;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -81,16 +82,40 @@ namespace Nato.Cms.App.Web.Controllers
                     viewModel.NewMeetingId = newMeeting.Id;
                     viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == oldMeeting);
                     viewModel.Meeting.Close();
-                    GetRepository<Meeting>().Save(viewModel.Meeting);
-                    newMeeting.Status = MeetingStatus.Open;
-                    GetRepository<Meeting>().Save(newMeeting);
-                    viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(newMeeting.Id, viewModel.VotingPeriodEndDate, viewModel.VotingPeriodStartDate);
-                    result = View("Success", viewModel);
+
+                    using (var transaction = GetRepository<Meeting>().BeginTransaction())
+                    {
+                        try
+                        {
+                            GetRepository<Meeting>().Save(viewModel.Meeting);
+                            newMeeting.Status = MeetingStatus.Open;
+                            GetRepository<Meeting>().Save(newMeeting);
+                            viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(newMeeting.Id, viewModel.VotingPeriodEndDate, viewModel.VotingPeriodStartDate);
+                            result = View("Success", viewModel);
+                        }
+                        catch (Exception)
+                        {
+                            transaction.Rollback();
+                            throw;
+                        }
+                    }
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
-                    result = View("CloseMeeting", viewModel);
+                    var logId = Logger.LogUnhandledException(ex);
+                    ModelState.AddModelError(string.Empty, "The system was unable to close the Meeting. If problems persist contact system support. Error reference: " + logId);
+                    var rebuiltViewModel = new CloseMeetingViewModel
+                    {
+                        Error = new List<string>(),
+                        Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.Meeting.Id),
+                        EndDate = DateTime.Today.ToShortDateString(),
+                        VotingPeriod = GetRepository<VotingPeriod>().Get().FirstOrDefault(vp => vp.Meeting.Id == viewModel.Meeting.Id),
+                        ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(viewModel.Meeting)
+                    };
+                    rebuiltViewModel.Error.Add(logId.ToString());
+                    result = View("CloseMeeting", rebuiltViewModel);
                 }
+
             }
 
             return result;
