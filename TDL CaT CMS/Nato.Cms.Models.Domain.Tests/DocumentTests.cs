@@ -78,25 +78,18 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             //TDL-SD-1428-P516-GBR-M13-R0
             var draftChangeProposal = CreateChangeProposal();
-            var changeProposalRevision = new Revision(0, Meeting, Classification, Releasability, 1);
-            changeProposalRevision.SetToDraft();
-            draftChangeProposal.Revisions.Add(changeProposalRevision);
+            AddDraftRevisionToDocument(draftChangeProposal,0);           
             DocumentsUnderTest.Add(new Tuple<Document, string>(draftChangeProposal, "TDL-SD-1428-P516-GBR-M13-R0"));
 
             //TDL-GBR-M13-IP01-Test Document
             var draftInformationPaper = CreateInformationPaper();
-            var informationPaperRevision = new Revision(0, Meeting, Classification, Releasability, 0);
-            informationPaperRevision.SetToDraft();
-            draftInformationPaper.Revisions.Add(informationPaperRevision);
+            AddDraftRevisionToDocument(draftInformationPaper,0);           
             DocumentsUnderTest.Add(new Tuple<Document, string>(draftInformationPaper, "TDL-GBR-M13-IP01-Test Document"));
 
             //TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13
             var draftCommentSheet = CreateCommentSheet();
-            var commentSheetDraft = new Revision(0, Meeting, Classification, Releasability, 4);
-            commentSheetDraft.SetToDraft();
-            draftCommentSheet.Revisions.Add(commentSheetDraft);
-            DocumentsUnderTest.Add(new Tuple<Document, string>(draftCommentSheet,
-                "TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13"));
+            AddDraftRevisionToDocument(draftCommentSheet,0);
+            DocumentsUnderTest.Add(new Tuple<Document, string>(draftCommentSheet,"TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13"));
         }
 
         /// <summary>
@@ -128,6 +121,18 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
+        /// Helper method that adds a revision to the supplied document
+        /// </summary>
+        /// <param name="document">Document to add revision for</param>
+        /// <param name="revisionNumber">Revision number of the new revision</param>
+        private void AddDraftRevisionToDocument(Document document, int revisionNumber)
+        {
+            var newRevision = new Revision(revisionNumber, Meeting, Classification, Releasability);
+            newRevision.SetToDraft();
+            document.Revisions.Add(newRevision);
+        }
+
+        /// <summary>
         /// Ensure that when a published document has a draft revision that the document number is hasn't changed
         /// </summary>
         [TestMethod]
@@ -149,11 +154,10 @@ namespace Nato.Cms.Models.Domain.Tests
             var changeProposalRevision = new Revision(0, Meeting, Classification, Releasability, 1);
             changeProposalRevision.SetToApproved(DateTime.Now);
 
-            var draftCPRevision = new Revision(1, Meeting, Classification, Releasability, 10);
-            draftCPRevision.SetToDraft();
+            AddDraftRevisionToDocument(publishedChangeProposal,1);
 
             publishedChangeProposal.Revisions.Add(changeProposalRevision);
-            publishedChangeProposal.Revisions.Add(draftCPRevision);
+        
             DocumentsUnderTest.Add(new Tuple<Document, string>(publishedChangeProposal, "TDL-SD-1428-P516-GBR-M13-R0"));
 
             //TDL-GBR-M13-IP01-Test Document
@@ -161,10 +165,10 @@ namespace Nato.Cms.Models.Domain.Tests
             var informationPaperRevision = new Revision(0, Meeting, Classification, Releasability, 0);
             informationPaperRevision.SetToApproved(DateTime.Now);
 
-            var draftIPRevision = new Revision(1, Meeting, Classification, Releasability, 11);
-            draftIPRevision.SetToDraft();
+            AddDraftRevisionToDocument(publishedInformationPaper,1);
+          
             publishedInformationPaper.Revisions.Add(informationPaperRevision);
-            publishedInformationPaper.Revisions.Add(draftIPRevision);
+
             DocumentsUnderTest.Add(new Tuple<Document, string>(publishedInformationPaper, "TDL-GBR-M13-IP01-Test Document"));
 
             //TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13
@@ -172,10 +176,8 @@ namespace Nato.Cms.Models.Domain.Tests
             var commentSheetDraft = new Revision(0, Meeting, Classification, Releasability, 4);
             commentSheetDraft.SetToApproved(DateTime.Now);
 
-            var draftCSRevision = new Revision(1, Meeting, Classification, Releasability, 12);
-            draftCSRevision.SetToDraft();
+            AddDraftRevisionToDocument(publishedCommentSheet,1);
             publishedCommentSheet.Revisions.Add(commentSheetDraft);
-            publishedCommentSheet.Revisions.Add(draftCSRevision);
             DocumentsUnderTest.Add(new Tuple<Document, string>(publishedCommentSheet,
                 "TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13"));
         }
