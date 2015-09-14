@@ -127,9 +127,19 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <param name="revisionNumber">Revision number of the new revision</param>
         private void AddDraftRevisionToDocument(Document document, int revisionNumber)
         {
-            var newRevision = new Revision(revisionNumber, Meeting, Classification, Releasability);
+            var newRevision = CreateRevision(revisionNumber);
             newRevision.SetToDraft();
             document.Revisions.Add(newRevision);
+        }
+
+        /// <summary>
+        /// Factory method that creates a revision
+        /// </summary>
+        /// <param name="revisionNumber">Number of the revision</param>
+        /// <returns>New revision</returns>
+        private Revision CreateRevision(int revisionNumber)
+        {
+            return new Revision(revisionNumber, Meeting, Classification, Releasability);
         }
 
         /// <summary>
@@ -151,35 +161,45 @@ namespace Nato.Cms.Models.Domain.Tests
         
             //TDL-SD-1428-P516-GBR-M13-R0
             var publishedChangeProposal = CreateChangeProposal();
-            var changeProposalRevision = new Revision(0, Meeting, Classification, Releasability, 1);
-            changeProposalRevision.SetToApproved(DateTime.Now);
-
+            AddPublishedRevisionToDocument(publishedChangeProposal,0);
             AddDraftRevisionToDocument(publishedChangeProposal,1);
-
-            publishedChangeProposal.Revisions.Add(changeProposalRevision);
-        
             DocumentsUnderTest.Add(new Tuple<Document, string>(publishedChangeProposal, "TDL-SD-1428-P516-GBR-M13-R0"));
 
             //TDL-GBR-M13-IP01-Test Document
             var publishedInformationPaper = CreateInformationPaper();
-            var informationPaperRevision = new Revision(0, Meeting, Classification, Releasability, 0);
-            informationPaperRevision.SetToApproved(DateTime.Now);
-
+            AddPublishedRevisionToDocument(publishedInformationPaper,0);            
             AddDraftRevisionToDocument(publishedInformationPaper,1);
-          
-            publishedInformationPaper.Revisions.Add(informationPaperRevision);
-
             DocumentsUnderTest.Add(new Tuple<Document, string>(publishedInformationPaper, "TDL-GBR-M13-IP01-Test Document"));
 
             //TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13
             var publishedCommentSheet = CreateCommentSheet();
-            var commentSheetDraft = new Revision(0, Meeting, Classification, Releasability, 4);
-            commentSheetDraft.SetToApproved(DateTime.Now);
-
+            AddPublishedRevisionToDocument(publishedCommentSheet, 0);
             AddDraftRevisionToDocument(publishedCommentSheet,1);
-            publishedCommentSheet.Revisions.Add(commentSheetDraft);
             DocumentsUnderTest.Add(new Tuple<Document, string>(publishedCommentSheet,
                 "TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13"));
+        }
+
+        /// <summary>
+        /// Adds a published revision to the document 
+        /// </summary>
+        /// <param name="document">Document to add revision to</param>
+        /// <param name="revisionNumber">Revision number of the published revision</param>
+        private void AddPublishedRevisionToDocument(Document document, int revisionNumber)
+        {
+            AddPublishedRevisionToDocument(document,revisionNumber,DateTime.Now);
+        }
+
+        /// <summary>
+        /// Adds a published revision to the document
+        /// </summary>
+        /// <param name="document">Document to add revision to</param>
+        /// <param name="revisionNumber">Revision number of revision</param>
+        /// <param name="approvedTime">Time revision was approved</param>
+        private void AddPublishedRevisionToDocument(Document document, int revisionNumber, DateTime approvedTime)
+        {
+            var newRevision = CreateRevision(revisionNumber);
+            newRevision.SetToApproved(approvedTime);
+            document.Revisions.Add(newRevision);
         }
 
         /// <summary>
@@ -199,36 +219,20 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             //TDL-SD-1428-P516-GBR-M13-R0
             var publishedChangeProposal = CreateChangeProposal();
-            var changeProposalRevision = new Revision(0, Meeting, Classification, Releasability, 1);
-            changeProposalRevision.SetToApproved(DateTime.Now);
-
-            var draftCPRevision = new Revision(1, Meeting, Classification, Releasability, 10);
-            draftCPRevision.SetToApproved(DateTime.Now.AddMinutes(5));
-
-            publishedChangeProposal.Revisions.Add(changeProposalRevision);
-            publishedChangeProposal.Revisions.Add(draftCPRevision);
+            AddPublishedRevisionToDocument(publishedChangeProposal,0);
+            AddPublishedRevisionToDocument(publishedChangeProposal, 1, DateTime.Now.AddMinutes(5));
             DocumentsUnderTest.Add(new Tuple<Document, string>(publishedChangeProposal, "TDL-SD-1428-P516-GBR-M13-R1"));
 
             //TDL-GBR-M13-IP01-Test Document
             var publishedInformationPaper = CreateInformationPaper();
-            var informationPaperRevision = new Revision(0, Meeting, Classification, Releasability, 0);
-            informationPaperRevision.SetToApproved(DateTime.Now);
-
-            var draftIPRevision = new Revision(1, Meeting, Classification, Releasability, 11);
-            draftIPRevision.SetToApproved(DateTime.Now.AddMinutes(5));
-            publishedInformationPaper.Revisions.Add(informationPaperRevision);
-            publishedInformationPaper.Revisions.Add(draftIPRevision);
+            AddPublishedRevisionToDocument(publishedInformationPaper,0);
+            AddPublishedRevisionToDocument(publishedInformationPaper,1,DateTime.Now.AddMinutes(5));
             DocumentsUnderTest.Add(new Tuple<Document, string>(publishedInformationPaper, "TDL-GBR-M13-IP01-Test Document-R1"));
 
             //TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13
             var publishedCommentSheet = CreateCommentSheet();
-            var commentSheetDraft = new Revision(0, Meeting, Classification, Releasability, 4);
-            commentSheetDraft.SetToApproved(DateTime.Now);
-
-            var draftCSRevision = new Revision(1, Meeting, Classification, Releasability, 12);
-            draftCSRevision.SetToApproved(DateTime.Now.AddMinutes(5));
-            publishedCommentSheet.Revisions.Add(commentSheetDraft);
-            publishedCommentSheet.Revisions.Add(draftCSRevision);
+            AddPublishedRevisionToDocument(publishedCommentSheet,0);
+            AddPublishedRevisionToDocument(publishedCommentSheet,1,DateTime.Now.AddMinutes(5));
             DocumentsUnderTest.Add(new Tuple<Document, string>(publishedCommentSheet,
                 "TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13-R1"));
         }
