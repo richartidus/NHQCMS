@@ -77,19 +77,16 @@ namespace Nato.Cms.Models.Domain.Tests
         private void InitialiseDocumentsUnderTestForDraftDocumentsTest()
         {
             //TDL-SD-1428-P516-GBR-M13-R0
-            var draftChangeProposal = CreateChangeProposal();
+            var draftChangeProposal = SetUpNewChangeProposalToBeUnderTest("TDL-SD-1428-P516-GBR-M13-R0");
             AddDraftRevisionToDocument(draftChangeProposal,0);           
-            DocumentsUnderTest.Add(new Tuple<Document, string>(draftChangeProposal, "TDL-SD-1428-P516-GBR-M13-R0"));
-
+ 
             //TDL-GBR-M13-IP01-Test Document
-            var draftInformationPaper = CreateInformationPaper();
+            var draftInformationPaper = SetUpNewInformationPaperToBeUnderTest("TDL-GBR-M13-IP01-Test Document");
             AddDraftRevisionToDocument(draftInformationPaper,0);           
-            DocumentsUnderTest.Add(new Tuple<Document, string>(draftInformationPaper, "TDL-GBR-M13-IP01-Test Document"));
-
+           
             //TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13
-            var draftCommentSheet = CreateCommentSheet();
-            AddDraftRevisionToDocument(draftCommentSheet,0);
-            DocumentsUnderTest.Add(new Tuple<Document, string>(draftCommentSheet,"TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13"));
+            var draftCommentSheet = SetUpNewCommentSheetToBeUnderTest("TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13");
+            AddDraftRevisionToDocument(draftCommentSheet,0);          
         }
 
         /// <summary>
@@ -109,6 +106,52 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var newPaper = new Paper("TDL-GBR-M13-IP01", null, null) {Title = "Test Document"};
             return newPaper;
+        }
+
+        /// <summary>
+        /// Setups up a change proposal to be tested
+        /// </summary>
+        /// <param name="expectedValue">Value expected during the tests</param>
+        /// <returns>Change proposal that was setup</returns>
+        private ChangeProposal SetUpNewChangeProposalToBeUnderTest(string expectedValue)
+        {
+            var changeProposal = CreateChangeProposal();
+            RegisterDocumentForTest(changeProposal,expectedValue);
+            return changeProposal;
+        }
+
+        /// <summary>
+        /// Setups up a information to be under test
+        /// </summary>
+        /// <param name="expectedValue">Value expected during the tests</param>
+        /// <returns>Information paper that was setup</returns>
+        private Paper SetUpNewInformationPaperToBeUnderTest(string expectedValue)
+        {
+            var informationPaper = CreateInformationPaper();
+            RegisterDocumentForTest(informationPaper,expectedValue);
+            return informationPaper;
+        }
+
+        /// <summary>
+        /// Setups up
+        /// </summary>
+        /// <param name="expectedValue">Value expected during the tests</param>
+        /// <returns>Comment sheet that was setup</returns>
+        private CommentSheet SetUpNewCommentSheetToBeUnderTest(string expectedValue)
+        {
+            var commentSheet = CreateCommentSheet();
+            RegisterDocumentForTest(commentSheet,expectedValue);
+            return commentSheet;
+        }
+
+        /// <summary>
+        /// Registers document in the Documents under test
+        /// </summary>
+        /// <param name="document">~Document to register</param>
+        /// <param name="expectedValue">Expected value</param>
+        private void RegisterDocumentForTest(Document document, string expectedValue)
+        {
+            DocumentsUnderTest.Add(new Tuple<Document, string>(document, expectedValue));
         }
 
         /// <summary>
@@ -160,23 +203,19 @@ namespace Nato.Cms.Models.Domain.Tests
             DocumentsUnderTest = new List<Tuple<Document, string>>();
         
             //TDL-SD-1428-P516-GBR-M13-R0
-            var publishedChangeProposal = CreateChangeProposal();
+            var publishedChangeProposal = SetUpNewChangeProposalToBeUnderTest("TDL-SD-1428-P516-GBR-M13-R0");
             AddPublishedRevisionToDocument(publishedChangeProposal,0);
             AddDraftRevisionToDocument(publishedChangeProposal,1);
-            DocumentsUnderTest.Add(new Tuple<Document, string>(publishedChangeProposal, "TDL-SD-1428-P516-GBR-M13-R0"));
 
             //TDL-GBR-M13-IP01-Test Document
-            var publishedInformationPaper = CreateInformationPaper();
+            var publishedInformationPaper = SetUpNewInformationPaperToBeUnderTest("TDL-GBR-M13-IP01-Test Document");
             AddPublishedRevisionToDocument(publishedInformationPaper,0);            
             AddDraftRevisionToDocument(publishedInformationPaper,1);
-            DocumentsUnderTest.Add(new Tuple<Document, string>(publishedInformationPaper, "TDL-GBR-M13-IP01-Test Document"));
 
             //TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13
-            var publishedCommentSheet = CreateCommentSheet();
+            var publishedCommentSheet = SetUpNewCommentSheetToBeUnderTest("TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13");
             AddPublishedRevisionToDocument(publishedCommentSheet, 0);
-            AddDraftRevisionToDocument(publishedCommentSheet,1);
-            DocumentsUnderTest.Add(new Tuple<Document, string>(publishedCommentSheet,
-                "TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13"));
+            AddDraftRevisionToDocument(publishedCommentSheet,1);       
         }
 
         /// <summary>
@@ -218,23 +257,19 @@ namespace Nato.Cms.Models.Domain.Tests
         private void InitialiseDocumentsUnderTestForMultiplePublishedRevisions()
         {
             //TDL-SD-1428-P516-GBR-M13-R0
-            var publishedChangeProposal = CreateChangeProposal();
+            var publishedChangeProposal = SetUpNewChangeProposalToBeUnderTest("TDL-SD-1428-P516-GBR-M13-R1");
             AddPublishedRevisionToDocument(publishedChangeProposal,0);
             AddPublishedRevisionToDocument(publishedChangeProposal, 1, DateTime.Now.AddMinutes(5));
-            DocumentsUnderTest.Add(new Tuple<Document, string>(publishedChangeProposal, "TDL-SD-1428-P516-GBR-M13-R1"));
 
             //TDL-GBR-M13-IP01-Test Document
-            var publishedInformationPaper = CreateInformationPaper();
+            var publishedInformationPaper = SetUpNewInformationPaperToBeUnderTest("TDL-GBR-M13-IP01-Test Document-R1");
             AddPublishedRevisionToDocument(publishedInformationPaper,0);
             AddPublishedRevisionToDocument(publishedInformationPaper,1,DateTime.Now.AddMinutes(5));
-            DocumentsUnderTest.Add(new Tuple<Document, string>(publishedInformationPaper, "TDL-GBR-M13-IP01-Test Document-R1"));
 
             //TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13
-            var publishedCommentSheet = CreateCommentSheet();
+            var publishedCommentSheet = SetUpNewCommentSheetToBeUnderTest("TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13-R1"); 
             AddPublishedRevisionToDocument(publishedCommentSheet,0);
-            AddPublishedRevisionToDocument(publishedCommentSheet,1,DateTime.Now.AddMinutes(5));
-            DocumentsUnderTest.Add(new Tuple<Document, string>(publishedCommentSheet,
-                "TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13-R1"));
+            AddPublishedRevisionToDocument(publishedCommentSheet,1,DateTime.Now.AddMinutes(5));           
         }
 
     }
