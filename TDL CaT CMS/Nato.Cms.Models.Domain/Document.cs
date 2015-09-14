@@ -29,7 +29,13 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Identifying number for the document 
         /// </summary>
-        public abstract string DocumentNumber { get; }
+        public string DocumentNumber
+        {
+            get
+            {
+                return GetPublishedRevisions().Any() ? GetDocumentNumberForRevision(GetLatestRevision().RevisionNumber) : GetDocumentNumberForRevision(0);
+            }
+        }
 
         /// <summary>
         /// The base part of the document number that will not change
@@ -44,7 +50,6 @@ namespace Nato.Cms.Models.Domain
             get
             { return m_revisions; }
         }
-
 
         /// <summary>
         /// Current classification for the document
@@ -103,6 +108,35 @@ namespace Nato.Cms.Models.Domain
         public IEnumerable<Revision> GetPublishedRevisions()
         {
             return Revisions.Where(r => r.Status == RevisionStatus.Approved);
+        }
+
+        /// <summary>
+        /// Returns the document number of a given revision
+        /// </summary>
+        /// <param name="revisionNumber">Revision to get number for</param>
+        /// <returns>Document number for that revision</returns>
+        /// <exception cref="ArgumentException">Thrown if the document doesn't contain a revision matching that number</exception>
+        public string DocumentNumberForRevision(int revisionNumber)
+        {
+            if (!ContainsRevision(revisionNumber))
+                throw new ArgumentException("revisionNumber");
+            return GetDocumentNumberForRevision(revisionNumber);
+        }
+
+        /// <summary>
+        /// Gets the document number for a given revision from the class inheriting this 
+        /// </summary>
+        /// <param name="revisionNumber">Revision number to get revision for</param>
+        /// <returns></returns>
+        protected abstract string GetDocumentNumberForRevision(int revisionNumber);
+
+        /// <summary>
+        /// Checks whether a revision with the supplied number exists
+        /// </summary>
+        /// <param name="revisionNumber">Revision number to check for</param>
+        private bool ContainsRevision(int revisionNumber)
+        {
+            return Revisions.Any(r => r.RevisionNumber == revisionNumber);
         }
 
         /// <summary>
@@ -202,5 +236,7 @@ namespace Nato.Cms.Models.Domain
         {
             return user.GetParticipatingEntity().Id == Originator.Id;
         }
+
+       
     }
 }

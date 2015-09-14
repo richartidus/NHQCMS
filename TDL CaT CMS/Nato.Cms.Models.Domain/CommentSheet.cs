@@ -33,20 +33,20 @@ namespace Nato.Cms.Models.Domain
       
         }
 
-        /// <summary>
-        /// Unique identifier for the document
-        /// </summary>
-        public override string DocumentNumber
-        {
-            get
-            {
-                return string.Format("{0}", DocumentNumberBase);
-            }
-        }
-
         protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
         {
             //TODO: Additional checks required
+        }
+
+        protected override string GetDocumentNumberForRevision(int revisionNumber)
+        {
+            var documentNumber= DocumentNumberBase;
+            if (revisionNumber > 0)
+            {
+                documentNumber = string.Format("{0}-R{1}", documentNumber, revisionNumber);
+            }
+            
+            return documentNumber;
         }
     }
 }

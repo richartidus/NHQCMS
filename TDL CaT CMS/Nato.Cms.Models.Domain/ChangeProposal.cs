@@ -33,18 +33,7 @@ namespace Nato.Cms.Models.Domain
         /// The edition of the configuration item being targeted
         /// </summary>
         public virtual ConfigurationItemEdition TargetEdition { get; set; }
-
-        /// <summary>
-        /// Unique identifier for the document
-        /// </summary>
-        public override string DocumentNumber
-        {
-            get
-            {
-                return GetPublishedRevisions().Any() ? string.Format("{0}", DocumentNumberBase) : string.Format("{0}-R0",DocumentNumberBase);
-            }
-        }
-
+   
         /// <summary>
         /// The configuration item the change proposal is being raised against
         /// </summary>
@@ -179,6 +168,16 @@ namespace Nato.Cms.Models.Domain
                 meetingRaisedAt.Number);
 
             return commentSheetNumber;
+        }
+
+        /// <summary>
+        /// Determines the revision number for a given revision
+        /// </summary>
+        /// <param name="revisionNumber"></param>
+        /// <returns></returns>
+        protected override string GetDocumentNumberForRevision(int revisionNumber)
+        {
+            return string.Format("{0}-R{1}", DocumentNumberBase, revisionNumber);
         }
     }
 }

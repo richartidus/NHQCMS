@@ -27,18 +27,6 @@ namespace Nato.Cms.Models.Domain
         protected Paper() : base() { }
 
         /// <summary>
-        /// Unique document number for the paper
-        /// </summary>
-        public override string DocumentNumber
-        {
-            get
-            {
-                
-                return IsMigratedPaper() ? DocumentNumberBase : string.Format("{0}-{1}", DocumentNumberBase, Title);
-            }
-        }
-       
-        /// <summary>
         /// Old CMDB documents migrated into the CMS have the title set to the document number.  If they're equal it's an old document
         /// </summary>
         /// <returns></returns>
@@ -63,6 +51,17 @@ namespace Nato.Cms.Models.Domain
             return meetingToBeRaisedAt.Equals(GetRevision(0).Meeting);
         }
 
+
+        protected override string GetDocumentNumberForRevision(int revisionNumber)
+        {
+            var documentNumber = string.Format("{0}-{1}", DocumentNumberBase, Title);
+            if (revisionNumber > 0)
+            {
+                documentNumber = string.Format("{0}-R{1}", documentNumber, revisionNumber);
+            }
+
+            return documentNumber;
+        }
     }
 
 
