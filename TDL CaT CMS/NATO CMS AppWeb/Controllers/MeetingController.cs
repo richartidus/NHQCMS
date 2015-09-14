@@ -452,10 +452,6 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
                 model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
             }
-            else if (model.ReleasabilityId == null)
-            {
-                model.ReleasabilityId = GetRepository<Releasability>().Get(releasabilty => releasabilty.Name == "None").First().Id;
-            }
 
             var releasability = GetRepository<AgendaReleasability>().Get(m => m.Meeting.Id == model.Id).FirstOrDefault();
 
