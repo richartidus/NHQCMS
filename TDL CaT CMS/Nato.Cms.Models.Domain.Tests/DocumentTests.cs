@@ -59,8 +59,15 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void DocumentNumber_DraftDocumentRevisionZeroHaveNumber_Test()
         {
-
             InitialiseDocumentsUnderTestForDraftDocumentsTest();
+            ValidateDocumentsUnderTest();
+        }
+
+        /// <summary>
+        /// Runs through the documents under test and ensures the expected name is the same as the actual name
+        /// </summary>
+        private void ValidateDocumentsUnderTest()
+        {
             foreach (var tuple in DocumentsUnderTest)
             {
                 Assert.AreEqual(tuple.Item2, tuple.Item1.DocumentNumber);
@@ -103,10 +110,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void DocumentNumber_RevisionZeroDocumentWithDraftRevision_Test()
         {
             InitialiseDocumentsUnderTestForPublishedDocumentWithDraftRevisionTest();
-            foreach (var tuple in DocumentsUnderTest)
-            {
-                Assert.AreEqual(tuple.Item2, tuple.Item1.DocumentNumber);
-            }
+            ValidateDocumentsUnderTest();
         }
 
 
@@ -162,10 +166,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void DocumentNumber_MultiplePublishedRevisions_Test()
         {
             InitialiseDocumentsUnderTestForMultiplePublishedRevisions();
-            foreach (var tuple in DocumentsUnderTest)
-            {
-                Assert.AreEqual(tuple.Item2, tuple.Item1.DocumentNumber);
-            }
+            ValidateDocumentsUnderTest();
         }
 
         /// <summary>
