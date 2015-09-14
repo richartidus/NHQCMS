@@ -142,10 +142,6 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
                     model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
                 }
-                else if (model.ReleasabilityId == null)
-                {
-                    model.ReleasabilityId = GetRepository<Releasability>().Get(releasabilty => releasabilty.Name == "None").First().Id;
-                }
 
                 var workingPaperModel = new DocumentModel
                 {
@@ -256,10 +252,6 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
                     model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
                 }
-                else if (model.ReleasabilityId == null)
-                {
-                    model.ReleasabilityId = GetRepository<Releasability>().Get(releasabilty => releasabilty.Name == "None").First().Id;
-                }
 
                 var informationPaperModel = new DocumentModel
                 {
@@ -367,10 +359,6 @@ namespace Nato.Cms.App.Web.Controllers
                         .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(model.OriginatorsChoice.Members);
                     GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
                     model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
-                }
-                else if (model.ReleasabilityId == null)
-                {
-                    model.ReleasabilityId = GetRepository<Releasability>().Get(releasabilty => releasabilty.Name == "None").First().Id;
                 }
 
                 var changeProposalModel = new ChangeProposalModel
