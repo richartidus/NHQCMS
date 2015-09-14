@@ -118,7 +118,7 @@ namespace Nato.Cms.Models.Domain
                     commentSheet.Originator.Id == documentOwner.Id
                     && ((commentSheet.GetLatestRevision() != null && commentSheet.GetLatestRevision().Meeting.Id == meeting.Id)
                         || (commentSheet.GetUnpublishedRevision() != null && commentSheet.GetUnpublishedRevision().Meeting.Id == meeting.Id))
-                    && commentSheet.DocumentNumber.Contains(changeProposalRevision.RevisionNumberName));
+                    && commentSheet.DocumentNumber.Contains(changeProposalRevision.DocumentNumberForRevision));
 
             return documentOwnerCommentSheets.FirstOrDefault();
         }
@@ -163,7 +163,7 @@ namespace Nato.Cms.Models.Domain
         private string GetNewCommentSheetNumber(DocumentOwner originator, Meeting meetingRaisedAt)
         {
             var commentSheetNumber = string.Format("{0}-{1}-C-M{2}",
-                GetLatestRevision().RevisionNumberName,
+                GetLatestRevision().DocumentNumberForRevision,
                 originator.Abbreviation,
                 meetingRaisedAt.Number);
 

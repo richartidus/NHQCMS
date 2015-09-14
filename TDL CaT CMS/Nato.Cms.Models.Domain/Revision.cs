@@ -29,11 +29,11 @@ namespace Nato.Cms.Models.Domain
         public int RevisionNumber { get; private set; }
 
         /// <summary>
-        /// Returns the document number for the Movement Record/
+        /// Returns the document number of the revision
         /// </summary>
-        public string RevisionNumberName
+        public string DocumentNumberForRevision
         {
-            get { return string.Format("{0}-R{1}", Document.DocumentNumberBase, RevisionNumber); }
+            get { return Document.DocumentNumberForRevision(RevisionNumber); }
         }
 
         /// <summary>
