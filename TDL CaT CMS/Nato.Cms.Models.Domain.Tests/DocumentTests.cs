@@ -18,8 +18,40 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Documents with being evaluated in a unit test
         /// </summary>
         private List<Tuple<Document, string>> DocumentsUnderTest { get; set; }
-       
-        
+
+        /// <summary>
+        /// Group used in the tests
+        /// </summary>
+        private Group Group { get; set; }
+
+        /// <summary>
+        /// Meeting used within the tests
+        /// </summary>
+        private Meeting Meeting { get; set; }
+
+        /// <summary>
+        /// Classification used within tests
+        /// </summary>
+        private Classification Classification { get; set; }
+
+        /// <summary>
+        /// Releasability used within tests
+        /// </summary>
+        private Releasability Releasability { get; set; }
+
+
+        /// <summary>
+        /// Initializes default data used through out tests 
+        /// </summary>
+        [TestInitialize]
+        public void TestInitialize()
+        {
+            DocumentsUnderTest = new List<Tuple<Document, string>>();
+            Group = new Group(1, "TDL CaT");
+            Meeting = new Meeting(13, DateTime.Now, DateTime.Now.AddDays(1), Group, 1);
+            Classification = new Classification("Unclassified", true, 1);
+            Releasability = new Releasability("NATO", 1);
+        }
 
         /// <summary>
         /// Asserts that the number for a document when in draft is correct
@@ -27,10 +59,11 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void DocumentNumber_DraftDocumentRevisionZeroHaveNumber_Test()
         {
+
             InitialiseDocumentsUnderTestForDraftDocumentsTest();
             foreach (var tuple in DocumentsUnderTest)
             {
-                Assert.AreEqual(tuple.Item2,tuple.Item1.DocumentNumber);
+                Assert.AreEqual(tuple.Item2, tuple.Item1.DocumentNumber);
             }
         }
 
@@ -39,16 +72,9 @@ namespace Nato.Cms.Models.Domain.Tests
         /// </summary>
         private void InitialiseDocumentsUnderTestForDraftDocumentsTest()
         {
-            DocumentsUnderTest = new List<Tuple<Document, string>>();
-            var group = new Group(1, "TDL CaT");
-            var meeting = new Meeting(13, DateTime.Now, DateTime.Now.AddDays(1), group, 1);
-            var classification = new Classification("Unclassified", true, 1);
-            var releasability = new Releasability("NATO", 1);
-
-
             //TDL-SD-1428-P516-GBR-M13-R0
             var draftChangeProposal = new ChangeProposal("TDL-SD-1428-P516-GBR-M13", null, null, 1428, null, 0);
-            var changeProposalRevision = new Revision(0, meeting, classification, releasability, 1);
+            var changeProposalRevision = new Revision(0, Meeting, Classification, Releasability, 1);
             changeProposalRevision.SetToDraft();
             draftChangeProposal.Revisions.Add(changeProposalRevision);
             DocumentsUnderTest.Add(new Tuple<Document, string>(draftChangeProposal, "TDL-SD-1428-P516-GBR-M13-R0"));
@@ -56,14 +82,14 @@ namespace Nato.Cms.Models.Domain.Tests
             //TDL-GBR-M13-IP01-Test Document
             var draftInformationPaper = new Paper("TDL-GBR-M13-IP01", null, null, 2);
             draftInformationPaper.Title = "Test Document";
-            var informationPaperRevision = new Revision(0, meeting, classification, releasability, 0);
+            var informationPaperRevision = new Revision(0, Meeting, Classification, Releasability, 0);
             informationPaperRevision.SetToDraft();
             draftInformationPaper.Revisions.Add(informationPaperRevision);
             DocumentsUnderTest.Add(new Tuple<Document, string>(draftInformationPaper, "TDL-GBR-M13-IP01-Test Document"));
 
             //TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13
             var draftCommentSheet = new CommentSheet("TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13", null, null, 3);
-            var commentSheetDraft = new Revision(0, meeting, classification, releasability, 4);
+            var commentSheetDraft = new Revision(0, Meeting, Classification, Releasability, 4);
             commentSheetDraft.SetToDraft();
             draftCommentSheet.Revisions.Add(commentSheetDraft);
             DocumentsUnderTest.Add(new Tuple<Document, string>(draftCommentSheet,
@@ -91,18 +117,13 @@ namespace Nato.Cms.Models.Domain.Tests
         private void InitialiseDocumentsUnderTestForPublishedDocumentWithDraftRevisionTest()
         {
             DocumentsUnderTest = new List<Tuple<Document, string>>();
-            var group = new Group(1, "TDL CaT");
-            var meeting = new Meeting(13, DateTime.Now, DateTime.Now.AddDays(1), group, 1);
-            var classification = new Classification("Unclassified", true, 1);
-            var releasability = new Releasability("NATO", 1);
-
-
+        
             //TDL-SD-1428-P516-GBR-M13-R0
             var publishedChangeProposal = new ChangeProposal("TDL-SD-1428-P516-GBR-M13", null, null, 1428, null, 0);
-            var changeProposalRevision = new Revision(0, meeting, classification, releasability, 1);
+            var changeProposalRevision = new Revision(0, Meeting, Classification, Releasability, 1);
             changeProposalRevision.SetToApproved(DateTime.Now);
 
-            var draftCPRevision = new Revision(1, meeting, classification, releasability, 10);
+            var draftCPRevision = new Revision(1, Meeting, Classification, Releasability, 10);
             draftCPRevision.SetToDraft();
 
             publishedChangeProposal.Revisions.Add(changeProposalRevision);
@@ -112,10 +133,10 @@ namespace Nato.Cms.Models.Domain.Tests
             //TDL-GBR-M13-IP01-Test Document
             var publishedInformationPaper = new Paper("TDL-GBR-M13-IP01", null, null, 2);
             publishedInformationPaper.Title = "Test Document";
-            var informationPaperRevision = new Revision(0, meeting, classification, releasability, 0);
+            var informationPaperRevision = new Revision(0, Meeting, Classification, Releasability, 0);
             informationPaperRevision.SetToApproved(DateTime.Now);
 
-            var draftIPRevision = new Revision(1, meeting, classification, releasability, 11);
+            var draftIPRevision = new Revision(1, Meeting, Classification, Releasability, 11);
             draftIPRevision.SetToDraft();
             publishedInformationPaper.Revisions.Add(informationPaperRevision);
             publishedInformationPaper.Revisions.Add(draftIPRevision);
@@ -123,10 +144,10 @@ namespace Nato.Cms.Models.Domain.Tests
 
             //TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13
             var publishedCommentSheet = new CommentSheet("TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13", null, null, 3);
-            var commentSheetDraft = new Revision(0, meeting, classification, releasability, 4);
+            var commentSheetDraft = new Revision(0, Meeting, Classification, Releasability, 4);
             commentSheetDraft.SetToApproved(DateTime.Now);
 
-            var draftCSRevision = new Revision(1, meeting, classification, releasability, 12);
+            var draftCSRevision = new Revision(1, Meeting, Classification, Releasability, 12);
             draftCSRevision.SetToDraft();
             publishedCommentSheet.Revisions.Add(commentSheetDraft);
             publishedCommentSheet.Revisions.Add(draftCSRevision);
@@ -152,19 +173,12 @@ namespace Nato.Cms.Models.Domain.Tests
         /// </summary>
         private void InitialiseDocumentsUnderTestForMultiplePublishedRevisions()
         {
-            DocumentsUnderTest = new List<Tuple<Document, string>>();
-            var group = new Group(1, "TDL CaT");
-            var meeting = new Meeting(13, DateTime.Now, DateTime.Now.AddDays(1), group, 1);
-            var classification = new Classification("Unclassified", true, 1);
-            var releasability = new Releasability("NATO", 1);
-
-
             //TDL-SD-1428-P516-GBR-M13-R0
             var publishedChangeProposal = new ChangeProposal("TDL-SD-1428-P516-GBR-M13", null, null, 1428, null, 0);
-            var changeProposalRevision = new Revision(0, meeting, classification, releasability, 1);
+            var changeProposalRevision = new Revision(0, Meeting, Classification, Releasability, 1);
             changeProposalRevision.SetToApproved(DateTime.Now);
 
-            var draftCPRevision = new Revision(1, meeting, classification, releasability, 10);
+            var draftCPRevision = new Revision(1, Meeting, Classification, Releasability, 10);
             draftCPRevision.SetToApproved(DateTime.Now.AddMinutes(5));
 
             publishedChangeProposal.Revisions.Add(changeProposalRevision);
@@ -174,10 +188,10 @@ namespace Nato.Cms.Models.Domain.Tests
             //TDL-GBR-M13-IP01-Test Document
             var publishedInformationPaper = new Paper("TDL-GBR-M13-IP01", null, null, 2);
             publishedInformationPaper.Title = "Test Document";
-            var informationPaperRevision = new Revision(0, meeting, classification, releasability, 0);
+            var informationPaperRevision = new Revision(0, Meeting, Classification, Releasability, 0);
             informationPaperRevision.SetToApproved(DateTime.Now);
 
-            var draftIPRevision = new Revision(1, meeting, classification, releasability, 11);
+            var draftIPRevision = new Revision(1, Meeting, Classification, Releasability, 11);
             draftIPRevision.SetToApproved(DateTime.Now.AddMinutes(5));
             publishedInformationPaper.Revisions.Add(informationPaperRevision);
             publishedInformationPaper.Revisions.Add(draftIPRevision);
@@ -185,10 +199,10 @@ namespace Nato.Cms.Models.Domain.Tests
 
             //TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13
             var publishedCommentSheet = new CommentSheet("TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13", null, null, 3);
-            var commentSheetDraft = new Revision(0, meeting, classification, releasability, 4);
+            var commentSheetDraft = new Revision(0, Meeting, Classification, Releasability, 4);
             commentSheetDraft.SetToApproved(DateTime.Now);
 
-            var draftCSRevision = new Revision(1, meeting, classification, releasability, 12);
+            var draftCSRevision = new Revision(1, Meeting, Classification, Releasability, 12);
             draftCSRevision.SetToApproved(DateTime.Now.AddMinutes(5));
             publishedCommentSheet.Revisions.Add(commentSheetDraft);
             publishedCommentSheet.Revisions.Add(draftCSRevision);
