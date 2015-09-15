@@ -12,12 +12,14 @@
 <h2>@ViewBag.Title Meeting @Model.Meeting.Number</h2>
 
 <div class="row-fluid" id="VotingPeriodsList">
-    @{
-        Html.RenderPartial("DisplayTemplates/_VotingPeriodDocumentsPartialView", new List<VotingPeriodDocumentsViewModel>());
-    }
+
 </div>
 
+
+
 <script type="text/javascript">
+
+    var AAAAAA;
     $(document).ready(function () {
         GetMeetingVotingInformation();
     });
@@ -33,6 +35,7 @@
             data: postData,
             success: function (returnData) {
                 $('#VotingPeriodsList').html(returnData);
+                $("#VotingPeriodsList").show();
             }
         });
     };
