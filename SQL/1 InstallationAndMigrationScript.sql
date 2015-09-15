@@ -33,13 +33,13 @@ BEGIN
 	SET IDENTITY_INSERT [cms].[dbo].[Classification] OFF;
 
 	SET IDENTITY_INSERT [cms].[dbo].[Community] ON;
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Archived]) VALUES (1, N'North Atlantic Treaty Organisation (NATO)', 0);
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Archived]) VALUES (3, N'European Atlantic Parntership Council (EAPC)', 0);
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Archived]) VALUES (4, N'Partnership for Peace (PfP)', 0);
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Archived]) VALUES (5, N'Partners Across the Globe (PatG)', 0);
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Archived]) VALUES (6, N'Mediterranean Dialouge (Med D)', 0);
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Archived]) VALUES (7, N'Contact Countries (CC)', 0);
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Archived]) VALUES (8, N'Istanbul Cooperation Initiative (ICI)', 0);
+	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (1, N'North Atlantic Treaty Organisation', N'NATO', 0);
+	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (3, N'European Atlantic Partnership Council', N'EAPC', 0);
+	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (4, N'Partnership for Peace', N'PfP', 0);
+	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (5, N'Partners Across the Globe', N'PatG', 0);
+	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (6, N'Mediterranean Dialouge', N'Med D', 0);
+	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (7, N'Contact Countries', N'CC', 0);
+	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (8, N'Istanbul Cooperation Initiative', N'ICI', 0);
 	SET IDENTITY_INSERT [cms].[dbo].[Community] OFF;
 
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentOwner] ON;
@@ -242,7 +242,11 @@ BEGIN
 	(44, 'NCPAC Workshop', 37,'NCPACWS',3, 0, NULL),
 	(45, 'SC (CISS)', 37,'SC (CISS)',3, 0, NULL),
 	(47, 'Meta Data Harmonisation', 37,'Meta Data Harmonisation',3, 0, NULL),
-	(48, 'WECDIS CaT', 37,'WECDIS',3, 0, 328);
+	(48, 'WECDIS CaT', 37,'WECDIS',3, 0, 328),
+	(49, 'IMSTAM',4,'IMSTAM(NHQC3S)',5,0,NULL),
+	(50, 'IMSWM',4,'IMSWM',5,0,NULL),
+	(51,'IMSM',4,'IMSM',5,0,NULL),
+	(52,'MCM',4,'MCM',5,0,NULL); 
 	SET IDENTITY_INSERT [cms].[dbo].[Group] OFF;
 
 
@@ -443,7 +447,7 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 	SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] OFF;
 
 	SET IDENTITY_INSERT [cms].[dbo].[Releasability] ON;
-	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (1, N'EAPC AND Australia', 0);
+	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (1, N'EAPC and Australia', 0);
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (2, N'EAPC', 0);
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (3, N'PfP', 0);
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (4, N'Australia', 0);
@@ -452,7 +456,7 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (7, N'ICI', 0);
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (8, N'MD', 0);
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (9, N'Partners Around the Globe', 0);
-	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (10, N'Orignators Choice', 0);
+	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (10, N'Originators Choice', 0);
 	SET IDENTITY_INSERT [cms].[dbo].[Releasability] OFF;
 	INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (1, 30);
 	INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (4, 30);
@@ -491,14 +495,14 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 	SET IDENTITY_INSERT [cms].[dbo].[FileType] OFF
 
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] ON
-	INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","IsDeprecated","Discriminator","Archived","CanCreate","PaperTypeAbbreviaton") VALUES
-		(1,'Working Paper',0,'PaperDocumentType',0,1,'WP'),
-		(2,'Information Paper',0,'PaperDocumentType',0,1,'IP'),
-		(3,'Document',1,'PaperDocumentType',0,0,null),
-		(4,'Note',1,'PaperDocumentType',0,0,null),
-		(5,'Presentation',0,'PaperDocumentType',0,0,'PT'),
-		(6,'Change Proposal',0,'CapabilityTeamDocumentType',0,1,null),
-		(7,'Comment Sheet',0,'CapabilityTeamDocumentType',0,0,null);
+	INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","IsDeprecated","Discriminator","Archived","CanCreate","PaperTypeAbbreviaton","GroupTypeSubmissibleTo") VALUES
+		(1,'Working Paper',0,'PaperDocumentType',0,1,'WP',3),
+		(2,'Information Paper',0,'PaperDocumentType',0,1,'IP',3),
+		(3,'Document',1,'PaperDocumentType',0,0,null,3),
+		(4,'Note',1,'PaperDocumentType',0,0,null,3),
+		(5,'Presentation',0,'PaperDocumentType',0,0,'PT',3),
+		(6,'Change Proposal',0,'CapabilityTeamDocumentType',0,1,null,3),
+		(7,'Comment Sheet',0,'CapabilityTeamDocumentType',0,0,null,3);
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] OFF
 
 
@@ -670,8 +674,8 @@ BEGIN
 	AND m.Active=1
 
 	SET IDENTITY_INSERT [cms].[dbo].[Meeting] ON;
-	INSERT INTO [cms].[dbo].[Meeting] ("Id","Number","Start","End","Location","HostId","GroupId")
-	SELECT * FROM @TempMeeting
+	INSERT INTO [cms].[dbo].[Meeting] ("Id","Number","Start","End","Location","HostId","GroupId","Status")
+	SELECT *,0 FROM @TempMeeting
 	SET IDENTITY_INSERT [cms].[dbo].[Meeting] OFF;
 END
 --------------------------------------------------------------------------------------------------------------------------

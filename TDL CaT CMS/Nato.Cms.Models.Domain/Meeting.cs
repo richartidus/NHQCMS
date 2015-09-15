@@ -1,3 +1,4 @@
+using Nato.Cms.Models.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -12,6 +13,11 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class Meeting : DataStoreEntityBase
     {
+        /// <summary>
+        /// Contains the status used to determine whether a meeting is open, closed or pending.
+        /// </summary>
+        public MeetingStatus Status { get; set; }
+
         /// <summary>
         /// Member variable for property <see cref="Start"/>
         /// </summary>
@@ -118,6 +124,7 @@ namespace Nato.Cms.Models.Domain
         public void Close()
         {
             End = DateTime.Now;
+            Status = MeetingStatus.Closed;
         }
 
         /// <summary>
@@ -130,14 +137,14 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="number">Meeting number</param>
         /// <param name="id">Id of the meeting</param>
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors",Justification = "Supressed warning as property is only virtual due to Entity framework")]
-        public Meeting(int number,DateTime start,DateTime end, Group group, int id = default(int))
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors", Justification = "Supressed warning as property is only virtual due to Entity framework")]
+        public Meeting(int number, DateTime start, DateTime end, Group group, int id = default(int))
             : base(id)
         {
             Number = number;
             Group = group;
-            ChangesDates(start,end);
-            
+            ChangesDates(start, end);
+
         }
 
     }

@@ -6,6 +6,8 @@
 
 <h2>@ViewBag.Title</h2>
 
+
+
 <div class="row-fluid">
     <table class="table table-middle table-hover sortable-table table-urlrows">
         <thead>
@@ -18,6 +20,12 @@
                 <th>@Html.DisplayNameFor(model => model.Phone)</th>
                 <th>@Html.DisplayNameFor(model => model.Organisation)</th>
                 <th>@Html.DisplayNameFor(model => model.Position)</th>
+                @if ((bool)TempData["AllowMoreUserDetails"])
+                {
+                    <th class="dt-no-sort"></th>
+                }
+
+
             </tr>
         </thead>
         <tbody>
@@ -37,31 +45,56 @@
                     <td>@item.Phone</td>
                     <td>@item.Organisation</td>
                     <td>@item.Position</td>
+                    @if ((bool)TempData["AllowMoreUserDetails"])
+                    {
+                        <td><span data-accountid="@item.AccountId" class="removeParticipant glyphicon glyphicon-remove-circle"></span></td>
+                    }
                 </tr>
             }
         </tbody>
     </table>
 </div>
 
+
+@if ((bool)TempData["AllowMoreUserDetails"])
+{
+    <div id="removeParticipant-modalTarget"></div>
+}
+
 @section styles{
     @Styles.Render("~/Content/DataTables")
     @if ((bool)TempData["AllowMoreUserDetails"])
     {
         <style>
-            .table-urlrows tr {
+            .table-urlrows tr > td:not(:last-child) {
+                cursor: pointer;
+            }
+
+            .removeParticipant {
                 cursor: pointer;
             }
         </style>
     }
 }
 @section scripts{
+    @Scripts.Render("~/bundles/jqueryajax")
     @Scripts.Render("~/bundles/DataTables-Generic")
     @if ((bool)TempData["AllowMoreUserDetails"])
     {
         <script>
-            $(".table-urlrows tbody > tr").click(function() {
-                window.location.href = $(this).data("url");
+            $(".table-urlrows tbody > tr > td:not(:last-child)").click(function () {
+                window.location.href = $(this).parent().data("url");
             });
+
+            $(".removeParticipant").click(function () {
+
+                $("#removeParticipant-modalTarget").load('@Url.Action("GetRemoveParticipantModal", "Group")',
+                    { "id": $(this).data("accountid") },
+                    function () {
+                        $("#removeParticipant-modal").modal("show");
+                    });
+            });
+
         </script>
     }
 }

@@ -7,77 +7,190 @@
     <div class="panel-heading">
         <h3 class="panel-title">Close Meeting Check</h3>
     </div>
-    <div class="panel-body">
-
-        <p>Before the current meeting can be closed, the following checks must pass:</p>
-
-        <div class="row">
-            <div class="col-md-6 col-md-offset-3">
-                <table class="table table-bordered">
-                    <tr>
-
-                        @if (Model.AllReportActionsClosed)
-                        {
-                            <td class="alert-success">
-                                <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
-                                All current Record of Meeting Report Actions have been marked as discussed.
-                            </td>
-                        }
-                        else
-                        {
-                            <td class="alert alert-warning">
-                                <span class="glyphicon glyphicon-warning-sign" aria-hidden="true"></span>
-                                There are Record of Meeting Report Actions that have <strong>not</strong> been marked as Discussed.
-                            </td>
-                        }
-
-                    </tr>
-                    <tr>
-                        @if (Model.ANewMeetingHasBeenOpened)
-                        {
-                            <td class="alert-success">
-                                <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
-                                The next meeting has been opened.
-                            </td>
-                        }
-                        else
-                        {
-                            <td class="alert alert-warning">
-                                <span class="glyphicon glyphicon-warning-sign" aria-hidden="true"></span>
-                                You must first <strong>@Html.ActionLink("open a new meeting", "New", "Meeting", new { id = Model.Meeting.Group.Id }, new { @class = "alert-link" })</strong> before closing the current meeting.
-                            </td>
-                        }
-                    </tr>
-                    <tr>
-                        @if (Model.VotingPeriodExists)
-                        {
-                            <td class="alert-success">
-                                <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
-                                A Voting Period is open for the current meeting
-                            </td>
-
-                        }
-                        else
-                        {
-                            <td class="alert-warning">
-                                <span class="glyphicon glyphicon-warning-sign" aria-hidden="true"></span>
-                                A Voting Period does not exist for the current meeting.
-                            </td>
-                        }
-                    </tr>
-                </table>
+    @if (Model.Error == null)
+    {
+        <div class="panel-body">
+            <p>Before the current meeting can be closed, the following checks must pass:</p>
+            <div class="row">
+                <div class="col-md-6 col-md-offset-3">
+                    <table class="table table-bordered">
+                        <tr>
+                            @if (Model.AllReportActionsClosed)
+                            {
+                                <td class="alert-success">
+                                    <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
+                                    All current Record of Meeting Report Actions have been marked as discussed.
+                                </td>
+                            }
+                            else
+                            {
+                                <td class="alert alert-warning">
+                                    <span class="glyphicon glyphicon-warning-sign" aria-hidden="true"></span>
+                                    There are Record of Meeting Report Actions that have <strong>not</strong> been marked as Discussed.
+                                </td>
+                            }
+                        </tr>
+                        <tr>
+                            @if (Model.ANewMeetingHasBeenOpened)
+                            {
+                                <td class="alert-success">
+                                    <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
+                                    The next meeting has been opened.
+                                </td>
+                            }
+                            else
+                            {
+                                <td class="alert alert-warning">
+                                    <span class="glyphicon glyphicon-warning-sign" aria-hidden="true"></span>
+                                    You must first <strong>@Html.ActionLink("open a new meeting", "New", "Meeting", new { id = Model.Meeting.Group.Id }, new { @class = "alert-link" })</strong> before closing the current meeting.
+                                </td>
+                            }
+                        </tr>
+                        <tr>
+                            @if (Model.ChangeProposalsWithNoMovementsThisMeeting.Count() == 0)
+                            {
+                                <td class="alert-success">
+                                    <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
+                                    All Change Proposals have been assigned movements.
+                                </td>
+                            }
+                            else
+                            {
+                                <td class="alert alert-warning">
+                                    <span class="glyphicon glyphicon-warning-sign" aria-hidden="true"></span>
+                                    Not all change proposals have a movement for this meeting
+                                </td>
+                            }
+                        </tr>
+                    </table>
+                </div>
             </div>
         </div>
-        <center>
-            @if (Model.AllReportActionsClosed && Model.ANewMeetingHasBeenOpened)
-            {
-                @Html.ActionLink("Close Meeting", "Close", "CloseMeeting", new { id = Model.Meeting.Id }, new { @class = "btn btn-danger btn-lg" })
-            }
-            else
-            {
-                <h2 class="alert alert-warning">The meeting cannot be closed at this time.</h2>
-            }
-        </center>
-
-    </div>
+    }
 </div>
+
+@if (Model.AllReportActionsClosed && Model.ANewMeetingHasBeenOpened && Model.ChangeProposalsWithNoMovementsThisMeeting.Count() == 0)
+{
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">Confirm Voting Period End Date</h3>
+        </div>
+        <div class="panel-body">
+            <p>Please confirm the Voting Period for this meeting:</p>
+            @using (Html.BeginForm("Close", "CloseMeeting", FormMethod.Post, new { @id = "closeMeetingForm" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.MeetingId)
+                <div class="form-group">
+                    @Html.LabelFor(m => m.VotingPeriodStartDate) <br />
+                    @Html.DisplayFor(m => m.VotingPeriodStartDate)
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.VotingPeriodEndDate) <br />
+                    @Html.TextBoxFor(m => m.VotingPeriodEndDate, new { @id = "datepicker" })
+                    @Html.ValidationMessageFor(m => m.VotingPeriodEndDate)
+                </div>
+            }
+
+        </div>
+    </div>
+}
+
+<center>
+
+    @Html.ValidationSummary(String.Empty)
+
+
+    @if (Model.AllReportActionsClosed && Model.ANewMeetingHasBeenOpened && Model.ChangeProposalsWithNoMovementsThisMeeting.Count() == 0)
+    {
+        <button id="closeMeeting" class="btn btn-danger btn-lg">Close Meeting</button>
+    }
+    else
+    {
+        <h3 class="alert alert-warning">The meeting cannot be closed at this time.</h3>
+    }
+</center>
+
+@if (Model.ChangeProposalsWithNoMovementsThisMeeting.Count() > 0)
+{
+    <div class="panel panel-primary">
+        <!-- Default panel contents -->
+        <div class="panel-heading">Change Proposals without a movement for the closing meeting</div>
+        <table class="table table-condensed table-striped sortable-table">
+            <thead>
+                <tr>
+                    <th>
+                        Document Number
+                    </th>
+                    <th>
+                        Document Title
+                    </th>
+                    <th>
+                        Date Submitted
+                    </th>
+                    <th>
+                        Nation
+                    </th>
+                    <th>
+                        Meeting
+                    </th>
+                    <th>
+                        Classification
+                    </th>
+
+                    <th>
+                        Section
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var changeProposal in Model.ChangeProposalsWithNoMovementsThisMeeting.OrderBy(cp => cp.Title))
+                {
+                    <tr>
+                        <td>
+                            @Html.ActionLink(changeProposal.DocumentNumber, "Document", "Documents", new { id = changeProposal.Id }, null)
+                        </td>
+                        <td>
+                            @changeProposal.Title
+                        </td>
+                        <td>
+                            @changeProposal.GetLatestRevision().ApprovedDate.Value.ToShortDateString()
+                        </td>
+                        <td>
+                            @Html.DisplayFor(m => changeProposal.Originator.Abbreviation)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(m => changeProposal.Movements.FirstOrDefault().Meeting.Number)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(m => changeProposal.Classification.Name)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(m => changeProposal.CurrentSection().Name)
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+    <script>
+        $(function () {
+            $("#datepicker").datepicker({
+                dateFormat: "dd/mm/yy",
+                minDate: '@Model.VotingPeriodStartDate'
+            });
+
+            $('#closeMeeting').click(function () {
+                $('#closeMeetingForm').submit();
+            });
+        });
+    </script>
+}

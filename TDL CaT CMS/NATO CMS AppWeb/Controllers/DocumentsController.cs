@@ -48,6 +48,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IUrlService m_urlService;
 
         /// <summary>
+        /// Service to use when working with documents.
+        /// </summary>
+        private readonly DocumentsService m_documentsService;
+
+        /// <summary>
         /// Creates a new instance of the Documents controller.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -56,13 +61,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="profileService">Service to use for interacting with ASP.NET profiles.</param>
         /// <param name="mailHandler">Service to use for sending emails.</param>
         /// <param name="urlService">Service to use for creating URLs to the system.</param>
+        /// <param name="notificationService">Service to use for creating notifications.</param>
         public DocumentsController(ILogger logger, UnitOfWork unitOfWork,
             IMembershipService membershipService, IProfileService profileService,
-            IMailHandler mailHandler, IUrlService urlService)
+            IMailHandler mailHandler, IUrlService urlService,
+            INotificationService notificationService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
             m_mailHandler = mailHandler;
             m_urlService = urlService;
+            m_documentsService = new DocumentsService(UnitOfWork, notificationService, Logger);
         }
 
         /// <summary>
@@ -102,10 +110,10 @@ namespace Nato.Cms.App.Web.Controllers
                 
                 var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork, Logger);
 
-                var draftRevisions = documentLoader.GetDraftRevisionsForUser(group, GetCurrentUser());
-                draftRevisions = draftRevisions.OrderBy(revision => revision.Document.Title);
+                var unpublishedRevisions = documentLoader.GetUnpublishedRevisionsForUser(group, GetCurrentUser());
+                unpublishedRevisions = unpublishedRevisions.OrderBy(revision => revision.Document.Title);
 
-                result = View("Unpublished", GetDocumentDraftListViewModel(group, draftRevisions));
+                result = View("Unpublished", GetDocumentDraftListViewModel(group, unpublishedRevisions));
             }
             catch (EntityNotFoundException)
             {
@@ -130,9 +138,8 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var document = GetRepository<Document>().Get(id);
-                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(document.SubmittedTo());
 
-                document.CheckIsRevisable(currentMeeting);
+                document.CheckIsRevisable(document.SubmittedTo().CurrentMeeting);
 
                 var viewModel = new NewRevisionViewModel
                 {
@@ -150,6 +157,15 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Title = "Document Not Revisable",
                     Message = "The document already has a document in the draft/pending process."
+                };
+                result = errorView.ErrorViewResult;
+            }
+            catch (NoCurrentMeetingException)
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "No Current Meeting",
+                    Message = "The group this document belongs to does not have a current meeting."
                 };
                 result = errorView.ErrorViewResult;
             }
@@ -210,6 +226,237 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets a form to create a new comment sheet.
+        /// </summary>
+        /// <param name="id">Database ID of the Change Proposal the comment sheet is for.</param>
+        /// <returns>Form to create a comment sheet.</returns>
+        [HttpGet]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [GroupSideBar("id", GroupIdSource.DocumentId)]
+        public ActionResult NewComment(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var document = GetRepository<ChangeProposal>().Get(id);
+
+                if (!document.SubmittedTo().HasCurrentMeeting)
+                {
+                    throw new NoCurrentMeetingException();
+                }
+
+                var viewModel = new NewCommentViewModel
+                {
+                    DocumentId = document.Id,
+                    ClassificationId = document.Classification.Id,
+                    ReleasabilityId = document.Releasability.Id
+                };
+                PopulateNewCommentViewModelFields(viewModel, document);
+
+                result = View("NewComment", viewModel);
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("The requested Change Proposal could not be found.");
+            }
+            catch (NoCurrentMeetingException)
+            {
+                var errorAlertView = new ErrorAlertView
+                {
+                    Title = "No current meeting",
+                    Message = "Cannot create a new comment sheet when the group does not have an active meeting."
+                };
+                result = errorAlertView.ErrorViewResult;
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creates a new comment sheet revision.
+        /// </summary>
+        /// <param name="model">Details to use to create the comment sheet.</param>
+        /// <returns>Redirect to created comment sheet, or error with form on failure.</returns>
+        [HttpPost]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [GroupSideBar("id", GroupIdSource.DocumentId)]
+        [ValidateAntiForgeryToken]
+        public ActionResult NewComment(NewCommentViewModel model)
+        {
+            var result = default(ActionResult);
+            var changeProposal = default(ChangeProposal);
+
+            try
+            {
+                changeProposal = GetRepository<ChangeProposal>().Get(model.DocumentId);
+
+                if (!ModelState.IsValid)
+                {
+                    throw new ModelStateException();
+                }
+
+                var classification = GetRepository<Classification>().Get(model.ClassificationId);
+                var releasability = GetRepository<Releasability>().Get((int) model.ReleasabilityId);
+
+                var commentSheetId = m_documentsService.RaiseCommentSheet(changeProposal, GetCurrentUser().CmsUser,
+                    classification, releasability, GetSharePointContext());
+
+                result = RedirectToAction("Document", new { id = commentSheetId });
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("The requested Change Proposal could not be found.");
+            }
+            catch (ModelStateException)
+            {
+                PopulateNewCommentViewModelFields(model, changeProposal);
+                result = View("NewComment", model);
+            }
+            catch (CannotReviseDocumentException exception)
+            {
+                PopulateNewCommentViewModelFields(model, changeProposal);
+                ModelState.AddModelError(string.Empty, exception.Message);
+                result = View("NewComment", model);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets a form to create a new comment sheet for a multi-link group.
+        /// </summary>
+        /// <param name="id">Database ID of the Change Proposal Group the comment sheet is for.</param>
+        /// <returns>Form to create a comment sheet.</returns>
+        [HttpGet]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [GroupSideBar("id", GroupIdSource.DocumentId)]
+        public ActionResult NewMultiLinkComment(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var changeProposalGroup = GetRepository<ChangeProposalGroupBase>().Get(id);
+
+                if (!changeProposalGroup.ChangeProposals.First().SubmittedTo().HasCurrentMeeting)
+                {
+                    throw new NoCurrentMeetingException();
+                }
+
+                var viewModel = new NewMultiLinkCommentViewModel
+                {
+                    MultiLinkGroupId = changeProposalGroup.Id,
+                    MultiLinkGroupNumber = changeProposalGroup.DocumentNumberPrefix,
+                    ClassificationId = changeProposalGroup.ChangeProposals.First().Classification.Id,
+                    ReleasabilityId = changeProposalGroup.ChangeProposals.First().Releasability.Id
+                };
+                PopulateNewMultiLinkCommentViewModelFields(viewModel, changeProposalGroup);
+
+                result = View("NewMultiLinkComment", viewModel);
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("The requested Multi Link Group could not be found.");
+            }
+            catch (NoCurrentMeetingException)
+            {
+                var errorAlertView = new ErrorAlertView
+                {
+                    Title = "No current meeting",
+                    Message = "Cannot create a new comment sheet when the group does not have an active meeting."
+                };
+                result = errorAlertView.ErrorViewResult;
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creates a new multi link comment sheet revision.
+        /// </summary>
+        /// <param name="model">Details to use to create the comment sheet.</param>
+        /// <returns>Redirect to created comment sheet, or error with form on failure.</returns>
+        [HttpPost]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [GroupSideBar("id", GroupIdSource.DocumentId)]
+        [ValidateAntiForgeryToken]
+        public ActionResult NewMultiLinkComment(NewMultiLinkCommentViewModel model)
+        {
+            var result = default(ActionResult);
+            var changeProposalGroup = default(ChangeProposalGroupBase);
+
+            try
+            {
+                changeProposalGroup = GetRepository<ChangeProposalGroupBase>().Get(model.MultiLinkGroupId);
+
+                if (!ModelState.IsValid)
+                {
+                    throw new ModelStateException();
+                }
+
+                var classification = GetRepository<Classification>().Get(model.ClassificationId);
+                var releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId);
+
+                var commentSheetId = m_documentsService.RaiseMultiLinkCommentSheet(changeProposalGroup,
+                    GetCurrentUser().CmsUser, classification, releasability, GetSharePointContext());
+
+                result = RedirectToAction("Document", new { id = commentSheetId });
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("The requested Change Proposal could not be found.");
+            }
+            catch (ModelStateException)
+            {
+                PopulateNewMultiLinkCommentViewModelFields(model, changeProposalGroup);
+                result = View("NewComment", model);
+            }
+            catch (CannotReviseDocumentException exception)
+            {
+                PopulateNewMultiLinkCommentViewModelFields(model, changeProposalGroup);
+                ModelState.AddModelError(string.Empty, exception.Message);
+                result = View("NewComment", model);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Populates NewCommentViewModel properties which are not sent back by the browser.
+        /// </summary>
+        /// <param name="model">The view model to populate.</param>
+        /// <param name="document">The document to use to populate document properties.</param>
+        private void PopulateNewCommentViewModelFields(NewCommentViewModel model, Document document)
+        {
+            model.DocumentId = document.Id;
+            model.DocumentNumber = document.DocumentNumber;
+            PopulateNewCommentBaseViewModelFields(model);
+        }
+
+        /// <summary>
+        /// Populates NewMultiLinkCommentViewModel properties which are not sent back by the browser.
+        /// </summary>
+        /// <param name="model">The view model to populate.</param>
+        /// <param name="group">The group to use to populate multi link properties.</param>
+        private void PopulateNewMultiLinkCommentViewModelFields(NewMultiLinkCommentViewModel model, ChangeProposalGroupBase group)
+        {
+            model.MultiLinkGroupId = group.Id;
+            model.MultiLinkGroupNumber = group.DocumentNumberPrefix;
+            PopulateNewCommentBaseViewModelFields(model);
+        }
+
+        /// <summary>
+        /// Populates NewCommentBaseViewModel properties which are not sent back by the browser.
+        /// </summary>
+        /// <param name="model">The view model to populate.</param>
+        private void PopulateNewCommentBaseViewModelFields(NewCommentBaseViewModel model)
+        {
+            model.Classifications = GetClassificationsSelectList();
+            model.Releasabilities = GetReleasabilitiesSelectList();
+        }
+
+        /// <summary>
         /// Populates NewRevisionViewModel properties which are not sent back by the browser.
         /// </summary>
         /// <param name="model">The view model to populate.</param>
@@ -239,7 +486,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>SelectList of releasabilities ordered by name.</returns>
         private SelectList GetReleasabilitiesSelectList()
         {
-            var releasabilitiesList = new SelectList(GetRepository<Releasability>().Get()
+            var releasabilitiesList = new SelectList(GetRepository<Releasability>().GetDisplayableReleasabilities()
                 .Where(releasability => releasability.Name != "None") //Exclude none from select list. Blank option represents none.
                 .OrderBy(releasability => releasability.Name), "Id", "Name");
             return releasabilitiesList;
@@ -345,7 +592,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var document = GetRepository<Document>().Get(id);
-                var revision = document.GetDraft();
+                var revision = document.GetUnpublishedRevision();
 
                 if (revision == null)
                 {
@@ -443,7 +690,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var document = GetRepository<Document>().Get(model.Id);
-                var revision = document.GetDraft();
+                var revision = document.GetUnpublishedRevision();
 
                 if (revision == null)
                 {
@@ -568,8 +815,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult RequestPublish(int id)
         {
-            var draftRevision = GetRepository<Document>().Get(id).GetDraft();
-            draftRevision.Status = RevisionStatus.ApprovalPending;
+            var draftRevision = GetRepository<Document>().Get(id).GetUnpublishedRevision();
+            draftRevision.SetToApprovalPending();
             GetRepository<Revision>().Save(draftRevision);
 
             var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
@@ -620,9 +867,9 @@ namespace Nato.Cms.App.Web.Controllers
                         throw new ModelStateException();
                     }
 
-                    var draftToReject = GetRepository<Document>().Get(model.Id).GetDraft();
+                    var draftToReject = GetRepository<Document>().Get(model.Id).GetUnpublishedRevision();
 
-                    draftToReject.Status = RevisionStatus.Draft;
+                    draftToReject.SetToDraft();
                     GetRepository<Revision>().Save(draftToReject);
 
                     var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);

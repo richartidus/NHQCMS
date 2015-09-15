@@ -43,7 +43,10 @@ namespace Nato.Cms.App.Web.Models
         public SelectList ConfigurationItems { get; set;}
         public SelectList Editions { get; set; }
         public SelectList Sections { get; set; }
-    
-       
+
+        /// <summary>
+        /// The ID of the Change Proposal document type, used in link to create a new Change Proposal.
+        /// </summary>
+        public int ChangeProposalTypeId { get; set; }
     }
 }

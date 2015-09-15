@@ -1,11 +1,7 @@
 using Microsoft.SharePoint.Client;
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Web;
 using System.Web.Configuration;
+using Nato.Cms.SharePoint.Extensions;
 
 namespace Nato.Cms.SharePoint
 {
@@ -16,32 +12,32 @@ namespace Nato.Cms.SharePoint
     public static class SharePointAdmin
     {
         /// <summary>
-        /// The username of the SharePoint account to be used for system administrative tasks.
+        /// The user name of the SharePoint account to be used for system administrative tasks.
         /// </summary>
-        private const string SYSTEM_ACCOUNT_LOGINNAME = "CMS_System";
+        private static readonly string SYSTEM_ACCOUNT_LOGINNAME = WebConfigurationManager.AppSettings["SystemAccountUsername"];
 
         /// <summary>
         /// The password of the SharePoint account to be used for system administrative tasks.
         /// </summary>
-        private static string SYSTEM_ACCOUNT_PASSWORD = WebConfigurationManager.AppSettings["SystemAccountPassword"];
+        private static readonly string SYSTEM_ACCOUNT_PASSWORD = WebConfigurationManager.AppSettings["SystemAccountPassword"];
 
         /// <summary>
         /// Client context for performing administrative actions.
         /// </summary>
-        private static ClientContext m_Context = null;
+        private static ClientContext m_context;
 
         /// <summary>
         /// Gets an initialised SharePoint ClientContext with administrative privileges if one exists, or creates a new one.
         /// </summary>
         /// <returns>SharePoint ClientContext with administrative privileges.</returns>
-        public static ClientContext GetAdministrativeContext()
+        private static ClientContext GetAdministrativeContext()
         {
-            if (m_Context == null)
+            if (m_context == null)
             {
-                m_Context = InitialiseContext();
+                m_context = InitialiseContext();
             }
 
-            return m_Context;
+            return m_context;
         }
 
         /// <summary>
@@ -50,31 +46,20 @@ namespace Nato.Cms.SharePoint
         /// <returns>A new ClientContext with administrative privileges.</returns>
         private static ClientContext InitialiseContext()
         {
-            var context = new ClientContext(SharePointHelper.SHAREPOINT_URL);
-
-            context.AuthenticationMode = ClientAuthenticationMode.FormsAuthentication;
-            context.FormsAuthenticationLoginInfo = new FormsAuthenticationLoginInfo(SYSTEM_ACCOUNT_LOGINNAME, SYSTEM_ACCOUNT_PASSWORD);
+            var context = new ClientContext(SharePointHelper.SHAREPOINT_URL)
+            {
+                AuthenticationMode = ClientAuthenticationMode.FormsAuthentication,
+                FormsAuthenticationLoginInfo = new FormsAuthenticationLoginInfo(
+                    SYSTEM_ACCOUNT_LOGINNAME, SYSTEM_ACCOUNT_PASSWORD)
+            };
 
             return context;
         }
 
         /// <summary>
-        /// Gets the SharePoint User for the passed logon name.
-        /// </summary>
-        /// <param name="userLogonName">The logon name of the user to get.</param>
-        /// <returns>SharePoint user for the passed logon name.</returns>
-        public static User GetUser(string userLogonName)
-        {
-            var context = GetAdministrativeContext();
-
-            var user = context.Web.EnsureUser(userLogonName);
-            return user;
-        }
-
-        /// <summary>
         /// Adds the passed user to the applications SharePoint site as an owner.
         /// </summary>
-        /// <param name="userName">Username of the user to add to the site.</param>
+        /// <param name="logonName">User name of the user to add to the site.</param>
         public static void AddUserToSiteAsOwner(string logonName)
         {
             var context = GetAdministrativeContext();
@@ -87,49 +72,77 @@ namespace Nato.Cms.SharePoint
 
             context.ExecuteQuery();
         }
-
-        //TODO: Finish this for groups/roles integration in SharePoint.
-        public static Web CreateWeb(string title, string description)
+        
+        /// <summary>
+        /// Creates a SharePoint site within the group container site.
+        /// TODO: Finish this for groups/roles integration in SharePoint.
+        /// </summary>
+        /// <param name="title">The title for the SharePoint site.</param>
+        /// <param name="description">A description for the SharePoint site.</param>
+        public static void CreateGroupSite(string title, string description)
         {
-            var web = default(Web);
-
             using (var context = GetAdministrativeContext())
             {
-                var url = SharePointHelper.GetUrlOfString(title);
+                var containerWeb = GetContainerWeb(context, "Groups");
+                context.LoadAndExecute(containerWeb);
+
                 var webCreationInformation = new WebCreationInformation
                 {
                     Title = title,
                     Description = description,
-                    Url = url,
+                    WebTemplate = SharePointSiteDefinitions.CONFIGURATION_GROUP_SITE,
+                    Url = SharePointHelper.GetUrlOfString(title),
                     UseSamePermissionsAsParentSite = true
                 };
-                web = context.Web.Webs.Add(webCreationInformation);
 
+                containerWeb.Webs.Add(webCreationInformation);
                 context.ExecuteQuery();
             }
-
-            return web;
         }
 
         /// <summary>
-        /// Renames a SharePoint site title and URL based on an existing title.
+        /// Renames a SharePoint site within the group container site.
         /// </summary>
-        /// <param name="oldTitle">The title of the existing SharePoint site.</param>
+        /// <param name="currentTitle">The title of the existing SharePoint site.</param>
         /// <param name="newTitle">The new title for the existing SharePoint site.</param>
-        public static void RenameSite(string oldTitle, string newTitle)
+        /// <param name="newDescription">A new description for the site.</param>
+        public static void RenameGroupSite(string currentTitle, string newTitle, string newDescription = null)
         {
-            var context = GetAdministrativeContext();
+            using (var context = GetAdministrativeContext())
+            {
+                var containerWeb = GetContainerWeb(context, "Groups");
+                context.LoadAndExecute(containerWeb);
+                context.LoadAndExecute(containerWeb.Webs);
 
-            var webs = context.Web.Webs;
-            context.Load(webs);
-            context.ExecuteQuery();
+                var existingWeb = containerWeb.Webs.First(web => web.Title == currentTitle);
+                existingWeb.Title = newTitle;
+                existingWeb.ServerRelativeUrl = SharePointHelper.GetUrlOfString(newTitle);
+                
+                if (newDescription != null)
+                {
+                    existingWeb.Description = newDescription;
+                }
+                
+                existingWeb.Update();
+                context.ExecuteQuery();
+            }
+        }
 
-            var existingWeb = webs.First(w => w.Title == oldTitle);
-            existingWeb.Title = newTitle;
-            existingWeb.ServerRelativeUrl = SharePointHelper.GetUrlOfString(newTitle);
-            existingWeb.Update();
+        /// <summary>
+        /// Gets the requested container web from a base context.
+        /// </summary>
+        /// <param name="baseContext">ClientContext in the context of the NCMS top-level site.</param>
+        /// <param name="containerName">The name of the container site to get.</param>
+        /// <returns>The requested container site.</returns>
+        private static Web GetContainerWeb(ClientContext baseContext, string containerName)
+        {
+            //Only load Webs if they aren't already loaded.
+            if (!baseContext.Web.IsObjectPropertyInstantiated("Webs"))
+            {
+                baseContext.LoadAndExecute(baseContext.Web.Webs);
+            }
 
-            context.ExecuteQuery();
+            return baseContext.Web.Webs.First(web => web.Title == containerName);
         }
     }
 }

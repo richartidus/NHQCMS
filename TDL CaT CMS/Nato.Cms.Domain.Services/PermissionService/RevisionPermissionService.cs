@@ -39,6 +39,11 @@ namespace Nato.Cms.Domain.Services.PermissionService
         {
             ValidateUserInRevisionGroup();
             ValidateUserInRevisionReleasability();
+
+            if (m_revision.Status == RevisionStatus.Draft || m_revision.Status == RevisionStatus.ApprovalPending)
+            {
+                ValidateUserInRevisionOriginator();
+            }
         }
 
         /// <summary>
@@ -47,7 +52,7 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// <exception cref="ReleasabilityPermissionException">Thrown if the revision is not releasable to the user's nationality.</exception>
         private void ValidateUserInRevisionReleasability()
         {
-            if (!m_user.Nationality.Releasabilities.Contains(m_revision.Releasability))
+            if (!m_user.Nationality.IsInReleasability(m_revision.Releasability))
             {
                 throw new ReleasabilityPermissionException(string.Format(
                     "User's nationality of '{0}' does not belong to the revision's releasability of '{1}'.",
@@ -67,6 +72,21 @@ namespace Nato.Cms.Domain.Services.PermissionService
             {
                 throw new GroupPermissionException(string.Format(
                     "User does not have an active account for the revision's group '{0}'.", revisionGroup));
+            }
+        }
+
+        /// <summary>
+        /// Checks to make sure that a user belongs to the same participating entity as the owner of a document.
+        /// </summary>
+        /// <exception cref="OriginatorPermissionException">Thrown if user does not belong to the same entity as the document originator.</exception>
+        private void ValidateUserInRevisionOriginator()
+        {
+            var documentOriginator = m_revision.Document.Originator;
+
+            if (m_user.ParticipatingEntity.Id != documentOriginator.Id)
+            {
+                throw new OriginatorPermissionException(string.Format(
+                    "User's participating entity is not the same as the owner of the revision's document ('{0}').", documentOriginator));
             }
         }
     }

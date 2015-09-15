@@ -1,3 +1,4 @@
+using System;
 using Moq;
 
 namespace Nato.Cms.Models.Domain.Tests.MockModels
@@ -13,12 +14,22 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// <returns>Revision that is valid in tests.</returns>
         public static Revision GetValidRevision()
         {
-            var mockRevision = new Mock<Revision>();
-            mockRevision.Object.Status = RevisionStatus.Approved;
-            mockRevision.SetupGet(revision => revision.Meeting).Returns(MeetingModels.GetValidMeeting);
-            mockRevision.SetupGet(revision => revision.Releasability).Returns(ReleasabilityModels.GetValidReleasability);
+            return GetValidRevisionMock().Object;
+        }
 
-            return mockRevision.Object;
+        /// <summary>
+        /// Gets a mock of a revision that can be further edited
+        /// </summary>
+        /// <returns></returns>
+        public static Mock<Revision> GetValidRevisionMock()
+        {
+            var mockRevision = new Mock<Revision>();
+            mockRevision.Object.SetToApproved(DateTime.Now);
+            mockRevision.SetupGet(revision => revision.Meeting).Returns(MeetingModels.GetValidMeeting);
+            var releasability = ReleasabilityModels.GetValidReleasability();
+            mockRevision.SetupGet(revision => revision.Releasability).Returns(releasability);
+
+            return mockRevision;
         }
 
         /// <summary>

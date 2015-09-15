@@ -117,11 +117,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             try
             {
-                var currentMeeting = m_unitOfWork.GetRepository<Meeting>()
-                    .GetCurrentMeetingForGroup(documentGroup);
+                var currentMeeting = documentGroup.CurrentMeeting;
                 return currentMeeting;
             }
-            catch (EntityNotFoundException)
+            catch (NoCurrentMeetingException)
             {
                 //Re-throw as a CannotRevise exception to make catching easier to handle in calling method.
                 throw new CannotReviseDocumentException(string.Format(

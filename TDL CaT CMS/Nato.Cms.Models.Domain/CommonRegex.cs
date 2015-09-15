@@ -1,4 +1,4 @@
-namespace Nato.Cms.Common
+namespace Nato.Cms.Models.Domain
 {
     /// <summary>
     /// Regular Expressions that are used throughout the system.

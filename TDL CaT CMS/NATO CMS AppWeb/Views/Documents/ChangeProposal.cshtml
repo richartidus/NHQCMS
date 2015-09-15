@@ -1,5 +1,35 @@
-
+@using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.ChangeProposalViewModel
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "__AjaxAntiForgeryForm" }))
+{
+    @Html.AntiForgeryToken()
+}
+
+<!-- modal for adding a new movement -->
+<div id="newMovement" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">New Movement</h4>
+            </div>
+
+            <div id="movementError" class="alert alert-warning" role="alert" hidden>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close"></button>
+                <strong>Error</strong> <span id="movementErrorMessage"></span>
+            </div>
+
+            <div class="modal-body" id="newMovementBody">
+                <!-- populated on page load from the partial view Movements/UpdateMovementHistory -->
+            </div>
+            <div class="modal-footer">
+                <button id="closeAddNewMovement" type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button id="addNewMovementRecord" type="button" class="btn btn-primary">Add</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <h2>Change Proposal Details</h2>
 <div class=" panel panel-primary">
@@ -87,39 +117,51 @@
         @if (Model.MultiDocumentGroup != null)
         {
             @:<b>Comment Sheets For This Multi Document Component</b>
-            }
+        }
         <table class="table table-condensed">
             <thead>
-                <tr>
-                    <th>Meeting</th>
-                    <th>Nation</th>
-                    <th>Accepted Date</th>
-                    <th>Electronic Copy</th>
-                    <th>Status</th>
-                </tr>
+            <tr>
+                <th>Meeting</th>
+                <th>Nation</th>
+                <th>Accepted Date</th>
+                <th>Latest Published Electronic Copy</th>
+                <th>Status</th>
+            </tr>
             </thead>
             <tbody>
 
-                @foreach (var comment in Model.Comments)
-                {
-                    <tr>
-                        <td>@Html.DisplayFor(m => comment.MeetingNumber)</td>
-                        <td>@Html.DisplayFor(m => comment.Nation)</td>
-                        <td>@Html.DisplayFor(m => comment.AcceptedDate)</td>
-                        <td>@Html.DisplayFor(m => comment.Name)</td>
-                        <td>@Html.DisplayFor(m => comment.Status)</td>
-                    </tr>
-                }
+            @foreach (var comment in Model.Comments)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(m => comment.MeetingNumber)</td>
+                    <td>@Html.DisplayFor(m => comment.Originator)</td>
+                    <td>@Html.DisplayFor(m => comment.AcceptedDate)</td>
+                    <td>
+                        @if (comment.LatestPublishedRevison != null)
+                        {
+                            @Html.ActionLink(comment.LatestPublishedRevison.RevisionNumberName, "ViewRevision", new { id = comment.LatestPublishedRevison.Id })
+                        }
+                        else
+                        {
+                            @:Unavailable (revision not published)
+                        }
+                    </td>
+                    <td>
+                        @Html.DisplayFor(m => comment.LatestRevision.Status)
+                        @if (comment.LatestRevision.Status == RevisionStatus.Draft || comment.LatestRevision.Status == RevisionStatus.ApprovalPending)
+                        {
+                            @Html.ActionLink("Details", "Document", new { id = comment.Id }, new { @class = "btn btn-default btn-xs" })
+                        }
+                    </td>
+                </tr>
+            }
             </tbody>
             <tfoot>
-                @if (Model.IsFromOriginator)
-                {
-                    <tr>
-                        <td colspan="5">
-                            <button class="btn btn-success">New Comment</button>
-                        </td>
-                    </tr>
-                }
+                <tr>
+                    <td colspan="5">
+                        @Html.ActionLink("New Comment", "NewComment", "Documents", new { id = Model.Id }, new { @class = "btn btn-success" })
+                    </td>
+                </tr>
             </tfoot>
 
         </table>
@@ -129,36 +171,48 @@
             @:<b>Comment Sheets For Entire Multi Document Group</b>
             <table class="table table-condensed">
                 <thead>
-                    <tr>
-                        <th>Meeting</th>
-                        <th>Nation</th>
-                        <th>Accepted Date</th>
-                        <th>Electronic Copy</th>
-                        <th>Status</th>
-                    </tr>
+                <tr>
+                    <th>Meeting</th>
+                    <th>Nation</th>
+                    <th>Accepted Date</th>
+                    <th>Latest Published Electronic Copy</th>
+                    <th>Status</th>
+                </tr>
                 </thead>
                 <tbody>
 
-                    @foreach (var comment in Model.MultiDocumentGroup.Comments)
-                    {
-                        <tr>
-                            <td>@Html.DisplayFor(m => comment.MeetingNumber)</td>
-                            <td>@Html.DisplayFor(m => comment.Nation)</td>
-                            <td>@Html.DisplayFor(m => comment.AcceptedDate)</td>
-                            <td>@Html.DisplayFor(m => comment.Name)</td>
-                            <td>@Html.DisplayFor(m => comment.Status)</td>
-                        </tr>
-                    }
+                @foreach (var comment in Model.MultiDocumentGroup.Comments)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(m => comment.MeetingNumber)</td>
+                        <td>@Html.DisplayFor(m => comment.Originator)</td>
+                        <td>@Html.DisplayFor(m => comment.AcceptedDate)</td>
+                        <td>
+                            @if (comment.LatestPublishedRevison != null)
+                            {
+                                @Html.ActionLink(comment.LatestPublishedRevison.RevisionNumberName, "ViewRevision", new { id = comment.LatestPublishedRevison.Id })
+                            }
+                            else
+                            {
+                                @:Unavailable (revision not published)
+                        }
+                        </td>
+                        <td>
+                            @Html.DisplayFor(m => comment.LatestRevision.Status)
+                            @if (comment.LatestRevision.Status == RevisionStatus.Draft || comment.LatestRevision.Status == RevisionStatus.ApprovalPending)
+                            {
+                                @Html.ActionLink("Details", "Document", new { id = comment.Id }, new { @class = "btn btn-default btn-xs" })
+                            }
+                        </td>
+                    </tr>
+                }
                 </tbody>
                 <tfoot>
-                    @if (Model.IsFromOriginator)
-                    {
-                        <tr>
-                            <td colspan="5">
-                                <button class="btn btn-success">New Comment</button>
-                            </td>
-                        </tr>
-                    }
+                    <tr>
+                        <td colspan="5">
+                            @Html.ActionLink("New MD Comment", "NewMultiLinkComment", "Documents", new { id = Model.MultiDocumentGroup.Id }, new { @class = "btn btn-success" })
+                        </td>
+                    </tr>
                 </tfoot>
 
             </table>
@@ -166,6 +220,7 @@
         }
     </div>
 </div>
+
 <div class="panel panel-primary">
     <div class="panel-heading">
         <h3 class="panel-title">Movements</h3>
@@ -204,7 +259,7 @@
                 {
                     <tr>
                         <td colspan="4">
-                            @Html.ActionLink("New Movement", "UpdateMovementHistory", "Movements", new { id = Model.Id }, new { @class = "btn btn-success" })
+                            <button data-toggle="modal" data-target="#newMovement" class="btn btn-success" type="button">New Movement</button>
                         </td>
                     </tr>
                 }
@@ -212,3 +267,52 @@
         </table>
     </div>
 </div>
+
+@if (Model.IsGroupManager)
+{
+    <script>
+        $(document).ready(function () {
+            $('#newMovementBody').load("@Url.Action("UpdateMovementHistory", "Movements", new { Id = Model.Id })");
+        });
+    </script>
+}
+
+<script>
+    $('#addNewMovementRecord').on("click", function ($modal) {
+        var form = $('#__AjaxAntiForgeryForm');
+        var token = $('input[name="__RequestVerificationToken"]', form).val();
+        var data = {
+            __RequestVerificationToken: token,
+            ChangeProposalId: @Model.Id,
+            MovementId: $('#MovementId').val(),
+            MeetingId: $('#MeetingId').val()
+        };
+
+        if(data.MovementId === "" || data.MeetingId === ""){
+            $('#movementError').show();
+            $('#movementErrorMessage').text("You must select a movement and a meeting");
+        } else {
+            $.post('@Url.Action("UpdateMovementHistory", "Movements")', data, function(response) {
+                if(response.Success){
+                    location.reload();
+                } else{
+                    console.log(response);
+                    $('#movementError').show();
+                    $('#movementErrorMessage').text(response.Error);
+                };
+            });
+        };
+    });
+
+    $('#closeAddNewMovement').on("click", function(){
+        ResetAddNewMovementRecordModal();
+    });
+
+    // Reset the New Movement form.
+    function ResetAddNewMovementRecordModal(){
+        $('#MovementId').val("");
+        $('#MeetingId').val("");
+        $('#movementErrorMessage').append("");
+        $('#movementError').hide();
+    };
+</script>

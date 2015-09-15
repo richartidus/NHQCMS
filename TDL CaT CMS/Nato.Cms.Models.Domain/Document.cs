@@ -143,7 +143,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Used to find the latest version of a Document for displaying in the Reference view.
+        /// Used to find the latest published version of a Document for displaying in the Reference view.
         /// </summary>
         /// <returns></returns>
         public Revision GetLatestRevision()
@@ -159,9 +159,9 @@ namespace Nato.Cms.Models.Domain
             return latestRevision;
         }
 
-        public Revision GetDraft()
+        public Revision GetUnpublishedRevision()
         {
-            return Revisions.FirstOrDefault(r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending);
+            return Revisions.FirstOrDefault(r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending || r.Status == RevisionStatus.UnderCollaboration);
         }
 
         protected bool HasDraft()
@@ -192,5 +192,15 @@ namespace Nato.Cms.Models.Domain
         }
 
         protected abstract void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt);
+
+        /// <summary>
+        /// Checks if a user can work with draft documents.
+        /// </summary>
+        /// <param name="user">The user to check if they can work with drafts of this document.</param>
+        /// <returns>True if the user can work with drafts of the document, false otherwise.</returns>
+        public bool UserCanWorkWithDrafts(User user)
+        {
+            return user.GetParticipatingEntity().Id == Originator.Id;
+        }
     }
 }

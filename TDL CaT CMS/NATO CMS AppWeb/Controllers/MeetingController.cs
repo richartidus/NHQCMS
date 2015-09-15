@@ -5,7 +5,6 @@ using System.Linq;
 using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.Common;
-
 using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Filters;
 using System.Collections.Generic;
@@ -16,13 +15,18 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.Models.Domain.Exceptions;
+using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.App.Web.Helpers;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
     /// Controller for meeting views
     /// </summary>
-    public class MeetingController : StandardMvcControllerBase<MeetingViewModel,Meeting>
+    public class MeetingController : StandardMvcControllerBase<MeetingViewModel, Meeting>
     {
         private readonly MeetingModelConverter m_meetingModelConverter;
 
@@ -46,52 +50,36 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var group = GetRepository<Group>().Get(id);
-
-                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
-
-                var viewModel = new MeetingIndexViewModel {GroupId = @group.Id, GroupName = @group.Name};
+                var currentMeeting = GetGroupCurrentMeetingIfExists(group);
+                var viewModel = new MeetingIndexViewModel { GroupId = @group.Id, GroupName = @group.Name };
                 view = View("Index", viewModel);
-
                 var meetingsForGroup = GetRepository<Meeting>().Get(group);
-                var viewMeetingViewModels = meetingsForGroup.Select(ConvertToViewModel);
-                viewModel.Meetings = ProcessMeetingStates(currentMeeting, viewMeetingViewModels);
+                viewModel.Meetings = meetingsForGroup.Select(ConvertToViewModel);
             }
-            catch(EntityNotFoundException)
+            catch (EntityNotFoundException)
             {
                 view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
+
             return view;
         }
 
-        public IEnumerable<MeetingViewModel> ProcessMeetingStates(Meeting currentMeeting, IEnumerable<MeetingViewModel> meetings)
+        /// <summary>
+        /// Gets the current group for a meeting if it exists.
+        /// </summary>
+        /// <param name="group">The group to get the current meeting of.</param>
+        /// <returns>The current meeting, or null if one doesn't exist.</returns>
+        private Meeting GetGroupCurrentMeetingIfExists(Group group)
         {
-            var processedMeetingViewModels = new List<MeetingViewModel>();
-            
-            var anyReportsExistForMeeting = GetRepository<Agenda>().Get();
+            var currentMeeting = default(Meeting);
 
-            foreach (var meeting in meetings)
+            try
             {
-                var existingReport = anyReportsExistForMeeting.Select(a => a.MeetingId == meeting.Id);
-                if (existingReport.Contains(true))
-                {
-                    meeting.HasExistingReports = true;
-                }
-                if (currentMeeting!=null && meeting.Id == currentMeeting.Id)
-                {
-                    meeting.MeetingState = MeetingStatus.Open;
-                }
-                else if (meeting.End < DateTime.UtcNow)
-                {
-                    meeting.MeetingState = MeetingStatus.Closed;
-                }
-                else if (meeting.End > DateTime.Now)
-                {
-                    meeting.MeetingState = MeetingStatus.Planned;
-                }
-                
-                processedMeetingViewModels.Add(meeting);
+                currentMeeting = group.CurrentMeeting;
             }
-            return processedMeetingViewModels;
+            catch (NoCurrentMeetingException) { } //Do nothing, leave currentMeeting null.
+
+            return currentMeeting;
         }
 
         /// <summary>
@@ -112,23 +100,83 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id")]
         public ActionResult New(int id)
         {
-            var suggestedNumber = GetSuggestedNextMeetingNumber(id);
-            var model = new MeetingViewModel { Number=suggestedNumber, GroupId = id, Start = DateTime.Now, End = DateTime.Now };     
-            var view = PrepareNewView(model);            
+            var model = GenerateNewMeetingModel(id);
+            var view = PrepareNewView(model);
             return view;
         }
 
+        private MeetingViewModel GenerateNewMeetingModel(int id)
+        {
+            var suggestedNumber = GetSuggestedNextMeetingNumber(id);
+
+            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
+
+            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
+            {
+                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
+            };
+
+            var model = new MeetingViewModel
+            {
+                Number = suggestedNumber,
+                GroupId = id,
+                Start = GetNextAvailableDate(id),
+                End = GetNextAvailableDate(id).AddDays(1),
+                Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
+                OriginatorsChoice = originatorsChoiceViewModelModal,
+                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice()
+            };
+            return model;
+        }
+
         /// <summary>
-        /// Ovveride the New method so we can use attributes on it.
+        /// Gets all the meetings for a group, then takes the newest end date.
+        /// Adds one day to this (next day). This is the suggested start date for the new meeting.
+        /// </summary>
+        /// <param name="id">Group Id.</param>
+        /// <returns>If there are no meetings, then the current datetime is returned.</returns>
+        private DateTime GetNextAvailableDate(int id)
+        {
+            var nextMeetingDate = default(DateTime);
+            nextMeetingDate = GetRepository<Meeting>()
+                .Get(m => m.Group.Id == id)
+                .OrderByDescending(m => m.End)
+                .FirstOrDefault()
+                .End
+                .AddDays(1);
+            if (nextMeetingDate == null || nextMeetingDate < DateTime.UtcNow)
+            {
+                nextMeetingDate = DateTime.UtcNow;
+            }
+
+            return nextMeetingDate;
+        }
+
+        /// <summary>
+        /// Override the New method so we can use attributes on it.
+        /// Sets the meeting status to planned and then proceeds to save.
+        /// If the meeting end date is less than or equal to the current time then the meeting <see cref="Status"/>
+        /// is set to Closed. Else, the meeting is set to Planned.
         /// </summary>
         /// <param name="model">The view model to pass to the base New method.</param>
         /// <returns>Result of inherited classes New method.</returns>
-        [RequireUserInGroup("id", GroupIdSource.GroupId, Account.Roles.Manager)]
         [HttpPost]
         [GroupSideBar("id")]
+        [RequireUserInGroup("id", GroupIdSource.GroupId, Account.Roles.Manager)]
         public override ActionResult New(MeetingViewModel model)
         {
-            return base.New(model);
+            model.MeetingState = model.End.Date > DateTime.UtcNow.Date ? MeetingStatus.Planned : MeetingStatus.Closed;
+            // Is set up with the error if the model state is not valid.
+            var returnValue = base.New(model);
+
+            if (ModelState.IsValid)
+            {
+                model.Id = NewEntityId;
+                SaveReleasability(model);
+            }
+
+            return returnValue;
         }
 
         /// <summary>
@@ -141,10 +189,10 @@ namespace Nato.Cms.App.Web.Controllers
             int suggestedNumber = 1;
             var group = GetRepository<Group>().Get(groupId);
             var meetingsForGroup = GetRepository<Meeting>().Get(group);
-            var latestScheduledMeeting = meetingsForGroup.OrderByDescending(m=>m.End).FirstOrDefault();
+            var latestScheduledMeeting = meetingsForGroup.OrderByDescending(m => m.End).FirstOrDefault();
 
-            if(latestScheduledMeeting != null && !(latestScheduledMeeting.Equals(default(Meeting))))
-                suggestedNumber = latestScheduledMeeting.Number+1;
+            if (latestScheduledMeeting != null && !(latestScheduledMeeting.Equals(default(Meeting))))
+                suggestedNumber = latestScheduledMeeting.Number + 1;
 
             return suggestedNumber;
 
@@ -160,10 +208,11 @@ namespace Nato.Cms.App.Web.Controllers
             model.Start = model.Start.ChangeKindToUTC();
             model.End = model.End.ChangeKindToUTC();
             var group = GetRepository<Group>().Get(model.GroupId);
-            var newMeeting = new Meeting(model.Number, model.Start, model.End, group,model.Id)
+            var newMeeting = new Meeting(model.Number, model.Start, model.End, group, model.Id)
             {
-                Host = model.HostId !=null? GetRepository<DocumentOwner>().Get(model.HostId.Value):null,
-                Location = model.Location
+                Host = model.HostId != null ? GetRepository<DocumentOwner>().Get(model.HostId.Value) : null,
+                Location = model.Location,
+                Status = model.MeetingState
             };
             return newMeeting;
         }
@@ -176,6 +225,34 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Prepared update view</returns>
         protected override ActionResult PrepareUpdateView(MeetingViewModel model)
         {
+            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
+
+            model.AvailableHosts = BuildAvailableHostsSelectList();
+            model.Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList();
+            model.OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice();
+
+            var releasability = GetRepository<AgendaReleasability>().Get(r => r.Meeting.Id == model.Id).FirstOrDefault().Releasability;
+            model.ReleasabilityId = releasability.Id;
+
+
+            if(releasability.OriginatorsChoice)
+            {
+                var releasabilities = model.Releasabilities.ToList();
+                releasabilities.Insert(0, new SelectListItem() { Value = model.ReleasabilityId.ToString(), Text = releasability.DisplayName, Selected = true });
+                model.Releasabilities = new SelectList(releasabilities, "Value", "Text");
+            }
+                                
+            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
+            {
+                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
+            };
+
+            var originatorsChoice = GetRepository<AgendaReleasability>().Get(a => a.Meeting.Id == model.Id).FirstOrDefault();
+
+
+            model.OriginatorsChoice = originatorsChoiceViewModelModal;
+
             model.AvailableHosts = BuildAvailableHostsSelectList();
             var view = View("Update", model);
             return view;
@@ -195,6 +272,134 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Returns whether the option to open the meeting should be given in JSON form.
+        /// </summary>
+        /// <param name="id">The Id of the meeting to check.</param>
+        /// <returns>True if the meeting is the next logical meeting to open and there are no open meetings for that group.</returns>
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        public JsonResult CheckIfMeetingCanBeOpened(int id)
+        {
+            return Json(new { OpenMeeting = ShouldMeetingBeOpened(id) }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Given a meeting Id, check if there are any open meetings in the group, and if there are none,
+        /// check if that meeting is the next logical meeting to be opened.
+        /// </summary>
+        /// <param name="id">Meeting Id to check.</param>
+        /// <returns>If the meeting is the next logical meeting to be opened, then return true.</returns>
+        private bool ShouldMeetingBeOpened(int id)
+        {
+            var returnValue = false;
+            var group = GetRepository<Meeting>().Get(id).Group;
+            var openMeetings = GetRepository<Meeting>()
+                .Get(m => m.Group.Id == group.Id)
+                .Where(m => m.Status == MeetingStatus.Open);
+            if (openMeetings.Count() == 0)
+            {
+                var meetingThatCanBeOpened = GetRepository<Meeting>()
+                   .Get(m => m.Group.Id == group.Id)
+                   .Where(m => m.Status == MeetingStatus.Planned)
+                   .OrderBy(m => m.Start)
+                   .FirstOrDefault();
+
+                returnValue = meetingThatCanBeOpened.Id == id;
+            }
+
+            return returnValue;
+        }
+
+        /// <summary>
+        /// If the meeting meets the criteria for being opened <see cref="ShouldMeetingBeOpened()"/>
+        /// then the view for setting the end date for that meetings Voting Period is returned to the user.
+        /// </summary>
+        /// <param name="id">The Id of the meeting to be opened.</param>
+        /// <returns>View for editing that meetings Voting Period.</returns>
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        public ViewResult CreateVotingPeriodForMeeting(int id)
+        {
+            var returnValue = default(ViewResult);
+            if (ShouldMeetingBeOpened(id))
+            {
+                var votingPeriodEndDateCalculator = new VotingPeriodEndDateCalculator();
+                var model = new VotingPeriodViewModel();
+                model.StartDate = DateTime.UtcNow.Date;
+                model.EndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(GetRepository<Meeting>().Get(id).End).Date;
+                model.MeetingId = id;
+                returnValue = View("CreateVotingPeriodForMeeting", model);
+            }
+
+            return returnValue;
+        }
+
+        /// <summary>
+        /// Once the date of the Voting Period end has been chosen by the user, the request comes into here.
+        /// The Voting Period for that meeting is then created, then the meeting <see cref="Status"/> is set.
+        /// There is yet another check to ensure that this meeting meets the criteria for being opened.
+        /// </summary>
+        /// <param name="viewModel">Containing both the Meeting Id and the Voting Period start and end dates.</param>
+        /// <returns>Back to the Manage Meeting view if no errors are found, else back to the CreateVotingPeriodForMeeting view.</returns>
+        [RequireUserInGroup("meetingId", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        public RedirectToRouteResult OpenMeeting(VotingPeriodViewModel viewModel)
+        {
+            var returnValue = default(RedirectToRouteResult);
+            var group = GetRepository<Meeting>().Get(viewModel.MeetingId).Group;
+            try
+            {
+                if (ShouldMeetingBeOpened(viewModel.MeetingId))
+                {
+                    CreateVotingPeriod(viewModel);
+                    OpenMeeting(viewModel.MeetingId);
+                    returnValue = RedirectToAction("Index", new { id = group.Id });
+                }
+                else
+                {
+                    viewModel.MeetingId = group.CurrentMeeting.Id;
+                    throw new Exception();
+                }
+            }
+            catch
+            {
+                returnValue = RedirectToAction("CreateVotingPeriodForMeeting", new { id = viewModel.MeetingId });
+            }
+
+            return returnValue;
+        }
+
+        /// <summary>
+        /// Opens a Voting Period for a given meeting. Checks to see if a voting period already exists for a meeting.
+        /// Sets the end date to the end of the day (59:59:59).
+        /// </summary>
+        /// <param name="newVotingPeriod">Containing the Start, End and Meeting Id.</param>
+        private void CreateVotingPeriod(VotingPeriodViewModel newVotingPeriod)
+        {
+            var votingPeriod = GetRepository<VotingPeriod>().Get().FirstOrDefault(v => v.Meeting.Id == newVotingPeriod.MeetingId);
+            newVotingPeriod.EndDate = newVotingPeriod.EndDate.AddDays(1).AddSeconds(-1);
+            if (votingPeriod == null)
+            {
+                votingPeriod = new VotingPeriod(newVotingPeriod.StartDate, newVotingPeriod.EndDate, newVotingPeriod.MeetingId);
+            }
+            else
+            {
+                votingPeriod.ChangePeriodStart(newVotingPeriod.StartDate);
+                votingPeriod.ChangePeriodEnd(newVotingPeriod.EndDate);
+            }
+            votingPeriod.ActivatePeriod();
+            GetRepository<VotingPeriod>().Save(votingPeriod);
+        }
+
+        /// <summary>
+        /// Sets a Meeting's status to open.
+        /// </summary>
+        /// <param name="meetingId">The Meeting to change status of.</param>
+        private void OpenMeeting(int meetingId)
+        {
+            var meetingToOpen = GetRepository<Meeting>().Get(meetingId);
+            meetingToOpen.Status = MeetingStatus.Open;
+            GetRepository<Meeting>().Save(meetingToOpen);
+        }
+
+        /// <summary>
         /// Updates the meeting in the database
         /// </summary>
         /// <param name="model">Model to update meeting with</param>
@@ -207,8 +412,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ActionResult view;
 
-            if(ModelState.IsValid)
+            if (ModelState.IsValid)
             {
+                model.MeetingState = model.End.Date <= DateTime.UtcNow.Date ? MeetingStatus.Planned : MeetingStatus.Closed;
                 try
                 {
                     var meetingToUpdate = GetRepository<Meeting>().Get(model.Id);
@@ -218,9 +424,10 @@ namespace Nato.Cms.App.Web.Controllers
                     meetingToUpdate.Number = model.Number;
 
                     GetRepository<Meeting>().Save(meetingToUpdate);
+                    SaveReleasability(model);
                     view = PrepareUpdateActionSuccessRedirect(model);
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     view = PrepareUpdateView(model);
                     ModelState.AddModelError("", ex.Message);
@@ -234,16 +441,52 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+        private void SaveReleasability(MeetingViewModel model)
+        {
+            if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
+            {
+                var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
+                    GetRepository<Nation>());
+                var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
+                    .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(model.OriginatorsChoice.Members);
+                GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
+                model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
+            }
+            else if (model.ReleasabilityId == null)
+            {
+                model.ReleasabilityId = GetRepository<Releasability>().Get(releasabilty => releasabilty.Name == "None").First().Id;
+            }
+
+            var releasability = GetRepository<AgendaReleasability>().Get(m => m.Meeting.Id == model.Id).FirstOrDefault();
+
+            if (releasability == null)
+            {
+                GetRepository<AgendaReleasability>().Save(new AgendaReleasability
+                {
+                    Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == model.Id),
+                    Releasability = GetRepository<Releasability>().Get().FirstOrDefault(r => r.Id == model.ReleasabilityId)
+                });
+            }
+            else
+            {
+                releasability.Releasability = GetRepository<Releasability>().Get().FirstOrDefault(r => r.Id == model.ReleasabilityId);
+                GetRepository<AgendaReleasability>().Save(releasability);
+            }
+
+        }
+
         [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
+        [EnforceManageMeetingReleasability("id")]
         public ActionResult Manage(int id)
         {
             var meetingViewModel = new AgendaViewModel();
             meetingViewModel.MeetingId = id;
             meetingViewModel.ReportId = GetReportIdFromMeetingId(id);
             meetingViewModel.IsAgendaClosedAndAgreed = HasAgendaBeenAgreed(id);
-            meetingViewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
-            if (meetingViewModel.Meeting.End < DateTime.Now)
+            meetingViewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id);
+            if (meetingViewModel.Meeting.Status == MeetingStatus.Planned ||
+                meetingViewModel.Meeting.Status == MeetingStatus.Closed)
             {
                 meetingViewModel.Closed = true;
             }
@@ -257,8 +500,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The prepared view</returns>
         protected override ActionResult PrepareNewView(MeetingViewModel model)
         {
-            var view = View("New", model);
+            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
+
             model.AvailableHosts = BuildAvailableHostsSelectList();
+            model.Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList();
+            model.OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice();
+
+            var view = View("New", model);
             return view;
         }
 
@@ -303,7 +552,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to route action</returns>
         protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(MeetingViewModel model)
         {
-            return RedirectToAction("Index", new {id = model.GroupId});
+            return RedirectToAction("Index", new { id = model.GroupId });
         }
 
         /// <summary>
@@ -313,7 +562,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(MeetingViewModel model)
         {
-            return RedirectToAction("Index", new {id = model.GroupId});        
+            return RedirectToAction("Index", new { id = model.GroupId });
         }
 
         protected override ActionResult PrepareDeleteView(MeetingViewModel model)

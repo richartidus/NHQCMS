@@ -1,3 +1,4 @@
+@using Nato.Cms.App.Web.Models.Releasabilities
 @model Nato.Cms.App.Web.Models.DocumentGenerationIndexViewModel
 @{
     ViewBag.Title = "Create Document";
@@ -16,7 +17,8 @@
         <div id="group-panel" class="panel panel-primary">
             <div class="panel-heading">
                 <span class="show heading-select">1) Select Group</span>
-                <span class="hide heading-selected">Selected Group: <strong class="header-variable"></strong> 
+                <span class="hide heading-selected">
+                    Selected Group: <strong class="header-variable"></strong>
                     <button id="group-change" class="btn btn-default btn-xs"><span class="glyphicon glyphicon-pencil"></span> Change</button>
                 </span>
             </div>
@@ -36,11 +38,7 @@
                     <button id="document-type-change" class="btn btn-default btn-xs"><span class="glyphicon glyphicon-pencil"></span> Change</button>
                 </span>
             </div>
-            <div class="list-group hide">
-                @foreach (var documentType in Model.AvailableDocumentTypes)
-                {
-                    <a href="#" class="list-group-item" data-documenttypeid="@documentType.Id">@documentType.Name</a>
-                }
+            <div class="list-group hide">              
             </div>
             <div class="panel-body">Select a Group first.</div>
         </div>
@@ -70,6 +68,11 @@
 
         /// <field name="documentDetailsPanelElement" type="Object">jQuery object of the panel element for document details.</field>
         var documentDetailsPanelElement;
+
+        /// <field name="initialDocumentTypeSelection" type="Boolean">
+        ///   Whether or not a document type has been selected yet, used to work out if one should be auto-selected from URL.
+        /// </field>
+        var initialDocumentTypeSelection = true;
 
         function assignInputsToVars() {
             /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
@@ -108,8 +111,57 @@
             updateSidebar(getDataValueFromObject(selectedGroupElement, "groupid"));
 
             setPanelActive(documentTypePanelElement, true);
+            setupDocumentTypePanelForGroup($(selectedGroupElement).data("groupid"));
             setPanelBodyVisibility(documentTypePanelElement, false);
             setPanelListVisibility(documentTypePanelElement, true);
+        }
+
+
+        function setupDocumentTypePanelForGroup(groupId) {
+            ///<summary>Sets up the document type selection panel for supplied group</summary>
+
+
+            $(documentTypePanelElement.children(".list-group"))
+                            .empty();
+            $.ajax({
+                data: JSON.stringify({ "id": groupId }),
+                method: "POST",
+                url: "@Url.Action("GetSupportedDocumentTypesForGroup", "DocumentGeneration")",
+                contentType: "application/json"
+            }).done(function (data) {
+                if (data.length > 0) {
+
+                    setPanelBodyVisibility(documentTypePanelElement, false);
+                    setPanelListVisibility(documentTypePanelElement, true);
+                    $(documentTypePanelElement.children(".list-group"))
+                        .empty();
+                    for (var i = 0; i < data.length; i += 1) {
+                        $(documentTypePanelElement.children(".list-group"))
+                        .append($("<a>", {
+                            href: "#",
+                            "class": "list-group-item",
+                            "data-documenttypeid": data[i].id,
+                            text: data[i].typeName
+                        }));
+
+                        bindDocumentTypeEventHandler();
+                        selectDocumentTypeFromUrl();
+                    }
+
+                } else {
+                    setPanelBodyVisibility(documentTypePanelElement, true);
+                    setPanelListVisibility(documentTypePanelElement, false);
+                    setPanelBodyContent(documentTypePanelElement, "No supported document types for group");
+                }
+            }
+                )
+                .fail(
+                    function () {
+                        setPanelBodyContent(documentTypePanelElement, "Error retrieving supported document types for the group.  Please try again.  If the problem persists contact support.");
+                        setPanelBodyVisibility(documentTypePanelElement, true);
+                        setPanelListVisibility(documentTypePanelElement, false);
+                    }
+                );
         }
 
         function updateSidebar(groupId) {
@@ -272,14 +324,18 @@
                 onGroupSelection($(this));
             });
 
-            getAllListItemLinks(documentTypePanelElement).bind("click", function (event) {
-                event.preventDefault();
-                onDocumentTypeSelection($(this));
-            });
+            bindDocumentTypeEventHandler();
 
             groupChangeButton.click(onGroupChangeButton);
 
             documentTypeChangeButton.click(onDocumentTypeChangeButton);
+        }
+
+        function bindDocumentTypeEventHandler() {
+            getAllListItemLinks(documentTypePanelElement).bind("click", function (event) {
+                event.preventDefault();
+                onDocumentTypeSelection($(this));
+            });
         }
 
         function onGroupChangeButton() {
@@ -294,6 +350,7 @@
             removeActiveFromListItems(documentTypePanelElement);
             setPanelListVisibility(documentTypePanelElement, false);
             setPanelActive(documentTypePanelElement, false);
+            setPanelBodyContent(documentTypePanelElement, "Select a Group first.");
 
             setPanelActive(documentDetailsPanelElement, false);
             setPanelBodyContent(documentDetailsPanelElement, "Select a Document Type first.");
@@ -346,11 +403,33 @@
         function selectGroupFromUrl() {
             /// <summary>Attempts to set the initial group via any URL hash parameters.</summary>
 
-            var hashKeyValues = parseParms(getUrlHashValue());
-            if (hashKeyValues.group !== undefined) {
-                var groupListItem = $(document).find('[data-groupid="' + hashKeyValues.group + '"]');
+            var initialGroupId = getUrlHashValueForKey("group");
+            if (getUrlHashValueForKey("group") !== undefined) {
+                var groupListItem = $(document).find('[data-groupid="' + initialGroupId + '"]');
                 onGroupSelection(groupListItem);
             }
+        }
+
+        function selectDocumentTypeFromUrl() {
+            /// <summary>Attempts to set the initial document type via any URL hash parameters.</summary>
+
+            //Should only select from URL if this is the initial load.
+            if (initialDocumentTypeSelection) { 
+                var initialDocumentTypeId = getUrlHashValueForKey("initialDocumentType");
+                if (initialDocumentTypeId !== undefined) {
+                    var documentTypeListItem = $(document).find('[data-documenttypeid="' + initialDocumentTypeId + '"]');
+                    onDocumentTypeSelection(documentTypeListItem);
+                }
+                initialDocumentTypeSelection = false;
+            }
+        }
+
+        function getUrlHashValueForKey(key) {
+            /// <summary>Gets the specified key from a URL hash.</summary>
+            /// <returns type="String">Hash value for the passed key.</returns>
+
+            var hashKeyValues = parseParms(getUrlHashValue());
+            return hashKeyValues[key];
         }
 
         function getUrlHashValue() {

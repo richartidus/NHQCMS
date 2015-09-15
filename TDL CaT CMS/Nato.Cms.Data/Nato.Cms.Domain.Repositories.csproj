@@ -65,13 +65,17 @@
     <Compile Include="CmsDbContext.cs" />
     <Compile Include="CmsDbContextFactory.cs" />
     <Compile Include="Conventions\DateConvention.cs" />
+    <Compile Include="Extensions\DocumentCollaborationRepository.cs" />
     <Compile Include="Extensions\DocumentOwnerRepository.cs" />
+    <Compile Include="Extensions\CommunityRepository.cs" />
+    <Compile Include="Extensions\ReleasabilityRepository.cs" />
     <Compile Include="Extensions\DocumentTypeRepository.cs" />
     <Compile Include="Extensions\DocumentVotingLinkRepository.cs" />
     <Compile Include="Extensions\DocumentRepository.cs" />
     <Compile Include="Extensions\FileTypeRepository.cs" />
     <Compile Include="Extensions\MeetingRepository.cs" />
     <Compile Include="Extensions\SectionRepository.cs" />
+    <Compile Include="Extensions\UserRepository.cs" />
     <Compile Include="GenericRepository.cs" />
     <Compile Include="EntityNotFoundException.cs" />
     <Compile Include="IRepository.cs" />
@@ -676,6 +680,38 @@
     <Compile Include="Migrations\201507311418537_AddAccountRequestReason.Designer.cs">
       <DependentUpon>201507311418537_AddAccountRequestReason.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201507271330366_AddGroupTypeSubmissibleToProperty.cs" />
+    <Compile Include="Migrations\201507271330366_AddGroupTypeSubmissibleToProperty.Designer.cs">
+      <DependentUpon>201507271330366_AddGroupTypeSubmissibleToProperty.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201508070952595_MergeFix.cs" />
+    <Compile Include="Migrations\201508070952595_MergeFix.Designer.cs">
+      <DependentUpon>201508070952595_MergeFix.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201508101536083_AddOriginatorsChoiceToReleasability.cs" />
+    <Compile Include="Migrations\201508101536083_AddOriginatorsChoiceToReleasability.Designer.cs">
+      <DependentUpon>201508101536083_AddOriginatorsChoiceToReleasability.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201508110946556_AddAbbreviationToCommunity.cs" />
+    <Compile Include="Migrations\201508110946556_AddAbbreviationToCommunity.Designer.cs">
+      <DependentUpon>201508110946556_AddAbbreviationToCommunity.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201509071111504_201508101536083_AddOriginatorsChoiceToReleasability.cs" />
+    <Compile Include="Migrations\201509071111504_201508101536083_AddOriginatorsChoiceToReleasability.Designer.cs">
+      <DependentUpon>201509071111504_201508101536083_AddOriginatorsChoiceToReleasability.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201508061521367_AddDocumentCollaboration.cs" />
+    <Compile Include="Migrations\201508061521367_AddDocumentCollaboration.Designer.cs">
+      <DependentUpon>201508061521367_AddDocumentCollaboration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201508260929394_AddStatusToMeeting.cs" />
+    <Compile Include="Migrations\201508260929394_AddStatusToMeeting.Designer.cs">
+      <DependentUpon>201508260929394_AddStatusToMeeting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201508261051092_Add-Collaborators-To-Collaboration.cs" />
+    <Compile Include="Migrations\201508261051092_Add-Collaborators-To-Collaboration.Designer.cs">
+      <DependentUpon>201508261051092_Add-Collaborators-To-Collaboration.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -751,6 +787,8 @@
     <Compile Include="ModelMapping\ActionMap.cs" />
     <Compile Include="ModelMapping\AgendaMap.cs" />
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
+    <Compile Include="ModelMapping\AgendaReleasabilityMap.cs" />
+    <Compile Include="ModelMapping\DocumentCollaborationMap.cs" />
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
     <Compile Include="ModelMapping\FileMap.cs" />
     <Compile Include="ModelMapping\ChangeProposalGroupMapping.cs" />
@@ -1334,6 +1372,30 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201507311418537_AddAccountRequestReason.resx">
       <DependentUpon>201507311418537_AddAccountRequestReason.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201508061521367_AddDocumentCollaboration.resx">
+      <DependentUpon>201508061521367_AddDocumentCollaboration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201507271330366_AddGroupTypeSubmissibleToProperty.resx">
+      <DependentUpon>201507271330366_AddGroupTypeSubmissibleToProperty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201508070952595_MergeFix.resx">
+      <DependentUpon>201508070952595_MergeFix.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201508101536083_AddOriginatorsChoiceToReleasability.resx">
+      <DependentUpon>201508101536083_AddOriginatorsChoiceToReleasability.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201508110946556_AddAbbreviationToCommunity.resx">
+      <DependentUpon>201508110946556_AddAbbreviationToCommunity.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201509071111504_201508101536083_AddOriginatorsChoiceToReleasability.resx">
+      <DependentUpon>201509071111504_201508101536083_AddOriginatorsChoiceToReleasability.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201508261051092_Add-Collaborators-To-Collaboration.resx">
+      <DependentUpon>201508261051092_Add-Collaborators-To-Collaboration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201508260929394_AddStatusToMeeting.resx">
+      <DependentUpon>201508260929394_AddStatusToMeeting.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

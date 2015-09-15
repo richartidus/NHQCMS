@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -16,7 +17,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     /// <typeparam name="TViewModel">View model type the controller uses</typeparam>
     /// <typeparam name="TEntity">Entity type the controller uses</typeparam>
-    public abstract class StandardMvcControllerBase<TViewModel,TEntity> : CmsController
+    public abstract class StandardMvcControllerBase<TViewModel, TEntity> : CmsController
         where TEntity : DataStoreEntityBase
     {
         /// <summary>
@@ -25,29 +26,35 @@ namespace Nato.Cms.App.Web.Controllers
         private bool m_disposed = false;
 
         /// <summary>
+        /// Contains the Id of a new entity that was saved.
+        /// </summary>
+        protected int NewEntityId { get; set; }
+
+        /// <summary>
         /// Action for creating a new object of type <see cref="TEntity"/> in the datastore
         /// </summary>
         /// <param name="model">Model containing details of new entity</param>
         /// <returns>Action result</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public virtual ActionResult New([Bind(Exclude="Id")]TViewModel model)
+        public virtual ActionResult New([Bind(Exclude = "Id")]TViewModel model)
         {
             ActionResult view;
 
             if (ModelState.IsValid)
             {
-                                           
+
                 try
                 {
-                    var entity = ConvertToDomainModel(model);   
+                    var entity = ConvertToDomainModel(model);
                     GetRepository<TEntity>().Save(entity);
+                    NewEntityId = entity.Id;
                     view = PrepareNewActionSuccessRedirect(model);
                 }
                 catch (Exception ex)
                 {
                     view = PrepareNewView(model);
-                    ModelState.AddModelError("",ex.Message);
+                    ModelState.AddModelError("", ex.Message);
                 }
             }
             else
@@ -104,15 +111,15 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ActionResult returnView;
 
-            if(ModelState.IsValid)
-            {             
+            if (ModelState.IsValid)
+            {
                 try
                 {
                     var entity = ConvertToDomainModel(model);
                     GetRepository<TEntity>().Save(entity);
                     returnView = PrepareUpdateActionSuccessRedirect(model);
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     returnView = PrepareUpdateView(model);
                     ModelState.AddModelError(string.Empty, ex.Message);
@@ -120,7 +127,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                returnView =  PrepareUpdateView(model);
+                returnView = PrepareUpdateView(model);
             }
             return returnView;
         }
@@ -185,7 +192,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var entity = ConvertToDomainModel(model);              
+                    var entity = ConvertToDomainModel(model);
                     GetRepository<TEntity>().Archive(entity);
                     view = PrepareDeleteActionSuccessRedirect(model);
                 }

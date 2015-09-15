@@ -223,7 +223,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         private Revision GetDraftRevision(Document document)
         {
-            var revision = document.GetDraft();
+            var revision = document.GetUnpublishedRevision();
 
             if (revision == null)
             {
@@ -421,7 +421,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var fields = file.ListItemAllFields;
             fields["Classification"] = draftRevision.Classification.Name;
-            fields["Releasability"] = draftRevision.Releasability.Name;
+            fields["Releasability"] = draftRevision.Releasability.DisplayName;
             fields["DocumentDate"] = DateTime.Now.ToString("u");
             fields["DocumentNumber"] = draftRevision.Document.DocumentNumberBase;
             fields["Meeting"] = draftRevision.Meeting.Number;

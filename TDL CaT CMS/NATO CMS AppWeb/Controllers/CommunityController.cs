@@ -34,7 +34,8 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(community => new CommunityViewModel
                 {
                     Id = community.Id,
-                    Name = community.Name
+                    Name = community.Name,
+                    Abbreviation = community.Abbreviation
                 })
                 .OrderBy(community => community.Name);
             
@@ -117,7 +118,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Community entity.</returns>
         protected override Community ConvertToDomainModel(CommunityViewModel viewModel)
         {
-            var community = new Community(viewModel.Name, viewModel.Id);
+            var community = new Community(viewModel.Name, viewModel.Abbreviation, viewModel.Id);
             return community;
         }
 
@@ -131,7 +132,8 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = new CommunityViewModel
             {
                 Id = entity.Id,
-                Name = entity.Name
+                Name = entity.Name,
+                Abbreviation = entity.Abbreviation
             };
 
             return viewModel;

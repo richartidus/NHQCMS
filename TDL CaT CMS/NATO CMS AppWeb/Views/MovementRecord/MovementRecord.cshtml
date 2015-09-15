@@ -1,6 +1,6 @@
 @model Nato.Cms.App.Web.Models.MovementRecordViewModel
 
-Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.Meetings)
+Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
 
 <div class="pull-right">
     @Html.ActionLink("Download As Word Document", "MovementRecordWordDocument", "MovementRecord", new { id = Model.CurrentMeetingId }, new { @class="btn btn-primary"})
@@ -12,7 +12,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
 
         $('#currentMeeting').on("change", function () {
             var selectedMeeting = $('#currentMeeting :selected').val();
-            window.location.href = "/MovementRecord/MovementRecord/" + selectedMeeting;
+            window.location.href = '@Url.Action("MovementRecord", "MovementRecord", new { ID = "" })' + "/" + selectedMeeting;
         });
 
         $(document).ready(function () {

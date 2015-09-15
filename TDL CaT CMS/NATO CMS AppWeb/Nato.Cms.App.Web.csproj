@@ -46,6 +46,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
     </Reference>
+    <Reference Include="BeginCollectionItem">
+      <HintPath>..\packages\BeginCollectionItem.1.2.1.0\lib\net35\BeginCollectionItem.dll</HintPath>
+    </Reference>
     <Reference Include="DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <Private>True</Private>
     </Reference>
@@ -166,10 +169,13 @@
     <Compile Include="Controllers\ActionItemController.cs" />
     <Compile Include="Controllers\ActionItemStatusController.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
+    <Compile Include="Controllers\AgreeAgendaController.cs" />
     <Compile Include="Controllers\CloseMeetingController.cs" />
+    <Compile Include="Controllers\CollaborationController.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
     <Compile Include="Controllers\MovementRecordController.cs" />
+    <Compile Include="Controllers\SubmissionLogController.cs" />
     <Compile Include="Controllers\SubmissionsController.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\ChangeProposalGroupResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\GroupResolverFactory.cs" />
@@ -187,16 +193,37 @@
     <Compile Include="Filters\Authorization\RequireUserInGroupFilter.cs" />
     <Compile Include="Filters\Authorization\RequireUserIsCurrentUserFromAccount.cs" />
     <Compile Include="Filters\GroupIdSource.cs" />
+    <Compile Include="Filters\EnforceManageMeetingReleasability.cs" />
     <Compile Include="Filters\TdlCatGroupSideBarAttribute.cs" />
     <Compile Include="Filters\RequireUserInEitherGroupWithRoleFromMeetingAttribute.cs" />
     <Compile Include="Filters\RequireUserInTdlCat.cs" />
     <Compile Include="Filters\ValidateAjaxAntiForgeryTokenAttribute.cs" />
     <Compile Include="Helpers\AntiForgeryHelper.cs" />
+    <Compile Include="Helpers\CheckableListTableHelpers.cs" />
+    <Compile Include="Helpers\BundleExtensions.cs" />
+    <Compile Include="Helpers\ReleasabilityHelper.cs" />
+    <Compile Include="Helpers\ReleasabilityMembersHelper.cs" />
+    <Compile Include="Helpers\CssRewriteUrlTransformWrapper.cs" />
+    <Compile Include="Models\AgreeAgendaViewModel.cs" />
+    <Compile Include="Helpers\VotingPeriodEndDateCalculator.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
     <Compile Include="Models\CloseMeetingViewModel.cs" />
+    <Compile Include="Models\Documents\CommentSheetDocumentViewModelBuilder.cs" />
+    <Compile Include="Models\CollaboratorViewModel.cs" />
     <Compile Include="Models\Documents\DocumentCheckInViewModel.cs" />
+    <Compile Include="Models\Documents\DocumentSearchBaseViewModel.cs" />
     <Compile Include="Models\Documents\DraftRejectionViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsDraftViewModel.cs" />
+    <Compile Include="Models\Documents\NewCommentViewModel.cs" />
+    <Compile Include="Models\Documents\NewMultiLinkCommentViewModel.cs" />
+    <Compile Include="Models\Documents\NewCommentBaseViewModel.cs" />
+    <Compile Include="Models\EditVotingRevisionViewModel.cs" />
+    <Compile Include="Models\RemoveParticipantViewModel.cs" />
+    <Compile Include="Models\MeetingLogRevisionsForDate.cs" />
+    <Compile Include="Models\MeetingLogViewModel.cs" />
+    <Compile Include="Models\StartCollaborationViewModel.cs" />
+    <Compile Include="Models\Releasabilities\ReleasabilityMembersViewModel.cs" />
+    <Compile Include="Models\Releasabilities\ReleasabilityMembersViewModelModal.cs" />
     <Compile Include="Models\UnpublishedDocumentListItemViewModel.cs" />
     <Compile Include="Models\UnpublishedDocumentListViewModel.cs" />
     <Compile Include="Models\Documents\ChangeProposalDocumentViewModelBuilder.cs" />
@@ -235,7 +262,6 @@
     <Compile Include="Filters\SharePointAuthorizeFilter.cs" />
     <Compile Include="Controllers\NatoBodyController.cs" />
     <Compile Include="Helpers\ModelStateExtensions.cs" />
-    <Compile Include="Helpers\NoCurrentMeetingException.cs" />
     <Compile Include="Models\AccountRejectionViewModel.cs" />
     <Compile Include="Helpers\NotUniqueException.cs" />
     <Compile Include="Filters\RequireAnonymousAttribute.cs" />
@@ -293,6 +319,7 @@
     <Compile Include="Models\RemoveGroupViewModel.cs" />
     <Compile Include="Models\SubmissionMeetingListViewModel.cs" />
     <Compile Include="Models\ZipFileErrorLogViewModel.cs" />
+    <Compile Include="Ninject\NotificationServiceDependancyResolver.cs" />
     <Compile Include="Ninject\UrlServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
     <Compile Include="Models\ReportReferencesViewModel.cs" />
@@ -370,7 +397,7 @@
     <Compile Include="Models\RevisionHistoryViewModel.cs" />
     <Compile Include="Models\NatoRankTitleViewModel.cs" />
     <Compile Include="Models\NavBarModel.cs" />
-    <Compile Include="Models\ReleasabilityViewModel.cs" />
+    <Compile Include="Models\Releasabilities\ReleasabilityViewModel.cs" />
     <Compile Include="Models\UserViewModel.cs" />
     <Compile Include="Ninject\ProfileServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MembershipServiceDependancyResolver.cs" />
@@ -442,6 +469,7 @@
     <Content Include="Content\DataTables-1.10.4\images\xls_hover.png" />
     <Content Include="Content\DataTables-1.10.4\swf\copy_csv_xls.swf" />
     <Content Include="Content\DataTables-1.10.4\swf\copy_csv_xls_pdf.swf" />
+    <Content Include="Content\font-awesome.css" />
     <Content Include="Content\img\C3_Staff.png" />
     <Content Include="Content\img\FileTypeIcons\acrobat.ico" />
     <Content Include="Content\img\FileTypeIcons\word.ico" />
@@ -497,6 +525,7 @@
     <Content Include="Content\wysibb\preset\phpbb3.js" />
     <Content Include="Content\wysibb\theme\default\wbbtheme.css" />
     <Content Include="favicon.ico" />
+    <Content Include="fonts\fontawesome-webfont.svg" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
@@ -515,6 +544,10 @@
     <Content Include="Content\wysibb\theme\fonts\wysibbiconfont-wb.woff" />
     <Content Include="Content\wysibb\wysibb.jquery.json" />
     <Content Include="Content\less\bootstrap-toggle.less" />
+    <Content Include="fonts\fontawesome-webfont.woff" />
+    <Content Include="fonts\fontawesome-webfont.ttf" />
+    <Content Include="fonts\fontawesome-webfont.eot" />
+    <Content Include="fonts\FontAwesome.otf" />
     <None Include="NLog.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -531,6 +564,7 @@
     <Content Include="NTDLIP\Views\Platform\Add.cshtml" />
     <None Include="Properties\PublishProfiles\NCMS-STAGE-IIS.pubxml" />
     <Content Include="Scripts\bootstrap-toggle.js" />
+    <Content Include="Scripts\Editors\ReleasabilityMembersEditor.js" />
     <Content Include="Views\Shared\EditorTemplates\DataLinkViewModel.cshtml" />
     <Content Include="NTDLIP\Views\Platform\EditDataLink.cshtml" />
     <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
@@ -699,7 +733,6 @@
     <Content Include="Views\Documents\PendingDocuments.cshtml" />
     <Content Include="Views\Shared\ErrorAlert.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_WaitingDisplayPartial.cshtml" />
-    <Content Include="Views\Movements\ChangeMovement.cshtml" />
     <Content Include="Views\Agenda\Manage.cshtml" />
     <Content Include="Views\Agenda\_SectionHeaders.cshtml" />
     <Content Include="Views\Agenda\_QuickReports.cshtml" />
@@ -710,7 +743,6 @@
     <Content Include="Views\Shared\DisplayTemplates\_VotingPeriodDetailsPartialView.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_VotingPeriodDocumentsPartialView.cshtml" />
     <Content Include="Views\Voting\VotingPeriodDocumentsIndex.cshtml" />
-    <Content Include="Views\Voting\NewVotingPeriod.cshtml" />
     <Content Include="Views\Releasability\Delete.cshtml" />
     <Content Include="Views\ConfigurationItem\Delete.cshtml" />
     <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />
@@ -784,10 +816,26 @@
     <Content Include="Views\MovementRecord\MovementRecord.cshtml" />
     <Content Include="Views\Documents\NewRevision.cshtml" />
     <Content Include="Views\CloseMeeting\CloseMeeting.cshtml" />
-    <Content Include="Views\CloseMeeting\Close.cshtml" />
     <Content Include="Views\CloseMeeting\Success.cshtml" />
     <Content Include="Views\Documents\RejectDraftModal\_RejectDraftModalFormPartial.cshtml" />
     <Content Include="Views\Documents\RejectDraftModal\_RejectDraftModalSuccessPartial.cshtml" />
+    <Content Include="Views\Collaboration\_StartCollaborationModal.cshtml" />
+    <Content Include="Views\Collaboration\_StartCollaborationModalBody.cshtml" />
+    <Content Include="Views\Collaboration\_CollaboratorRow.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Collection.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModel.cshtml" />
+    <Content Include="Views\Movements\ChangeMovement.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModelModal.cshtml" />
+    <Content Include="Views\Agenda\AgreeAgenda.cshtml" />
+    <Content Include="Views\Meeting\CreateVotingPeriodForMeeting.cshtml" />
+    <Content Include="Views\Group\_RemoveParticipantModal.cshtml" />
+    <Content Include="Views\Group\_RemoveParticipantModalBody.cshtml" />
+    <Content Include="Views\SubmissionLog\Log.cshtml" />
+    <Content Include="Views\SubmissionLog\Error.cshtml" />
+    <Content Include="Views\Documents\NewComment.cshtml" />
+    <Content Include="Views\Documents\CommentSheet.cshtml" />
+    <Content Include="Views\Documents\NewMultiLinkComment.cshtml" />
+    <Content Include="Views\Voting\EditDocumentVotingEndDate.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

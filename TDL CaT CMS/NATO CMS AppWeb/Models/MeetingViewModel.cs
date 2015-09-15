@@ -1,3 +1,6 @@
+using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,7 +16,6 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class MeetingViewModel
     {
-
         /// <summary>
         /// Id of the meeting
         /// </summary>
@@ -85,16 +87,32 @@ namespace Nato.Cms.App.Web.Models
         /// Is populated when a meeting has a Record of Meeting or Agenda Item.
         /// </summary>
         public bool HasExistingReports { get; set; }
+
+        /// <summary>
+        /// Drop down list of Releasabilities.
+        /// </summary>
+        public SelectList Releasabilities { get; set; }
+
+        /// <summary>
+        /// Originators Choice releasability, used in JS to work out when Originators Choice has been selected.
+        /// </summary>
+        public Releasability OriginatorsChoiceReleasability { get; set; }
+
+        /// <summary>
+        /// Selected communities/nations for Originators Choice (if selected as a releasability).
+        /// </summary>
+        [DisplayName("Originators Choice")]
+        public ReleasabilityMembersViewModelModal OriginatorsChoice { get; set; }
+
+        /// <summary>
+        /// The releasability of the new working paper.
+        /// </summary>
+        [DisplayName("Releasability")]
+        public int? ReleasabilityId { get; set; }
+
+        /// <summary>
+        /// If true, then the option to open the meeting should be given.
+        /// </summary>
+        public bool OpenMeeting { get; set; }
     }
-
-    /// <summary>
-    /// The various states of the Meeting.
-    /// </summary>
-    public enum MeetingStatus
-    {
-        Planned,
-        Open,
-        Closed,
-
-    };
 }

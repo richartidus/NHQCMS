@@ -348,5 +348,48 @@ namespace Nato.Cms.Models.Domain.Tests
             }
         }
 
+        /// <summary>
+        /// Ensures that CurrentMeeting returns the current meeting for the group.
+        /// </summary>
+        [TestMethod]
+        public void GetCurrentMeetingReturns_Test()
+        {
+            var group = new Group("TDL CaT");
+            var testCurrentMeeting = new Meeting(3, DateTime.Now.Subtract(TimeSpan.FromDays(7)), DateTime.Now.AddDays(7), group);
+            var testMeetings = new List<Meeting>
+            {
+                new Meeting(1, new DateTime(2000, 1, 1), new DateTime(2000, 1, 8), group), //Old meeting
+                testCurrentMeeting,
+                new Meeting(2, new DateTime(2002, 6, 12), new DateTime(2002, 6, 26), group) //Old meeting
+            };
+            group.Meetings = testMeetings;
+
+            Assert.AreSame(testCurrentMeeting, group.CurrentMeeting);
+        }
+
+        /// <summary>
+        /// Ensures that GetCurrentMeeting throws if there is no current meeting.
+        /// </summary>
+        [TestMethod]
+        public void GetCurrentMeetingThrows_Test()
+        {
+            var group = new Group("TDL CaT");
+            var testMeetings = new List<Meeting>
+            {
+                new Meeting(1, new DateTime(2000, 1, 1), new DateTime(2000, 1, 8), group), //Old meeting
+                new Meeting(2, new DateTime(2002, 6, 12), new DateTime(2002, 6, 26), group) //Old meeting
+            };
+            group.Meetings = testMeetings;
+
+            var returnedMeeting = default(Meeting);
+            try
+            {
+                returnedMeeting = group.CurrentMeeting;
+                Assert.Fail("NoCurrentMeetingException was not thrown.");
+            }
+            catch (NoCurrentMeetingException) { } //Expected.
+
+            Assert.IsNull(returnedMeeting);
+        }
     }
 }

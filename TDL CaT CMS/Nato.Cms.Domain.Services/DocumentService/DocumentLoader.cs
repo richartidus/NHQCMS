@@ -55,15 +55,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="group">The group the drafts belong to.</param>
         /// <param name="user">The user that needs permissions to work with the drafts.</param>
         /// <returns>IEnumerable of draft revisions that the user has permission to work with.</returns>
-        public IEnumerable<Revision> GetDraftRevisionsForUser(CmsGroup group, SystemUser user)
+        public IEnumerable<Revision> GetUnpublishedRevisionsForUser(CmsGroup group, SystemUser user)
         {
-            var draftRevisions = m_unitOfWork.GetRepository<Revision>().Get(revision =>
+            var unpublishedRevisions = m_unitOfWork.GetRepository<Revision>().Get(revision =>
                 revision.Meeting.Group.Id == group.Id
-                && (revision.Status == RevisionStatus.Draft||revision.Status == RevisionStatus.ApprovalPending));
+                && (revision.Status == RevisionStatus.Draft||revision.Status == RevisionStatus.ApprovalPending || revision.Status == RevisionStatus.UnderCollaboration));
 
-            draftRevisions = FilterDraftRevisionsForRole(draftRevisions, user.GetRoleInGroup(group), user.ParticipatingEntity.Id);
+            unpublishedRevisions = FilterUnpublishedRevisionsForRole(unpublishedRevisions, user.GetRoleInGroup(group), user.ParticipatingEntity.Id);
 
-            return draftRevisions;
+            return unpublishedRevisions;
         }
 
        
@@ -77,7 +77,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="role">The role the user has within the group the drafts belong to.</param>
         /// <param name="participatingEntityId">Database ID of the users participating entity.</param>
         /// <returns>Filtered list depending on the users role in the group and the participating entity they belong to.</returns>
-        private IEnumerable<Revision> FilterDraftRevisionsForRole(IEnumerable<Revision> unfilteredRevisions, Account.Roles role, int participatingEntityId)
+        private IEnumerable<Revision> FilterUnpublishedRevisionsForRole(IEnumerable<Revision> unfilteredRevisions, Account.Roles role, int participatingEntityId)
         {
             switch (role)
             {

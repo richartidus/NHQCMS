@@ -5,14 +5,16 @@
 }
 
 <h2>@ViewBag.Title</h2>
+
+
 <div class="row-fluid">
+
     @using (Html.BeginForm())
     {
         @Html.AntiForgeryToken()
 
         <div class="form-horizontal">
-            @Html.ValidationSummary(true, "Unable to update Meeting.", new { @class = "alert alert-danger" }, "strong")
-            @Html.HiddenFor(model => model.Id)
+            @Html.ValidationSummary(true, "Unable to create Meeting.", new { @class = "alert alert-danger" }, "strong")
             @Html.HiddenFor(model => model.GroupId)
 
             <div class="form-group">
@@ -42,7 +44,7 @@
             <div class="form-group">
                 @Html.LabelFor(model => model.HostId, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
-                    @Html.DropDownListFor(model => model.HostId, Model.AvailableHosts, new { @class = "form-control" })
+                    @Html.DropDownListFor(model => model.HostId, Model.AvailableHosts, string.Empty, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.HostId)
                 </div>
             </div>
@@ -56,6 +58,23 @@
             </div>
 
             <div class="form-group">
+                @Html.LabelFor(model => model.ReleasabilityId, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.ReleasabilityId)
+                </div>
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.OriginatorsChoice)
+                    @Html.ValidationMessageFor(model => model.OriginatorsChoice)
+                </div>
+            </div>
+
+
+            <div class="form-group">
                 <div class="col-md-offset-2 col-md-10">
                     <input type="submit" value="Update" class="btn btn-primary" />
                 </div>
@@ -63,16 +82,87 @@
         </div>
     }
 
+    <div id="openMeeting" class="form-horizontal" hidden>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                @Html.ActionLink("Open Meeting", "CreateVotingPeriodForMeeting", "Meeting", new { id = Model.Id }, new { @class = "btn btn-success" })
+            </div>
+        </div>
+    </div>
+
     <div>
         @Html.ActionLink("Back to List", "Index", new { id = Model.GroupId })
     </div>
 </div>
 
-@section Scripts {
+@Scripts.Render("~/bundles/jqueryval")
 
-    <script type="text/javascript">
-        $(document).ready((function () {
-            $(".datepicker").datepicker({ dateFormat: 'dd/mm/yy' });
-        }));
-    </script>
-}
+<script>
+    $(document).ready(function () {
+        CheckIfMeetingCanBeOpened();
+
+        /// <summary>Initialise the page once the DOM is ready.</summary>
+        assignInputsToGlobals();
+        assignEventHandlers();
+
+        // Fixes datepicker validation for Google Chrome.
+        $(".datepicker").datepicker({ dateFormat: 'dd/mm/yy' });
+
+        jQuery.validator.methods.date = function (value, element) {
+            var isChrome = /Chrome/.test(navigator.userAgent) && /Google Inc/.test(navigator.vendor);
+            if (isChrome) {
+                var d = new Date();
+                return this.optional(element) || !/Invalid|NaN/.test(new Date(d.toLocaleDateString(value)));
+            } else {
+                return this.optional(element) || !/Invalid|NaN/.test(new Date(value));
+            }
+        };
+    });
+
+    var postData = {
+        id : '@Model.Id'
+    };
+
+    function CheckIfMeetingCanBeOpened() {
+        $.getJSON('@Url.Action("CheckIfMeetingCanBeOpened", "Meeting")', postData, function (response) {
+            if (response.OpenMeeting) {
+                $('#openMeeting').show();
+            };
+        });
+    };
+
+
+    /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
+    var releasabilityInput;
+
+    /// <field name="originatorsChoiceInput" type="Object">jQuery object of the Originators Choice input element.</field>
+    var originatorsChoiceInput;
+
+    function onReleasabilityChange() {
+        /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
+
+        var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
+
+        var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
+
+        if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
+            inputHelpers.showInput(originatorsChoiceInput, false);
+            $(originatorsChoiceInput).parent().find("#@Html.IdFor(model => model.OriginatorsChoice)-modal").modal("show");
+        } else {
+            inputHelpers.hideInput(originatorsChoiceInput);
+        }
+    }
+
+    function assignInputsToGlobals() {
+        /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
+
+        releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
+        originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
+    }
+
+    function assignEventHandlers() {
+        /// <summary>Attaches event handlers to DOM objects that need them.</summary>
+
+        releasabilityInput.change(onReleasabilityChange);
+    }
+</script>

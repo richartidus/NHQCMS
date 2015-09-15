@@ -82,6 +82,8 @@
     <Compile Include="DocumentService\Enums\ChangeProposalType.cs" />
     <Compile Include="DocumentService\IDocumentCreator.cs" />
     <Compile Include="DocumentService\XDocumentExtensions.cs" />
+    <Compile Include="PermissionService\Exceptions\OriginatorPermissionException.cs" />
+    <Compile Include="INotificationService.cs" />
     <Compile Include="PermissionService\RevisionPermissionService.cs" />
     <Compile Include="PermissionService\Exceptions\BasePermissionException.cs" />
     <Compile Include="PermissionService\Exceptions\ReleasabilityPermissionException.cs" />
@@ -97,6 +99,7 @@
     <Compile Include="UserService\AspNet\IUserProfile.cs" />
     <Compile Include="UserService\AspNet\MembershipUserHelper.cs" />
     <Compile Include="UserService\AspNet\UserProfile.cs" />
+    <Compile Include="UserService\Exceptions\GroupAccountExistsException.cs" />
     <Compile Include="UserService\Exceptions\UserNotLoggedInException.cs" />
     <Compile Include="UserService\SystemUser.cs" />
   </ItemGroup>

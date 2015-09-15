@@ -1,16 +1,21 @@
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Nato.Cms.Domain.Repositories.Extensions;
+using System.Diagnostics;
+using System.Data.Common;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -30,17 +35,16 @@ namespace Nato.Cms.App.Web.Controllers
             var returnable = default(ActionResult);
             if (!AreAllMeetingActionsClosed(id) || !HasANewMeetingBeenOpened(id))
             {
-                var url = "/CloseMeeting/CloseMeeting/" + id;
-                returnable = new RedirectResult(url, false);
+                returnable = RedirectToAction("CloseMeeting", new { id = id });
             }
             else
             {
                 var viewModel = new CloseMeetingViewModel
                 {
                     Error = new List<string>(),
-                    Meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault(),
+                    Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id),
                     EndDate = DateTime.Today.ToShortDateString(),
-                    VotingPeriod = GetRepository<VotingPeriod>().Get(vp => vp.Meeting.Id == id).FirstOrDefault()
+                    VotingPeriod = GetRepository<VotingPeriod>().Get().FirstOrDefault(vp => vp.Meeting.Id == id)
                 };
                 returnable = View(viewModel);
             }
@@ -58,47 +62,52 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroup("MeetingId", GroupIdSource.MeetingId, Account.Roles.Manager)]
         public ActionResult Close(CloseMeetingViewModel viewModel)
         {
-            var oldMeeting = viewModel.Id;
+            var oldMeeting = viewModel.MeetingId;
             viewModel.Error = new List<string>();
-            viewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == viewModel.Id).FirstOrDefault();
+            viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.MeetingId);
             var result = default(ActionResult);
-
-            try
+            viewModel.VotingPeriodStartDate = viewModel.Meeting.End.AddDays(1).ToShortDateString();
+            if (GetListOfChangeProposalsWithNoMovements(viewModel.Meeting).Any())
             {
-                SetVotingPeriodEndDate(oldMeeting, viewModel.EndDate);
-
-                try
-                {
-                    CopyOverChangeProposalsToNewMeeting(viewModel.Meeting.Id, viewModel.EndDate);
-
-                    CreateNewMeetingAgenda(viewModel.Meeting.Id);
-                    var newMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
-                    viewModel.NewMeetingNumber = newMeeting.Number;
-                    viewModel.NewMeetingId = newMeeting.Id;
-                    viewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == oldMeeting).FirstOrDefault();
-                    viewModel.Meeting.Close();
-                    viewModel.VotingPeriod = GetRepository<VotingPeriod>().Get(v => v.Meeting.Id == oldMeeting).FirstOrDefault();
-                    GetRepository<Meeting>().Save(viewModel.Meeting);
-
-
-                    result = View("Success", viewModel);
-                }
-                catch (Exception)
-                {
-                    viewModel.Error.Add("Change Proposals failed to copy over to the new meeting");
-                    result = View("Close", viewModel);
-                }
+                result = View("CloseMeeting", viewModel);
             }
-            catch (InvalidOperationException)
+            else
             {
-                viewModel.Error.Add("A Voting Period does not exist for the current meeting");
-                result = View("Close", viewModel);
-            }
-            catch (FormatException)
-            {
-                viewModel.Error.Add("The information provided was not valid");
-                viewModel.DateValidationError = true;
-                result = View("Close", viewModel);
+                using (var transaction = GetRepository<Meeting>().BeginTransaction())
+                {
+                    try
+                    {
+                        CopyOverChangeProposalsToNewMeeting(viewModel.Meeting.Id, viewModel.EndDate);
+                        CreateNewMeetingAgenda(viewModel.Meeting.Id);
+                        var newMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
+                        viewModel.NewMeetingNumber = newMeeting.Number;
+                        viewModel.NewMeetingId = newMeeting.Id;
+                        viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == oldMeeting);
+                        viewModel.Meeting.Close();
+                        GetRepository<Meeting>().Save(viewModel.Meeting);
+                        newMeeting.Status = MeetingStatus.Open;
+                        GetRepository<Meeting>().Save(newMeeting);
+                        viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(newMeeting.Id, viewModel.VotingPeriodEndDate, viewModel.VotingPeriodStartDate);
+                        result = View("Success", viewModel);
+                        transaction.Commit();
+                    }
+                    catch (Exception ex)
+                    {
+                        transaction.Rollback();
+                        var logId = Logger.LogUnhandledException(ex);
+                        ModelState.AddModelError(string.Empty, "The system was unable to close the Meeting. If problems persist contact system support. Error reference: " + logId);
+                        var rebuiltViewModel = new CloseMeetingViewModel
+                        {
+                            Error = new List<string>(),
+                            Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.Meeting.Id),
+                            EndDate = DateTime.Today.ToShortDateString(),
+                            VotingPeriod = GetRepository<VotingPeriod>().Get().FirstOrDefault(vp => vp.Meeting.Id == viewModel.Meeting.Id),
+                            ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(viewModel.Meeting)
+                        };
+                        rebuiltViewModel.Error.Add(logId.ToString());
+                        result = View("CloseMeeting", rebuiltViewModel);
+                    }
+                }
             }
 
             return result;
@@ -210,13 +219,24 @@ namespace Nato.Cms.App.Web.Controllers
 
         /// <summary>
         /// Gets the next meeting by selecting the top date from a list of groups meetings.
+        /// Handles the idea of there being many pending meeting for a group.
         /// </summary>
         /// <param name="meetingId">The previous meeting for a group.</param>
         /// <returns>The latest meeting for a group.</returns>
         public Meeting GetGroupsNextMeeting(int meetingId)
         {
-            var group = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault().Group;
-            return GetRepository<Meeting>().Get(m => m.Group.Id == group.Id).OrderByDescending(m => m.Start).First();
+            var returnValue = default(Meeting);
+            GetRepository<Meeting>().Get(m => m.Id == meetingId)
+                .ToList()
+                .ForEach(m =>
+            {
+                returnValue = GetRepository<Meeting>().Get(meeting => meeting.Group.Id == m.Group.Id)
+                    .Where(meeting => meeting.Status == MeetingStatus.Planned)
+                    .OrderBy(meeting => meeting.Start)
+                    .First();
+            });
+
+            return returnValue;
         }
 
         /// <summary>
@@ -238,52 +258,14 @@ namespace Nato.Cms.App.Web.Controllers
 
             var meeting = GetRepository<Meeting>().Get(meetingId);
 
-            using (var transaction = GetRepository<Movement>().BeginTransaction())
-            {
-                try
-                {
-                    foreach (var changeProposal in activeChangeProposals)
-                    {
-                        var movement = new Movement(changeProposal, changeProposal.CurrentSection(), meeting);
-                        GetRepository<Movement>().Save(movement);
-                    }
-                    transaction.Commit();
-                }
-                catch (Exception)
-                {
-                    transaction.Rollback();
-                    throw;
-                }
-            }
 
+            foreach (var changeProposal in activeChangeProposals)
+            {
+                var movement = new Movement(changeProposal, changeProposal.CurrentSection(), meeting);
+                GetRepository<Movement>().Save(movement);
+            }
         }
 
-        /// <summary>
-        /// Sets the End Date of the Meeting Voting Period.
-        /// </summary>
-        /// <param name="meetingId">The meeting that is being closed.</param>
-        /// <param name="endDate">The date to set the Meeting's Voting Period to.</param>
-        private void SetVotingPeriodEndDate(int meetingId, string endDate)
-        {
-            try
-            {
-                var votingPeriodForMeeting = GetRepository<VotingPeriod>()
-                .Get(vp => vp.Meeting.Id == meetingId)
-                .First();
-                var newEndDate = DateTime.Parse(endDate + " 23:59:59");
-                votingPeriodForMeeting.ChangePeriodEnd(newEndDate);
-                GetRepository<VotingPeriod>().Save(votingPeriodForMeeting);
-            }
-            catch (InvalidOperationException)
-            {
-                throw;
-            }
-            catch (FormatException)
-            {
-                throw;
-            }
-
-        }
 
         /// <summary>
         /// Given a Meeting Id, close a meeting.
@@ -297,30 +279,106 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
         public ActionResult CloseMeeting(int id)
         {
+            var votingPeriodEndDateCalculator = new VotingPeriodEndDateCalculator();
             var viewModel = new CloseMeetingViewModel();
-            viewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
+            var meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id);
+            viewModel.Meeting = meeting;
+            viewModel.MeetingId = meeting.Id;
             viewModel.AllReportActionsClosed = AreAllMeetingActionsClosed(id);
             viewModel.ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
-            viewModel.VotingPeriodExists = DoesVotingPeriodExistForMeeting(id);
+            viewModel.VotingPeriodStartDate = meeting.End.AddDays(1).ToShortDateString();
+            viewModel.ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(meeting);
+
+            var group = meeting.Group;
+            var nextMeeting = GetNextMeeting(group);
+            if (viewModel.ANewMeetingHasBeenOpened)
+            {
+                viewModel.VotingPeriodEndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(nextMeeting.End).ToShortDateString();
+            }
             return View(viewModel);
+        }
+
+        /// <summary>
+        /// Get all the change proposals for the meeting.
+        /// For each change proposal, check that it has a movement record.
+        /// If no movement record is found, throw an exception.
+        /// when this is caught, return false,
+        /// otherwise, return true.
+        /// </summary>
+        /// <param name="meeting">The meeting to check for.</param>
+        /// <returns>True if all change proposals for a meeting have a movement record, otherwise false.</returns>
+        private IEnumerable<ChangeProposal> GetListOfChangeProposalsWithNoMovements(Meeting meeting)
+        {
+            var changeProposalsWithNoMovementsThisMeeting = new List<ChangeProposal>();
+
+            // get the voting period for the meeting
+            var votingPeriodForTheMeeting = GetRepository<VotingPeriod>()
+                .Get(vp => vp.Meeting.Id == meeting.Id)
+                .FirstOrDefault();
+
+            // get all votable change proposals for a meeting
+            var votableChangeProposalsForAMeeting = GetVoteableChangeProposals(votingPeriodForTheMeeting);
+
+            // check all change proposals for a movement record.
+            foreach (var changeProposal in votableChangeProposalsForAMeeting)
+            {
+                var movementsThisMeeting = changeProposal.Movements
+                    .Where(m => m.Meeting.Id == meeting.Id);
+                if (movementsThisMeeting.Count() == 0)
+                    changeProposalsWithNoMovementsThisMeeting.Add(changeProposal);
+            }
+
+            return changeProposalsWithNoMovementsThisMeeting;
         }
 
         /// <summary>
         /// Determined whether a voting period exists for the current meeting.
         /// </summary>
         /// <param name="id">The id of the meeting</param>
+        /// <param name="endDate">The end date of the change proposal.</param>
+        /// <param name="startDate">The start date of the change proposal.</param>
         /// <returns>true if exists, else false</returns>
-        private bool DoesVotingPeriodExistForMeeting(int id)
+        private VotingPeriod CreateVotingPeriodForNextMeeting(int id, string endDate, string startDate)
         {
-            var votingPeriod = GetRepository<VotingPeriod>().Get(vp => vp.Meeting.Id == id);
-            if (votingPeriod.Count() > uint.MinValue)
-            {
-                return true;
-            }
-            else
-            {
-                return false;
-            }
+            var newVotingPeriod = default(VotingPeriod);
+            var start = DateTime.Parse(startDate);
+            var end = DateTime.Parse(endDate);
+            newVotingPeriod = new VotingPeriod(start, end, id);
+
+            newVotingPeriod.ActivatePeriod();
+            GetRepository<VotingPeriod>().Save(newVotingPeriod);
+
+            AddDocumentsToVotingPeriod(newVotingPeriod);
+
+            return newVotingPeriod;
+        }
+
+
+        private void AddDocumentsToVotingPeriod(VotingPeriod votingPeriod)
+        {
+            var voteableChangeProposal = GetVoteableChangeProposals(votingPeriod).ToList();
+            var documentVotingLinks = voteableChangeProposal.Select(cp => new DocumentVotingLink(cp.GetLatestRevision().Id, votingPeriod.Id, votingPeriod.PeriodStart, votingPeriod.PeriodEnd));
+            GetRepository<DocumentVotingLink>().Save(documentVotingLinks);
+
+        }
+
+        private IEnumerable<ChangeProposal> GetVoteableChangeProposals(VotingPeriod votingPeriod)
+        {
+            var voteableChangeProposal = GetRepository<ChangeProposal>()
+               .Get(cp => cp.Revisions.FirstOrDefault().Meeting.Group.Id == votingPeriod.Meeting.Group.Id &&
+                   cp.Revisions.OrderByDescending(r => r.RevisionNumber).FirstOrDefault().Status == RevisionStatus.Approved &&
+                   cp.Movements.OrderByDescending(m => m.MovedTime).ThenByDescending(m => m.Section.MovementOrder).FirstOrDefault().Section.VoteFrom);
+            return voteableChangeProposal;
+        }
+
+        private Meeting GetNextMeeting(Group group)
+        {
+            var nextMeeting = GetRepository<Meeting>()
+                .Get(m => (m.Status == MeetingStatus.Planned) && (m.Group.Id == group.Id))
+                .OrderByDescending(m => m.Start)
+                .FirstOrDefault();
+
+            return nextMeeting;
         }
 
         /// <summary>
@@ -353,19 +411,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>True for a newer meeting being in existence.</returns>
         private bool HasANewMeetingBeenOpened(int id)
         {
-            var newMeetingExists = default(bool);
             var group = GetRepository<Meeting>()
-                .Get(m => m.Id == id).Select(m => m.Group).FirstOrDefault();
-            var currentMeeting = GetRepository<Meeting>()
-                .Get(m => m.Id == id).FirstOrDefault();
-            var currentMeetingEndDate = currentMeeting.End;
-            var meetingsNewerThatCurrent = GetRepository<Meeting>()
-                .Get(m => m.Start >= currentMeetingEndDate && m.Group.Id == group.Id);
-            if (meetingsNewerThatCurrent.Count() > uint.MinValue)
-            {
-                newMeetingExists = true;
-            }
-            return newMeetingExists;
+                .Get().FirstOrDefault(m => m.Id == id)
+                .Group;
+
+            return GetRepository<Meeting>()
+                .Get(m => m.Group.Id == group.Id)
+                .Where(m => m.Status == MeetingStatus.Planned)
+                .Any();
         }
     }
 }

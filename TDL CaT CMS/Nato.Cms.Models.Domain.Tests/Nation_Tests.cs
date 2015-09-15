@@ -101,7 +101,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void SetCommunity_Test()
         {
             var nation = new Nation("Test");
-            var community = new Community("EAPC");
+            var community = new Community("European Atlantic Partnership Council", "EAPC");
 
             nation.Community = community;
 

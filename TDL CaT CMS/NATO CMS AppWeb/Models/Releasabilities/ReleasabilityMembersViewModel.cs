@@ -1,25 +1,12 @@
-using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Releasabilities
 {
     /// <summary>
-    /// View model for the Releasability model
+    /// View model used to represent the members (communities/nations) of a releasability.
     /// </summary>
-    public class ReleasabilityViewModel
+    public class ReleasabilityMembersViewModel
     {
-        /// <summary>
-        /// The ID of the Releasability.
-        /// </summary>
-        public int Id { get; set; }
-
-        /// <summary>
-        /// The name of the Releasability.
-        /// </summary>
-        [Required]
-        public string Name { get; set; }
-
         /// <summary>
         /// List of communities. This is not stored in the actual model.
         /// </summary>
@@ -30,7 +17,10 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public List<LinkedCheckableListTableViewModel> NationsList { get; set; }
 
-        public ReleasabilityViewModel()
+        /// <summary>
+        /// Initialises a new ReleasabilityMembersViewModel.
+        /// </summary>
+        public ReleasabilityMembersViewModel()
         {
             CommunitiesList = new List<CheckableListTableViewModel>();
             NationsList = new List<LinkedCheckableListTableViewModel>();

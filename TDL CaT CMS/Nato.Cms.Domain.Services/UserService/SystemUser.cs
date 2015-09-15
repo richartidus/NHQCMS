@@ -1046,8 +1046,13 @@ namespace Nato.Cms.Domain.Services.UserService
         {
             var currentMembershipUser = GetCurrentMembershipUser(membershipService);
             var currentProfile = GetProfileForMembershipUser(profileService, currentMembershipUser);
-            var currentCmsUser = GetCmsUserByMembershipUser(unitOfWork.GetRepository<User>(), currentMembershipUser);
             
+            var currentCmsUser = GetCmsUserByMembershipUser(unitOfWork.GetRepository<User>(), currentMembershipUser);
+            if (currentCmsUser == null)
+            {
+                throw new NullReferenceException("User is logged in to ASP.NET membership but could not be found within the CMS database.");
+            }
+
             var currentUser = new SystemUser(currentMembershipUser, currentProfile, currentCmsUser, unitOfWork);
             return currentUser;
         }
@@ -1164,6 +1169,12 @@ namespace Nato.Cms.Domain.Services.UserService
             };
 
             return propertyKeys;
+        }
+
+        public bool CanCollaborateOnDocument(Document document)
+        {
+            return IsActiveInGroup(document.SubmittedTo()) &&
+                   ParticipatingEntity.Equals(document.Originator);
         }
     }
 }

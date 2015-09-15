@@ -6,6 +6,11 @@ namespace Nato.Cms.App.Web.Models
     public class CheckableListTableViewModel
     {
         /// <summary>
+        /// Member variable for <see cref="Forced"/>.
+        /// </summary>
+        private bool m_forced;
+
+        /// <summary>
         /// Id number to use as the checkbox value
         /// </summary>
         public int Id { get; set; }
@@ -19,5 +24,22 @@ namespace Nato.Cms.App.Web.Models
         /// Whether the checkbox is checked or not
         /// </summary>
         public bool Checked { get; set; }
+
+        /// <summary>
+        /// Whether the option is forced to be selected.
+        /// Setting this to true also sets the Checked property to true.
+        /// </summary>
+        public bool Forced {
+            get { return m_forced; }
+            set
+            {
+                if (value)
+                {
+                    Checked = true;
+                }
+
+                m_forced = value;
+            }
+        }
     }
 }

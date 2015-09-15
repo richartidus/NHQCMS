@@ -1,4 +1,3 @@
-using BusinessLogicLayer.Reporting.WordDocumentGeneration.MovementRecord;
 using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Models.Domain.Interfaces;
@@ -19,33 +18,17 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord
         /// Generates a standard AI Status word document
         /// </summary>
         /// <returns></returns>
-        public static MovementRecordWordDocument GenerateStandardWordDocument(XDocument movementRecordReportXml, Group group)
+        public static MovementRecordWordDocument GenerateStandardWordDocument(XDocument movementRecordReportXml, Group group, string releasability)
         {
             string fileName = DetermineWordFileName(movementRecordReportXml, group);
             WordprocessingDocumentFacade document = new WordprocessingDocumentFacade();
             IMovementRecordSubmissionWriter subWriter = new StandardMovementRecordSubmissionWriter(movementRecordReportXml);
             IMovementRecordDLCPWriter dlcpWriter = new StandardMovementRecordDLCPWriter();
             MovementRecordDocumentBodyWriter bodyWriter = new MovementRecordDocumentBodyWriter(subWriter, dlcpWriter);
-            MovementRecordWordDocument returnDocument = new MovementRecordWordDocument(fileName, document, bodyWriter);
+            MovementRecordWordDocument returnDocument = new MovementRecordWordDocument(fileName, releasability, document, bodyWriter);
             returnDocument.WriteMovementRecord(movementRecordReportXml);
             return returnDocument;
         }
-
-        /// <summary>
-        /// Generates an AI status document suitable for the zip archive containing all hyperlinks
-        /// </summary>
-        /// <returns></returns>
-        //public static MovementRecordWordDocument GenerateZipArchiveWordDocument(XDocument movementRecordReportXml, Dictionary<string, string> zipFileResourceLocations)
-        //{
-        //    string fileName = DetermineWordFileName(movementRecordReportXml);
-        //    WordprocessingDocumentFacade document = new WordprocessingDocumentFacade();
-        //    IMovementRecordSubmissionWriter subWriter = new HyperlinkedMovementRecordSubmissionWriter(movementRecordReportXml, zipFileResourceLocations, document);
-        //    IMovementRecordDLCPWriter dlcpWriter = new HyperlinkedMovementRecordDLCPWriter(zipFileResourceLocations, document);
-        //    MovementRecordDocumentBodyWriter bodyWriter = new MovementRecordDocumentBodyWriter(subWriter, dlcpWriter);
-        //    MovementRecordWordDocument returnDocument = new MovementRecordWordDocument(fileName, document, bodyWriter);
-        //    returnDocument.WriteMovementRecord(movementRecordReportXml);
-        //    return returnDocument;
-        //}
 
         /// <summary>
         /// Determines what the file name should be based on the xml report supplied

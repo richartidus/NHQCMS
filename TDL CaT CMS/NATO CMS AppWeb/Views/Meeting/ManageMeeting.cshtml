@@ -30,5 +30,16 @@ else
 
 @Html.ActionLink("Movement Record", "MovementRecord", "MovementRecord", new { id = @Model.MeetingId }, new { @class = "btn btn-sm btn-primary" })
 
+@Html.ActionLink("Action Item Status List", "ActionItemStatusList", "ActionItemStatus", new { groupId = @Model.Meeting.Group.Id }, new { @class = "btn btn-sm btn-primary" })
+
+@Html.ActionLink("Meeting Submission Log", "Log", "SubmissionLog", new { id = @Model.MeetingId }, new { @class = "btn btn-sm btn-primary" })
+
+
 <h3>Additional</h3>
 @Html.ActionLink("Zip Folder", "GenerateMeetingZipFolder", "MeetingFile", new { id = @Model.MeetingId }, new { @class = "btn btn-sm btn-success" })
+
+<h3>Close Meeting</h3>
+@if (Model.IsAgendaClosedAndAgreed)
+{
+    @Html.ActionLink("Close Meeting", "CloseMeeting", "CloseMeeting", new { id = Model.MeetingId }, new { @class = "btn btn-danger" })
+}
