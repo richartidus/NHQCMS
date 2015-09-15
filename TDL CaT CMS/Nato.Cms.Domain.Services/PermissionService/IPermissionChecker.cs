@@ -18,10 +18,11 @@ namespace Nato.Cms.Domain.Services.PermissionService
         void RequirePermission(Account account, Permission permission);
 
         /// <summary>
-        /// Checks if the user has the passed permission.
+        /// Checks if the account has the passed permission.
         /// </summary>
+        /// <param name="account">The account to check permissions for.</param>
         /// <param name="permission">The permission to check for.</param>
         /// <returns>True if the user has permission, false otherwise.</returns>
-        bool HasPermission(Permission permission);
+        bool HasPermission(Account account, Permission permission);
     }
 }
