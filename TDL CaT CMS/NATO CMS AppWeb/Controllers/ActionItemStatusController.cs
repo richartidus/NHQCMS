@@ -79,7 +79,13 @@ namespace Nato.Cms.App.Web.Controllers
             return (Json(GenerateDocumentViewModel(filter), JsonRequestBehavior.AllowGet));
         }
 
-        public ActionResult ActionItemStatusList(int groupId)
+        /// <summary>
+        /// Return the current meeting number
+        /// </summary>
+        /// <param name="groupId">GroupID to return current meeting number for</param>
+        /// <returns>Current meeting number for the group supplied</returns>
+         [RequireUserInGroup("groupId", GroupIdSource.GroupId)]
+        public int GetCurrentMeetingIdForGroup(int groupId)
         {
             var newestMeetingForGroup = GetRepository<Meeting>().Get(m => m.Group.Id == groupId).Select(m => m.Start).Max();
 
@@ -87,6 +93,15 @@ namespace Nato.Cms.App.Web.Controllers
                 .Get(m => m.Group.Id == groupId)
                 .Where(m => m.Start == newestMeetingForGroup)
                 .FirstOrDefault().Id;
+
+            Int32.TryParse(meetingId.ToString(),out meetingId);
+
+            return meetingId;
+        }
+
+        public ActionResult ActionItemStatusList(int groupId)
+        {
+            var meetingId = GetCurrentMeetingIdForGroup(groupId);
             return RedirectToAction("Index", "ActionItemStatus", new { id = meetingId });
         }
 
@@ -100,11 +115,25 @@ namespace Nato.Cms.App.Web.Controllers
         [EnforceManageMeetingReleasability("id")]
         public ActionResult Index(int id)
         {
+            var actionItemListViewModel = GetActionItems(id);
+            return View("Index", actionItemListViewModel);
+        }
+
+        /// <summary>
+        /// Public method for retrieving a list of outstanding Action Items. 
+        /// Created for accessing in other controllers
+        /// </summary>
+        /// <param name="id">The Meeting Id to retrieve action items for</param>
+        /// <returns>An ActionItemListView Model of outstanding Action Items </returns>
+        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
+        [EnforceManageMeetingReleasability("id")]
+        public ActionItemListViewModel GetActionItems(int id)
+        {
             DetermineUser(id);
             var currentMeeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
             var actionItemsForMeeting = GetAllActionItemsForGivenMeeting(id);
             var actionItemListViewModel = CreateActionItemListViewModel(actionItemsForMeeting, currentMeeting.Group.Id);
-            
+
             if (currentMeeting != null)
             {
                 var meetingNumber = currentMeeting.Number;
@@ -112,7 +141,7 @@ namespace Nato.Cms.App.Web.Controllers
                 actionItemListViewModel.DocumentTitle = NumberOrdinal.Ordinal(meetingNumber) + " " + meetingGroup;
                 actionItemListViewModel.ParticipatingEntity = GetCurrentUser().ParticipatingEntity.Abbreviation;
             }
-            return View("Index", actionItemListViewModel);
+            return actionItemListViewModel;
         }
 
         [RequireUserInGroup("ActionItemId", GroupIdSource.ActionItemId, Account.Roles.HeadOfDelegation)]

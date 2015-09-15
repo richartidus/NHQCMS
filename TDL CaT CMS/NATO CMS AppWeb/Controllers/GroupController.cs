@@ -305,6 +305,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
+            
             HomeGroupModel homeModel;
             var homeGroupRepo = GetRepository<HomeGroupModel>();
             var group = GetRepository<Group>().Get(id);
@@ -326,8 +327,11 @@ namespace Nato.Cms.App.Web.Controllers
                 homeGroupRepo.Save(homeModel);
             }
             var viewModel = HomeViewHelper.ConvertToViewModel(homeModel);
+            var actionController = new ActionItemStatusController(this.Logger, this.UnitOfWork, this.MembershipService, this.ProfileService);
+            var currentMeetingID = actionController.GetCurrentMeetingIdForGroup(id);
+            var actionItemsViewModel = actionController.GetActionItems(currentMeetingID);
 
-
+            viewModel.ActionItems = actionItemsViewModel;
 
             return View("Index", viewModel);
         }
