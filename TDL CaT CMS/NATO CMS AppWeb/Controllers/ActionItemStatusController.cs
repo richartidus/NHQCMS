@@ -87,22 +87,42 @@ namespace Nato.Cms.App.Web.Controllers
          [RequireUserInGroup("groupId", GroupIdSource.GroupId)]
         public int GetCurrentMeetingIdForGroup(int groupId)
         {
-            var newestMeetingForGroup = GetRepository<Meeting>().Get(m => m.Group.Id == groupId).Select(m => m.Start).Max();
+            var meetingId = 0;
+            var meetingsForGroup = GetRepository<Meeting>().Get(m => m.Group.Id == groupId);
+            if (meetingsForGroup.Count() > 0)
+            {
+                var newestMeetingForGroup = meetingsForGroup.Select(m => m.Start).Max();
+                var meeting = GetRepository<Meeting>()
+                    .Get(m => m.Group.Id == groupId)
+                    .Where(m => m.Start == newestMeetingForGroup)
+                    .FirstOrDefault().Id;
 
-            var meetingId = GetRepository<Meeting>()
-                .Get(m => m.Group.Id == groupId)
-                .Where(m => m.Start == newestMeetingForGroup)
-                .FirstOrDefault().Id;
-
-            Int32.TryParse(meetingId.ToString(),out meetingId);
+                Int32.TryParse(meeting.ToString(), out meetingId);
+            }
+            else
+            {
+                throw new ArgumentException("Group has no meetings associated.");
+            }
 
             return meetingId;
         }
 
+        [GroupSideBar("groupId", GroupIdSource.GroupId)]
         public ActionResult ActionItemStatusList(int groupId)
         {
-            var meetingId = GetCurrentMeetingIdForGroup(groupId);
-            return RedirectToAction("Index", "ActionItemStatus", new { id = meetingId });
+            var result = default(ActionResult);
+            var meetingId = 0;
+            try
+            {
+                 meetingId = GetCurrentMeetingIdForGroup(groupId);
+                 result = RedirectToAction("Index", "ActionItemStatus", new { id = meetingId }); 
+            }
+            catch(ArgumentException)
+            {
+                Logger.Info(string.Format("No meetings available for group id {0}", groupId));
+                result = View("Index", null);
+            }
+            return result;
         }
 
         /// <summary>
@@ -115,7 +135,9 @@ namespace Nato.Cms.App.Web.Controllers
         [EnforceManageMeetingReleasability("id")]
         public ActionResult Index(int id)
         {
-            var actionItemListViewModel = GetActionItems(id);
+          
+               var actionItemListViewModel = GetActionItems(id);
+
             return View("Index", actionItemListViewModel);
         }
 

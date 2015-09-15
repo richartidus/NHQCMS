@@ -8,4 +8,14 @@
 
 @{ Html.RenderPartial("DisplayTemplates/HomeGroupPartialView", Model); }
 
-@{ Html.RenderPartial("~/Views/ActionItemStatus/Index.cshtml", Model.ActionItems);}
+@if (Model.ActionItems != null)
+{
+ Html.RenderPartial("~/Views/ActionItemStatus/Index.cshtml", Model.ActionItems);
+}
+else
+{
+    <h2>Meeting Action Item Status List</h2>
+    <p>There are no meetings associated with the group.</p>
+}
+
+

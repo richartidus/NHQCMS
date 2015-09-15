@@ -328,12 +328,20 @@ namespace Nato.Cms.App.Web.Controllers
             }
             var viewModel = HomeViewHelper.ConvertToViewModel(homeModel);
             var actionController = new ActionItemStatusController(this.Logger, this.UnitOfWork, this.MembershipService, this.ProfileService);
-            var currentMeetingID = actionController.GetCurrentMeetingIdForGroup(id);
-            var actionItemsViewModel = actionController.GetActionItems(currentMeetingID);
-            actionItemsViewModel.HomeScreenView = true;
+            try
+            {
+                var currentMeetingID = actionController.GetCurrentMeetingIdForGroup(id);
+                var actionItemsViewModel = actionController.GetActionItems(currentMeetingID);
+                actionItemsViewModel.HomeScreenView = true;
 
-            viewModel.ActionItems = actionItemsViewModel;
+                viewModel.ActionItems = actionItemsViewModel;
 
+            }
+            catch(ArgumentException ex)
+            {
+                Logger.Info(string.Format("No meetings available for group id {0}", id));
+                viewModel.ActionItems = null;
+            }
             return View("Index", viewModel);
         }
 
