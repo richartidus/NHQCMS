@@ -456,7 +456,7 @@ namespace Nato.Cms.App.Web.Controllers
         private static RevisionVotingPeriodViewModel ConvertToRevisionVotingPeriodViewModel(DocumentVotingLink dvl)
         {
             var document = dvl.Revision.Document as ChangeProposal;
-            var proposalNumber = string.Format("{0}-R{1}", document.DocumentNumberBase, dvl.Revision.RevisionNumber);
+            var proposalNumber = dvl.Revision.DocumentNumberForRevision;
             return new RevisionVotingPeriodViewModel()
             {
                 Id = dvl.Revision.Id,
