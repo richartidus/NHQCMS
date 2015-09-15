@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Nato.Cms.Domain.Services.PermissionService.Enums
+namespace Nato.Cms.Models.Domain.Enums
 {
     /// <summary>
     /// All permissions within the CMS.

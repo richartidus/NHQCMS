@@ -96,6 +96,7 @@
     <Compile Include="ConfigurationItemEdition.cs" />
     <Compile Include="DocumentType.cs" />
     <Compile Include="Enums\MeetingStatus.cs" />
+    <Compile Include="Enums\Permission.cs" />
     <Compile Include="Enums\SectionCode.cs" />
     <Compile Include="Exceptions\CannotCommentOnDraftException.cs" />
     <Compile Include="Exceptions\CannotReviseDocumentException.cs" />
