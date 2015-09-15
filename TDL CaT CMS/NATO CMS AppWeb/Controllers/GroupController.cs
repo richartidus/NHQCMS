@@ -20,6 +20,7 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
+using Nato.Cms.Common.Helpers;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -654,7 +655,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     GroupId = group.Id,
                     GroupName = group.Name,
-                    UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute))
+                    UserTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute))
                 };
 
                 result = View("JoinRequest", viewModel);
@@ -739,7 +740,7 @@ namespace Nato.Cms.App.Web.Controllers
             var group = GetRepository<Group>().Get(model.GroupId);
 
             model.GroupName = group.Name;
-            model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
+            model.UserTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
 
             return model;
         }

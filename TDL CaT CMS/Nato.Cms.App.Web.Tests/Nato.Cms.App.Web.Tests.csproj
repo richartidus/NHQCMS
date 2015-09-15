@@ -116,7 +116,7 @@
     <Compile Include="AspNetMembership\MembershipUserHelper_Tests.cs" />
     <Compile Include="Filters\GlobalActionLogFilterAttribute_Tests.cs" />
     <Compile Include="Filters\UnhandledExceptionLogFilterAttribute_Tests.cs" />
-    <Compile Include="Helpers\EnumHelper_Tests.cs" />
+    <Compile Include="Helpers\WebEnumHelper_Tests.cs" />
     <Compile Include="Filters\SharePointAuthorizeFilter_Tests.cs" />
     <Compile Include="NatoAgencyControllerTests.cs" />
     <Compile Include="MainViewControllerTests.cs" />
@@ -147,6 +147,10 @@
     <ProjectReference Include="..\NATO CMS AppWeb\Nato.Cms.App.Web.csproj">
       <Project>{3ae3988b-a593-473c-a248-174a3d4864c6}</Project>
       <Name>Nato.Cms.App.Web</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Common.Tests\Nato.Cms.Common.Tests.csproj">
+      <Project>{0F905847-DEE0-443A-A4E2-B203A7B3F027}</Project>
+      <Name>Nato.Cms.Common.Tests</Name>
     </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
       <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>

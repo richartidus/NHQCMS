@@ -169,7 +169,7 @@ namespace Nato.Cms.App.Web.Controllers
             var pendingSupportStaffApprovals = GetPendingSupportStaff(currentUser);
 
             var model = new PendingAccountsViewModel(pendingHoDAccounts, pendingManagerAccounts, pendingSupportStaffApprovals);
-            model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
+            model.UserTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
             return View("Pending", model);
         }
 

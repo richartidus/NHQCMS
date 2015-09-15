@@ -54,7 +54,7 @@ else
             </p>
             @foreach (var account in Model.PendingHoDApprovals)
             {
-                var requestedRole = Nato.Cms.App.Web.Helpers.EnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Account.Roles>(account.Role);
+                var requestedRole = Nato.Cms.App.Web.Helpers.WebEnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Account.Roles>(account.Role);
                 using (Html.BeginForm())
                 {
                     @Html.AntiForgeryToken()
@@ -200,7 +200,7 @@ else
             </p>
             @foreach (var account in Model.PendingManagerApprovals)
             {
-                var requestedRole = Nato.Cms.App.Web.Helpers.EnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Account.Roles>(account.Role);
+                var requestedRole = Nato.Cms.App.Web.Helpers.WebEnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Account.Roles>(account.Role);
                 using (Html.BeginForm())
                 {
                     @Html.AntiForgeryToken()
@@ -354,7 +354,7 @@ else
             </p>
             @foreach (var account in Model.PendingSupportStaffApprovals)
             {
-                var requestedRole = Nato.Cms.App.Web.Helpers.EnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Account.Roles>(account.Role);
+                var requestedRole = Nato.Cms.App.Web.Helpers.WebEnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Account.Roles>(account.Role);
                 using (Html.BeginForm())
                 {
                     @Html.AntiForgeryToken()
