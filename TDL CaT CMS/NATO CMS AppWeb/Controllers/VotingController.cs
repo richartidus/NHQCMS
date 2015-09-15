@@ -523,19 +523,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Convert to the data model required for voting against a document
         /// </summary>
-        private VotingDocumentData ConvertToDocumentData(Revision doc)
+        private VotingDocumentData ConvertToDocumentData(Revision revision)
         {
-            Movement movement = GetRepository<Movement>().Get(history => history.ChangeProposal.Id == doc.Document.Id)
+            Movement movement = GetRepository<Movement>().Get(history => history.ChangeProposal.Id == revision.Document.Id)
                     .Last();
-            string extension = !doc.File.Type.Id.Equals(0) ? GetRepository<FileType>().Get(fileType => fileType.Id == doc.File.Type.Id).First().Extension : string.Empty;
+            
             VotingDocumentData data = new VotingDocumentData
             {
-                DocId = doc.Id,
+                DocId = revision.Id,
                 SectionId = movement.Section.Id,
                 Section = movement.Section.Name,
-                Name = doc.File.Name.Replace(extension, string.Empty),
+                Name = revision.DocumentNumberForRevision,
                 MoveOrder = movement.Section.MovementOrder,
-                DocumentTitle = doc.Document.Title
+                DocumentTitle = revision.Document.Title
             };
 
             return data;
