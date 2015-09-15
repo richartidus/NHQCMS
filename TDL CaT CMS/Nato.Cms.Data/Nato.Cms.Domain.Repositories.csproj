@@ -712,6 +712,10 @@
     <Compile Include="Migrations\201508261051092_Add-Collaborators-To-Collaboration.Designer.cs">
       <DependentUpon>201508261051092_Add-Collaborators-To-Collaboration.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201509151413006_AddGlobalPermission.cs" />
+    <Compile Include="Migrations\201509151413006_AddGlobalPermission.Designer.cs">
+      <DependentUpon>201509151413006_AddGlobalPermission.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -792,6 +796,7 @@
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
     <Compile Include="ModelMapping\FileMap.cs" />
     <Compile Include="ModelMapping\ChangeProposalGroupMapping.cs" />
+    <Compile Include="ModelMapping\GlobalPermissionMap.cs" />
     <Compile Include="ModelMapping\PaperMap.cs" />
     <Compile Include="ModelMapping\HomeGroupModelMap.cs" />
     <Compile Include="ModelMapping\HomePageLinkMap.cs" />
@@ -1396,6 +1401,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201508260929394_AddStatusToMeeting.resx">
       <DependentUpon>201508260929394_AddStatusToMeeting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201509151413006_AddGlobalPermission.resx">
+      <DependentUpon>201509151413006_AddGlobalPermission.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
