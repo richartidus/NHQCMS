@@ -7,13 +7,13 @@ namespace Nato.Cms.Data.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.1-30610")]
-    public sealed partial class VotingAssociation : IMigrationMetadata
+    public sealed partial class votingAssociationEndDate : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(VotingAssociation));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(votingAssociationEndDate));
         
         string IMigrationMetadata.Id
         {
-            get { return "201509151234229_VotingAssociation"; }
+            get { return "201509151405462_votingAssociationEndDate"; }
         }
         
         string IMigrationMetadata.Source

@@ -22,6 +22,11 @@
         @Html.EditorFor(model => model.EndDate)
     </div>
 
+    <div class="form-group">
+        @Html.LabelFor(model => model.VotingAssociationEndDate)
+        @Html.EditorFor(model => model.VotingAssociationEndDate)
+    </div>
+
     <button class="btn btn-primary">Open Meeting</button>
 }
 
@@ -29,5 +34,8 @@
     (function () {
         $("#EndDate").datepicker({ minDate: '@Model.StartDate', dateFormat: "dd/mm/yy" })
         $('#EndDate').addClass("form-control");
+
+        $("#VotingAssociationEndDate").datepicker({ minDate: '@Model.StartDate', dateFormat: "dd/mm/yy" })
+        $('#VotingAssociationEndDate').addClass("form-control");
     }());
 </script>

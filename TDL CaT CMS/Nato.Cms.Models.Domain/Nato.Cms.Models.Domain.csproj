@@ -159,7 +159,6 @@
     <Compile Include="User.cs" />
     <Compile Include="Notification.cs" />
     <Compile Include="Account.cs" />
-    <Compile Include="VotingAssociation.cs" />
     <Compile Include="VotingHistory.cs" />
     <Compile Include="VotingPeriod.cs" />
     <Compile Include="WordDocumentGeneration\ActionItemStatusDocument\AiStatusListWordDocument.cs" />

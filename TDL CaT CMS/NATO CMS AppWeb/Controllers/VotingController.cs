@@ -479,8 +479,15 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 List<int> addToVotePeriod = model.Where(m => m.AddToVotes).Select(m => m.DocId).ToList();
                 VotingPeriod activePeriod = GetRepository<VotingPeriod>().Get().First(v => v.Active && v.Meeting.GroupId.Equals(groupId));
-                List<DocumentVotingLink> docLinks = addToVotePeriod.Select(docId => new DocumentVotingLink(docId, activePeriod.Id, activePeriod.PeriodEnd)).ToList();
-                GetRepository<DocumentVotingLink>().Save(docLinks);
+                List<DocumentVotingLink> docLinks = addToVotePeriod
+                    .Select(revisionId =>
+                        new DocumentVotingLink(revisionId, activePeriod.Id, activePeriod.PeriodEnd) 
+                        { 
+                            Revision = GetRepository<Revision>().Get(revisionId)
+                        })
+                        .ToList();
+                
+                GetRepository<DocumentVotingLink>().Save(docLinks, activePeriod);
                 view = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = activePeriod.Meeting.Group.Id });
             }
 

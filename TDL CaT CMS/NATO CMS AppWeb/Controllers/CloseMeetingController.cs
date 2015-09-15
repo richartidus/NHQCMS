@@ -89,15 +89,6 @@ namespace Nato.Cms.App.Web.Controllers
                         GetRepository<Meeting>().Save(newMeeting);
                         viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(newMeeting.Id, viewModel.VotingPeriodEndDate, viewModel.VotingPeriodStartDate);
                         result = View("Success", viewModel);
-
-                        var votingAssociationEndDate = DateTime.Parse(viewModel.VotingAssociationEndDate).AddDays(1).AddSeconds(-1);
-                        var votingAssociation = new VotingAssociation
-                        {
-                            Meeting = newMeeting,
-                            VotingAssociationDate = votingAssociationEndDate
-                        };
-                        GetRepository<VotingAssociation>().Save(votingAssociation);
-
                         transaction.Commit();
                     }
                     catch (Exception ex)
@@ -354,7 +345,8 @@ namespace Nato.Cms.App.Web.Controllers
             var newVotingPeriod = default(VotingPeriod);
             var start = DateTime.Parse(startDate);
             var end = DateTime.Parse(endDate);
-            newVotingPeriod = new VotingPeriod(start, end, id);
+            var votingAssociationEndDate = end.AddDays(1).AddSeconds(-1);
+            newVotingPeriod = new VotingPeriod(start, end, votingAssociationEndDate, id);
 
             newVotingPeriod.ActivatePeriod();
             GetRepository<VotingPeriod>().Save(newVotingPeriod);
@@ -369,7 +361,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var voteableChangeProposal = GetVoteableChangeProposals(votingPeriod).ToList();
             var documentVotingLinks = voteableChangeProposal.Select(cp => new DocumentVotingLink(cp.GetLatestRevision().Id, votingPeriod.Id, votingPeriod.PeriodStart, votingPeriod.PeriodEnd));
-            GetRepository<DocumentVotingLink>().Save(documentVotingLinks);
+            GetRepository<DocumentVotingLink>().Save(documentVotingLinks, votingPeriod);
 
         }
 

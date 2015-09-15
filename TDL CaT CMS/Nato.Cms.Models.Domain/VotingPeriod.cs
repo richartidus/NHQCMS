@@ -11,6 +11,11 @@ namespace Nato.Cms.Models.Domain
         [DisplayName("Period End")]
         public DateTime PeriodEnd { get; private set; }
 
+        /// <summary>
+        /// The cut-off date for a document being allowed into a Meeting's Voting Period.
+        /// </summary>
+        public virtual DateTime VotingAssociationDate { get; private set; }
+
         public bool Active { get; private set; }
 
         [ForeignKey("Meeting")]
@@ -18,10 +23,11 @@ namespace Nato.Cms.Models.Domain
 
         protected VotingPeriod() { }
 
-        public VotingPeriod(DateTime start, DateTime end, int meetingId) 
+        public VotingPeriod(DateTime start, DateTime end, DateTime votingAssociationDate, int meetingId) 
         {
             PeriodStart = start;
             PeriodEnd = end;
+            VotingAssociationDate = votingAssociationDate;
             MeetingId = meetingId;
         }
 
