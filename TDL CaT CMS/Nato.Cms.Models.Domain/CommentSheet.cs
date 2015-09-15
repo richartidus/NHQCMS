@@ -33,11 +33,20 @@ namespace Nato.Cms.Models.Domain
       
         }
 
+        /// <summary>
+        /// Conducts additional checks on whether a new revision of the comment sheet can be made
+        /// </summary>
+        /// <param name="meetingToBeRaisedAt"></param>
         protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
         {
             //TODO: Additional checks required
         }
 
+        /// <summary>
+        /// Gets document number of comment sheet for a specified revision
+        /// </summary>
+        /// <param name="revisionNumber">Revision number</param>
+        /// <returns>Document number</returns>
         protected override string GetDocumentNumberForRevision(int revisionNumber)
         {
             var documentNumber= DocumentNumberBase;
