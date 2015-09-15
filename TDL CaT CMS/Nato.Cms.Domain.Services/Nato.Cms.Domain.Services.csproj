@@ -82,9 +82,11 @@
     <Compile Include="DocumentService\Enums\ChangeProposalType.cs" />
     <Compile Include="DocumentService\IDocumentCreator.cs" />
     <Compile Include="DocumentService\XDocumentExtensions.cs" />
-    <Compile Include="PermissionService\Enums\Permission.cs" />
     <Compile Include="PermissionService\Exceptions\OriginatorPermissionException.cs" />
     <Compile Include="INotificationService.cs" />
+    <Compile Include="PermissionService\Exceptions\RolePermissionException.cs" />
+    <Compile Include="PermissionService\IPermissionChecker.cs" />
+    <Compile Include="PermissionService\PermissionChecker.cs" />
     <Compile Include="PermissionService\RevisionPermissionService.cs" />
     <Compile Include="PermissionService\Exceptions\BasePermissionException.cs" />
     <Compile Include="PermissionService\Exceptions\ReleasabilityPermissionException.cs" />

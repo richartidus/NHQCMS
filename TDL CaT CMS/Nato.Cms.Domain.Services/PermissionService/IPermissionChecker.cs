@@ -1,5 +1,6 @@
-using Nato.Cms.Domain.Services.PermissionService.Enums;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Services.PermissionService
 {
@@ -11,9 +12,10 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// <summary>
         /// Requires the user to have the passed permission.
         /// </summary>
+        /// <param name="account">The account to check permissions for.</param>
         /// <param name="permission">The permission the user must have.</param>
         /// <exception cref="BasePermissionException">Thrown if the user does not have permission.</exception>
-        void RequirePermission(Permission permission);
+        void RequirePermission(Account account, Permission permission);
 
         /// <summary>
         /// Checks if the user has the passed permission.

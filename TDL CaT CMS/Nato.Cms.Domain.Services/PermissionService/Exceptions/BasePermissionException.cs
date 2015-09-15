@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Exceptions
         /// <summary>
         /// Exception thrown when user requests a document they do not have permission for.
         /// </summary>
-        protected BasePermissionException(string message) : base(message) { }
+        public BasePermissionException(string message) : base(message) { }
 
         protected BasePermissionException(SerializationInfo info, StreamingContext context)
             : base(info, context) { }
