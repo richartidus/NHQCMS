@@ -89,6 +89,15 @@ namespace Nato.Cms.App.Web.Controllers
                         GetRepository<Meeting>().Save(newMeeting);
                         viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(newMeeting.Id, viewModel.VotingPeriodEndDate, viewModel.VotingPeriodStartDate);
                         result = View("Success", viewModel);
+
+                        var votingAssociationEndDate = DateTime.Parse(viewModel.VotingAssociationEndDate).AddDays(1).AddSeconds(-1);
+                        var votingAssociation = new VotingAssociation
+                        {
+                            Meeting = newMeeting,
+                            VotingAssociationDate = votingAssociationEndDate
+                        };
+                        GetRepository<VotingAssociation>().Save(votingAssociation);
+
                         transaction.Commit();
                     }
                     catch (Exception ex)
@@ -293,7 +302,9 @@ namespace Nato.Cms.App.Web.Controllers
             var nextMeeting = GetNextMeeting(group);
             if (viewModel.ANewMeetingHasBeenOpened)
             {
-                viewModel.VotingPeriodEndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(nextMeeting.End).ToShortDateString();
+                var votingPeriodEnd = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(nextMeeting.End);
+                viewModel.VotingPeriodEndDate = votingPeriodEnd.ToShortDateString();
+                viewModel.VotingAssociationEndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(votingPeriodEnd).ToShortDateString();
             }
             return View(viewModel);
         }
