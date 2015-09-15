@@ -28,10 +28,11 @@ namespace Nato.Cms.Domain.Services.PermissionService
         }
 
         /// <summary>
-        /// Checks if an account has a specific permission.
+        /// Requires the account to have the passed permission.
         /// </summary>
-        /// <param name="account">The account to check.</param>
-        /// <param name="permission">The permission to check for.</param>
+        /// <param name="account">The account to check permissions for.</param>
+        /// <param name="permission">The permission the account must have.</param>
+        /// <exception cref="RolePermissionException">Thrown if the accounts role does not have permission.</exception>
         public void RequirePermission(Account account, Permission permission)
         {
             if (!m_globalPermissionRepository.RolePermissionExists(account.Role, permission))
@@ -43,7 +44,13 @@ namespace Nato.Cms.Domain.Services.PermissionService
             }
         }
 
-        public bool HasPermission(Permission permission)
+        /// <summary>
+        /// Checks if the account has the passed permission.
+        /// </summary>
+        /// <param name="account">The account to check permissions for.</param>
+        /// <param name="permission">The permission to check for.</param>
+        /// <returns>True if the account has permission, false otherwise.</returns>
+        public bool HasPermission(Account account, Permission permission)
         {
             throw new NotImplementedException();
         }
