@@ -5,6 +5,9 @@ using System.Reflection;
 
 namespace Nato.Cms.Common.Helpers
 {
+    /// <summary>
+    /// Helper methods for working with enums.
+    /// </summary>
     public static class EnumHelper
     {
         /// <summary>
