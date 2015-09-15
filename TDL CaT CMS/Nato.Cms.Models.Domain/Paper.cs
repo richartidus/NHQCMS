@@ -35,6 +35,10 @@ namespace Nato.Cms.Models.Domain
             return Title == DocumentNumberBase;
         }
 
+        /// <summary>
+        /// Conducts additional checks on whether a paper can be revised 
+        /// </summary>
+        /// <param name="meetingToBeRaisedAt">Meeting to be raised at</param>
         protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
         {
             if (GetRevision(0) != null)
@@ -46,12 +50,21 @@ namespace Nato.Cms.Models.Domain
             }
         }
 
+        /// <summary>
+        /// Determines if this document was raised at the specified meeting
+        /// </summary>
+        /// <param name="meetingToBeRaisedAt">Meeting to check</param>
+        /// <returns>Result of querry</returns>
         private bool NewRevisionMeetingSameAsRevisionZero(Meeting meetingToBeRaisedAt)
         {
             return meetingToBeRaisedAt.Equals(GetRevision(0).Meeting);
         }
 
-
+        /// <summary>
+        /// Returns the document number for a specific revision
+        /// </summary>
+        /// <param name="revisionNumber">Revision number</param>
+        /// <returns>Document number</returns>
         protected override string GetDocumentNumberForRevision(int revisionNumber)
         {
             var documentNumber = string.Format("{0}-{1}", DocumentNumberBase, Title);
