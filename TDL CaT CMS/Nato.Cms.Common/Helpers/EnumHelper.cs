@@ -42,14 +42,7 @@ namespace Nato.Cms.Common.Helpers
         public static bool CheckIfAttributeExistsOnField(FieldInfo fieldInfo, Type attributeType)
         {
             var attributesMatchingPassedType = fieldInfo.GetCustomAttributes(attributeType, false);
-
-            var attributeExists = false;
-            if (attributesMatchingPassedType.Any())
-            {
-                attributeExists = true;
-            }
-
-            return attributeExists;
+            return attributesMatchingPassedType.Any();
         }
 
         /// <summary>
