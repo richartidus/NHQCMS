@@ -107,7 +107,17 @@
                         }
                         else
                         {
-                            @reference.Title
+
+                            if (reference.Status == "Revisited")
+                            {
+                                <span class="theColourRed">
+                                    @reference.Title
+                                </span>
+                            }
+                            else
+                            {
+                                @reference.Title
+                            }
                         }
                         @if (subHeading.FreeText != String.Empty)
                         {
