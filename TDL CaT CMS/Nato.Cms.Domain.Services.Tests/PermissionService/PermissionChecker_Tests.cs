@@ -21,22 +21,43 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         [TestMethod]
         public void RequirePermission_RoleMissingPermission_ThrowsPermissionException()
         {
-            var mockRepository = MockGlobalPermissionRepository(new List<GlobalPermission>());
-            var testAccount = new Account
-            {
-                Role = Account.Roles.User
-            };
+            var mockGlobalPermissionRepository = MockGlobalPermissionRepository(new List<GlobalPermission>());
+            var testAccount = new Account();
 
-            var permissionChecker = new PermissionChecker(mockRepository);
+            var permissionChecker = new PermissionChecker(mockGlobalPermissionRepository);
             try
             {
                 permissionChecker.RequirePermission(testAccount, Permission.ChangeProposalPublish);
                 Assert.Fail("Permission exception not thrown.");
             }
-            catch (BasePermissionException) { } //Expected exception
+            catch (RolePermissionException) { } //Expected exception
         }
 
-        private GenericRepository<GlobalPermission> MockGlobalPermissionRepository(
+        /// <summary>
+        /// Ensures that RequirePermisssion does not throw a permission exception if the account has the permission.
+        /// </summary>
+        [TestMethod]
+        public void RequirePermission_AccountHasPermission_NoPermissionException()
+        {
+            const Account.Roles TEST_ROLE = Account.Roles.User;
+            const Permission TEST_PERMISSION = Permission.ChangeProposalSearch;
+            
+            var mockGlobalPermissionRepository = MockGlobalPermissionRepository(new List<GlobalPermission>
+            {
+                new GlobalPermission(TEST_ROLE, TEST_PERMISSION)
+            });
+            var testAccount = new Account { Role = TEST_ROLE };
+
+            var permissionChecker = new PermissionChecker(mockGlobalPermissionRepository);
+            permissionChecker.RequirePermission(testAccount, TEST_PERMISSION);
+        }
+
+        /// <summary>
+        /// Gets a mock repository of GlobalPermission.
+        /// </summary>
+        /// <param name="samplePermissions">The sample permissions to use in the repository.</param>
+        /// <returns>Mocked repository containing passed permissions.</returns>
+        private static GenericRepository<GlobalPermission> MockGlobalPermissionRepository(
             IEnumerable<GlobalPermission> samplePermissions)
         {
             return RepositoryMockingHelpers
