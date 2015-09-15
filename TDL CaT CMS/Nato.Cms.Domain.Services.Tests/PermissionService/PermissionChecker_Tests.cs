@@ -53,6 +53,40 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         }
 
         /// <summary>
+        /// Ensures that HasPermission returns true if the account has the correct permission.
+        /// </summary>
+        [TestMethod]
+        public void HasPermission_AccountHasPermissions_ReturnsTrue()
+        {
+            const Account.Roles TEST_ROLE = Account.Roles.User;
+            const Permission TEST_PERMISSION = Permission.ChangeProposalSearch;
+
+            var mockGlobalPermissionRepository = MockGlobalPermissionRepository(new List<GlobalPermission>
+            {
+                new GlobalPermission(TEST_ROLE, TEST_PERMISSION)
+            });
+            var testAccount = new Account { Role = TEST_ROLE };
+
+            var permissionChecker = new PermissionChecker(mockGlobalPermissionRepository);
+
+            Assert.IsTrue(permissionChecker.HasPermission(testAccount, TEST_PERMISSION));
+        }
+
+        /// <summary>
+        /// Ensures that HasPermission returns false if the account does not have permission.
+        /// </summary>
+        [TestMethod]
+        public void HasPermission_MissingPermission_ReturnsFalse()
+        {
+            var mockGlobalPermissionRepository = MockGlobalPermissionRepository(new List<GlobalPermission>());
+            var testAccount = new Account();
+
+            var permissionChecker = new PermissionChecker(mockGlobalPermissionRepository);
+            
+            Assert.IsFalse(permissionChecker.HasPermission(testAccount, Permission.ChangeProposalPublish));
+        }
+
+        /// <summary>
         /// Gets a mock repository of GlobalPermission.
         /// </summary>
         /// <param name="samplePermissions">The sample permissions to use in the repository.</param>
