@@ -7,17 +7,16 @@ namespace Nato.Cms.Common.Helpers
 {
     public static class EnumHelper
     {
-
         /// <summary>
         /// Checks to see if the passed attribute exists on the passed value of an enum.
         /// </summary>
-        /// <typeparam name="enumeratingEnum">The type of the enum the enum value belongs to.</typeparam>
+        /// <typeparam name="TEnumeratingEnum">The type of the enum the enum value belongs to.</typeparam>
         /// <param name="enumValue">The enum value to check for an attribute on.</param>
         /// <param name="attributeType">The attribute to check the enum value for.</param>
         /// <returns>True if the enum value has the attribute, false otherwise.</returns>
-        public static bool CheckIfAttributeExistsOnValue<enumeratingEnum>(Enum enumValue, Type attributeType)
+        public static bool CheckIfAttributeExistsOnValue<TEnumeratingEnum>(Enum enumValue, Type attributeType)
         {
-            var fieldInfo = typeof(enumeratingEnum).GetField(enumValue.ToString());
+            var fieldInfo = typeof(TEnumeratingEnum).GetField(enumValue.ToString());
 
             return CheckIfAttributeExistsOnField(fieldInfo, attributeType);
         }
@@ -25,12 +24,12 @@ namespace Nato.Cms.Common.Helpers
         /// <summary>
         /// Gets the display name of the passed value.
         /// </summary>
-        /// <typeparam name="enumeratingEnum">The type of the enum the enum value belongs to.</typeparam>
+        /// <typeparam name="TEnumeratingEnum">The type of the enum the enum value belongs to.</typeparam>
         /// <param name="enumValue">The value to get the display name for.</param>
         /// <returns>String with the display name of the enum value.</returns>
-        public static string GetValueDisplayName<enumeratingEnum>(Enum enumValue)
+        public static string GetValueDisplayName<TEnumeratingEnum>(Enum enumValue)
         {
-            var fieldInfo = typeof(enumeratingEnum).GetField(enumValue.ToString());
+            var fieldInfo = typeof(TEnumeratingEnum).GetField(enumValue.ToString());
             return GetFieldDisplayName(fieldInfo);
         }
 
