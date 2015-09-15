@@ -33,6 +33,9 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// <param name="account">The account to check permissions for.</param>
         /// <param name="permission">The permission the account must have.</param>
         /// <exception cref="RolePermissionException">Thrown if the accounts role does not have permission.</exception>
+        /// <exception cref="BasePermissionException">
+        /// Thrown if the accounts does not have the permission. All other exceptions inherit from this.
+        /// </exception>
         public void RequirePermission(Account account, Permission permission)
         {
             if (!m_globalPermissionRepository.RolePermissionExists(account.Role, permission))
