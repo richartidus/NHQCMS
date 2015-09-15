@@ -1,9 +1,14 @@
 @model Nato.Cms.App.Web.Models.ActionItemListViewModel
-Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
+
+@if(!Model.HomeScreenView)
+{
+ <text>   
+Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)</text>
 
 <div class="pull-right">
 @Html.ActionLink("Download as Word Document", "GetActionItemStatusWordDocument", "MeetingFile", new { id = (ViewContext.RouteData.Values["Id"]) }, new { @class = "btn btn-sm btn-primary" })
 </div>
+}
 
 <script>
     (function () {

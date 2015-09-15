@@ -18,6 +18,8 @@ namespace Nato.Cms.App.Web.Models
 
         public bool IsHeadOfDelegation { get; set; }
 
+        public bool HomeScreenView { get; set; }
+
         public string ParticipatingEntity { get; set; }
 
         public IEnumerable<MeetingActionItemStatusListViewModel> ActionItems { get; set; }

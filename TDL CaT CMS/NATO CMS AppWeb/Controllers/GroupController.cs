@@ -330,6 +330,7 @@ namespace Nato.Cms.App.Web.Controllers
             var actionController = new ActionItemStatusController(this.Logger, this.UnitOfWork, this.MembershipService, this.ProfileService);
             var currentMeetingID = actionController.GetCurrentMeetingIdForGroup(id);
             var actionItemsViewModel = actionController.GetActionItems(currentMeetingID);
+            actionItemsViewModel.HomeScreenView = true;
 
             viewModel.ActionItems = actionItemsViewModel;
 

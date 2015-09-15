@@ -7,3 +7,5 @@
 <h2>@ViewBag.Title</h2>
 
 @{ Html.RenderPartial("DisplayTemplates/HomeGroupPartialView", Model); }
+
+@{ Html.RenderPartial("~/Views/ActionItemStatus/Index.cshtml", Model.ActionItems);}
