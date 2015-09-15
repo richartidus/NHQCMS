@@ -10,10 +10,10 @@ namespace Nato.Cms.Domain.Services.PermissionService
     interface IPermissionChecker
     {
         /// <summary>
-        /// Requires the user to have the passed permission.
+        /// Requires the account to have the passed permission.
         /// </summary>
         /// <param name="account">The account to check permissions for.</param>
-        /// <param name="permission">The permission the user must have.</param>
+        /// <param name="permission">The permission the account must have.</param>
         /// <exception cref="BasePermissionException">Thrown if the user does not have permission.</exception>
         void RequirePermission(Account account, Permission permission);
 
