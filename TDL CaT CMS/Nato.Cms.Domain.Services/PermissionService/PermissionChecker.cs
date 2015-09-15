@@ -52,7 +52,19 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// <returns>True if the account has permission, false otherwise.</returns>
         public bool HasPermission(Account account, Permission permission)
         {
-            throw new NotImplementedException();
+            var hasPermission = default(bool);
+
+            try
+            {
+                RequirePermission(account, permission);
+                hasPermission = true;
+            }
+            catch (BasePermissionException)
+            {
+                hasPermission = false;
+            }
+
+            return hasPermission;
         }
     }
 }
