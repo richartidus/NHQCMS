@@ -11,7 +11,14 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class ChangeProposal : Document
     {
+        /// <summary>
+        /// Comment sheets of change proposal
+        /// </summary>
         private ICollection<CommentSheet> m_CommentSheets = new List<CommentSheet>();
+
+        /// <summary>
+        /// Movements of the change proposal
+        /// </summary>
         private ICollection<Movement> m_movements = new List<Movement>();
 
         /// <summary>
@@ -99,6 +106,10 @@ namespace Nato.Cms.Models.Domain
             return nonArchivedSectionMovements.FirstOrDefault();
         }
 
+        /// <summary>
+        /// Conducts additional checks on whether a document can be revised
+        /// </summary>
+        /// <param name="meetingToBeRaisedAt">Meeting revision would be raised at</param>
         protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
         {
             //TODO: Check in correct section
