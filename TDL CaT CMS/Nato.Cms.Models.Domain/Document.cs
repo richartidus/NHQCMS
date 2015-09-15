@@ -168,6 +168,10 @@ namespace Nato.Cms.Models.Domain
             return Revisions.FirstOrDefault(r => r.RevisionNumber == revisionNumber);
         }
 
+        /// <summary>
+        /// Current revision number of the document
+        /// </summary>
+        /// <remarks>Revision number could be for a draft</remarks>
         public int RevisionNumber
         {
             get
@@ -193,11 +197,20 @@ namespace Nato.Cms.Models.Domain
             return latestRevision;
         }
 
+        /// <summary>
+        /// Returns the unpublished revision for a document
+        /// </summary>
+        /// <returns>The unpublished revision</returns>
+        /// <remarks>Returns null if no draft available</remarks>
         public Revision GetUnpublishedRevision()
         {
             return Revisions.FirstOrDefault(r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending || r.Status == RevisionStatus.UnderCollaboration);
         }
 
+        /// <summary>
+        /// Query function which determines if there is a draft
+        /// </summary>
+        /// <returns></returns>
         protected bool HasDraft()
         {
             var drafts =
@@ -205,6 +218,13 @@ namespace Nato.Cms.Models.Domain
             return drafts > 0;
         }
 
+        /// <summary>
+        /// Factory method that creates a new revision of the document
+        /// </summary>
+        /// <param name="meetingRaisedAt">Meeting the revision is being raised at</param>
+        /// <param name="classification">Classification of the revision</param>
+        /// <param name="releasability">Releasability of the revision</param>
+        /// <returns>New revision</returns>
         public Revision NewRevision(Meeting meetingRaisedAt, Classification classification, Releasability releasability)
         {
             CheckIsRevisable(meetingRaisedAt);
@@ -215,6 +235,10 @@ namespace Nato.Cms.Models.Domain
             return newRevision;
         }
 
+        /// <summary>
+        /// Check if the document can be revised
+        /// </summary>
+        /// <param name="meetingToBeRaisedAt">Meeting revision is to be raised at</param>
         public void CheckIsRevisable(Meeting meetingToBeRaisedAt)
         {
             if (HasDraft())
@@ -225,6 +249,10 @@ namespace Nato.Cms.Models.Domain
             AdditionalNewRevisionChecks(meetingToBeRaisedAt);
         }
 
+        /// <summary>
+        /// Additional checks that a derived class would need to make
+        /// </summary>
+        /// <param name="meetingToBeRaisedAt">Meeting revision is being raised at</param>
         protected abstract void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt);
 
         /// <summary>
