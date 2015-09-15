@@ -78,15 +78,15 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             //TDL-SD-1428-P516-GBR-M13-R0
             var draftChangeProposal = SetUpNewChangeProposalToBeUnderTest("TDL-SD-1428-P516-GBR-M13-R0");
-            AddDraftRevisionToDocument(draftChangeProposal,0);           
+            AddDraftRevisionToDocument(draftChangeProposal);           
  
             //TDL-GBR-M13-IP01-Test Document
             var draftInformationPaper = SetUpNewInformationPaperToBeUnderTest("TDL-GBR-M13-IP01-Test Document");
-            AddDraftRevisionToDocument(draftInformationPaper,0);           
+            AddDraftRevisionToDocument(draftInformationPaper);           
            
             //TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13
             var draftCommentSheet = SetUpNewCommentSheetToBeUnderTest("TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13");
-            AddDraftRevisionToDocument(draftCommentSheet,0);          
+            AddDraftRevisionToDocument(draftCommentSheet);          
         }
 
         /// <summary>
@@ -168,21 +168,10 @@ namespace Nato.Cms.Models.Domain.Tests
         /// </summary>
         /// <param name="document">Document to add revision for</param>
         /// <param name="revisionNumber">Revision number of the new revision</param>
-        private void AddDraftRevisionToDocument(Document document, int revisionNumber)
+        private void AddDraftRevisionToDocument(Document document)
         {
-            var newRevision = CreateRevision(revisionNumber);
+            var newRevision = document.NewRevision(Meeting, Classification, Releasability);
             newRevision.SetToDraft();
-            document.Revisions.Add(newRevision);
-        }
-
-        /// <summary>
-        /// Factory method that creates a revision
-        /// </summary>
-        /// <param name="revisionNumber">Number of the revision</param>
-        /// <returns>New revision</returns>
-        private Revision CreateRevision(int revisionNumber)
-        {
-            return new Revision(revisionNumber, Meeting, Classification, Releasability);
         }
 
         /// <summary>
@@ -205,17 +194,17 @@ namespace Nato.Cms.Models.Domain.Tests
             //TDL-SD-1428-P516-GBR-M13-R0
             var publishedChangeProposal = SetUpNewChangeProposalToBeUnderTest("TDL-SD-1428-P516-GBR-M13-R0");
             AddPublishedRevisionToDocument(publishedChangeProposal,0);
-            AddDraftRevisionToDocument(publishedChangeProposal,1);
+            AddDraftRevisionToDocument(publishedChangeProposal);
 
             //TDL-GBR-M13-IP01-Test Document
             var publishedInformationPaper = SetUpNewInformationPaperToBeUnderTest("TDL-GBR-M13-IP01-Test Document");
             AddPublishedRevisionToDocument(publishedInformationPaper,0);            
-            AddDraftRevisionToDocument(publishedInformationPaper,1);
+            AddDraftRevisionToDocument(publishedInformationPaper);
 
             //TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13
             var publishedCommentSheet = SetUpNewCommentSheetToBeUnderTest("TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13");
             AddPublishedRevisionToDocument(publishedCommentSheet, 0);
-            AddDraftRevisionToDocument(publishedCommentSheet,1);       
+            AddDraftRevisionToDocument(publishedCommentSheet);       
         }
 
         /// <summary>
@@ -225,7 +214,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <param name="revisionNumber">Revision number of the published revision</param>
         private void AddPublishedRevisionToDocument(Document document, int revisionNumber)
         {
-            AddPublishedRevisionToDocument(document,revisionNumber,DateTime.Now);
+            AddPublishedRevisionToDocument(document,DateTime.Now);
         }
 
         /// <summary>
@@ -234,11 +223,10 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <param name="document">Document to add revision to</param>
         /// <param name="revisionNumber">Revision number of revision</param>
         /// <param name="approvedTime">Time revision was approved</param>
-        private void AddPublishedRevisionToDocument(Document document, int revisionNumber, DateTime approvedTime)
+        private void AddPublishedRevisionToDocument(Document document,DateTime approvedTime)
         {
-            var newRevision = CreateRevision(revisionNumber);
-            newRevision.SetToApproved(approvedTime);
-            document.Revisions.Add(newRevision);
+            var newRevision = document.NewRevision(Meeting, Classification, Releasability);
+            newRevision.SetToApproved(approvedTime);        
         }
 
         /// <summary>
@@ -259,17 +247,17 @@ namespace Nato.Cms.Models.Domain.Tests
             //TDL-SD-1428-P516-GBR-M13-R0
             var publishedChangeProposal = SetUpNewChangeProposalToBeUnderTest("TDL-SD-1428-P516-GBR-M13-R1");
             AddPublishedRevisionToDocument(publishedChangeProposal,0);
-            AddPublishedRevisionToDocument(publishedChangeProposal, 1, DateTime.Now.AddMinutes(5));
+            AddPublishedRevisionToDocument(publishedChangeProposal, DateTime.Now.AddMinutes(5));
 
             //TDL-GBR-M13-IP01-Test Document
             var publishedInformationPaper = SetUpNewInformationPaperToBeUnderTest("TDL-GBR-M13-IP01-Test Document-R1");
             AddPublishedRevisionToDocument(publishedInformationPaper,0);
-            AddPublishedRevisionToDocument(publishedInformationPaper,1,DateTime.Now.AddMinutes(5));
+            AddPublishedRevisionToDocument(publishedInformationPaper,DateTime.Now.AddMinutes(5));
 
             //TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13
             var publishedCommentSheet = SetUpNewCommentSheetToBeUnderTest("TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13-R1"); 
             AddPublishedRevisionToDocument(publishedCommentSheet,0);
-            AddPublishedRevisionToDocument(publishedCommentSheet,1,DateTime.Now.AddMinutes(5));           
+            AddPublishedRevisionToDocument(publishedCommentSheet,DateTime.Now.AddMinutes(5));           
         }
 
     }

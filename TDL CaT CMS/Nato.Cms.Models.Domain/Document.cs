@@ -209,7 +209,7 @@ namespace Nato.Cms.Models.Domain
         {
             CheckIsRevisable(meetingRaisedAt);
             var newRevisionNumber = Revisions.Any() ? Revisions.Count() : 0;
-            var newRevision = new Revision(newRevisionNumber, meetingRaisedAt, classification, releasability);
+            var newRevision = new Revision(newRevisionNumber, meetingRaisedAt, classification, releasability,this);
             Revisions.Add(newRevision);
 
             return newRevision;
