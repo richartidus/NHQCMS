@@ -16,5 +16,16 @@ namespace Nato.Cms.Models.Domain
         /// The permission the role has.
         /// </summary>
         public Permission Permission { get; set; }
+
+        /// <summary>
+        /// Creates a permission for a role.
+        /// </summary>
+        /// <param name="role">The role the permission is for.</param>
+        /// <param name="permission">The permission for the role.</param>
+        public GlobalPermission(Account.Roles role, Permission permission)
+        {
+            Role = role;
+            Permission = permission;
+        }
     }
 }
