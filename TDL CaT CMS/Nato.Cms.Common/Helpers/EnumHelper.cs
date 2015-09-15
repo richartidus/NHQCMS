@@ -79,7 +79,7 @@ namespace Nato.Cms.Common.Helpers
         /// </summary>
         /// <param name="fieldInfo">The field to get the DisplayAttribute from.</param>
         /// <returns>The DisplayAttribute for the field or null if there isn't one.</returns>
-        public static DisplayAttribute GetDisplayAttribute(FieldInfo fieldInfo)
+        private static DisplayAttribute GetDisplayAttribute(FieldInfo fieldInfo)
         {
             var foundAttributes = fieldInfo.GetCustomAttributes(typeof(DisplayAttribute), false);
             var displayAttribute = (DisplayAttribute)foundAttributes.FirstOrDefault();
