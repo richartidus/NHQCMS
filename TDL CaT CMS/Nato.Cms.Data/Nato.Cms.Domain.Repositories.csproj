@@ -712,6 +712,10 @@
     <Compile Include="Migrations\201508261051092_Add-Collaborators-To-Collaboration.Designer.cs">
       <DependentUpon>201508261051092_Add-Collaborators-To-Collaboration.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201509151234229_VotingAssociation.cs" />
+    <Compile Include="Migrations\201509151234229_VotingAssociation.Designer.cs">
+      <DependentUpon>201509151234229_VotingAssociation.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -837,6 +841,7 @@
     <Compile Include="ModelMapping\ConfigurationItemMap.cs" />
     <Compile Include="ModelMapping\GroupMapping.cs" />
     <Compile Include="ModelMapping\NationMap.cs" />
+    <Compile Include="ModelMapping\VotingAssociationMap.cs" />
     <Compile Include="ModelMapping\VotingHistoyMap.cs" />
     <Compile Include="ModelMapping\VotingPeriodMap.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -1396,6 +1401,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201508260929394_AddStatusToMeeting.resx">
       <DependentUpon>201508260929394_AddStatusToMeeting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201509151234229_VotingAssociation.resx">
+      <DependentUpon>201509151234229_VotingAssociation.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
