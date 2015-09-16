@@ -10,18 +10,19 @@
     <thead>
         <tr>
             <th>Permission</th>
-            @foreach (var role in Enum.GetValues(typeof(Account.Roles)))
+            @foreach (Account.Roles role in Enum.GetValues(typeof(Account.Roles)))
             {
-                <th class="dt-no-sort" style="width: 150px; text-align: center;">@role</th>
+                var roleDisplayName = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Account.Roles>(role);
+                <th class="dt-no-sort" style="width: 130px; text-align: center;">@roleDisplayName</th>
             }
         </tr>
     </thead>
     <tbody>
         @foreach (Permission permission in Enum.GetValues(typeof(Permission)))
         {
-            var a = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Permission>(permission);
+            var permissionDisplayName = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Permission>(permission);
             <tr>
-                <td>@a</td>
+                <td>@permissionDisplayName</td>
                 @foreach (var role in Enum.GetValues(typeof(Account.Roles)))
                 {
                     <td style="text-align: center; padding: 0; -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; vertical-align: middle; cursor: pointer;" class="checkbox-cell danger">
