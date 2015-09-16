@@ -21,7 +21,9 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// Creates a permission checker using data from passed repositories.
         /// </summary>
         /// <param name="globalPermissionRepository">Repository containing GlobalPermission models.</param>
-        public PermissionChecker(GenericRepository<GlobalPermission> globalPermissionRepository)
+        /// <param name="accountPermissionRepository">Repository containing AccountPermission models.</param>
+        public PermissionChecker(GenericRepository<GlobalPermission> globalPermissionRepository,
+            GenericRepository<AccountPermission> accountPermissionRepository)
         {
             m_globalPermissionRepository = globalPermissionRepository;
         }
