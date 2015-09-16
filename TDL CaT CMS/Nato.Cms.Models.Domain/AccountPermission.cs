@@ -8,9 +8,15 @@ namespace Nato.Cms.Models.Domain
     public class AccountPermission : DataStoreEntityBase
     {
         /// <summary>
+        /// The ID of the account the permission is for.
+        /// Used by model mapping to define unique index.
+        /// </summary>
+        public int AccountId { get; set; }
+
+        /// <summary>
         /// The account being granted a permission.
         /// </summary>
-        public Account Account { get; set; }
+        public virtual Account Account { get; set; }
 
         /// <summary>
         /// The permission being granted to the account.
