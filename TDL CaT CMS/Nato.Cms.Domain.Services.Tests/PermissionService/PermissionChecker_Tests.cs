@@ -31,7 +31,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
                 permissionChecker.RequirePermission(testAccount, Permission.ChangeProposalPublish);
                 Assert.Fail("Permission exception not thrown.");
             }
-            catch (RolePermissionException) { } //Expected exception
+            catch (MissingPermissionException) { } //Expected exception
         }
 
         /// <summary>
@@ -75,7 +75,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
                 permissionChecker.RequirePermission(testAccount, TEST_PERMISSION);
                 Assert.Fail("Permission exception not thrown.");
             }
-            catch (AccountPermissionException) { } //Expected exception
+            catch (MissingPermissionException) { } //Expected exception
         }
 
         /// <summary>

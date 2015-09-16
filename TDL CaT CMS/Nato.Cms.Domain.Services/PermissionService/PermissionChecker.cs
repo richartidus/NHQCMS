@@ -39,7 +39,7 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// </summary>
         /// <param name="account">The account to check permissions for.</param>
         /// <param name="permission">The permission the account must have.</param>
-        /// <exception cref="RolePermissionException">Thrown if the accounts role does not have permission.</exception>
+        /// <exception cref="MissingPermissionException">Thrown if the accounts role does not have permission.</exception>
         /// <exception cref="BasePermissionException">
         /// Thrown if the accounts does not have the permission. All other exceptions inherit from this.
         /// </exception>
@@ -47,7 +47,7 @@ namespace Nato.Cms.Domain.Services.PermissionService
         {
             if (!m_globalPermissionRepository.RolePermissionExists(account.Role, permission))
             {
-                throw new RolePermissionException(string.Format(
+                throw new MissingPermissionException(string.Format(
                     "Account ID: {0} (Role '{1}') does not have the required permission '{2}'.",
                     account.Id, EnumHelper.GetValueDisplayName<Account.Roles>(account.Role),
                     EnumHelper.GetValueDisplayName<Permission>(permission)));
@@ -70,7 +70,7 @@ namespace Nato.Cms.Domain.Services.PermissionService
                 RequirePermission(account, permission);
                 hasPermission = true;
             }
-            catch (BasePermissionException)
+            catch (MissingPermissionException)
             {
                 hasPermission = false;
             }
