@@ -48,7 +48,7 @@ namespace Nato.Cms.Domain.Services.PermissionService
             if (!m_globalPermissionRepository.RolePermissionExists(account.Role, permission))
             {
                 throw new RolePermissionException(string.Format(
-                    "Account ID: {0}, Role '{1}' does not have the required permission '{2}'.",
+                    "Account ID: {0} (Role '{1}') does not have the required permission '{2}'.",
                     account.Id, EnumHelper.GetValueDisplayName<Account.Roles>(account.Role),
                     EnumHelper.GetValueDisplayName<Permission>(permission)));
             }
