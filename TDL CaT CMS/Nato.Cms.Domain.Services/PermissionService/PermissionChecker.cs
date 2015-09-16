@@ -18,6 +18,11 @@ namespace Nato.Cms.Domain.Services.PermissionService
         private readonly GenericRepository<GlobalPermission> m_globalPermissionRepository;
 
         /// <summary>
+        /// Repository to use for Account Permission data.
+        /// </summary>
+        private readonly GenericRepository<AccountPermission> m_accountPermissionRepository;
+
+        /// <summary>
         /// Creates a permission checker using data from passed repositories.
         /// </summary>
         /// <param name="globalPermissionRepository">Repository containing GlobalPermission models.</param>
@@ -26,6 +31,7 @@ namespace Nato.Cms.Domain.Services.PermissionService
             GenericRepository<AccountPermission> accountPermissionRepository)
         {
             m_globalPermissionRepository = globalPermissionRepository;
+            m_accountPermissionRepository = accountPermissionRepository;
         }
 
         /// <summary>
