@@ -37,7 +37,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         /// Ensures that RequirePermisssion does not throw a permission exception if the account has the permission.
         /// </summary>
         [TestMethod]
-        public void RequirePermission_AccountHasPermission_NoPermissionException()
+        public void RequirePermission_RoleHasPermission_NoPermissionException()
         {
             const Account.Roles TEST_ROLE = Account.Roles.User;
             const Permission TEST_PERMISSION = Permission.ChangeProposalSearch;
