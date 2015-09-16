@@ -55,6 +55,30 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         }
 
         /// <summary>
+        /// Ensures that RequirePermission throws a permission exception if an account does not have an explicit permission.
+        /// </summary>
+        [TestMethod]
+        public void RequirePermission_AccountMissingPermission_ThrowsPermissionException()
+        {
+            const Permission TEST_PERMISSION = Permission.VoteOnChangeProposals;
+
+            var testAccount = new Account();
+            var mockGlobalPermissionRepository = MockGlobalPermissionRepository(new List<GlobalPermission>());
+            var mockAccountPermissionRepository = MockAccountPermissionRepository(new List<AccountPermission>
+            {
+                new AccountPermission(testAccount, TEST_PERMISSION)
+            });
+
+            var permissionChecker = new PermissionChecker(mockGlobalPermissionRepository, mockAccountPermissionRepository);
+            try
+            {
+                permissionChecker.RequirePermission(testAccount, TEST_PERMISSION);
+                Assert.Fail("Permission exception not thrown.");
+            }
+            catch (AccountPermissionException) { } //Expected exception
+        }
+
+        /// <summary>
         /// Ensures that HasPermission returns true if the account has the correct permission.
         /// </summary>
         [TestMethod]
