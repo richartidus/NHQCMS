@@ -16,10 +16,10 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
     public class PermissionChecker_Tests
     {
         /// <summary>
-        /// Ensures that RequirePermission throws a permission exception if the user doesn't have permission.
+        /// Ensures that RequirePermission throws a permission exception if account doesn't have permission.
         /// </summary>
         [TestMethod]
-        public void RequirePermission_RoleMissingPermission_ThrowsPermissionException()
+        public void RequirePermission_MissingPermission_ThrowsPermissionException()
         {
             var testAccount = new Account();
             var mockGlobalPermissionRepository = MockGlobalPermissionRepository(new List<GlobalPermission>());
@@ -35,7 +35,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         }
 
         /// <summary>
-        /// Ensures that RequirePermisssion does not throw a permission exception if the account has the permission.
+        /// Ensures that RequirePermisssion does not throw a permission exception if the account has the permission via a role.
         /// </summary>
         [TestMethod]
         public void RequirePermission_RoleHasPermission_NoPermissionException()
@@ -55,10 +55,10 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         }
 
         /// <summary>
-        /// Ensures that RequirePermission throws a permission exception if an account does not have an explicit permission.
+        /// Ensures that RequirePermisssion does not throw a permission exception if the account has the permission via a account permission.
         /// </summary>
         [TestMethod]
-        public void RequirePermission_AccountMissingPermission_ThrowsPermissionException()
+        public void RequirePermission_AccountHasPermission_NoPermissionException()
         {
             const Permission TEST_PERMISSION = Permission.VoteOnChangeProposals;
 
@@ -70,12 +70,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
             });
 
             var permissionChecker = new PermissionChecker(mockGlobalPermissionRepository, mockAccountPermissionRepository);
-            try
-            {
-                permissionChecker.RequirePermission(testAccount, TEST_PERMISSION);
-                Assert.Fail("Permission exception not thrown.");
-            }
-            catch (MissingPermissionException) { } //Expected exception
+            permissionChecker.RequirePermission(testAccount, TEST_PERMISSION);
         }
 
         /// <summary>

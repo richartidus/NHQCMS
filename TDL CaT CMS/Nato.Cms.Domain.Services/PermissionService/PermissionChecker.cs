@@ -45,7 +45,7 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// </exception>
         public void RequirePermission(Account account, Permission permission)
         {
-            if (!m_globalPermissionRepository.RolePermissionExists(account.Role, permission))
+            if (!HasPermission(account, permission))
             {
                 throw new MissingPermissionException(string.Format(
                     "Account ID: {0} (Role '{1}') does not have the required permission '{2}'.",
@@ -53,7 +53,6 @@ namespace Nato.Cms.Domain.Services.PermissionService
                     EnumHelper.GetValueDisplayName<Permission>(permission)));
             }
         }
-
 
         /// <summary>
         /// Checks if the account has the passed permission.
@@ -63,19 +62,29 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// <returns>True if the account has permission, false otherwise.</returns>
         public bool HasPermission(Account account, Permission permission)
         {
-            var hasPermission = default(bool);
+            return AccountHasPermission(account, permission) || RoleHasPermission(account.Role, permission);
+        }
 
-            try
-            {
-                RequirePermission(account, permission);
-                hasPermission = true;
-            }
-            catch (MissingPermissionException)
-            {
-                hasPermission = false;
-            }
+        /// <summary>
+        /// Checks if an account has the passed permission.
+        /// </summary>
+        /// <param name="account">The account to check the permissions of.</param>
+        /// <param name="permission">The permission to check on the account.</param>
+        /// <returns>True if the account has the permission, false otherwise.</returns>
+        private bool AccountHasPermission(Account account, Permission permission)
+        {
+            return m_accountPermissionRepository.AccountPermissionExists(account, permission);
+        }
 
-            return hasPermission;
+        /// <summary>
+        /// Checks if a role has the passed permission.
+        /// </summary>
+        /// <param name="role">The role to check the permissions of.</param>
+        /// <param name="permission">The permission to check on the role.</param>
+        /// <returns>True if the role has the permission, false otherwise.</returns>
+        private bool RoleHasPermission(Account.Roles role, Permission permission)
+        {
+            return m_globalPermissionRepository.RolePermissionExists(role, permission);
         }
     }
 }
