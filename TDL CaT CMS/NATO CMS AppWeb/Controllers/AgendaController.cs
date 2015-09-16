@@ -595,6 +595,7 @@ namespace Nato.Cms.App.Web.Controllers
             var publishedGroupDocuments = GetRepository<Document>()
                 .GetAllPublishedDocumentsOfTypeForGroup(viewModel.GroupId, viewModel.TypeId);
             var matchingReferences = publishedGroupDocuments
+                .Where (m => m.GetLatestRevision().File != null)
                 .Select(document => new AgendaReferenceViewModel()
                     {
                         RevisionId = document.GetLatestRevision().Id,
