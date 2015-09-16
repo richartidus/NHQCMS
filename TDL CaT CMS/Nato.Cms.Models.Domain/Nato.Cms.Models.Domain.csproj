@@ -118,6 +118,7 @@
     <Compile Include="NatoAgency.cs" />
     <Compile Include="File.cs" />
     <Compile Include="PaperDocumentType.cs" />
+    <Compile Include="AccountPermission.cs" />
     <Compile Include="Revision.cs" />
     <Compile Include="HomeGroupLinkModel.cs" />
     <Compile Include="HomeGroupModel.cs" />
