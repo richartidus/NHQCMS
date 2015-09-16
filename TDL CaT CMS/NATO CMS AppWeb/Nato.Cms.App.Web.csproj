@@ -175,6 +175,7 @@
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
     <Compile Include="Controllers\MovementRecordController.cs" />
+    <Compile Include="Controllers\PermissionController.cs" />
     <Compile Include="Controllers\SubmissionLogController.cs" />
     <Compile Include="Controllers\SubmissionsController.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\ChangeProposalGroupResolver.cs" />
@@ -836,6 +837,7 @@
     <Content Include="Views\Documents\CommentSheet.cshtml" />
     <Content Include="Views\Documents\NewMultiLinkComment.cshtml" />
     <Content Include="Views\Voting\EditDocumentVotingEndDate.cshtml" />
+    <Content Include="Views\Permission\Index.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

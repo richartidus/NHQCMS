@@ -419,3 +419,11 @@ margin-top: 2.5%;
     overflow-y: auto;
     max-height: 500px;
 }
+
+/* Permissions table styles */
+.permissions-table,
+.permissions-table > thead > tr > th,
+.permissions-table > tbody > tr > td {
+    border-color: #999;
+}
+/* End Permissions table styles*/

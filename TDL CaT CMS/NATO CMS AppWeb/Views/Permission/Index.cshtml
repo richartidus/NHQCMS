@@ -1,0 +1,62 @@
+@using Nato.Cms.Models.Domain
+@using Nato.Cms.Models.Domain.Enums
+@{
+    ViewBag.Title = "Permissions";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<table class="permissions-table table table-bordered table-hover sortable-table">
+    <thead>
+        <tr>
+            <th>Permission</th>
+            @foreach (var role in Enum.GetValues(typeof(Account.Roles)))
+            {
+                <th class="dt-no-sort" style="width: 150px; text-align: center;">@role</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Permission permission in Enum.GetValues(typeof(Permission)))
+        {
+            var a = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Permission>(permission);
+            <tr>
+                <td>@a</td>
+                @foreach (var role in Enum.GetValues(typeof(Account.Roles)))
+                {
+                    <td style="text-align: center; padding: 0; -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; vertical-align: middle; cursor: pointer;" class="checkbox-cell danger">
+                        <input type="checkbox" style="" />
+                    </td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}
+
+<script>
+    $(document).ready(function () {
+        $(".checkbox-cell").click(function (e) {
+            var checkbox = $(this).find(":checkbox");
+            if (e.target !== checkbox[0]) {
+                if (checkbox.prop("checked")) {
+                    checkbox.parent().addClass("danger").removeClass("success");
+                    checkbox.removeProp("checked");
+                } else {
+                    checkbox.parent().removeClass("danger").addClass("success");
+                    checkbox.prop("checked", "checked");
+                }
+            }
+        });
+        $(":checkbox").change(function (e) {
+            if ($(this).prop("checked")) {
+                $(this).parent().removeClass("danger").addClass("success");
+            } else {
+                $(this).parent().addClass("danger").removeClass("success");
+            }
+        });
+    });
+</script>
