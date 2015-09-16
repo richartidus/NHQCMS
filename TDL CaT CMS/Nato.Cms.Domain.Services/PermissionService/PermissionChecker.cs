@@ -35,6 +35,17 @@ namespace Nato.Cms.Domain.Services.PermissionService
         }
 
         /// <summary>
+        /// Checks if the account has the passed permission.
+        /// </summary>
+        /// <param name="account">The account to check permissions for.</param>
+        /// <param name="permission">The permission to check for.</param>
+        /// <returns>True if the account has permission, false otherwise.</returns>
+        public bool HasPermission(Account account, Permission permission)
+        {
+            return AccountHasPermission(account, permission) || RoleHasPermission(account.Role, permission);
+        }
+
+        /// <summary>
         /// Requires the account to have the passed permission.
         /// </summary>
         /// <param name="account">The account to check permissions for.</param>
@@ -52,17 +63,6 @@ namespace Nato.Cms.Domain.Services.PermissionService
                     account.Id, EnumHelper.GetValueDisplayName<Account.Roles>(account.Role),
                     EnumHelper.GetValueDisplayName<Permission>(permission)));
             }
-        }
-
-        /// <summary>
-        /// Checks if the account has the passed permission.
-        /// </summary>
-        /// <param name="account">The account to check permissions for.</param>
-        /// <param name="permission">The permission to check for.</param>
-        /// <returns>True if the account has permission, false otherwise.</returns>
-        public bool HasPermission(Account account, Permission permission)
-        {
-            return AccountHasPermission(account, permission) || RoleHasPermission(account.Role, permission);
         }
 
         /// <summary>
