@@ -418,6 +418,16 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var meetingToUpdate = GetRepository<Meeting>().Get(model.Id);
+
+                    // if the meeting end date has been changed, then the voting association
+                    // and the voting period end dates need to be changed to their defaults.
+                    if (model.End.Date != meetingToUpdate.End.Date)
+                    {
+                        ResetVotingAssociationEndDate(model);
+                        ResetVotingPeriodEndDate(model);
+                        ResetVotableDocumentsEndDates(model);
+                    }
+
                     meetingToUpdate.ChangesDates(model.Start, model.End);
                     meetingToUpdate.Host = model.HostId != null ? GetRepository<DocumentOwner>().Get(model.HostId.Value) : null;
                     meetingToUpdate.Location = model.Location;
@@ -439,6 +449,50 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return view;
+        }
+
+        /// <summary>
+        /// Only get the documents that have not had their voting end date changed from the default
+        /// and update these to reflect the new default date as set by the 
+        /// </summary>
+        private void ResetVotableDocumentsEndDates(MeetingViewModel model)
+        {
+            var votingPeriod = GetVotingPeriodForMeeting(model);
+            var votingDocumentLink = GetRepository<DocumentVotingLink>()
+                .Get(dvl => dvl.Revision.Meeting.Id == model.Id)
+                .Where(dvl => dvl.VotingEnded.Date == votingPeriod.PeriodEnd.Date);
+            foreach (var documentLink in votingDocumentLink)
+            {
+                documentLink.ChangeVotingEnd(model.End.AddDays(1).AddSeconds(-1));
+                GetRepository<DocumentVotingLink>().Save(documentLink);
+            }
+        }
+
+        /// <summary>
+        /// Reset the voting period end date when the meeting end date is changed.
+        /// </summary>
+        private void ResetVotingPeriodEndDate(MeetingViewModel model)
+        {
+            var dateHelper = new VotingPeriodEndDateCalculator();
+            var votingPeriod = GetVotingPeriodForMeeting(model);
+            votingPeriod.ChangePeriodEnd(dateHelper.GetVotingPeriodEndDate(model.End).AddDays(1).AddSeconds(-1));
+        }
+
+        /// <summary>
+        /// Get the Voting Period for a Meeting.
+        /// </summary>
+        private VotingPeriod GetVotingPeriodForMeeting(MeetingViewModel model)
+        {
+            var votingPeriod = GetRepository<VotingPeriod>()
+                .Get(vp => vp.Meeting.Id == model.Id)
+                .FirstOrDefault();
+            return votingPeriod;
+        }
+
+
+        private void ResetVotingAssociationEndDate(MeetingViewModel model)
+        {
+            throw new NotImplementedException();
         }
 
         private void SaveReleasability(MeetingViewModel model)
