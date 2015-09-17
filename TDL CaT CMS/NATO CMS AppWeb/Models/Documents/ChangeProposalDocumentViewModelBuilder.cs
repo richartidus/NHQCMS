@@ -39,7 +39,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         private void AddMultiDocumentGroupInformationToViewModel()
         {
             var mlCommments =
-                ConvertCommentSheetsToViewModels(m_changePropsal.ChangeProposalGroup.CommentSheets);
+                ConvertCommentSheetsToViewModels(m_changePropsal.ChangeProposalGroup.CommentSheets.OrderCommentSheets());
 
             var mlComponents = m_changePropsal.ChangeProposalGroup.ChangeProposals.Where(cp => cp.Id != m_changePropsal.Id)
                 .Select(cp =>
@@ -67,10 +67,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         private void AddCommentSheetsToViewModel()
         {
-            var comments = ConvertCommentSheetsToViewModels(m_changePropsal.CommentSheets);
-
-            m_changeProposalView.Comments =
-                comments.OrderByDescending(c => c.MeetingNumber).ThenByDescending(c => c.AcceptedDate).ThenBy(c => c.Originator);
+            m_changeProposalView.Comments = ConvertCommentSheetsToViewModels(m_changePropsal.CommentSheets.OrderCommentSheets());
 
             if (m_changeProposalView.Comments.Any(comment =>
                 comment.LatestRevision.Status == RevisionStatus.Draft || comment.LatestRevision.Status == RevisionStatus.ApprovalPending))
