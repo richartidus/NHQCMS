@@ -1,17 +1,17 @@
 @model Nato.Cms.App.Web.Models.Editors.MatrixTable.MatrixTableEditorModel
 
-<table class="permissions-table table table-bordered table-hover sortable-table">
+<table class="table table-bordered table-hover table-matrix sortable-table">
     <thead>
-    <tr>
-        <th></th>
-        @foreach (var column in Model.Headers)
-        {
-            <th class="dt-no-sort" style="width: 130px; text-align: center;">@column.Value</th>
-        }
-    </tr>
+        <tr>
+            <th></th>
+            @foreach (var column in Model.Headers)
+            {
+                <th class="dt-no-sort" style="width: 130px; text-align: center;">@column.Value</th>
+            }
+        </tr>
     </thead>
     <tbody>
-    @Html.EditorFor(model => model.Rows)
+        @Html.EditorFor(model => model.Rows)
     </tbody>
 </table>
 
