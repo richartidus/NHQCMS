@@ -29,8 +29,9 @@ namespace Nato.Cms.App.Web.Models.Documents
         public int ClassificationId { get; set; }
 
         /// <summary>
-        /// Releasability of the new revision. null = None releasability.
+        /// Releasability of the new revision.
         /// </summary>
+        [Required]
         [DisplayName("Releasability")]
         public int? ReleasabilityId { get; set; }
 
