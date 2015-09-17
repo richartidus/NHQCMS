@@ -14,5 +14,7 @@ namespace Nato.Cms.App.Web.Models
         public bool Strike { get; set; }
 
         public string FreeText { get; set; }
+
+        public string Status { get; set; }
     }
 }
