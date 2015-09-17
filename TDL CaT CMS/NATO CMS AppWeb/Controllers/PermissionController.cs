@@ -38,36 +38,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult GlobalMatrix()
         {
-            var model = new GlobalPermissionsMatrixViewModel();
-
-            var roleColumns = GetGlobalPermissionMatrixHeaders();
-
-            var permissionRows = new List<MatrixTableRowEditorModel>();
-            foreach (Permission permission in Enum.GetValues(typeof(Permission)))
-            {
-                var row = new MatrixTableRowEditorModel
-                {
-                    Label = EnumHelper.GetValueDisplayName<Permission>(permission)
-                };
-
-                foreach (var role in roleColumns)
-                {
-                    row.Columns.Add(new MatrixTableItemEditorModel
-                    {
-                        ColumnId = role.Key,
-                        RowId = (int)permission
-                    });
-                }
-
-                permissionRows.Add(row);
-            }
-
-            model.PermissionsMatrix = new MatrixTableEditorModel
-            {
-                Headers = roleColumns,
-                Rows = permissionRows
-            };
-
+            var model = PopulatePermissionsViewModelProperties(new GlobalPermissionsMatrixViewModel());
             return View("GlobalMatrix", model);
         }
 
@@ -80,8 +51,54 @@ namespace Nato.Cms.App.Web.Controllers
             GlobalPermissionsMatrixViewModel viewModel)
         {
             viewModel.PermissionsMatrix.Headers = GetGlobalPermissionMatrixHeaders();
+            viewModel.PermissionsMatrix.Rows = GetGlobalPermissionMatrixRows(viewModel.PermissionsMatrix.Headers);
 
             return viewModel;
+        }
+
+        /// <summary>
+        /// Gets the rows of the global permission matrix table.
+        /// </summary>
+        /// <param name="roleColumns">The header columns (roles) of the table.</param>
+        /// <returns>Rows of the permission matrix table (all selections set to unchecked).</returns>
+        private IEnumerable<MatrixTableRowEditorModel> GetGlobalPermissionMatrixRows(
+            Dictionary<int, string> roleColumns)
+        {
+            var permissionRows = new List<MatrixTableRowEditorModel>();
+
+            var allPermissions = Enum.GetValues(typeof (Permission));
+            if (allPermissions.Length != roleColumns.Count)
+            {
+                throw new RowColumnMismatchException(
+                    "Number of permissions does not match the number of table columns.");
+            }
+
+            foreach (Permission permission in allPermissions)
+            {
+                var row = new MatrixTableRowEditorModel
+                {
+                    Label = EnumHelper.GetValueDisplayName<Permission>(permission),
+                    Columns = GetGlobalPermissionsMatrixColumnsForRow(permission, roleColumns)
+                };
+                permissionRows.Add(row);
+            }
+
+            return permissionRows;
+        }
+
+        /// <summary>
+        /// Gets the individual items in the permissions matrix table for a single row.
+        /// </summary>
+        /// <param name="permission">The permission the row is for.</param>
+        /// <param name="roleColumns">The roles (columns) that the permission can be assigned to.</param>
+        /// <returns>List of selectable permissions/role assignments for the role.</returns>
+        private List<MatrixTableItemEditorModel> GetGlobalPermissionsMatrixColumnsForRow(
+            Permission permission, Dictionary<int, string> roleColumns)
+        {
+            return roleColumns
+                .Select(role => new MatrixTableItemEditorModel
+                    { ColumnId = role.Key, RowId = (int) permission })
+                .ToList();
         }
 
         /// <summary>
