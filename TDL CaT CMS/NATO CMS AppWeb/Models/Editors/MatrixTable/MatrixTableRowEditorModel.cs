@@ -8,6 +8,11 @@ namespace Nato.Cms.App.Web.Models.Editors.MatrixTable
     public class MatrixTableRowEditorModel
     {
         /// <summary>
+        /// The label to show for the row.
+        /// </summary>
+        public string Label { get; set; }
+
+        /// <summary>
         /// The columns of the table for the current row.
         /// </summary>
         public List<MatrixTableItemEditorModel> Columns { get; set; }

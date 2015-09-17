@@ -33,6 +33,7 @@ namespace Nato.Cms.App.Web.Controllers
             foreach (Permission permission in Enum.GetValues(typeof(Permission)))
             {
                 var row = new MatrixTableRowEditorModel();
+                row.Label = EnumHelper.GetValueDisplayName<Permission>(permission);
                 foreach (var roleColumn in roleColumns)
                 {
                     row.Columns.Add(new MatrixTableItemEditorModel()
