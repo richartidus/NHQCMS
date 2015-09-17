@@ -39,9 +39,8 @@ namespace Nato.Cms.App.Web.Helpers
         {
             var choices = m_releasabilityRepository.GetDisplayableReleasabilities()
                 .Where(releasability =>
-                    releasability.Name != "None" //Exclude none from select list. Blank option represents none.
-                    && (m_user.Nationality.IsInReleasability(releasability) ||
-                        releasability.Id == m_releasabilityRepository.GetOriginatorsChoice().Id))
+                    m_user.Nationality.IsInReleasability(releasability) ||
+                    releasability.Id == m_releasabilityRepository.GetOriginatorsChoice().Id)
                 .OrderBy(releasability => releasability.Name);
 
             return choices;

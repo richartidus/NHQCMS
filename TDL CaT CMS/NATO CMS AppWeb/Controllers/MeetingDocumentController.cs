@@ -411,7 +411,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Title = action.Description,
                     Strike = action.IsDeleted,
-                    FreeText = action.FreeText
+                    FreeText = action.FreeText,
+                    Status = action.Status
                 });
             }
 
@@ -422,7 +423,9 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     actionsViewModel.Add(new DocumentActionsViewModel
                     {
-                        Title = "New " + actionItem.Meeting.Group.Name + " Action Item: " + "(" + actionItem.ActionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber + ")"
+                        Title = "New " + actionItem.Meeting.Group.Name + " Action Item: " + "(" + actionItem.ActionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber + ")",
+                        Strike = actionItem.Status == "Discussed" ? true : false,
+                        Status = actionItem.Status
                     });
                 }
                 else

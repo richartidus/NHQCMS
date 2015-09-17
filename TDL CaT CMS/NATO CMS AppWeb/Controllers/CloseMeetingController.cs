@@ -181,7 +181,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var recordOfMeetingActionItems = GetRepository<MeetingActionItem>()
                         .Get()
                         .Where(ai => ai.ReportAgendaItem != null)
-                        .Where(ai => ai.ReportAgendaItem.Id == reportAgendaItem.Id && ai.CarryOver == true);
+                        .Where(ai => ai.ReportAgendaItem.Id == reportAgendaItem.Id && (ai.CarryOver == true || ai.Status == "NotDiscussed"));
                     foreach (var recordOfMeetingActionItem in recordOfMeetingActionItems)
                     {
                         var actionItem = new MeetingActionItem
@@ -398,7 +398,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(a => a.IsDeleted);
             var reportActionItems = GetRepository<MeetingActionItem>()
                 .Get(r => r.Meeting.Id == id)
-                .Where(r => r.Status == "NotDiscussed");
+                .Where(r => r.Status == "Revisited");
             if (reportActions.Contains(false) || reportActionItems.Count() > uint.MinValue)
             {
                 result = false;
