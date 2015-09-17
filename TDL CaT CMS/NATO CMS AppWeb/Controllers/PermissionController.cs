@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.App.Web.Models.Editors.MatrixTable;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Logging;
@@ -36,7 +35,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var row = new MatrixTableRowEditorModel();
                 foreach (var roleColumn in roleColumns)
                 {
-                    row.Columns.Add(new CheckableTableItemViewModel()
+                    row.Columns.Add(new MatrixTableItemEditorModel()
                     {
                         ColumnId = roleColumn.Key,
                         RowId = (int)permission
@@ -58,7 +57,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult Index(PermissionsViewModel model)
         {
-            var allCheckableItems = new List<CheckableTableItemViewModel>();
+            var allCheckableItems = new List<MatrixTableItemEditorModel>();
             foreach (var row in model.PermissionsMatrix.Rows)
             {
                 allCheckableItems.AddRange(row.Columns);
