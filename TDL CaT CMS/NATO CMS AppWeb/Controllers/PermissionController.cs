@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Editors;
+using Nato.Cms.App.Web.Models.Editors.MatrixTable;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -29,13 +30,13 @@ namespace Nato.Cms.App.Web.Controllers
                 roleColumns.Add((int)role, EnumHelper.GetValueDisplayName<Account.Roles>(role));
             }
 
-            var permissionRows = new List<CheckableTableRowViewModel>();
+            var permissionRows = new List<MatrixTableRowEditorModel>();
             foreach (Permission permission in Enum.GetValues(typeof(Permission)))
             {
-                var row = new CheckableTableRowViewModel();
+                var row = new MatrixTableRowEditorModel();
                 foreach (var roleColumn in roleColumns)
                 {
-                    row.Items.Add(new CheckableTableItemViewModel()
+                    row.Columns.Add(new CheckableTableItemViewModel()
                     {
                         ColumnId = roleColumn.Key,
                         RowId = (int)permission
@@ -45,9 +46,9 @@ namespace Nato.Cms.App.Web.Controllers
                 permissionRows.Add(row);
             }
 
-            model.PermissionsMatrix = new CheckableTableViewModel
+            model.PermissionsMatrix = new MatrixTableEditorModel
             {
-                Columns = roleColumns,
+                Headers = roleColumns,
                 Rows = permissionRows
             };
 
@@ -60,7 +61,7 @@ namespace Nato.Cms.App.Web.Controllers
             var allCheckableItems = new List<CheckableTableItemViewModel>();
             foreach (var row in model.PermissionsMatrix.Rows)
             {
-                allCheckableItems.AddRange(row.Items);
+                allCheckableItems.AddRange(row.Columns);
             }
 
             foreach (var checkableItem in allCheckableItems.Where(checkItem => checkItem.Checked))

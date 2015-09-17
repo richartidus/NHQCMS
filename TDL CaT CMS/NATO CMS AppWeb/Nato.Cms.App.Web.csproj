@@ -208,9 +208,9 @@
     <Compile Include="Models\AgreeAgendaViewModel.cs" />
     <Compile Include="Helpers\VotingPeriodEndDateCalculator.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
-    <Compile Include="Models\Editors\CheckableTableItemViewModel.cs" />
-    <Compile Include="Models\Editors\CheckableTableRowViewModel.cs" />
-    <Compile Include="Models\Editors\CheckableTableViewModel.cs" />
+    <Compile Include="Models\Editors\MatrixTable\MatrixTableItemEditorModel.cs" />
+    <Compile Include="Models\Editors\MatrixTable\MatrixTableRowEditorModel.cs" />
+    <Compile Include="Models\Editors\MatrixTable\MatrixTableEditorModel.cs" />
     <Compile Include="Models\CloseMeetingViewModel.cs" />
     <Compile Include="Models\Documents\CommentSheetDocumentViewModelBuilder.cs" />
     <Compile Include="Models\CollaboratorViewModel.cs" />
