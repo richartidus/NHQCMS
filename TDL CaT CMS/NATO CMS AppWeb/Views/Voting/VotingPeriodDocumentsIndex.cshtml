@@ -9,49 +9,34 @@
     @Styles.Render("~/Content/DataTables")
 }
 
-<h2>@ViewBag.Title</h2>
-
-<div class="row-fluid">
-    <div class="form-inline">
-        <div class="form-group">
-            <label >Meeting</label>
-            
-                <select id="meetings" class="form-control">
-                    <option id="0">Choose Meeting</option>
-                    @foreach (var meeting in Model.Meetings)
-                    {
-                        <option id="@meeting.Id">@meeting.Number</option>
-                    }
-                </select>
-        </div>
-    </div>
-</div>
+<h2>@ViewBag.Title Meeting @Model.Meeting.Number</h2>
 
 <div class="row-fluid" id="VotingPeriodsList">
-    @{
-        Html.RenderPartial("DisplayTemplates/_VotingPeriodDocumentsPartialView", new List<VotingPeriodDocumentsViewModel>());
-    }
+
 </div>
-@{Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial");}
+
+
 
 <script type="text/javascript">
+
     $(document).ready(function () {
-        $('#meetings').change(function () {
-            $('#waitingModalTrigger').click();
-            var postData = {
-                meetingId: $('#meetings option:selected').attr('id')
-            };
-            $.ajax({
-                url: '@Url.Action("DocumentsByVotingPeriodByMeeting")',
-                type: 'POST',
-                datatype: 'json',
-                data: postData,
-                success: function (returnData) {
-                    $('#VotingPeriodsList').html(returnData);
-                    $('#waitingModalTrigger').click();
-                }
-            });
-        });
+        GetMeetingVotingInformation();
     });
+
+    function GetMeetingVotingInformation() {
+        var postData = {
+            meetingId: '@Model.Meeting.Id'
+        };
+        $.ajax({
+            url: '@Url.Action("DocumentsByVotingPeriodByMeeting")',
+            type: 'POST',
+            datatype: 'json',
+            data: postData,
+            success: function (returnData) {
+                $('#VotingPeriodsList').html(returnData);
+                $("#VotingPeriodsList").show();
+            }
+        });
+    };
 </script>
 
