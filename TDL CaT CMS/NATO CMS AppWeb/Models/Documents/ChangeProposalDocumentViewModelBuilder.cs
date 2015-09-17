@@ -4,7 +4,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
-    public class ChangeProposalDocumentViewModelBuilder:DocumentViewModelBuilderBase
+    public class ChangeProposalDocumentViewModelBuilder : DocumentViewModelBuilderBase
     {
         public override string ViewName
         {
@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 AddMultiDocumentGroupInformationToViewModel();
             }
-           
+
         }
 
         private void AddMultiDocumentGroupInformationToViewModel()
@@ -76,6 +76,8 @@ namespace Nato.Cms.App.Web.Models.Documents
             }
         }
 
+
+
         private List<MovementViewModel> ConvertMovementsToViewModels(ChangeProposal changeProposal)
         {
             var movements =
@@ -104,7 +106,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                         Id = comment.Id,
                         MeetingNumber = comment.GetUnpublishedRevision().Meeting.Number,
                         Originator = comment.Originator.Abbreviation,
-                        AcceptedDate = comment.GetUnpublishedRevision().ApprovedDate,
+                        AcceptedDate =   comment.GetLatestRevision()!=null? comment.GetLatestRevision().ApprovedDate:null, //should so approved date of latest published revision. However, if a comment that never been published show blank 
                         Title = comment.DocumentNumber,
                         LatestRevision = comment.GetUnpublishedRevision(),
                         LatestPublishedRevison = comment.GetLatestRevision()
@@ -116,7 +118,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                     }
                     comments.Add(commentViewModel);
                 }
-                else if (comment.GetLatestRevision() != null 
+                else if (comment.GetLatestRevision() != null
                     && comment.GetLatestRevision().Status == RevisionStatus.Approved)
                 {
                     var commentViewModel = new CommentSheetViewModel()

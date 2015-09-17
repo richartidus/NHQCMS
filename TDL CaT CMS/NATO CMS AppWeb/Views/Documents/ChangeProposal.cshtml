@@ -124,7 +124,7 @@
                 <th>Meeting</th>
                 <th>Nation</th>
                 <th>Accepted Date</th>
-                <th>Latest Published Electronic Copy</th>
+                <th>Electronic Copy</th>
                 <th>Status</th>
             </tr>
             </thead>
@@ -143,7 +143,7 @@
                         }
                         else
                         {
-                            @:Unavailable (revision not published)
+                            @Html.ActionLink(comment.LatestRevision.RevisionNumberName, "ViewRevision", new { id = comment.LatestRevision.Id })
                         }
                     </td>
                     <td>
@@ -175,7 +175,7 @@
                     <th>Meeting</th>
                     <th>Nation</th>
                     <th>Accepted Date</th>
-                    <th>Latest Published Electronic Copy</th>
+                    <th>Electronic Copy</th>
                     <th>Status</th>
                 </tr>
                 </thead>
@@ -194,8 +194,8 @@
                             }
                             else
                             {
-                                @:Unavailable (revision not published)
-                        }
+                                @Html.ActionLink(comment.LatestRevision.RevisionNumberName, "ViewRevision", new { id = comment.LatestRevision.Id })
+                            }
                         </td>
                         <td>
                             @Html.DisplayFor(m => comment.LatestRevision.Status)
