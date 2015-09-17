@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Editors.MatrixTable;
 using Nato.Cms.Common.Helpers;
@@ -17,6 +18,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for handling permission views.
     /// </summary>
+    [RequireSuperUser]
     public class PermissionController : CmsController
     {
         public PermissionController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
