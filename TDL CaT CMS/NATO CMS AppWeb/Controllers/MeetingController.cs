@@ -139,13 +139,16 @@ namespace Nato.Cms.App.Web.Controllers
         private DateTime GetNextAvailableDate(int id)
         {
             var nextMeetingDate = default(DateTime);
-            nextMeetingDate = GetRepository<Meeting>()
-                .Get(m => m.Group.Id == id)
-                .OrderByDescending(m => m.End)
-                .FirstOrDefault()
-                .End
-                .AddDays(1);
-            if (nextMeetingDate == null || nextMeetingDate < DateTime.UtcNow)
+            var meetingsForGroup = GetRepository<Meeting>().Get(m => m.Group.Id == id);
+            if (meetingsForGroup != null && meetingsForGroup.Count() > 0)
+            {
+                nextMeetingDate = meetingsForGroup
+                    .OrderByDescending(m => m.End)
+                    .FirstOrDefault()
+                    .End
+                    .AddDays(1);
+            }
+            else
             {
                 nextMeetingDate = DateTime.UtcNow;
             }
