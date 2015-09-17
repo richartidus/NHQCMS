@@ -65,6 +65,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public const string ERROR_SUBSTATUS_INVALID = "Sub Status is invalid.";
 
         /// <summary>
+        /// Error show when the email address is already in use in the CMS
+        /// </summary>
+        public const string ERROR_EMAIL_ALREADY_TAKEN = "There is already a user with the supplied email address";
+
+        /// <summary>
         /// The request to be validated.
         /// </summary>
         private readonly IAccessRequest m_accessRequest;

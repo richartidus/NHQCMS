@@ -302,7 +302,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var validator = new AccessRequestValidator(accessRequest);
             var result = validator.Validate();
             Assert.IsFalse(result.IsValid);
-
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_EMAIL_ALREADY_TAKEN));
         }
     }
 }
