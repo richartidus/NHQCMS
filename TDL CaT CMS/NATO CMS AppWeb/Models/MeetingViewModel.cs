@@ -105,8 +105,9 @@ namespace Nato.Cms.App.Web.Models
         public ReleasabilityMembersViewModelModal OriginatorsChoice { get; set; }
 
         /// <summary>
-        /// The releasability of the new working paper.
+        /// The releasability of the new meeting.
         /// </summary>
+        [Required]
         [DisplayName("Releasability")]
         public int? ReleasabilityId { get; set; }
 
