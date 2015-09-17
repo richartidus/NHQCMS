@@ -87,8 +87,8 @@
             });
 
             $(".removeParticipant").click(function () {
-
-                $("#removeParticipant-modalTarget").load('@Url.Action("GetRemoveParticipantModal", "Group")',
+             
+                $("#removeParticipant-modalTarget").load(encodeURI('@Url.Action("GetRemoveParticipantModal", "Group")'),
                     { "id": $(this).data("accountid") },
                     function () {
                         $("#removeParticipant-modal").modal("show");

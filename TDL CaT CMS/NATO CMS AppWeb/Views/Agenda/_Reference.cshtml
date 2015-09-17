@@ -173,8 +173,10 @@
                 $("#selectDocumentForm").hide();
                 $("#selectDocumentFormError").show();
                 $("#selectDocumentFormError").empty();
+                $("#ReferenceView .panel").removeClass("panel-success").addClass("panel-warning");
                 $("#selectDocumentFormError").append("<p align='center' class='bg-warning'>No Documents Found!</p>");
             } else {
+                $("#ReferenceView .panel").removeClass("panel-warning").addClass("panel-success");
                 $.each(data, function (key, value) {
                     $("#selectDocumentForm").show();
                     $("#selectDocumentFormError").hide();
@@ -199,12 +201,9 @@
             url: "@Url.Action("GetExistingReferences", "Agenda")",
             data: viewModel,
             success: function (data) {
-                if (data == "") {
-                    $("#referenceTable").hide();
-                    $("#referenceNotFound").show();
-                    EmptyDisplayReferences();
-                    $("#ReferenceView .panel").removeClass("panel-success").addClass("panel-warning");
-                    $("#referenceNotFound").append("<p align='center' class='bg-warning'>The current selected Agenda Item has no References.</p>");
+                if (data == "") {                
+                    $("#referenceNotFound").show();           
+                    $("#ReferenceView .panel").removeClass("panel-success").addClass("panel-warning");               
                 } else {
                     $("#ReferenceView .panel").removeClass("panel-warning").addClass("panel-success");
                     DisplayReferenceItems(data);

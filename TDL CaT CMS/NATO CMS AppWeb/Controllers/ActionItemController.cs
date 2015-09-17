@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
-        public void SetActionItemCarryOver(int Id, bool Value)
+        private void SetActionItemCarryOver(int Id, bool Value)
         {
             var meetingActionItem = GetRepository<MeetingActionItem>().Get(ai => ai.Id == Id).FirstOrDefault();
             meetingActionItem.CarryOver = Value;
@@ -82,7 +82,7 @@ namespace Nato.Cms.App.Web.Controllers
                 meetingActionItem.SilenceProcedure = viewModel.SilenceProcedure;
                 meetingActionItem.All = viewModel.All;
                 meetingActionItem.OpenClosed = viewModel.OpenClosed;
-
+                SetActionItemCarryOver(viewModel.Id, viewModel.OpenClosed);
                 EditActionItemRecordOfMeeting(viewModel, returnable, meetingActionItem);
             }
             else

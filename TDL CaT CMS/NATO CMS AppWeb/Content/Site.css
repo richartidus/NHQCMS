@@ -420,6 +420,10 @@ margin-top: 2.5%;
     max-height: 500px;
 }
 
+.theColourRed{
+    color:red;
+}
+
 /* Permissions table styles */
 .permissions-table,
 .permissions-table > thead > tr > th,
