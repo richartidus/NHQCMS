@@ -3,6 +3,13 @@
 @model IEnumerable<VotingPeriodDocumentsViewModel>
 
 
+@if (!Model.Any())
+{
+    <div class="alert alert-info" role="alert">
+        There is currently no open voting period to display.
+    </div>
+}
+
 
 @foreach (var model in Model)
 {
