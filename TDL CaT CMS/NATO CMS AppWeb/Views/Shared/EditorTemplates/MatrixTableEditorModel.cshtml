@@ -3,13 +3,14 @@
 <table class="table table-bordered table-hover table-matrix sortable-table">
     <thead>
         <tr>
-            <th></th>
-            @foreach (var column in Model.Headers)
+            <th>Item</th>
+            @foreach (var header in Model.Headers)
             {
-                <th class="dt-no-sort" style="width: 130px; text-align: center;">@column.Value</th>
+                <th class="dt-no-sort" style="width: 130px; text-align: center;">@header.Value</th>
             }
         </tr>
     </thead>
+
     <tbody>
         @Html.EditorFor(model => model.Rows)
     </tbody>
