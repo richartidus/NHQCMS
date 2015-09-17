@@ -361,7 +361,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var voteableChangeProposal = GetVoteableChangeProposals(votingPeriod).ToList();
             var documentVotingLinks = voteableChangeProposal.Select(cp => new DocumentVotingLink(cp.GetLatestRevision().Id, votingPeriod.Id, votingPeriod.PeriodStart, votingPeriod.PeriodEnd));
-            GetRepository<DocumentVotingLink>().Save(documentVotingLinks, votingPeriod);
+            GetRepository<DocumentVotingLink>().Save(documentVotingLinks);
 
         }
 

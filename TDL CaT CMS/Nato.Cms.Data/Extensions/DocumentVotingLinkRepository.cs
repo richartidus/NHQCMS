@@ -15,11 +15,10 @@ namespace Nato.Cms.Domain.Repositories.Extensions
     {
 
         public static void Save(this GenericRepository<DocumentVotingLink> repository,
-            IEnumerable<DocumentVotingLink> documentLinks, VotingPeriod votingPeriod)
+            IEnumerable<DocumentVotingLink> documentLinks)
         {
             foreach (var documentVotingLink in documentLinks)
             {
-                if (documentVotingLink.Revision.ApprovedDate <= votingPeriod.VotingAssociationDate)
                     repository.Save(documentVotingLink);
             }
         }

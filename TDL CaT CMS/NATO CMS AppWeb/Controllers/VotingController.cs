@@ -487,7 +487,7 @@ namespace Nato.Cms.App.Web.Controllers
                         })
                         .ToList();
                 
-                GetRepository<DocumentVotingLink>().Save(docLinks, activePeriod);
+                GetRepository<DocumentVotingLink>().Save(docLinks);
                 view = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = activePeriod.Meeting.Group.Id });
             }
 
