@@ -9,5 +9,6 @@
 @{ Html.RenderPartial("DisplayTemplates/HomeGroupPartialView", Model); }
 
 
-@{ Html.RenderPartial("~/Views/ActionItemStatus/_ActionItemStatus.cshtml", Model.ActionItems);}
+@{Html.RenderAction("ActionItemsPartial", "ActionItemStatus", new { Model.GroupId });}
+
 

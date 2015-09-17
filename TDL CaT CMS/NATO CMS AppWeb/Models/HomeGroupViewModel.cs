@@ -26,10 +26,6 @@ namespace Nato.Cms.App.Web.Models
         [ForeignKey("id")]
         public virtual ICollection<HomeGroupLinkViewModel> QuickLinks { get; set; }
 
-        /// <summary>
-        /// View model for displaying action items on the home screen
-        /// </summary>
-        public ActionItemListViewModel ActionItems { get; set; }
 
         public HomeGroupViewModel()
         {

@@ -80,7 +80,39 @@ namespace Nato.Cms.App.Web.Controllers
             return (Json(GenerateDocumentViewModel(filter), JsonRequestBehavior.AllowGet));
         }
 
-       
+        /// <summary>
+        /// Return a partial view result of the action items for the current meeting of a group
+        /// </summary>
+        /// <param name="groupId">Group Id to retreive action item meetings for</param>
+        /// <returns>Partial view result of the action items for the current meeting of a gorup</returns>
+       [GroupSideBar("groupId", GroupIdSource.GroupId)]
+        public PartialViewResult ActionItemsPartial(int groupId)
+        {
+            var result = default(PartialViewResult);
+            var group = GetRepository<Group>().Get(groupId);
+           if(group != null)
+           {
+               try
+               {
+                   var meetingID = group.CurrentMeeting.Id;
+                   var actionItems = GetActionItems(meetingID);
+                   result = PartialView("~/Views/ActionItemStatus/_ActionItemStatus.cshtml", actionItems);
+               }
+               catch(NoCurrentMeetingException)
+               {
+                   Logger.Info(string.Format("No meetings available for group id {0}", groupId));
+                   result = PartialView("~/Views/ActionItemStatus/_ActionItemStatus.cshtml", null);
+               }
+           }
+           else
+           {
+               ViewBag.ErrorMessage = "The group requested does not exist.";
+               ViewBag.Title = "Error";
+               result = PartialView("ErrorAlert.cshtml");
+           }
+
+           return result;
+        }
 
         [GroupSideBar("groupId", GroupIdSource.GroupId)]
         public ActionResult ActionItemStatusList(int groupId)
@@ -130,7 +162,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>An ActionItemListView Model of outstanding Action Items </returns>
         [RequireUserInGroup("id", GroupIdSource.MeetingId)]
         [EnforceManageMeetingReleasability("id")]
-        public ActionItemListViewModel GetActionItems(int id)
+        private ActionItemListViewModel GetActionItems(int id)
         {
             DetermineUser(id);
             var currentMeeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();

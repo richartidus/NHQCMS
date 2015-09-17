@@ -328,43 +328,11 @@ namespace Nato.Cms.App.Web.Controllers
                 homeGroupRepo.Save(homeModel);
             }
             var viewModel = HomeViewHelper.ConvertToViewModel(homeModel);
-            var actionController = new ActionItemStatusController(this.Logger, this.UnitOfWork, this.MembershipService, this.ProfileService);
-            try
-            {
-                var currentMeetingID = GetGroupMeetingId(group);
-                var actionItemsViewModel = actionController.GetActionItems(currentMeetingID);
-                actionItemsViewModel.HomeScreenView = true;
-
-                viewModel.ActionItems = actionItemsViewModel;
-
-            }
-            catch(ArgumentException ex)
-            {
-                Logger.Info(string.Format("No meetings available for group id {0}", id));
-                viewModel.ActionItems = null;
-            }
+  
             return View("Index", viewModel);
         }
 
-        /// <summary>
-        /// Retreive the current meeting id for a group object
-        /// </summary>
-        /// <param name="group">Group to retrieve current meeting id for</param>
-        /// <returns>Id of the current group meeting</returns>
-        private int GetGroupMeetingId(Group group)
-        {
-            var meetingId = 0;          
-                    try
-                    {
-                        meetingId = group.CurrentMeeting.Id;       
-                    }
-                    catch (NoCurrentMeetingException)
-                    {
-                        Logger.Info(string.Format("No meetings available for group id {0}", group.Id));
-                    }
-            return meetingId;
-        }
-
+     
         /// <summary>
         /// Returns a view for editing the landing page of a specific group
         /// </summary>
