@@ -40,22 +40,21 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var model = new PermissionsViewModel();
 
-            var roleColumns = new Dictionary<int, string>();
-            foreach (Account.Roles role in Enum.GetValues(typeof(Account.Roles)))
-            {
-                roleColumns.Add((int)role, EnumHelper.GetValueDisplayName<Account.Roles>(role));
-            }
+            var roleColumns = GetGlobalPermissionMatrixHeaders();
 
             var permissionRows = new List<MatrixTableRowEditorModel>();
             foreach (Permission permission in Enum.GetValues(typeof(Permission)))
             {
-                var row = new MatrixTableRowEditorModel();
-                row.Label = EnumHelper.GetValueDisplayName<Permission>(permission);
-                foreach (var roleColumn in roleColumns)
+                var row = new MatrixTableRowEditorModel
                 {
-                    row.Columns.Add(new MatrixTableItemEditorModel()
+                    Label = EnumHelper.GetValueDisplayName<Permission>(permission)
+                };
+
+                foreach (var role in roleColumns)
+                {
+                    row.Columns.Add(new MatrixTableItemEditorModel
                     {
-                        ColumnId = roleColumn.Key,
+                        ColumnId = role.Key,
                         RowId = (int)permission
                     });
                 }
@@ -70,6 +69,31 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return View("GlobalMatrix", model);
+        }
+
+        /// <summary>
+        /// Populates the common properties of the permissions view model.
+        /// </summary>
+        /// <param name="viewModel">The view model to populate.</param>
+        /// <returns>Populated view model.</returns>
+        private PermissionsViewModel PopulatePermissionsViewModelProperties(PermissionsViewModel viewModel)
+        {
+            viewModel.PermissionsMatrix.Headers = GetGlobalPermissionMatrixHeaders();
+
+            return viewModel;
+        }
+
+        /// <summary>
+        /// Gets the headers for the global permissions matrix table.
+        /// </summary>
+        /// <returns>Headers for the Global Permissions Matrix table.</returns>
+        private Dictionary<int, string> GetGlobalPermissionMatrixHeaders()
+        {
+            return Enum.GetValues(typeof (Account.Roles))
+                .Cast<Account.Roles>()
+                .ToDictionary(
+                    role => (int) role,
+                    role => EnumHelper.GetValueDisplayName<Account.Roles>(role));
         }
 
         /// <summary>
