@@ -109,7 +109,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Setups up a change proposal to be tested
+        /// Setups a change proposal to be tested
         /// </summary>
         /// <param name="expectedValue">Value expected during the tests</param>
         /// <returns>Change proposal that was setup</returns>
@@ -121,7 +121,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Setups up a information to be under test
+        /// Setups a information to be under test
         /// </summary>
         /// <param name="expectedValue">Value expected during the tests</param>
         /// <returns>Information paper that was setup</returns>
@@ -133,7 +133,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Setups up
+        /// Set up a comment sheet to be used in tests
         /// </summary>
         /// <param name="expectedValue">Value expected during the tests</param>
         /// <returns>Comment sheet that was setup</returns>
@@ -230,7 +230,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Ensure that users 
+        /// Ensure that document numbers are correct when a document contains multiple published revisions
         /// </summary>
         [TestMethod]
         public void DocumentNumber_MultiplePublishedRevisions_Test()
