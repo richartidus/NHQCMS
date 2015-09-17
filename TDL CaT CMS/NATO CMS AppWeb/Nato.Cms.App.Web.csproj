@@ -822,7 +822,6 @@
     <Content Include="Views\Collaboration\_StartCollaborationModal.cshtml" />
     <Content Include="Views\Collaboration\_StartCollaborationModalBody.cshtml" />
     <Content Include="Views\Collaboration\_CollaboratorRow.cshtml" />
-    <Content Include="Views\Shared\EditorTemplates\Collection.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModel.cshtml" />
     <Content Include="Views\Movements\ChangeMovement.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModelModal.cshtml" />
