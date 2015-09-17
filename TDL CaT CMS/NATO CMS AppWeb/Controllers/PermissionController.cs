@@ -76,7 +76,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">The view model to populate.</param>
         /// <returns>Populated view model.</returns>
-        private GlobalPermissionsMatrixViewModel PopulatePermissionsViewModelProperties(GlobalPermissionsMatrixViewModel viewModel)
+        private GlobalPermissionsMatrixViewModel PopulatePermissionsViewModelProperties(
+            GlobalPermissionsMatrixViewModel viewModel)
         {
             viewModel.PermissionsMatrix.Headers = GetGlobalPermissionMatrixHeaders();
 
