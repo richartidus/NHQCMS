@@ -71,6 +71,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">The new permissions matrix to use.</param>
         /// <returns>View containing permissions matrix and outcome.</returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult GlobalMatrix(PermissionsViewModel model)
         {
             var allCheckableItems = new List<MatrixTableItemEditorModel>();
