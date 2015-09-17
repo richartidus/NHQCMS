@@ -443,4 +443,7 @@ margin-top: 2.5%;
         -ms-user-select: none;
         user-select: none;
     }
+        .table-matrix td.checkbox-cell input[type="checkbox"] {
+            cursor: pointer;
+        }
 /* End matrix table styles*/
