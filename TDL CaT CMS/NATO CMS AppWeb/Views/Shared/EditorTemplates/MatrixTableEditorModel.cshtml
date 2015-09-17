@@ -1,6 +1,10 @@
 @model Nato.Cms.App.Web.Models.Editors.MatrixTable.MatrixTableEditorModel
+@{
+    //Unique ID for use in view and JS; used to identify the editor instance.
+    var editorHtmlId = string.Format("{0}-editor", Html.IdForModel());
+}
 
-<table class="table table-bordered table-hover table-matrix sortable-table">
+<table id="@editorHtmlId" class="table table-bordered table-hover table-matrix sortable-table">
     <thead>
         <tr>
             <th>Item</th>
@@ -16,37 +20,8 @@
     </tbody>
 </table>
 
-@section Scripts {
-    @Scripts.Render("~/bundles/DataTables-Generic")
-}
-
-<script>
+<script type="text/javascript">
     $(document).ready(function () {
-        $(".checkbox-cell").click(function (e) {
-            var checkbox = $(this).find(":checkbox");
-            if (e.target !== checkbox[0]) {
-                if (checkbox.prop("checked")) {
-                    checkbox.parent().addClass("danger").removeClass("success");
-                    checkbox.removeProp("checked");
-                } else {
-                    checkbox.parent().removeClass("danger").addClass("success");
-                    checkbox.prop("checked", "checked");
-                }
-            }
-        });
-
-        $(":checkbox").each(function () {
-            if ($(this).prop("checked")) {
-                $(this).parent().removeClass("danger").addClass("success");
-            }
-        });
-
-        $(":checkbox").change(function (e) {
-            if ($(this).prop("checked")) {
-                $(this).parent().removeClass("danger").addClass("success");
-            } else {
-                $(this).parent().addClass("danger").removeClass("success");
-            }
-        });
+        MatrixTableEditor.initialise($("#@editorHtmlId"));
     });
 </script>
