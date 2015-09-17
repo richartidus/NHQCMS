@@ -13,6 +13,7 @@ using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -79,48 +80,28 @@ namespace Nato.Cms.App.Web.Controllers
             return (Json(GenerateDocumentViewModel(filter), JsonRequestBehavior.AllowGet));
         }
 
-        /// <summary>
-        /// Return the current meeting number
-        /// </summary>
-        /// <param name="groupId">GroupID to return current meeting number for</param>
-        /// <returns>Current meeting number for the group supplied</returns>
-         [RequireUserInGroup("groupId", GroupIdSource.GroupId)]
-        public int GetCurrentMeetingIdForGroup(int groupId)
-        {
-            var meetingId = 0;
-            var meetingsForGroup = GetRepository<Meeting>().Get(m => m.Group.Id == groupId);
-            if (meetingsForGroup.Count() > 0)
-            {
-                var newestMeetingForGroup = meetingsForGroup.Select(m => m.Start).Max();
-                var meeting = GetRepository<Meeting>()
-                    .Get(m => m.Group.Id == groupId)
-                    .Where(m => m.Start == newestMeetingForGroup)
-                    .FirstOrDefault().Id;
-
-                Int32.TryParse(meeting.ToString(), out meetingId);
-            }
-            else
-            {
-                throw new ArgumentException("Group has no meetings associated.");
-            }
-
-            return meetingId;
-        }
+       
 
         [GroupSideBar("groupId", GroupIdSource.GroupId)]
         public ActionResult ActionItemStatusList(int groupId)
         {
             var result = default(ActionResult);
-            var meetingId = 0;
-            try
+            var group = GetRepository<Group>().Get(groupId);
+            if (group != null)
             {
-                 meetingId = GetCurrentMeetingIdForGroup(groupId);
-                 result = RedirectToAction("Index", "ActionItemStatus", new { id = meetingId }); 
-            }
-            catch(ArgumentException)
-            {
-                Logger.Info(string.Format("No meetings available for group id {0}", groupId));
-                result = View("Index", null);
+                var meetingId = 0;
+                
+                    try
+                    {
+                        meetingId = group.CurrentMeeting.Id;       
+                    }
+                    catch (NoCurrentMeetingException)
+                    {
+                        Logger.Info(string.Format("No meetings available for group id {0}", groupId));
+                        result = View("Index", null);
+                    }
+                    result = RedirectToAction("Index", "ActionItemStatus", new { id = meetingId });
+           
             }
             return result;
         }

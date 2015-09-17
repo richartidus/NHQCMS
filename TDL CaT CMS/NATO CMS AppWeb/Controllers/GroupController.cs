@@ -20,6 +20,7 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
+using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -330,7 +331,7 @@ namespace Nato.Cms.App.Web.Controllers
             var actionController = new ActionItemStatusController(this.Logger, this.UnitOfWork, this.MembershipService, this.ProfileService);
             try
             {
-                var currentMeetingID = actionController.GetCurrentMeetingIdForGroup(id);
+                var currentMeetingID = GetGroupMeetingId(group);
                 var actionItemsViewModel = actionController.GetActionItems(currentMeetingID);
                 actionItemsViewModel.HomeScreenView = true;
 
@@ -345,6 +346,24 @@ namespace Nato.Cms.App.Web.Controllers
             return View("Index", viewModel);
         }
 
+        /// <summary>
+        /// Retreive the current meeting id for a group object
+        /// </summary>
+        /// <param name="group">Group to retrieve current meeting id for</param>
+        /// <returns>Id of the current group meeting</returns>
+        private int GetGroupMeetingId(Group group)
+        {
+            var meetingId = 0;          
+                    try
+                    {
+                        meetingId = group.CurrentMeeting.Id;       
+                    }
+                    catch (NoCurrentMeetingException)
+                    {
+                        Logger.Info(string.Format("No meetings available for group id {0}", group.Id));
+                    }
+            return meetingId;
+        }
 
         /// <summary>
         /// Returns a view for editing the landing page of a specific group
