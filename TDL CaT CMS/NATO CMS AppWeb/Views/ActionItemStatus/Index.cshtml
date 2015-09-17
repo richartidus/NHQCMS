@@ -1,5 +1,6 @@
 @model Nato.Cms.App.Web.Models.ActionItemListViewModel
-
+@if(Model != null)
+{
         <text>
             Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)</text>
 
@@ -22,4 +23,9 @@
         }());
     </script>
     <hr />
-   @{Html.RenderPartial("~/Views/ActionItemStatus/_ActionItemStatus.cshtml");}
+   Html.RenderPartial("~/Views/ActionItemStatus/_ActionItemStatus.cshtml");
+}
+else
+{
+Html.RenderPartial("~/Views/ActionItemStatus/_ActionItemStatus.cshtml", null);
+}

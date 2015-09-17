@@ -114,6 +114,7 @@ namespace Nato.Cms.App.Web.Controllers
            return result;
         }
 
+          [RequireUserInGroup("groupId", GroupIdSource.GroupId)]
         [GroupSideBar("groupId", GroupIdSource.GroupId)]
         public ActionResult ActionItemStatusList(int groupId)
         {
@@ -125,14 +126,15 @@ namespace Nato.Cms.App.Web.Controllers
                 
                     try
                     {
-                        meetingId = group.CurrentMeeting.Id;       
+                        meetingId = group.CurrentMeeting.Id;
+                        result = RedirectToAction("Index", "ActionItemStatus", new { id = meetingId });
                     }
                     catch (NoCurrentMeetingException)
                     {
                         Logger.Info(string.Format("No meetings available for group id {0}", groupId));
                         result = View("Index", null);
                     }
-                    result = RedirectToAction("Index", "ActionItemStatus", new { id = meetingId });
+                    
            
             }
             return result;
