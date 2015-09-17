@@ -221,8 +221,9 @@
     <Compile Include="Models\Documents\NewCommentViewModel.cs" />
     <Compile Include="Models\Documents\NewMultiLinkCommentViewModel.cs" />
     <Compile Include="Models\Documents\NewCommentBaseViewModel.cs" />
+    <Compile Include="Models\Editors\MatrixTable\RowColumnMismatchException.cs" />
     <Compile Include="Models\EditVotingRevisionViewModel.cs" />
-    <Compile Include="Models\PermissionsViewModel.cs" />
+    <Compile Include="Models\Permissions\GlobalPermissionsMatrixViewModel.cs" />
     <Compile Include="Models\RemoveParticipantViewModel.cs" />
     <Compile Include="Models\MeetingLogRevisionsForDate.cs" />
     <Compile Include="Models\MeetingLogViewModel.cs" />
