@@ -21,6 +21,13 @@ namespace Nato.Cms.App.Web.Controllers
     [RequireSuperUser]
     public class PermissionController : CmsController
     {
+        /// <summary>
+        /// Initialises the Permissions controller.
+        /// </summary>
+        /// <param name="logger">Logger to write log messages to.</param>
+        /// <param name="unitOfWork">UnitOfWork to use for database access.</param>
+        /// <param name="membershipService">The service to use for working with ASP.NET membership.</param>
+        /// <param name="profileService">The service to use for working with ASP.NET profiles.</param>
         public PermissionController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
 
