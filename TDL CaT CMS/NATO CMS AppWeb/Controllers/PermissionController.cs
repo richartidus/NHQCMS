@@ -24,7 +24,11 @@ namespace Nato.Cms.App.Web.Controllers
         public PermissionController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
 
-
+        /// <summary>
+        /// Gets a form containing an editor for the global permissions matrix.
+        /// </summary>
+        /// <returns>Form containing permissions matrix.</returns>
+        [HttpGet]
         public ActionResult GlobalMatrix()
         {
             var model = new PermissionsViewModel();
@@ -61,6 +65,11 @@ namespace Nato.Cms.App.Web.Controllers
             return View("GlobalMatrix", model);
         }
 
+        /// <summary>
+        /// Saves changes to the global permissions matrix.
+        /// </summary>
+        /// <param name="model">The new permissions matrix to use.</param>
+        /// <returns>View containing permissions matrix and outcome.</returns>
         [HttpPost]
         public ActionResult GlobalMatrix(PermissionsViewModel model)
         {
