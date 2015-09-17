@@ -290,5 +290,19 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_GROUP_REQUIRED));
             Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_USERTYPE_REQUIRED));
         }
+
+        /// <summary>
+        /// Ensure that an access request which uses an existing email address fails validation
+        /// </summary>
+        [TestMethod]
+        public void AccessRequestValidator_Validate_DuplicateEmailAddressFailsValidation()
+        {
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.Email = "duplicate@duplicate.com";
+            var validator = new AccessRequestValidator(accessRequest);
+            var result = validator.Validate();
+            Assert.IsFalse(result.IsValid);
+
+        }
     }
 }
