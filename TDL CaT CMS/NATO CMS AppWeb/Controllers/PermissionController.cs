@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult GlobalMatrix()
         {
-            var model = new PermissionsViewModel();
+            var model = new GlobalPermissionsMatrixViewModel();
 
             var roleColumns = GetGlobalPermissionMatrixHeaders();
 
@@ -76,7 +76,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">The view model to populate.</param>
         /// <returns>Populated view model.</returns>
-        private PermissionsViewModel PopulatePermissionsViewModelProperties(PermissionsViewModel viewModel)
+        private GlobalPermissionsMatrixViewModel PopulatePermissionsViewModelProperties(GlobalPermissionsMatrixViewModel viewModel)
         {
             viewModel.PermissionsMatrix.Headers = GetGlobalPermissionMatrixHeaders();
 
@@ -103,7 +103,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing permissions matrix and outcome.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult GlobalMatrix(PermissionsViewModel model)
+        public ActionResult GlobalMatrix(GlobalPermissionsMatrixViewModel model)
         {
             var allCheckableItems = new List<MatrixTableItemEditorModel>();
             foreach (var row in model.PermissionsMatrix.Rows)
