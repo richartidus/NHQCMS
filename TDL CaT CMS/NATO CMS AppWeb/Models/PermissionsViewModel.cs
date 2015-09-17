@@ -2,8 +2,14 @@ using Nato.Cms.App.Web.Models.Editors.MatrixTable;
 
 namespace Nato.Cms.App.Web.Models
 {
+    /// <summary>
+    /// View model used on global permissions matrix views.
+    /// </summary>
     public class PermissionsViewModel
     {
+        /// <summary>
+        /// The permissions matrix editor.
+        /// </summary>
         public MatrixTableEditorModel PermissionsMatrix { get; set; }
 
         /// <summary>
