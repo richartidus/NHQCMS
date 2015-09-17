@@ -308,8 +308,6 @@
                 <option class="Revisited">Revisit</option>
             </select>
         </td>
-        @*<td><button class="btn btn-xs btn-danger ActionItemDelete" data-toggle="modal" data-target="#deleteActionItem" data-reference-id="{{delete-action-item}}">Delete</button></td>*@
-        <td><input type="checkbox" {{checked}} class="ActionItemCarryOver" data-reference-id="{{reference-id}}" /></td>
     </tr>
 </script>
 <!--End template for the Action Items-->
@@ -683,8 +681,6 @@
                             <th>Silent Procedure?</th>
                             <th>Edit</th>
                             <th>Status</th>
-                            @*<th>Delete</th>*@
-                            <th>Carry Over to Next Meeting</th>
                         </tr>
                     </thead>
                     <tbody id="actionItemTable">
@@ -779,7 +775,7 @@
 
             getPreview();
 
-            $("#actionItemDeadline").datepicker({ dateFormat: 'dd-mm-yy' });
+            $("#actionItemDeadline").datepicker({ dateFormat: 'dd/mm/yy' });
 
 
             $("#selectAllActionees").on("click", function (item) {
@@ -2465,22 +2461,6 @@
             })
         });
 
-        $('#actionItemTableContainer').on("click", ".ActionItemCarryOver", function () {
-            if ($(this).prop('checked')) {
-                var data = {
-                    Id: $(this).data('reference-id'),
-                    Value: true
-                };
-                $.post('@Url.Action("SetActionItemCarryOver", "ActionItem")', data);
-            } else {
-                var data = {
-                    Id: $(this).data('reference-id'),
-                    Value: false
-                };
-                $.post('@Url.Action("SetActionItemCarryOver", "ActionItem")', data);
-            };
-        });
-
         $('#actionsTable').on("click", ".AddActionToNextAgenda", function () {
             var data = {
                 id: $(this).data('reference-id'),
@@ -2521,7 +2501,7 @@
         // Something quick to check that a date is valid. Returns true if it is valid, and false if it isn't.
         function validateDate(date) {
             if (date === "") return false;
-            try { $.datepicker.parseDate('dd-mm-yy', date); return true; }
+            try { $.datepicker.parseDate('dd/mm/yy', date); return true; }
             catch (e) {
                 return false;
             }
