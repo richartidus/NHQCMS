@@ -14,12 +14,16 @@ using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    /// <summary>
+    /// Controller for handling permission views.
+    /// </summary>
     public class PermissionController : CmsController
     {
         public PermissionController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
 
-        public ActionResult Index()
+
+        public ActionResult GlobalMatrix()
         {
             var model = new PermissionsViewModel();
 
@@ -52,11 +56,11 @@ namespace Nato.Cms.App.Web.Controllers
                 Rows = permissionRows
             };
 
-            return View("Index", model);
+            return View("GlobalMatrix", model);
         }
 
         [HttpPost]
-        public ActionResult Index(PermissionsViewModel model)
+        public ActionResult GlobalMatrix(PermissionsViewModel model)
         {
             var allCheckableItems = new List<MatrixTableItemEditorModel>();
             foreach (var row in model.PermissionsMatrix.Rows)
@@ -70,7 +74,7 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<GlobalPermission>().Save(permission);
             }
 
-            return View("Index", model);
+            return View("GlobalMatrix", model);
         }
     }
 }
