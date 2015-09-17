@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Editors;
@@ -21,15 +22,51 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index()
         {
             var model = new PermissionsViewModel();
-            model.PermissionsMatrix = new CheckableTableViewModel();
 
-            foreach (Account.Roles role in Enum.GetValues(typeof (Account.Roles)))
+            var roleColumns = new Dictionary<int, string>();
+            foreach (Account.Roles role in Enum.GetValues(typeof(Account.Roles)))
             {
-                model.PermissionsMatrix.Columns.Add((int)role, EnumHelper.GetValueDisplayName<Account.Roles>(role));
+                roleColumns.Add((int)role, EnumHelper.GetValueDisplayName<Account.Roles>(role));
             }
+
+            var permissionRows = new List<CheckableTableRowViewModel>();
             foreach (Permission permission in Enum.GetValues(typeof(Permission)))
             {
-                model.PermissionsMatrix.Rows.Add((int)permission, EnumHelper.GetValueDisplayName<Permission>(permission));
+                var row = new CheckableTableRowViewModel();
+                foreach (var roleColumn in roleColumns)
+                {
+                    row.Items.Add(new CheckableTableItemViewModel()
+                    {
+                        ColumnId = roleColumn.Key,
+                        RowId = (int)permission
+                    });
+                }
+
+                permissionRows.Add(row);
+            }
+
+            model.PermissionsMatrix = new CheckableTableViewModel
+            {
+                Columns = roleColumns,
+                Rows = permissionRows
+            };
+
+            return View("Index", model);
+        }
+
+        [HttpPost]
+        public ActionResult Index(PermissionsViewModel model)
+        {
+            var allCheckableItems = new List<CheckableTableItemViewModel>();
+            foreach (var row in model.PermissionsMatrix.Rows)
+            {
+                allCheckableItems.AddRange(row.Items);
+            }
+
+            foreach (var checkableItem in allCheckableItems.Where(checkItem => checkItem.Checked))
+            {
+                var permission = new GlobalPermission((Account.Roles) checkableItem.ColumnId, (Permission) checkableItem.RowId);
+                GetRepository<GlobalPermission>().Save(permission);
             }
 
             return View("Index", model);

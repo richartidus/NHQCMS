@@ -209,6 +209,7 @@
     <Compile Include="Helpers\VotingPeriodEndDateCalculator.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
     <Compile Include="Models\Editors\CheckableTableItemViewModel.cs" />
+    <Compile Include="Models\Editors\CheckableTableRowViewModel.cs" />
     <Compile Include="Models\Editors\CheckableTableViewModel.cs" />
     <Compile Include="Models\CloseMeetingViewModel.cs" />
     <Compile Include="Models\Documents\CommentSheetDocumentViewModelBuilder.cs" />
@@ -841,6 +842,8 @@
     <Content Include="Views\Voting\EditDocumentVotingEndDate.cshtml" />
     <Content Include="Views\Permission\Index.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\CheckableTableViewModel.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\CheckableTableRowViewModel.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\CheckableTableItemViewModel.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

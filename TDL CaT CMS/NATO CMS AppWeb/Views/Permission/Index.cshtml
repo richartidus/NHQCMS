@@ -5,4 +5,10 @@
 
 <h2>@ViewBag.Title</h2>
 
-@Html.EditorFor(model => model.PermissionsMatrix)
+@using (Html.BeginForm())
+{
+    @Html.EditorFor(model => model.PermissionsMatrix)
+    
+    <input type="submit"/>
+}
+

@@ -11,18 +11,7 @@
     </tr>
     </thead>
     <tbody>
-    @foreach (var row in Model.Rows)
-    {
-        <tr>
-            <td>@row.Value</td>
-            @foreach (var column in Model.Columns)
-            {
-                <td style="text-align: center; padding: 0; -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; vertical-align: middle; cursor: pointer;" class="checkbox-cell danger">
-                    @Html.EditorFor(model => model.Values.First(val => val.ColumnId == column.Key && val.RowId == row.Key))
-                </td>
-            }
-        </tr>
-    }
+    @Html.EditorFor(model => model.Rows)
     </tbody>
 </table>
 
@@ -44,6 +33,13 @@
                 }
             }
         });
+
+        $(":checkbox").each(function () {
+            if ($(this).prop("checked")) {
+                $(this).parent().removeClass("danger").addClass("success");
+            }
+        });
+
         $(":checkbox").change(function (e) {
             if ($(this).prop("checked")) {
                 $(this).parent().removeClass("danger").addClass("success");
