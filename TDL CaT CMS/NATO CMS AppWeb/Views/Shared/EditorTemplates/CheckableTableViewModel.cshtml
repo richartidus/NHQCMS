@@ -1,0 +1,55 @@
+@model Nato.Cms.App.Web.Models.Editors.CheckableTableViewModel
+
+<table class="permissions-table table table-bordered table-hover sortable-table">
+    <thead>
+    <tr>
+        <th></th>
+        @foreach (var column in Model.Columns)
+        {
+            <th class="dt-no-sort" style="width: 130px; text-align: center;">@column.Value</th>
+        }
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var row in Model.Rows)
+    {
+        <tr>
+            <td>@row.Value</td>
+            @foreach (var column in Model.Columns)
+            {
+                <td style="text-align: center; padding: 0; -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; vertical-align: middle; cursor: pointer;" class="checkbox-cell danger">
+                    @Html.EditorFor(model => model.Values.First(val => val.ColumnId == column.Key && val.RowId == row.Key))
+                </td>
+            }
+        </tr>
+    }
+    </tbody>
+</table>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}
+
+<script>
+    $(document).ready(function () {
+        $(".checkbox-cell").click(function (e) {
+            var checkbox = $(this).find(":checkbox");
+            if (e.target !== checkbox[0]) {
+                if (checkbox.prop("checked")) {
+                    checkbox.parent().addClass("danger").removeClass("success");
+                    checkbox.removeProp("checked");
+                } else {
+                    checkbox.parent().removeClass("danger").addClass("success");
+                    checkbox.prop("checked", "checked");
+                }
+            }
+        });
+        $(":checkbox").change(function (e) {
+            if ($(this).prop("checked")) {
+                $(this).parent().removeClass("danger").addClass("success");
+            } else {
+                $(this).parent().addClass("danger").removeClass("success");
+            }
+        });
+    });
+</script>

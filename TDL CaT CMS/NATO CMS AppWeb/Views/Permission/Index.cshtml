@@ -1,63 +1,8 @@
-@using Nato.Cms.Models.Domain
-@using Nato.Cms.Models.Domain.Enums
+@model Nato.Cms.App.Web.Models.PermissionsViewModel
 @{
     ViewBag.Title = "Permissions";
 }
 
 <h2>@ViewBag.Title</h2>
 
-<table class="permissions-table table table-bordered table-hover sortable-table">
-    <thead>
-        <tr>
-            <th>Permission</th>
-            @foreach (Account.Roles role in Enum.GetValues(typeof(Account.Roles)))
-            {
-                var roleDisplayName = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Account.Roles>(role);
-                <th class="dt-no-sort" style="width: 130px; text-align: center;">@roleDisplayName</th>
-            }
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (Permission permission in Enum.GetValues(typeof(Permission)))
-        {
-            var permissionDisplayName = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Permission>(permission);
-            <tr>
-                <td>@permissionDisplayName</td>
-                @foreach (var role in Enum.GetValues(typeof(Account.Roles)))
-                {
-                    <td style="text-align: center; padding: 0; -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; vertical-align: middle; cursor: pointer;" class="checkbox-cell danger">
-                        <input type="checkbox" style="" />
-                    </td>
-                }
-            </tr>
-        }
-    </tbody>
-</table>
-
-@section Scripts {
-    @Scripts.Render("~/bundles/DataTables-Generic")
-}
-
-<script>
-    $(document).ready(function () {
-        $(".checkbox-cell").click(function (e) {
-            var checkbox = $(this).find(":checkbox");
-            if (e.target !== checkbox[0]) {
-                if (checkbox.prop("checked")) {
-                    checkbox.parent().addClass("danger").removeClass("success");
-                    checkbox.removeProp("checked");
-                } else {
-                    checkbox.parent().removeClass("danger").addClass("success");
-                    checkbox.prop("checked", "checked");
-                }
-            }
-        });
-        $(":checkbox").change(function (e) {
-            if ($(this).prop("checked")) {
-                $(this).parent().removeClass("danger").addClass("success");
-            } else {
-                $(this).parent().addClass("danger").removeClass("success");
-            }
-        });
-    });
-</script>
+@Html.EditorFor(model => model.PermissionsMatrix)

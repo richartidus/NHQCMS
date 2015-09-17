@@ -208,6 +208,8 @@
     <Compile Include="Models\AgreeAgendaViewModel.cs" />
     <Compile Include="Helpers\VotingPeriodEndDateCalculator.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
+    <Compile Include="Models\Editors\CheckableTableItemViewModel.cs" />
+    <Compile Include="Models\Editors\CheckableTableViewModel.cs" />
     <Compile Include="Models\CloseMeetingViewModel.cs" />
     <Compile Include="Models\Documents\CommentSheetDocumentViewModelBuilder.cs" />
     <Compile Include="Models\CollaboratorViewModel.cs" />
@@ -219,6 +221,7 @@
     <Compile Include="Models\Documents\NewMultiLinkCommentViewModel.cs" />
     <Compile Include="Models\Documents\NewCommentBaseViewModel.cs" />
     <Compile Include="Models\EditVotingRevisionViewModel.cs" />
+    <Compile Include="Models\PermissionsViewModel.cs" />
     <Compile Include="Models\RemoveParticipantViewModel.cs" />
     <Compile Include="Models\MeetingLogRevisionsForDate.cs" />
     <Compile Include="Models\MeetingLogViewModel.cs" />
@@ -838,6 +841,7 @@
     <Content Include="Views\Documents\NewMultiLinkComment.cshtml" />
     <Content Include="Views\Voting\EditDocumentVotingEndDate.cshtml" />
     <Content Include="Views\Permission\Index.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\CheckableTableViewModel.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
