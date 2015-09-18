@@ -143,7 +143,7 @@
                             }
                             else
                             {
-                                @Html.ActionLink(comment.LatestRevision.RevisionNumberName, "ViewRevision", new { id = comment.LatestRevision.Id })
+                                @Html.ActionLink(comment.LatestRevision.DocumentNumberForRevision, "ViewRevision", new { id = comment.LatestRevision.Id })
                             }
                         </td>
                         <td>
