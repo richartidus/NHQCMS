@@ -127,12 +127,18 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult GlobalMatrix([Bind(Include = "PermissionsMatrix")]GlobalPermissionsMatrixViewModel model)
         {
-            if (ModelState.IsValid)
+            var result = View("GlobalMatrix", model);
+
+            try
             {
                 m_globalPermissionsService.ReplaceGlobalPermissions(model.SelectedGlobalPermissions);
             }
+            catch (Exception exception)
+            {
+                LogExceptionAndAddToModelStateError(exception);
+            }
 
-            return View("GlobalMatrix", model);
+            return result;
         }
     }
 }
