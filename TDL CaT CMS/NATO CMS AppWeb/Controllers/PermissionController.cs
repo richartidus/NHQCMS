@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
-using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Editors.MatrixTable;
 using Nato.Cms.App.Web.Models.Permissions;
 using Nato.Cms.Common.Helpers;
