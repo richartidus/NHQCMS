@@ -318,6 +318,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Id of the meeting to be opened.</param>
         /// <returns>View for editing that meetings Voting Period.</returns>
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
         [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
         public ViewResult CreateVotingPeriodForMeeting(int id)
         {
