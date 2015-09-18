@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service to use when working with global permissions.
         /// </summary>
-        private GlobalPermissionsService m_globalPermissionsService;
+        private readonly GlobalPermissionsService m_globalPermissionsService;
 
         /// <summary>
         /// Initialises the Permissions controller.
