@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// <param name="publishedRevision">The Revision to add or not add to a Meeting's Voting Period.</param>
         private void AddDocumentToVotingPeriod(Revision publishedRevision)
         {
-            if (publishedRevision.ApprovedDate >= getVotingPeriod(publishedRevision).VotingAssociationDate.Date)
+            if (publishedRevision.ApprovedDate <= getVotingPeriod(publishedRevision).VotingAssociationDate.Date)
                 AddToActiveVotingPeriod(publishedRevision);
         }
 
