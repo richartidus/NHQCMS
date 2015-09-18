@@ -84,6 +84,7 @@
     <Compile Include="CollaborationRight.cs" />
     <Compile Include="Collaborator.cs" />
     <Compile Include="CommentSheet.cs" />
+    <Compile Include="CommentSheetExtensions.cs" />
     <Compile Include="CompanionSetChangeProposalGroup.cs" />
     <Compile Include="DocumentCollaboration.cs" />
     <Compile Include="DocumentFileGenerator.cs" />

@@ -29,11 +29,11 @@ namespace Nato.Cms.Models.Domain
         public int RevisionNumber { get; private set; }
 
         /// <summary>
-        /// Returns the document number for the Movement Record/
+        /// Returns the document number of the revision
         /// </summary>
-        public string RevisionNumberName
+        public string DocumentNumberForRevision
         {
-            get { return string.Format("{0}-R{1}", Document.DocumentNumberBase, RevisionNumber); }
+            get { return Document.DocumentNumberForRevision(RevisionNumber); }
         }
 
         /// <summary>
@@ -120,13 +120,14 @@ namespace Nato.Cms.Models.Domain
         /// <param name="classification">The Classification for this Document's revision.</param>
         /// <param name="releasability">The Releasability of the Document.</param>
         /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
-        public Revision(int revsionNumber, Meeting meeting, Classification classification, Releasability releasability,int id = default (int))
+        public Revision(int revsionNumber, Meeting meeting, Classification classification, Releasability releasability,Document document,int id = default (int))
             : base(id)
         {          
             Meeting = meeting;
             RevisionNumber = revsionNumber;
             Classification = classification;
             Releasability = releasability;
+            Document = document;
         }
 
         /// <summary>

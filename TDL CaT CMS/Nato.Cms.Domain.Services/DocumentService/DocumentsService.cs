@@ -189,7 +189,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var revision = paper.GetUnpublishedRevision();
             var fileType = GetRepository<FileType>().GetDocx();
 
-            var file = new Models.Domain.File(paper.DocumentNumber + "-R" + revision.RevisionNumber, fileType, m_documentModel.Author);
+            var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType, m_documentModel.Author);
             revision.AttachFile(file);
 
             var paperCreator = new BaseDocumentCreator(sharePointContext,
@@ -244,7 +244,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var revision = changeProposal.GetUnpublishedRevision();
             var fileType = GetRepository<FileType>().GetDocx();
-            var file = new Models.Domain.File(changeProposal.DocumentNumber, fileType, changeProposalDetails.Author);
+            var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType, changeProposalDetails.Author);
             revision.AttachFile(file);
 
             GetRepository<ChangeProposal>().Save(changeProposal);
@@ -487,7 +487,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var docxFileType = GetRepository<FileType>().GetDocx();
 
-            var file = new Models.Domain.File(commentSheet.DocumentNumber + "-R" + commentSheetRevision.RevisionNumber, docxFileType, raisingUser);
+            var file = new Models.Domain.File(commentSheetRevision.DocumentNumberForRevision, docxFileType, raisingUser);
             commentSheetRevision.AttachFile(file);
 
             var documentCreator = new BaseDocumentCreator(sharePointContext, contentType, commentSheet);
@@ -545,7 +545,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var docxFileType = GetRepository<FileType>().GetDocx();
 
-            var file = new Models.Domain.File(commentSheet.DocumentNumber + "-R" + commentSheetRevision.RevisionNumber, docxFileType, raisingUser);
+            var file = new Models.Domain.File(commentSheetRevision.DocumentNumberForRevision, docxFileType, raisingUser);
             commentSheetRevision.AttachFile(file);
 
             var documentCreator = new BaseDocumentCreator(sharePointContext, contentType, commentSheet);
