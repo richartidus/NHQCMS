@@ -66,14 +66,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var permissionRows = new List<MatrixTableRowEditorModel>();
 
-            var allPermissions = Enum.GetValues(typeof (Permission));
-            if (allPermissions.Length != roleColumns.Count)
-            {
-                throw new RowColumnMismatchException(
-                    "Number of permissions does not match the number of table columns.");
-            }
-
-            foreach (Permission permission in allPermissions)
+            foreach (Permission permission in Enum.GetValues(typeof (Permission)))
             {
                 var row = new MatrixTableRowEditorModel
                 {
