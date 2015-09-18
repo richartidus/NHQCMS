@@ -20,6 +20,7 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
+using Nato.Cms.Models.Domain.Exceptions;
 using Nato.Cms.Common.Helpers;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -306,6 +307,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
+            
             HomeGroupModel homeModel;
             var homeGroupRepo = GetRepository<HomeGroupModel>();
             var group = GetRepository<Group>().Get(id);
@@ -327,13 +329,11 @@ namespace Nato.Cms.App.Web.Controllers
                 homeGroupRepo.Save(homeModel);
             }
             var viewModel = HomeViewHelper.ConvertToViewModel(homeModel);
-
-
-
+  
             return View("Index", viewModel);
         }
 
-
+     
         /// <summary>
         /// Returns a view for editing the landing page of a specific group
         /// </summary>

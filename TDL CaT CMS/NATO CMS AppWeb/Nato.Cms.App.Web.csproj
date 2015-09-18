@@ -842,6 +842,7 @@
     <Content Include="Views\Documents\CommentSheet.cshtml" />
     <Content Include="Views\Documents\NewMultiLinkComment.cshtml" />
     <Content Include="Views\Voting\EditDocumentVotingEndDate.cshtml" />
+    <Content Include="Views\ActionItemStatus\_ActionItemStatus.cshtml" />
     <Content Include="Views\Permission\GlobalMatrix.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MatrixTableEditorModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MatrixTableRowEditorModel.cshtml" />
