@@ -96,7 +96,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Logs an unhandled exception and adds an unknown error message to the model state.
         /// </summary>
-        /// <param name="exception"></param>
+        /// <param name="exception">The exception that was thrown.</param>
         protected void LogExceptionAndAddToModelStateError(Exception exception)
         {
             var errorId = Logger.LogUnhandledException(exception);
