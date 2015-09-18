@@ -243,6 +243,7 @@ namespace Nato.Cms.App.Web.Controllers
                 VotingPeriod period = GetRepository<VotingPeriod>().Get(model.Id);
                 UpdateDocumentDates(period, period.PeriodEnd, model.EndDate);
                 period.ChangePeriodEnd(model.EndDate);
+                period.ChangeVotingAssociationEnd(model.VotingAssociationEndDate);
                 GetRepository<VotingPeriod>().Save(period);
                 view = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = period.Meeting.GroupId });
             }
@@ -483,7 +484,8 @@ namespace Nato.Cms.App.Web.Controllers
                 MeetingId = votePeriod.MeetingId,
                 MeetingNumber = votePeriod.Meeting.Number,
                 GroupId = votePeriod.Meeting.Group.Id,
-                GroupName = votePeriod.Meeting.Group.Name
+                GroupName = votePeriod.Meeting.Group.Name,
+                VotingAssociationEndDate = votePeriod.VotingAssociationDate
             };
             return model;
         }

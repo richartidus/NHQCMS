@@ -55,11 +55,23 @@ namespace Nato.Cms.Models.Domain
             PeriodEnd = newDate;
         }
 
+        /// <summary>
+        /// Change the VotingAssociationEnd date.
+        /// Changes the time to be at the end of the day.
+        /// </summary>
+        /// <param name="NewVotingAssociationEnd">The new date.</param>
+        public void ChangeVotingAssociationEnd(DateTime NewVotingAssociationEnd)
+        {
+            VotingAssociationDate = NewVotingAssociationEnd.AddDays(1).AddSeconds(-1);
+        }
+
         public void ActivatePeriod()
         {
             Active = true;
         }
 
         public virtual Meeting Meeting { get; set; }
+
+
     }
 }
