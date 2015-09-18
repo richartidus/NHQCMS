@@ -317,6 +317,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Id of the meeting to be opened.</param>
         /// <returns>View for editing that meetings Voting Period.</returns>
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
         [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
         public ViewResult CreateVotingPeriodForMeeting(int id)
         {
@@ -327,6 +328,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var model = new VotingPeriodViewModel();
                 model.StartDate = DateTime.UtcNow.Date;
                 model.EndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(GetRepository<Meeting>().Get(id).End).Date;
+                model.VotingAssociationEndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(model.EndDate).Date;
                 model.MeetingId = id;
                 returnValue = View("CreateVotingPeriodForMeeting", model);
             }
@@ -379,7 +381,7 @@ namespace Nato.Cms.App.Web.Controllers
             newVotingPeriod.EndDate = newVotingPeriod.EndDate.AddDays(1).AddSeconds(-1);
             if (votingPeriod == null)
             {
-                votingPeriod = new VotingPeriod(newVotingPeriod.StartDate, newVotingPeriod.EndDate, newVotingPeriod.MeetingId);
+                votingPeriod = new VotingPeriod(newVotingPeriod.StartDate, newVotingPeriod.EndDate, newVotingPeriod.VotingAssociationEndDate, newVotingPeriod.MeetingId);
             }
             else
             {
