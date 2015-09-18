@@ -1089,9 +1089,10 @@ namespace Nato.Cms.Domain.Services.UserService
         public static SystemUser GetUserBySharePointUser(SpUser sharePointUser,
             IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork, ILogger logger)
         {
-            logger.Trace("Getting SystemUser for SharePoint/Extranet user: " + sharePointUser.Email);
+            logger.Trace("Getting SystemUser for SharePoint/Extranet user: " + sharePointUser.UserId.NameId);
+            var membershipUser = membershipService.GetUser(sharePointUser.UserId.NameId);
             var cmsUser = unitOfWork.GetRepository<User>().Get(user =>
-                user.Email.ToLower() == sharePointUser.Email.ToLower())
+                user.AspNetMembershipId == (Guid)membershipUser.ProviderUserKey)
                 .First();
 
             return GetByUser(cmsUser, membershipService, profileService, unitOfWork);

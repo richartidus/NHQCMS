@@ -26,10 +26,13 @@ namespace Nato.Cms.App.Web.Models
         [ForeignKey("id")]
         public virtual ICollection<HomeGroupLinkViewModel> QuickLinks { get; set; }
 
+
         public HomeGroupViewModel()
         {
             QuickLinks = new List<HomeGroupLinkViewModel>();
         }
+
+
 
         /// <summary>
         /// Create a domain model and return it

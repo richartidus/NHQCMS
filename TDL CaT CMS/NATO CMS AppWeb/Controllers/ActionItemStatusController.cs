@@ -13,6 +13,7 @@ using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -79,15 +80,64 @@ namespace Nato.Cms.App.Web.Controllers
             return (Json(GenerateDocumentViewModel(filter), JsonRequestBehavior.AllowGet));
         }
 
+        /// <summary>
+        /// Return a partial view result of the action items for the current meeting of a group
+        /// </summary>
+        /// <param name="groupId">Group Id to retreive action item meetings for</param>
+        /// <returns>Partial view result of the action items for the current meeting of a gorup</returns>
+       [GroupSideBar("groupId", GroupIdSource.GroupId)]
+        public PartialViewResult ActionItemsPartial(int groupId)
+        {
+            var result = default(PartialViewResult);
+            var group = GetRepository<Group>().Get(groupId);
+           if(group != null)
+           {
+               try
+               {
+                   var meetingID = group.CurrentMeeting.Id;
+                   var actionItems = GetActionItems(meetingID);
+                   result = PartialView("~/Views/ActionItemStatus/_ActionItemStatus.cshtml", actionItems);
+               }
+               catch(NoCurrentMeetingException)
+               {
+                   Logger.Info(string.Format("No meetings available for group id {0}", groupId));
+                   result = PartialView("~/Views/ActionItemStatus/_ActionItemStatus.cshtml", null);
+               }
+           }
+           else
+           {
+               ViewBag.ErrorMessage = "The group requested does not exist.";
+               ViewBag.Title = "Error";
+               result = PartialView("ErrorAlert.cshtml");
+           }
+
+           return result;
+        }
+
+          [RequireUserInGroup("groupId", GroupIdSource.GroupId)]
+        [GroupSideBar("groupId", GroupIdSource.GroupId)]
         public ActionResult ActionItemStatusList(int groupId)
         {
-            var newestMeetingForGroup = GetRepository<Meeting>().Get(m => m.Group.Id == groupId).Select(m => m.Start).Max();
-
-            var meetingId = GetRepository<Meeting>()
-                .Get(m => m.Group.Id == groupId)
-                .Where(m => m.Start == newestMeetingForGroup)
-                .FirstOrDefault().Id;
-            return RedirectToAction("Index", "ActionItemStatus", new { id = meetingId });
+            var result = default(ActionResult);
+            var group = GetRepository<Group>().Get(groupId);
+            if (group != null)
+            {
+                var meetingId = 0;
+                
+                    try
+                    {
+                        meetingId = group.CurrentMeeting.Id;
+                        result = RedirectToAction("Index", "ActionItemStatus", new { id = meetingId });
+                    }
+                    catch (NoCurrentMeetingException)
+                    {
+                        Logger.Info(string.Format("No meetings available for group id {0}", groupId));
+                        result = View("Index", null);
+                    }
+                    
+           
+            }
+            return result;
         }
 
         /// <summary>
@@ -100,11 +150,27 @@ namespace Nato.Cms.App.Web.Controllers
         [EnforceManageMeetingReleasability("id")]
         public ActionResult Index(int id)
         {
+          
+               var actionItemListViewModel = GetActionItems(id);
+
+            return View("Index", actionItemListViewModel);
+        }
+
+        /// <summary>
+        /// Public method for retrieving a list of outstanding Action Items. 
+        /// Created for accessing in other controllers
+        /// </summary>
+        /// <param name="id">The Meeting Id to retrieve action items for</param>
+        /// <returns>An ActionItemListView Model of outstanding Action Items </returns>
+        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
+        [EnforceManageMeetingReleasability("id")]
+        private ActionItemListViewModel GetActionItems(int id)
+        {
             DetermineUser(id);
             var currentMeeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
             var actionItemsForMeeting = GetAllActionItemsForGivenMeeting(id);
             var actionItemListViewModel = CreateActionItemListViewModel(actionItemsForMeeting, currentMeeting.Group.Id);
-            
+
             if (currentMeeting != null)
             {
                 var meetingNumber = currentMeeting.Number;
@@ -112,7 +178,7 @@ namespace Nato.Cms.App.Web.Controllers
                 actionItemListViewModel.DocumentTitle = NumberOrdinal.Ordinal(meetingNumber) + " " + meetingGroup;
                 actionItemListViewModel.ParticipatingEntity = GetCurrentUser().ParticipatingEntity.Abbreviation;
             }
-            return View("Index", actionItemListViewModel);
+            return actionItemListViewModel;
         }
 
         [RequireUserInGroup("ActionItemId", GroupIdSource.ActionItemId, Account.Roles.HeadOfDelegation)]
