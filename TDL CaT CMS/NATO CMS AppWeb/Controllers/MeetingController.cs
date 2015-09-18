@@ -19,7 +19,6 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Models.Domain.Exceptions;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.App.Web.Helpers;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -139,13 +138,16 @@ namespace Nato.Cms.App.Web.Controllers
         private DateTime GetNextAvailableDate(int id)
         {
             var nextMeetingDate = default(DateTime);
-            nextMeetingDate = GetRepository<Meeting>()
-                .Get(m => m.Group.Id == id)
-                .OrderByDescending(m => m.End)
-                .FirstOrDefault()
-                .End
-                .AddDays(1);
-            if (nextMeetingDate == null || nextMeetingDate < DateTime.UtcNow)
+            var meetingsForGroup = GetRepository<Meeting>().Get(m => m.Group.Id == id);
+            if (meetingsForGroup != null && meetingsForGroup.Count() > 0)
+            {
+                nextMeetingDate = meetingsForGroup
+                    .OrderByDescending(m => m.End)
+                    .FirstOrDefault()
+                    .End
+                    .AddDays(1);
+            }
+            else
             {
                 nextMeetingDate = DateTime.UtcNow;
             }
@@ -451,10 +453,6 @@ namespace Nato.Cms.App.Web.Controllers
                     .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(model.OriginatorsChoice.Members);
                 GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
                 model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
-            }
-            else if (model.ReleasabilityId == null)
-            {
-                model.ReleasabilityId = GetRepository<Releasability>().Get(releasabilty => releasabilty.Name == "None").First().Id;
             }
 
             var releasability = GetRepository<AgendaReleasability>().Get(m => m.Meeting.Id == model.Id).FirstOrDefault();
