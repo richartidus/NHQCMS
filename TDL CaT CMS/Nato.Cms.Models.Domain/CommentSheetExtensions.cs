@@ -19,7 +19,6 @@ namespace Nato.Cms.Models.Domain
         /// <returns></returns>
         public static IEnumerable<CommentSheet> OrderCommentSheets(this IEnumerable<CommentSheet> commentSheets)
         {
-
             //ternary operators required because if the comment sheet is in draft it needs to retrieve from a different method the
             //unpublished revision for sorting.
             return
