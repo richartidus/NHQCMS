@@ -1,6 +1,6 @@
 using Nato.Cms.App.Web.Models.Editors.MatrixTable;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Permissions
 {
     /// <summary>
     /// View model used on global permissions matrix views.
