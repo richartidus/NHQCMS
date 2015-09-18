@@ -130,5 +130,16 @@ namespace Nato.Cms.App.Web.Controllers
 
             return View("GlobalMatrix", model);
         }
+
+        /// <summary>
+        /// Deletes all current Global Permissions.
+        /// </summary>
+        private void RemoveExistingGlobalPermissions()
+        {
+            foreach (var existingPermissionId in GetRepository<GlobalPermission>().Get().Select(permission => permission.Id))
+            {
+                GetRepository<GlobalPermission>().Delete(existingPermissionId);
+            }
+        }
     }
 }
