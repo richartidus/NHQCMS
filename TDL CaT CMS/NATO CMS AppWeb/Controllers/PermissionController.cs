@@ -9,6 +9,7 @@ using Nato.Cms.App.Web.Models.Permissions;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
@@ -23,6 +24,11 @@ namespace Nato.Cms.App.Web.Controllers
     public class PermissionController : CmsController
     {
         /// <summary>
+        /// Service to use when working with global permissions.
+        /// </summary>
+        private GlobalPermissionsService m_globalPermissionsService;
+
+        /// <summary>
         /// Initialises the Permissions controller.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -30,7 +36,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService">The service to use for working with ASP.NET membership.</param>
         /// <param name="profileService">The service to use for working with ASP.NET profiles.</param>
         public PermissionController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService) { }
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+            m_globalPermissionsService = new GlobalPermissionsService(
+                UnitOfWork.GetRepository<GlobalPermission>());
+        }
 
         /// <summary>
         /// Gets a form containing an editor for the global permissions matrix.
@@ -119,47 +129,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             if (ModelState.IsValid)
             {
-                using (var transaction = GetRepository<GlobalPermission>().BeginTransaction())
-                {
-                    try
-                    {
-                        ReplaceGlobalPermissions(model.SelectedGlobalPermissions);
-                        transaction.Commit();
-                    }
-                    catch
-                    {
-                        transaction.Rollback();
-                        throw;
-                    }
-                }
+                m_globalPermissionsService.ReplaceGlobalPermissions(model.SelectedGlobalPermissions);
             }
 
             return View("GlobalMatrix", model);
-        }
-
-        /// <summary>
-        /// Removes existing global permissions and replaces them with new permissions.
-        /// </summary>
-        /// <param name="newPermissions">The new global permissions to store.</param>
-        private void ReplaceGlobalPermissions(IEnumerable<GlobalPermission> newPermissions)
-        {
-            DeleteExistingGlobalPermissions();
-
-            foreach (var newPermission in newPermissions)
-            {
-                GetRepository<GlobalPermission>().Save(newPermission);
-            }
-        }
-
-        /// <summary>
-        /// Deletes all current Global Permissions.
-        /// </summary>
-        private void DeleteExistingGlobalPermissions()
-        {
-            foreach (var existingPermissionId in GetRepository<GlobalPermission>().Get().Select(permission => permission.Id))
-            {
-                GetRepository<GlobalPermission>().Delete(existingPermissionId);
-            }
         }
     }
 }
