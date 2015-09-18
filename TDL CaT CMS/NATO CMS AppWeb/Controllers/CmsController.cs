@@ -86,7 +86,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets the users SharePoint cookie from their session.
         /// </summary>
-        /// <param name="controller">The controller containing the session of the user.</param>
         /// <returns>SharePoint auth cookie to use in requests to SharePoint.</returns>
         protected Cookie GetSharePointCookie()
         {
