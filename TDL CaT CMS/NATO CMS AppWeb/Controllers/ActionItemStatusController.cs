@@ -541,7 +541,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Boolean value as to whether the deadline for the Meeting Action Item is before the current date and time</returns>
         private bool IsBeforeDeadline(MeetingActionItem item)
         {
-            return item.Deadline <= DateTime.UtcNow;
+            return item.Deadline >= DateTime.UtcNow;
         }
        
         /// <summary>
