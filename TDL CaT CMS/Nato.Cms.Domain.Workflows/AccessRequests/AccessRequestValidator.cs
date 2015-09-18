@@ -1,5 +1,7 @@
 using System;
+using System.Linq;
 using System.Linq.Expressions;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
@@ -79,14 +81,18 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private readonly AccessRequestValidationResult m_result;
 
+        private readonly UnitOfWork m_unitOfWork;
+
         /// <summary>
         /// Creates a new validator for Request Access view models.
         /// </summary>
         /// <param name="viewModel">The access request to be validated.</param>
-        public AccessRequestValidator(IAccessRequest viewModel)
+        /// <param name="unitOfWork">Unit of work this validator will use to make checks in the database</param>
+        public AccessRequestValidator(IAccessRequest viewModel,UnitOfWork unitOfWork)
         {
-            m_accessRequest = viewModel;
+            m_accessRequest = viewModel;            
             m_result = new AccessRequestValidationResult();
+            m_unitOfWork = unitOfWork;
         }
 
         /// <summary>
@@ -98,8 +104,22 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             ValidateAddressLineFields();
             ValidateStatusFields();
             ValidateOrganisationFields();
-
+            ValidateEmailAddressNotUsed();
             return m_result;
+        }
+
+        /// <summary>
+        /// Checks to see if the email address is already in use
+        /// </summary>
+        private void ValidateEmailAddressNotUsed()
+        {
+            var emailToCheck = m_accessRequest.Email.Trim();
+
+            var userRepository = m_unitOfWork.GetRepository<User>();
+            var emailMatches = userRepository.Get(u => u.Email == emailToCheck);
+            
+            if(emailMatches.Any())
+                m_result.AddGlobalError(ERROR_EMAIL_ALREADY_TAKEN);
         }
 
         /// <summary>
