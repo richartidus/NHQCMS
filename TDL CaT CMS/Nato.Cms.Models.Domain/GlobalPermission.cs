@@ -27,5 +27,10 @@ namespace Nato.Cms.Models.Domain
             Role = role;
             Permission = permission;
         }
+
+        /// <summary>
+        /// Parameterless constructor used be Entity Framework.
+        /// </summary>
+        protected GlobalPermission() { }
     }
 }
