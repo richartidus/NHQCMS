@@ -139,7 +139,7 @@
                         <td>
                             @if (comment.LatestPublishedRevison != null)
                             {
-                                @Html.ActionLink(comment.LatestPublishedRevison.RevisionNumberName, "ViewRevision", new { id = comment.LatestPublishedRevison.Id })
+                            @Html.ActionLink(comment.LatestPublishedRevison.DocumentNumberForRevision, "ViewRevision", new { id = comment.LatestPublishedRevison.Id })
                             }
                             else
                             {
@@ -197,7 +197,7 @@
                             <td>
                                 @if (comment.LatestPublishedRevison != null)
                                 {
-                                    @Html.ActionLink(comment.LatestPublishedRevison.RevisionNumberName, "ViewRevision", new { id = comment.LatestPublishedRevison.Id })
+                                @Html.ActionLink(comment.LatestPublishedRevison.DocumentNumberForRevision, "ViewRevision", new { id = comment.LatestPublishedRevison.Id })
                                 }
                                 else
                                 {

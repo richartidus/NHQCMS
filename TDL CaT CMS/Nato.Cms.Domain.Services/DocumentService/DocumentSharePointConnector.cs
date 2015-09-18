@@ -403,7 +403,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var fileType = unitOfWork.GetRepository<FileType>().Get(type =>
                 type.Extension == fileExtension).First();
             CheckInNewDraftFile(draftRevision, fileStream, fileType, checkInComment);
-            var cmsFile = new File(draftRevision.Document.DocumentNumber + "-R" + draftRevision.RevisionNumber, fileType, author.CmsUser);
+            var cmsFile = new File(draftRevision.DocumentNumberForRevision, fileType, author.CmsUser);
             draftRevision.AttachFile(cmsFile);
             unitOfWork.GetRepository<Revision>().Save(draftRevision);
         }
