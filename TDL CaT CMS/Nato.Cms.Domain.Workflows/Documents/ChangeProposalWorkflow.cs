@@ -42,9 +42,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
             var publishedRevision = base.Publish();
 
             if (publishedRevision.IsInitialRevision)
-            {
                 MoveToSectionB(publishedRevision.Meeting);
-            }
 
             EndExistingVotingLinksForDocument(publishedRevision.Document);
 
