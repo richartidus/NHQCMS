@@ -1,3 +1,4 @@
+using System;
 using System.Web.Mvc;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
@@ -90,6 +91,16 @@ namespace Nato.Cms.App.Web.Controllers
         protected Cookie GetSharePointCookie()
         {
             return (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
+        }
+
+        /// <summary>
+        /// Logs an unhandled exception and adds an unknown error message to the model state.
+        /// </summary>
+        /// <param name="exception"></param>
+        protected void LogExceptionAndAddToModelStateError(Exception exception)
+        {
+            var errorId = Logger.LogUnhandledException(exception);
+            ModelState.AddModelError(string.Empty, "An unknown error occurred. If problems persist contact system support. Error reference: " + errorId);
         }
     }
 }
