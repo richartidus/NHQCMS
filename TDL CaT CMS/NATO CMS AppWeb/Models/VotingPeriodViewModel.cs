@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public int MeetingNumber { get; set; }
 
-        [DisplayName("Voting Association End")]
+        [DisplayName("Document Voting Association End")]
         [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
         [Required]
         public DateTime VotingAssociationEndDate { get; set; }
