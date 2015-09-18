@@ -238,7 +238,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var votingPeriod = GetRepository<VotingPeriod>().Get(p => p.Meeting.Id == meeting.Id).FirstOrDefault();
                 if (votingPeriod != null)
                 {
-                    var changeProposalLatestRevisionId = changeProposal.GetLatestRevision().Id;
+                    var changeProposalLatestRevisionId = changeProposal.Id;
                     var votingHistories = GetRepository<VotingHistory>().Get(h => h.DocumentVoting.Revision.Id == changeProposalLatestRevisionId);
                     var voteFromOwnerIsE = default(bool);
                     foreach (var votingHistory in votingHistories)
@@ -268,7 +268,7 @@ namespace Nato.Cms.App.Web.Controllers
                     OnlineVotingStatus = vote,
                     CommentSheets = new List<MovementRecordCommentSheetViewModel>(),
                     LastMovementInMeetingPeriod = changeProposal.Movements.First(c => c.MovedTime == lastMovementDate).Section.Name,
-                    DocumentUrl = Url.Action("Document","Documents", new {id = changeProposal.GetLatestRevision().Id})
+                    DocumentUrl = Url.Action("Document","Documents", new {id = changeProposal.Id})
                 };
 
                 //add comment sheets to change proposal
@@ -277,7 +277,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var url = default(string);
                     try
                     {
-                        url = Url.Action("Document","Documents", new {id = commentSheet.GetLatestRevision().Id});
+                        url = Url.Action("Document","Documents", new {id = commentSheet.Id});
                     }
                     catch (NullReferenceException)
                     {
@@ -303,7 +303,7 @@ namespace Nato.Cms.App.Web.Controllers
                         var url = default(string);
                         try
                         {
-                            url = Url.Action("Document", "Documents", new { id = commentSheet.GetLatestRevision().Id });
+                            url = Url.Action("Document", "Documents", new { id = commentSheet.Id });
                         }
                         catch (NullReferenceException)
                         {
