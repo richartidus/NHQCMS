@@ -116,16 +116,21 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult GlobalMatrix(GlobalPermissionsMatrixViewModel model)
         {
-            var allCheckableItems = new List<MatrixTableItemEditorModel>();
-            foreach (var row in model.PermissionsMatrix.Rows)
+            if (ModelState.IsValid)
             {
-                allCheckableItems.AddRange(row.Columns);
-            }
-
-            foreach (var checkableItem in allCheckableItems.Where(checkItem => checkItem.Checked))
-            {
-                var permission = new GlobalPermission((Account.Roles) checkableItem.ColumnId, (Permission) checkableItem.RowId);
-                GetRepository<GlobalPermission>().Save(permission);
+                using (var transaction = GetRepository<GlobalPermission>().BeginTransaction())
+                {
+                    try
+                    {
+                        RemoveExistingGlobalPermissions();
+                        transaction.Commit();
+                    }
+                    catch
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
+                }
             }
 
             return View("GlobalMatrix", model);
