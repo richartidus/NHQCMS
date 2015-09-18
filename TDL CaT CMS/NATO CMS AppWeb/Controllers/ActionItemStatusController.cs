@@ -434,7 +434,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Id = actionItem.Id,
                     ActionItemDescription = actionItem.Description,
                     ActionItemNumber = actionItem.ActionItem.ActionItemNumber,
-                    CanRespond = CanHeadOfDelegationRespond(actionItem, includedNations, excludedNations),
+                    CanRespond = IsEligibleForResponding(actionItem, includedNations, excludedNations),
                     Deadline = actionItem.Deadline.ToShortDateString(),
                     ExemptActionees = excludedNations.ToList(),
                     IncludedActionees = includedNations.ToList(),
@@ -486,28 +486,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
         }
 
-        /// <summary>
-        /// Figures out if the Head of Delegation is able to respond to a given Action Item.
-        /// Checks if:
-        ///    - is a HoD
-        ///    - is either on an exempt list or past deadline
-        ///    - is covered by being on either the included nations list or all nations and SCs
-        /// </summary>
-        /// <param name="actionItem">The given Action Item, containing data relating to All nations and SCs and the Deadline.</param>
-        /// <param name="includedNations">All included Nations for the given Action Item.</param>
-        /// <param name="excludedNations">All excluded Nations for the given Action Item.</param>
-        /// <returns></returns>
-        private bool CanHeadOfDelegationRespond(MeetingActionItem actionItem, IEnumerable<NationViewModel> includedNations, IEnumerable<NationViewModel> excludedNations)
-        {
-            var canRespond = default(bool);
-         
-                if (IsEligibleForResponding(actionItem, includedNations, excludedNations))
-                {
-                    canRespond = true;
-                }
-            return canRespond;
-        }
-
+       
         /// <summary>
         /// Figures out if the Head of Delegation is eligible to respond to the given Action Item. This is completed by looking to see whether
         /// the HoD is included under "All Nations and SCs", or is in the Included Actionees list. Though, if the HoD is in the Excluded Nations
@@ -516,8 +495,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>True if </returns>
         private bool IsEligibleForResponding(MeetingActionItem actionItem, IEnumerable<NationViewModel> includedNations, IEnumerable<NationViewModel> excludedNations)
         {
-            List<Func<object,bool>> validationRules = new List<Func<object,bool>>();
-
             return IsHeadOfDelegation && IsActionOpen(actionItem) && IsBeforeDeadline(actionItem)
                 && NationCanView(includedNations, excludedNations, actionItem);
             
