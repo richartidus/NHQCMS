@@ -47,9 +47,38 @@ namespace Nato.Cms.Domain.Workflows.Documents
             }
 
             EndExistingVotingLinksForDocument(publishedRevision.Document);
-            AddToActiveVotingPeriod(publishedRevision);
+
+            AddDocumentToVotingPeriod(publishedRevision);
 
             return publishedRevision;
+        }
+
+        /// <summary>
+        /// If the revision was approved before the Voting Association Date then add the Revision to
+        /// the Active Voting Period for the Meeting <see cref="getVotingPeriod()"/>.
+        /// </summary>
+        /// <param name="publishedRevision">The Revision to add or not add to a Meeting's Voting Period.</param>
+        private void AddDocumentToVotingPeriod(Revision publishedRevision)
+        {
+            if (publishedRevision.ApprovedDate >= getVotingPeriod(publishedRevision).VotingAssociationDate.Date)
+                AddToActiveVotingPeriod(publishedRevision);
+        }
+
+        /// <summary>
+        /// Given a published Revision, return the Voting Period for the Meeting that it was submitted to.
+        /// </summary>
+        /// <param name="publishedRevision">
+        /// The current meeting that is open is the Meeting that the revision is published at. 
+        /// A Meeting has a Voting Period which contains the Voting Association Date.
+        /// This is used to determine whether the published Revision should be added to the 
+        /// Meeting's Active Voting Period.
+        /// </param>
+        /// <returns>The whole voting period object.</returns>
+        private VotingPeriod getVotingPeriod(Revision publishedRevision)
+        {
+            return UnitOfWork.GetRepository<VotingPeriod>()
+                .Get(vp => vp.Meeting.Id == publishedRevision.Meeting.Id)
+                .FirstOrDefault();
         }
 
         /// <summary>
