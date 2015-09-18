@@ -496,7 +496,8 @@ namespace Nato.Cms.App.Web.Controllers
         private bool IsEligibleForResponding(MeetingActionItem actionItem, IEnumerable<NationViewModel> includedNations, IEnumerable<NationViewModel> excludedNations)
         {
             return IsHeadOfDelegation && IsActionOpen(actionItem) && IsBeforeDeadline(actionItem)
-                && NationCanView(includedNations, excludedNations, actionItem);
+                && NationCanView(includedNations, excludedNations, actionItem)
+                && ActionHasOpenMeeting(actionItem);
             
         }
 
@@ -555,7 +556,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
       
-
+        private bool ActionHasOpenMeeting(MeetingActionItem item)
+        {
+            return item.Meeting.Status == Cms.Models.Domain.Enums.MeetingStatus.Open;
+        }
 
 
         /// <summary>
