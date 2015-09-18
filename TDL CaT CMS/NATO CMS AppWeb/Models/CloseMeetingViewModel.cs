@@ -39,8 +39,8 @@ namespace Nato.Cms.App.Web.Models
         public string VotingPeriodEndDate { get; set; }
 
         [Required]
-        [Display(Name = "Voting Association End Date")]
-        public string VotingAssociationEndDate { get; set; }
+        [Display(Name = "Document Voting Association Stop Date")]
+        public string DocumentVotingAssociationStopDate { get; set; }
 
         /// <summary>
         /// Contains a list of all the change proposals without a Movement Record for 

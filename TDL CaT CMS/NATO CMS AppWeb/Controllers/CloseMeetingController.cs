@@ -295,7 +295,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var votingPeriodEnd = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(nextMeeting.End);
                 viewModel.VotingPeriodEndDate = votingPeriodEnd.ToShortDateString();
-                viewModel.VotingAssociationEndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(votingPeriodEnd).ToShortDateString();
+                viewModel.DocumentVotingAssociationStopDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(votingPeriodEnd).ToShortDateString();
             }
             return View(viewModel);
         }
