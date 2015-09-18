@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -30,7 +31,7 @@ namespace Nato.Cms.Models.Domain
                             .ThenByDescending(c => c.GetLatestRevision() != null
                             ? c.GetLatestRevision().ApprovedDate
                             : c.GetUnpublishedRevision().ApprovedDate)
-                            .ThenBy(c => c.Originator);
+                            .ThenBy(c => c.Originator.Abbreviation);
         }
     }
 }
