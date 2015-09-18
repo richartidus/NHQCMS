@@ -7,3 +7,8 @@
 <h2>@ViewBag.Title</h2>
 
 @{ Html.RenderPartial("DisplayTemplates/HomeGroupPartialView", Model); }
+
+
+@{Html.RenderAction("ActionItemsPartial", "ActionItemStatus", new { Model.GroupId });}
+
+
