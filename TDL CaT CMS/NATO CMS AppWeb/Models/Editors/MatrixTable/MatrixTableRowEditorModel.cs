@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Nato.Cms.App.Web.Models.Editors.MatrixTable
 {
@@ -16,6 +17,14 @@ namespace Nato.Cms.App.Web.Models.Editors.MatrixTable
         /// The columns of the table for the current row.
         /// </summary>
         public List<MatrixTableItemEditorModel> Columns { get; set; }
+
+        /// <summary>
+        /// Gets columns that are checked for the current row.
+        /// </summary>
+        public IEnumerable<MatrixTableItemEditorModel> CheckedColumns
+        {
+            get { return Columns.Where(column => column.Checked); }
+        }
 
         /// <summary>
         /// Initialise and create a model to represent a row in a matrix table.
