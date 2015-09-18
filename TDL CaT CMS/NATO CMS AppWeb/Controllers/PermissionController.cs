@@ -115,7 +115,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing permissions matrix and outcome.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult GlobalMatrix(GlobalPermissionsMatrixViewModel model)
+        public ActionResult GlobalMatrix([Bind(Include = "PermissionsMatrix")]GlobalPermissionsMatrixViewModel model)
         {
             if (ModelState.IsValid)
             {
