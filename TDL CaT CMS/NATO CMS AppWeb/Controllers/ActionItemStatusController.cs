@@ -500,13 +500,11 @@ namespace Nato.Cms.App.Web.Controllers
         private bool CanHeadOfDelegationRespond(MeetingActionItem actionItem, IEnumerable<NationViewModel> includedNations, IEnumerable<NationViewModel> excludedNations)
         {
             var canRespond = default(bool);
-            if (IsHeadOfDelegation && actionItem.OpenClosed && actionItem.Deadline >= DateTime.Now)
-            {
+         
                 if (IsEligibleForResponding(actionItem, includedNations, excludedNations))
                 {
                     canRespond = true;
                 }
-            }
             return canRespond;
         }
 
@@ -518,8 +516,24 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>True if </returns>
         private bool IsEligibleForResponding(MeetingActionItem actionItem, IEnumerable<NationViewModel> includedNations, IEnumerable<NationViewModel> excludedNations)
         {
-            var IsEligibleForResponding = default(bool);
-            if (actionItem.All)
+            List<Func<object,bool>> validationRules = new List<Func<object,bool>>();
+
+            return IsHeadOfDelegation && IsActionOpen(actionItem) && IsBeforeDeadline(actionItem)
+                && NationCanView(includedNations, excludedNations, actionItem);
+            
+        }
+
+        /// <summary>
+        /// Returns a boolean value as to whether included nations can view the document, and excluded cannot.
+        /// </summary>
+        /// <param name="includedNations">List of Included Nations that can view the document</param>
+        /// <param name="excludedNations">List of excluded Nations that cannot view the document</param>
+        /// <param name="item">Action Item that the nation is requesting access to</param>
+        /// <returns>Boolean value as to whether included nations can view the document, and excluded cannot.</returns>
+        private bool NationCanView(IEnumerable<NationViewModel> includedNations, IEnumerable<NationViewModel> excludedNations, MeetingActionItem item)
+    {
+        bool IsEligibleForResponding = false;
+            if (item.All)
             {
                 IsEligibleForResponding = true;
             }
@@ -541,7 +555,31 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
             return IsEligibleForResponding;
+    }
+
+        /// <summary>
+        /// Return a boolean value as to whether the deadline for the Meeting Action Item is before the current date and time
+        /// </summary>
+        /// <param name="item">Item to determine whether the deadline is before the current date</param>
+        /// <returns>Boolean value as to whether the deadline for the Meeting Action Item is before the current date and time</returns>
+        private bool IsBeforeDeadline(MeetingActionItem item)
+        {
+            return item.Deadline <= DateTime.UtcNow;
         }
+       
+        /// <summary>
+        /// Return a boolean value as to whether the action is currently open
+        /// </summary>
+        /// <param name="item">Action to determine whether is open</param>
+        /// <returns>Boolean value as to whether the action is currently open</returns>
+        private bool IsActionOpen(MeetingActionItem item)
+        {
+            return item.OpenClosed;
+        }
+
+      
+
+
 
         /// <summary>
         /// Given a list of nations, return a View Model representation of the data.
