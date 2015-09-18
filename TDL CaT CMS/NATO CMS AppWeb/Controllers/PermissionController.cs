@@ -132,6 +132,18 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Converts matrix items to GlobalPermission domain objects.
+        /// </summary>
+        /// <param name="matrixItems">The matrix items to convert from.</param>
+        /// <returns>Enumerable of GlobalPermission objects from the matrix.</returns>
+        private IEnumerable<GlobalPermission> ConvertMatrixItemsToGlobalPermissions(
+            IEnumerable<MatrixTableItemEditorModel> matrixItems)
+        {
+            return matrixItems
+                .Select(item => new GlobalPermission((Account.Roles) item.ColumnId, (Permission) item.RowId));
+        }
+
+        /// <summary>
         /// Deletes all current Global Permissions.
         /// </summary>
         private void RemoveExistingGlobalPermissions()
