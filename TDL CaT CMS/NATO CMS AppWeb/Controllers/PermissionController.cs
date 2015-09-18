@@ -122,7 +122,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        RemoveExistingGlobalPermissions();
+                        ReplaceGlobalPermissions(
+                            ConvertMatrixItemsToGlobalPermissions(model.PermissionsMatrix.AllCheckedItems));
                         transaction.Commit();
                     }
                     catch
@@ -134,6 +135,20 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return View("GlobalMatrix", model);
+        }
+
+        /// <summary>
+        /// Removes existing global permissions and replaces them with new permissions.
+        /// </summary>
+        /// <param name="newPermissions">The new global permissions to store.</param>
+        private void ReplaceGlobalPermissions(IEnumerable<GlobalPermission> newPermissions)
+        {
+            RemoveExistingGlobalPermissions();
+
+            foreach (var newPermission in newPermissions)
+            {
+                GetRepository<GlobalPermission>().Save(newPermission);
+            }
         }
 
         /// <summary>
