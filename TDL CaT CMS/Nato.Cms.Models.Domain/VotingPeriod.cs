@@ -27,7 +27,7 @@ namespace Nato.Cms.Models.Domain
         {
             PeriodStart = start;
             PeriodEnd = end;
-            VotingAssociationDate = votingAssociationDate;
+            VotingAssociationDate = votingAssociationDate.AddDays(1).AddSeconds(-1);
             MeetingId = meetingId;
         }
 
