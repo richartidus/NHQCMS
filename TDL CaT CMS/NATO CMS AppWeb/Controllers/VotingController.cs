@@ -22,6 +22,20 @@ namespace Nato.Cms.App.Web.Controllers
         public VotingController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
 
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
+        public ActionResult EditDocumentVotingEndDate(int revisionId, int groupId)
+        {
+            var revision = GetRepository<DocumentVotingLink>().Get(r => r.Revision.Id == revisionId).FirstOrDefault();
+            var viewModel = new EditVotingRevisionViewModel
+            {
+                DateTime = revision.VotingEnded,
+                RevisionId = GetRepository<Revision>().Get(revisionId).Id,
+                GroupId = groupId,
+                DocumentName = revision.Revision.File.Name
+            };
+            return View(viewModel);
+        }
+
         [ValidateAntiForgeryToken]
         [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
         public ActionResult SaveDocumentVotingEndDate(EditVotingRevisionViewModel viewModel)
