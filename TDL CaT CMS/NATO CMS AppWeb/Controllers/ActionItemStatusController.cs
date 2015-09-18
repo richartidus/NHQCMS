@@ -500,7 +500,7 @@ namespace Nato.Cms.App.Web.Controllers
         private bool CanHeadOfDelegationRespond(MeetingActionItem actionItem, IEnumerable<NationViewModel> includedNations, IEnumerable<NationViewModel> excludedNations)
         {
             var canRespond = default(bool);
-            if (IsHeadOfDelegation && actionItem.Deadline >= DateTime.Now)
+            if (IsHeadOfDelegation && actionItem.OpenClosed && actionItem.Deadline >= DateTime.Now)
             {
                 if (IsEligibleForResponding(actionItem, includedNations, excludedNations))
                 {
