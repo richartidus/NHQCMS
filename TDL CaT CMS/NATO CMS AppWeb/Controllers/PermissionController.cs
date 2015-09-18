@@ -143,7 +143,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="newPermissions">The new global permissions to store.</param>
         private void ReplaceGlobalPermissions(IEnumerable<GlobalPermission> newPermissions)
         {
-            RemoveExistingGlobalPermissions();
+            DeleteExistingGlobalPermissions();
 
             foreach (var newPermission in newPermissions)
             {
@@ -154,7 +154,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Deletes all current Global Permissions.
         /// </summary>
-        private void RemoveExistingGlobalPermissions()
+        private void DeleteExistingGlobalPermissions()
         {
             foreach (var existingPermissionId in GetRepository<GlobalPermission>().Get().Select(permission => permission.Id))
             {
