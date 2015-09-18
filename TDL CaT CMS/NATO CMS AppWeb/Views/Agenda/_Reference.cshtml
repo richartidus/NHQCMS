@@ -66,7 +66,7 @@
 
             </div>
         </div>
-        <div id="referenceNotFound"></div>
+        <div id="referenceNotFound"><p align='center' class='bg-warning'>The current selected Agenda Item has no References.</p></div>
         <div id="referenceTable">
             <table class="table table-condensed">
                 <thead>
@@ -201,9 +201,9 @@
             url: "@Url.Action("GetExistingReferences", "Agenda")",
             data: viewModel,
             success: function (data) {
-                if (data == "") {                
-                    $("#referenceNotFound").show();           
-                    $("#ReferenceView .panel").removeClass("panel-success").addClass("panel-warning");               
+                if (data == "") {                                  
+                    $("#ReferenceView .panel").removeClass("panel-success").addClass("panel-warning");
+                    DisplayReferenceItems(data);
                 } else {
                     $("#ReferenceView .panel").removeClass("panel-warning").addClass("panel-success");
                     DisplayReferenceItems(data);
@@ -219,23 +219,29 @@
 
     function EmptyDisplayReferences() {
         $("#addedReference").empty();
-        $("#referenceNotFound").empty();
+        $("#referenceNotFound").hide();
     };
 
     function DisplayReferenceItems(data) {
-        $("#referenceTable").show();
-        EmptyDisplayReferences();
-        $.each(data, function (index, value) {
-            var templateCopy = $("#addedReferenceTemplate").clone().html();
-            var html = templateCopy
-                .replace('{{unique-id}}', value.RevisionId)
-                .replace('{{order}}', value.Order)
-                .replace('{{group}}', value.Group)
-                .replace('{{type}}', value.Type)
-                .replace('{{documentname}}', value.RevisionName)
-                .replace('{{delete}}', value.Id);
-            $("#addedReference").append(html);
-        });
+        if (data.length > 0) {
+            $("#referenceTable").show();
+            EmptyDisplayReferences();
+            $.each(data, function (index, value) {
+                var templateCopy = $("#addedReferenceTemplate").clone().html();
+                var html = templateCopy
+                    .replace('{{unique-id}}', value.RevisionId)
+                    .replace('{{order}}', value.Order)
+                    .replace('{{group}}', value.Group)
+                    .replace('{{type}}', value.Type)
+                    .replace('{{documentname}}', value.RevisionName)
+                    .replace('{{delete}}', value.Id);
+                $("#addedReference").append(html);
+            });
+        }
+        else {
+            $("#referenceTable").hide();
+            $("#referenceNotFound").show();
+        }
     };
 
     function SaveAgendaReference() {
