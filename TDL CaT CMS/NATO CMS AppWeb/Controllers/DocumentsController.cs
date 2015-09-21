@@ -780,7 +780,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 DocumentId = revision.Document.Id,
                 Title = revision.Document.Title,
-                DocumentNumber = string.Format("{0}-R{1}", revision.Document.DocumentNumberBase, revision.RevisionNumber),
+                DocumentNumber = revision.DocumentNumberForRevision,
                 Classification = revision.Classification.Name,
                 Owner = revision.Document.Originator.Abbreviation,
                 Type = revision.Document.Type.Name,

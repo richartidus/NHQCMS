@@ -257,6 +257,7 @@ namespace Nato.Cms.App.Web.Controllers
                 VotingPeriod period = GetRepository<VotingPeriod>().Get(model.Id);
                 UpdateDocumentDates(period, period.PeriodEnd, model.EndDate);
                 period.ChangePeriodEnd(model.EndDate);
+                period.ChangeVotingAssociationEnd(model.VotingAssociationEndDate);
                 GetRepository<VotingPeriod>().Save(period);
                 view = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = period.Meeting.GroupId });
             }
@@ -432,7 +433,7 @@ namespace Nato.Cms.App.Web.Controllers
         private static RevisionVotingPeriodViewModel ConvertToRevisionVotingPeriodViewModel(DocumentVotingLink dvl)
         {
             var document = dvl.Revision.Document as ChangeProposal;
-            var proposalNumber = string.Format("{0}-R{1}", document.DocumentNumberBase, dvl.Revision.RevisionNumber);
+            var proposalNumber = dvl.Revision.DocumentNumberForRevision;
             return new RevisionVotingPeriodViewModel()
             {
                 Id = dvl.Revision.Id,
@@ -455,7 +456,14 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 List<int> addToVotePeriod = model.Where(m => m.AddToVotes).Select(m => m.DocId).ToList();
                 VotingPeriod activePeriod = GetRepository<VotingPeriod>().Get().First(v => v.Active && v.Meeting.GroupId.Equals(groupId));
-                List<DocumentVotingLink> docLinks = addToVotePeriod.Select(docId => new DocumentVotingLink(docId, activePeriod.Id, activePeriod.PeriodEnd)).ToList();
+                List<DocumentVotingLink> docLinks = addToVotePeriod
+                    .Select(revisionId =>
+                        new DocumentVotingLink(revisionId, activePeriod.Id, activePeriod.PeriodEnd) 
+                        { 
+                            Revision = GetRepository<Revision>().Get(revisionId)
+                        })
+                        .ToList();
+                
                 GetRepository<DocumentVotingLink>().Save(docLinks);
                 view = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = activePeriod.Meeting.Group.Id });
             }
@@ -490,7 +498,8 @@ namespace Nato.Cms.App.Web.Controllers
                 MeetingId = votePeriod.MeetingId,
                 MeetingNumber = votePeriod.Meeting.Number,
                 GroupId = votePeriod.Meeting.Group.Id,
-                GroupName = votePeriod.Meeting.Group.Name
+                GroupName = votePeriod.Meeting.Group.Name,
+                VotingAssociationEndDate = votePeriod.VotingAssociationDate
             };
             return model;
         }
@@ -499,19 +508,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Convert to the data model required for voting against a document
         /// </summary>
-        private VotingDocumentData ConvertToDocumentData(Revision doc)
+        private VotingDocumentData ConvertToDocumentData(Revision revision)
         {
-            Movement movement = GetRepository<Movement>().Get(history => history.ChangeProposal.Id == doc.Document.Id)
+            Movement movement = GetRepository<Movement>().Get(history => history.ChangeProposal.Id == revision.Document.Id)
                     .Last();
-            string extension = !doc.File.Type.Id.Equals(0) ? GetRepository<FileType>().Get(fileType => fileType.Id == doc.File.Type.Id).First().Extension : string.Empty;
+            
             VotingDocumentData data = new VotingDocumentData
             {
-                DocId = doc.Id,
+                DocId = revision.Id,
                 SectionId = movement.Section.Id,
                 Section = movement.Section.Name,
-                Name = doc.File.Name.Replace(extension, string.Empty),
+                Name = revision.DocumentNumberForRevision,
                 MoveOrder = movement.Section.MovementOrder,
-                DocumentTitle = doc.Document.Title
+                DocumentTitle = revision.Document.Title
             };
 
             return data;

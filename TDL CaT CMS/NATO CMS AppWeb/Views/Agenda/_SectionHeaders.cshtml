@@ -150,8 +150,7 @@
 <script>
     // Anything that needs loading at page load goes here.
     $(document).ready(function () {
-        //var defaultOption = $('<option selected="true" style="display:none;">Select Section Header...</option>')
-        //$("#dropDownHeader").append(defaultOption);
+
         GetListOfSectionHeaders();
 
         $('#EditSection').hide();       // Hides the <li> element in the list group with id='EditSection'.
@@ -220,6 +219,7 @@
     });
 
     function DropDownHeaderChanged(){
+        
         UpdateEditHeaderButton();   // Creates (and removes the old) button with the Id of the selected header.
         DisplayEditSectionElement();
         $('#AgendaItems').show();   // This is found in the other partial view.        } Both are shown when a
