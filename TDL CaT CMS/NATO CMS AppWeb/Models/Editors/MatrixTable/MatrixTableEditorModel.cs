@@ -27,6 +27,14 @@ namespace Nato.Cms.App.Web.Models.Editors.MatrixTable
         }
 
         /// <summary>
+        /// Returns all items within a matrix table.
+        /// </summary>
+        public IEnumerable<MatrixTableItemEditorModel> AllItems
+        {
+            get { return Rows.SelectMany(row => row.Columns); }
+        } 
+
+        /// <summary>
         /// Initialise the model for matrix tables.
         /// </summary>
         public MatrixTableEditorModel()
