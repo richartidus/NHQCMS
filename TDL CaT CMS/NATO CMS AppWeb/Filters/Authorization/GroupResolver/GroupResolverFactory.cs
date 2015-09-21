@@ -53,6 +53,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
                     return new SectionHeaderGroupResolver(m_unitOfWork);
                 case GroupIdSource.AgendaItemId:
                     return new AgendaItemResolver(m_unitOfWork);
+                case GroupIdSource.AgendaActionId:
+                    return new AgendaActionResolver(m_unitOfWork);
                 default:
                     throw new NotImplementedException("Group ID source not implemented.");
             }

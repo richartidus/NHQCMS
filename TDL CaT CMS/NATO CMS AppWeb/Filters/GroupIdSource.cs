@@ -16,6 +16,7 @@ namespace Nato.Cms.App.Web.Filters
         VotingPeriodId,
         ChangeProposalGroupId,
         SectionHeaderId,
-        AgendaItemId
+        AgendaItemId,
+        AgendaActionId
     }
 }

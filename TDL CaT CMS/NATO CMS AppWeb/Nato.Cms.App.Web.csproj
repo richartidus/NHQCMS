@@ -178,6 +178,7 @@
     <Compile Include="Controllers\PermissionController.cs" />
     <Compile Include="Controllers\SubmissionLogController.cs" />
     <Compile Include="Controllers\SubmissionsController.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\AgendaActionResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\AgendaItemResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\ChangeProposalGroupResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\GroupResolverFactory.cs" />
