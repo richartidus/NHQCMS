@@ -153,6 +153,12 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Documents: View All Nation's Voting Status")]
         DocumentsViewAllNationsVotingStatus = 508,
+
+        /// <summary>
+        /// Documents: View Document Metadata
+        /// </summary>
+        [Display(Name = "Documents: View Document Metadata")]
+        DocumentsViewMetadata = 509,
         #endregion
 
         #region Voting

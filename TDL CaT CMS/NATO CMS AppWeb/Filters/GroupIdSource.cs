@@ -18,6 +18,7 @@ namespace Nato.Cms.App.Web.Filters
         SectionHeaderId,
         AgendaItemId,
         AgendaActionId,
-        AgendaReferenceId
+        AgendaReferenceId,
+        RevisionId
     }
 }
