@@ -7,7 +7,9 @@ namespace Nato.Cms.Models.Domain.Enums
     /// </summary>
     public enum Role
     {
+        //TODO: Remove None option once new permission attribute has been implemented.
         None = -1, //Used in auth filters for no specific role required to access action.
+
         Administrator = 0,
 
         [Display(Name = "Group Manager")]
