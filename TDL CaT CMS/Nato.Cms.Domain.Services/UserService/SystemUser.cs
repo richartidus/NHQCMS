@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Users.AspNet;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService.AspNet;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
@@ -930,6 +931,24 @@ namespace Nato.Cms.Domain.Services.UserService
             }
 
             return roleInGroup;
+        }
+
+        /// <summary>
+        /// Gets the users account for the passed group.
+        /// </summary>
+        /// <param name="group">The group to get the users account for.</param>
+        /// <returns>The users account for the passed group.</returns>
+        /// <exception cref="GroupAccountNotFoundException">Throw if the user does not have an account for the requested group.</exception>
+        public Account GetAccountForGroup(Group group)
+        {
+            try
+            {
+                return m_unitOfWork.GetRepository<Account>().Get(CmsUser, group);
+            }
+            catch (EntityNotFoundException)
+            {
+                throw new GroupAccountNotFoundException(string.Format("The user does not have an account for the group '{0}'."));
+            }
         }
 
         /// <summary>
