@@ -189,6 +189,7 @@
     <Compile Include="Filters\Authorization\GroupResolver\ConfigurationItemResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\IdResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\IGroupResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\SectionHeaderGroupResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\VotingPeriodResolver.cs" />
     <Compile Include="Filters\Authorization\RequireGroupPermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireGroupPermissionFilter.cs" />
