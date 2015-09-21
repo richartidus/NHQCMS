@@ -947,7 +947,8 @@ namespace Nato.Cms.Domain.Services.UserService
             }
             catch (EntityNotFoundException)
             {
-                throw new GroupAccountNotFoundException(string.Format("The user does not have an account for the group '{0}'."));
+                throw new GroupAccountNotFoundException(string.Format("User ID '{0}' does not have an account for the group '{1}'.",
+                    CmsUser.Id, group.Name));
             }
         }
 
