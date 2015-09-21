@@ -79,7 +79,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Database ID of the document to show details of.</param>
         /// <returns>View containing document details.</returns>
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [RequireGroupPermission(Permission.DocumentsViewMetadata, "id", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult Document(int id)
         {
@@ -99,7 +99,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the group to get the drafts for.</param>
         /// <returns>View containing a table of draft documents the current user can view.</returns>
         [HttpGet]
-        [RequireUserInGroup("id")]
+        [RequireGroupPermission(Permission.DocumentsViewDraftDocuments, "id")]
         [GroupSideBar("id")]
         public ActionResult Unpublished(int id)
         {
@@ -130,7 +130,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The ID of the document to create the new revision for.</param>
         /// <returns>View containing form to create a new revision.</returns>
         [HttpGet]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "id", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult NewRevision(int id)
         {
@@ -185,7 +185,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View with error on failure, redirect to document page on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireUserInGroup("DocumentId", GroupIdSource.DocumentId)]
+        [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "DocumentId", GroupIdSource.DocumentId)]
         [GroupSideBar("DocumentId", GroupIdSource.DocumentId)]
         public ActionResult NewRevision([Bind(Exclude = "Id")]NewRevisionViewModel model)
         {
@@ -232,7 +232,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the Change Proposal the comment sheet is for.</param>
         /// <returns>Form to create a comment sheet.</returns>
         [HttpGet]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [RequireGroupPermission(Permission.ChangeProposalCommentSheetsGenerateEditDraft, "id", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult NewComment(int id)
         {
@@ -280,7 +280,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details to use to create the comment sheet.</param>
         /// <returns>Redirect to created comment sheet, or error with form on failure.</returns>
         [HttpPost]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [RequireGroupPermission(Permission.ChangeProposalCommentSheetsGenerateEditDraft, "DocumentId", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         [ValidateAntiForgeryToken]
         public ActionResult NewComment(NewCommentViewModel model)
@@ -330,7 +330,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the Change Proposal Group the comment sheet is for.</param>
         /// <returns>Form to create a comment sheet.</returns>
         [HttpGet]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [RequireGroupPermission(Permission.ChangeProposalCommentSheetsGenerateEditDraft, "id", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult NewMultiLinkComment(int id)
         {
@@ -379,7 +379,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details to use to create the comment sheet.</param>
         /// <returns>Redirect to created comment sheet, or error with form on failure.</returns>
         [HttpPost]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [RequireGroupPermission(Permission.ChangeProposalCommentSheetsGenerateEditDraft, "MultiLinkGroupId", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         [ValidateAntiForgeryToken]
         public ActionResult NewMultiLinkComment(NewMultiLinkCommentViewModel model)
@@ -498,7 +498,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The ID of the document within the database.</param>
         /// <returns>Redirect to Document details page with success message in TempData. Error view otherwise.</returns>
         [HttpGet]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "id", GroupIdSource.DocumentId)]
         public ActionResult DraftCheckOut(int id)
         {
             var result = default(ActionResult);
@@ -551,7 +551,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the document to discard the draft checkout of.</param>
         /// <returns>Redirect to documents on success with TempData, or error view on failure.</returns>
         [HttpGet]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "id", GroupIdSource.DocumentId)]
         public ActionResult DraftDiscardCheckOut(int id)
         {
             var result = default(ActionResult);
@@ -584,7 +584,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the document to get the draft revision of.</param>
         /// <returns>Stream containing the draft document, or error view on failure.</returns>
         [HttpGet]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [RequireGroupPermission(Permission.DocumentsViewDraftDocuments, "id", GroupIdSource.DocumentId)]
         public ActionResult ViewDraft(int id)
         {
             var result = default(ActionResult);
@@ -631,6 +631,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpGet]
+        [RequireGroupPermission(Permission.DocumentsViewPublishedDocuments, "id", GroupIdSource.RevisionId)]
         public ActionResult ViewRevision(int id)
         {
             var result = default(ActionResult);
@@ -682,7 +683,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model containing the draft document to check in.</param>
         /// <returns>Redirect to document with TempData on success, error view otherwise.</returns>
         [HttpPost]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "Id", GroupIdSource.DocumentId)]
         public ActionResult CheckInDraft(DocumentCheckInViewModel model)
         {
             var result = default(ActionResult);
@@ -813,6 +814,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the document containing the draft to be published.</param>
         /// <returns>Redirect to document page on success.</returns>
         [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "id", GroupIdSource.DocumentId)]
         public ActionResult RequestPublish(int id)
         {
             var draftRevision = GetRepository<Document>().Get(id).GetUnpublishedRevision();
@@ -831,7 +833,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Database ID of the document containing a draft.</param>
         /// <returns>Redirect to document view on success, error view otherwise.</returns>
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [RequireGroupPermission(Permission.DocumentsPublishDocuments, "id", GroupIdSource.DocumentId)]
         public ActionResult PublishDraft(int id)
         {
             var document = GetRepository<Document>().Get(id);
@@ -853,7 +855,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to document details with outcome in TempData.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireUserInGroup("Id", GroupIdSource.DocumentId, Role.NatoHeadOfDelegation)]
+        [RequireGroupPermission(Permission.DocumentsPublishDocuments, "Id", GroupIdSource.DocumentId)]
         public PartialViewResult RejectDraft(DraftRejectionViewModel model)
         {
             var result = default(PartialViewResult);
