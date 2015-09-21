@@ -9,15 +9,25 @@ namespace Nato.Cms.Models.Domain.Enums
     {
         None = -1, //Used in auth filters for no specific role required to access action.
         Administrator = 0,
-        Manager = 1,
+
+        [Display(Name = "Group Manager")]
+        GroupManager = 1,
+
         [ShowOnRequestAccessPage]
-        [Display(Name = "Head of Delegation")]
-        HeadOfDelegation = 2,
+        [Display(Name = "NATO Head of Delegation")]
+        NatoHeadOfDelegation = 2,
+
         [ShowOnRequestAccessPage]
-        User = 3,
+        [Display(Name = "NATO User")]
+        NatoUser = 3,
+
+        [Display(Name = "Limited Head of Delegation")]
+        LimitedHeadOfDelegation = 4,
+
         [Display(Name = "Limited User")]
-        LimitedUser = 4,
-        [Display(Name = "Approved Partner")]
-        ApprovedPartner = 5
+        LimitedUser = 5,
+
+        [Display(Name = "Industry")]
+        Industry = 6
     };
 }

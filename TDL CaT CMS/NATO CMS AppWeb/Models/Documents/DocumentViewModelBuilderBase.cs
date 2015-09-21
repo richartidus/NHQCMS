@@ -171,7 +171,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
 
             m_ViewModel.IsFromOriginator = m_User.CmsUser.GetParticipatingEntity().Id == m_Document.Originator.Id;
-            m_ViewModel.IsGroupManager = m_User.GetRoleInGroup(m_latestRevision.Meeting.Group) == Role.Manager;
+            m_ViewModel.IsGroupManager = m_User.GetRoleInGroup(m_latestRevision.Meeting.Group) == Role.GroupManager;
         }
 
         private void AddRevisionsToViewModel()

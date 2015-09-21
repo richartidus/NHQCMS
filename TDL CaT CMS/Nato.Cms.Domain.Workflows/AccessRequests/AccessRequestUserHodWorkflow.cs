@@ -49,11 +49,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             switch (Account.Status)
             {
                 case Account.AccountStatus.AwaitingApproval:
-                    usersToNotify = GetApprovalAccounts(Role.HeadOfDelegation, Account.Group.Id, User.Nationality.Id)
+                    usersToNotify = GetApprovalAccounts(Role.NatoHeadOfDelegation, Account.Group.Id, User.Nationality.Id)
                         .Select(account => account.User).ToList();
                     break;
                 case Account.AccountStatus.AwaitingActivation:
-                    usersToNotify = GetApprovalAccounts(Role.Manager, Account.Group.Id)
+                    usersToNotify = GetApprovalAccounts(Role.GroupManager, Account.Group.Id)
                         .Select(account => account.User).ToList();
                     break;
                 default:
@@ -89,7 +89,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 && account.Role == userType
                 && account.Status == Account.AccountStatus.Activated);
 
-            if (userType == Role.HeadOfDelegation)
+            if (userType == Role.NatoHeadOfDelegation)
             {
                 accounts = accounts.Where(account => account.User.Nationality.Id == nationId);
             }
@@ -104,7 +104,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="actualRole">The actual role of the access request.</param>
         public override void Approve(User invoker, Role actualRole)
         {
-            CheckInvokerCanPerformAction(invoker, Role.HeadOfDelegation);
+            CheckInvokerCanPerformAction(invoker, Role.NatoHeadOfDelegation);
             CheckAccountHasStatus(Account.AccountStatus.AwaitingApproval);
 
             Account.Role = actualRole;
@@ -112,7 +112,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             Account.Status = Account.AccountStatus.AwaitingActivation;
             UnitOfWork.GetRepository<Account>().Save(Account);
 
-            var usersToNotify = GetApprovalAccounts(Role.Manager, Account.Group.Id)
+            var usersToNotify = GetApprovalAccounts(Role.GroupManager, Account.Group.Id)
                 .Select(account => account.User);
             foreach (var userToNotify in usersToNotify)
             {
@@ -152,7 +152,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         private int? GetInvokerRequiredNationalityId(Role requiredRole)
         {
             var requiredNationalityId = (int?)User.Nationality.Id;
-            if (requiredRole == Role.Manager)
+            if (requiredRole == Role.GroupManager)
             {
                 requiredNationalityId = null;
             }
@@ -167,7 +167,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
         public override void Activate(User invoker, Role? actualRole = null)
         {
-            CheckInvokerCanPerformAction(invoker, Role.Manager);
+            CheckInvokerCanPerformAction(invoker, Role.GroupManager);
             CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
 
             ManagerUpdateAccountUserType(actualRole);

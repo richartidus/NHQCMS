@@ -75,7 +75,7 @@ namespace Nato.Cms.App.Web.Tests
             Account account = new Account
             {
                 Group = sampleGroup,
-                Role = Role.Manager,
+                Role = Role.GroupManager,
                 User = UnitOfWorkMocker.MockUserSetup().Object.Get(1),
                 Approved = true,
                 Activated = true,

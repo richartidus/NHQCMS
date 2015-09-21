@@ -95,7 +95,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             Account account = new Account
             {
                 Group = MockGroupSetup().Object.Get(1),
-                Role = Role.Manager,
+                Role = Role.GroupManager,
                 User = MockUserSetup().Object.Get(1),
                 Approved = true,
                 Activated = true,

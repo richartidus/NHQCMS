@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Controllers
         public VotingController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
 
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Role.Manager)]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Role.GroupManager)]
         public ActionResult EditDocumentVotingEndDate(int revisionId, int groupId)
         {
             var revision = GetRepository<DocumentVotingLink>().Get(r => r.Revision.Id == revisionId).FirstOrDefault();
@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [ValidateAntiForgeryToken]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Role.Manager)]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Role.GroupManager)]
         public ActionResult SaveDocumentVotingEndDate(EditVotingRevisionViewModel viewModel)
         {
             if (ModelState.IsValid)
@@ -138,7 +138,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// create the View for Editing a Voting Period
         /// </summary>
         [HttpGet]
-        [RequireUserInGroup("id", GroupIdSource.VotingPeriodId, Role.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.VotingPeriodId, Role.GroupManager)]
         [GroupSideBar("id", GroupIdSource.VotingPeriodId)]
         public ActionResult EditPeriod(int id)
         {
@@ -148,7 +148,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpGet]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Role.HeadOfDelegation)]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Role.NatoHeadOfDelegation)]
         [GroupSideBar("groupId")]
         public ActionResult ActiveVotingPeriodIndex(ActiveVotingPeriodViewModel viewModel)
         {
@@ -191,7 +191,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpGet]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Role.HeadOfDelegation)]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Role.NatoHeadOfDelegation)]
         [GroupSideBar("groupId")]
         public ActionResult ConfirmVotes(int groupId)
         {
@@ -209,7 +209,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Display all documents that can be voted on that arent in the current active voting period
         /// </summary>
         [HttpGet]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Role.Manager)]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Role.GroupManager)]
         [GroupSideBar("groupId")]
         public ActionResult SuggestedVotingItems(int groupId)
         {
@@ -245,7 +245,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Update the Voting Period with the data from the View
         /// </summary>
         [HttpPost]
-        [RequireUserInGroup("id", GroupIdSource.VotingPeriodId, Role.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.VotingPeriodId, Role.GroupManager)]
         [ValidateAntiForgeryToken]
         [GroupSideBar("id", GroupIdSource.VotingPeriodId)]
         public ActionResult EditPeriod(VotingPeriodViewModel model)
@@ -283,7 +283,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [GroupSideBar("groupId")]
         [ValidateAntiForgeryToken]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Role.HeadOfDelegation)]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Role.NatoHeadOfDelegation)]
         public ActionResult SubmitActiveVotingPeriodIndex(ActiveVotingPeriodViewModel model)
         {
             var returnValue = default(ActionResult);
@@ -446,7 +446,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Role.Manager)]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Role.GroupManager)]
         [ValidateAntiForgeryToken]
         [GroupSideBar("groupId")]
         public ActionResult SuggestedVotingItems(List<SuggestedVotingItemsViewModel> model, int groupId)

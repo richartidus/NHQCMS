@@ -40,7 +40,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         [TestMethod]
         public void RequirePermission_RoleHasPermission_NoPermissionException()
         {
-            const Role TEST_ROLE = Role.User;
+            const Role TEST_ROLE = Role.NatoUser;
             const Permission TEST_PERMISSION = Permission.ChangeProposalSearch;
 
             var testAccount = new Account { Role = TEST_ROLE };
@@ -79,7 +79,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         [TestMethod]
         public void HasPermission_AccountHasPermissions_ReturnsTrue()
         {
-            const Role TEST_ROLE = Role.User;
+            const Role TEST_ROLE = Role.NatoUser;
             const Permission TEST_PERMISSION = Permission.ChangeProposalSearch;
 
             var mockGlobalPermissionRepository = MockGlobalPermissionRepository(new List<GlobalPermission>

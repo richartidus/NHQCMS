@@ -49,7 +49,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void GetWorkflowHodRequestReturnsUserHodWorkflow_Test()
         {
             var model = GetValidUserRequest();
-            model.UserType = Role.HeadOfDelegation;
+            model.UserType = Role.NatoHeadOfDelegation;
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(model);
 
@@ -63,7 +63,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void GetWorkflowHodAccountReturnsUserHodWorkflow_Test()
         {
             var account = GetValidUserAccount();
-            account.Role = Role.HeadOfDelegation;
+            account.Role = Role.NatoHeadOfDelegation;
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(account);
 
@@ -93,7 +93,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void GetWorkflowNhqc3sAccountReturnsUserHodWorkflow_Test()
         {
             var account = GetValidUserAccount();
-            account.Role = Role.Manager;
+            account.Role = Role.GroupManager;
             account.User.Status = User.Statuses.NATO;
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(account);
@@ -109,7 +109,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var account = new Account
             {
-                Role = Role.HeadOfDelegation,
+                Role = Role.NatoHeadOfDelegation,
                 Group = new Group("Test group") { SupportStaff = new SupportStaff("Test Support Staff") },
                 User = new User { Status = User.Statuses.Industry }
             };
@@ -156,7 +156,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             model.TitleId = 1;
             model.Organisation = "borwell Ltd.";
             model.GroupId = 1;
-            model.UserType = Role.User;
+            model.UserType = Role.NatoUser;
 
             return model;
         }

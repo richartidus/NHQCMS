@@ -853,7 +853,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to document details with outcome in TempData.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireUserInGroup("Id", GroupIdSource.DocumentId, Role.HeadOfDelegation)]
+        [RequireUserInGroup("Id", GroupIdSource.DocumentId, Role.NatoHeadOfDelegation)]
         public PartialViewResult RejectDraft(DraftRejectionViewModel model)
         {
             var result = default(PartialViewResult);

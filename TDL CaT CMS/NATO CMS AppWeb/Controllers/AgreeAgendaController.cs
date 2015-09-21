@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Controllers
         public AgreeAgendaController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
 
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Role.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Role.GroupManager)]
         public JsonResult CanAgendaBeAgreed(int id)
         {
             var returnValue = default(JsonResult);

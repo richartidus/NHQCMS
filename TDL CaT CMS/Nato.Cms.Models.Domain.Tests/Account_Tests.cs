@@ -48,7 +48,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void SetRole_Test()
         {
             var account = new Account();
-            var role = Role.User;
+            var role = Role.NatoUser;
 
             account.Role = role;
 

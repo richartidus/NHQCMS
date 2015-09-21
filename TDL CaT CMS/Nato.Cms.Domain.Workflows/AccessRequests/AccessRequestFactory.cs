@@ -37,7 +37,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var organisationId = default(int);
 
-            if (account.Role == Role.Manager
+            if (account.Role == Role.GroupManager
                 && account.Group.SupportStaff != null)
             {
                 organisationId = (int) User.NatoOrganisations.NHQC3S;
@@ -64,7 +64,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 workflow = new AccessRequestNhqc3sWorkflow(unitOfWork, urlService, mailHandler, account);
             }
-            else if (requestedRole == Role.Manager && status == User.Statuses.NATO)
+            else if (requestedRole == Role.GroupManager && status == User.Statuses.NATO)
             {
                 throw new NotImplementedException("Non NHQC3S agencies are not yet implemented.");
             }

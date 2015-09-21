@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Database as the Meeting Action Item should belong to the existing Action Item.
         /// </param>
         /// <returns>A <see cref="SaveResultViewModel"/> that reflects the progress of the action in JSON format.</returns>
-        [RequireUserInGroup("MeetingId", GroupIdSource.MeetingId, Role.Manager)]
+        [RequireUserInGroup("MeetingId", GroupIdSource.MeetingId, Role.GroupManager)]
         public JsonResult SaveActionItem(ActionItemViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
@@ -159,7 +159,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">Containing the MeetingId and the Id of the element to delete.</param>
         /// <returns>Whether this action was successful or not.</returns>
-        [RequireUserInGroup("MeetingId", GroupIdSource.MeetingId, Role.Manager)]
+        [RequireUserInGroup("MeetingId", GroupIdSource.MeetingId, Role.GroupManager)]
         public JsonResult DeleteActionee(ActionItemViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();

@@ -921,7 +921,7 @@ namespace Nato.Cms.Domain.Services.UserService
 
             if (SuperUser)
             {
-                roleInGroup = Role.Manager;
+                roleInGroup = Role.GroupManager;
             }
             else
             {

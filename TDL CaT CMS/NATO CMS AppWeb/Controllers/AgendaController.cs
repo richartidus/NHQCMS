@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Given a Meeting Id, we return the matching Agenda for the Meeting.
         /// </summary>
         /// <returns>View with Manage Agenda options.</returns>
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Role.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Role.GroupManager)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         [EnforceManageMeetingReleasability("id")]
         public ActionResult Manage(int id)
@@ -839,7 +839,7 @@ namespace Nato.Cms.App.Web.Controllers
             return reportAgendaActions;
         }
 
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Role.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Role.GroupManager)]
         public ViewResult AgreeAgenda(int id)
         {
             var model = new AgreeAgendaViewModel
@@ -850,7 +850,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
 
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Role.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Role.GroupManager)]
         [HttpGet]
         public ActionResult CreateReport(int id)
         {

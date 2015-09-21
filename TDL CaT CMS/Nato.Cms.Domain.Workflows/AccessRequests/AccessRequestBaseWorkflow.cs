@@ -269,7 +269,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             if (RequestIsForSupportStaff(request))
             {
-                role = Role.Manager;
+                role = Role.GroupManager;
             }
             else
             {
@@ -319,7 +319,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             var containsActiveHod = UnitOfWork.GetRepository<Account>()
                 .Get(account =>
                     account.Group.Id == group.Id
-                    && account.Role == Role.HeadOfDelegation
+                    && account.Role == Role.NatoHeadOfDelegation
                     && account.User.Nationality.Id == nationality.Id
                     && account.Status == Account.AccountStatus.Activated)
                 .Any();

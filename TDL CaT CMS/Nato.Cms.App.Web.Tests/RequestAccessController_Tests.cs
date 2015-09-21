@@ -114,7 +114,7 @@ namespace Nato.Cms.App.Web.Tests
                 NationId = 1,
                 Organisation = "borwell Ltd.",
                 GroupId = 1,
-                UserType = Role.User,
+                UserType = Role.NatoUser,
                 Position = "Software Engineer",
                 Email = "Ben.Newman@borwell.com",
                 Phone = "441684377980",

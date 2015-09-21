@@ -316,7 +316,7 @@ namespace Nato.Cms.App.Web.Controllers
             //groupView.DocumentTypes= _repositoryFacade.DocumentTypeRepository.Get().Select(dt => dt).ToList();
 
             var currentUser = GetCurrentUser();
-            groupView.CurrentUserIsManager = currentUser.UserHasRoleInGroup(Role.Manager, group);
+            groupView.CurrentUserIsManager = currentUser.UserHasRoleInGroup(Role.GroupManager, group);
 
             homeModel = homeGroupRepo.Get(m => m.GroupId == id).FirstOrDefault();
 
@@ -341,7 +341,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupid"></param>
         /// <returns></returns>
         [HttpGet]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Role.Manager)]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Role.GroupManager)]
         [GroupSideBar("groupId")]
         public ActionResult Edit(int groupid)
         {
@@ -357,7 +357,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model to save to the database</param>
         /// <returns>View with updated model details</returns>
         [HttpPost]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Role.Manager)]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Role.GroupManager)]
         public ActionResult Edit(HomeGroupViewModel model)
         {
             var homeGroupRepo = GetRepository<HomeGroupModel>();
@@ -437,7 +437,7 @@ namespace Nato.Cms.App.Web.Controllers
             var moreUserDetailsAllowed = false;
             var currentUser = GetCurrentUser();
 
-            if (currentUser.SuperUser || GetUserRoleInGroup(currentUser.CmsUser, groupId) == Role.Manager)
+            if (currentUser.SuperUser || GetUserRoleInGroup(currentUser.CmsUser, groupId) == Role.GroupManager)
             {
                 moreUserDetailsAllowed = true;
             }
@@ -621,7 +621,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var groupViewModels = GetRepository<Group>().Get()
                 //Where groups have an active manager
-                .Where(group => group.Accounts.Any(account => account.Role == Role.Manager))
+                .Where(group => group.Accounts.Any(account => account.Role == Role.GroupManager))
                 .Select(group => new JoinGroupListViewModel
                 {
                     Id = group.Id,

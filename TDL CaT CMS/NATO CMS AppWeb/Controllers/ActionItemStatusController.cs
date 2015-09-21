@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         List<int> meetingNumbersUsed = new List<int>();
 
-        [RequireUserInGroup("id", GroupIdSource.ActionItemId, Role.HeadOfDelegation)]
+        [RequireUserInGroup("id", GroupIdSource.ActionItemId, Role.NatoHeadOfDelegation)]
         [GroupSideBar("id", GroupIdSource.ActionItemId)]
         [EnforceManageMeetingReleasability("id")]
         public ActionResult Respond(int id)
@@ -75,7 +75,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="filter">A specific group and type.</param>
         /// <returns>List of documents based on the filter.</returns>
-        [RequireUserInGroup("ActionItemId", GroupIdSource.ActionItemId, Role.HeadOfDelegation)]
+        [RequireUserInGroup("ActionItemId", GroupIdSource.ActionItemId, Role.NatoHeadOfDelegation)]
         public JsonResult GetDocumentsBasedOnGroupAndType(FilterDocumentsViewModel filter)
         {
             return (Json(GenerateDocumentViewModel(filter), JsonRequestBehavior.AllowGet));
@@ -182,7 +182,7 @@ namespace Nato.Cms.App.Web.Controllers
             return actionItemListViewModel;
         }
 
-        [RequireUserInGroup("ActionItemId", GroupIdSource.ActionItemId, Role.HeadOfDelegation)]
+        [RequireUserInGroup("ActionItemId", GroupIdSource.ActionItemId, Role.NatoHeadOfDelegation)]
         public JsonResult AddResponse(AddResponseViewModel viewModel)
         {
             var response = new SaveResultViewModel();
@@ -227,19 +227,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The <see cref="ActionItem"/> Id.</param>
         /// <returns>JSON result of all the document names.</returns>
-        [RequireUserInGroup("id", GroupIdSource.ActionItemId, Role.HeadOfDelegation)]
+        [RequireUserInGroup("id", GroupIdSource.ActionItemId, Role.NatoHeadOfDelegation)]
         public JsonResult GetDocumentsForActionItem(int id)
         {
             return Json(GetDocumentsSubmittedForActionItem(id), JsonRequestBehavior.AllowGet);
         }
 
-        [RequireUserInGroup("id", GroupIdSource.ActionItemId, Role.HeadOfDelegation)]
+        [RequireUserInGroup("id", GroupIdSource.ActionItemId, Role.NatoHeadOfDelegation)]
         public JsonResult GetDocumentsForActionItemForRespond(int id)
         {
             return Json(GetDocumentNamesSubmittedForActionItem(id), JsonRequestBehavior.AllowGet);
         }
 
-        [RequireUserInGroup("id", GroupIdSource.ActionItemId, Role.HeadOfDelegation)]
+        [RequireUserInGroup("id", GroupIdSource.ActionItemId, Role.NatoHeadOfDelegation)]
         public JsonResult ExemptSelf(int id)
         {
             var response = new SaveResultViewModel();
@@ -480,7 +480,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="group">Value of <see cref="GetGroupForMeeting()"/></param>
         private void IsUserHeadOfDelegation(SystemUser currentUser, Group group)
         {
-            if (currentUser.UserHasRoleInGroup(Role.HeadOfDelegation, group))
+            if (currentUser.UserHasRoleInGroup(Role.NatoHeadOfDelegation, group))
             {
                 IsHeadOfDelegation = true;
                 DocumentOwner = currentUser.CmsUser.GetParticipatingEntity();

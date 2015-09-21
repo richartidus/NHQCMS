@@ -159,8 +159,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var group = GetRepository<Group>().Get(3);
             var currentUser = GetCurrentUser();
 
-            if(UserHasRoleInGroup(currentUser,group, Role.HeadOfDelegation) 
-                || UserHasRoleInGroup(currentUser, group, Role.Manager) )
+            if(UserHasRoleInGroup(currentUser,group, Role.NatoHeadOfDelegation) 
+                || UserHasRoleInGroup(currentUser, group, Role.GroupManager) )
             {
               implementationRepo.Delete(model.ImplementationDetail.Id);
               result = new RedirectResult(Url.Action("Index") + "#platformId=" + model.ImplementationDetail.PlatformID);
@@ -321,7 +321,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var user = GetCurrentUser();
             var platformNation = GetPlatformOwner(platform);
 
-            return UserHasRoleInGroup(user, tdlGroup, Role.HeadOfDelegation) && IsOfNationality(user, platformNation);
+            return UserHasRoleInGroup(user, tdlGroup, Role.NatoHeadOfDelegation) && IsOfNationality(user, platformNation);
              
         }
 

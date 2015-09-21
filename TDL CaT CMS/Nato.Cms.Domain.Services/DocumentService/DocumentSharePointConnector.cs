@@ -499,11 +499,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             switch (userRoleInGroup)
             {
                 case Role.Administrator:
-                case Role.Manager:
+                case Role.GroupManager:
                     userCanEditDrafts = true;
                     break;
-                case Role.HeadOfDelegation:
-                case Role.User:
+                case Role.NatoHeadOfDelegation:
+                case Role.NatoUser:
                     userCanEditDrafts = user.CmsUser.GetParticipatingEntity().Id == documentOwner.Id;
                     break;
             }
