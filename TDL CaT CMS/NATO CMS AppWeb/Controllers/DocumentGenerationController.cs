@@ -589,62 +589,6 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(jsonContainer);
         }
 
-        
-        
-        
-        
-        
-        
-        /// <summary>
-        /// create new commment sheet
-        /// </summary>
-        /// <param name="docId"></param>
-        /// <returns></returns>
-        public ActionResult NewCommentSheet(int docId)
-        {
-            //User user = _repositoryFacade.UserRepository.Get()
-            //    .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
-
-            //Revision mainDoc = _repositoryFacade.RevisionRepository.Get(docId);
-            //DocumentType docType = _repositoryFacade.DocumentTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C"));
-            //Meeting meeting = GetCurrentMeeting(mainDoc.Meeting.Group);
-            //string nation = user.Nationality.Abbreviation;
-            //List<ConfigurationItem> configItems = _repositoryFacade.ConfigItemRepository.Get().ToList();
-            //List<Classification> classifications = _repositoryFacade.ClassificationRepository.Get().ToList();
-            //List<Releasability> releasabilities = _repositoryFacade.ReleasabilityRepository.Get().ToList();
-
-            //var file = new File(mainDoc.Title, docType.FileType, user);
-
-            //DocumentGenerationViewModel model = new DocumentGenerationViewModel
-            //{
-            //    Classifications = classifications,
-            //    Classification = classifications.First(),
-            //    Items = configItems,
-            //    Item = configItems.First(),
-            //    Nation = nation,
-            //    Meeting = meeting,
-            //    DocumentLink = new List<Revision> { mainDoc },
-            //    Dnco = docType.DocNumberOrder.OrderList,
-            //    Releasabilities = releasabilities,
-            //    Releasability = releasabilities.First(),
-            //    Document = new Revision(mainDoc.Title,0, meeting, classifications.First(), releasabilities.First(),file)
-            //    {
-            //        Document = new Document(docType.Id,user.Nationality.Id)
-            //    },
-            //    DocType = docType,
-            //    Group = mainDoc.Meeting.Group,
-            //    Title = mainDoc.Title,
-            //};
-
-            //if (Session["model"] != null)
-            //    Session["model"] = model;
-            //else
-            //    Session.Add("model", model);
-
-            //return View("NewDocument", model);
-            throw new NotImplementedException();
-        }
-
         [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "GroupId")]
         public ActionResult NewDocumentPartial(NewDocumentPartialViewModel model)
         {
