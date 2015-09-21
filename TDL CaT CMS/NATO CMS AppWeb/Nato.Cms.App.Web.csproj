@@ -190,6 +190,7 @@
     <Compile Include="Filters\Authorization\GroupResolver\IdResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\IGroupResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\VotingPeriodResolver.cs" />
+    <Compile Include="Filters\Authorization\RequirePermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireUserInGroupAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireUserInGroupFilter.cs" />
     <Compile Include="Filters\Authorization\RequireUserIsCurrentUserFromAccount.cs" />
