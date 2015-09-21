@@ -33,5 +33,10 @@ namespace Nato.Cms.Models.Domain
             Account = account;
             Permission = permission;
         }
+
+        /// <summary>
+        /// Parameterless constructor for Entity Framework.
+        /// </summary>
+        public AccountPermission() { }
     }
 }
