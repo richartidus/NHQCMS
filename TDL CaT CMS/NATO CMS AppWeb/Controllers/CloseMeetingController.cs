@@ -293,7 +293,9 @@ namespace Nato.Cms.App.Web.Controllers
             var nextMeeting = GetNextMeeting(group);
             if (viewModel.ANewMeetingHasBeenOpened)
             {
-                viewModel.VotingPeriodEndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(nextMeeting.End).ToShortDateString();
+                var votingPeriodEnd = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(nextMeeting.End);
+                viewModel.VotingPeriodEndDate = votingPeriodEnd.ToShortDateString();
+                viewModel.DocumentVotingAssociationStopDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(votingPeriodEnd).ToShortDateString();
             }
             return View(viewModel);
         }
@@ -343,7 +345,8 @@ namespace Nato.Cms.App.Web.Controllers
             var newVotingPeriod = default(VotingPeriod);
             var start = DateTime.Parse(startDate);
             var end = DateTime.Parse(endDate);
-            newVotingPeriod = new VotingPeriod(start, end, id);
+            var votingAssociationEndDate = end.AddDays(1).AddSeconds(-1);
+            newVotingPeriod = new VotingPeriod(start, end, votingAssociationEndDate, id);
 
             newVotingPeriod.ActivatePeriod();
             GetRepository<VotingPeriod>().Save(newVotingPeriod);
