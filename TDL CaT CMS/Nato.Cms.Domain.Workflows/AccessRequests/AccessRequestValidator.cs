@@ -115,12 +115,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             if (m_accessRequest.Email != null)
             {
-
                 var emailToCheck = m_accessRequest.Email.Trim();
-
                 var userRepository = m_unitOfWork.GetRepository<User>();
+                
                 var emailMatches = userRepository.Get(u => u.Email == emailToCheck);
-
                 if (emailMatches.Any())
                     m_result.AddGlobalError(ERROR_EMAIL_ALREADY_TAKEN);
             }
