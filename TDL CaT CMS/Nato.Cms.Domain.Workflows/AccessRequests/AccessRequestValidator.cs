@@ -69,7 +69,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Error show when the email address is already in use in the CMS
         /// </summary>
-        public const string ERROR_EMAIL_ALREADY_TAKEN = "There is already a user with the supplied email address";
+        public const string ERROR_EMAIL_ALREADY_TAKEN = "Email already in use. Please use another.";
 
         /// <summary>
         /// The request to be validated.
@@ -120,7 +120,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 
                 var emailMatches = userRepository.Get(u => u.Email == emailToCheck);
                 if (emailMatches.Any())
-                    m_result.AddGlobalError(ERROR_EMAIL_ALREADY_TAKEN);
+                    m_result.AddFieldError(GetFieldName<IAccessRequest, string>(field => field.Email), ERROR_EMAIL_ALREADY_TAKEN);
             }
         }
 

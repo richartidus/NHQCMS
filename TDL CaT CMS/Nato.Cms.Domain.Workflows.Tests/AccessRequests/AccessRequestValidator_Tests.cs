@@ -331,7 +331,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
-            Assert.IsTrue(result.GlobalErrors.Contains(AccessRequestValidator.ERROR_EMAIL_ALREADY_TAKEN));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_EMAIL_ALREADY_TAKEN));
         }
     }
 }
