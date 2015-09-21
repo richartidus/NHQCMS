@@ -325,15 +325,13 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void AccessRequestValidator_Validate_DuplicateEmailAddressFailsValidation()
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            const string duplicateEmail = "duplicate@duplicate.com";
-
-            
-
-            accessRequest.Email = duplicateEmail;
-            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            accessRequest.Email = "jack.madderson@borwell.com";
+             
+            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);            
             var result = validator.Validate();
+
             Assert.IsFalse(result.IsValid);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_EMAIL_ALREADY_TAKEN));
+            Assert.IsTrue(result.GlobalErrors.Contains(AccessRequestValidator.ERROR_EMAIL_ALREADY_TAKEN));
         }
     }
 }
