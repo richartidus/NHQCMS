@@ -188,7 +188,15 @@ namespace Nato.Cms.Models.Domain.Enums
         /// Database Maintenance: Maintain Lists
         /// </summary>
         [Display(Name = "Database Maintenance: Maintain Lists")]
-        DatabaseMaintenanceMaintainLists = 800
+        DatabaseMaintenanceMaintainLists = 800,
+        #endregion
+
+        #region Meetings
+        /// <summary>
+        /// Meetings: Meeting Management
+        /// </summary>
+        [Display(Name = "Meetings: Meeting Management")]
+        MeetingsManage = 900
         #endregion
     }
 }
