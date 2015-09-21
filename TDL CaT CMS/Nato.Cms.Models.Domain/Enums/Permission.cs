@@ -196,7 +196,13 @@ namespace Nato.Cms.Models.Domain.Enums
         /// Meetings: Meeting Management
         /// </summary>
         [Display(Name = "Meetings: Meeting Management")]
-        MeetingsManage = 900
+        MeetingsManage = 900,
+        
+        /// <summary>
+        /// Meetings: Respond to Action Items
+        /// </summary>
+        [Display(Name = "Meetings: Respond to Action Items")]
+        MeetingsActionItemResponse = 901
         #endregion
     }
 }
