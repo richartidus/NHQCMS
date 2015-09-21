@@ -717,6 +717,7 @@
     <Compile Include="Migrations\201509151405462_votingAssociationEndDate.cs" />
     <Compile Include="Migrations\201509151405462_votingAssociationEndDate.Designer.cs">
       <DependentUpon>201509151405462_votingAssociationEndDate.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201509151413006_AddGlobalPermission.cs" />
     <Compile Include="Migrations\201509151413006_AddGlobalPermission.Designer.cs">
       <DependentUpon>201509151413006_AddGlobalPermission.cs</DependentUpon>
