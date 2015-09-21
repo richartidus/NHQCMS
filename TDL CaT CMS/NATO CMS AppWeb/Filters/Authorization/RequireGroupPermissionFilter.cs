@@ -1,9 +1,10 @@
 using System;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization.GroupResolver;
-using Nato.Cms.Data;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
@@ -98,13 +99,13 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                     m_unitOfWork.GetRepository<AccountPermission>());
                 roleChecker.RequirePermission(account, m_requiredPermission);
             }
+            catch (MissingPermissionException)
+            {
+                filterContext.Result = GetAccessDeniedResult();
+            }
             catch (GroupAccountNotFoundException)
             {
-                filterContext.Result = new HttpUnauthorizedResult("User does not have an account for the group.");
-            }
-            catch (EntityNotFoundException)
-            {
-                filterContext.Result = new HttpNotFoundResult();
+                filterContext.Result = GetAccessDeniedResult();
             }
         }
 
@@ -118,6 +119,21 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             {
                 m_id = Convert.ToInt32(context.Controller.ValueProvider.GetValue(m_idProperty).AttemptedValue);
             }
+        }
+
+        /// <summary>
+        /// Gets a view informing the user that access is denied.
+        /// </summary>
+        /// <returns>Result containing error message that user does not have permission.</returns>
+        private static ActionResult GetAccessDeniedResult()
+        {
+            var errorAlert = new ErrorAlertView
+            {
+                Title = "Access Denied",
+                Message = "You do not have the required permission(s) to view this page."
+            };
+
+            return errorAlert.ErrorViewResult;
         }
     }
 }
