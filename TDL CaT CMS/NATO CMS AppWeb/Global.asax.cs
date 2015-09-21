@@ -58,6 +58,10 @@ namespace Nato.Cms.App.Web
                 .WithConstructorArgumentFromActionAttribute<RequireUserInGroupAttribute>("groupIdSource", attribute => attribute.GroupIdSource)
                 .WithConstructorArgumentFromActionAttribute<RequireUserInGroupAttribute>("requiredRole", attribute => attribute.RequiredRole);
 
+            kernal.BindFilter<RequirePermissionFilter>(FilterScope.Action, 0)
+                .WhenActionMethodHas<RequirePermissionAttribute>()
+                .WithConstructorArgumentFromActionAttribute<RequirePermissionAttribute>("requiredPermission", attribute => attribute.RequiredPermission);
+
             return kernal;
         }
     }
