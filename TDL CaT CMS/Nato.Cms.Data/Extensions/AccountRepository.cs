@@ -19,11 +19,19 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         public static Account Get(this GenericRepository<Account> accountRepository,
             User user, Group group)
         {
-            return accountRepository
+            var groupAccount = accountRepository
                 .Get(account =>
                     account.User.Id == user.Id &&
                     account.Group.Id == group.Id)
-                .First();
+                .FirstOrDefault();
+
+            if (groupAccount == null)
+            {
+                throw new EntityNotFoundException(string.Format("Account for User ID: {0} | Group ID: {1} could not be found.",
+                    user.Id, group.Id));
+            }
+
+            return groupAccount;
         }
     }
 }
