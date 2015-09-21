@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         [TestMethod]
         public void RequirePermission_AccountHasPermission_NoPermissionException()
         {
-            const Permission TEST_PERMISSION = Permission.VoteOnChangeProposals;
+            const Permission TEST_PERMISSION = Permission.VotingVoteOnChangeProposals;
 
             var testAccount = new Account();
             var mockGlobalPermissionRepository = MockGlobalPermissionRepository(new List<GlobalPermission>());

@@ -154,13 +154,13 @@ namespace Nato.Cms.Models.Domain.Enums
         /// Voting: Manage Voting Periods
         /// </summary>
         [Display(Name = "Voting: Manage Voting Periods")]
-        ManageVotingPeriods = 600,
+        VotingManagePeriods = 600,
 
         /// <summary>
         /// Voting: Vote on Change Proposals
         /// </summary>
         [Display(Name = "Voting: Vote on Change Proposals")]
-        VoteOnChangeProposals = 601,
+        VotingVoteOnChangeProposals = 601,
         #endregion
 
         #region NTDLIP

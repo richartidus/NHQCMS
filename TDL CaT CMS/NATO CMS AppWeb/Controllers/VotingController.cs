@@ -71,7 +71,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
         }
 
-        [RequireGroupPermission(Permission.ManageVotingPeriods, "groupId")]
+        [RequireGroupPermission(Permission.VotingManagePeriods, "groupId")]
         [GroupSideBar("groupId")]
         public ActionResult VotingPeriodDocumentsIndex(int groupId)
         {
