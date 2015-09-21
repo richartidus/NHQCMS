@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         List<int> meetingNumbersUsed = new List<int>();
 
-        [RequireUserInGroup("id", GroupIdSource.ActionItemId, Role.NatoHeadOfDelegation)]
+        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.ActionItemId)]
         [GroupSideBar("id", GroupIdSource.ActionItemId)]
         [EnforceManageMeetingReleasability("id")]
         public ActionResult Respond(int id)
@@ -75,7 +75,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="filter">A specific group and type.</param>
         /// <returns>List of documents based on the filter.</returns>
-        [RequireUserInGroup("ActionItemId", GroupIdSource.ActionItemId, Role.NatoHeadOfDelegation)]
+        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "ActionItemId", GroupIdSource.ActionItemId)]
         public JsonResult GetDocumentsBasedOnGroupAndType(FilterDocumentsViewModel filter)
         {
             return (Json(GenerateDocumentViewModel(filter), JsonRequestBehavior.AllowGet));
@@ -87,6 +87,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId">Group Id to retreive action item meetings for</param>
         /// <returns>Partial view result of the action items for the current meeting of a gorup</returns>
        [GroupSideBar("groupId", GroupIdSource.GroupId)]
+        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "groupId")]
         public PartialViewResult ActionItemsPartial(int groupId)
         {
             var result = default(PartialViewResult);
@@ -115,7 +116,7 @@ namespace Nato.Cms.App.Web.Controllers
            return result;
         }
 
-          [RequireUserInGroup("groupId", GroupIdSource.GroupId)]
+        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "groupId")]
         [GroupSideBar("groupId", GroupIdSource.GroupId)]
         public ActionResult ActionItemStatusList(int groupId)
         {
@@ -146,7 +147,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Meeting Id</param>
         /// <returns>An ActionItemResponse view model.</returns>
-        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
+        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         [EnforceManageMeetingReleasability("id")]
         public ActionResult Index(int id)
@@ -182,7 +183,7 @@ namespace Nato.Cms.App.Web.Controllers
             return actionItemListViewModel;
         }
 
-        [RequireUserInGroup("ActionItemId", GroupIdSource.ActionItemId, Role.NatoHeadOfDelegation)]
+        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "ActionItemId", GroupIdSource.ActionItemId)]
         public JsonResult AddResponse(AddResponseViewModel viewModel)
         {
             var response = new SaveResultViewModel();
@@ -227,19 +228,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The <see cref="ActionItem"/> Id.</param>
         /// <returns>JSON result of all the document names.</returns>
-        [RequireUserInGroup("id", GroupIdSource.ActionItemId, Role.NatoHeadOfDelegation)]
+        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.ActionItemId)]
         public JsonResult GetDocumentsForActionItem(int id)
         {
             return Json(GetDocumentsSubmittedForActionItem(id), JsonRequestBehavior.AllowGet);
         }
 
-        [RequireUserInGroup("id", GroupIdSource.ActionItemId, Role.NatoHeadOfDelegation)]
+        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.ActionItemId)]
         public JsonResult GetDocumentsForActionItemForRespond(int id)
         {
             return Json(GetDocumentNamesSubmittedForActionItem(id), JsonRequestBehavior.AllowGet);
         }
 
-        [RequireUserInGroup("id", GroupIdSource.ActionItemId, Role.NatoHeadOfDelegation)]
+        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.ActionItemId)]
         public JsonResult ExemptSelf(int id)
         {
             var response = new SaveResultViewModel();
