@@ -5,6 +5,8 @@ using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Data.Tests;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -20,11 +22,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         private Mock<UnitOfWork> m_UnitOfWorkMocker { get; set; }
 
         /// <summary>
-        /// Mocker of the generic user repository
-        /// </summary>
-        private Mock<GenericRepository<User>> m_UserRepositoryMocker { get; set; }
-
-        /// <summary>
         /// Mocked unit of work
         /// </summary>
         private UnitOfWork m_UnitOfWorkMock {
@@ -36,11 +33,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestInitialize]
         public void TestInitalise()
         {
-            m_UnitOfWorkMocker = new Mock<UnitOfWork>();
-            m_UserRepositoryMocker = new Mock<GenericRepository<User>>();
-
-            m_UnitOfWorkMocker.Setup(uow => uow.GetRepository<User>())
-                .Returns(m_UserRepositoryMocker.Object);
+            m_UnitOfWorkMocker = UnitOfWorkMocker.MockUnitOfWork();
+            m_UnitOfWorkMocker.RegisterMockRepository<User>(UnitOfWorkMocker.MockUserSetup().Object);           
         }
 
         /// <summary>
