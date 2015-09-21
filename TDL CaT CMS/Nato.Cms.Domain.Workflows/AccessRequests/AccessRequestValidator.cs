@@ -113,13 +113,17 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private void ValidateEmailAddressNotUsed()
         {
-            var emailToCheck = m_accessRequest.Email.Trim();
+            if (m_accessRequest.Email != null)
+            {
 
-            var userRepository = m_unitOfWork.GetRepository<User>();
-            var emailMatches = userRepository.Get(u => u.Email == emailToCheck);
-            
-            if(emailMatches.Any())
-                m_result.AddGlobalError(ERROR_EMAIL_ALREADY_TAKEN);
+                var emailToCheck = m_accessRequest.Email.Trim();
+
+                var userRepository = m_unitOfWork.GetRepository<User>();
+                var emailMatches = userRepository.Get(u => u.Email == emailToCheck);
+
+                if (emailMatches.Any())
+                    m_result.AddGlobalError(ERROR_EMAIL_ALREADY_TAKEN);
+            }
         }
 
         /// <summary>
