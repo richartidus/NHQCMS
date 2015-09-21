@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpGet]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Role.Manager)]
         public ActionResult Close(int id)
         {
             var returnable = default(ActionResult);
@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [GroupSideBar("MeetingId", GroupIdSource.MeetingId)]
-        [RequireUserInGroup("MeetingId", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireUserInGroup("MeetingId", GroupIdSource.MeetingId, Role.Manager)]
         public ActionResult Close(CloseMeetingViewModel viewModel)
         {
             var oldMeeting = viewModel.MeetingId;
@@ -276,7 +276,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The meeting to be closed.</param>
         /// <returns>Model containing validation information.</returns>
         [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Role.Manager)]
         public ActionResult CloseMeeting(int id)
         {
             var votingPeriodEndDateCalculator = new VotingPeriodEndDateCalculator();

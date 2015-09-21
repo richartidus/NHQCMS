@@ -126,7 +126,7 @@
 
                 if (Model.RevisionStatus != RevisionStatus.UnderCollaboration)
                 {
-                    if (Model.UsersRole == Account.Roles.HeadOfDelegation)
+                    if (Model.UsersRole == Role.HeadOfDelegation)
                     {
                         @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..." })
                     }
@@ -142,7 +142,7 @@
                     <span><!-- Empty span to space buttons out. --></span>
                 }
             }
-            else if (Model.RevisionStatus == RevisionStatus.ApprovalPending && Model.UsersRole == Account.Roles.HeadOfDelegation)
+            else if (Model.RevisionStatus == RevisionStatus.ApprovalPending && Model.UsersRole == Role.HeadOfDelegation)
             {
                 <span><!-- Empty span to space buttons out. --></span>
                 @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..." })

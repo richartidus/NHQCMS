@@ -26,6 +26,7 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Documents;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
 using Group = Nato.Cms.Models.Domain.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
@@ -852,7 +853,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to document details with outcome in TempData.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireUserInGroup("Id", GroupIdSource.DocumentId, Account.Roles.HeadOfDelegation)]
+        [RequireUserInGroup("Id", GroupIdSource.DocumentId, Role.HeadOfDelegation)]
         public PartialViewResult RejectDraft(DraftRejectionViewModel model)
         {
             var result = default(PartialViewResult);

@@ -120,11 +120,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Headers for the Global Permissions Matrix table.</returns>
         private Dictionary<int, string> GetGlobalPermissionMatrixHeaders()
         {
-            return Enum.GetValues(typeof (Account.Roles))
-                .Cast<Account.Roles>()
+            return Enum.GetValues(typeof (Role))
+                .Cast<Role>()
                 .ToDictionary(
                     role => (int) role,
-                    role => EnumHelper.GetValueDisplayName<Account.Roles>(role));
+                    role => EnumHelper.GetValueDisplayName<Role>(role));
         }
 
         /// <summary>

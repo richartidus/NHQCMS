@@ -12,6 +12,7 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -28,7 +29,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns></returns>
         /// <param name="id">Id of the group to show configuration items for</param>
-        [RequireUserInGroup("id", GroupIdSource.GroupId, Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.GroupId, Role.Manager)]
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
@@ -55,7 +56,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpGet]
-        [RequireUserInGroup("id", GroupIdSource.GroupId, Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.GroupId, Role.Manager)]
         [GroupSideBar("id")]
         public ActionResult New(int id)
         {
@@ -68,7 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Override the base New action so we can add attributes to it.
         /// </summary>
         [HttpPost]
-        [RequireUserInGroup("id", GroupIdSource.GroupId, Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.GroupId, Role.Manager)]
         [GroupSideBar("id")]
         public override ActionResult New(ConfigurationItemViewModel model)
         {
@@ -81,7 +82,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the configuration ID to update.</param>
         /// <returns>View with form to update the configuration item.</returns>
         [HttpGet]
-        [RequireUserInGroup("id", GroupIdSource.ConfigurationItemId, Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.ConfigurationItemId, Role.Manager)]
         [GroupSideBar("id", GroupIdSource.ConfigurationItemId)]
         public override ActionResult Update(int id)
         {
@@ -89,7 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
-        [RequireUserInGroup("id", GroupIdSource.ConfigurationItemId, Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.ConfigurationItemId, Role.Manager)]
         [GroupSideBar("id", GroupIdSource.ConfigurationItemId)]
         public override ActionResult Update(ConfigurationItemViewModel model)
         {

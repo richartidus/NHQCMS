@@ -12,6 +12,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using User = Nato.Cms.Models.Domain.User;
 using SpUser = Microsoft.SharePoint.Client.User;
 
@@ -811,7 +812,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// </summary>
         /// <param name="role">The role to find.</param>
         /// <returns>Enumerable of groups where this user has the passed role.</returns>
-        public IEnumerable<Group> GetGroupsWithRole(Account.Roles role)
+        public IEnumerable<Group> GetGroupsWithRole(Role role)
         {
             var groupResults = m_unitOfWork.GetRepository<Account>().Get().Where(account =>
                 Equals(account.User, m_cmsUser)
@@ -828,7 +829,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="role">The role to check for.</param>
         /// <param name="group">The group to get the users role from.</param>
         /// <returns>True if the user has the role in the group, false otherwise.</returns>
-        public bool UserHasRoleInGroup(Account.Roles role, Group group)
+        public bool UserHasRoleInGroup(Role role, Group group)
         {
             var groupAccount = m_unitOfWork.GetRepository<Account>().Get().Where(account =>
                 Equals(account.User, m_cmsUser)
@@ -860,7 +861,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="group">The group to check for an account.</param>
         /// <param name="role">The role the user needs to have.</param>
         /// <returns>True if the user is in the group with an active account and the specified role, false otherwise.</returns>
-        public bool IsActiveInGroupWithRole(Group group, Account.Roles role)
+        public bool IsActiveInGroupWithRole(Group group, Role role)
         {
             var groupAccount = m_unitOfWork.GetRepository<Account>().Get().FirstOrDefault(account => 
                 Equals(account.User, m_cmsUser)
@@ -914,13 +915,13 @@ namespace Nato.Cms.Domain.Services.UserService
         /// </summary>
         /// <param name="group">The group to get the role from.</param>
         /// <returns>Users role in group. Throws exception if the user is not in the group.</returns>
-        public Account.Roles GetRoleInGroup(Group group)
+        public Role GetRoleInGroup(Group group)
         {
-            var roleInGroup = default(Account.Roles);
+            var roleInGroup = default(Role);
 
             if (SuperUser)
             {
-                roleInGroup = Account.Roles.Manager;
+                roleInGroup = Role.Manager;
             }
             else
             {

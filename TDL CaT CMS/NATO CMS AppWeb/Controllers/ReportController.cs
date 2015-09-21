@@ -13,6 +13,7 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -33,7 +34,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns> Returns the Report's Index.cshtml view.</returns>
         [GroupSideBar("id", GroupIdSource.ReportId)]
-        [RequireUserInGroup("id", GroupIdSource.ReportId, Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.ReportId, Role.Manager)]
         [EnforceManageMeetingReleasability("id")]
         public ActionResult Index(int id)
         {

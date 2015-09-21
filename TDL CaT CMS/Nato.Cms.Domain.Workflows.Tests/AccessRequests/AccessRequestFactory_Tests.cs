@@ -6,6 +6,7 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -48,7 +49,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void GetWorkflowHodRequestReturnsUserHodWorkflow_Test()
         {
             var model = GetValidUserRequest();
-            model.UserType = Account.Roles.HeadOfDelegation;
+            model.UserType = Role.HeadOfDelegation;
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(model);
 
@@ -62,7 +63,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void GetWorkflowHodAccountReturnsUserHodWorkflow_Test()
         {
             var account = GetValidUserAccount();
-            account.Role = Account.Roles.HeadOfDelegation;
+            account.Role = Role.HeadOfDelegation;
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(account);
 
@@ -92,7 +93,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void GetWorkflowNhqc3sAccountReturnsUserHodWorkflow_Test()
         {
             var account = GetValidUserAccount();
-            account.Role = Account.Roles.Manager;
+            account.Role = Role.Manager;
             account.User.Status = User.Statuses.NATO;
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(account);
@@ -108,7 +109,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var account = new Account
             {
-                Role = Account.Roles.HeadOfDelegation,
+                Role = Role.HeadOfDelegation,
                 Group = new Group("Test group") { SupportStaff = new SupportStaff("Test Support Staff") },
                 User = new User { Status = User.Statuses.Industry }
             };
@@ -155,7 +156,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             model.TitleId = 1;
             model.Organisation = "borwell Ltd.";
             model.GroupId = 1;
-            model.UserType = Account.Roles.User;
+            model.UserType = Role.User;
 
             return model;
         }

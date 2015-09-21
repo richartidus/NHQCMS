@@ -11,6 +11,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -23,7 +24,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpGet]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId, Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId, Role.Manager)]
         public PartialViewResult UpdateMovementHistory(int id)
         {
             ChangeProposal changeProposal = GetRepository<ChangeProposal>().Get(id);
@@ -87,7 +88,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [GroupSideBar("ChangeProposalId", GroupIdSource.DocumentId)]
-        [RequireUserInGroup("ChangeProposalId", GroupIdSource.DocumentId, Account.Roles.Manager)]
+        [RequireUserInGroup("ChangeProposalId", GroupIdSource.DocumentId, Role.Manager)]
         public ActionResult Delete(MovementViewModel model)
         {
             var viewResult = default(ActionResult);
@@ -121,7 +122,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireUserInGroup("ChangeProposalId", GroupIdSource.DocumentId, Account.Roles.Manager)]
+        [RequireUserInGroup("ChangeProposalId", GroupIdSource.DocumentId, Role.Manager)]
         public JsonResult UpdateMovementHistory(MovementHistoryViewModel model)
         {
             var success = true;

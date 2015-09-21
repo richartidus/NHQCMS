@@ -17,6 +17,7 @@ using Nato.Cms.Models.Domain.Interfaces;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -29,7 +30,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Given a Meeting Id, we return the matching Agenda for the Meeting.
         /// </summary>
         /// <returns>View with Manage Agenda options.</returns>
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Role.Manager)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         [EnforceManageMeetingReleasability("id")]
         public ActionResult Manage(int id)
@@ -838,7 +839,7 @@ namespace Nato.Cms.App.Web.Controllers
             return reportAgendaActions;
         }
 
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Role.Manager)]
         public ViewResult AgreeAgenda(int id)
         {
             var model = new AgreeAgendaViewModel
@@ -849,7 +850,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
 
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Role.Manager)]
         [HttpGet]
         public ActionResult CreateReport(int id)
         {

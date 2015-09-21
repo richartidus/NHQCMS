@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The role the permission is for.
         /// </summary>
-        public Account.Roles Role { get; set; }
+        public Role Role { get; set; }
 
         /// <summary>
         /// The permission the role has.
@@ -22,7 +22,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="role">The role the permission is for.</param>
         /// <param name="permission">The permission for the role.</param>
-        public GlobalPermission(Account.Roles role, Permission permission)
+        public GlobalPermission(Role role, Permission permission)
         {
             Role = role;
             Permission = permission;

@@ -20,7 +20,7 @@
 
     switch (Model.GroupUserRole)
     {
-        case Nato.Cms.Models.Domain.Account.Roles.Manager:
+        case Nato.Cms.Models.Domain.Role.Manager:
             <span class="header">@Model.GroupName Manager</span>
             <ul>
                 <li><a href="@Url.Action("Pending", "User", new { id = Model.GroupId })">Pending Access Requests</a></li>
@@ -30,7 +30,7 @@
                 <li><a href="@Url.Action("Edit", "Group", new { groupId = Model.GroupId })">Landing Page Management</a></li>
             </ul>
             break;
-        case Nato.Cms.Models.Domain.Account.Roles.HeadOfDelegation:
+        case Nato.Cms.Models.Domain.Role.HeadOfDelegation:
             <span class="header">@Model.GroupName HoD</span>
             <ul>
                 <li><a href="@Url.Action("Pending", "User", new { id = Model.GroupId })">Pending Access Requests</a></li>

@@ -13,6 +13,7 @@ using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 
@@ -170,7 +171,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
 
             m_ViewModel.IsFromOriginator = m_User.CmsUser.GetParticipatingEntity().Id == m_Document.Originator.Id;
-            m_ViewModel.IsGroupManager = m_User.GetRoleInGroup(m_latestRevision.Meeting.Group) == Account.Roles.Manager;
+            m_ViewModel.IsGroupManager = m_User.GetRoleInGroup(m_latestRevision.Meeting.Group) == Role.Manager;
         }
 
         private void AddRevisionsToViewModel()

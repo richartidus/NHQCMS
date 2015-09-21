@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Services.PermissionService
             {
                 throw new MissingPermissionException(string.Format(
                     "Account ID: {0} (Role '{1}') does not have the required permission '{2}'.",
-                    account.Id, EnumHelper.GetValueDisplayName<Account.Roles>(account.Role),
+                    account.Id, EnumHelper.GetValueDisplayName<Role>(account.Role),
                     EnumHelper.GetValueDisplayName<Permission>(permission)));
             }
         }
@@ -82,7 +82,7 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// <param name="role">The role to check the permissions of.</param>
         /// <param name="permission">The permission to check on the role.</param>
         /// <returns>True if the role has the permission, false otherwise.</returns>
-        private bool RoleHasPermission(Account.Roles role, Permission permission)
+        private bool RoleHasPermission(Role role, Permission permission)
         {
             return m_globalPermissionRepository.RolePermissionExists(role, permission);
         }

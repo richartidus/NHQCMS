@@ -17,6 +17,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.App.Web.Tests.TestShared;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -98,7 +99,7 @@ namespace Nato.Cms.App.Web.Tests
             var viewModel = new RequestAccountViewModel
             {
                 GroupId = 1,
-                UserType = Account.Roles.User
+                UserType = Role.User
             };
 
             var result = controller.Join(viewModel) as ViewResult;
@@ -116,7 +117,7 @@ namespace Nato.Cms.App.Web.Tests
             var viewModel = new RequestAccountViewModel
             {
                 GroupId = 1,
-                UserType = Account.Roles.User
+                UserType = Role.User
             };
 
             var result = controller.Join(viewModel) as ViewResult;
@@ -149,7 +150,7 @@ namespace Nato.Cms.App.Web.Tests
             var viewModel = new RequestAccountViewModel
             {
                 GroupId = 1,
-                UserType = Account.Roles.User,
+                UserType = Role.User,
                 Reason = "I need access to the group."
             };
 
@@ -185,7 +186,7 @@ namespace Nato.Cms.App.Web.Tests
             var viewModel = new RequestAccountViewModel
             {
                 GroupId = 1,
-                UserType = Account.Roles.HeadOfDelegation,
+                UserType = Role.HeadOfDelegation,
                 Reason = "I am a HoD. Let me in."
             };
 

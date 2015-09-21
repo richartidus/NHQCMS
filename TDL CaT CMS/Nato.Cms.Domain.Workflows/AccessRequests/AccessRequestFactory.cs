@@ -3,6 +3,7 @@ using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -36,7 +37,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var organisationId = default(int);
 
-            if (account.Role == Account.Roles.Manager
+            if (account.Role == Role.Manager
                 && account.Group.SupportStaff != null)
             {
                 organisationId = (int) User.NatoOrganisations.NHQC3S;
@@ -54,7 +55,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="mailHandler">Handler to use when send mail messages.</param>
         /// <param name="account">The account to get the work flow for. Null for a new access request work flow.</param>
         /// <returns>Work flow for the passed accessRequest.</returns>
-        private static IAccessRequestWorkflow GetWorkflow(User.Statuses? status, Account.Roles? requestedRole, int? organisationId,
+        private static IAccessRequestWorkflow GetWorkflow(User.Statuses? status, Role? requestedRole, int? organisationId,
             UnitOfWork unitOfWork, IUrlService urlService, IMailHandler mailHandler, Account account = null)
         {
             var workflow = default(IAccessRequestWorkflow);
@@ -63,7 +64,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 workflow = new AccessRequestNhqc3sWorkflow(unitOfWork, urlService, mailHandler, account);
             }
-            else if (requestedRole == Account.Roles.Manager && status == User.Statuses.NATO)
+            else if (requestedRole == Role.Manager && status == User.Statuses.NATO)
             {
                 throw new NotImplementedException("Non NHQC3S agencies are not yet implemented.");
             }

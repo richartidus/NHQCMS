@@ -15,6 +15,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
@@ -158,8 +159,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var group = GetRepository<Group>().Get(3);
             var currentUser = GetCurrentUser();
 
-            if(UserHasRoleInGroup(currentUser,group, Account.Roles.HeadOfDelegation) 
-                || UserHasRoleInGroup(currentUser, group, Account.Roles.Manager) )
+            if(UserHasRoleInGroup(currentUser,group, Role.HeadOfDelegation) 
+                || UserHasRoleInGroup(currentUser, group, Role.Manager) )
             {
               implementationRepo.Delete(model.ImplementationDetail.Id);
               result = new RedirectResult(Url.Action("Index") + "#platformId=" + model.ImplementationDetail.PlatformID);
@@ -320,7 +321,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var user = GetCurrentUser();
             var platformNation = GetPlatformOwner(platform);
 
-            return UserHasRoleInGroup(user, tdlGroup, Account.Roles.HeadOfDelegation) && IsOfNationality(user, platformNation);
+            return UserHasRoleInGroup(user, tdlGroup, Role.HeadOfDelegation) && IsOfNationality(user, platformNation);
              
         }
 
@@ -343,7 +344,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="user">System User to check for role</param>
         /// <param name="group">Group to check for role in</param>
         /// <returns>Boolean value as to whehter the System User is a Head of Delegatation within the provided group</returns>
-        private bool UserHasRoleInGroup(SystemUser user, Group group, Account.Roles role)
+        private bool UserHasRoleInGroup(SystemUser user, Group group, Role role)
         {
             var userRole = user.GetRoleInGroup(group);
             return userRole == role;

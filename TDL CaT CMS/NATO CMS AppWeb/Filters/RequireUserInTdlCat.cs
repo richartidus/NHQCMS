@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using Ninject;
 
 namespace Nato.Cms.App.Web.Filters.Authorization
@@ -20,7 +21,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// <summary>
         /// The required role, if any.
         /// </summary>
-        private readonly Account.Roles m_requiredRole;
+        private readonly Role m_requiredRole;
 
         /// <summary>
         /// Requires a user to be in the passed group.
@@ -28,7 +29,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// <param name="groupId">The group ID of the group that is required.</param>
         /// <param name="groupIdSource">The source to resolve the group ID from.</param>
         /// <param name="requiredRole">The required role in the group (if any).</param>
-        public RequireUserInTdlCat(Account.Roles requiredRole = Account.Roles.None)
+        public RequireUserInTdlCat(Role requiredRole = Role.None)
         {
             m_requiredRole = requiredRole;
         }
@@ -54,7 +55,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             {
                 var group = groupResolver.GetGroup(3);
                 var userIsAuthorized = false;
-                if (m_requiredRole == Account.Roles.None)
+                if (m_requiredRole == Role.None)
                 {
                     userIsAuthorized = currentUser.IsActiveInGroup(group);
                 }

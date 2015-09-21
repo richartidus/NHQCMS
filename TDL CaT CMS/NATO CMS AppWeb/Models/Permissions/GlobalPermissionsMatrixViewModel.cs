@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Models.Permissions
             get
             {
                 return PermissionsMatrix.AllCheckedItems
-                    .Select(item => new GlobalPermission((Account.Roles)item.ColumnId, (Permission)item.RowId));
+                    .Select(item => new GlobalPermission((Role)item.ColumnId, (Permission)item.RowId));
             }
         }
 

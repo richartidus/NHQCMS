@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using File = Microsoft.SharePoint.Client.File;
 using CmsGroup = Nato.Cms.Models.Domain.Group;
@@ -77,16 +78,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="role">The role the user has within the group the drafts belong to.</param>
         /// <param name="participatingEntityId">Database ID of the users participating entity.</param>
         /// <returns>Filtered list depending on the users role in the group and the participating entity they belong to.</returns>
-        private IEnumerable<Revision> FilterUnpublishedRevisionsForRole(IEnumerable<Revision> unfilteredRevisions, Account.Roles role, int participatingEntityId)
+        private IEnumerable<Revision> FilterUnpublishedRevisionsForRole(IEnumerable<Revision> unfilteredRevisions, Role role, int participatingEntityId)
         {
             switch (role)
             {
-                case Account.Roles.Administrator:
-                case Account.Roles.Manager:
+                case Role.Administrator:
+                case Role.Manager:
                     //Group administrators / managers can see all draft documents for the group, no filtering needed.
                     return unfilteredRevisions;
-                case Account.Roles.HeadOfDelegation:
-                case Account.Roles.User:
+                case Role.HeadOfDelegation:
+                case Role.User:
                     //HoDs and users can only see drafts for their own nationality; filter results here.
                     return unfilteredRevisions.Where(revision => revision.Document.Originator.Id == participatingEntityId);
                 default:

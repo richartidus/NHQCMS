@@ -11,6 +11,7 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -27,7 +28,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the configuration item to manage editions for</param>
         /// <returns>View</returns>
-        [RequireUserInGroup("id", GroupIdSource.ConfigurationItemId, Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.ConfigurationItemId, Role.Manager)]
         [GroupSideBar("id", GroupIdSource.ConfigurationItemId)]
         public ActionResult Index(int id)
         {
@@ -55,7 +56,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>view for creating new edition</returns>
         /// <param name="id">Id of the configuration item</param>
         [HttpGet]
-        [RequireUserInGroup("id", GroupIdSource.ConfigurationItemId, Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.ConfigurationItemId, Role.Manager)]
         [GroupSideBar("id", GroupIdSource.ConfigurationItemId)]
         public ActionResult New(int id)
         {
@@ -82,7 +83,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Override the base New action so we can add attributes to it.
         /// </summary>
         [HttpPost]
-        [RequireUserInGroup("id", GroupIdSource.ConfigurationItemId, Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.ConfigurationItemId, Role.Manager)]
         [GroupSideBar("id", GroupIdSource.ConfigurationItemId)]
         public override ActionResult New(ConfigurationItemEditionViewModel model)
         {
@@ -94,7 +95,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">ID of the configuration item edition to update.</param>
         /// <returns>View to update the configuration item edition.</returns>
-        [RequireUserInGroup("id", GroupIdSource.ConfigurationItemEditionId, Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.ConfigurationItemEditionId, Role.Manager)]
         [GroupSideBar("id", GroupIdSource.ConfigurationItemEditionId)]
         public override ActionResult Update(int id)
         {
@@ -106,7 +107,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Model to update the configuration item edition with.</param>
         /// <returns>View model with the outcome of the update.</returns>
-        [RequireUserInGroup("id", GroupIdSource.ConfigurationItemEditionId, Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.ConfigurationItemEditionId, Role.Manager)]
         [GroupSideBar("id", GroupIdSource.ConfigurationItemEditionId)]
         public override ActionResult Update(ConfigurationItemEditionViewModel model)
         {
