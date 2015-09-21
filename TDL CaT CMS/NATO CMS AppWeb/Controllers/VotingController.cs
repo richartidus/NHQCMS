@@ -71,8 +71,8 @@ namespace Nato.Cms.App.Web.Controllers
             }
         }
 
+        [RequireGroupPermission(Permission.ManageVotingPeriods, "groupId")]
         [GroupSideBar("groupId")]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
         public ActionResult VotingPeriodDocumentsIndex(int groupId)
         {
             Group group = GetRepository<Group>().Get(groupId);
