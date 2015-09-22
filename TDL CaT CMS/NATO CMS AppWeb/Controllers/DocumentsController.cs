@@ -107,7 +107,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var group = GetRepository<Group>().Get(id);
-                
+
                 var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork, Logger);
 
                 var unpublishedRevisions = documentLoader.GetUnpublishedRevisionsForUser(group, GetCurrentUser());
@@ -297,7 +297,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
-                var releasability = GetRepository<Releasability>().Get((int) model.ReleasabilityId);
+                var releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId);
 
                 var commentSheetId = m_documentsService.RaiseCommentSheet(changeProposal, GetCurrentUser().CmsUser,
                     classification, releasability, GetSharePointContext());
@@ -467,6 +467,7 @@ namespace Nato.Cms.App.Web.Controllers
             model.DocumentNumber = document.DocumentNumber;
             model.Classifications = GetClassificationsSelectList();
             model.Releasabilities = GetReleasabilitiesSelectList();
+
         }
 
         /// <summary>
@@ -571,7 +572,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var document = GetRepository<Document>().Get(id);
                 var currentUser = GetCurrentUser();
-                
+
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
                 documentSharePointConnector.DraftDiscardCheckOut(document, GetCurrentUser());
 
@@ -846,10 +847,10 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult PublishDraft(int id)
         {
             var document = GetRepository<Document>().Get(id);
-            
+
             var documentWorkflow = DocumentWorkflowFactory.GetDocumentWorkflow(GetSharePointContext(), UnitOfWork, Logger, document);
             documentWorkflow.Publish();
-            
+
             var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
             notificationService.NotifyDraftPublish(document);
 
@@ -868,7 +869,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult RejectDraft(DraftRejectionViewModel model)
         {
             var result = default(PartialViewResult);
-            
+
             using (var transaction = GetRepository<Revision>().BeginTransaction())
             {
                 try
