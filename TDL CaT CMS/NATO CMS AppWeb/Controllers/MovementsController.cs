@@ -24,6 +24,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpGet]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
+        [RequireGroupPermission(Permission.ChangeProposalManagementMovements, "id", GroupIdSource.DocumentId)]
         [RequireUserInGroup("id", GroupIdSource.DocumentId, Role.GroupManager)]
         public PartialViewResult UpdateMovementHistory(int id)
         {
@@ -60,6 +61,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         [HttpGet]
         [GroupSideBar("id", GroupIdSource.MovementId)]
+        [RequireGroupPermission(Permission.ChangeProposalManagementMovements, "id", GroupIdSource.MovementId)]
         public ActionResult Delete(int id)
         {
             var viewModel = default(MovementViewModel);
@@ -88,7 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [GroupSideBar("ChangeProposalId", GroupIdSource.DocumentId)]
-        [RequireUserInGroup("ChangeProposalId", GroupIdSource.DocumentId, Role.GroupManager)]
+        [RequireGroupPermission(Permission.ChangeProposalManagementMovements, "ChangeProposalId", GroupIdSource.DocumentId)]
         public ActionResult Delete(MovementViewModel model)
         {
             var viewResult = default(ActionResult);
@@ -122,7 +124,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireUserInGroup("ChangeProposalId", GroupIdSource.DocumentId, Role.GroupManager)]
+        [RequireGroupPermission(Permission.ChangeProposalManagementMovements, "ChangeProposalId", GroupIdSource.DocumentId)]
         public JsonResult UpdateMovementHistory(MovementHistoryViewModel model)
         {
             var success = true;
