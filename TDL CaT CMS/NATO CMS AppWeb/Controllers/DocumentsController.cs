@@ -431,8 +431,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             model.DocumentId = document.Id;
             model.DocumentNumber = document.DocumentNumber;
-            model.Releasabilities = GetReleasabilitiesSelectListForDocument(document);
-            PopulateNewCommentBaseViewModelFields(model);
+            PopulateNewCommentBaseViewModelFields(model,document);
         }
 
         /// <summary>
@@ -444,17 +443,18 @@ namespace Nato.Cms.App.Web.Controllers
         {
             model.MultiLinkGroupId = group.Id;
             model.MultiLinkGroupNumber = group.DocumentNumberPrefix;
-            model.Releasabilities = GetReleasabilitiesSelectList();
-            PopulateNewCommentBaseViewModelFields(model);
+            //TODO: This assumes that all the change proposals in a group will have the same 
+            PopulateNewCommentBaseViewModelFields(model,group.ChangeProposals.First());
         }
 
         /// <summary>
         /// Populates NewCommentBaseViewModel properties which are not sent back by the browser.
         /// </summary>
         /// <param name="model">The view model to populate.</param>
-        private void PopulateNewCommentBaseViewModelFields(NewCommentBaseViewModel model)
+        private void PopulateNewCommentBaseViewModelFields(NewCommentBaseViewModel model,Document document)
         {
-            model.Classifications = GetClassificationsSelectList();            
+            model.Classifications = GetClassificationsSelectList();
+            model.Releasabilities = GetReleasabilitiesSelectListForDocument(document);
         }
 
         /// <summary>
