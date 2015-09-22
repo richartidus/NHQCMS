@@ -77,6 +77,12 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Change Proposals: Manage Configuration Items")]
         ChangeProposalManageConfigurationItems = 306,
+
+        /// <summary>
+        /// Change Proposals: Manage Movements
+        /// </summary>
+        [Display(Name = "Change Proposals: Manage Movements")]
+        ChangeProposalManageMovements = 307,
         #endregion
 
         #region Change Proposal Comment Sheets
