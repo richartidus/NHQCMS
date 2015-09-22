@@ -196,7 +196,7 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             releasabilityViewModel.OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice();
-            releasabilityViewModel.Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList();
+            releasabilityViewModel.Releasabilities = releasabilityHelper.GetReleasabilitiesSelectListForDocument(document);
             releasabilityViewModel.OriginatorsChoice = originatorsChoiceViewModelModal;
 
             return releasabilityViewModel;
