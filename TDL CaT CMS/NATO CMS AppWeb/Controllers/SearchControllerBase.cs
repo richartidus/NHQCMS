@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web.Mvc;
 using DocumentFormat.OpenXml.Office.Excel;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
@@ -13,6 +14,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -49,6 +51,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns></returns>
        [GroupSideBar("groupId")]
+        [RequireGroupPermission(Permission.DocumentsSearch, "groupId")]
         public ActionResult Search(int groupId)
         {
             SetGroup(groupId);
@@ -133,6 +136,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// 
         /// </summary>
         /// <returns></returns>
+        [RequireGroupPermission(Permission.DocumentsSearch, "GroupId")]
         public PartialViewResult GetResults(TViewModel criteria)
         {
             ViewModel = criteria;
