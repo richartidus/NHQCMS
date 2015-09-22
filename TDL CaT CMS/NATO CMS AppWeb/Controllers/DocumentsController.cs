@@ -431,6 +431,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             model.DocumentId = document.Id;
             model.DocumentNumber = document.DocumentNumber;
+            model.Releasabilities = GetReleasabilitiesSelectListForDocument(document);
             PopulateNewCommentBaseViewModelFields(model);
         }
 
@@ -443,6 +444,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             model.MultiLinkGroupId = group.Id;
             model.MultiLinkGroupNumber = group.DocumentNumberPrefix;
+            model.Releasabilities = GetReleasabilitiesSelectList();
             PopulateNewCommentBaseViewModelFields(model);
         }
 
@@ -452,8 +454,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">The view model to populate.</param>
         private void PopulateNewCommentBaseViewModelFields(NewCommentBaseViewModel model)
         {
-            model.Classifications = GetClassificationsSelectList();
-            model.Releasabilities = GetReleasabilitiesSelectList();
+            model.Classifications = GetClassificationsSelectList();            
         }
 
         /// <summary>
