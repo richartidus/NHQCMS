@@ -90,8 +90,6 @@
 
 <script>
     $(document).ready(function () {
-        CheckIfMeetingCanBeOpened();
-
         /// <summary>Initialise the page once the DOM is ready.</summary>
         assignInputsToGlobals();
         assignEventHandlers();
@@ -113,15 +111,6 @@
     var postData = {
         id : '@Model.Id'
     };
-
-    function CheckIfMeetingCanBeOpened() {
-        $.getJSON('@Url.Action("CheckIfMeetingCanBeOpened", "Meeting")', postData, function (response) {
-            if (response.OpenMeeting) {
-                $('#openMeeting').show();
-            };
-        });
-    };
-
 
     /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
     var releasabilityInput;
