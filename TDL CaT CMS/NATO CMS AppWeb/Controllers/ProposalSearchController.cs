@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
@@ -10,6 +12,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -43,6 +46,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
+        [RequireGroupPermission(Permission.ChangeProposalSearch, "id", GroupIdSource.ConfigurationItemId)]
         public JsonResult GetEditionsForConfigurationItem(int id)
         {
             var editions =
