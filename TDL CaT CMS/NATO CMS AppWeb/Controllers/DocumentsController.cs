@@ -145,8 +145,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var viewModel = new NewRevisionViewModel
                 {
                     DocumentId = document.Id,
-                    ClassificationId = document.Classification.Id,
-                    Releasability = BuildReleasabiltyModelForDocument(document)
+                    ClassificationId = document.Classification.Id,                    
                 };
                 PopulateNewRevisionViewModelCommonFields(viewModel, document);
 
@@ -227,7 +226,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
-                var releasability = GetRepository<Releasability>().Get((int)model.Releasability.ReleasabilityId);
+                var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
                 var documentRevisioner = new DocumentRevisioner(document, UnitOfWork, GetSharePointContext(), Logger);
                 documentRevisioner.NewRevisionAtCurrentMeeting(classification, releasability, GetCurrentUser());
 
@@ -249,6 +248,43 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Gets the document releasability from the post back data.
+        /// </summary>
+        /// <param name="releasabilityInformation"></param>
+        /// <returns>The chosen releasbility</returns>
+        private Releasability GetDocumentReleasabilityFromPostBackData(EditorForReleasabilityViewModel releasabilityInformation)
+        {                       
+            var releasabilityRepository = GetRepository<Releasability>();
+            var selectedReleasability = releasabilityRepository.Get((int)releasabilityInformation.ReleasabilityId);
+
+            bool userPickedOriginatorsChoice = selectedReleasability.Equals(releasabilityRepository.GetOriginatorsChoice());
+
+            if(userPickedOriginatorsChoice)
+            {
+                selectedReleasability = SaveNewReleasabilityFromOriginatorChoiceData(releasabilityInformation);
+                releasabilityInformation.ReleasabilityId = selectedReleasability.Id;
+            }
+
+            return selectedReleasability;
+        }
+
+        /// <summary>
+        /// Generates a new releasability 
+        /// </summary>
+        /// <param name="releasabilityInformation"></param>
+        /// <returns>The releasability saved in the database</returns>
+        private Releasability SaveNewReleasabilityFromOriginatorChoiceData(EditorForReleasabilityViewModel releasabilityInformation)
+        {
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
+                   GetRepository<Nation>());
+            var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
+                .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(releasabilityInformation.OriginatorsChoice.Members);
+            GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
+                        
+            return generatedOriginatorsChoiceReleasability;  
         }
 
         /// <summary>
@@ -493,8 +529,8 @@ namespace Nato.Cms.App.Web.Controllers
             model.DocumentId = document.Id;
             model.DocumentNumber = document.DocumentNumber;
             model.Classifications = GetClassificationsSelectList();
-            //model.Releasabilities = GetReleasabilitiesSelectListForDocument(document);
-
+            model.Releasability = BuildReleasabiltyModelForDocument(document);
+            
         }
 
         /// <summary>
