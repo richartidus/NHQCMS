@@ -61,6 +61,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
                     return new RevisionResolver(m_unitOfWork);
                 case GroupIdSource.AccountId:
                     return new AccountResolver(m_unitOfWork);
+                case GroupIdSource.ReportActionId:
+                    return new ReportActionResolver(m_unitOfWork);
                 default:
                     throw new NotImplementedException("Group ID source not implemented.");
             }

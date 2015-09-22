@@ -20,6 +20,7 @@ namespace Nato.Cms.App.Web.Filters
         AgendaActionId,
         AgendaReferenceId,
         RevisionId,
-        AccountId
+        AccountId,
+        ReportActionId
     }
 }
