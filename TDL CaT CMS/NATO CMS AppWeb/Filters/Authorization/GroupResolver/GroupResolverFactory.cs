@@ -53,6 +53,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
                     return new IdResolver(m_unitOfWork);
                 case GroupIdSource.MeetingId:
                     return new MeetingResolver(m_unitOfWork);
+                case GroupIdSource.MovementId:
+                    return new MovementResolver(m_unitOfWork);
                 case GroupIdSource.ReportId:
                     return new ReportResolver(m_unitOfWork);
                 case GroupIdSource.ReportActionId:
