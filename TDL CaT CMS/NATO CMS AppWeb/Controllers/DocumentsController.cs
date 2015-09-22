@@ -466,7 +466,7 @@ namespace Nato.Cms.App.Web.Controllers
             model.DocumentId = document.Id;
             model.DocumentNumber = document.DocumentNumber;
             model.Classifications = GetClassificationsSelectList();
-            model.Releasabilities = GetReleasabilitiesSelectList();
+            model.Releasabilities = GetReleasabilitiesSelectListForDocument(document);
 
         }
 
@@ -481,6 +481,24 @@ namespace Nato.Cms.App.Web.Controllers
             return classificationsList;
         }
 
+        /// <summary>
+        /// Builds a releasabilties select list for the supplied document
+        /// </summary>
+        /// <param name="document"></param>
+        /// <returns></returns>
+        private SelectList GetReleasabilitiesSelectListForDocument(Document document)
+        {
+            var releasabiltiesList = GetRepository<Releasability>().GetDisplayableReleasabilities().ToList();
+
+            if(document.Releasability.OriginatorsChoice)
+            {
+                releasabiltiesList.Add(document.Releasability);
+            }
+
+            return BuildSelectListFromReleasabilities(releasabiltiesList);
+        }
+        
+        
         /// <summary>
         /// Gets a SelectList of releasabilities ordered by display name.
         /// </summary>
