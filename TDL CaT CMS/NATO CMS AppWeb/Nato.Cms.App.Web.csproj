@@ -218,7 +218,7 @@
     <Compile Include="Models\Documents\NewMultiLinkCommentViewModel.cs" />
     <Compile Include="Models\Documents\NewCommentBaseViewModel.cs" />
     <Compile Include="Models\EditVotingRevisionViewModel.cs" />
-    <Compile Include="Models\ReleasabilityViewModel.cs" />
+    <Compile Include="Models\EditorForReleasabilityViewModel.cs" />
     <Compile Include="Models\RemoveParticipantViewModel.cs" />
     <Compile Include="Models\MeetingLogRevisionsForDate.cs" />
     <Compile Include="Models\MeetingLogViewModel.cs" />
@@ -837,7 +837,7 @@
     <Content Include="Views\Documents\NewMultiLinkComment.cshtml" />
     <Content Include="Views\Voting\EditDocumentVotingEndDate.cshtml" />
     <Content Include="Views\ActionItemStatus\_ActionItemStatus.cshtml" />
-    <Content Include="Views\Shared\EditorTemplates\ReleasabilityViewModel.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\EditorForReleasabilityViewModel.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Models
     /// <summary>
     /// View model containing releasability information for an object
     /// </summary>
-    public class ReleasabilityViewModel
+    public class EditorForReleasabilityViewModel
     {
         /// <summary>
         /// The releasability of the new working paper.
@@ -41,7 +41,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Constructor
         /// </summary>
-        public ReleasabilityViewModel()
+        public EditorForReleasabilityViewModel()
         {
             OriginatorsChoice = new ReleasabilityMembersViewModelModal();
         }
