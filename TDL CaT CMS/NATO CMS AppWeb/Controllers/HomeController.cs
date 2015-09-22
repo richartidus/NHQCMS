@@ -82,6 +82,7 @@ namespace Nato.Cms.App.Web.Controllers
 
     
         [HttpGet]
+        [RequireSuperUser]
         public PartialViewResult AddLink(string linkText, string linkUrl)
         {
             var model = GetRepository<HomeGroupModel>().Get(m => m.GroupId == null).First();
@@ -101,6 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpGet]
+        [RequireSuperUser]
         public PartialViewResult RemoveLink(int linkID)
         {
             GetRepository<HomeGroupLinkModel>().Delete(linkID);
