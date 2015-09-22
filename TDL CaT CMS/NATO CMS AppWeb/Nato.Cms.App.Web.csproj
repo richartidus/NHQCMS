@@ -178,8 +178,11 @@
     <Compile Include="Controllers\PermissionController.cs" />
     <Compile Include="Controllers\SubmissionLogController.cs" />
     <Compile Include="Controllers\SubmissionsController.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ReportSectionHeaderResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\ReportActionResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\AccountResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ReportReferenceResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ReportAgendaItemResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\RevisionResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\AgendaReferenceResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\AgendaActionResolver.cs" />

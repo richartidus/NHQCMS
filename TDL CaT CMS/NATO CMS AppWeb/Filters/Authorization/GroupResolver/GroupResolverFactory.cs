@@ -57,6 +57,12 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
                     return new ReportResolver(m_unitOfWork);
                 case GroupIdSource.ReportActionId:
                     return new ReportActionResolver(m_unitOfWork);
+                case GroupIdSource.ReportAgendaItemId:
+                    return new ReportAgendaItemResolver(m_unitOfWork);
+                case GroupIdSource.ReportReferenceId:
+                    return new ReportReferenceResolver(m_unitOfWork);
+                case GroupIdSource.ReportSectionHeaderId:
+                    return new ReportSectionHeaderResolver(m_unitOfWork);
                 case GroupIdSource.RevisionId:
                     return new RevisionResolver(m_unitOfWork);
                 case GroupIdSource.SectionHeaderId:

@@ -19,6 +19,9 @@ namespace Nato.Cms.App.Web.Filters
         MovementId,
         ReportId,
         ReportActionId,
+        ReportAgendaItemId,
+        ReportReferenceId,
+        ReportSectionHeaderId,
         RevisionId,
         SectionHeaderId,
         VotingPeriodId
