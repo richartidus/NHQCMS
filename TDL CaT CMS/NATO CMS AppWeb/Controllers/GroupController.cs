@@ -304,7 +304,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the group</param>
         /// <returns>Landing page of the group</returns>
-        [RequireUserInGroup("id")]
+        [RequireGroupPermission(Permission.GroupsViewInformation, "id")]
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
@@ -341,7 +341,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupid"></param>
         /// <returns></returns>
         [HttpGet]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Role.GroupManager)]
+        [RequireGroupPermission(Permission.GroupsManage, "groupid")]
         [GroupSideBar("groupId")]
         public ActionResult Edit(int groupid)
         {
@@ -357,7 +357,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model to save to the database</param>
         /// <returns>View with updated model details</returns>
         [HttpPost]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Role.GroupManager)]
+        [RequireGroupPermission(Permission.GroupsManage, "groupid")]
         public ActionResult Edit(HomeGroupViewModel model)
         {
             var homeGroupRepo = GetRepository<HomeGroupModel>();
@@ -382,6 +382,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="linkUrl"></param>
         /// <returns></returns>
         [HttpGet]
+        [RequireGroupPermission(Permission.GroupsManage, "groupID")]
         public PartialViewResult AddLink(string linkText, string linkUrl, int? groupID)
         {
             var model = GetRepository<HomeGroupModel>().Get(m => m.GroupId == groupID).First();
@@ -402,6 +403,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpGet]
+        [RequireGroupPermission(Permission.GroupsManage, "groupID")]
         public PartialViewResult RemoveLink(int linkID, int? groupID)
         {
             GetRepository<HomeGroupLinkModel>().Delete(linkID);
@@ -416,7 +418,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The ID of the group to get the participants for.</param>
         /// <returns>List of participants.</returns>
         [HttpGet]
-        [RequireUserInGroup("id")]
+        [RequireGroupPermission(Permission.GroupsViewInformation, "id")]
         [GroupSideBar("id")]
         public ActionResult Participants(int id)
         {
@@ -521,6 +523,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the account associating the user with the group</param>
         /// <returns></returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.GroupsManage, "id", GroupIdSource.AccountId)]
         public PartialViewResult GetRemoveParticipantModal(int id)
         {
             var viewModel = default(RemoveParticipantViewModel);
@@ -554,6 +557,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model containing data needed to remove </param>
         /// <returns>Result of the action</returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.GroupsManage, "AccountId", GroupIdSource.AccountId)]
         [ValidateAntiForgeryToken]
         public ActionResult RemoveParticipant(RemoveParticipantViewModel model)
         {            
@@ -787,7 +791,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing confirmation message.</returns>
         [HttpGet]
-        [RequireUserInGroup("id")]
+        [RequireGroupPermission(Permission.GroupsViewInformation, "id")]
         [GroupSideBar("id")]
         public ActionResult Remove(int id)
         {
@@ -816,7 +820,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to group list on success, remove page with error otherwise.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireUserInGroup("id")]
+        [RequireGroupPermission(Permission.GroupsViewInformation, "id")]
         public ActionResult Remove(RemoveGroupViewModel model)
         {
             var result = default(ActionResult);
