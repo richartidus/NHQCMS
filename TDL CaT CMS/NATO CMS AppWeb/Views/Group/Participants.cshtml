@@ -1,12 +1,7 @@
 @model IEnumerable<Nato.Cms.App.Web.Models.ParticipantsViewModel>
-
-@{
-    ViewBag.Title = string.Format("{0} Authorised Users", ViewBag.GroupName);
-}
+@{ ViewBag.Title = string.Format("{0} Authorised Users", ViewBag.GroupName); }
 
 <h2>@ViewBag.Title</h2>
-
-
 
 <div class="row-fluid">
     <table class="table table-middle table-hover sortable-table table-urlrows">
@@ -24,8 +19,6 @@
                 {
                     <th class="dt-no-sort"></th>
                 }
-
-
             </tr>
         </thead>
         <tbody>
@@ -62,13 +55,12 @@
     </table>
 </div>
 
-
 @if ((bool)TempData["AllowMoreUserDetails"])
 {
     <div id="removeParticipant-modalTarget"></div>
 }
 
-@section styles{
+@section Styles {
     @Styles.Render("~/Content/DataTables")
     @if ((bool)TempData["AllowMoreUserDetails"])
     {
@@ -79,7 +71,8 @@
         </style>
     }
 }
-@section scripts{
+
+@section Scripts {
     @Scripts.Render("~/bundles/jqueryajax")
     @Scripts.Render("~/bundles/DataTables-Generic")
     @if ((bool)TempData["AllowMoreUserDetails"])
@@ -90,7 +83,6 @@
             });
 
             $(".removeParticipant").click(function () {
-             
                 $("#removeParticipant-modalTarget").load(encodeURI('@Url.Action("GetRemoveParticipantModal", "Group")'),
                     { "id": $(this).data("accountid") },
                     function () {
