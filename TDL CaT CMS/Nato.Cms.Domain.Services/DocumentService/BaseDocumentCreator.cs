@@ -8,6 +8,7 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Models.Domain;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using Nato.Cms.SharePoint;
 
@@ -104,13 +105,17 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var properties = new Dictionary<string, string>
             {
                 { "Classification", m_document.Classification.Name },
-                { "Releasability", m_document.Releasability.DisplayName },
                 { "DocumentDate", string.Format("{0:s}Z",DateTime.UtcNow   ) },
                 { "DocumentNumber", m_document.DocumentNumber },
                 { "Meeting", m_document.GetRevision(m_document.RevisionNumber).Meeting.Number.ToString() },
                 { "Revision", m_document.RevisionNumber.ToString() },
                 { "Originator", m_document.Originator.Abbreviation }
             };
+
+            if (!string.Equals(m_document.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
+            {
+                properties.Add("Releasability", m_document.Releasability.DisplayName);
+            }
 
             return properties;
         }

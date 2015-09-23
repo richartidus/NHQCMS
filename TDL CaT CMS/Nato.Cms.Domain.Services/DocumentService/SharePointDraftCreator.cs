@@ -91,7 +91,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var fields = sharePointFile.ListItemAllFields;
             fields["Classification"] = m_revision.Classification.Name;
-            fields["Releasability"]  = m_revision.Releasability.DisplayName;
+            if (!string.Equals(m_revision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
+            {
+                fields["Releasability"] = m_revision.Releasability.DisplayName;
+            }
             fields["DocumentDate"]   = DateTime.Now.ToString("u");
             fields["DocumentNumber"] = m_revision.Document.DocumentNumberBase;
             fields["Meeting"]        = m_revision.Meeting.Number;
