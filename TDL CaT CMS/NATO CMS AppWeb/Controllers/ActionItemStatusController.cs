@@ -556,6 +556,11 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
       
+        /// <summary>
+        /// Return a boolean value as to whether the action has an open meeting
+        /// </summary>
+        /// <param name="item">Meeting Action Item to check whether an open meeting exists</param>
+        /// <returns>Boolean value as to wehther the Action has an open meeting</returns>
         private bool ActionHasOpenMeeting(MeetingActionItem item)
         {
             return item.Meeting.Status == Cms.Models.Domain.Enums.MeetingStatus.Open;
