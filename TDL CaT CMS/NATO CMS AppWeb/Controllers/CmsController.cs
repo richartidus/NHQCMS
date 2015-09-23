@@ -10,6 +10,7 @@ using Nato.Cms.Models.Domain;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.SharePoint;
 using System.Net;
+using Nato.Cms.Domain.Services.PermissionService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -37,6 +38,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// Membership service to use for working with ASP.NET profiles.
         /// </summary>
         protected readonly IProfileService ProfileService;
+
+        /// <summary>
+        /// Service to use for checking permissions on an account.
+        /// </summary>
+        protected readonly PermissionChecker PermissionChecker;
 
         /// <summary>
         /// Returns a repository for entity for specified Type
@@ -71,6 +77,7 @@ namespace Nato.Cms.App.Web.Controllers
             UnitOfWork = unitOfWork;
             MembershipService = membershipService;
             ProfileService = profileService;
+            PermissionChecker = new PermissionChecker(GetRepository<GlobalPermission>(), GetRepository<AccountPermission>());
         }
 
         /// <summary>
