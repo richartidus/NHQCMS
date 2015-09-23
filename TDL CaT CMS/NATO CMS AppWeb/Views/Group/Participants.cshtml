@@ -75,24 +75,31 @@
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryajax")
     @Scripts.Render("~/bundles/DataTables-Generic")
+
     @if ((bool)TempData["AllowMoreUserDetails"])
     {
-        <script>
-            $(".table-urlrows tbody > tr > td:not(:last-child)").click(function () {
-                window.location.href = $(this).parent().data("url");
+        <script type="text/javascript">
+            $(document).ready(function () {
+                $(".table-urlrows tbody > tr > td:not(:last-child)").click(onParticipantRowClick);
+                $(".editPermissions").click(onEditPermissionsClick);
+                $(".removeParticipant").click(onRemoveParticipantClick);
+
+                $('[data-toggle="tooltip"]').tooltip();
             });
 
-            $(".removeParticipant").click(function () {
-                $("#removeParticipant-modalTarget").load(encodeURI('@Url.Action("GetRemoveParticipantModal", "Group")'),
+            function onParticipantRowClick() {
+                window.location.href = $(this).parent().data("url");
+            }
+
+            function onRemoveParticipantClick() {
+                $("#removeParticipant-modalTarget").load(
+                    encodeURI('@Url.Action("GetRemoveParticipantModal", "Group")'),
                     { "id": $(this).data("accountid") },
                     function () {
                         $("#removeParticipant-modal").modal("show");
-                    });
-            });
-
-            $(document).ready(function() {
-                $('[data-toggle="tooltip"]').tooltip();
-            });
+                    }
+                );
+            }
         </script>
     }
 }
