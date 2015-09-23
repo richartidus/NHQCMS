@@ -47,7 +47,14 @@
                     <td>@item.Position</td>
                     @if ((bool)TempData["AllowMoreUserDetails"])
                     {
-                        <td><span data-accountid="@item.AccountId" class="removeParticipant glyphicon glyphicon-remove-circle"></span></td>
+                        <td>
+                            <button class="btn btn-default btn-xs" data-toggle="tooltip" data-placement="top" title="Edit Permissions">
+                                <span class="glyphicon glyphicon-list-alt"></span>
+                            </button>
+                            <button class="btn btn-default btn-xs removeParticipant" data-accountid="@item.AccountId" data-toggle="tooltip" data-placement="top" title="Remove Participant">
+                                <span class="glyphicon glyphicon-remove-circle"></span>
+                            </button>
+                        </td>
                     }
                 </tr>
             }
@@ -95,6 +102,9 @@
                     });
             });
 
+            $(document).ready(function() {
+                $('[data-toggle="tooltip"]').tooltip();
+            });
         </script>
     }
 }
