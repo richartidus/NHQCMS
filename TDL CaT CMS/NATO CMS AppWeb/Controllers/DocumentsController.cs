@@ -311,8 +311,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var viewModel = new NewCommentViewModel
                 {
                     DocumentId = document.Id,
-                    ClassificationId = document.Classification.Id,
-                    ReleasabilityId = document.Releasability.Id
+                    ClassificationId = document.Classification.Id,                    
                 };
                 PopulateNewCommentViewModelFields(viewModel, document);
 
@@ -359,7 +358,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
-                var releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId);
+                var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
 
                 var commentSheetId = m_documentsService.RaiseCommentSheet(changeProposal, GetCurrentUser().CmsUser,
                     classification, releasability, GetSharePointContext());
@@ -411,7 +410,6 @@ namespace Nato.Cms.App.Web.Controllers
                     MultiLinkGroupId = changeProposalGroup.Id,
                     MultiLinkGroupNumber = changeProposalGroup.DocumentNumberPrefix,
                     ClassificationId = changeProposalGroup.ChangeProposals.First().Classification.Id,
-                    ReleasabilityId = changeProposalGroup.ChangeProposals.First().Releasability.Id
                 };
                 PopulateNewMultiLinkCommentViewModelFields(viewModel, changeProposalGroup);
 
@@ -458,7 +456,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
-                var releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId);
+                var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
 
                 var commentSheetId = m_documentsService.RaiseMultiLinkCommentSheet(changeProposalGroup,
                     GetCurrentUser().CmsUser, classification, releasability, GetSharePointContext());
@@ -516,7 +514,7 @@ namespace Nato.Cms.App.Web.Controllers
         private void PopulateNewCommentBaseViewModelFields(NewCommentBaseViewModel model,Document document)
         {
             model.Classifications = GetClassificationsSelectList();
-            model.Releasabilities = GetReleasabilitiesSelectListForDocument(document);
+            model.Releasability =  BuildReleasabiltyModelForDocument(document);
         }
 
         /// <summary>
