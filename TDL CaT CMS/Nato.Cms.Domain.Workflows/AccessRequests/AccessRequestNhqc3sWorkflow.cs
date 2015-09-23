@@ -130,9 +130,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             CheckInvokerCanPerformAction(invoker);
             CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
 
-            Account.Activated = true;
             User.AssociatedBody = Account.Group.SupportStaff;
-
+            Account.Activated = true;
+            
             if (!UserHasMembershipAccount())
             {
                 CreateCreationToken();
