@@ -140,7 +140,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Exception = null if Success = true. Else, the exception message and validation error(s) otherwise.
         /// </returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.MeetingsManage, "Section_Header_Id", GroupIdSource.SectionHeaderId)]
+        [RequireGroupPermission(Permission.MeetingsManage, "Section_Header_Meeting_Id", GroupIdSource.MeetingId)]
         public JsonResult SaveSectionHeader(AgendaViewModel saveSectionHeader)
         {
             var success = default(Boolean);

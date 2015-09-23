@@ -115,7 +115,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="reportSectionHeaderViewModel">Data from the view containing the new Section Header</param>
         /// <returns>JSON success/fail.</returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.SectionHeaderId)]
+        [RequireGroupPermission(Permission.MeetingsManage, "ReportId", GroupIdSource.ReportId)]
         public JsonResult SaveReportSectionHeader(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
         {
             return SaveSectionHeader(reportSectionHeaderViewModel);
