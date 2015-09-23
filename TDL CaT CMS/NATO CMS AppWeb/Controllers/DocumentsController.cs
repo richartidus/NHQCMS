@@ -188,7 +188,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             releasabilityViewModel.ReleasabilityId = document.Releasability.Id;
 
-            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
+            
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
             var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
             {
@@ -196,12 +196,12 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             releasabilityViewModel.OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice();
-            releasabilityViewModel.Releasabilities = releasabilityHelper.GetReleasabilitiesSelectListForDocument(document);
+            releasabilityViewModel.Releasabilities = GetReleasabilitiesSelectListForDocument(document);
             releasabilityViewModel.OriginatorsChoice = originatorsChoiceViewModelModal;
 
             return releasabilityViewModel;
         }
-
+        
         /// <summary>
         /// Handles creation of a new revision for a document.
         /// </summary>
@@ -543,25 +543,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .OrderBy(classification => classification.Name), "Id", "Name");
             return classificationsList;
         }
-
-        /// <summary>
-        /// Builds a releasabilties select list for the supplied document
-        /// </summary>
-        /// <param name="document"></param>
-        /// <returns></returns>
-        private SelectList GetReleasabilitiesSelectListForDocument(Document document)
-        {
-            var releasabiltiesList = GetRepository<Releasability>().GetDisplayableReleasabilities().ToList();
-
-            if(document.Releasability.OriginatorsChoice)
-            {
-                releasabiltiesList.Add(document.Releasability);
-            }
-
-            return BuildSelectListFromReleasabilities(releasabiltiesList);
-        }
-        
-        
+                
         /// <summary>
         /// Gets a SelectList of releasabilities ordered by display name.
         /// </summary>
@@ -570,6 +552,17 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var releasabilitiesList = BuildSelectListFromReleasabilities(GetRepository<Releasability>().GetDisplayableReleasabilities());
             return releasabilitiesList;
+        }
+
+        /// <summary>
+        /// Gets the select list of releasabilties relevant to document
+        /// </summary>
+        /// <param name="document">Document to produce select list for</param>
+        /// <returns>Generated select list</returns>
+        private SelectList GetReleasabilitiesSelectListForDocument(Document document)
+        {
+            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
+            return releasabilityHelper.GetReleasabilitiesSelectListForDocument(document);
         }
 
         /// <summary>
