@@ -53,6 +53,7 @@
   <ItemGroup>
     <Compile Include="AccessRequests\AccessRequestBaseWorkflow.cs" />
     <Compile Include="AccessRequests\AccessRequestNhqc3sWorkflow.cs" />
+    <Compile Include="AccessRequests\InvalidAccountStatusException.cs" />
     <Compile Include="Documents\BaseDocumentWorkflow.cs" />
     <Compile Include="Documents\ChangeProposalWorkflow.cs" />
     <Compile Include="Documents\DocumentWorkflowFactory.cs" />
