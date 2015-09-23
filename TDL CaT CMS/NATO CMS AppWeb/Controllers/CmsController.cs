@@ -113,6 +113,20 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Checks if a user has a permission within the passed group.
+        /// </summary>
+        /// <param name="user">The user that needs the permission.</param>
+        /// <param name="group">The group the user needs the permission within.</param>
+        /// <param name="permission">The permission to check for.</param>
+        /// <returns>True if the users group account has the permission, false otherwise.</returns>
+        /// <exception cref="GroupAccountNotFoundException">Thrown if the user doesn't have an account for the passed group.</exception>
+        protected bool UserHasGroupPermission(SystemUser user, Group group, Permission permission)
+        {
+            var groupAccount = user.GetAccountForGroup(group);
+            return PermissionChecker.HasPermission(groupAccount, permission);
+        }
+
+        /// <summary>
         /// Checks if the currently logged in user has a permission within the passed group.
         /// </summary>
         /// <param name="group">The group the user needs the permission within.</param>
@@ -121,8 +135,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <exception cref="GroupAccountNotFoundException">Thrown if the user doesn't have an account for the passed group.</exception>
         protected bool CurrentUserHasGroupPermission(Group group, Permission permission)
         {
-            var groupAccount = GetCurrentUser().GetAccountForGroup(group);
-            return PermissionChecker.HasPermission(groupAccount, permission);
+            return UserHasGroupPermission(GetCurrentUser(), group, permission);
         }
     }
 }
