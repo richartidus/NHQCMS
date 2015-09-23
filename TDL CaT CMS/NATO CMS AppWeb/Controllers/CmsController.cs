@@ -11,6 +11,9 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.SharePoint;
 using System.Net;
 using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
+using Nato.Cms.Models.Domain.Enums;
+using Group = Nato.Cms.Models.Domain.Group;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -107,6 +110,19 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var errorId = Logger.LogUnhandledException(exception);
             ModelState.AddModelError(string.Empty, "An unknown error occurred. If problems persist contact system support. Error reference: " + errorId);
+        }
+
+        /// <summary>
+        /// Checks if the currently logged in user has a permission within the passed group.
+        /// </summary>
+        /// <param name="group">The group the user needs the permission within.</param>
+        /// <param name="permission">The permission to check for.</param>
+        /// <returns>True if the users group account has the permission, false otherwise.</returns>
+        /// <exception cref="GroupAccountNotFoundException">Thrown if the user doesn't have an account for the passed group.</exception>
+        protected bool CurrentUserHasGroupPermission(Group group, Permission permission)
+        {
+            var groupAccount = GetCurrentUser().GetAccountForGroup(group);
+            return PermissionChecker.HasPermission(groupAccount, permission);
         }
     }
 }
