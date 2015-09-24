@@ -87,7 +87,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId">Group Id to retreive action item meetings for</param>
         /// <returns>Partial view result of the action items for the current meeting of a gorup</returns>
        [GroupSideBar("groupId", GroupIdSource.GroupId)]
-        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "groupId")]
+        [RequireGroupPermission(Permission.MeetingsViewActionItemReport, "groupId")]
         public PartialViewResult ActionItemsPartial(int groupId)
         {
             var result = default(PartialViewResult);
