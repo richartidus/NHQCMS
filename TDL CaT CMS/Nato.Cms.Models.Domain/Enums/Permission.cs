@@ -221,12 +221,6 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Meetings: Respond to Action Items")]
         MeetingsActionItemResponse = 901,
-
-        /// <summary>
-        /// Meetings: View Action Item Report
-        /// </summary>
-        [Display(Name = "Meetings: View Action Item Report")]
-        MeetingsViewActionItemReport = 902,
         #endregion
 
         #region Groups
