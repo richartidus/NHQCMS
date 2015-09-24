@@ -319,7 +319,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Id of the Section Header from the view.</param>
         /// <returns>List of View Model Agenda Items.</returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.SectionHeaderId)]
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.ReportSectionHeaderId)]
         public JsonResult GetAgendaItems(ReportSectionHeaderViewModel viewModel)
         {
             var agendaItems = default(IEnumerable<ReportAgendaItemViewModel>);
@@ -368,7 +368,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"></param>
         /// <returns></returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.MeetingsManage, "ReportAgendaItemId", GroupIdSource.AgendaItemId)]
+        [RequireGroupPermission(Permission.MeetingsManage, "ReportAgendaItemId", GroupIdSource.ReportAgendaItemId)]
         public JsonResult GetExistingReferences(ReportReferencesViewModel viewModel)
         {
             var viewModelRefernces = new List<ReportReferencesViewModel>();
@@ -463,7 +463,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel"></param>
         /// <returns>JSON representation of the list of Actions.</returns>
-        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.AgendaItemId)]
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.ReportAgendaItemId)]
         public JsonResult GetReportActions(ReportAgendaItemViewModel viewModel)
         {
             var actionsDomainModel = GetRepository<ReportAction>()
