@@ -10,14 +10,6 @@ using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {   
-    public class NoNotificationUsersException : Exception
-    {
-        /// <summary>
-        /// Exception thrown if there are no users to notify.
-        /// </summary>
-        public NoNotificationUsersException(string message) : base(message) { }
-    }
-
     /// <summary>
     /// Base work flow that contains common logic to all work flows.
     /// </summary>
