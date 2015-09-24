@@ -489,7 +489,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="dataLinkImplementations">Data links to implement into models</param>
         /// <returns></returns>
-        public IEnumerable<DataLinkViewModel> CreateDataLinkModels(ICollection<DataLinkImplementationDetail> dataLinkImplementations)
+        private IEnumerable<DataLinkViewModel> CreateDataLinkModels(ICollection<DataLinkImplementationDetail> dataLinkImplementations)
         {
             var dataLinks = GetRepository<DataLink>().Get();
             var priorities = GetRepository<DataLinkImplementationPriority>().Get();
@@ -656,7 +656,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
         }
 
-        public DataLinkViewModel ConvertDataLinkToViewModel(DataLink dataLink, int platformID)
+        private DataLinkViewModel ConvertDataLinkToViewModel(DataLink dataLink, int platformID)
         {
             var dataImplementationRepo = GetRepository<DataLinkImplementationDetail>();
             var implementationDetail = dataImplementationRepo.Get(m => m.DataLinkId == dataLink.Id && m.PlatformId == platformID).First();
@@ -682,15 +682,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return viewModel;
         }
 
-        public DataLink ConvertDataLinkToDomainModel(DataLinkViewModel viewModel)
-        {
-            var domainModel = GetRepository<DataLink>().Get(viewModel.DataLinkID);
-            domainModel.Name = viewModel.DataLinkName;
-
-            return domainModel;
-        }
-
-        public DataLinkImplementationViewModel NewDataLinkImplementationViewModel(int platformId, IEnumerable<DataLinkImplementationPriority> priorities)
+        private DataLinkImplementationViewModel NewDataLinkImplementationViewModel(int platformId, IEnumerable<DataLinkImplementationPriority> priorities)
         {
             var model = new DataLinkImplementationViewModel()
                 {
@@ -712,7 +704,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="model">Data Link Implementation View Model to convert to a Domain model</param>
         /// <returns>Domain model of the Data Link Implementation</returns>
-        public DataLinkImplementationDetail ConvertDataLinkImplementationToDomain(DataLinkImplementationViewModel model)
+        private DataLinkImplementationDetail ConvertDataLinkImplementationToDomain(DataLinkImplementationViewModel model)
         {
             var platform = GetRepository<Platform>().Get(model.PlatformID);
             var dataLink = GetRepository<DataLink>().Get(model.DataLinkID);
@@ -730,7 +722,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// Create a new platform details view model
         /// </summary>
         /// <returns>A new platform details view model, with corresponding select lists</returns>
-        public PlatformDetailsViewModel NewPlatformDetailsViewModel()
+        private PlatformDetailsViewModel NewPlatformDetailsViewModel()
         {
             var platformViewModel = new PlatformDetailsViewModel();
             platformViewModel = AppendModelLists(platformViewModel);
