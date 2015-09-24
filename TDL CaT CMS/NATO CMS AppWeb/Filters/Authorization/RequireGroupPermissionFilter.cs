@@ -107,12 +107,14 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                     m_unitOfWork.GetRepository<AccountPermission>());
                 roleChecker.RequirePermission(account, m_requiredPermission);
             }
-            catch (MissingPermissionException)
+            catch (MissingPermissionException exception)
             {
+                m_logger.Fatal(exception.Message);
                 filterContext.Result = GetAccessDeniedResult();
             }
-            catch (GroupAccountNotFoundException)
+            catch (GroupAccountNotFoundException exception)
             {
+                m_logger.Fatal(exception.Message);
                 filterContext.Result = GetAccessDeniedResult();
             }
         }
