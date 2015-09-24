@@ -269,7 +269,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Get the next position for the Section Headers.
         /// </summary>
         /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
-        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.SectionHeaderId)]
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
         public JsonResult GetNextSectionHeaderPosition(int id)
         {
             var model = GetRepository<SectionHeader>().Get(s => s.Meeting.Id == id);
@@ -309,7 +309,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Get the next position for the Agenda References.
         /// </summary>
         /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
-        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.SectionHeaderId)]
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.AgendaItemId)]
         public JsonResult GetNextReferencePosition(int id)
         {
             var model = GetRepository<AgendaReferences>().Get(ai => ai.AgendaItemId == id);
@@ -329,7 +329,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Get the next position for the Agenda Action.
         /// </summary>
         /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
-        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.ActionItemId)]
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.AgendaItemId)]
         public JsonResult GetNextActionPosition(int id)
         {
             var model = GetRepository<AgendaAction>().Get(ai => ai.Agenda_Item_Id == id);
@@ -490,7 +490,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="postData">All required parameters of the AgendaActionViewModel object.</param>
         /// <returns>JSON which contains whether or not the update was successful (and any exception message).</returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.AgendaActionId)]
+        [RequireGroupPermission(Permission.MeetingsManage, "Agenda_Item_Id", GroupIdSource.AgendaItemId)]
         public JsonResult SaveAction(AgendaActionViewModel postData)
         {
             var success = default(Boolean);

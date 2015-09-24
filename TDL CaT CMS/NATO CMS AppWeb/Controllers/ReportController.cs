@@ -127,7 +127,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="reportAgendaItemViewModel">Data from the view, this is converted to a Domain Model.</param>
         /// <returns>Returns a JSON result containing the successfulness of the transaction</returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.AgendaItemId)]
+        [RequireGroupPermission(Permission.MeetingsManage, "SectionHeaderId", GroupIdSource.ReportSectionHeaderId)]
         public JsonResult SaveReportAgendaItem(ReportAgendaItemViewModel reportAgendaItemViewModel)
         {
             return SaveAgendaItem(reportAgendaItemViewModel);
@@ -415,7 +415,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"></param>
         /// <returns>JSON success/fail and if the reference already exists.</returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.MeetingsManage, "RevisionId", GroupIdSource.RevisionId)]
+        [RequireGroupPermission(Permission.MeetingsManage, "AgendaId", GroupIdSource.ReportAgendaItemId)]
         public JsonResult SaveAgendaReference(ReportReferencesViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
@@ -503,7 +503,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"></param>
         /// <returns>Contains the successfulness of the action.</returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.ReportActionId)]
+        [RequireGroupPermission(Permission.MeetingsManage, "ReportAgendaItemId", GroupIdSource.ReportAgendaItemId)]
         public JsonResult SaveReportAction(ReportActionsViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
