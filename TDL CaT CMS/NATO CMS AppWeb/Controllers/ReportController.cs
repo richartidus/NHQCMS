@@ -779,7 +779,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Section Id and Section enum.</param>
         /// <returns>String.Empty if null, otherwise returns the FreeText for that element.</returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.ReportActionId)]
         public JsonResult GetMeetingComments(FreeTextViewModel viewModel)
         {
             var repository = GetFreeText(viewModel.ReportSectionType, viewModel.Id);
@@ -793,7 +792,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">The Type of Section, the Id of that section and the Free Text.</param>
         /// <returns>Success/fail in JSON format.</returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.ReportActionId)]
         public JsonResult SaveMeetingComments(FreeTextViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
