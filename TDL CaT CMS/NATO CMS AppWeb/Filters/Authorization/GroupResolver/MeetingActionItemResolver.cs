@@ -10,7 +10,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
     /// <summary>
     /// Gets the group from a meeting action item
     /// </summary>
-    public class MeetingActionItemResolver:BaseGroupResolver
+    class MeetingActionItemResolver:BaseGroupResolver
     {
         /// <summary>
         /// Creates a Resolver that gets the group from a meeting action item
