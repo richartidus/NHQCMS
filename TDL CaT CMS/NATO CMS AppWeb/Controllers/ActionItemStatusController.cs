@@ -87,7 +87,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId">Group Id to retreive action item meetings for</param>
         /// <returns>Partial view result of the action items for the current meeting of a gorup</returns>
        [GroupSideBar("groupId", GroupIdSource.GroupId)]
-        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "groupId")]
+        [RequireGroupPermission(Permission.DocumentsViewActionItemStatusList, "groupId")]
         public PartialViewResult ActionItemsPartial(int groupId)
         {
             var result = default(PartialViewResult);
@@ -116,7 +116,7 @@ namespace Nato.Cms.App.Web.Controllers
            return result;
         }
 
-        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "groupId")]
+        [RequireGroupPermission(Permission.DocumentsViewActionItemStatusList, "groupId")]
         [GroupSideBar("groupId", GroupIdSource.GroupId)]
         public ActionResult ActionItemStatusList(int groupId)
         {
@@ -147,7 +147,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Meeting Id</param>
         /// <returns>An ActionItemResponse view model.</returns>
-        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.MeetingId)]
+        [RequireGroupPermission(Permission.DocumentsViewActionItemStatusList, "id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         [EnforceManageMeetingReleasability("id")]
         public ActionResult Index(int id)
