@@ -2,6 +2,7 @@ using System;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
@@ -35,6 +36,11 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         private readonly IProfileService m_profileService;
 
         /// <summary>
+        /// Logger to write log messages to.
+        /// </summary>
+        private readonly ILogger m_logger;
+
+        /// <summary>
         /// The ID value to resolve the group from.
         /// </summary>
         private int m_id;
@@ -60,10 +66,11 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// <param name="unitOfWork">Unit of Work for database access.</param>
         /// <param name="membershipService">Membership service for ASP.NET membership.</param>
         /// <param name="profileService">Profile service for working with ASP.NET profiles.</param>
+        /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="idProperty">The name of the property which holds the ID of the object to get the required group from.</param>
         /// <param name="groupIdSource">The source to resolve the group ID from.</param>
         /// <param name="requiredPermission">The permission the users group account requires.</param>
-        public RequireGroupPermissionFilter(UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService,
+        public RequireGroupPermissionFilter(UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService, ILogger logger,
             string idProperty, GroupIdSource groupIdSource, Permission requiredPermission)
         {
             m_idProperty = idProperty;
@@ -72,6 +79,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             m_unitOfWork = unitOfWork;
             m_membershipService = membershipService;
             m_profileService = profileService;
+            m_logger = logger;
         }
 
         /// <summary>
