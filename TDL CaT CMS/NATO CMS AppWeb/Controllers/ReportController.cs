@@ -368,7 +368,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"></param>
         /// <returns></returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.MeetingsManage, "ReportAgendaItemId", GroupIdSource.ReportAgendaItemId)]
+        [RequireGroupPermission(Permission.MeetingsManage, "AgendaId", GroupIdSource.ReportAgendaItemId)]
         public JsonResult GetExistingReferences(ReportReferencesViewModel viewModel)
         {
             var viewModelRefernces = new List<ReportReferencesViewModel>();
