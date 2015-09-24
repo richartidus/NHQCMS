@@ -25,13 +25,13 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireGroupPermission(Permission.VotingManagePeriods, "groupId")]
         public ActionResult EditDocumentVotingEndDate(int revisionId, int groupId)
         {
-            var revision = GetRepository<DocumentVotingLink>().Get(r => r.Revision.Id == revisionId).FirstOrDefault();
+            var documentVotingLink = GetRepository<DocumentVotingLink>().Get(r => r.Revision.Id == revisionId).FirstOrDefault();
             var viewModel = new EditVotingRevisionViewModel
             {
-                DateTime = revision.VotingEnded,
+                DateTime = documentVotingLink.VotingEnded,
                 RevisionId = GetRepository<Revision>().Get(revisionId).Id,
                 GroupId = groupId,
-                DocumentName = revision.Revision.File.Name
+                DocumentName = documentVotingLink.Revision.DocumentNumberForRevision
             };
             return View(viewModel);
         }
