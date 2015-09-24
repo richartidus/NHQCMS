@@ -147,7 +147,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Meeting Id</param>
         /// <returns>An ActionItemResponse view model.</returns>
-        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.MeetingId)]
+        [RequireGroupPermission(Permission.MeetingsViewActionItemReport, "id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         [EnforceManageMeetingReleasability("id")]
         public ActionResult Index(int id)
