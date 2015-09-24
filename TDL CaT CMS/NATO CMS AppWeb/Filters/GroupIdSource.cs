@@ -16,6 +16,7 @@ namespace Nato.Cms.App.Web.Filters
         DocumentId,
         GroupId,
         MeetingId,
+        MeetingActionItemId,
         MovementId,
         ReportId,
         ReportActionId,
