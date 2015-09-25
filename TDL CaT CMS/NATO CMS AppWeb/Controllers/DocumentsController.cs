@@ -124,7 +124,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the group to get the drafts for.</param>
         /// <returns>View containing a table of draft documents the current user can view.</returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.DocumentsViewDraftDocuments, "id")]
+        [RequireUserInGroup("id")]
         [GroupSideBar("id")]
         public ActionResult Unpublished(int id)
         {
