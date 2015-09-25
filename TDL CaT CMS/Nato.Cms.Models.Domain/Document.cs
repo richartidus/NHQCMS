@@ -3,6 +3,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using Nato.Cms.Models.Domain.Exceptions;
 using System;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -79,6 +80,11 @@ namespace Nato.Cms.Models.Domain
         /// The type of document
         /// </summary>
         public virtual DocumentType Type { get; private set; }
+
+        /// <summary>
+        /// The permission required to view metadata of the published document.
+        /// </summary>
+        public abstract Permission ViewPublishedMetadataPermission { get; }
 
         /// <summary>
         /// EF constructor
