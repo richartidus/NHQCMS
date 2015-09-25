@@ -254,16 +254,19 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                 }
 
+                var sectionAtLastMeeting = GetLastSectionMovementAtMeetingForChangeProposal(changeProposal, previousMeeting);
+                var sectionAtEndOfMeeting = meeting.Start<= DateTime.Now?  GetLastSectionMovementAtMeetingForChangeProposal(changeProposal, meeting):null;
+
                 var changeProposalViewModel = new MovementRecordChangeProposalItemViewModel
                 {
                     ChangeProposalNumber = changeProposal.DocumentNumber,
                     LastAction = lastActionDate.Max().ToLongDateString(),
-                    SectionAtLastMeeting = changeProposal.Movements.First().Section.Name,
+                    SectionAtLastMeeting = sectionAtLastMeeting != null ? sectionAtLastMeeting.Section.Name : "-",
                     ChangeProposalTitle = changeProposal.Title,
                     ConfigurationItemName = changeProposal.ConfigurationItem.Name,
                     OnlineVotingStatus = vote,
                     CommentSheets = new List<MovementRecordCommentSheetViewModel>(),
-                    LastMovementInMeetingPeriod = changeProposal.Movements.First(c => c.MovedTime == lastMovementDate).Section.Name,
+                    LastMovementInMeetingPeriod = sectionAtEndOfMeeting != null ? sectionAtEndOfMeeting.Section.Name : "-",
                     DocumentUrl = Url.Action("Document", "Documents", new { id = changeProposal.Id })
                 };
 
@@ -332,6 +335,33 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.MultiDocumentNumbers = listOfMultiDocuments;
             viewModel.MultiDocumentNumbers.Sort(); //sort the multi document numbers
         }
+
+        /// <summary>
+        /// Determines what the last section a cp was in at a meeting
+        /// </summary>
+        /// <param name="changeProposal"></param>
+        /// <param name="meeting"></param>
+        /// <returns></returns>
+        private Movement GetLastSectionMovementAtMeetingForChangeProposal(ChangeProposal changeProposal, Meeting meeting)
+        {
+            var movements = changeProposal.Movements.Where(m => m.Meeting.End <= meeting.End);
+
+            return GetLastSectionMovementFromMovements(movements);
+        }
+      
+        /// <summary>
+        /// Determines the last section movement in a list of section movements
+        /// </summary>
+        /// <param name="movements">Movements to select from</param>
+        /// <returns></returns>
+        private Movement GetLastSectionMovementFromMovements(IEnumerable<Movement> movements)
+        {
+            return movements.OrderByDescending(m => m.MovedTime)
+                .ThenByDescending(m => m.Section.MovementOrder)
+                .FirstOrDefault();
+        }
+
+
 
         /// <summary>
         /// Generates the meeting numbers.
