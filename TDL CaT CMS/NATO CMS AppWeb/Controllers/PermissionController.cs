@@ -53,10 +53,13 @@ namespace Nato.Cms.App.Web.Controllers
             var existingPermissions = GetRepository<GlobalPermission>().Get();
             foreach (var existingPermission in existingPermissions)
             {
-                var matrixItem = model.PermissionsMatrix.AllItems.First(item =>
+                var matrixItem = model.PermissionsMatrix.AllItems.FirstOrDefault(item =>
                     item.RowId == (int) existingPermission.Permission &&
                     item.ColumnId == (int) existingPermission.Role);
-                matrixItem.Checked = true;
+                if (matrixItem != null)
+                {
+                    matrixItem.Checked = true;
+                }
             }
 
             return View("GlobalMatrix", model);
