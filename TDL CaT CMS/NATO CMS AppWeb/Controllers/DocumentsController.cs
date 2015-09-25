@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var document = GetRepository<Document>().Get(id);
 
-            ValidateCurrentUserCanViewDocument(document);
+            ValidateCurrentUserCanViewPublishedDocumentMetadata(document);
 
             var builderFactory = new DocumentViewModelBuilderFactory();
             var builder = builderFactory.GetBuilder(document);
@@ -98,7 +98,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Checks that the current user has the correct permission to view a documents details. Throws if they do not.
         /// </summary>
         /// <param name="document">The document the user is attempting to view.</param>
-        private void ValidateCurrentUserCanViewDocument(Document document)
+        private void ValidateCurrentUserCanViewPublishedDocumentMetadata(Document document)
         {
             var requiredPermission = default(Permission);
             if (document is ChangeProposal)
@@ -113,7 +113,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (!CurrentUserHasGroupPermission(document.SubmittedTo(), requiredPermission))
             {
                 throw new MissingPermissionException(string.Format(
-                    "User ID: {0} does not have the required permission to view document {1} ({2}).",
+                    "User ID: {0} does not have the required permission to view document {1} ({2}) metadata.",
                     GetCurrentUser().CmsUser.Id, document.Id, document.Type.Name));
             }
         }
