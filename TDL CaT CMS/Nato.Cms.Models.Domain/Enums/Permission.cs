@@ -175,7 +175,7 @@ namespace Nato.Cms.Models.Domain.Enums
         /// <summary>
         /// Documents: View Document Metadata
         /// </summary>
-        [Display(Name = "Documents: View Document Metadata")]
+        [Display(Name = "Documents: View Published Metadata")]
         DocumentsViewMetadata = 509,
         #endregion
 

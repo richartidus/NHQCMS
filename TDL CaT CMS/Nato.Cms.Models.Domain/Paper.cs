@@ -1,4 +1,5 @@
 using System.Linq;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.Models.Domain
@@ -58,6 +59,14 @@ namespace Nato.Cms.Models.Domain
         private bool NewRevisionMeetingSameAsRevisionZero(Meeting meetingToBeRaisedAt)
         {
             return meetingToBeRaisedAt.Equals(GetRevision(0).Meeting);
+        }
+
+        /// <summary>
+        /// The permission required to view a published papers metadata.
+        /// </summary>
+        public override Permission ViewPublishedMetadataPermission
+        {
+            get { return Permission.DocumentsViewMetadata; }
         }
 
         /// <summary>
