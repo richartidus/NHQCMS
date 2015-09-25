@@ -479,7 +479,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Given <paramref name="AgendaItemId"/>, select from query items that match.
         /// </summary>
         /// <returns>Agenda Actions where the foreign key for the Agenda Item Id matches that of <param name="agendaItemId"></param></returns>
-        public IEnumerable<AgendaAction> SelectActionsBasedOnAgendaItemRelationship(IEnumerable<AgendaAction> query, int agendaItemId)
+        private IEnumerable<AgendaAction> SelectActionsBasedOnAgendaItemRelationship(IEnumerable<AgendaAction> query, int agendaItemId)
         {
             return query.Where(a => a.Agenda_Item_Id == agendaItemId);
         }
