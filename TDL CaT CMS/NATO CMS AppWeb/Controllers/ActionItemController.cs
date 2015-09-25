@@ -286,17 +286,6 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
-        /// <summary>
-        /// Get Action Items for a meeting.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns></returns>
-        [RequireGroupPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
-        public JsonResult GetActionItemsForMeeting(ActionItemViewModel viewModel)
-        {
-            var response = FindMeetingActionsForMeeting(viewModel);
-            return Json(response, JsonRequestBehavior.AllowGet);
-        }
 
         /// <summary>
         /// Returns a requested Action Item.

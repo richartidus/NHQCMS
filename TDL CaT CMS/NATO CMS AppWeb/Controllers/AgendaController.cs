@@ -440,14 +440,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Partial view for either no preexisting data or a partial view containing the Actions.</returns>
         [HttpPost]
         [RequireGroupPermission(Permission.MeetingsManage, "AgendaItemId", GroupIdSource.AgendaItemId)]
-        public ActionResult DisplayAgendaActionItems(int? AgendaItemId)
+        public ActionResult DisplayAgendaActionItems(int AgendaItemId)
         {
             var returnable = default(ActionResult);
             var viewModel = new List<AgendaActionViewModel>();
             if (AgendaItemId != null)
             {
                 var allItems = GetRepository<AgendaAction>().Get();
-                var query = SelectActionsBasedOnAgendaItemRelationship(allItems, (int)AgendaItemId);
+                var query = SelectActionsBasedOnAgendaItemRelationship(allItems, AgendaItemId);
 
                 foreach (var item in query)
                 {
