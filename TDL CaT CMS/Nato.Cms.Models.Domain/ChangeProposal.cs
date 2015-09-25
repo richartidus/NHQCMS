@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.Models.Domain
@@ -179,6 +180,14 @@ namespace Nato.Cms.Models.Domain
                 meetingRaisedAt.Number);
 
             return commentSheetNumber;
+        }
+
+        /// <summary>
+        /// The permission a user must have to view a published change proposals metadata.
+        /// </summary>
+        public override Permission ViewPublishedMetadataPermission
+        {
+            get { return Permission.ChangeProposalViewMetadata; }
         }
 
         /// <summary>

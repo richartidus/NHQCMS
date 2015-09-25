@@ -55,9 +55,9 @@ namespace Nato.Cms.Models.Domain.Enums
         ChangeProposalViewDraft = 302,
 
         /// <summary>
-        /// Change Proposals: View Published Change Proposals and Associated Data
+        /// Change Proposals: View Published Change Proposals
         /// </summary>
-        [Display(Name = "Change Proposals: View Published Change Proposals and Associated Data")]
+        [Display(Name = "Change Proposals: View Published Change Proposals")]
         ChangeProposalViewPublished = 303,
 
         /// <summary>
@@ -83,6 +83,12 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Change Proposals: Manage Movements")]
         ChangeProposalManageMovements = 307,
+
+        /// <summary>
+        /// Change Proposals: View Published Metadata
+        /// </summary>
+        [Display(Name = "Change Proposals: View Published Metadata")]
+        ChangeProposalViewMetadata = 308,
         #endregion
 
         #region Change Proposal Comment Sheets
