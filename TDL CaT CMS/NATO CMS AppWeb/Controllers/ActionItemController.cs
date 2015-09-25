@@ -269,6 +269,27 @@ namespace Nato.Cms.App.Web.Controllers
             }
         }
 
+        /// <summary>
+        /// Delete a Meeting Action Item
+        /// </summary>
+        /// <param name="viewModel">View model containing the Meeting Action Item Id to delete</param>
+        /// <returns>Json data describing the success of the operation</returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.MeetingActionItemId)]
+        public JsonResult DeleteMeetingActionItem(ActionItemViewModel viewModel)
+        {
+            var result = new SaveResultViewModel();
+            try
+            {
+                GetRepository<MeetingActionItem>().Delete(viewModel.Id);
+                result.Success = true;
+            }
+            catch(DbUpdateException ex)
+            {
+                result.ExceptionMessage = ex.Message;
+            }
+            return Json(result, JsonRequestBehavior.AllowGet);
+        }
+
         [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.ActionItemId)]
         public JsonResult DeleteActionItem(ActionItemViewModel viewModel)
         {
@@ -276,7 +297,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
 
-                GetRepository<ActionItem>().Delete(viewModel.Id);
+                GetRepository<ActionItem>().Delete(viewModel.ActionItemId);
                 returnable.Success = true;
             }
             catch (DbUpdateException ex)

@@ -142,6 +142,7 @@
     var keepRunning = true;
     $("#actionItemDeadline").datepicker({ dateFormat: 'dd-mm-yy' });
 
+ 
     var data = {
         id: '@Model.MeetingId'
     };
@@ -216,12 +217,14 @@
                         .replace('{{edit-action-item}}', value.Id);
                     console.log(row);
                     $('#actionItemTable').append(row);
-                })
+                }
+                )
             } else {
                 $("#actionItemTableContainer").hide();
                 $("#thereAreNoActionItems").show();
             }
         });
+     
     };
 
 
@@ -229,8 +232,7 @@
         var data = {
             Id: ActionItemId
         };
-        console.log(data);
-        $.post('@Url.Action("DeleteActionItem", "ActionItem")', data, function (response) {
+        $.post('@Url.Action("DeleteMeetingActionItem", "ActionItem")', data, function (response) {
             if (response.Success) {
                 //GetActionItems('@Model.MeetingId', $('#dropDownAgenda :selected').val());
                 RenderAction($('select[name="Agenda_Items"]').val());
@@ -344,6 +346,16 @@
 
 
 <script>
+    var ActionItemId = null;
+    $("body").on("click", ".DeleteAction", function () {
+        var id = $(this).data("delete-action-id");
+        ActionItemId = id;
+    });
+
+    $("body").on("click", ".ActionItemDelete", function () {
+        var id = $(this).attr("data-reference-id");
+        ActionItemId = id;
+    })
 
     var editedActionItemId = null;
     var editedActionItemNumber = null;
@@ -456,13 +468,7 @@
         }
     });
 
-    var ActionItemId = null;
-    $("body").on("click", ".DeleteAction", function () {
-        console.log("getting this far?");
-        var id = $(this).data("delete-action-id");
-        ActionItemId = id;
-        console.log(id);
-    });
+
 
     $("#addActionItemForm").on("click", "#deleteExemptActionee", function (e) {
         e.preventDefault();
