@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories.Extensions;
@@ -85,6 +88,18 @@ namespace Nato.Cms.Domain.Services.PermissionService
         private bool RoleHasPermission(Role role, Permission permission)
         {
             return m_globalPermissionRepository.RolePermissionExists(role, permission);
+        }
+
+        /// <summary>
+        /// Gets all permissions associated with an account.
+        /// </summary>
+        /// <param name="account">The account to get the permissions of.</param>
+        /// <returns>All permissions that the account has.</returns>
+        public IEnumerable<Permission> GetAllAccountPermissions(Account account)
+        {
+            return Enum.GetValues(typeof (Permission))
+                .Cast<Permission>()
+                .Where(permission => AccountHasPermission(account, permission));
         }
     }
 }

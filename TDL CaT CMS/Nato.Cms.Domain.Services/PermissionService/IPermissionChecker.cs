@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
@@ -24,5 +25,12 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// <param name="permission">The permission to check for.</param>
         /// <returns>True if the user has permission, false otherwise.</returns>
         bool HasPermission(Account account, Permission permission);
+
+        /// <summary>
+        /// Gets all permissions associated with an account.
+        /// </summary>
+        /// <param name="account">The account to get the permissions of.</param>
+        /// <returns>All permissions that the account has.</returns>
+        IEnumerable<Permission> GetAllAccountPermissions(Account account);
     }
 }
