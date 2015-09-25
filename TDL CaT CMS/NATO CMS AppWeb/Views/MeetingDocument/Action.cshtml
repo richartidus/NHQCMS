@@ -17,9 +17,10 @@
                     $("#meetings").val(@ViewBag.MeetingId);
                
             });
-            var url = '/MeetingDocument/Action/';
+            
             $("#meetings").change(function () {
-                window.location.href = url + $("#meetings").val();
+                var url = '@Url.Action( "Action","MeetingDocument", new { id = "" })' + "/" + $("#meetings :selected").val();
+                window.location.href = url ;
             });
         });
 
