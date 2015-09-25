@@ -114,7 +114,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 throw new MissingPermissionException(string.Format(
                     "User ID: {0} does not have the required permission to view document {1} ({2}).",
-                    GetCurrentUser().CmsUser.Id, document.Id, document.Type.n));
+                    GetCurrentUser().CmsUser.Id, document.Id, document.Type.Name));
             }
         }
 
