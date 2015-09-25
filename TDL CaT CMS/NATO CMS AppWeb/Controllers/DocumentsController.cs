@@ -100,17 +100,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="document">The document the user is attempting to view.</param>
         private void ValidateCurrentUserCanViewPublishedDocumentMetadata(Document document)
         {
-            var requiredPermission = default(Permission);
-            if (document is ChangeProposal)
-            {
-                requiredPermission = Permission.ChangeProposalViewPublished;
-            }
-            else
-            {
-                requiredPermission = Permission.DocumentsViewMetadata;
-            }
-
-            if (!CurrentUserHasGroupPermission(document.SubmittedTo(), requiredPermission))
+            if (!CurrentUserHasGroupPermission(document.SubmittedTo(), document.ViewPublishedMetadataPermission))
             {
                 throw new MissingPermissionException(string.Format(
                     "User ID: {0} does not have the required permission to view document {1} ({2}) metadata.",
