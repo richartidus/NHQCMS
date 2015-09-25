@@ -230,7 +230,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 //online voting status...
                 var vote = "-";
-                var currentSectionId = changeProposal.CurrentSection().Id;
+
                 var votingPeriod = GetRepository<VotingPeriod>().Get(p => p.Meeting.Id == meeting.Id).FirstOrDefault();
                 if (votingPeriod != null)
                 {
