@@ -109,6 +109,12 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: View Change Proposal Comment Sheets")]
         ChangeProposalCommentSheetsView = 402,
+
+        /// <summary>
+        /// Change Proposal Comment Sheets: View Published Metadata
+        /// </summary>
+        [Display(Name = "Change Proposal Comment Sheets: View Published Metadata")]
+        ChangeProposalCommentSheetViewMetadata = 403,
         #endregion
 
         #region Documents

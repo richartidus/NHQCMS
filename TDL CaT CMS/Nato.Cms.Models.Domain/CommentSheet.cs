@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -40,6 +41,14 @@ namespace Nato.Cms.Models.Domain
         protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
         {
             //TODO: Additional checks required
+        }
+
+        /// <summary>
+        /// The permission required to view the metadata of a published comment sheet.
+        /// </summary>
+        public override Permission ViewPublishedMetadataPermission
+        {
+            get { return Permission.ChangeProposalCommentSheetViewMetadata; }
         }
 
         /// <summary>
