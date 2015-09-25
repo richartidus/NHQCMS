@@ -286,7 +286,7 @@
 {
     <script>
         $(document).ready(function () {
-            $('#newMovementBody').load("@Url.Action("UpdateMovementHistory", "Movements", new { Id = Model.Id })");
+            $('#newMovementBody').load(encodeURI("@Url.Action("UpdateMovementHistory", "Movements", new { Id = Model.Id })"));
         });
     </script>
 }

@@ -76,7 +76,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var view = default(ActionResult);
 
-            var validationResult = new AccessRequestValidator(model).Validate();
+            var validationResult = new AccessRequestValidator(model,UnitOfWork).Validate();
 
             if (!ModelState.IsValid || !validationResult.IsValid)
             {
