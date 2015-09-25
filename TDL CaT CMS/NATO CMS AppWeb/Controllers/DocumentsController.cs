@@ -30,6 +30,7 @@ using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
 using Group = Nato.Cms.Models.Domain.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
+using Nato.Cms.App.Web.Models.Releasabilities;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -123,7 +124,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var group = GetRepository<Group>().Get(id);
-                
+
                 var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork, Logger);
 
                 var unpublishedRevisions = documentLoader.GetUnpublishedRevisionsForUser(group, GetCurrentUser());
@@ -160,8 +161,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var viewModel = new NewRevisionViewModel
                 {
                     DocumentId = document.Id,
-                    ClassificationId = document.Classification.Id,
-                    ReleasabilityId = document.Releasability.Id
+                    ClassificationId = document.Classification.Id,                    
                 };
                 PopulateNewRevisionViewModelCommonFields(viewModel, document);
 
@@ -194,6 +194,31 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Builds the model used by the releasability view model editor for.
+        /// </summary>
+        /// <param name="document"></param>
+        /// <returns></returns>
+        private EditorForReleasabilityViewModel BuildReleasabiltyModelForDocument(Document document)
+        {
+            var releasabilityViewModel = new EditorForReleasabilityViewModel();
+
+            releasabilityViewModel.ReleasabilityId = document.Releasability.Id;
+
+            
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
+            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
+            {
+                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
+            };
+
+            releasabilityViewModel.OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice();
+            releasabilityViewModel.Releasabilities = GetReleasabilitiesSelectListForDocument(document);
+            releasabilityViewModel.OriginatorsChoice = originatorsChoiceViewModelModal;
+
+            return releasabilityViewModel;
+        }
+        
+        /// <summary>
         /// Handles creation of a new revision for a document.
         /// </summary>
         /// <param name="model">Data to use when creating the new revision.</param>
@@ -217,7 +242,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
-                var releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId);
+                var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
                 var documentRevisioner = new DocumentRevisioner(document, UnitOfWork, GetSharePointContext(), Logger);
                 documentRevisioner.NewRevisionAtCurrentMeeting(classification, releasability, GetCurrentUser());
 
@@ -239,6 +264,43 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Gets the document releasability from the post back data.
+        /// </summary>
+        /// <param name="releasabilityInformation"></param>
+        /// <returns>The chosen releasbility</returns>
+        private Releasability GetDocumentReleasabilityFromPostBackData(EditorForReleasabilityViewModel releasabilityInformation)
+        {                       
+            var releasabilityRepository = GetRepository<Releasability>();
+            var selectedReleasability = releasabilityRepository.Get((int)releasabilityInformation.ReleasabilityId);
+
+            bool userPickedOriginatorsChoice = selectedReleasability.Equals(releasabilityRepository.GetOriginatorsChoice());
+
+            if(userPickedOriginatorsChoice)
+            {
+                selectedReleasability = SaveNewReleasabilityFromOriginatorChoiceData(releasabilityInformation);
+                releasabilityInformation.ReleasabilityId = selectedReleasability.Id;
+            }
+
+            return selectedReleasability;
+        }
+
+        /// <summary>
+        /// Generates a new releasability 
+        /// </summary>
+        /// <param name="releasabilityInformation"></param>
+        /// <returns>The releasability saved in the database</returns>
+        private Releasability SaveNewReleasabilityFromOriginatorChoiceData(EditorForReleasabilityViewModel releasabilityInformation)
+        {
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
+                   GetRepository<Nation>());
+            var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
+                .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(releasabilityInformation.OriginatorsChoice.Members);
+            GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
+                        
+            return generatedOriginatorsChoiceReleasability;  
         }
 
         /// <summary>
@@ -265,8 +327,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var viewModel = new NewCommentViewModel
                 {
                     DocumentId = document.Id,
-                    ClassificationId = document.Classification.Id,
-                    ReleasabilityId = document.Releasability.Id
+                    ClassificationId = document.Classification.Id,                    
                 };
                 PopulateNewCommentViewModelFields(viewModel, document);
 
@@ -313,7 +374,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
-                var releasability = GetRepository<Releasability>().Get((int) model.ReleasabilityId);
+                var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
 
                 var commentSheetId = m_documentsService.RaiseCommentSheet(changeProposal, GetCurrentUser().CmsUser,
                     classification, releasability, GetSharePointContext());
@@ -365,7 +426,6 @@ namespace Nato.Cms.App.Web.Controllers
                     MultiLinkGroupId = changeProposalGroup.Id,
                     MultiLinkGroupNumber = changeProposalGroup.DocumentNumberPrefix,
                     ClassificationId = changeProposalGroup.ChangeProposals.First().Classification.Id,
-                    ReleasabilityId = changeProposalGroup.ChangeProposals.First().Releasability.Id
                 };
                 PopulateNewMultiLinkCommentViewModelFields(viewModel, changeProposalGroup);
 
@@ -412,7 +472,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
-                var releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId);
+                var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
 
                 var commentSheetId = m_documentsService.RaiseMultiLinkCommentSheet(changeProposalGroup,
                     GetCurrentUser().CmsUser, classification, releasability, GetSharePointContext());
@@ -447,7 +507,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             model.DocumentId = document.Id;
             model.DocumentNumber = document.DocumentNumber;
-            PopulateNewCommentBaseViewModelFields(model);
+            PopulateNewCommentBaseViewModelFields(model,document);
         }
 
         /// <summary>
@@ -459,17 +519,18 @@ namespace Nato.Cms.App.Web.Controllers
         {
             model.MultiLinkGroupId = group.Id;
             model.MultiLinkGroupNumber = group.DocumentNumberPrefix;
-            PopulateNewCommentBaseViewModelFields(model);
+            //TODO: This assumes that all the change proposals in a group will have the same 
+            PopulateNewCommentBaseViewModelFields(model,group.ChangeProposals.First());
         }
 
         /// <summary>
         /// Populates NewCommentBaseViewModel properties which are not sent back by the browser.
         /// </summary>
         /// <param name="model">The view model to populate.</param>
-        private void PopulateNewCommentBaseViewModelFields(NewCommentBaseViewModel model)
+        private void PopulateNewCommentBaseViewModelFields(NewCommentBaseViewModel model,Document document)
         {
             model.Classifications = GetClassificationsSelectList();
-            model.Releasabilities = GetReleasabilitiesSelectList();
+            model.Releasability =  BuildReleasabiltyModelForDocument(document);
         }
 
         /// <summary>
@@ -482,7 +543,8 @@ namespace Nato.Cms.App.Web.Controllers
             model.DocumentId = document.Id;
             model.DocumentNumber = document.DocumentNumber;
             model.Classifications = GetClassificationsSelectList();
-            model.Releasabilities = GetReleasabilitiesSelectList();
+            model.Releasability = BuildReleasabiltyModelForDocument(document);
+            
         }
 
         /// <summary>
@@ -495,17 +557,40 @@ namespace Nato.Cms.App.Web.Controllers
                 .OrderBy(classification => classification.Name), "Id", "Name");
             return classificationsList;
         }
-
+                
         /// <summary>
-        /// Gets a SelectList of releasabilities ordered by name.
+        /// Gets a SelectList of releasabilities ordered by display name.
         /// </summary>
         /// <returns>SelectList of releasabilities ordered by name.</returns>
         private SelectList GetReleasabilitiesSelectList()
         {
-            var releasabilitiesList = new SelectList(GetRepository<Releasability>().GetDisplayableReleasabilities()
-                .OrderBy(releasability => releasability.Name), "Id", "Name");
+            var releasabilitiesList = BuildSelectListFromReleasabilities(GetRepository<Releasability>().GetDisplayableReleasabilities());
             return releasabilitiesList;
         }
+
+        /// <summary>
+        /// Gets the select list of releasabilties relevant to document
+        /// </summary>
+        /// <param name="document">Document to produce select list for</param>
+        /// <returns>Generated select list</returns>
+        private SelectList GetReleasabilitiesSelectListForDocument(Document document)
+        {
+            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
+            return releasabilityHelper.GetReleasabilitiesSelectListForDocument(document);
+        }
+
+        /// <summary>
+        /// Builds a select list from the provided releasabilties
+        /// </summary>
+        /// <param name="releasabilities">Releasabilties to create select list for</param>
+        /// <returns></returns>
+        private SelectList BuildSelectListFromReleasabilities(IEnumerable<Releasability> releasabilities)
+        {
+            var releasabilitiesList = new SelectList(releasabilities
+                .OrderBy(releasability => releasability.DisplayName), "Id", "DisplayName");
+            return releasabilitiesList;
+        }
+
 
         /// <summary>
         /// Checks the draft revision of a document out of SharePoint to the current user.
@@ -575,7 +660,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var document = GetRepository<Document>().Get(id);
                 var currentUser = GetCurrentUser();
-                
+
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
                 documentSharePointConnector.DraftDiscardCheckOut(document, GetCurrentUser());
 
@@ -852,10 +937,10 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult PublishDraft(int id)
         {
             var document = GetRepository<Document>().Get(id);
-            
+
             var documentWorkflow = DocumentWorkflowFactory.GetDocumentWorkflow(GetSharePointContext(), UnitOfWork, Logger, document);
             documentWorkflow.Publish();
-            
+
             var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
             notificationService.NotifyDraftPublish(document);
 
@@ -874,7 +959,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult RejectDraft(DraftRejectionViewModel model)
         {
             var result = default(PartialViewResult);
-            
+
             using (var transaction = GetRepository<Revision>().BeginTransaction())
             {
                 try

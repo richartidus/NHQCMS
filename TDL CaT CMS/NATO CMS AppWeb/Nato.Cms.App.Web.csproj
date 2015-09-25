@@ -238,6 +238,7 @@
     <Compile Include="Models\Editors\MatrixTable\RowColumnMismatchException.cs" />
     <Compile Include="Models\EditVotingRevisionViewModel.cs" />
     <Compile Include="Models\Permissions\GlobalPermissionsMatrixViewModel.cs" />
+    <Compile Include="Models\EditorForReleasabilityViewModel.cs" />
     <Compile Include="Models\RemoveParticipantViewModel.cs" />
     <Compile Include="Models\MeetingLogRevisionsForDate.cs" />
     <Compile Include="Models\MeetingLogViewModel.cs" />
@@ -857,6 +858,7 @@
     <Content Include="Views\Voting\EditDocumentVotingEndDate.cshtml" />
     <Content Include="Views\ActionItemStatus\_ActionItemStatus.cshtml" />
     <Content Include="Views\Permission\GlobalMatrix.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\EditorForReleasabilityViewModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MatrixTableEditorModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MatrixTableRowEditorModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MatrixTableItemEditorModel.cshtml" />
