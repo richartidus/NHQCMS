@@ -48,7 +48,15 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public override Permission ViewPublishedMetadataPermission
         {
-            get { return Permission.ChangeProposalCommentSheetViewMetadata; }
+            get { return Permission.ChangeProposalCommentSheetViewPublishedMetadata; }
+        }
+
+        /// <summary>
+        /// Permission required to view metadata of draft comment sheet revisions.
+        /// </summary>
+        public override Permission ViewDraftMetadataPermission
+        {
+            get { return Permission.ChangeProposalCommentSheetViewDraftMetadata; }
         }
 
         /// <summary>

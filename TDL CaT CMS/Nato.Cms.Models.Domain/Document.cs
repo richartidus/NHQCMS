@@ -87,6 +87,11 @@ namespace Nato.Cms.Models.Domain
         public abstract Permission ViewPublishedMetadataPermission { get; }
 
         /// <summary>
+        /// The permission required to view metadata of draft document revisions.
+        /// </summary>
+        public abstract Permission ViewDraftMetadataPermission { get; }
+
+        /// <summary>
         /// EF constructor
         /// </summary>
         protected Document()

@@ -66,7 +66,15 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public override Permission ViewPublishedMetadataPermission
         {
-            get { return Permission.DocumentsViewMetadata; }
+            get { return Permission.DocumentsViewPublishedMetadata; }
+        }
+
+        /// <summary>
+        /// The permission required to view a draft paper revisions metadata.
+        /// </summary>
+        public override Permission ViewDraftMetadataPermission
+        {
+            get { return Permission.DocumentsViewDraftMetadata; }
         }
 
         /// <summary>
