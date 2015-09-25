@@ -196,7 +196,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 {
                     User = User,
                     Group = group,
-                    Role = Account.Roles.Manager,
+                    Role = Role.GroupManager,
                     Status = Models.Domain.Account.AccountStatus.AwaitingSupportStaffActivation,
                     RecieveEmailNotifications = true,
                     Approved = true
