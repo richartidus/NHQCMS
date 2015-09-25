@@ -222,18 +222,13 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(response, JsonRequestBehavior.AllowGet);
         }
 
+
         /// <summary>
         /// Returns all the documents for a given Action Item.
         /// Currently used on the Respond page to populate existing Documents when the page is loaded.
         /// </summary>
         /// <param name="id">The <see cref="ActionItem"/> Id.</param>
         /// <returns>JSON result of all the document names.</returns>
-        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.ActionItemId)]
-        public JsonResult GetDocumentsForActionItem(int id)
-        {
-            return Json(GetDocumentsSubmittedForActionItem(id), JsonRequestBehavior.AllowGet);
-        }
-
         [RequireGroupPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.ActionItemId)]
         public JsonResult GetDocumentsForActionItemForRespond(int id)
         {
