@@ -440,14 +440,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Partial view for either no preexisting data or a partial view containing the Actions.</returns>
         [HttpPost]
         [RequireGroupPermission(Permission.MeetingsManage, "AgendaItemId", GroupIdSource.AgendaItemId)]
-        public ActionResult DisplayAgendaActionItems(int? AgendaItemId)
+        public ActionResult DisplayAgendaActionItems(int AgendaItemId)
         {
             var returnable = default(ActionResult);
             var viewModel = new List<AgendaActionViewModel>();
             if (AgendaItemId != null)
             {
                 var allItems = GetRepository<AgendaAction>().Get();
-                var query = SelectActionsBasedOnAgendaItemRelationship(allItems, (int)AgendaItemId);
+                var query = SelectActionsBasedOnAgendaItemRelationship(allItems, AgendaItemId);
 
                 foreach (var item in query)
                 {
@@ -479,7 +479,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Given <paramref name="AgendaItemId"/>, select from query items that match.
         /// </summary>
         /// <returns>Agenda Actions where the foreign key for the Agenda Item Id matches that of <param name="agendaItemId"></param></returns>
-        public IEnumerable<AgendaAction> SelectActionsBasedOnAgendaItemRelationship(IEnumerable<AgendaAction> query, int agendaItemId)
+        private IEnumerable<AgendaAction> SelectActionsBasedOnAgendaItemRelationship(IEnumerable<AgendaAction> query, int agendaItemId)
         {
             return query.Where(a => a.Agenda_Item_Id == agendaItemId);
         }
