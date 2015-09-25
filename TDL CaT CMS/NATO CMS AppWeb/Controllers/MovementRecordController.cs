@@ -187,7 +187,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void PopulateMovementRecord(MovementRecordViewModel viewModel, Meeting meeting)
         {
-           
+
             var previousMeeting = GetPreviousMeeting(meeting);
 
             var validSectionIds = GetRepository<Section>()
@@ -264,7 +264,7 @@ namespace Nato.Cms.App.Web.Controllers
                     OnlineVotingStatus = vote,
                     CommentSheets = new List<MovementRecordCommentSheetViewModel>(),
                     LastMovementInMeetingPeriod = changeProposal.Movements.First(c => c.MovedTime == lastMovementDate).Section.Name,
-                    DocumentUrl = Url.Action("Document","Documents", new {id = changeProposal.Id})
+                    DocumentUrl = Url.Action("Document", "Documents", new { id = changeProposal.Id })
                 };
 
                 //add comment sheets to change proposal
@@ -273,7 +273,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var url = default(string);
                     try
                     {
-                        url = Url.Action("Document","Documents", new {id = commentSheet.Id});
+                        url = Url.Action("Document", "Documents", new { id = commentSheet.Id });
                     }
                     catch (NullReferenceException)
                     {
