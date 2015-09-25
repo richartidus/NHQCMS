@@ -79,11 +79,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Database ID of the document to show details of.</param>
         /// <returns>View containing document details.</returns>
-        [RequireGroupPermission(Permission.DocumentsViewMetadata, "id", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult Document(int id)
         {
             var document = GetRepository<Document>().Get(id);
+
+            ValidateCurrentUserCanViewDocument(document);
 
             var builderFactory = new DocumentViewModelBuilderFactory();
             var builder = builderFactory.GetBuilder(document);
@@ -91,6 +92,30 @@ namespace Nato.Cms.App.Web.Controllers
                 GetSharePointContext(), MembershipService, ProfileService, UnitOfWork, Logger);
 
             return View(builder.ViewName, viewModel);
+        }
+
+        /// <summary>
+        /// Checks that the current user has the correct permission to view a documents details. Throws if they do not.
+        /// </summary>
+        /// <param name="document">The document the user is attempting to view.</param>
+        private void ValidateCurrentUserCanViewDocument(Document document)
+        {
+            var requiredPermission = default(Permission);
+            if (document is ChangeProposal)
+            {
+                requiredPermission = Permission.ChangeProposalViewPublished;
+            }
+            else
+            {
+                requiredPermission = Permission.DocumentsViewMetadata;
+            }
+
+            if (!CurrentUserHasGroupPermission(document.SubmittedTo(), requiredPermission))
+            {
+                throw new MissingPermissionException(string.Format(
+                    "User ID: {0} does not have the required permission to view document {1} ({2}).",
+                    GetCurrentUser().CmsUser.Id, document.Id, document.Type.n));
+            }
         }
 
         /// <summary>
