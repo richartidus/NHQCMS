@@ -37,6 +37,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly ILogger m_logger;
 
         /// <summary>
+        /// Service to use for checking document and user permissions.
+        /// </summary>
+        private readonly IPermissionChecker m_permissionChecker;
+
+        /// <summary>
         /// Creates a new instance of DocumentLoader.
         /// </summary>
         /// <param name="context">The SharePoint context to use for SP operations.</param>
@@ -49,6 +54,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context = context;
             m_unitOfWork = unitOfWork;
             m_logger = logger;
+            m_permissionChecker = new PermissionChecker(
+                unitOfWork.GetRepository<GlobalPermission>(), unitOfWork.GetRepository<AccountPermission>());
         }
 
         /// <summary>
