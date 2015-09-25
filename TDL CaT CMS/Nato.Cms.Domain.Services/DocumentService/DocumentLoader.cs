@@ -84,38 +84,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>List of revisions without revisions that the user cannot view.</returns>
         private IEnumerable<Revision> FilterUnpublishedRevisionByPermission(IEnumerable<Revision> unpublishedRevisions, SystemUser user, CmsGroup group)
         {
-            var viewableTypes = GetViewableDraftTypesForUser(user, group);
-            return unpublishedRevisions.Where(revision => viewableTypes.Contains(revision.Document.GetType().BaseType));
-        }
-
-        /// <summary>
-        /// Gets a list of document types that a user has permission to view the drafts of.
-        /// </summary>
-        /// <param name="user">The user to get the list of types for.</param>
-        /// <param name="group">The group the documents belong to and the user needs permission within.</param>
-        /// <returns>List of types that the user can view the drafts of.</returns>
-        private IEnumerable<Type> GetViewableDraftTypesForUser(SystemUser user, CmsGroup group)
-        {
-            var permissionChecker = new PermissionChecker(
-                m_unitOfWork.GetRepository<GlobalPermission>(), m_unitOfWork.GetRepository<AccountPermission>());
             var groupAccount = user.GetAccountForGroup(group);
-
-            var types = new List<Type>();
-
-            if (permissionChecker.HasPermission(groupAccount, Permission.ChangeProposalViewDraft))
-            {
-                types.Add(typeof(ChangeProposal));
-            }
-            if (permissionChecker.HasPermission(groupAccount, Permission.ChangeProposalCommentSheetsGenerateEditDraft))
-            {
-                types.Add(typeof(CommentSheet));
-            }
-            if (permissionChecker.HasPermission(groupAccount, Permission.DocumentsViewDraftDocuments))
-            {
-                types.Add(typeof(Paper));
-            }
-
-            return types;
+            var usersGroupPermissions = m_permissionChecker.GetAllAccountPermissions(groupAccount);
+            return unpublishedRevisions.Where(revision => usersGroupPermissions.Contains(revision.Document.ViewDraftMetadataPermission));
         }
 
         /// <summary>
