@@ -9,23 +9,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
-{
-    public class InvalidAccountStatusException : Exception
-    {
-        /// <summary>
-        /// Exception thrown when an account is not the correct status for the action being performed.
-        /// </summary>
-        public InvalidAccountStatusException(string message) : base(message) { }
-    }
-
-    public class NoNotificationUsersException : Exception
-    {
-        /// <summary>
-        /// Exception thrown if there are no users to notify.
-        /// </summary>
-        public NoNotificationUsersException(string message) : base(message) { }
-    }
-
+{   
     /// <summary>
     /// Base work flow that contains common logic to all work flows.
     /// </summary>
