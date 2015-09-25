@@ -197,8 +197,8 @@ namespace Nato.Cms.App.Web.Controllers
             var changeProposals = GetRepository<ChangeProposal>()
                .Get(cp => cp.Revisions.FirstOrDefault().Meeting.Group.Id == meeting.Group.Id &&
                    cp.Revisions.Where(revision => revision.Status == RevisionStatus.Approved && revision.ApprovedDate <= meeting.End).FirstOrDefault() != null &&
-                   cp.Movements.Where(m=>m.MovedTime<= meeting.End).OrderByDescending(m => m.MovedTime).ThenByDescending(m => m.Section.MovementOrder).FirstOrDefault().Section.VoteFrom)
-                   .OrderBy(cp=>cp.DocumentNumber);
+                   cp.Movements.Where(m => m.MovedTime <= meeting.End).OrderByDescending(m => m.MovedTime).ThenByDescending(m => m.Section.MovementOrder).FirstOrDefault().Section.VoteFrom)
+                   .OrderBy(cp => cp.DocumentNumber);
 
             var listOfStandards = new List<MovementRecordStandardDocumentViewModel>();
             var listOfMultiDocuments = new List<int>();
