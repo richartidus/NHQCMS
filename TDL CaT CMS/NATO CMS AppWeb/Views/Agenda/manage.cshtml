@@ -234,8 +234,7 @@
         };
         $.post('@Url.Action("DeleteMeetingActionItem", "ActionItem")', data, function (response) {
             if (response.Success) {
-                //GetActionItems('@Model.MeetingId', $('#dropDownAgenda :selected').val());
-                RenderAction($('select[name="Agenda_Items"]').val());
+                GetActionItems();
             };
         });
     });
