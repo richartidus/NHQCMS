@@ -99,7 +99,7 @@ namespace Nato.Cms.Domain.Services.PermissionService
         {
             return Enum.GetValues(typeof (Permission))
                 .Cast<Permission>()
-                .Where(permission => AccountHasPermission(account, permission));
+                .Where(permission => HasPermission(account, permission));
         }
     }
 }
