@@ -557,16 +557,6 @@ namespace Nato.Cms.App.Web.Controllers
                 .OrderBy(classification => classification.Name), "Id", "Name");
             return classificationsList;
         }
-                
-        /// <summary>
-        /// Gets a SelectList of releasabilities ordered by display name.
-        /// </summary>
-        /// <returns>SelectList of releasabilities ordered by name.</returns>
-        private SelectList GetReleasabilitiesSelectList()
-        {
-            var releasabilitiesList = BuildSelectListFromReleasabilities(GetRepository<Releasability>().GetDisplayableReleasabilities());
-            return releasabilitiesList;
-        }
 
         /// <summary>
         /// Gets the select list of releasabilties relevant to document
@@ -578,19 +568,6 @@ namespace Nato.Cms.App.Web.Controllers
             var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
             return releasabilityHelper.GetReleasabilitiesSelectListForDocument(document);
         }
-
-        /// <summary>
-        /// Builds a select list from the provided releasabilties
-        /// </summary>
-        /// <param name="releasabilities">Releasabilties to create select list for</param>
-        /// <returns></returns>
-        private SelectList BuildSelectListFromReleasabilities(IEnumerable<Releasability> releasabilities)
-        {
-            var releasabilitiesList = new SelectList(releasabilities
-                .OrderBy(releasability => releasability.DisplayName), "Id", "DisplayName");
-            return releasabilitiesList;
-        }
-
 
         /// <summary>
         /// Checks the draft revision of a document out of SharePoint to the current user.
