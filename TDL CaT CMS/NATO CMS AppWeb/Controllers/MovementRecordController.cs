@@ -194,15 +194,11 @@ namespace Nato.Cms.App.Web.Controllers
                 .Get(s => s.Name == "B" || s.Name == "C" || s.Name == "D" || s.Name == "E" || s.Name == "H")
                 .Select(s => s.Id);
 
-            //get change proposals from previous meeting where the last movement in meeting period is not F
-            var changeProposals = GetRepository<Movement>()
-                .Get(movement => movement.Meeting.Id == previousMeeting.Id)
-                .GroupBy(movement => movement.ChangeProposal.Id)
-                .Select(eh => eh.OrderByDescending(wuh => wuh.MovedTime)
-                .FirstOrDefault())
-                .Where(movement => validSectionIds.Contains(movement.Section.Id))
-                .Select(movement => movement.ChangeProposal)
-                .OrderBy(heh => heh.DocumentNumber);
+            var changeProposals = GetRepository<ChangeProposal>()
+               .Get(cp => cp.Revisions.FirstOrDefault().Meeting.Group.Id == meeting.Group.Id &&
+                   cp.Revisions.Where(revision => revision.Status == RevisionStatus.Approved && revision.ApprovedDate <= meeting.End).FirstOrDefault() != null &&
+                   cp.Movements.Where(m=>m.MovedTime<= meeting.End).OrderByDescending(m => m.MovedTime).ThenByDescending(m => m.Section.MovementOrder).FirstOrDefault().Section.VoteFrom)
+                   .OrderBy(cp=>cp.DocumentNumber);
 
             var listOfStandards = new List<MovementRecordStandardDocumentViewModel>();
             var listOfMultiDocuments = new List<int>();
