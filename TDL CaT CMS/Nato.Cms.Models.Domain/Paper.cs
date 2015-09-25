@@ -17,8 +17,8 @@ namespace Nato.Cms.Models.Domain
         public Paper(string documentNumberBase, DocumentOwner originator, PaperDocumentType type,
             int id = default(int))
             : base(documentNumberBase, originator, type, id)
-        {            
-            
+        {
+
         }
 
         /// <summary>
@@ -67,10 +67,14 @@ namespace Nato.Cms.Models.Domain
         /// <returns>Document number</returns>
         protected override string GetDocumentNumberForRevision(int revisionNumber)
         {
-            var documentNumber = string.Format("{0}-{1}", DocumentNumberBase, Title);
+            string documentNumber;
             if (revisionNumber > 0)
             {
-                documentNumber = string.Format("{0}-R{1}", documentNumber, revisionNumber);
+                documentNumber = string.Format("{0}-R{1}-{2}", DocumentNumberBase, revisionNumber, Title);
+            }
+            else
+            {
+                documentNumber = string.Format("{0}-{1}", DocumentNumberBase, Title);
             }
 
             return documentNumber;
