@@ -26,12 +26,19 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         private readonly Permission m_requiredPermission;
 
         /// <summary>
+        /// Logger to write log messages to.
+        /// </summary>
+        private readonly ILogger m_logger;
+
+        /// <summary>
         /// Requires a user's TDL CaT account to have a permission.
         /// </summary>
+        /// <param name="logger">Logger to write messages to.</param>
         /// <param name="requiredPermission">The permission the users group account requires.</param>
-        public RequireTdlCatPermissionFilter(Permission requiredPermission)
+        public RequireTdlCatPermissionFilter(ILogger logger, Permission requiredPermission)
         {
             m_requiredPermission = requiredPermission;
+            m_logger = logger;
         }
 
         /// <summary>
@@ -60,12 +67,12 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             }
             catch (MissingPermissionException exception)
             {
-                kernel.Get<ILogger>().Fatal(exception.Message);
+                m_logger.Fatal(exception.Message);
                 filterContext.Result = GetAccessDeniedResult();
             }
             catch (GroupAccountNotFoundException exception)
             {
-                kernel.Get<ILogger>().Fatal(exception.Message);
+                m_logger.Fatal(exception.Message);
                 filterContext.Result = GetAccessDeniedResult();
             }
         }
