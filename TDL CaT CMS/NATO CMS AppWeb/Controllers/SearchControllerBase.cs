@@ -44,13 +44,20 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
+        /// Method that runs before actions run.
+        /// Should have permission attributes or code that checks the user has permission for the type of search.
+        /// </summary>
+        protected abstract void PermissionCheck(int groupId);
+
+        /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>
        [GroupSideBar("groupId")]
-        [RequireGroupPermission(Permission.DocumentsSearch, "groupId")]
-        public ActionResult Search(int groupId)
+        public  ActionResult Search(int groupId)
         {
+            PermissionCheck(groupId);
+            
             SetGroup(groupId);
             BuildViewModel();
             return View(MainSearchViewName,ViewModel);
@@ -133,9 +140,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// 
         /// </summary>
         /// <returns></returns>
-        [RequireGroupPermission(Permission.DocumentsSearch, "GroupId")]
         public PartialViewResult GetResults(TViewModel criteria)
         {
+            PermissionCheck(criteria.GroupId);
+
             ViewModel = criteria;
             SetGroup(criteria.GroupId);
             
