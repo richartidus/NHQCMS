@@ -223,6 +223,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// The permission required to view published revisions.
+        /// </summary>
+        public override Permission ViewPublishedRevision
+        {
+            get { return Permission.ChangeProposalViewPublished; }
+        }
+
+        /// <summary>
         /// Determines the revision number for a given revision
         /// </summary>
         /// <param name="revisionNumber"></param>

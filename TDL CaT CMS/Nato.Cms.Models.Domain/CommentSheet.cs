@@ -84,6 +84,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Permission required to view published revisions.
+        /// </summary>
+        public override Permission ViewPublishedRevision
+        {
+            get { return Permission.ChangeProposalCommentSheetViewPublished; }
+        }
+
+        /// <summary>
         /// Gets document number of comment sheet for a specified revision
         /// </summary>
         /// <param name="revisionNumber">Revision number</param>

@@ -157,6 +157,12 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: View Drafts")]
         ChangeProposalCommentSheetViewDraft = 407,
+
+        /// <summary>
+        /// Change Proposal Comment Sheets: View Published Revisions
+        /// </summary>
+        [Display(Name = "Change Proposal Comment Sheets: View Published Revisions")]
+        ChangeProposalCommentSheetViewPublished = 408,
         #endregion
 
         #region Documents

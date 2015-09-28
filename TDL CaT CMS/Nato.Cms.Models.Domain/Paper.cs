@@ -102,6 +102,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// The permission required to view published documents.
+        /// </summary>
+        public override Permission ViewPublishedRevision
+        {
+            get { return Permission.DocumentsViewPublishedDocuments; }
+        }
+
+        /// <summary>
         /// Returns the document number for a specific revision
         /// </summary>
         /// <param name="revisionNumber">Revision number</param>
