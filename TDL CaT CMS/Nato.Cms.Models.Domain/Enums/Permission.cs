@@ -7,6 +7,26 @@ namespace Nato.Cms.Models.Domain.Enums
     /// </summary>
     public enum Permission
     {
+        #region Calendar
+        /// <summary>
+        /// Calendar: View Calendar
+        /// </summary>
+        [Display(Name = "Calendar: View Calendar")]
+        CalendarView = 100,
+
+        /// <summary>
+        /// Calendar: Edit Calendar
+        /// </summary>
+        [Display(Name = "Calendar: Edit Calendar")]
+        CalendarEdit = 101,
+
+        /// <summary>
+        /// Calendar: Access and View Calendar Details (Meta data only)
+        /// </summary>
+        [Display(Name = "Calendar: Access and View Calendar Details (Meta data only)")]
+        CalendarAccessViewMetadata = 102,
+        #endregion
+
         #region Submissions
         /// <summary>
         /// Submissions: View Submission Log
