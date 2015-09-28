@@ -68,6 +68,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// The permission required to check out a draft revision.
+        /// </summary>
+        public override Permission CheckOutDraftPermission
+        {
+            get { return Permission.ChangeProposalCommentSheetCheckOutDraft; }
+        }
+
+        /// <summary>
         /// Gets document number of comment sheet for a specified revision
         /// </summary>
         /// <param name="revisionNumber">Revision number</param>
