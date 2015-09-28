@@ -106,11 +106,11 @@ namespace Nato.Cms.App.Web.Controllers
             movementRecordElement.SetAttributeValue("MeetingNumber", GetRepository<Meeting>().Get(m => m.Id == movementRecord.CurrentMeetingId).FirstOrDefault().Number);
 
             //process single documents
-            foreach (var documentStandardName in movementRecord.documentStandardName)
+            foreach (var documentStandardName in movementRecord.DocumentStandardName)
             {
                 var singleDocumentChangeProposal = new XElement("SingleDocument", new XElement("DocumentStandardName", documentStandardName.Name));
 
-                foreach (var singleDocument in movementRecord.SDChangeProposals)
+                foreach (var singleDocument in movementRecord.SingleDocumentChangeProposals)
                 {
                     if (documentStandardName.Name == singleDocument.ConfigurationItemName)
                     {
@@ -138,7 +138,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var multiDocumentChangeProposal = new XElement("MultiDocument", new XElement("MultiLinkNumber", multiDocumentNumber));
 
-                foreach (var multiDocument in movementRecord.MDChangeProposals)
+                foreach (var multiDocument in movementRecord.MultiDocumentGroups)
                 {
                     if (multiDocument.MDNumber == multiDocumentNumber)
                     {
@@ -175,12 +175,12 @@ namespace Nato.Cms.App.Web.Controllers
             var meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
             var filterDate = new DateTime(2011, 10, 16);
             var viewModel = new MovementRecordViewModel();
-            viewModel.MDChangeProposals = new List<MovementRecordChangeProposalItemViewModel>();
-            viewModel.SDChangeProposals = new List<MovementRecordChangeProposalItemViewModel>();
+            viewModel.MultiDocumentGroups = new List<MovementRecordChangeProposalItemViewModel>();
+            viewModel.SingleDocumentChangeProposals = new List<MovementRecordChangeProposalItemViewModel>();
             viewModel.Meetings = GetMeetingsSinceGivenTime(filterDate, meeting.Group.Id);
             viewModel.CurrentMeetingId = id;
             viewModel.DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name + " Meeting Change Proposal Movement Record";
-            GetPreviousMeeting(meeting);
+            
             PopulateMovementRecord(viewModel, GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault());
             return viewModel;
         }
@@ -189,10 +189,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
 
             var previousMeeting = GetPreviousMeeting(meeting);
-
-            var validSectionIds = GetRepository<Section>()
-                .Get(s => s.Name == "B" || s.Name == "C" || s.Name == "D" || s.Name == "E" || s.Name == "H")
-                .Select(s => s.Id);
 
             var changeProposals = GetRepository<ChangeProposal>()
                .Get(cp => cp.Revisions.FirstOrDefault().Meeting.Group.Id == meeting.Group.Id &&
@@ -273,7 +269,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var group = changeProposal.ChangeProposalGroup as MultiDocumentGroup;
                 if (group != null)
                 {
-                    viewModel.MDChangeProposals.Add(changeProposalViewModel);
+                    viewModel.MultiDocumentGroups.Add(changeProposalViewModel);
                     listOfMultiDocuments.Add(group.Number);
                     changeProposalViewModel.MDNumber = group.Number;
                     //add the other 
@@ -297,7 +293,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 else //not a multi document
                 {
-                    viewModel.SDChangeProposals.Add(changeProposalViewModel);
+                    viewModel.SingleDocumentChangeProposals.Add(changeProposalViewModel);
 
                     var document = new MovementRecordStandardDocumentViewModel
                     {
@@ -310,7 +306,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                 }
             }
-            viewModel.documentStandardName = listOfStandards.OrderBy(s => s.CiOrder).ToList();
+            viewModel.DocumentStandardName = listOfStandards.OrderBy(s => s.CiOrder).ToList();
             listOfMultiDocuments = new HashSet<int>(listOfMultiDocuments).ToList();
             viewModel.MultiDocumentNumbers = listOfMultiDocuments;
             viewModel.MultiDocumentNumbers.Sort(); //sort the multi document numbers
@@ -397,8 +393,6 @@ namespace Nato.Cms.App.Web.Controllers
                 .ThenByDescending(m => m.Section.MovementOrder)
                 .FirstOrDefault();
         }
-
-
 
         /// <summary>
         /// Generates the meeting numbers.
