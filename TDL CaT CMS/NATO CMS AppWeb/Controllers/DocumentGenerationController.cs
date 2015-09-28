@@ -68,7 +68,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
-        [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "id")]
+        [RequireUserInGroup("id")]
         public JsonResult GetSupportedDocumentTypesForGroup(int id)
         {
             var group = GetRepository<Group>().Get(id);
