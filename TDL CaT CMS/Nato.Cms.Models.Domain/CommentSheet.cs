@@ -98,11 +98,11 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Permission required to publish a draft revision.
+        /// Permission required to publish or reject a draft revision.
         /// </summary>
-        public override Permission PublishPermission
+        public override Permission PublishRejectPermission
         {
-            get { return Permission.ChangeProposalCommentSheetPublish; }
+            get { return Permission.ChangeProposalCommentSheetPublishReject; }
         }
 
         /// <summary>

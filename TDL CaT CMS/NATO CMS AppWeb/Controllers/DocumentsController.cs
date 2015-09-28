@@ -942,7 +942,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var documentPublishing = GetRepository<Document>().Get(id);
 
-            ValidateCurrentUserHasDocumentPermissionFromProperty(documentPublishing, document => document.PublishPermission);
+            ValidateCurrentUserHasDocumentPermissionFromProperty(documentPublishing, document => document.PublishRejectPermission);
 
             var documentWorkflow = DocumentWorkflowFactory.GetDocumentWorkflow(GetSharePointContext(), UnitOfWork, Logger, documentPublishing);
             documentWorkflow.Publish();
@@ -961,7 +961,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to document details with outcome in TempData.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireGroupPermission(Permission.DocumentsPublishDocuments, "Id", GroupIdSource.DocumentId)]
         public PartialViewResult RejectDraft(DraftRejectionViewModel model)
         {
             var result = default(PartialViewResult);
@@ -976,6 +975,8 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     var draftToReject = GetRepository<Document>().Get(model.Id).GetUnpublishedRevision();
+
+                    ValidateCurrentUserHasDocumentPermissionFromProperty(draftToReject.Document, document => document.PublishRejectPermission);
 
                     draftToReject.SetToDraft();
                     GetRepository<Revision>().Save(draftToReject);

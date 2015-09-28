@@ -117,9 +117,9 @@ namespace Nato.Cms.Models.Domain
         public abstract Permission RequestPublishPermission { get; }
 
         /// <summary>
-        /// The permission required to publish a draft revision.
+        /// The permission required to publish or reject a draft revision.
         /// </summary>
-        public abstract Permission PublishPermission { get; }
+        public abstract Permission PublishRejectPermission { get; }
 
         /// <summary>
         /// EF constructor

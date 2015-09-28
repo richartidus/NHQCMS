@@ -28,7 +28,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
             var permissionChecker = new PermissionChecker(mockGlobalPermissionRepository, mockAccountPermissionRepository);
             try
             {
-                permissionChecker.RequirePermission(testAccount, Permission.ChangeProposalPublish);
+                permissionChecker.RequirePermission(testAccount, Permission.ChangeProposalPublishReject);
                 Assert.Fail("Permission exception not thrown.");
             }
             catch (MissingPermissionException) { } //Expected exception
@@ -106,7 +106,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
 
             var permissionChecker = new PermissionChecker(mockGlobalPermissionRepository, mockAccountPermissionRepository);
             
-            Assert.IsFalse(permissionChecker.HasPermission(testAccount, Permission.ChangeProposalPublish));
+            Assert.IsFalse(permissionChecker.HasPermission(testAccount, Permission.ChangeProposalPublishReject));
         }
 
         /// <summary>

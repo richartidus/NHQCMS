@@ -117,11 +117,11 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The permission required to publish draft documents.
+        /// The permission required to publish or reject draft documents.
         /// </summary>
-        public override Permission PublishPermission
+        public override Permission PublishRejectPermission
         {
-            get { return Permission.DocumentsPublishDocuments; }
+            get { return Permission.DocumentsPublishReject; }
         }
 
         /// <summary>

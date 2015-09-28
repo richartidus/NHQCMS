@@ -43,12 +43,6 @@ namespace Nato.Cms.Models.Domain.Enums
         ChangeProposalSearch = 300,
 
         /// <summary>
-        /// Change Proposals: Raise/Edit Draft Change Proposals
-        /// </summary>
-        [Display(Name = "Change Proposals: Raise/Edit Draft Change Proposals")]
-        ChangeProposalRaiseEditDraft = 301,
-
-        /// <summary>
         /// Change Proposals: View Draft Change Proposals
         /// </summary>
         [Display(Name = "Change Proposals: View Draft Change Proposals")]
@@ -61,16 +55,10 @@ namespace Nato.Cms.Models.Domain.Enums
         ChangeProposalViewPublished = 303,
 
         /// <summary>
-        /// Change Proposals: Delete Own Draft Change Proposals
+        /// Change Proposals: Publish or Reject Change Proposals
         /// </summary>
-        [Display(Name = "Change Proposals: Delete Own Draft Change Proposals")]
-        ChangeProposalDeleteOwnDraft = 304,
-
-        /// <summary>
-        /// Change Proposals: Publish/Submit Change Proposals
-        /// </summary>
-        [Display(Name = "Change Proposals: Publish/Submit Change Proposals")]
-        ChangeProposalPublish = 305,
+        [Display(Name = "Change Proposals: Publish or Reject Change Proposals")]
+        ChangeProposalPublishReject = 305,
 
         /// <summary>
         /// Change Proposals: Manage Configuration Items
@@ -123,16 +111,10 @@ namespace Nato.Cms.Models.Domain.Enums
         ChangeProposalCommentSheetGenerate = 400,
 
         /// <summary>
-        /// Change Proposal Comment Sheets: Publish/Submit Change Proposal Comment Sheets
+        /// Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets
         /// </summary>
-        [Display(Name = "Change Proposal Comment Sheets: Publish/Submit Change Proposal Comment Sheets")]
-        ChangeProposalCommentSheetPublish = 401,
-
-        /// <summary>
-        /// Change Proposal Comment Sheets: View Change Proposal Comment Sheets
-        /// </summary>
-        [Display(Name = "Change Proposal Comment Sheets: View Change Proposal Comment Sheets")]
-        ChangeProposalCommentSheetView = 402,
+        [Display(Name = "Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets")]
+        ChangeProposalCommentSheetPublishReject = 401,
 
         /// <summary>
         /// Change Proposal Comment Sheets: View Published Metadata
@@ -203,10 +185,10 @@ namespace Nato.Cms.Models.Domain.Enums
         DocumentsCreateDraftDocuments = 503,
 
         /// <summary>
-        /// Documents: Publish/Submit Documents
+        /// Documents: Publish or Reject Documents
         /// </summary>
-        [Display(Name = "Documents: Publish/Submit Documents")]
-        DocumentsPublishDocuments = 504,
+        [Display(Name = "Documents: Publish or Reject Documents")]
+        DocumentsPublishReject = 504,
 
         /// <summary>
         /// Documents: View Agenda
