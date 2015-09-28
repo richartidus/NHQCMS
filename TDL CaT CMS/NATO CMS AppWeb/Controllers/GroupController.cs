@@ -304,7 +304,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the group</param>
         /// <returns>Landing page of the group</returns>
-        [RequireGroupPermission(Permission.GroupsViewInformation, "id")]
+        [RequireUserInGroup("id")]
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
