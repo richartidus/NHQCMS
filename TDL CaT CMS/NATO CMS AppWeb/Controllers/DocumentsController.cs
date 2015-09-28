@@ -322,7 +322,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the Change Proposal the comment sheet is for.</param>
         /// <returns>Form to create a comment sheet.</returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.ChangeProposalCommentSheetGenerateEditDraft, "id", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult NewComment(int id)
         {
@@ -330,19 +329,21 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var document = GetRepository<ChangeProposal>().Get(id);
+                var changeProposal = GetRepository<ChangeProposal>().Get(id);
 
-                if (!document.SubmittedTo().HasCurrentMeeting)
+                ValidateCurrentUserHasDocumentPermission(changeProposal, Permission.ChangeProposalCommentSheetGenerate);
+
+                if (!changeProposal.SubmittedTo().HasCurrentMeeting)
                 {
                     throw new NoCurrentMeetingException();
                 }
 
                 var viewModel = new NewCommentViewModel
                 {
-                    DocumentId = document.Id,
-                    ClassificationId = document.Classification.Id,                    
+                    DocumentId = changeProposal.Id,
+                    ClassificationId = changeProposal.Classification.Id,                    
                 };
-                PopulateNewCommentViewModelFields(viewModel, document);
+                PopulateNewCommentViewModelFields(viewModel, changeProposal);
 
                 result = View("NewComment", viewModel);
             }
@@ -369,7 +370,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details to use to create the comment sheet.</param>
         /// <returns>Redirect to created comment sheet, or error with form on failure.</returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.ChangeProposalCommentSheetGenerateEditDraft, "DocumentId", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         [ValidateAntiForgeryToken]
         public ActionResult NewComment(NewCommentViewModel model)
@@ -380,6 +380,8 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 changeProposal = GetRepository<ChangeProposal>().Get(model.DocumentId);
+
+                ValidateCurrentUserHasDocumentPermission(changeProposal, Permission.ChangeProposalCommentSheetGenerate);
 
                 if (!ModelState.IsValid)
                 {
@@ -419,7 +421,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the Change Proposal Group the comment sheet is for.</param>
         /// <returns>Form to create a comment sheet.</returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.ChangeProposalCommentSheetGenerateEditDraft, "id", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult NewMultiLinkComment(int id)
         {
@@ -428,6 +429,8 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var changeProposalGroup = GetRepository<ChangeProposalGroupBase>().Get(id);
+
+                ValidateCurrentUserHasDocumentPermission(changeProposalGroup.ChangeProposals.First(), Permission.ChangeProposalCommentSheetGenerate);
 
                 if (!changeProposalGroup.ChangeProposals.First().SubmittedTo().HasCurrentMeeting)
                 {
@@ -467,7 +470,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details to use to create the comment sheet.</param>
         /// <returns>Redirect to created comment sheet, or error with form on failure.</returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.ChangeProposalCommentSheetGenerateEditDraft, "MultiLinkGroupId", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         [ValidateAntiForgeryToken]
         public ActionResult NewMultiLinkComment(NewMultiLinkCommentViewModel model)
@@ -478,6 +480,8 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 changeProposalGroup = GetRepository<ChangeProposalGroupBase>().Get(model.MultiLinkGroupId);
+
+                ValidateCurrentUserHasDocumentPermission(changeProposalGroup.ChangeProposals.First(), Permission.ChangeProposalCommentSheetGenerate);
 
                 if (!ModelState.IsValid)
                 {
