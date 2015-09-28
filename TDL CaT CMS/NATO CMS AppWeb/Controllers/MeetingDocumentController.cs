@@ -76,10 +76,10 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroup("id", GroupIdSource.GroupId)]
         public ActionResult RecordOfMeetingByGroup(int id)
         {
-            var meetings = GetRepository<Group>().Get(id).Meetings;
-            if (meetings.Any())
+            var group = GetRepository<Group>().Get(id);
+            if (group.Meetings.Any())
             {
-                var defaultMeeting = meetings
+                var defaultMeeting = group.Meetings
                     .OrderByDescending(m => m.Start)
                     .Where(m => m.Status == MeetingStatus.Closed || m.Status == MeetingStatus.Open)
                     .FirstOrDefault();
@@ -89,7 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var errorView = new ErrorAlertView();
                 errorView.Message= "There are no open or closed meetings";
-                errorView.Title = "Nothing to display";
+                errorView.Title = String.Concat("Nothing to display for group ", group.Name);
                 return errorView.ErrorViewResult;
             }
         }
