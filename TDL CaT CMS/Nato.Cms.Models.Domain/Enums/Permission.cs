@@ -245,6 +245,12 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Voting: Vote on Change Proposals")]
         VotingVoteOnChangeProposals = 601,
+
+        /// <summary>
+        /// Voting: View Voting Results
+        /// </summary>
+        [Display(Name = "Voting: View Voting Results")]
+        VotingViewResults = 602,
         #endregion
 
         #region NTDLIP

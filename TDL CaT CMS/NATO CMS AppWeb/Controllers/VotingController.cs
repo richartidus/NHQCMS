@@ -94,7 +94,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// If the group does not exist, a HttpNotFound is delivered
         /// </summary>
         /// <param name="groupId">Group to show voting results for</param>
-        [RequireGroupPermission(Permission.VotingManagePeriods, "groupId")]
+        [RequireGroupPermission(Permission.VotingViewResults, "groupId")]
         [GroupSideBar("groupId")]
         public ActionResult VotingResults(int groupId)
         {
