@@ -95,6 +95,12 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Change Proposals: View Draft Metadata")]
         ChangeProposalViewDraftMetadata = 309,
+
+        /// <summary>
+        /// Change Proposals: New Revision
+        /// </summary>
+        [Display(Name = "Change Proposals: New Revision")]
+        ChangeProposalNewRevision = 310,
         #endregion
 
         #region Change Proposal Comment Sheets
@@ -127,6 +133,12 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: View Draft Metadata")]
         ChangeProposalCommentSheetViewDraftMetadata = 404,
+
+        /// <summary>
+        /// Change Proposal Comment Sheets: Raise New Revision
+        /// </summary>
+        [Display(Name = "Change Proposal Comment Sheets: Raise New Revision")]
+        ChangeProposalCommentSheetNewRevision = 405,
         #endregion
 
         #region Documents
@@ -195,6 +207,12 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Documents: View Document Draft Metadata")]
         DocumentsViewDraftMetadata = 510,
+
+        /// <summary>
+        /// Documents: Raise New Revision
+        /// </summary>
+        [Display(Name = "Documents: Raise New Revision")]
+        DocumentsRaiseNewRevision = 511,
         #endregion
 
         #region Voting

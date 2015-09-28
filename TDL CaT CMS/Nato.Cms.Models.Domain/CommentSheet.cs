@@ -60,6 +60,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Permission required to raise a new comment sheet revision.
+        /// </summary>
+        public override Permission NewRevisionPermission
+        {
+            get { return Permission.ChangeProposalCommentSheetNewRevision; }
+        }
+
+        /// <summary>
         /// Gets document number of comment sheet for a specified revision
         /// </summary>
         /// <param name="revisionNumber">Revision number</param>

@@ -199,6 +199,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Permission required to raise a new change proposal revision.
+        /// </summary>
+        public override Permission NewRevisionPermission
+        {
+            get { return Permission.ChangeProposalNewRevision; }
+        }
+
+        /// <summary>
         /// Determines the revision number for a given revision
         /// </summary>
         /// <param name="revisionNumber"></param>

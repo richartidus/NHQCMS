@@ -78,6 +78,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// The permission required to raise a new revision.
+        /// </summary>
+        public override Permission NewRevisionPermission
+        {
+            get { return Permission.DocumentsRaiseNewRevision; }
+        }
+
+        /// <summary>
         /// Returns the document number for a specific revision
         /// </summary>
         /// <param name="revisionNumber">Revision number</param>

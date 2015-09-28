@@ -92,6 +92,11 @@ namespace Nato.Cms.Models.Domain
         public abstract Permission ViewDraftMetadataPermission { get; }
 
         /// <summary>
+        /// The permission required to create a new revision.
+        /// </summary>
+        public abstract Permission NewRevisionPermission { get; }
+
+        /// <summary>
         /// EF constructor
         /// </summary>
         protected Document()
