@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
@@ -30,6 +31,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
        /// <returns>View for managing data links</returns>
         [HttpGet]
         [TdlCatGroupSideBar()]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult Manage()
         {
             var dataLinkRepository = GetRepository<DataLink>();
@@ -53,7 +55,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="dataLinkId">Id of the data link to be edited</param>
         /// <returns></returns>
         [HttpGet]
-        [RequireUserInTdlCat()]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         [TdlCatGroupSideBar()]
         public ActionResult Edit(int dataLinkId)
         {
@@ -65,7 +67,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         [HttpPost]
-        [RequireUserInTdlCat()]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult Edit(DataLinkViewModel model)
         {
             var returnView = default(ActionResult);
@@ -87,7 +89,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">Model containing data required to delete data link</param>
         /// <returns>Manage view</returns>
         [HttpPost]
-        [RequireUserInTdlCat()]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult Delete(DataLinkViewModel model)
         {
             var dataLinkRepo = GetRepository<DataLink>();
@@ -100,7 +102,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <returns>View for the adding of a new data link</returns>
         [HttpGet]
-        [RequireUserInTdlCat()]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         [TdlCatGroupSideBar()]
         public ActionResult Add()
         {
@@ -114,7 +116,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">Model to save to the database</param>
         /// <returns></returns>
         [HttpPost]
-        [RequireUserInTdlCat()]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult Add(DataLinkViewModel model)
         {
             var returnView = default(ActionResult);
