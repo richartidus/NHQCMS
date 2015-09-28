@@ -1,5 +1,3 @@
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain
