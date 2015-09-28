@@ -600,7 +600,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var documentCheckingOut = GetRepository<Document>().Get(id);
 
-                ValidateCurrentUserHasDocumentPermissionFromProperty(documentCheckingOut, document => document.CheckOutDraftPermission);
+                ValidateCurrentUserHasDocumentPermissionFromProperty(documentCheckingOut, document => document.CheckOutInDraftPermission);
 
                 var currentUser = GetCurrentUser();
 
@@ -655,7 +655,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var documentDiscarding = GetRepository<Document>().Get(id);
 
-                ValidateCurrentUserHasDocumentPermissionFromProperty(documentDiscarding, document => document.CheckOutDraftPermission);
+                ValidateCurrentUserHasDocumentPermissionFromProperty(documentDiscarding, document => document.CheckOutInDraftPermission);
 
                 var currentUser = GetCurrentUser();
 
@@ -791,8 +791,11 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var document = GetRepository<Document>().Get(model.Id);
-                var revision = document.GetUnpublishedRevision();
+                var documentCheckingIn = GetRepository<Document>().Get(model.Id);
+
+                ValidateCurrentUserHasDocumentPermissionFromProperty(documentCheckingIn, document => document.CheckOutInDraftPermission);
+
+                var revision = documentCheckingIn.GetUnpublishedRevision();
 
                 if (revision == null)
                 {
@@ -801,7 +804,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 if (
                     !DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group,
-                        document.Originator))
+                        documentCheckingIn.Originator))
                 {
                     throw new UnauthorizedAccessException(
                         "User does not have the correct permissions to check in the draft.");
@@ -817,7 +820,7 @@ namespace Nato.Cms.App.Web.Controllers
                     UnitOfWork, GetCurrentUser());
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
-                notificationService.NotifyDraftCheckedIn(document, GetCurrentUser());
+                notificationService.NotifyDraftCheckedIn(documentCheckingIn, GetCurrentUser());
 
                 TempData["CheckInSuccess"] = true;
                 result = RedirectToAction("Document", new { id = model.Id });
