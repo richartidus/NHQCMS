@@ -103,9 +103,17 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The permission required to view published documents.
         /// </summary>
-        public override Permission ViewPublishedRevision
+        public override Permission ViewPublishedRevisionPermission
         {
             get { return Permission.DocumentsViewPublishedDocuments; }
+        }
+
+        /// <summary>
+        /// The permission required to request a draft to be published.
+        /// </summary>
+        public override Permission RequestPublishPermission
+        {
+            get { return Permission.DocumentsRequestPublish; }
         }
 
         /// <summary>

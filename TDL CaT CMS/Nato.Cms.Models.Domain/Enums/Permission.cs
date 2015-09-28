@@ -107,6 +107,12 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Change Proposals: Check Out/In Draft")]
         ChangeProposalCheckOutInDraft = 311,
+
+        /// <summary>
+        /// Change Proposals: Request Publish
+        /// </summary>
+        [Display(Name = "Change Proposals: Request Publish")]
+        ChangeProposalRequestPublish = 312,
         #endregion
 
         #region Change Proposal Comment Sheets
@@ -163,6 +169,12 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: View Published Revisions")]
         ChangeProposalCommentSheetViewPublished = 408,
+
+        /// <summary>
+        /// Change Proposal Comment Sheets: Request Publish
+        /// </summary>
+        [Display(Name = "Change Proposal Comment Sheets: Request Publish")]
+        ChangeProposalCommentSheetRequestPublish = 409,
         #endregion
 
         #region Documents
@@ -243,6 +255,12 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Documents: Check Out/In Draft")]
         DocumentsCheckOutInDraft = 512,
+
+        /// <summary>
+        /// Documents: Request Publish
+        /// </summary>
+        [Display(Name = "Documents: Request Publish")]
+        DocumentsRequestPublish = 513,
         #endregion
 
         #region Voting
