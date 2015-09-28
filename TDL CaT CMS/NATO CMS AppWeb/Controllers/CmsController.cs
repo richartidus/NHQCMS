@@ -11,6 +11,7 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.SharePoint;
 using System.Net;
 using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain.Enums;
 using Group = Nato.Cms.Models.Domain.Group;
@@ -136,6 +137,19 @@ namespace Nato.Cms.App.Web.Controllers
         protected bool CurrentUserHasGroupPermission(Group group, Permission permission)
         {
             return UserHasGroupPermission(GetCurrentUser(), group, permission);
+        }
+
+        /// <summary>
+        /// Requires the current user to have a permission within a group.
+        /// </summary>
+        /// <param name="group">The group the user needs the permission within.</param>
+        /// <param name="permission">The permission that the user must have.</param>
+        /// <exception cref="GroupAccountNotFoundException">Thrown if the user doesn't have an account for the passed group.</exception>
+        /// <exception cref="MissingPermissionException">Thrown if the user doesn't have the permission for the group.</exception>
+        protected void RequireCurrentUserHasGroupPermission(Group group, Permission permission)
+        {
+            var groupAccount = GetCurrentUser().GetAccountForGroup(group);
+            PermissionChecker.RequirePermission(groupAccount, permission);
         }
     }
 }
