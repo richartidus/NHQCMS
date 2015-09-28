@@ -42,6 +42,16 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Code executed before any public actions (in base class) to check permissions.
+        /// </summary>
+        /// <param name="groupId">The database ID of the group the search is for.</param>
+        protected override void PermissionCheck(int groupId)
+        {
+            var group = GetRepository<Group>().Get(groupId);
+            RequireCurrentUserHasGroupPermission(group, Permission.ChangeProposalSearch);
+        }
+
+        /// <summary>
         /// Returns editions for matching id
         /// </summary>
         /// <param name="id"></param>

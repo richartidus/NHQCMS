@@ -37,6 +37,16 @@ namespace Nato.Cms.App.Web.Controllers
             get { return "_PaperResultsPartial"; }
         }
 
+        /// <summary>
+        /// Code executed before any public actions (in base class) to check permissions.
+        /// </summary>
+        /// <param name="groupId">The database ID of the group the search is for.</param>
+        protected override void PermissionCheck(int groupId)
+        {
+            var group = GetRepository<Group>().Get(groupId);
+            RequireCurrentUserHasGroupPermission(group, Permission.DocumentsSearch);
+        }
+
         protected override void PopulateConcreteViewModelSpecificProperties()
         {
             PopulateDocumentTypesSelectList();
