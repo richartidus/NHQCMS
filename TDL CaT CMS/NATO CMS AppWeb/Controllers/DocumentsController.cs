@@ -731,7 +731,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpGet]
-        [RequireGroupPermission(Permission.DocumentsViewPublishedDocuments, "id", GroupIdSource.RevisionId)]
         public ActionResult ViewRevision(int id)
         {
             var result = default(ActionResult);
@@ -739,6 +738,8 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var revision = GetRepository<Revision>().Get(id);
+
+                ValidateCurrentUserHasDocumentPermissionFromProperty(revision.Document, document => document.ViewPublishedRevision);
 
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
                 var documentStream = documentSharePointConnector.GetRevisionStream(revision, GetCurrentUser());
