@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var requestedDocument = GetRepository<Document>().Get(id);
 
-            ValidateCurrentUserHasDocumentPermission(requestedDocument, document => document.ViewPublishedMetadataPermission);
+            ValidateCurrentUserHasDocumentPermissionFromProperty(requestedDocument, document => document.ViewPublishedMetadataPermission);
 
             var builderFactory = new DocumentViewModelBuilderFactory();
             var builder = builderFactory.GetBuilder(requestedDocument);
@@ -95,14 +95,23 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Checks that the current user has the correct document permission. Throws if they do not.
+        /// Checks that the current user has the correct document permission from a document property. Throws if they do not.
         /// </summary>
         /// <param name="document">The document the user is attempting to view.</param>
         /// <param name="permissionToCheck">The document property containing the required permission.</param>
-        private void ValidateCurrentUserHasDocumentPermission(Document document, Expression<Func<Document, Permission>> permissionToCheck)
+        private void ValidateCurrentUserHasDocumentPermissionFromProperty(Document document, Expression<Func<Document, Permission>> permissionToCheck)
         {
             var requiredPermission = permissionToCheck.Compile()(document);
+            ValidateCurrentUserHasDocumentPermission(document, requiredPermission);
+        }
 
+        /// <summary>
+        /// Checks that the current user has the correct document permission. Throws if they do not.
+        /// </summary>
+        /// <param name="document">The document the user is attempting to view.</param>
+        /// <param name="requiredPermission">The permission the current user must have for the document.</param>
+        private void ValidateCurrentUserHasDocumentPermission(Document document, Permission requiredPermission)
+        {
             if (!CurrentUserHasGroupPermission(document.SubmittedTo(), requiredPermission))
             {
                 throw new MissingPermissionException(string.Format(
@@ -157,7 +166,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var documentBeingRevised = GetRepository<Document>().Get(id);
 
-                ValidateCurrentUserHasDocumentPermission(documentBeingRevised, document => document.NewRevisionPermission);
+                ValidateCurrentUserHasDocumentPermissionFromProperty(documentBeingRevised, document => document.NewRevisionPermission);
 
                 documentBeingRevised.CheckIsRevisable(documentBeingRevised.SubmittedTo().CurrentMeeting);
 
@@ -238,7 +247,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 documentBeingRevised = GetRepository<Document>().Get(model.DocumentId);
 
-                ValidateCurrentUserHasDocumentPermission(documentBeingRevised, document => document.NewRevisionPermission);
+                ValidateCurrentUserHasDocumentPermissionFromProperty(documentBeingRevised, document => document.NewRevisionPermission);
 
                 if (!ModelState.IsValid)
                 {
