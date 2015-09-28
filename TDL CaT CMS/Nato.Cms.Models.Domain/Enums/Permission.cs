@@ -73,16 +73,10 @@ namespace Nato.Cms.Models.Domain.Enums
         ChangeProposalManageMovements = 307,
 
         /// <summary>
-        /// Change Proposals: View Published Metadata
+        /// Change Proposals: View Metadata
         /// </summary>
-        [Display(Name = "Change Proposals: View Published Metadata")]
-        ChangeProposalViewPublishedMetadata = 308,
-
-        /// <summary>
-        /// Change Proposals: View Draft Metadata
-        /// </summary>
-        [Display(Name = "Change Proposals: View Draft Metadata")]
-        ChangeProposalViewDraftMetadata = 309,
+        [Display(Name = "Change Proposals: View Metadata")]
+        ChangeProposalViewMetadata = 308,
 
         /// <summary>
         /// Change Proposals: New Revision
@@ -117,16 +111,10 @@ namespace Nato.Cms.Models.Domain.Enums
         ChangeProposalCommentSheetPublishReject = 401,
 
         /// <summary>
-        /// Change Proposal Comment Sheets: View Published Metadata
+        /// Change Proposal Comment Sheets: View Metadata
         /// </summary>
-        [Display(Name = "Change Proposal Comment Sheets: View Published Metadata")]
-        ChangeProposalCommentSheetViewPublishedMetadata = 403,
-
-        /// <summary>
-        /// Change Proposal Comment Sheets: View Draft Metadata
-        /// </summary>
-        [Display(Name = "Change Proposal Comment Sheets: View Draft Metadata")]
-        ChangeProposalCommentSheetViewDraftMetadata = 404,
+        [Display(Name = "Change Proposal Comment Sheets: View Metadata")]
+        ChangeProposalCommentSheetViewMetadata = 403,
 
         /// <summary>
         /// Change Proposal Comment Sheets: Raise New Revision
@@ -215,16 +203,10 @@ namespace Nato.Cms.Models.Domain.Enums
         DocumentsViewAllNationsVotingStatus = 508,
 
         /// <summary>
-        /// Documents: View Document Metadata
+        /// Documents: View Metadata
         /// </summary>
-        [Display(Name = "Documents: View Published Metadata")]
-        DocumentsViewPublishedMetadata = 509,
-
-        /// <summary>
-        /// Documents: View Document Draft Metadata
-        /// </summary>
-        [Display(Name = "Documents: View Document Draft Metadata")]
-        DocumentsViewDraftMetadata = 510,
+        [Display(Name = "Documents: View Metadata")]
+        DocumentsViewMetadata = 509,
 
         /// <summary>
         /// Documents: Raise New Revision

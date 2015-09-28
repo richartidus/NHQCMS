@@ -82,14 +82,9 @@ namespace Nato.Cms.Models.Domain
         public virtual DocumentType Type { get; private set; }
 
         /// <summary>
-        /// The permission required to view metadata of the published document.
+        /// The permission required to view metadata of the document.
         /// </summary>
         public abstract Permission ViewPublishedMetadataPermission { get; }
-
-        /// <summary>
-        /// The permission required to view metadata of draft document revisions.
-        /// </summary>
-        public abstract Permission ViewDraftMetadataPermission { get; }
 
         /// <summary>
         /// The permission required to create a new revision.

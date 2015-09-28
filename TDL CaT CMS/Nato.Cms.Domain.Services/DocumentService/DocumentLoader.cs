@@ -86,7 +86,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var groupAccount = user.GetAccountForGroup(group);
             var usersGroupPermissions = m_permissionChecker.GetAllAccountPermissions(groupAccount);
-            return unpublishedRevisions.Where(revision => usersGroupPermissions.Contains(revision.Document.ViewDraftMetadataPermission));
+            return unpublishedRevisions.Where(revision => usersGroupPermissions.Contains(revision.Document.ViewDraftPermission));
         }
 
         /// <summary>
