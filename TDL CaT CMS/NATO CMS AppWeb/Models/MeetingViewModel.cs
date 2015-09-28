@@ -115,5 +115,10 @@ namespace Nato.Cms.App.Web.Models
         /// If true, then the option to open the meeting should be given.
         /// </summary>
         public bool OpenMeeting { get; set; }
+
+        /// <summary>
+        /// True if the Meeting has a Record of Meeting.
+        /// </summary>
+        public bool HasRecordOfMeeting { get; set; }
     }
 }
