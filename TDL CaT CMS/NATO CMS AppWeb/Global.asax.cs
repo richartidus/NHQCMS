@@ -2,14 +2,9 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Ninject;
-using Ninject.Modules;
 using Ninject.Web.Common;
 using Ninject.Web.Mvc.FilterBindingSyntax;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
-using System.Web;
 using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
@@ -63,6 +58,10 @@ namespace Nato.Cms.App.Web
                 .WithConstructorArgumentFromActionAttribute<RequireGroupPermissionAttribute>("requiredPermission", attribute => attribute.RequiredPermission)
                 .WithConstructorArgumentFromActionAttribute<RequireGroupPermissionAttribute>("idProperty", attribute => attribute.IdProperty)
                 .WithConstructorArgumentFromActionAttribute<RequireGroupPermissionAttribute>("groupIdSource", attribute => attribute.GroupIdSource);
+
+            kernal.BindFilter<RequireTdlCatPermissionFilter>(FilterScope.Action, 0)
+                .WhenActionMethodHas<RequireTdlCatPermissionAttribute>()
+                .WithConstructorArgumentFromActionAttribute<RequireTdlCatPermissionAttribute>("requiredPermission", attribute => attribute.RequiredPermission);
 
             return kernal;
         }

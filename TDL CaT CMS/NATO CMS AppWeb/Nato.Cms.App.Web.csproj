@@ -202,7 +202,9 @@
     <Compile Include="Filters\Authorization\GroupResolver\IGroupResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\SectionHeaderGroupResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\VotingPeriodResolver.cs" />
+    <Compile Include="Filters\Authorization\RequireTdlCatPermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireGroupPermissionAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireTdlCatPermissionFilter.cs" />
     <Compile Include="Filters\Authorization\RequireGroupPermissionFilter.cs" />
     <Compile Include="Filters\Authorization\RequireUserInGroupAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireUserInGroupFilter.cs" />
