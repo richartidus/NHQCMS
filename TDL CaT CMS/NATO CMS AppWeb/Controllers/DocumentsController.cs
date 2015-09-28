@@ -682,22 +682,24 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the document to get the draft revision of.</param>
         /// <returns>Stream containing the draft document, or error view on failure.</returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.DocumentsViewDraftDocuments, "id", GroupIdSource.DocumentId)]
         public ActionResult ViewDraft(int id)
         {
             var result = default(ActionResult);
 
             try
             {
-                var document = GetRepository<Document>().Get(id);
-                var revision = document.GetUnpublishedRevision();
+                var requestedDocument = GetRepository<Document>().Get(id);
+
+                ValidateCurrentUserHasDocumentPermissionFromProperty(requestedDocument, document => document.ViewDraftPermission);
+
+                var revision = requestedDocument.GetUnpublishedRevision();
 
                 if (revision == null)
                 {
                     throw new Exception("No draft revision.");
                 }
 
-                if (!DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
+                if (!DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, requestedDocument.Originator))
                 {
                     throw new UnauthorizedAccessException("User does not have the correct permissions to download the draft.");
                 }
