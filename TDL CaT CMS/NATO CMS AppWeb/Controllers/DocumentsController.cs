@@ -592,21 +592,23 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The ID of the document within the database.</param>
         /// <returns>Redirect to Document details page with success message in TempData. Error view otherwise.</returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "id", GroupIdSource.DocumentId)]
         public ActionResult DraftCheckOut(int id)
         {
             var result = default(ActionResult);
 
             try
             {
-                var document = GetRepository<Document>().Get(id);
+                var documentCheckingOut = GetRepository<Document>().Get(id);
+
+                ValidateCurrentUserHasDocumentPermissionFromProperty(documentCheckingOut, document => document.CheckOutDraftPermission);
+
                 var currentUser = GetCurrentUser();
 
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
-                documentSharePointConnector.DraftCheckOut(document, currentUser);
+                documentSharePointConnector.DraftCheckOut(documentCheckingOut, currentUser);
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
-                notificationService.NotifyDraftCheckedOut(document, currentUser);
+                notificationService.NotifyDraftCheckedOut(documentCheckingOut, currentUser);
 
                 TempData["CheckOutSuccess"] = true;
                 result = RedirectToAction("Document", new { id });
@@ -645,21 +647,23 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the document to discard the draft checkout of.</param>
         /// <returns>Redirect to documents on success with TempData, or error view on failure.</returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "id", GroupIdSource.DocumentId)]
         public ActionResult DraftDiscardCheckOut(int id)
         {
             var result = default(ActionResult);
 
             try
             {
-                var document = GetRepository<Document>().Get(id);
+                var documentDiscarding = GetRepository<Document>().Get(id);
+
+                ValidateCurrentUserHasDocumentPermissionFromProperty(documentDiscarding, document => document.CheckOutDraftPermission);
+
                 var currentUser = GetCurrentUser();
 
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
-                documentSharePointConnector.DraftDiscardCheckOut(document, GetCurrentUser());
+                documentSharePointConnector.DraftDiscardCheckOut(documentDiscarding, GetCurrentUser());
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
-                notificationService.NotifyDraftCheckOutDiscarded(document, currentUser);
+                notificationService.NotifyDraftCheckOutDiscarded(documentDiscarding, currentUser);
 
                 TempData["DiscardCheckOutSuccess"] = true;
                 result = RedirectToAction("Document", new { id });
