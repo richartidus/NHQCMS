@@ -29,6 +29,7 @@ using Nato.Cms.Models.Domain.Exceptions;
 using Group = Nato.Cms.Models.Domain.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using Nato.Cms.App.Web.Models.Releasabilities;
+using System.Linq.Expressions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -81,25 +82,28 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult Document(int id)
         {
-            var document = GetRepository<Document>().Get(id);
+            var requestedDocument = GetRepository<Document>().Get(id);
 
-            ValidateCurrentUserCanViewPublishedDocumentMetadata(document);
+            ValidateCurrentUserCanViewDocumentPermission(requestedDocument, document => document.ViewPublishedMetadataPermission);
 
             var builderFactory = new DocumentViewModelBuilderFactory();
-            var builder = builderFactory.GetBuilder(document);
-            var viewModel = builder.Build(document, GetCurrentUser(),
+            var builder = builderFactory.GetBuilder(requestedDocument);
+            var viewModel = builder.Build(requestedDocument, GetCurrentUser(),
                 GetSharePointContext(), MembershipService, ProfileService, UnitOfWork, Logger);
 
             return View(builder.ViewName, viewModel);
         }
 
         /// <summary>
-        /// Checks that the current user has the correct permission to view a documents details. Throws if they do not.
+        /// Checks that the current user has the correct document permission. Throws if they do not.
         /// </summary>
         /// <param name="document">The document the user is attempting to view.</param>
-        private void ValidateCurrentUserCanViewPublishedDocumentMetadata(Document document)
+        /// <param name="permissionToCheck">The document property containing the required permission.</param>
+        private void ValidateCurrentUserCanViewDocumentPermission(Document document, Expression<Func<Document, Permission>> permissionToCheck)
         {
-            if (!CurrentUserHasGroupPermission(document.SubmittedTo(), document.ViewPublishedMetadataPermission))
+            var requiredPermission = permissionToCheck.Compile()(document);
+
+            if (!CurrentUserHasGroupPermission(document.SubmittedTo(), requiredPermission))
             {
                 throw new MissingPermissionException(string.Format(
                     "User ID: {0} does not have the required permission to view document {1} ({2}) metadata.",
