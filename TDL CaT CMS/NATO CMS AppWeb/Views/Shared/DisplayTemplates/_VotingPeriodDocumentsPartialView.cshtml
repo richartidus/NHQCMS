@@ -3,6 +3,13 @@
 @model IEnumerable<VotingPeriodDocumentsViewModel>
 
 
+@if (!Model.Any())
+{
+    <div class="alert alert-info" role="alert">
+        There is currently no open voting period to display.
+    </div>
+}
+
 
 @foreach (var model in Model)
 {
@@ -34,8 +41,15 @@
                         <td>@Html.ActionLink(revisionVotingPeriod.ChangeProposalNumber, "Document", "Documents", new { id = revisionVotingPeriod.DocumentId }, null)</td>
                         <td>@Html.DisplayFor(m => revisionVotingPeriod.RevisionNumber)</td>
                         <td>@Html.DisplayFor(m => revisionVotingPeriod.VotingStarted)</td>
-                        <td>@Html.DisplayFor(m => revisionVotingPeriod.VotingEnded) &nbsp; @Html.ActionLink("edit", "EditDocumentVotingEndDate", "Voting", new { revisionId = revisionVotingPeriod.Id, groupId = model.VotingPeriod.GroupId }, new { @class = "btn btn-default btn-xs" })</td>
-                    </tr>
+                        <td>
+                            @Html.DisplayFor(m => revisionVotingPeriod.VotingEnded) &nbsp;
+                            @if (revisionVotingPeriod.VotingEnded >= DateTime.UtcNow)
+                            {
+                                @Html.ActionLink("edit", "EditDocumentVotingEndDate", "Voting", new { revisionId = revisionVotingPeriod.Id, groupId = model.VotingPeriod.GroupId }, new { @class = "btn btn-default btn-xs" })
+
+                            }
+                        </td>
+                        </tr>
                 }
             </tbody>
         </table>

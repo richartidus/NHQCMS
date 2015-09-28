@@ -27,8 +27,35 @@ namespace Nato.Cms.App.Web.Helpers
         /// <returns>SelectList of releasabilities ordered by name.</returns>
         public SelectList GetReleasabilitiesSelectList()
         {
-            var releasabilitiesList = new SelectList(GetReleasabilitiesChoicesForCurrentUser(), "Id", "Name");
+            var releasabilitiesList = BuildSelectListFromReleasabilities(GetReleasabilitiesChoicesForCurrentUser());
             return releasabilitiesList;
+        }
+
+        /// <summary>
+        /// Builds the select list of releasabilties
+        /// </summary>
+        /// <param name="releasabilities">Releasabilities</param>
+        /// <returns></returns>
+        private SelectList BuildSelectListFromReleasabilities(IEnumerable<Releasability> releasabilities)
+        {         
+            return new SelectList(releasabilities.OrderBy(r=>r.DisplayName), "Id", "DisplayName");
+        }
+        
+        /// <summary>
+        /// Generate select list of releasabilities for the given document
+        /// </summary>
+        /// <param name="document"></param>
+        /// <returns></returns>
+        public SelectList GetReleasabilitiesSelectListForDocument(Document document)
+        {
+            var releasabilitiesList = GetReleasabilitiesChoicesForCurrentUser().ToList();
+
+            if(document.Releasability.OriginatorsChoice)
+            {
+                releasabilitiesList.Add(document.Releasability);
+            }
+
+            return BuildSelectListFromReleasabilities(releasabilitiesList);
         }
 
         /// <summary>
@@ -39,10 +66,8 @@ namespace Nato.Cms.App.Web.Helpers
         {
             var choices = m_releasabilityRepository.GetDisplayableReleasabilities()
                 .Where(releasability =>
-                    releasability.Name != "None" //Exclude none from select list. Blank option represents none.
-                    && (m_user.Nationality.IsInReleasability(releasability) ||
-                        releasability.Id == m_releasabilityRepository.GetOriginatorsChoice().Id))
-                .OrderBy(releasability => releasability.Name);
+                    m_user.Nationality.IsInReleasability(releasability) ||
+                    releasability.Id == m_releasabilityRepository.GetOriginatorsChoice().Id);
 
             return choices;
         }

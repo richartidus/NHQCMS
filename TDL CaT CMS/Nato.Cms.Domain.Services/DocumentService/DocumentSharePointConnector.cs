@@ -403,7 +403,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var fileType = unitOfWork.GetRepository<FileType>().Get(type =>
                 type.Extension == fileExtension).First();
             CheckInNewDraftFile(draftRevision, fileStream, fileType, checkInComment);
-            var cmsFile = new File(draftRevision.Document.DocumentNumber + "-R" + draftRevision.RevisionNumber, fileType, author.CmsUser);
+            var cmsFile = new File(draftRevision.DocumentNumberForRevision, fileType, author.CmsUser);
             draftRevision.AttachFile(cmsFile);
             unitOfWork.GetRepository<Revision>().Save(draftRevision);
         }
@@ -423,7 +423,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             fields["Classification"] = draftRevision.Classification.Name;
             fields["Releasability"] = draftRevision.Releasability.DisplayName;
             fields["DocumentDate"] = DateTime.Now.ToString("u");
-            fields["DocumentNumber"] = draftRevision.Document.DocumentNumberBase;
+            fields["DocumentNumber"] = draftRevision.DocumentNumberForRevision;
             fields["Meeting"] = draftRevision.Meeting.Number;
             fields["Revision"] = draftRevision.RevisionNumber;
             fields["Originator"] = draftRevision.Document.Originator.Abbreviation;

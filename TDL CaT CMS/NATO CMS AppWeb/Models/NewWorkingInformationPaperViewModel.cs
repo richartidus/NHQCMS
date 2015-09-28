@@ -38,6 +38,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The releasability of the new working paper.
         /// </summary>
+        [Required]
         [DisplayName("Releasability")]
         public int? ReleasabilityId { get; set; }
 
