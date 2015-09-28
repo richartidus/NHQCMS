@@ -28,6 +28,15 @@ namespace Nato.Cms.App.Web.Controllers
         public ReportController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
 
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        public ActionResult EditReportForMeeting(int id)
+        {
+            var report = GetRepository<Report>()
+                .Get(r => r.Meeting.Id == id)
+                .FirstOrDefault();
+            return RedirectToAction("Index", new { id = report.Id });
+        }
+
         /// <summary>
         /// Navigate to /Report to get the default Index result.
         /// </summary>
