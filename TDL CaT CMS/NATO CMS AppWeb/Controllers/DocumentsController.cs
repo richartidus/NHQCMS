@@ -713,16 +713,6 @@ namespace Nato.Cms.App.Web.Controllers
                     FileDownloadName = revision.File.FullFileName
                 };
             }
-            catch (BasePermissionException exception)
-            {
-                Logger.Info("Permission error getting document. Exception message: " + exception.Message);
-                var error = new ErrorAlertView
-                {
-                    Title = "Permission Error",
-                    Message = "You do not have permission to view this document."
-                };
-                result = error.ErrorViewResult;
-            }
             catch (EntityNotFoundException)
             {
                 result = HttpNotFound("Requested item could not be found.");
@@ -749,16 +739,6 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     FileDownloadName = revision.File.FullFileName
                 };
-            }
-            catch (BasePermissionException exception)
-            {
-                Logger.Info("Permission error getting document. Exception message: " + exception.Message);
-                var error = new ErrorAlertView
-                {
-                    Title = "Permission Error",
-                    Message = "You do not have permission to view this document."
-                };
-                result = error.ErrorViewResult;
             }
             catch (EntityNotFoundException)
             {
