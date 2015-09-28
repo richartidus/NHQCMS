@@ -30,6 +30,7 @@ using Group = Nato.Cms.Models.Domain.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using System.Linq.Expressions;
+using Nato.Cms.Common.Helpers;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -115,8 +116,8 @@ namespace Nato.Cms.App.Web.Controllers
             if (!CurrentUserHasGroupPermission(document.SubmittedTo(), requiredPermission))
             {
                 throw new MissingPermissionException(string.Format(
-                    "User ID: {0} does not have the required permission to view document {1} ({2}) metadata.",
-                    GetCurrentUser().CmsUser.Id, document.Id, document.Type.Name));
+                    "User ID: {0} does not have the permission {1} for document {2} ({3}).",
+                    GetCurrentUser().CmsUser.Id, EnumHelper.GetValueDisplayName<Permission>(requiredPermission), document.Id, document.Type.Name));
             }
         }
 
