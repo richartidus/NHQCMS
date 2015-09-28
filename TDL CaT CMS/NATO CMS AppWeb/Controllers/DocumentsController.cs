@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var requestedDocument = GetRepository<Document>().Get(id);
 
-            ValidateCurrentUserCanViewDocumentPermission(requestedDocument, document => document.ViewPublishedMetadataPermission);
+            ValidateCurrentUserHasDocumentPermission(requestedDocument, document => document.ViewPublishedMetadataPermission);
 
             var builderFactory = new DocumentViewModelBuilderFactory();
             var builder = builderFactory.GetBuilder(requestedDocument);
@@ -99,7 +99,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="document">The document the user is attempting to view.</param>
         /// <param name="permissionToCheck">The document property containing the required permission.</param>
-        private void ValidateCurrentUserCanViewDocumentPermission(Document document, Expression<Func<Document, Permission>> permissionToCheck)
+        private void ValidateCurrentUserHasDocumentPermission(Document document, Expression<Func<Document, Permission>> permissionToCheck)
         {
             var requiredPermission = permissionToCheck.Compile()(document);
 
