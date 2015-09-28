@@ -91,7 +91,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing a form to generate a new working paper.</returns>
         [HttpGet]
         [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "id")]
-        [GroupSideBar("id")]
         public PartialViewResult NewWorkingPaper(int id)
         {
             var result = default(PartialViewResult);
@@ -122,7 +121,6 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "GroupId")]
-        [GroupSideBar("GroupId")]
         public ActionResult NewWorkingPaper(NewWorkingInformationPaperViewModel model)
         {
             var result = default(ActionResult);
@@ -206,7 +204,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing a form to generate a new information paper.</returns>
         [HttpGet]
         [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "id")]
-        [GroupSideBar("id")]
         public PartialViewResult NewInformationPaper(int id)
         {
             var result = default(PartialViewResult);
@@ -232,7 +229,6 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "GroupId")]
-        [GroupSideBar("GroupId")]
         public ActionResult NewInformationPaper(NewWorkingInformationPaperViewModel model)
         {
             var result = default(ActionResult);
