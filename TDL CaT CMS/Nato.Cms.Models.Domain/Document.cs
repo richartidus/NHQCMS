@@ -97,9 +97,9 @@ namespace Nato.Cms.Models.Domain
         public abstract Permission NewRevisionPermission { get; }
 
         /// <summary>
-        /// The permission required to check out a draft revision.
+        /// The permission required to check out/in a draft revision.
         /// </summary>
-        public abstract Permission CheckOutDraftPermission { get; }
+        public abstract Permission CheckOutInDraftPermission { get; }
 
         /// <summary>
         /// The permission required to view draft documents.

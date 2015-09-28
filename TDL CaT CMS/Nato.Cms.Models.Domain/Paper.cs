@@ -86,11 +86,11 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The permission required to check out a draft revision.
+        /// The permission required to check out/in a draft revision.
         /// </summary>
-        public override Permission CheckOutDraftPermission
+        public override Permission CheckOutInDraftPermission
         {
-            get { return Permission.DocumentsCheckOutDraft; }
+            get { return Permission.DocumentsCheckOutInDraft; }
         }
 
         /// <summary>

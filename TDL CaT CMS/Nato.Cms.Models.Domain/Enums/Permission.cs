@@ -103,10 +103,10 @@ namespace Nato.Cms.Models.Domain.Enums
         ChangeProposalNewRevision = 310,
 
         /// <summary>
-        /// Change Proposals: Check Out and Discard Own Draft
+        /// Change Proposals: Check Out/In Draft
         /// </summary>
-        [Display(Name = "Change Proposals: Check Out and Discard Own Draft")]
-        ChangeProposalCheckOutDraft = 311,
+        [Display(Name = "Change Proposals: Check Out/In Draft")]
+        ChangeProposalCheckOutInDraft = 311,
         #endregion
 
         #region Change Proposal Comment Sheets
@@ -147,10 +147,10 @@ namespace Nato.Cms.Models.Domain.Enums
         ChangeProposalCommentSheetNewRevision = 405,
 
         /// <summary>
-        /// Change Proposal Comment Sheets: Check Out and Discard Own Draft
+        /// Change Proposal Comment Sheets: Check Out/In Draft
         /// </summary>
-        [Display(Name = "Change Proposal Comment Sheets: Check Out and Discard Own Draft")]
-        ChangeProposalCommentSheetCheckOutDraft = 406,
+        [Display(Name = "Change Proposal Comment Sheets: Check Out/In Draft")]
+        ChangeProposalCommentSheetCheckOutInDraft = 406,
 
         /// <summary>
         /// Change Proposal Comment Sheets: View Drafts
@@ -239,10 +239,10 @@ namespace Nato.Cms.Models.Domain.Enums
         DocumentsRaiseNewRevision = 511,
 
         /// <summary>
-        /// Documents: Check Out and Discard Own Draft
+        /// Documents: Check Out/In Draft
         /// </summary>
-        [Display(Name = "Documents: Check Out and Discard Own Draft")]
-        DocumentsCheckOutDraft = 512,
+        [Display(Name = "Documents: Check Out/In Draft")]
+        DocumentsCheckOutInDraft = 512,
         #endregion
 
         #region Voting
