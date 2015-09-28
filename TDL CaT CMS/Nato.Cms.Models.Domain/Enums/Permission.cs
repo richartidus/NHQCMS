@@ -7,26 +7,6 @@ namespace Nato.Cms.Models.Domain.Enums
     /// </summary>
     public enum Permission
     {
-        #region Calendar
-        /// <summary>
-        /// Calendar: View Calendar
-        /// </summary>
-        [Display(Name = "Calendar: View Calendar")]
-        CalendarView = 100,
-
-        /// <summary>
-        /// Calendar: Edit Calendar
-        /// </summary>
-        [Display(Name = "Calendar: Edit Calendar")]
-        CalendarEdit = 101,
-
-        /// <summary>
-        /// Calendar: Access and View Calendar Details (Meta data only)
-        /// </summary>
-        [Display(Name = "Calendar: Access and View Calendar Details (Meta data only)")]
-        CalendarAccessViewMetadata = 102,
-        #endregion
-
         #region Submissions
         /// <summary>
         /// Submissions: View Submission Log
@@ -203,12 +183,6 @@ namespace Nato.Cms.Models.Domain.Enums
         DocumentsViewActionItemStatusList = 507,
 
         /// <summary>
-        /// Documents: View All Nation's Voting Status
-        /// </summary>
-        [Display(Name = "Documents: View All Nation's Voting Status")]
-        DocumentsViewAllNationsVotingStatus = 508,
-
-        /// <summary>
         /// Documents: View Metadata
         /// </summary>
         [Display(Name = "Documents: View Metadata")]
@@ -261,24 +235,10 @@ namespace Nato.Cms.Models.Domain.Enums
         NtdlipViewExport = 700,
 
         /// <summary>
-        /// NTDLIP: Edit national NTDLIP Data
-        /// </summary>
-        [Display(Name = "NTDLIP: Edit national NTDLIP Data")]
-        NtdlipEditNationalData = 701,
-
-        /// <summary>
         /// NTDLIP: List Management
         /// </summary>
         [Display(Name = "NTDLIP: List Management")]
         NtdlipListManagement = 702,
-        #endregion
-
-        #region Database Maintenance
-        /// <summary>
-        /// Database Maintenance: Maintain Lists
-        /// </summary>
-        [Display(Name = "Database Maintenance: Maintain Lists")]
-        DatabaseMaintenanceMaintainLists = 800,
         #endregion
 
         #region Meetings
