@@ -46,61 +46,61 @@ namespace Nato.Cms.Models.Domain.Enums
         /// Change Proposals: View Draft Change Proposals
         /// </summary>
         [Display(Name = "Change Proposals: View Draft Change Proposals")]
-        ChangeProposalViewDraft = 302,
+        ChangeProposalViewDraft = 301,
 
         /// <summary>
         /// Change Proposals: View Published Change Proposals
         /// </summary>
         [Display(Name = "Change Proposals: View Published Change Proposals")]
-        ChangeProposalViewPublished = 303,
+        ChangeProposalViewPublished = 302,
 
         /// <summary>
         /// Change Proposals: Publish or Reject Change Proposals
         /// </summary>
         [Display(Name = "Change Proposals: Publish or Reject Change Proposals")]
-        ChangeProposalPublishReject = 305,
+        ChangeProposalPublishReject = 303,
 
         /// <summary>
         /// Change Proposals: Manage Configuration Items
         /// </summary>
         [Display(Name = "Change Proposals: Manage Configuration Items")]
-        ChangeProposalManageConfigurationItems = 306,
+        ChangeProposalManageConfigurationItems = 304,
 
         /// <summary>
         /// Change Proposals: Manage Movements
         /// </summary>
         [Display(Name = "Change Proposals: Manage Movements")]
-        ChangeProposalManageMovements = 307,
+        ChangeProposalManageMovements = 305,
 
         /// <summary>
         /// Change Proposals: View Metadata
         /// </summary>
         [Display(Name = "Change Proposals: View Metadata")]
-        ChangeProposalViewMetadata = 308,
+        ChangeProposalViewMetadata = 306,
 
         /// <summary>
         /// Change Proposals: New Revision
         /// </summary>
         [Display(Name = "Change Proposals: New Revision")]
-        ChangeProposalNewRevision = 310,
+        ChangeProposalNewRevision = 307,
 
         /// <summary>
         /// Change Proposals: Check Out/In Draft
         /// </summary>
         [Display(Name = "Change Proposals: Check Out/In Draft")]
-        ChangeProposalCheckOutInDraft = 311,
+        ChangeProposalCheckOutInDraft = 308,
 
         /// <summary>
         /// Change Proposals: Request Publish
         /// </summary>
         [Display(Name = "Change Proposals: Request Publish")]
-        ChangeProposalRequestPublish = 312,
+        ChangeProposalRequestPublish = 309,
 
         /// <summary>
         /// Change Proposals: Create Change Proposal
         /// </summary>
         [Display(Name = "Change Proposals: Create Change Proposal")]
-        ChangeProposalCreate = 313,
+        ChangeProposalCreate = 310,
         #endregion
 
         #region Change Proposal Comment Sheets
@@ -120,37 +120,37 @@ namespace Nato.Cms.Models.Domain.Enums
         /// Change Proposal Comment Sheets: View Metadata
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: View Metadata")]
-        ChangeProposalCommentSheetViewMetadata = 403,
+        ChangeProposalCommentSheetViewMetadata = 402,
 
         /// <summary>
         /// Change Proposal Comment Sheets: Raise New Revision
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: Raise New Revision")]
-        ChangeProposalCommentSheetNewRevision = 405,
+        ChangeProposalCommentSheetNewRevision = 403,
 
         /// <summary>
         /// Change Proposal Comment Sheets: Check Out/In Draft
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: Check Out/In Draft")]
-        ChangeProposalCommentSheetCheckOutInDraft = 406,
+        ChangeProposalCommentSheetCheckOutInDraft = 404,
 
         /// <summary>
         /// Change Proposal Comment Sheets: View Drafts
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: View Drafts")]
-        ChangeProposalCommentSheetViewDraft = 407,
+        ChangeProposalCommentSheetViewDraft = 405,
 
         /// <summary>
         /// Change Proposal Comment Sheets: View Published Revisions
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: View Published Revisions")]
-        ChangeProposalCommentSheetViewPublished = 408,
+        ChangeProposalCommentSheetViewPublished = 406,
 
         /// <summary>
         /// Change Proposal Comment Sheets: Request Publish
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: Request Publish")]
-        ChangeProposalCommentSheetRequestPublish = 409,
+        ChangeProposalCommentSheetRequestPublish = 407,
         #endregion
 
         #region Documents
@@ -206,25 +206,25 @@ namespace Nato.Cms.Models.Domain.Enums
         /// Documents: View Metadata
         /// </summary>
         [Display(Name = "Documents: View Metadata")]
-        DocumentsViewMetadata = 509,
+        DocumentsViewMetadata = 508,
 
         /// <summary>
         /// Documents: Raise New Revision
         /// </summary>
         [Display(Name = "Documents: Raise New Revision")]
-        DocumentsRaiseNewRevision = 511,
+        DocumentsRaiseNewRevision = 509,
 
         /// <summary>
         /// Documents: Check Out/In Draft
         /// </summary>
         [Display(Name = "Documents: Check Out/In Draft")]
-        DocumentsCheckOutInDraft = 512,
+        DocumentsCheckOutInDraft = 510,
 
         /// <summary>
         /// Documents: Request Publish
         /// </summary>
         [Display(Name = "Documents: Request Publish")]
-        DocumentsRequestPublish = 513,
+        DocumentsRequestPublish = 511,
         #endregion
 
         #region Voting
@@ -258,7 +258,7 @@ namespace Nato.Cms.Models.Domain.Enums
         /// NTDLIP: List Management
         /// </summary>
         [Display(Name = "NTDLIP: List Management")]
-        NtdlipListManagement = 702,
+        NtdlipListManagement = 701,
         #endregion
 
         #region Meetings
