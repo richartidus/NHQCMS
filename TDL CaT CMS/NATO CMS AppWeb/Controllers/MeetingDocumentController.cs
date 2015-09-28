@@ -14,6 +14,8 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Models.Domain.WordDocumentGeneration;
+using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.App.Web.Helpers;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -64,6 +66,32 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ViewBag.MeetingId = id;
             return View();
+        }
+
+        /// <summary>
+        /// Return the Record of Meeting view, accessed via the SideBar where only the GroupId is available.
+        /// </summary>
+        /// <param name="id">Id of the Group that the user is currently in.</param>
+        /// <returns>MeetingDocument view or ErrorResult depending if a Meeting was found.</returns>
+        [RequireUserInGroup("id", GroupIdSource.GroupId)]
+        public ActionResult RecordOfMeetingByGroup(int id)
+        {
+            var meetings = GetRepository<Group>().Get(id).Meetings;
+            if (meetings.Any())
+            {
+                var defaultMeeting = meetings
+                    .OrderByDescending(m => m.Start)
+                    .Where(m => m.Status == MeetingStatus.Closed || m.Status == MeetingStatus.Open)
+                    .FirstOrDefault();
+                return RedirectToAction("RecordOfMeeting", "MeetingDocument", new { id = defaultMeeting.Id });
+            }
+            else
+            {
+                var errorView = new ErrorAlertView();
+                errorView.Message= "There are no open or closed meetings";
+                errorView.Title = "Nothing to display";
+                return errorView.ErrorViewResult;
+            }
         }
 
         /// <summary>
