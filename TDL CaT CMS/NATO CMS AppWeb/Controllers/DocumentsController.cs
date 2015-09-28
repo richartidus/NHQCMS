@@ -116,7 +116,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (!CurrentUserHasGroupPermission(document.SubmittedTo(), requiredPermission))
             {
                 throw new MissingPermissionException(string.Format(
-                    "User ID: {0} does not have the permission {1} for document {2} ({3}).",
+                    "User ID '{0}' does not have the permission '{1}' for document '{2}' ({3}).",
                     GetCurrentUser().CmsUser.Id, EnumHelper.GetValueDisplayName<Permission>(requiredPermission), document.Id, document.Type.Name));
             }
         }
