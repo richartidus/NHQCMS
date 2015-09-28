@@ -499,13 +499,13 @@ namespace Nato.Cms.App.Web.Controllers
             catch (ModelStateException)
             {
                 PopulateNewMultiLinkCommentViewModelFields(model, changeProposalGroup);
-                result = View("NewComment", model);
+                result = View("NewMultiLinkComment", model);
             }
             catch (CannotReviseDocumentException exception)
             {
                 PopulateNewMultiLinkCommentViewModelFields(model, changeProposalGroup);
                 ModelState.AddModelError(string.Empty, exception.Message);
-                result = View("NewComment", model);
+                result = View("NewMultiLinkComment", model);
             }
 
             return result;
