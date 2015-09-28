@@ -203,6 +203,9 @@ namespace Nato.Cms.App.Web.Controllers
             var listOfStandards = new List<MovementRecordStandardDocumentViewModel>();
             var listOfMultiDocuments = new List<int>();
 
+            var meetingVotingPeriod = GetRepository<VotingPeriod>().Get(p => p.Meeting.Id == meeting.Id).FirstOrDefault();
+
+
             foreach (var changeProposal in changeProposals)
             {
                 var lastMovementDate = changeProposal.Movements.Max(i => i.MovedTime);
@@ -228,34 +231,11 @@ namespace Nato.Cms.App.Web.Controllers
                     lastActionDate.Add((DateTime)dateOfLastSubmission);
                 }
 
-                //online voting status...
-                var vote = "-";
-
-                var votingPeriod = GetRepository<VotingPeriod>().Get(p => p.Meeting.Id == meeting.Id).FirstOrDefault();
-                if (votingPeriod != null)
-                {
-                    var changeProposalLatestRevisionId = changeProposal.Id;
-                    var votingHistories = GetRepository<VotingHistory>().Get(h => h.DocumentVoting.Revision.Id == changeProposalLatestRevisionId);
-                    var voteFromOwnerIsE = default(bool);
-                    foreach (var votingHistory in votingHistories)
-                    {
-                        if (votingHistory.Section.Name == "E" && votingHistory.NationId == changeProposal.GetLatestRevision().File.Author.GetParticipatingEntity().Id)
-                        {
-                            voteFromOwnerIsE = true;
-                        }
-                        else
-                        {
-                            vote = votingHistory.Section.Name;
-                        }
-                    }
-                    if (voteFromOwnerIsE)
-                    {
-                        vote = "E";
-                    }
-                }
+                //on line voting status...                
+                var votingResult = GetVotingResultForVotingPeriod(changeProposal, meetingVotingPeriod);
 
                 var sectionAtLastMeeting = GetLastSectionMovementAtMeetingForChangeProposal(changeProposal, previousMeeting);
-                var sectionAtEndOfMeeting = meeting.Start<= DateTime.Now?  GetLastSectionMovementAtMeetingForChangeProposal(changeProposal, meeting):null;
+                var sectionAtEndOfMeeting = meeting.Start <= DateTime.Now ? GetLastSectionMovementAtMeetingForChangeProposal(changeProposal, meeting) : null;
 
                 var changeProposalViewModel = new MovementRecordChangeProposalItemViewModel
                 {
@@ -264,7 +244,7 @@ namespace Nato.Cms.App.Web.Controllers
                     SectionAtLastMeeting = sectionAtLastMeeting != null ? sectionAtLastMeeting.Section.Name : "-",
                     ChangeProposalTitle = changeProposal.Title,
                     ConfigurationItemName = changeProposal.ConfigurationItem.Name,
-                    OnlineVotingStatus = vote,
+                    OnlineVotingStatus = votingResult != null ? votingResult.Name : "-",
                     CommentSheets = new List<MovementRecordCommentSheetViewModel>(),
                     LastMovementInMeetingPeriod = sectionAtEndOfMeeting != null ? sectionAtEndOfMeeting.Section.Name : "-",
                     DocumentUrl = Url.Action("Document", "Documents", new { id = changeProposal.Id })
@@ -337,6 +317,63 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Determines the result of a change proposal at a given meeting
+        /// </summary>
+        /// <param name="proposal"></param>
+        /// <param name="votingPeriod"></param>
+        /// <returns></returns>
+        private Section GetVotingResultForVotingPeriod(ChangeProposal proposal, VotingPeriod votingPeriod)
+        {
+            var result = default(Section);
+
+            if (votingPeriod != null)
+            {
+                var changeProposalLatestRevisionId = proposal.GetLatestRevision().Id;
+                var castVotes = GetRepository<VotingHistory>().Get(h => h.DocumentVoting.Revision.Id == changeProposalLatestRevisionId && h.DocumentVoting.VotingPeriodId == votingPeriod.Id);
+                result = GetResultFromVotes(castVotes, proposal.Originator);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Helper method to determine 
+        /// </summary>
+        /// <param name="castVotes"></param>
+        /// <returns></returns>
+        private Section GetResultFromVotes(IEnumerable<VotingHistory> castVotes, DocumentOwner originator)
+        {
+            var sectionW = GetRepository<Section>().Get(section => section.Name == "W").FirstOrDefault();
+            Section result;
+ 
+            if (OriginatorVotedToWithdraw(castVotes, originator))
+            {
+                result = sectionW;
+            }
+            else{
+                result =
+                    castVotes.Where(v => v.Section.MovementOrder == castVotes.Min(vote => vote.Section.MovementOrder))
+                        .Select(vote => vote.Section)
+                        .FirstOrDefault();
+            }
+
+            return result;           
+        }
+
+        /// <summary>
+        /// Determines whether the originator of a document voted to withdraw it
+        /// </summary>
+        /// <param name="votes">Votes to check for originator vote for</param>
+        /// <param name="originator">The originator</param>
+        /// <returns>Result of the query</returns>
+        private bool OriginatorVotedToWithdraw(IEnumerable<VotingHistory> votes, DocumentOwner originator)
+        {
+            var sectionW = GetRepository<Section>().Get(section => section.Name == "W").FirstOrDefault();
+
+            return votes.Any(vote => vote.NationId == originator.Id && vote.SectionId == sectionW.Id);
+        }
+
+        /// <summary>
         /// Determines what the last section a cp was in at a meeting
         /// </summary>
         /// <param name="changeProposal"></param>
@@ -348,7 +385,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             return GetLastSectionMovementFromMovements(movements);
         }
-      
+
         /// <summary>
         /// Determines the last section movement in a list of section movements
         /// </summary>
