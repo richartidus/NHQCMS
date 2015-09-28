@@ -151,6 +151,12 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: Check Out and Discard Own Draft")]
         ChangeProposalCommentSheetCheckOutDraft = 406,
+
+        /// <summary>
+        /// Change Proposal Comment Sheets: View Drafts
+        /// </summary>
+        [Display(Name = "Change Proposal Comment Sheets: View Drafts")]
+        ChangeProposalCommentSheetViewDraft = 407,
         #endregion
 
         #region Documents

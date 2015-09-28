@@ -76,6 +76,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Permission required to view draft revisions.
+        /// </summary>
+        public override Permission ViewDraftPermission
+        {
+            get { return Permission.ChangeProposalCommentSheetViewDraft; }
+        }
+
+        /// <summary>
         /// Gets document number of comment sheet for a specified revision
         /// </summary>
         /// <param name="revisionNumber">Revision number</param>

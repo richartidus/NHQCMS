@@ -94,6 +94,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// The permission required to view draft revisions.
+        /// </summary>
+        public override Permission ViewDraftPermission
+        {
+            get { return Permission.DocumentsViewDraftDocuments; }
+        }
+
+        /// <summary>
         /// Returns the document number for a specific revision
         /// </summary>
         /// <param name="revisionNumber">Revision number</param>

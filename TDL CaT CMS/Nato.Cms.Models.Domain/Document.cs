@@ -102,6 +102,11 @@ namespace Nato.Cms.Models.Domain
         public abstract Permission CheckOutDraftPermission { get; }
 
         /// <summary>
+        /// The permission required to view draft documents.
+        /// </summary>
+        public abstract Permission ViewDraftPermission { get; }
+
+        /// <summary>
         /// EF constructor
         /// </summary>
         protected Document()
