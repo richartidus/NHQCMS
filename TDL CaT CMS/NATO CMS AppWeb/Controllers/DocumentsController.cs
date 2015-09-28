@@ -148,7 +148,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The ID of the document to create the new revision for.</param>
         /// <returns>View containing form to create a new revision.</returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "id", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult NewRevision(int id)
         {
@@ -229,7 +228,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View with error on failure, redirect to document page on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "DocumentId", GroupIdSource.DocumentId)]
         [GroupSideBar("DocumentId", GroupIdSource.DocumentId)]
         public ActionResult NewRevision([Bind(Exclude = "Id")]NewRevisionViewModel model)
         {
