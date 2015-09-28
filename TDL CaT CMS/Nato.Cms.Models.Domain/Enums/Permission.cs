@@ -95,6 +95,12 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Change Proposals: Request Publish")]
         ChangeProposalRequestPublish = 312,
+
+        /// <summary>
+        /// Change Proposals: Create Change Proposal
+        /// </summary>
+        [Display(Name = "Change Proposals: Create Change Proposal")]
+        ChangeProposalCreate = 313,
         #endregion
 
         #region Change Proposal Comment Sheets
