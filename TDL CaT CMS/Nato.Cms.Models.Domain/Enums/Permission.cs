@@ -102,19 +102,19 @@ namespace Nato.Cms.Models.Domain.Enums
         /// Change Proposal Comment Sheets: Generate/Edit Draft Change Proposal Comment Sheets
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: Generate/Edit Draft Change Proposal Comment Sheets")]
-        ChangeProposalCommentSheetsGenerateEditDraft = 400,
+        ChangeProposalCommentSheetGenerateEditDraft = 400,
 
         /// <summary>
         /// Change Proposal Comment Sheets: Publish/Submit Change Proposal Comment Sheets
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: Publish/Submit Change Proposal Comment Sheets")]
-        ChangeProposalCommentSheetsPublish = 401,
+        ChangeProposalCommentSheetPublish = 401,
 
         /// <summary>
         /// Change Proposal Comment Sheets: View Change Proposal Comment Sheets
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: View Change Proposal Comment Sheets")]
-        ChangeProposalCommentSheetsView = 402,
+        ChangeProposalCommentSheetView = 402,
 
         /// <summary>
         /// Change Proposal Comment Sheets: View Published Metadata

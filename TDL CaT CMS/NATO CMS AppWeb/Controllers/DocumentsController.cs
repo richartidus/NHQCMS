@@ -311,7 +311,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the Change Proposal the comment sheet is for.</param>
         /// <returns>Form to create a comment sheet.</returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.ChangeProposalCommentSheetsGenerateEditDraft, "id", GroupIdSource.DocumentId)]
+        [RequireGroupPermission(Permission.ChangeProposalCommentSheetGenerateEditDraft, "id", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult NewComment(int id)
         {
@@ -358,7 +358,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details to use to create the comment sheet.</param>
         /// <returns>Redirect to created comment sheet, or error with form on failure.</returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.ChangeProposalCommentSheetsGenerateEditDraft, "DocumentId", GroupIdSource.DocumentId)]
+        [RequireGroupPermission(Permission.ChangeProposalCommentSheetGenerateEditDraft, "DocumentId", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         [ValidateAntiForgeryToken]
         public ActionResult NewComment(NewCommentViewModel model)
@@ -408,7 +408,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the Change Proposal Group the comment sheet is for.</param>
         /// <returns>Form to create a comment sheet.</returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.ChangeProposalCommentSheetsGenerateEditDraft, "id", GroupIdSource.DocumentId)]
+        [RequireGroupPermission(Permission.ChangeProposalCommentSheetGenerateEditDraft, "id", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult NewMultiLinkComment(int id)
         {
@@ -456,7 +456,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details to use to create the comment sheet.</param>
         /// <returns>Redirect to created comment sheet, or error with form on failure.</returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.ChangeProposalCommentSheetsGenerateEditDraft, "MultiLinkGroupId", GroupIdSource.DocumentId)]
+        [RequireGroupPermission(Permission.ChangeProposalCommentSheetGenerateEditDraft, "MultiLinkGroupId", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         [ValidateAntiForgeryToken]
         public ActionResult NewMultiLinkComment(NewMultiLinkCommentViewModel model)
