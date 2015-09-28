@@ -156,16 +156,18 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var document = GetRepository<Document>().Get(id);
+                var documentBeingRevised = GetRepository<Document>().Get(id);
 
-                document.CheckIsRevisable(document.SubmittedTo().CurrentMeeting);
+                ValidateCurrentUserHasDocumentPermission(documentBeingRevised, document => document.NewRevisionPermission);
+
+                documentBeingRevised.CheckIsRevisable(documentBeingRevised.SubmittedTo().CurrentMeeting);
 
                 var viewModel = new NewRevisionViewModel
                 {
-                    DocumentId = document.Id,
-                    ClassificationId = document.Classification.Id,                    
+                    DocumentId = documentBeingRevised.Id,
+                    ClassificationId = documentBeingRevised.Classification.Id,                    
                 };
-                PopulateNewRevisionViewModelCommonFields(viewModel, document);
+                PopulateNewRevisionViewModelCommonFields(viewModel, documentBeingRevised);
 
                 result = View("NewRevision", viewModel);
             }
@@ -233,10 +235,12 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
 
-            var document = default(Document);
+            var documentBeingRevised = default(Document);
             try
             {
-                document = GetRepository<Document>().Get(model.DocumentId);
+                documentBeingRevised = GetRepository<Document>().Get(model.DocumentId);
+
+                ValidateCurrentUserHasDocumentPermission(documentBeingRevised, document => document.NewRevisionPermission);
 
                 if (!ModelState.IsValid)
                 {
@@ -245,7 +249,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
                 var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
-                var documentRevisioner = new DocumentRevisioner(document, UnitOfWork, GetSharePointContext(), Logger);
+                var documentRevisioner = new DocumentRevisioner(documentBeingRevised, UnitOfWork, GetSharePointContext(), Logger);
                 documentRevisioner.NewRevisionAtCurrentMeeting(classification, releasability, GetCurrentUser());
 
                 result = RedirectToAction("Document", new { id = model.DocumentId });
@@ -261,7 +265,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (ModelStateException)
             {
-                PopulateNewRevisionViewModelCommonFields(model, document);
+                PopulateNewRevisionViewModelCommonFields(model, documentBeingRevised);
                 result = View("NewRevision", model);
             }
 
