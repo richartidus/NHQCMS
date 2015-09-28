@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="groupId">Id of the group </param>
         /// <returns>Action result appropriate for the carried out action</returns>
-        [RequireUserInTdlCat()]
+        [RequireTdlCatPermission(Permission.NtdlipViewExport)]
         [GroupSideBar("id")]
         public ActionResult Index()
         {
@@ -76,6 +76,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">Platform model</param>
         /// <returns>Model with data</returns>
         [HttpPost]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult Edit(PlatformDetailsViewModel model)
         {
             var returnView = default(ActionResult);
@@ -130,6 +131,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="modelId">Model to add the data link to</param>
         /// <returns>View for the new data link</returns>
         [HttpGet]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult AddLink (int platformId)
         {
             var priorities = GetRepository<DataLinkImplementationPriority>().Get();
@@ -150,7 +152,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="model">Model containing the data link implementation id</param>
         /// <returns>View of Platform Details</returns>
-        [RequireUserInTdlCat()]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         [HttpPost]
         public ActionResult DeleteLink(DataLinkViewModel model)
         {
@@ -173,6 +175,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
     
         [HttpGet]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult EditLink(int linkId, int platformId)
         {
             var dataLinkRepo = GetRepository<DataLink>();
@@ -193,6 +196,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <returns>View for creating a new platform</returns>
         [HttpGet]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult New ()
         {
             var viewModel = NewPlatformDetailsViewModel();
@@ -211,6 +215,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">Model to save to the database</param>
         /// <returns>View after saving</returns>
         [HttpPost]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult New(PlatformDetailsViewModel model)
         {
             var returnView = default(ActionResult);
@@ -235,6 +240,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">Data Link View Model, containing the implementation model</param>
         /// <returns>Implementation </returns>
         [HttpPost]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult EditLink(DataLinkViewModel model)
         {
             var result = default(ActionResult);
@@ -278,6 +284,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="platformId">Platform ID to retrieve platform</param>
         /// <returns>Partial View or HTTP Not Found</returns>
         [HttpGet]
+        [RequireTdlCatPermission(Permission.NtdlipViewExport)]
         public ActionResult ViewDetails(int platformId)
         {
             ActionResult result;
@@ -371,8 +378,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns></returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireUserInTdlCat()]
-        [GroupSideBar("groupId")]
+        [RequireTdlCatPermission(Permission.NtdlipViewExport)]
+        [TdlCatGroupSideBar()]
         public ActionResult Index(SearchBarViewModel model, int groupId)
         {
             MainViewModel mainModel = CreateMainViewModel(model);
@@ -469,6 +476,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="platformId">Platform to link Data Link object to</param>
         /// <param name="dataLinkId">Data Link object to find</param>
         /// <returns>JSON object containing the Data Link object</returns>
+        [RequireTdlCatPermission(Permission.NtdlipViewExport)]
         public JsonResult GetModelDataLink(int platformId, int dataLinkId)
         {
            var platform = GetRepository<Platform>().Get(platformId);
