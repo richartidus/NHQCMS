@@ -40,12 +40,12 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
 </table>
 
 <h2>Single-Document Change Proposals</h2>
-@foreach (var document in Model.documentStandardName)
+@foreach (var document in Model.DocumentStandardName)
 {
     <h3>@document.Name</h3>
     <table class="table table-bordered">
         <tbody>
-            @foreach (var configurationItem in Model.SDChangeProposals)
+            @foreach (var configurationItem in Model.SingleDocumentChangeProposals)
             {
                 if (configurationItem.ConfigurationItemName == document.Name)
                 {
@@ -92,7 +92,7 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
                     <table class="table table-condensed">
                         <tbody>
 
-                            @foreach (var configurationItem in Model.MDChangeProposals)
+                            @foreach (var configurationItem in Model.MultiDocumentGroups)
                             {
                                 if (configurationItem.MDNumber == number)
                                 {
@@ -109,7 +109,7 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
                     <table class="table table-condensed">
                         <tbody>
 
-                            @foreach (var configurationItem in Model.MDChangeProposals)
+                            @foreach (var configurationItem in Model.MultiDocumentGroups)
                             {
                                 if (configurationItem.MDNumber == number)
                                 {
@@ -126,7 +126,7 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
                     <table class="table table-condensed">
                         <tbody>
 
-                            @foreach (var configurationItem in Model.MDChangeProposals)
+                            @foreach (var configurationItem in Model.MultiDocumentGroups)
                             {
                                 if (configurationItem.MDNumber == number)
                                 {
@@ -144,7 +144,7 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
                         <tbody>
                             <tr class="">
                                 <td class="col-md-3">
-                                    @foreach (var configurationItem in Model.MDChangeProposals)
+                                    @foreach (var configurationItem in Model.MultiDocumentGroups)
                                     {
                                         if (configurationItem.MDNumber == number && title == false)
                                         {
@@ -164,7 +164,7 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
                     <table class="table table-condensed">
                         <tbody>
 
-                            @foreach (var configurationItem in Model.MDChangeProposals)
+                            @foreach (var configurationItem in Model.MultiDocumentGroups)
                             {
 
                                 if (configurationItem.MDNumber == number)
@@ -183,7 +183,7 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
                         <tbody>
                             <tr>
                                 <td class="col-md-3">
-                                    @foreach (var configurationItem in Model.MDChangeProposals)
+                                    @foreach (var configurationItem in Model.MultiDocumentGroups)
                                     {
                                         if (configurationItem.MDNumber == number && submissions == false)
                                         {
@@ -206,7 +206,7 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
                 <td class="col-md-1 active">
                     <table class="table table-condensed">
                         <tbody>
-                            @foreach (var configurationItem in Model.MDChangeProposals)
+                            @foreach (var configurationItem in Model.MultiDocumentGroups)
                             {
 
                                 if (configurationItem.MDNumber == number)

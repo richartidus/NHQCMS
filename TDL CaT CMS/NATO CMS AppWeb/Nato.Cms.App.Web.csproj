@@ -290,7 +290,7 @@
     <Compile Include="Models\ModelStateException.cs" />
     <Compile Include="Models\MovementRecordCommentSheetViewModel.cs" />
     <Compile Include="Models\MovementRecordChangeProposalViewModel.cs" />
-    <Compile Include="Models\MovementRecordStandardDocumentViewModel.cs" />
+    <Compile Include="Models\MovementRecordConfigurationItemViewModel.cs" />
     <Compile Include="Models\MovementRecordViewModel.cs" />
     <Compile Include="Models\NewDocumentPartialViewModel.cs" />
     <Compile Include="Models\FreeTextViewModel.cs" />

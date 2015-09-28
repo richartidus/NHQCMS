@@ -192,11 +192,11 @@ namespace Nato.Cms.App.Web.Controllers
 
             var changeProposals = GetRepository<ChangeProposal>()
                .Get(cp => cp.Revisions.FirstOrDefault().Meeting.Group.Id == meeting.Group.Id &&
-                   cp.Revisions.Where(revision => revision.Status == RevisionStatus.Approved && revision.ApprovedDate <= meeting.End).FirstOrDefault() != null &&
+                   cp.Revisions.FirstOrDefault(revision => revision.Status == RevisionStatus.Approved && revision.ApprovedDate <= meeting.End) != null &&
                    cp.Movements.Where(m => m.MovedTime <= meeting.End).OrderByDescending(m => m.MovedTime).ThenByDescending(m => m.Section.MovementOrder).FirstOrDefault().Section.VoteFrom)
                    .OrderBy(cp => cp.DocumentNumber);
 
-            var listOfStandards = new List<MovementRecordStandardDocumentViewModel>();
+            var listOfStandards = new List<MovementRecordConfigurationItemViewModel>();
             var listOfMultiDocuments = new List<int>();
 
             var meetingVotingPeriod = GetRepository<VotingPeriod>().Get(p => p.Meeting.Id == meeting.Id).FirstOrDefault();
@@ -295,10 +295,10 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     viewModel.SingleDocumentChangeProposals.Add(changeProposalViewModel);
 
-                    var document = new MovementRecordStandardDocumentViewModel
+                    var document = new MovementRecordConfigurationItemViewModel
                     {
                         Name = changeProposal.ConfigurationItem.Name,
-                        CiOrder = changeProposal.ConfigurationItem.CiOrder
+                        ConfigurationItemAgendaOrder = changeProposal.ConfigurationItem.CiOrder
                     };
                     if (!listOfStandards.Exists(item => item.Name == document.Name))
                     {
@@ -306,7 +306,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                 }
             }
-            viewModel.DocumentStandardName = listOfStandards.OrderBy(s => s.CiOrder).ToList();
+            viewModel.DocumentStandardName = listOfStandards.OrderBy(s => s.ConfigurationItemAgendaOrder).ToList();
             listOfMultiDocuments = new HashSet<int>(listOfMultiDocuments).ToList();
             viewModel.MultiDocumentNumbers = listOfMultiDocuments;
             viewModel.MultiDocumentNumbers.Sort(); //sort the multi document numbers

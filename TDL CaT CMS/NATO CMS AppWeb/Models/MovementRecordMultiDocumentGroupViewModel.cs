@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Change Proposals in the group
         /// </summary>
-        public List<MovementRecordStandardDocumentViewModel> ChangeProposals { get; set; }
+        public List<MovementRecordConfigurationItemViewModel> ChangeProposals { get; set; }
 
         /// <summary>
         /// Comments made against the whole group
@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public MovementRecordMultiDocumentGroupViewModel()
         {
-            ChangeProposals = new List<MovementRecordStandardDocumentViewModel>();
+            ChangeProposals = new List<MovementRecordConfigurationItemViewModel>();
             CommentSheets = new List<MovementRecordCommentSheetViewModel>();
         }
 
