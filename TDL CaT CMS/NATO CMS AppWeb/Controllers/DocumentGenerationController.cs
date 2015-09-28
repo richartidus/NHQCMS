@@ -589,7 +589,7 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(jsonContainer);
         }
 
-        [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "GroupId")]
+        [RequireUserInGroup("GroupId")]
         public ActionResult NewDocumentPartial(NewDocumentPartialViewModel model)
         {
             var result = default(ActionResult);
