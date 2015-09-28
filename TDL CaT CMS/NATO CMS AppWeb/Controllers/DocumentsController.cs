@@ -739,7 +739,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var revision = GetRepository<Revision>().Get(id);
 
-                ValidateCurrentUserHasDocumentPermissionFromProperty(revision.Document, document => document.ViewPublishedRevision);
+                ValidateCurrentUserHasDocumentPermissionFromProperty(revision.Document, document => document.ViewPublishedRevisionPermission);
 
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
                 var documentStream = documentSharePointConnector.GetRevisionStream(revision, GetCurrentUser());
@@ -917,10 +917,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the document containing the draft to be published.</param>
         /// <returns>Redirect to document page on success.</returns>
         [RequireUserInGroup("id", GroupIdSource.DocumentId)]
-        [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "id", GroupIdSource.DocumentId)]
         public ActionResult RequestPublish(int id)
         {
             var draftRevision = GetRepository<Document>().Get(id).GetUnpublishedRevision();
+
+            ValidateCurrentUserHasDocumentPermissionFromProperty(draftRevision.Document, document => document.RequestPublishPermission);
+
             draftRevision.SetToApprovalPending();
             GetRepository<Revision>().Save(draftRevision);
 
