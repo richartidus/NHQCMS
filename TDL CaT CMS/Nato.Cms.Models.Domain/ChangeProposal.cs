@@ -238,6 +238,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// The permission required to publish a draft revision.
+        /// </summary>
+        public override Permission PublishPermission
+        {
+            get { return Permission.ChangeProposalPublish; }
+        }
+
+        /// <summary>
         /// Determines the revision number for a given revision
         /// </summary>
         /// <param name="revisionNumber"></param>

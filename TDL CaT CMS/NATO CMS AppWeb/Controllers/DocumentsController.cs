@@ -938,16 +938,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Database ID of the document containing a draft.</param>
         /// <returns>Redirect to document view on success, error view otherwise.</returns>
-        [RequireGroupPermission(Permission.DocumentsPublishDocuments, "id", GroupIdSource.DocumentId)]
         public ActionResult PublishDraft(int id)
         {
-            var document = GetRepository<Document>().Get(id);
+            var documentPublishing = GetRepository<Document>().Get(id);
 
-            var documentWorkflow = DocumentWorkflowFactory.GetDocumentWorkflow(GetSharePointContext(), UnitOfWork, Logger, document);
+            ValidateCurrentUserHasDocumentPermissionFromProperty(documentPublishing, document => document.PublishPermission);
+
+            var documentWorkflow = DocumentWorkflowFactory.GetDocumentWorkflow(GetSharePointContext(), UnitOfWork, Logger, documentPublishing);
             documentWorkflow.Publish();
 
             var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
-            notificationService.NotifyDraftPublish(document);
+            notificationService.NotifyDraftPublish(documentPublishing);
 
             TempData["PublishSuccess"] = true;
             return RedirectToAction("Document", new { id });

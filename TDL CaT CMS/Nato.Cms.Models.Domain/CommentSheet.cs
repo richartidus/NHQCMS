@@ -98,6 +98,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Permission required to publish a draft revision.
+        /// </summary>
+        public override Permission PublishPermission
+        {
+            get { return Permission.ChangeProposalCommentSheetPublish; }
+        }
+
+        /// <summary>
         /// Gets document number of comment sheet for a specified revision
         /// </summary>
         /// <param name="revisionNumber">Revision number</param>

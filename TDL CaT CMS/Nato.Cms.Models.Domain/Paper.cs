@@ -117,6 +117,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// The permission required to publish draft documents.
+        /// </summary>
+        public override Permission PublishPermission
+        {
+            get { return Permission.DocumentsPublishDocuments; }
+        }
+
+        /// <summary>
         /// Returns the document number for a specific revision
         /// </summary>
         /// <param name="revisionNumber">Revision number</param>
