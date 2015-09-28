@@ -218,6 +218,7 @@
     <Compile Include="Models\Documents\NewMultiLinkCommentViewModel.cs" />
     <Compile Include="Models\Documents\NewCommentBaseViewModel.cs" />
     <Compile Include="Models\EditVotingRevisionViewModel.cs" />
+    <Compile Include="Models\MovementRecordMultiDocumentGroupViewModel.cs" />
     <Compile Include="Models\RemoveParticipantViewModel.cs" />
     <Compile Include="Models\MeetingLogRevisionsForDate.cs" />
     <Compile Include="Models\MeetingLogViewModel.cs" />
