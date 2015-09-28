@@ -105,10 +105,10 @@ namespace Nato.Cms.Models.Domain.Enums
 
         #region Change Proposal Comment Sheets
         /// <summary>
-        /// Change Proposal Comment Sheets: Generate/Edit Draft Change Proposal Comment Sheets
+        /// Change Proposal Comment Sheets: Generate New Comment Sheets
         /// </summary>
-        [Display(Name = "Change Proposal Comment Sheets: Generate/Edit Draft Change Proposal Comment Sheets")]
-        ChangeProposalCommentSheetGenerateEditDraft = 400,
+        [Display(Name = "Change Proposal Comment Sheets: Generate New Comment Sheets")]
+        ChangeProposalCommentSheetGenerate = 400,
 
         /// <summary>
         /// Change Proposal Comment Sheets: Publish/Submit Change Proposal Comment Sheets
