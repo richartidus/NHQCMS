@@ -201,6 +201,7 @@
     <Compile Include="Helpers\AntiForgeryHelper.cs" />
     <Compile Include="Helpers\CheckableListTableHelpers.cs" />
     <Compile Include="Helpers\BundleExtensions.cs" />
+    <Compile Include="Helpers\MeetingDatesHelper.cs" />
     <Compile Include="Helpers\ReleasabilityHelper.cs" />
     <Compile Include="Helpers\ReleasabilityMembersHelper.cs" />
     <Compile Include="Helpers\CssRewriteUrlTransformWrapper.cs" />
@@ -219,6 +220,7 @@
     <Compile Include="Models\Documents\NewCommentBaseViewModel.cs" />
     <Compile Include="Models\EditVotingRevisionViewModel.cs" />
     <Compile Include="Models\EditorForReleasabilityViewModel.cs" />
+    <Compile Include="Models\MeetingDatesViewModel.cs" />
     <Compile Include="Models\RemoveParticipantViewModel.cs" />
     <Compile Include="Models\MeetingLogRevisionsForDate.cs" />
     <Compile Include="Models\MeetingLogViewModel.cs" />

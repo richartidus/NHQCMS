@@ -1,0 +1,86 @@
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Models.Domain;
+using System;
+
+namespace Nato.Cms.App.Web.Helpers
+{
+    /// <summary>
+    /// Used to determine the following Meeting dates:
+    ///     - End Association
+    ///     - End Voting
+    /// </summary>
+    public class MeetingDatesHelper
+    {
+        /// <summary>
+        /// Results of the calculated Meeting Dates are stored here.
+        /// </summary>
+        private readonly MeetingDatesViewModel MeetingDates = new MeetingDatesViewModel();
+
+        /// <summary>
+        /// Local store of the meeting being set.
+        /// </summary>
+        private Meeting Meeting;
+
+        /// <summary>
+        /// The number of days to deduct from the Meeting start date for the Voting Association.
+        /// </summary>
+        private int VotingAssociationReduction = -14;
+
+        /// <summary>
+        /// The number of days to deduct from the Meeting start date for the End Voting period.
+        /// </summary>
+        private int EndVotingReduction = -7;
+
+        /// <summary>
+        /// Setting the meeting causes the Meeting Dates to be set.
+        /// </summary>
+        /// <param name="meeting">Meeting to set the dates for.</param>
+        public void SetMeeting(Meeting meeting)
+        {
+            Meeting = meeting;
+            SetDates();
+            SetToEndOfDay();
+        }
+
+        /// <summary>
+        /// Set the End Voting and End Association date based on the Meeting start date.
+        /// </summary>
+        private void SetDates()
+        {
+            MeetingDates.EndVoting      = GetEndVoting();
+            MeetingDates.EndAssociation = MeetingDates.EndVoting.AddDays(VotingAssociationReduction);
+        }
+
+        /// <summary>
+        /// Gets the Voting end date for a given Meetings start date.
+        /// </summary>
+        /// <returns>First Friday which occurs more than 7 days before the meeting start date.</returns>
+        private DateTime GetEndVoting()
+        {
+            var votingEndDate = Meeting.Start.AddDays(EndVotingReduction);
+            var daysToAlterBy = ((int)DayOfWeek.Friday - (int)votingEndDate.DayOfWeek) % 7;
+            if (daysToAlterBy >= 0) 
+                daysToAlterBy = -7 - daysToAlterBy * -1;
+            return votingEndDate.AddDays(daysToAlterBy);
+        }
+
+        /// <summary>
+        /// Sets the Voting End date and Voting Association date to the end of the day set.
+        /// </summary>
+        private void SetToEndOfDay()
+        {
+            MeetingDates.EndVoting      = MeetingDates.EndVoting.AddDays(1).AddSeconds(-1);
+            MeetingDates.EndAssociation = MeetingDates.EndAssociation.AddDays(1).AddSeconds(-1);
+        }
+
+        /// <summary>
+        /// Returns the <see cref="MeetingDatesViewModel"/> including the calculated dates
+        /// for both the End Voting and Voting Association.
+        /// </summary>
+        /// <returns>Model containing both End Voting and Voting Association dates.</returns>
+        public MeetingDatesViewModel GetDates()
+        {
+            return MeetingDates;
+        }
+    }
+}
