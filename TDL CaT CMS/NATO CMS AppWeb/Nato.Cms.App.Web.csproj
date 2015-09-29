@@ -206,7 +206,6 @@
     <Compile Include="Helpers\ReleasabilityMembersHelper.cs" />
     <Compile Include="Helpers\CssRewriteUrlTransformWrapper.cs" />
     <Compile Include="Models\AgreeAgendaViewModel.cs" />
-    <Compile Include="Helpers\VotingPeriodEndDateCalculator.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
     <Compile Include="Models\CloseMeetingViewModel.cs" />
     <Compile Include="Models\Documents\CommentSheetDocumentViewModelBuilder.cs" />

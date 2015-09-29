@@ -24,12 +24,12 @@ namespace Nato.Cms.App.Web.Helpers
         /// <summary>
         /// The number of days to deduct from the Meeting start date for the Voting Association.
         /// </summary>
-        private int VotingAssociationReduction = -14;
+        private const int VotingAssociationReduction = -14;
 
         /// <summary>
         /// The number of days to deduct from the Meeting start date for the End Voting period.
         /// </summary>
-        private int EndVotingReduction = -7;
+        private const int EndVotingReduction = -7;
 
         /// <summary>
         /// Setting the meeting causes the Meeting Dates to be set.
