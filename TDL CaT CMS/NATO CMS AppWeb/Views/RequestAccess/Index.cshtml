@@ -71,6 +71,12 @@
             </div>
 
             <div class="form-group hide">
+                @Html.LabelFor(model => model.NatoAgencyId, "NATO Agency")
+                @Html.DropDownListFor(model => model.NatoAgencyId, Model.NatoAgencies, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.NatoAgencyId)
+            </div>
+
+            <div class="form-group hide">
                 @Html.LabelFor(model => model.Organisation)
                 @Html.TextBoxFor(model => model.Organisation, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.Organisation)
@@ -222,6 +228,9 @@
         /// <field name="associatedBodyInput" type="Object">jQuery object of the Associated Body input element.</field>
         var associatedBodyInput;
 
+        /// <field name="natoAgencyInput" type="Object">jQuery object of the NATO Agency input element.</field>
+        var natoAgencyInput;
+
         /// <field name="organisationInput" type="Object">jQuery object of the Organisation / Company input element.</field>
         var organisationInput;
 
@@ -251,6 +260,7 @@
             titleInput = $("#@Html.IdFor(model => model.TitleId)");
             natoOrganisationInput = $("#@Html.IdFor(model => model.OrganisationId)");
             associatedBodyInput = $("#@Html.IdFor(model => model.AssociatedBodyId)");
+            natoAgencyInput = $("#@Html.IdFor(model => model.NatoAgencyId)");
             organisationInput = $("#@Html.IdFor(model => model.Organisation)");
             positionInput = $("#@Html.IdFor(model => model.Position)");
             groupInput = $("#@Html.IdFor(model => model.GroupId)");
