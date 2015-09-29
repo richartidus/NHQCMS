@@ -219,7 +219,7 @@
     });
 
     function DropDownHeaderChanged(){
-        
+
         UpdateEditHeaderButton();   // Creates (and removes the old) button with the Id of the selected header.
         DisplayEditSectionElement();
         $('#AgendaItems').show();   // This is found in the other partial view.        } Both are shown when a
@@ -332,7 +332,7 @@
             Section_Header_Name: $('#Add_sectionTitle').val(),
             Section_Header_Position: $('#Add_positionInAgenda').val(),
             Section_Header_Meeting_Id: '@Model.Section_Header_Meeting_Id'
-            };
+        };
 
         $.ajax({
             type: "POST",
@@ -474,19 +474,21 @@
 
 
     function RenderAction(id) {
-        var query = {
-            AgendaItemId: id
-        }
-       
-        $.ajax({
-            type: "POST",
-            url: "@Url.Action("DisplayAgendaActionItems", "Agenda")",
-            data: query,
-            success: function (data) {
-                $("#ActionView").empty();
-                $("#ActionView").html(data);
+        if (id != null){
+            var query = {
+                AgendaItemId: id
             }
-        })
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("DisplayAgendaActionItems", "Agenda")",
+                data: query,
+                success: function (data) {
+                    $("#ActionView").empty();
+                    $("#ActionView").html(data);
+                }
+            })
+        }
     };
 
 </script>

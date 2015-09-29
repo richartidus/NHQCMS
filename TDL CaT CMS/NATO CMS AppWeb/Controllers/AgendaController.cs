@@ -306,26 +306,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Get the next position for the Agenda References.
-        /// </summary>
-        /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
-        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.AgendaItemId)]
-        public JsonResult GetNextReferencePosition(int id)
-        {
-            var model = GetRepository<AgendaReferences>().Get(ai => ai.AgendaItemId == id);
-            var nextPosition = default(int);
-            if (model.Count() == 0)
-            {
-                nextPosition = 1;
-            }
-            else
-            {
-                nextPosition = model.Select(sh => sh.Position).Max() + 1;
-            }
-            return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
         /// Get the next position for the Agenda Action.
         /// </summary>
         /// <returns>JSON format containing the <see cref="Position"/> property.</returns>

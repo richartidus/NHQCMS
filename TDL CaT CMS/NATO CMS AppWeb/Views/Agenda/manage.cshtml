@@ -362,11 +362,16 @@
         $("#selectActionees").empty();
         $("#selectExemptions").empty();
         var id = $(this).data('edit-reference-id');
+
+        var data = {
+            id: id
+        };
+
         $.ajax({
             type: "POST",
             url: '@Url.Action("GetListOfNations", "ActionItem")',
             dataType: 'json',
-            data: '',
+            data: data,
             success: function (response) {
                 $('#selectFromActionees').empty();
                 $.each(response, function (key, value) {
@@ -375,9 +380,7 @@
                 });
             }
         })
-        var data = {
-            id: id
-        };
+
         $.getJSON('@Url.Action("GetActionItemForEditing", "ActionItem")', data, function (response) {
             if (response.Success) {
                 console.log("success");
