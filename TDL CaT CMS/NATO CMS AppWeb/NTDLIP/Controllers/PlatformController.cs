@@ -16,6 +16,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
@@ -186,6 +187,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 .Where(i => i.DataLinkId == dataLink.Id)
                 .Where(i => i.PlatformId == platformId).ToList();
 
+
             var dataLinkViewModel = CreateDataLinkModels(implementationDetails).First();
             ViewData["DataLinkMessage"] = "Edit Data Link Implementation";
             return View("../../NTDLIP/Views/Platform/EditDataLink", dataLinkViewModel);
@@ -293,7 +295,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
                 PlatformDetailsViewModel model = GetDetailsViewModel(platformId);
 
-                if (IsHodOfPlatformNation(platformId))
+                if (CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipListManagement))
                 {
                         result = PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model);
                 }
@@ -413,7 +415,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             AddSelectListDataToSearchModel(searchBarModel);
             MainViewModel mainModel = new MainViewModel()
             {
-                SearchModel = searchBarModel
+                SearchModel = searchBarModel,
+                CanManageLists = CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipListManagement)
             };
             return mainModel;
         }
