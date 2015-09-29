@@ -5,6 +5,9 @@ using System.Web;
 
 namespace Nato.Cms.App.Web.Models
 {
+    /// <summary>
+    /// Change proposal to be shown in the movement record
+    /// </summary>
     public class MovementRecordChangeProposalItemViewModel
     {
         /// <summary>
@@ -13,12 +16,12 @@ namespace Nato.Cms.App.Web.Models
         public string ChangeProposalNumber { get; set; }
 
         /// <summary>
-        /// e.g. B
+        /// Section at the last meeting
         /// </summary>
         public string SectionAtLastMeeting { get; set; }
 
         /// <summary>
-        /// e.g. 27-Oct-2014
+        /// Date of last activity against this change proposal.
         /// </summary>
         public string LastAction { get; set; }
 
@@ -27,14 +30,31 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public string ChangeProposalTitle { get; set; }
 
+        /// <summary>
+        /// Current result of the online voting
+        /// </summary>
         public string OnlineVotingStatus { get; set; }
 
+        /// <summary>
+        /// Comments made against this change proposal
+        /// </summary>
         public List<MovementRecordCommentSheetViewModel> CommentSheets { get; set; }
 
+        /// <summary>
+        /// Section of this Change proposal at this meeting
+        /// </summary>
         public string LastMovementInMeetingPeriod { get; set; }
 
+        /// <summary>
+        /// Name of the configuration this is in
+        /// </summary>
         public string ConfigurationItemName { get; set; }
 
+        /// <summary>
+        /// Number component of the change proposal
+        /// </summary>
+        public int Number { get; set; }
+    
         // multi-document number.
         public int MDNumber { get; set; }
 
@@ -42,5 +62,13 @@ namespace Nato.Cms.App.Web.Models
         /// The path to the document that the Change Proposal is being raised against.
         /// </summary>
         public string DocumentUrl { get; set; }
+
+        /// <summary>
+        /// Change proposal to be shown in the movement record
+        /// </summary>
+        public MovementRecordChangeProposalItemViewModel()
+        {
+            CommentSheets = new List<MovementRecordCommentSheetViewModel>();   
+        }
     }
 }

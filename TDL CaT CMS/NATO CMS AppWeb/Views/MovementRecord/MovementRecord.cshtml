@@ -1,3 +1,4 @@
+@using DocumentFormat.OpenXml.Drawing
 @model Nato.Cms.App.Web.Models.MovementRecordViewModel
 
 Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
@@ -76,150 +77,62 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
 }
 
 <h2>Multi-Document Change Proposals</h2>
-@foreach (var number in Model.MultiDocumentNumbers)
+@foreach (var mdGroup in Model.MultiDocumentGroups)
 {
-    <span>
-        @{bool title = default(bool);}
-
-        @{bool submissions = default(bool);}
-    </span>
-    
-    <h3><span>MD</span>@number</h3>
+    <h3><span>MD</span>@mdGroup.Number</h3>
     <table class="table table-bordered">
         <tbody>
+        @{ bool firstRow = true; }
+        @foreach (var changeProposal in mdGroup.ChangeProposals)
+        {
             <tr>
                 <td class="col-md-2">
-                    <table class="table table-condensed">
-                        <tbody>
+                    <a href="@changeProposal.DocumentUrl">@changeProposal.ChangeProposalNumber</a>
+                </td>
+                <td class="col-md-1 text-center active">
+                    @changeProposal.SectionAtLastMeeting
+                </td>
+                <td class="col-md-1 text-center">
+                    @changeProposal.LastAction
+                </td>
+                @if (firstRow)
+                {
+                    <td class="col-md-3" rowspan="@mdGroup.ChangeProposals.Count">
+                        @changeProposal.ChangeProposalTitle
+                    </td>
+                }
+                <td class="col-md-1 text-center active">
+                    @changeProposal.OnlineVotingStatus
+                </td>
 
-                            @foreach (var configurationItem in Model.MultiDocumentGroups)
+                @if (firstRow)
+                {
+                    <td class="col-md-3" rowspan="@mdGroup.ChangeProposals.Count">
+                        @{ firstRow = false; }
+
+                        @{
+                            var commentSheets = mdGroup.CommentSheets;
+                            foreach (var cp in mdGroup.ChangeProposals)
                             {
-                                if (configurationItem.MDNumber == number)
-                                {
-                                    <tr class="">
-                                        <td class="col-md-2"><a href="@configurationItem.DocumentUrl">@configurationItem.ChangeProposalNumber</a></td>
-                                    </tr>
-                                }
+                                commentSheets.AddRange(cp.CommentSheets);                                    
                             }
+                        }
 
-                        </tbody>
-                    </table>
-                </td>
-                <td class="col-md-1 active">
-                    <table class="table table-condensed">
-                        <tbody>
+                        @foreach (var commentSheet in commentSheets)
+                        {
+                            <li>
+                                <a href="@commentSheet.DocumentURL">@commentSheet.DocumentFileName</a>
+                            </li>
+                        }
 
-                            @foreach (var configurationItem in Model.MultiDocumentGroups)
-                            {
-                                if (configurationItem.MDNumber == number)
-                                {
-                                    <tr class="active text-center">
-                                        <td class="col-md-1">@configurationItem.SectionAtLastMeeting</td>
-                                    </tr>
-                                }
-                            }
+                    </td>
+                }
 
-                        </tbody>
-                    </table>
-                </td>
-                <td class="col-md-1">
-                    <table class="table table-condensed">
-                        <tbody>
-
-                            @foreach (var configurationItem in Model.MultiDocumentGroups)
-                            {
-                                if (configurationItem.MDNumber == number)
-                                {
-                                    <tr class="text-center">
-                                        <td class="col-md-1">@configurationItem.LastAction</td>
-                                    </tr>
-                                }
-                            }
-
-                        </tbody>
-                    </table>
-                </td>
-                <td class="col-md-3">
-                    <table class="table table-condensed">
-                        <tbody>
-                            <tr class="">
-                                <td class="col-md-3">
-                                    @foreach (var configurationItem in Model.MultiDocumentGroups)
-                                    {
-                                        if (configurationItem.MDNumber == number && title == false)
-                                        {
-                                            title = true;
-
-
-                                            @configurationItem.ChangeProposalTitle
-
-                                        }
-                                    }
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </td>
-                <td class="col-md-1 active">
-                    <table class="table table-condensed">
-                        <tbody>
-
-                            @foreach (var configurationItem in Model.MultiDocumentGroups)
-                            {
-
-                                if (configurationItem.MDNumber == number)
-                                {
-                                    <tr class="active text-center">
-                                        <td class="col-md-1">@configurationItem.OnlineVotingStatus</td>
-                                    </tr>
-                                }
-                            }
-
-                        </tbody>
-                    </table>
-                </td>
-                <td class="col-md-3">
-                    <table class="table table-condensed">
-                        <tbody>
-                            <tr>
-                                <td class="col-md-3">
-                                    @foreach (var configurationItem in Model.MultiDocumentGroups)
-                                    {
-                                        if (configurationItem.MDNumber == number && submissions == false)
-                                        {
-                                            submissions = true;
-                                            <ul>
-                                                @foreach (var commentSheet in configurationItem.CommentSheets)
-                                                {
-                                                    <li>
-                                                        <a href="@commentSheet.DocumentURL">@commentSheet.DocumentFileName</a>
-                                                    </li>
-                                                }
-                                            </ul>
-                                        }
-                                    }
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </td>
-                <td class="col-md-1 active">
-                    <table class="table table-condensed">
-                        <tbody>
-                            @foreach (var configurationItem in Model.MultiDocumentGroups)
-                            {
-
-                                if (configurationItem.MDNumber == number)
-                                {
-                                    <tr class="active text-center">
-                                        <td class="col-md-1">@configurationItem.LastMovementInMeetingPeriod</td>
-                                    </tr>
-                                }
-                            }
-                        </tbody>
-                    </table>
-                </td>
+                <td class="col-md-1 text-center active">@changeProposal.LastMovementInMeetingPeriod</td>
             </tr>
-        </tbody>
-    </table>
+        }
+            </tbody>
+            </table>
+
+   
 }

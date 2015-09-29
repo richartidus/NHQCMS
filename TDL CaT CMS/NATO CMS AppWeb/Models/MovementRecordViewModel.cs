@@ -27,12 +27,12 @@ namespace Nato.Cms.App.Web.Models
         public string DocumentTitle { get; set; }
 
         /// <summary>
-        /// MD = Multi-Document Change Proposal.
+        /// Multi-Document Change Proposal.
         /// </summary>
-        public List<MovementRecordChangeProposalItemViewModel> MultiDocumentGroups { get; set; }
+        public List<MovementRecordMultiDocumentGroupViewModel> MultiDocumentGroups { get; set; }
 
         /// <summary>
-        /// SD = Single Document change proposal.
+        /// Single Document change proposal.
         /// </summary>
         public List<MovementRecordChangeProposalItemViewModel> SingleDocumentChangeProposals { get; set; }
 
@@ -42,16 +42,11 @@ namespace Nato.Cms.App.Web.Models
         public List<MovementRecordConfigurationItemViewModel> DocumentStandardName { get; set; }
 
         /// <summary>
-        /// List of all the unique multi-document names.
-        /// </summary>
-        public List<int> MultiDocumentNumbers { get; set; }
-
-        /// <summary>
         /// View model that represents a movement record
         /// </summary>
         public MovementRecordViewModel()
         {
-            MultiDocumentGroups = new List<MovementRecordChangeProposalItemViewModel>();
+            MultiDocumentGroups = new List<MovementRecordMultiDocumentGroupViewModel>();
             SingleDocumentChangeProposals = new List<MovementRecordChangeProposalItemViewModel>();
             DocumentStandardName = new List<MovementRecordConfigurationItemViewModel>();
         }

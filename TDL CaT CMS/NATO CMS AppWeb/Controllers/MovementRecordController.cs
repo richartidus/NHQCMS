@@ -86,7 +86,7 @@ namespace Nato.Cms.App.Web.Controllers
             var agendaReleasability = GetRepository<AgendaReleasability>().Get()
                 .FirstOrDefault(ar => ar.Meeting.Id == meetingId);
 
-            if (returnValue == null)
+            if (agendaReleasability == null)
             {
                 returnValue = "NATO Only";
             }
@@ -134,30 +134,28 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             //process multi-document
-            foreach (var multiDocumentNumber in movementRecord.MultiDocumentNumbers)
+            foreach (var multiDocument in movementRecord.MultiDocumentGroups)
             {
-                var multiDocumentChangeProposal = new XElement("MultiDocument", new XElement("MultiLinkNumber", multiDocumentNumber));
+                var multiDocumentChangeProposal = new XElement("MultiDocument", new XElement("MultiLinkNumber", multiDocument));
 
-                foreach (var multiDocument in movementRecord.MultiDocumentGroups)
+                foreach (var mdChangeProposal in multiDocument.ChangeProposals)
                 {
-                    if (multiDocument.MDNumber == multiDocumentNumber)
+
+                    var changeProposal = new XElement("ChangeProposal",
+                    new XElement("ChangeProposalNumber", mdChangeProposal.ChangeProposalNumber),
+                    new XElement("SectionAtLastMeeting", mdChangeProposal.SectionAtLastMeeting),
+                    new XElement("LastAction", mdChangeProposal.LastAction),
+                    new XElement("ChangeProposalTitle", mdChangeProposal.ChangeProposalTitle),
+                    new XElement("OnlineVotingStatus", mdChangeProposal.OnlineVotingStatus),
+                    new XElement("LastMovementInMeetingPeriod", mdChangeProposal.LastMovementInMeetingPeriod),
+                    new XElement("ConfigurationItemName", mdChangeProposal.ConfigurationItemName),
+                    new XElement("MultiDocumentNumber", mdChangeProposal.MDNumber)
+                    );
+                    foreach (var commentSheet in mdChangeProposal.CommentSheets)
                     {
-                        var changeProposal = new XElement("ChangeProposal",
-                        new XElement("ChangeProposalNumber", multiDocument.ChangeProposalNumber),
-                        new XElement("SectionAtLastMeeting", multiDocument.SectionAtLastMeeting),
-                        new XElement("LastAction", multiDocument.LastAction),
-                        new XElement("ChangeProposalTitle", multiDocument.ChangeProposalTitle),
-                        new XElement("OnlineVotingStatus", multiDocument.OnlineVotingStatus),
-                        new XElement("LastMovementInMeetingPeriod", multiDocument.LastMovementInMeetingPeriod),
-                        new XElement("ConfigurationItemName", multiDocument.ConfigurationItemName),
-                        new XElement("MultiDocumentNumber", multiDocument.MDNumber)
-                        );
-                        foreach (var commentSheet in multiDocument.CommentSheets)
-                        {
-                            changeProposal.Add(new XElement("CommentSheet", commentSheet.DocumentFileName));
-                        }
-                        multiDocumentChangeProposal.Add(changeProposal);
+                        changeProposal.Add(new XElement("CommentSheet", commentSheet.DocumentFileName));
                     }
+                    multiDocumentChangeProposal.Add(changeProposal);
                 }
                 movementRecordElement.Add(multiDocumentChangeProposal);
             }
@@ -175,12 +173,12 @@ namespace Nato.Cms.App.Web.Controllers
             var meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
             var filterDate = new DateTime(2011, 10, 16);
             var viewModel = new MovementRecordViewModel();
-            viewModel.MultiDocumentGroups = new List<MovementRecordChangeProposalItemViewModel>();
-            viewModel.SingleDocumentChangeProposals = new List<MovementRecordChangeProposalItemViewModel>();
+
+
             viewModel.Meetings = GetMeetingsSinceGivenTime(filterDate, meeting.Group.Id);
             viewModel.CurrentMeetingId = id;
             viewModel.DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name + " Meeting Change Proposal Movement Record";
-            
+
             PopulateMovementRecord(viewModel, GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault());
             return viewModel;
         }
@@ -194,7 +192,7 @@ namespace Nato.Cms.App.Web.Controllers
                    .OrderBy(cp => cp.DocumentNumber);
 
             var listOfStandards = new List<MovementRecordConfigurationItemViewModel>();
-            var listOfMultiDocuments = new List<int>();
+
 
             var meetingVotingPeriod = GetRepository<VotingPeriod>().Get(p => p.Meeting.Id == meeting.Id).FirstOrDefault();
 
@@ -239,53 +237,37 @@ namespace Nato.Cms.App.Web.Controllers
                     ConfigurationItemName = changeProposal.ConfigurationItem.Name,
                     OnlineVotingStatus = votingResult != null ? votingResult.Name : "-",
                     CommentSheets = new List<MovementRecordCommentSheetViewModel>(),
+                    Number = changeProposal.Number,
                     LastMovementInMeetingPeriod = sectionAtEndOfMeeting != null ? sectionAtEndOfMeeting.Section.Name : "-",
                     DocumentUrl = Url.Action("Document", "Documents", new { id = changeProposal.Id })
                 };
 
                 //add comment sheets to change proposal
-                foreach (var commentSheet in changeProposal.CommentSheets)
-                {
-                    var url = default(string);
-                    try
-                    {
-                        url = Url.Action("Document", "Documents", new { id = commentSheet.Id });
-                    }
-                    catch (NullReferenceException)
-                    {
-                        url = "";
-                    }
-                    changeProposalViewModel.CommentSheets.Add(new MovementRecordCommentSheetViewModel
-                    {
-                        DocumentFileName = commentSheet.DocumentNumber,
-                        DocumentURL = url
-                    });
-                }
+                changeProposalViewModel.CommentSheets.AddRange(ConvertToCommentSheetViewModel(changeProposal.CommentSheets));
 
-                //check if multi document
-                var group = changeProposal.ChangeProposalGroup as MultiDocumentGroup;
-                if (group != null)
+
+                if (changeProposal.ChangeProposalGroup is MultiDocumentGroup)
                 {
-                    viewModel.MultiDocumentGroups.Add(changeProposalViewModel);
-                    listOfMultiDocuments.Add(group.Number);
-                    changeProposalViewModel.MDNumber = group.Number;
-                    //add the other 
-                    foreach (var commentSheet in changeProposal.ChangeProposalGroup.CommentSheets)
+                    var existingMdGroup = viewModel.MultiDocumentGroups.FirstOrDefault(
+                        mdGroup => mdGroup.Number == changeProposal.ChangeProposalGroup.Number);
+
+                    if (existingMdGroup != null)
                     {
-                        var url = default(string);
-                        try
+                        existingMdGroup.ChangeProposals.Add(changeProposalViewModel);
+                        existingMdGroup.ChangeProposals= existingMdGroup.ChangeProposals.OrderBy(cp => cp.Number).ToList();
+                    }
+                    else
+                    {
+                        //create new MD group
+                        var mdGroup = new MovementRecordMultiDocumentGroupViewModel()
                         {
-                            url = Url.Action("Document", "Documents", new { id = commentSheet.Id });
-                        }
-                        catch (NullReferenceException)
-                        {
-                            url = "";
-                        }
-                        changeProposalViewModel.CommentSheets.Add(new MovementRecordCommentSheetViewModel
-                        {
-                            DocumentFileName = commentSheet.DocumentNumber,
-                            DocumentURL = url
-                        });
+                            Number = changeProposal.ChangeProposalGroup.Number,
+                        };
+
+                        mdGroup.CommentSheets.AddRange(
+                            ConvertToCommentSheetViewModel(changeProposal.ChangeProposalGroup.CommentSheets));
+                        mdGroup.ChangeProposals.Add(changeProposalViewModel);
+                        viewModel.MultiDocumentGroups.Add(mdGroup);
                     }
                 }
                 else //not a multi document
@@ -304,9 +286,32 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
             viewModel.DocumentStandardName = listOfStandards.OrderBy(s => s.ConfigurationItemAgendaOrder).ToList();
-            listOfMultiDocuments = new HashSet<int>(listOfMultiDocuments).ToList();
-            viewModel.MultiDocumentNumbers = listOfMultiDocuments;
-            viewModel.MultiDocumentNumbers.Sort(); //sort the multi document numbers
+            viewModel.MultiDocumentGroups = viewModel.MultiDocumentGroups.OrderBy(md => md.Number).ToList();
+        }
+
+        /// <summary>
+        /// Takes a collection of comment sheets and returns a collection of comment sheet view models
+        /// </summary>
+        /// <param name="commentSheets"></param>
+        /// <returns></returns>
+        private IEnumerable<MovementRecordCommentSheetViewModel> ConvertToCommentSheetViewModel(
+            IEnumerable<CommentSheet> commentSheets)
+        {
+            return commentSheets.Select(ConvertToCommentSheetViewModel);
+        }
+
+        /// <summary>;
+        /// Converts 
+        /// </summary>
+        /// <param name="commentSheet"></param>
+        /// <returns></returns>
+        private MovementRecordCommentSheetViewModel ConvertToCommentSheetViewModel(CommentSheet commentSheet)
+        {
+            return new MovementRecordCommentSheetViewModel
+                        {
+                            DocumentFileName = commentSheet.DocumentNumber,
+                            DocumentURL = Url.Action("Document", "Documents", new { id = commentSheet.Id })
+                        };
         }
 
         /// <summary>
@@ -318,7 +323,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var previousMeeting = GetPreviousMeeting(meeting);
 
-            var changeProposalsOfInterest =  GetRepository<ChangeProposal>()
+            var changeProposalsOfInterest = GetRepository<ChangeProposal>()
                 .Get(cp => cp.Revisions.FirstOrDefault().Meeting.Group.Id == meeting.Group.Id &&
                            cp.Revisions.Any(revision => revision.Status == RevisionStatus.Approved && revision.ApprovedDate <= meeting.End) &&
                            cp.Movements.Where(m => m.Meeting.End <= meeting.End).OrderByDescending(m => m.MovedTime).ThenByDescending(m => m.Section.MovementOrder).FirstOrDefault().Section.AllowVote);
@@ -360,19 +365,20 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var sectionW = GetRepository<Section>().Get(section => section.Name == "W").FirstOrDefault();
             Section result;
- 
+
             if (OriginatorVotedToWithdraw(castVotes, originator))
             {
                 result = sectionW;
             }
-            else{
+            else
+            {
                 result =
                     castVotes.Where(v => v.Section.MovementOrder == castVotes.Min(vote => vote.Section.MovementOrder))
                         .Select(vote => vote.Section)
                         .FirstOrDefault();
             }
 
-            return result;           
+            return result;
         }
 
         /// <summary>
