@@ -482,9 +482,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void ResetVotingPeriodEndDate(MeetingViewModel model)
         {
-            var dateHelper = new VotingPeriodEndDateCalculator();
+            var dateHelper = new MeetingDatesHelper();
+            var meeting = GetRepository<Meeting>().Get(model.Id);
+            dateHelper.SetMeeting(meeting);
+            var meetingDates = dateHelper.GetDates();
             var votingPeriod = GetVotingPeriodForMeeting(model);
-            votingPeriod.ChangePeriodEnd(dateHelper.GetVotingPeriodEndDate(model.End).AddDays(1).AddSeconds(-1));
+            votingPeriod.ChangePeriodEnd(meetingDates.EndVoting);
         }
 
         /// <summary>
