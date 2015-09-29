@@ -467,7 +467,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
-        [RequireGroupPermission(Permission.VotingManagePeriods, "periodId", GroupIdSource.VotingPeriodId)]
+        [RequireGroupPermission(Permission.VotingViewResults, "periodId", GroupIdSource.VotingPeriodId)]
         public PartialViewResult VotingResultsCollector(int periodId)
         {
             List<VoteResultsViewModel> model = new List<VoteResultsViewModel>();
