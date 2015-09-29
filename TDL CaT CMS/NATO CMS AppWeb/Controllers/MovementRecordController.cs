@@ -190,10 +190,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var previousMeeting = GetPreviousMeeting(meeting);
 
-            var changeProposals = GetRepository<ChangeProposal>()
-               .Get(cp => cp.Revisions.FirstOrDefault().Meeting.Group.Id == meeting.Group.Id &&
-                   cp.Revisions.FirstOrDefault(revision => revision.Status == RevisionStatus.Approved && revision.ApprovedDate <= meeting.End) != null &&
-                   cp.Movements.Where(m => m.MovedTime <= meeting.End).OrderByDescending(m => m.MovedTime).ThenByDescending(m => m.Section.MovementOrder).FirstOrDefault().Section.VoteFrom)
+            var changeProposals = GetChangeProposalsForMovementRecord(meeting)
                    .OrderBy(cp => cp.DocumentNumber);
 
             var listOfStandards = new List<MovementRecordConfigurationItemViewModel>();
@@ -310,6 +307,23 @@ namespace Nato.Cms.App.Web.Controllers
             listOfMultiDocuments = new HashSet<int>(listOfMultiDocuments).ToList();
             viewModel.MultiDocumentNumbers = listOfMultiDocuments;
             viewModel.MultiDocumentNumbers.Sort(); //sort the multi document numbers
+        }
+
+        private IEnumerable<ChangeProposal> GetChangeProposalsForMovementRecord(Meeting meeting)
+        {
+            var previousMeeting = GetPreviousMeeting(meeting);
+
+            var changeProposalsOfInterest =  GetRepository<ChangeProposal>()
+                .Get(cp => cp.Revisions.FirstOrDefault().Meeting.Group.Id == meeting.Group.Id &&
+                           cp.Revisions.Any(revision => revision.Status == RevisionStatus.Approved && revision.ApprovedDate <= meeting.End) &&
+                           cp.Movements.Where(m => m.Meeting.End <= meeting.End).OrderByDescending(m => m.MovedTime).ThenByDescending(m => m.Section.MovementOrder).FirstOrDefault().Section.AllowVote);
+
+            var changeProposalsForMovementRecord =
+                changeProposalsOfInterest.Where(
+                    cp =>
+                        GetLastSectionMovementAtMeetingForChangeProposal(cp, previousMeeting) == null || GetLastSectionMovementAtMeetingForChangeProposal(cp, previousMeeting).Section.VoteFrom);
+
+            return changeProposalsForMovementRecord;
         }
 
         /// <summary>
