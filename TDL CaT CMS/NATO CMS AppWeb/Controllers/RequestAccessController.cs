@@ -1,7 +1,6 @@
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Services;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using System;
@@ -30,12 +29,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for working with URLs.
         /// </summary>
-        private readonly IUrlService m_urlService = default(IUrlService);
+        private readonly IUrlService m_urlService;
 
         /// <summary>
         /// Handler to use for sending emails.
         /// </summary>
-        private readonly IMailHandler m_mailHandler = default(IMailHandler);
+        private readonly IMailHandler m_mailHandler;
 
         /// <summary>
         /// Create a new RequestAccessController and set repository members.
