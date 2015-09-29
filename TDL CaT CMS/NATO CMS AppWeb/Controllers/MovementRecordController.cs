@@ -238,6 +238,7 @@ namespace Nato.Cms.App.Web.Controllers
                     OnlineVotingStatus = votingResult != null ? votingResult.Name : "-",
                     CommentSheets = new List<MovementRecordCommentSheetViewModel>(),
                     Number = changeProposal.Number,
+                    ConfigurationItemOrder = changeProposal.ConfigurationItem.CiOrder,
                     LastMovementInMeetingPeriod = sectionAtEndOfMeeting != null ? sectionAtEndOfMeeting.Section.Name : "-",
                     DocumentUrl = Url.Action("Document", "Documents", new { id = changeProposal.Id })
                 };
@@ -253,8 +254,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     if (existingMdGroup != null)
                     {
-                        existingMdGroup.ChangeProposals.Add(changeProposalViewModel);
-                        existingMdGroup.ChangeProposals= existingMdGroup.ChangeProposals.OrderBy(cp => cp.Number).ToList();
+                        existingMdGroup.ChangeProposals.Add(changeProposalViewModel);                       
                     }
                     else
                     {

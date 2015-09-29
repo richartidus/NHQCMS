@@ -51,6 +51,11 @@ namespace Nato.Cms.App.Web.Models
         public string ConfigurationItemName { get; set; }
 
         /// <summary>
+        /// Agenda order of the configuration item the change proposal has been raised against
+        /// </summary>
+        public int ConfigurationItemOrder { get; set; }
+
+        /// <summary>
         /// Number component of the change proposal
         /// </summary>
         public int Number { get; set; }

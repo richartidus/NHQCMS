@@ -423,3 +423,7 @@ margin-top: 2.5%;
 .theColourRed{
     color:red;
 }
+
+.vertical-center > tbody > tr > td {
+    vertical-align: middle;
+}
