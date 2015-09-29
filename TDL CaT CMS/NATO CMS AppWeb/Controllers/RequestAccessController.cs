@@ -201,7 +201,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var organisations = GetRepository<NatoBody>().Get().ToList();
             organisations.Add(new NatoBody("NHQC3S", (int)CmsUser.NatoOrganisations.NHQC3S));
-            organisations.OrderBy(natoBody => natoBody.Name);
+            organisations = organisations.OrderBy(natoBody => natoBody.Name).ToList();
 
             return organisations;
         }
