@@ -72,9 +72,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         internal MovementRecordWordDocument GenerateMovementRecordWordDocument(int meetingId)
         {
-            var group = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault().Group;
+            var meeting = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault();
+            var group = meeting.Group;
             var movementRecordViewModel = PopulateViewModel(meetingId);
-            var movementRecordXml = WriteMovementRecordWordDocument(movementRecordViewModel);
+            var movementRecordXml = WriteMovementRecordWordDocument(movementRecordViewModel, meeting);
             var wordDoc = MovementRecordDocumentFactory.GenerateStandardWordDocument(movementRecordXml, group, GetReleasability(meetingId));
             return wordDoc;
         }
@@ -98,7 +99,7 @@ namespace Nato.Cms.App.Web.Controllers
             return returnValue;
         }
 
-        private XDocument WriteMovementRecordWordDocument(MovementRecordViewModel movementRecord)
+        private XDocument WriteMovementRecordWordDocument(MovementRecordViewModel movementRecord, Meeting meeting)
         {
             XDocument returnDocument = new XDocument();
             XElement movementRecordElement = new XElement("MovementRecord");
@@ -106,41 +107,44 @@ namespace Nato.Cms.App.Web.Controllers
             movementRecordElement.SetAttributeValue("MeetingNumber", GetRepository<Meeting>().Get(m => m.Id == movementRecord.CurrentMeetingId).FirstOrDefault().Number);
 
             //process single documents
-            foreach (var configurationItem in movementRecord.SingleDocumentChangeProposals.Select(cp=>cp.ChangeProposal.ConfigurationItem).Distinct().OrderBy(ci=>ci.CiOrder).ToList())
+            foreach (var configurationItem in movementRecord.SingleDocumentChangeProposals.Select(cp => cp.ChangeProposal.ConfigurationItem).Distinct().OrderBy(ci => ci.CiOrder).ToList())
             {
                 var singleDocumentChangeProposal = new XElement("SingleDocument", new XElement("DocumentStandardName", configurationItem.Name));
 
-                foreach (var singleDocument in movementRecord.SingleDocumentChangeProposals.Where(cp=>cp.ChangeProposal.ConfigurationItem.Id == configurationItem.Id).OrderBy(cp=>cp.ChangeProposal.Number))
+                foreach (var singleDocument in movementRecord.SingleDocumentChangeProposals.Where(cp => cp.ChangeProposal.ConfigurationItem.Id == configurationItem.Id).OrderBy(cp => cp.ChangeProposal.Number))
                 {
-                   
-                        var changeProposal = new XElement("ChangeProposal",
-                            new XElement("ChangeProposalNumber", singleDocument.ChangeProposal.DocumentNumber),
-                            new XElement("SectionAtLastMeeting", singleDocument.SectionAtLastMeeting),
-                            new XElement("LastAction", singleDocument.LastAction),
-                            new XElement("ChangeProposalTitle", singleDocument.ChangeProposal.Title),
-                            new XElement("OnlineVotingStatus", singleDocument.OnlineVotingStatus),
-                            new XElement("LastMovementInMeetingPeriod", singleDocument.LastMovementInMeetingPeriod),
-                            new XElement("ConfigurationItemName", singleDocument.ChangeProposal.ConfigurationItem.Name)
-                            );
-                        foreach (var commentSheet in singleDocument.ChangeProposal.CommentSheets)
-                        {
-                            changeProposal.Add(new XElement("CommentSheet", commentSheet.DocumentNumber));
-                        }
-                        singleDocumentChangeProposal.Add(changeProposal);                    
+                    var cpRevision = singleDocument.ChangeProposal.GetLatestRevisionAvailableAtMeeting(meeting);
+                    var changeProposal = new XElement("ChangeProposal",
+                        new XElement("ChangeProposalNumber", cpRevision.DocumentNumberForRevision),
+                        new XElement("SectionAtLastMeeting", singleDocument.SectionAtLastMeeting),
+                        new XElement("LastAction", singleDocument.LastAction),
+                        new XElement("ChangeProposalTitle", singleDocument.ChangeProposal.Title),
+                        new XElement("OnlineVotingStatus", singleDocument.OnlineVotingStatus),
+                        new XElement("LastMovementInMeetingPeriod", singleDocument.LastMovementInMeetingPeriod),
+                        new XElement("ConfigurationItemName", singleDocument.ChangeProposal.ConfigurationItem.Name)
+                        );
+                    foreach (var commentSheet in singleDocument.ChangeProposal.CommentSheets)
+                    {
+                        var revision = commentSheet.GetLatestRevisionAvailableAtMeeting(meeting);
+                        if (revision != null)
+                            changeProposal.Add(new XElement("CommentSheet", revision.DocumentNumberForRevision));
+                    }
+                    singleDocumentChangeProposal.Add(changeProposal);
                 }
                 movementRecordElement.Add(singleDocumentChangeProposal);
             }
 
             //process multi-document
-            foreach (var multiDocument in movementRecord.MultiDocumentGroups.OrderBy(md=>md.MultiDocumentGroup.Number).ToList())
+            foreach (var multiDocument in movementRecord.MultiDocumentGroups.OrderBy(md => md.MultiDocumentGroup.Number).ToList())
             {
                 var multiDocumentChangeProposal = new XElement("MultiDocument", new XElement("MultiLinkNumber", multiDocument.MultiDocumentGroup.Number));
 
-                foreach (var mdChangeProposal in multiDocument.ChangeProposals.OrderBy(cp=>cp.ChangeProposal.Number).ToList())
+                foreach (var mdChangeProposal in multiDocument.ChangeProposals.OrderBy(cp => cp.ChangeProposal.Number).ToList())
                 {
 
+                    var cpRevision = mdChangeProposal.ChangeProposal.GetLatestRevisionAvailableAtMeeting(meeting);
                     var changeProposal = new XElement("ChangeProposal",
-                    new XElement("ChangeProposalNumber", mdChangeProposal.ChangeProposal.DocumentNumber),
+                    new XElement("ChangeProposalNumber", cpRevision.DocumentNumberForRevision),
                     new XElement("SectionAtLastMeeting", mdChangeProposal.SectionAtLastMeeting),
                     new XElement("LastAction", mdChangeProposal.LastAction),
                     new XElement("ChangeProposalTitle", mdChangeProposal.ChangeProposal.Title),
@@ -151,21 +155,25 @@ namespace Nato.Cms.App.Web.Controllers
                     );
                     foreach (var commentSheet in mdChangeProposal.ChangeProposal.CommentSheets)
                     {
-                        changeProposal.Add(new XElement("CommentSheet", commentSheet.DocumentNumber));
+                        var revision = commentSheet.GetLatestRevisionAvailableAtMeeting(meeting);
+                        if (revision != null)
+                            changeProposal.Add(new XElement("CommentSheet", revision.DocumentNumberForRevision));
                     }
                     multiDocumentChangeProposal.Add(changeProposal);
                 }
 
                 foreach (var commentSheet in multiDocument.MultiDocumentGroup.CommentSheets)
                 {
-                    multiDocumentChangeProposal.Add(new XElement("CommentSheet",commentSheet.DocumentNumber));
+                    var revision = commentSheet.GetLatestRevisionAvailableAtMeeting(meeting);
+                    if (revision != null)
+                        multiDocumentChangeProposal.Add(new XElement("CommentSheet", revision.DocumentNumberForRevision));
                 }
 
                 movementRecordElement.Add(multiDocumentChangeProposal);
             }
-            
+
             returnDocument.Add(movementRecordElement);
-            
+
             return returnDocument;
         }
 
@@ -178,8 +186,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
             var filterDate = new DateTime(2011, 10, 16);
-            var viewModel = new MovementRecordViewModel();
-
+            var viewModel = new MovementRecordViewModel()
+            {
+                Meeting = meeting
+            };
 
             viewModel.Meetings = GetMeetingsSinceGivenTime(filterDate, meeting.Group.Id);
             viewModel.CurrentMeetingId = id;
@@ -237,9 +247,9 @@ namespace Nato.Cms.App.Web.Controllers
                     LastAction = lastActionDate.Max().ToLongDateString(),
                     SectionAtLastMeeting = sectionAtLastMeeting != null ? sectionAtLastMeeting.Section.Name : "-",
                     OnlineVotingStatus = votingResult != null ? votingResult.Name : "-",
-                    LastMovementInMeetingPeriod = sectionAtEndOfMeeting != null ? sectionAtEndOfMeeting.Section.Name : "-",                   
+                    LastMovementInMeetingPeriod = sectionAtEndOfMeeting != null ? sectionAtEndOfMeeting.Section.Name : "-",
                 };
-               
+
                 if (changeProposal.IsMultiDocumentChangeProposal)
                 {
                     var existingMdGroup = viewModel.MultiDocumentGroups.FirstOrDefault(
@@ -247,7 +257,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     if (existingMdGroup != null)
                     {
-                        existingMdGroup.ChangeProposals.Add(changeProposalViewModel);                       
+                        existingMdGroup.ChangeProposals.Add(changeProposalViewModel);
                     }
                     else
                     {
@@ -263,11 +273,11 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 else //not a multi document
                 {
-                    viewModel.SingleDocumentChangeProposals.Add(changeProposalViewModel);      
+                    viewModel.SingleDocumentChangeProposals.Add(changeProposalViewModel);
                 }
             }
         }
-      
+
         /// <summary>
         /// Gets the change proposals for the movement record.
         /// </summary>

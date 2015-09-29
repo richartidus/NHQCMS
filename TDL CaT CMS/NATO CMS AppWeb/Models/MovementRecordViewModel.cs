@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -15,6 +16,11 @@ namespace Nato.Cms.App.Web.Models
         /// Id of the current meeting
         /// </summary>
         public int CurrentMeetingId { get; set; }
+
+        /// <summary>
+        /// Meeting the record is for
+        /// </summary>
+        public Meeting Meeting { get; set; }
 
         /// <summary>
         /// Select list containing meetings 

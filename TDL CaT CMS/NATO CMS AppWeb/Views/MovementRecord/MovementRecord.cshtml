@@ -1,4 +1,5 @@
 @using DocumentFormat.OpenXml.Drawing
+@using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.MovementRecordViewModel
 
 Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
@@ -48,21 +49,26 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
         <tbody>
             @foreach (var changeProposal in Model.SingleDocumentChangeProposals.Where(cp=>cp.ChangeProposal.ConfigurationItem.Id == configurationItem.Id))
             {
-                    <tr>
-                        <td class="col-md-2 ">@Html.ActionLink(changeProposal.ChangeProposal.DocumentNumber,"Document","Documents",new {id=changeProposal.ChangeProposal.Id},null)</td>
-                        <td class="col-md-1 text-center active">@changeProposal.SectionAtLastMeeting</td>
-                        <td class="col-md-1 text-center">@changeProposal.LastAction</td>
-                        <td class="col-md-3">@changeProposal.ChangeProposal.Title</td>
-                        <td class="col-md-1 text-center active">@changeProposal.OnlineVotingStatus</td>
-                        <td class="col-md-3">
-                            @foreach (var commentSheet in changeProposal.ChangeProposal.CommentSheets)
+                <tr>
+                    @{ Revision cpRevision = changeProposal.ChangeProposal.GetLatestRevisionAvailableAtMeeting(Model.Meeting); }
+                    <td class="col-md-2 ">@Html.ActionLink(cpRevision.DocumentNumberForRevision, "Document", "Documents", new {id = changeProposal.ChangeProposal.Id}, null)</td>
+                    <td class="col-md-1 text-center active">@changeProposal.SectionAtLastMeeting</td>
+                    <td class="col-md-1 text-center">@changeProposal.LastAction</td>
+                    <td class="col-md-3">@changeProposal.ChangeProposal.Title</td>
+                    <td class="col-md-1 text-center active">@changeProposal.OnlineVotingStatus</td>
+                    <td class="col-md-3">
+                        @foreach (var commentSheet in changeProposal.ChangeProposal.CommentSheets)
+                        {
+                            Revision commentRevision = commentSheet.GetLatestRevisionAvailableAtMeeting(Model.Meeting);
+                            if (commentRevision != null)
                             {
-                                @Html.ActionLink(commentSheet.DocumentNumber,"Document","Documents",new{id=commentSheet.Id},null)
-                                <br />
+                                @Html.ActionLink(commentRevision.DocumentNumberForRevision, "Document", "Documents", new {id = commentSheet.Id}, null)
                             }
-                        </td>
-                        <td class="col-md-1 text-center active">@changeProposal.LastMovementInMeetingPeriod</td>
-                    </tr>
+                            <br/>
+                        }
+                    </td>
+                    <td class="col-md-1 text-center active">@changeProposal.LastMovementInMeetingPeriod</td>
+                </tr>
             }
         </tbody>
     </table>
@@ -79,7 +85,8 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
             {
                 <tr>
                     <td class="col-md-2">
-                        @Html.ActionLink(changeProposal.ChangeProposal.DocumentNumber,"Document","Documents",new{id=changeProposal.ChangeProposal.Id},null)
+                        @{ var cpRevision = changeProposal.ChangeProposal.GetLatestRevisionAvailableAtMeeting(Model.Meeting);}
+                        @Html.ActionLink(cpRevision.DocumentNumberForRevision, "Document", "Documents", new {id = changeProposal.ChangeProposal.Id}, null)
                     </td>
                     <td class="col-md-1 text-center active">
                         @changeProposal.SectionAtLastMeeting
@@ -112,8 +119,11 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
 
                             @foreach (var commentSheet in commentSheets)
                             {
-
-                                @Html.ActionLink(commentSheet.DocumentNumber,"Document","Documents",new{id=commentSheet.Id},null)
+                                var commentRevision = commentSheet.GetLatestRevisionAvailableAtMeeting(Model.Meeting);
+                                if (commentRevision != null)
+                                {
+                                    @Html.ActionLink(commentSheet.DocumentNumber, "Document", "Documents", new {id = commentSheet.Id}, null)
+                                }
                                 <br />
 
                             }

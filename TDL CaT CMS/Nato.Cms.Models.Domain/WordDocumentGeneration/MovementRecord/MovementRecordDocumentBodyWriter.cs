@@ -333,7 +333,6 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord
 
                 }
 
-
             }
 
             m_Document.AppendTable(documentTable);
