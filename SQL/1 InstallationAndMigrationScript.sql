@@ -513,8 +513,8 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 	(3,'CPNumber|-|Nation|-|DocType|-|Meeting')
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] OFF;
 
-	SET IDENTITY_INSERT [dbo].[GlobalPermission] ON
-	INSERT [dbo].[GlobalPermission] ([Id], [Role], [Permission], [Archived]) VALUES
+	SET IDENTITY_INSERT [cms].[dbo].[GlobalPermission] ON
+	INSERT [cms].[dbo].[GlobalPermission] ([Id], [Role], [Permission], [Archived]) VALUES
 		(1, 0, 100, 0),
 		(2, 1, 100, 0),
 		(3, 2, 100, 0),
@@ -686,7 +686,7 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 		(169, 5, 1000, 0),
 		(170, 6, 1000, 0),
 		(171, 1, 1001, 0)
-	SET IDENTITY_INSERT [dbo].[GlobalPermission] OFF
+	SET IDENTITY_INSERT [cms].[dbo].[GlobalPermission] OFF
 	
 	Print 'Reference list migration completed'
 END
