@@ -192,6 +192,9 @@ namespace Nato.Cms.App.Web.Controllers
             model.SupportStaffs = new SelectList(GetRepository<SupportStaff>().Get()
                 .OrderBy(supportStaff => supportStaff.Name), "Id", "Name");
 
+            model.NatoAgencies = new SelectList(GetRepository<NatoAgency>().Get()
+                .OrderBy(natoAgency => natoAgency.Name), "Id", "Name");
+
             return model;
         }
 
