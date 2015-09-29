@@ -65,6 +65,14 @@ namespace Nato.Cms.Models.Domain
         public virtual ChangeProposalGroupBase ChangeProposalGroup { get; set; }
 
         /// <summary>
+        /// Query property which determines if this change proposal is part of a multi document group
+        /// </summary>
+        public bool IsMultiDocumentChangeProposal
+        {
+            get { return ChangeProposalGroup is MultiDocumentGroup; }
+        }
+
+        /// <summary>
         /// The movements of this change proposal
         /// </summary>
         public virtual ICollection<Movement> Movements
