@@ -324,11 +324,16 @@ namespace Nato.Cms.App.Web.Controllers
             var returnValue = default(ViewResult);
             if (ShouldMeetingBeOpened(id))
             {
-                var votingPeriodEndDateCalculator = new VotingPeriodEndDateCalculator();
+                var votingDateHelper = new MeetingDatesHelper();
+                var meeting = GetRepository<Meeting>().Get(id);
+
+                votingDateHelper.SetMeeting(meeting);
+                var meetingDates = votingDateHelper.GetDates();
+
                 var model = new VotingPeriodViewModel();
                 model.StartDate = DateTime.UtcNow.Date;
-                model.EndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(GetRepository<Meeting>().Get(id).End).Date;
-                model.VotingAssociationEndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(model.EndDate).Date;
+                model.EndDate = meetingDates.EndVoting;
+                model.VotingAssociationEndDate = meetingDates.EndAssociation;
                 model.MeetingId = id;
                 returnValue = View("CreateVotingPeriodForMeeting", model);
             }
