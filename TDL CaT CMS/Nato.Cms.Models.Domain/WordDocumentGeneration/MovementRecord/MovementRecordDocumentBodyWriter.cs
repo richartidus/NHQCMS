@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Xml.Linq;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
@@ -209,7 +210,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord
                 //                    select mlDLCP;
 
                 var changeProposals = multiDocument.Elements("ChangeProposal");
-
+         
                 foreach (var changeProposal in changeProposals)
                 {
                     //write the details!!!
@@ -229,11 +230,10 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord
                         new TableCellProperties() { TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.2225), Type = TableWidthUnitValues.Dxa } }
                         ));
                     //DLCP Title
-                    var changeProposalTitleFirstRun = true;
+                    
 
-                    if (changeProposalTitleFirstRun)
+                    if (changeProposal == changeProposals.First())
                     {
-                        changeProposalTitleFirstRun = false;
                         cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(changeProposal.Element("ChangeProposalTitle").Value),
                             new TableCellProperties()
                             {
@@ -265,19 +265,27 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord
                         new TableCellProperties() { Shading = new Shading() { Fill = "CCCCCC" }, TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }, TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635), Type = TableWidthUnitValues.Dxa } }));
                     //Comment sheets
 
-                    var commentSheetFirstRun = true;
 
                     //group comment sheets together
-                    if (commentSheetFirstRun)
+                    if (changeProposal == changeProposals.First())
                     {
-                        commentSheetFirstRun = false;
+                 
                         //var mlCommentSheets = new List<XElement>();
                         //mlGroupsDLCPs.ToList().ForEach(x => mlCommentSheets.AddRange(x.Elements("CommentSheet")));
                         //order oldest first (meeting number descending)
                         //mlCommentSheets = mlCommentSheets.OrderBy(x => int.Parse(x.Element("MeetingSubmitted").Attribute("MeetingID").Value)).ToList();
 
-                        var commentSheets = changeProposal.Elements("CommentSheet");
 
+
+                        var commentSheets = multiDocument.Elements("CommentSheet").ToList();
+
+                        foreach (var cp in multiDocument.Elements("ChangeProposal"))
+                        {
+                            commentSheets.AddRange(cp.Elements("CommentSheet"));
+                        }
+
+                        changeProposal.Elements("CommentSheet");
+                        
                         TableCell commentsCell = new TableCell(m_submissionWriter.WriteParagraph(commentSheets));
                         commentsCell.Append(
                             new TableCellProperties()

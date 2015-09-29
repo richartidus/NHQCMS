@@ -41,48 +41,45 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
 </table>
 
 <h2>Single-Document Change Proposals</h2>
-@foreach (var document in Model.DocumentStandardName)
+@foreach (var configurationItem in Model.SingleDocumentChangeProposals.Select(cp=> cp.ChangeProposal.ConfigurationItem).Distinct().OrderBy(ci=>ci.CiOrder).ToList())
 {
-    <h3>@document.Name</h3>
+    <h3>@configurationItem.Name</h3>
     <table class="table table-bordered vertical-center">
         <tbody>
-            @foreach (var configurationItem in Model.SingleDocumentChangeProposals)
+            @foreach (var changeProposal in Model.SingleDocumentChangeProposals.Where(cp=>cp.ChangeProposal.ConfigurationItem.Id == configurationItem.Id))
             {
-                if (configurationItem.ConfigurationItemName == document.Name)
-                {
                     <tr>
-                        <td class="col-md-2 "><a href="@configurationItem.DocumentUrl">@configurationItem.ChangeProposalNumber</a></td>
-                        <td class="col-md-1 text-center active">@configurationItem.SectionAtLastMeeting</td>
-                        <td class="col-md-1 text-center">@configurationItem.LastAction</td>
-                        <td class="col-md-3">@configurationItem.ChangeProposalTitle</td>
-                        <td class="col-md-1 text-center active">@configurationItem.OnlineVotingStatus</td>
+                        <td class="col-md-2 ">@Html.ActionLink(changeProposal.ChangeProposal.DocumentNumber,"Document","Documents",new {id=changeProposal.ChangeProposal.Id},null)</td>
+                        <td class="col-md-1 text-center active">@changeProposal.SectionAtLastMeeting</td>
+                        <td class="col-md-1 text-center">@changeProposal.LastAction</td>
+                        <td class="col-md-3">@changeProposal.ChangeProposal.Title</td>
+                        <td class="col-md-1 text-center active">@changeProposal.OnlineVotingStatus</td>
                         <td class="col-md-3">
-                            @foreach (var commentSheet in configurationItem.CommentSheets)
+                            @foreach (var commentSheet in changeProposal.ChangeProposal.CommentSheets)
                             {
-                                <a href="@commentSheet.DocumentURL">@commentSheet.DocumentFileName</a>
+                                @Html.ActionLink(commentSheet.DocumentNumber,"Document","Documents",new{id=commentSheet.Id},null)
                                 <br />
                             }
                         </td>
-                        <td class="col-md-1 text-center active">@configurationItem.LastMovementInMeetingPeriod</td>
+                        <td class="col-md-1 text-center active">@changeProposal.LastMovementInMeetingPeriod</td>
                     </tr>
-                }
             }
         </tbody>
     </table>
 }
 
 <h2>Multi-Document Change Proposals</h2>
-@foreach (var mdGroup in Model.MultiDocumentGroups.OrderBy(md=>md.Number).ToList())
+@foreach (var mdGroup in Model.MultiDocumentGroups.OrderBy(md=>md.MultiDocumentGroup.Number).ToList())
 {
-    <h3><span>MD</span>@mdGroup.Number</h3>
+    <h3><span>MD</span>@mdGroup.MultiDocumentGroup.Number</h3>
     <table class="table table-bordered vertical-center">
         <tbody>
             @{ bool firstRow = true; }
-            @foreach (var changeProposal in mdGroup.ChangeProposals.OrderBy(cp=>cp.ConfigurationItemOrder).ToList())
+            @foreach (var changeProposal in mdGroup.ChangeProposals.OrderBy(cp=>cp.ChangeProposal.ConfigurationItem.CiOrder).ToList())
             {
                 <tr>
                     <td class="col-md-2">
-                        <a href="@changeProposal.DocumentUrl">@changeProposal.ChangeProposalNumber</a>
+                        @Html.ActionLink(changeProposal.ChangeProposal.DocumentNumber,"Document","Documents",new{id=changeProposal.ChangeProposal.Id},null)
                     </td>
                     <td class="col-md-1 text-center active">
                         @changeProposal.SectionAtLastMeeting
@@ -93,7 +90,7 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
                     @if (firstRow)
                     {
                         <td class="col-md-3" rowspan="@mdGroup.ChangeProposals.Count">
-                            @changeProposal.ChangeProposalTitle
+                            @changeProposal.ChangeProposal.Title
                         </td>
                     }
                     <td class="col-md-1 text-center active">
@@ -106,17 +103,18 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
                             @{ firstRow = false; }
 
                             @{
-                             var commentSheets = mdGroup.CommentSheets;
+                             var commentSheets = mdGroup.MultiDocumentGroup.CommentSheets.ToList();
                              foreach (var cp in mdGroup.ChangeProposals)
                              {
-                                 commentSheets.AddRange(cp.CommentSheets);
+                                 commentSheets.AddRange(cp.ChangeProposal.CommentSheets);
                              }
                             }
 
                             @foreach (var commentSheet in commentSheets)
                             {
 
-                                <a href="@commentSheet.DocumentURL">@commentSheet.DocumentFileName</a><br />
+                                @Html.ActionLink(commentSheet.DocumentNumber,"Document","Documents",new{id=commentSheet.Id},null)
+                                <br />
 
                             }
 

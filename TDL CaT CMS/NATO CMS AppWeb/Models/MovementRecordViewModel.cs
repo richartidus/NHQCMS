@@ -37,18 +37,12 @@ namespace Nato.Cms.App.Web.Models
         public List<MovementRecordChangeProposalItemViewModel> SingleDocumentChangeProposals { get; set; }
 
         /// <summary>
-        /// From the Configuration Item Name.
-        /// </summary>
-        public List<MovementRecordConfigurationItemViewModel> DocumentStandardName { get; set; }
-
-        /// <summary>
         /// View model that represents a movement record
         /// </summary>
         public MovementRecordViewModel()
         {
             MultiDocumentGroups = new List<MovementRecordMultiDocumentGroupViewModel>();
             SingleDocumentChangeProposals = new List<MovementRecordChangeProposalItemViewModel>();
-            DocumentStandardName = new List<MovementRecordConfigurationItemViewModel>();
         }
     }
 }
