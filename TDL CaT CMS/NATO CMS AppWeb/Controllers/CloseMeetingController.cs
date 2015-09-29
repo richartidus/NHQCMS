@@ -281,9 +281,13 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new CloseMeetingViewModel();
             var meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id);
+            
+            var nextMeeting = GetNextMeeting(meeting.Group);
+
             var votingDateHelper = new MeetingDatesHelper();
-            votingDateHelper.SetMeeting(meeting);
+            votingDateHelper.SetMeeting(nextMeeting);
             var meetingDates = votingDateHelper.GetDates();
+
             viewModel.Meeting = meeting;
             viewModel.MeetingId = meeting.Id;
             viewModel.AllReportActionsClosed = AreAllMeetingActionsClosed(id);
@@ -291,8 +295,6 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.VotingPeriodStartDate = meeting.End.AddDays(1).ToShortDateString();
             viewModel.ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(meeting);
 
-            var group = meeting.Group;
-            var nextMeeting = GetNextMeeting(group);
             if (viewModel.ANewMeetingHasBeenOpened)
             {
                 viewModel.VotingPeriodEndDate = meetingDates.EndVoting.ToShortDateString();

@@ -37,9 +37,12 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="meeting">Meeting to set the dates for.</param>
         public void SetMeeting(Meeting meeting)
         {
-            Meeting = meeting;
-            SetDates();
-            SetToEndOfDay();
+            if (meeting != null)
+            {
+                Meeting = meeting;
+                SetDates();
+                SetMeetingDatesToEndOfDay();
+            }
         }
 
         /// <summary>
@@ -67,7 +70,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <summary>
         /// Sets the Voting End date and Voting Association date to the end of the day set.
         /// </summary>
-        private void SetToEndOfDay()
+        private void SetMeetingDatesToEndOfDay()
         {
             MeetingDates.EndVoting      = MeetingDates.EndVoting.AddDays(1).AddSeconds(-1);
             MeetingDates.EndAssociation = MeetingDates.EndAssociation.AddDays(1).AddSeconds(-1);

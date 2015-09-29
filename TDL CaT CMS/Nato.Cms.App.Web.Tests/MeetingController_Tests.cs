@@ -58,6 +58,10 @@ namespace Nato.Cms.App.Web.Tests
                         
                 });
 
+            var mockVotingPeriod = new Mock<GenericRepository<VotingPeriod>>();
+            mockVotingPeriod.Setup(s => s.Get(It.IsAny<Expression<Func<VotingPeriod, bool>>>(), It.IsAny<bool>()))
+                .Returns(new List<VotingPeriod>() { new VotingPeriod(It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<int>()) });
+
             var communities = new List<Community> { new Community("North Atlantic Treaty Organisation", "NATO", It.IsAny<int>())};
 
             var mockCommunityRepository = new Mock<GenericRepository<Community>>();
@@ -68,6 +72,7 @@ namespace Nato.Cms.App.Web.Tests
 
             MockRepositoryFacade.RegisterMockRepository(mockMeetingRepo.Object);
             MockRepositoryFacade.RegisterMockRepository(mockReleasability.Object);
+            MockRepositoryFacade.RegisterMockRepository(mockVotingPeriod.Object);
             MockRepositoryFacade.RegisterMockRepository(mockAgendaReleasability.Object);
             MockRepositoryFacade.RegisterMockRepository(mockCommunityRepository.Object);
             MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
@@ -235,7 +240,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var viewModel = new MeetingViewModel() { GroupId = m_SampleGroup.Id, Start = DateTime.Parse("13/10/2014"), End = DateTime.Parse("17/10/2014") };
             
-            var controller =  MeetingControllerFactory(mockMeetingRepo);
+            var controller = MeetingControllerFactory(mockMeetingRepo);
             var result = controller.Update(viewModel) as RedirectToRouteResult;
 
             Assert.AreEqual(saveCallCount, 1);

@@ -427,16 +427,17 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var meetingToUpdate = GetRepository<Meeting>().Get(model.Id);
-                    meetingToUpdate.ChangesDates(model.Start, model.End);
 
                     var meetingDatesHelper = new MeetingDatesHelper();
-                    meetingDatesHelper.SetMeeting(meetingToUpdate);
+
+                    var meeting = new Meeting(meetingToUpdate.Number, model.Start, model.End, meetingToUpdate.Group, meetingToUpdate.Id);
+                    meetingDatesHelper.SetMeeting(meeting);
 
                     var meetingDates = meetingDatesHelper.GetDates();
 
                     // if the meeting end date has been changed, then the voting association
                     // and the voting period end dates need to be changed to their defaults.
-                    if (model.End.Date != meetingToUpdate.End.Date)
+                    if (model.Start.Date != meetingToUpdate.Start.Date)
                     {
                         ResetVotableDocumentsEndDates(model, meetingDates);
                         ResetVotingPeriod(model, meetingDates);
