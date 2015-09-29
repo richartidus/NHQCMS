@@ -276,6 +276,7 @@
                 titleInput,
                 natoOrganisationInput,
                 associatedBodyInput,
+                natoAgencyInput,
                 organisationInput,
                 positionInput,
                 groupInput,
@@ -302,7 +303,7 @@
 
             var selectedStatus = inputHelpers.getValueAsInt(statusInput);
 
-            var inputsToHide = [rankInput, titleInput, subStatusInput, natoOrganisationInput, associatedBodyInput, groupInput, userTypeInput];
+            var inputsToHide = [rankInput, titleInput, subStatusInput, natoOrganisationInput, associatedBodyInput, natoAgencyInput, groupInput, userTypeInput];
             if (selectedStatus === Enum.Statuses.NATO || isNaN(selectedStatus)) {
                 inputsToHide.push(organisationInput, positionInput);
             }
