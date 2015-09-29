@@ -41,17 +41,23 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// </summary>
         private readonly Permission m_requiredPermission;
 
+         /// <summary>
+        /// Logger to write log messages to.
+        /// </summary>
+        private readonly ILogger m_logger;
+
         /// <summary>
         /// Requires a user's group account to have a permission.
         /// </summary>
         /// <param name="idProperty">The name of the property which holds the ID of the object to get the required group from.</param>
         /// <param name="groupIdSource">The source to resolve the group ID from.</param>
         /// <param name="requiredPermission">The permission the users group account requires.</param>
-        public RequireGroupPermissionFilter(string idProperty, GroupIdSource groupIdSource, Permission requiredPermission)
+        public RequireGroupPermissionFilter(ILogger logger,string idProperty, GroupIdSource groupIdSource, Permission requiredPermission)
         {
             m_idProperty = idProperty;
             m_groupIdSource = groupIdSource;
             m_requiredPermission = requiredPermission;
+            m_logger = logger;
         }
 
         /// <summary>
@@ -85,12 +91,12 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             }
             catch (MissingPermissionException exception)
             {
-                kernel.Get<ILogger>().Fatal(exception.Message);
+                m_logger.Fatal(exception.Message);
                 filterContext.Result = GetAccessDeniedResult();
             }
             catch (GroupAccountNotFoundException exception)
             {
-                kernel.Get<ILogger>().Fatal(exception.Message);
+                m_logger.Fatal(exception.Message);
                 filterContext.Result = GetAccessDeniedResult();
             }
         }
