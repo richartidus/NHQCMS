@@ -192,8 +192,14 @@ namespace Nato.Cms.App.Web.Controllers
             model.SupportStaffs = new SelectList(GetRepository<SupportStaff>().Get()
                 .OrderBy(supportStaff => supportStaff.Name), "Id", "Name");
 
-            model.NatoAgencies = new SelectList(GetRepository<NatoAgency>().Get()
-                .OrderBy(natoAgency => natoAgency.Name), "Id", "Name");
+            model.NatoAgencies = new SelectList(new List<SelectListItem>());
+            if (model.OrganisationId != null)
+            {
+                model.NatoAgencies = new SelectList(GetRepository<NatoAgency>()
+                    .Get(agency => agency.Id == model.OrganisationId)
+                    .OrderBy(natoAgency => natoAgency.Name),
+                "Id", "Name");
+            }
 
             return model;
         }
@@ -209,6 +215,45 @@ namespace Nato.Cms.App.Web.Controllers
             organisations = organisations.OrderBy(natoBody => natoBody.Name).ToList();
 
             return organisations;
+        }
+
+        /// <summary>
+        /// Gets a list of NATO Agencies associated with a senior NATO body.
+        /// </summary>
+        /// <param name="id">The database ID of the NATO organisation.</param>
+        /// <returns>JSON of associated NATO agencies.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public JsonResult GetAssociatedAgencies(int id)
+        {
+            var result = default(JsonResult);
+
+            var associatedAgencies = GetRepository<NatoAgency>().Get(agency => agency.SeniorNatoBody.Id == id).ToList();
+
+            if (!associatedAgencies.Any())
+            {
+                var errorModel = new ErrorAlertView
+                {
+                    Title = "No Associated Agencies",
+                    Description = "No associated agencies could be found for the selected NATO body."
+                };
+
+                result = errorModel.ErrorJsonResult;
+            }
+            else
+            {
+                var container = new JsonContainer
+                {
+                    Success = true,
+                    Values = associatedAgencies
+                        .Select(agency => new { agency.Id, agency.Name })
+                        .OrderBy(agency => agency.Name)
+                };
+
+                result = Json(container);
+            }
+
+            return result;
         }
     }
 }
