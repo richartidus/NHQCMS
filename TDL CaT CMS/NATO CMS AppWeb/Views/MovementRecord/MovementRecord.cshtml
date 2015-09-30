@@ -57,10 +57,10 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
                     <td class="col-md-3">@changeProposal.ChangeProposal.Title</td>
                     <td class="col-md-1 text-center active">@changeProposal.OnlineVotingStatus</td>
                     <td class="col-md-3">
-                        @foreach (var commentSheet in changeProposal.ChangeProposal.CommentSheets)
+                        @foreach (var commentSheet in changeProposal.ChangeProposal.CommentSheets.Where(cs=>cs.GetLatestRevision()!=null).OrderBy(cs=>cs.GetLatestRevision().Meeting.End).ThenBy(cs=>cs.Originator.Name).ToList())
                         {
                             Revision commentRevision = commentSheet.GetLatestRevisionAvailableAtMeeting(Model.Meeting);
-                            if (commentRevision != null)
+                            if (commentRevision != null && commentRevision.DocumentNumberForRevision!="")
                             {
                                 @Html.ActionLink(commentRevision.DocumentNumberForRevision, "Document", "Documents", new {id = commentSheet.Id}, null)
                             }
@@ -117,7 +117,7 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
                              }
                             }
 
-                            @foreach (var commentSheet in commentSheets)
+                            @foreach (var commentSheet in commentSheets.Where(cs => cs.GetLatestRevision() != null).OrderBy(cs => cs.GetLatestRevision().Meeting.End).ThenBy(cs => cs.Originator.Name).ToList())
                             {
                                 var commentRevision = commentSheet.GetLatestRevisionAvailableAtMeeting(Model.Meeting);
                                 if (commentRevision != null)
