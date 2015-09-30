@@ -220,28 +220,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var changeProposal in changeProposals)
             {
-                var lastMovementDate = changeProposal.Movements.Max(i => i.MovedTime);
-                var publishedDateOfLastRevision = changeProposal.Revisions.Max(r => r.ApprovedDate);
-                var dateOfLastSubmission = default(DateTime?);
-                try
-                {
-                    dateOfLastSubmission = changeProposal.CommentSheets.Max(c => c.GetLatestRevision().ApprovedDate);
-                }
-                catch (NullReferenceException)
-                {
-
-                }
-                // add all the dates so they can be sorted by highest.
-                var lastActionDate = new List<DateTime>();
-                lastActionDate.Add(lastMovementDate);
-                if (publishedDateOfLastRevision != null)
-                {
-                    lastActionDate.Add((DateTime)publishedDateOfLastRevision);
-                }
-                if (dateOfLastSubmission != null)
-                {
-                    lastActionDate.Add((DateTime)dateOfLastSubmission);
-                }
+                var lastActionDate = LastActionDate(changeProposal,meeting);
 
                 //on line voting status...                
                 var votingResult = GetVotingResultForVotingPeriod(changeProposal, meetingVotingPeriod);
@@ -252,7 +231,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var changeProposalViewModel = new MovementRecordChangeProposalItemViewModel
                 {
                     ChangeProposal = changeProposal,
-                    LastAction = lastActionDate.Max().ToLongDateString(),
+                    LastAction = lastActionDate.ToLongDateString(),
                     SectionAtLastMeeting = sectionAtLastMeeting != null ? sectionAtLastMeeting.Section.Name : "-",
                     OnlineVotingStatus = votingResult != null ? votingResult.Name : "-",
                     LastMovementInMeetingPeriod = sectionAtEndOfMeeting != null ? sectionAtEndOfMeeting.Section.Name : "-",
@@ -284,6 +263,34 @@ namespace Nato.Cms.App.Web.Controllers
                     viewModel.SingleDocumentChangeProposals.Add(changeProposalViewModel);
                 }
             }
+        }
+
+        /// <summary>
+        /// Determines the date of last action for the change proposal
+        /// </summary>
+        /// <param name="changeProposal">Change Proposal</param>
+        /// <param name="meeting">Meeting the movement record is for</param>
+        /// <returns></returns>
+        private DateTime LastActionDate(ChangeProposal changeProposal, Meeting meeting)
+        {
+            var lastActionDate = new List<DateTime>();
+            
+            var lastMovementDate = GetLastSectionMovementAtMeetingForChangeProposal(changeProposal, meeting).MovedTime;
+            lastActionDate.Add(lastMovementDate);
+            
+            var publishedDateOfLastRevision = changeProposal.GetLatestRevisionAvailableAtMeeting(meeting).ApprovedDate;
+            if (publishedDateOfLastRevision != null)
+            {
+                lastActionDate.Add((DateTime)publishedDateOfLastRevision);
+            }
+
+            lastActionDate.AddRange(from commentSheet in changeProposal.CommentSheets 
+                                    select commentSheet.GetLatestRevisionAvailableAtMeeting(meeting) 
+                                        into commentSheetRevisionAtMeeting 
+                                    where commentSheetRevisionAtMeeting != null && commentSheetRevisionAtMeeting.ApprovedDate != null 
+                                    select commentSheetRevisionAtMeeting.ApprovedDate.Value);
+
+            return lastActionDate.Max();
         }
 
         /// <summary>
