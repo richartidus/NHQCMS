@@ -231,7 +231,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var changeProposalViewModel = new MovementRecordChangeProposalItemViewModel
                 {
                     ChangeProposal = changeProposal,
-                    LastAction = lastActionDate.ToLongDateString(),
+                    LastAction = lastActionDate.ToString("dd-MMM-yyyy"),
                     SectionAtLastMeeting = sectionAtLastMeeting != null ? sectionAtLastMeeting.Section.Name : "-",
                     OnlineVotingStatus = votingResult != null ? votingResult.Name : "-",
                     LastMovementInMeetingPeriod = sectionAtEndOfMeeting != null ? sectionAtEndOfMeeting.Section.Name : "-",
