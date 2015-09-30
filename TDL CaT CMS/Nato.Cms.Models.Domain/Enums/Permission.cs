@@ -280,7 +280,7 @@ namespace Nato.Cms.Models.Domain.Enums
         /// Groups: Manage Group
         /// </summary>
         [Display(Name = "Groups: Manage Group")]
-        GroupsManage = 1001
+        GroupsManage = 1000
         #endregion
     }
 }
