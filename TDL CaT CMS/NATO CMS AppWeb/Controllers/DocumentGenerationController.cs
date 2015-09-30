@@ -82,16 +82,17 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(documentTypes);
         }
 
-
         /// <summary>
         /// Gets a view to create a new working paper document.
         /// </summary>
         /// <param name="id">The database ID of the group the working paper is for.</param>
         /// <returns>View containing a form to generate a new working paper.</returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "id")]
         public PartialViewResult NewWorkingPaper(int id)
         {
+            var targetGroup = GetRepository<Group>().Get(id);
+            RequireCurrentUserHasGroupPermission(targetGroup, Permission.DocumentsCreateDraftDocuments);
+
             var result = default(PartialViewResult);
 
             try
@@ -119,9 +120,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>FileStream containing the generated document or a view on error.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "GroupId")]
         public ActionResult NewWorkingPaper(NewWorkingInformationPaperViewModel model)
         {
+            var targetGroup = GetRepository<Group>().Get(model.GroupId);
+            RequireCurrentUserHasGroupPermission(targetGroup, Permission.DocumentsCreateDraftDocuments);
+
             var result = default(ActionResult);
 
             if (ModelState.IsValid)
@@ -202,9 +205,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The database ID of the group the information paper is for.</param>
         /// <returns>View containing a form to generate a new information paper.</returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "id")]
         public PartialViewResult NewInformationPaper(int id)
         {
+            var targetGroup = GetRepository<Group>().Get(id);
+            RequireCurrentUserHasGroupPermission(targetGroup, Permission.DocumentsCreateDraftDocuments);
+
             var result = default(PartialViewResult);
 
             try
@@ -227,9 +232,11 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireGroupPermission(Permission.DocumentsCreateDraftDocuments, "GroupId")]
         public ActionResult NewInformationPaper(NewWorkingInformationPaperViewModel model)
         {
+            var targetGroup = GetRepository<Group>().Get(model.GroupId);
+            RequireCurrentUserHasGroupPermission(targetGroup, Permission.DocumentsCreateDraftDocuments);
+
             var result = default(ActionResult);
 
             if (ModelState.IsValid)
@@ -285,9 +292,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The database ID of the group the change proposal is for.</param>
         /// <returns>View containing a form to generate a new change proposal.</returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.ChangeProposalCreate, "id")]
         public PartialViewResult NewChangeProposal(int id)
         {
+            var targetGroup = GetRepository<Group>().Get(id);
+            RequireCurrentUserHasGroupPermission(targetGroup, Permission.ChangeProposalCreate);
+
             var result = default(PartialViewResult);
 
             try
@@ -317,6 +326,9 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult NewChangeProposal(NewChangeProposalViewModel model)
         {
+            var targetConfigurationItem = GetRepository<ConfigurationItem>().Get(model.ConfigurationItemId);
+            RequireCurrentUserHasGroupPermission(targetConfigurationItem.Group, Permission.ChangeProposalCreate);
+
             var result = default(ActionResult);
 
             if (ModelState.IsValid)
