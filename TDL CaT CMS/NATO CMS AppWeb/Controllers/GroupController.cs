@@ -418,7 +418,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The ID of the group to get the participants for.</param>
         /// <returns>List of participants.</returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.GroupsViewInformation, "id")]
+        [RequireUserInGroup("id")]
         [GroupSideBar("id")]
         public ActionResult Participants(int id)
         {
@@ -791,7 +791,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing confirmation message.</returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.GroupsViewInformation, "id")]
+        [RequireUserInGroup("id")]
         [GroupSideBar("id")]
         public ActionResult Remove(int id)
         {
@@ -820,7 +820,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to group list on success, remove page with error otherwise.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireGroupPermission(Permission.GroupsViewInformation, "id")]
+        [RequireUserInGroup("id")]
         public ActionResult Remove(RemoveGroupViewModel model)
         {
             var result = default(ActionResult);

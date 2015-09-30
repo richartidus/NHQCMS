@@ -277,12 +277,6 @@ namespace Nato.Cms.Models.Domain.Enums
 
         #region Groups
         /// <summary>
-        /// Groups: View Group Information
-        /// </summary>
-        [Display(Name = "Groups: View Group Information")]
-        GroupsViewInformation = 1000,
-
-        /// <summary>
         /// Groups: Manage Group
         /// </summary>
         [Display(Name = "Groups: Manage Group")]
