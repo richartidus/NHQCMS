@@ -15,6 +15,7 @@ using System.Globalization;
 using System.Linq;
 using System.Web.Mvc;
 using System.Xml.Linq;
+using dotless.Core.Parser.Tree;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -116,6 +117,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var cpRevision = singleDocument.ChangeProposal.GetLatestRevisionAvailableAtMeeting(meeting);
                     var changeProposal = new XElement("ChangeProposal",
                         new XElement("ChangeProposalNumber", cpRevision.DocumentNumberForRevision),
+                        new XElement("SubmittedAt",cpRevision.Meeting.Id),
                         new XElement("SectionAtLastMeeting", singleDocument.SectionAtLastMeeting),
                         new XElement("LastAction", singleDocument.LastAction),
                         new XElement("ChangeProposalTitle", singleDocument.ChangeProposal.Title),
@@ -123,12 +125,7 @@ namespace Nato.Cms.App.Web.Controllers
                         new XElement("LastMovementInMeetingPeriod", singleDocument.LastMovementInMeetingPeriod),
                         new XElement("ConfigurationItemName", singleDocument.ChangeProposal.ConfigurationItem.Name)
                         );
-                    foreach (var commentSheet in singleDocument.ChangeProposal.CommentSheets)
-                    {
-                        var revision = commentSheet.GetLatestRevisionAvailableAtMeeting(meeting);
-                        if (revision != null)
-                            changeProposal.Add(new XElement("CommentSheet", revision.DocumentNumberForRevision));
-                    }
+                    AddCommentSheetsToElement(singleDocument.ChangeProposal.CommentSheets,meeting, changeProposal);
                     singleDocumentChangeProposal.Add(changeProposal);
                 }
                 movementRecordElement.Add(singleDocumentChangeProposal);
@@ -153,28 +150,39 @@ namespace Nato.Cms.App.Web.Controllers
                     new XElement("ConfigurationItemName", mdChangeProposal.ChangeProposal.ConfigurationItem.Name),
                     new XElement("MultiDocumentNumber", mdChangeProposal.ChangeProposal.ChangeProposalGroup.Number)
                     );
-                    foreach (var commentSheet in mdChangeProposal.ChangeProposal.CommentSheets)
-                    {
-                        var revision = commentSheet.GetLatestRevisionAvailableAtMeeting(meeting);
-                        if (revision != null)
-                            changeProposal.Add(new XElement("CommentSheet", revision.DocumentNumberForRevision));
-                    }
+
+                    AddCommentSheetsToElement(mdChangeProposal.ChangeProposal.CommentSheets,meeting,changeProposal);                  
                     multiDocumentChangeProposal.Add(changeProposal);
                 }
 
-                foreach (var commentSheet in multiDocument.MultiDocumentGroup.CommentSheets)
-                {
-                    var revision = commentSheet.GetLatestRevisionAvailableAtMeeting(meeting);
-                    if (revision != null)
-                        multiDocumentChangeProposal.Add(new XElement("CommentSheet", revision.DocumentNumberForRevision));
-                }
-
+                AddCommentSheetsToElement(multiDocument.MultiDocumentGroup.CommentSheets,meeting,multiDocumentChangeProposal);
                 movementRecordElement.Add(multiDocumentChangeProposal);
             }
 
             returnDocument.Add(movementRecordElement);
 
             return returnDocument;
+        }
+
+        /// <summary>
+        /// Adds comment sheet elements to the provided xml element
+        /// </summary>
+        /// <param name="commentSheets">Comment sheets to add</param>
+        /// <param name="meeting">Meeting the xml is being produced in context with</param>
+        /// <param name="element">Element to add comment sheet xml to </param>
+        private void AddCommentSheetsToElement(IEnumerable<CommentSheet> commentSheets,Meeting meeting, XElement element)
+        {            
+            foreach (var commentSheet in commentSheets)
+            {
+                var revision = commentSheet.GetLatestRevisionAvailableAtMeeting(meeting);
+                if (revision != null)
+                    element.Add(new XElement("CommentSheet", new XElement("DocumentNumber",revision.DocumentNumberForRevision),
+                        new XAttribute("RevisionId",revision.Id),
+                        new XElement("MeetingSubmitted"
+                            ,new XAttribute("MeetingId",revision.Meeting.Id)
+                            ,new XElement("Number",revision.Meeting.Number)),
+                        new XElement("Originator",revision.Document.Originator.Abbreviation)));
+            }
         }
 
         /// <summary>

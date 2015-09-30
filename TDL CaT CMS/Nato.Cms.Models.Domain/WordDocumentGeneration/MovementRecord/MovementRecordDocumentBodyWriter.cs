@@ -148,13 +148,10 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord
                     //Online voting Status
                     cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle(changeProposal.Element("OnlineVotingStatus").Value, changeProposal.Element("OnlineVotingStatus").Value == "F" ? "green" : "red"),
                         new TableCellProperties() { Shading = new Shading() { Fill = "CCCCCC" }, TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }, TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635), Type = TableWidthUnitValues.Dxa } }));
-                    //Comment sheets
-
-                    //var slCommentSheets = from commentSheet in singleLink.Elements("CommentSheet")
-                    //                      orderby int.Parse(commentSheet.Element("MeetingSubmitted").Attribute("MeetingID").Value)
-                    //                      select commentSheet;
-
-                    var commentSheets = changeProposal.Elements("CommentSheet");
+                    //Comment sheets               
+                    var commentSheets = changeProposal.Elements("CommentSheet")
+                        .OrderBy(csElement=>csElement.Element("MeetingSubmitted").Attribute("MeetingId").Value)
+                        .ThenBy(csElement=> csElement.Element("Originator").Value);
 
 
                     TableCell commentsCell = new TableCell(m_submissionWriter.WriteParagraph(commentSheets));
@@ -284,7 +281,9 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord
                             commentSheets.AddRange(cp.Elements("CommentSheet"));
                         }
 
-                        changeProposal.Elements("CommentSheet");
+                        commentSheets = commentSheets
+                         .OrderBy(csElement => csElement.Element("MeetingSubmitted").Attribute("MeetingId").Value)
+                         .ThenBy(csElement => csElement.Element("Originator").Value).ToList();
                         
                         TableCell commentsCell = new TableCell(m_submissionWriter.WriteParagraph(commentSheets));
                         commentsCell.Append(
