@@ -112,6 +112,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 LastName = request.LastName,
                 FirstName = request.FirstName,
                 Nationality = nationality,
+                NatoAgency = GetNatoAgency(request.NatoAgencyId),
 
                 Organisation = GetOrganisation(request),
                 Position = request.Position,
@@ -133,6 +134,23 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             };
 
             return userModel;
+        }
+
+        /// <summary>
+        /// Gets the NATO agency the request is for (if any).
+        /// </summary>
+        /// <param name="natoAgencyId">The NATO agency ID if a NATO agency was selected.</param>
+        /// <returns>NATO agency if one was selected, otherwise null.</returns>
+        private NatoAgency GetNatoAgency(int? natoAgencyId)
+        {
+            var natoAgency = default(NatoAgency);
+
+            if (natoAgencyId != null)
+            {
+                natoAgency = UnitOfWork.GetRepository<NatoAgency>().Get((int)natoAgencyId);
+            }
+
+            return natoAgency;
         }
 
         /// <summary>
