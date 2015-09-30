@@ -360,15 +360,14 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
   ('NAEW&C FC',107,0),
   ('E-3A Component',107,0),
   ('STRIKFORNATO',107,0),
-  ('HQ SACT',107,0),
-  ('Joint Warfare Centre',107,0),
-  ('NATO Joint Force Training Centre',107,0),
-  ('NATO Maritime Interdiction Operational Training Center',107,0),
-  ('NATO School Oberammergau',107,0),
-  ('Joint Analysis and Lessons learned Centre',107,0),
-  ('NATO Support Agency',107,0),
-  ('NATO Standardisation Office',107,0),
-  ('NATO Communications and Information Agency',107,0);
+  ('Joint Warfare Centre',108,0),
+  ('NATO Joint Force Training Centre',108,0),
+  ('NATO Maritime Interdiction Operational Training Center',108,0),
+  ('NATO School Oberammergau',108,0),
+  ('Joint Analysis and Lessons learned Centre',108,0),
+  ('NATO Support Agency',108,0),
+  ('NATO Standardisation Office',108,0),
+  ('NATO Communications and Information Agency',108,0);
 
 	SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] ON;
 	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (1, N'Mr', 1, 0);
