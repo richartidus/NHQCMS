@@ -69,13 +69,6 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord
             m_Document.AppendStyle(m_submissionWriter.NewSubmissionStyle());
             m_Document.AppendStyle(m_dlcpWriter.DlcpStyle());
 
-
-            ////Determine the CIs that have dlcps present in the list
-            //var ciWithSlRaisedAgainst = (from singleLink in documentRoot.Elements("DLCP")
-            //                             where singleLink.Attribute("Type").Value == "Singlelink"
-            //                             orderby int.Parse(singleLink.Element("ConfigurationItem").Element("AgendaOrder").Value) ascending
-            //                             select new { CiID = singleLink.Element("ConfigurationItem").Element("Id").Value, ciTitle = singleLink.Element("ConfigurationItem").Element("Title").Value }).Distinct();
-
             var singleDocuments = documentRoot.Elements("SingleDocument");
 
             var multiDocuments = documentRoot.Elements("MultiDocument");
@@ -182,17 +175,6 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord
             mlHeading.Append(mlHeadingCell);
             documentTable.Append(mlHeading);
 
-
-
-            //Determine ML Groups
-
-            //var MLGroups = (from mlGrouping in documentRoot.Elements("MultilinkGroup")
-            //                orderby int.Parse(mlGrouping.Element("GroupNumber").Value) ascending
-            //                select mlGrouping);
-
-
-            //cycle through the groups and add
-
             foreach (var multiDocument in multiDocuments)
             {
                 //write CI to the document
@@ -200,11 +182,6 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord
                 TableCell mlGroupCell = new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle("ML" + multiDocument.Element("MultiLinkNumber").Value, "cititle")) { TableCellProperties = new TableCellProperties() { GridSpan = new GridSpan() { Val = 9 } } };
                 mlGroupRow.Append(mlGroupCell);
                 documentTable.Append(mlGroupRow);
-
-                //extract the DLCPs and add
-                //var mlGroupsDLCPs = from mlDLCP in mlGroup.Elements("DLCP")
-                //                    orderby int.Parse(mlDLCP.Element("DLCPNumber").Value) ascending
-                //                    select mlDLCP;
 
                 var changeProposals = multiDocument.Elements("ChangeProposal");
          
@@ -266,14 +243,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord
                     //group comment sheets together
                     if (changeProposal == changeProposals.First())
                     {
-                 
-                        //var mlCommentSheets = new List<XElement>();
-                        //mlGroupsDLCPs.ToList().ForEach(x => mlCommentSheets.AddRange(x.Elements("CommentSheet")));
-                        //order oldest first (meeting number descending)
-                        //mlCommentSheets = mlCommentSheets.OrderBy(x => int.Parse(x.Element("MeetingSubmitted").Attribute("MeetingID").Value)).ToList();
-
-
-
+                                        
                         var commentSheets = multiDocument.Elements("CommentSheet").ToList();
 
                         foreach (var cp in multiDocument.Elements("ChangeProposal"))
