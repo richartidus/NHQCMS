@@ -716,6 +716,10 @@
     <Compile Include="Migrations\201509151405462_votingAssociationEndDate.Designer.cs">
       <DependentUpon>201509151405462_votingAssociationEndDate.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201509301607434_AddNatoAgencyToUser.cs" />
+    <Compile Include="Migrations\201509301607434_AddNatoAgencyToUser.Designer.cs">
+      <DependentUpon>201509301607434_AddNatoAgencyToUser.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1403,6 +1407,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201509151405462_votingAssociationEndDate.resx">
       <DependentUpon>201509151405462_votingAssociationEndDate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201509301607434_AddNatoAgencyToUser.resx">
+      <DependentUpon>201509301607434_AddNatoAgencyToUser.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
