@@ -1,0 +1,34 @@
+@using Nato.Cms.App.Web.Models.MySubmissions
+@model MySubmissionsViewModel
+
+<h2>My Submissions</h2>
+<hr />
+
+@if (Model.ChangeProposals != null)
+{
+    { Html.RenderPartial("_ChangeProposal", Model.ChangeProposals); }
+    { Html.RenderPartial("_CommentSheets", Model.ChangeProposals); }
+}
+
+@if (Model.Papers != null)
+{
+    { Html.RenderPartial("_Papers", Model.Papers); }
+}
+
+
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}
+
+<script>
+    $(document).ready(function () {
+        $('.table').DataTable({
+            "paging": false,
+            "info": false,
+            "searching": false
+        });
+    });
+</script>

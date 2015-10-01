@@ -175,6 +175,7 @@
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
     <Compile Include="Controllers\MovementRecordController.cs" />
+    <Compile Include="Controllers\MySubmissionsController.cs" />
     <Compile Include="Controllers\SubmissionLogController.cs" />
     <Compile Include="Controllers\SubmissionsController.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\ChangeProposalGroupResolver.cs" />
@@ -219,6 +220,7 @@
     <Compile Include="Models\Documents\NewCommentBaseViewModel.cs" />
     <Compile Include="Models\EditVotingRevisionViewModel.cs" />
     <Compile Include="Models\EditorForReleasabilityViewModel.cs" />
+    <Compile Include="Models\MySubmissions\MySubmissionsViewModel.cs" />
     <Compile Include="Models\RemoveParticipantViewModel.cs" />
     <Compile Include="Models\MeetingLogRevisionsForDate.cs" />
     <Compile Include="Models\MeetingLogViewModel.cs" />
@@ -838,6 +840,18 @@
     <Content Include="Views\Voting\EditDocumentVotingEndDate.cshtml" />
     <Content Include="Views\ActionItemStatus\_ActionItemStatus.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\EditorForReleasabilityViewModel.cshtml" />
+    <Content Include="Views\MySubmissions\Index.cshtml" />
+    <Content Include="Views\MySubmissions\_ChangeProposal.cshtml" />
+    <Content Include="Views\MySubmissions\_CommentSheets.cshtml" />
+    <Content Include="Views\MySubmissions\_Papers.cshtml" />
+    <Content Include="Views\MySubmissions\ChangeProposalPartials\_Active.cshtml" />
+    <Content Include="Views\MySubmissions\ChangeProposalPartials\_ApprovalPending.cshtml" />
+    <Content Include="Views\MySubmissions\CommentSheetPartials\_Active.cshtml" />
+    <Content Include="Views\MySubmissions\CommentSheetPartials\_ApprovalPending.cshtml" />
+    <Content Include="Views\MySubmissions\ChangeProposalPartials\_Draft.cshtml" />
+    <Content Include="Views\MySubmissions\CommentSheetPartials\_Draft.cshtml" />
+    <Content Include="Views\MySubmissions\Papers\_AddedInMeeting.cshtml" />
+    <Content Include="Views\MySubmissions\Papers\_Draft.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

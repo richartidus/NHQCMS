@@ -1,0 +1,40 @@
+@using Nato.Cms.Models.Domain
+@model IEnumerable<Document>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Type</th>
+            <th>Filename</th>
+            <th>Title</th>
+            <th>Meeting</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+
+        @foreach (var document in Model)
+        {
+            foreach (var revision in document.Revisions)
+            {
+                if (revision.Status == RevisionStatus.Draft)
+                {
+                    <tr>
+                        <td>@revision.Document.Type.Name</td>
+                        <td>
+                            @Html.ActionLink(revision.File.FullFileName, "ViewRevision", "Documents", new { id = revision.Id }, null)
+                        </td>
+                        <td>
+                            @revision.Document.Title
+                        </td>
+                        <td>
+                            @Html.ActionLink(revision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = revision.Meeting.Id }, null)
+                        </td>
+                    </tr>
+                }
+            }
+        }
+
+    </tbody>
+</table>

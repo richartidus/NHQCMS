@@ -1,0 +1,18 @@
+@using Nato.Cms.Models.Domain
+@model IEnumerable<ChangeProposal>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Comment Sheets</h3>
+    </div>
+    <div class="panel-body">
+        <h3>Draft</h3>
+        @{Html.RenderPartial("CommentSheetPartials/_Draft", Model);}
+
+        <h3>Submitted</h3>
+        @{Html.RenderPartial("CommentSheetPartials/_ApprovalPending", Model);}
+
+        <h3>Active</h3>
+        @{Html.RenderPartial("CommentSheetPartials/_Active", Model);}
+    </div>
+</div>

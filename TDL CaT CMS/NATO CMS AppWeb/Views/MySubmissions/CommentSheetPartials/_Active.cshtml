@@ -1,0 +1,46 @@
+@using Nato.Cms.Models.Domain
+@model IEnumerable<ChangeProposal>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Document</th>
+            <th>Releasability</th>
+            <th>Meeting</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var changeProposal in Model)
+        {
+            if (changeProposal.CurrentSection() != null)
+            {
+                if (changeProposal.CurrentSection().VoteFrom)
+                {
+                    foreach (var commentSheet in changeProposal.CommentSheets)
+                    {
+                        if (commentSheet.GetLatestRevision() != null)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.ActionLink(commentSheet.GetLatestRevision().DocumentNumberForRevision, "Document", "Documents", new { id = commentSheet.GetLatestRevision().Document.Id }, null)
+                                </td>
+                                <td>
+                                    @commentSheet.GetLatestRevision().Releasability.DisplayName
+                                </td>
+                                <td>
+                                    @Html.ActionLink(commentSheet.GetLatestRevision().Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = commentSheet.GetLatestRevision().Meeting.Id }, null)
+                                </td>
+                                <td>
+                                    @commentSheet.GetLatestRevision().ApprovedDate.Value
+                                </td>
+                            </tr>
+                        }
+                    }
+                }
+            }
+        }
+    </tbody>
+</table>

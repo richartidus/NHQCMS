@@ -1,0 +1,45 @@
+@using Nato.Cms.Models.Domain
+@model IEnumerable<ChangeProposal>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Document</th>
+            <th>Releasability</th>
+            <th>Meeting</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var changeProposal in Model)
+        {
+            if (changeProposal.CurrentSection() != null)
+            {
+                if (changeProposal.CurrentSection().VoteFrom)
+                {
+                    foreach (var commentSheet in changeProposal.CommentSheets)
+                    {
+                        foreach (var revision in commentSheet.Revisions)
+                        {
+                            if (revision.Status == RevisionStatus.Draft)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Id }, null)
+                                    </td>
+                                    <td>
+                                        @revision.Releasability.DisplayName
+                                    </td>
+                                    <td>
+                                        @Html.ActionLink(revision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = revision.Meeting.Id }, null)
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+    </tbody>
+</table>
