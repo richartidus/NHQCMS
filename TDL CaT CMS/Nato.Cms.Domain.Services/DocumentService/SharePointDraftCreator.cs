@@ -95,10 +95,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 fields["Releasability"] = m_revision.Releasability.DisplayName;
             }
-            else
-            {
-                fields["Releasability"] = " ";
-            }
             fields["DocumentDate"]   = DateTime.Now.ToString("u");
             fields["DocumentNumber"] = m_revision.DocumentNumberForRevision;
             fields["Meeting"]        = m_revision.Meeting.Number;

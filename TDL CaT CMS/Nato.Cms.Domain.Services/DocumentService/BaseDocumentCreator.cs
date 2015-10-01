@@ -118,10 +118,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 properties.Add("Releasability", m_document.Releasability.DisplayName);
             }
-            else
-            {
-                properties.Add("Releasability", " ");
-            }
 
             return properties;
         }
