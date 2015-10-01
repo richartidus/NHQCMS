@@ -16,6 +16,7 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -102,7 +103,7 @@ namespace Nato.Cms.App.Web.Helpers
         private static List<SystemUser> GetGroupManagers(Group group, IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork)
         {
             var groupManagerAccounts = unitOfWork.GetRepository<Account>().Get().Where(account =>
-                account.Role == Account.Roles.Manager
+                account.Role == Role.GroupManager
                 && Equals(account.Group, group)
                 && account.Status == Account.AccountStatus.Activated);
 
@@ -119,7 +120,7 @@ namespace Nato.Cms.App.Web.Helpers
         private static List<SystemUser> GetGroupNationHoDs(Group group, Nation nation, IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork)
         {
             var accountsOfHoD = unitOfWork.GetRepository<Account>().Get().Where(account =>
-                account.Role == Account.Roles.HeadOfDelegation
+                account.Role == Role.NatoHeadOfDelegation
                 && Equals(account.Group, group)
                 && Equals(account.User.Nationality, nation)
                 && account.Status == Account.AccountStatus.Activated);
@@ -197,7 +198,7 @@ namespace Nato.Cms.App.Web.Helpers
         private static bool CheckGroupForNationHoD(Group group, Nation nation, GenericRepository<Account> accountRepository)
         {
             var nationHasHodInGroup = accountRepository.Get().Where(account =>
-                account.Role == Account.Roles.HeadOfDelegation
+                account.Role == Role.NatoHeadOfDelegation
                 && Equals(account.Group, group)
                 && Equals(account.User.Nationality, nation)
                 && account.Status == Account.AccountStatus.Activated).Any();

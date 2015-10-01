@@ -15,6 +15,7 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Models.Domain.Enums;
 using CmsUser = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -176,8 +177,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>AccessRequestViewModel with populated SelectLists.</returns>
         private AccessRequestViewModel GetModelWithPopulatedSelectLists(AccessRequestViewModel model)
         {
-            model.Groups = new SelectList(GetRepository<Group>().Get(group => group.Accounts.Any(account => account.Role == Account.Roles.Manager && account.Status == Account.AccountStatus.Activated)).OrderBy(group => group.Name), "Id", "Name");
-            model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
+            model.Groups = new SelectList(GetRepository<Group>().Get(group => group.Accounts.Any(account => account.Role == Role.GroupManager && account.Status == Account.AccountStatus.Activated)).OrderBy(group => group.Name), "Id", "Name");
+            model.UserTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
 
             model.Titles = new SelectList(GetRepository<NatoRankTitle>().Get()
                 .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Title)

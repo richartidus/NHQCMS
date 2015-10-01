@@ -65,9 +65,13 @@
     <Compile Include="CmsDbContext.cs" />
     <Compile Include="CmsDbContextFactory.cs" />
     <Compile Include="Conventions\DateConvention.cs" />
+    <Compile Include="Extensions\AccountPermissionRepository.cs" />
+    <Compile Include="Extensions\AccountRepository.cs" />
     <Compile Include="Extensions\DocumentCollaborationRepository.cs" />
     <Compile Include="Extensions\DocumentOwnerRepository.cs" />
     <Compile Include="Extensions\CommunityRepository.cs" />
+    <Compile Include="Extensions\GroupRepository.cs" />
+    <Compile Include="Extensions\GlobalPermissionRepository.cs" />
     <Compile Include="Extensions\ReleasabilityRepository.cs" />
     <Compile Include="Extensions\DocumentTypeRepository.cs" />
     <Compile Include="Extensions\DocumentVotingLinkRepository.cs" />
@@ -719,6 +723,14 @@
     <Compile Include="Migrations\201509301607434_AddNatoAgencyToUser.cs" />
     <Compile Include="Migrations\201509301607434_AddNatoAgencyToUser.Designer.cs">
       <DependentUpon>201509301607434_AddNatoAgencyToUser.cs</DependentUpon>
+    </Complile>
+    <Compile Include="Migrations\201509151413006_AddGlobalPermission.cs" />
+    <Compile Include="Migrations\201509151413006_AddGlobalPermission.Designer.cs">
+      <DependentUpon>201509151413006_AddGlobalPermission.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201509160831210_AddAccountPermission.cs" />
+    <Compile Include="Migrations\201509160831210_AddAccountPermission.Designer.cs">
+      <DependentUpon>201509160831210_AddAccountPermission.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -789,6 +801,7 @@
     <Compile Include="Migrations\201501061301431_AddLogEntry.Designer.cs">
       <DependentUpon>201501061301431_AddLogEntry.cs</DependentUpon>
     </Compile>
+    <Compile Include="ModelMapping\AccountPermissionMap.cs" />
     <Compile Include="ModelMapping\ActionItemMap.cs" />
     <Compile Include="ModelMapping\ActionItemNationsMap.cs" />
     <Compile Include="ModelMapping\ActionItemResponseMap.cs" />
@@ -800,6 +813,7 @@
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
     <Compile Include="ModelMapping\FileMap.cs" />
     <Compile Include="ModelMapping\ChangeProposalGroupMapping.cs" />
+    <Compile Include="ModelMapping\GlobalPermissionMap.cs" />
     <Compile Include="ModelMapping\PaperMap.cs" />
     <Compile Include="ModelMapping\HomeGroupModelMap.cs" />
     <Compile Include="ModelMapping\HomePageLinkMap.cs" />
@@ -1410,6 +1424,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201509301607434_AddNatoAgencyToUser.resx">
       <DependentUpon>201509301607434_AddNatoAgencyToUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201509151413006_AddGlobalPermission.resx">
+      <DependentUpon>201509151413006_AddGlobalPermission.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201509160831210_AddAccountPermission.resx">
+      <DependentUpon>201509160831210_AddAccountPermission.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

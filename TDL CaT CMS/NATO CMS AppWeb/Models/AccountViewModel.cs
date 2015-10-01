@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Web;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -30,7 +31,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The role the users account has in the group.
         /// </summary>
-        public Account.Roles Role { get; set; }
+        public Role Role { get; set; }
 
         /// <summary>
         /// If the account has been approved by a Head of Delegation.

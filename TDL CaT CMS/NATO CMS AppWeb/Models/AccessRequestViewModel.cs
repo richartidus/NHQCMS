@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -22,7 +23,7 @@ namespace Nato.Cms.App.Web.Models
         /// The role the user has requested in the group.
         /// </summary>
         [DisplayName("User Type")]
-        public Account.Roles? UserType { get; set; }
+        public Role? UserType { get; set; }
 
         /// <summary>
         /// The status the user belongs to.

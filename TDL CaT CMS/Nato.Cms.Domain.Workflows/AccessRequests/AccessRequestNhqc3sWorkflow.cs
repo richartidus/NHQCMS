@@ -6,6 +6,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -93,7 +94,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             var accounts = UnitOfWork.GetRepository<Account>().Get(account =>
                 account.Group.Id == group.Id
                 && account.User.AssociatedBody.Id == supportStaff.Id
-                && account.Role == Account.Roles.Manager
+                && account.Role == Role.GroupManager
                 && account.Status == Account.AccountStatus.Activated);
 
             return accounts;
@@ -114,7 +115,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="invoker">Only here to match signature of overridden method.</param>
         /// <param name="actualRole">Only here to match signature of overridden method.</param>
-        public override void Approve(User invoker, Account.Roles actualRole)
+        public override void Approve(User invoker, Role actualRole)
         {
             throw new InvalidOperationException("Requests to NHQC3S cannot be approved, only activated.");
         }
@@ -124,7 +125,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
         /// <param name="actualRole">Only here to match signature of overridden method.</param>
-        public override void Activate(User invoker, Account.Roles? actualRole = null)
+        public override void Activate(User invoker, Role? actualRole = null)
         {
             CheckInvokerCanPerformAction(invoker);
             CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
@@ -194,7 +195,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 {
                     User = User,
                     Group = group,
-                    Role = Account.Roles.Manager,
+                    Role = Role.GroupManager,
                     Status = Account.AccountStatus.AwaitingSupportStaffActivation,
                     RecieveEmailNotifications = true,
                     Approved = true

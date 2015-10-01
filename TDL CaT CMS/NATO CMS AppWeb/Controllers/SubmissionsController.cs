@@ -11,6 +11,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.App.Web.Filters.Authorization;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -25,6 +26,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id"></param>
         /// <returns></returns>
         [GroupSideBar("id")]
+        [RequireUserInGroup("id")]
         public ActionResult MeetingList(int id)
         {
             var model = new SubmissionMeetingListViewModel();

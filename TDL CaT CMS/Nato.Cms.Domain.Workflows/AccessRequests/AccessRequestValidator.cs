@@ -3,6 +3,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -212,7 +213,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             if (m_accessRequest.UserType == null)
             {
-                m_result.AddFieldError(GetFieldName<IAccessRequest, Account.Roles?>(field => field.UserType), ERROR_USERTYPE_REQUIRED);
+                m_result.AddFieldError(GetFieldName<IAccessRequest, Role?>(field => field.UserType), ERROR_USERTYPE_REQUIRED);
             }
         }
 

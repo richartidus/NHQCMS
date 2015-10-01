@@ -21,6 +21,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Models.Domain.Enums;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
 
@@ -160,16 +161,16 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var currentUser = GetCurrentUser();
 
-            var groupsWithHoDRole = currentUser.GetGroupsWithRole(Account.Roles.HeadOfDelegation);
+            var groupsWithHoDRole = currentUser.GetGroupsWithRole(Role.NatoHeadOfDelegation);
             var pendingHoDAccounts = GetAccountsInGroupsWithStatus(groupsWithHoDRole, Account.AccountStatus.AwaitingApproval, currentUser.Nationality);
 
-            var groupsWithManagerRole = currentUser.GetGroupsWithRole(Account.Roles.Manager);
+            var groupsWithManagerRole = currentUser.GetGroupsWithRole(Role.GroupManager);
             var pendingManagerAccounts = GetAccountsInGroupsWithStatus(groupsWithManagerRole, Account.AccountStatus.AwaitingActivation);
 
             var pendingSupportStaffApprovals = GetPendingSupportStaff(currentUser);
 
             var model = new PendingAccountsViewModel(pendingHoDAccounts, pendingManagerAccounts, pendingSupportStaffApprovals);
-            model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
+            model.UserTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
             return View("Pending", model);
         }
 
@@ -186,7 +187,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 pendingSupportStaffApprovals.AddRange(GetRepository<Account>().Get()
                     .Where(account =>
-                        account.Role == Account.Roles.Manager
+                        account.Role == Role.GroupManager
                         && account.Status == Account.AccountStatus.AwaitingActivation
                         && currentUser.AssociatedBody.Id == account.Group.SupportStaff.Id)
                     .ToList());
@@ -196,7 +197,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 pendingSupportStaffApprovals.AddRange(GetRepository<Account>().Get()
                     .Where(account =>
-                        account.Role == Account.Roles.Manager
+                        account.Role == Role.GroupManager
                         && account.Status == Account.AccountStatus.AwaitingActivation
                         && !(GetRepository<Account>().Get()
                             .Where(acc =>
@@ -397,7 +398,7 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUserAdminGroups = GetRepository<Account>().Get(account =>
                 account.Status == Account.AccountStatus.Activated
                 && account.User.AspNetMembershipId == currentUserGuid
-                && (account.Role == Account.Roles.Manager || account.Role == Account.Roles.Administrator));
+                && (account.Role == Role.GroupManager || account.Role == Role.Administrator));
 
             var requestedUser = GetRepository<User>().Get(requestedId);
             var requestedUsersAccounts = GetRepository<Account>().Get(account =>
@@ -741,12 +742,12 @@ namespace Nato.Cms.App.Web.Controllers
             var canApproveRejectAccount = false;
 
             if (account.Status == Account.AccountStatus.AwaitingApproval &&
-                userRejecting.UserHasRoleInGroup(Account.Roles.HeadOfDelegation, account.Group))
+                userRejecting.UserHasRoleInGroup(Role.NatoHeadOfDelegation, account.Group))
             {
                 canApproveRejectAccount = true;
             }
             else if (account.Status == Account.AccountStatus.AwaitingActivation &&
-                     userRejecting.UserHasRoleInGroup(Account.Roles.Manager, account.Group))
+                     userRejecting.UserHasRoleInGroup(Role.GroupManager, account.Group))
             {
                 canApproveRejectAccount = true;
             }
@@ -912,7 +913,7 @@ namespace Nato.Cms.App.Web.Controllers
             var accounts = GetRepository<Account>().Get().Where(account =>
                 group.Contains(account.Group)
                 && account.Status == status
-                && account.Role != Account.Roles.Manager);
+                && account.Role != Role.GroupManager);
 
             if (nationality != null)
             {
@@ -931,7 +932,7 @@ namespace Nato.Cms.App.Web.Controllers
         private List<SystemUser> GetGroupManagers(Group group)
         {
             var groupManagerAccounts = GetRepository<Account>().Get().Where(account =>
-                account.Role == Account.Roles.Manager
+                account.Role == Role.GroupManager
                 && Equals(account.Group, group)
                 && account.Status == Account.AccountStatus.Activated);
 
@@ -966,7 +967,7 @@ namespace Nato.Cms.App.Web.Controllers
         private List<SystemUser> GetGroupNationHoD(Group group, Nation nation)
         {
             var accountsOfHoD = GetRepository<Account>().Get().Where(account =>
-                account.Role == Account.Roles.HeadOfDelegation
+                account.Role == Role.NatoHeadOfDelegation
                 && Equals(account.Group, group)
                 && Equals(account.User.Nationality, nation)
                 && account.Status == Account.AccountStatus.Activated);
