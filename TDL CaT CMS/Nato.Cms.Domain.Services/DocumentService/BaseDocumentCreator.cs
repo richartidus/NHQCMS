@@ -112,9 +112,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 { "Originator", m_document.Originator.Abbreviation }
             };
 
-            if (!string.Equals(m_document.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
+            if (
+                !string.Equals(m_document.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME,
+                    StringComparison.OrdinalIgnoreCase))
             {
                 properties.Add("Releasability", m_document.Releasability.DisplayName);
+            }
+            else
+            {
+                properties.Add("Releasability", " ");
             }
 
             return properties;

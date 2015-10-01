@@ -425,6 +425,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 fields["Releasability"] = draftRevision.Releasability.DisplayName;
             }
+            else
+            {
+                fields["Releasability"] = " ";
+            }
             fields["DocumentDate"] = DateTime.Now.ToString("u");
             fields["DocumentNumber"] = draftRevision.DocumentNumberForRevision;
             fields["Meeting"] = draftRevision.Meeting.Number;
