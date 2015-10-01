@@ -20,6 +20,7 @@ using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
@@ -1100,7 +1101,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult ChangePassword()
         {
-            return View();
+            return View(new ChangePasswordViewModel());
         }
 
         /// <summary>
@@ -1112,6 +1113,23 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult ChangePassword(ChangePasswordViewModel viewModel)
         {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    GetCurrentUser().ChangePassword(viewModel.CurrentPassword, viewModel.NewPassword);
+                    viewModel.ChangePasswordSuccess = true;
+                }
+                catch (MembershipPasswordException)
+                {
+                    ModelState.AddModelError(string.Empty, "Ensure the current password is correct.");
+                }
+                catch (PasswordRequirementException)
+                {
+                    ModelState.AddModelError(string.Empty, "The new password does not meet security requirements.");
+                }
+            }
+            
             return View(viewModel);
         }
     }
