@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Web.Mvc;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -15,7 +16,7 @@ namespace Nato.Cms.App.Web.Controllers
         public AgreeAgendaController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
 
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
         public JsonResult CanAgendaBeAgreed(int id)
         {
             var returnValue = default(JsonResult);

@@ -175,8 +175,20 @@
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
     <Compile Include="Controllers\MovementRecordController.cs" />
+    <Compile Include="Controllers\PermissionController.cs" />
     <Compile Include="Controllers\SubmissionLogController.cs" />
     <Compile Include="Controllers\SubmissionsController.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\MeetingActionItemResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\MovementResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ReportSectionHeaderResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ReportActionResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\AccountResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ReportReferenceResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ReportAgendaItemResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\RevisionResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\AgendaReferenceResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\AgendaActionResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\AgendaItemResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\ChangeProposalGroupResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\GroupResolverFactory.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\ActionItemResolver.cs" />
@@ -188,7 +200,12 @@
     <Compile Include="Filters\Authorization\GroupResolver\ConfigurationItemResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\IdResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\IGroupResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\SectionHeaderGroupResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\VotingPeriodResolver.cs" />
+    <Compile Include="Filters\Authorization\RequireTdlCatPermissionAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireGroupPermissionAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireTdlCatPermissionFilter.cs" />
+    <Compile Include="Filters\Authorization\RequireGroupPermissionFilter.cs" />
     <Compile Include="Filters\Authorization\RequireUserInGroupAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireUserInGroupFilter.cs" />
     <Compile Include="Filters\Authorization\RequireUserIsCurrentUserFromAccount.cs" />
@@ -207,6 +224,9 @@
     <Compile Include="Models\AgreeAgendaViewModel.cs" />
     <Compile Include="Helpers\VotingPeriodEndDateCalculator.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
+    <Compile Include="Models\Editors\MatrixTable\MatrixTableItemEditorModel.cs" />
+    <Compile Include="Models\Editors\MatrixTable\MatrixTableRowEditorModel.cs" />
+    <Compile Include="Models\Editors\MatrixTable\MatrixTableEditorModel.cs" />
     <Compile Include="Models\CloseMeetingViewModel.cs" />
     <Compile Include="Models\Documents\CommentSheetDocumentViewModelBuilder.cs" />
     <Compile Include="Models\CollaboratorViewModel.cs" />
@@ -217,7 +237,9 @@
     <Compile Include="Models\Documents\NewCommentViewModel.cs" />
     <Compile Include="Models\Documents\NewMultiLinkCommentViewModel.cs" />
     <Compile Include="Models\Documents\NewCommentBaseViewModel.cs" />
+    <Compile Include="Models\Editors\MatrixTable\RowColumnMismatchException.cs" />
     <Compile Include="Models\EditVotingRevisionViewModel.cs" />
+    <Compile Include="Models\Permissions\GlobalPermissionsMatrixViewModel.cs" />
     <Compile Include="Models\EditorForReleasabilityViewModel.cs" />
     <Compile Include="Models\RemoveParticipantViewModel.cs" />
     <Compile Include="Models\MeetingLogRevisionsForDate.cs" />
@@ -247,7 +269,7 @@
     <Compile Include="Filters\GlobalActionLogFilterAttribute.cs" />
     <Compile Include="Filters\UnhandledExceptionLogFilterAttribute.cs" />
     <Compile Include="Helpers\AccountHelper.cs" />
-    <Compile Include="Helpers\EnumHelper.cs" />
+    <Compile Include="Helpers\WebEnumHelper.cs" />
     <Compile Include="Helpers\HomeViewHelper.cs" />
     <Compile Include="Models\ActionItemListViewModel.cs" />
     <Compile Include="Models\AddResponseViewModel.cs" />
@@ -364,7 +386,6 @@
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\CommunityController.cs" />
     <Compile Include="Controllers\MeetingController.cs" />
-    <Compile Include="Controllers\MultiLinkDocumentSelectionController.cs" />
     <Compile Include="Controllers\NationController.cs" />
     <Compile Include="Controllers\NotificationController.cs" />
     <Compile Include="Controllers\NatoRankTitleController.cs" />
@@ -565,6 +586,7 @@
     <Content Include="NTDLIP\Views\Platform\Add.cshtml" />
     <None Include="Properties\PublishProfiles\NCMS-STAGE-IIS.pubxml" />
     <Content Include="Scripts\bootstrap-toggle.js" />
+    <Content Include="Scripts\Editors\MatrixTableEditor.js" />
     <Content Include="Scripts\Editors\ReleasabilityMembersEditor.js" />
     <Content Include="Views\Shared\EditorTemplates\DataLinkViewModel.cshtml" />
     <Content Include="NTDLIP\Views\Platform\EditDataLink.cshtml" />
@@ -837,7 +859,11 @@
     <Content Include="Views\Documents\NewMultiLinkComment.cshtml" />
     <Content Include="Views\Voting\EditDocumentVotingEndDate.cshtml" />
     <Content Include="Views\ActionItemStatus\_ActionItemStatus.cshtml" />
+    <Content Include="Views\Permission\GlobalMatrix.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\EditorForReleasabilityViewModel.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\MatrixTableEditorModel.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\MatrixTableRowEditorModel.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\MatrixTableItemEditorModel.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

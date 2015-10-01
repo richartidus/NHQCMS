@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {   
@@ -82,14 +83,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="invoker">The user performing the approval.</param>
         /// <param name="actualRole">The actual role of the access request.</param>
-        public abstract void Approve(User invoker, Account.Roles actualRole);
+        public abstract void Approve(User invoker, Role actualRole);
 
         /// <summary>
         /// Activates a users account.
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
         /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
-        public abstract void Activate(User invoker, Account.Roles? actualRole = null);
+        public abstract void Activate(User invoker, Role? actualRole = null);
 
         /// <summary>
         /// Creates a User object using data in the work flows access request.
@@ -246,17 +247,17 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="request">The request to determine the role from.</param>
         /// <returns>The role/user type of the access request.</returns>
-        private Account.Roles GetRole(IAccessRequest request)
+        private Role GetRole(IAccessRequest request)
         {
-            var role = default(Account.Roles);
+            var role = default(Role);
 
             if (RequestIsForSupportStaff(request))
             {
-                role = Account.Roles.Manager;
+                role = Role.GroupManager;
             }
             else
             {
-                role = (Account.Roles)request.UserType;
+                role = (Role)request.UserType;
             }
 
             return role;
@@ -302,7 +303,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             var containsActiveHod = UnitOfWork.GetRepository<Account>()
                 .Get(account =>
                     account.Group.Id == group.Id
-                    && account.Role == Account.Roles.HeadOfDelegation
+                    && account.Role == Role.NatoHeadOfDelegation
                     && account.User.Nationality.Id == nationality.Id
                     && account.Status == Account.AccountStatus.Activated)
                 .Any();

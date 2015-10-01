@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using CmsUser = Nato.Cms.Models.Domain.User;
@@ -497,12 +498,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             switch (userRoleInGroup)
             {
-                case Account.Roles.Administrator:
-                case Account.Roles.Manager:
+                case Role.Administrator:
+                case Role.GroupManager:
                     userCanEditDrafts = true;
                     break;
-                case Account.Roles.HeadOfDelegation:
-                case Account.Roles.User:
+                case Role.NatoHeadOfDelegation:
+                case Role.NatoUser:
                     userCanEditDrafts = user.CmsUser.GetParticipatingEntity().Id == documentOwner.Id;
                     break;
             }

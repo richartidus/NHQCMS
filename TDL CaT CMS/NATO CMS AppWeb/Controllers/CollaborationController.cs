@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using DocumentFormat.OpenXml.Presentation;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
@@ -34,6 +35,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the document</param>
         /// <returns>View for starting collaboration</returns>
         [HttpGet]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult Start(int id)
         {                     
             var viewModel = new StartCollaborationViewModel()
@@ -145,6 +147,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="searchText">Text to search for</param>
         /// <returns>Results of the search</returns>
         [HttpPost]
+        [RequireUserInGroup("documentId", GroupIdSource.DocumentId)]
         public JsonResult SearchForCollaborator(int documentId, string searchText)
         {
             var revision = GetRepository<Document>().Get(documentId)

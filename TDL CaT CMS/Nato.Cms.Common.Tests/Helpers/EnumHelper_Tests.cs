@@ -1,12 +1,11 @@
 using System;
-using System.Linq;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.App.Web.Helpers;
-using System.Web.Mvc;
+using Nato.Cms.Common.Helpers;
 
-namespace Nato.Cms.App.Web.Tests.Helpers
+namespace Nato.Cms.Common.Tests.Helpers
 {
     /// <summary>
     /// Attribute for testing inclusion when getting enum values with an attribute.
@@ -35,37 +34,6 @@ namespace Nato.Cms.App.Web.Tests.Helpers
             [Display(Name = "This Value Should Have Spaces In It When Displayed")]
             [TestInclusion]
             ThisValueShouldHaveSpacesInItWhenDisplayed = 3
-        }
-
-        /// <summary>
-        /// Makes sure that the GetSelectListWithOnlyAttributes returns the correct SelectList.
-        /// </summary>
-        [TestMethod]
-        public void GetSelectListWithOnlyAttributes_Test()
-        {
-            var expectedValues = new Dictionary<int, string>();
-            expectedValues.Add(1, "Value2");
-            expectedValues.Add(3, "This Value Should Have Spaces In It When Displayed");
-
-            var selectList = EnumHelper.GetSelectListWithOnlyAttributes<TestEnum>(typeof(TestInclusionAttribute));
-
-            if (selectList.Count() != expectedValues.Count())
-            {
-                Assert.Fail("Different number of values in expected and select list.");
-            }
-
-            var existsInSelectList = false;
-            foreach (var expectedValue in expectedValues)
-            {
-                foreach (var selectListItem in selectList)
-                {
-                    if (Convert.ToInt32(selectListItem.Value) == expectedValue.Key && selectListItem.Text == expectedValue.Value)
-                    {
-                        existsInSelectList = true;
-                    }
-                }
-            }
-            Assert.IsTrue(existsInSelectList);
         }
 
         /// <summary>
