@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
@@ -15,6 +14,7 @@ using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
 using Nato.Cms.SharePoint;
 
@@ -67,6 +67,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
+        [RequireUserInGroup("id")]
         public JsonResult GetSupportedDocumentTypesForGroup(int id)
         {
             var group = GetRepository<Group>().Get(id);
@@ -81,17 +82,17 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(documentTypes);
         }
 
-
         /// <summary>
         /// Gets a view to create a new working paper document.
         /// </summary>
         /// <param name="id">The database ID of the group the working paper is for.</param>
         /// <returns>View containing a form to generate a new working paper.</returns>
         [HttpGet]
-        [RequireUserInGroup("id")]
-        [GroupSideBar("id")]
         public PartialViewResult NewWorkingPaper(int id)
         {
+            var targetGroup = GetRepository<Group>().Get(id);
+            RequireCurrentUserHasGroupPermission(targetGroup, Permission.DocumentsCreateDraftDocuments);
+
             var result = default(PartialViewResult);
 
             try
@@ -119,10 +120,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>FileStream containing the generated document or a view on error.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireUserInGroup("GroupId")]
-        [GroupSideBar("GroupId")]
         public ActionResult NewWorkingPaper(NewWorkingInformationPaperViewModel model)
         {
+            var targetGroup = GetRepository<Group>().Get(model.GroupId);
+            RequireCurrentUserHasGroupPermission(targetGroup, Permission.DocumentsCreateDraftDocuments);
+
             var result = default(ActionResult);
 
             if (ModelState.IsValid)
@@ -172,7 +174,7 @@ namespace Nato.Cms.App.Web.Controllers
             return result;          
         }
 
-        [RequireUserInGroup("ConfigurationItemId", GroupIdSource.ConfigurationItemId)]
+        [RequireGroupPermission(Permission.ChangeProposalCreate, "ConfigurationItemId", GroupIdSource.ConfigurationItemId)]
         public JsonResult GetNewChangeProposalNumber(ChangeProposalJsonDocumentNumberRequest request)
         {           
             var result = new JsonContainer();
@@ -203,10 +205,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The database ID of the group the information paper is for.</param>
         /// <returns>View containing a form to generate a new information paper.</returns>
         [HttpGet]
-        [RequireUserInGroup("id")]
-        [GroupSideBar("id")]
         public PartialViewResult NewInformationPaper(int id)
         {
+            var targetGroup = GetRepository<Group>().Get(id);
+            RequireCurrentUserHasGroupPermission(targetGroup, Permission.DocumentsCreateDraftDocuments);
+
             var result = default(PartialViewResult);
 
             try
@@ -229,10 +232,11 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireUserInGroup("GroupId")]
-        [GroupSideBar("GroupId")]
         public ActionResult NewInformationPaper(NewWorkingInformationPaperViewModel model)
         {
+            var targetGroup = GetRepository<Group>().Get(model.GroupId);
+            RequireCurrentUserHasGroupPermission(targetGroup, Permission.DocumentsCreateDraftDocuments);
+
             var result = default(ActionResult);
 
             if (ModelState.IsValid)
@@ -288,10 +292,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The database ID of the group the change proposal is for.</param>
         /// <returns>View containing a form to generate a new change proposal.</returns>
         [HttpGet]
-        [RequireUserInGroup("id")]
-        [GroupSideBar("id")]
         public PartialViewResult NewChangeProposal(int id)
         {
+            var targetGroup = GetRepository<Group>().Get(id);
+            RequireCurrentUserHasGroupPermission(targetGroup, Permission.ChangeProposalCreate);
+
             var result = default(PartialViewResult);
 
             try
@@ -317,11 +322,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing a form to generate a new change proposal.</returns>
         [HttpPost]
-        //[RequireUserInGroup("id")]
-        //[GroupSideBar("id")]
+        [RequireGroupPermission(Permission.ChangeProposalCreate, "ConfigurationItemId", GroupIdSource.ConfigurationItemId)]
         [ValidateAntiForgeryToken]
         public ActionResult NewChangeProposal(NewChangeProposalViewModel model)
         {
+            var targetConfigurationItem = GetRepository<ConfigurationItem>().Get(model.ConfigurationItemId);
+            RequireCurrentUserHasGroupPermission(targetConfigurationItem.Group, Permission.ChangeProposalCreate);
+
             var result = default(ActionResult);
 
             if (ModelState.IsValid)
@@ -451,7 +458,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>JSON container containing information about the multi document group.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireUserInGroup("id", GroupIdSource.ChangeProposalGroupId)]
+        [RequireGroupPermission(Permission.ChangeProposalCreate, "id", GroupIdSource.ChangeProposalGroupId)]
         public JsonResult GetMultiDocumentGroupDetails(int id)
         {
             var multiDocumentGroup = GetRepository<MultiDocumentGroup>().Get(id);
@@ -573,7 +580,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>JSON object with results stored in the Values parameter.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireUserInGroup("configurationItemId", GroupIdSource.ConfigurationItemId)]
+        [RequireGroupPermission(Permission.ChangeProposalCreate, "configurationItemId", GroupIdSource.ConfigurationItemId)]
         public JsonResult GetConfigurationItemEditions(int configurationItemId)
         {
             var jsonContainer = new JsonContainer
@@ -587,62 +594,7 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(jsonContainer);
         }
 
-        
-        
-        
-        
-        
-        
-        /// <summary>
-        /// create new commment sheet
-        /// </summary>
-        /// <param name="docId"></param>
-        /// <returns></returns>
-        public ActionResult NewCommentSheet(int docId)
-        {
-            //User user = _repositoryFacade.UserRepository.Get()
-            //    .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
-
-            //Revision mainDoc = _repositoryFacade.RevisionRepository.Get(docId);
-            //DocumentType docType = _repositoryFacade.DocumentTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C"));
-            //Meeting meeting = GetCurrentMeeting(mainDoc.Meeting.Group);
-            //string nation = user.Nationality.Abbreviation;
-            //List<ConfigurationItem> configItems = _repositoryFacade.ConfigItemRepository.Get().ToList();
-            //List<Classification> classifications = _repositoryFacade.ClassificationRepository.Get().ToList();
-            //List<Releasability> releasabilities = _repositoryFacade.ReleasabilityRepository.Get().ToList();
-
-            //var file = new File(mainDoc.Title, docType.FileType, user);
-
-            //DocumentGenerationViewModel model = new DocumentGenerationViewModel
-            //{
-            //    Classifications = classifications,
-            //    Classification = classifications.First(),
-            //    Items = configItems,
-            //    Item = configItems.First(),
-            //    Nation = nation,
-            //    Meeting = meeting,
-            //    DocumentLink = new List<Revision> { mainDoc },
-            //    Dnco = docType.DocNumberOrder.OrderList,
-            //    Releasabilities = releasabilities,
-            //    Releasability = releasabilities.First(),
-            //    Document = new Revision(mainDoc.Title,0, meeting, classifications.First(), releasabilities.First(),file)
-            //    {
-            //        Document = new Document(docType.Id,user.Nationality.Id)
-            //    },
-            //    DocType = docType,
-            //    Group = mainDoc.Meeting.Group,
-            //    Title = mainDoc.Title,
-            //};
-
-            //if (Session["model"] != null)
-            //    Session["model"] = model;
-            //else
-            //    Session.Add("model", model);
-
-            //return View("NewDocument", model);
-            throw new NotImplementedException();
-        }
-
+        [RequireUserInGroup("GroupId")]
         public ActionResult NewDocumentPartial(NewDocumentPartialViewModel model)
         {
             var result = default(ActionResult);

@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpGet]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
         public ActionResult Close(int id)
         {
             var returnable = default(ActionResult);
@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [GroupSideBar("MeetingId", GroupIdSource.MeetingId)]
-        [RequireUserInGroup("MeetingId", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public ActionResult Close(CloseMeetingViewModel viewModel)
         {
             var oldMeeting = viewModel.MeetingId;
@@ -223,6 +223,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="meetingId">The previous meeting for a group.</param>
         /// <returns>The latest meeting for a group.</returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "meetingId", GroupIdSource.MeetingId)]
         public Meeting GetGroupsNextMeeting(int meetingId)
         {
             var returnValue = default(Meeting);
@@ -276,7 +277,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The meeting to be closed.</param>
         /// <returns>Model containing validation information.</returns>
         [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
         public ActionResult CloseMeeting(int id)
         {
             var votingPeriodEndDateCalculator = new VotingPeriodEndDateCalculator();

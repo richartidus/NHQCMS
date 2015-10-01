@@ -1,5 +1,6 @@
 using Nato.Cms.Models.Domain;
 using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -24,7 +25,7 @@ namespace Nato.Cms.App.Web.Models
         /// The role selected by the HoD or group manager for the pending account to have.
         /// </summary>
         [Required]
-        public Account.Roles ActualRole { get; set; }
+        public Role ActualRole { get; set; }
 
         /// <summary>
         /// The action to perform on the account.

@@ -30,7 +30,7 @@
         </div>
 
         <!--Delete Action Item-->
-        <div class="modal fade" id="deleteActionItem" tabindex="-1" role="dialog" aria-labelledby="deleteActionItem" aria-hidden="true">
+        <div class="modal fade" id="deleteAction" tabindex="-1" role="dialog" aria-labelledby="deleteAction" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
 
@@ -86,7 +86,7 @@
                                 <button class="btn btn-default btn-xs EditAction" data-toggle="modal" data-target="#editActionItem" data-action-id="@item.Id" data-agenda-id="@item.Agenda_Item_Id"> Edit</button>
                             </td>
                             <td>
-                                <button class="reportExists btn btn-danger btn-xs DeleteAction" data-toggle="modal" data-target="#deleteActionItem" data-delete-action-id="@item.Id"> Delete</button>
+                                <button class="reportExists btn btn-danger btn-xs DeleteAction" data-toggle="modal" data-target="#deleteAction" data-delete-action-id="@item.Id"> Delete</button>
                             </td>
                         </tr>
                     }
@@ -150,8 +150,7 @@
             });
         });
         $('.modal-content').on("click", "#deleteAction", function () {
-            var id = $(this).attr('data-id-to-delete');
-            console.log("Got This Far! " + id);
+            var id = $("#deleteAction").attr('data-id-to-delete');
             var postData = {
                 Id: id
             };
@@ -216,5 +215,6 @@
             }
         });
     }
+
 
 </script>

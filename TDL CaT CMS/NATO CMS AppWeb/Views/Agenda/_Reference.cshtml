@@ -208,7 +208,6 @@
                     $("#ReferenceView .panel").removeClass("panel-warning").addClass("panel-success");
                     DisplayReferenceItems(data);
                 }
-                GetNextPositionReferences();
             },
             error: function (data) {
                 console.log(data);
@@ -290,16 +289,6 @@
                 console.log("failed");
                 $('#referenceTable tr[data-document-revision=' + referenceId + ']').addClass("warning");
             }
-        });
-    };
-
-    function GetNextPositionReferences() {
-        var data = {
-            id: $('#dropDownAgenda :selected').val()
-        };
-        $.getJSON('@Url.Action("GetNextReferencePosition", "Agenda")', data, function (response) {
-            $('#referenceOrder').empty();
-            $('#referenceOrder').val(response.Position);
         });
     };
 

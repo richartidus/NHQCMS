@@ -9,6 +9,7 @@ using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.Domain.Workflows.Tests.Mocks
@@ -98,7 +99,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             Account account = new Account
             {
                 Group = MockGroupSetup().Object.Get(1),
-                Role = Account.Roles.Manager,
+                Role = Role.GroupManager,
                 User = MockUserSetup().Object.Get(1),
                 Approved = true,
                 Activated = true,
