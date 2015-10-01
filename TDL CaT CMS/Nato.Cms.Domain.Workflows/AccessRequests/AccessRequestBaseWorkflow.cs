@@ -245,7 +245,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 User = User,
                 Group = requestedGroup,
                 Role = GetRole(request),
-                Status = GetPendingStatus(request, requestedGroup, User.Nationality),
+                Status = GetPendingStatus(request, requestedGroup, User.GetParticipatingEntity()),
                 RequestReason = request.Reason,
                 RecieveEmailNotifications = true
             };
@@ -285,17 +285,17 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
-        /// Gets the pending status to use for the passed group and nation ID.
+        /// Gets the pending status to use for the passed group and entity ID.
         /// </summary>
         /// <param name="request">The access request to determine the pending status for.</param>
         /// <param name="group">The group the account is for.</param>
-        /// <param name="nationality">The nationality of the user the account is for.</param>
+        /// <param name="participatingEntity">The entity of the user the account is for.</param>
         /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
-        private Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group, Nation nationality)
+        private Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group, DocumentOwner participatingEntity)
         {
             var status = Account.AccountStatus.AwaitingApproval;
 
-            if (RequestIsForSupportStaff(request) || !CheckHodAvailability(group, nationality))
+            if (RequestIsForSupportStaff(request) || !CheckHodAvailability(group, participatingEntity))
             {
                 status = Account.AccountStatus.AwaitingActivation;
             }
@@ -304,22 +304,22 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
-        /// Checks a group to see if it has any HoDs for the passed nation.
+        /// Checks a group to see if it has any HoDs for the passed entity.
         /// </summary>
         /// <param name="group">The group to check for HoDs.</param>
-        /// <param name="nationality">The nationality of HoDs to look for.</param>
-        /// <returns>True if a HoD for the group/nationality passed can approve an account, false otherwise.</returns>
-        private bool CheckHodAvailability(Group group, Nation nationality)
+        /// <param name="participatingEntity">The entity of HoDs to look for.</param>
+        /// <returns>True if a HoD for the group/entity passed can approve an account, false otherwise.</returns>
+        private bool CheckHodAvailability(Group group, DocumentOwner participatingEntity)
         {
-            var containsActiveHod = UnitOfWork.GetRepository<Account>()
+            var hodUsersInGroup = UnitOfWork.GetRepository<Account>()
                 .Get(account =>
                     account.Group.Id == group.Id
                     && account.Role == Role.NatoHeadOfDelegation
-                    && account.User.Nationality.Id == nationality.Id
                     && account.Status == Account.AccountStatus.Activated)
-                .Any();
+                .Select(account => account.User)
+                .ToList();
 
-            return containsActiveHod;
+            return hodUsersInGroup.Any(user => user.GetParticipatingEntity().Id == participatingEntity.Id);
         }
 
         /// <summary>
