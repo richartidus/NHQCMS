@@ -34,6 +34,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             User = GetUserFromRequest(request);
             UnitOfWork.GetRepository<User>().Save(User);
 
+            SetAssociatedBodyIfNatoAgency();
+
             Account = GetAccountFromRequestAndUser(request);
             UnitOfWork.GetRepository<Account>().Save(Account);
         }
@@ -168,8 +170,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             CheckInvokerCanPerformAction(invoker, Role.GroupManager);
             CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
-
-            SetAssociatedBodyIfNatoAgency();
 
             ManagerUpdateAccountUserType(actualRole);
             Account.Activated = true;
