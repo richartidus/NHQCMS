@@ -1092,5 +1092,27 @@ namespace Nato.Cms.App.Web.Controllers
         {
             throw new NotImplementedException();
         }
+
+        /// <summary>
+        /// View to change the logged in users password.
+        /// </summary>
+        /// <returns>View with a change password form.</returns>
+        [HttpGet]
+        public ActionResult ChangePassword()
+        {
+            return View();
+        }
+
+        /// <summary>
+        /// Handles a request to change the logged in users password.
+        /// </summary>
+        /// <param name="viewModel">The old/new password the user wants.</param>
+        /// <returns>Change password view with success or error message.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult ChangePassword(ChangePasswordViewModel viewModel)
+        {
+            return View(viewModel);
+        }
     }
 }
