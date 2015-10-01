@@ -15,6 +15,7 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -68,7 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Database as the Meeting Action Item should belong to the existing Action Item.
         /// </param>
         /// <returns>A <see cref="SaveResultViewModel"/> that reflects the progress of the action in JSON format.</returns>
-        [RequireUserInGroup("MeetingId", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public JsonResult SaveActionItem(ActionItemViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
@@ -97,6 +98,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Id of the Meeting Action Item.</param>
         /// <returns>Whether or not the update was successful</returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.ReportActionId)]
         public JsonResult UpdateActionStatus(int id, string status)
         {
             var response = new SaveResultViewModel();
@@ -119,6 +121,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Id of the Meeting Action Item.</param>
         /// <returns>Whether or not the update was successful</returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingActionItemId)]
         public JsonResult UpdateActionItemStatus(int id, string status)
         {
             var response = new SaveResultViewModel();
@@ -136,6 +139,7 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(response, JsonRequestBehavior.AllowGet);
         }
 
+        [RequireGroupPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public JsonResult SaveAgendaActionItem(ActionItemViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
@@ -158,7 +162,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">Containing the MeetingId and the Id of the element to delete.</param>
         /// <returns>Whether this action was successful or not.</returns>
-        [RequireUserInGroup("MeetingId", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public JsonResult DeleteActionee(ActionItemViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
@@ -265,14 +269,35 @@ namespace Nato.Cms.App.Web.Controllers
             }
         }
 
+        /// <summary>
+        /// Delete a Meeting Action Item
+        /// </summary>
+        /// <param name="viewModel">View model containing the Meeting Action Item Id to delete</param>
+        /// <returns>Json data describing the success of the operation</returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.MeetingActionItemId)]
+        public JsonResult DeleteMeetingActionItem(ActionItemViewModel viewModel)
+        {
+            var result = new SaveResultViewModel();
+            try
+            {
+                GetRepository<MeetingActionItem>().Delete(viewModel.Id);
+                result.Success = true;
+            }
+            catch(DbUpdateException ex)
+            {
+                result.ExceptionMessage = ex.Message;
+            }
+            return Json(result, JsonRequestBehavior.AllowGet);
+        }
 
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.ActionItemId)]
         public JsonResult DeleteActionItem(ActionItemViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
             try
             {
 
-                GetRepository<AgendaAction>().Delete(viewModel.Id);
+                GetRepository<ActionItem>().Delete(viewModel.ActionItemId);
                 returnable.Success = true;
             }
             catch (DbUpdateException ex)
@@ -282,22 +307,13 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
-        /// <summary>
-        /// Get Action Items for a meeting.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns></returns>
-        public JsonResult GetActionItemsForMeeting(ActionItemViewModel viewModel)
-        {
-            var response = FindMeetingActionsForMeeting(viewModel);
-            return Json(response, JsonRequestBehavior.AllowGet);
-        }
 
         /// <summary>
         /// Returns a requested Action Item.
         /// </summary>
         /// <param name="id">The Id of the Action Item to be returned.</param>
         /// <returns>Json formated Meeting Action Item with the nations attached too.</returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingActionItemId)]
         public JsonResult GetActionItemForEditing(int id)
         {
             var returnable = new ActionItemViewModel();
@@ -473,6 +489,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel"></param>
         /// <returns></returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public JsonResult GetPreviousMeetingActions(ActionItemViewModel viewModel)
         {
             viewModel.MeetingId = viewModel.MeetingId - 1;
@@ -496,6 +513,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel"></param>
         /// <returns></returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public JsonResult GetMeetingActions(ActionItemViewModel viewModel)
         {
             var response = FindMeetingActionsForMeeting(viewModel);
@@ -503,6 +521,7 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(response, JsonRequestBehavior.AllowGet);
         }
 
+        [RequireGroupPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public JsonResult GetAgendaActions(ActionItemViewModel viewModel)
         {
             var response = FindMeetingActionsForAgenda(viewModel);

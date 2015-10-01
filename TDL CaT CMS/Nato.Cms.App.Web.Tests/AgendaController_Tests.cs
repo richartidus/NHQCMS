@@ -541,26 +541,6 @@ namespace Nato.Cms.App.Web.Tests
             Assert.IsInstanceOfType(result, typeof(ActionResult));
         }
 
-        /// <summary>
-        /// Tests that the method returns based on Agenda Item Id passed in.
-        /// Test should pass if the results returned are only linked to the Agenda Item Id that is passed in.
-        /// </summary>
-        [TestMethod]
-        public void Display_Agenda_Action_Items_Selects_Actions_From_Agenda_Items()
-        {
-           
-            var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
-            var expectedValue = 1;
-            var testData = new List<AgendaAction>
-            {
-                new AgendaAction{ Agenda_Item_Id = 1},
-                new AgendaAction{ Agenda_Item_Id = 2},
-            };
-            var expected = testData.Where(a => a.Agenda_Item_Id == expectedValue);
-            
-            var actual = controller.SelectActionsBasedOnAgendaItemRelationship(testData, expectedValue);
-        }
         [TestMethod]
         public void Get_List_Of_Document_Based_On_View_Model()
         {

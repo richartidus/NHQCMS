@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -14,7 +15,7 @@ namespace Nato.Cms.App.Web.Models
 
         public string GroupLogo { get; set; }
 
-        public Account.Roles GroupUserRole { get; set; }
+        public Role GroupUserRole { get; set; }
 
         public bool NtdlipActive { get; set; }
     }
