@@ -677,7 +677,8 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 		(160, 1, 701, 0),
 		(161, 1, 900, 0),
 		(162, 1, 901, 0),
-		(163, 1, 1000, 0);
+		(163, 2, 901, 0),
+		(164, 1, 1000, 0);
 	SET IDENTITY_INSERT [cms].[dbo].[GlobalPermission] OFF
 
 	Print 'Reference list migration completed'
