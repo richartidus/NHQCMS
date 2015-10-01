@@ -1,4 +1,5 @@
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -35,7 +36,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Role the user is requesting within the group.
         /// </summary>
-        Account.Roles? UserType { get; set; }
+        Role? UserType { get; set; }
 
         /// <summary>
         /// Database ID of the users rank.

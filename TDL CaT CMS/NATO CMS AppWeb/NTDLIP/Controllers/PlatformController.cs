@@ -15,6 +15,8 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
@@ -32,7 +34,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="groupId">Id of the group </param>
         /// <returns>Action result appropriate for the carried out action</returns>
-        [RequireUserInTdlCat()]
+        [RequireTdlCatPermission(Permission.NtdlipViewExport)]
         [GroupSideBar("id")]
         public ActionResult Index()
         {
@@ -75,6 +77,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">Platform model</param>
         /// <returns>Model with data</returns>
         [HttpPost]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult Edit(PlatformDetailsViewModel model)
         {
             var returnView = default(ActionResult);
@@ -129,6 +132,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="modelId">Model to add the data link to</param>
         /// <returns>View for the new data link</returns>
         [HttpGet]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult AddLink (int platformId)
         {
             var priorities = GetRepository<DataLinkImplementationPriority>().Get();
@@ -149,7 +153,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="model">Model containing the data link implementation id</param>
         /// <returns>View of Platform Details</returns>
-        [RequireUserInTdlCat()]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         [HttpPost]
         public ActionResult DeleteLink(DataLinkViewModel model)
         {
@@ -158,8 +162,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var group = GetRepository<Group>().Get(3);
             var currentUser = GetCurrentUser();
 
-            if(UserHasRoleInGroup(currentUser,group, Account.Roles.HeadOfDelegation) 
-                || UserHasRoleInGroup(currentUser, group, Account.Roles.Manager) )
+            if(UserHasRoleInGroup(currentUser,group, Role.NatoHeadOfDelegation) 
+                || UserHasRoleInGroup(currentUser, group, Role.GroupManager) )
             {
               implementationRepo.Delete(model.ImplementationDetail.Id);
               result = new RedirectResult(Url.Action("Index") + "#platformId=" + model.ImplementationDetail.PlatformID);
@@ -172,6 +176,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
     
         [HttpGet]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult EditLink(int linkId, int platformId)
         {
             var dataLinkRepo = GetRepository<DataLink>();
@@ -181,6 +186,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var implementationDetails = implementationRepo.Get()
                 .Where(i => i.DataLinkId == dataLink.Id)
                 .Where(i => i.PlatformId == platformId).ToList();
+
 
             var dataLinkViewModel = CreateDataLinkModels(implementationDetails).First();
             ViewData["DataLinkMessage"] = "Edit Data Link Implementation";
@@ -192,6 +198,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <returns>View for creating a new platform</returns>
         [HttpGet]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult New ()
         {
             var viewModel = NewPlatformDetailsViewModel();
@@ -210,6 +217,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">Model to save to the database</param>
         /// <returns>View after saving</returns>
         [HttpPost]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult New(PlatformDetailsViewModel model)
         {
             var returnView = default(ActionResult);
@@ -234,6 +242,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">Data Link View Model, containing the implementation model</param>
         /// <returns>Implementation </returns>
         [HttpPost]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult EditLink(DataLinkViewModel model)
         {
             var result = default(ActionResult);
@@ -277,6 +286,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="platformId">Platform ID to retrieve platform</param>
         /// <returns>Partial View or HTTP Not Found</returns>
         [HttpGet]
+        [RequireTdlCatPermission(Permission.NtdlipViewExport)]
         public ActionResult ViewDetails(int platformId)
         {
             ActionResult result;
@@ -285,7 +295,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
                 PlatformDetailsViewModel model = GetDetailsViewModel(platformId);
 
-                if (IsHodOfPlatformNation(platformId))
+                if (CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipListManagement))
                 {
                         result = PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model);
                 }
@@ -320,7 +330,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var user = GetCurrentUser();
             var platformNation = GetPlatformOwner(platform);
 
-            return UserHasRoleInGroup(user, tdlGroup, Account.Roles.HeadOfDelegation) && IsOfNationality(user, platformNation);
+            return UserHasRoleInGroup(user, tdlGroup, Role.NatoHeadOfDelegation) && IsOfNationality(user, platformNation);
              
         }
 
@@ -343,7 +353,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="user">System User to check for role</param>
         /// <param name="group">Group to check for role in</param>
         /// <returns>Boolean value as to whehter the System User is a Head of Delegatation within the provided group</returns>
-        private bool UserHasRoleInGroup(SystemUser user, Group group, Account.Roles role)
+        private bool UserHasRoleInGroup(SystemUser user, Group group, Role role)
         {
             var userRole = user.GetRoleInGroup(group);
             return userRole == role;
@@ -370,8 +380,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns></returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireUserInTdlCat()]
-        [GroupSideBar("groupId")]
+        [RequireTdlCatPermission(Permission.NtdlipViewExport)]
+        [TdlCatGroupSideBar()]
         public ActionResult Index(SearchBarViewModel model, int groupId)
         {
             MainViewModel mainModel = CreateMainViewModel(model);
@@ -405,7 +415,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             AddSelectListDataToSearchModel(searchBarModel);
             MainViewModel mainModel = new MainViewModel()
             {
-                SearchModel = searchBarModel
+                SearchModel = searchBarModel,
+                CanManageLists = CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipListManagement)
             };
             return mainModel;
         }
@@ -468,6 +479,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="platformId">Platform to link Data Link object to</param>
         /// <param name="dataLinkId">Data Link object to find</param>
         /// <returns>JSON object containing the Data Link object</returns>
+        [RequireTdlCatPermission(Permission.NtdlipViewExport)]
         public JsonResult GetModelDataLink(int platformId, int dataLinkId)
         {
            var platform = GetRepository<Platform>().Get(platformId);
@@ -488,7 +500,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="dataLinkImplementations">Data links to implement into models</param>
         /// <returns></returns>
-        public IEnumerable<DataLinkViewModel> CreateDataLinkModels(ICollection<DataLinkImplementationDetail> dataLinkImplementations)
+        private IEnumerable<DataLinkViewModel> CreateDataLinkModels(ICollection<DataLinkImplementationDetail> dataLinkImplementations)
         {
             var dataLinks = GetRepository<DataLink>().Get();
             var priorities = GetRepository<DataLinkImplementationPriority>().Get();
@@ -655,7 +667,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
         }
 
-        public DataLinkViewModel ConvertDataLinkToViewModel(DataLink dataLink, int platformID)
+        private DataLinkViewModel ConvertDataLinkToViewModel(DataLink dataLink, int platformID)
         {
             var dataImplementationRepo = GetRepository<DataLinkImplementationDetail>();
             var implementationDetail = dataImplementationRepo.Get(m => m.DataLinkId == dataLink.Id && m.PlatformId == platformID).First();
@@ -681,15 +693,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return viewModel;
         }
 
-        public DataLink ConvertDataLinkToDomainModel(DataLinkViewModel viewModel)
-        {
-            var domainModel = GetRepository<DataLink>().Get(viewModel.DataLinkID);
-            domainModel.Name = viewModel.DataLinkName;
-
-            return domainModel;
-        }
-
-        public DataLinkImplementationViewModel NewDataLinkImplementationViewModel(int platformId, IEnumerable<DataLinkImplementationPriority> priorities)
+        private DataLinkImplementationViewModel NewDataLinkImplementationViewModel(int platformId, IEnumerable<DataLinkImplementationPriority> priorities)
         {
             var model = new DataLinkImplementationViewModel()
                 {
@@ -711,7 +715,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="model">Data Link Implementation View Model to convert to a Domain model</param>
         /// <returns>Domain model of the Data Link Implementation</returns>
-        public DataLinkImplementationDetail ConvertDataLinkImplementationToDomain(DataLinkImplementationViewModel model)
+        private DataLinkImplementationDetail ConvertDataLinkImplementationToDomain(DataLinkImplementationViewModel model)
         {
             var platform = GetRepository<Platform>().Get(model.PlatformID);
             var dataLink = GetRepository<DataLink>().Get(model.DataLinkID);
@@ -729,7 +733,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// Create a new platform details view model
         /// </summary>
         /// <returns>A new platform details view model, with corresponding select lists</returns>
-        public PlatformDetailsViewModel NewPlatformDetailsViewModel()
+        private PlatformDetailsViewModel NewPlatformDetailsViewModel()
         {
             var platformViewModel = new PlatformDetailsViewModel();
             platformViewModel = AppendModelLists(platformViewModel);

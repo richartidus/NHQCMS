@@ -9,6 +9,7 @@ using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Data;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -16,20 +17,20 @@ namespace Nato.Cms.App.Web.Controllers
     {
         public HomeController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
-        
+
         [HttpGet]
         public ActionResult Index()
         {
             HomeGroupModel homeModel;
             homeModel = GetRepository<HomeGroupModel>().Get(m => m.GroupId == null).FirstOrDefault() as HomeGroupModel;
-             if(homeModel != null) 
-             {
-                homeModel.WelcomeMessage = HomeViewHelper.ParseBBCode(homeModel.WelcomeMessage);
-              }
-             else
+            if (homeModel != null)
             {
-              homeModel = HomeGroupModel.CreateInstance();
-              GetRepository<HomeGroupModel>().Save(homeModel);
+                homeModel.WelcomeMessage = HomeViewHelper.ParseBBCode(homeModel.WelcomeMessage);
+            }
+            else
+            {
+                homeModel = HomeGroupModel.CreateInstance();
+                GetRepository<HomeGroupModel>().Save(homeModel);
             }
             var viewModel = HomeViewHelper.ConvertToViewModel(homeModel);
             return View(viewModel);
@@ -80,12 +81,13 @@ namespace Nato.Cms.App.Web.Controllers
             return RedirectToAction("Index");
         }
 
-    
+
         [HttpGet]
+        [RequireSuperUser]
         public PartialViewResult AddLink(string linkText, string linkUrl)
         {
             var model = GetRepository<HomeGroupModel>().Get(m => m.GroupId == null).First();
-            if(!string.IsNullOrWhiteSpace(linkText) || !string.IsNullOrWhiteSpace(linkUrl))
+            if (!string.IsNullOrWhiteSpace(linkText) || !string.IsNullOrWhiteSpace(linkUrl))
             {
                 var newLink = new HomeGroupLinkModel()
                 {
@@ -101,18 +103,20 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpGet]
+        [RequireSuperUser]
         public PartialViewResult RemoveLink(int linkID)
         {
-            GetRepository<HomeGroupLinkModel>().Delete(linkID);
+            try
+            {
+                GetRepository<HomeGroupLinkModel>().Delete(linkID);
+            }
+            catch(EntityNotFoundException ex)
+            {
+
+            }
             var domainModel = GetRepository<HomeGroupModel>().Get(m => m.GroupId == null).First();
             var viewModel = HomeViewHelper.ConvertToViewModel(domainModel);
             return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
         }
-
-
     }
-
-    
-    
-
 }
