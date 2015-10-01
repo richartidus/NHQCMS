@@ -492,8 +492,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>True if </returns>
         private bool IsEligibleForResponding(MeetingActionItem actionItem, IEnumerable<NationViewModel> includedNations, IEnumerable<NationViewModel> excludedNations)
         {
-            return IsHeadOfDelegation && IsActionOpen(actionItem) && IsBeforeDeadline(actionItem)
-                && NationCanView(includedNations, excludedNations, actionItem)
+            var targetGroup = actionItem.Meeting.Group;
+            var hasPermission = CurrentUserHasGroupPermission(targetGroup, Permission.MeetingsActionItemResponse);
+            return hasPermission && IsActionOpen(actionItem) && IsBeforeDeadline(actionItem)
+                && UserNationCanView(includedNations, excludedNations, actionItem)
                 && ActionHasOpenMeeting(actionItem);
             
         }
@@ -505,28 +507,34 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="excludedNations">List of excluded Nations that cannot view the document</param>
         /// <param name="item">Action Item that the nation is requesting access to</param>
         /// <returns>Boolean value as to whether included nations can view the document, and excluded cannot.</returns>
-        private bool NationCanView(IEnumerable<NationViewModel> includedNations, IEnumerable<NationViewModel> excludedNations, MeetingActionItem item)
+        private bool UserNationCanView(IEnumerable<NationViewModel> includedNations, IEnumerable<NationViewModel> excludedNations, MeetingActionItem item)
     {
-        bool IsEligibleForResponding = false;
-            if (item.All)
+
+            bool IsEligibleForResponding = false;
+            var user = GetCurrentLogedInUser();
+            var userNationality = user.CmsUser.GetParticipatingEntity();
+            if (userNationality != null)
             {
-                IsEligibleForResponding = true;
-            }
-            else
-            {
-                foreach (var nation in includedNations)
+                if (item.All)
                 {
-                    if (nation.Abbreviation == DocumentOwner.Abbreviation)
+                    IsEligibleForResponding = true;
+                }
+                else
+                {
+                    foreach (var nation in includedNations)
                     {
-                        IsEligibleForResponding = true;
+                        if (nation.Abbreviation == userNationality.Abbreviation)
+                        {
+                            IsEligibleForResponding = true;
+                        }
                     }
                 }
-            }
-            foreach (var nation in excludedNations)
-            {
-                if (nation.Abbreviation == DocumentOwner.Abbreviation)
+                foreach (var nation in excludedNations)
                 {
-                    IsEligibleForResponding = false;
+                    if (nation.Abbreviation == userNationality.Abbreviation)
+                    {
+                        IsEligibleForResponding = false;
+                    }
                 }
             }
             return IsEligibleForResponding;
