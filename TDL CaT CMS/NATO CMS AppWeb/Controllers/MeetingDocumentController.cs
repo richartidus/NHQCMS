@@ -90,8 +90,8 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 var errorView = new ErrorAlertView();
-                errorView.Message= "There are no open or closed meetings";
-                errorView.Title = String.Concat("Nothing to display for group ", group.Name);
+                errorView.Message= "There are no meetings associated with this group.";
+                errorView.Title = String.Concat("No Meetings for ", group.Name);
                 return errorView.ErrorViewResult;
             }
         }
