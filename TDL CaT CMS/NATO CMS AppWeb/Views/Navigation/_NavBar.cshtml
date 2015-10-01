@@ -112,6 +112,7 @@
                     <ul class="dropdown-menu" role="menu">
                         <li>@Html.ActionLink("My Notifications", "Index", "Notification")</li>
                         <li>@Html.ActionLink("My Account", "Details", "User", new { id = Model.CurrentUserId }, null)</li>
+                        <li>@Html.ActionLink("Change Password", "ChangePassword", "User")</li>
                         <li class="divider"></li>
                         @using (Html.BeginForm("LogOut", "User", FormMethod.Post, new { id = "logOutForm" }))
                         {
