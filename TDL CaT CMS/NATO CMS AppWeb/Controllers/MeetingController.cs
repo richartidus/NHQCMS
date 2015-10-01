@@ -356,9 +356,15 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnValue = default(RedirectToRouteResult);
             var group = GetRepository<Meeting>().Get(viewModel.MeetingId).Group;
+
+            var meeting = GetRepository<Meeting>().Get(viewModel.MeetingId);
+
+            var datesHelper = new MeetingDatesHelper();
+            datesHelper.SetMeeting(meeting);
+
             try
             {
-                if (ShouldMeetingBeOpened(viewModel.MeetingId))
+                if (ShouldMeetingBeOpened(viewModel.MeetingId) && datesHelper.Check(viewModel))
                 {
                     CreateVotingPeriod(viewModel);
                     OpenMeeting(viewModel.MeetingId);
@@ -386,7 +392,7 @@ namespace Nato.Cms.App.Web.Controllers
         private void CreateVotingPeriod(VotingPeriodViewModel newVotingPeriod)
         {
             var votingPeriod = GetRepository<VotingPeriod>().Get().FirstOrDefault(v => v.Meeting.Id == newVotingPeriod.MeetingId);
-            newVotingPeriod.EndDate = newVotingPeriod.EndDate.AddDays(1).AddSeconds(-1);
+
             if (votingPeriod == null)
             {
                 votingPeriod = new VotingPeriod(newVotingPeriod.StartDate, newVotingPeriod.EndDate, newVotingPeriod.VotingAssociationEndDate, newVotingPeriod.MeetingId);
@@ -406,6 +412,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingId">The Meeting to change status of.</param>
         private void OpenMeeting(int meetingId)
         {
+
             var meetingToOpen = GetRepository<Meeting>().Get(meetingId);
             meetingToOpen.Status = MeetingStatus.Open;
             GetRepository<Meeting>().Save(meetingToOpen);
@@ -511,6 +518,8 @@ namespace Nato.Cms.App.Web.Controllers
                 votingPeriod.ChangeVotingAssociationEnd(viewModel.VotingAssociationEndDate);
                 GetRepository<VotingPeriod>().Save(votingPeriod);
             }
+            else
+                ModelState.AddModelError(string.Empty, "Dates Failed To Set");
 
             return RedirectToAction("Index", new { id = viewModel.GroupId });
         }
