@@ -1,12 +1,10 @@
 using System;
 using System.Linq;
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Data;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
@@ -44,12 +42,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Creates a new work flow to handle access requests.
         /// </summary>
-        /// <param name="rankTitleRepository">Repository to access rank/title data.</param>
-        /// <param name="documentOwnerRepository">Repository to access participating entity data.</param>
-        /// <param name="userRepository">Repository to access user data.</param>
-        /// <param name="accountRepository">Repository to access account data.</param>
-        /// <param name="notificationRepository">Repository to access notification data.</param>
-        /// <param name="groupRepository">Repository to access group data.</param>
+        /// <param name="unitOfWork">Unit of work to use for data access.</param>
         /// <param name="urlService">Service for working with URLs.</param>
         /// <param name="mailHandler">Handler to use to send email.</param>
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
