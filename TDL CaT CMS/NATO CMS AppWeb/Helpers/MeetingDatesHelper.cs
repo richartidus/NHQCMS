@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Helpers
         private Meeting Meeting;
 
         /// <summary>
-        /// The number of days to deduct from the Meeting start date for the Voting Association.
+        /// The number of days to deduct from the Voting End date for the Voting Association.
         /// </summary>
         private const int VotingAssociationReduction = -14;
 
