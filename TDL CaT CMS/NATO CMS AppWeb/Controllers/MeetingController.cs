@@ -256,6 +256,9 @@ namespace Nato.Cms.App.Web.Controllers
             model.OriginatorsChoice = originatorsChoiceViewModelModal;
 
             model.AvailableHosts = BuildAvailableHostsSelectList();
+
+            model.MeetingStatus = GetRepository<Meeting>().Get(model.Id).Status;
+
             var view = View("Update", model);
             return view;
         }

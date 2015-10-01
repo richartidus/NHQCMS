@@ -4,9 +4,13 @@
     ViewBag.Title = "Update Meeting";
 }
 
-<div class="alert alert-info" role="alert">
-     Changing the Meeting end date will reset the <strong>Voting Association</strong> and <strong>Voting Period</strong> dates to their defaults
-</div>
+@if (Model.MeetingState == Nato.Cms.Models.Domain.Enums.MeetingStatus.Open)
+{
+    <div class="alert alert-info" role="alert">
+        Changing the Meeting end date will reset the <strong>Voting Association</strong> and <strong>Voting Period</strong> dates to their defaults
+    </div>
+}
+
 
 <h2>@ViewBag.Title</h2>
 
