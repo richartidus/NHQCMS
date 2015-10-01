@@ -116,7 +116,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 !string.Equals(m_document.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME,
                     StringComparison.OrdinalIgnoreCase))
             {
-                properties.Add("Releasability", m_document.Releasability.DisplayName);
+                properties.Add("Releasability", string.Format("Releasable to {0}", m_document.Releasability.DisplayName));
             }
 
             return properties;

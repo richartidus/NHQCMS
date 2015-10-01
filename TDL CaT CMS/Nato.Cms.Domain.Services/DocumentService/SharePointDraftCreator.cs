@@ -93,7 +93,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             fields["Classification"] = m_revision.Classification.Name;
             if (!string.Equals(m_revision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
             {
-                fields["Releasability"] = m_revision.Releasability.DisplayName;
+                fields["Releasability"] = string.Format("Releasable to {0}", m_revision.Releasability.DisplayName);
             }
             fields["DocumentDate"]   = DateTime.Now.ToString("u");
             fields["DocumentNumber"] = m_revision.DocumentNumberForRevision;

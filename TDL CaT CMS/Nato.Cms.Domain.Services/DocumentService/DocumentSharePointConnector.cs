@@ -424,7 +424,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             fields["Classification"] = draftRevision.Classification.Name;
             if (!string.Equals(draftRevision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
             {
-                fields["Releasability"] = draftRevision.Releasability.DisplayName;
+                fields["Releasability"] = string.Format("Releasable to {0}", draftRevision.Releasability.DisplayName);
             }
             fields["DocumentDate"] = DateTime.Now.ToString("u");
             fields["DocumentNumber"] = draftRevision.DocumentNumberForRevision;
