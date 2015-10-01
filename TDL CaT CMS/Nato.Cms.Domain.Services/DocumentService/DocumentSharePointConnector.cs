@@ -423,7 +423,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             fields["Classification"] = draftRevision.Classification.Name;
             fields["Releasability"] = draftRevision.Releasability.DisplayName;
             fields["DocumentDate"] = DateTime.Now.ToString("u");
-            fields["DocumentNumber"] = draftRevision.Document.DocumentNumberBase;
+            fields["DocumentNumber"] = draftRevision.DocumentNumberForRevision;
             fields["Meeting"] = draftRevision.Meeting.Number;
             fields["Revision"] = draftRevision.RevisionNumber;
             fields["Originator"] = draftRevision.Document.Originator.Abbreviation;
