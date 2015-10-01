@@ -499,6 +499,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public RedirectToRouteResult EditVotingPeriod(VotingPeriodViewModel viewModel)
         {
+            var meeting = GetRepository<Meeting>().Get(viewModel.MeetingId);
+
+            var dateHelper = new MeetingDatesHelper();
+            dateHelper.SetMeeting(meeting);
+
+            if (dateHelper.Check(viewModel))
+            {
+                var votingPeriod = GetRepository<VotingPeriod>().Get(vp => vp.Meeting.Id == meeting.Id).FirstOrDefault();
+                votingPeriod.ChangePeriodEnd(viewModel.EndDate);
+                votingPeriod.ChangeVotingAssociationEnd(viewModel.VotingAssociationEndDate);
+                GetRepository<VotingPeriod>().Save(votingPeriod);
+            }
+
             return RedirectToAction("Index", new { id = viewModel.GroupId });
         }
 

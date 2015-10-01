@@ -46,6 +46,17 @@ namespace Nato.Cms.App.Web.Helpers
         }
 
         /// <summary>
+        /// Logic for checking that a Meeting's Voting Association Date is less than the Voting End Date
+        /// and that the Voting End Date is less than the Meeting Start Date.
+        /// </summary>
+        /// <param name="model">Data from the users view.</param>
+        /// <returns>True if the dates are acceptable.</returns>
+        public bool Check(VotingPeriodViewModel model)
+        {
+            return model.VotingAssociationEndDate < model.EndDate && model.EndDate < Meeting.Start;
+        }
+
+        /// <summary>
         /// Set the End Voting and End Association date based on the Meeting start date.
         /// </summary>
         private void SetDates()
