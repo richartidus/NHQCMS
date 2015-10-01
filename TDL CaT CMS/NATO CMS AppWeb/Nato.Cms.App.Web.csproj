@@ -239,6 +239,7 @@
     <Compile Include="Models\Documents\NewCommentBaseViewModel.cs" />
     <Compile Include="Models\Editors\MatrixTable\RowColumnMismatchException.cs" />
     <Compile Include="Models\EditVotingRevisionViewModel.cs" />
+    <Compile Include="Models\MovementRecordMultiDocumentGroupViewModel.cs" />
     <Compile Include="Models\Permissions\GlobalPermissionsMatrixViewModel.cs" />
     <Compile Include="Models\EditorForReleasabilityViewModel.cs" />
     <Compile Include="Models\ChangePasswordViewModel.cs" />
@@ -311,9 +312,8 @@
     <Compile Include="Models\Documents\PaperDocumentViewModelBuilder.cs" />
     <Compile Include="Models\DocumentTypeViewModel.cs" />
     <Compile Include="Models\ModelStateException.cs" />
-    <Compile Include="Models\MovementRecordCommentSheetViewModel.cs" />
     <Compile Include="Models\MovementRecordChangeProposalViewModel.cs" />
-    <Compile Include="Models\MovementRecordStandardDocumentViewModel.cs" />
+    <Compile Include="Models\MovementRecordConfigurationItemViewModel.cs" />
     <Compile Include="Models\MovementRecordViewModel.cs" />
     <Compile Include="Models\NewDocumentPartialViewModel.cs" />
     <Compile Include="Models\FreeTextViewModel.cs" />

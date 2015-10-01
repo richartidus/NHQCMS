@@ -8,12 +8,12 @@ namespace Nato.Cms.App.Web.Models
     /// <summary>
     /// The document that the change proposal has been raised against.
     /// </summary>
-    public class MovementRecordStandardDocumentViewModel
+    public class MovementRecordConfigurationItemViewModel
     {
         /// <summary>
-        /// The order that the single link change proposals should be in.
+        /// The order in which a configuration item appears in the agenda
         /// </summary>
-        public int CiOrder { get; set; }
+        public int ConfigurationItemAgendaOrder { get; set; }
 
         /// <summary>
         /// The name of the standard that the change proposal is raised against.
