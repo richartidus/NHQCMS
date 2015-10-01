@@ -1183,12 +1183,25 @@ namespace Nato.Cms.Domain.Services.UserService
         /// </summary>
         /// <param name="oldPassword">The users current password.</param>
         /// <param name="newPassword">The users new password.</param>
-        /// <exception cref="MembershipPasswordException">The password could not be updated. Can be caused by an invalid current password or new password or an ASP.NET error.</exception>
+        /// <exception cref="MembershipPasswordException">
+        /// Thrown when the password could not be updated.
+        /// Can be caused by an invalid current password or new password or an ASP.NET error.
+        /// </exception>
+        /// <exception cref="ArgumentException">
+        /// Thrown when the passed passwords does not meet the necessary requirements.
+        /// </exception>
         public void ChangePassword(string oldPassword, string newPassword)
         {
-            if (!m_membershipUser.ChangePassword(oldPassword, newPassword))
+            try
             {
-                throw new MembershipPasswordException("ASP.NET membership was unable to change the password.");
+                if (!m_membershipUser.ChangePassword(oldPassword, newPassword))
+                {
+                    throw new MembershipPasswordException("ASP.NET membership was unable to change the password.");
+                }
+            }
+            catch (ArgumentException exception) //Appears to be thrown on password requirements not being met.
+            {
+                throw new PasswordRequirementException(exception.Message);
             }
         }
     }
