@@ -9,6 +9,7 @@ using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web.Security;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Tests.TestShared
 {
@@ -19,7 +20,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// </summary>
         /// <param name="includeUserInGroup">Whether the mock group should include a mock account.</param>
         /// <returns>Mock group repository containing a mocked group.</returns>
-        static public Mock<GenericRepository<Group>> GetMockGroupRepoWithGroup(bool includeUserInGroup, Account.Roles accountRole = Account.Roles.Administrator)
+        static public Mock<GenericRepository<Group>> GetMockGroupRepoWithGroup(bool includeUserInGroup, Role accountRole = Role.Administrator)
         {
             var mockGroup = GetMockGroup();
             if (includeUserInGroup)
@@ -121,7 +122,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// Gets a mock account.
         /// </summary>
         /// <returns>Mock account for a mock user.</returns>
-        static public Account GetMockAccount(Account.Roles mockRole = Account.Roles.Administrator)
+        static public Account GetMockAccount(Role mockRole = Role.Administrator)
         {
             var mockAccount = new Account(1)
             {

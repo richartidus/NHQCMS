@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using Document = Nato.Cms.Models.Domain.Document;
 
 namespace Nato.Cms.Domain.Services
@@ -206,7 +207,7 @@ namespace Nato.Cms.Domain.Services
             var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(account =>
                 account.Group.Id == associatedGroup.Id
                 && account.Status == Account.AccountStatus.Activated
-                && account.Role == Account.Roles.HeadOfDelegation)
+                && account.Role == Role.NatoHeadOfDelegation)
                 .Select(account => account.User).ToList();
 
             return usersInGroup;
@@ -220,8 +221,8 @@ namespace Nato.Cms.Domain.Services
             var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(account =>
                 account.Group.Id == associatedGroup.Id
                 && account.Status == Account.AccountStatus.Activated
-                && account.Role != Account.Roles.Administrator
-                && account.Role != Account.Roles.Manager)
+                && account.Role != Role.Administrator
+                && account.Role != Role.GroupManager)
                 .Select(account => account.User).ToList();
 
             return usersInGroup;
