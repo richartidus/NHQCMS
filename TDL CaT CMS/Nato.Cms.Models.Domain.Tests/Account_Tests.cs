@@ -1,5 +1,6 @@
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
@@ -47,7 +48,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void SetRole_Test()
         {
             var account = new Account();
-            var role = Account.Roles.User;
+            var role = Role.NatoUser;
 
             account.Role = role;
 

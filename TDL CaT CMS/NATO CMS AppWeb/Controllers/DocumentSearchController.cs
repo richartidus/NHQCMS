@@ -9,6 +9,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -35,6 +36,16 @@ namespace Nato.Cms.App.Web.Controllers
         protected override string ResultsParialViewName
         {
             get { return "_PaperResultsPartial"; }
+        }
+
+        /// <summary>
+        /// Code executed before any public actions (in base class) to check permissions.
+        /// </summary>
+        /// <param name="groupId">The database ID of the group the search is for.</param>
+        protected override void PermissionCheck(int groupId)
+        {
+            var group = GetRepository<Group>().Get(groupId);
+            RequireCurrentUserHasGroupPermission(group, Permission.DocumentsSearch);
         }
 
         protected override void PopulateConcreteViewModelSpecificProperties()

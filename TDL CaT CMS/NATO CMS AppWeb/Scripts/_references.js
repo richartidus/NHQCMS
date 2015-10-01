@@ -69,3 +69,4 @@
 /// <reference path="helpers/ajaxhelpers.js" />
 /// <reference path="bootstrap-toggle.js" />
 /// <reference path="editors/ReleasabilityMembersEditor.js" />
+/// <reference path="editors/matrixtableeditor.js" />
