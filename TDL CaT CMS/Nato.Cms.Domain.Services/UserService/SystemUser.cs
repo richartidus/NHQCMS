@@ -1177,5 +1177,19 @@ namespace Nato.Cms.Domain.Services.UserService
             return IsActiveInGroup(document.SubmittedTo()) &&
                    ParticipatingEntity.Equals(document.Originator);
         }
+
+        /// <summary>
+        /// Changes the password for the underlying ASP.NET membership user.
+        /// </summary>
+        /// <param name="oldPassword">The users current password.</param>
+        /// <param name="newPassword">The users new password.</param>
+        /// <exception cref="MembershipPasswordException">The password could not be updated. Can be caused by an invalid current password or new password or an ASP.NET error.</exception>
+        public void ChangePassword(string oldPassword, string newPassword)
+        {
+            if (!m_membershipUser.ChangePassword(oldPassword, newPassword))
+            {
+                throw new MembershipPasswordException("ASP.NET membership was unable to change the password.");
+            }
+        }
     }
 }
