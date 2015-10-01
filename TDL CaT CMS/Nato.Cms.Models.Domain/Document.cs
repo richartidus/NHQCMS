@@ -3,6 +3,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using Nato.Cms.Models.Domain.Exceptions;
 using System;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -79,6 +80,41 @@ namespace Nato.Cms.Models.Domain
         /// The type of document
         /// </summary>
         public virtual DocumentType Type { get; private set; }
+
+        /// <summary>
+        /// The permission required to view metadata of the document.
+        /// </summary>
+        public abstract Permission ViewPublishedMetadataPermission { get; }
+
+        /// <summary>
+        /// The permission required to create a new revision.
+        /// </summary>
+        public abstract Permission NewRevisionPermission { get; }
+
+        /// <summary>
+        /// The permission required to check out/in a draft revision.
+        /// </summary>
+        public abstract Permission CheckOutInDraftPermission { get; }
+
+        /// <summary>
+        /// The permission required to view draft documents.
+        /// </summary>
+        public abstract Permission ViewDraftPermission { get; }
+
+        /// <summary>
+        /// The permission required to view published revisions.
+        /// </summary>
+        public abstract Permission ViewPublishedRevisionPermission { get; }
+
+        /// <summary>
+        /// The permission required to request that a draft be published.
+        /// </summary>
+        public abstract Permission RequestPublishPermission { get; }
+
+        /// <summary>
+        /// The permission required to publish or reject a draft revision.
+        /// </summary>
+        public abstract Permission PublishRejectPermission { get; }
 
         /// <summary>
         /// EF constructor

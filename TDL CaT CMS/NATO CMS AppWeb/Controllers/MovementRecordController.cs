@@ -15,6 +15,7 @@ using System.Globalization;
 using System.Linq;
 using System.Web.Mvc;
 using System.Xml.Linq;
+using Nato.Cms.Models.Domain.Enums;
 using dotless.Core.Parser.Tree;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -32,6 +33,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Group Id.</param>
         /// <returns>Returns the Movement Record for the given meeting via the <see cref="MovementRecord"/> action.</returns>
+        [RequireGroupPermission(Permission.DocumentsViewChangeProposalMovementRecord, "groupId")]
         public ActionResult Index(int groupId)
         {
             var newestMeetingForGroup = GetRepository<Meeting>()
@@ -44,7 +46,7 @@ namespace Nato.Cms.App.Web.Controllers
             return RedirectToAction("MovementRecord", new { id = meetingId });
         }
 
-        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
+        [RequireGroupPermission(Permission.DocumentsViewChangeProposalMovementRecord, "id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         [EnforceManageMeetingReleasability("id")]
         public ActionResult MovementRecord(int id)
@@ -53,7 +55,7 @@ namespace Nato.Cms.App.Web.Controllers
             return View(viewModel);
         }
 
-        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
+        [RequireGroupPermission(Permission.DocumentsViewChangeProposalMovementRecord, "id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         [EnforceManageMeetingReleasability("id")]
         public ActionResult MovementRecordWordDocument(int id)

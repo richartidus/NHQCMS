@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Filters
 {
@@ -24,19 +25,19 @@ namespace Nato.Cms.App.Web.Filters
         /// <summary>
         /// A required role within the group the user needs.
         /// </summary>
-        public Account.Roles FirstRole { get; set; }
+        public Role FirstRole { get; set; }
 
         /// <summary>
         /// A required role within the group the user needs.
         /// </summary>
-        public Account.Roles SecondRole { get; set; }
+        public Role SecondRole { get; set; }
 
         /// <summary>
         /// Constructor which prepares the attribute.
         /// </summary>
         /// <param name="meetingIdProperty">The name of the property containing the ID of the meeting containing the group.</param>
         /// <param name="role">The role the user needs to access the page.</param>
-        public RequireUserInEitherGroupWithRoleFromMeetingAttribute(string meetingIdProperty, Account.Roles firstRole, Account.Roles secondRole)
+        public RequireUserInEitherGroupWithRoleFromMeetingAttribute(string meetingIdProperty, Role firstRole, Role secondRole)
         {
             MeetingIdProperty = meetingIdProperty;
             FirstRole = firstRole;
