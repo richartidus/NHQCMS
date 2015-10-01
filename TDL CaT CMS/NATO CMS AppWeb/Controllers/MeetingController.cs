@@ -426,7 +426,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                model.MeetingState = model.End.Date <= DateTime.UtcNow.Date ? MeetingStatus.Planned : MeetingStatus.Closed;
+                model.MeetingState = model.End.Date >= DateTime.UtcNow.Date ? MeetingStatus.Planned : MeetingStatus.Closed;
                 try
                 {
                     var meetingToUpdate = GetRepository<Meeting>().Get(model.Id);
@@ -434,6 +434,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var meetingDatesHelper = new MeetingDatesHelper();
 
                     var meeting = new Meeting(meetingToUpdate.Number, model.Start, model.End, meetingToUpdate.Group, meetingToUpdate.Id);
+                    meeting.Status = model.MeetingState;
                     meetingDatesHelper.SetMeeting(meeting);
 
                     var meetingDates = meetingDatesHelper.GetDates();
@@ -443,7 +444,8 @@ namespace Nato.Cms.App.Web.Controllers
                     if (model.Start.Date != meetingToUpdate.Start.Date)
                     {
                         ResetVotableDocumentsEndDates(model, meetingDates);
-                        ResetVotingPeriod(model, meetingDates);
+                        if (meetingToUpdate.Status == MeetingStatus.Open)
+                            ResetVotingPeriod(model, meetingDates);
                     }
 
                     meetingToUpdate.ChangesDates(model.Start, model.End);
@@ -453,7 +455,10 @@ namespace Nato.Cms.App.Web.Controllers
 
                     GetRepository<Meeting>().Save(meetingToUpdate);
                     SaveReleasability(model);
-                    view = PrepareUpdateActionSuccessRedirect(model);
+                    if (meetingToUpdate.Status == MeetingStatus.Planned)
+                        view = PrepareUpdateActionSuccessRedirect(model);
+                    else
+                        view = ChangeVotingDates(model);
                 }
                 catch (Exception ex)
                 {
@@ -467,6 +472,34 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return view;
+        }
+
+        /// <summary>
+        /// Edit an open Meeting's Voting Period.
+        /// </summary>
+        private ActionResult ChangeVotingDates(MeetingViewModel viewModel)
+        {
+            var votingPeriod = GetRepository<VotingPeriod>().Get(vp => vp.Meeting.Id == viewModel.Id).FirstOrDefault();
+
+            var model = new VotingPeriodViewModel
+            {
+                VotingAssociationEndDate = votingPeriod.VotingAssociationDate,
+                EndDate = votingPeriod.PeriodEnd,
+                StartDate = votingPeriod.PeriodStart,
+                GroupId = viewModel.GroupId
+            };
+
+            return View("ChangeVotingDates", model);
+        }
+
+        /// <summary>
+        /// Back to the home page.
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <returns></returns>
+        public RedirectToRouteResult EditVotingPeriod(VotingPeriodViewModel viewModel)
+        {
+            return RedirectToAction("Index", new { id = viewModel.GroupId });
         }
 
         /// <summary>

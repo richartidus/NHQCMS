@@ -839,6 +839,7 @@
     <Content Include="Views\Voting\EditDocumentVotingEndDate.cshtml" />
     <Content Include="Views\ActionItemStatus\_ActionItemStatus.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\EditorForReleasabilityViewModel.cshtml" />
+    <Content Include="Views\Meeting\ChangeVotingDates.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
