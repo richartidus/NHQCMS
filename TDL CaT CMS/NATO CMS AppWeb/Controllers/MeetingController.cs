@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the group to manage meetings for</param>
         /// <returns>Index view </returns>
-        [RequireUserInGroup("id", GroupIdSource.GroupId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "id")]
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
@@ -94,8 +94,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns a view for creating new meetings
         /// </summary>
         /// <returns></returns>
-        [RequireUserInGroup("id", GroupIdSource.GroupId, Account.Roles.Manager)]
         [HttpGet]
+        [RequireGroupPermission(Permission.MeetingsManage, "id")]
         [GroupSideBar("id")]
         public ActionResult New(int id)
         {
@@ -165,7 +165,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Result of inherited classes New method.</returns>
         [HttpPost]
         [GroupSideBar("id")]
-        [RequireUserInGroup("id", GroupIdSource.GroupId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "GroupId")]
         public override ActionResult New(MeetingViewModel model)
         {
             model.MeetingState = model.End.Date > DateTime.UtcNow.Date ? MeetingStatus.Planned : MeetingStatus.Closed;
@@ -266,7 +266,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the meeting to update.</param>
         /// <returns>Base classes Update method result.</returns>
         [HttpGet]
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         public override ActionResult Update(int id)
         {
@@ -278,7 +278,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Id of the meeting to check.</param>
         /// <returns>True if the meeting is the next logical meeting to open and there are no open meetings for that group.</returns>
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
         public JsonResult CheckIfMeetingCanBeOpened(int id)
         {
             return Json(new { OpenMeeting = ShouldMeetingBeOpened(id) }, JsonRequestBehavior.AllowGet);
@@ -317,7 +317,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Id of the meeting to be opened.</param>
         /// <returns>View for editing that meetings Voting Period.</returns>
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
         public ViewResult CreateVotingPeriodForMeeting(int id)
         {
             var returnValue = default(ViewResult);
@@ -327,6 +328,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var model = new VotingPeriodViewModel();
                 model.StartDate = DateTime.UtcNow.Date;
                 model.EndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(GetRepository<Meeting>().Get(id).End).Date;
+                model.VotingAssociationEndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(model.EndDate).Date;
                 model.MeetingId = id;
                 returnValue = View("CreateVotingPeriodForMeeting", model);
             }
@@ -341,7 +343,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">Containing both the Meeting Id and the Voting Period start and end dates.</param>
         /// <returns>Back to the Manage Meeting view if no errors are found, else back to the CreateVotingPeriodForMeeting view.</returns>
-        [RequireUserInGroup("meetingId", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public RedirectToRouteResult OpenMeeting(VotingPeriodViewModel viewModel)
         {
             var returnValue = default(RedirectToRouteResult);
@@ -379,7 +381,7 @@ namespace Nato.Cms.App.Web.Controllers
             newVotingPeriod.EndDate = newVotingPeriod.EndDate.AddDays(1).AddSeconds(-1);
             if (votingPeriod == null)
             {
-                votingPeriod = new VotingPeriod(newVotingPeriod.StartDate, newVotingPeriod.EndDate, newVotingPeriod.MeetingId);
+                votingPeriod = new VotingPeriod(newVotingPeriod.StartDate, newVotingPeriod.EndDate, newVotingPeriod.VotingAssociationEndDate, newVotingPeriod.MeetingId);
             }
             else
             {
@@ -408,7 +410,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Appropriate view depending on result</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         public override ActionResult Update(MeetingViewModel model)
         {
@@ -473,7 +475,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         }
 
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         [EnforceManageMeetingReleasability("id")]
         public ActionResult Manage(int id)

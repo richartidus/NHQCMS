@@ -11,6 +11,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -23,7 +24,8 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpGet]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.ChangeProposalManageMovements, "id", GroupIdSource.DocumentId)]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId, Role.GroupManager)]
         public PartialViewResult UpdateMovementHistory(int id)
         {
             ChangeProposal changeProposal = GetRepository<ChangeProposal>().Get(id);
@@ -59,6 +61,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         [HttpGet]
         [GroupSideBar("id", GroupIdSource.MovementId)]
+        [RequireGroupPermission(Permission.ChangeProposalManageMovements, "id", GroupIdSource.MovementId)]
         public ActionResult Delete(int id)
         {
             var viewModel = default(MovementViewModel);
@@ -87,7 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [GroupSideBar("ChangeProposalId", GroupIdSource.DocumentId)]
-        [RequireUserInGroup("ChangeProposalId", GroupIdSource.DocumentId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.ChangeProposalManageMovements, "ChangeProposalId", GroupIdSource.DocumentId)]
         public ActionResult Delete(MovementViewModel model)
         {
             var viewResult = default(ActionResult);
@@ -121,7 +124,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireUserInGroup("ChangeProposalId", GroupIdSource.DocumentId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.ChangeProposalManageMovements, "ChangeProposalId", GroupIdSource.DocumentId)]
         public JsonResult UpdateMovementHistory(MovementHistoryViewModel model)
         {
             var success = true;

@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpGet]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
         public ActionResult Close(int id)
         {
             var returnable = default(ActionResult);
@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [GroupSideBar("MeetingId", GroupIdSource.MeetingId)]
-        [RequireUserInGroup("MeetingId", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public ActionResult Close(CloseMeetingViewModel viewModel)
         {
             var oldMeeting = viewModel.MeetingId;
@@ -223,6 +223,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="meetingId">The previous meeting for a group.</param>
         /// <returns>The latest meeting for a group.</returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "meetingId", GroupIdSource.MeetingId)]
         public Meeting GetGroupsNextMeeting(int meetingId)
         {
             var returnValue = default(Meeting);
@@ -276,7 +277,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The meeting to be closed.</param>
         /// <returns>Model containing validation information.</returns>
         [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
         public ActionResult CloseMeeting(int id)
         {
             var votingPeriodEndDateCalculator = new VotingPeriodEndDateCalculator();
@@ -293,7 +294,9 @@ namespace Nato.Cms.App.Web.Controllers
             var nextMeeting = GetNextMeeting(group);
             if (viewModel.ANewMeetingHasBeenOpened)
             {
-                viewModel.VotingPeriodEndDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(nextMeeting.End).ToShortDateString();
+                var votingPeriodEnd = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(nextMeeting.End);
+                viewModel.VotingPeriodEndDate = votingPeriodEnd.ToShortDateString();
+                viewModel.DocumentVotingAssociationStopDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(votingPeriodEnd).ToShortDateString();
             }
             return View(viewModel);
         }
@@ -343,7 +346,8 @@ namespace Nato.Cms.App.Web.Controllers
             var newVotingPeriod = default(VotingPeriod);
             var start = DateTime.Parse(startDate);
             var end = DateTime.Parse(endDate);
-            newVotingPeriod = new VotingPeriod(start, end, id);
+            var votingAssociationEndDate = end.AddDays(1).AddSeconds(-1);
+            newVotingPeriod = new VotingPeriod(start, end, votingAssociationEndDate, id);
 
             newVotingPeriod.ActivatePeriod();
             GetRepository<VotingPeriod>().Save(newVotingPeriod);

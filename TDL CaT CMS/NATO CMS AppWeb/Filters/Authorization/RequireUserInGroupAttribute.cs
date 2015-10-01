@@ -1,5 +1,6 @@
 using System;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Filters.Authorization
 {
@@ -18,10 +19,10 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// <summary>
         /// The required role, if any.
         /// </summary>
-        public readonly Account.Roles RequiredRole;
+        public readonly Role RequiredRole;
 
         public RequireUserInGroupAttribute(string idProperty, GroupIdSource groupIdSource = GroupIdSource.GroupId,
-            Account.Roles requiredRole = Account.Roles.None)
+            Role requiredRole = Role.None)
         {
             IdProperty = idProperty;
             GroupIdSource = groupIdSource;

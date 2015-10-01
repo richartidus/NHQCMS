@@ -13,6 +13,9 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Models.Domain.Enums;
+using System.Linq.Expressions;
+using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -49,6 +52,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockUserRepo = UnitOfWorkMocker.MockUserSetup();
             var mockTransaction = new Mock<ITransaction>();
             mockUserRepo.Setup(repo => repo.BeginTransaction()).Returns(mockTransaction.Object);
+            
             mockUserRepo.Setup(userRepo => userRepo.Save(It.IsAny<User>())).Throws(new Exception());
             
             mockUnitOfWork.RegisterMockRepository(mockUserRepo.Object);
@@ -113,7 +117,7 @@ namespace Nato.Cms.App.Web.Tests
                 NationId = 1,
                 Organisation = "borwell Ltd.",
                 GroupId = 1,
-                UserType = Account.Roles.User,
+                UserType = Role.NatoUser,
                 Position = "Software Engineer",
                 Email = "Ben.Newman@borwell.com",
                 Phone = "441684377980",

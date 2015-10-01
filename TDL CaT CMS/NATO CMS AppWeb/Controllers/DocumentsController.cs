@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using System.Threading;
 using System.Web;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
@@ -26,9 +24,13 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Documents;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
 using Group = Nato.Cms.Models.Domain.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
+using Nato.Cms.App.Web.Models.Releasabilities;
+using System.Linq.Expressions;
+using Nato.Cms.Common.Helpers;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -78,18 +80,45 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Database ID of the document to show details of.</param>
         /// <returns>View containing document details.</returns>
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult Document(int id)
         {
-            var document = GetRepository<Document>().Get(id);
+            var requestedDocument = GetRepository<Document>().Get(id);
+
+            ValidateCurrentUserHasDocumentPermissionFromProperty(requestedDocument, document => document.ViewPublishedMetadataPermission);
 
             var builderFactory = new DocumentViewModelBuilderFactory();
-            var builder = builderFactory.GetBuilder(document);
-            var viewModel = builder.Build(document, GetCurrentUser(),
+            var builder = builderFactory.GetBuilder(requestedDocument);
+            var viewModel = builder.Build(requestedDocument, GetCurrentUser(),
                 GetSharePointContext(), MembershipService, ProfileService, UnitOfWork, Logger);
 
             return View(builder.ViewName, viewModel);
+        }
+
+        /// <summary>
+        /// Checks that the current user has the correct document permission from a document property. Throws if they do not.
+        /// </summary>
+        /// <param name="document">The document the user is attempting to view.</param>
+        /// <param name="permissionToCheck">The document property containing the required permission.</param>
+        private void ValidateCurrentUserHasDocumentPermissionFromProperty(Document document, Expression<Func<Document, Permission>> permissionToCheck)
+        {
+            var requiredPermission = permissionToCheck.Compile()(document);
+            ValidateCurrentUserHasDocumentPermission(document, requiredPermission);
+        }
+
+        /// <summary>
+        /// Checks that the current user has the correct document permission. Throws if they do not.
+        /// </summary>
+        /// <param name="document">The document the user is attempting to view.</param>
+        /// <param name="requiredPermission">The permission the current user must have for the document.</param>
+        private void ValidateCurrentUserHasDocumentPermission(Document document, Permission requiredPermission)
+        {
+            if (!CurrentUserHasGroupPermission(document.SubmittedTo(), requiredPermission))
+            {
+                throw new MissingPermissionException(string.Format(
+                    "User ID '{0}' does not have the permission '{1}' for document '{2}' ({3}).",
+                    GetCurrentUser().CmsUser.Id, EnumHelper.GetValueDisplayName<Permission>(requiredPermission), document.Id, document.Type.Name));
+            }
         }
 
         /// <summary>
@@ -107,7 +136,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var group = GetRepository<Group>().Get(id);
-                
+
                 var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork, Logger);
 
                 var unpublishedRevisions = documentLoader.GetUnpublishedRevisionsForUser(group, GetCurrentUser());
@@ -129,7 +158,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The ID of the document to create the new revision for.</param>
         /// <returns>View containing form to create a new revision.</returns>
         [HttpGet]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult NewRevision(int id)
         {
@@ -137,17 +165,18 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var document = GetRepository<Document>().Get(id);
+                var documentBeingRevised = GetRepository<Document>().Get(id);
 
-                document.CheckIsRevisable(document.SubmittedTo().CurrentMeeting);
+                ValidateCurrentUserHasDocumentPermissionFromProperty(documentBeingRevised, document => document.NewRevisionPermission);
+
+                documentBeingRevised.CheckIsRevisable(documentBeingRevised.SubmittedTo().CurrentMeeting);
 
                 var viewModel = new NewRevisionViewModel
                 {
-                    DocumentId = document.Id,
-                    ClassificationId = document.Classification.Id,
-                    ReleasabilityId = document.Releasability.Id
+                    DocumentId = documentBeingRevised.Id,
+                    ClassificationId = documentBeingRevised.Classification.Id,                    
                 };
-                PopulateNewRevisionViewModelCommonFields(viewModel, document);
+                PopulateNewRevisionViewModelCommonFields(viewModel, documentBeingRevised);
 
                 result = View("NewRevision", viewModel);
             }
@@ -178,22 +207,48 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Builds the model used by the releasability view model editor for.
+        /// </summary>
+        /// <param name="document"></param>
+        /// <returns></returns>
+        private EditorForReleasabilityViewModel BuildReleasabiltyModelForDocument(Document document)
+        {
+            var releasabilityViewModel = new EditorForReleasabilityViewModel();
+
+            releasabilityViewModel.ReleasabilityId = document.Releasability.Id;
+
+            
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
+            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
+            {
+                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
+            };
+
+            releasabilityViewModel.OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice();
+            releasabilityViewModel.Releasabilities = GetReleasabilitiesSelectListForDocument(document);
+            releasabilityViewModel.OriginatorsChoice = originatorsChoiceViewModelModal;
+
+            return releasabilityViewModel;
+        }
+        
+        /// <summary>
         /// Handles creation of a new revision for a document.
         /// </summary>
         /// <param name="model">Data to use when creating the new revision.</param>
         /// <returns>View with error on failure, redirect to document page on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireUserInGroup("DocumentId", GroupIdSource.DocumentId)]
         [GroupSideBar("DocumentId", GroupIdSource.DocumentId)]
         public ActionResult NewRevision([Bind(Exclude = "Id")]NewRevisionViewModel model)
         {
             var result = default(ActionResult);
 
-            var document = default(Document);
+            var documentBeingRevised = default(Document);
             try
             {
-                document = GetRepository<Document>().Get(model.DocumentId);
+                documentBeingRevised = GetRepository<Document>().Get(model.DocumentId);
+
+                ValidateCurrentUserHasDocumentPermissionFromProperty(documentBeingRevised, document => document.NewRevisionPermission);
 
                 if (!ModelState.IsValid)
                 {
@@ -201,8 +256,8 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
-                var releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId);
-                var documentRevisioner = new DocumentRevisioner(document, UnitOfWork, GetSharePointContext(), Logger);
+                var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
+                var documentRevisioner = new DocumentRevisioner(documentBeingRevised, UnitOfWork, GetSharePointContext(), Logger);
                 documentRevisioner.NewRevisionAtCurrentMeeting(classification, releasability, GetCurrentUser());
 
                 result = RedirectToAction("Document", new { id = model.DocumentId });
@@ -218,11 +273,48 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (ModelStateException)
             {
-                PopulateNewRevisionViewModelCommonFields(model, document);
+                PopulateNewRevisionViewModelCommonFields(model, documentBeingRevised);
                 result = View("NewRevision", model);
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Gets the document releasability from the post back data.
+        /// </summary>
+        /// <param name="releasabilityInformation"></param>
+        /// <returns>The chosen releasbility</returns>
+        private Releasability GetDocumentReleasabilityFromPostBackData(EditorForReleasabilityViewModel releasabilityInformation)
+        {                       
+            var releasabilityRepository = GetRepository<Releasability>();
+            var selectedReleasability = releasabilityRepository.Get((int)releasabilityInformation.ReleasabilityId);
+
+            bool userPickedOriginatorsChoice = selectedReleasability.Equals(releasabilityRepository.GetOriginatorsChoice());
+
+            if(userPickedOriginatorsChoice)
+            {
+                selectedReleasability = SaveNewReleasabilityFromOriginatorChoiceData(releasabilityInformation);
+                releasabilityInformation.ReleasabilityId = selectedReleasability.Id;
+            }
+
+            return selectedReleasability;
+        }
+
+        /// <summary>
+        /// Generates a new releasability 
+        /// </summary>
+        /// <param name="releasabilityInformation"></param>
+        /// <returns>The releasability saved in the database</returns>
+        private Releasability SaveNewReleasabilityFromOriginatorChoiceData(EditorForReleasabilityViewModel releasabilityInformation)
+        {
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
+                   GetRepository<Nation>());
+            var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
+                .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(releasabilityInformation.OriginatorsChoice.Members);
+            GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
+                        
+            return generatedOriginatorsChoiceReleasability;  
         }
 
         /// <summary>
@@ -231,7 +323,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the Change Proposal the comment sheet is for.</param>
         /// <returns>Form to create a comment sheet.</returns>
         [HttpGet]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult NewComment(int id)
         {
@@ -239,20 +330,21 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var document = GetRepository<ChangeProposal>().Get(id);
+                var changeProposal = GetRepository<ChangeProposal>().Get(id);
 
-                if (!document.SubmittedTo().HasCurrentMeeting)
+                ValidateCurrentUserHasDocumentPermission(changeProposal, Permission.ChangeProposalCommentSheetGenerate);
+
+                if (!changeProposal.SubmittedTo().HasCurrentMeeting)
                 {
                     throw new NoCurrentMeetingException();
                 }
 
                 var viewModel = new NewCommentViewModel
                 {
-                    DocumentId = document.Id,
-                    ClassificationId = document.Classification.Id,
-                    ReleasabilityId = document.Releasability.Id
+                    DocumentId = changeProposal.Id,
+                    ClassificationId = changeProposal.Classification.Id,                    
                 };
-                PopulateNewCommentViewModelFields(viewModel, document);
+                PopulateNewCommentViewModelFields(viewModel, changeProposal);
 
                 result = View("NewComment", viewModel);
             }
@@ -279,7 +371,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details to use to create the comment sheet.</param>
         /// <returns>Redirect to created comment sheet, or error with form on failure.</returns>
         [HttpPost]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         [ValidateAntiForgeryToken]
         public ActionResult NewComment(NewCommentViewModel model)
@@ -291,13 +382,15 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 changeProposal = GetRepository<ChangeProposal>().Get(model.DocumentId);
 
+                ValidateCurrentUserHasDocumentPermission(changeProposal, Permission.ChangeProposalCommentSheetGenerate);
+
                 if (!ModelState.IsValid)
                 {
                     throw new ModelStateException();
                 }
 
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
-                var releasability = GetRepository<Releasability>().Get((int) model.ReleasabilityId);
+                var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
 
                 var commentSheetId = m_documentsService.RaiseCommentSheet(changeProposal, GetCurrentUser().CmsUser,
                     classification, releasability, GetSharePointContext());
@@ -329,7 +422,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the Change Proposal Group the comment sheet is for.</param>
         /// <returns>Form to create a comment sheet.</returns>
         [HttpGet]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult NewMultiLinkComment(int id)
         {
@@ -338,6 +430,8 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var changeProposalGroup = GetRepository<ChangeProposalGroupBase>().Get(id);
+
+                ValidateCurrentUserHasDocumentPermission(changeProposalGroup.ChangeProposals.First(), Permission.ChangeProposalCommentSheetGenerate);
 
                 if (!changeProposalGroup.ChangeProposals.First().SubmittedTo().HasCurrentMeeting)
                 {
@@ -349,7 +443,6 @@ namespace Nato.Cms.App.Web.Controllers
                     MultiLinkGroupId = changeProposalGroup.Id,
                     MultiLinkGroupNumber = changeProposalGroup.DocumentNumberPrefix,
                     ClassificationId = changeProposalGroup.ChangeProposals.First().Classification.Id,
-                    ReleasabilityId = changeProposalGroup.ChangeProposals.First().Releasability.Id
                 };
                 PopulateNewMultiLinkCommentViewModelFields(viewModel, changeProposalGroup);
 
@@ -378,7 +471,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details to use to create the comment sheet.</param>
         /// <returns>Redirect to created comment sheet, or error with form on failure.</returns>
         [HttpPost]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         [ValidateAntiForgeryToken]
         public ActionResult NewMultiLinkComment(NewMultiLinkCommentViewModel model)
@@ -390,13 +482,15 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 changeProposalGroup = GetRepository<ChangeProposalGroupBase>().Get(model.MultiLinkGroupId);
 
+                ValidateCurrentUserHasDocumentPermission(changeProposalGroup.ChangeProposals.First(), Permission.ChangeProposalCommentSheetGenerate);
+
                 if (!ModelState.IsValid)
                 {
                     throw new ModelStateException();
                 }
 
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
-                var releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId);
+                var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
 
                 var commentSheetId = m_documentsService.RaiseMultiLinkCommentSheet(changeProposalGroup,
                     GetCurrentUser().CmsUser, classification, releasability, GetSharePointContext());
@@ -410,13 +504,13 @@ namespace Nato.Cms.App.Web.Controllers
             catch (ModelStateException)
             {
                 PopulateNewMultiLinkCommentViewModelFields(model, changeProposalGroup);
-                result = View("NewComment", model);
+                result = View("NewMultiLinkComment", model);
             }
             catch (CannotReviseDocumentException exception)
             {
                 PopulateNewMultiLinkCommentViewModelFields(model, changeProposalGroup);
                 ModelState.AddModelError(string.Empty, exception.Message);
-                result = View("NewComment", model);
+                result = View("NewMultiLinkComment", model);
             }
 
             return result;
@@ -431,7 +525,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             model.DocumentId = document.Id;
             model.DocumentNumber = document.DocumentNumber;
-            PopulateNewCommentBaseViewModelFields(model);
+            PopulateNewCommentBaseViewModelFields(model,document);
         }
 
         /// <summary>
@@ -443,17 +537,18 @@ namespace Nato.Cms.App.Web.Controllers
         {
             model.MultiLinkGroupId = group.Id;
             model.MultiLinkGroupNumber = group.DocumentNumberPrefix;
-            PopulateNewCommentBaseViewModelFields(model);
+            //TODO: This assumes that all the change proposals in a group will have the same 
+            PopulateNewCommentBaseViewModelFields(model,group.ChangeProposals.First());
         }
 
         /// <summary>
         /// Populates NewCommentBaseViewModel properties which are not sent back by the browser.
         /// </summary>
         /// <param name="model">The view model to populate.</param>
-        private void PopulateNewCommentBaseViewModelFields(NewCommentBaseViewModel model)
+        private void PopulateNewCommentBaseViewModelFields(NewCommentBaseViewModel model,Document document)
         {
             model.Classifications = GetClassificationsSelectList();
-            model.Releasabilities = GetReleasabilitiesSelectList();
+            model.Releasability =  BuildReleasabiltyModelForDocument(document);
         }
 
         /// <summary>
@@ -466,7 +561,8 @@ namespace Nato.Cms.App.Web.Controllers
             model.DocumentId = document.Id;
             model.DocumentNumber = document.DocumentNumber;
             model.Classifications = GetClassificationsSelectList();
-            model.Releasabilities = GetReleasabilitiesSelectList();
+            model.Releasability = BuildReleasabiltyModelForDocument(document);
+            
         }
 
         /// <summary>
@@ -481,14 +577,14 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets a SelectList of releasabilities ordered by name.
+        /// Gets the select list of releasabilties relevant to document
         /// </summary>
-        /// <returns>SelectList of releasabilities ordered by name.</returns>
-        private SelectList GetReleasabilitiesSelectList()
+        /// <param name="document">Document to produce select list for</param>
+        /// <returns>Generated select list</returns>
+        private SelectList GetReleasabilitiesSelectListForDocument(Document document)
         {
-            var releasabilitiesList = new SelectList(GetRepository<Releasability>().GetDisplayableReleasabilities()
-                .OrderBy(releasability => releasability.Name), "Id", "Name");
-            return releasabilitiesList;
+            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
+            return releasabilityHelper.GetReleasabilitiesSelectListForDocument(document);
         }
 
         /// <summary>
@@ -497,21 +593,23 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The ID of the document within the database.</param>
         /// <returns>Redirect to Document details page with success message in TempData. Error view otherwise.</returns>
         [HttpGet]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult DraftCheckOut(int id)
         {
             var result = default(ActionResult);
 
             try
             {
-                var document = GetRepository<Document>().Get(id);
+                var documentCheckingOut = GetRepository<Document>().Get(id);
+
+                ValidateCurrentUserHasDocumentPermissionFromProperty(documentCheckingOut, document => document.CheckOutInDraftPermission);
+
                 var currentUser = GetCurrentUser();
 
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
-                documentSharePointConnector.DraftCheckOut(document, currentUser);
+                documentSharePointConnector.DraftCheckOut(documentCheckingOut, currentUser);
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
-                notificationService.NotifyDraftCheckedOut(document, currentUser);
+                notificationService.NotifyDraftCheckedOut(documentCheckingOut, currentUser);
 
                 TempData["CheckOutSuccess"] = true;
                 result = RedirectToAction("Document", new { id });
@@ -550,21 +648,23 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the document to discard the draft checkout of.</param>
         /// <returns>Redirect to documents on success with TempData, or error view on failure.</returns>
         [HttpGet]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult DraftDiscardCheckOut(int id)
         {
             var result = default(ActionResult);
 
             try
             {
-                var document = GetRepository<Document>().Get(id);
+                var documentDiscarding = GetRepository<Document>().Get(id);
+
+                ValidateCurrentUserHasDocumentPermissionFromProperty(documentDiscarding, document => document.CheckOutInDraftPermission);
+
                 var currentUser = GetCurrentUser();
-                
+
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
-                documentSharePointConnector.DraftDiscardCheckOut(document, GetCurrentUser());
+                documentSharePointConnector.DraftDiscardCheckOut(documentDiscarding, GetCurrentUser());
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
-                notificationService.NotifyDraftCheckOutDiscarded(document, currentUser);
+                notificationService.NotifyDraftCheckOutDiscarded(documentDiscarding, currentUser);
 
                 TempData["DiscardCheckOutSuccess"] = true;
                 result = RedirectToAction("Document", new { id });
@@ -583,22 +683,24 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the document to get the draft revision of.</param>
         /// <returns>Stream containing the draft document, or error view on failure.</returns>
         [HttpGet]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult ViewDraft(int id)
         {
             var result = default(ActionResult);
 
             try
             {
-                var document = GetRepository<Document>().Get(id);
-                var revision = document.GetUnpublishedRevision();
+                var requestedDocument = GetRepository<Document>().Get(id);
+
+                ValidateCurrentUserHasDocumentPermissionFromProperty(requestedDocument, document => document.ViewDraftPermission);
+
+                var revision = requestedDocument.GetUnpublishedRevision();
 
                 if (revision == null)
                 {
                     throw new Exception("No draft revision.");
                 }
 
-                if (!DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
+                if (!DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, requestedDocument.Originator))
                 {
                     throw new UnauthorizedAccessException("User does not have the correct permissions to download the draft.");
                 }
@@ -610,16 +712,6 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     FileDownloadName = revision.File.FullFileName
                 };
-            }
-            catch (BasePermissionException exception)
-            {
-                Logger.Info("Permission error getting document. Exception message: " + exception.Message);
-                var error = new ErrorAlertView
-                {
-                    Title = "Permission Error",
-                    Message = "You do not have permission to view this document."
-                };
-                result = error.ErrorViewResult;
             }
             catch (EntityNotFoundException)
             {
@@ -638,6 +730,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var revision = GetRepository<Revision>().Get(id);
 
+                ValidateCurrentUserHasDocumentPermissionFromProperty(revision.Document, document => document.ViewPublishedRevisionPermission);
+
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
                 var documentStream = documentSharePointConnector.GetRevisionStream(revision, GetCurrentUser());
 
@@ -645,16 +739,6 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     FileDownloadName = revision.File.FullFileName
                 };
-            }
-            catch (BasePermissionException exception)
-            {
-                Logger.Info("Permission error getting document. Exception message: " + exception.Message);
-                var error = new ErrorAlertView
-                {
-                    Title = "Permission Error",
-                    Message = "You do not have permission to view this document."
-                };
-                result = error.ErrorViewResult;
             }
             catch (EntityNotFoundException)
             {
@@ -681,15 +765,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model containing the draft document to check in.</param>
         /// <returns>Redirect to document with TempData on success, error view otherwise.</returns>
         [HttpPost]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult CheckInDraft(DocumentCheckInViewModel model)
         {
             var result = default(ActionResult);
 
             try
             {
-                var document = GetRepository<Document>().Get(model.Id);
-                var revision = document.GetUnpublishedRevision();
+                var documentCheckingIn = GetRepository<Document>().Get(model.Id);
+
+                ValidateCurrentUserHasDocumentPermissionFromProperty(documentCheckingIn, document => document.CheckOutInDraftPermission);
+
+                var revision = documentCheckingIn.GetUnpublishedRevision();
 
                 if (revision == null)
                 {
@@ -698,7 +784,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 if (
                     !DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group,
-                        document.Originator))
+                        documentCheckingIn.Originator))
                 {
                     throw new UnauthorizedAccessException(
                         "User does not have the correct permissions to check in the draft.");
@@ -714,7 +800,7 @@ namespace Nato.Cms.App.Web.Controllers
                     UnitOfWork, GetCurrentUser());
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
-                notificationService.NotifyDraftCheckedIn(document, GetCurrentUser());
+                notificationService.NotifyDraftCheckedIn(documentCheckingIn, GetCurrentUser());
 
                 TempData["CheckInSuccess"] = true;
                 result = RedirectToAction("Document", new { id = model.Id });
@@ -815,6 +901,9 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult RequestPublish(int id)
         {
             var draftRevision = GetRepository<Document>().Get(id).GetUnpublishedRevision();
+
+            ValidateCurrentUserHasDocumentPermissionFromProperty(draftRevision.Document, document => document.RequestPublishPermission);
+
             draftRevision.SetToApprovalPending();
             GetRepository<Revision>().Save(draftRevision);
 
@@ -830,16 +919,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Database ID of the document containing a draft.</param>
         /// <returns>Redirect to document view on success, error view otherwise.</returns>
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult PublishDraft(int id)
         {
-            var document = GetRepository<Document>().Get(id);
-            
-            var documentWorkflow = DocumentWorkflowFactory.GetDocumentWorkflow(GetSharePointContext(), UnitOfWork, Logger, document);
+            var documentPublishing = GetRepository<Document>().Get(id);
+
+            ValidateCurrentUserHasDocumentPermissionFromProperty(documentPublishing, document => document.PublishRejectPermission);
+
+            var documentWorkflow = DocumentWorkflowFactory.GetDocumentWorkflow(GetSharePointContext(), UnitOfWork, Logger, documentPublishing);
             documentWorkflow.Publish();
-            
+
             var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
-            notificationService.NotifyDraftPublish(document);
+            notificationService.NotifyDraftPublish(documentPublishing);
 
             TempData["PublishSuccess"] = true;
             return RedirectToAction("Document", new { id });
@@ -852,11 +942,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to document details with outcome in TempData.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireUserInGroup("Id", GroupIdSource.DocumentId, Account.Roles.HeadOfDelegation)]
         public PartialViewResult RejectDraft(DraftRejectionViewModel model)
         {
             var result = default(PartialViewResult);
-            
+
             using (var transaction = GetRepository<Revision>().BeginTransaction())
             {
                 try
@@ -867,6 +956,8 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     var draftToReject = GetRepository<Document>().Get(model.Id).GetUnpublishedRevision();
+
+                    ValidateCurrentUserHasDocumentPermissionFromProperty(draftToReject.Document, document => document.PublishRejectPermission);
 
                     draftToReject.SetToDraft();
                     GetRepository<Revision>().Save(draftToReject);
@@ -894,55 +985,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
-        }
-
-        /// <summary>
-        /// Checks to see if an uploaded document has been converted to a PDF by the SharePoint server.
-        /// </summary>
-        /// <param name="revision">The revision that has been published.</param>
-        /// <param name="originalFile">The current file that has been published but has not been converted.</param>
-        private void VerifyPdfConversion(Revision revision, SharePointFile originalFile)
-        {
-            //Time (seconds) to wait before the PDF conversion is considered to have failed.
-            const int PDF_CONVERSION_TIMEOUT = 30;
-
-            //Time (milliseconds) to wait before polling SharePoint to see if the PDF file exists yet.
-            const int PDF_CONVERSION_CHECK_INTERVAL = 1000;
-
-            var context = GetSharePointContext();
-            var sharePointConnector = new DocumentSharePointConnector(context, Logger);
-            var publishedList = sharePointConnector.GetPublishedRevisionsList(revision);
-
-            var pdfFileType = GetRepository<FileType>().GetPdf();
-            var pdfFileName = Path.GetFileNameWithoutExtension(originalFile.Name) + ".pdf";
-
-            var startTime = DateTime.Now;
-            var secondsSinceFirstCheck = default(double);
-
-            do
-            {
-                Thread.Sleep(PDF_CONVERSION_CHECK_INTERVAL);
-
-                context.Load(publishedList.RootFolder.Files);
-                context.ExecuteQuery();
-
-                if (publishedList.RootFolder.Files.Any(file => file.Name == pdfFileName))
-                {
-                    revision.File.Type = pdfFileType;
-                }
-
-                var currentTime = DateTime.Now;
-                var timePassed = currentTime - startTime;
-                secondsSinceFirstCheck = timePassed.TotalSeconds;
-            } while (secondsSinceFirstCheck <= PDF_CONVERSION_TIMEOUT
-                && revision.File.Type.Id != pdfFileType.Id);
-
-            if (revision.File.Type.Id != pdfFileType.Id)
-            {
-                var errorMessage = string.Format("PDF conversion timed out for revision ID: {0}.", revision.Id);
-                Logger.Warn(errorMessage);
-                throw new PdfConversionTimeoutException(errorMessage);
-            }
         }
     }
 }

@@ -40,17 +40,20 @@
         var postData = {
             periodId: $('#periods option:selected').attr("id")
         };
+        if (postData.periodId != null) {
 
-        $.ajax({
-            url: '@Url.Action("VotingResultsCollector")',
-            type: 'POST',
-            datatype: 'json',
-            data: postData,
-            success: function (returnData) {
-                $('#results').html(returnData);
-                $('#waitingModalTrigger').click();
-            }
-        });
+
+            $.ajax({
+                url: '@Url.Action("VotingResultsCollector")',
+                type: 'POST',
+                datatype: 'json',
+                data: postData,
+                success: function (returnData) {
+                    $('#results').html(returnData);
+                    $('#waitingModalTrigger').click();
+                }
+            });
+        }
     }
 
 </script>
