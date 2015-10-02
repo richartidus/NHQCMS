@@ -244,6 +244,17 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Latest revision that was available at the time of the supplied meeting
+        /// </summary>
+        /// <param name="meeting">Meeting to check for</param>
+        /// <returns>Result of query</returns>
+        public Revision GetLatestRevisionAvailableAtMeeting(Meeting meeting)
+        {
+            var publishedRevisions = GetPublishedRevisions();
+            return publishedRevisions.Where(r => r.ApprovedDate <= meeting.End).OrderByDescending(r=>r.RevisionNumber).FirstOrDefault();
+        }
+
+        /// <summary>
         /// Query function which determines if there is a draft
         /// </summary>
         /// <returns></returns>

@@ -20,6 +20,7 @@ using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain.Enums;
 using Group = Nato.Cms.Models.Domain.Group;
@@ -1092,6 +1093,45 @@ namespace Nato.Cms.App.Web.Controllers
         protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(UserViewModel model)
         {
             throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// View to change the logged in users password.
+        /// </summary>
+        /// <returns>View with a change password form.</returns>
+        [HttpGet]
+        public ActionResult ChangePassword()
+        {
+            return View(new ChangePasswordViewModel());
+        }
+
+        /// <summary>
+        /// Handles a request to change the logged in users password.
+        /// </summary>
+        /// <param name="viewModel">The old/new password the user wants.</param>
+        /// <returns>Change password view with success or error message.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult ChangePassword(ChangePasswordViewModel viewModel)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    GetCurrentUser().ChangePassword(viewModel.CurrentPassword, viewModel.NewPassword);
+                    viewModel.ChangePasswordSuccess = true;
+                }
+                catch (MembershipPasswordException)
+                {
+                    ModelState.AddModelError(string.Empty, "Ensure the current password is correct.");
+                }
+                catch (PasswordRequirementException)
+                {
+                    ModelState.AddModelError(string.Empty, "The new password does not meet security requirements.");
+                }
+            }
+            
+            return View(viewModel);
         }
     }
 }

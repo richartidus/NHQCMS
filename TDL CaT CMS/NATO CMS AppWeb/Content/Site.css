@@ -424,6 +424,10 @@ margin-top: 2.5%;
     color:red;
 }
 
+.vertical-center > tbody > tr > td {
+    vertical-align: middle;
+}
+
 /* Matrix table styles */
 .table-matrix,
 .table-matrix > thead > tr > th,
