@@ -19,7 +19,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for <see cref="Name"/> property
         /// </summary>
-        private string m_Name = string.Empty;
+        private string m_name = string.Empty;
 
         /// <summary>
         /// Member variable for the <see cref="Abbreviation"/> property.
@@ -33,7 +33,7 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return m_Name;
+                return m_name;
             }
             set
             {
@@ -42,7 +42,7 @@ namespace Nato.Cms.Models.Domain
                 if (value == string.Empty)
                     throw new ArgumentException("Name");
 
-                m_Name = value;
+                m_name = value;
             }
         }
 
