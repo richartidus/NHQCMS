@@ -391,7 +391,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var currentUser = GetRepository<User>().Get(user => user.AspNetMembershipId == currentUserGuid).First();
 
-            if (currentUser.Id == requestedId || currentUser.SuperUser == true)
+            if (currentUser.Id == requestedId || currentUser.SuperUser)
             {
                 return;
             }
@@ -736,6 +736,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Checks to see if the currently logged in user has permission to approve or reject the passed account.
         /// </summary>
+        /// <param name="userRejecting">The user attempting to reject an account.</param>
         /// <param name="account">The account to check.</param>
         /// <returns>True if user can approve/reject account, false otherwise.</returns>
         private bool UserCanApproveOrRejectAccount(SystemUser userRejecting, Account account)
@@ -792,50 +793,6 @@ namespace Nato.Cms.App.Web.Controllers
         private static bool CheckCreationTokenFormat(string token)
         {
             return token != null && token.Length == CREATION_TOKEN_LENGTH;
-        }
-
-        /// <summary>
-        /// Converts a User entity object from the database to a UserDetailsViewModel.
-        /// </summary>
-        /// <param name="entity">The user entity from the database.</param>
-        /// <returns>UserDetailsViewModel from passed entity.</returns>
-        private UserViewModel ConvertToDetailsViewModel(User entity)
-        {
-            var groupAccounts = GetRepository<Account>().Get().Where(account => Equals(account.User, entity))
-                .Select(account => new AccountViewModel
-                {
-                    Id = account.Id,
-                    Group = account.Group.Name,
-                    Status = account.Status,
-                    Role = account.Role,
-                    ApprovedByHeadOfDelegation = account.Approved,
-                    ApprovedByManager = account.Activated
-                });
-
-            var detailsViewModel = new UserViewModel
-            {
-                Id = entity.Id,
-                RankTitle = entity.NatoRankTitle.Name,
-                LastName = entity.LastName,
-                FirstName = entity.FirstName,
-                NsnDsn = entity.NsnDsn,
-                Organisation = entity.Organisation,
-                Position = entity.Position,
-                Email = entity.Email,
-                AdditionalEmail = entity.AdditionalEmail,
-                Phone = entity.Phone,
-                Fax = entity.Fax,
-                Nationality = entity.Nationality.Name,
-                AddressLine1 = entity.AddressLine1,
-                AddressLine2 = entity.AddressLine2,
-                AddressLine3 = entity.AddressLine3,
-                City = entity.City,
-                State = entity.State,
-                ZipCode = entity.ZipCode,
-                CountryId = entity.Country.Id
-            };
-
-            return detailsViewModel;
         }
 
         /// <summary>
@@ -923,58 +880,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return accounts.ToList();
-        }
-
-        /// <summary>
-        /// Gets the managers of the passed group.
-        /// </summary>
-        /// <param name="group">The group to get managers for.</param>
-        /// <returns>List of SystemUsers for group managers.</returns>
-        private List<SystemUser> GetGroupManagers(Group group)
-        {
-            var groupManagerAccounts = GetRepository<Account>().Get().Where(account =>
-                account.Role == Role.GroupManager
-                && Equals(account.Group, group)
-                && account.Status == Account.AccountStatus.Activated);
-
-            var managerList = ConvertAccountEnumToSystemUserList(groupManagerAccounts);
-            return managerList;
-        }
-
-        /// <summary>
-        /// Converts an IEnumerable of Account to a List of SystemUser.
-        /// </summary>
-        /// <param name="accounts">The accounts to convert.</param>
-        /// <returns>List of SystemUser accounts.</returns>
-        private List<SystemUser> ConvertAccountEnumToSystemUserList(IEnumerable<Account> accounts)
-        {
-            var userList = new List<SystemUser>();
-
-            foreach (var account in accounts)
-            {
-                var systemUser = SystemUser.GetByUser(account.User, MembershipService, ProfileService, UnitOfWork);
-                userList.Add(systemUser);
-            }
-
-            return userList;
-        }
-
-        /// <summary>
-        /// Gets the Head of Delegation of the passed nation within the passed group.
-        /// </summary>
-        /// <param name="group">The group the nation belongs to.</param>
-        /// <param name="nation">The nation the HoD belongs to.</param>
-        /// <returns>SystemUser containing the HoDs account or null if HoD is not found.</returns>
-        private List<SystemUser> GetGroupNationHoD(Group group, Nation nation)
-        {
-            var accountsOfHoD = GetRepository<Account>().Get().Where(account =>
-                account.Role == Role.NatoHeadOfDelegation
-                && Equals(account.Group, group)
-                && Equals(account.User.Nationality, nation)
-                && account.Status == Account.AccountStatus.Activated);
-
-            var listOfHoD = ConvertAccountEnumToSystemUserList(accountsOfHoD);
-            return listOfHoD;
         }
 
         /// <summary>
@@ -1067,22 +972,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             const int ONE_USER = 1;
             return GetRepository<User>().Get(user => user.Email.ToLower() == email.ToLower()).Count() == ONE_USER;
-        }
-
-        /// <summary>
-        /// Checks to make sure the passed email has at least one active group account.
-        /// </summary>
-        /// <param name="email">The email address to look for.</param>
-        /// <returns>True if the user has at least one active account, false otherwise.</returns>
-        private bool UserHasCmsAccount(string email)
-        {
-            const int ONE_ACCOUNT = 1;
-
-            var targetUser = GetRepository<User>().Get().First(user => user.Email.ToLower() == email.ToLower());
-            var userAccountCount = GetRepository<Account>().Get()
-                    .Count(account => account.Status == Account.AccountStatus.Activated && Equals(account.User, targetUser));
-
-            return userAccountCount >= ONE_ACCOUNT;
         }
 
         protected override ActionResult PrepareDeleteView(UserViewModel model)
