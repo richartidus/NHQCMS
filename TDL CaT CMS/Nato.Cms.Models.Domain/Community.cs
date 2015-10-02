@@ -72,6 +72,9 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual ICollection<Nation> Nations { get; set; }
 
+        /// <summary>
+        /// Releasabilities that this community is a part of.
+        /// </summary>
         public virtual ICollection<Releasability> Releasabilities { get; set; }
 
         /// <summary>
