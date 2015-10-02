@@ -68,6 +68,11 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Whether or not this community is within NATO itself.
+        /// </summary>
+        public bool IsNatoCommunity { get; set; }
+
+        /// <summary>
         /// Nations that belong to the community
         /// </summary>
         public virtual ICollection<Nation> Nations { get; set; }
