@@ -523,7 +523,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     foreach (var nation in includedNations)
                     {
-                        if (nation.Abbreviation == userNationality.Abbreviation)
+                        if (nation.Id == userNationality.Id)
                         {
                             IsEligibleForResponding = true;
                         }
@@ -531,7 +531,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 foreach (var nation in excludedNations)
                 {
-                    if (nation.Abbreviation == userNationality.Abbreviation)
+                    if (nation.Id == userNationality.Id)
                     {
                         IsEligibleForResponding = false;
                     }
@@ -584,7 +584,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 foreach (var nation in nations)
                 {
-                    nationsViewModel.Add(new NationViewModel { Abbreviation = nation.DocumentOwner.Abbreviation, Id = nation.Id });
+                    nationsViewModel.Add(new NationViewModel { Abbreviation = nation.DocumentOwner.Abbreviation, Id = nation.DocumentOwner.Id });
                 }
             }
             return nationsViewModel;
