@@ -197,7 +197,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (model.OrganisationId != null)
             {
                 model.NatoAgencies = new SelectList(GetRepository<NatoAgency>()
-                    .Get(agency => agency.Id == model.OrganisationId)
+                    .Get(agency => agency.SeniorNatoBody.Id == model.OrganisationId)
                     .OrderBy(natoAgency => natoAgency.Name),
                 "Id", "Name");
             }
