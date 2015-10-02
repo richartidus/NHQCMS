@@ -3,11 +3,14 @@
 
 <div class="panel panel-primary">
     <div class="panel-heading">
-        <h3 class="panel-title">Papers</h3>
+        <h3 class="panel-title">Documents</h3>
     </div>
     <div class="panel-body">
         <h3>Draft</h3>
         @{Html.RenderPartial("Papers/_Draft", Model);}
+
+        <h3>Approval Pending</h3>
+        @{Html.RenderPartial("Papers/_ApprovalPending", Model)}
 
         <h3>Added since the last meeting</h3>
         @{Html.RenderPartial("Papers/_AddedInMeeting", Model);}

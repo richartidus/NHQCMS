@@ -10,6 +10,8 @@ namespace Nato.Cms.App.Web.Models.MySubmissions
     {
         public List<ChangeProposal> ChangeProposals { get; set; }
 
+        public List<CommentSheet> CommentSheets { get; set; }
+
         public List<Document> Papers { get; set; }
     }
 }
