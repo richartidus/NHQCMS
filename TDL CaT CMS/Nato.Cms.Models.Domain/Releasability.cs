@@ -11,6 +11,7 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class Releasability : DataStoreEntityBase
     {
+
         /// <summary>
         /// Member variable for <see cref="Name"/> property
         /// </summary>

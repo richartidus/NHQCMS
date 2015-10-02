@@ -234,7 +234,9 @@ namespace Nato.Cms.App.Web.Controllers
             model.Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList();
             model.OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice();
 
-            var releasability = GetRepository<AgendaReleasability>().Get(r => r.Meeting.Id == model.Id).FirstOrDefault().Releasability;
+            var agendaReleasability = GetRepository<AgendaReleasability>().Get(r => r.Meeting.Id == model.Id).FirstOrDefault();
+
+            var releasability = agendaReleasability.Releasability;
             model.ReleasabilityId = releasability.Id;
 
 
@@ -257,7 +259,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             model.AvailableHosts = BuildAvailableHostsSelectList();
 
-            model.MeetingStatus = GetRepository<Meeting>().Get(model.Id).Status;
+            var meeting = GetRepository<Meeting>().Get(model.Id);
+
+            model.MeetingStatus = meeting.Status;
 
             var view = View("Update", model);
             return view;
