@@ -163,7 +163,7 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUser = GetCurrentUser();
 
             var groupsWithHoDRole = currentUser.GetGroupsWithRole(Role.NatoHeadOfDelegation);
-            var pendingHoDAccounts = GetAccountsInGroupsWithStatus(groupsWithHoDRole, Account.AccountStatus.AwaitingApproval, currentUser.Nationality);
+            var pendingHoDAccounts = GetAccountsInGroupsWithStatus(groupsWithHoDRole, Account.AccountStatus.AwaitingApproval, currentUser.CmsUser.GetParticipatingEntity());
 
             var groupsWithManagerRole = currentUser.GetGroupsWithRole(Role.GroupManager);
             var pendingManagerAccounts = GetAccountsInGroupsWithStatus(groupsWithManagerRole, Account.AccountStatus.AwaitingActivation);
@@ -864,19 +864,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="group">The groups the accounts should match.</param>
         /// <param name="status">The status the accounts have.</param>
-        /// <param name="nationality">The nationality of the users to return. If null users of all nationalities will be returned.</param>
+        /// <param name="participatingEntity">The participating entity of the users to return. If null users of all entities will be returned.</param>
         /// <returns>List of accounts matching passed parameters.</returns>
-        private List<Account> GetAccountsInGroupsWithStatus(IEnumerable<Group> group, Account.AccountStatus status, Nation nationality = null)
+        private List<Account> GetAccountsInGroupsWithStatus(IEnumerable<Group> group, Account.AccountStatus status, DocumentOwner participatingEntity = null)
         {
             var accounts = GetRepository<Account>().Get().Where(account =>
                 group.Contains(account.Group)
                 && account.Status == status
                 && account.Role != Role.GroupManager);
 
-            if (nationality != null)
+            if (participatingEntity != null)
             {
                 accounts = accounts.Where(account =>
-                    Equals(account.User.Nationality, nationality));
+                    Equals(account.User.GetParticipatingEntity(), participatingEntity));
             }
 
             return accounts.ToList();
