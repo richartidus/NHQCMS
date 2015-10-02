@@ -360,15 +360,14 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
   ('NAEW&C FC',107,0),
   ('E-3A Component',107,0),
   ('STRIKFORNATO',107,0),
-  ('HQ SACT',107,0),
-  ('Joint Warfare Centre',107,0),
-  ('NATO Joint Force Training Centre',107,0),
-  ('NATO Maritime Interdiction Operational Training Center',107,0),
-  ('NATO School Oberammergau',107,0),
-  ('Joint Analysis and Lessons learned Centre',107,0),
-  ('NATO Support Agency',107,0),
-  ('NATO Standardisation Office',107,0),
-  ('NATO Communications and Information Agency',107,0);
+  ('Joint Warfare Centre',108,0),
+  ('NATO Joint Force Training Centre',108,0),
+  ('NATO Maritime Interdiction Operational Training Center',108,0),
+  ('NATO School Oberammergau',108,0),
+  ('Joint Analysis and Lessons learned Centre',108,0),
+  ('NATO Support Agency',108,0),
+  ('NATO Standardisation Office',108,0),
+  ('NATO Communications and Information Agency',108,0);
 
 	SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] ON;
 	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (1, N'Mr', 1, 0);
@@ -457,6 +456,7 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (8, N'MD', 0);
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (9, N'Partners Around the Globe', 0);
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (10, N'Originators Choice', 0);
+	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (11, N'None', 0);
 	SET IDENTITY_INSERT [cms].[dbo].[Releasability] OFF;
 	INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (1, 30);
 	INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (4, 30);
@@ -476,6 +476,7 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (8, 6);
 	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (6, 7);
 	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (7, 8);
+	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (11, 1);
 
 	SET IDENTITY_INSERT [cms].[dbo].[FileType] ON
 	INSERT INTO [cms].[dbo].[FileType] ("Id","Extension","Description","ContentType") VALUES

@@ -720,6 +720,10 @@
     <Compile Include="Migrations\201509151405462_votingAssociationEndDate.Designer.cs">
       <DependentUpon>201509151405462_votingAssociationEndDate.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201509301607434_AddNatoAgencyToUser.cs" />
+    <Compile Include="Migrations\201509301607434_AddNatoAgencyToUser.Designer.cs">
+      <DependentUpon>201509301607434_AddNatoAgencyToUser.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201509151413006_AddGlobalPermission.cs" />
     <Compile Include="Migrations\201509151413006_AddGlobalPermission.Designer.cs">
       <DependentUpon>201509151413006_AddGlobalPermission.cs</DependentUpon>
@@ -1421,6 +1425,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201509151405462_votingAssociationEndDate.resx">
       <DependentUpon>201509151405462_votingAssociationEndDate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201509301607434_AddNatoAgencyToUser.resx">
+      <DependentUpon>201509301607434_AddNatoAgencyToUser.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201509151413006_AddGlobalPermission.resx">
       <DependentUpon>201509151413006_AddGlobalPermission.cs</DependentUpon>

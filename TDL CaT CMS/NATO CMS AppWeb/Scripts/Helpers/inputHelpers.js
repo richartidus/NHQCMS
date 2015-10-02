@@ -106,5 +106,14 @@ var inputHelpers = {
         /// <param name="form" type="object">jQuery object of the form to disable.</param>
 
         form.find(":input").attr("readonly", "readonly");
+        form.find("select").attr("disabled", "disabled");
+    },
+
+    enableForm: function(form) {
+        /// <summary>Sets all input elements in a form to remove read-only.</summary>
+        /// <param name="form" type="object">jQuery object of the form to disable.</param>
+
+        form.find(":input").removeAttr("readonly");
+        form.find("select").removeAttr("disabled");
     }
 };

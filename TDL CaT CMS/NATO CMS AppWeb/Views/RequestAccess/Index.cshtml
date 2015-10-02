@@ -9,7 +9,7 @@
 <h2>@ViewBag.Title</h2>
 
 <div class="row-fluid">
-    @using (Html.BeginForm(null, null, null, FormMethod.Post, new { @class = "request-access-form" }))
+    @using (Html.BeginForm(null, null, null, FormMethod.Post, new { id = "request-access-form", @class = "request-access-form" }))
     {
         @Html.AntiForgeryToken()
         @Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })
@@ -62,12 +62,19 @@
                 @Html.LabelFor(model => model.OrganisationId)
                 @Html.DropDownListFor(model => model.OrganisationId, Model.Organisations, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.OrganisationId)
+                <span id="organisation-spinner" class="hide"><i class="fa fa-circle-o-notch fa-spin"></i> Processing...</span>
             </div>
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.AssociatedBodyId, "Support Staff Group")
                 @Html.DropDownListFor(model => model.AssociatedBodyId, Model.SupportStaffs, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.AssociatedBodyId, "The Support Staff is field is required.")
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.NatoAgencyId, "NATO Agency") <small class="optional-tag">Optional</small>
+                @Html.DropDownListFor(model => model.NatoAgencyId, Model.NatoAgencies, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.NatoAgencyId)
             </div>
 
             <div class="form-group hide">
@@ -204,6 +211,9 @@
     @(Html.GetEnums<CmsUser.NatoOrganisations>())
 
     <script type="text/javascript">
+        /// <field name="requestAccessForm" type="Object">jQuery object of the Request Access form element.</field>
+        var requestAccessForm;
+
         /// <field name="statusInput" type="Object">jQuery object of the Status input element.</field>
         var statusInput;
 
@@ -221,6 +231,9 @@
 
         /// <field name="associatedBodyInput" type="Object">jQuery object of the Associated Body input element.</field>
         var associatedBodyInput;
+
+        /// <field name="natoAgencyInput" type="Object">jQuery object of the NATO Agency input element.</field>
+        var natoAgencyInput;
 
         /// <field name="organisationInput" type="Object">jQuery object of the Organisation / Company input element.</field>
         var organisationInput;
@@ -245,12 +258,14 @@
         function assignInputsToVars() {
             /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
 
+            requestAccessForm = $("#request-access-form");
             statusInput = $("#@Html.IdFor(model => model.Status)");
             subStatusInput = $("#@Html.IdFor(model => model.SubStatus)");
             rankInput = $("#@Html.IdFor(model => model.RankId)");
             titleInput = $("#@Html.IdFor(model => model.TitleId)");
             natoOrganisationInput = $("#@Html.IdFor(model => model.OrganisationId)");
             associatedBodyInput = $("#@Html.IdFor(model => model.AssociatedBodyId)");
+            natoAgencyInput = $("#@Html.IdFor(model => model.NatoAgencyId)");
             organisationInput = $("#@Html.IdFor(model => model.Organisation)");
             positionInput = $("#@Html.IdFor(model => model.Position)");
             groupInput = $("#@Html.IdFor(model => model.GroupId)");
@@ -266,6 +281,7 @@
                 titleInput,
                 natoOrganisationInput,
                 associatedBodyInput,
+                natoAgencyInput,
                 organisationInput,
                 positionInput,
                 groupInput,
@@ -274,9 +290,14 @@
 
             jQuery.each(inputsToCheck, function (index, input) {
                 if (input.val() !== "" || input.hasClass("input-validation-error")) {
-                    inputHelpers.showAndRequireInput(input);
+                    inputHelpers.showInput(input);
                 }
             });
+
+            //Extra check to make sure NATO Agency is restored since it is optional but depends on NATO Organisation.
+            if (natoOrganisationInput.val() !== "" || natoOrganisationInput.hasClass("input-validation-error")) {
+                inputHelpers.showInput(natoAgencyInput);
+            }
         }
 
         function bindEventHandlers() {
@@ -292,7 +313,7 @@
 
             var selectedStatus = inputHelpers.getValueAsInt(statusInput);
 
-            var inputsToHide = [rankInput, titleInput, subStatusInput, natoOrganisationInput, associatedBodyInput, groupInput, userTypeInput];
+            var inputsToHide = [rankInput, titleInput, subStatusInput, natoOrganisationInput, associatedBodyInput, natoAgencyInput, groupInput, userTypeInput];
             if (selectedStatus === Enum.Statuses.NATO || isNaN(selectedStatus)) {
                 inputsToHide.push(organisationInput, positionInput);
             }
@@ -348,8 +369,10 @@
                 inputHelpers.showAndRequireInput(associatedBodyInput);
                 inputHelpers.showAndRequireInput(positionInput);
             }
-            else if(!isNaN(selectedOrganisation)) {
+            else if (!isNaN(selectedOrganisation)) {
+                loadNatoAgenciesForBody(selectedOrganisation);
                 inputsToHide = [associatedBodyInput];
+                inputHelpers.showInput(natoAgencyInput);
                 inputHelpers.showAndRequireInput(groupInput);
                 inputHelpers.showAndRequireInput(userTypeInput);
             }
@@ -358,6 +381,37 @@
             }
 
             inputHelpers.hideInputs(inputsToHide);
+        }
+
+        function loadNatoAgenciesForBody(natoBodyId) {
+            /// <summary>Loads NATO agencies from the server for the selected NATO body.</summary>
+
+            inputHelpers.disableForm(requestAccessForm);
+            $("#organisation-spinner").removeClass("hide");
+
+            $.ajax({
+                method: "POST",
+                url: "@Url.Action("GetAssociatedAgencies")",
+                data: { id: natoBodyId }
+            }).done(function (response) {
+                populateNatoAgencyDropdown(response.Values);
+                
+                inputHelpers.enableForm(requestAccessForm);
+                $("#organisation-spinner").addClass("hide");
+            });
+        }
+
+        function populateNatoAgencyDropdown(newAgencies) {
+            /// <summary>Updates the NATO agency drop-down with the passed agencies.</summary>
+
+            natoAgencyInput.empty();
+
+            natoAgencyInput.append("<option/>");
+            newAgencies.forEach(function(agency) {
+                natoAgencyInput.append(
+                    $("<option/>").val(agency.Id).text(agency.Name)
+                );
+            });
         }
     </script>
 }
