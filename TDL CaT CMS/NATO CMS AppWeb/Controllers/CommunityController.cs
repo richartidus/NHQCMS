@@ -133,5 +133,34 @@ namespace Nato.Cms.App.Web.Controllers
 
             return viewModel;
         }
+
+        /// <summary>
+        /// Deletes a community if it is not a NATO community.
+        /// </summary>
+        /// <param name="model">Community to delete.</param>
+        /// <returns>View containing result of deletion.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public override ActionResult Delete(CommunityViewModel model)
+        {
+            var result = default(ActionResult);
+
+            var isNatoCommunity = GetRepository<Community>().Get(community =>
+                community.Id == model.Id &&
+                community.IsNatoCommunity)
+                .Any();
+            
+            if (isNatoCommunity)
+            {
+                ModelState.AddModelError(string.Empty, "This community is required by the system and cannot be deleted.");
+                result = View("Delete", model);
+            }
+            else
+            {
+                result = base.Delete(model);
+            }
+
+            return result;
+        }
     }
 }
