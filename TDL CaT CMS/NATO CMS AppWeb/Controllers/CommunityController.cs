@@ -1,13 +1,8 @@
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data;
-
 using Nato.Cms.Models.Domain;
-using System;
-using System.Net;
 using System.Web.Mvc;
 using System.Linq;
-using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -39,7 +34,7 @@ namespace Nato.Cms.App.Web.Controllers
                 })
                 .OrderBy(community => community.Name);
             
-            return View("Index", communities);;
+            return View("Index", communities);
         }
 
         /// <summary>
