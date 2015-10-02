@@ -502,19 +502,39 @@ namespace Nato.Cms.App.Web.Controllers
                 EndDate = votingPeriod.PeriodEnd,
                 StartDate = votingPeriod.PeriodStart,
                 GroupId = viewModel.GroupId,
-                MeetingId = viewModel.Id
+                MeetingId = viewModel.Id,
+                MeetingNumber = votingPeriod.Meeting.Number
             };
 
             return View("ChangeVotingDates", model);
         }
 
         /// <summary>
-        /// Back to the home page.
+        /// If there is an issue with the dates, then this is the view that is returned with the error.
+        /// </summary>
+        /// <param name="viewMode"></param>
+        /// <returns></returns>
+        [GroupSideBar("GroupId")]
+        public ActionResult ErrorWithVotingDates(VotingPeriodViewModel viewMode)
+        {
+            var meeting = GetRepository<Meeting>().Get(viewMode.MeetingId);
+
+            ViewBag.Error       = "Meeting Dates Invalid!";
+            ViewBag.VotingError = string.Format("The Voting Period cannot end after the Meeting start date: {0}", meeting.Start.ToShortDateString());
+            ViewBag.PeriodError = "Document Association must end before the Voting Period end date";
+
+            return View("ChangeVotingDates", viewMode);
+        }
+
+        /// <summary>
+        /// If a Meeting exists, then this is the action that is used to edit the voting dates.
         /// </summary>
         /// <param name="viewModel"></param>
         /// <returns></returns>
         public RedirectToRouteResult EditVotingPeriod(VotingPeriodViewModel viewModel)
         {
+            var view = default(RedirectToRouteResult);
+
             var meeting = GetRepository<Meeting>().Get(viewModel.MeetingId);
 
             var dateHelper = new MeetingDatesHelper();
@@ -526,11 +546,14 @@ namespace Nato.Cms.App.Web.Controllers
                 votingPeriod.ChangePeriodEnd(viewModel.EndDate);
                 votingPeriod.ChangeVotingAssociationEnd(viewModel.VotingAssociationEndDate);
                 GetRepository<VotingPeriod>().Save(votingPeriod);
+                view = RedirectToAction("Index", new { id = viewModel.GroupId });
             }
             else
-                ModelState.AddModelError(string.Empty, "Dates Failed To Set");
+            {
+                view = RedirectToAction("ErrorWithVotingDates", viewModel);
+            }
 
-            return RedirectToAction("Index", new { id = viewModel.GroupId });
+            return view;
         }
 
         /// <summary>
