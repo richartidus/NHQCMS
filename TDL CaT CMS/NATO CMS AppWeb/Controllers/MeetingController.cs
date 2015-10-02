@@ -238,13 +238,13 @@ namespace Nato.Cms.App.Web.Controllers
             model.ReleasabilityId = releasability.Id;
 
 
-            if(releasability.OriginatorsChoice)
+            if (releasability.OriginatorsChoice)
             {
                 var releasabilities = model.Releasabilities.ToList();
                 releasabilities.Insert(0, new SelectListItem() { Value = model.ReleasabilityId.ToString(), Text = releasability.DisplayName, Selected = true });
                 model.Releasabilities = new SelectList(releasabilities, "Value", "Text");
             }
-                                
+
             var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
             {
                 Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
@@ -322,13 +322,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View for editing that meetings Voting Period.</returns>
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
-        public ViewResult CreateVotingPeriodForMeeting(int id)
+        public ViewResult CreateVotingPeriodForMeeting(int id, bool error)
         {
             var returnValue = default(ViewResult);
+            var meeting = GetRepository<Meeting>().Get(id);
             if (ShouldMeetingBeOpened(id))
             {
                 var votingDateHelper = new MeetingDatesHelper();
-                var meeting = GetRepository<Meeting>().Get(id);
 
                 votingDateHelper.SetMeeting(meeting);
                 var meetingDates = votingDateHelper.GetDates();
@@ -339,6 +339,13 @@ namespace Nato.Cms.App.Web.Controllers
                 model.VotingAssociationEndDate = meetingDates.EndAssociation;
                 model.MeetingId = id;
                 returnValue = View("CreateVotingPeriodForMeeting", model);
+            }
+
+            if (error)
+            {
+                ViewBag.Error = "Meeting Dates Invalid!";
+                ViewBag.VotingError = string.Format("The Voting Period cannot end after the Meeting start date: {0}", meeting.Start.ToShortDateString());
+                ViewBag.PeriodError = "Document Association must end before the Voting Period end date";
             }
 
             return returnValue;
@@ -378,7 +385,8 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch
             {
-                returnValue = RedirectToAction("CreateVotingPeriodForMeeting", new { id = viewModel.MeetingId });
+
+                returnValue = RedirectToAction("CreateVotingPeriodForMeeting", new { id = viewModel.MeetingId, error = true });
             }
 
             return returnValue;
@@ -493,7 +501,8 @@ namespace Nato.Cms.App.Web.Controllers
                 VotingAssociationEndDate = votingPeriod.VotingAssociationDate,
                 EndDate = votingPeriod.PeriodEnd,
                 StartDate = votingPeriod.PeriodStart,
-                GroupId = viewModel.GroupId
+                GroupId = viewModel.GroupId,
+                MeetingId = viewModel.Id
             };
 
             return View("ChangeVotingDates", model);

@@ -48,11 +48,20 @@ namespace Nato.Cms.App.Web.Helpers
         /// <summary>
         /// Logic for checking that a Meeting's Voting Association Date is less than the Voting End Date
         /// and that the Voting End Date is less than the Meeting Start Date.
+        /// Ensures that any dates that come back from the view are set to the end of the day.
         /// </summary>
         /// <param name="model">Data from the users view.</param>
         /// <returns>True if the dates are acceptable.</returns>
         public bool Check(VotingPeriodViewModel model)
         {
+            MeetingDates.EndAssociation = model.VotingAssociationEndDate;
+            MeetingDates.EndVoting = model.EndDate;
+
+            SetMeetingDatesToEndOfDay();
+
+            model.EndDate = MeetingDates.EndVoting;
+            model.VotingAssociationEndDate = MeetingDates.EndAssociation;
+
             return model.VotingAssociationEndDate < model.EndDate && model.EndDate < Meeting.Start;
         }
 
@@ -83,6 +92,11 @@ namespace Nato.Cms.App.Web.Helpers
         /// </summary>
         private void SetMeetingDatesToEndOfDay()
         {
+            // Remove any time element to the dates first.
+            MeetingDates.EndVoting      = MeetingDates.EndVoting.Date;
+            MeetingDates.EndAssociation = MeetingDates.EndAssociation.Date;
+
+            // Set the time element to the end of the day.
             MeetingDates.EndVoting      = MeetingDates.EndVoting.AddDays(1).AddSeconds(-1);
             MeetingDates.EndAssociation = MeetingDates.EndAssociation.AddDays(1).AddSeconds(-1);
         }
