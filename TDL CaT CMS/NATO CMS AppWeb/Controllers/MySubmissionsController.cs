@@ -31,6 +31,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private Meeting Meeting;
 
+        /// <summary>
+        /// Display documents for the meeting for a given participating entity.
+        /// </summary>
+        /// <param name="id">Id of the group (from the sidebar).</param>
+        /// <returns>View with documents or error if no Meeting is open.</returns>
         [GroupSideBar("id", GroupIdSource.GroupId)]
         public ActionResult Index(int id)
         {
