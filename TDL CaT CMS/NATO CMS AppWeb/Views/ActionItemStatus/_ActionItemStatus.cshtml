@@ -25,10 +25,7 @@ else
                     <th class="col-md-1">Exemptions</th>
                     <th class="col-md-1">Deadline</th>
                     <th class="col-md-3">Responses Received</th>
-                    @if (Model.IsHeadOfDelegation)
-                    {
                         <th class="col-md-1">Action</th>
-                    }
                     <th class="col-md-1">Status</th>
                 </tr>
             </thead>
@@ -130,15 +127,14 @@ else
                                 </ul>
                             }
                         </td>
-                        @if (Model.IsHeadOfDelegation)
-                        {
+                      
                             <td class="col-md-1 text-center">
                                 @if (actionItem.CanRespond)
                                 {
                                     @Html.ActionLink("Action", "Respond", "ActionItemStatus", new { id = actionItem.Id }, new { @class = "btn btn-primary" });
                                 }
                             </td>
-                        }
+                   
 
                         @if (actionItem.OpenClosed == true)
                         {

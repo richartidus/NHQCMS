@@ -97,6 +97,8 @@
     <Compile Include="ConfigurationItemEdition.cs" />
     <Compile Include="DocumentType.cs" />
     <Compile Include="Enums\MeetingStatus.cs" />
+    <Compile Include="Enums\Permission.cs" />
+    <Compile Include="Enums\Role.cs" />
     <Compile Include="Enums\SectionCode.cs" />
     <Compile Include="Exceptions\CannotCommentOnDraftException.cs" />
     <Compile Include="Exceptions\CannotReviseDocumentException.cs" />
@@ -105,6 +107,7 @@
     <Compile Include="DocumentVotingLink.cs" />
     <Compile Include="Exceptions\InvalidStatusException.cs" />
     <Compile Include="Exceptions\NoCurrentMeetingException.cs" />
+    <Compile Include="GlobalPermission.cs" />
     <Compile Include="Interfaces\IMovementRecordDLCPWriter.cs" />
     <Compile Include="Interfaces\IMovementRecordSubmissionWriter.cs" />
     <Compile Include="AgendaReleasability.cs">
@@ -117,6 +120,7 @@
     <Compile Include="NatoAgency.cs" />
     <Compile Include="File.cs" />
     <Compile Include="PaperDocumentType.cs" />
+    <Compile Include="AccountPermission.cs" />
     <Compile Include="Revision.cs" />
     <Compile Include="HomeGroupLinkModel.cs" />
     <Compile Include="HomeGroupModel.cs" />

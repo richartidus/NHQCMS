@@ -681,6 +681,11 @@ namespace Nato.Cms.Models.Domain
         public virtual DocumentOwner AssociatedBody { get; set; }
 
         /// <summary>
+        /// The NATO agency the user is a part of (if any).
+        /// </summary>
+        public virtual NatoAgency NatoAgency { get; set; }
+
+        /// <summary>
         /// The accounts that belong to the user.
         /// </summary>
         public virtual ICollection<Account> Accounts { get; set; }

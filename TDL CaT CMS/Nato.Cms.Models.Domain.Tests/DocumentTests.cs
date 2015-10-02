@@ -250,7 +250,7 @@ namespace Nato.Cms.Models.Domain.Tests
             AddPublishedRevisionToDocument(publishedChangeProposal, DateTime.Now.AddMinutes(5));
 
             //TDL-GBR-M13-IP01-Test Document
-            var publishedInformationPaper = SetUpNewInformationPaperToBeUnderTest("TDL-GBR-M13-IP01-Test Document-R1");
+            var publishedInformationPaper = SetUpNewInformationPaperToBeUnderTest("TDL-GBR-M13-IP01-R1-Test Document");
             AddPublishedRevisionToDocument(publishedInformationPaper,0);
             AddPublishedRevisionToDocument(publishedInformationPaper,DateTime.Now.AddMinutes(5));
 

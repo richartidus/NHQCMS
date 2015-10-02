@@ -9,6 +9,7 @@ using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.Domain.Workflows.Tests.Mocks
@@ -69,6 +70,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return mockUnitOfWork;
         }
 
+        /// <summary>
+        /// Guid of the user created in unit tests 
+        /// </summary>
+        private static readonly Guid USER_GUID = Guid.Parse("12341234-1234-1234-1234-123412341234");
       
 
         public static Mock<GenericRepository<Group>> MockGroupSetup()
@@ -94,7 +99,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             Account account = new Account
             {
                 Group = MockGroupSetup().Object.Get(1),
-                Role = Account.Roles.Manager,
+                Role = Role.GroupManager,
                 User = MockUserSetup().Object.Get(1),
                 Approved = true,
                 Activated = true,
@@ -176,15 +181,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
                 Status = User.Statuses.Industry,
                 SubStatus = null,
                 SuperUser = true,
-                AspNetMembershipId = Guid.Parse("46842bbb-8e6a-4ffd-92fc-618d2c1678f7")
+                AspNetMembershipId = USER_GUID
             };
 
-            var userRepo = new Mock<GenericRepository<User>>();
-
-            userRepo.Setup(u => u.Get(user.Id)).Returns(user);
-
-            userRepo.Setup(u => u.Get(false)).Returns(new List<User> { user });
-            userRepo.Setup(u => u.Get(It.IsAny<Expression<Func<User, bool>>>(), false)).Returns(new List<User> { user });
+            var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>,User>(new List<User>(){user});
 
             return userRepo;
         }
@@ -276,7 +276,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             };
 
             var mockMembershipUser = new Mock<MembershipUser> { DefaultValue = DefaultValue.Mock };
-            mockMembershipUser.Setup(u => u.ProviderUserKey).Returns("46842bbb-8e6a-4ffd-92fc-618d2c1678f7");
+            mockMembershipUser.Setup(u => u.ProviderUserKey).Returns(USER_GUID);
 
             var mockMembershipService = new Mock<IMembershipService>();
 

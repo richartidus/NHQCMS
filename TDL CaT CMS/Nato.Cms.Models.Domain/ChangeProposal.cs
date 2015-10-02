@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.Models.Domain
@@ -63,6 +63,14 @@ namespace Nato.Cms.Models.Domain
         /// Group this change proposal is in
         /// </summary>
         public virtual ChangeProposalGroupBase ChangeProposalGroup { get; set; }
+
+        /// <summary>
+        /// Query property which determines if this change proposal is part of a multi document group
+        /// </summary>
+        public bool IsMultiDocumentChangeProposal
+        {
+            get { return ChangeProposalGroup is MultiDocumentGroup; }
+        }
 
         /// <summary>
         /// The movements of this change proposal
@@ -179,6 +187,62 @@ namespace Nato.Cms.Models.Domain
                 meetingRaisedAt.Number);
 
             return commentSheetNumber;
+        }
+
+        /// <summary>
+        /// The permission a user must have to view a change proposals metadata.
+        /// </summary>
+        public override Permission ViewPublishedMetadataPermission
+        {
+            get { return Permission.ChangeProposalViewMetadata; }
+        }
+
+        /// <summary>
+        /// Permission required to raise a new change proposal revision.
+        /// </summary>
+        public override Permission NewRevisionPermission
+        {
+            get { return Permission.ChangeProposalNewRevision; }
+        }
+
+        /// <summary>
+        /// The permission required to check out/in a draft revision.
+        /// </summary>
+        public override Permission CheckOutInDraftPermission
+        {
+            get { return Permission.ChangeProposalCheckOutInDraft; }
+        }
+
+        /// <summary>
+        /// The permission required to view draft revisions.
+        /// </summary>
+        public override Permission ViewDraftPermission
+        {
+            get { return Permission.ChangeProposalViewDraft; }
+        }
+
+        /// <summary>
+        /// The permission required to view published revisions.
+        /// </summary>
+        public override Permission ViewPublishedRevisionPermission
+        {
+            get { return Permission.ChangeProposalViewPublished; }
+        }
+
+        /// <summary>
+        /// The permission required to request that a document be published.
+        /// </summary>
+        public override Permission RequestPublishPermission
+        {
+            get { return Permission.ChangeProposalRequestPublish; }
+        }
+
+        /// <summary>
+        /// The permission required to publish or reject a draft revision.
+        /// </summary>
+        public override Permission PublishRejectPermission
+        {
+            get { return Permission.ChangeProposalPublishReject; }
         }
 
         /// <summary>
