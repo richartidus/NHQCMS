@@ -106,6 +106,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 LastName = request.LastName,
                 FirstName = request.FirstName,
                 Nationality = nationality,
+                AssociatedBody = GetAssociatedBodyFromRequest(request),
                 NatoAgency = GetNatoAgency(request.NatoAgencyId),
 
                 Organisation = GetOrganisation(request),
@@ -128,6 +129,27 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             };
 
             return userModel;
+        }
+
+        /// <summary>
+        /// Gets the associated body the request is for (if any).
+        /// </summary>
+        /// <param name="request">The access request.</param>
+        /// <returns>Associated body if one was selected, otherwise null.</returns>
+        private DocumentOwner GetAssociatedBodyFromRequest(IAccessRequest request)
+        {
+            var associatedBody = default(DocumentOwner);
+
+            if (request.OrganisationId != null && request.OrganisationId != (int)User.NatoOrganisations.NHQC3S)
+            {
+                associatedBody = UnitOfWork.GetRepository<NatoBody>().Get((int) request.OrganisationId);
+            }
+            else if (request.AssociatedBodyId != null && request.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
+            {
+                associatedBody = UnitOfWork.GetRepository<DocumentOwner>().Get((int) request.AssociatedBodyId);
+            }
+
+            return associatedBody;
         }
 
         /// <summary>
