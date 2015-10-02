@@ -43,6 +43,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 SetCurrentMeeting(id);
                 GetChangeProposals();
+                GetCommentSheets();
                 GetPapers();
                 return View(Model);
             }
@@ -77,10 +78,21 @@ namespace Nato.Cms.App.Web.Controllers
 
             var changeProposals = GetRepository<ChangeProposal>()
                 .Get(cp => cp.Originator.Id == participatingEntity &&
-                (cp.Revisions.Where(r => r.Meeting.Group.Id == Meeting.Group.Id &&(r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending)).Any()
-                ||cp.Movements.OrderByDescending(m=>m.MovedTime).ThenByDescending(m=>m.Section.MovementOrder).FirstOrDefault().Section.VoteFrom));
+                (cp.Revisions.Where(r => r.Meeting.Group.Id == Meeting.Group.Id && (r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending)).Any()
+                || cp.Movements.OrderByDescending(m => m.MovedTime).ThenByDescending(m => m.Section.MovementOrder).FirstOrDefault().Section.VoteFrom));
 
             Model.ChangeProposals = changeProposals.ToList();
+        }
+
+        private void GetCommentSheets()
+        {
+            var participatingEntity = GetCurrentUser().CmsUser.GetParticipatingEntity().Id;
+
+            var commentSheets = GetRepository<CommentSheet>().Get(cs => 
+                cs.Originator.Id == participatingEntity && cs.Revisions.Where(r=>r.Status == RevisionStatus.ApprovalPending || r.Status == RevisionStatus.Draft).Any()
+                || cs.ChangeProposal.Movements.Where(m => m.Section.VoteFrom).Any() && cs.Revisions.Where(r => r.Status == RevisionStatus.Approved).Any());
+
+            Model.CommentSheets = commentSheets.ToList();
         }
 
         /// <summary>
@@ -90,7 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var participatingEntity = GetCurrentUser().CmsUser.GetParticipatingEntity().Id;
             var papers = GetRepository<Document>().Get(d => d.Originator.Id == participatingEntity &&
-                d.Revisions.Where(r => r.Meeting.Id == Meeting.Id &&(r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending)).Any());
+                d.Revisions.Where(r => r.Meeting.Id == Meeting.Id && (r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending)).Any());
 
             Model.Papers = papers.ToList();
         }

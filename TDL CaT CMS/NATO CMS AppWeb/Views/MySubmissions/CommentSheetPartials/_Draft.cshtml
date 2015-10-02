@@ -1,45 +1,40 @@
 @using Nato.Cms.Models.Domain
-@model IEnumerable<ChangeProposal>
+@model IEnumerable<CommentSheet>
+
 <table class="table">
     <thead>
         <tr>
             <th>Document</th>
             <th>Releasability</th>
             <th>Meeting</th>
+            <th>Date</th>
         </tr>
     </thead>
 
     <tbody>
 
-        @foreach (var changeProposal in Model)
+        @foreach (var commentSheet in Model)
         {
-            if (changeProposal.CurrentSection() != null)
+            foreach (var revision in commentSheet.Revisions)
             {
-                if (changeProposal.CurrentSection().VoteFrom)
+                if (revision.Status == RevisionStatus.Draft)
                 {
-                    foreach (var commentSheet in changeProposal.CommentSheets)
-                    {
-                        foreach (var revision in commentSheet.Revisions)
-                        {
-                            if (revision.Status == RevisionStatus.Draft)
-                            {
-                                <tr>
-                                    <td>
-                                        @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Id }, null)
-                                    </td>
-                                    <td>
-                                        @revision.Releasability.DisplayName
-                                    </td>
-                                    <td>
-                                        @Html.ActionLink(revision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = revision.Meeting.Id }, null)
-                                    </td>
-                                </tr>
-                            }
-                        }
-                    }
+                    <tr>
+                        <td>
+                            @Html.ActionLink(commentSheet.GetLatestRevision().DocumentNumberForRevision, "Document", "Documents", new { id = commentSheet.GetLatestRevision().Document.Id }, null)
+                        </td>
+                        <td>
+                            @commentSheet.GetLatestRevision().Releasability.DisplayName
+                        </td>
+                        <td>
+                            @Html.ActionLink(commentSheet.GetLatestRevision().Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = commentSheet.GetLatestRevision().Meeting.Id }, null)
+                        </td>
+                        <td>
+                            @commentSheet.GetLatestRevision().ApprovedDate.Value
+                        </td>
+                    </tr>
                 }
             }
         }
-
     </tbody>
 </table>
