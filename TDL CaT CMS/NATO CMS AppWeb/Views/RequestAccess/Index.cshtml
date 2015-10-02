@@ -72,7 +72,7 @@
             </div>
 
             <div class="form-group hide">
-                @Html.LabelFor(model => model.NatoAgencyId, "NATO Agency")
+                @Html.LabelFor(model => model.NatoAgencyId, "NATO Agency") <small class="optional-tag">Optional</small>
                 @Html.DropDownListFor(model => model.NatoAgencyId, Model.NatoAgencies, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.NatoAgencyId)
             </div>
