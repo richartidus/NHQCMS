@@ -728,39 +728,71 @@ namespace Nato.Cms.App.Web.Controllers
             report.ReportSectionHeaders = sectionHeaders.ToList();
             GetRepository<Report>().Save(report);
 
+            CarryOverRecordOfMeetingActionItems(report);
+       
+        }
+
+        /// <summary>
+        /// Carry over a list of MeetingActionItems, provided via a report object
+        /// </summary>
+        /// <param name="report">Report object to carry over MeetingActionItems from</param>
+        private void CarryOverRecordOfMeetingActionItems(Report report)
+        {
             foreach (var sectionHeader in report.ReportSectionHeaders)
             {
                 foreach (var agendaItem in sectionHeader.ReportAgendaItems)
                 {
-                    
-                        var actionItem = GetRepository<MeetingActionItem>()
-                            .Get().Where(mai => mai.AgendaItemId == agendaItem.Id);
-                        if (actionItem != null)
-                        {
-                            foreach (var ai in actionItem)
-                            {
-                       
-                                var meetingActionItem = new MeetingActionItem()
-                                {
-                                    Deadline = ai.Deadline,
-                                    Description = ai.Description,
-                                    SilenceProcedure = ai.SilenceProcedure,
-                                    ActionItemId = ai.ActionItemId,
-                                    MeetingId = ai.MeetingId,
-                                    All = ai.All,
-                                    ReportAgendaItemId = agendaItem.Id,
-                                CarryOver = true,
-                                OpenClosed = ai.OpenClosed
-                                };
-                                GetRepository<MeetingActionItem>().Save(meetingActionItem);
-                            }
 
+                    var actionItems = GetRepository<MeetingActionItem>()
+                        .Get().Where(mai => mai.AgendaItemId == agendaItem.Id);
+
+                        foreach (var ai in actionItems)
+                        {
+                            var meetingActionItem = new MeetingActionItem()
+                            {
+                                Deadline = ai.Deadline,
+                                Description = ai.Description,
+                                SilenceProcedure = ai.SilenceProcedure,
+                                ActionItemId = ai.ActionItemId,
+                                MeetingId = ai.MeetingId,
+                                All = ai.All,
+                                ReportAgendaItemId = agendaItem.Id,
+                                CarryOver = true,
+                                OpenClosed = ai.OpenClosed,
+                            };
+                            GetRepository<MeetingActionItem>().Save(meetingActionItem);
+                            CarryOverRecordOfMeetingActionItemsNations(ai, meetingActionItem);
                         }
-                    }
-                
+
+
+                   
+                }
             }
         }
 
+        /// <summary>
+        /// Carry over the Associated (Except and Included) Nations for a Record of Meeting Action, 
+        /// Using the old Meeting Action Item and the new Meeting Action Item
+        /// </summary>
+        /// <param name="oldMeetingActionItem">Old Meeting Action Item, containing a reference to the old Nations associated</param>
+        /// <param name="newMeetingActionItem">New Meeting Action Item, used for providing an ID to the new Nation association</param>
+        private void CarryOverRecordOfMeetingActionItemsNations(MeetingActionItem oldMeetingActionItem, MeetingActionItem newMeetingActionItem)
+        {
+            var actionItemNationsRepo = GetRepository<ActionItemNations>();
+            var associatedNations = actionItemNationsRepo.Get(n => n.MeetingActionItemId == oldMeetingActionItem.Id);
+
+            foreach (var nation in associatedNations)
+            {
+                var actionItemNation = new ActionItemNations
+                {
+                    IsIncluded = nation.IsIncluded,
+                    NationId = nation.NationId,
+                    MeetingActionItemId = newMeetingActionItem.Id,
+                };
+                actionItemNationsRepo.Save(actionItemNation);
+            }
+
+        }
         private IEnumerable<ReportSectionHeader> PopulateSectionHeaders(IEnumerable<SectionHeader> agendaSectionHeaders, int reportId)
         {
             var sectionHeaders = new List<ReportSectionHeader>();
