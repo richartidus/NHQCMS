@@ -729,28 +729,30 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 foreach (var agendaItem in sectionHeader.ReportAgendaItems)
                 {
-                    var actionItem = GetRepository<MeetingActionItem>()
-                        .Get().Where(mai => mai.AgendaItemId == agendaItem.AgendaItemId);
-                    if (actionItem != null)
-                    {
-                        foreach (var ai in actionItem)
+                    
+                        var actionItem = GetRepository<MeetingActionItem>()
+                            .Get().Where(mai => mai.AgendaItemId == agendaItem.Id);
+                        if (actionItem != null)
                         {
-                            var meetingActionItem = new MeetingActionItem()
+                            foreach (var ai in actionItem)
                             {
-                                Deadline = ai.Deadline,
-                                Description = ai.Description,
-                                SilenceProcedure = ai.SilenceProcedure,
-                                ActionItemId = ai.ActionItemId,
-                                MeetingId = ai.MeetingId,
-                                All = ai.All,
-                                ReportAgendaItemId = agendaItem.Id,
-                                CarryOver = true
-                            };
-                            GetRepository<MeetingActionItem>().Save(meetingActionItem);
-                        }
+                                var meetingActionItem = new MeetingActionItem()
+                                {
+                                    Deadline = ai.Deadline,
+                                    Description = ai.Description,
+                                    SilenceProcedure = ai.SilenceProcedure,
+                                    ActionItemId = ai.ActionItemId,
+                                    MeetingId = ai.MeetingId,
+                                    All = ai.All,
+                                    ReportAgendaItemId = agendaItem.Id,
+                                    CarryOver = true
+                                };
+                                GetRepository<MeetingActionItem>().Save(meetingActionItem);
+                            }
 
+                        }
                     }
-                }
+                
             }
         }
 
