@@ -322,7 +322,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View for editing that meetings Voting Period.</returns>
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
-        public ViewResult CreateVotingPeriodForMeeting(int id, bool error)
+        public ViewResult CreateVotingPeriodForMeeting(int id, bool error = false)
         {
             var returnValue = default(ViewResult);
             var meeting = GetRepository<Meeting>().Get(id);

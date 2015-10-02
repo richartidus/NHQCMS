@@ -278,7 +278,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockMeetingRepo = new Mock<GenericRepository<Meeting>>();
 
-             var controller = MeetingControllerFactory(mockMeetingRepo);
+            var controller = MeetingControllerFactory(mockMeetingRepo);
 
             var actionResult = controller.Update(viewModel);
 
