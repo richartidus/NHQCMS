@@ -2,8 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Data;
-using Nato.Cms.Data.Migrations;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
@@ -20,6 +18,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Creates a new work flow to handle access requests for standard users.
         /// </summary>
+        /// <param name="unitOfWork">Unit of Work to use for repository access.</param>
         /// <param name="urlService">Service for working with URLs.</param>
         /// <param name="mailHandler">Handler to use to send email.</param>
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
@@ -35,6 +34,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             User = GetUserFromRequest(request);
             UnitOfWork.GetRepository<User>().Save(User);
 
+            EnsureAssociatedBodyIfNatoAgency();
+
             Account = GetAccountFromRequestAndUser(request);
             UnitOfWork.GetRepository<Account>().Save(Account);
         }
@@ -49,7 +50,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             switch (Account.Status)
             {
                 case Account.AccountStatus.AwaitingApproval:
-                    usersToNotify = GetApprovalAccounts(Role.NatoHeadOfDelegation, Account.Group.Id, User.Nationality.Id)
+                    usersToNotify = GetApprovalAccounts(Role.NatoHeadOfDelegation, Account.Group.Id, User.GetParticipatingEntity().Id)
                         .Select(account => account.User).ToList();
                     break;
                 case Account.AccountStatus.AwaitingActivation:
@@ -80,9 +81,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="userType">The role the user needs to be able to approve this request.</param>
         /// <param name="groupId">ID of the group the user needs to be in.</param>
-        /// <param name="nationId">ID of nation the user needs to be within (if any).</param>
+        /// <param name="participatingEntityId">ID of participating entity the user needs to be within (if any).</param>
         /// <returns>List of accounts that meet the passed criteria.</returns>
-        private IEnumerable<Account> GetApprovalAccounts(Role userType, int groupId, int? nationId = null)
+        private IEnumerable<Account> GetApprovalAccounts(Role userType, int groupId, int? participatingEntityId = null)
         {
             var accounts = UnitOfWork.GetRepository<Account>().Get(account =>
                 account.Group.Id == groupId
@@ -91,7 +92,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             if (userType == Role.NatoHeadOfDelegation)
             {
-                accounts = accounts.Where(account => account.User.Nationality.Id == nationId);
+                accounts = accounts.Where(account => account.User.GetParticipatingEntity().Id == participatingEntityId);
             }
 
             return accounts;
@@ -134,10 +135,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>True if user can perform action, false otherwise.</returns>
         private void CheckInvokerCanPerformAction(User invoker, Role requiredRole)
         {
-            var requiredNationalityId = GetInvokerRequiredNationalityId(requiredRole);
+            var participatingEntityId = GetInvokerRequiredEntityId(requiredRole);
 
             var hasValidRole = GetApprovalAccounts(requiredRole, Account.Group.Id,
-                requiredNationalityId).Select(account => account.User).Contains(invoker);
+                participatingEntityId).Select(account => account.User).Contains(invoker);
             if (!hasValidRole)
             {
                 throw new UnauthorizedAccessException("Invoker does not have the required role.");
@@ -145,19 +146,19 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
-        /// Gets the nationality an invoker needs to perform an action.
+        /// Gets the participating entity an invoker needs to perform an action.
         /// </summary>
         /// <param name="requiredRole">The role that the invoker needs to have.</param>
-        /// <returns>ID of the nationality the invoker needs or null if the invoker does not require a nationality.</returns>
-        private int? GetInvokerRequiredNationalityId(Role requiredRole)
+        /// <returns>ID of the participating entity the invoker needs or null if the invoker does not require a participating entity.</returns>
+        private int? GetInvokerRequiredEntityId(Role requiredRole)
         {
-            var requiredNationalityId = (int?)User.Nationality.Id;
+            var requiredParticipatingEntityId = (int?)User.GetParticipatingEntity().Id;
             if (requiredRole == Role.GroupManager)
             {
-                requiredNationalityId = null;
+                requiredParticipatingEntityId = null;
             }
 
-            return requiredNationalityId;
+            return requiredParticipatingEntityId;
         }
 
         /// <summary>
@@ -184,6 +185,17 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             UnitOfWork.GetRepository<User>().Save(User);
             UnitOfWork.GetRepository<Account>().Save(Account);
+        }
+
+        /// <summary>
+        /// Checks to see if the user is part of a NATO agency. If they are, set their associated body to the senior NATO body.
+        /// </summary>
+        private void EnsureAssociatedBodyIfNatoAgency()
+        {
+            if (User.NatoAgency != null)
+            {
+                User.AssociatedBody = User.NatoAgency.SeniorNatoBody;
+            }
         }
 
         /// <summary>

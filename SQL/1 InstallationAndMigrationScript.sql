@@ -360,15 +360,14 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
   ('NAEW&C FC',107,0),
   ('E-3A Component',107,0),
   ('STRIKFORNATO',107,0),
-  ('HQ SACT',107,0),
-  ('Joint Warfare Centre',107,0),
-  ('NATO Joint Force Training Centre',107,0),
-  ('NATO Maritime Interdiction Operational Training Center',107,0),
-  ('NATO School Oberammergau',107,0),
-  ('Joint Analysis and Lessons learned Centre',107,0),
-  ('NATO Support Agency',107,0),
-  ('NATO Standardisation Office',107,0),
-  ('NATO Communications and Information Agency',107,0);
+  ('Joint Warfare Centre',108,0),
+  ('NATO Joint Force Training Centre',108,0),
+  ('NATO Maritime Interdiction Operational Training Center',108,0),
+  ('NATO School Oberammergau',108,0),
+  ('Joint Analysis and Lessons learned Centre',108,0),
+  ('NATO Support Agency',108,0),
+  ('NATO Standardisation Office',108,0),
+  ('NATO Communications and Information Agency',108,0);
 
 	SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] ON;
 	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (1, N'Mr', 1, 0);
@@ -457,6 +456,7 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (8, N'MD', 0);
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (9, N'Partners Around the Globe', 0);
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (10, N'Originators Choice', 0);
+	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (11, N'None', 0);
 	SET IDENTITY_INSERT [cms].[dbo].[Releasability] OFF;
 	INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (1, 30);
 	INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (4, 30);
@@ -476,6 +476,7 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (8, 6);
 	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (6, 7);
 	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (7, 8);
+	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (11, 1);
 
 	SET IDENTITY_INSERT [cms].[dbo].[FileType] ON
 	INSERT INTO [cms].[dbo].[FileType] ("Id","Extension","Description","ContentType") VALUES
@@ -655,30 +656,29 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 		(138, 3, 510, 0),
 		(139, 4, 510, 0),
 		(140, 5, 510, 0),
-		(141, 2, 511, 0),
-		(142, 4, 511, 0),
-		(143, 1, 600, 0),
-		(144, 1, 601, 0),
-		(145, 2, 601, 0),
-		(146, 0, 602, 0),
-		(147, 1, 602, 0),
-		(148, 2, 602, 0),
-		(149, 3, 602, 0),
-		(150, 4, 602, 0),
-		(151, 5, 602, 0),
-		(152, 6, 602, 0),
-		(153, 0, 700, 0),
-		(154, 1, 700, 0),
-		(155, 2, 700, 0),
-		(156, 3, 700, 0),
-		(157, 4, 700, 0),
-		(158, 5, 700, 0),
-		(159, 6, 700, 0),
-		(160, 1, 701, 0),
-		(161, 1, 900, 0),
-		(162, 1, 901, 0),
-		(163, 2, 901, 0),
-		(164, 1, 1000, 0);
+		(141, 3, 511, 0),
+		(142, 1, 600, 0),
+		(143, 1, 601, 0),
+		(144, 2, 601, 0),
+		(145, 0, 602, 0),
+		(146, 1, 602, 0),
+		(147, 2, 602, 0),
+		(148, 3, 602, 0),
+		(149, 4, 602, 0),
+		(150, 5, 602, 0),
+		(151, 6, 602, 0),
+		(152, 0, 700, 0),
+		(153, 1, 700, 0),
+		(154, 2, 700, 0),
+		(155, 3, 700, 0),
+		(156, 4, 700, 0),
+		(157, 5, 700, 0),
+		(158, 6, 700, 0),
+		(159, 1, 701, 0),
+		(160, 1, 900, 0),
+		(161, 1, 901, 0),
+		(162, 2, 901, 0),
+		(163, 1, 1000, 0);
 	SET IDENTITY_INSERT [cms].[dbo].[GlobalPermission] OFF
 
 	Print 'Reference list migration completed'

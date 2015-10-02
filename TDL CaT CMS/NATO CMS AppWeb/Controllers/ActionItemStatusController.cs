@@ -431,7 +431,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Id = actionItem.Id,
                     ActionItemDescription = actionItem.Description,
                     ActionItemNumber = actionItem.ActionItem.ActionItemNumber,
-                    CanRespond = CanHeadOfDelegationRespond(actionItem, includedNations, excludedNations),
+                    CanRespond = IsEligibleForResponding(actionItem, includedNations, excludedNations),
                     Deadline = actionItem.Deadline.ToShortDateString(),
                     ExemptActionees = excludedNations.ToList(),
                     IncludedActionees = includedNations.ToList(),
@@ -483,30 +483,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
         }
 
-        /// <summary>
-        /// Figures out if the Head of Delegation is able to respond to a given Action Item.
-        /// Checks if:
-        ///    - is a HoD
-        ///    - is either on an exempt list or past deadline
-        ///    - is covered by being on either the included nations list or all nations and SCs
-        /// </summary>
-        /// <param name="actionItem">The given Action Item, containing data relating to All nations and SCs and the Deadline.</param>
-        /// <param name="includedNations">All included Nations for the given Action Item.</param>
-        /// <param name="excludedNations">All excluded Nations for the given Action Item.</param>
-        /// <returns></returns>
-        private bool CanHeadOfDelegationRespond(MeetingActionItem actionItem, IEnumerable<NationViewModel> includedNations, IEnumerable<NationViewModel> excludedNations)
-        {
-            var canRespond = default(bool);
-            if (IsHeadOfDelegation && actionItem.Deadline >= DateTime.Now)
-            {
-                if (IsEligibleForResponding(actionItem, includedNations, excludedNations))
-                {
-                    canRespond = true;
-                }
-            }
-            return canRespond;
-        }
-
+       
         /// <summary>
         /// Figures out if the Head of Delegation is eligible to respond to the given Action Item. This is completed by looking to see whether
         /// the HoD is included under "All Nations and SCs", or is in the Included Actionees list. Though, if the HoD is in the Excluded Nations
@@ -515,30 +492,85 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>True if </returns>
         private bool IsEligibleForResponding(MeetingActionItem actionItem, IEnumerable<NationViewModel> includedNations, IEnumerable<NationViewModel> excludedNations)
         {
-            var IsEligibleForResponding = default(bool);
-            if (actionItem.All)
+            var targetGroup = actionItem.Meeting.Group;
+            var hasPermission = CurrentUserHasGroupPermission(targetGroup, Permission.MeetingsActionItemResponse);
+            return hasPermission && IsActionOpen(actionItem) && IsBeforeDeadline(actionItem)
+                && UserNationCanView(includedNations, excludedNations, actionItem)
+                && ActionHasOpenMeeting(actionItem);
+            
+        }
+
+        /// <summary>
+        /// Returns a boolean value as to whether included nations can view the document, and excluded cannot.
+        /// </summary>
+        /// <param name="includedNations">List of Included Nations that can view the document</param>
+        /// <param name="excludedNations">List of excluded Nations that cannot view the document</param>
+        /// <param name="item">Action Item that the nation is requesting access to</param>
+        /// <returns>Boolean value as to whether included nations can view the document, and excluded cannot.</returns>
+        private bool UserNationCanView(IEnumerable<NationViewModel> includedNations, IEnumerable<NationViewModel> excludedNations, MeetingActionItem item)
+    {
+
+            bool IsEligibleForResponding = false;
+            var user = GetCurrentLogedInUser();
+            var userNationality = user.CmsUser.GetParticipatingEntity();
+            if (userNationality != null)
             {
-                IsEligibleForResponding = true;
-            }
-            else
-            {
-                foreach (var nation in includedNations)
+                if (item.All)
                 {
-                    if (nation.Abbreviation == DocumentOwner.Abbreviation)
+                    IsEligibleForResponding = true;
+                }
+                else
+                {
+                    foreach (var nation in includedNations)
                     {
-                        IsEligibleForResponding = true;
+                        if (nation.Id == userNationality.Id)
+                        {
+                            IsEligibleForResponding = true;
+                        }
+                    }
+                }
+                foreach (var nation in excludedNations)
+                {
+                    if (nation.Id == userNationality.Id)
+                    {
+                        IsEligibleForResponding = false;
                     }
                 }
             }
-            foreach (var nation in excludedNations)
-            {
-                if (nation.Abbreviation == DocumentOwner.Abbreviation)
-                {
-                    IsEligibleForResponding = false;
-                }
-            }
             return IsEligibleForResponding;
+    }
+
+        /// <summary>
+        /// Return a boolean value as to whether the deadline for the Meeting Action Item is before the current date and time
+        /// </summary>
+        /// <param name="item">Item to determine whether the deadline is before the current date</param>
+        /// <returns>Boolean value as to whether the deadline for the Meeting Action Item is before the current date and time</returns>
+        private bool IsBeforeDeadline(MeetingActionItem item)
+        {
+            return item.Deadline >= DateTime.UtcNow;
         }
+       
+        /// <summary>
+        /// Return a boolean value as to whether the action is currently open
+        /// </summary>
+        /// <param name="item">Action to determine whether is open</param>
+        /// <returns>Boolean value as to whether the action is currently open</returns>
+        private bool IsActionOpen(MeetingActionItem item)
+        {
+            return item.OpenClosed;
+        }
+
+      
+        /// <summary>
+        /// Return a boolean value as to whether the action has an open meeting
+        /// </summary>
+        /// <param name="item">Meeting Action Item to check whether an open meeting exists</param>
+        /// <returns>Boolean value as to wehther the Action has an open meeting</returns>
+        private bool ActionHasOpenMeeting(MeetingActionItem item)
+        {
+            return item.Meeting.Status == Cms.Models.Domain.Enums.MeetingStatus.Open;
+        }
+
 
         /// <summary>
         /// Given a list of nations, return a View Model representation of the data.
@@ -552,7 +584,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 foreach (var nation in nations)
                 {
-                    nationsViewModel.Add(new NationViewModel { Abbreviation = nation.DocumentOwner.Abbreviation, Id = nation.Id });
+                    nationsViewModel.Add(new NationViewModel { Abbreviation = nation.DocumentOwner.Abbreviation, Id = nation.DocumentOwner.Id });
                 }
             }
             return nationsViewModel;

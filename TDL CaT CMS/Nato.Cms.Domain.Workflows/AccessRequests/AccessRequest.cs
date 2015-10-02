@@ -153,6 +153,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public int? AssociatedBodyId { get; set; }
 
         /// <summary>
+        /// The ID of the NATO Agency the request is for.
+        /// </summary>
+        public int? NatoAgencyId { get; set; }
+
+        /// <summary>
         /// The reason the user is requesting access.
         /// </summary>
         public string Reason { get; set; }

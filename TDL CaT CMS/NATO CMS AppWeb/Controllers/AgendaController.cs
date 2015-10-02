@@ -716,7 +716,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
 
-
+        /// <summary>
+        /// Populate and save a report object within the database
+        /// </summary>
+        /// <param name="report">Report object to populate and save</param>
         private void PopulateReport(Report report)
         {
             var agendaSectionHeaders = GetRepository<SectionHeader>()
@@ -736,6 +739,7 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             foreach (var ai in actionItem)
                             {
+                       
                                 var meetingActionItem = new MeetingActionItem()
                                 {
                                     Deadline = ai.Deadline,
@@ -745,7 +749,8 @@ namespace Nato.Cms.App.Web.Controllers
                                     MeetingId = ai.MeetingId,
                                     All = ai.All,
                                     ReportAgendaItemId = agendaItem.Id,
-                                    CarryOver = true
+                                CarryOver = true,
+                                OpenClosed = ai.OpenClosed
                                 };
                                 GetRepository<MeetingActionItem>().Save(meetingActionItem);
                             }
