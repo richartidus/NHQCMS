@@ -290,9 +290,14 @@
 
             jQuery.each(inputsToCheck, function (index, input) {
                 if (input.val() !== "" || input.hasClass("input-validation-error")) {
-                    inputHelpers.showAndRequireInput(input);
+                    inputHelpers.showInput(input);
                 }
             });
+
+            //Extra check to make sure NATO Agency is restored since it is optional but depends on NATO Organisation.
+            if (natoOrganisationInput.val() !== "" || natoOrganisationInput.hasClass("input-validation-error")) {
+                inputHelpers.showInput(natoAgencyInput);
+            }
         }
 
         function bindEventHandlers() {
@@ -367,7 +372,7 @@
             else if (!isNaN(selectedOrganisation)) {
                 loadNatoAgenciesForBody(selectedOrganisation);
                 inputsToHide = [associatedBodyInput];
-                inputHelpers.showAndRequireInput(natoAgencyInput);
+                inputHelpers.showInput(natoAgencyInput);
                 inputHelpers.showAndRequireInput(groupInput);
                 inputHelpers.showAndRequireInput(userTypeInput);
             }
