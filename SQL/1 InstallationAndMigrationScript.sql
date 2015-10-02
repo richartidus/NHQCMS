@@ -457,6 +457,7 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (8, N'MD', 0);
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (9, N'Partners Around the Globe', 0);
 	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (10, N'Originators Choice', 0);
+	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (11, N'None', 0);
 	SET IDENTITY_INSERT [cms].[dbo].[Releasability] OFF;
 	INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (1, 30);
 	INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (4, 30);
@@ -476,6 +477,7 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (8, 6);
 	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (6, 7);
 	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (7, 8);
+	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (11, 1);
 
 	SET IDENTITY_INSERT [cms].[dbo].[FileType] ON
 	INSERT INTO [cms].[dbo].[FileType] ("Id","Extension","Description","ContentType") VALUES

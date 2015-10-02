@@ -422,7 +422,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var fields = file.ListItemAllFields;
             fields["Classification"] = draftRevision.Classification.Name;
-            fields["Releasability"] = draftRevision.Releasability.DisplayName;
+            if (!string.Equals(draftRevision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
+            {
+                fields["Releasability"] = string.Format("Releasable to {0}", draftRevision.Releasability.DisplayName);
+            }
             fields["DocumentDate"] = DateTime.Now.ToString("u");
             fields["DocumentNumber"] = draftRevision.DocumentNumberForRevision;
             fields["Meeting"] = draftRevision.Meeting.Number;
