@@ -5,15 +5,26 @@ namespace Nato.Cms.App.Web.Filters
     /// </summary>
     public enum GroupIdSource
     {
-        GroupId,
-        MeetingId,
+        AccountId,
+        ActionItemId,
+        AgendaItemId,
+        AgendaActionId,
+        AgendaReferenceId,
+        ChangeProposalGroupId,
         ConfigurationItemId,
         ConfigurationItemEditionId,
-        ReportId,
-        MovementId,
-        ActionItemId,
         DocumentId,
-        VotingPeriodId,
-        ChangeProposalGroupId
+        GroupId,
+        MeetingId,
+        MeetingActionItemId,
+        MovementId,
+        ReportId,
+        ReportActionId,
+        ReportAgendaItemId,
+        ReportReferenceId,
+        ReportSectionHeaderId,
+        RevisionId,
+        SectionHeaderId,
+        VotingPeriodId
     }
 }

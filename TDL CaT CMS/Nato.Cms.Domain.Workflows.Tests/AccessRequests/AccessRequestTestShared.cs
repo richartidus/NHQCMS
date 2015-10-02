@@ -10,6 +10,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -39,7 +40,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 State = "Worcestershire",
                 ZipCode = "WR14 3SZ",
                 CountryId = GetSampleNation().Id,
-                UserType = Account.Roles.User,
+                UserType = Role.NatoUser,
                 GroupId = GetSampleGroups()[0].Id,
                 Email = "Ben.Newman@borwell.com",
                 Phone = "441684377980",
@@ -112,7 +113,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             {
                 new Account(1)
                 {
-                    Role = Account.Roles.HeadOfDelegation,
+                    Role = Role.NatoHeadOfDelegation,
                     Group = GetSampleGroups()[0],
                     User = GetSampleUsers()[0],
                     Status = Account.AccountStatus.Activated,
@@ -120,7 +121,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 },
                 new Account(2)
                 {
-                    Role = Account.Roles.Manager,
+                    Role = Role.GroupManager,
                     Group = GetSampleGroups()[0],
                     User = GetSampleUsers()[1],
                     Status = Account.AccountStatus.Activated,
@@ -128,7 +129,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 },
                 new Account(3)
                 {
-                    Role = Account.Roles.Manager,
+                    Role = Role.GroupManager,
                     Group = GetSampleGroups()[1],
                     User = GetSampleUsers()[2],
                     Status = Account.AccountStatus.Activated,

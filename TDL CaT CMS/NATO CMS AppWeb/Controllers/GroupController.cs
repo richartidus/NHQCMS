@@ -21,6 +21,8 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain.Exceptions;
+using Nato.Cms.Common.Helpers;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -314,7 +316,7 @@ namespace Nato.Cms.App.Web.Controllers
             //groupView.DocumentTypes= _repositoryFacade.DocumentTypeRepository.Get().Select(dt => dt).ToList();
 
             var currentUser = GetCurrentUser();
-            groupView.CurrentUserIsManager = currentUser.UserHasRoleInGroup(Account.Roles.Manager, group);
+            groupView.CurrentUserIsManager = currentUser.UserHasRoleInGroup(Role.GroupManager, group);
 
             homeModel = homeGroupRepo.Get(m => m.GroupId == id).FirstOrDefault();
 
@@ -339,7 +341,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupid"></param>
         /// <returns></returns>
         [HttpGet]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.GroupsManage, "groupid")]
         [GroupSideBar("groupId")]
         public ActionResult Edit(int groupid)
         {
@@ -355,7 +357,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model to save to the database</param>
         /// <returns>View with updated model details</returns>
         [HttpPost]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.GroupsManage, "groupid")]
         public ActionResult Edit(HomeGroupViewModel model)
         {
             var homeGroupRepo = GetRepository<HomeGroupModel>();
@@ -380,6 +382,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="linkUrl"></param>
         /// <returns></returns>
         [HttpGet]
+        [RequireGroupPermission(Permission.GroupsManage, "groupID")]
         public PartialViewResult AddLink(string linkText, string linkUrl, int? groupID)
         {
             var model = GetRepository<HomeGroupModel>().Get(m => m.GroupId == groupID).First();
@@ -400,6 +403,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpGet]
+        [RequireGroupPermission(Permission.GroupsManage, "groupID")]
         public PartialViewResult RemoveLink(int linkID, int? groupID)
         {
             GetRepository<HomeGroupLinkModel>().Delete(linkID);
@@ -435,7 +439,7 @@ namespace Nato.Cms.App.Web.Controllers
             var moreUserDetailsAllowed = false;
             var currentUser = GetCurrentUser();
 
-            if (currentUser.SuperUser || GetUserRoleInGroup(currentUser.CmsUser, groupId) == Account.Roles.Manager)
+            if (currentUser.SuperUser || GetUserRoleInGroup(currentUser.CmsUser, groupId) == Role.GroupManager)
             {
                 moreUserDetailsAllowed = true;
             }
@@ -449,7 +453,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="user">The user to check the role of.</param>
         /// <param name="groupId">Database ID of the group the role is for.</param>
         /// <returns>The users role within the group.</returns>
-        private Account.Roles GetUserRoleInGroup(User user, int groupId)
+        private Role GetUserRoleInGroup(User user, int groupId)
         {
             var roleInGroup = GetRepository<Account>().Get(account =>
                 account.User.Id == user.Id
@@ -502,7 +506,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Nation = user.Nationality.Name,
                 Status = user.Status.ToString(),
                 Name = string.Format("{0} {1} {2}", user.NatoRankTitle.Name, user.FirstName, user.LastName),
-                GroupPosition = EnumHelper.GetValueDisplayName<Account.Roles>(groupPosition),
+                GroupPosition = EnumHelper.GetValueDisplayName<Role>(groupPosition),
                 Email = user.Email,
                 Phone = user.Phone,
                 Organisation = user.Organisation,
@@ -519,6 +523,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the account associating the user with the group</param>
         /// <returns></returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.GroupsManage, "id", GroupIdSource.AccountId)]
         public PartialViewResult GetRemoveParticipantModal(int id)
         {
             var viewModel = default(RemoveParticipantViewModel);
@@ -552,6 +557,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model containing data needed to remove </param>
         /// <returns>Result of the action</returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.GroupsManage, "AccountId", GroupIdSource.AccountId)]
         [ValidateAntiForgeryToken]
         public ActionResult RemoveParticipant(RemoveParticipantViewModel model)
         {            
@@ -619,7 +625,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var groupViewModels = GetRepository<Group>().Get()
                 //Where groups have an active manager
-                .Where(group => group.Accounts.Any(account => account.Role == Account.Roles.Manager))
+                .Where(group => group.Accounts.Any(account => account.Role == Role.GroupManager))
                 .Select(group => new JoinGroupListViewModel
                 {
                     Id = group.Id,
@@ -654,7 +660,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     GroupId = group.Id,
                     GroupName = group.Name,
-                    UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute))
+                    UserTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute))
                 };
 
                 result = View("JoinRequest", viewModel);
@@ -739,7 +745,7 @@ namespace Nato.Cms.App.Web.Controllers
             var group = GetRepository<Group>().Get(model.GroupId);
 
             model.GroupName = group.Name;
-            model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
+            model.UserTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
 
             return model;
         }

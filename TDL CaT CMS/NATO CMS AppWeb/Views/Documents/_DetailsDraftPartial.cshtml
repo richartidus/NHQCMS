@@ -1,7 +1,8 @@
 @using Microsoft.SharePoint.Client
 @using Nato.Cms.App.Web.Models.Documents
 @using Nato.Cms.Models.Domain
-@model Nato.Cms.App.Web.Models.Documents.DocumentsDraftViewModel
+@using Nato.Cms.Models.Domain.Enums
+@model DocumentsDraftViewModel
 
 <div id="check-in-modal" class="modal fade">
     <div class="modal-dialog">
@@ -126,7 +127,7 @@
 
                 if (Model.RevisionStatus != RevisionStatus.UnderCollaboration)
                 {
-                    if (Model.UsersRole == Account.Roles.HeadOfDelegation)
+                    if (Model.UsersRole == Role.NatoHeadOfDelegation)
                     {
                         @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..." })
                     }
@@ -142,7 +143,7 @@
                     <span><!-- Empty span to space buttons out. --></span>
                 }
             }
-            else if (Model.RevisionStatus == RevisionStatus.ApprovalPending && Model.UsersRole == Account.Roles.HeadOfDelegation)
+            else if (Model.RevisionStatus == RevisionStatus.ApprovalPending && Model.UsersRole == Role.NatoHeadOfDelegation)
             {
                 <span><!-- Empty span to space buttons out. --></span>
                 @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..." })
