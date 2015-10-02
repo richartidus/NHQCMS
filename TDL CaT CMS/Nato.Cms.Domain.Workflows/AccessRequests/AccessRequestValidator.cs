@@ -58,11 +58,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public const string ERROR_SUPPORTSTAFF_REQUIRED = "Support Staff is required.";
 
         /// <summary>
-        /// Error shown when NATO Agency is required but missing.
-        /// </summary>
-        public const string ERROR_NATOAGENCY_REQUIRED = "NATO Agency is required.";
-
-        /// <summary>
         /// Error shown when Status is not a valid value.
         /// </summary>
         public const string ERROR_STATUS_INVALID = "Status is invalid.";
@@ -173,20 +168,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     ValidateSupportStaffField();
                     break;
                 default:
-                    ValidateNatoAgencyField();
                     ValidateGroupUserTypeFields();
                     break;
-            }
-        }
-
-        /// <summary>
-        /// Validates the NATO Agency field to make sure it is required.
-        /// </summary>
-        private void ValidateNatoAgencyField()
-        {
-            if (m_accessRequest.NatoAgencyId == null)
-            {
-                m_result.AddFieldError(GetFieldName<IAccessRequest, int?>(field => field.NatoAgencyId), ERROR_NATOAGENCY_REQUIRED);
             }
         }
 
