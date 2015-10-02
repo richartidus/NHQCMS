@@ -105,6 +105,7 @@
     <Compile Include="UserService\AspNet\UserProfile.cs" />
     <Compile Include="UserService\Exceptions\GroupAccountNotFoundException.cs" />
     <Compile Include="UserService\Exceptions\GroupAccountExistsException.cs" />
+    <Compile Include="UserService\Exceptions\PasswordRequirementException.cs" />
     <Compile Include="UserService\Exceptions\UserNotLoggedInException.cs" />
     <Compile Include="UserService\SystemUser.cs" />
   </ItemGroup>

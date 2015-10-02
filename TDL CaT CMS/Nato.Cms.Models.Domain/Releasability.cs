@@ -13,6 +13,12 @@ namespace Nato.Cms.Models.Domain
     {
 
         /// <summary>
+        /// The name of the None releasability.
+        /// Used in checks to see if releasability should be added to a document template.
+        /// </summary>
+        public const string NONE_RELEASABILITY_NAME = "None";
+
+        /// <summary>
         /// Member variable for <see cref="Name"/> property
         /// </summary>
         private string m_name = string.Empty;
