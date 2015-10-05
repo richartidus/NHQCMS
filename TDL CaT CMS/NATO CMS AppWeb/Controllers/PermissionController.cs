@@ -75,7 +75,7 @@ namespace Nato.Cms.App.Web.Controllers
             GlobalPermissionsMatrixViewModel viewModel)
         {
             viewModel.PermissionsMatrix.Headers = GetGlobalPermissionMatrixHeaders();
-            viewModel.PermissionsMatrix.Rows = GetGlobalPermissionMatrixRows(viewModel.PermissionsMatrix.Headers);
+            viewModel.PermissionsMatrix.Rows = GetPermissionMatrixRows(viewModel.PermissionsMatrix.Headers);
 
             return viewModel;
         }
@@ -85,7 +85,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="roleColumns">The header columns (roles) of the table.</param>
         /// <returns>Rows of the permission matrix table (all selections set to unchecked).</returns>
-        private IEnumerable<MatrixTableRowEditorModel> GetGlobalPermissionMatrixRows(
+        private IEnumerable<MatrixTableRowEditorModel> GetPermissionMatrixRows(
             Dictionary<int, string> roleColumns)
         {
             var permissionRows = new List<MatrixTableRowEditorModel>();
@@ -152,42 +152,43 @@ namespace Nato.Cms.App.Web.Controllers
             return View("GlobalMatrix", PopulatePermissionsViewModelProperties(model));
         }
 
+        /// <summary>
+        /// Gets a view to override specific permissions for a users account.
+        /// </summary>
+        /// <param name="id">Database ID of the account to grant extra permissions to.</param>
+        /// <returns>View containing permissions matrix for requested account.</returns>
         [HttpGet]
         [RequireGroupPermission(Permission.GroupsManage, "id", GroupIdSource.AccountId)]
         public ActionResult AccountMatrix(int id)
         {
             var account = GetRepository<Account>().Get(id);
-
-            var model = new AccountPermissionsMatrixViewModel();
-            model.PermissionsMatrix.Headers = new Dictionary<int, string>{ { 1, "Enabled" } };
-            model.PermissionsMatrix.Rows = GetGlobalPermissionMatrixRows(model.PermissionsMatrix.Headers);
-
-            var rolePermissions = GetRepository<GlobalPermission>().Get(globalPermission => globalPermission.Role == account.Role);
-            foreach (var rolepermission in rolePermissions)
-            {
-                var matrixItem = model.PermissionsMatrix.AllItems.FirstOrDefault(item =>
-                    item.RowId == (int)rolepermission.Permission &&
-                    item.ColumnId == 1);
-                if (matrixItem != null)
-                {
-                    matrixItem.Checked = true;
-                    matrixItem.Disabled = true;
-                }
-            }
-
-            var existingPermissions = GetRepository<AccountPermission>().Get(accountPermission => accountPermission.Account.Id == id);
-            foreach (var existingPermission in existingPermissions)
-            {
-                var matrixItem = model.PermissionsMatrix.AllItems.FirstOrDefault(item =>
-                    item.RowId == (int)existingPermission.Permission &&
-                    item.ColumnId == 1);
-                if (matrixItem != null)
-                {
-                    matrixItem.Checked = true;
-                }
-            }
+            var model = PopulateAccountPermissionsMatrixViewModel(new AccountPermissionsMatrixViewModel(), account);
 
             return View("AccountMatrix", model);
+        }
+
+        /// <summary>
+        /// Populates the common properties of the account permissions view model.
+        /// </summary>
+        /// <param name="viewModel">The view model to populate.</param>
+        /// <param name="account">The account the view model is for.</param>
+        /// <returns>Populated view model.</returns>
+        private AccountPermissionsMatrixViewModel PopulateAccountPermissionsMatrixViewModel(
+            AccountPermissionsMatrixViewModel viewModel, Account account)
+        {
+            viewModel.PermissionsMatrix.Rows = GetPermissionMatrixRows(viewModel.PermissionsMatrix.Headers);
+
+            var inheritedPermissions = GetRepository<GlobalPermission>()
+                .Get(globalPermission => globalPermission.Role == account.Role)
+                .Select(globalPermission => globalPermission.Permission);
+            viewModel.MarkPermissions(inheritedPermissions, true);
+
+            var existingPermissions = GetRepository<AccountPermission>()
+                .Get(accountPermission => accountPermission.Account.Id == account.Id)
+                .Select(accountPermission => accountPermission.Permission);
+            viewModel.MarkPermissions(existingPermissions, false);
+
+            return viewModel;
         }
     }
 }
