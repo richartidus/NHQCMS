@@ -746,22 +746,23 @@ namespace Nato.Cms.App.Web.Controllers
                     var actionItems = GetRepository<MeetingActionItem>()
                         .Get().Where(mai => mai.AgendaItemId == agendaItem.Id);
 
-                        foreach (var ai in actionItems)
+                        foreach (var actionItem in actionItems)
                         {
                             var meetingActionItem = new MeetingActionItem()
                             {
-                                Deadline = ai.Deadline,
-                                Description = ai.Description,
-                                SilenceProcedure = ai.SilenceProcedure,
-                                ActionItemId = ai.ActionItemId,
-                                MeetingId = ai.MeetingId,
-                                All = ai.All,
+                                Deadline = actionItem.Deadline,
+                                Description = actionItem.Description,
+                                SilenceProcedure = actionItem.SilenceProcedure,
+                                ActionItemId = actionItem.ActionItemId,
+                                MeetingId = actionItem.MeetingId,
+                                All = actionItem.All,
                                 ReportAgendaItemId = agendaItem.Id,
                                 CarryOver = true,
-                                OpenClosed = ai.OpenClosed,
+                                OpenClosed = actionItem.OpenClosed,
                             };
                             GetRepository<MeetingActionItem>().Save(meetingActionItem);
-                            CarryOverRecordOfMeetingActionItemsNations(ai, meetingActionItem);
+                            var agendaNationsHelper = new AgendaNationsHelper(UnitOfWork);
+                            agendaNationsHelper.CarryOverRecordOfMeetingActionItemsNations(actionItem, meetingActionItem);
                         }
 
 
