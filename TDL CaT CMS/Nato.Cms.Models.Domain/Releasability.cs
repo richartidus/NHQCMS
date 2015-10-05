@@ -11,6 +11,7 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class Releasability : DataStoreEntityBase
     {
+
         /// <summary>
         /// The name of the None releasability.
         /// Used in checks to see if releasability should be added to a document template.

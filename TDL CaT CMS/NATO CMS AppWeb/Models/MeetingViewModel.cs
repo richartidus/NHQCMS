@@ -115,5 +115,10 @@ namespace Nato.Cms.App.Web.Models
         /// If true, then the option to open the meeting should be given.
         /// </summary>
         public bool OpenMeeting { get; set; }
+
+        /// <summary>
+        /// Status of the Meeting, i.e. Open, Planned, Closed.
+        /// </summary>
+        public MeetingStatus MeetingStatus { get; set; }
     }
 }
