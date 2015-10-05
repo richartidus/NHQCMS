@@ -203,6 +203,8 @@ namespace Nato.Cms.App.Web.Controllers
                 "Id", "Name");
             }
 
+            model.NatoNations = GetRepository<Community>().GetNatoCommunity().Nations;
+
             return model;
         }
 
