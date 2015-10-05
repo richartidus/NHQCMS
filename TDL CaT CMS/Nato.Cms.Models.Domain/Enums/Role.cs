@@ -16,11 +16,11 @@ namespace Nato.Cms.Models.Domain.Enums
         GroupManager = 1,
 
         [ShowOnRequestAccessPage]
-        [Display(Name = "NATO Head of Delegation")]
+        [Display(Name = "Head of Delegation")]
         NatoHeadOfDelegation = 2,
 
         [ShowOnRequestAccessPage]
-        [Display(Name = "NATO User")]
+        [Display(Name = "User")]
         NatoUser = 3,
 
         [Display(Name = "Limited Head of Delegation")]
