@@ -50,8 +50,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         List<int> meetingNumbersUsed = new List<int>();
 
-        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.ActionItemId)]
-        [GroupSideBar("id", GroupIdSource.ActionItemId)]
+
+        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.MeetingActionItemId)]
+        [GroupSideBar("id", GroupIdSource.MeetingActionItemId)]
         [EnforceManageMeetingReleasability("id")]
         public ActionResult Respond(int id)
         {
