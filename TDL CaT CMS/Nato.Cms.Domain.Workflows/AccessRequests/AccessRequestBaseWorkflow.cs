@@ -290,10 +290,53 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             }
             else
             {
-                role = (Role)request.UserType;
+                role = GetNatoOrLimitedRole(request);
             }
 
             return role;
+        }
+
+        /// <summary>
+        /// Gets the correct NATO or Limited role for an access request.
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        private Role GetNatoOrLimitedRole(IAccessRequest request)
+        {
+            var requestedRole = (Role)request.UserType;
+
+            var nationality = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
+            
+            if (!nationality.Community.IsNatoCommunity)
+            {
+                requestedRole = GetLimitedRole(requestedRole);
+            }
+
+            return requestedRole;
+        }
+
+        /// <summary>
+        /// Gets the limited equivalent of the passed role.
+        /// </summary>
+        /// <param name="natoRole">The NATO role.</param>
+        /// <returns>Limited version of the passed NATO role.</returns>
+        private static Role GetLimitedRole(Role natoRole)
+        {
+            var limitedRole = default(Role);
+
+            switch (natoRole)
+            {
+                case Role.NatoHeadOfDelegation:
+                    limitedRole = Role.LimitedHeadOfDelegation;
+                    break;
+                case Role.NatoUser:
+                    limitedRole = Role.LimitedUser;
+                    break;
+                default:
+                    throw new ArgumentException("The passed role does not have a limited equivalent.");
+            }
+
+            return limitedRole;
         }
 
         /// <summary>
