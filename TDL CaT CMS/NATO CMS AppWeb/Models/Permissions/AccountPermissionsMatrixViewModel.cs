@@ -24,18 +24,18 @@ namespace Nato.Cms.App.Web.Models.Permissions
         /// The permissions matrix editor.
         /// </summary>
         public MatrixTableEditorModel PermissionsMatrix { get; set; }
-        
-        ///// <summary>
-        ///// Gets selected matrix permissions as GlobalPermission domain objects.
-        ///// </summary>
-        //public IEnumerable<GlobalPermission> SelectedGlobalPermissions
-        //{
-        //    get
-        //    {
-        //        return PermissionsMatrix.AllCheckedItems
-        //            .Select(item => new GlobalPermission((Role)item.ColumnId, (Permission)item.RowId));
-        //    }
-        //}
+
+        /// <summary>
+        /// Gets the integer values of selected matrix permissions.
+        /// </summary>
+        public IEnumerable<int> SelectedPermissions
+        {
+            get
+            {
+                return PermissionsMatrix.AllCheckedItems
+                    .Select(item => item.RowId);
+            }
+        }
 
         /// <summary>
         /// Initialises the properties of the view model.
