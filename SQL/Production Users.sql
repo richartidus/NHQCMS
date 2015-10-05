@@ -1,6 +1,6 @@
 USE [CMS]
 GO
-SET IDENTITY_INSERT [dbo].[User] ON 
+SET IDENTITY_INSERT [dbo].[User] ON
 
 GO
 INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], [Email], [AdditionalEmail], [Phone], [NsnDsn], [Fax], [City], [ZipCode], [State], [Nationality_Id], [NatoRankTitle_Id], [AspNetMembershipId], [CreationToken], [SuperUser], [Archived], [Country_Id], [Status], [SubStatus], [AssociatedBody_Id], [AddressLine1], [AddressLine2], [AddressLine3]) VALUES (4, N'Green', N'Simon', N'borwell Ltd', N'Software Engineer', N'simon@borwell.com', N'simon.green@borwell.com', N'441684377980', NULL, NULL, N'Malvern', N'WR14 3SZ', N'Worcestershire', 28, 1, N'ed04451d-0b1a-4e58-98cc-d7ac0ff631dc', NULL, 1, 0, 28, 3, NULL, NULL, N'Unit 32', N'Malvern Hills Science Park', N'Geraldine Road')
@@ -13,7 +13,7 @@ INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], 
 GO
 INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], [Email], [AdditionalEmail], [Phone], [NsnDsn], [Fax], [City], [ZipCode], [State], [Nationality_Id], [NatoRankTitle_Id], [AspNetMembershipId], [CreationToken], [SuperUser], [Archived], [Country_Id], [Status], [SubStatus], [AssociatedBody_Id], [AddressLine1], [AddressLine2], [AddressLine3]) VALUES (39, N'Stylianou', N'Chris', N'borwell Ltd.', N'Software Engineer', N'chris@borwell.com', NULL, N'441684377980', NULL, NULL, N'Malvern', N'WR14 3SZ', N'Worcestershire', 28, 1, N'548096fe-01f3-485b-9736-397fd2b3c393', NULL, 1, 0, 28, 3, NULL, NULL, N'Unit 32', N'Malvern Hills Science Park', N'Geraldine Road')
 GO
-INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], [Email], [AdditionalEmail], [Phone], [NsnDsn], [Fax], [City], [ZipCode], [State], [Nationality_Id], [NatoRankTitle_Id], [AspNetMembershipId], [CreationToken], [SuperUser], [Archived], [Country_Id], [Status], [SubStatus], [AssociatedBody_Id], [AddressLine1], [AddressLine2], [AddressLine3]) VALUES (40, N'SuperUser', N'New', N'Data Link Support Staff', N'Staff Officer TDL', N'kernchen.andreas@hq.nato.int', N'andreaskernchen@yahoo.de', N'3227075433', N'254 5433', NULL, N'Brussels', N'B-1110', NULL, 2, 41, N'725339ed-04a2-4693-a18c-0235e56e71f6', NULL, 1, 0, 3, 2, 0, 308, N'NHQC3S', N'NATO HQ', N'Boulevard Leopold III')
+INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], [Email], [AdditionalEmail], [Phone], [NsnDsn], [Fax], [City], [ZipCode], [State], [Nationality_Id], [NatoRankTitle_Id], [AspNetMembershipId], [CreationToken], [SuperUser], [Archived], [Country_Id], [Status], [SubStatus], [AssociatedBody_Id], [AddressLine1], [AddressLine2], [AddressLine3]) VALUES (40, N'SuperUser', N'New', N'NHQC3S', N'Staff Officer TDL', N'kernchen.andreas@hq.nato.int', N'andreaskernchen@yahoo.de', N'3227075433', N'254 5433', NULL, N'Brussels', N'B-1110', NULL, 2, 41, N'725339ed-04a2-4693-a18c-0235e56e71f6', NULL, 1, 0, 3, 2, 0, 308, N'NHQC3S', N'NATO HQ', N'Boulevard Leopold III')
 GO
 INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], [Email], [AdditionalEmail], [Phone], [NsnDsn], [Fax], [City], [ZipCode], [State], [Nationality_Id], [NatoRankTitle_Id], [AspNetMembershipId], [CreationToken], [SuperUser], [Archived], [Country_Id], [Status], [SubStatus], [AssociatedBody_Id], [AddressLine1], [AddressLine2], [AddressLine3]) VALUES (41, N'Germanho', N'Dieter', N'BAAINBw', N'Boss of TDL', N'zsfgzsdgfsfg@zsdfgsfgwer-344uity.jh', N'kernchen.andreas@hq.nato.int', N'0245254152', NULL, NULL, N'Lahnstein', N'52511', NULL, 10, 41, N'ffe679ec-0bde-4b5d-8d53-51cf808eecc2', NULL, 0, 0, 10, 0, NULL, NULL, N'Deines Bruchmüller Kaserne', N'Hermsdorfer Str. 2', NULL)
 GO
@@ -51,9 +51,23 @@ INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], 
 GO
 INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], [Email], [AdditionalEmail], [Phone], [NsnDsn], [Fax], [City], [ZipCode], [State], [Nationality_Id], [NatoRankTitle_Id], [AspNetMembershipId], [CreationToken], [SuperUser], [Archived], [Country_Id], [Status], [SubStatus], [AssociatedBody_Id], [AddressLine1], [AddressLine2], [AddressLine3]) VALUES (64, N'DNKHO', N'Ditsche', N'MoD Denmark', N'Chief TDL', N'rrgarfafasfaf@arferfgergbjg.kd', N'andreaskernchen@yahoo.de', N'35252488155', NULL, NULL, N'Kopennhagen', N'dk-345345', NULL, 7, 63, NULL, NULL, 0, 0, 7, 0, NULL, NULL, N'Here and There', N'Humptitu', NULL)
 GO
+INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], [Email], [AdditionalEmail], [Phone], [NsnDsn], [Fax], [City], [ZipCode], [State], [Nationality_Id], [NatoRankTitle_Id], [AspNetMembershipId], [CreationToken], [SuperUser], [Archived], [Country_Id], [Status], [SubStatus], [AssociatedBody_Id], [AddressLine1], [AddressLine2], [AddressLine3]) VALUES (65, N'Reincke', N'Dirk', N'XML Support Staff', N'SO/Operations', N'reincke.dirk@hq.nato.int', NULL, N'3227075129', NULL, NULL, N'Brussels', N'1100', NULL, 19, 63, N'0171ca81-ddb7-4ca9-8351-ec1db59a1dca', NULL, 0, 0, 3, 2, 0, 311, N'Boulevard Leopold III, 39', NULL, NULL)
+GO
+INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], [Email], [AdditionalEmail], [Phone], [NsnDsn], [Fax], [City], [ZipCode], [State], [Nationality_Id], [NatoRankTitle_Id], [AspNetMembershipId], [CreationToken], [SuperUser], [Archived], [Country_Id], [Status], [SubStatus], [AssociatedBody_Id], [AddressLine1], [AddressLine2], [AddressLine3]) VALUES (66, N'Explore', N'Rudi', N'SpA CaT Support Staff', N'SO Explorer', N'ASDfsdfasdf@asdfasdf.lp', N'kernchen.andreas@hq.naot.int', N'3227075433', NULL, NULL, N'Brussels', N'B-1110', NULL, 10, 52, NULL, N'H3gum8GCUEij6OP2mUNEQw==', 0, 0, 3, 2, 0, 330, N'NHQC3S', N'NATO HQ', N'Boulevard Leopold III')
+GO
+INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], [Email], [AdditionalEmail], [Phone], [NsnDsn], [Fax], [City], [ZipCode], [State], [Nationality_Id], [NatoRankTitle_Id], [AspNetMembershipId], [CreationToken], [SuperUser], [Archived], [Country_Id], [Status], [SubStatus], [AssociatedBody_Id], [AddressLine1], [AddressLine2], [AddressLine3]) VALUES (67, N'Explorer', N'Norbert', N'SpA CaT Support Staff', N'SO Explorer', N'sdfzdfgzdfgzdfgdzfg@asfesrgtwerlas.we', N'kernchen.andreas@hq.nato.int', N'3227075433', NULL, NULL, N'Brussels', N'B-1110', NULL, 10, 52, N'0bc7c1ec-99fe-4d09-8ff3-bfcb620bd5ad', NULL, 0, 0, 3, 2, 0, 330, N'NHQC3S', N'NATO HQ', N'Boulevard Leopold III')
+GO
+INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], [Email], [AdditionalEmail], [Phone], [NsnDsn], [Fax], [City], [ZipCode], [State], [Nationality_Id], [NatoRankTitle_Id], [AspNetMembershipId], [CreationToken], [SuperUser], [Archived], [Country_Id], [Status], [SubStatus], [AssociatedBody_Id], [AddressLine1], [AddressLine2], [AddressLine3]) VALUES (68, N'Smith', N'John', N'borwell Ltd.', N'Tester', N'szfgzsrgfsdrgrgrg@asdfadfadf.rx', N'kernchen.andreas@hq.nato.int', N'441684377980', NULL, NULL, N'Malvern', N'WR14 3SZ', N'Worcestershire', 28, 1, N'd9539ad7-977e-444b-9902-c7ecd17f4183', NULL, 0, 0, 28, 3, NULL, NULL, N'Malvern Hills Science Park', N'Unit 32', N'Geraldine Road')
+GO
+INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], [Email], [AdditionalEmail], [Phone], [NsnDsn], [Fax], [City], [ZipCode], [State], [Nationality_Id], [NatoRankTitle_Id], [AspNetMembershipId], [CreationToken], [SuperUser], [Archived], [Country_Id], [Status], [SubStatus], [AssociatedBody_Id], [AddressLine1], [AddressLine2], [AddressLine3]) VALUES (74, N'XMLSHO', N'Dieter', N'XML Support Staff', N'SO XML', N'asdadsfasfdadsfd@aefdawefd.tx', N'kernchen.andreas@yahoo.de', N'32278678', NULL, NULL, N'Brusaselks', N'3423432', NULL, 6, 52, NULL, NULL, 0, 0, 6, 2, 0, NULL, N'Test', NULL, NULL)
+GO
+INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], [Email], [AdditionalEmail], [Phone], [NsnDsn], [Fax], [City], [ZipCode], [State], [Nationality_Id], [NatoRankTitle_Id], [AspNetMembershipId], [CreationToken], [SuperUser], [Archived], [Country_Id], [Status], [SubStatus], [AssociatedBody_Id], [AddressLine1], [AddressLine2], [AddressLine3]) VALUES (75, N'MTFMG', N'Rudi', N'MTF CaT Support Staff', N'SO MTF', N'sdfgsdrgxdtgh.sdtghsdtgh@dfgdghdth.cq', N'kocabas.fahri@hq.nato.int', N'3227075487687', NULL, NULL, N'bru', N'545865', NULL, 14, 45, N'3f5e9ab4-97ea-4f74-abb1-dcebf741df43', NULL, 0, 0, 43, 2, 0, 318, N'twest', NULL, NULL)
+GO
+INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], [Email], [AdditionalEmail], [Phone], [NsnDsn], [Fax], [City], [ZipCode], [State], [Nationality_Id], [NatoRankTitle_Id], [AspNetMembershipId], [CreationToken], [SuperUser], [Archived], [Country_Id], [Status], [SubStatus], [AssociatedBody_Id], [AddressLine1], [AddressLine2], [AddressLine3]) VALUES (76, N'ADMI', N'Norbert', N'NAVWAR CaT Support Staff', N'So Admin', N'sdfsdfaasrgfasdrgt@sdtwart.rr', N'kernchen.andreas@hq.nato.int', N'63258621855', NULL, NULL, N'Test', N'w3452345', NULL, 29, 58, NULL, N'jsV/tmuy4E6zVeHUH+uqOg==', 0, 0, 9, 2, 0, 327, N'Test', NULL, NULL)
+GO
 SET IDENTITY_INSERT [dbo].[User] OFF
 GO
-SET IDENTITY_INSERT [dbo].[Account] ON 
+SET IDENTITY_INSERT [dbo].[Account] ON
 
 GO
 INSERT [dbo].[Account] ([Id], [Role], [GroupId], [UserId], [Status], [Archived], [Approved], [Activated], [RecieveEmailNotifications], [RequestReason]) VALUES (1, 1, 3, 4, 3, 0, 1, 1, 1, NULL)
@@ -105,6 +119,34 @@ GO
 INSERT [dbo].[Account] ([Id], [Role], [GroupId], [UserId], [Status], [Archived], [Approved], [Activated], [RecieveEmailNotifications], [RequestReason]) VALUES (75, 2, 3, 63, 3, 0, 0, 1, 1, NULL)
 GO
 INSERT [dbo].[Account] ([Id], [Role], [GroupId], [UserId], [Status], [Archived], [Approved], [Activated], [RecieveEmailNotifications], [RequestReason]) VALUES (76, 2, 3, 64, 0, 0, 0, 0, 1, N'Test')
+GO
+INSERT [dbo].[Account] ([Id], [Role], [GroupId], [UserId], [Status], [Archived], [Approved], [Activated], [RecieveEmailNotifications], [RequestReason]) VALUES (77, 2, 3, 49, 3, 0, 0, 1, 1, NULL)
+GO
+INSERT [dbo].[Account] ([Id], [Role], [GroupId], [UserId], [Status], [Archived], [Approved], [Activated], [RecieveEmailNotifications], [RequestReason]) VALUES (78, 1, 14, 65, 3, 0, 0, 1, 1, NULL)
+GO
+INSERT [dbo].[Account] ([Id], [Role], [GroupId], [UserId], [Status], [Archived], [Approved], [Activated], [RecieveEmailNotifications], [RequestReason]) VALUES (79, 2, 14, 52, 3, 0, 0, 1, 1, NULL)
+GO
+INSERT [dbo].[Account] ([Id], [Role], [GroupId], [UserId], [Status], [Archived], [Approved], [Activated], [RecieveEmailNotifications], [RequestReason]) VALUES (80, 1, 33, 66, 2, 0, 0, 1, 1, NULL)
+GO
+INSERT [dbo].[Account] ([Id], [Role], [GroupId], [UserId], [Status], [Archived], [Approved], [Activated], [RecieveEmailNotifications], [RequestReason]) VALUES (81, 1, 33, 67, 3, 0, 0, 1, 1, NULL)
+GO
+INSERT [dbo].[Account] ([Id], [Role], [GroupId], [UserId], [Status], [Archived], [Approved], [Activated], [RecieveEmailNotifications], [RequestReason]) VALUES (82, 3, 14, 40, 0, 0, 0, 0, 1, N'staff officer')
+GO
+INSERT [dbo].[Account] ([Id], [Role], [GroupId], [UserId], [Status], [Archived], [Approved], [Activated], [RecieveEmailNotifications], [RequestReason]) VALUES (83, 1, 14, 4, 3, 0, 1, 1, 1, NULL)
+GO
+INSERT [dbo].[Account] ([Id], [Role], [GroupId], [UserId], [Status], [Archived], [Approved], [Activated], [RecieveEmailNotifications], [RequestReason]) VALUES (84, 1, 15, 4, 3, 0, 1, 1, 1, NULL)
+GO
+INSERT [dbo].[Account] ([Id], [Role], [GroupId], [UserId], [Status], [Archived], [Approved], [Activated], [RecieveEmailNotifications], [RequestReason]) VALUES (85, 2, 3, 68, 3, 0, 0, 1, 1, NULL)
+GO
+INSERT [dbo].[Account] ([Id], [Role], [GroupId], [UserId], [Status], [Archived], [Approved], [Activated], [RecieveEmailNotifications], [RequestReason]) VALUES (87, 1, 14, 74, 1, 0, 0, 0, 1, N'test')
+GO
+INSERT [dbo].[Account] ([Id], [Role], [GroupId], [UserId], [Status], [Archived], [Approved], [Activated], [RecieveEmailNotifications], [RequestReason]) VALUES (88, 3, 20, 40, 3, 0, 0, 1, 1, NULL)
+GO
+INSERT [dbo].[Account] ([Id], [Role], [GroupId], [UserId], [Status], [Archived], [Approved], [Activated], [RecieveEmailNotifications], [RequestReason]) VALUES (89, 1, 21, 75, 3, 0, 0, 1, 1, NULL)
+GO
+INSERT [dbo].[Account] ([Id], [Role], [GroupId], [UserId], [Status], [Archived], [Approved], [Activated], [RecieveEmailNotifications], [RequestReason]) VALUES (90, 3, 3, 75, 3, 0, 0, 1, 1, NULL)
+GO
+INSERT [dbo].[Account] ([Id], [Role], [GroupId], [UserId], [Status], [Archived], [Approved], [Activated], [RecieveEmailNotifications], [RequestReason]) VALUES (91, 1, 30, 76, 2, 0, 0, 1, 1, NULL)
 GO
 SET IDENTITY_INSERT [dbo].[Account] OFF
 GO
