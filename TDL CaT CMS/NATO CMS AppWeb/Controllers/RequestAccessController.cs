@@ -1,7 +1,6 @@
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Services;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using System;
@@ -16,6 +15,7 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Models.Domain.Enums;
 using CmsUser = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -30,20 +30,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for working with URLs.
         /// </summary>
-        private readonly IUrlService m_urlService = default(IUrlService);
+        private readonly IUrlService m_urlService;
 
         /// <summary>
         /// Handler to use for sending emails.
         /// </summary>
-        private readonly IMailHandler m_mailHandler = default(IMailHandler);
+        private readonly IMailHandler m_mailHandler;
 
         /// <summary>
         /// Create a new RequestAccessController and set repository members.
         /// </summary>
+        /// <param name="logger">Service for adding log entries.</param>
         /// <param name="unitOfWork">Repositories to use for data access.</param>
+        /// <param name="membershipService">Service to use when working with ASP.NET membership.</param>
+        /// <param name="profileService">Service to use when accessing ASP.NET profile data.</param>
         /// <param name="urlService">Service to create system specific URLs.</param>
         /// <param name="mailHandler">Service for sending messages to users.</param>
-        /// <param name="logger">Service for adding log entries.</param>
         public RequestAccessController(
             ILogger logger, UnitOfWork unitOfWork,
             IMembershipService membershipService, IProfileService profileService,
@@ -175,8 +177,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>AccessRequestViewModel with populated SelectLists.</returns>
         private AccessRequestViewModel GetModelWithPopulatedSelectLists(AccessRequestViewModel model)
         {
-            model.Groups = new SelectList(GetRepository<Group>().Get(group => group.Accounts.Any(account => account.Role == Account.Roles.Manager && account.Status == Account.AccountStatus.Activated)).OrderBy(group => group.Name), "Id", "Name");
-            model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
+            model.Groups = new SelectList(GetRepository<Group>().Get(group => group.Accounts.Any(account => account.Role == Role.GroupManager && account.Status == Account.AccountStatus.Activated)).OrderBy(group => group.Name), "Id", "Name");
+            model.UserTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
 
             model.Titles = new SelectList(GetRepository<NatoRankTitle>().Get()
                 .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Title)
@@ -191,6 +193,15 @@ namespace Nato.Cms.App.Web.Controllers
             model.SupportStaffs = new SelectList(GetRepository<SupportStaff>().Get()
                 .OrderBy(supportStaff => supportStaff.Name), "Id", "Name");
 
+            model.NatoAgencies = new SelectList(new List<SelectListItem>());
+            if (model.OrganisationId != null)
+            {
+                model.NatoAgencies = new SelectList(GetRepository<NatoAgency>()
+                    .Get(agency => agency.SeniorNatoBody.Id == model.OrganisationId)
+                    .OrderBy(natoAgency => natoAgency.Name),
+                "Id", "Name");
+            }
+
             return model;
         }
 
@@ -202,9 +213,48 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var organisations = GetRepository<NatoBody>().Get().ToList();
             organisations.Add(new NatoBody("NHQC3S", (int)CmsUser.NatoOrganisations.NHQC3S));
-            organisations.OrderBy(natoBody => natoBody.Name);
+            organisations = organisations.OrderBy(natoBody => natoBody.Name).ToList();
 
             return organisations;
+        }
+
+        /// <summary>
+        /// Gets a list of NATO Agencies associated with a senior NATO body.
+        /// </summary>
+        /// <param name="id">The database ID of the NATO organisation.</param>
+        /// <returns>JSON of associated NATO agencies.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public JsonResult GetAssociatedAgencies(int id)
+        {
+            var result = default(JsonResult);
+
+            var associatedAgencies = GetRepository<NatoAgency>().Get(agency => agency.SeniorNatoBody.Id == id).ToList();
+
+            if (!associatedAgencies.Any())
+            {
+                var errorModel = new ErrorAlertView
+                {
+                    Title = "No Associated Agencies",
+                    Description = "No associated agencies could be found for the selected NATO body."
+                };
+
+                result = errorModel.ErrorJsonResult;
+            }
+            else
+            {
+                var container = new JsonContainer
+                {
+                    Success = true,
+                    Values = associatedAgencies
+                        .Select(agency => new { agency.Id, agency.Name })
+                        .OrderBy(agency => agency.Name)
+                };
+
+                result = Json(container);
+            }
+
+            return result;
         }
     }
 }

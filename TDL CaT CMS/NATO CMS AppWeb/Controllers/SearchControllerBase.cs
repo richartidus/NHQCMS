@@ -1,11 +1,8 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
-using DocumentFormat.OpenXml.Office.Excel;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
@@ -45,12 +42,20 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
+        /// Method that runs before actions run.
+        /// Should have permission attributes or code that checks the user has permission for the type of search.
+        /// </summary>
+        protected abstract void PermissionCheck(int groupId);
+
+        /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>
        [GroupSideBar("groupId")]
-        public ActionResult Search(int groupId)
+        public  ActionResult Search(int groupId)
         {
+            PermissionCheck(groupId);
+            
             SetGroup(groupId);
             BuildViewModel();
             return View(MainSearchViewName,ViewModel);
@@ -135,6 +140,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public PartialViewResult GetResults(TViewModel criteria)
         {
+            PermissionCheck(criteria.GroupId);
+
             ViewModel = criteria;
             SetGroup(criteria.GroupId);
             

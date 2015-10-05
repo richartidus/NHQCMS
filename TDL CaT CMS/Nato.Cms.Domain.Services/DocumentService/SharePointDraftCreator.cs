@@ -87,11 +87,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var sharePointFileHandler = new SharePointFileHandler(m_context);
             var sharePointFile = sharePointFileHandler.StoreFileInList(draftsList, m_fileName, m_stream);
             
-            sharePointFile.CheckOut();
-
             var fields = sharePointFile.ListItemAllFields;
             fields["Classification"] = m_revision.Classification.Name;
-            fields["Releasability"]  = m_revision.Releasability.DisplayName;
+            if (!string.Equals(m_revision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
+            {
+                fields["Releasability"] = string.Format("Releasable to {0}", m_revision.Releasability.DisplayName);
+            }
             fields["DocumentDate"]   = DateTime.Now.ToString("u");
             fields["DocumentNumber"] = m_revision.DocumentNumberForRevision;
             fields["Meeting"]        = m_revision.Meeting.Number;
@@ -100,6 +101,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
             fields["DocumentGroup"]  = m_revision.Meeting.Group.DocumentPrefix;
             fields["Title"]          = m_revision.Document.Title;
             fields.Update();
+            m_context.ExecuteQuery();
+
+            sharePointFile.CheckOut();
             m_context.ExecuteQuery();
 
             return sharePointFile;

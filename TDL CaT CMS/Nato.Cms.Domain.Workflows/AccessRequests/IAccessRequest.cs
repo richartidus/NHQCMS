@@ -1,4 +1,5 @@
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -28,6 +29,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         int? AssociatedBodyId { get; set; }
 
         /// <summary>
+        /// Database ID of the NATO Agency the request is for.
+        /// </summary>
+        int? NatoAgencyId { get; set; }
+
+        /// <summary>
         /// Database ID of the group the request to join is for.
         /// </summary>
         int? GroupId { get; set; }
@@ -35,7 +41,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Role the user is requesting within the group.
         /// </summary>
-        Account.Roles? UserType { get; set; }
+        Role? UserType { get; set; }
 
         /// <summary>
         /// Database ID of the users rank.

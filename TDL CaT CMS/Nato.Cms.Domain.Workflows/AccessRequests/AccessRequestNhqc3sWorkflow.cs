@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.Remoting.Messaging;
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -19,6 +18,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Creates a new work flow to handle access requests for NHQC3S users.
         /// </summary>
+        /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         /// <param name="urlService">Service for working with URLs.</param>
         /// <param name="mailHandler">Handler to use to send email.</param>
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
@@ -76,7 +76,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         private IEnumerable<Account> GetActiveSuperUserAccounts()
         {
             var accounts = UnitOfWork.GetRepository<Account>().Get(account =>
-                account.User.SuperUser == true
+                account.User.SuperUser
                 && account.Status == Account.AccountStatus.Activated);
 
             return accounts;
@@ -94,7 +94,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             var accounts = UnitOfWork.GetRepository<Account>().Get(account =>
                 account.Group.Id == group.Id
                 && account.User.AssociatedBody.Id == supportStaff.Id
-                && account.Role == Account.Roles.Manager
+                && account.Role == Role.GroupManager
                 && account.Status == Account.AccountStatus.Activated);
 
             return accounts;
@@ -115,7 +115,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="invoker">Only here to match signature of overridden method.</param>
         /// <param name="actualRole">Only here to match signature of overridden method.</param>
-        public override void Approve(User invoker, Account.Roles actualRole)
+        public override void Approve(User invoker, Role actualRole)
         {
             throw new InvalidOperationException("Requests to NHQC3S cannot be approved, only activated.");
         }
@@ -125,7 +125,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
         /// <param name="actualRole">Only here to match signature of overridden method.</param>
-        public override void Activate(User invoker, Account.Roles? actualRole = null)
+        public override void Activate(User invoker, Role? actualRole = null)
         {
             CheckInvokerCanPerformAction(invoker);
             CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
@@ -157,7 +157,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Saves the accounts in the database
         /// </summary>
         /// <param name="accounts">Accounts to save</param>
-        private void SaveAccounts(List<Models.Domain.Account> accounts)
+        private void SaveAccounts(List<Account> accounts)
         {
             var accountRepository = UnitOfWork.GetRepository<Account>();
 
@@ -195,11 +195,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 {
                     User = User,
                     Group = group,
-                    Role = Account.Roles.Manager,
-                    Status = Models.Domain.Account.AccountStatus.AwaitingSupportStaffActivation,
+                    Role = Role.GroupManager,
+                    Status = Account.AccountStatus.AwaitingSupportStaffActivation,
                     RecieveEmailNotifications = true,
                     Approved = true
-                }; ;
+                };
                 supportStaffGroupAccounts.Add(account);
             }
         }

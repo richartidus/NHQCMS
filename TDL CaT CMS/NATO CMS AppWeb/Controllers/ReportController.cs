@@ -13,6 +13,7 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -42,7 +43,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns> Returns the Report's Index.cshtml view.</returns>
         [GroupSideBar("id", GroupIdSource.ReportId)]
-        [RequireUserInGroup("id", GroupIdSource.ReportId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.ReportId)]
         [EnforceManageMeetingReleasability("id")]
         public ActionResult Index(int id)
         {
@@ -109,6 +110,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingId">The Unique Identifier of the meeting to return data for.</param>
         /// <returns>A JSON object representation of the related section headers.</returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.ReportId)]
         public JsonResult GetReportSectionHeaders(ReportViewModel reportViewModel)
         {
             var report = GetReportWithSectionHeaders(reportViewModel.Id);
@@ -122,6 +124,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="reportSectionHeaderViewModel">Data from the view containing the new Section Header</param>
         /// <returns>JSON success/fail.</returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "ReportId", GroupIdSource.ReportId)]
         public JsonResult SaveReportSectionHeader(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
         {
             return SaveSectionHeader(reportSectionHeaderViewModel);
@@ -133,6 +136,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="reportAgendaItemViewModel">Data from the view, this is converted to a Domain Model.</param>
         /// <returns>Returns a JSON result containing the successfulness of the transaction</returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "SectionHeaderId", GroupIdSource.ReportSectionHeaderId)]
         public JsonResult SaveReportAgendaItem(ReportAgendaItemViewModel reportAgendaItemViewModel)
         {
             return SaveAgendaItem(reportAgendaItemViewModel);
@@ -324,6 +328,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Id of the Section Header from the view.</param>
         /// <returns>List of View Model Agenda Items.</returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.ReportSectionHeaderId)]
         public JsonResult GetAgendaItems(ReportSectionHeaderViewModel viewModel)
         {
             var agendaItems = default(IEnumerable<ReportAgendaItemViewModel>);
@@ -372,6 +377,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"></param>
         /// <returns></returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "AgendaId", GroupIdSource.ReportAgendaItemId)]
         public JsonResult GetExistingReferences(ReportReferencesViewModel viewModel)
         {
             var viewModelRefernces = new List<ReportReferencesViewModel>();
@@ -418,6 +424,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"></param>
         /// <returns>JSON success/fail and if the reference already exists.</returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "AgendaId", GroupIdSource.ReportAgendaItemId)]
         public JsonResult SaveAgendaReference(ReportReferencesViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
@@ -465,6 +472,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel"></param>
         /// <returns>JSON representation of the list of Actions.</returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.ReportAgendaItemId)]
         public JsonResult GetReportActions(ReportAgendaItemViewModel viewModel)
         {
             var actionsDomainModel = GetRepository<ReportAction>()
@@ -504,6 +512,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"></param>
         /// <returns>Contains the successfulness of the action.</returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "ReportAgendaItemId", GroupIdSource.ReportAgendaItemId)]
         public JsonResult SaveReportAction(ReportActionsViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
@@ -544,6 +553,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"></param>
         /// <returns></returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.ReportReferenceId)]
         public JsonResult DecreaseReferencePosition(ReportReferencesViewModel viewModel)
         {
             var minimumOrderValue = 1;
@@ -576,6 +586,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.ReportActionId)]
         public JsonResult DecreaseActionPosition(ReportActionsViewModel viewModel)
         {
             var minimumOrderValue = 1;
@@ -614,6 +625,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"></param>
         /// <returns></returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.ReportReferenceId)]
         public JsonResult IncreaseReferencePosition(ReportReferencesViewModel viewModel)
         {
             var incrementValue = 1;
@@ -637,6 +649,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.ReportActionId)]
         public JsonResult IncreaseActionPosition(ReportActionsViewModel viewModel)
         {
             var incrementValue = 1;
@@ -665,6 +678,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"></param>
         /// <returns></returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.ReportReferenceId)]
         public JsonResult StrikeReference(StrikeThroughViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
@@ -703,6 +717,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"></param>
         /// <returns></returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.ReportActionId)]
         public JsonResult StrikeAction(StrikeThroughViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
@@ -729,6 +744,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id"></param>
         /// <param name="setting"></param>
         /// <returns></returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.ReportActionId)]
         private ReportAction MarkActionAsStrikedThrough(int id, bool setting)
         {
             var action = GetRepository<ReportAction>()
@@ -745,6 +761,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"></param>
         /// <returns></returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.ReportAgendaItemId)]
         public JsonResult StrikeAgendaItem(StrikeThroughViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
@@ -929,6 +946,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"></param>
         /// <returns></returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.ReportSectionHeaderId)]
         public JsonResult StrikeSectionHeader(StrikeThroughViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
@@ -982,6 +1000,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// ensure that this item is moved over to the next Agenda.
         /// </summary>
         /// <param name="id">The Id of the Section Header to set the bit for.</param>
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.ReportSectionHeaderId)]        
         public JsonResult AddMeetingSectionHeaderToNextAgenda(int id, bool set)
         {
             var saveResult = new SaveResultViewModel();
@@ -1007,6 +1026,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// ensure that this item is moved over to the next Agenda.
         /// </summary>
         /// <param name="id">The Id of the Section Header to set the bit for.</param>
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.ReportAgendaItemId)]
         public JsonResult AddMeetingAgendaItemToNextAgenda(int id, bool set)
         {
             var saveResult = new SaveResultViewModel();
@@ -1029,6 +1049,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// ensure that this item is moved over to the next Agenda.
         /// </summary>
         /// <param name="id">The Id of the Section Header to set the bit for.</param>
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.ReportActionId)]
         public JsonResult AddMeetingActionToNextAgenda(int id, bool set)
         {
             var saveResult = new SaveResultViewModel();

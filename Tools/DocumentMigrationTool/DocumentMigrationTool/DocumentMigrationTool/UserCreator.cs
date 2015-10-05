@@ -3,6 +3,7 @@ using System.Linq;
 using System.Web.Security;
 using Nato.Cms.Models.Domain;
 using System.Configuration;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace DocumentMigrationTool
 {
@@ -75,7 +76,7 @@ namespace DocumentMigrationTool
                     Activated = true,
                     User = cmsUser,
                     Group = Repositories.GetRepository<Group>().Get(group => group.Name == "TDL CaT").First(),
-                    Role = Account.Roles.Manager,
+                    Role = Role.GroupManager,
                     Status = Account.AccountStatus.Activated
                 };
                 Repositories.GetRepository<Account>().Save(account);

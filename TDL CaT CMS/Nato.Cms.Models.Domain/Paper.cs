@@ -1,4 +1,4 @@
-using System.Linq;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.Models.Domain
@@ -58,6 +58,62 @@ namespace Nato.Cms.Models.Domain
         private bool NewRevisionMeetingSameAsRevisionZero(Meeting meetingToBeRaisedAt)
         {
             return meetingToBeRaisedAt.Equals(GetRevision(0).Meeting);
+        }
+
+        /// <summary>
+        /// The permission required to view a papers metadata.
+        /// </summary>
+        public override Permission ViewPublishedMetadataPermission
+        {
+            get { return Permission.DocumentsViewMetadata; }
+        }
+
+        /// <summary>
+        /// The permission required to raise a new revision.
+        /// </summary>
+        public override Permission NewRevisionPermission
+        {
+            get { return Permission.DocumentsRaiseNewRevision; }
+        }
+
+        /// <summary>
+        /// The permission required to check out/in a draft revision.
+        /// </summary>
+        public override Permission CheckOutInDraftPermission
+        {
+            get { return Permission.DocumentsCheckOutInDraft; }
+        }
+
+        /// <summary>
+        /// The permission required to view draft revisions.
+        /// </summary>
+        public override Permission ViewDraftPermission
+        {
+            get { return Permission.DocumentsViewDraftDocuments; }
+        }
+
+        /// <summary>
+        /// The permission required to view published documents.
+        /// </summary>
+        public override Permission ViewPublishedRevisionPermission
+        {
+            get { return Permission.DocumentsViewPublishedDocuments; }
+        }
+
+        /// <summary>
+        /// The permission required to request a draft to be published.
+        /// </summary>
+        public override Permission RequestPublishPermission
+        {
+            get { return Permission.DocumentsRequestPublish; }
+        }
+
+        /// <summary>
+        /// The permission required to publish or reject draft documents.
+        /// </summary>
+        public override Permission PublishRejectPermission
+        {
+            get { return Permission.DocumentsPublishReject; }
         }
 
         /// <summary>

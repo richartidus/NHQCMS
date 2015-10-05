@@ -5,7 +5,6 @@
        Name="Releasability"
        DisplayName="Releasability"
        Type="Text"
-       Required="TRUE"
        Group="NATO CMS Columns"
        SourceID="http://schemas.microsoft.com/sharepoint/v3">
   </Field>

@@ -1,3 +1,4 @@
+using System;
 using System.Web.Mvc;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
@@ -9,6 +10,11 @@ using Nato.Cms.Models.Domain;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.SharePoint;
 using System.Net;
+using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
+using Nato.Cms.Models.Domain.Enums;
+using Group = Nato.Cms.Models.Domain.Group;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -36,6 +42,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// Membership service to use for working with ASP.NET profiles.
         /// </summary>
         protected readonly IProfileService ProfileService;
+
+        /// <summary>
+        /// Service to use for checking permissions on an account.
+        /// </summary>
+        protected readonly PermissionChecker PermissionChecker;
 
         /// <summary>
         /// Returns a repository for entity for specified Type
@@ -70,6 +81,7 @@ namespace Nato.Cms.App.Web.Controllers
             UnitOfWork = unitOfWork;
             MembershipService = membershipService;
             ProfileService = profileService;
+            PermissionChecker = new PermissionChecker(GetRepository<GlobalPermission>(), GetRepository<AccountPermission>());
         }
 
         /// <summary>
@@ -85,11 +97,59 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets the users SharePoint cookie from their session.
         /// </summary>
-        /// <param name="controller">The controller containing the session of the user.</param>
         /// <returns>SharePoint auth cookie to use in requests to SharePoint.</returns>
         protected Cookie GetSharePointCookie()
         {
             return (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
+        }
+
+        /// <summary>
+        /// Logs an unhandled exception and adds an unknown error message to the model state.
+        /// </summary>
+        /// <param name="exception">The exception that was thrown.</param>
+        protected void LogExceptionAndAddToModelStateError(Exception exception)
+        {
+            var errorId = Logger.LogUnhandledException(exception);
+            ModelState.AddModelError(string.Empty, "An unknown error occurred. If problems persist contact system support. Error reference: " + errorId);
+        }
+
+        /// <summary>
+        /// Checks if a user has a permission within the passed group.
+        /// </summary>
+        /// <param name="user">The user that needs the permission.</param>
+        /// <param name="group">The group the user needs the permission within.</param>
+        /// <param name="permission">The permission to check for.</param>
+        /// <returns>True if the users group account has the permission, false otherwise.</returns>
+        /// <exception cref="GroupAccountNotFoundException">Thrown if the user doesn't have an account for the passed group.</exception>
+        protected bool UserHasGroupPermission(SystemUser user, Group group, Permission permission)
+        {
+            var groupAccount = user.GetAccountForGroup(group);
+            return PermissionChecker.HasPermission(groupAccount, permission);
+        }
+
+        /// <summary>
+        /// Checks if the currently logged in user has a permission within the passed group.
+        /// </summary>
+        /// <param name="group">The group the user needs the permission within.</param>
+        /// <param name="permission">The permission to check for.</param>
+        /// <returns>True if the users group account has the permission, false otherwise.</returns>
+        /// <exception cref="GroupAccountNotFoundException">Thrown if the user doesn't have an account for the passed group.</exception>
+        protected bool CurrentUserHasGroupPermission(Group group, Permission permission)
+        {
+            return UserHasGroupPermission(GetCurrentUser(), group, permission);
+        }
+
+        /// <summary>
+        /// Requires the current user to have a permission within a group.
+        /// </summary>
+        /// <param name="group">The group the user needs the permission within.</param>
+        /// <param name="permission">The permission that the user must have.</param>
+        /// <exception cref="GroupAccountNotFoundException">Thrown if the user doesn't have an account for the passed group.</exception>
+        /// <exception cref="MissingPermissionException">Thrown if the user doesn't have the permission for the group.</exception>
+        protected void RequireCurrentUserHasGroupPermission(Group group, Permission permission)
+        {
+            var groupAccount = GetCurrentUser().GetAccountForGroup(group);
+            PermissionChecker.RequirePermission(groupAccount, permission);
         }
     }
 }

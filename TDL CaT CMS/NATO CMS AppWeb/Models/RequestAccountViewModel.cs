@@ -6,6 +6,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -25,7 +26,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [DisplayName("User Type")]
-        public Account.Roles UserType { get; set; }
+        public Role UserType { get; set; }
 
         /// <summary>
         /// The reason the user is requesting access to a group.
