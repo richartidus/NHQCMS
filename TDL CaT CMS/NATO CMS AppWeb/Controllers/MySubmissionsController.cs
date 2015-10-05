@@ -13,6 +13,7 @@ using System.Data.Entity.Core;
 using Nato.Cms.App.Web.Helpers;
 using System.Collections.Generic;
 using System.Diagnostics;
+using Nato.Cms.App.Web.Filters.Authorization;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -36,6 +37,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the group (from the sidebar).</param>
         /// <returns>View with documents or error if no Meeting is open.</returns>
+        [RequireUserInGroup("id")]
         [GroupSideBar("id", GroupIdSource.GroupId)]
         public ActionResult Index(int id)
         {
