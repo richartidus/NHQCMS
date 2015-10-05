@@ -867,6 +867,7 @@
     <Content Include="Views\Shared\EditorTemplates\EditorForReleasabilityViewModel.cshtml" />
     <Content Include="Views\MySubmissions\Index.cshtml" />
     <Content Include="Views\User\ChangePassword.cshtml" />
+    <Content Include="Views\Meeting\ChangeVotingDates.cshtml" />
     <Content Include="Views\MySubmissions\_ChangeProposal.cshtml" />
     <Content Include="Views\Meeting\ChangeVotingDates.cshtml" />
     <Content Include="Views\MySubmissions\_CommentSheets.cshtml" />
