@@ -79,7 +79,7 @@ namespace Nato.Cms.App.Web.Controllers
             var changeProposals = GetRepository<ChangeProposal>()
                 .Get(cp => cp.Originator.Id == participatingEntity &&
                 (cp.Revisions.Where(r => r.Meeting.Group.Id == Meeting.Group.Id && (r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending)).Any()
-                || cp.Movements.OrderByDescending(m => m.MovedTime).ThenByDescending(m => m.Section.MovementOrder).FirstOrDefault().Section.VoteFrom));
+                || (cp.Revisions.FirstOrDefault().Meeting.Group.Id == Meeting.Group.Id && cp.Movements.OrderByDescending(m => m.MovedTime).ThenByDescending(m => m.Section.MovementOrder).FirstOrDefault().Section.VoteFrom)));
 
             Model.ChangeProposals = changeProposals.ToList();
         }
@@ -87,18 +87,14 @@ namespace Nato.Cms.App.Web.Controllers
         private void GetCommentSheets()
         {
             var participatingEntity = GetCurrentUser().CmsUser.GetParticipatingEntity().Id;
-            var changeProposals = Model.ChangeProposals.Where(cp => cp.CommentSheets.Where(cs => cs.Originator.Id == participatingEntity).Any());
+            var commentSheets = GetRepository<CommentSheet>()
+                .Get(cs => cs.Originator.Id == participatingEntity
+                    && cs.Revisions.Where(r => r.Meeting.Group.Id == Meeting.Group.Id).Any()
+                    && (cs.Revisions.Where(r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending).Any()
+                    || (cs.ChangeProposal.Movements.OrderByDescending(m => m.MovedTime).ThenByDescending(m => m.Section.MovementOrder).FirstOrDefault().Section.VoteFrom
+                    || cs.ChangeProposalGroupBase.ChangeProposals.Where(cp => cp.Movements.OrderByDescending(m => m.MovedTime).ThenByDescending(m => m.Section.MovementOrder).FirstOrDefault().Section.VoteFrom).Any())));
 
-            var commentSheets = new List<CommentSheet>();
-            foreach (var changeProposal in changeProposals)
-            {
-                foreach (var commentSheet in changeProposal.CommentSheets)
-                {
-                    commentSheets.Add(commentSheet);
-                }
-            }
-
-            Model.CommentSheets = commentSheets;
+            Model.CommentSheets = commentSheets.ToList();
         }
 
         /// <summary>
@@ -108,8 +104,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var participatingEntity = GetCurrentUser().CmsUser.GetParticipatingEntity().Id;
 
-            var papers = GetRepository<Document>().Get(d => d.Originator.Id == participatingEntity &&
-                d.Revisions.Where(r => r.Meeting.Id == Meeting.Id && (r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending)).Any());
+            var papers = GetRepository<Paper>().Get(d => d.Originator.Id == participatingEntity &&
+                d.Revisions.Where(r => (r.Meeting.Group.Id == Meeting.Group.Id && (r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending))
+                || (r.Meeting.Id == Meeting.Id && r.Status == RevisionStatus.Approved)).Any());
 
             Model.Papers = papers.ToList();
         }

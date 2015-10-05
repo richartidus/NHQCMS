@@ -12,6 +12,6 @@ namespace Nato.Cms.App.Web.Models.MySubmissions
 
         public List<CommentSheet> CommentSheets { get; set; }
 
-        public List<Document> Papers { get; set; }
+        public List<Paper> Papers { get; set; }
     }
 }
