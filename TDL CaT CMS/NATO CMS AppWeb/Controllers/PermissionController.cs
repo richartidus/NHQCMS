@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.Editors.MatrixTable;
 using Nato.Cms.App.Web.Models.Permissions;
 using Nato.Cms.Common.Helpers;
@@ -149,6 +150,44 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return View("GlobalMatrix", PopulatePermissionsViewModelProperties(model));
+        }
+
+        [HttpGet]
+        [RequireGroupPermission(Permission.GroupsManage, "id", GroupIdSource.AccountId)]
+        public ActionResult AccountMatrix(int id)
+        {
+            var account = GetRepository<Account>().Get(id);
+
+            var model = new AccountPermissionsMatrixViewModel();
+            model.PermissionsMatrix.Headers = new Dictionary<int, string>{ { 1, "Enabled" } };
+            model.PermissionsMatrix.Rows = GetGlobalPermissionMatrixRows(model.PermissionsMatrix.Headers);
+
+            var rolePermissions = GetRepository<GlobalPermission>().Get(globalPermission => globalPermission.Role == account.Role);
+            foreach (var rolepermission in rolePermissions)
+            {
+                var matrixItem = model.PermissionsMatrix.AllItems.FirstOrDefault(item =>
+                    item.RowId == (int)rolepermission.Permission &&
+                    item.ColumnId == 1);
+                if (matrixItem != null)
+                {
+                    matrixItem.Checked = true;
+                    matrixItem.Disabled = true;
+                }
+            }
+
+            var existingPermissions = GetRepository<AccountPermission>().Get(accountPermission => accountPermission.Account.Id == id);
+            foreach (var existingPermission in existingPermissions)
+            {
+                var matrixItem = model.PermissionsMatrix.AllItems.FirstOrDefault(item =>
+                    item.RowId == (int)existingPermission.Permission &&
+                    item.ColumnId == 1);
+                if (matrixItem != null)
+                {
+                    matrixItem.Checked = true;
+                }
+            }
+
+            return View("AccountMatrix", model);
         }
     }
 }

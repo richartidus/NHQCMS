@@ -1,0 +1,23 @@
+@model Nato.Cms.App.Web.Models.Permissions.AccountPermissionsMatrixViewModel
+@{
+    ViewBag.Title = "Permissions Matrix";
+}
+
+<h2>@ViewBag.Title</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <p><input type="submit" class="btn btn-primary" value="Save" /></p>
+
+    <div class="row">
+        <div class="col-md-6">
+            @Html.EditorFor(model => model.PermissionsMatrix)
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}
