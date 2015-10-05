@@ -27,7 +27,7 @@ namespace Nato.Cms.Models.Domain
         {
             PeriodStart = start;
             PeriodEnd = end;
-            VotingAssociationDate = votingAssociationDate.AddDays(1).AddSeconds(-1);
+            VotingAssociationDate = votingAssociationDate;
             MeetingId = meetingId;
         }
 
@@ -62,7 +62,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="NewVotingAssociationEnd">The new date.</param>
         public void ChangeVotingAssociationEnd(DateTime NewVotingAssociationEnd)
         {
-            VotingAssociationDate = NewVotingAssociationEnd.AddDays(1).AddSeconds(-1);
+            VotingAssociationDate = NewVotingAssociationEnd;
         }
 
         public void ActivatePeriod()

@@ -12,6 +12,15 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class AgendaReleasability : DataStoreEntityBase
     {
+        public AgendaReleasability() { }
+
+        /// <summary>
+        /// Create the object with an id.
+        /// </summary>
+        /// <param name="id"></param>
+        public AgendaReleasability(int id)
+            : base(id) { }
+
         /// <summary>
         /// This releasability is then used for agenda, record of meeting, action item list, and movement record.
         /// These all relate back to a meeting.

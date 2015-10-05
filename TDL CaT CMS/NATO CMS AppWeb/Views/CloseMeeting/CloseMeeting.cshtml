@@ -190,12 +190,10 @@
         $(function () {
             $("#VotingPeriodEndDate").datepicker({
                 dateFormat: "dd/mm/yy",
-                minDate: '@Model.VotingPeriodStartDate'
             });
 
-            $("#VotingAssociationEndDate").datepicker({
+            $("#DocumentVotingAssociationStopDate").datepicker({
                 dateFormat: "dd/mm/yy",
-                maxDate: '@Model.VotingPeriodEndDate'
             });
 
             $('#closeMeeting').click(function () {
