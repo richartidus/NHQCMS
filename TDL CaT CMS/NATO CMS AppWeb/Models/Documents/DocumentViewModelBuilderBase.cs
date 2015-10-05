@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
@@ -40,6 +41,8 @@ namespace Nato.Cms.App.Web.Models.Documents
         protected IMembershipService m_membershipService;
         protected IProfileService m_profileService;
         protected ILogger m_logger;
+        protected PermissionChecker m_permissionChecker;
+
 
         /// <summary>
         /// Latest revision for the document or draft revision if there is no published revision.
@@ -63,6 +66,9 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_unitOfWork = unitOfWork;
             m_logger = logger;
             m_ViewModel = ConstructViewModel();
+
+            m_permissionChecker = new PermissionChecker(unitOfWork.GetRepository<GlobalPermission>(), unitOfWork.GetRepository<AccountPermission>());
+
 
             m_latestRevision = m_Document.GetLatestRevision() ?? m_Document.GetUnpublishedRevision();
             if (m_latestRevision == null)
@@ -103,7 +109,8 @@ namespace Nato.Cms.App.Web.Models.Documents
                 DocumentId = m_Document.Id,
                 RevisionStatus = draftRevision.Status,
                 UsersRole = m_User.GetRoleInGroup(m_latestRevision.Meeting.Group),
-                UserCanPermissionToStartCollaborationOnDocument = m_User.CanCollaborateOnDocument(m_Document)
+                UserCanStartCollaborationOnDocument = m_User.CanCollaborateOnDocument(m_Document),
+
             };
 
             if (draftRevision.Status == RevisionStatus.UnderCollaboration)
@@ -145,7 +152,25 @@ namespace Nato.Cms.App.Web.Models.Documents
                 }
             }
 
+            draftViewModel.UserCanPublishDocument = UserCanPublishDocument(draftRevision, draftViewModel.CheckOutType);
+
+
             m_ViewModel.Draft = draftViewModel;
+        }
+
+        /// <summary>
+        /// Determines whether the user can publish the document
+        /// </summary>
+        /// <param name="draftRevision">Revision that will be </param>
+        /// <returns>Result of query</returns>
+        private bool UserCanPublishDocument(Revision draftRevision, CheckOutType fileCheckOutStatus)
+        {
+            var userAccount = m_User.GetAccountForGroup(draftRevision.Meeting.Group);
+
+            return draftRevision.Status == RevisionStatus.Draft
+                && m_User.ParticipatingEntity.Id == draftRevision.Document.Originator.Id
+                   && fileCheckOutStatus == CheckOutType.None
+                   && m_permissionChecker.HasPermission(userAccount, draftRevision.Document.PublishRejectPermission);
         }
 
         private void AddCollaboratorsToViewModel(Revision draftRevision, DocumentsDraftViewModel draftViewModel)
