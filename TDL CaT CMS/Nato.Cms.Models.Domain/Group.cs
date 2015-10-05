@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.Models.Domain
@@ -316,7 +317,7 @@ namespace Nato.Cms.Models.Domain
         private Meeting GetCurrentMeeting()
         {
             return Meetings
-                    .Where(meeting => meeting.End > DateTime.Now)
+                    .Where(meeting => meeting.End >= DateTime.Now.Date && meeting.Status == MeetingStatus.Open)
                     .OrderBy(meeting => meeting.End)
                     .FirstOrDefault();
         }

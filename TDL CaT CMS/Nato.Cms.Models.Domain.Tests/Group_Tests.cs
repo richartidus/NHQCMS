@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.Models.Domain.Tests
@@ -355,7 +356,9 @@ namespace Nato.Cms.Models.Domain.Tests
         public void GetCurrentMeetingReturns_Test()
         {
             var group = new Group("TDL CaT");
-            var testCurrentMeeting = new Meeting(3, DateTime.Now.Subtract(TimeSpan.FromDays(7)), DateTime.Now.AddDays(7), group);
+            var testCurrentMeeting = new Meeting(3, DateTime.Now.Subtract(TimeSpan.FromDays(7)), DateTime.Now.AddDays(7),
+                group) {Status = MeetingStatus.Open};
+
             var testMeetings = new List<Meeting>
             {
                 new Meeting(1, new DateTime(2000, 1, 1), new DateTime(2000, 1, 8), group), //Old meeting
