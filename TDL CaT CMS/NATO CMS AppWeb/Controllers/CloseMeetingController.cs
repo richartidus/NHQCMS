@@ -62,6 +62,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireGroupPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public ActionResult Close(CloseMeetingViewModel viewModel)
         {
+            var errorMessage = "The system was unable to close the Meeting. If problems persist contact system support. Error reference: ";
+
             var oldMeeting = viewModel.MeetingId;
             viewModel.Error = new List<string>();
             viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.MeetingId);
@@ -80,6 +82,8 @@ namespace Nato.Cms.App.Web.Controllers
                         CopyOverChangeProposalsToNewMeeting(viewModel.Meeting.Id, viewModel.EndDate);
                         CreateNewMeetingAgenda(viewModel.Meeting.Id);
                         var newMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
+
+
                         viewModel.NewMeetingNumber = newMeeting.Number;
                         viewModel.NewMeetingId = newMeeting.Id;
                         viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == oldMeeting);
@@ -87,7 +91,16 @@ namespace Nato.Cms.App.Web.Controllers
                         GetRepository<Meeting>().Save(viewModel.Meeting);
                         newMeeting.Status = MeetingStatus.Open;
                         GetRepository<Meeting>().Save(newMeeting);
-                        viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(newMeeting.Id, viewModel.VotingPeriodEndDate, viewModel.VotingPeriodStartDate);
+
+                        var votingPeriodViewModel = new VotingPeriodViewModel
+                        {
+                            MeetingId = newMeeting.Id,
+                            EndDate = DateTime.Parse(viewModel.VotingPeriodEndDate),
+                            StartDate = DateTime.Parse(viewModel.VotingPeriodStartDate),
+                            VotingAssociationEndDate = DateTime.Parse(viewModel.DocumentVotingAssociationStopDate)
+                        };
+
+                        viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(votingPeriodViewModel);
                         result = View("Success", viewModel);
                         transaction.Commit();
                     }
@@ -95,7 +108,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         transaction.Rollback();
                         var logId = Logger.LogUnhandledException(ex);
-                        ModelState.AddModelError(string.Empty, "The system was unable to close the Meeting. If problems persist contact system support. Error reference: " + logId);
+                        ModelState.AddModelError(string.Empty, ex.Message + " " + errorMessage + logId);
                         var rebuiltViewModel = new CloseMeetingViewModel
                         {
                             Error = new List<string>(),
@@ -280,9 +293,15 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
         public ActionResult CloseMeeting(int id)
         {
-            var votingPeriodEndDateCalculator = new VotingPeriodEndDateCalculator();
             var viewModel = new CloseMeetingViewModel();
             var meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id);
+            
+            var nextMeeting = GetNextMeeting(meeting.Group);
+
+            var votingDateHelper = new MeetingDatesHelper();
+            votingDateHelper.SetMeeting(nextMeeting);
+            var meetingDates = votingDateHelper.GetDates();
+
             viewModel.Meeting = meeting;
             viewModel.MeetingId = meeting.Id;
             viewModel.AllReportActionsClosed = AreAllMeetingActionsClosed(id);
@@ -290,13 +309,10 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.VotingPeriodStartDate = meeting.End.AddDays(1).ToShortDateString();
             viewModel.ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(meeting);
 
-            var group = meeting.Group;
-            var nextMeeting = GetNextMeeting(group);
             if (viewModel.ANewMeetingHasBeenOpened)
             {
-                var votingPeriodEnd = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(nextMeeting.End);
-                viewModel.VotingPeriodEndDate = votingPeriodEnd.ToShortDateString();
-                viewModel.DocumentVotingAssociationStopDate = votingPeriodEndDateCalculator.GetVotingPeriodEndDate(votingPeriodEnd).ToShortDateString();
+                viewModel.VotingPeriodEndDate = meetingDates.EndVoting.ToShortDateString();
+                viewModel.DocumentVotingAssociationStopDate = meetingDates.EndAssociation.ToShortDateString();
             }
             return View(viewModel);
         }
@@ -338,18 +354,24 @@ namespace Nato.Cms.App.Web.Controllers
         /// Determined whether a voting period exists for the current meeting.
         /// </summary>
         /// <param name="id">The id of the meeting</param>
-        /// <param name="endDate">The end date of the change proposal.</param>
-        /// <param name="startDate">The start date of the change proposal.</param>
         /// <returns>true if exists, else false</returns>
-        private VotingPeriod CreateVotingPeriodForNextMeeting(int id, string endDate, string startDate)
+        private VotingPeriod CreateVotingPeriodForNextMeeting(VotingPeriodViewModel dates)
         {
-            var newVotingPeriod = default(VotingPeriod);
-            var start = DateTime.Parse(startDate);
-            var end = DateTime.Parse(endDate);
-            var votingAssociationEndDate = end.AddDays(1).AddSeconds(-1);
-            newVotingPeriod = new VotingPeriod(start, end, votingAssociationEndDate, id);
+            var newMeeting = GetRepository<Meeting>().Get(dates.MeetingId);
+
+            var meetingDatesHelper = new MeetingDatesHelper();
+
+            meetingDatesHelper.SetMeeting(newMeeting);
+
+            if (!meetingDatesHelper.Check(dates))
+            {
+                throw new Exception("Meeting Dates Invalid!");
+            }
+
+            var newVotingPeriod = new VotingPeriod(dates.StartDate, dates.EndDate, dates.VotingAssociationEndDate, dates.MeetingId);
 
             newVotingPeriod.ActivatePeriod();
+
             GetRepository<VotingPeriod>().Save(newVotingPeriod);
 
             AddDocumentsToVotingPeriod(newVotingPeriod);
