@@ -755,6 +755,7 @@ namespace Nato.Cms.App.Web.Controllers
                                 SilenceProcedure = actionItem.SilenceProcedure,
                                 ActionItemId = actionItem.ActionItemId,
                                 MeetingId = actionItem.MeetingId,
+                                Status = actionItem.Status,
                                 All = actionItem.All,
                                 ReportAgendaItemId = agendaItem.Id,
                                 CarryOver = true,
