@@ -880,6 +880,9 @@
     <Content Include="Views\MySubmissions\CommentSheetPartials\_Draft.cshtml" />
     <Content Include="Views\MySubmissions\Papers\_AddedInMeeting.cshtml" />
     <Content Include="Views\MySubmissions\Papers\_Draft.cshtml" />
+    <Content Include="Views\MySubmissions\Papers\_ApprovalPending.cshtml">
+      <SubType>Code</SubType>
+    </Content>
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

@@ -87,12 +87,18 @@ namespace Nato.Cms.App.Web.Controllers
         private void GetCommentSheets()
         {
             var participatingEntity = GetCurrentUser().CmsUser.GetParticipatingEntity().Id;
+            var changeProposals = Model.ChangeProposals.Where(cp => cp.CommentSheets.Where(cs => cs.Originator.Id == participatingEntity).Any());
 
-            var commentSheets = GetRepository<CommentSheet>().Get(cs => 
-                cs.Originator.Id == participatingEntity && cs.Revisions.Where(r=>r.Status == RevisionStatus.ApprovalPending || r.Status == RevisionStatus.Draft).Any()
-                || cs.ChangeProposal.Movements.Where(m => m.Section.VoteFrom).Any() && cs.Revisions.Where(r => r.Status == RevisionStatus.Approved).Any());
+            var commentSheets = new List<CommentSheet>();
+            foreach (var changeProposal in changeProposals)
+            {
+                foreach (var commentSheet in changeProposal.CommentSheets)
+                {
+                    commentSheets.Add(commentSheet);
+                }
+            }
 
-            Model.CommentSheets = commentSheets.ToList();
+            Model.CommentSheets = commentSheets;
         }
 
         /// <summary>
@@ -101,6 +107,7 @@ namespace Nato.Cms.App.Web.Controllers
         private void GetPapers()
         {
             var participatingEntity = GetCurrentUser().CmsUser.GetParticipatingEntity().Id;
+
             var papers = GetRepository<Document>().Get(d => d.Originator.Id == participatingEntity &&
                 d.Revisions.Where(r => r.Meeting.Id == Meeting.Id && (r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending)).Any());
 

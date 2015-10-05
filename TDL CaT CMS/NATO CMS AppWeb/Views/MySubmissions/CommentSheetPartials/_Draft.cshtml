@@ -7,7 +7,6 @@
             <th>Document</th>
             <th>Releasability</th>
             <th>Meeting</th>
-            <th>Date</th>
         </tr>
     </thead>
 
@@ -21,16 +20,13 @@
                 {
                     <tr>
                         <td>
-                            @Html.ActionLink(commentSheet.GetLatestRevision().DocumentNumberForRevision, "Document", "Documents", new { id = commentSheet.GetLatestRevision().Document.Id }, null)
+                            @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
                         </td>
                         <td>
-                            @commentSheet.GetLatestRevision().Releasability.DisplayName
+                            @revision.Releasability.DisplayName
                         </td>
                         <td>
-                            @Html.ActionLink(commentSheet.GetLatestRevision().Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = commentSheet.GetLatestRevision().Meeting.Id }, null)
-                        </td>
-                        <td>
-                            @commentSheet.GetLatestRevision().ApprovedDate.Value
+                            @Html.ActionLink(revision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = revision.Meeting.Id }, null)
                         </td>
                     </tr>
                 }
