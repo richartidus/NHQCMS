@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ReportController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
 
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.ReportId)]
         public ActionResult EditReportForMeeting(int id)
         {
             var report = GetRepository<Report>()

@@ -1,5 +1,5 @@
-@using System.Diagnostics.Eventing.Reader
 @using Nato.Cms.App.Web.Models
+@using Nato.Cms.Models.Domain.Enums
 @model IEnumerable<Nato.Cms.App.Web.Models.MeetingViewModel>
 
 
@@ -32,7 +32,7 @@
         {
             <tr>
                 <td>
-                    @if ((int)item.MeetingState == 0)
+                    @if (item.MeetingState == MeetingStatus.Closed)
                     {
                         @item.Number
                     }
@@ -57,11 +57,11 @@
                     @item.MeetingState
                 </td>
                 <td>
-                    @if ((int)item.MeetingState == 2)
+                    @if (item.MeetingState == MeetingStatus.Open)
                     {
                         @Html.ActionLink("View Meeting Reports", "Manage", "Meeting", new { id = item.Id }, new { })
                     }
-                    else if ((int)item.MeetingState == 0)
+                    else if (item.MeetingState == MeetingStatus.Closed)
                     {
                         if (item.HasRecordOfMeeting)
                         {
