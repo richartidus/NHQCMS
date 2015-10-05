@@ -299,20 +299,30 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Gets the correct NATO or Limited role for an access request.
         /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
+        /// <param name="request">The access request to get the role of.</param>
+        /// <returns>The correct limited or NATO role for the request.</returns>
         private Role GetNatoOrLimitedRole(IAccessRequest request)
         {
             var requestedRole = (Role)request.UserType;
-
             var nationality = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
-            
+
+            return GetNatoOrLimitedRole(nationality, requestedRole);
+        }
+
+        /// <summary>
+        /// Gets the correct NATO or Limited role for a nationality and target role.
+        /// </summary>
+        /// <param name="nationality">The nationality of the user the request is for.</param>
+        /// <param name="targetRole">The role that has been requested/selected for the users account.</param>
+        /// <returns>The correct role for the request.</returns>
+        protected Role GetNatoOrLimitedRole(Nation nationality, Role targetRole)
+        {
             if (!nationality.Community.IsNatoCommunity)
             {
-                requestedRole = GetLimitedRole(requestedRole);
+                targetRole = GetLimitedRole(targetRole);
             }
 
-            return requestedRole;
+            return targetRole;
         }
 
         /// <summary>

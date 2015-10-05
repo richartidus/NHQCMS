@@ -108,7 +108,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             CheckInvokerCanPerformAction(invoker, Role.NatoHeadOfDelegation);
             CheckAccountHasStatus(Account.AccountStatus.AwaitingApproval);
 
-            Account.Role = actualRole;
+            Account.Role = GetNatoOrLimitedRole(User.Nationality, actualRole);
             Account.Approved = true;
             Account.Status = Account.AccountStatus.AwaitingActivation;
             UnitOfWork.GetRepository<Account>().Save(Account);
@@ -211,7 +211,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     throw new ArgumentException("Actual role needs to be defined.");
                 }
 
-                Account.Role = (Role)actualUserType;
+                Account.Role = GetNatoOrLimitedRole(User.Nationality, (Role)actualUserType);
             }
         }
 
