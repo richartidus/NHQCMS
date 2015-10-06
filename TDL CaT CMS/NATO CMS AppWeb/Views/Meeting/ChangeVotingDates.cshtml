@@ -1,0 +1,58 @@
+@model Nato.Cms.App.Web.Models.VotingPeriodViewModel
+
+@{
+    ViewBag.Title = "Voting Period for Meeting " + Model.MeetingNumber;
+}
+
+<h2>@ViewBag.Title</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger" role="alert">
+        <strong> @ViewBag.Error </strong> <br />
+        - @ViewBag.VotingError <br />
+        - @ViewBag.PeriodError
+    </div>
+}
+
+<p>
+    Please review the following dates for the Voting Association and Voting End
+</p>
+
+@using (Html.BeginForm("EditVotingPeriod", "Meeting", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.MeetingId)
+    @Html.HiddenFor(model => model.StartDate)
+    @Html.HiddenFor(model => model.GroupId)
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.StartDate) <br />
+        @Html.DisplayFor(model => model.StartDate, new { @Class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.VotingAssociationEndDate)
+        @Html.EditorFor(model => model.VotingAssociationEndDate)
+        @Html.ValidationMessageFor(model => model.VotingAssociationEndDate)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.EndDate)
+        @Html.EditorFor(model => model.EndDate)
+        @Html.ValidationMessageFor(modle => Model.EndDate)
+    </div>
+
+    <button class="btn btn-primary">Save</button>
+}
+
+<script>
+    (function () {
+        $("#EndDate").datepicker({dateFormat: "dd/mm/yy" })
+        $('#EndDate').addClass("form-control");
+
+        $("#VotingAssociationEndDate").datepicker({dateFormat: "dd/mm/yy" })
+        $('#VotingAssociationEndDate').addClass("form-control");
+    }());
+</script>
+
