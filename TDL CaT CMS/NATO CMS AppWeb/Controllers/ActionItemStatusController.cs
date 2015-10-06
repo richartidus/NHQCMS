@@ -428,7 +428,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var excludedNations = PopulateNationsViewModel(actionItemNations.Where(ain => ain.IsIncluded == false));
                 var actionItemStatus = new MeetingActionItemStatusListViewModel
                 {
-                    Id = actionItem.Id,
+                    Id = actionItem.ActionItem.Id,
                     ActionItemDescription = actionItem.Description,
                     ActionItemNumber = actionItem.ActionItem.ActionItemNumber,
                     CanRespond = IsEligibleForResponding(actionItem, includedNations, excludedNations),
