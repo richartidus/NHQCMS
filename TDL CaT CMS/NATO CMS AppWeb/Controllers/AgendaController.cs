@@ -744,7 +744,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
 
                     var actionItems = GetRepository<MeetingActionItem>()
-                        .Get().Where(mai => mai.AgendaItemId == agendaItem.Id);
+                        .Get().Where(mai => mai.AgendaItemId == agendaItem.AgendaItemId);
 
                         foreach (var actionItem in actionItems)
                         {
@@ -808,7 +808,7 @@ namespace Nato.Cms.App.Web.Controllers
                         Name = sectionHeader.Name,
                         Position = sectionHeader.Position,
                         ReportId = reportId,
-                        ReportAgendaItems = PopulateAgendaItems(agendaItems).ToList(),
+                        ReportAgendaItems = ConvertAgendaItemsToRecordOfMeetingItems(agendaItems).ToList(),
                         AddToNextAgenda = true
                     });
 
@@ -816,7 +816,7 @@ namespace Nato.Cms.App.Web.Controllers
             return sectionHeaders;
         }
 
-        private IEnumerable<ReportAgendaItem> PopulateAgendaItems(IEnumerable<AgendaItem> agendaItems)
+        private IEnumerable<ReportAgendaItem> ConvertAgendaItemsToRecordOfMeetingItems(IEnumerable<AgendaItem> agendaItems)
         {
             var reportAgendaItems = new List<ReportAgendaItem>();
             foreach (var agendaItem in agendaItems)
@@ -837,13 +837,10 @@ namespace Nato.Cms.App.Web.Controllers
                     Position = agendaItem.Position,
                     ReportReferences = PopulateReferences(agendaReferences).ToList(),
                     ReportActions = PopulateActions(agendaActions).ToList(),
-                    AddToNextAgenda = true
+                    AddToNextAgenda = true,
+                    AgendaItemId = agendaItem.Id
                 };
 
-                if (agendaActionItem.Count() > 0)
-                {
-                    reportAgendaItem.AgendaItemId = agendaActionItem.FirstOrDefault().Id;
-                }
 
                 reportAgendaItems.Add(reportAgendaItem);
             }
