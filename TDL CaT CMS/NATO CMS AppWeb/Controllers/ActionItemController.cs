@@ -590,6 +590,7 @@ namespace Nato.Cms.App.Web.Controllers
                 MeetingNumber = meetingActionItem.ActionItem.Meeting.Number,
                 All = meetingActionItem.All,
                 Status = meetingActionItem.Status,
+                OpenClosed = meetingActionItem.OpenClosed,
                 Checked = (meetingActionItem.CarryOver) ? "checked" : ""
             };
             return actionItemViewModel;
