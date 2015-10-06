@@ -42,29 +42,38 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
 </table>
 
 <h2>Single-Document Change Proposals</h2>
-@foreach (var configurationItem in Model.SingleDocumentChangeProposals.Select(cp=> cp.ChangeProposal.ConfigurationItem).Distinct().OrderBy(ci=>ci.CiOrder).ToList())
+@foreach (var configurationItem in Model.SingleDocumentChangeProposals.Select(cp => cp.ChangeProposal.ConfigurationItem).Distinct().OrderBy(ci => ci.CiOrder).ToList())
 {
     <h3>@configurationItem.Name</h3>
     <table class="table table-bordered vertical-center">
         <tbody>
-            @foreach (var changeProposal in Model.SingleDocumentChangeProposals.Where(cp=>cp.ChangeProposal.ConfigurationItem.Id == configurationItem.Id))
+            @foreach (var changeProposal in Model.SingleDocumentChangeProposals.Where(cp => cp.ChangeProposal.ConfigurationItem.Id == configurationItem.Id))
             {
                 <tr>
                     @{ Revision cpRevision = changeProposal.ChangeProposal.GetLatestRevisionAvailableAtMeeting(Model.Meeting); }
-                    <td class="col-md-2 ">@Html.ActionLink(cpRevision.DocumentNumberForRevision, "Document", "Documents", new {id = changeProposal.ChangeProposal.Id}, null)</td>
+                    <td class="col-md-2 ">@Html.ActionLink(cpRevision.DocumentNumberForRevision, "Document", "Documents", new { id = changeProposal.ChangeProposal.Id }, null)</td>
                     <td class="col-md-1 text-center active">@changeProposal.SectionAtLastMeeting</td>
                     <td class="col-md-1 text-center">@changeProposal.LastAction</td>
                     <td class="col-md-3">@changeProposal.ChangeProposal.Title</td>
                     <td class="col-md-1 text-center active">@changeProposal.OnlineVotingStatus</td>
                     <td class="col-md-3">
-                        @foreach (var commentSheet in changeProposal.ChangeProposal.CommentSheets.Where(cs=>cs.GetLatestRevision()!=null).OrderBy(cs=>cs.GetLatestRevision().Meeting.End).ThenBy(cs=>cs.Originator.Name).ToList())
+                        @foreach (var commentSheet in changeProposal.ChangeProposal.CommentSheets.Where(cs => cs.GetLatestRevision() != null).OrderBy(cs => cs.GetLatestRevision().Meeting.End).ThenBy(cs => cs.Originator.Name).ToList())
                         {
                             Revision commentRevision = commentSheet.GetLatestRevisionAvailableAtMeeting(Model.Meeting);
-                            if (commentRevision != null && commentRevision.DocumentNumberForRevision!="")
+                            if (commentRevision != null && commentRevision.DocumentNumberForRevision != "")
                             {
-                                @Html.ActionLink(commentRevision.DocumentNumberForRevision, "Document", "Documents", new {id = commentSheet.Id}, null)
+                                if (commentRevision.Meeting.Id == Model.Meeting.Id)
+                                {
+                                    <strong>
+                                        @Html.ActionLink(commentRevision.DocumentNumberForRevision, "Document", "Documents", new { id = commentSheet.Id }, null)
+                                    </strong>
+                                }
+                                else
+                                {
+                                    @Html.ActionLink(commentRevision.DocumentNumberForRevision, "Document", "Documents", new { id = commentSheet.Id }, null)
+                                }
                             }
-                            <br/>
+                            <br />
                         }
                     </td>
                     <td class="col-md-1 text-center active">@changeProposal.LastMovementInMeetingPeriod</td>
@@ -75,18 +84,18 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
 }
 
 <h2>Multi-Document Change Proposals</h2>
-@foreach (var mdGroup in Model.MultiDocumentGroups.OrderBy(md=>md.MultiDocumentGroup.Number).ToList())
+@foreach (var mdGroup in Model.MultiDocumentGroups.OrderBy(md => md.MultiDocumentGroup.Number).ToList())
 {
     <h3><span>MD</span>@mdGroup.MultiDocumentGroup.Number</h3>
     <table class="table table-bordered vertical-center">
         <tbody>
             @{ bool firstRow = true; }
-            @foreach (var changeProposal in mdGroup.ChangeProposals.OrderBy(cp=>cp.ChangeProposal.ConfigurationItem.CiOrder).ToList())
+            @foreach (var changeProposal in mdGroup.ChangeProposals.OrderBy(cp => cp.ChangeProposal.ConfigurationItem.CiOrder).ToList())
             {
                 <tr>
                     <td class="col-md-2">
                         @{ var cpRevision = changeProposal.ChangeProposal.GetLatestRevisionAvailableAtMeeting(Model.Meeting);}
-                        @Html.ActionLink(cpRevision.DocumentNumberForRevision, "Document", "Documents", new {id = changeProposal.ChangeProposal.Id}, null)
+                        @Html.ActionLink(cpRevision.DocumentNumberForRevision, "Document", "Documents", new { id = changeProposal.ChangeProposal.Id }, null)
                     </td>
                     <td class="col-md-1 text-center active">
                         @changeProposal.SectionAtLastMeeting
@@ -122,7 +131,16 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
                                 var commentRevision = commentSheet.GetLatestRevisionAvailableAtMeeting(Model.Meeting);
                                 if (commentRevision != null)
                                 {
-                                    @Html.ActionLink(commentSheet.DocumentNumber, "Document", "Documents", new {id = commentSheet.Id}, null)
+                                    if (commentRevision.Meeting.Id == Model.Meeting.Id)
+                                    {
+                                        <strong>
+                                            @Html.ActionLink(commentSheet.DocumentNumber, "Document", "Documents", new { id = commentSheet.Id }, null)
+                                        </strong>
+                                    }
+                                    else
+                                    {
+                                        @Html.ActionLink(commentSheet.DocumentNumber, "Document", "Documents", new { id = commentSheet.Id }, null)
+                                    }
                                 }
                                 <br />
 
