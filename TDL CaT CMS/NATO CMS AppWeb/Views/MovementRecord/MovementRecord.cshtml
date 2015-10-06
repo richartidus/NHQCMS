@@ -51,7 +51,18 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
             {
                 <tr>
                     @{ Revision cpRevision = changeProposal.ChangeProposal.GetLatestRevisionAvailableAtMeeting(Model.Meeting); }
-                    <td class="col-md-2 ">@Html.ActionLink(cpRevision.DocumentNumberForRevision, "Document", "Documents", new { id = changeProposal.ChangeProposal.Id }, null)</td>
+                    <td class="col-md-2 ">
+                        @if (cpRevision.Meeting.Id == Model.Meeting.Id)
+                        {
+                            <strong>
+                                @Html.ActionLink(cpRevision.DocumentNumberForRevision, "Document", "Documents", new { id = changeProposal.ChangeProposal.Id }, null)
+                            </strong>
+                        }
+                        else
+                        {
+                            @Html.ActionLink(cpRevision.DocumentNumberForRevision, "Document", "Documents", new { id = changeProposal.ChangeProposal.Id }, null)
+                        }
+                    </td>
                     <td class="col-md-1 text-center active">@changeProposal.SectionAtLastMeeting</td>
                     <td class="col-md-1 text-center">@changeProposal.LastAction</td>
                     <td class="col-md-3">@changeProposal.ChangeProposal.Title</td>
@@ -95,7 +106,16 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
                 <tr>
                     <td class="col-md-2">
                         @{ var cpRevision = changeProposal.ChangeProposal.GetLatestRevisionAvailableAtMeeting(Model.Meeting);}
-                        @Html.ActionLink(cpRevision.DocumentNumberForRevision, "Document", "Documents", new { id = changeProposal.ChangeProposal.Id }, null)
+                        @if (cpRevision.Meeting.Id == Model.Meeting.Id)
+                        {
+                            <strong>
+                                @Html.ActionLink(cpRevision.DocumentNumberForRevision, "Document", "Documents", new { id = changeProposal.ChangeProposal.Id }, null)
+                            </strong>
+                        }
+                        else
+                        {
+                            @Html.ActionLink(cpRevision.DocumentNumberForRevision, "Document", "Documents", new { id = changeProposal.ChangeProposal.Id }, null)
+                        }
                     </td>
                     <td class="col-md-1 text-center active">
                         @changeProposal.SectionAtLastMeeting
