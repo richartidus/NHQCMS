@@ -453,12 +453,12 @@ namespace Nato.Cms.App.Web.Controllers
                 VotingPeriod activePeriod = GetRepository<VotingPeriod>().Get().First(v => v.Active && v.Meeting.GroupId.Equals(groupId));
                 List<DocumentVotingLink> docLinks = addToVotePeriod
                     .Select(revisionId =>
-                        new DocumentVotingLink(revisionId, activePeriod.Id, activePeriod.PeriodEnd) 
-                        { 
+                        new DocumentVotingLink(revisionId, activePeriod.Id, activePeriod.PeriodEnd)
+                        {
                             Revision = GetRepository<Revision>().Get(revisionId)
                         })
                         .ToList();
-                
+
                 GetRepository<DocumentVotingLink>().Save(docLinks);
                 view = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = activePeriod.Meeting.Group.Id });
             }
@@ -474,7 +474,7 @@ namespace Nato.Cms.App.Web.Controllers
             List<int> docs = GetRepository<DocumentVotingLink>().Get().Where(dv => dv.VotingPeriodId.Equals(periodId)).Select(dv => dv.Id).ToList();
             Dictionary<int, string> nations = GetRepository<Nation>().Get().Where(n => n.Community.CanVote()).ToDictionary(k => k.Id, v => v.Abbreviation);
             Dictionary<int, string> fileTypes = GetRepository<FileType>().Get().ToDictionary(k => k.Id, v => v.Extension);
-            docs.ForEach(d => model.Add(ConvertToVoteResultsViewModel(d, periodId, nations, fileTypes)));
+            docs.ForEach(d => model.Add(ConvertToVoteResultsViewModel(d, nations)));
 
             return PartialView("DisplayTemplates/_VotingResultsTablePartial", model);
         }
@@ -508,7 +508,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             Movement movement = GetRepository<Movement>().Get(history => history.ChangeProposal.Id == revision.Document.Id)
                     .Last();
-            
+
             VotingDocumentData data = new VotingDocumentData
             {
                 DocId = revision.Id,
@@ -548,19 +548,29 @@ namespace Nato.Cms.App.Web.Controllers
 
         }
 
-        private VoteResultsViewModel ConvertToVoteResultsViewModel(int documentVotingLinkId, int period, Dictionary<int, string> nations, IReadOnlyDictionary<int, string> fileTypes)
+        private VoteResultsViewModel ConvertToVoteResultsViewModel(int documentVotingLinkId, Dictionary<int, string> nations)
         {
             VoteResultsViewModel result = new VoteResultsViewModel();
-            var docDetails = GetRepository<DocumentVotingLink>().Get(dv => dv.Id.Equals(documentVotingLinkId)).
-                Select(dv => new { dv.RevisionId, dv.Revision.File.Name, CurrentFileTypeId = dv.Revision.File.Type.Id, dv.Id, DocumentId = dv.Revision.Document.Id }).First();
-            int meetingId = GetRepository<VotingPeriod>().Get(vp => vp.Id == period).First().MeetingId;
-            string extension = !docDetails.CurrentFileTypeId.Equals(0) ? fileTypes[docDetails.CurrentFileTypeId] : string.Empty;
-            result.DlcpNumber = docDetails.Name.Replace(extension, string.Empty);
-            result.DocId = docDetails.DocumentId;
-            result.Nations = nations;
-            result.Votes = GetRepository<VotingHistory>().Get().Where(vh => vh.DocumentVotingId.Equals(documentVotingLinkId)).ToDictionary(k => k.NationId, v => v.Section);
-            result.SectionName = GetRepository<Movement>().Get(m => m.ChangeProposal.Id.Equals(docDetails.DocumentId) && m.Meeting.Id <= meetingId).Last().Section.Name;
+            var documentVotingLink = GetRepository<DocumentVotingLink>().Get(dv => dv.Id == documentVotingLinkId).First();
 
+            result.DlcpNumber = documentVotingLink.Revision.DocumentNumberForRevision;
+            result.DocId = documentVotingLink.Revision.Document.Id;
+            result.Nations = nations;
+
+            var nationsFinalVoteAgainstCP =
+                GetRepository<VotingHistory>().Get()
+                    .Where(vote => vote.DocumentVoting.Id == documentVotingLink.Id)
+                    .GroupBy(vote => vote.NationId)
+                    .OrderBy(pair=>pair.Key)
+                    .Select(pair=>pair.OrderByDescending(vote=>vote.VoteDate)
+                        .FirstOrDefault());
+
+            result.Votes = nationsFinalVoteAgainstCP.ToDictionary(k => k.NationId, v => v.Section);
+
+            var changeProposal = documentVotingLink.Revision.Document as ChangeProposal;
+
+            result.SectionName = changeProposal != null ? changeProposal.CurrentSection().Name : "-";
+           
             return result;
         }
     }
