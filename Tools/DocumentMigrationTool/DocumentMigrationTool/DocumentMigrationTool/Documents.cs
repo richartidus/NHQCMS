@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
@@ -85,10 +86,10 @@ namespace DocumentMigrationTool
 
                     CheckAndWriteIfFinished();
                 }
-                catch (ServerException spException)
+                catch (Exception exception)
                 {
                     ConsoleHelpers.WriteWarningString(string.Format("\rError migrating DB File ID: {0}\n{1}", dbFile.Id,
-                        spException.Message));
+                        exception.Message));
                 }
             }
 
