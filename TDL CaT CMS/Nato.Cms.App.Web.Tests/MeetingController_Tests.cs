@@ -38,25 +38,34 @@ namespace Nato.Cms.App.Web.Tests
             mockMembershipUser.SetupGet(x => x.ProviderUserKey).Returns("12341234-1234-1234-1234-123412341234");
             mockMembershipService.Setup(set => set.GetUser()).Returns(mockMembershipUser.Object);
 
-            var meetingToUpdate = new Meeting(1, DateTime.Parse("17/10/2011"), DateTime.Parse("20/10/2011"), m_SampleGroup);
+            var meetingToUpdate = new Meeting(1, DateTime.Parse("17/10/2011"), DateTime.Parse("20/10/2011"), m_SampleGroup, 1);
+            meetingToUpdate.Status = Cms.Models.Domain.Enums.MeetingStatus.Open;
+
+            var originatorsChoice = new Releasability("Originators Choice", 1);
 
             var mockReleasability = new Mock<GenericRepository<Releasability>>();
             mockReleasability.Setup(s => s.Get(It.IsAny<Expression<Func<Releasability, bool>>>(), It.IsAny<bool>()))
-                .Returns(new List<Releasability>() { new Releasability("Originators Choice", 1) });
-            mockMeetingRepo.Setup(r => r.Get(meetingToUpdate.Id))
+                .Returns(new List<Releasability>() { originatorsChoice });
+
+            mockMeetingRepo.Setup(r => r.Get(It.IsAny<int>()))
                 .Returns(meetingToUpdate);
+
+            var agendaReleasability = new AgendaReleasability()
+                    { 
+                        Meeting = meetingToUpdate,
+                        Releasability = originatorsChoice
+                    };
 
             var mockAgendaReleasability = new Mock<GenericRepository<AgendaReleasability>>();
             mockAgendaReleasability.Setup(a => a.Get(It.IsAny<Expression<Func<AgendaReleasability, bool>>>(), It.IsAny<bool>()))
-                .Returns(new List<AgendaReleasability>() { 
-                    new AgendaReleasability() 
-                    { 
-                        Meeting = new Meeting(0, new DateTime(2015,1,1), new DateTime(2015,2,2), It.IsAny<Group>(), It.IsAny<int>()),
-                        Releasability = new Releasability("Originators Choice", 1)
-                        
-                    }
-                        
-                });
+                .Returns(new List<AgendaReleasability> { agendaReleasability });
+
+            var votingPeriod = new VotingPeriod(It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<int>());
+            votingPeriod.Meeting = meetingToUpdate;
+
+            var mockVotingPeriod = new Mock<GenericRepository<VotingPeriod>>();
+            mockVotingPeriod.Setup(s => s.Get(It.IsAny<Expression<Func<VotingPeriod, bool>>>(), It.IsAny<bool>()))
+                .Returns(new List<VotingPeriod>() { votingPeriod });
 
             var communities = new List<Community> { new Community("North Atlantic Treaty Organisation", "NATO", It.IsAny<int>())};
 
@@ -68,6 +77,7 @@ namespace Nato.Cms.App.Web.Tests
 
             MockRepositoryFacade.RegisterMockRepository(mockMeetingRepo.Object);
             MockRepositoryFacade.RegisterMockRepository(mockReleasability.Object);
+            MockRepositoryFacade.RegisterMockRepository(mockVotingPeriod.Object);
             MockRepositoryFacade.RegisterMockRepository(mockAgendaReleasability.Object);
             MockRepositoryFacade.RegisterMockRepository(mockCommunityRepository.Object);
             MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
@@ -126,9 +136,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionReturnsNewViewWithAppropriateModel_Test()
         {
-
             var mockMeetingRepo = UnitOfWorkMocker.MockMeetingSetup();
-
         
             var controller = MeetingControllerFactory(mockMeetingRepo);
 
@@ -233,13 +241,13 @@ namespace Nato.Cms.App.Web.Tests
             mockMeetingRepo.Setup(r => r.Save(It.IsAny<Meeting>()))
                 .Callback<Meeting>(n => saveCallCount++);
 
-            var viewModel = new MeetingViewModel() { GroupId = m_SampleGroup.Id, Start = DateTime.Parse("13/10/2014"), End = DateTime.Parse("17/10/2014") };
+            var viewModel = new MeetingViewModel() { GroupId = m_SampleGroup.Id, Start = DateTime.Parse("13/10/2014"), End = DateTime.Parse("17/10/2014"), Id = 1 };
             
-            var controller =  MeetingControllerFactory(mockMeetingRepo);
+            var controller = MeetingControllerFactory(mockMeetingRepo);
+
             var result = controller.Update(viewModel) as RedirectToRouteResult;
 
             Assert.AreEqual(saveCallCount, 1);
-            Assert.IsNotNull(result);
         }
 
 
@@ -250,7 +258,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateMeetingModelFailsValidation_Test()
         {
-            var viewModel = new MeetingViewModel { HostId = m_sampleHostNation.Id, GroupId = m_SampleGroup.Id, Start = DateTime.Parse("17/10/2011"), End = DateTime.Parse("20/10/2011"), Location = "Spain" };
+            var viewModel = new MeetingViewModel { HostId = m_sampleHostNation.Id, GroupId = m_SampleGroup.Id, Start = DateTime.Parse("17/10/2011"), End = DateTime.Parse("20/10/2011"), Location = "Spain", Id = 1 };
             var mockMeetingRepo = new Mock<GenericRepository<Meeting>>();
             var controller = MeetingControllerFactory(mockMeetingRepo);
             controller.ModelState.AddModelError("test", "test");
@@ -268,12 +276,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateMeetingExceptionThrown_Test()
         {
-            var meetingToUpdate = new Meeting(1, DateTime.Parse("17/10/2011"), DateTime.Parse("20/10/2011"), m_SampleGroup);
-            var viewModel = new MeetingViewModel { HostId = m_sampleHostNation.Id, GroupId = m_SampleGroup.Id, Start = DateTime.Parse("17/10/2011"), End = DateTime.Parse("20/10/2011"), Location = "Spain" };
+            var viewModel = new MeetingViewModel { HostId = m_sampleHostNation.Id, GroupId = m_SampleGroup.Id, Start = DateTime.Parse("17/10/2011"), End = DateTime.Parse("20/10/2011"), Location = "Spain", Id = 1 };
 
             var mockMeetingRepo = new Mock<GenericRepository<Meeting>>();
 
-             var controller = MeetingControllerFactory(mockMeetingRepo);
+            var controller = MeetingControllerFactory(mockMeetingRepo);
 
             var actionResult = controller.Update(viewModel);
 
