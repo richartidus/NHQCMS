@@ -82,6 +82,7 @@ namespace Nato.Cms.App.Web.Controllers
                 meetingActionItem.MeetingId = viewModel.MeetingId;
                 meetingActionItem.SilenceProcedure = viewModel.SilenceProcedure;
                 meetingActionItem.All = viewModel.All;
+                meetingActionItem.Status = viewModel.Status;
                 meetingActionItem.OpenClosed = viewModel.OpenClosed;
                 SetActionItemCarryOver(viewModel.Id, viewModel.OpenClosed);
                 EditActionItemRecordOfMeeting(viewModel, returnable, meetingActionItem);
@@ -143,17 +144,13 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult SaveAgendaActionItem(ActionItemViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
-            var meetingActionItem = new MeetingActionItem(viewModel.Id)
-            {
-                ActionItemId = viewModel.ActionItemId,
-                Deadline = Convert.ToDateTime(viewModel.Deadline),
-                Description = viewModel.ActionDescription,
-                MeetingId = viewModel.MeetingId,
-                SilenceProcedure = viewModel.SilenceProcedure,
-                All = viewModel.All,
-                AgendaItemId = viewModel.AgendaItemId
-            };
-            EditActionItem(viewModel, returnable, meetingActionItem);
+            var existingActionItem = GetRepository<MeetingActionItem>().Get(viewModel.ActionItemId);
+            existingActionItem.Deadline = Convert.ToDateTime(viewModel.Deadline);
+            existingActionItem.Description =  viewModel.ActionDescription;
+            existingActionItem.SilenceProcedure = viewModel.SilenceProcedure;
+            existingActionItem.All = viewModel.All;
+
+            EditActionItem(viewModel, returnable, existingActionItem);
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
