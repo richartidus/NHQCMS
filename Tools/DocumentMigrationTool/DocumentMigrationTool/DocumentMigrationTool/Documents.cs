@@ -52,7 +52,7 @@ namespace DocumentMigrationTool
                 try
                 {
                     m_filesProcessedCounter++;
-                    Output.Write("Migrating document {0}/{1}... ", m_filesProcessedCounter, totalDbFiles);
+                    Output.Write("Preparing to migrate document {0}/{1} ({2})...", m_filesProcessedCounter, totalDbFiles,dbFile.Name);
 
                     var fileSystemFile =
                         m_fileSystemFiles.FirstOrDefault(file => Path.GetFileName(file) == dbFile.FullFileName);
@@ -63,18 +63,29 @@ namespace DocumentMigrationTool
                             fileStream, Repositories.GetRepository<FileType>().GetDocx());
 
                         sharePointDraftCreator.SaveDraftAndCheckIn("Migration from CMDB.");
+                        Output.Write("\r--Document uploaded to draft location");
 
                         if (dbFile.Revision.Status == RevisionStatus.Approved)
                         {
                             var documentSharePointConnector = new DocumentSharePointConnector(SharePoint.Context,
                                 new Mock<ILogger>().Object);
                             var publishSharePointFile = documentSharePointConnector.PublishDraft(dbFile.Revision);
+                            Output.Write("\r--Document published to group");
 
                             if (WasValidator.CanConvertFile(publishSharePointFile))
                             {
                                 dbFile.Type = Repositories.GetRepository<FileType>().GetPdf();
                                 Repositories.GetRepository<File>().Save(dbFile);
+                                Output.Write("\r--Document converted to PDF");
                             }
+                            else
+                            {
+                                Output.Write("\r--Conversion to PDF not possible for file format");
+                            }
+                        }
+                        else
+                        {
+                            Output.Write("\r--Document is draft not publishing to group.");
                         }
 
                         m_logDocumentsMigrated.WriteLine("DB File ID: {0} | Filename: {1}", dbFile.Id,
@@ -82,6 +93,10 @@ namespace DocumentMigrationTool
                         m_logDocumentsMigrated.Flush();
                         m_databaseFiles.Remove(dbFile);
                         m_fileSystemFiles.Remove(fileSystemFile);
+                    }
+                    else
+                    {
+                        Output.Write("\r--No physical file found.");
                     }
 
                     CheckAndWriteIfFinished();
@@ -130,7 +145,7 @@ namespace DocumentMigrationTool
             }
             else
             {
-                Output.Write("\r");
+                Output.Write("\r--Finished processing file");
             }
         }
 
