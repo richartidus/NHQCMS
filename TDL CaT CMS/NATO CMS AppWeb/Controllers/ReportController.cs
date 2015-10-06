@@ -29,7 +29,12 @@ namespace Nato.Cms.App.Web.Controllers
         public ReportController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
 
-        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.ReportId)]
+        /// <summary>
+        /// Gets the Report for editing based on a <see cref="Meeting"/>.
+        /// </summary>
+        /// <param name="id">Meeting Id.</param>
+        /// <returns>View for editing the Report.</returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
         public ActionResult EditReportForMeeting(int id)
         {
             var report = GetRepository<Report>()
