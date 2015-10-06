@@ -25,7 +25,7 @@ else
                     <th class="col-md-1">Exemptions</th>
                     <th class="col-md-1">Deadline</th>
                     <th class="col-md-3">Responses Received</th>
-                        <th class="col-md-1">Action</th>
+                    <th class="col-md-1">Action</th>
                     <th class="col-md-1">Status</th>
                 </tr>
             </thead>
@@ -122,19 +122,31 @@ else
                                 <ul>
                                     @foreach (var document in actionItem.DocumentNames)
                                     {
-                                        <li><a href="/Documents/ViewRevision/@document.Revision.Id">@document.Revision.Document.Title</a></li>
+                                        <li>
+                                            @if (document.MeetingActionItem.Meeting.Id.ToString() == ViewContext.RouteData.Values["Id"].ToString())
+                                            {
+                                                <strong>
+                                                    <a href="/Documents/ViewRevision/@document.Revision.Id">@document.Revision.Document.Title</a>
+                                                </strong>
+                                            }
+                                            else
+                                            {
+                                                <a href="/Documents/ViewRevision/@document.Revision.Id">@document.Revision.Document.Title</a>
+                                            }
+
+                                        </li>
                                     }
                                 </ul>
                             }
                         </td>
-                      
-                            <td class="col-md-1 text-center">
-                                @if (actionItem.CanRespond)
-                                {
-                                    @Html.ActionLink("Action", "Respond", "ActionItemStatus", new { id = actionItem.Id }, new { @class = "btn btn-primary" });
-                                }
-                            </td>
-                   
+
+                        <td class="col-md-1 text-center">
+                            @if (actionItem.CanRespond)
+                            {
+                                @Html.ActionLink("Action", "Respond", "ActionItemStatus", new { id = actionItem.Id }, new { @class = "btn btn-primary" });
+                            }
+                        </td>
+
 
                         @if (actionItem.OpenClosed == true)
                         {
