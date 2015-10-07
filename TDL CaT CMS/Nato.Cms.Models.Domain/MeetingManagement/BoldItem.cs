@@ -13,7 +13,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The <see cref="Meeting"/> that the item was added at.
         /// </summary>
-        public virtual Meeting IntroducedAtMeeting { get; internal set; }
+        public virtual Meeting IntroducedAtMeeting { get; set; }
 
         /// <summary>
         /// Check if this item was added at the Meeting being accessed using a <see cref="Meeting"/> object.
