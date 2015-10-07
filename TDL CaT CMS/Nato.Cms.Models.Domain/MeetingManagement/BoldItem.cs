@@ -6,10 +6,7 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class BoldItem : DataStoreEntityBase
     {
-        public BoldItem()
-        {
-
-        }
+        public BoldItem() { }
 
         public BoldItem(int id) : base(id) { }
 
