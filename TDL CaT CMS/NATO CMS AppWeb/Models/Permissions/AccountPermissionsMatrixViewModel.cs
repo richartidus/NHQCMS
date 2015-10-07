@@ -21,6 +21,11 @@ namespace Nato.Cms.App.Web.Models.Permissions
         private const string GRANTED_COLUMN_NAME = "Granted";
 
         /// <summary>
+        /// The database ID of the account the permissions are for.
+        /// </summary>
+        public int AccountId { get; set; }
+
+        /// <summary>
         /// The permissions matrix editor.
         /// </summary>
         public MatrixTableEditorModel PermissionsMatrix { get; set; }
