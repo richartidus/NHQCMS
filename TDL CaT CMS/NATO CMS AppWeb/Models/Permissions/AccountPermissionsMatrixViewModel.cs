@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.App.Web.Models.Editors.MatrixTable;
+using Nato.Cms.Data.Migrations;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models.Permissions
@@ -31,6 +32,26 @@ namespace Nato.Cms.App.Web.Models.Permissions
         public MatrixTableEditorModel PermissionsMatrix { get; set; }
 
         /// <summary>
+        /// The users full name. Used for displaying only.
+        /// </summary>
+        public string UserFullName { get; set; }
+
+        /// <summary>
+        /// The database ID of the group the account is for. Used for links only.
+        /// </summary>
+        public int GroupId { get; set; }
+
+        /// <summary>
+        /// The name of the group the account is for. Used for displaying only.
+        /// </summary>
+        public string GroupName { get; set; }
+
+        /// <summary>
+        /// Name of the role the account has.
+        /// </summary>
+        public string InheritedRoleName { get; set; }
+
+        /// <summary>
         /// Gets the selected matrix permissions.
         /// </summary>
         public IEnumerable<Permission> SelectedPermissions
@@ -42,6 +63,11 @@ namespace Nato.Cms.App.Web.Models.Permissions
                     .Cast<Permission>();
             }
         }
+
+        /// <summary>
+        /// Whether or not to show the save successful alert message.
+        /// </summary>
+        public bool SaveSuccessful { get; set; }
 
         /// <summary>
         /// Initialises the properties of the view model.

@@ -1,40 +1,69 @@
 @model Nato.Cms.App.Web.Models.Permissions.AccountPermissionsMatrixViewModel
 @{
-    ViewBag.Title = "Permissions Matrix";
+    ViewBag.Title = "Account Permissions";
 }
 
 <h2>@ViewBag.Title</h2>
 
-@using (Html.BeginForm())
-{
-    @Html.ValidationSummary(true, "Unable to update permission matrix.", new { @class = "alert alert-danger" }, "strong")
-    @Html.AntiForgeryToken()
-    @Html.HiddenFor(model => model.AccountId)
+<div class="row">
+    <div class="col-lg-8">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(model => model.AccountId)
+            
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    Permissions for <strong>@Model.UserFullName</strong> in group <strong>@Model.GroupName</strong>
+                </div>
 
-    <p><input type="submit" class="btn btn-primary" value="Save" /></p>
+                <div class="panel-body">
+                    @Html.ValidationSummary(true, "Unable to update account permissions.", new { @class = "alert alert-danger" }, "strong")
+                    @if (Model.SaveSuccessful)
+                    {
+                        <div class="alert alert-success">
+                            <span class="glyphicon glyphicon-ok"></span> Permissions updated successfully.
+                        </div>
+                    }
 
-    <table class="table table-bordered table-condensed table-matrix" style="width: auto;">
-        <thead>
-            <tr>
-                <th colspan="6">Key</th>
-            </tr>
-        </thead>
-        <tr>
-            <td class="success text-center" style="width: 30px;"><input type="checkbox" disabled="disabled" checked="checked"/></td>
-            <td class="success">Granted</td>
-            <td class="warning text-center" style="width: 30px;"><input type="checkbox" disabled="disabled" checked="checked" /></td>
-            <td class="warning">Inherited from Role</td>
-            <td class="danger text-center" style="width: 30px;"><input type="checkbox" disabled="disabled" /></td>
-            <td class="danger">Denied</td>
-        </tr>
-    </table>
-    
-    <div class="row">
-        <div class="col-md-6">
-            @Html.EditorFor(model => model.PermissionsMatrix)
+                    <p>Account is inheriting permissions from role: <strong>@Model.InheritedRoleName</strong></p>
+                    @Html.EditorFor(model => model.PermissionsMatrix)
+                </div>
+
+                <div class="panel-footer clearfix">
+                    <span class="pull-right">
+                        @Html.ActionLink("Cancel", "Participants", "Group", new { id = Model.GroupId }, new { @class = "btn btn-default"})
+                        <input type="submit" class="btn btn-primary" value="Save Changes" />
+                    </span>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="col-lg-4">
+        <div class="panel panel-primary">
+            <div class="panel-heading">Permission Matrix Key</div>
+
+            <div class="panel-body">
+                <table class="table table-bordered table-condensed table-matrix">
+                    <tbody>
+                        <tr>
+                            <td class="success text-center">
+                                <input type="checkbox" disabled="disabled" checked="checked" /> Granted
+                            </td>
+                            <td class="warning text-center">
+                                <input type="checkbox" disabled="disabled" checked="checked" /> Inherited from User's Role
+                            </td>
+                            <td class="danger text-center">
+                                <input type="checkbox" disabled="disabled" /> Denied
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
-}
+</div>
 
 @section Scripts {
     @Scripts.Render("~/bundles/DataTables-Generic")

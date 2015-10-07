@@ -191,6 +191,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 m_accountPermissionsService.ReplaceAccountPermissions(targetAccount, model.SelectedPermissions);
+                model.SaveSuccessful = true;
             }
             catch (Exception exception)
             {
@@ -210,6 +211,10 @@ namespace Nato.Cms.App.Web.Controllers
             AccountPermissionsMatrixViewModel viewModel, Account account)
         {
             viewModel.AccountId = account.Id;
+            viewModel.UserFullName = string.Format("{0} {1}", account.User.FirstName, account.User.LastName);
+            viewModel.GroupId = account.Group.Id;
+            viewModel.GroupName = account.Group.Name;
+            viewModel.InheritedRoleName = EnumHelper.GetValueDisplayName<Role>(account.Role);
 
             //Temporarily hold checked permissions in variable so we can restore them after resetting the ModelState.
             var selectedPermissions = viewModel.SelectedPermissions;
