@@ -184,7 +184,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         [RequireGroupPermission(Permission.GroupsManage, "AccountId", GroupIdSource.AccountId)]
         [GroupSideBar("id", GroupIdSource.AccountId)]
-        public ActionResult AccountMatrix(AccountPermissionsMatrixViewModel model)
+        public ActionResult AccountMatrix([Bind(Include = "AccountId,PermissionsMatrix")]AccountPermissionsMatrixViewModel model)
         {
             var targetAccount = GetRepository<Account>().Get(model.AccountId);
 
