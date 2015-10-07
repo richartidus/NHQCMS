@@ -162,7 +162,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var currentUser = GetCurrentUser();
 
-            var groupsWithHoDRole = currentUser.GetGroupsWithRole(Role.NatoHeadOfDelegation);
+            var groupsWithHoDRole = new List<Group>();
+            groupsWithHoDRole.AddRange(currentUser.GetGroupsWithRole(Role.NatoHeadOfDelegation));
+            groupsWithHoDRole.AddRange(currentUser.GetGroupsWithRole(Role.LimitedHeadOfDelegation));
             var pendingHoDAccounts = GetAccountsInGroupsWithStatus(groupsWithHoDRole, Account.AccountStatus.AwaitingApproval, currentUser.CmsUser.GetParticipatingEntity());
 
             var groupsWithManagerRole = currentUser.GetGroupsWithRole(Role.GroupManager);

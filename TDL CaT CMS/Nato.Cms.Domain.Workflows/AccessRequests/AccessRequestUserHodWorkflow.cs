@@ -50,7 +50,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             switch (Account.Status)
             {
                 case Account.AccountStatus.AwaitingApproval:
-                    usersToNotify = GetApprovalAccounts(Role.NatoHeadOfDelegation, Account.Group.Id, User.GetParticipatingEntity().Id)
+                    usersToNotify = GetApprovalAccounts(GetNatoOrLimitedHod(Account.Role), Account.Group.Id, User.GetParticipatingEntity().Id)
                         .Select(account => account.User).ToList();
                     break;
                 case Account.AccountStatus.AwaitingActivation:
@@ -90,7 +90,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 && account.Role == userType
                 && account.Status == Account.AccountStatus.Activated);
 
-            if (userType == Role.NatoHeadOfDelegation)
+            if (userType == Role.NatoHeadOfDelegation || userType == Role.LimitedHeadOfDelegation)
             {
                 accounts = accounts.Where(account => account.User.GetParticipatingEntity().Id == participatingEntityId);
             }
@@ -105,10 +105,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="actualRole">The actual role of the access request.</param>
         public override void Approve(User invoker, Role actualRole)
         {
-            CheckInvokerCanPerformAction(invoker, Role.NatoHeadOfDelegation);
+            CheckInvokerCanPerformAction(invoker, GetNatoOrLimitedHod(Account.Role));
             CheckAccountHasStatus(Account.AccountStatus.AwaitingApproval);
 
-            Account.Role = actualRole;
+            Account.Role = GetNatoOrLimitedRole(User.Nationality, actualRole);
             Account.Approved = true;
             Account.Status = Account.AccountStatus.AwaitingActivation;
             UnitOfWork.GetRepository<Account>().Save(Account);
@@ -211,7 +211,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     throw new ArgumentException("Actual role needs to be defined.");
                 }
 
-                Account.Role = (Role)actualUserType;
+                Account.Role = GetNatoOrLimitedRole(User.Nationality, (Role)actualUserType);
             }
         }
 
