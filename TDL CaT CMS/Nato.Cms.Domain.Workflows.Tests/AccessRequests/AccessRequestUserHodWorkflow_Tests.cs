@@ -583,7 +583,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 User = new User { Nationality = AccessRequestTestShared.GetSampleNation() },
                 Group = AccessRequestTestShared.GetSampleGroups()[0],
                 Status = Account.AccountStatus.AwaitingApproval,
-                Approved = false
+                Approved = false,
+                Role = Role.NatoUser
             };
 
             return account;
