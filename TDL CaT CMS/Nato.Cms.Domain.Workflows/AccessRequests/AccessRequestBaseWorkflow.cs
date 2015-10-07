@@ -370,7 +370,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var status = Account.AccountStatus.AwaitingApproval;
 
-            if (RequestIsForSupportStaff(request) || !CheckHodAvailability(group, participatingEntity))
+            if (RequestIsForSupportStaff(request) ||
+                !CheckHodAvailability(group, participatingEntity, GetNatoOrLimitedHod(GetNatoOrLimitedRole(request))))
             {
                 status = Account.AccountStatus.AwaitingActivation;
             }
@@ -384,12 +385,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="group">The group to check for HoDs.</param>
         /// <param name="participatingEntity">The entity of HoDs to look for.</param>
         /// <returns>True if a HoD for the group/entity passed can approve an account, false otherwise.</returns>
-        private bool CheckHodAvailability(Group group, DocumentOwner participatingEntity)
+        private bool CheckHodAvailability(Group group, DocumentOwner participatingEntity, Role requiredHodRole)
         {
             var hodUsersInGroup = UnitOfWork.GetRepository<Account>()
                 .Get(account =>
                     account.Group.Id == group.Id
-                    && account.Role == Role.NatoHeadOfDelegation
+                    && account.Role == requiredHodRole
                     && account.Status == Account.AccountStatus.Activated)
                 .Select(account => account.User)
                 .ToList();
