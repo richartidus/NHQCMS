@@ -86,6 +86,9 @@ namespace Nato.Cms.App.Web.Filters
                     case GroupIdSource.VotingPeriodId:
                         groupId = GetGroupId_ViaVotingPeriodId(m_Id);
                         break;
+                    case GroupIdSource.AccountId:
+                        groupId = GetGroupId_ViaAccountId(m_Id);
+                        break;
                     default:
                         throw new NotImplementedException("The passed group source type has not been implemented.");
                 }
@@ -144,6 +147,12 @@ namespace Nato.Cms.App.Web.Filters
         {
             var reportRepo = m_kernel.Get<GenericRepository<Report>>();
             return reportRepo.Get(reportId).Meeting.GroupId;
+        }
+
+        private int GetGroupId_ViaAccountId(int accountId)
+        {
+            var accountRepo = m_kernel.Get<GenericRepository<Account>>();
+            return accountRepo.Get(accountId).Group.Id;
         }
     }
 }

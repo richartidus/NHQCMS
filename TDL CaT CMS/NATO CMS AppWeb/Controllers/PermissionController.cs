@@ -166,6 +166,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing permissions matrix for requested account.</returns>
         [HttpGet]
         [RequireGroupPermission(Permission.GroupsManage, "id", GroupIdSource.AccountId)]
+        [GroupSideBar("id", GroupIdSource.AccountId)]
         public ActionResult AccountMatrix(int id)
         {
             var account = GetRepository<Account>().Get(id);
@@ -182,6 +183,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireGroupPermission(Permission.GroupsManage, "AccountId", GroupIdSource.AccountId)]
+        [GroupSideBar("id", GroupIdSource.AccountId)]
         public ActionResult AccountMatrix(AccountPermissionsMatrixViewModel model)
         {
             var targetAccount = GetRepository<Account>().Get(model.AccountId);
