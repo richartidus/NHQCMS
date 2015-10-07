@@ -11,6 +11,22 @@
 
     <p><input type="submit" class="btn btn-primary" value="Save" /></p>
 
+    <table class="table table-bordered table-condensed table-matrix" style="width: auto;">
+        <thead>
+            <tr>
+                <th colspan="6">Key</th>
+            </tr>
+        </thead>
+        <tr>
+            <td class="success" style="width: 30px;"><input type="checkbox" disabled="disabled" checked="checked"/></td>
+            <td class="success">Granted</td>
+            <td class="warning" style="width: 30px;"><input type="checkbox" disabled="disabled" checked="checked" /></td>
+            <td class="warning">Inherited from Role</td>
+            <td class="danger" style="width: 30px;"><input type="checkbox" disabled="disabled" /></td>
+            <td class="danger">Denied</td>
+        </tr>
+    </table>
+    
     <div class="row">
         <div class="col-md-6">
             @Html.EditorFor(model => model.PermissionsMatrix)
