@@ -7,6 +7,7 @@
 
 @using (Html.BeginForm())
 {
+    @Html.ValidationSummary(true, "Unable to update permission matrix.", new { @class = "alert alert-danger" }, "strong")
     @Html.AntiForgeryToken()
     @Html.HiddenFor(model => model.AccountId)
 
