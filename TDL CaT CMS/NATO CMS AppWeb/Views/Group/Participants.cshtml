@@ -48,7 +48,7 @@
                     @if ((bool)TempData["AllowMoreUserDetails"])
                     {
                         <td>
-                            <a href="@Url.Action("AccountMatrix", "Permission", new { id = item.AccountId })"><i class="glyphicon glyphicon-list"></i></a>
+                            <a href="@Url.Action("AccountMatrix", "Permission", new { id = item.AccountId })" style="color: #000;"><span class="glyphicon glyphicon-list"></span></a>
                             <span data-accountid="@item.AccountId" class="removeParticipant glyphicon glyphicon-remove-circle"></span>
                         </td>
                     }
