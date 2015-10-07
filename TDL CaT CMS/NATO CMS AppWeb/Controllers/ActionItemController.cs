@@ -16,6 +16,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -428,6 +429,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The Meeting Action Item (which is now stored in the database).</returns>
         private MeetingActionItem CreateNewMeetingActionItem(ActionItemViewModel viewModel, ActionItem actionItem)
         {
+            var group = GetRepository<Meeting>().Get(viewModel.MeetingId).Group;
+
+            if (!GetCurrentUser().GetActiveGroups().Contains(group))
+                throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
+
             var meetingActionItem = new MeetingActionItem
             {
                 ActionItemId = actionItem.Id,
@@ -439,7 +445,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ReportAgendaItemId = viewModel.AgendaItemId,
                 CarryOver = true,
                 Status = "NotDiscussed",
-                OpenClosed = viewModel.OpenClosed
+                OpenClosed = viewModel.OpenClosed,
+                IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
             };
             meetingActionItem.Deadline = meetingActionItem.Deadline.AddDays(1).AddSeconds(-1);
             GetRepository<MeetingActionItem>().Save(meetingActionItem);

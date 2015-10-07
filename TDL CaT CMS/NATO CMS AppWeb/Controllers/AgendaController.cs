@@ -18,6 +18,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Models.Domain.Enums;
+using System.Data.Entity.Infrastructure;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -479,11 +480,17 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
+                var group = GetRepository<AgendaItem>().Get(postData.Agenda_Item_Id).Section_Header.Meeting.Group;
+
+                if (!GetCurrentUser().GetActiveGroups().Contains(group))
+                    throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
+
                 agendaAction = new AgendaAction(postData.Id)
                 {
                     Agenda_Item_Id = postData.Agenda_Item_Id,
                     Description = postData.Description,
-                    Position = postData.Order
+                    Position = postData.Order,
+                    IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
                 };
 
                 GetRepository<AgendaAction>().Save(agendaAction);
@@ -593,7 +600,7 @@ namespace Nato.Cms.App.Web.Controllers
             var publishedGroupDocuments = GetRepository<Document>()
                 .GetAllPublishedDocumentsOfTypeForGroup(viewModel.GroupId, viewModel.TypeId);
             var matchingReferences = publishedGroupDocuments
-                .Where (m => m.GetLatestRevision().File != null)
+                .Where(m => m.GetLatestRevision().File != null)
                 .Select(document => new AgendaReferenceViewModel()
                     {
                         RevisionId = document.GetLatestRevision().Id,
@@ -616,14 +623,16 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult SaveAgendaReference(AgendaReferenceViewModel newReference)
         {
             var elementAlreadyExists = GetRepository<AgendaReferences>().Get(r => r.RevisionId == newReference.RevisionId && r.AgendaItem.Id == newReference.AgendaId);
-            if (elementAlreadyExists.Count() == uint.MinValue)
+            var group = GetRepository<Agenda>().Get(newReference.AgendaId).Meeting.Group;
+
+            if (!elementAlreadyExists.Any() && GetCurrentUser().GetActiveGroups().Contains(group))
             {
                 var reference = new AgendaReferences
                 {
                     AgendaItemId = newReference.AgendaId,
                     RevisionId = newReference.RevisionId,
                     Position = newReference.Order,
-                    //DocumentTypeId = newReference.DocumentId
+                    IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
                 };
                 GetRepository<AgendaReferences>().Save(reference);
             }
@@ -738,7 +747,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         foreach (var ai in actionItem)
                         {
-                       
+
                             var meetingActionItem = new MeetingActionItem()
                             {
                                 Deadline = ai.Deadline,
