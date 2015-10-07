@@ -26,14 +26,15 @@ namespace Nato.Cms.App.Web.Models.Permissions
         public MatrixTableEditorModel PermissionsMatrix { get; set; }
 
         /// <summary>
-        /// Gets the integer values of selected matrix permissions.
+        /// Gets the selected matrix permissions.
         /// </summary>
-        public IEnumerable<int> SelectedPermissions
+        public IEnumerable<Permission> SelectedPermissions
         {
             get
             {
                 return PermissionsMatrix.AllCheckedItems
-                    .Select(item => item.RowId);
+                    .Select(item => item.RowId)
+                    .Cast<Permission>();
             }
         }
 
