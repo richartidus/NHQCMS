@@ -228,7 +228,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var votingResult = GetVotingResultForVotingPeriod(changeProposal, meetingVotingPeriod);
 
                 var sectionAtLastMeeting = GetLastSectionMovementAtMeetingForChangeProposal(changeProposal, previousMeeting);
-                var sectionAtEndOfMeeting = meeting.Start <= DateTime.Now ? GetLastSectionMovementAtMeetingForChangeProposal(changeProposal, meeting) : null;
+                var sectionAtEndOfMeeting = GetLastMovementDuringPhysicalMeeting(meeting, changeProposal);
 
                 var changeProposalViewModel = new MovementRecordChangeProposalItemViewModel
                 {
@@ -265,6 +265,17 @@ namespace Nato.Cms.App.Web.Controllers
                     viewModel.SingleDocumentChangeProposals.Add(changeProposalViewModel);
                 }
             }
+        }
+
+        /// <summary>
+        /// Gets the last movement made during the physical meeting.
+        /// </summary>
+        /// <param name="meeting"></param>
+        /// <param name="changeProposal"></param>
+        /// <returns></returns>
+        private Movement GetLastMovementDuringPhysicalMeeting(Meeting meeting, ChangeProposal changeProposal)
+        {
+            return meeting.Start <= DateTime.Now ? GetLastSectionMovementAtMeetingForChangeProposal(changeProposal, meeting) : null;
         }
 
         /// <summary>
