@@ -94,5 +94,7 @@ namespace Nato.Cms.Models.Domain
         /// When converting from an Agenda to a Meeting, this is populated to keep track.
         /// </summary>
         public AgendaItem AgendaItem { get; set; }
+
+        public List<MeetingActionItem> ActionItems { get; set; }
     }
 }

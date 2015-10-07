@@ -132,23 +132,14 @@ namespace Nato.Cms.App.Web.Controllers
         [EnforceManageMeetingReleasability("id")]
         public ActionResult GetRecordOfMeetingDocumentPartial(int id)
         {
-            ViewBag.MeetingId = id;
-            var recordOfMeetingViewModel = new MeetingDocumentViewModel();
-            try
-            {
-                var recordOfMeeting = GetRecordOfMeeting(id);
-                recordOfMeetingViewModel = ConvertRecordOfMeetingToViewModel(recordOfMeeting);
-                recordOfMeetingViewModel.Success = true;
-            }
-            catch (NullReferenceException)
-            {
+            var recordOfMeeting = GetRepository<Report>().Get(r => r.Meeting.Id == id).FirstOrDefault();
 
-            }
-            catch (EntityException)
-            {
+            recordOfMeeting.ReportSectionHeaders.ToList()
+                .ForEach(section => section.ReportAgendaItems.ToList()
+                    .ForEach(agendaItem => agendaItem.ActionItems = GetRepository<MeetingActionItem>()
+                        .Get(m => m.ReportAgendaItem.Id == agendaItem.Id).ToList()));
 
-            }
-            return PartialView("_Document", recordOfMeetingViewModel);
+            return PartialView("_Document", recordOfMeeting);
         }
 
         /// <summary>

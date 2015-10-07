@@ -1,7 +1,7 @@
-@model Nato.Cms.App.Web.Models.MeetingDocumentViewModel
+@model Nato.Cms.Models.Domain.Report
 
 <style>
-    i{
+    i {
         color: navy;
     }
 </style>
@@ -10,7 +10,7 @@
 
 <h1 class="text-center">
     <strong>
-        @Model.DocumentTitle
+        @Model.Meeting.Group.Name Meeting @Model.Meeting.Number Record of Meeting
     </strong>
 </h1>
 
@@ -20,131 +20,200 @@
     var headingCount = 0;
 }
 
-@if (Model.Heading != null)
+@foreach (var sectionHeader in Model.ReportSectionHeaders.OrderBy(s => s.Position))
 {
+    var subHeadingCount = 0;
+    headingCount++;
 
-
-    foreach (var heading in Model.Heading)
+    <h2 class="text-uppercase">
+        @if (sectionHeader.IsDeleted)
+        {
+            <s>
+                @headingCount. @sectionHeader.Name
+            </s>
+        }
+        else
+        {
+            <span>
+                @headingCount. @sectionHeader.Name
+            </span>
+        }
+    </h2>
+    if (sectionHeader.FreeText != null || sectionHeader.FreeText != string.Empty)
     {
-        var subHeadingCount = 0;
-        headingCount++;
-        <h2 class="text-uppercase">
-            @if (heading.Strike)
+        <i>
+            @sectionHeader.FreeText
+        </i>
+    }
+
+    foreach (var agendaItem in sectionHeader.ReportAgendaItems.OrderBy(a => a.Position))
+    {
+        subHeadingCount++;
+        <h3 class="text-capitalize">
+            @if (agendaItem.IsDeleted)
             {
-                <s>@headingCount. @heading.Heading</s>
+                <s>
+                    @subHeadingCount. @agendaItem.Name
+                </s>
             }
             else
             {
-                <p>@headingCount. @heading.Heading</p>
+                <span>
+                    @subHeadingCount. @agendaItem.Name
+                </span>
             }
-        </h2>
-
-        if (heading.FreeText != null || heading.FreeText != String.Empty)
+        </h3>
+        if (agendaItem.FreeText != null && agendaItem.FreeText != string.Empty)
         {
-            <i>@heading.FreeText</i>
+            <i>
+                @agendaItem.FreeText
+            </i>
         }
 
-
-        foreach (var subHeading in heading.SubHeading)
-        {
-            subHeadingCount++;
-            <h3 class="text-capitalize">
-                @if (subHeading.Strike)
-                {
-                    <s>
-                        @headingCount.@subHeadingCount. @subHeading.SubHeading
-                    </s>
-                }
-                else
-                {
-                    <p>@headingCount. @subHeadingCount. @subHeading.SubHeading</p>
-                }
-            </h3>
-
-            if (subHeading.FreeText != null || subHeading.FreeText != String.Empty)
+        <h4>
+            References:
+        </h4>
+        <ol type="a">
+            @foreach (var reference in agendaItem.ReportReferences)
             {
-                <i>@subHeading.FreeText</i>
-            }
-
-            <h4>
-                References:
-            </h4>
-            <ol type="a">
-                @foreach (var reference in subHeading.References)
-                {
-                    <li>
-                        @if (reference.Strike)
-                        {
-                            <s>
-                                <a href="@reference.Url">@reference.Title</a>
-                            </s>
-                        }
-                        else
-                        {
-                            <a href="@reference.Url">@reference.Title</a>
-                        }
-
-                        @if (reference.FreeText != null || subHeading.FreeText != String.Empty)
-                        {
-                            <br /><i>@reference.FreeText</i>
-                        }
-                    </li>
-                }
-            </ol>
-
-            <h4>
-                Actions:
-            </h4>
-            <ol type="a">
-                @foreach (var reference in subHeading.Actions)
-                {
-                    <li>
-                        @if (reference.Strike)
-                        {
-                            <s>
-                                @reference.Title
-                            </s>
-                        }
-                        else
-                        {
-
-                            if (reference.Status == "Revisited")
-                            {
-                                <span class="theColourRed">
-                                    @reference.Title
-                                </span>
-                            }
-                            else
-                            {
-                                @reference.Title
-                            }
-                        }
-                        @if (subHeading.FreeText != String.Empty)
-                        {
-                            <br /><i>@reference.FreeText</i>
-                        }
-                    </li>
-                }
-            </ol>
-
-            if (subHeading.ActionItems != null)
-            {
-                <h4>
-                    Action Items:
-                </h4>
-                <ol type="a">
-                    @foreach (var actionItem in subHeading.ActionItems)
+                <li>
+                    @if (reference.IsDeleted)
                     {
-                        <li>
-                            @actionItem.Title
-                        </li>
-                        if (actionItem.FreeText != null)
+                        if (reference.ItemWasAddedAtMeeting(Model.Meeting))
                         {
-                            <br /><i>@actionItem.FreeText</i>
+                            <strong>
+                                <s>
+                                    @reference.Revision.File.Name
+                                </s>
+                            </strong>
+                        }
+                        else
+                        {
+                            <s>
+                                @reference.Revision.File.Name
+                            </s>
                         }
                     }
-                </ol>
+                    else
+                    {
+                        if (reference.ItemWasAddedAtMeeting(Model.Meeting))
+                        {
+                            <strong>
+                                @reference.Revision.File.Name
+                            </strong>
+                        }
+                        else
+                        {
+                            @reference.Revision.File.Name
+                        }
+                    }
+                    @if (reference.FreeText != null && reference.FreeText != string.Empty)
+                    {
+                        <br />
+                        <i>
+                            @reference.FreeText
+                        </i>
+                    }
+                </li>
             }
+        </ol>
+
+        <h4>
+            Actions:
+        </h4>
+        <ol type="a">
+            @foreach (var reportAction in agendaItem.ReportActions)
+            {
+                <li>
+                    @if (reportAction.IsDeleted)
+                    {
+                        if (reportAction.ItemWasAddedAtMeeting(Model.Meeting))
+                        {
+                            <strong>
+                                <s>
+                                    @reportAction.Description
+                                </s>
+                            </strong>
+                        }
+                        else
+                        {
+                            <s>
+                                @reportAction.Description
+                            </s>
+                        }
+                    }
+                    else
+                    {
+                        if (reportAction.ItemWasAddedAtMeeting(Model.Meeting))
+                        {
+                            <strong>
+                                @reportAction.Description
+                            </strong>
+                        }
+                        else
+                        {
+                            @reportAction.Description
+                        }
+                    }
+                    @if (reportAction.FreeText != null && reportAction.FreeText != string.Empty)
+                    {
+                        <br />
+                        <i>
+                            @reportAction.FreeText
+                        </i>
+                    }
+                </li>
+            }
+        </ol>
+
+        if (agendaItem.ActionItems.Any())
+        {
+            <h4>
+                Action Items:
+            </h4>
+            <ol type="a">
+                @foreach (var actionItem in agendaItem.ActionItems)
+                {
+                    if (actionItem.Status == "Discussed")
+                    {
+                        if (actionItem.ItemWasAddedAtMeeting(Model.Meeting))
+                        {
+                            <li>
+                                <strong>
+                                    <s>
+                                       New @Model.Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                                    </s>
+                                </strong>
+                            </li>
+                        }
+                        else
+                        {
+                            <li>
+                                <s>
+                                    New @Model.Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                                </s>
+                            </li>
+                        }
+                    }
+                    else
+                    {
+                        if (actionItem.ItemWasAddedAtMeeting(Model.Meeting))
+                        {
+                            <li>
+                                <strong>
+                                    New @Model.Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                                </strong>
+                            </li>
+                        }
+                        else
+                        {
+                            <li>
+                                New @Model.Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                            </li>
+                        }
+                    }
+                }
+            </ol>
         }
     }
 }
