@@ -534,13 +534,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private ReportAction convertActionToDomainModel(ReportActionsViewModel viewModel)
         {
+            var group = GetRepository<ReportAgendaItem>().Get(viewModel.ReportAgendaItemId).Report_Section_Header.Report.Meeting.Group;
+
+            if (!GetCurrentUser().GetActiveGroups().Contains(group))
+                throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
+
             var reportActionDomainModel = new ReportAction(viewModel.Id)
             {
                 Order = viewModel.Order,
                 Description = viewModel.Description,
                 ReportAgendaItemId = viewModel.ReportAgendaItemId,
                 Status = "NotDiscussed",
-                AddToNextAgenda = true
+                AddToNextAgenda = true,
+                IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
             };
             return reportActionDomainModel;
         }
