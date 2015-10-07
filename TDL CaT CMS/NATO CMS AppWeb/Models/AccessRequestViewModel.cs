@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Nato.Cms.Models.Domain;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
@@ -246,5 +247,11 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public SelectList NatoAgencies { get; set; }
         #endregion
+
+        /// <summary>
+        /// All nations that are a part of NATO.
+        /// Used in JavaScript to filter Nationality select lists.
+        /// </summary>
+        public IEnumerable<Nation> NatoNations { get; set; }
     }
 }

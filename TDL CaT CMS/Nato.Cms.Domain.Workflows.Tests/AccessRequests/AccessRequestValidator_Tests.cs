@@ -34,7 +34,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void TestInitalise()
         {
             m_UnitOfWorkMocker = UnitOfWorkMocker.MockUnitOfWork();
-            m_UnitOfWorkMocker.RegisterMockRepository<User>(UnitOfWorkMocker.MockUserSetup().Object);           
+            m_UnitOfWorkMocker.RegisterMockRepository<User>(UnitOfWorkMocker.MockUserSetup().Object);
+            m_UnitOfWorkMocker.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
         }
 
         /// <summary>

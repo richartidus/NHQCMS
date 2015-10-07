@@ -33,7 +33,7 @@ BEGIN
 	SET IDENTITY_INSERT [cms].[dbo].[Classification] OFF;
 
 	SET IDENTITY_INSERT [cms].[dbo].[Community] ON;
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (1, N'North Atlantic Treaty Organisation', N'NATO', 0);
+	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (1, N'North Atlantic Treaty Organisation', N'NATO', 0, 1);
 	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (3, N'European Atlantic Partnership Council', N'EAPC', 0);
 	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (4, N'Partnership for Peace', N'PfP', 0);
 	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (5, N'Partners Across the Globe', N'PatG', 0);
