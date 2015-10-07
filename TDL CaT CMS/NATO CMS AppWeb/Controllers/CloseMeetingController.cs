@@ -192,9 +192,9 @@ namespace Nato.Cms.App.Web.Controllers
 
                     //action items.
                     var recordOfMeetingActionItems = GetRepository<MeetingActionItem>()
-                        .Get()
-                        .Where(ai => ai.ReportAgendaItemId != null)
-                        .Where(ai => ai.ReportAgendaItemId == reportAgendaItem.Id && (ai.OpenClosed == true));
+                        .Get(ai => ai.ReportAgendaItem.Id == reportAgendaItem.Id && ai.OpenClosed);
+        
+
                     foreach (var recordOfMeetingActionItem in recordOfMeetingActionItems)
                     {
                         var actionItem = new MeetingActionItem

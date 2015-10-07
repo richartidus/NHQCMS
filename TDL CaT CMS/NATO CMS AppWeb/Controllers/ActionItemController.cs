@@ -82,7 +82,6 @@ namespace Nato.Cms.App.Web.Controllers
                 meetingActionItem.MeetingId = viewModel.MeetingId;
                 meetingActionItem.SilenceProcedure = viewModel.SilenceProcedure;
                 meetingActionItem.All = viewModel.All;
-                meetingActionItem.Status = viewModel.Status;
                 meetingActionItem.OpenClosed = viewModel.OpenClosed;
                 SetActionItemCarryOver(viewModel.Id, viewModel.OpenClosed);
                 EditActionItemRecordOfMeeting(viewModel, returnable, meetingActionItem);
