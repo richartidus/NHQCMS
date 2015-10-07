@@ -119,7 +119,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var cpRevision = singleDocument.ChangeProposal.GetLatestRevisionAvailableAtMeeting(meeting);
                     var changeProposal = new XElement("ChangeProposal",
                         new XElement("ChangeProposalNumber", cpRevision.DocumentNumberForRevision),
-                        new XElement("SubmittedAt",cpRevision.Meeting.Id),
+                        new XElement("SubmittedAt", cpRevision.Meeting.Id),
                         new XElement("SectionAtLastMeeting", singleDocument.SectionAtLastMeeting),
                         new XElement("LastAction", singleDocument.LastAction),
                         new XElement("ChangeProposalTitle", singleDocument.ChangeProposal.Title),
@@ -127,7 +127,7 @@ namespace Nato.Cms.App.Web.Controllers
                         new XElement("LastMovementInMeetingPeriod", singleDocument.LastMovementInMeetingPeriod),
                         new XElement("ConfigurationItemName", singleDocument.ChangeProposal.ConfigurationItem.Name)
                         );
-                    AddCommentSheetsToElement(singleDocument.ChangeProposal.CommentSheets,meeting, changeProposal);
+                    AddCommentSheetsToElement(singleDocument.ChangeProposal.CommentSheets, meeting, changeProposal);
                     singleDocumentChangeProposal.Add(changeProposal);
                 }
                 movementRecordElement.Add(singleDocumentChangeProposal);
@@ -153,11 +153,11 @@ namespace Nato.Cms.App.Web.Controllers
                     new XElement("MultiDocumentNumber", mdChangeProposal.ChangeProposal.ChangeProposalGroup.Number)
                     );
 
-                    AddCommentSheetsToElement(mdChangeProposal.ChangeProposal.CommentSheets,meeting,changeProposal);                  
+                    AddCommentSheetsToElement(mdChangeProposal.ChangeProposal.CommentSheets, meeting, changeProposal);
                     multiDocumentChangeProposal.Add(changeProposal);
                 }
 
-                AddCommentSheetsToElement(multiDocument.MultiDocumentGroup.CommentSheets,meeting,multiDocumentChangeProposal);
+                AddCommentSheetsToElement(multiDocument.MultiDocumentGroup.CommentSheets, meeting, multiDocumentChangeProposal);
                 movementRecordElement.Add(multiDocumentChangeProposal);
             }
 
@@ -172,18 +172,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="commentSheets">Comment sheets to add</param>
         /// <param name="meeting">Meeting the xml is being produced in context with</param>
         /// <param name="element">Element to add comment sheet xml to </param>
-        private void AddCommentSheetsToElement(IEnumerable<CommentSheet> commentSheets,Meeting meeting, XElement element)
-        {            
+        private void AddCommentSheetsToElement(IEnumerable<CommentSheet> commentSheets, Meeting meeting, XElement element)
+        {
             foreach (var commentSheet in commentSheets)
             {
                 var revision = commentSheet.GetLatestRevisionAvailableAtMeeting(meeting);
                 if (revision != null)
-                    element.Add(new XElement("CommentSheet", new XElement("DocumentNumber",revision.DocumentNumberForRevision),
-                        new XAttribute("RevisionId",revision.Id),
+                    element.Add(new XElement("CommentSheet", new XElement("DocumentNumber", revision.DocumentNumberForRevision),
+                        new XAttribute("RevisionId", revision.Id),
                         new XElement("MeetingSubmitted"
-                            ,new XAttribute("MeetingId",revision.Meeting.Id)
-                            ,new XElement("Number",revision.Meeting.Number)),
-                        new XElement("Originator",revision.Document.Originator.Abbreviation)));
+                            , new XAttribute("MeetingId", revision.Meeting.Id)
+                            , new XElement("Number", revision.Meeting.Number)),
+                        new XElement("Originator", revision.Document.Originator.Abbreviation)));
             }
         }
 
@@ -222,7 +222,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var changeProposal in changeProposals)
             {
-                var lastActionDate = LastActionDate(changeProposal,meeting);
+                var lastActionDate = LastActionDate(changeProposal, meeting);
 
                 //on line voting status...                
                 var votingResult = GetVotingResultForVotingPeriod(changeProposal, meetingVotingPeriod);
@@ -287,21 +287,21 @@ namespace Nato.Cms.App.Web.Controllers
         private DateTime LastActionDate(ChangeProposal changeProposal, Meeting meeting)
         {
             var lastActionDate = new List<DateTime>();
-            
+
             var lastMovementDate = GetLastSectionMovementAtMeetingForChangeProposal(changeProposal, meeting).MovedTime;
             lastActionDate.Add(lastMovementDate);
-            
+
             var publishedDateOfLastRevision = changeProposal.GetLatestRevisionAvailableAtMeeting(meeting).ApprovedDate;
             if (publishedDateOfLastRevision != null)
             {
                 lastActionDate.Add((DateTime)publishedDateOfLastRevision);
             }
 
-            lastActionDate.AddRange(from commentSheet in changeProposal.CommentSheets 
-                                    select commentSheet.GetLatestRevisionAvailableAtMeeting(meeting) 
-                                        into commentSheetRevisionAtMeeting 
-                                    where commentSheetRevisionAtMeeting != null && commentSheetRevisionAtMeeting.ApprovedDate != null 
-                                    select commentSheetRevisionAtMeeting.ApprovedDate.Value);
+            lastActionDate.AddRange(from commentSheet in changeProposal.CommentSheets
+                                    select commentSheet.GetLatestRevisionAvailableAtMeeting(meeting)
+                                        into commentSheetRevisionAtMeeting
+                                        where commentSheetRevisionAtMeeting != null && commentSheetRevisionAtMeeting.ApprovedDate != null
+                                        select commentSheetRevisionAtMeeting.ApprovedDate.Value);
 
             return lastActionDate.Max();
         }
