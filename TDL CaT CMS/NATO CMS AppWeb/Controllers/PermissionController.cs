@@ -29,6 +29,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly GlobalPermissionsService m_globalPermissionsService;
 
         /// <summary>
+        /// Service to use when working with account override permissions.
+        /// </summary>
+        private readonly AccountPermissionsService m_accountPermissionsService;
+
+        /// <summary>
         /// Initialises the Permissions controller.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -40,6 +45,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             m_globalPermissionsService = new GlobalPermissionsService(
                 UnitOfWork.GetRepository<GlobalPermission>());
+            m_accountPermissionsService = new AccountPermissionsService(
+                UnitOfWork.GetRepository<AccountPermission>());
         }
 
         /// <summary>
