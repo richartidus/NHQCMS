@@ -736,6 +736,10 @@
     <Compile Include="Migrations\201510070917090_BoldItemToReferencesActionsAndMeetingActionItems.Designer.cs">
       <DependentUpon>201510070917090_BoldItemToReferencesActionsAndMeetingActionItems.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201510020834029_AddIsNatoCommunityToCommunity.cs" />
+    <Compile Include="Migrations\201510020834029_AddIsNatoCommunityToCommunity.Designer.cs">
+      <DependentUpon>201510020834029_AddIsNatoCommunityToCommunity.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1437,6 +1441,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201510070917090_BoldItemToReferencesActionsAndMeetingActionItems.resx">
       <DependentUpon>201510070917090_BoldItemToReferencesActionsAndMeetingActionItems.cs</DependentUpon>
+    <EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201510020834029_AddIsNatoCommunityToCommunity.resx">
+      <DependentUpon>201510020834029_AddIsNatoCommunityToCommunity.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

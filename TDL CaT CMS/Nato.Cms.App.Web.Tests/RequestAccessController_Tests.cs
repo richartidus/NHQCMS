@@ -14,8 +14,8 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain.Enums;
-using System.Linq.Expressions;
 using System.Collections.Generic;
+using Nato.Cms.Data.Tests;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -142,6 +142,7 @@ namespace Nato.Cms.App.Web.Tests
             mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
 
             mockUnitOfWork.RegisterMockRepository(GetMockUserRepoWithMockTransaction().Object);
+            mockUnitOfWork.RegisterMockRepository(GetMockCommunityRepository());
             var mockUrlService = new Mock<IUrlService>();
             var mockMailHandler = new Mock<IMailHandler>();
             var mockLogger = new Mock<ILogger>();
@@ -149,6 +150,22 @@ namespace Nato.Cms.App.Web.Tests
             var controller = new RequestAccessController(mockLogger.Object, mockUnitOfWork.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>(), mockUrlService.Object, mockMailHandler.Object);
 
             return controller;
+        }
+        
+        /// <summary>
+        /// Gets a repository with mocked communities.
+        /// </summary>
+        /// <returns>Repository with mocked communities.</returns>
+        private static GenericRepository<Community> GetMockCommunityRepository()
+        {
+            var sampleCommunities = new List<Community>
+            {
+                new Community("North Atlantic Treaty Organisation", "NATO") { IsNatoCommunity = true }
+            };
+            var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples
+                <GenericRepository<Community>, Community>(sampleCommunities);
+
+            return mockRepository.Object;
         }
 
         /// <summary>

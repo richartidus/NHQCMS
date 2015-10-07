@@ -240,7 +240,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             List<Community> communities = new List<Community>()
             {
-                new Community("North Atlantic Treaty Organisation", "NATO"),
+                new Community("North Atlantic Treaty Organisation", "NATO"){ IsNatoCommunity = true },
                 new Community("European Atlantic Partnership Council", "EAPC"),
                 new Community("Partnership for Peace", "PfP")
             };
