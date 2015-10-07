@@ -223,31 +223,5 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             return Account.Approved == false;
         }
-
-        /// <summary>
-        /// Gets the correct HoD role for the passed access request role.
-        /// </summary>
-        /// <param name="requestRole">The role the access request is for.</param>
-        /// <returns>NATO or Limited HoD, depending on passed request.</returns>
-        private Role GetNatoOrLimitedHod(Role requestRole)
-        {
-            var associatedHod = default(Role);
-
-            switch (requestRole)
-            {
-                case Role.NatoHeadOfDelegation:
-                case Role.NatoUser:
-                    associatedHod = Role.NatoHeadOfDelegation;
-                    break;
-                case Role.LimitedHeadOfDelegation:
-                case Role.LimitedUser:
-                    associatedHod = Role.LimitedHeadOfDelegation;
-                    break;
-                default:
-                    throw new ArgumentException("The role in the request is not a NATO or Limited role.");
-            }
-
-            return associatedHod;
-        }
     }
 }
