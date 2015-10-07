@@ -175,6 +175,30 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Updates the permissions on an account using the passed model.
+        /// </summary>
+        /// <param name="model">Model to use to update the account permissions.</param>
+        /// <returns>View containing permissions matrix and outcome message.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireGroupPermission(Permission.GroupsManage, "AccountId", GroupIdSource.AccountId)]
+        public ActionResult AccountMatrix(AccountPermissionsMatrixViewModel model)
+        {
+            var targetAccount = GetRepository<Account>().Get(model.AccountId);
+
+            try
+            {
+                m_accountPermissionsService.ReplaceAccountPermissions(targetAccount, model.SelectedPermissions);
+            }
+            catch (Exception exception)
+            {
+                LogExceptionAndAddToModelStateError(exception);
+            }
+
+            return View("AccountMatrix", PopulateAccountPermissionsMatrixViewModel(model, targetAccount));
+        }
+
+        /// <summary>
         /// Populates the common properties of the account permissions view model.
         /// </summary>
         /// <param name="viewModel">The view model to populate.</param>
@@ -183,6 +207,12 @@ namespace Nato.Cms.App.Web.Controllers
         private AccountPermissionsMatrixViewModel PopulateAccountPermissionsMatrixViewModel(
             AccountPermissionsMatrixViewModel viewModel, Account account)
         {
+            viewModel.AccountId = account.Id;
+
+            //Temporarily hold checked permissions in variable so we can restore them after resetting the ModelState.
+            var selectedPermissions = viewModel.SelectedPermissions;
+            ResetPermissionsMatrixModelStateKeys();
+
             viewModel.PermissionsMatrix.Rows = GetPermissionMatrixRows(viewModel.PermissionsMatrix.Headers);
 
             var inheritedPermissions = GetRepository<GlobalPermission>()
@@ -195,7 +225,20 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(accountPermission => accountPermission.Permission);
             viewModel.MarkPermissions(existingPermissions, false);
 
+            viewModel.MarkPermissions(selectedPermissions, false);
+
             return viewModel;
+        }
+
+        /// <summary>
+        /// Reset the PermissionsMatrix ModelState so the returned disabled check boxes don't interfere with re-populating the model.
+        /// </summary>
+        private void ResetPermissionsMatrixModelStateKeys()
+        {
+            foreach (var modelStateKey in ModelState.Where(modelState => modelState.Key.Contains("PermissionsMatrix")).ToList())
+            {
+                ModelState.Remove(modelStateKey.Key);
+            }
         }
     }
 }
