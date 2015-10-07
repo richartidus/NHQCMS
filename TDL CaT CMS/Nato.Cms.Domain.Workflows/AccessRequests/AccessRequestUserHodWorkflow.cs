@@ -50,7 +50,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             switch (Account.Status)
             {
                 case Account.AccountStatus.AwaitingApproval:
-                    usersToNotify = GetApprovalAccounts(Role.NatoHeadOfDelegation, Account.Group.Id, User.GetParticipatingEntity().Id)
+                    usersToNotify = GetApprovalAccounts(GetNatoOrLimitedHod(Account.Role), Account.Group.Id, User.GetParticipatingEntity().Id)
                         .Select(account => account.User).ToList();
                     break;
                 case Account.AccountStatus.AwaitingActivation:
@@ -90,7 +90,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 && account.Role == userType
                 && account.Status == Account.AccountStatus.Activated);
 
-            if (userType == Role.NatoHeadOfDelegation)
+            if (userType == Role.NatoHeadOfDelegation || userType == Role.LimitedHeadOfDelegation)
             {
                 accounts = accounts.Where(account => account.User.GetParticipatingEntity().Id == participatingEntityId);
             }
@@ -105,7 +105,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="actualRole">The actual role of the access request.</param>
         public override void Approve(User invoker, Role actualRole)
         {
-            CheckInvokerCanPerformAction(invoker, Role.NatoHeadOfDelegation);
+            CheckInvokerCanPerformAction(invoker, GetNatoOrLimitedHod(Account.Role));
             CheckAccountHasStatus(Account.AccountStatus.AwaitingApproval);
 
             Account.Role = GetNatoOrLimitedRole(User.Nationality, actualRole);
@@ -222,6 +222,32 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         private bool ManagerNeedsToSetActualUserType()
         {
             return Account.Approved == false;
+        }
+
+        /// <summary>
+        /// Gets the correct HoD role for the passed access request role.
+        /// </summary>
+        /// <param name="requestRole">The role the access request is for.</param>
+        /// <returns>NATO or Limited HoD, depending on passed request.</returns>
+        private Role GetNatoOrLimitedHod(Role requestRole)
+        {
+            var associatedHod = default(Role);
+
+            switch (requestRole)
+            {
+                case Role.NatoHeadOfDelegation:
+                case Role.NatoUser:
+                    associatedHod = Role.NatoHeadOfDelegation;
+                    break;
+                case Role.LimitedHeadOfDelegation:
+                case Role.LimitedUser:
+                    associatedHod = Role.LimitedHeadOfDelegation;
+                    break;
+                default:
+                    throw new ArgumentException("The role in the request is not a NATO or Limited role.");
+            }
+
+            return associatedHod;
         }
     }
 }
