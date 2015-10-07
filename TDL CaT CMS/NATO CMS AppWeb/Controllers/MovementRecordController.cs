@@ -276,7 +276,7 @@ namespace Nato.Cms.App.Web.Controllers
         private Movement GetLastMovementDuringPhysicalMeeting(Meeting meeting, ChangeProposal changeProposal)
         {
             var lastMovementAtPhysicalMeeting = default(Movement);
-            
+
             var lastMovementAtMeeting = GetLastSectionMovementAtMeetingForChangeProposal(changeProposal, meeting);
             bool lastMovementWasMadeAtPhysicalMeeting = lastMovementAtMeeting.MovedTime >= meeting.Start;
 
@@ -284,7 +284,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 lastMovementAtPhysicalMeeting = lastMovementAtMeeting;
             }
-            
+
             return lastMovementAtPhysicalMeeting;
         }
 
