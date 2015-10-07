@@ -2,7 +2,7 @@ using Nato.Cms.Models.Domain.Interfaces;
 using System.ComponentModel.DataAnnotations.Schema;
 namespace Nato.Cms.Models.Domain
 {
-    public class AgendaAction : DataStoreEntityBase, IAgendaModel
+    public class AgendaAction : BoldItem, IAgendaModel
     {
         protected AgendaAction() { }
 
