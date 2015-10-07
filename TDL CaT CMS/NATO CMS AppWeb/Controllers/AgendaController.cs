@@ -831,7 +831,8 @@ namespace Nato.Cms.App.Web.Controllers
                 reportAgendaReferences.Add(new ReportReference
                 {
                     RevisionId = reference.RevisionId,
-                    Order = reference.Position
+                    Order = reference.Position,
+                    IntroducedAtMeeting = reference.IntroducedAtMeeting
                 });
             }
             return reportAgendaReferences;
