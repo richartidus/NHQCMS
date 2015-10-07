@@ -1441,7 +1441,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201510070917090_BoldItemToReferencesActionsAndMeetingActionItems.resx">
       <DependentUpon>201510070917090_BoldItemToReferencesActionsAndMeetingActionItems.cs</DependentUpon>
-    <EmbeddedResource>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201510020834029_AddIsNatoCommunityToCommunity.resx">
       <DependentUpon>201510020834029_AddIsNatoCommunityToCommunity.cs</DependentUpon>
     </EmbeddedResource>
