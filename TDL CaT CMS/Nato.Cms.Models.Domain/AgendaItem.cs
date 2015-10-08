@@ -61,6 +61,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public Int32 Position { get; set; }
 
+        /// <summary>
+        /// Populated when building the document for the HTML view. Not used in the database.
+        /// </summary>
+        public List<MeetingActionItem> AgendActionItems { get; set;}
+
         #region object links
         // These will be populated soon.
         // ToDo:

@@ -17,6 +17,7 @@ using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Models.Domain.WordDocumentGeneration;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.App.Web.Helpers;
+using WebGrease.Css.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -105,22 +106,14 @@ namespace Nato.Cms.App.Web.Controllers
         [EnforceManageMeetingReleasability("id")]
         public ActionResult ActionPartial(int id)
         {
-            ViewBag.MeetingId = id;
-            var agendaViewModel = new MeetingDocumentViewModel();
-            try
-            {
-                var agendaMeeting = GetAgendaMeeting(id);
-                agendaViewModel = ConvertAgendaMeetingToViewModel(agendaMeeting);
-                agendaViewModel.Success = true;
-            }
-            catch (NullReferenceException)
-            {
-            }
-            catch (EntityException)
-            {
-            }
+            var sectionHeaders = GetRepository<SectionHeader>().Get(s => s.Meeting.Id == id);
 
-            return PartialView("_Document", agendaViewModel);
+            sectionHeaders.ToList()
+                .ForEach(section => section.AgendaItems.ToList()
+                    .ForEach(agendaItem => agendaItem.AgendActionItems = GetRepository<MeetingActionItem>()
+                        .Get(m => m.AgendaItem.Id == agendaItem.Id).ToList()));
+
+            return PartialView("_AgendaDocument", sectionHeaders);
         }
 
         /// <summary>

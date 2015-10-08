@@ -868,6 +868,7 @@
     <Content Include="Views\Shared\EditorTemplates\MatrixTableEditorModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MatrixTableRowEditorModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MatrixTableItemEditorModel.cshtml" />
+    <Content Include="Views\MeetingDocument\_AgendaDocument.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
