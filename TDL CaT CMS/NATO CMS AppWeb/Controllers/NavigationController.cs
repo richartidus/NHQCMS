@@ -77,7 +77,8 @@ namespace Nato.Cms.App.Web.Controllers
                     GroupName = group.Name,
                     GroupLogo = "C3_Staff.png",
                     GroupUserRole = currentUser.GetRoleInGroup(group),
-                    NtdlipActive = false
+                    NtdlipActive = false,
+                    CanCastVotes = CanCurrentUserCanVote(),
                 };
 
                 if (group.Id.Equals(3))
@@ -87,6 +88,15 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return view;
+        }
+
+        /// <summary>
+        /// Determines if the currently logged in user can vote
+        /// </summary>
+        /// <returns>Result of query</returns>
+        private bool CanCurrentUserCanVote()
+        {
+            return false;
         }
 
         [HttpPost]
