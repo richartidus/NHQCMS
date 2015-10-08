@@ -28,11 +28,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         public CheckOutType CheckOutType { get; set; }
 
         /// <summary>
-        /// Whether the file is checked out to the current user or not.
-        /// </summary>
-        public bool CheckedOutToCurrentUser { get; set; }
-
-        /// <summary>
         /// The CMS ID of the user the file is checked out to.
         /// </summary>
         public int CheckedOutToCmsId { get; set; }

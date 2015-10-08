@@ -141,28 +141,16 @@ namespace Nato.Cms.App.Web.Models.Documents
                 AddCollaboratorsToViewModel(draftRevision, draftViewModel);
             }
 
-            if (SharePointDraftExists())
+            if (SharePointDraftExists() && SharePointDraftIsCheckedOut())
             {
                 draftViewModel.CheckOutType = m_draftSharePointFile.CheckOutType;
-                if (m_draftSharePointFile.CheckOutType != CheckOutType.None)
-                {
-                    m_logger.Trace("SP file is checked out. Getting user with checkout.");
-                    var checkedOutUser = m_draftSharePointFile.CheckedOutByUser;
-                    m_sharePointContext.Load(checkedOutUser);
-                    m_sharePointContext.ExecuteQuery();
-                    m_logger.Trace("Checked out user is: " + checkedOutUser.LoginName + " | Email: " + checkedOutUser.Email);
 
-                    var checkedOutSystemUser = SystemUser.GetUserBySharePointUser(
-                        checkedOutUser, m_membershipService, m_profileService, m_unitOfWork, m_logger);
-
-                    draftViewModel.CheckedOutToCurrentUser = checkedOutSystemUser.CmsUser.Id == m_User.CmsUser.Id;
-                    draftViewModel.CheckedOutToCmsId = checkedOutSystemUser.CmsUser.Id;
-                    draftViewModel.CheckedOutTo = checkedOutSystemUser.FullName;
-                }
+                var checkedOutSystemUser = GetUserDraftCheckedOutTo();
+                draftViewModel.CheckedOutToCmsId = checkedOutSystemUser.CmsUser.Id;
+                draftViewModel.CheckedOutTo = checkedOutSystemUser.FullName;
             }
 
             draftViewModel.UserCanPublishDocument = UserCanPublishDocument(draftRevision, draftViewModel.CheckOutType);
-
 
             m_ViewModel.Draft = draftViewModel;
         }
@@ -287,6 +275,23 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             var viewingUserHasCheckout = false;
 
+            var userCheckedOutTo = GetUserDraftCheckedOutTo();
+            if (userCheckedOutTo != null)
+            {
+                viewingUserHasCheckout = userCheckedOutTo.CmsUser.Id == m_User.CmsUser.Id;
+            }
+
+            return viewingUserHasCheckout;
+        }
+
+        /// <summary>
+        /// Gets the SystemUser the draft file is checked out to.
+        /// </summary>
+        /// <returns>SystemUser the draft file is checked out to, or null if the draft file doesn't exist/isn't checked out.</returns>
+        private SystemUser GetUserDraftCheckedOutTo()
+        {
+            var userCheckedOutTo = default(SystemUser);
+
             if (SharePointDraftExists() && SharePointDraftIsCheckedOut())
             {
                 m_logger.Trace("SP file is checked out. Getting user with checkout...");
@@ -298,13 +303,11 @@ namespace Nato.Cms.App.Web.Models.Documents
                 m_logger.Trace(string.Format(
                     "Checked out user is: {0} | Email: {1}", checkedOutUser.LoginName, checkedOutUser.Email));
 
-                var checkedOutSystemUser = SystemUser.GetUserBySharePointUser(
+                userCheckedOutTo = SystemUser.GetUserBySharePointUser(
                      checkedOutUser, m_membershipService, m_profileService, m_unitOfWork, m_logger);
-
-                viewingUserHasCheckout = checkedOutSystemUser.CmsUser.Id == m_User.CmsUser.Id;
             }
 
-            return viewingUserHasCheckout;
+            return userCheckedOutTo;
         }
 
         /// <summary>
