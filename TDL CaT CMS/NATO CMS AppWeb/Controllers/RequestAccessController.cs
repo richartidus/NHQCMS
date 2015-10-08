@@ -11,6 +11,7 @@ using System.Web.Mvc;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
@@ -201,6 +202,8 @@ namespace Nato.Cms.App.Web.Controllers
                     .OrderBy(natoAgency => natoAgency.Name),
                 "Id", "Name");
             }
+
+            model.NatoNations = GetRepository<Community>().GetNatoCommunity().Nations;
 
             return model;
         }

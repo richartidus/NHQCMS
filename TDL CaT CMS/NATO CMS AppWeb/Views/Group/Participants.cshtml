@@ -47,7 +47,10 @@
                     <td>@item.Position</td>
                     @if ((bool)TempData["AllowMoreUserDetails"])
                     {
-                        <td><span data-accountid="@item.AccountId" class="removeParticipant glyphicon glyphicon-remove-circle"></span></td>
+                        <td>
+                            <a href="@Url.Action("AccountMatrix", "Permission", new { id = item.AccountId })" data-toggle="tooltip" data-placement="top" title="Permissions" style="color: #000;"><span class="glyphicon glyphicon-list"></span></a>
+                            <span data-toggle="tooltip" data-placement="top" title="Remove" data-accountid="@item.AccountId" class="removeParticipant glyphicon glyphicon-remove-circle"></span>
+                        </td>
                     }
                 </tr>
             }
@@ -82,12 +85,16 @@
     @if ((bool)TempData["AllowMoreUserDetails"])
     {
         <script>
+            $(function () {
+                $('[data-toggle="tooltip"]').tooltip();
+            });
+
             $(".table-urlrows tbody > tr > td:not(:last-child)").click(function () {
                 window.location.href = $(this).parent().data("url");
             });
 
             $(".removeParticipant").click(function () {
-             
+
                 $("#removeParticipant-modalTarget").load(encodeURI('@Url.Action("GetRemoveParticipantModal", "Group")'),
                     { "id": $(this).data("accountid") },
                     function () {
