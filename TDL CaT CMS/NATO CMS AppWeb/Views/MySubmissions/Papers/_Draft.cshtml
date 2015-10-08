@@ -23,7 +23,7 @@
                     <tr>
                         <td>@revision.Document.Type.Name</td>
                         <td>
-                            @Html.ActionLink(revision.File.FullFileName, "ViewRevision", "Documents", new { id = revision.Id }, null)
+                            @Html.ActionLink(revision.File.FullFileName, "Document", "Documents", new { id = revision.Document.Id }, null)
                         </td>
                         <td>
                             @revision.Document.Title
