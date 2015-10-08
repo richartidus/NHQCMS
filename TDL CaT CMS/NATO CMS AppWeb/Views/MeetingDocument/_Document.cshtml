@@ -63,7 +63,7 @@
                 </span>
             }
         </h3>
-        if (agendaItem.FreeText != null && agendaItem.FreeText != string.Empty)
+        if (!string.IsNullOrEmpty(agendaItem.FreeText))
         {
             <i>
                 @agendaItem.FreeText
@@ -107,7 +107,7 @@
                             @Html.ActionLink(reference.Revision.File.Name, "ViewRevision", "Documents", new { id = reference.Revision.Id }, null)
                         }
                     }
-                    @if (reference.FreeText != null && reference.FreeText != string.Empty)
+                    @if (!string.IsNullOrEmpty(reference.FreeText))
                     {
                         <br />
                         <i>
@@ -155,7 +155,7 @@
                             @reportAction.Description
                         }
                     }
-                    @if (reportAction.FreeText != null && reportAction.FreeText != string.Empty)
+                    @if (!string.IsNullOrEmpty(reportAction.FreeText))
                     {
                         <br />
                         <i>
@@ -164,12 +164,9 @@
                     }
                 </li>
             }
-        </ol>
-
-        if (agendaItem.ActionItems.Any())
-        {
-            <ol type="a">
-                @foreach (var actionItem in agendaItem.ActionItems)
+            @if (agendaItem.ActionItems.Any())
+            {
+                foreach (var actionItem in agendaItem.ActionItems)
                 {
                     if (actionItem.Status == "Discussed")
                     {
@@ -178,7 +175,7 @@
                             <li>
                                 <strong>
                                     <s>
-                                       New @Model.Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                                        New @Model.Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
                                     </s>
                                 </strong>
                             </li>
@@ -210,7 +207,7 @@
                         }
                     }
                 }
-            </ol>
-        }
+            }
+        </ol>
     }
 }
