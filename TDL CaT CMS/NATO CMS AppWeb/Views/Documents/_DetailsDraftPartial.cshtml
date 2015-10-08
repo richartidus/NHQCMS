@@ -1,7 +1,7 @@
 @using Microsoft.SharePoint.Client
 @using Nato.Cms.App.Web.Models.Documents
+@using Nato.Cms.App.Web.Models.Documents.Enums
 @using Nato.Cms.Models.Domain
-@using Nato.Cms.Models.Domain.Enums
 @model DocumentsDraftViewModel
 
 <div id="check-in-modal" class="modal fade">
@@ -112,7 +112,51 @@
     </div>
 
     <div class="panel-footer">
-        @if (!Model.SharePointFileExists)
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CheckIn))
+        {
+            <a class="btn btn-default" data-toggle="modal" data-target="#check-in-modal">Check In</a>
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.View))
+        {
+            @Html.ActionLink("View", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CheckOut))
+        {
+            @Html.ActionLink("Check Out", "DraftCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Publish))
+        {
+            @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..." })
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.RequestPublish))
+        {
+            @Html.ActionLink("Request Publish", "RequestPublish", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.StartCollaboration))
+        {
+            <button id="startCollaboration-button" class="btn btn-default">Start Collaboration</button>
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Reject))
+        {
+            <button type="button" class="btn btn-default" data-toggle="modal" data-target="#reject-draft-modal">Reject</button>
+            <div id="reject-draft-modal" class="modal modal-vcenter">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        @Html.Partial("RejectDraftModal/_RejectDraftModalFormPartial", new DraftRejectionViewModel())
+                    </div>
+                </div>
+            </div>
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Edit))
+        {
+            @Html.ActionLink("Edit", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.DiscardCheckOut))
+        {
+            @Html.ActionLink("Discard Check Out", "DraftDiscardCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        }
+
+        @*@if (!Model.SharePointFileExists)
         {
             <a class="btn btn-default" data-toggle="modal" data-target="#check-in-modal">Check In</a>
         }
@@ -167,7 +211,7 @@
         else
         {
             @Html.ActionLink("View", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
-        }
+        }*@
     </div>
 </div>
 

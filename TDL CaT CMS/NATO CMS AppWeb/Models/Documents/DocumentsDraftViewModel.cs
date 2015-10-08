@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
@@ -54,13 +55,18 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Whether the current user can publish the document
         /// </summary>
         public bool UserCanPublishDocument { get; set; }
-        
+
         /// <summary>
         /// The users role in the group.
         /// </summary>
         public Role UsersRole { get; set; }
 
         public ICollection<CollaboratorViewModel> Collaborators { get; set; }
+
+        /// <summary>
+        /// Enum of flags to work out which draft buttons to display.
+        /// </summary>
+        public DocumentDraftButtons DraftButtons { get; set; }
 
         /// <summary>
         /// Constructor
