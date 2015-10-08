@@ -43,6 +43,10 @@ namespace Nato.Cms.App.Web.Models.Documents
         protected ILogger m_logger;
         protected PermissionChecker m_permissionChecker;
 
+        /// <summary>
+        /// Service to use when loading files from SharePoint.
+        /// </summary>
+        protected DocumentLoader DocumentLoader;
 
         /// <summary>
         /// Latest revision for the document or draft revision if there is no published revision.
@@ -68,7 +72,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_ViewModel = ConstructViewModel();
 
             m_permissionChecker = new PermissionChecker(unitOfWork.GetRepository<GlobalPermission>(), unitOfWork.GetRepository<AccountPermission>());
-
+            DocumentLoader = new DocumentLoader(m_sharePointContext, m_unitOfWork, m_logger);
 
             m_latestRevision = m_Document.GetLatestRevision() ?? m_Document.GetUnpublishedRevision();
             if (m_latestRevision == null)
@@ -101,7 +105,6 @@ namespace Nato.Cms.App.Web.Models.Documents
                 return;
             }
 
-            var documentLoader = new DocumentLoader(m_sharePointContext, m_unitOfWork, m_logger);
             var sharePointFile = default(SharePointFile);
 
             var draftViewModel = new DocumentsDraftViewModel
@@ -120,7 +123,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             try
             {
-                sharePointFile = documentLoader.GetRevisionSharePointFile(draftRevision);
+                sharePointFile = DocumentLoader.GetRevisionSharePointFile(draftRevision);
 
                 draftViewModel.SharePointFileExists = true;
                 draftViewModel.CheckOutType = sharePointFile.CheckOutType;
