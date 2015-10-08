@@ -9,14 +9,14 @@
 
 <hr />
 
-    <strong>
-        @if (Model.Any())
-        {
-            <h1 class="text-center">
-                @Model.FirstOrDefault().Meeting.Group.Name Meeting @Model.FirstOrDefault().Meeting.Number Agenda
-            </h1>
-        }
-    </strong>
+<strong>
+    @if (Model.Any())
+    {
+        <h1 class="text-center">
+            @Model.FirstOrDefault().Meeting.Group.Name Meeting @Model.FirstOrDefault().Meeting.Number Agenda
+        </h1>
+    }
+</strong>
 
 <hr />
 
@@ -84,12 +84,10 @@
                     }
                 </li>
             }
-        </ol>
 
-        if (agendaItem.MeetingActions.Any())
-        {
-            <ol type="a">
-                @foreach (var actionItem in agendaItem.AgendActionItems)
+            @if (agendaItem.MeetingActions.Any())
+            {
+                foreach (var actionItem in agendaItem.AgendActionItems)
                 {
 
                     if (actionItem.ItemWasAddedAtMeeting(Model.FirstOrDefault().Meeting))
@@ -107,7 +105,7 @@
                         </li>
                     }
                 }
-            </ol>
-        }
+            }
+        </ol>
     }
 }
