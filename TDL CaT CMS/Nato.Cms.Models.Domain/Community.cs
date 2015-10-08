@@ -1,8 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -19,7 +16,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for <see cref="Name"/> property
         /// </summary>
-        private string m_Name = string.Empty;
+        private string m_name = string.Empty;
 
         /// <summary>
         /// Member variable for the <see cref="Abbreviation"/> property.
@@ -33,7 +30,7 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return m_Name;
+                return m_name;
             }
             set
             {
@@ -42,7 +39,7 @@ namespace Nato.Cms.Models.Domain
                 if (value == string.Empty)
                     throw new ArgumentException("Name");
 
-                m_Name = value;
+                m_name = value;
             }
         }
 
@@ -71,10 +68,18 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Whether or not this community is within NATO itself.
+        /// </summary>
+        public bool IsNatoCommunity { get; set; }
+
+        /// <summary>
         /// Nations that belong to the community
         /// </summary>
         public virtual ICollection<Nation> Nations { get; set; }
 
+        /// <summary>
+        /// Releasabilities that this community is a part of.
+        /// </summary>
         public virtual ICollection<Releasability> Releasabilities { get; set; }
 
         /// <summary>

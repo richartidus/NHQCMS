@@ -10,11 +10,6 @@ namespace Nato.Cms.Domain.Repositories.Extensions
     public static class CommunityRepository
     {
         /// <summary>
-        /// Name of the NATO community within the database.
-        /// </summary>
-        private const string NATO_COMMUNITY_NAME = "North Atlantic Treaty Organisation";
-        
-        /// <summary>
         /// Gets the NATO community from the repository.
         /// </summary>
         /// <param name="repository">Repository to use to access Community data.</param>
@@ -22,12 +17,12 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         public static Community GetNatoCommunity(this GenericRepository<Community> repository)
         {
             var natoCommunity = repository
-                .Get(community => community.Name == NATO_COMMUNITY_NAME)
+                .Get(community => community.IsNatoCommunity)
                 .FirstOrDefault();
 
             if (natoCommunity == null)
             {
-                throw new EntityNotFoundException("The 'North Atlantic Treaty Organisation' community could not be found in the repository.");
+                throw new EntityNotFoundException("No community could be found with the IsNatoCommunity property set to true.");
             }
 
             return natoCommunity;

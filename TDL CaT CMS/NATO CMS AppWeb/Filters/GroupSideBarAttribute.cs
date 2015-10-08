@@ -86,6 +86,12 @@ namespace Nato.Cms.App.Web.Filters
                     case GroupIdSource.VotingPeriodId:
                         groupId = GetGroupId_ViaVotingPeriodId(m_Id);
                         break;
+                    case GroupIdSource.AccountId:
+                        groupId = GetGroupId_ViaAccountId(m_Id);
+                        break;
+                    case GroupIdSource.MeetingActionItemId:
+                        groupId = GetGroupId_ViaMeetingActionItemId(m_Id);
+                        break;
                     default:
                         throw new NotImplementedException("The passed group source type has not been implemented.");
                 }
@@ -96,6 +102,17 @@ namespace Nato.Cms.App.Web.Filters
             {
                 filterContext.Controller.TempData["SideBar_GroupId"] = null;
             }
+        }
+
+        /// <summary>
+        /// Retrieve a Group ID via a MeetingActionItemId
+        /// </summary>
+        /// <param name="meetingActionItemID">Meeting Action Item ID to retrieve a group for</param>
+        /// <returns>Id of the group related to the meeting action item</returns>
+        private int GetGroupId_ViaMeetingActionItemId(int meetingActionItemID)
+        {
+            var meetingActionItemRepo = m_kernel.Get<GenericRepository<MeetingActionItem>>();
+            return meetingActionItemRepo.Get(meetingActionItemID).Meeting.GroupId;
         }
 
         private int GetGroupId_ViaVotingPeriodId(int votingPeriodId)
@@ -144,6 +161,12 @@ namespace Nato.Cms.App.Web.Filters
         {
             var reportRepo = m_kernel.Get<GenericRepository<Report>>();
             return reportRepo.Get(reportId).Meeting.GroupId;
+        }
+
+        private int GetGroupId_ViaAccountId(int accountId)
+        {
+            var accountRepo = m_kernel.Get<GenericRepository<Account>>();
+            return accountRepo.Get(accountId).Group.Id;
         }
     }
 }

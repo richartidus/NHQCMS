@@ -290,10 +290,63 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             }
             else
             {
-                role = (Role)request.UserType;
+                role = GetNatoOrLimitedRole(request);
             }
 
             return role;
+        }
+
+        /// <summary>
+        /// Gets the correct NATO or Limited role for an access request.
+        /// </summary>
+        /// <param name="request">The access request to get the role of.</param>
+        /// <returns>The correct limited or NATO role for the request.</returns>
+        private Role GetNatoOrLimitedRole(IAccessRequest request)
+        {
+            var requestedRole = (Role)request.UserType;
+            var nationality = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
+
+            return GetNatoOrLimitedRole(nationality, requestedRole);
+        }
+
+        /// <summary>
+        /// Gets the correct NATO or Limited role for a nationality and target role.
+        /// </summary>
+        /// <param name="nationality">The nationality of the user the request is for.</param>
+        /// <param name="targetRole">The role that has been requested/selected for the users account.</param>
+        /// <returns>The correct role for the request.</returns>
+        protected Role GetNatoOrLimitedRole(Nation nationality, Role targetRole)
+        {
+            if (!nationality.Community.IsNatoCommunity)
+            {
+                targetRole = GetLimitedRole(targetRole);
+            }
+
+            return targetRole;
+        }
+
+        /// <summary>
+        /// Gets the limited equivalent of the passed role.
+        /// </summary>
+        /// <param name="natoRole">The NATO role.</param>
+        /// <returns>Limited version of the passed NATO role.</returns>
+        private static Role GetLimitedRole(Role natoRole)
+        {
+            var limitedRole = default(Role);
+
+            switch (natoRole)
+            {
+                case Role.NatoHeadOfDelegation:
+                    limitedRole = Role.LimitedHeadOfDelegation;
+                    break;
+                case Role.NatoUser:
+                    limitedRole = Role.LimitedUser;
+                    break;
+                default:
+                    throw new ArgumentException("The passed role does not have a limited equivalent.");
+            }
+
+            return limitedRole;
         }
 
         /// <summary>
@@ -317,7 +370,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var status = Account.AccountStatus.AwaitingApproval;
 
-            if (RequestIsForSupportStaff(request) || !CheckHodAvailability(group, participatingEntity))
+            if (RequestIsForSupportStaff(request) ||
+                !CheckHodAvailability(group, participatingEntity, GetNatoOrLimitedHod(GetNatoOrLimitedRole(request))))
             {
                 status = Account.AccountStatus.AwaitingActivation;
             }
@@ -331,12 +385,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="group">The group to check for HoDs.</param>
         /// <param name="participatingEntity">The entity of HoDs to look for.</param>
         /// <returns>True if a HoD for the group/entity passed can approve an account, false otherwise.</returns>
-        private bool CheckHodAvailability(Group group, DocumentOwner participatingEntity)
+        private bool CheckHodAvailability(Group group, DocumentOwner participatingEntity, Role requiredHodRole)
         {
             var hodUsersInGroup = UnitOfWork.GetRepository<Account>()
                 .Get(account =>
                     account.Group.Id == group.Id
-                    && account.Role == Role.NatoHeadOfDelegation
+                    && account.Role == requiredHodRole
                     && account.Status == Account.AccountStatus.Activated)
                 .Select(account => account.User)
                 .ToList();
@@ -401,6 +455,32 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             MailHandler.SendMessage(email);
 
             Account.Status = Account.AccountStatus.AwaitingUserCreation;
+        }
+
+        /// <summary>
+        /// Gets the correct HoD role for the passed access request role.
+        /// </summary>
+        /// <param name="requestRole">The role the access request is for.</param>
+        /// <returns>NATO or Limited HoD, depending on passed request.</returns>
+        protected static Role GetNatoOrLimitedHod(Role? requestRole)
+        {
+            var associatedHod = default(Role);
+
+            switch (requestRole)
+            {
+                case Role.NatoHeadOfDelegation:
+                case Role.NatoUser:
+                    associatedHod = Role.NatoHeadOfDelegation;
+                    break;
+                case Role.LimitedHeadOfDelegation:
+                case Role.LimitedUser:
+                    associatedHod = Role.LimitedHeadOfDelegation;
+                    break;
+                default:
+                    throw new ArgumentException("The role in the request is not a NATO or Limited role.");
+            }
+
+            return associatedHod;
         }
     }
 }
