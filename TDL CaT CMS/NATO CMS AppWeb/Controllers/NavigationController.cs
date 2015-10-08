@@ -127,5 +127,5 @@ namespace Nato.Cms.App.Web.Controllers
 
             return result;
         }
-	}
+    }
 }
