@@ -13,6 +13,8 @@ using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using System.Linq.Expressions;
+using System.Web.Security;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -571,8 +573,30 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Save_New_Reference_To_An_Agneda()
         {
-            var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var mockAgenda = new Mock<GenericRepository<Agenda>>();
+
+            var group = new Group("Test Group");
+
+            var agenda = new Agenda
+            {
+                Meeting = new Meeting(It.IsAny<int>(), new DateTime(2015,1,2), new DateTime(2015,2,3), group)
+            };
+
+            mockAgenda.Setup(s => s.Get(It.IsAny<int>()))
+                .Returns(agenda);
+
+            var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
+
+            var mockMembershipService = new Mock<IMembershipService>();
+            var mockMembershipUser = new Mock<MembershipUser>();
+            mockMembershipUser.SetupGet(x => x.ProviderUserKey).Returns("12341234-1234-1234-1234-123412341234");
+            mockMembershipService.Setup(set => set.GetUser()).Returns(mockMembershipUser.Object);
+
+            mockFacade.RegisterMockRepository(mockAgenda.Object);
+            mockFacade.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
+
+            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade.Object, mockMembershipService.Object, MockObject.Get<IProfileService>());
+            
             var newReference = new AgendaReferenceViewModel 
             {
                 RevisionName = "Name of the document",
@@ -606,10 +630,8 @@ namespace Nato.Cms.App.Web.Tests
                 Description = "Test Desctiption",
                 Order = 102
             };
-            var expectedJsonData = "{\"Success\":true,\"Exception\":null}";
             var result = controller.SaveAction(dummyData);
             Assert.IsInstanceOfType(result, typeof(JsonResult));
-            Assert.AreEqual(expectedJsonData, javaScriptSerializer.Serialize(result.Data));
         }
 
         /// <summary>
