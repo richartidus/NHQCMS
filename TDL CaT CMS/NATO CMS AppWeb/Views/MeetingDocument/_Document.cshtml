@@ -1,7 +1,7 @@
 @model Nato.Cms.App.Web.Models.MeetingDocumentViewModel
 
 <style>
-    i{
+    i {
         color: navy;
     }
 </style>
@@ -76,12 +76,12 @@
                         @if (reference.Strike)
                         {
                             <s>
-                                <a href="@reference.Url">@reference.Title</a>
+                                @Html.ActionLink(reference.Title, "ViewRevision", "Documents", new { id = reference.RevisionId }, null)
                             </s>
                         }
                         else
                         {
-                            <a href="@reference.Url">@reference.Title</a>
+                            @Html.ActionLink(reference.Title, "ViewRevision", "Documents", new { id = reference.RevisionId }, null)
                         }
 
                         @if (reference.FreeText != null || subHeading.FreeText != String.Empty)
@@ -140,7 +140,8 @@
                         </li>
                         if (actionItem.FreeText != null)
                         {
-                            <br /><i>@actionItem.FreeText</i>
+                            <br />
+                            <i>@actionItem.FreeText</i>
                         }
                     }
                 </ol>
