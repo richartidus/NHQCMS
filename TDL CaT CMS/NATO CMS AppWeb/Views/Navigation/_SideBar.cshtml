@@ -31,6 +31,7 @@
             </ul>
             break;
         case Nato.Cms.Models.Domain.Enums.Role.NatoHeadOfDelegation:
+        case Nato.Cms.Models.Domain.Enums.Role.LimitedHeadOfDelegation:
             <span class="header">@Model.GroupName HoD</span>
             <ul>
                 <li><a href="@Url.Action("Pending", "User", new { id = Model.GroupId })">Pending Access Requests</a></li>
