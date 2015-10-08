@@ -9,12 +9,12 @@
         <li><a href="@Url.Action("Search", "ProposalSearch", new { groupId = Model.GroupId })">Change Proposals</a></li>
         <li><a href="@Url.Action("Search", "DocumentSearch", new { groupId = Model.GroupId })">Documents</a></li>
         <li><a href="@Url.Action("Unpublished", "Documents", new { id = Model.GroupId })">Unpublished Submissions</a></li>
-        <li ><a href="@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId })">Voting Information</a></li>
+        <li><a href="@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId })">Voting Information</a></li>
         <li><a href="@Url.Action("Index", "DocumentGeneration")#group=@Model.GroupId">Create Document</a></li>
         <li><a href="@Url.Action("Participants", "Group", new {id = Model.GroupId})">Authorised Users</a></li>
         @if (Model.NtdlipActive)
         {
-                <li><a href="@Url.Action("Index", "Platform", new { id = Model.GroupId })">NTDLIP</a></li>
+            <li><a href="@Url.Action("Index", "Platform", new { id = Model.GroupId })">NTDLIP</a></li>
         }
     </ul>
 
@@ -32,14 +32,14 @@
             break;
         case Nato.Cms.Models.Domain.Enums.Role.NatoHeadOfDelegation:
         case Nato.Cms.Models.Domain.Enums.Role.LimitedHeadOfDelegation:
-            <span class="header">@Model.GroupName HoD</span>
-            <ul>
-                <li><a href="@Url.Action("Pending", "User", new {id = Model.GroupId})">Pending Access Requests</a></li>
-                @if (Model.CanCastVotes)
-                {
-                    <li><a href="@Url.Action("ActiveVotingPeriodIndex", "Voting", new {groupId = Model.GroupId})">Cast Votes</a></li>
-                }
-            </ul>
+        <span class="header">@Model.GroupName HoD</span>
+        <ul>
+            <li><a href="@Url.Action("Pending", "User", new {id = Model.GroupId})">Pending Access Requests</a></li>
+            @if (Model.CanCastVotes)
+            {
+                <li><a href="@Url.Action("ActiveVotingPeriodIndex", "Voting", new {groupId = Model.GroupId})">Cast Votes</a></li>
+            }
+        </ul>
             break;
     }
 
