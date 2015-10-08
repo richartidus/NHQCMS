@@ -9,11 +9,15 @@
 
 <hr />
 
-<h1 class="text-center">
+
     <strong>
-        @Model.FirstOrDefault().Meeting.Group.Name Meeting @Model.FirstOrDefault().Meeting.Number Agenda
+        @if (Model.Any())
+        {
+            <h1 class="text-center">
+                @Model.FirstOrDefault().Meeting.Group.Name Meeting @Model.FirstOrDefault().Meeting.Number Agenda
+            </h1>
+        }
     </strong>
-</h1>
 
 <hr />
 

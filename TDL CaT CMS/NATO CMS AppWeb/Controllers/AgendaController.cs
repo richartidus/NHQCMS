@@ -769,41 +769,16 @@ namespace Nato.Cms.App.Web.Controllers
                                 ReportAgendaItemId = agendaItem.Id,
                                 CarryOver = true,
                                 OpenClosed = actionItem.OpenClosed,
+                                IntroducedAtMeeting = actionItem.IntroducedAtMeeting
                             };
                             GetRepository<MeetingActionItem>().Save(meetingActionItem);
                             var agendaNationsHelper = new AgendaNationsHelper(UnitOfWork);
                             agendaNationsHelper.CarryOverRecordOfMeetingActionItemsNations(actionItem, meetingActionItem);
                         }
-
-
-                   
                 }
             }
         }
 
-        /// <summary>
-        /// Carry over the Associated (Except and Included) Nations for a Record of Meeting Action, 
-        /// Using the old Meeting Action Item and the new Meeting Action Item
-        /// </summary>
-        /// <param name="oldMeetingActionItem">Old Meeting Action Item, containing a reference to the old Nations associated</param>
-        /// <param name="newMeetingActionItem">New Meeting Action Item, used for providing an ID to the new Nation association</param>
-        private void CarryOverRecordOfMeetingActionItemsNations(MeetingActionItem oldMeetingActionItem, MeetingActionItem newMeetingActionItem)
-        {
-            var actionItemNationsRepo = GetRepository<ActionItemNations>();
-            var associatedNations = actionItemNationsRepo.Get(n => n.MeetingActionItemId == oldMeetingActionItem.Id);
-
-            foreach (var nation in associatedNations)
-            {
-                var actionItemNation = new ActionItemNations
-                {
-                    IsIncluded = nation.IsIncluded,
-                    NationId = nation.NationId,
-                    MeetingActionItemId = newMeetingActionItem.Id,
-                };
-                actionItemNationsRepo.Save(actionItemNation);
-            }
-
-        }
         private IEnumerable<ReportSectionHeader> PopulateSectionHeaders(IEnumerable<SectionHeader> agendaSectionHeaders, int reportId)
         {
             var sectionHeaders = new List<ReportSectionHeader>();
@@ -847,7 +822,7 @@ namespace Nato.Cms.App.Web.Controllers
                     ReportReferences = PopulateReferences(agendaReferences).ToList(),
                     ReportActions = PopulateActions(agendaActions).ToList(),
                     AddToNextAgenda = true,
-                    AgendaItemId = agendaItem.Id
+                    AgendaItemId = agendaItem.Id,
                 };
 
 
