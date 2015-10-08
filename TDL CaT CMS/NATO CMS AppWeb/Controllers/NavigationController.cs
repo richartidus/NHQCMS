@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -109,7 +110,7 @@ namespace Nato.Cms.App.Web.Controllers
                 GroupLogo = "C3_Staff.png",
                 GroupUserRole = currentUser.GetRoleInGroup(group),
                 NtdlipActive = false,
-                CanCastVotes = CanCurrentUserCanVote(),
+                CanCastVotes = CanCurrentUserCanVote(group),
             };
 
             if (group.Id.Equals(3))
@@ -121,9 +122,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// Determines if the currently logged in user can vote
         /// </summary>
         /// <returns>Result of query</returns>
-        private bool CanCurrentUserCanVote()
+        private bool CanCurrentUserCanVote(Group group)
         {
-            return false;
+            return UserHasGroupPermission(GetCurrentUser(), group, Permission.VotingVoteOnChangeProposals);
         }
 
         /// <summary>
