@@ -192,9 +192,9 @@ namespace Nato.Cms.App.Web.Controllers
 
                     //action items.
                     var recordOfMeetingActionItems = GetRepository<MeetingActionItem>()
-                        .Get()
-                        .Where(ai => ai.ReportAgendaItem != null)
-                        .Where(ai => ai.ReportAgendaItem.Id == reportAgendaItem.Id && (ai.CarryOver == true || ai.Status == "NotDiscussed"));
+                        .Get(ai => ai.ReportAgendaItem.Id == reportAgendaItem.Id && ai.OpenClosed);
+        
+
                     foreach (var recordOfMeetingActionItem in recordOfMeetingActionItems)
                     {
                         var actionItem = new MeetingActionItem
@@ -211,10 +211,16 @@ namespace Nato.Cms.App.Web.Controllers
                             OpenClosed = recordOfMeetingActionItem.OpenClosed
                         };
                         GetRepository<MeetingActionItem>().Save(actionItem);
+                        var agendaNationsHelper = new AgendaNationsHelper(UnitOfWork);
+                        agendaNationsHelper.CarryOverRecordOfMeetingActionItemsNations(recordOfMeetingActionItem, actionItem);
                     }
                 }
             }
         }
+
+
+
+      
 
         /// <summary>
         /// Creates the new agenda for the meeting.
