@@ -68,11 +68,23 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var group = GetRepository<Group>().Get(Convert.ToInt32(TempData["SideBar_GroupId"]));
-                var viewModel = BuildviewModelForGroup(group);
-                view = PartialView("_SideBar", viewModel);
+                var groupId = Convert.ToInt32(TempData["SideBar_GroupId"]);
+                view = BuildSideBarView(groupId);
             }
 
+            return view;
+        }
+
+        /// <summary>
+        /// Produces the partial view model that is to be returned
+        /// </summary>
+        /// <param name="groupId">Id of the group the side bar is for</param>
+        /// <returns></returns>
+        private PartialViewResult BuildSideBarView(int groupId)
+        {
+            var group = GetRepository<Group>().Get(groupId);
+            var viewModel = BuildviewModelForGroup(group);
+            var view = PartialView("_SideBar", viewModel);
             return view;
         }
 
@@ -124,9 +136,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var group = GetRepository<Group>().Get((int)model.GroupId);
-                model = BuildviewModelForGroup(group);
-                result = PartialView("_SideBar", model);
+                result = BuildSideBarView(model.GroupId.Value);
             }
 
             return result;
