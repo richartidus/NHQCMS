@@ -100,7 +100,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// The partial view for an Agenda.
         /// </summary>
-        /// <param name="meetingId">The Meeting pertaining to the Agenda.</param>
+        /// <param name="id">The Meeting pertaining to the Agenda.</param>
         /// <returns>Responsible for returning a partial view with the converted domain to view model.</returns>
         [RequireGroupPermission(Permission.DocumentsViewAgenda, "id", GroupIdSource.MeetingId)]
         [EnforceManageMeetingReleasability("id")]
@@ -108,10 +108,13 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var sectionHeaders = GetRepository<SectionHeader>().Get(s => s.Meeting.Id == id);
 
-            sectionHeaders.ToList()
-                .ForEach(section => section.AgendaItems.ToList()
-                    .ForEach(agendaItem => agendaItem.AgendActionItems = GetRepository<MeetingActionItem>()
-                        .Get(m => m.AgendaItem.Id == agendaItem.Id).ToList()));
+            if (sectionHeaders != null)
+            {
+                sectionHeaders.ToList()
+                    .ForEach(section => section.AgendaItems.ToList()
+                        .ForEach(agendaItem => agendaItem.AgendActionItems = GetRepository<MeetingActionItem>()
+                            .Get(m => m.AgendaItem.Id == agendaItem.Id).ToList()));
+            }
 
             return PartialView("_AgendaDocument", sectionHeaders);
         }
@@ -119,7 +122,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Returns a Record of Meeting HTML view.
         /// </summary>
-        /// <param name="meetingId">The Meeting pertaining to the Agenda.</param>
+        /// <param name="id">The Meeting pertaining to the Agenda.</param>
         /// <returns>Responsible for returning a partial view with the converted domain to view model.</returns>
         [RequireGroupPermission(Permission.DocumentsViewAgenda, "id", GroupIdSource.MeetingId)]
         [EnforceManageMeetingReleasability("id")]
@@ -127,10 +130,13 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var recordOfMeeting = GetRepository<Report>().Get(r => r.Meeting.Id == id).FirstOrDefault();
 
-            recordOfMeeting.ReportSectionHeaders.ToList()
-                .ForEach(section => section.ReportAgendaItems.ToList()
-                    .ForEach(agendaItem => agendaItem.ActionItems = GetRepository<MeetingActionItem>()
-                        .Get(m => m.ReportAgendaItem.Id == agendaItem.Id).ToList()));
+            if (recordOfMeeting != null)
+            {
+                recordOfMeeting.ReportSectionHeaders.ToList()
+                    .ForEach(section => section.ReportAgendaItems.ToList()
+                        .ForEach(agendaItem => agendaItem.ActionItems = GetRepository<MeetingActionItem>()
+                            .Get(m => m.ReportAgendaItem.Id == agendaItem.Id).ToList()));
+            }
 
             return PartialView("_Document", recordOfMeeting);
         }

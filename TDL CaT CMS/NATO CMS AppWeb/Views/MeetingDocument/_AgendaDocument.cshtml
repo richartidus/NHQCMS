@@ -55,12 +55,12 @@
                     @if (reference.ItemWasAddedAtMeeting(Model.FirstOrDefault().Meeting.Id))
                     {
                         <strong>
-                            @reference.Revision.File.Name
+                            @Html.ActionLink(reference.Revision.File.Name, "ViewRevision", "Documents", new { id = @reference.Revision.Id }, null)
                         </strong>
                     }
                     else
                     {
-                        @reference.Revision.File.Name
+                        @Html.ActionLink(reference.Revision.File.Name, "ViewRevision", "Documents", new { id = @reference.Revision.Id }, null)
                     }
                 </li>
             }
