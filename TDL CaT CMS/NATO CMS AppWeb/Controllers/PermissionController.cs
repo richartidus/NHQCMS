@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.Editors.MatrixTable;
 using Nato.Cms.App.Web.Models.Permissions;
 using Nato.Cms.Common.Helpers;
@@ -28,6 +29,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly GlobalPermissionsService m_globalPermissionsService;
 
         /// <summary>
+        /// Service to use when working with account override permissions.
+        /// </summary>
+        private readonly AccountPermissionsService m_accountPermissionsService;
+
+        /// <summary>
         /// Initialises the Permissions controller.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -39,6 +45,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             m_globalPermissionsService = new GlobalPermissionsService(
                 UnitOfWork.GetRepository<GlobalPermission>());
+            m_accountPermissionsService = new AccountPermissionsService(
+                UnitOfWork.GetRepository<AccountPermission>());
         }
 
         /// <summary>
@@ -74,7 +82,7 @@ namespace Nato.Cms.App.Web.Controllers
             GlobalPermissionsMatrixViewModel viewModel)
         {
             viewModel.PermissionsMatrix.Headers = GetGlobalPermissionMatrixHeaders();
-            viewModel.PermissionsMatrix.Rows = GetGlobalPermissionMatrixRows(viewModel.PermissionsMatrix.Headers);
+            viewModel.PermissionsMatrix.Rows = GetPermissionMatrixRows(viewModel.PermissionsMatrix.Headers);
 
             return viewModel;
         }
@@ -84,7 +92,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="roleColumns">The header columns (roles) of the table.</param>
         /// <returns>Rows of the permission matrix table (all selections set to unchecked).</returns>
-        private IEnumerable<MatrixTableRowEditorModel> GetGlobalPermissionMatrixRows(
+        private IEnumerable<MatrixTableRowEditorModel> GetPermissionMatrixRows(
             Dictionary<int, string> roleColumns)
         {
             var permissionRows = new List<MatrixTableRowEditorModel>();
@@ -149,6 +157,95 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return View("GlobalMatrix", PopulatePermissionsViewModelProperties(model));
+        }
+
+        /// <summary>
+        /// Gets a view to override specific permissions for a users account.
+        /// </summary>
+        /// <param name="id">Database ID of the account to grant extra permissions to.</param>
+        /// <returns>View containing permissions matrix for requested account.</returns>
+        [HttpGet]
+        [RequireGroupPermission(Permission.GroupsManage, "id", GroupIdSource.AccountId)]
+        [GroupSideBar("id", GroupIdSource.AccountId)]
+        public ActionResult AccountMatrix(int id)
+        {
+            var account = GetRepository<Account>().Get(id);
+            var model = PopulateAccountPermissionsMatrixViewModel(new AccountPermissionsMatrixViewModel(), account);
+
+            return View("AccountMatrix", model);
+        }
+
+        /// <summary>
+        /// Updates the permissions on an account using the passed model.
+        /// </summary>
+        /// <param name="model">Model to use to update the account permissions.</param>
+        /// <returns>View containing permissions matrix and outcome message.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireGroupPermission(Permission.GroupsManage, "AccountId", GroupIdSource.AccountId)]
+        [GroupSideBar("id", GroupIdSource.AccountId)]
+        public ActionResult AccountMatrix([Bind(Include = "AccountId,PermissionsMatrix")]AccountPermissionsMatrixViewModel model)
+        {
+            var targetAccount = GetRepository<Account>().Get(model.AccountId);
+
+            try
+            {
+                m_accountPermissionsService.ReplaceAccountPermissions(targetAccount, model.SelectedPermissions);
+                model.SaveSuccessful = true;
+            }
+            catch (Exception exception)
+            {
+                LogExceptionAndAddToModelStateError(exception);
+            }
+
+            return View("AccountMatrix", PopulateAccountPermissionsMatrixViewModel(model, targetAccount));
+        }
+
+        /// <summary>
+        /// Populates the common properties of the account permissions view model.
+        /// </summary>
+        /// <param name="viewModel">The view model to populate.</param>
+        /// <param name="account">The account the view model is for.</param>
+        /// <returns>Populated view model.</returns>
+        private AccountPermissionsMatrixViewModel PopulateAccountPermissionsMatrixViewModel(
+            AccountPermissionsMatrixViewModel viewModel, Account account)
+        {
+            viewModel.AccountId = account.Id;
+            viewModel.UserFullName = string.Format("{0} {1}", account.User.FirstName, account.User.LastName);
+            viewModel.GroupId = account.Group.Id;
+            viewModel.GroupName = account.Group.Name;
+            viewModel.InheritedRoleName = EnumHelper.GetValueDisplayName<Role>(account.Role);
+
+            //Temporarily hold checked permissions in variable so we can restore them after resetting the ModelState.
+            var selectedPermissions = viewModel.SelectedPermissions;
+            ResetPermissionsMatrixModelStateKeys();
+
+            viewModel.PermissionsMatrix.Rows = GetPermissionMatrixRows(viewModel.PermissionsMatrix.Headers);
+
+            var inheritedPermissions = GetRepository<GlobalPermission>()
+                .Get(globalPermission => globalPermission.Role == account.Role)
+                .Select(globalPermission => globalPermission.Permission);
+            viewModel.MarkPermissions(inheritedPermissions, true);
+
+            var existingPermissions = GetRepository<AccountPermission>()
+                .Get(accountPermission => accountPermission.Account.Id == account.Id)
+                .Select(accountPermission => accountPermission.Permission);
+            viewModel.MarkPermissions(existingPermissions, false);
+
+            viewModel.MarkPermissions(selectedPermissions, false);
+
+            return viewModel;
+        }
+
+        /// <summary>
+        /// Reset the PermissionsMatrix ModelState so the returned disabled check boxes don't interfere with re-populating the model.
+        /// </summary>
+        private void ResetPermissionsMatrixModelStateKeys()
+        {
+            foreach (var modelStateKey in ModelState.Where(modelState => modelState.Key.Contains("PermissionsMatrix")).ToList())
+            {
+                ModelState.Remove(modelStateKey.Key);
+            }
         }
     }
 }
