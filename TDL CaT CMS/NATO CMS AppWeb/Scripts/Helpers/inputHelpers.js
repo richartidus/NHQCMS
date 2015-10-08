@@ -115,5 +115,15 @@ var inputHelpers = {
 
         form.find(":input").removeAttr("readonly");
         form.find("select").removeAttr("disabled");
+    },
+
+    intValueIsInArray: function(element, array) {
+        /// <summary>Checks to see if the integer value of an input element is present in an array of integers.</summary>
+        /// <param name="element" type="object">jQuery object of the element to get the integer value from.</param>
+        /// <param name="array" type="Array">Array of integer values to look for.</param>
+        /// <returns type="boolean">True if the integer value of the element is in the array, false otherwise.</returns>
+
+        var VALUE_NOT_FOUND = -1;
+        return jQuery.inArray(inputHelpers.getValueAsInt(element), array) !== VALUE_NOT_FOUND;
     }
 };

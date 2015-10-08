@@ -73,6 +73,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public const string ERROR_EMAIL_ALREADY_TAKEN = "Email already in use. Please use another.";
 
         /// <summary>
+        /// Error shown when all address line fields are left blank.
+        /// </summary>
+        public const string ERROR_NON_NATO_NATIONALITY = "The selected nationality is not allowed when Status is NATO.";
+
+        /// <summary>
         /// The request to be validated.
         /// </summary>
         private readonly IAccessRequest m_accessRequest;
@@ -225,12 +230,27 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     ValidateTitleField();
                     break;
                 case User.Statuses.Government:
+                    ValidateSubStatusField();
+                    break;
                 case User.Statuses.NATO:
+                    ValidateNationalityFieldIsNato();
                     ValidateSubStatusField();
                     break;
                 default:
                     m_result.AddFieldError(GetFieldName<IAccessRequest, User.Statuses?>(field => field.Status), ERROR_STATUS_INVALID);
                     break;
+            }
+        }
+
+        /// <summary>
+        /// Validates that the selected nationality is a NATO nationality. Called when Status is set to NATO.
+        /// </summary>
+        private void ValidateNationalityFieldIsNato()
+        {
+            var selectedNationality = m_unitOfWork.GetRepository<Nation>().Get(m_accessRequest.NationId);
+            if (!selectedNationality.Community.IsNatoCommunity)
+            {
+                m_result.AddFieldError(GetFieldName<IAccessRequest, int>(field => field.NationId), ERROR_NON_NATO_NATIONALITY);
             }
         }
 

@@ -1,13 +1,8 @@
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data;
-
 using Nato.Cms.Models.Domain;
-using System;
-using System.Net;
 using System.Web.Mvc;
 using System.Linq;
-using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -39,7 +34,7 @@ namespace Nato.Cms.App.Web.Controllers
                 })
                 .OrderBy(community => community.Name);
             
-            return View("Index", communities);;
+            return View("Index", communities);
         }
 
         /// <summary>
@@ -137,6 +132,35 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return viewModel;
+        }
+
+        /// <summary>
+        /// Deletes a community if it is not a NATO community.
+        /// </summary>
+        /// <param name="model">Community to delete.</param>
+        /// <returns>View containing result of deletion.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public override ActionResult Delete(CommunityViewModel model)
+        {
+            var result = default(ActionResult);
+
+            var isNatoCommunity = GetRepository<Community>().Get(community =>
+                community.Id == model.Id &&
+                community.IsNatoCommunity)
+                .Any();
+            
+            if (isNatoCommunity)
+            {
+                ModelState.AddModelError(string.Empty, "This community is required by the system and cannot be deleted.");
+                result = View("Delete", model);
+            }
+            else
+            {
+                result = base.Delete(model);
+            }
+
+            return result;
         }
     }
 }
