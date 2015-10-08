@@ -125,11 +125,5 @@ namespace Nato.Cms.App.Web.Models
         /// True if the Meeting has a Record of Meeting.
         /// </summary>
         public bool HasRecordOfMeeting { get; set; }
-
-         /// <summary>
-        /// True if the Meeting has a Record of Meeting.
-        /// </summary>
-        public bool HasRecordOfMeeting { get; set; }
-
     }
 }
