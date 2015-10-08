@@ -69,25 +69,34 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 var group = GetRepository<Group>().Get(Convert.ToInt32(TempData["SideBar_GroupId"]));
-                var currentUser = GetCurrentUser();
-
-                var viewModel = new SideBarViewModel
-                {
-                    GroupId = group.Id,
-                    GroupName = group.Name,
-                    GroupLogo = "C3_Staff.png",
-                    GroupUserRole = currentUser.GetRoleInGroup(group),
-                    NtdlipActive = false,
-                    CanCastVotes = CanCurrentUserCanVote(),
-                };
-
-                if (group.Id.Equals(3))
-                    viewModel.NtdlipActive = true;
-
+                var viewModel = BuildviewModelForGroup(group);
                 view = PartialView("_SideBar", viewModel);
             }
 
             return view;
+        }
+
+        /// <summary>
+        /// Builds  the side bar view model for the supplied group
+        /// </summary>
+        /// <param name="group"></param>
+        /// <returns></returns>
+        private SideBarViewModel BuildviewModelForGroup(Group group)
+        {
+            var currentUser = GetCurrentUser();
+            var viewModel = new SideBarViewModel
+            {
+                GroupId = group.Id,
+                GroupName = group.Name,
+                GroupLogo = "C3_Staff.png",
+                GroupUserRole = currentUser.GetRoleInGroup(group),
+                NtdlipActive = false,
+                CanCastVotes = CanCurrentUserCanVote(),
+            };
+
+            if (group.Id.Equals(3))
+                viewModel.NtdlipActive = true;
+            return viewModel;
         }
 
         /// <summary>
@@ -99,6 +108,11 @@ namespace Nato.Cms.App.Web.Controllers
             return false;
         }
 
+        /// <summary>
+        /// Handles ajax requests for the view model
+        /// </summary>
+        /// <param name="model">View model to populate</param>
+        /// <returns>Build partial view</returns>
         [HttpPost]
         public PartialViewResult SideBarAjax(SideBarViewModel model)
         {
@@ -111,17 +125,7 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 var group = GetRepository<Group>().Get((int)model.GroupId);
-                var currentUser = GetCurrentUser();
-
-                model.GroupId = group.Id;
-                model.GroupName = group.Name;
-                model.GroupLogo = "C3_Staff.png";
-                model.GroupUserRole = currentUser.GetRoleInGroup(group);
-                model.NtdlipActive = false;
-
-                if (group.Id.Equals(3))
-                    model.NtdlipActive = true;
-
+                model = BuildviewModelForGroup(group);
                 result = PartialView("_SideBar", model);
             }
 
