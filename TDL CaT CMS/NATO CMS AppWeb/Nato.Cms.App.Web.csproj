@@ -240,6 +240,7 @@
     <Compile Include="Models\Editors\MatrixTable\RowColumnMismatchException.cs" />
     <Compile Include="Models\EditVotingRevisionViewModel.cs" />
     <Compile Include="Models\MovementRecordMultiDocumentGroupViewModel.cs" />
+    <Compile Include="Models\Permissions\AccountPermissionsMatrixViewModel.cs" />
     <Compile Include="Models\Permissions\GlobalPermissionsMatrixViewModel.cs" />
     <Compile Include="Models\EditorForReleasabilityViewModel.cs" />
     <Compile Include="Models\ChangePasswordViewModel.cs" />
@@ -869,6 +870,7 @@
     <Content Include="Views\Shared\EditorTemplates\MatrixTableRowEditorModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MatrixTableItemEditorModel.cshtml" />
     <Content Include="Views\MeetingDocument\_AgendaDocument.cshtml" />
+    <Content Include="Views\Permission\AccountMatrix.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

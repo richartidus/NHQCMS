@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Controllers
     {
         public MeetingDocumentController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
-        
+
         /// <summary>
         /// Returns a Meeting Action as a HTML document.
         /// </summary>
@@ -91,7 +91,7 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 var errorView = new ErrorAlertView();
-                errorView.Message= "There are no meetings associated with this group.";
+                errorView.Message = "There are no meetings associated with this group.";
                 errorView.Title = String.Concat("No Meetings for ", group.Name);
                 return errorView.ErrorViewResult;
             }
@@ -216,7 +216,7 @@ namespace Nato.Cms.App.Web.Controllers
             return GetRepository<Meeting>().Get(m => m.Start < meetingCurrentDate).OrderBy(m => m.Start).First().Id;
         }
 
-     
+
 
         private MeetingDocumentViewModel ConvertAgendaMeetingToViewModel(IEnumerable<SectionHeader> agendaMeetings)
         {
@@ -331,7 +331,7 @@ namespace Nato.Cms.App.Web.Controllers
                 referencesViewModel.Add(new DocumentReferencesViewModel
                 {
                     Title = reference.Revision.Document.Title,
-                    Url = "/Documents/ViewRevision/" + reference.Revision.Id,
+                    RevisionId = reference.Revision.Id,
                 });
             }
         }
@@ -460,7 +460,7 @@ namespace Nato.Cms.App.Web.Controllers
                 referencesViewModel.Add(new DocumentReferencesViewModel
                 {
                     Title = reference.Revision.Document.Title,
-                    Url = "",
+                    RevisionId = reference.Revision.Id,
                     Strike = reference.IsDeleted,
                     FreeText = reference.FreeText
                 });

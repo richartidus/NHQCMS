@@ -83,14 +83,14 @@
                         {
                             <strong>
                                 <s>
-                                    @reference.Revision.File.Name
+                                    @Html.ActionLink(reference.Revision.File.Name, "ViewRevision", "Documents", new { id = reference.Revision.Id }, null)
                                 </s>
                             </strong>
                         }
                         else
                         {
                             <s>
-                                @reference.Revision.File.Name
+                                @Html.ActionLink(reference.Revision.File.Name, "ViewRevision", "Documents", new { id = reference.Revision.Id }, null)
                             </s>
                         }
                     }
@@ -99,12 +99,12 @@
                         if (reference.ItemWasAddedAtMeeting(Model.Meeting))
                         {
                             <strong>
-                                @reference.Revision.File.Name
+                                @Html.ActionLink(reference.Revision.File.Name, "ViewRevision", "Documents", new { id = reference.Revision.Id }, null)
                             </strong>
                         }
                         else
                         {
-                            @reference.Revision.File.Name
+                            @Html.ActionLink(reference.Revision.File.Name, "ViewRevision", "Documents", new { id = reference.Revision.Id }, null)
                         }
                     }
                     @if (reference.FreeText != null && reference.FreeText != string.Empty)

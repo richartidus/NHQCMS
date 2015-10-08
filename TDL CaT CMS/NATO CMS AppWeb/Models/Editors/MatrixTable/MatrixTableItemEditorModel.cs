@@ -19,5 +19,10 @@ namespace Nato.Cms.App.Web.Models.Editors.MatrixTable
         /// Whether or not the check box has been checked.
         /// </summary>
         public bool Checked { get; set; }
+
+        /// <summary>
+        /// Whether or not this check box is disabled and cannot be changed.
+        /// </summary>
+        public bool Disabled { get; set; }
     }
 }
