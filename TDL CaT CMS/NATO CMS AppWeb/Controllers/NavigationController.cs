@@ -89,7 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
         private PartialViewResult BuildSideBarView(int groupId)
         {
             var group = GetRepository<Group>().Get(groupId);
-            var viewModel = BuildviewModelForGroup(group);
+            var viewModel = BuildViewModelForGroup(group);
             var view = PartialView("_SideBar", viewModel);
             return view;
         }
@@ -99,7 +99,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="group"></param>
         /// <returns></returns>
-        private SideBarViewModel BuildviewModelForGroup(Group group)
+        private SideBarViewModel BuildViewModelForGroup(Group group)
         {
             var currentUser = GetCurrentUser();
             var viewModel = new SideBarViewModel
