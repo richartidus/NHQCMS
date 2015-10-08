@@ -1,11 +1,10 @@
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.UI;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.Common.Logging;
-using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
@@ -105,15 +104,14 @@ namespace Nato.Cms.App.Web.Models.Documents
                 return;
             }
 
-            var sharePointFile = default(SharePointFile);
-
             var draftViewModel = new DocumentsDraftViewModel
             {
                 DocumentId = m_Document.Id,
                 RevisionStatus = draftRevision.Status,
                 UsersRole = m_User.GetRoleInGroup(m_latestRevision.Meeting.Group),
                 UserCanStartCollaborationOnDocument = m_User.CanCollaborateOnDocument(m_Document),
-
+                DraftButtons = GetDraftButtons(),
+                SharePointFileExists = SharePointDraftExists()
             };
 
             if (draftRevision.Status == RevisionStatus.UnderCollaboration)
@@ -123,9 +121,8 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             try
             {
-                sharePointFile = DocumentLoader.GetRevisionSharePointFile(draftRevision);
+                var sharePointFile = DocumentLoader.GetRevisionSharePointFile(draftRevision);
 
-                draftViewModel.SharePointFileExists = true;
                 draftViewModel.CheckOutType = sharePointFile.CheckOutType;
                 if (sharePointFile.CheckOutType != CheckOutType.None)
                 {
@@ -142,9 +139,6 @@ namespace Nato.Cms.App.Web.Models.Documents
                     draftViewModel.CheckedOutToCmsId = checkedOutSystemUser.CmsUser.Id;
                     draftViewModel.CheckedOutTo = checkedOutSystemUser.FullName;
                 }
-
-
-
             }
             catch (RevisionFileNotFoundException) { }
             catch (ServerException exception)
@@ -159,6 +153,46 @@ namespace Nato.Cms.App.Web.Models.Documents
 
 
             m_ViewModel.Draft = draftViewModel;
+        }
+
+        /// <summary>
+        /// Gets the buttons to show in the draft partial.
+        /// </summary>
+        /// <returns>Flag enum containing all draft buttons that need to be shown to the user.</returns>
+        private DocumentDraftButtons GetDraftButtons()
+        {
+            var buttonsToShow = DocumentDraftButtons.None;
+
+            if (!SharePointDraftExists())
+            {
+                buttonsToShow |= DocumentDraftButtons.CheckIn;
+            }
+
+            return buttonsToShow;
+        }
+
+        /// <summary>
+        /// Checks if the draft revision for the document exists in SharePoint.
+        /// </summary>
+        /// <returns>True if the file exists in SharePoint, false otherwise.</returns>
+        private bool SharePointDraftExists()
+        {
+            var draftExistsInSharePoint = default(bool);
+
+            try
+            {
+                var draftRevision = m_Document.GetUnpublishedRevision();
+                if (DocumentLoader.GetRevisionSharePointFile(draftRevision) != null)
+                {
+                    draftExistsInSharePoint = true;
+                }
+            }
+            catch (RevisionFileNotFoundException)
+            {
+                draftExistsInSharePoint = false;
+            }
+
+            return draftExistsInSharePoint;
         }
 
         /// <summary>

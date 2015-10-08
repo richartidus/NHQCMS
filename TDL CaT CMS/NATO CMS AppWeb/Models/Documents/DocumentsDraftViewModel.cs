@@ -18,6 +18,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         /// <summary>
         /// Whether the draft has an electronic copy stored within SharePoint.
+        /// Used to show an alert informing users to check in an initial draft if one doesn't exist.
         /// </summary>
         public bool SharePointFileExists { get; set; }
 
