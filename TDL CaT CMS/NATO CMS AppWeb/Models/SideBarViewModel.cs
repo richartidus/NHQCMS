@@ -17,6 +17,8 @@ namespace Nato.Cms.App.Web.Models
 
         public Role GroupUserRole { get; set; }
 
+        public bool CanCastVotes { get; set; }
+
         public bool NtdlipActive { get; set; }
     }
 }
