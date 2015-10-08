@@ -18,6 +18,13 @@ namespace Nato.Cms.App.Web.Controllers
     [AllowAnonymous]
     public class NavigationController : CmsController
     {
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="logger">Logger this object will use</param>
+        /// <param name="unitOfWork">Unit of work this controller will use</param>
+        /// <param name="membershipService">Membership service to be used</param>
+        /// <param name="profileService">Profile service to used</param>
         public NavigationController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
 
