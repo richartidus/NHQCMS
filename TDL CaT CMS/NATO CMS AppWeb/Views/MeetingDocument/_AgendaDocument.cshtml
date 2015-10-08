@@ -89,9 +89,6 @@
 
         if (agendaItem.MeetingActions.Any())
         {
-            <h4>
-                Action Items:
-            </h4>
             <ol type="a">
                 @foreach (var actionItem in agendaItem.AgendActionItems)
                 {
@@ -107,7 +104,7 @@
                     else
                     {
                         <li>
-                            New @Model.FirstOrDefault().Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                            @Model.FirstOrDefault().Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
                         </li>
                     }
                 }
