@@ -105,7 +105,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     //Group administrators / managers can see all draft documents for the group, no filtering needed.
                     return unfilteredRevisions;
                 case Role.NatoHeadOfDelegation:
+                case Role.LimitedHeadOfDelegation:
                 case Role.NatoUser:
+                case Role.LimitedUser:
                     //HoDs and users can only see drafts for their own nationality; filter results here.
                     return unfilteredRevisions.Where(revision => revision.Document.Originator.Id == participatingEntityId);
                 default:
