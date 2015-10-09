@@ -14,6 +14,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -463,11 +464,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private ReportReference ConvertReferenceToDomainModel(ReportReferencesViewModel viewModel)
         {
+            var group = GetRepository<Meeting>().Get(viewModel.MeetingId).Group;
+
+            if (!GetCurrentUser().GetActiveGroups().Contains(group))
+                throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
+
             var reportReference = new ReportReference
             {
                 ReportAgendaItemId = viewModel.AgendaId,
                 Order = viewModel.Order,
-                RevisionId = viewModel.RevisionId
+                RevisionId = viewModel.RevisionId,
+                IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
             };
             return reportReference;
         }
@@ -541,13 +548,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private ReportAction convertActionToDomainModel(ReportActionsViewModel viewModel)
         {
+            var group = GetRepository<ReportAgendaItem>().Get(viewModel.ReportAgendaItemId).Report_Section_Header.Report.Meeting.Group;
+
+            if (!GetCurrentUser().GetActiveGroups().Contains(group))
+                throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
+
             var reportActionDomainModel = new ReportAction(viewModel.Id)
             {
                 Order = viewModel.Order,
                 Description = viewModel.Description,
                 ReportAgendaItemId = viewModel.ReportAgendaItemId,
                 Status = "NotDiscussed",
-                AddToNextAgenda = true
+                AddToNextAgenda = true,
+                IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
             };
             return reportActionDomainModel;
         }

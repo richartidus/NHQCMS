@@ -876,6 +876,7 @@
     <Content Include="Views\Shared\EditorTemplates\MatrixTableEditorModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MatrixTableRowEditorModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MatrixTableItemEditorModel.cshtml" />
+    <Content Include="Views\MeetingDocument\_AgendaDocument.cshtml" />
     <Content Include="Views\MySubmissions\_Papers.cshtml" />
     <Content Include="Views\Permission\AccountMatrix.cshtml" />
     <Content Include="Views\MySubmissions\ChangeProposalPartials\_Active.cshtml" />

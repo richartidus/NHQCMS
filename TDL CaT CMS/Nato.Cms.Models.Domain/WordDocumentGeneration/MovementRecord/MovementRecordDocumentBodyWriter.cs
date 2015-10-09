@@ -68,6 +68,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord
             m_Document.AppendStyle(m_submissionWriter.SubmissionStyle());
             m_Document.AppendStyle(m_submissionWriter.NewSubmissionStyle());
             m_Document.AppendStyle(m_dlcpWriter.DlcpStyle());
+            m_Document.AppendStyle(m_dlcpWriter.NewDlcpStyle());
 
             var singleDocuments = documentRoot.Elements("SingleDocument");
 

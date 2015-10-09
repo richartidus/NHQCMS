@@ -174,6 +174,7 @@ namespace Nato.Cms.App.Web.Controllers
                             AgendaItemId = agendaItem.Id,
                             Position = reference.Order,
                             RevisionId = reference.RevisionId,
+                            IntroducedAtMeeting = reference.IntroducedAtMeeting
                         };
                         GetRepository<AgendaReferences>().Save(agendaReference);
                     }
@@ -185,7 +186,8 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             Agenda_Item_Id = agendaItem.Id,
                             Position = action.Order,
-                            Description = action.Description
+                            Description = action.Description,
+                            IntroducedAtMeeting = action.IntroducedAtMeeting
                         };
                         GetRepository<AgendaAction>().Save(agendaAction);
                     }
@@ -208,7 +210,8 @@ namespace Nato.Cms.App.Web.Controllers
                             All = recordOfMeetingActionItem.All,
                             Status = recordOfMeetingActionItem.Status,
                             CarryOver = recordOfMeetingActionItem.CarryOver,
-                            OpenClosed = recordOfMeetingActionItem.OpenClosed
+                            OpenClosed = recordOfMeetingActionItem.OpenClosed,
+                            IntroducedAtMeeting = recordOfMeetingActionItem.IntroducedAtMeeting
                         };
                         GetRepository<MeetingActionItem>().Save(actionItem);
                         var agendaNationsHelper = new AgendaNationsHelper(UnitOfWork);

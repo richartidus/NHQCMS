@@ -22,5 +22,7 @@ namespace Nato.Cms.App.Web.Models
         public string FileName { get; set; }
 
         public int? FileId { get; set; }
+
+        public bool AddedAtThisMeeting { get; set; }
     }
 }

@@ -2,6 +2,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem.AIDocumentWriters.Interfaces;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -32,6 +33,10 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem.AIDocumentWri
                         Before = "0",
                         After = "0"
                     }
+                },
+                new RunProperties()
+                {
+                    Bold = new Bold() { Val = false }
                 }
                 ) { StyleId = m_refStyleId };
         }
@@ -58,16 +63,23 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem.AIDocumentWri
         {
             var result = new List<Paragraph>();
 
-            if (responses.Count() > 0)
+            if (responses.Any())
             {
                 responses.ToList()
                     .ForEach(response =>
                     {
-                        var paragraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(response.Element("DocumentName").Value, m_refStyleId);
-                        paragraph.ParagraphProperties = new ParagraphProperties() { ParagraphStyleId = new ParagraphStyleId() { Val = m_refStyleId } };
+                        var paragraph = default(Paragraph);
 
                         if (m_aiReport.Element("ActionList").Attribute("MeetingID").Value == response.Element("MeetingSubmitted").Value)
+                        {
+                            paragraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(response.Element("DocumentName").Value, m_newRefStyleId);
                             paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId() { Val = m_newRefStyleId };
+                        }
+                        else
+                        {
+                            paragraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(response.Element("DocumentName").Value, m_refStyleId);
+                            paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId() { Val = m_refStyleId };
+                        }
 
                         result.Add(paragraph);
                     });

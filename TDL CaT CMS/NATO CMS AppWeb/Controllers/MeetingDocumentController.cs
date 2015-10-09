@@ -17,6 +17,7 @@ using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Models.Domain.WordDocumentGeneration;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.App.Web.Helpers;
+using WebGrease.Css.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -99,56 +100,45 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// The partial view for an Agenda.
         /// </summary>
-        /// <param name="meetingId">The Meeting pertaining to the Agenda.</param>
+        /// <param name="id">The Meeting pertaining to the Agenda.</param>
         /// <returns>Responsible for returning a partial view with the converted domain to view model.</returns>
         [RequireGroupPermission(Permission.DocumentsViewAgenda, "id", GroupIdSource.MeetingId)]
         [EnforceManageMeetingReleasability("id")]
         public ActionResult ActionPartial(int id)
         {
-            ViewBag.MeetingId = id;
-            var agendaViewModel = new MeetingDocumentViewModel();
-            try
+            var sectionHeaders = GetRepository<SectionHeader>().Get(s => s.Meeting.Id == id);
+
+            if (sectionHeaders != null)
             {
-                var agendaMeeting = GetAgendaMeeting(id);
-                agendaViewModel = ConvertAgendaMeetingToViewModel(agendaMeeting);
-                agendaViewModel.Success = true;
-            }
-            catch (NullReferenceException)
-            {
-            }
-            catch (EntityException)
-            {
+                sectionHeaders.ToList()
+                    .ForEach(section => section.AgendaItems.ToList()
+                        .ForEach(agendaItem => agendaItem.AgendActionItems = GetRepository<MeetingActionItem>()
+                            .Get(m => m.AgendaItem.Id == agendaItem.Id).ToList()));
             }
 
-            return PartialView("_Document", agendaViewModel);
+            return PartialView("_AgendaDocument", sectionHeaders);
         }
 
         /// <summary>
         /// Returns a Record of Meeting HTML view.
         /// </summary>
-        /// <param name="meetingId">The Meeting pertaining to the Agenda.</param>
+        /// <param name="id">The Meeting pertaining to the Agenda.</param>
         /// <returns>Responsible for returning a partial view with the converted domain to view model.</returns>
         [RequireGroupPermission(Permission.DocumentsViewAgenda, "id", GroupIdSource.MeetingId)]
         [EnforceManageMeetingReleasability("id")]
         public ActionResult GetRecordOfMeetingDocumentPartial(int id)
         {
-            ViewBag.MeetingId = id;
-            var recordOfMeetingViewModel = new MeetingDocumentViewModel();
-            try
-            {
-                var recordOfMeeting = GetRecordOfMeeting(id);
-                recordOfMeetingViewModel = ConvertRecordOfMeetingToViewModel(recordOfMeeting);
-                recordOfMeetingViewModel.Success = true;
-            }
-            catch (NullReferenceException)
-            {
+            var recordOfMeeting = GetRepository<Report>().Get(r => r.Meeting.Id == id).FirstOrDefault();
 
-            }
-            catch (EntityException)
+            if (recordOfMeeting != null)
             {
-
+                recordOfMeeting.ReportSectionHeaders.ToList()
+                    .ForEach(section => section.ReportAgendaItems.ToList()
+                        .ForEach(agendaItem => agendaItem.ActionItems = GetRepository<MeetingActionItem>()
+                            .Get(m => m.ReportAgendaItem.Id == agendaItem.Id).ToList()));
             }
-            return PartialView("_Document", recordOfMeetingViewModel);
+
+            return PartialView("_Document", recordOfMeeting);
         }
 
         /// <summary>
@@ -192,7 +182,7 @@ namespace Nato.Cms.App.Web.Controllers
                 document = new Agenda { Meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault() };
             }
 
-            var meetingActionItem = GetRepository<MeetingActionItem>().Get(mai => mai.MeetingId == id && mai.AgendaItemId != null);
+            var meetingActionItem = GetRepository<MeetingActionItem>().Get(mai => mai.Meeting.Id == id && mai.AgendaItemId != null);
 
             document.SectionHeaders = GetAgendaMeeting(id).ToList();
 

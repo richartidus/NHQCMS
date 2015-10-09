@@ -1,3 +1,4 @@
+using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,5 +22,7 @@ namespace Nato.Cms.App.Web.Models
         public string ParticipatingEntity { get; set; }
 
         public IEnumerable<MeetingActionItemStatusListViewModel> ActionItems { get; set; }
+
+        public Meeting MeetingBeingViewed { get; set; }
     }
 }

@@ -297,7 +297,7 @@
         var token = $('input[name="__RequestVerificationToken"]', form).val();
         var data = {
             __RequestVerificationToken: token,
-            ChangeProposalId: @Model.Id,
+            ChangeProposalId: '@Model.Id',
             MovementId: $('#MovementId').val(),
             MeetingId: $('#MeetingId').val()
         };

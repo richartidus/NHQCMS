@@ -18,6 +18,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Models.Domain.Enums;
+using System.Data.Entity.Infrastructure;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -479,11 +480,17 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
+                var group = GetRepository<AgendaItem>().Get(postData.Agenda_Item_Id).Section_Header.Meeting.Group;
+
+                if (!GetCurrentUser().GetActiveGroups().Contains(group))
+                    throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
+
                 agendaAction = new AgendaAction(postData.Id)
                 {
                     Agenda_Item_Id = postData.Agenda_Item_Id,
                     Description = postData.Description,
-                    Position = postData.Order
+                    Position = postData.Order,
+                    IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
                 };
 
                 GetRepository<AgendaAction>().Save(agendaAction);
@@ -593,7 +600,7 @@ namespace Nato.Cms.App.Web.Controllers
             var publishedGroupDocuments = GetRepository<Document>()
                 .GetAllPublishedDocumentsOfTypeForGroup(viewModel.GroupId, viewModel.TypeId);
             var matchingReferences = publishedGroupDocuments
-                .Where (m => m.GetLatestRevision().File != null)
+                .Where(m => m.GetLatestRevision().File != null)
                 .Select(document => new AgendaReferenceViewModel()
                     {
                         RevisionId = document.GetLatestRevision().Id,
@@ -616,14 +623,16 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult SaveAgendaReference(AgendaReferenceViewModel newReference)
         {
             var elementAlreadyExists = GetRepository<AgendaReferences>().Get(r => r.RevisionId == newReference.RevisionId && r.AgendaItem.Id == newReference.AgendaId);
-            if (elementAlreadyExists.Count() == uint.MinValue)
+            var group = GetRepository<AgendaItem>().Get(newReference.AgendaId).Section_Header.Meeting.Group;
+
+            if (!elementAlreadyExists.Any() && GetCurrentUser().GetActiveGroups().Contains(group))
             {
                 var reference = new AgendaReferences
                 {
                     AgendaItemId = newReference.AgendaId,
                     RevisionId = newReference.RevisionId,
                     Position = newReference.Order,
-                    //DocumentTypeId = newReference.DocumentId
+                    IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
                 };
                 GetRepository<AgendaReferences>().Save(reference);
             }
@@ -760,41 +769,16 @@ namespace Nato.Cms.App.Web.Controllers
                                 ReportAgendaItemId = agendaItem.Id,
                                 CarryOver = true,
                                 OpenClosed = actionItem.OpenClosed,
+                                IntroducedAtMeeting = actionItem.IntroducedAtMeeting
                             };
                             GetRepository<MeetingActionItem>().Save(meetingActionItem);
                             var agendaNationsHelper = new AgendaNationsHelper(UnitOfWork);
                             agendaNationsHelper.CarryOverRecordOfMeetingActionItemsNations(actionItem, meetingActionItem);
                         }
-
-
-                   
                 }
             }
         }
 
-        /// <summary>
-        /// Carry over the Associated (Except and Included) Nations for a Record of Meeting Action, 
-        /// Using the old Meeting Action Item and the new Meeting Action Item
-        /// </summary>
-        /// <param name="oldMeetingActionItem">Old Meeting Action Item, containing a reference to the old Nations associated</param>
-        /// <param name="newMeetingActionItem">New Meeting Action Item, used for providing an ID to the new Nation association</param>
-        private void CarryOverRecordOfMeetingActionItemsNations(MeetingActionItem oldMeetingActionItem, MeetingActionItem newMeetingActionItem)
-        {
-            var actionItemNationsRepo = GetRepository<ActionItemNations>();
-            var associatedNations = actionItemNationsRepo.Get(n => n.MeetingActionItemId == oldMeetingActionItem.Id);
-
-            foreach (var nation in associatedNations)
-            {
-                var actionItemNation = new ActionItemNations
-                {
-                    IsIncluded = nation.IsIncluded,
-                    NationId = nation.NationId,
-                    MeetingActionItemId = newMeetingActionItem.Id,
-                };
-                actionItemNationsRepo.Save(actionItemNation);
-            }
-
-        }
         private IEnumerable<ReportSectionHeader> PopulateSectionHeaders(IEnumerable<SectionHeader> agendaSectionHeaders, int reportId)
         {
             var sectionHeaders = new List<ReportSectionHeader>();
@@ -838,7 +822,7 @@ namespace Nato.Cms.App.Web.Controllers
                     ReportReferences = PopulateReferences(agendaReferences).ToList(),
                     ReportActions = PopulateActions(agendaActions).ToList(),
                     AddToNextAgenda = true,
-                    AgendaItemId = agendaItem.Id
+                    AgendaItemId = agendaItem.Id,
                 };
 
 
@@ -855,7 +839,8 @@ namespace Nato.Cms.App.Web.Controllers
                 reportAgendaReferences.Add(new ReportReference
                 {
                     RevisionId = reference.RevisionId,
-                    Order = reference.Position
+                    Order = reference.Position,
+                    IntroducedAtMeeting = reference.IntroducedAtMeeting
                 });
             }
             return reportAgendaReferences;
@@ -871,7 +856,8 @@ namespace Nato.Cms.App.Web.Controllers
                     Description = action.Description,
                     Order = action.Position,
                     AddToNextAgenda = true,
-                    Status = "NotDiscussed"
+                    Status = "NotDiscussed",
+                    IntroducedAtMeeting = action.IntroducedAtMeeting
                 });
             }
             return reportAgendaActions;

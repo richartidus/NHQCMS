@@ -106,7 +106,7 @@
     @Html.ValidationSummary(String.Empty)
 
 
-    @if (Model.AllReportActionsClosed && Model.ANewMeetingHasBeenOpened && Model.ChangeProposalsWithNoMovementsThisMeeting.Count() == 0)
+    @if (Model.AllReportActionsClosed && Model.ANewMeetingHasBeenOpened && !Model.ChangeProposalsWithNoMovementsThisMeeting.Any())
     {
         <button id="closeMeeting" class="btn btn-danger btn-lg">Close Meeting</button>
     }
@@ -116,7 +116,7 @@
     }
 </center>
 
-@if (Model.ChangeProposalsWithNoMovementsThisMeeting.Count() > 0)
+@if (Model.ChangeProposalsWithNoMovementsThisMeeting.Any())
 {
     <div class="panel panel-primary">
         <!-- Default panel contents -->
@@ -197,6 +197,7 @@
             });
 
             $('#closeMeeting').click(function () {
+                $('#closeMeeting').text('Closing Please Wait...').attr("disabled", true);
                 $('#closeMeetingForm').submit();
             });
         });

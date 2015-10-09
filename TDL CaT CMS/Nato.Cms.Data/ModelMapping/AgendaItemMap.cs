@@ -16,6 +16,8 @@ namespace Nato.Cms.Data.ModelMapping
 
             Property(agenda => agenda.Position)
                 .IsRequired();
+
+            this.Ignore(reportAgendaItem => reportAgendaItem.AgendActionItems);
         }
     }
 }

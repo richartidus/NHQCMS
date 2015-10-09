@@ -1,19 +1,19 @@
 @model Nato.Cms.App.Web.Models.ActionItemListViewModel
-@if(Model != null)
+@if (Model != null)
 {
-        <text>
-            Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)</text>
+    <text>
+        Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)</text>
 
-        <div class="pull-right">
-            @Html.ActionLink("Download as Word Document", "GetActionItemStatusWordDocument", "MeetingFile", new { id = (ViewContext.RouteData.Values["Id"]) }, new { @class = "btn btn-sm btn-primary" })
-        </div>
+    <div class="pull-right">
+        @Html.ActionLink("Download as Word Document", "GetActionItemStatusWordDocument", "MeetingFile", new { id = (ViewContext.RouteData.Values["Id"]) }, new { @class = "btn btn-sm btn-primary" })
+    </div>
 
     <script>
         (function () {
             var currentMeetingId = '@(ViewContext.RouteData.Values["Id"])';
 
             $('#currentMeeting').on("change", function () {
-            
+
                 var url = '@Url.Action( "Index","ActionItemStatus", new { id = "" })' + "/Index/" + $("#currentMeeting :selected").val();
                 window.location.href = url;
             });
@@ -24,9 +24,9 @@
         }());
     </script>
     <hr />
-   Html.RenderPartial("~/Views/ActionItemStatus/_ActionItemStatus.cshtml");
+    Html.RenderPartial("~/Views/ActionItemStatus/_ActionItemStatus.cshtml");
 }
 else
 {
-Html.RenderPartial("~/Views/ActionItemStatus/_ActionItemStatus.cshtml", null);
+    Html.RenderPartial("~/Views/ActionItemStatus/_ActionItemStatus.cshtml", null);
 }
