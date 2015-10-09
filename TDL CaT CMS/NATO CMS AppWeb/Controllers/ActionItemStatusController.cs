@@ -246,7 +246,7 @@ namespace Nato.Cms.App.Web.Controllers
             var response = new SaveResultViewModel();
             var user = GetCurrentLogedInUser();
             var actionItemNation = GetRepository<ActionItemNations>()
-                .Get(ain => ain.MeetingActionItem.ActionItem.Id == id)
+                .Get(ain => ain.MeetingActionItem.Id == id)
                 .Where(ain => ain.NationId == user.CmsUser.GetParticipatingEntity().Id)
                 .FirstOrDefault();
 
@@ -389,7 +389,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>All the submitted documents for an Action Item.</returns>
         private List<ActionItemResponse> GetDocumentsSubmittedForActionItem(int actionItemId)
         {
-            var user = GetCurrentLogedInUser();
             return GetRepository<ActionItemResponse>()
                 .Get(air => air.MeetingActionItem.ActionItem.Id == actionItemId)
                 .OrderBy(air => air.Revision.Document.Title)
@@ -403,9 +402,8 @@ namespace Nato.Cms.App.Web.Controllers
         private List<string> GetDocumentNamesSubmittedForActionItem(int actionItemId)
         {
             var returnable = new List<string>();
-            var user = GetCurrentLogedInUser();
             var result = GetRepository<ActionItemResponse>()
-                .Get(air => air.MeetingActionItem.ActionItem.Id == actionItemId)
+                .Get(air => air.MeetingActionItem.Id == actionItemId)
                 .OrderBy(air => air.Revision.Document.Title)
                 .ToList();
             foreach (var item in result)
