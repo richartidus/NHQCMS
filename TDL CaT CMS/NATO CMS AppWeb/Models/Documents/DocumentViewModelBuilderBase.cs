@@ -141,7 +141,11 @@ namespace Nato.Cms.App.Web.Models.Documents
                 AddCollaboratorsToViewModel(draftRevision, draftViewModel);
             }
 
-            draftViewModel.CheckOutType = m_draftSharePointFile.CheckOutType;
+            if (SharePointDraftExists())
+            {
+                draftViewModel.CheckOutType = m_draftSharePointFile.CheckOutType;
+            }
+            
             if (SharePointDraftExists() && SharePointDraftIsCheckedOut())
             {
                 var checkedOutSystemUser = GetUserDraftCheckedOutTo();
