@@ -623,7 +623,7 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult SaveAgendaReference(AgendaReferenceViewModel newReference)
         {
             var elementAlreadyExists = GetRepository<AgendaReferences>().Get(r => r.RevisionId == newReference.RevisionId && r.AgendaItem.Id == newReference.AgendaId);
-            var group = GetRepository<Agenda>().Get(newReference.AgendaId).Meeting.Group;
+            var group = GetRepository<AgendaItem>().Get(newReference.AgendaId).Section_Header.Meeting.Group;
 
             if (!elementAlreadyExists.Any() && GetCurrentUser().GetActiveGroups().Contains(group))
             {
