@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
+using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
@@ -71,7 +72,7 @@ namespace Nato.Cms.App.Web.Tests
 
             groupRepo.Setup(r => r.Get(sampleGroup.Id)).Returns(sampleGroup);
 
-            var accRepo = new Mock<GenericRepository<Account>>();
+            
             Account account = new Account
             {
                 Group = sampleGroup,
@@ -81,17 +82,13 @@ namespace Nato.Cms.App.Web.Tests
                 Activated = true,
                 Status = Account.AccountStatus.Activated
             };
-
-            accRepo.Setup(a => a.Get(false)).Returns(new List<Account>
-            {
-                account
-            });
+            var accRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(new List<Account>{account});
 
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             
             mockUnitOfWork.RegisterMockRepository(groupRepo.Object)
                 .RegisterMockRepository(accRepo.Object)
-                .RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
+                .RegisterMockRepository(UnitOfWorkMocker.MockUserSetup(account).Object);
 
 
             return mockUnitOfWork.Object;
