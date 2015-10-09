@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Nato.Cms.Common;
@@ -165,6 +166,11 @@ namespace Nato.Cms.Models.Domain
         /// Whether user wants to receive notifications from this  
         /// </summary>
         public bool RecieveEmailNotifications { get; set; }
+
+        /// <summary>
+        /// Account specific permissions that are granted in addition to permissions from the account's Role.
+        /// </summary>
+        public virtual ICollection<AccountPermission> AccountPermissions { get; set; }
 
         /// <summary>
         /// Creates a new Account.

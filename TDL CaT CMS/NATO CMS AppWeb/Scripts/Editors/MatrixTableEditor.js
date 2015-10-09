@@ -22,6 +22,10 @@ function MatrixTableEditor(editor) {
         $(m_editor).find('input[type="checkbox"]:checked').each(function () {
             m_self.toggleCellColor($(this).parent(), true);
         });
+
+        $(m_editor).find('input[type="checkbox"]:disabled').each(function () {
+            m_self.toggleCellColor($(this).parent(), false, true);
+        });
     }
 
     this.addEventHandlers = function () {
@@ -37,8 +41,9 @@ function MatrixTableEditor(editor) {
 
         var checkbox = $(this).find(":checkbox");
 
-        //Only continue if the check box itself hasn't been clicked (click will be handled twice otherwise).
-        if (event.target !== checkbox[0]) { 
+        //Only continue if the check box itself hasn't been clicked (click will be handled twice otherwise) 
+        //and if the check box isn't disabled.
+        if (event.target !== checkbox[0] && !checkbox.is("[disabled]")) {
             if (checkbox.prop("checked")) {
                 checkbox.removeProp("checked");
                 m_self.toggleCellColor(checkbox.parent(), false);
@@ -52,19 +57,23 @@ function MatrixTableEditor(editor) {
     this.onCheckboxChange = function () {
         /// <summary>Changes the cell color on check box change.</summary>
 
-        if ($(this).prop("checked")) {
+        if ($(this).is("[disabled]")) {
+            m_self.toggleCellColor($(this).parent(), false, true);
+        } else if ($(this).prop("checked")) {
             m_self.toggleCellColor($(this).parent(), true);
         } else {
             m_self.toggleCellColor($(this).parent(), false);
         }
     }
 
-    this.toggleCellColor = function (cell, isChecked) {
+    this.toggleCellColor = function (cell, isChecked, isDisabled) {
         /// <summary>Sets the background color of a cell.</summary>
         /// <param name="cell">jQuery object of the cell to change the color of.</param>
         /// <param name="isSelected">If the cell is checked or not.</param>
 
-        if (isChecked) {
+        if (isDisabled) {
+            cell.addClass("warning");
+        } else if (isChecked) {
             cell.removeClass("danger").addClass("success");
         } else {
             cell.addClass("danger").removeClass("success");
