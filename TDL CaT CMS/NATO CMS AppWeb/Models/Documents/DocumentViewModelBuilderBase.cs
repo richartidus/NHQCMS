@@ -1,11 +1,11 @@
+using System;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.UI;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.Common.Logging;
-using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
@@ -43,6 +43,10 @@ namespace Nato.Cms.App.Web.Models.Documents
         protected ILogger m_logger;
         protected PermissionChecker m_permissionChecker;
 
+        /// <summary>
+        /// The SharePoint file of the draft revision of the document.
+        /// </summary>
+        private SharePointFile m_draftSharePointFile;
 
         /// <summary>
         /// Latest revision for the document or draft revision if there is no published revision.
@@ -69,6 +73,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             m_permissionChecker = new PermissionChecker(unitOfWork.GetRepository<GlobalPermission>(), unitOfWork.GetRepository<AccountPermission>());
 
+            LoadDraftSharePointFileIfExists();
 
             m_latestRevision = m_Document.GetLatestRevision() ?? m_Document.GetUnpublishedRevision();
             if (m_latestRevision == null)
@@ -80,6 +85,26 @@ namespace Nato.Cms.App.Web.Models.Documents
             AddGenericPropertiesToViewModel();
             AddConcretePropertiesToViewModel();
             return m_ViewModel;
+        }
+
+        /// <summary>
+        /// Attempts to load the SharePoint file for the draft revision.
+        /// </summary>
+        private void LoadDraftSharePointFileIfExists()
+        {
+            try
+            {
+                var documentLoader = new DocumentLoader(m_sharePointContext, m_unitOfWork, m_logger);
+                m_draftSharePointFile = documentLoader.GetRevisionSharePointFile(m_Document.GetUnpublishedRevision());
+            }
+            catch (RevisionFileNotFoundException) { }
+            catch (ServerException exception)
+            {
+                if (exception.ServerErrorCode != SharePointErrorCode.FILE_NOT_FOUND)
+                {
+                    throw;
+                }
+            }
         }
 
         private void AddGenericPropertiesToViewModel()
@@ -101,16 +126,14 @@ namespace Nato.Cms.App.Web.Models.Documents
                 return;
             }
 
-            var documentLoader = new DocumentLoader(m_sharePointContext, m_unitOfWork, m_logger);
-            var sharePointFile = default(SharePointFile);
-
             var draftViewModel = new DocumentsDraftViewModel
             {
                 DocumentId = m_Document.Id,
                 RevisionStatus = draftRevision.Status,
                 UsersRole = m_User.GetRoleInGroup(m_latestRevision.Meeting.Group),
                 UserCanStartCollaborationOnDocument = m_User.CanCollaborateOnDocument(m_Document),
-
+                DraftButtons = GetDraftButtons(),
+                SharePointFileExists = SharePointDraftExists()
             };
 
             if (draftRevision.Status == RevisionStatus.UnderCollaboration)
@@ -118,44 +141,258 @@ namespace Nato.Cms.App.Web.Models.Documents
                 AddCollaboratorsToViewModel(draftRevision, draftViewModel);
             }
 
-            try
+            draftViewModel.CheckOutType = m_draftSharePointFile.CheckOutType;
+            if (SharePointDraftExists() && SharePointDraftIsCheckedOut())
             {
-                sharePointFile = documentLoader.GetRevisionSharePointFile(draftRevision);
-
-                draftViewModel.SharePointFileExists = true;
-                draftViewModel.CheckOutType = sharePointFile.CheckOutType;
-                if (sharePointFile.CheckOutType != CheckOutType.None)
-                {
-                    m_logger.Trace("SP file is checked out. Getting user with checkout.");
-                    var checkedOutUser = sharePointFile.CheckedOutByUser;
-                    m_sharePointContext.Load(checkedOutUser);
-                    m_sharePointContext.ExecuteQuery();
-                    m_logger.Trace("Checked out user is: " + checkedOutUser.LoginName + " | Email: " + checkedOutUser.Email);
-
-                    var checkedOutSystemUser = SystemUser.GetUserBySharePointUser(
-                        checkedOutUser, m_membershipService, m_profileService, m_unitOfWork, m_logger);
-
-                    draftViewModel.CheckedOutToCurrentUser = checkedOutSystemUser.CmsUser.Id == m_User.CmsUser.Id;
-                    draftViewModel.CheckedOutToCmsId = checkedOutSystemUser.CmsUser.Id;
-                    draftViewModel.CheckedOutTo = checkedOutSystemUser.FullName;
-                }
-
-
-
-            }
-            catch (RevisionFileNotFoundException) { }
-            catch (ServerException exception)
-            {
-                if (exception.ServerErrorCode != SharePointErrorCode.FILE_NOT_FOUND)
-                {
-                    throw;
-                }
+                var checkedOutSystemUser = GetUserDraftCheckedOutTo();
+                draftViewModel.CheckedOutToCmsId = checkedOutSystemUser.CmsUser.Id;
+                draftViewModel.CheckedOutTo = checkedOutSystemUser.FullName;
             }
 
             draftViewModel.UserCanPublishDocument = UserCanPublishDocument(draftRevision, draftViewModel.CheckOutType);
 
-
             m_ViewModel.Draft = draftViewModel;
+        }
+
+        /// <summary>
+        /// Gets the buttons to show in the draft partial.
+        /// </summary>
+        /// <returns>Flag enum containing all draft buttons that need to be shown to the user.</returns>
+        private DocumentDraftButtons GetDraftButtons()
+        {
+            var buttonsToShow = DocumentDraftButtons.None;
+
+            if (!SharePointDraftExists())
+            {
+                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.CheckIn);
+            }
+            else if (SharePointDraftExists() && !SharePointDraftIsCheckedOut())
+            {
+                buttonsToShow |= GetDraftCheckedInButtons();
+            }
+            else if (DraftIsCheckedOutToViewingUser())
+            {
+                buttonsToShow |= GetDraftIsCheckedOutToViewingUserButtons();
+            }
+            else
+            {
+                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.View);
+            }
+
+            return buttonsToShow;
+        }
+
+        /// <summary>
+        /// Gets the draft buttons to show if a draft is checked in.
+        /// </summary>
+        /// <returns>Buttons to show if draft is checked in.</returns>
+        private DocumentDraftButtons GetDraftCheckedInButtons()
+        {
+            var buttonsToShow = GetButtonIfUserHasPermission(DocumentDraftButtons.View);
+
+            var draftRevision = m_Document.GetUnpublishedRevision();
+            if (draftRevision.Status != RevisionStatus.ApprovalPending)
+            {
+                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.CheckOut);
+                buttonsToShow |= GetDraftCollaborationButtons(draftRevision);
+            }
+            else if (draftRevision.Status == RevisionStatus.ApprovalPending &&
+                RoleIsNatoOrLimitedHod(m_User.GetRoleInGroup(m_latestRevision.Meeting.Group)))
+            {
+                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Publish);
+                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Reject);
+            }
+
+            return buttonsToShow;
+        }
+
+        /// <summary>
+        /// Checks if a role is a HoD, regardless of NATO or Limited status.
+        /// </summary>
+        /// <param name="role">The role to check if it is a type of HoD.</param>
+        /// <returns>True if a HoD, false otherwise.</returns>
+        private static bool RoleIsNatoOrLimitedHod(Role role)
+        {
+            return role == Role.NatoHeadOfDelegation || role == Role.LimitedHeadOfDelegation;
+        }
+
+        /// <summary>
+        /// Gets the draft buttons to show if a draft is being collaborated on.
+        /// </summary>
+        /// <param name="draftRevision">The draft revision to get the buttons for.</param>
+        /// <returns>Buttons to show if a document is being collaborated on.</returns>
+        private DocumentDraftButtons GetDraftCollaborationButtons(Revision draftRevision)
+        {
+            var buttonsToShow = default(DocumentDraftButtons);
+
+            if (draftRevision.Status != RevisionStatus.UnderCollaboration)
+            {
+                buttonsToShow |= GetDraftNotCollaboratingButtons(draftRevision);
+            }
+            if (draftRevision.Status == RevisionStatus.Draft && m_User.CanCollaborateOnDocument(m_Document))
+            {
+                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.StartCollaboration);
+            }
+
+            return buttonsToShow;
+        }
+
+        /// <summary>
+        /// Get draft buttons for a document which is not currently being collaborated on.
+        /// </summary>
+        /// <param name="draftRevision">The draft revision to get the buttons of.</param>
+        /// <returns>Buttons to show if the document is not being collaborated on.</returns>
+        private DocumentDraftButtons GetDraftNotCollaboratingButtons(Revision draftRevision)
+        {
+            var buttonsToShow = DocumentDraftButtons.None;
+
+            if (UserCanPublishDocument(draftRevision, m_draftSharePointFile.CheckOutType))
+            {
+                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Publish);
+            }
+            else
+            {
+                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.RequestPublish);
+            }
+
+            return buttonsToShow;
+        }
+
+        /// <summary>
+        /// Gets the draft buttons to show if a document is checked out to the user viewing the document.
+        /// </summary>
+        /// <returns>Buttons to show if the draft is checked out to the current user.</returns>
+        private DocumentDraftButtons GetDraftIsCheckedOutToViewingUserButtons()
+        {
+            var buttonsToShow = DocumentDraftButtons.None;
+
+            buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Edit);
+            buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.CheckIn);
+            buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.DiscardCheckOut);
+
+            return buttonsToShow;
+        }
+
+        /// <summary>
+        /// Gets the permission required to use a specific draft button.
+        /// </summary>
+        /// <param name="button">The button to get the permission of.</param>
+        /// <returns>Permission required to use a button.</returns>
+        private Permission GetPermissionForButton(DocumentDraftButtons button)
+        {
+            var buttonPermission = default(Permission);
+
+            switch (button)
+            {
+                case DocumentDraftButtons.CheckIn:
+                case DocumentDraftButtons.CheckOut:
+                case DocumentDraftButtons.DiscardCheckOut:
+                case DocumentDraftButtons.Edit:
+                case DocumentDraftButtons.StartCollaboration:
+                    buttonPermission = m_Document.CheckOutInDraftPermission;
+                    break;
+                case DocumentDraftButtons.Publish:
+                case DocumentDraftButtons.Reject:
+                    buttonPermission = m_Document.PublishRejectPermission;
+                    break;
+                case DocumentDraftButtons.RequestPublish:
+                    buttonPermission = m_Document.RequestPublishPermission;
+                    break;
+                case DocumentDraftButtons.View:
+                    buttonPermission = m_Document.ViewDraftPermission;
+                    break;
+                default:
+                    throw new ArgumentException("Draft button permission not implemented.");
+            }
+
+            return buttonPermission;
+        }
+
+        /// <summary>
+        /// Returns the button if the user the builder is for has permission to use the button.
+        /// </summary>
+        /// <param name="button">The button the user needs permission to use.</param>
+        /// <returns>The button if the user has permission, the None button otherwise.</returns>
+        private DocumentDraftButtons GetButtonIfUserHasPermission(DocumentDraftButtons button)
+        {
+            var buttonBeingChecked = DocumentDraftButtons.None;
+
+            var userAccountForDocument = m_User.GetAccountForGroup(m_Document.SubmittedTo());
+
+            if (m_permissionChecker.HasPermission(userAccountForDocument, GetPermissionForButton(button)))
+            {
+                buttonBeingChecked = button;
+            }
+
+            return buttonBeingChecked;
+        }
+
+        /// <summary>
+        /// Check whether or not the user the builder is for has the checkout on the draft document.
+        /// </summary>
+        /// <returns>True if the draft document is checked out to the user, false otherwise.</returns>
+        private bool DraftIsCheckedOutToViewingUser()
+        {
+            var viewingUserHasCheckout = false;
+
+            var userCheckedOutTo = GetUserDraftCheckedOutTo();
+            if (userCheckedOutTo != null)
+            {
+                viewingUserHasCheckout = userCheckedOutTo.CmsUser.Id == m_User.CmsUser.Id;
+            }
+
+            return viewingUserHasCheckout;
+        }
+
+        /// <summary>
+        /// Gets the SystemUser the draft file is checked out to.
+        /// </summary>
+        /// <returns>SystemUser the draft file is checked out to, or null if the draft file doesn't exist/isn't checked out.</returns>
+        private SystemUser GetUserDraftCheckedOutTo()
+        {
+            var userCheckedOutTo = default(SystemUser);
+
+            if (SharePointDraftExists() && SharePointDraftIsCheckedOut())
+            {
+                m_logger.Trace("SP file is checked out. Getting user with checkout...");
+
+                var checkedOutUser = m_draftSharePointFile.CheckedOutByUser;
+                m_sharePointContext.Load(checkedOutUser);
+                m_sharePointContext.ExecuteQuery();
+
+                m_logger.Trace(string.Format(
+                    "Checked out user is: {0} | Email: {1}", checkedOutUser.LoginName, checkedOutUser.Email));
+
+                userCheckedOutTo = SystemUser.GetUserBySharePointUser(
+                     checkedOutUser, m_membershipService, m_profileService, m_unitOfWork, m_logger);
+            }
+
+            return userCheckedOutTo;
+        }
+
+        /// <summary>
+        /// Checks if the SharePoint draft file is checked out.
+        /// </summary>
+        /// <returns>True if the draft is checked out, false if it is not or if a SharePoint draft doesn't exist.</returns>
+        private bool SharePointDraftIsCheckedOut()
+        {
+            var fileIsCheckedOut = false;
+
+            if (m_draftSharePointFile != null)
+            {
+                fileIsCheckedOut = m_draftSharePointFile.CheckOutType != CheckOutType.None;
+            }
+
+            return fileIsCheckedOut;
+        }
+
+        /// <summary>
+        /// Checks if the draft revision for the document exists in SharePoint.
+        /// </summary>
+        /// <returns>True if the file exists in SharePoint, false otherwise.</returns>
+        private bool SharePointDraftExists()
+        {
+            return m_draftSharePointFile != null;
         }
 
         /// <summary>

@@ -225,6 +225,7 @@
     <Compile Include="Helpers\CssRewriteUrlTransformWrapper.cs" />
     <Compile Include="Models\AgreeAgendaViewModel.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
+    <Compile Include="Models\Documents\Enums\DocumentDraftButtons.cs" />
     <Compile Include="Models\Editors\MatrixTable\MatrixTableItemEditorModel.cs" />
     <Compile Include="Models\Editors\MatrixTable\MatrixTableRowEditorModel.cs" />
     <Compile Include="Models\Editors\MatrixTable\MatrixTableEditorModel.cs" />
