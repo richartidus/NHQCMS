@@ -5,7 +5,7 @@
     <thead>
         <tr>
             <th>Type</th>
-            <th>Filename</th>
+            <th>Number</th>
             <th>Title</th>
             <th>Meeting</th>
         </tr>
@@ -21,7 +21,7 @@
                     <tr>
                         <td>@revision.Document.Type.Name</td>
                         <td>
-                            @Html.ActionLink(revision.File.FullFileName, "Document", "Documents", new { id = revision.Document.Id }, null)
+                            @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
                         </td>
                         <td>
                             @revision.Document.Title
