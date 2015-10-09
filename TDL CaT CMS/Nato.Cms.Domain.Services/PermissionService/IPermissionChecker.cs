@@ -8,7 +8,7 @@ namespace Nato.Cms.Domain.Services.PermissionService
     /// <summary>
     /// Interface for permissions checkers to implement.
     /// </summary>
-    interface IPermissionChecker
+    public interface IPermissionChecker
     {
         /// <summary>
         /// Requires the account to have the passed permission.
