@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class ActionItemResponse : DataStoreEntityBase
+    public class ActionItemResponse : BoldItem
     {
         [Required]
         [ForeignKey("User")]

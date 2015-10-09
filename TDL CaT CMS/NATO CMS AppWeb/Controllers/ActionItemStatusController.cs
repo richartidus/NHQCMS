@@ -13,6 +13,7 @@ using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
 
@@ -399,16 +400,30 @@ namespace Nato.Cms.App.Web.Controllers
         /// All documents submitted for all the Meetings that the Action Item has been open for.
         /// Selects only the name of the document.
         /// </summary>
-        private List<string> GetDocumentNamesSubmittedForActionItem(int actionItemId)
+        private List<RevisionViewModel> GetDocumentNamesSubmittedForActionItem(int actionItemId)
         {
-            var returnable = new List<string>();
+            var returnable = new List<RevisionViewModel>();
             var result = GetRepository<ActionItemResponse>()
                 .Get(air => air.MeetingActionItem.Id == actionItemId)
                 .OrderBy(air => air.Revision.Document.Title)
                 .ToList();
+            
+            // Get the group from the Meeting Action Item.
+            var group = GetRepository<MeetingActionItem>().Get(actionItemId).Meeting.Group;
+            
+            // Get the Group's current meeting, used to determine whether the item was added at this Meeting.
+            var meeting = GetRepository<Meeting>().GetCurrentMeeting(group);
+            
             foreach (var item in result)
             {
-                returnable.Add(@"<li><a href='/Documents/ViewRevision/" + item.Revision.Id + @"'>" + item.Revision.Document.Title + @"</a></li>");
+                var revisionItem = new RevisionViewModel
+                {
+                    Id = item.Id,
+                    FileName = item.Revision.File.FullFileName,
+                    AddedToThisMeeting = item.ItemWasAddedAtMeeting(meeting)
+                };
+
+                returnable.Add(revisionItem);
             }
             return returnable;
         }

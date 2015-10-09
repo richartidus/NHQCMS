@@ -183,16 +183,19 @@ else
                     var data = {
                         id: '@Model.ActionItem.Id'
                     };
-                $.getJSON('@Url.Action("GetDocumentsForActionItemForRespond", "ActionItemStatus")', data, function (response) {
+                    $.getJSON('@Url.Action("GetDocumentsForActionItemForRespond", "ActionItemStatus")', data, function (response) {
+
+                        var uri = '@Url.Action("ViewRevision", "Documents")';
                         $.each(response, function (key, value) {
-                        $('#responsesReceived ul').append($(value));
+                            var document = '<li><a href="' + uri + "/" + value.Id + '">' + value.FileName + '</a></li>';
+                            $('#responsesReceived ul').append(document);
                         });
                     });
                 };
             }());
-</script>
+        </script>
     }
-    
+
 
     <div class="col-sm-4">
         <div class="panel panel-default">
@@ -241,14 +244,14 @@ else
 {
     @section scripts {
         <script>
-            (function() {
-                $(document).ready(function() {
+            (function () {
+                $(document).ready(function () {
                     var data = {
                         id: '@Model.ActionItem.Id'
                     };
-                $.getJSON('@Url.Action("GetDocumentsForActionItemForRespond", "ActionItemStatus")', data, function (response) {
-                        $.each(response, function(key, value) {
-                        $('#responsesReceived ul').append($(value));
+                    $.getJSON('@Url.Action("GetDocumentsForActionItemForRespond", "ActionItemStatus")', data, function (response) {
+                        $.each(response, function (key, value) {
+                            $('#responsesReceived ul').append($(value));
                         });
                     });
                 });
