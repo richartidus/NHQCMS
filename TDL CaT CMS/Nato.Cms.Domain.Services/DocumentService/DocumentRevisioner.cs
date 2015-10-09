@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Exceptions;
+using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -69,9 +70,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     var newRevision = m_document.NewRevision(currentMeeting, classification, releasability);
                     documentRepository.Save(m_document);
 
-                    var latestDraftStream = GetDraftStreamOfRevision(m_document.GetLatestRevision());
-                    m_documentSharePointConnector.CheckInDraft(newRevision, m_documentSharePointConnector.GetDraftFileName(m_document.GetLatestRevision().File),
-                        latestDraftStream, "", m_unitOfWork, author);
+                    var latestDraftSharePointFile = m_documentSharePointConnector.GetDraftRevisionFile(m_document.GetLatestRevision());
+
+                    m_documentSharePointConnector.CheckInDraft(newRevision, GetFileTypeForSharePointFile(latestDraftSharePointFile),
+                        GetStreamOfSharePointFile(latestDraftSharePointFile), "", m_unitOfWork, author);
 
                     transaction.Commit();
                 }
@@ -84,14 +86,26 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Gets the stream of the draft document of a revision from SharePoint.
+        /// Returns the CMS file type of a provided SharePoint file
         /// </summary>
-        /// <param name="revision">The revision to find the draft of.</param>
-        /// <returns>Stream containing the draft file contents.</returns>
-        private Stream GetDraftStreamOfRevision(Revision revision)
+        /// <param name="sharePointFile">SharePoint file to get file type for</param>
+        /// <returns>The found file type</returns>
+        private FileType GetFileTypeForSharePointFile(File sharePointFile)
         {
-            var latestDraftFile = m_documentSharePointConnector.GetDraftRevisionFile(revision);
-            var latestDraftStream = latestDraftFile.OpenBinaryStream();
+            m_sharePointContext.Load(sharePointFile, file => file.Name);
+            m_sharePointContext.ExecuteQuery();
+
+            return m_unitOfWork.GetRepository<FileType>().GetFileTypeFromFileName(sharePointFile.Name);
+        }
+
+        /// <summary>
+        /// Gets the stream of the document of a revision from SharePoint.
+        /// </summary>
+        /// <param name="sharePointFile">The file to get a stream of</param>
+        /// <returns>Stream containing the file contents.</returns>
+        private Stream GetStreamOfSharePointFile(File sharePointFile)
+        {
+            var latestDraftStream = sharePointFile.OpenBinaryStream();
             m_sharePointContext.ExecuteQuery();
 
             return latestDraftStream.Value;
