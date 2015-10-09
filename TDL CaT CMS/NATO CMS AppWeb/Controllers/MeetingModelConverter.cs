@@ -1,5 +1,7 @@
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Models.Domain;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -13,7 +15,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Conversion from meeting entity to view model.
         /// </summary>
         /// <returns>Meeting view model</returns>
-        public MeetingViewModel ConvertToViewModel(Meeting meeting)
+        public MeetingViewModel ConvertToViewModel(Meeting meeting, IEnumerable<Report> report)
         {
             var viewModel = new MeetingViewModel
             {
@@ -25,7 +27,8 @@ namespace Nato.Cms.App.Web.Controllers
                 End= meeting.End,
                 GroupId = meeting.Group.Id,
                 Location = meeting.Location,
-                MeetingState = meeting.Status
+                MeetingState = meeting.Status,
+                HasRecordOfMeeting = report.Any()
             };
 
             return viewModel;
