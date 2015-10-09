@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Controllers
                 model.Group = group.Name;
                 var meetings = GetRepository<Meeting>().Get(m => m.Group.Id == id && m.End > new DateTime(1993, 07, 01)).OrderByDescending(m=>m.Start);
                 var modelConverter = new MeetingModelConverter();
-                model.Meetings = meetings.Select(m => modelConverter.ConvertToViewModel(m));
+                model.Meetings = meetings.Select(m => modelConverter.ConvertToViewModel(m, GetRepository<Report>().Get(r => r.Meeting.Id == m.Id)));
                 view = View(model);
             }
             catch (EntityNotFoundException)

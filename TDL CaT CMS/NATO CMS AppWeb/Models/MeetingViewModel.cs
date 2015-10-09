@@ -120,5 +120,10 @@ namespace Nato.Cms.App.Web.Models
         /// Status of the Meeting, i.e. Open, Planned, Closed.
         /// </summary>
         public MeetingStatus MeetingStatus { get; set; }
+        
+        /// <summary>
+        /// True if the Meeting has a Record of Meeting.
+        /// </summary>
+        public bool HasRecordOfMeeting { get; set; }
     }
 }
