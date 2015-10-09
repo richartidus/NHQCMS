@@ -118,7 +118,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             m_logger.Trace("Entering GetRevisionSharePointFile.");
 
-            if (revision.File == null)
+            if (revision == null || revision.File == null)
             {
                 m_logger.Trace("Revision does not contain a file.");
                 throw new RevisionFileNotFoundException("Revision does not contain a File.");
