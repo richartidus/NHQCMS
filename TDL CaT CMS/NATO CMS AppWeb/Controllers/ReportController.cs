@@ -31,6 +31,20 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
+        /// Gets the Report for editing based on a <see cref="Meeting"/>.
+        /// </summary>
+        /// <param name="id">Meeting Id.</param>
+        /// <returns>View for editing the Report.</returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
+        public ActionResult EditReportForMeeting(int id)
+        {
+            var report = GetRepository<Report>()
+                .Get(r => r.Meeting.Id == id)
+                .FirstOrDefault();
+            return RedirectToAction("Index", new { id = report.Id });
+        }
+
+        /// <summary>
         /// Navigate to /Report to get the default Index result.
         /// </summary>
         /// <returns> Returns the Report's Index.cshtml view.</returns>

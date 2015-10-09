@@ -68,6 +68,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<NatoAgency>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<NatoBody>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AgendaReleasability>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<GlobalPermission>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AccountPermission>>().Object);
             return mockUnitOfWork;
         }
 
@@ -160,7 +162,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return rankTitleRepo;
         }
 
-        public static Mock<GenericRepository<User>> MockUserSetup()
+        public static Mock<GenericRepository<User>> MockUserSetup(Account associatedAccount = null)
         {
             User user = new User(1)
             {
@@ -184,6 +186,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
                 SuperUser = true,
                 AspNetMembershipId = USER_GUID
             };
+
+            if (associatedAccount != null)
+            {
+                user.Accounts = new List<Account> { associatedAccount };
+            }
 
             var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>,User>(new List<User>(){user});
 
