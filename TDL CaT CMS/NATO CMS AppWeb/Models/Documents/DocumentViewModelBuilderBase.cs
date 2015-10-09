@@ -167,48 +167,109 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.CheckIn);
             }
-
-            if (SharePointDraftExists() && !SharePointDraftIsCheckedOut())
+            else if (SharePointDraftExists() && !SharePointDraftIsCheckedOut())
             {
-                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.View);
-
-                var draftRevision = m_Document.GetUnpublishedRevision();
-                if (draftRevision.Status != RevisionStatus.ApprovalPending)
-                {
-                    buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.CheckOut);
-
-                    if (draftRevision.Status != RevisionStatus.UnderCollaboration)
-                    {
-                        if (UserCanPublishDocument(draftRevision, m_draftSharePointFile.CheckOutType))
-                        {
-                            buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Publish);
-                        }
-                        else
-                        {
-                            buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.RequestPublish);
-                        }
-                    }
-                    if (draftRevision.Status == RevisionStatus.Draft && m_User.CanCollaborateOnDocument(m_Document))
-                    {
-                        buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.StartCollaboration);
-                    }
-                }
-                else if (draftRevision.Status == RevisionStatus.ApprovalPending && m_User.GetRoleInGroup(m_latestRevision.Meeting.Group) == Role.NatoHeadOfDelegation)
-                {
-                    buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Publish);
-                    buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Reject);
-                }
+                buttonsToShow |= GetDraftCheckedInButtons();
             }
             else if (DraftIsCheckedOutToViewingUser())
             {
-                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Edit);
-                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.CheckIn);
-                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.DiscardCheckOut);
+                buttonsToShow |= GetDraftIsCheckedOutToViewingUserButtons();
             }
             else
             {
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.View);
             }
+
+            return buttonsToShow;
+        }
+
+        /// <summary>
+        /// Gets the draft buttons to show if a draft is checked in.
+        /// </summary>
+        /// <returns>Buttons to show if draft is checked in.</returns>
+        private DocumentDraftButtons GetDraftCheckedInButtons()
+        {
+            var buttonsToShow = GetButtonIfUserHasPermission(DocumentDraftButtons.View);
+
+            var draftRevision = m_Document.GetUnpublishedRevision();
+            if (draftRevision.Status != RevisionStatus.ApprovalPending)
+            {
+                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.CheckOut);
+                buttonsToShow |= GetDraftCollaborationButtons(draftRevision);
+            }
+            else if (draftRevision.Status == RevisionStatus.ApprovalPending &&
+                RoleIsNatoOrLimitedHod(m_User.GetRoleInGroup(m_latestRevision.Meeting.Group)))
+            {
+                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Publish);
+                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Reject);
+            }
+
+            return buttonsToShow;
+        }
+
+        /// <summary>
+        /// Checks if a role is a HoD, regardless of NATO or Limited status.
+        /// </summary>
+        /// <param name="role">The role to check if it is a type of HoD.</param>
+        /// <returns>True if a HoD, false otherwise.</returns>
+        private static bool RoleIsNatoOrLimitedHod(Role role)
+        {
+            return role == Role.NatoHeadOfDelegation || role == Role.LimitedHeadOfDelegation;
+        }
+
+        /// <summary>
+        /// Gets the draft buttons to show if a draft is being collaborated on.
+        /// </summary>
+        /// <param name="draftRevision">The draft revision to get the buttons for.</param>
+        /// <returns>Buttons to show if a document is being collaborated on.</returns>
+        private DocumentDraftButtons GetDraftCollaborationButtons(Revision draftRevision)
+        {
+            var buttonsToShow = default(DocumentDraftButtons);
+
+            if (draftRevision.Status != RevisionStatus.UnderCollaboration)
+            {
+                buttonsToShow |= GetDraftNotCollaboratingButtons(draftRevision);
+            }
+            if (draftRevision.Status == RevisionStatus.Draft && m_User.CanCollaborateOnDocument(m_Document))
+            {
+                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.StartCollaboration);
+            }
+
+            return buttonsToShow;
+        }
+
+        /// <summary>
+        /// Get draft buttons for a document which is not currently being collaborated on.
+        /// </summary>
+        /// <param name="draftRevision">The draft revision to get the buttons of.</param>
+        /// <returns>Buttons to show if the document is not being collaborated on.</returns>
+        private DocumentDraftButtons GetDraftNotCollaboratingButtons(Revision draftRevision)
+        {
+            var buttonsToShow = DocumentDraftButtons.None;
+
+            if (UserCanPublishDocument(draftRevision, m_draftSharePointFile.CheckOutType))
+            {
+                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Publish);
+            }
+            else
+            {
+                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.RequestPublish);
+            }
+
+            return buttonsToShow;
+        }
+
+        /// <summary>
+        /// Gets the draft buttons to show if a document is checked out to the user viewing the document.
+        /// </summary>
+        /// <returns>Buttons to show if the draft is checked out to the current user.</returns>
+        private DocumentDraftButtons GetDraftIsCheckedOutToViewingUserButtons()
+        {
+            var buttonsToShow = DocumentDraftButtons.None;
+
+            buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Edit);
+            buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.CheckIn);
+            buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.DiscardCheckOut);
 
             return buttonsToShow;
         }
