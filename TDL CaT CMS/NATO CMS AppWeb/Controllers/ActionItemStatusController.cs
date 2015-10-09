@@ -374,13 +374,14 @@ namespace Nato.Cms.App.Web.Controllers
             var minimumMeetingDate = new DateTime(2011, 10, 16);
             var meetings = GetMeetingsSinceGivenTime(minimumMeetingDate, groupId);
             var actionItems = CreateActionItemResponseViewModel(actionItemsForMeeting);
+            var group = GetRepository<Group>().Get(groupId);
             var actionItemListViewModel = new ActionItemListViewModel
             {
                 ActionItems = actionItems.OrderByDescending(a => a.MeetingNumber),
                 MeetingNumbers = meetingNumbersUsed.Distinct(),
                 Meetings = meetings,
                 IsHeadOfDelegation = IsHeadOfDelegation,
-
+                MeetingBeingViewed = GetRepository<Meeting>().GetCurrentMeeting(group)
             };
             return actionItemListViewModel;
         }

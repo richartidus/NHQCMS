@@ -123,7 +123,7 @@ else
                                     @foreach (var document in actionItem.DocumentNames)
                                     {
                                         <li>
-                                            @if (document.MeetingActionItem.Meeting.Id.ToString() == ViewContext.RouteData.Values["Id"].ToString())
+                                            @if (document.ItemWasAddedAtMeeting(Model.MeetingBeingViewed))
                                             {
                                                 <strong>
                                                     @Html.ActionLink(document.Revision.Document.Title, "ViewRevision", "Documents", new {id = document.Revision.Id}, null)
