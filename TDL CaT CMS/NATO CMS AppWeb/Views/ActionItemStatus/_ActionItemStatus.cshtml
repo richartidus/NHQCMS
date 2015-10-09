@@ -10,7 +10,7 @@ else
 
     <br />
 
-    if (Model.ActionItems.Count() == 0)
+    if (!Model.ActionItems.Any())
     {
         <div class="alert alert-info" role="alert">No Action Items have been associated with this meeting.</div>
     }
@@ -117,7 +117,7 @@ else
                             </strong>
                         </td>
                         <td class="col-md-3">
-                            @if (actionItem.DocumentNames.Count() > 0)
+                            @if (actionItem.DocumentNames.Any())
                             {
                                 <ul>
                                     @foreach (var document in actionItem.DocumentNames)
@@ -126,14 +126,13 @@ else
                                             @if (document.MeetingActionItem.Meeting.Id.ToString() == ViewContext.RouteData.Values["Id"].ToString())
                                             {
                                                 <strong>
-                                                    <a href="/Documents/ViewRevision/@document.Revision.Id">@document.Revision.Document.Title</a>
+                                                    @Html.ActionLink(document.Revision.Document.Title, "ViewRevision", "Documents", new {id = document.Revision.Id}, null)
                                                 </strong>
                                             }
                                             else
                                             {
-                                                <a href="/Documents/ViewRevision/@document.Revision.Id">@document.Revision.Document.Title</a>
+                                                @Html.ActionLink(document.Revision.Document.Title, "ViewRevision", "Documents", new {id = document.Revision.Id}, null)
                                             }
-
                                         </li>
                                     }
                                 </ul>
@@ -143,12 +142,12 @@ else
                         <td class="col-md-1 text-center">
                             @if (actionItem.CanRespond)
                             {
-                                @Html.ActionLink("Action", "Respond", "ActionItemStatus", new { id = actionItem.Id }, new { @class = "btn btn-primary" });
+                                @Html.ActionLink("Action", "Respond", "ActionItemStatus", new { id = actionItem.Id }, new { @class = "btn btn-primary" })
                             }
                         </td>
 
 
-                        @if (actionItem.OpenClosed == true)
+                        @if (actionItem.OpenClosed)
                         {
                             <td class="col-md-1 text-center warning">
                                 <strong class="alert-warning">Open</strong>
