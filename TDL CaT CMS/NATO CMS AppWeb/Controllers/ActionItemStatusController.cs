@@ -423,9 +423,9 @@ namespace Nato.Cms.App.Web.Controllers
         private List<MeetingActionItemStatusListViewModel> CreateActionItemResponseViewModel(IEnumerable<MeetingActionItem> actionItemsForMeeting)
         {
             var actionItemResponseViewModel = new List<MeetingActionItemStatusListViewModel>();
-            foreach (var actionItem in actionItemsForMeeting)
+            foreach (var meetingActionItem in actionItemsForMeeting)
             {
-                var actionItemNations = GetRepository<ActionItemNations>().Get().Where(ain => ain.MeetingActionItemId == actionItem.Id);
+                var actionItemNations = GetRepository<ActionItemNations>().Get().Where(ain => ain.MeetingActionItemId == meetingActionItem.Id);
                 var documentOwners = GetRepository<DocumentOwner>().Get();
 
 
@@ -433,21 +433,21 @@ namespace Nato.Cms.App.Web.Controllers
                 var excludedNations = PopulateNationsViewModel(actionItemNations.Where(ain => ain.IsIncluded == false));
                 var actionItemStatus = new MeetingActionItemStatusListViewModel
                 {
-                    Id = actionItem.ActionItem.Id,
-                    ActionItemDescription = actionItem.Description,
-                    ActionItemNumber = actionItem.ActionItem.ActionItemNumber,
-                    CanRespond = IsEligibleForResponding(actionItem, includedNations, excludedNations),
-                    Deadline = actionItem.Deadline.ToShortDateString(),
+                    Id = meetingActionItem.Id,
+                    ActionItemDescription = meetingActionItem.Description,
+                    ActionItemNumber = meetingActionItem.ActionItem.ActionItemNumber,
+                    CanRespond = IsEligibleForResponding(meetingActionItem, includedNations, excludedNations),
+                    Deadline = meetingActionItem.Deadline.ToShortDateString(),
                     ExemptActionees = excludedNations.ToList(),
                     IncludedActionees = includedNations.ToList(),
-                    MeetingNumber = actionItem.ActionItem.Meeting.Number,
-                    SilenceProcedure = actionItem.SilenceProcedure,
-                    NationsAndSCs = actionItem.All,
-                    DocumentNames = GetDocumentsSubmittedForActionItem(actionItem.ActionItem.Id),
-                    MeetingId = actionItem.MeetingId,
-                    OpenClosed = actionItem.OpenClosed,
+                    MeetingNumber = meetingActionItem.ActionItem.Meeting.Number,
+                    SilenceProcedure = meetingActionItem.SilenceProcedure,
+                    NationsAndSCs = meetingActionItem.All,
+                    DocumentNames = GetDocumentsSubmittedForActionItem(meetingActionItem.ActionItem.Id),
+                    MeetingId = meetingActionItem.MeetingId,
+                    OpenClosed = meetingActionItem.OpenClosed,
                 };
-                KeepTrackOfMetingNumbersUsed(actionItem.ActionItem.Meeting.Number);
+                KeepTrackOfMetingNumbersUsed(meetingActionItem.ActionItem.Meeting.Number);
                 actionItemResponseViewModel.Add(actionItemStatus);
             }
             return actionItemResponseViewModel;
