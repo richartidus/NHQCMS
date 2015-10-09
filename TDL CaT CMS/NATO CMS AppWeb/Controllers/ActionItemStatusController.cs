@@ -280,11 +280,13 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void SaveResponse(AddResponseViewModel viewModel)
         {
+            var group = GetRepository<MeetingActionItem>().Get(viewModel.ActionItemId).Meeting.Group;
             var response = new ActionItemResponse
             {
                 UserId = GetCurrentLogedInUser().CmsUser.Id,
                 MeetingActionItemId = viewModel.ActionItemId,
-                RevisionId = viewModel.RevisionId
+                RevisionId = viewModel.RevisionId,
+                IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
             };
             GetRepository<ActionItemResponse>().Save(response);
         }
@@ -420,7 +422,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Id = item.Id,
                     FileName = item.Revision.File.FullFileName,
-                    AddedToThisMeeting = item.ItemWasAddedAtMeeting(meeting)
+                    AddedAtThisMeeting = item.ItemWasAddedAtMeeting(meeting)
                 };
 
                 returnable.Add(revisionItem);

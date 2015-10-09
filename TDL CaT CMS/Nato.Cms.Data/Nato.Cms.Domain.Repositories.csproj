@@ -740,6 +740,10 @@
     <Compile Include="Migrations\201510020834029_AddIsNatoCommunityToCommunity.Designer.cs">
       <DependentUpon>201510020834029_AddIsNatoCommunityToCommunity.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201510091018553_AddBoldItemToActionItemResponse.cs" />
+    <Compile Include="Migrations\201510091018553_AddBoldItemToActionItemResponse.Designer.cs">
+      <DependentUpon>201510091018553_AddBoldItemToActionItemResponse.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1444,6 +1448,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201510020834029_AddIsNatoCommunityToCommunity.resx">
       <DependentUpon>201510020834029_AddIsNatoCommunityToCommunity.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201510091018553_AddBoldItemToActionItemResponse.resx">
+      <DependentUpon>201510091018553_AddBoldItemToActionItemResponse.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
