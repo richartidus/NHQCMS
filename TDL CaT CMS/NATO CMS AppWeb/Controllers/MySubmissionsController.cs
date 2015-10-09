@@ -53,7 +53,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var errorView = new ErrorAlertView();
                 errorView.Message = "There is no current Meeting";
-                errorView.Title = "No open Meeting";
+                errorView.Title = "No Open Meeting";
                 return errorView.ErrorViewResult;
             }
         }
