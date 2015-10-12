@@ -921,10 +921,11 @@ DELETE FROM @CMDBChangeProposals WHERE originator not in (SELECT oldNationId FRO
 --Add to file
 
 	INSERT INTO [cms].[dbo].[File](Name,UploadedDate,[Type_Id],cmdbid,Archived)
-		SELECT cp.[FileName],cp.UploadedDate,1,cp.revisionId,0
+		SELECT cp.[FileName],cp.UploadedDate,t.id,cp.revisionId,0
 			FROM @CMDBChangeProposals cp
 			LEFT JOIN [cms].[dbo].[FileType] t on cp.extension = t.extension
 			WHERE cp.FileName is not null
+			AND t.id is not null
 
 
 
@@ -1111,10 +1112,11 @@ BEGIN
 
 	--Insert Files
 	INSERT INTO [cms].[dbo].[File](Name,UploadedDate,[Type_Id],cmdbid,Archived)
-		SELECT d.[FileName],d.UploadedDate,1,d.id,0
+		SELECT d.[FileName],d.UploadedDate,t.Id,d.id,0
 			FROM @CommentSheets d
 			LEFT JOIN [cms].[dbo].[FileType] t on d.extension = t.extension
 			WHERE d.FileName != ''
+			AND t.id is not null
 
 
 	--A document
@@ -1201,10 +1203,11 @@ BEGIN
 	--Insert into file
 
 	INSERT INTO [cms].[dbo].[File](Name,UploadedDate,[Type_Id],cmdbid,Archived)
-		SELECT d.[FileName],d.UploadedDate,1,d.id,0
+		SELECT d.[FileName],d.UploadedDate,t.Id,d.id,0
 			FROM @CMDBDocuments d
 			LEFT JOIN [cms].[dbo].[FileType] t on d.extension = t.extension
 			WHERE d.FileName != ''
+			AND t.id is not null
 
 
 	--A document
