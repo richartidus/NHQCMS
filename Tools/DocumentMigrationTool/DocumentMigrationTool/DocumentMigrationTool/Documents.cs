@@ -145,7 +145,7 @@ namespace DocumentMigrationTool
             }
             else
             {
-                Output.Write("\r--Finished processing file");
+                Output.Write("\r--Finished processing file\r");
             }
         }
 
