@@ -208,5 +208,10 @@ namespace Nato.Cms.App.Web.Controllers
             };
             return PartialView("_CollaboratorRow", model);
         }
+
+        public JsonResult EndElapsedCollaborations()
+        {
+            return new JsonResult();
+        }
     }
 }
