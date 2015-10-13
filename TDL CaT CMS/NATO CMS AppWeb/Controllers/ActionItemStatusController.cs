@@ -378,7 +378,7 @@ namespace Nato.Cms.App.Web.Controllers
             var actionItemListViewModel = new ActionItemListViewModel
             {
                 ActionItems = actionItems.OrderByDescending(a => a.MeetingNumber),
-                MeetingNumbers = meetingNumbersUsed.Distinct(),
+                MeetingNumbers = meetingNumbersUsed.Distinct().OrderBy(m => m),
                 Meetings = meetings,
                 IsHeadOfDelegation = IsHeadOfDelegation,
                 MeetingBeingViewed = GetRepository<Meeting>().GetCurrentMeeting(group)
