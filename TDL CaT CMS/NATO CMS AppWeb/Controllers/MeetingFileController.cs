@@ -104,7 +104,7 @@ namespace Nato.Cms.App.Web.Controllers
             var movementRecordController = new MovementRecordController(this.Logger, this.UnitOfWork, this.MembershipService, this.ProfileService);
             var wordDoc = movementRecordController.GenerateMovementRecordWordDocument(id);
             string agendaLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_MovementRecord, wordDoc.DocumentName);
-            zipFile.AddFile(wordDoc.GetStream(), agendaLocationInZip);            
+            zipFile.AddFile(wordDoc.GetStream(), agendaLocationInZip);
         }
 
         /// <summary>
@@ -271,7 +271,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
             XElement Responses = new XElement("RecievedResponses");
-            var responses = GetRepository<ActionItemResponse>().Get(mir => mir.MeetingActionItemId == meetingActionItem.Id);
+            var responses = GetRepository<ActionItemResponse>().Get().Where(mir => mir.ItemWasAddedAtSelectedOrPreviousMeeting(meetingActionItem.Meeting));
             foreach (var response in responses)
             {
                 Responses.Add(GenerateResponseXml(response));
@@ -386,6 +386,6 @@ namespace Nato.Cms.App.Web.Controllers
             return document;
         }
 
-        
+
     }
 }
