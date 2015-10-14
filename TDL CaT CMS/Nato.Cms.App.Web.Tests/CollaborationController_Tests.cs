@@ -31,11 +31,11 @@ namespace Nato.Cms.App.Web.Tests
 
         /// <summary>
         /// Get a <see cref="CollaborationController"/> for use within a test.
-        /// Other repositories can be passed in.
+        /// Other repositories can be passed in
         /// </summary>
-        /// <typeparam name="TEntity">Domain model that exists in the database.</typeparam>
-        /// <param name="repository">Pipeline to the database.</param>
-        /// <returns></returns>
+        /// <typeparam name="TEntity">Domain model that exists in the database</typeparam>
+        /// <param name="repository">Pipeline to the database</param>
+        /// <returns>Returns a <see cref="CollaborationController"/> with Mocked objects.</returns>
         private CollaborationController GetMockedCollaborationsController<TEntity>(GenericRepository<TEntity> repository)
             where TEntity : DataStoreEntityBase
         {
@@ -55,10 +55,10 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Builds a <see cref="CollaborationController"/> with a mocked context.
+        /// Builds a <see cref="CollaborationController"/> with a mocked context
         /// </summary>
-        /// <param name="mockContext">Mocked Unit of Work.</param>
-        /// <returns>Returns a mocked Collaboration Controller.</returns>
+        /// <param name="mockContext">Mocked Unit of Work</param>
+        /// <returns>Returns a mocked Collaboration Controller</returns>
         private CollaborationController GetCollaborationController(Mock<UnitOfWork> mockContext)
         {
             var collaborationController = new CollaborationController(
@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Tests
 
         /// <summary>
         /// Simple test.
-        /// Collaboration Controller contains a method for ending any elapsed collaborations.
+        /// Collaboration Controller contains a method for ending any elapsed collaborations
         /// </summary>
         [TestMethod]
         public void EndElapsedCollaborations_HasMethod_DoesNotThrowAnyExceptions()
@@ -91,7 +91,7 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// The EndElapsedCollaborations action should return a Json Result as a means to get feedback on the actions success.
+        /// The EndElapsedCollaborations action should return a Json Result as a means to get feedback on the actions success
         /// </summary>
         [TestMethod]
         public void EndElapsedCollaborations_ReturnsJson_TypeOfJsonResult()
@@ -124,7 +124,7 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// If there are no errors, then the Json result should contain Success = true
+        /// When an empty list is returned, the exception message should read "No Revisions to end collaboration for"
         /// </summary>
         [TestMethod]
         public void EndElapsedCollaborations_ReturnsJson_Fails()

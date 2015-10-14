@@ -21,13 +21,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// </summary>
     public class DocumentsService
     {
+        /// <summary>
+        /// Exception message to return when no m_documentCollaboration exist
+        /// </summary>
+        private const string m_noCollaborationsMessage = "No Revisions to end collaboration for";
 
         private readonly UnitOfWork m_unitOfWork;
         private readonly ChangeProposalNumberBuilder m_proposalNumberBuilder;
         private DocumentModel m_documentModel;
         private readonly INotificationService m_notificationService;
         private ILogger m_logger;
-        private const string noCollaborationsMessage = "No Revisions to end collaboration for";
 
         public DocumentsService(UnitOfWork unitOfWork, INotificationService notificationService, ILogger logger)
         {
@@ -320,23 +323,43 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         public void EndElapsedCollaborations()
         {
-            var expiredCollaborations =
+            var documentCollaboration =
                 GetRepository<DocumentCollaboration>().Get(dc => dc.TargetEndDate.Date < DateTime.UtcNow.Date);
 
-            if (!expiredCollaborations.Any()) throw new NoDocumentCollaborationsException(noCollaborationsMessage);
+            if (!documentCollaboration.Any()) 
+                throw new NoDocumentCollaborationsException(m_noCollaborationsMessage);
 
-            SetRevisionsToDraft(expiredCollaborations);
+            foreach (var collaboration in documentCollaboration)
+            {
+                collaboration.Revision.SetToDraft();
+                collaboration.Collaborators.Clear();
+            }
+
+            EndCollaborations(documentCollaboration);
         }
 
         /// <summary>
-        /// Move all documents in a list of <see cref="DocumentCollaboration"/> to Draft
+        /// Ends the collaboration in the CMS
         /// </summary>
-        /// <param name="expiredCollaborations">Expired Collaborations</param>
-        private void SetRevisionsToDraft(IEnumerable<DocumentCollaboration> expiredCollaborations)
+        /// <param name="documentCollaborations">List of collaborations to update in the database</param>
+        private void EndCollaborations(IEnumerable<DocumentCollaboration> documentCollaborations)
         {
-            foreach (var documentCollaboration in expiredCollaborations)
+            var collaborationRepository = GetRepository<DocumentCollaboration>();
+            using (var transaction = collaborationRepository.BeginTransaction())
             {
-                documentCollaboration.Revision.SetToDraft();
+                try
+                {
+                    foreach (var collaboration in documentCollaborations)
+                    {
+                        collaborationRepository.Save(collaboration);
+                    }
+                    transaction.Commit();
+                }
+                catch (Exception exception)
+                {
+                    transaction.Rollback();
+                    HandleException("An error occurred while ending the collaborations.", exception);
+                }
             }
         }
 

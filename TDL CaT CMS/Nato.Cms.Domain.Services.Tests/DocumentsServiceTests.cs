@@ -262,5 +262,71 @@ namespace Nato.Cms.Domain.Services.Tests
                 // Nothing to do here, expected behavior was observed
             }
         }
+
+        /// <summary>
+        /// Given a list of expired collaborations, remove all collaborators
+        /// </summary>
+        [TestMethod]
+        public void EndElapsedCollaborations_RemoveAllCollaborators_CollaboratorsListIsEmpty()
+        {
+            // Revision is set to UnderCollaboration here.
+            var expiredCollaborations = GetExpiredCollaborations();
+
+            MockDocumentCollaborationRepository.Setup(
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                .Returns(expiredCollaborations);
+
+            DocumentsService.EndElapsedCollaborations();
+
+            Assert.AreEqual(new List<Collaborator>().Count, expiredCollaborations.First().Collaborators.Count);
+        }
+
+        /// <summary>
+        /// Ensure the save method is called for <see cref="DocumentCollaboration"/> when removing elapsed collaborations
+        /// </summary>
+        [TestMethod]
+        public void EndElapsedCollaborations_SavesInDatabase_SaveIsCalled()
+        {
+            var saveMethodCalled = false;
+
+            var expiredCollaborations = GetExpiredCollaborations();
+
+            MockDocumentCollaborationRepository.Setup(
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                .Returns(expiredCollaborations);
+
+            MockDocumentCollaborationRepository.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()))
+                .Callback(() => saveMethodCalled = true);
+
+            DocumentsService.EndElapsedCollaborations();
+
+            Assert.IsTrue(saveMethodCalled);
+        }
+
+        /// <summary>
+        /// If the Save method throws an Exception, then this should be re-thrown after being handled
+        /// </summary>
+        [TestMethod]
+        public void EndElapsedCollaborations_HandlesDatabaseException_ExceptionIsThrown()
+        {
+            var expiredCollaborations = GetExpiredCollaborations();
+
+            MockDocumentCollaborationRepository.Setup(
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                .Returns(expiredCollaborations);
+
+            MockDocumentCollaborationRepository.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()))
+                .Throws(new ApplicationException("Generic Test Exception"));
+
+            try
+            {
+                DocumentsService.EndElapsedCollaborations();
+                Assert.Fail("EndCollaborations method does not handle Exceptions");
+            }
+            catch (ApplicationException)
+            {
+                // Nothing to do here, expected behavior was observed
+            }
+        }
     }
 }

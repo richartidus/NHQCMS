@@ -208,6 +208,10 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView("_CollaboratorRow", model);
         }
 
+        /// <summary>
+        /// End collaboration on any Documents where the target end date is less than the current date
+        /// </summary>
+        /// <returns>JSON response containing <see cref="Success"/> and <see cref="Exception"/></returns>
         public JsonResult EndElapsedCollaborations()
         {
             var returnValue = new { Success = true, Exception = string.Empty };
