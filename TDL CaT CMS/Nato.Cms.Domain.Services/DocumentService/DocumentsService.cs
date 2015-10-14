@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Net.Mail;
-using System.Reflection;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using User = Nato.Cms.Models.Domain.User;
@@ -27,6 +27,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private DocumentModel m_documentModel;
         private readonly INotificationService m_notificationService;
         private ILogger m_logger;
+        private const string noCollaborationsMessage = "No Revisions to end collaboration for";
 
         public DocumentsService(UnitOfWork unitOfWork, INotificationService notificationService, ILogger logger)
         {
@@ -321,6 +322,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var expiredCollaborations =
                 GetRepository<DocumentCollaboration>().Get(dc => dc.TargetEndDate.Date < DateTime.UtcNow.Date);
+
+            if (!expiredCollaborations.Any()) throw new NoDocumentCollaborationsException(noCollaborationsMessage);
 
             SetRevisionsToDraft(expiredCollaborations);
         }
