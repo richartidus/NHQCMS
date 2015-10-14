@@ -514,7 +514,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             commentSheetRevision.AttachFile(file);
 
             var documentCreator = new BaseDocumentCreator(sharePointContext, contentType, commentSheet);
-            var result = new GenerateDocumentResult(file, documentCreator.GenerateDocumentStream());
 
             GetRepository<ChangeProposal>().Save(changeProposal);
 
@@ -572,7 +571,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             commentSheetRevision.AttachFile(file);
 
             var documentCreator = new BaseDocumentCreator(sharePointContext, contentType, commentSheet);
-            var result = new GenerateDocumentResult(file, documentCreator.GenerateDocumentStream());
 
             GetRepository<ChangeProposalGroupBase>().Save(multiGroupBase);
 
