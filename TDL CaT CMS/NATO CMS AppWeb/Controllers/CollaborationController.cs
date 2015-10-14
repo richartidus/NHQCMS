@@ -6,7 +6,6 @@ using System.Web.Mvc;
 using DocumentFormat.OpenXml.Presentation;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -211,7 +210,18 @@ namespace Nato.Cms.App.Web.Controllers
 
         public JsonResult EndElapsedCollaborations()
         {
-            return new JsonResult();
+            var returnValue = new { Success = true, Exception = string.Empty };
+
+            try
+            {
+                DocumentsService.EndElapsedCollaborations();
+            }
+            catch (Exception exception)
+            {
+                returnValue = new { Success = false, Exception = exception.Message };
+            }
+
+            return Json(returnValue, JsonRequestBehavior.AllowGet);
         }
     }
 }
