@@ -2,14 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
-using Nato.Cms.Common.Logging;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.Data;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Models.Domain.Tests;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
@@ -17,147 +14,8 @@ namespace Nato.Cms.Domain.Services.Tests
     /// Tests for the document service class
     /// </summary>
     [TestClass]
-    public class DocumentsServiceTests
+    public class DocumentsServiceTests : DocumentsServiceTestsBase
     {
-
-        /// <summary>
-        /// Common end date for use in tests
-        /// </summary>
-        private DateTime EndDateForCollaboration { get; set; }
-
-        /// <summary>
-        /// Common revision for use in tests
-        /// </summary>
-        private Revision Revision { get; set; }
-
-        /// <summary>
-        /// Common documents service for use in tests
-        /// </summary>
-        private DocumentsService DocumentsService { get; set; }
-
-        /// <summary>
-        /// Mock notification service for use in tests
-        /// </summary>
-        private Mock<INotificationService> MockNotificationService { get; set; }
-
-        /// <summary>
-        /// Collaborators to use in test
-        /// </summary>
-        private ICollection<Collaborator> Collaborators { get; set; }
-
-        /// <summary>
-        /// Document collaboration mock used by the document service.
-        /// </summary>
-        private Mock<GenericRepository<DocumentCollaboration>> MockDocumentCollaborationRepository { get; set; }
-
-        /// <summary>
-        /// Initialise tests
-        /// </summary>
-        [TestInitialize]
-        public void InitaliseTestObjects()
-        {
-            EndDateForCollaboration = DateTime.UtcNow.AddDays(2);
-            SetUpRevision();
-            SetUpCollaborators();
-            SetUpMockCollaborationRepository();
-            SetUpDocumentService();
-        }
-
-        /// <summary>
-        /// Setsup the collaborators for the tests
-        /// </summary>
-        private void SetUpCollaborators()
-        {
-            Collaborators = new List<Collaborator>()
-            {
-                CreateCollaborator(1, "Simon", "Green", CollaborationRight.Read),
-            };
-        }
-
-        /// <summary>
-        /// Sets up the revision for tests
-        /// </summary>
-        private void SetUpRevision()
-        {
-            var revisionMock = RevisionModels.GetValidRevisionMock();
-            revisionMock.Setup(r => r.Document)
-                .Returns(new Paper("TDL-GBR-M13-IP03", null, null, 1)
-                { Title = "Wind and the Willows" });
-            Revision = revisionMock.Object;
-            Revision.SetToDraft();
-        }
-
-        /// <summary>
-        /// Sets up mock collaboration repository for use in tests
-        /// </summary>
-        private void SetUpMockCollaborationRepository()
-        {
-            var mockDbTransaction = new Mock<ITransaction>();
-            mockDbTransaction.Setup(t => t.Commit());
-            mockDbTransaction.Setup(t => t.Rollback());
-            MockDocumentCollaborationRepository = new Mock<GenericRepository<DocumentCollaboration>>();
-            MockDocumentCollaborationRepository.Setup(service => service.BeginTransaction())
-                .Returns(mockDbTransaction.Object);
-            MockDocumentCollaborationRepository.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()));
-        }
-
-        /// <summary>
-        /// Sets up the document service for use in tests
-        /// </summary>
-        private void SetUpDocumentService()
-        {
-            var unitOfWorkMock = new Mock<UnitOfWork>();
-            unitOfWorkMock.Setup(unitOfWork => unitOfWork.GetRepository<DocumentCollaboration>())
-                .Returns(MockDocumentCollaborationRepository.Object);
-
-            MockNotificationService = new Mock<INotificationService>();
-
-            MockNotificationService.Setup(
-                service => service.SendNotification(It.IsAny<User>(), It.IsAny<Group>(), It.IsAny<Notification.Categories>(),
-                    It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()));
-
-            var mockLogger = new Mock<ILogger>();
-            DocumentsService = new DocumentsService(unitOfWorkMock.Object, MockNotificationService.Object, mockLogger.Object);
-        }
-
-        /// <summary>
-        /// Factory method to create a collaborator for use in tests
-        /// </summary>
-        /// <param name="firstName"></param>
-        /// <param name="surname"></param>
-        /// <param name="right"></param>
-        /// <returns></returns>
-        private Collaborator CreateCollaborator(int id, string firstName, string surname, CollaborationRight right)
-        {
-            return new Collaborator(new User(id)
-            {
-                FirstName = firstName,
-                LastName = surname
-            }, right);
-        }
-
-        /// <summary>
-        /// Example returned model representative of the Get Document Collaboration repository
-        /// </summary>
-        /// <returns>Returns a Mocked example Model of a list of <see cref="DocumentCollaboration"/></returns>
-        private IEnumerable<DocumentCollaboration> GetExpiredCollaborations()
-        {
-            var classification = new Classification("Test Classification", true);
-            var releasability  = new Releasability("Test Releasability");
-            var revision       = new Revision(It.IsAny<int>(),
-                                 new Meeting(It.IsAny<int>(),
-                                 new DateTime(2015, 1, 2), 
-                                 new DateTime(2015, 3, 4), It.IsAny<Group>()), classification, releasability, It.IsAny<Document>());
-
-            revision.SetToUnderCollaboration();
-
-            var expiredCollaborations = new List<DocumentCollaboration>
-            {
-                new DocumentCollaboration(It.IsAny<DateTime>(), revision)
-            };
-            return expiredCollaborations;
-        }
-
         /// <summary>
         /// Ensure that the collaboration object constructed by the service has set the collaboration to end at the end of the day
         /// </summary>
@@ -383,7 +241,26 @@ namespace Nato.Cms.Domain.Services.Tests
             Assert.AreEqual(RevisionStatus.Draft, expiredCollaborations.First().Revision.Status);
         }
 
+        /// <summary>
+        /// Check that an Exception is thrown on an empty <see cref="DocumentCollaboration"/> list
+        /// <exception cref="NoDocumentCollaborationsException">The exception that is thrown</exception>
+        /// </summary>
+        [TestMethod]
+        public void EndElapsedCollaboration_UnableToSetRevisionStatus_ThrowsNoDocumentCollaborationsExceptionException()
+        {
+            MockDocumentCollaborationRepository.Setup(
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                .Returns(new List<DocumentCollaboration>());
 
-
+            try
+            {
+                DocumentsService.EndElapsedCollaborations();
+                Assert.Fail("Did not throw NoDocumentCollaborationsException on an empty list of DocumentCollaboration");
+            }
+            catch (NoDocumentCollaborationsException)
+            {
+                // Nothing to do here, expected behavior was observed
+            }
+        }
     }
 }
