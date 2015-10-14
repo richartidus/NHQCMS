@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Net.Mail;
-using System.Reflection;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using User = Nato.Cms.Models.Domain.User;
@@ -21,6 +21,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// </summary>
     public class DocumentsService
     {
+        /// <summary>
+        /// Exception message to return when no m_documentCollaboration exist
+        /// </summary>
+        private const string m_noCollaborationsMessage = "No Revisions to end collaboration for";
 
         private readonly UnitOfWork m_unitOfWork;
         private readonly ChangeProposalNumberBuilder m_proposalNumberBuilder;
@@ -315,6 +319,51 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Stop collaboration for all documents that have exceeded the <see cref="DocumentCollaboration"/> TargetEndDate
+        /// </summary>
+        public void EndElapsedCollaborations()
+        {
+            var documentCollaboration =
+                GetRepository<DocumentCollaboration>().Get(dc => dc.TargetEndDate < DateTime.UtcNow);
+
+            if (!documentCollaboration.Any()) 
+                throw new NoDocumentCollaborationsException(m_noCollaborationsMessage);
+
+            foreach (var collaboration in documentCollaboration)
+            {
+                collaboration.Revision.SetToDraft();
+                collaboration.Collaborators.Clear();
+            }
+
+            EndCollaborations(documentCollaboration);
+        }
+
+        /// <summary>
+        /// Ends the collaboration in the CMS
+        /// </summary>
+        /// <param name="documentCollaborations">List of collaborations to update in the database</param>
+        private void EndCollaborations(IEnumerable<DocumentCollaboration> documentCollaborations)
+        {
+            var collaborationRepository = GetRepository<DocumentCollaboration>();
+            using (var transaction = collaborationRepository.BeginTransaction())
+            {
+                try
+                {
+                    foreach (var collaboration in documentCollaborations)
+                    {
+                        collaborationRepository.Save(collaboration);
+                    }
+                    transaction.Commit();
+                }
+                catch (Exception exception)
+                {
+                    transaction.Rollback();
+                    HandleException("An error occurred while ending the collaborations.", exception);
+                }
+            }
+        }
+
+        /// <summary>
         /// Factory method that creates the collaboration
         /// </summary>
         /// <param name="endDate"></param>
@@ -491,7 +540,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             commentSheetRevision.AttachFile(file);
 
             var documentCreator = new BaseDocumentCreator(sharePointContext, contentType, commentSheet);
-            var result = new GenerateDocumentResult(file, documentCreator.GenerateDocumentStream());
 
             GetRepository<ChangeProposal>().Save(changeProposal);
 
@@ -549,7 +597,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             commentSheetRevision.AttachFile(file);
 
             var documentCreator = new BaseDocumentCreator(sharePointContext, contentType, commentSheet);
-            var result = new GenerateDocumentResult(file, documentCreator.GenerateDocumentStream());
 
             GetRepository<ChangeProposalGroupBase>().Save(multiGroupBase);
 

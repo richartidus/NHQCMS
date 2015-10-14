@@ -6,7 +6,6 @@ using System.Web.Mvc;
 using DocumentFormat.OpenXml.Presentation;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -207,6 +206,26 @@ namespace Nato.Cms.App.Web.Controllers
                 CollaborationRight = collaborationRight
             };
             return PartialView("_CollaboratorRow", model);
+        }
+
+        /// <summary>
+        /// End collaboration on any Documents where the target end date is less than the current date
+        /// </summary>
+        /// <returns>JSON response containing <see cref="Success"/> and <see cref="Exception"/></returns>
+        public JsonResult EndElapsedCollaborations()
+        {
+            var returnValue = new { Success = true, Exception = string.Empty };
+
+            try
+            {
+                DocumentsService.EndElapsedCollaborations();
+            }
+            catch (Exception exception)
+            {
+                returnValue = new { Success = false, Exception = exception.Message };
+            }
+
+            return Json(returnValue, JsonRequestBehavior.AllowGet);
         }
     }
 }
