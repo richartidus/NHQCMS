@@ -315,6 +315,29 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Stop collaboration for all documents that have exceeded the <see cref="DocumentCollaboration"/> TargetEndDate
+        /// </summary>
+        public void EndElapsedCollaborations()
+        {
+            var expiredCollaborations =
+                GetRepository<DocumentCollaboration>().Get(dc => dc.TargetEndDate.Date < DateTime.UtcNow.Date);
+
+            SetRevisionsToDraft(expiredCollaborations);
+        }
+
+        /// <summary>
+        /// Move all documents in a list of <see cref="DocumentCollaboration"/> to Draft
+        /// </summary>
+        /// <param name="expiredCollaborations">Expired Collaborations</param>
+        private void SetRevisionsToDraft(IEnumerable<DocumentCollaboration> expiredCollaborations)
+        {
+            foreach (var documentCollaboration in expiredCollaborations)
+            {
+                documentCollaboration.Revision.SetToDraft();
+            }
+        }
+
+        /// <summary>
         /// Factory method that creates the collaboration
         /// </summary>
         /// <param name="endDate"></param>

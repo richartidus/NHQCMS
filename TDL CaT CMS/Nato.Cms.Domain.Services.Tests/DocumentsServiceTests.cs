@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using Nato.Cms.Common.Logging;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -81,7 +82,7 @@ namespace Nato.Cms.Domain.Services.Tests
             var revisionMock = RevisionModels.GetValidRevisionMock();
             revisionMock.Setup(r => r.Document)
                 .Returns(new Paper("TDL-GBR-M13-IP03", null, null, 1)
-                {Title = "Wind and the Willows"});
+                { Title = "Wind and the Willows" });
             Revision = revisionMock.Object;
             Revision.SetToDraft();
         }
@@ -133,6 +134,28 @@ namespace Nato.Cms.Domain.Services.Tests
                 FirstName = firstName,
                 LastName = surname
             }, right);
+        }
+
+        /// <summary>
+        /// Example returned model representative of the Get Document Collaboration repository
+        /// </summary>
+        /// <returns>Returns a Mocked example Model of a list of <see cref="DocumentCollaboration"/></returns>
+        private IEnumerable<DocumentCollaboration> GetExpiredCollaborations()
+        {
+            var classification = new Classification("Test Classification", true);
+            var releasability  = new Releasability("Test Releasability");
+            var revision       = new Revision(It.IsAny<int>(),
+                                 new Meeting(It.IsAny<int>(),
+                                 new DateTime(2015, 1, 2), 
+                                 new DateTime(2015, 3, 4), It.IsAny<Group>()), classification, releasability, It.IsAny<Document>());
+
+            revision.SetToUnderCollaboration();
+
+            var expiredCollaborations = new List<DocumentCollaboration>
+            {
+                new DocumentCollaboration(It.IsAny<DateTime>(), revision)
+            };
+            return expiredCollaborations;
         }
 
         /// <summary>
@@ -341,6 +364,26 @@ namespace Nato.Cms.Domain.Services.Tests
 
             Assert.AreEqual(Collaborators.Count(), notificationCallCount);
         }
+
+        /// <summary>
+        /// Ensure that Revisions that are elapsed are set back to Draft
+        /// </summary>
+        [TestMethod]
+        public void EndElapsedCollaboration_SetRevisionStatus_SetToDraft()
+        {
+            // Revision is set to UnderCollaboration here.
+            var expiredCollaborations = GetExpiredCollaborations();
+
+            MockDocumentCollaborationRepository.Setup(
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                .Returns(expiredCollaborations);
+
+            DocumentsService.EndElapsedCollaborations();
+
+            Assert.AreEqual(RevisionStatus.Draft, expiredCollaborations.First().Revision.Status);
+        }
+
+
 
     }
 }
