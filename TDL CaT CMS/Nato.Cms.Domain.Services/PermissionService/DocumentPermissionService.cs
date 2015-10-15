@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Linq.Expressions;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
@@ -97,6 +98,57 @@ namespace Nato.Cms.Domain.Services.PermissionService
         private Account GetUserGroupAccountForDocument(Document document)
         {
             return m_user.GetAccountForGroup(document.SubmittedTo());
+        }
+
+        /// <summary>
+        /// Same as the <see cref="CanViewDocumentMetadata"/> method, but throws if the user does not have permission. />
+        /// </summary>
+        /// <param name="documentBeingViewed">The document that the user is attempting to view.</param>
+        /// <exception cref="MissingPermissionException">
+        /// Thrown if the user does not have permission to view the document metadata.
+        /// This could be due to the user having an incorrect role, missing permissions or not being part of the participating
+        /// entity the document is for.
+        /// </exception>
+        public void RequireViewDocumentPermission(Document documentBeingViewed)
+        {
+            if (!CanViewDocumentMetadata(documentBeingViewed))
+            {
+                throw new MissingPermissionException(string.Format(
+                    "User ID '{0}' does not have the correct permission or participating entity to view metadata for document '{1}' ({2}).",
+                    m_user.CmsUser.Id, documentBeingViewed.Id, documentBeingViewed.Type.Name));
+            }
+        }
+
+        /// <summary>
+        /// Checks if a user has the correct permissions and/or participating entity to view a documents metadata.
+        /// </summary>
+        /// <param name="documentBeingViewed">The document that is attempting to be viewed by the user.</param>
+        /// <returns>True if the user the service is for can view document metadata, false otherwise.</returns>
+        private bool CanViewDocumentMetadata(Document documentBeingViewed)
+        {
+            var canViewDocumentData = false;
+
+            if (documentBeingViewed.OnlyContainsDrafts && CanViewDraft(documentBeingViewed))
+            {
+                canViewDocumentData = true;
+            }
+            else if (!documentBeingViewed.OnlyContainsDrafts && HasDocumentPermission(documentBeingViewed, documentBeingViewed.ViewPublishedMetadataPermission))
+            {
+                canViewDocumentData = true;
+            }
+
+            return canViewDocumentData;
+        }
+
+        /// <summary>
+        /// Checks if the user has the correct participating entity and permission to view draft documents.
+        /// </summary>
+        /// <param name="documentWithDraft">The document containing the draft being viewed.</param>
+        /// <returns>True if user the service is for can view drafts, false otherwise.</returns>
+        public bool CanViewDraft(Document documentWithDraft)
+        {
+            return documentWithDraft.UserCanWorkWithDrafts(m_user.CmsUser)
+                && HasDocumentPermissionFromProperty(documentWithDraft, document => document.ViewDraftPermission);
         }
     }
 }

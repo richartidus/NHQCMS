@@ -312,6 +312,13 @@ namespace Nato.Cms.Models.Domain
             return user.GetParticipatingEntity().Id == Originator.Id;
         }
 
-       
+        /// <summary>
+        /// Checks if the document only contains drafts (no published revisions).
+        /// </summary>
+        public bool OnlyContainsDrafts
+        {
+            get { return !GetPublishedRevisions().Any(); }
+        }
+
     }
 }

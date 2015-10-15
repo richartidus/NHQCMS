@@ -89,8 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var requestedDocument = GetRepository<Document>().Get(id);
 
-            m_documentPermissionService.RequiresDocumentPermissionFromProperty(
-                requestedDocument, document => document.ViewPublishedMetadataPermission);
+            m_documentPermissionService.RequireViewDocumentPermission(requestedDocument);
 
             var builderFactory = new DocumentViewModelBuilderFactory();
             var builder = builderFactory.GetBuilder(requestedDocument);
