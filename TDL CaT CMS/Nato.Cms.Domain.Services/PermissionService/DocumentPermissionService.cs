@@ -35,14 +35,43 @@ namespace Nato.Cms.Domain.Services.PermissionService
         }
 
         /// <summary>
+        /// Checks if the user the service is for has the passed permission on a document.
+        /// </summary>
+        /// <param name="document">The document to check the permission for.</param>
+        /// <param name="permissionToCheck">The document property containing the required permission.</param>
+        /// <returns>True if the user has the permission, false otherwise.</returns>
+        public bool HasDocumentPermissionFromProperty(Document document, Expression<Func<Document, Permission>> permissionToCheck)
+        {
+            var requiredPermission = permissionToCheck.Compile()(document);
+            return HasDocumentPermission(document, requiredPermission);
+        }
+
+        /// <summary>
+        /// Checks if the user the service is for has the passed permission on a document.
+        /// </summary>
+        /// <param name="document">The document to check the permission for.</param>
+        /// <param name="requiredPermission">The permission the user required on the document.</param>
+        /// <returns>True if the user has the permission, false otherwise.</returns>
+        public bool HasDocumentPermission(Document document, Permission requiredPermission)
+        {
+            return m_permissionChecker.HasPermission(
+                GetUserGroupAccountForDocument(document), requiredPermission);
+        }
+
+        /// <summary>
         /// Checks that the current user has the correct document permission from a document property. Throws if they do not.
         /// </summary>
         /// <param name="document">The document the user is attempting to view.</param>
         /// <param name="permissionToCheck">The document property containing the required permission.</param>
-        public void ValidateUserHasDocumentPermissionFromProperty(Document document, Expression<Func<Document, Permission>> permissionToCheck)
+        public void RequiresDocumentPermissionFromProperty(Document document, Expression<Func<Document, Permission>> permissionToCheck)
         {
             var requiredPermission = permissionToCheck.Compile()(document);
-            ValidateUserHasDocumentPermission(document, requiredPermission);
+            if (!HasDocumentPermission(document, requiredPermission))
+            {
+                throw new MissingPermissionException(string.Format(
+                    "User ID '{0}' does not have the permission '{1}' for document '{2}' ({3}).",
+                    m_user.CmsUser.Id, EnumHelper.GetValueDisplayName<Permission>(requiredPermission), document.Id, document.Type.Name));
+            }
         }
 
         /// <summary>
@@ -50,11 +79,9 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// </summary>
         /// <param name="document">The document the user is attempting to view.</param>
         /// <param name="requiredPermission">The permission the current user must have for the document.</param>
-        public void ValidateUserHasDocumentPermission(Document document, Permission requiredPermission)
+        public void RequiresDocumentPermission(Document document, Permission requiredPermission)
         {
-            var usersGroupAccount = GetUserGroupAccountForDocument(document);
-
-            if (!m_permissionChecker.HasPermission(usersGroupAccount, requiredPermission))
+            if (!HasDocumentPermission(document, requiredPermission))
             {
                 throw new MissingPermissionException(string.Format(
                     "User ID '{0}' does not have the permission '{1}' for document '{2}' ({3}).",
