@@ -236,7 +236,7 @@ namespace Nato.Cms.App.Web.Controllers
         private XElement GenerateActionItemStatusDocumentXML(MeetingActionItem meetingActionItem)
         {
             XElement ActionItem = new XElement("ActionItem",
-                    new XElement("Reference", meetingActionItem.Meeting.Number + "/" + meetingActionItem.ActionItem.ActionItemNumber),
+                    new XElement("Reference", meetingActionItem.IntroducedAtMeeting.Number + "/" + meetingActionItem.ActionItem.ActionItemNumber),
                     new XElement("MeetingRaised", meetingActionItem.ActionItem.MeetingId),
                     new XElement("ActionItemSub", meetingActionItem.Id),
                     new XElement("Description", meetingActionItem.Description),
