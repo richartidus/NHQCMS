@@ -73,8 +73,6 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void EndElapsedCollaborations_HasMethod_DoesNotThrowAnyExceptions()
         {
-            var expiredCollaborations = GetExpiredCollaborations();
-
             MockDocumentCollaborationRepository.Setup(
                 repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
                 .Throws(new ApplicationException());
@@ -84,11 +82,10 @@ namespace Nato.Cms.App.Web.Tests
             try
             {
                 controller.EndElapsedCollaborations();
-                Assert.Fail("Exception was not handled");
             }
             catch (ApplicationException)
             {
-                // Nothing to do here, expected behavior was observed
+                Assert.Fail("Exceptions was not handled");
             }
         }
     }
