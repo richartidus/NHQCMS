@@ -19,7 +19,6 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
-using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
@@ -29,8 +28,7 @@ using Nato.Cms.Models.Domain.Exceptions;
 using Group = Nato.Cms.Models.Domain.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using Nato.Cms.App.Web.Models.Releasabilities;
-using System.Linq.Expressions;
-using Nato.Cms.Common.Helpers;
+using Nato.Cms.Domain.Services.PermissionService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -55,6 +53,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly DocumentsService m_documentsService;
 
         /// <summary>
+        /// Service to check the permissions between the current user and a document.
+        /// </summary>
+        private readonly DocumentPermissionService m_documentPermissionService;
+
+        /// <summary>
         /// Creates a new instance of the Documents controller.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -73,6 +76,7 @@ namespace Nato.Cms.App.Web.Controllers
             m_mailHandler = mailHandler;
             m_urlService = urlService;
             m_documentsService = new DocumentsService(UnitOfWork, notificationService, Logger);
+            m_documentPermissionService = new DocumentPermissionService(PermissionChecker, GetCurrentUser());
         }
 
         /// <summary>
@@ -85,7 +89,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var requestedDocument = GetRepository<Document>().Get(id);
 
-            ValidateCurrentUserHasDocumentPermissionFromProperty(requestedDocument, document => document.ViewPublishedMetadataPermission);
+            m_documentPermissionService.ValidateUserHasDocumentPermissionFromProperty(
+                requestedDocument, document => document.ViewPublishedMetadataPermission);
 
             var builderFactory = new DocumentViewModelBuilderFactory();
             var builder = builderFactory.GetBuilder(requestedDocument);
@@ -93,32 +98,6 @@ namespace Nato.Cms.App.Web.Controllers
                 GetSharePointContext(), MembershipService, ProfileService, UnitOfWork, Logger);
 
             return View(builder.ViewName, viewModel);
-        }
-
-        /// <summary>
-        /// Checks that the current user has the correct document permission from a document property. Throws if they do not.
-        /// </summary>
-        /// <param name="document">The document the user is attempting to view.</param>
-        /// <param name="permissionToCheck">The document property containing the required permission.</param>
-        private void ValidateCurrentUserHasDocumentPermissionFromProperty(Document document, Expression<Func<Document, Permission>> permissionToCheck)
-        {
-            var requiredPermission = permissionToCheck.Compile()(document);
-            ValidateCurrentUserHasDocumentPermission(document, requiredPermission);
-        }
-
-        /// <summary>
-        /// Checks that the current user has the correct document permission. Throws if they do not.
-        /// </summary>
-        /// <param name="document">The document the user is attempting to view.</param>
-        /// <param name="requiredPermission">The permission the current user must have for the document.</param>
-        private void ValidateCurrentUserHasDocumentPermission(Document document, Permission requiredPermission)
-        {
-            if (!CurrentUserHasGroupPermission(document.SubmittedTo(), requiredPermission))
-            {
-                throw new MissingPermissionException(string.Format(
-                    "User ID '{0}' does not have the permission '{1}' for document '{2}' ({3}).",
-                    GetCurrentUser().CmsUser.Id, EnumHelper.GetValueDisplayName<Permission>(requiredPermission), document.Id, document.Type.Name));
-            }
         }
 
         /// <summary>
@@ -167,7 +146,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var documentBeingRevised = GetRepository<Document>().Get(id);
 
-                ValidateCurrentUserHasDocumentPermissionFromProperty(documentBeingRevised, document => document.NewRevisionPermission);
+                m_documentPermissionService.ValidateUserHasDocumentPermissionFromProperty(
+                    documentBeingRevised, document => document.NewRevisionPermission);
 
                 documentBeingRevised.CheckIsRevisable(documentBeingRevised.SubmittedTo().CurrentMeeting);
 
@@ -248,7 +228,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 documentBeingRevised = GetRepository<Document>().Get(model.DocumentId);
 
-                ValidateCurrentUserHasDocumentPermissionFromProperty(documentBeingRevised, document => document.NewRevisionPermission);
+                m_documentPermissionService.ValidateUserHasDocumentPermissionFromProperty(
+                    documentBeingRevised, document => document.NewRevisionPermission);
 
                 if (!ModelState.IsValid)
                 {
@@ -332,7 +313,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var changeProposal = GetRepository<ChangeProposal>().Get(id);
 
-                ValidateCurrentUserHasDocumentPermission(changeProposal, Permission.ChangeProposalCommentSheetGenerate);
+                m_documentPermissionService.ValidateUserHasDocumentPermission(
+                    changeProposal, Permission.ChangeProposalCommentSheetGenerate);
 
                 if (!changeProposal.SubmittedTo().HasCurrentMeeting)
                 {
@@ -382,7 +364,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 changeProposal = GetRepository<ChangeProposal>().Get(model.DocumentId);
 
-                ValidateCurrentUserHasDocumentPermission(changeProposal, Permission.ChangeProposalCommentSheetGenerate);
+                m_documentPermissionService.ValidateUserHasDocumentPermission(
+                    changeProposal, Permission.ChangeProposalCommentSheetGenerate);
 
                 if (!ModelState.IsValid)
                 {
@@ -431,7 +414,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var changeProposalGroup = GetRepository<ChangeProposalGroupBase>().Get(id);
 
-                ValidateCurrentUserHasDocumentPermission(changeProposalGroup.ChangeProposals.First(), Permission.ChangeProposalCommentSheetGenerate);
+                m_documentPermissionService.ValidateUserHasDocumentPermission(
+                    changeProposalGroup.ChangeProposals.First(), Permission.ChangeProposalCommentSheetGenerate);
 
                 if (!changeProposalGroup.ChangeProposals.First().SubmittedTo().HasCurrentMeeting)
                 {
@@ -482,7 +466,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 changeProposalGroup = GetRepository<ChangeProposalGroupBase>().Get(model.MultiLinkGroupId);
 
-                ValidateCurrentUserHasDocumentPermission(changeProposalGroup.ChangeProposals.First(), Permission.ChangeProposalCommentSheetGenerate);
+                m_documentPermissionService.ValidateUserHasDocumentPermission(
+                    changeProposalGroup.ChangeProposals.First(), Permission.ChangeProposalCommentSheetGenerate);
 
                 if (!ModelState.IsValid)
                 {
@@ -601,7 +586,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var documentCheckingOut = GetRepository<Document>().Get(id);
 
-                ValidateCurrentUserHasDocumentPermissionFromProperty(documentCheckingOut, document => document.CheckOutInDraftPermission);
+                m_documentPermissionService.ValidateUserHasDocumentPermissionFromProperty(
+                    documentCheckingOut, document => document.CheckOutInDraftPermission);
 
                 var currentUser = GetCurrentUser();
 
@@ -656,7 +642,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var documentDiscarding = GetRepository<Document>().Get(id);
 
-                ValidateCurrentUserHasDocumentPermissionFromProperty(documentDiscarding, document => document.CheckOutInDraftPermission);
+                m_documentPermissionService.ValidateUserHasDocumentPermissionFromProperty(
+                    documentDiscarding, document => document.CheckOutInDraftPermission);
 
                 var currentUser = GetCurrentUser();
 
@@ -691,7 +678,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var requestedDocument = GetRepository<Document>().Get(id);
 
-                ValidateCurrentUserHasDocumentPermissionFromProperty(requestedDocument, document => document.ViewDraftPermission);
+                m_documentPermissionService.ValidateUserHasDocumentPermissionFromProperty(
+                    requestedDocument, document => document.ViewDraftPermission);
 
                 var revision = requestedDocument.GetUnpublishedRevision();
 
@@ -730,7 +718,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var revision = GetRepository<Revision>().Get(id);
 
-                ValidateCurrentUserHasDocumentPermissionFromProperty(revision.Document, document => document.ViewPublishedRevisionPermission);
+                m_documentPermissionService.ValidateUserHasDocumentPermissionFromProperty(
+                    revision.Document, document => document.ViewPublishedRevisionPermission);
 
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
                 var documentStream = documentSharePointConnector.GetRevisionStream(revision, GetCurrentUser());
@@ -773,7 +762,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var documentCheckingIn = GetRepository<Document>().Get(model.Id);
 
-                ValidateCurrentUserHasDocumentPermissionFromProperty(documentCheckingIn, document => document.CheckOutInDraftPermission);
+                m_documentPermissionService.ValidateUserHasDocumentPermissionFromProperty(
+                    documentCheckingIn, document => document.CheckOutInDraftPermission);
 
                 var revision = documentCheckingIn.GetUnpublishedRevision();
 
@@ -902,7 +892,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var draftRevision = GetRepository<Document>().Get(id).GetUnpublishedRevision();
 
-            ValidateCurrentUserHasDocumentPermissionFromProperty(draftRevision.Document, document => document.RequestPublishPermission);
+            m_documentPermissionService.ValidateUserHasDocumentPermissionFromProperty(
+                draftRevision.Document, document => document.RequestPublishPermission);
 
             draftRevision.SetToApprovalPending();
             GetRepository<Revision>().Save(draftRevision);
@@ -923,7 +914,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var documentPublishing = GetRepository<Document>().Get(id);
 
-            ValidateCurrentUserHasDocumentPermissionFromProperty(documentPublishing, document => document.PublishRejectPermission);
+            m_documentPermissionService.ValidateUserHasDocumentPermissionFromProperty(
+                documentPublishing, document => document.PublishRejectPermission);
 
             var documentWorkflow = DocumentWorkflowFactory.GetDocumentWorkflow(GetSharePointContext(), UnitOfWork, Logger, documentPublishing);
             documentWorkflow.Publish();
@@ -957,7 +949,8 @@ namespace Nato.Cms.App.Web.Controllers
 
                     var draftToReject = GetRepository<Document>().Get(model.Id).GetUnpublishedRevision();
 
-                    ValidateCurrentUserHasDocumentPermissionFromProperty(draftToReject.Document, document => document.PublishRejectPermission);
+                    m_documentPermissionService.ValidateUserHasDocumentPermissionFromProperty(
+                        draftToReject.Document, document => document.PublishRejectPermission);
 
                     draftToReject.SetToDraft();
                     GetRepository<Revision>().Save(draftToReject);
