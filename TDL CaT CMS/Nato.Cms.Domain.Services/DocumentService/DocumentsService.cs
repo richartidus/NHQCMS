@@ -323,37 +323,29 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         public void EndElapsedCollaborations()
         {
-            var documentCollaboration =
-                GetRepository<DocumentCollaboration>().Get(dc => dc.TargetEndDate < DateTime.UtcNow
-                                                                 &&
-                                                                 dc.Revision.Status == RevisionStatus.UnderCollaboration);
-
-            if (!documentCollaboration.Any()) 
-                throw new NoDocumentCollaborationsException(m_noCollaborationsMessage);
+            var documentCollaboration = GetRepository<DocumentCollaboration>().Get(dc => dc.TargetEndDate < DateTime.UtcNow
+                && dc.EndDate == null);
 
             foreach (var collaboration in documentCollaboration)
             {
-                collaboration.Revision.SetToDraft();
+                EndCollaboration(collaboration);
             }
-
-            EndCollaborations(documentCollaboration);
         }
 
         /// <summary>
         /// Ends the collaboration in the CMS
         /// </summary>
         /// <param name="documentCollaborations">List of collaborations to update in the database</param>
-        private void EndCollaborations(IEnumerable<DocumentCollaboration> documentCollaborations)
+        private void EndCollaboration(DocumentCollaboration documentCollaboration)
         {
             var collaborationRepository = GetRepository<DocumentCollaboration>();
             using (var transaction = collaborationRepository.BeginTransaction())
             {
                 try
                 {
-                    foreach (var collaboration in documentCollaborations)
-                    {
-                        collaborationRepository.Save(collaboration);
-                    }
+                    documentCollaboration.Revision.SetToDraft();
+                    documentCollaboration.EndDate = DateTime.UtcNow.Date;
+                    collaborationRepository.Save(documentCollaboration);
                     transaction.Commit();
                 }
                 catch (Exception exception)
