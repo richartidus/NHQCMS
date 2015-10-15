@@ -318,7 +318,6 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void EndElapsedCollaborations_NotificationSentToCollaborators_CorrectCallToSendNotificationMade()
         {
-            var collaborator = Collaborators.First();
             var sendNotificationCollaboratorCalled = false;
             var expiredCollaborations = GetExpiredCollaborations();
 
@@ -326,16 +325,10 @@ namespace Nato.Cms.Domain.Services.Tests
                 repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
                 .Returns(expiredCollaborations);
 
-            var messageContent =
-                String.Format(
-                    @"Collaboration on document: {0} has ended. Collaboration on document has ended for the following reason: {1}",
-                    Revision.Document.DocumentNumber, CollaborationTermination.TimeExpired);
-
             MockNotificationService.Setup(
                 service =>
-                    service.SendNotification(collaborator.User, Revision.Meeting.Group, Notification.Categories.Action,
-                        messageContent, "Documents", "Document", Revision.Document.Id))
-                .Callback(() => sendNotificationCollaboratorCalled = true);
+                    service.SendNotification(It.IsAny<User>(), It.IsAny<Group>(), It.IsAny<Notification.Categories>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()))
+                    .Callback(() => sendNotificationCollaboratorCalled = true);
 
             DocumentsService.EndElapsedCollaborations();
 
