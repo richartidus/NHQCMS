@@ -21,11 +21,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// </summary>
     public class DocumentsService
     {
-        /// <summary>
-        /// Exception message to return when no m_documentCollaboration exist
-        /// </summary>
-        private const string m_noCollaborationsMessage = "No Revisions to end collaboration for";
-
         private readonly UnitOfWork m_unitOfWork;
         private readonly ChangeProposalNumberBuilder m_proposalNumberBuilder;
         private DocumentModel m_documentModel;
