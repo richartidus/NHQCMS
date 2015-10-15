@@ -332,7 +332,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             foreach (var collaboration in documentCollaboration)
             {
                 collaboration.Revision.SetToDraft();
-                collaboration.Collaborators.Clear();
             }
 
             EndCollaborations(documentCollaboration);
