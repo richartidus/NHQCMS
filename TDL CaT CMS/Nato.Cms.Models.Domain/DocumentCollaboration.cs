@@ -19,11 +19,6 @@ namespace Nato.Cms.Models.Domain
         public DateTime? EndDate { get; set; }
 
         /// <summary>
-        /// Date when collaboration ended
-        /// </summary>
-        public DateTime? EndDate { get; set; }
-
-        /// <summary>
         /// Revision of the document being collaborated on.
         /// </summary>
         public virtual Revision Revision { get; private set; }

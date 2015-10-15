@@ -135,11 +135,13 @@ namespace Nato.Cms.Models.Domain.Tests
         protected IEnumerable<DocumentCollaboration> GetExpiredCollaborations()
         {
             var classification = new Classification("Test Classification", true);
-            var releasability  = new Releasability("Test Releasability");
-            var revision       = new Revision(It.IsAny<int>(),
+            var releasability = new Releasability("Test Releasability");
+            var group = new Group("Test Group");
+            var document = new ChangeProposal(It.IsAny<string>(), It.IsAny<DocumentOwner>(), It.IsAny<ConfigurationItem>(), It.IsAny<int>(), It.IsAny<CapabilityTeamDocumentType>());
+            var revision = new Revision(It.IsAny<int>(),
                                  new Meeting(It.IsAny<int>(),
                                  new DateTime(2015, 1, 2),
-                                 new DateTime(2015, 3, 4), It.IsAny<Group>()), classification, releasability, It.IsAny<Document>());
+                                 new DateTime(2015, 3, 4), group), classification, releasability, document);
 
             revision.SetToUnderCollaboration();
 
