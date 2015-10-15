@@ -35,16 +35,7 @@ namespace Nato.Cms.Models.Domain.MeetingManagement
             return IntroducedAtMeeting.Id == meetingId;
         }
 
-        /// <summary>
-        /// Check if the item was added at a previous meeting or at the meeting passed in.
-        /// </summary>
-        /// <param name="meeting">The Meeting to check against.</param>
-        /// <returns>True if the item was added at a previous Meeting.</returns>
-        public bool ItemWasAddedAtSelectedOrPreviousMeeting(Meeting meeting)
-        {
-            return meeting.Start.Date >= IntroducedAtMeeting.Start.Date;
-        }
-
+ 
         /// <summary>
         /// Check if the item was added at a previous meeting or at the meeting passed in.
         /// </summary>
