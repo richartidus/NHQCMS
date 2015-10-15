@@ -25,11 +25,6 @@ namespace Nato.Cms.App.Web.Tests
     public class CollaborationController_Tests : DocumentsServiceTestsBase
     {
         /// <summary>
-        /// Used to serialise JSON data.
-        /// </summary>
-        private JavaScriptSerializer serializer = new JavaScriptSerializer();
-
-        /// <summary>
         /// Get a <see cref="CollaborationController"/> for use within a test.
         /// Other repositories can be passed in
         /// </summary>
@@ -78,15 +73,22 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void EndElapsedCollaborations_HasMethod_DoesNotThrowAnyExceptions()
         {
-            var controller = GetMockedCollaborationsController();
+            var expiredCollaborations = GetExpiredCollaborations();
+
+            MockDocumentCollaborationRepository.Setup(
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                .Throws(new ApplicationException());
+
+            var controller = GetMockedCollaborationsController(MockDocumentCollaborationRepository.Object);
 
             try
             {
                 controller.EndElapsedCollaborations();
+                Assert.Fail("Exception was not handled");
             }
-            catch (Exception exception)
+            catch (ApplicationException)
             {
-                Assert.Fail(exception.Message);
+                // Nothing to do here, expected behavior was observed
             }
         }
     }
