@@ -518,6 +518,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     break;
                 case Role.NatoHeadOfDelegation:
                 case Role.NatoUser:
+                case Role.LimitedHeadOfDelegation:
+                case Role.LimitedUser:
                     userCanEditDrafts = user.CmsUser.GetParticipatingEntity().Id == documentOwner.Id;
                     break;
             }
