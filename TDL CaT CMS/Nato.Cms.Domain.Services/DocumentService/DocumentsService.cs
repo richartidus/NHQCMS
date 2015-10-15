@@ -84,7 +84,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private string CreatePaperNumber(Meeting meeting, DocumentOwner originator,
             PaperDocumentType paperType)
         {
-
             var nextPaperNumber = GetNextPaperSequenceNumber(meeting, originator, paperType);
             var documentNumberPrefix = string.Format("{0}-{1}-M{2:00}-{3}{4:00}",
                 meeting.Group.DocumentPrefix,
@@ -114,8 +113,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             return currentPaperNumber + 1;
         }
-
-
 
         public string NewChangeProposalNumber(ChangeProposalType type, ConfigurationItem configurationItem, Meeting meeting, DocumentOwner origingator, MultiDocumentGroup multiDocumentGroup = default(MultiDocumentGroup))
         {
@@ -517,7 +514,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var commentSheetRevision = changeProposal.RaiseCommentSheet(
                 raisingUser.GetParticipatingEntity(), changeProposal.SubmittedTo().CurrentMeeting, classification, releasability, commentSheetType);
-            
+
             GetRepository<ChangeProposal>().Save(changeProposal);
             var commentSheet = commentSheetRevision.Document;
 
