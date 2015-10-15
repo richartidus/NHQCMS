@@ -2,10 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security;
-using System.Web;
 using System.Web.Mvc;
-using dotless.Core.Loggers;
-using DocumentFormat.OpenXml.Presentation;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
@@ -18,7 +15,6 @@ using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Models.Domain;
 using ILogger = Nato.Cms.Common.Logging.ILogger;
-using LogEntry = Nato.Cms.Common.Logging.LogEntry;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -220,7 +216,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             try
             {
-                if (!Request.IsLocal) throw new SecurityException();
+                if (!Request.IsLocal) throw new SecurityException("End Elapsed Collaborations was accessed externally");
                 DocumentsService.EndElapsedCollaborations();
             }
             catch (Exception exception)
