@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Management.Instrumentation;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -150,7 +151,7 @@ namespace Nato.Cms.Models.Domain.Tests
             var documentCollabotation = new DocumentCollaboration(It.IsAny<DateTime>(), revision);
 
             // Add a collaborator to a document collaboration
-            documentCollabotation.Collaborators.Add(new Collaborator(It.IsAny<User>(), CollaborationRight.ReadWrite));
+            documentCollabotation.Collaborators.Add(Collaborators.First());
 
             // Add the document collaboration to the list of expired document collaborations
             var expiredCollaborations = new List<DocumentCollaboration>
