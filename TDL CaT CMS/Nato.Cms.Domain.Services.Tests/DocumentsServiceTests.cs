@@ -7,6 +7,7 @@ using Moq;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Models.Domain.Tests;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
@@ -327,6 +328,36 @@ namespace Nato.Cms.Domain.Services.Tests
             {
                 // Nothing to do here, expected behavior was observed
             }
+        }
+
+        /// <summary>
+        /// Ensure notification is sent to the collaborator with correct text
+        /// </summary>
+        [TestMethod]
+        public void EndElapsedCollaborations_NotificationSentToCollaborators_CorrectCallToSendNotificationMade()
+        {
+            var collaborator = Collaborators.First();
+            var sendNotificationCollaboratorCalled = false;
+            var expiredCollaborations = GetExpiredCollaborations();
+
+            MockDocumentCollaborationRepository.Setup(
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                .Returns(expiredCollaborations);
+
+            var messageContent =
+                String.Format(
+                    @"Collaboration on document: {0} has ended. Collaboration on document has ended for the following reason: {1}",
+                    Revision.Document.DocumentNumber, CollaborationTermination.TimeExpired);
+
+            MockNotificationService.Setup(
+                service =>
+                    service.SendNotification(collaborator.User, Revision.Meeting.Group, Notification.Categories.Action,
+                        messageContent, "Documents", "Document", Revision.Document.Id))
+                .Callback(() => sendNotificationCollaboratorCalled = true);
+
+            DocumentsService.EndElapsedCollaborations();
+
+            Assert.IsTrue(sendNotificationCollaboratorCalled);
         }
     }
 }
