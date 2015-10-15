@@ -34,14 +34,14 @@ else
 
 
 
-    foreach (var meeting in Model.MeetingNumbers)
+    foreach (var meeting in Model.MeetingsWithOpenActionItems.OrderBy(m=>m.Start))
     {
-        <h3>Meeting @meeting Action Items</h3>
+        <h3>Meeting @meeting.Number Action Items</h3>
         <table class="table table-bordered">
 
             @foreach (var actionItem in Model.ActionItems)
             {
-                if (actionItem.MeetingNumber == meeting)
+                if (actionItem.MeetingActionItemRaisedAt.Equals(meeting))
                 {
                     <tr>
                         <td class="col-md-1">@actionItem.MeetingNumber/@actionItem.ActionItemNumber</td>

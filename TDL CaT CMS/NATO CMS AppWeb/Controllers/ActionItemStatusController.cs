@@ -43,13 +43,9 @@ namespace Nato.Cms.App.Web.Controllers
         DocumentOwner DocumentOwner { get; set; }
 
         /// <summary>
-        /// Each meeting has a number. If an Action Item is carried over to the next meeting
-        /// then the original meeting number is still recorded against that Action Item.
-        /// As each meeting Action Item is separated per-meeting, each Action Item meeting is kept
-        /// track of so to enable an iterator to sort Action Items by their meeting number.
-        /// This means this member should be manipulated using the .Distinct() method.
+        /// List of meetings that have meeting action items still open.
         /// </summary>
-        List<int> meetingNumbersUsed = new List<int>();
+        List<Meeting> meetingsWithOpenActionItems = new List<Meeting>();
 
 
         [RequireGroupPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.MeetingActionItemId)]
@@ -378,7 +374,7 @@ namespace Nato.Cms.App.Web.Controllers
             var actionItemListViewModel = new ActionItemListViewModel
             {
                 ActionItems = actionItems.OrderByDescending(a => a.MeetingNumber),
-                MeetingNumbers = meetingNumbersUsed.Distinct().OrderBy(m => m),
+                MeetingsWithOpenActionItems = meetingsWithOpenActionItems,
                 Meetings = meetings,
                 IsHeadOfDelegation = IsHeadOfDelegation,
                 MeetingBeingViewed = GetRepository<Meeting>().GetCurrentMeeting(group)
@@ -460,22 +456,23 @@ namespace Nato.Cms.App.Web.Controllers
                     SilenceProcedure = meetingActionItem.SilenceProcedure,
                     NationsAndSCs = meetingActionItem.All,
                     DocumentNames = GetDocumentsSubmittedForActionItem(meetingActionItem.ActionItem.Id),
-                    MeetingId = meetingActionItem.MeetingId,
+                    MeetingActionItemRaisedAt = meetingActionItem.ActionItem.Meeting,
                     OpenClosed = meetingActionItem.OpenClosed,
                 };
-                KeepTrackOfMetingNumbersUsed(meetingActionItem.ActionItem.Meeting.Number);
+                KeepTrackOfMeetingsWithOpenActionItems(meetingActionItem.ActionItem.Meeting);
                 actionItemResponseViewModel.Add(actionItemStatus);
             }
             return actionItemResponseViewModel;
         }
 
         /// <summary>
-        /// Given a meeting number, store this in a list. The list is later processed using the Distinct() method.
+        /// Keeps track of the meetings with action items that open
         /// </summary>
         /// <param name="meetingNumber">A meeting number from an Action Item.</param>
-        private void KeepTrackOfMetingNumbersUsed(int meetingNumber)
+        private void KeepTrackOfMeetingsWithOpenActionItems(Meeting meeting)
         {
-            meetingNumbersUsed.Add(meetingNumber);
+            if(!meetingsWithOpenActionItems.Contains(meeting))
+                meetingsWithOpenActionItems.Add(meeting);
         }
 
         /// <summary>
