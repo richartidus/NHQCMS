@@ -1,3 +1,4 @@
+@using Nato.Cms.Models.Domain.Enums
 @model Nato.Cms.App.Web.Models.ActionItemListViewModel
 @if (Model == null)
 {
@@ -122,18 +123,21 @@ else
                                 <ul>
                                     @foreach (var document in actionItem.DocumentNames)
                                     {
-                                        <li>
-                                            @if (document.ItemWasAddedAtMeeting(Model.MeetingBeingViewed))
-                                            {
-                                                <strong>
-                                                    @Html.ActionLink(document.Revision.Document.Title, "ViewRevision", "Documents", new {id = document.Revision.Id}, null)
-                                                </strong>
-                                            }
-                                            else
-                                            {
-                                                @Html.ActionLink(document.Revision.Document.Title, "ViewRevision", "Documents", new {id = document.Revision.Id}, null)
-                                            }
-                                        </li>
+                                        if (document.ItemWasAddedAtSelectedOrPreviousMeeting(Model.MeetingBeingViewed))
+                                        {
+                                            <li>
+                                                @if (document.ItemWasAddedAtMeeting(Model.MeetingBeingViewed))
+                                                {
+                                                    <strong>
+                                                        @Html.ActionLink(document.Revision.Document.Title, "ViewRevision", "Documents", new { id = document.Revision.Id }, null)
+                                                    </strong>
+                                                }
+                                                else
+                                                {
+                                                    @Html.ActionLink(document.Revision.Document.Title, "ViewRevision", "Documents", new { id = document.Revision.Id }, null)
+                                                }
+                                            </li>
+                                        }
                                     }
                                 </ul>
                             }

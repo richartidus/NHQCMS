@@ -149,9 +149,7 @@ namespace Nato.Cms.App.Web.Controllers
         [EnforceManageMeetingReleasability("id")]
         public ActionResult Index(int id)
         {
-          
-               var actionItemListViewModel = GetActionItems(id);
-
+            var actionItemListViewModel = GetActionItems(id);
             return View("Index", actionItemListViewModel);
         }
 
@@ -173,7 +171,7 @@ namespace Nato.Cms.App.Web.Controllers
             //Uses the meetingHasRecord boolean value to filter the action items
             actionItemsForMeeting = actionItemsForMeeting.Where(ai => (ai.AgendaItemId == null) == meetingHasRecord);
 
-            var actionItemListViewModel = CreateActionItemListViewModel(actionItemsForMeeting, currentMeeting.Group.Id);
+            var actionItemListViewModel = CreateActionItemListViewModel(actionItemsForMeeting, currentMeeting);
 
             if (currentMeeting != null)
             {
@@ -365,19 +363,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="actionItemsForMeeting">The list of Action Items.</param>
         /// <returns>Model to be passed though to the Index view.</returns>
-        private ActionItemListViewModel CreateActionItemListViewModel(IEnumerable<MeetingActionItem> actionItemsForMeeting, int groupId)
+        private ActionItemListViewModel CreateActionItemListViewModel(IEnumerable<MeetingActionItem> actionItemsForMeeting, Meeting meeting)
         {
             var minimumMeetingDate = new DateTime(2011, 10, 16);
-            var meetings = GetMeetingsSinceGivenTime(minimumMeetingDate, groupId);
+            var meetings = GetMeetingsSinceGivenTime(minimumMeetingDate, meeting.Group.Id);
             var actionItems = CreateActionItemResponseViewModel(actionItemsForMeeting);
-            var group = GetRepository<Group>().Get(groupId);
+            var group = GetRepository<Group>().Get(meeting.Group.Id);
             var actionItemListViewModel = new ActionItemListViewModel
             {
                 ActionItems = actionItems.OrderByDescending(a => a.MeetingNumber),
                 MeetingsWithOpenActionItems = meetingsWithOpenActionItems,
                 Meetings = meetings,
                 IsHeadOfDelegation = IsHeadOfDelegation,
-                MeetingBeingViewed = GetRepository<Meeting>().GetCurrentMeeting(group)
+                MeetingBeingViewed = meeting
             };
             return actionItemListViewModel;
         }
@@ -438,9 +436,6 @@ namespace Nato.Cms.App.Web.Controllers
             foreach (var meetingActionItem in actionItemsForMeeting)
             {
                 var actionItemNations = GetRepository<ActionItemNations>().Get().Where(ain => ain.MeetingActionItemId == meetingActionItem.Id);
-                var documentOwners = GetRepository<DocumentOwner>().Get();
-
-
                 var includedNations = PopulateNationsViewModel(actionItemNations.Where(ain => ain.IsIncluded == true));
                 var excludedNations = PopulateNationsViewModel(actionItemNations.Where(ain => ain.IsIncluded == false));
                 var actionItemStatus = new MeetingActionItemStatusListViewModel
