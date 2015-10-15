@@ -1,16 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.IO.Packaging;
 using System.Linq;
 using System.Net.Mail;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using User = Nato.Cms.Models.Domain.User;
@@ -22,11 +21,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// </summary>
     public class DocumentsService
     {
-        /// <summary>
-        /// Exception message to return when no m_documentCollaboration exist
-        /// </summary>
-        private const string m_noCollaborationsMessage = "No Revisions to end collaboration for";
-
         private readonly UnitOfWork m_unitOfWork;
         private readonly ChangeProposalNumberBuilder m_proposalNumberBuilder;
         private DocumentModel m_documentModel;
@@ -39,7 +33,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_unitOfWork = unitOfWork;
             m_proposalNumberBuilder = new ChangeProposalNumberBuilder(unitOfWork);
             m_logger = logger;
-
         }
 
         /// <summary>
@@ -121,8 +114,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             return currentPaperNumber + 1;
         }
-
-
 
         public string NewChangeProposalNumber(ChangeProposalType type, ConfigurationItem configurationItem, Meeting meeting, DocumentOwner origingator, MultiDocumentGroup multiDocumentGroup = default(MultiDocumentGroup))
         {
@@ -324,39 +315,31 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         public void EndElapsedCollaborations()
         {
-            var documentCollaboration =
-                GetRepository<DocumentCollaboration>().Get(dc => dc.TargetEndDate < DateTime.UtcNow
-                                                                 &&
-                                                                 dc.Revision.Status == RevisionStatus.UnderCollaboration);
-
-            if (!documentCollaboration.Any()) 
-                throw new NoDocumentCollaborationsException(m_noCollaborationsMessage);
+            var documentCollaboration = GetRepository<DocumentCollaboration>().Get(dc => dc.TargetEndDate < DateTime.UtcNow
+                && dc.EndDate == null);
 
             foreach (var collaboration in documentCollaboration)
             {
-                collaboration.Revision.SetToDraft();
+                EndCollaboration(collaboration);
             }
-
-            EndCollaborations(documentCollaboration);
         }
 
         /// <summary>
         /// Ends the collaboration in the CMS
         /// </summary>
         /// <param name="documentCollaborations">List of collaborations to update in the database</param>
-        private void EndCollaborations(IEnumerable<DocumentCollaboration> documentCollaborations)
+        private void EndCollaboration(DocumentCollaboration documentCollaboration)
         {
             var collaborationRepository = GetRepository<DocumentCollaboration>();
             using (var transaction = collaborationRepository.BeginTransaction())
             {
                 try
                 {
-                    foreach (var collaboration in documentCollaborations)
-                    {
-                        collaborationRepository.Save(collaboration);
-                        SendStopCollaborationNotificationsToCollaborators(collaboration);
-                    }
+                    documentCollaboration.Revision.SetToDraft();
+                    documentCollaboration.EndDate = DateTime.UtcNow.Date;
+                    collaborationRepository.Save(documentCollaboration);
                     transaction.Commit();
+                    SendStopCollaborationNotificationsToCollaborators(documentCollaboration);
                 }
                 catch (Exception exception)
                 {
@@ -449,8 +432,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 string notificationMessage =
                     String.Format(
-                    @"Collaboration on document: {0} has ended. Collaboration on document has ended for the following reason: {1}",
-                    collaboration.Revision.Document.DocumentNumber, CollaborationTermination.TimeExpired);
+                        @"Collaboration on document: {0} has ended. Collaboration on document has ended for the following reason: {1}",
+                        collaboration.Revision.Document.DocumentNumber,
+                        EnumHelper.GetValueDisplayName<CollaborationTermination>(CollaborationTermination.TimeExpired));
 
                 m_notificationService.SendNotification(collaborator.User, collaboration.Revision.Meeting.Group,
                     Notification.Categories.Action,
@@ -549,7 +533,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var commentSheetRevision = changeProposal.RaiseCommentSheet(
                 raisingUser.GetParticipatingEntity(), changeProposal.SubmittedTo().CurrentMeeting, classification, releasability, commentSheetType);
-            
+
             GetRepository<ChangeProposal>().Save(changeProposal);
             var commentSheet = commentSheetRevision.Document;
 
