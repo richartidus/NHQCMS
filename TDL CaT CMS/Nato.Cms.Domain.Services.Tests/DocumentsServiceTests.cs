@@ -265,24 +265,6 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Given a list of expired collaborations, remove all collaborators
-        /// </summary>
-        [TestMethod]
-        public void EndElapsedCollaborations_RemoveAllCollaborators_CollaboratorsListIsEmpty()
-        {
-            // Revision is set to UnderCollaboration here.
-            var expiredCollaborations = GetExpiredCollaborations();
-
-            MockDocumentCollaborationRepository.Setup(
-                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
-                .Returns(expiredCollaborations);
-
-            DocumentsService.EndElapsedCollaborations();
-
-            Assert.AreEqual(new List<Collaborator>().Count, expiredCollaborations.First().Collaborators.Count);
-        }
-
-        /// <summary>
         /// Ensure the save method is called for <see cref="DocumentCollaboration"/> when removing elapsed collaborations
         /// </summary>
         [TestMethod]

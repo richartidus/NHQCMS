@@ -325,7 +325,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public void EndElapsedCollaborations()
         {
             var documentCollaboration =
-                GetRepository<DocumentCollaboration>().Get(dc => dc.TargetEndDate < DateTime.UtcNow);
+                GetRepository<DocumentCollaboration>().Get(dc => dc.TargetEndDate < DateTime.UtcNow
+                                                                 &&
+                                                                 dc.Revision.Status == RevisionStatus.UnderCollaboration);
 
             if (!documentCollaboration.Any()) 
                 throw new NoDocumentCollaborationsException(m_noCollaborationsMessage);
@@ -333,7 +335,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             foreach (var collaboration in documentCollaboration)
             {
                 collaboration.Revision.SetToDraft();
-                collaboration.Collaborators.Clear();
             }
 
             EndCollaborations(documentCollaboration);
