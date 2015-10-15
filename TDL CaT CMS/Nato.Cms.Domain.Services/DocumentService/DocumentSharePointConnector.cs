@@ -522,6 +522,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 case Role.LimitedUser:
                     userCanEditDrafts = user.CmsUser.GetParticipatingEntity().Id == documentOwner.Id;
                     break;
+                default:
+                    throw new NotImplementedException("The users role within the group is not implemented for the edit draft permission check.");
             }
 
             return userCanEditDrafts;
