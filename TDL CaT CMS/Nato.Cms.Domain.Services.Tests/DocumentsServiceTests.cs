@@ -243,28 +243,6 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Check that an Exception is thrown on an empty <see cref="DocumentCollaboration"/> list
-        /// <exception cref="NoDocumentCollaborationsException">The exception that is thrown</exception>
-        /// </summary>
-        [TestMethod]
-        public void EndElapsedCollaboration_UnableToSetRevisionStatus_ThrowsNoDocumentCollaborationsExceptionException()
-        {
-            MockDocumentCollaborationRepository.Setup(
-                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
-                .Returns(new List<DocumentCollaboration>());
-
-            try
-            {
-                DocumentsService.EndElapsedCollaborations();
-                Assert.Fail("Did not throw NoDocumentCollaborationsException on an empty list of DocumentCollaboration");
-            }
-            catch (NoDocumentCollaborationsException)
-            {
-                // Nothing to do here, expected behavior was observed
-            }
-        }
-
-        /// <summary>
         /// Ensure the save method is called for <see cref="DocumentCollaboration"/> when removing elapsed collaborations
         /// </summary>
         [TestMethod]
@@ -334,5 +312,29 @@ namespace Nato.Cms.Domain.Services.Tests
 
             Assert.IsTrue(sendNotificationCollaboratorCalled);
         }
+
+        /// <summary>
+
+        /// </summary>
+        [TestMethod]
+        public void EndElapsedCollaborations_NotificationSentToCollaborators_OnlySendsEmailOnce()
+        {
+            var sendNotificationCollaboratorCalled = 0;
+            var expiredCollaborations = GetExpiredCollaborations();
+
+            MockDocumentCollaborationRepository.Setup(
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                .Returns(expiredCollaborations);
+
+            MockNotificationService.Setup(
+                service =>
+                    service.SendNotification(It.IsAny<User>(), It.IsAny<Group>(), It.IsAny<Notification.Categories>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()))
+                    .Callback(() => sendNotificationCollaboratorCalled ++);
+
+            DocumentsService.EndElapsedCollaborations();
+
+            Assert.IsTrue(sendNotificationCollaboratorCalled == 1);
+        }
+
     }
 }
