@@ -11,7 +11,7 @@ using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
-    public class DocumentsServiceTestsBase
+    public class DocumentsServiceBase
     {
         /// <summary>
         /// Collaborators to use in test

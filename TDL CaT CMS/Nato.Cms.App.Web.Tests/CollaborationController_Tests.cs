@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Tests
     /// Unit tests for <see cref="CollaborationController"/>.
     /// </summary>
     [TestClass]
-    public class CollaborationController_Tests : DocumentsServiceTestsBase
+    public class CollaborationController_Tests : DocumentsServiceBase
     {
         /// <summary>
         /// Get a <see cref="CollaborationController"/> for use within a test.
