@@ -1,8 +1,5 @@
 using System;
-using System.Collections.Generic;
 using System.Linq.Expressions;
-using System.Web.Mvc;
-using System.Web.Script.Serialization;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.Common.Logging;
@@ -22,13 +19,8 @@ namespace Nato.Cms.App.Web.Tests
     /// Unit tests for <see cref="CollaborationController"/>.
     /// </summary>
     [TestClass]
-    public class CollaborationController_Tests : DocumentsServiceTestsBase
+    public class CollaborationController_Tests : DocumentsServiceBase
     {
-        /// <summary>
-        /// Used to serialise JSON data.
-        /// </summary>
-        private JavaScriptSerializer serializer = new JavaScriptSerializer();
-
         /// <summary>
         /// Get a <see cref="CollaborationController"/> for use within a test.
         /// Other repositories can be passed in
@@ -78,66 +70,20 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void EndElapsedCollaborations_HasMethod_DoesNotThrowAnyExceptions()
         {
-            var controller = GetMockedCollaborationsController();
+            MockDocumentCollaborationRepository.Setup(
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                .Throws(new ApplicationException());
+
+            var controller = GetMockedCollaborationsController(MockDocumentCollaborationRepository.Object);
 
             try
             {
                 controller.EndElapsedCollaborations();
             }
-            catch (Exception exception)
+            catch (ApplicationException)
             {
-                Assert.Fail(exception.Message);
+                Assert.Fail("Exceptions was not handled");
             }
-        }
-
-        /// <summary>
-        /// The EndElapsedCollaborations action should return a Json Result as a means to get feedback on the actions success
-        /// </summary>
-        [TestMethod]
-        public void EndElapsedCollaborations_ReturnsJson_TypeOfJsonResult()
-        {
-            var controller = GetMockedCollaborationsController();
-
-            var result = controller.EndElapsedCollaborations();
-
-            Assert.IsInstanceOfType(result, typeof(JsonResult));
-        }
-
-        /// <summary>
-        /// If there are no errors, then the Json result should contain Success = true
-        /// </summary>
-        [TestMethod]
-        public void EndElapsedCollaborations_ReturnsJson_Success()
-        {
-            // Revision is set to UnderCollaboration here.
-            var expiredCollaborations = GetExpiredCollaborations();
-
-            MockDocumentCollaborationRepository.Setup(
-                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
-                .Returns(expiredCollaborations);
-
-            var controller = GetMockedCollaborationsController(MockDocumentCollaborationRepository.Object);
-
-            var result = controller.EndElapsedCollaborations();
-
-            Assert.AreEqual(serializer.Serialize(new { Success = true, Exception = string.Empty }), serializer.Serialize(result.Data));
-        }
-
-        /// <summary>
-        /// When an empty list is returned, the exception message should read "No Revisions to end collaboration for"
-        /// </summary>
-        [TestMethod]
-        public void EndElapsedCollaborations_ReturnsJson_Fails()
-        {
-            MockDocumentCollaborationRepository.Setup(
-                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
-                .Returns(new List<DocumentCollaboration>());
-
-            var controller = GetMockedCollaborationsController(MockDocumentCollaborationRepository.Object);
-
-            var result = controller.EndElapsedCollaborations();
-
-            Assert.AreEqual(serializer.Serialize(new { Success = false, Exception = "No Revisions to end collaboration for" }), serializer.Serialize(result.Data));
         }
     }
 }

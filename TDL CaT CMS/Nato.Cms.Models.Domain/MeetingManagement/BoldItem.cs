@@ -1,5 +1,5 @@
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Models.Domain.MeetingManagement
 {
     /// <summary>
     /// A Model should extend this if showing what meeting the Model was added at is important.
@@ -33,6 +33,16 @@ namespace Nato.Cms.Models.Domain
         public bool ItemWasAddedAtMeeting(int meetingId)
         {
             return IntroducedAtMeeting.Id == meetingId;
+        }
+
+        /// <summary>
+        /// Check if the item was added at a previous meeting or at the meeting passed in.
+        /// </summary>
+        /// <param name="meeting">The Meeting to check against.</param>
+        /// <returns>True if the item was added at a previous Meeting.</returns>
+        public bool ItemWasAddedAtSelectedOrPreviousMeeting(Meeting meeting)
+        {
+            return meeting.Start.Date >= IntroducedAtMeeting.Start.Date;
         }
     }
 }

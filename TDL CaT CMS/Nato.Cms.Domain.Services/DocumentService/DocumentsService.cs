@@ -84,7 +84,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private string CreatePaperNumber(Meeting meeting, DocumentOwner originator,
             PaperDocumentType paperType)
         {
-
             var nextPaperNumber = GetNextPaperSequenceNumber(meeting, originator, paperType);
             var documentNumberPrefix = string.Format("{0}-{1}-M{2:00}-{3}{4:00}",
                 meeting.Group.DocumentPrefix,

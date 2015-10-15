@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Management.Instrumentation;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Logging;
@@ -13,7 +11,7 @@ using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
-    public class DocumentsServiceTestsBase
+    public class DocumentsServiceBase
     {
         /// <summary>
         /// Collaborators to use in test
@@ -138,12 +136,10 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var classification = new Classification("Test Classification", true);
             var releasability  = new Releasability("Test Releasability");
-            var group          = new Group("Test Group");
-            var document       = new ChangeProposal(It.IsAny<string>(), It.IsAny<DocumentOwner>(), It.IsAny<ConfigurationItem>(), It.IsAny<int>(), It.IsAny<CapabilityTeamDocumentType>());
             var revision       = new Revision(It.IsAny<int>(),
                                  new Meeting(It.IsAny<int>(),
                                  new DateTime(2015, 1, 2),
-                                 new DateTime(2015, 3, 4), group), classification, releasability, document);
+                                 new DateTime(2015, 3, 4), It.IsAny<Group>()), classification, releasability, It.IsAny<Document>());
 
             revision.SetToUnderCollaboration();
 
@@ -151,7 +147,7 @@ namespace Nato.Cms.Models.Domain.Tests
             var documentCollabotation = new DocumentCollaboration(It.IsAny<DateTime>(), revision);
 
             // Add a collaborator to a document collaboration
-            documentCollabotation.Collaborators.Add(Collaborators.First());
+            documentCollabotation.Collaborators.Add(new Collaborator(It.IsAny<User>(), CollaborationRight.ReadWrite));
 
             // Add the document collaboration to the list of expired document collaborations
             var expiredCollaborations = new List<DocumentCollaboration>

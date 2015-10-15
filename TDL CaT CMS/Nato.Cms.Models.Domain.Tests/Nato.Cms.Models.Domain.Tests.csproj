@@ -66,7 +66,7 @@
   </Choose>
   <ItemGroup>
     <Compile Include="ConfigurationItemEdition_Tests.cs" />
-    <Compile Include="DocumentsServiceTestsBase.cs" />
+    <Compile Include="DocumentsServiceBase.cs" />
     <Compile Include="DocumentTests.cs" />
     <Compile Include="DocumentVotingLinkTests.cs" />
     <Compile Include="Group_Tests.cs" />

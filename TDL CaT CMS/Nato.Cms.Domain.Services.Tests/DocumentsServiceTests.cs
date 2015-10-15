@@ -15,7 +15,7 @@ namespace Nato.Cms.Domain.Services.Tests
     /// Tests for the document service class
     /// </summary>
     [TestClass]
-    public class DocumentsServiceTests : DocumentsServiceTestsBase
+    public class DocumentsServiceTests : DocumentsServiceBase
     {
         /// <summary>
         /// Ensure that the collaboration object constructed by the service has set the collaboration to end at the end of the day
