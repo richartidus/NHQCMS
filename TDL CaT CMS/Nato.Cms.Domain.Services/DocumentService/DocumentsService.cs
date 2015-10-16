@@ -342,7 +342,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 catch (Exception exception)
                 {
                     transaction.Rollback();
-                    HandleException("An error occurred while ending the collaboration.", exception);
+                    HandleException(string.Format("An error occurred while ending collaboration {0}.", documentCollaboration.Id), exception);
                 }
             }
         }
