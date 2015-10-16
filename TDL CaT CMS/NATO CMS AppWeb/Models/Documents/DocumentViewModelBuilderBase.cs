@@ -54,6 +54,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         private Revision m_latestRevision;
 
         /// <summary>
+        /// Service to use when checking if a user has permissions on a document.
+        /// </summary>
+        private DocumentPermissionService m_documentPermissionService;
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="document"></param>
@@ -72,6 +77,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_ViewModel = ConstructViewModel();
 
             m_permissionChecker = new PermissionChecker(unitOfWork.GetRepository<GlobalPermission>(), unitOfWork.GetRepository<AccountPermission>());
+            m_documentPermissionService = new DocumentPermissionService(m_permissionChecker, m_User);
 
             LoadDraftSharePointFileIfExists();
 
@@ -121,7 +127,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         private void AddDraftsToViewModel()
         {
             var draftRevision = m_Document.GetUnpublishedRevision();
-            if (draftRevision == null)
+            if (draftRevision == null || !m_documentPermissionService.CanViewDraft(m_Document))
             {
                 return;
             }
