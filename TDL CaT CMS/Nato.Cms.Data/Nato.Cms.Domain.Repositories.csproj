@@ -67,7 +67,6 @@
     <Compile Include="Conventions\DateConvention.cs" />
     <Compile Include="Extensions\AccountPermissionRepository.cs" />
     <Compile Include="Extensions\AccountRepository.cs" />
-    <Compile Include="Extensions\DocumentCollaborationRepository.cs" />
     <Compile Include="Extensions\DocumentOwnerRepository.cs" />
     <Compile Include="Extensions\CommunityRepository.cs" />
     <Compile Include="Extensions\GroupRepository.cs" />
