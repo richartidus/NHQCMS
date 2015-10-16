@@ -41,6 +41,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly ILogger m_logger;
 
         /// <summary>
+        /// Service to use when checking permissions.
+        /// </summary>
+        private readonly IPermissionChecker m_permissionChecker;
+
+        /// <summary>
         /// Name of the SP site which contains group sub sites.
         /// </summary>
         private const string GROUPS_CONTAINER_WEB_NAME = "Groups";
@@ -71,6 +76,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context = context;
             m_unitOfWork = unitOfWork;
             m_logger = logger;
+            m_permissionChecker = new PermissionChecker(m_unitOfWork.GetRepository<GlobalPermission>(), m_unitOfWork.GetRepository<AccountPermission>());
         }
 
         /// <summary>
@@ -260,7 +266,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var revision = GetDraftRevision(document);
 
-            if (!UserCanEditDrafts(user, revision.Meeting.Group, document.Originator))
+            var documentPermissionService = new DocumentPermissionService(m_permissionChecker, user);
+
+            if (!documentPermissionService.CanEditDraft(document))
             {
                 throw new UnauthorizedAccessException(
                     "User does not have the correct permissions to check out the draft.");
@@ -505,27 +513,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
 
             return streamResult.Value;
-        }
-
-        public static bool UserCanEditDrafts(SystemUser user, Group group, DocumentOwner documentOwner)
-        {
-            var userCanEditDrafts = false;
-
-            var userRoleInGroup = user.GetRoleInGroup(group);
-
-            switch (userRoleInGroup)
-            {
-                case Role.Administrator:
-                case Role.GroupManager:
-                    userCanEditDrafts = true;
-                    break;
-                case Role.NatoHeadOfDelegation:
-                case Role.NatoUser:
-                    userCanEditDrafts = user.CmsUser.GetParticipatingEntity().Id == documentOwner.Id;
-                    break;
-            }
-
-            return userCanEditDrafts;
         }
 
         /// <summary>

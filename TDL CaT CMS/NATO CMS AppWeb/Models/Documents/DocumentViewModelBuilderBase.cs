@@ -171,15 +171,15 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             var buttonsToShow = DocumentDraftButtons.None;
 
-            if (!SharePointDraftExists())
+            if (m_documentPermissionService.CanEditDraft(m_Document) && !SharePointDraftExists())
             {
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.CheckIn);
             }
-            else if (SharePointDraftExists() && !SharePointDraftIsCheckedOut())
+            else if (m_documentPermissionService.CanEditDraft(m_Document) && SharePointDraftExists() && !SharePointDraftIsCheckedOut())
             {
                 buttonsToShow |= GetDraftCheckedInButtons();
             }
-            else if (DraftIsCheckedOutToViewingUser())
+            else if (m_documentPermissionService.CanEditDraft(m_Document) && DraftIsCheckedOutToViewingUser())
             {
                 buttonsToShow |= GetDraftIsCheckedOutToViewingUserButtons();
             }

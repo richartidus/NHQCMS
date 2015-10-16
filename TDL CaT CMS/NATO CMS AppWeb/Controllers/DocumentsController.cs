@@ -586,8 +586,10 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var documentCheckingOut = GetRepository<Document>().Get(id);
 
-                m_documentPermissionService.RequiresDocumentPermissionFromProperty(
-                    documentCheckingOut, document => document.CheckOutInDraftPermission);
+                if (!m_documentPermissionService.CanEditDraft(documentCheckingOut))
+                {
+                    throw new MissingPermissionException("User does not have permission to discard draft of document ID: " + documentCheckingOut.Id);
+                }
 
                 var currentUser = GetCurrentUser();
 
@@ -642,8 +644,10 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var documentDiscarding = GetRepository<Document>().Get(id);
 
-                m_documentPermissionService.RequiresDocumentPermissionFromProperty(
-                    documentDiscarding, document => document.CheckOutInDraftPermission);
+                if (!m_documentPermissionService.CanEditDraft(documentDiscarding))
+                {
+                    throw new MissingPermissionException("User does not have permission to discard draft of document ID: " + documentDiscarding.Id);
+                }
 
                 var currentUser = GetCurrentUser();
 
@@ -758,22 +762,16 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var documentCheckingIn = GetRepository<Document>().Get(model.Id);
 
-                m_documentPermissionService.RequiresDocumentPermissionFromProperty(
-                    documentCheckingIn, document => document.CheckOutInDraftPermission);
+                if (!m_documentPermissionService.CanEditDraft(documentCheckingIn))
+                {
+                    throw new MissingPermissionException("User does not have permission to check in a draft of document ID: " + documentCheckingIn.Id);
+                }
 
                 var revision = documentCheckingIn.GetUnpublishedRevision();
 
                 if (revision == null)
                 {
                     throw new Exception("No draft revision.");
-                }
-
-                if (
-                    !DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group,
-                        documentCheckingIn.Originator))
-                {
-                    throw new UnauthorizedAccessException(
-                        "User does not have the correct permissions to check in the draft.");
                 }
 
                 if (!CheckedUploadedFile(model.Document))
