@@ -335,7 +335,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 try
                 {
                     documentCollaboration.Revision.SetToDraft();
-                    documentCollaboration.EndDate = DateTime.UtcNow.Date;
+                    documentCollaboration.EndDate = DateTime.UtcNow;
                     collaborationRepository.Save(documentCollaboration);
                     transaction.Commit();
                     SendStopCollaborationNotificationsToCollaborators(documentCollaboration);
