@@ -147,8 +147,33 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// <returns>True if user the service is for can view drafts, false otherwise.</returns>
         public bool CanViewDraft(Document documentWithDraft)
         {
-            return documentWithDraft.UserCanWorkWithDrafts(m_user.CmsUser)
-                && HasDocumentPermissionFromProperty(documentWithDraft, document => document.ViewDraftPermission);
+            var userCanViewDraft = false;
+
+            if (documentWithDraft.UserCanWorkWithDrafts(m_user.CmsUser)
+                && HasDocumentPermissionFromProperty(documentWithDraft, document => document.ViewDraftPermission))
+            {
+                userCanViewDraft = true;
+            }
+            else if (UserIsDraftCollaborator(documentWithDraft))
+            {
+                userCanViewDraft = true;
+            }
+
+            return userCanViewDraft;
+        }
+
+        /// <summary>
+        /// Checks if the user the service is for has collaboration rights on a draft document.
+        /// </summary>
+        /// <param name="documentWithDraft">Document containing a draft revision.</param>
+        /// <returns>True if user is a collaborator within an active collaboration on the draft for the document, false otherwise.</returns>
+        /// <exception cref="NullReferenceException">Thrown if the passed document does not contain a draft revision.</exception>
+        private bool UserIsDraftCollaborator(Document documentWithDraft)
+        {
+            var activeCollaboration = documentWithDraft.GetUnpublishedRevision().ActiveCollaboration;
+
+            return activeCollaboration != null
+                   && activeCollaboration.Collaborators.Any(collaborator => collaborator.User.Id == m_user.CmsUser.Id);
         }
     }
 }
