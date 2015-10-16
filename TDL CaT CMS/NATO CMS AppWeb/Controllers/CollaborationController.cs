@@ -1,21 +1,20 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
+using System.Security;
 using System.Web.Mvc;
-using DocumentFormat.OpenXml.Presentation;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
-using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Models.Domain;
+using ILogger = Nato.Cms.Common.Logging.ILogger;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -207,6 +206,34 @@ namespace Nato.Cms.App.Web.Controllers
                 CollaborationRight = collaborationRight
             };
             return PartialView("_CollaboratorRow", model);
+        }
+
+        /// <summary>
+        /// End collaboration on any Documents where the target end date is less than the current date
+        /// </summary>
+        /// <returns>JSON response containing <see cref="Success"/> and <see cref="Exception"/></returns>
+        [AllowAnonymous]
+        public void EndElapsedCollaborations()
+        {
+            try
+            {
+                if (Request.IsLocal)
+                {
+                    DocumentsService.EndElapsedCollaborations();
+                }
+                else
+                {
+                    Logger.Log("End Elapsed Collaborations was accessed externally", LogEntry.LogType.Info);
+                }
+            }
+            catch (Exception exception)
+            {
+                try
+                {
+                    Logger.LogUnhandledException(exception);
+                }
+                catch { } // If the logging fails, silently fail
+            }
         }
     }
 }

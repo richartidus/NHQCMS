@@ -744,6 +744,10 @@
     <Compile Include="Migrations\201510091018553_AddBoldItemToActionItemResponse.Designer.cs">
       <DependentUpon>201510091018553_AddBoldItemToActionItemResponse.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201510151534189_AddEndDateToDocumentCollaboration.cs" />
+    <Compile Include="Migrations\201510151534189_AddEndDateToDocumentCollaboration.Designer.cs">
+      <DependentUpon>201510151534189_AddEndDateToDocumentCollaboration.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1451,6 +1455,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201510091018553_AddBoldItemToActionItemResponse.resx">
       <DependentUpon>201510091018553_AddBoldItemToActionItemResponse.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201510151534189_AddEndDateToDocumentCollaboration.resx">
+      <DependentUpon>201510151534189_AddEndDateToDocumentCollaboration.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
