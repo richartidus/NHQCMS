@@ -217,7 +217,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             try
             {
-                if (!Request.IsLocal) throw new SecurityException("End Elapsed Collaborations was accessed externally");
+                if (!Request.IsLocal) throw new SecurityException("End Elapsed Collaboration was accessed externally");
                 DocumentsService.EndElapsedCollaborations();
             }
             catch (Exception exception)
