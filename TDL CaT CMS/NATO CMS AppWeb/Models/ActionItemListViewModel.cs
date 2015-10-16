@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Models
 
         public int? SelectedMeeting { get; set; }
 
-        public IEnumerable<int> MeetingNumbers { get; set; }
+        public IEnumerable<Meeting> MeetingsWithOpenActionItems { get; set; }
 
         public bool IsHeadOfDelegation { get; set; }
 
