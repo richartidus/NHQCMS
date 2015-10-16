@@ -335,14 +335,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 try
                 {
                     documentCollaboration.Revision.SetToDraft();
-                    documentCollaboration.EndDate = DateTime.UtcNow.Date;
+                    documentCollaboration.EndDate = DateTime.UtcNow;
                     collaborationRepository.Save(documentCollaboration);
                     transaction.Commit();
                 }
                 catch (Exception exception)
                 {
                     transaction.Rollback();
-                    HandleException("An error occurred while ending the collaborations.", exception);
+                    HandleException("An error occurred while ending the collaboration.", exception);
                 }
             }
         }
