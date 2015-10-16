@@ -216,7 +216,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             try
             {
-                if (!Request.IsLocal)
+                if (Request.IsLocal)
                 {
                     DocumentsService.EndElapsedCollaborations();
                 }
