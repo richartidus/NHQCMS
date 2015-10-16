@@ -591,7 +591,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var currentUser = GetCurrentUser();
 
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
                 documentSharePointConnector.DraftCheckOut(documentCheckingOut, currentUser);
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
@@ -647,7 +647,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var currentUser = GetCurrentUser();
 
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
                 documentSharePointConnector.DraftDiscardCheckOut(documentDiscarding, GetCurrentUser());
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
@@ -689,7 +689,7 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new MissingPermissionException("User does not have permission to view draft of document ID: " + id);
                 }
 
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
                 var documentStream = documentSharePointConnector.GetDraftStream(revision, GetCurrentUser());
 
                 result = new FileStreamResult(documentStream, revision.File.Type.ContentType)
@@ -717,7 +717,7 @@ namespace Nato.Cms.App.Web.Controllers
                 m_documentPermissionService.RequiresDocumentPermissionFromProperty(
                     revision.Document, document => document.ViewPublishedRevisionPermission);
 
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
                 var documentStream = documentSharePointConnector.GetRevisionStream(revision, GetCurrentUser());
 
                 result = new FileStreamResult(documentStream, revision.File.Type.ContentType)
@@ -781,9 +781,9 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new InvalidFileTypeException("Invalid file format.");
                 }
 
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
                 documentSharePointConnector.CheckInDraft(revision, model.Document, model.CheckInMessage,
-                    UnitOfWork, GetCurrentUser());
+                    GetCurrentUser());
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
                 notificationService.NotifyDraftCheckedIn(documentCheckingIn, GetCurrentUser());
