@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Web;
-using System.Web.UI.WebControls;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -30,6 +29,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Context to use when working with SharePoint.
         /// </summary>
         private readonly ClientContext m_context;
+
+        /// <summary>
+        /// Unit of Work to use for repository access.
+        /// </summary>
+        private readonly UnitOfWork m_unitOfWork;
 
         /// <summary>
         /// Logger to write messages to.
@@ -60,10 +64,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Create a new instance of DocumentSharePointConnector.
         /// </summary>
         /// <param name="context">The SharePoint context to work with.</param>
+        /// <param name="unitOfWork">Unit of Work to use for repository access.</param>
         /// <param name="logger">Logger to write log messages to.</param>
-        public DocumentSharePointConnector(ClientContext context, ILogger logger)
+        public DocumentSharePointConnector(ClientContext context, UnitOfWork unitOfWork, ILogger logger)
         {
             m_context = context;
+            m_unitOfWork = unitOfWork;
             m_logger = logger;
         }
 
@@ -355,14 +361,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="draftRevision">The CMS DB draft revision to check in for.</param>
         /// <param name="postedFile">The submitted file to check in.</param>
         /// <param name="checkInComment">Comment to check the file in with.</param>
-        /// <param name="unitOfWork">Unit of Work for data access.</param>
         /// <param name="author">The user performing the check in.</param>
-        public void CheckInDraft(Revision draftRevision, HttpPostedFileBase postedFile, string checkInComment, UnitOfWork unitOfWork, SystemUser author)
+        public void CheckInDraft(Revision draftRevision, HttpPostedFileBase postedFile, string checkInComment, SystemUser author)
         {
-            var fileType = unitOfWork.GetRepository<FileType>()
+            var fileType = m_unitOfWork.GetRepository<FileType>()
                 .GetFileTypeFromFileName(postedFile.FileName);
 
-            CheckInDraft(draftRevision, fileType, postedFile.InputStream, checkInComment, unitOfWork, author);
+            CheckInDraft(draftRevision, fileType, postedFile.InputStream, checkInComment, author);
         }
 
         /// <summary>
@@ -372,9 +377,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="fileType">The type of file to be check in.</param>
         /// <param name="fileStream">The stream containing the files contents.</param>
         /// <param name="checkInComment">Comment to check the file in with.</param>
-        /// <param name="unitOfWork">Unit of Work for data access.</param>
         /// <param name="author">The user performing the check in.</param>
-        public void CheckInDraft(Revision draftRevision, FileType fileType, Stream fileStream, string checkInComment, UnitOfWork unitOfWork, SystemUser author)
+        public void CheckInDraft(Revision draftRevision, FileType fileType, Stream fileStream, string checkInComment, SystemUser author)
         {
             try
             {
@@ -386,14 +390,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
             catch (RevisionFileNotFoundException)
             {
-                CheckInDraftAndCreateFileModel(draftRevision, fileType, fileStream, checkInComment, unitOfWork, author);
+                CheckInDraftAndCreateFileModel(draftRevision, fileType, fileStream, checkInComment, author);
             }
             catch (ServerException exception)
             {
                 if (exception.ServerErrorCode == SharePointErrorCode.DIRECTORY_NOT_FOUND
                     || exception.ServerErrorCode == SharePointErrorCode.FILE_NOT_FOUND)
                 {
-                    CheckInDraftAndCreateFileModel(draftRevision, fileType, fileStream, checkInComment, unitOfWork, author);
+                    CheckInDraftAndCreateFileModel(draftRevision, fileType, fileStream, checkInComment, author);
                 }
                 else
                 {
@@ -409,15 +413,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="fileType">The file type being checked in.</param>
         /// <param name="fileStream">The stream of the file to check in.</param>
         /// <param name="checkInComment">Comment to check in with.</param>
-        /// <param name="unitOfWork">Unit of Work for accessing data.</param>
         /// <param name="author">User performing the check in.</param>
         private void CheckInDraftAndCreateFileModel(Revision draftRevision, FileType fileType, Stream fileStream, string checkInComment,
-            UnitOfWork unitOfWork, SystemUser author)
+            SystemUser author)
         {
             CheckInNewDraftFile(draftRevision, fileStream, fileType, checkInComment);
             var cmsFile = new File(draftRevision.DocumentNumberForRevision, fileType, author.CmsUser);
             draftRevision.AttachFile(cmsFile);
-            unitOfWork.GetRepository<Revision>().Save(draftRevision);
+            m_unitOfWork.GetRepository<Revision>().Save(draftRevision);
         }
 
         private void CheckInNewDraftFile(Revision draftRevision, Stream fileStream, FileType fileType, string checkInComment)
