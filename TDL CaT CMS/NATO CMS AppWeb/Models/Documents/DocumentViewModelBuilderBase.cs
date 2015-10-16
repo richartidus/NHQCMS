@@ -7,7 +7,6 @@ using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.PermissionService;
@@ -422,8 +421,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         private void AddCollaboratorsToViewModel(Revision draftRevision, DocumentsDraftViewModel draftViewModel)
         {
-            var collaborationRepository = m_unitOfWork.GetRepository<DocumentCollaboration>();
-            var collaboration = collaborationRepository.GetActiveCollaborationForRevision(draftRevision);
+            var collaboration = draftRevision.ActiveCollaboration;
 
             foreach (var collaborator in collaboration.Collaborators)
             {
