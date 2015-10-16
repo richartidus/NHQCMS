@@ -29,6 +29,7 @@ using Group = Nato.Cms.Models.Domain.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -676,10 +677,6 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var requestedDocument = GetRepository<Document>().Get(id);
-
-                m_documentPermissionService.RequiresDocumentPermissionFromProperty(
-                    requestedDocument, document => document.ViewDraftPermission);
-
                 var revision = requestedDocument.GetUnpublishedRevision();
 
                 if (revision == null)
@@ -687,9 +684,9 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new Exception("No draft revision.");
                 }
 
-                if (!DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, requestedDocument.Originator))
+                if (!m_documentPermissionService.CanViewDraft(requestedDocument))
                 {
-                    throw new UnauthorizedAccessException("User does not have the correct permissions to download the draft.");
+                    throw new MissingPermissionException("User does not have permission to view draft of document ID: " + id);
                 }
 
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
