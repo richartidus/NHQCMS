@@ -66,6 +66,7 @@
   </Choose>
   <ItemGroup>
     <Compile Include="ConfigurationItemEdition_Tests.cs" />
+    <Compile Include="DocumentsServiceBase.cs" />
     <Compile Include="DocumentTests.cs" />
     <Compile Include="DocumentVotingLinkTests.cs" />
     <Compile Include="Group_Tests.cs" />
@@ -110,9 +111,17 @@
     <Compile Include="VotingPeriodTests.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
+      <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>
+      <Name>Nato.Cms.Common</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Domain.Repositories.csproj">
       <Project>{D89E4B3C-73EA-450F-A217-B271F1BA80D2}</Project>
       <Name>Nato.Cms.Domain.Repositories</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Domain.Services\Nato.Cms.Domain.Services.csproj">
+      <Project>{bc9368d2-4c87-46b8-afaa-44fedb78e3a7}</Project>
+      <Name>Nato.Cms.Domain.Services</Name>
     </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Models.Domain\Nato.Cms.Models.Domain.csproj">
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
