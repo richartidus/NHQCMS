@@ -337,8 +337,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     documentCollaboration.Revision.SetToDraft();
                     documentCollaboration.EndDate = DateTime.UtcNow;
                     collaborationRepository.Save(documentCollaboration);
-                    transaction.Commit();
                     SendStopCollaborationNotificationsToCollaborators(documentCollaboration);
+                    transaction.Commit();                    
                 }
                 catch (Exception exception)
                 {
