@@ -1,14 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Nato.Cms.Common.Logging;
+using System.Linq.Expressions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.Data;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Models.Domain.Tests;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
@@ -16,125 +15,8 @@ namespace Nato.Cms.Domain.Services.Tests
     /// Tests for the document service class
     /// </summary>
     [TestClass]
-    public class DocumentsServiceTests
+    public class DocumentsServiceTests : DocumentsServiceBase
     {
-
-        /// <summary>
-        /// Common end date for use in tests
-        /// </summary>
-        private DateTime EndDateForCollaboration { get; set; }
-
-        /// <summary>
-        /// Common revision for use in tests
-        /// </summary>
-        private Revision Revision { get; set; }
-
-        /// <summary>
-        /// Common documents service for use in tests
-        /// </summary>
-        private DocumentsService DocumentsService { get; set; }
-
-        /// <summary>
-        /// Mock notification service for use in tests
-        /// </summary>
-        private Mock<INotificationService> MockNotificationService { get; set; }
-
-        /// <summary>
-        /// Collaborators to use in test
-        /// </summary>
-        private ICollection<Collaborator> Collaborators { get; set; }
-
-        /// <summary>
-        /// Document collaboration mock used by the document service.
-        /// </summary>
-        private Mock<GenericRepository<DocumentCollaboration>> MockDocumentCollaborationRepository { get; set; }
-
-        /// <summary>
-        /// Initialise tests
-        /// </summary>
-        [TestInitialize]
-        public void InitaliseTestObjects()
-        {
-            EndDateForCollaboration = DateTime.UtcNow.AddDays(2);
-            SetUpRevision();
-            SetUpCollaborators();
-            SetUpMockCollaborationRepository();
-            SetUpDocumentService();
-        }
-
-        /// <summary>
-        /// Setsup the collaborators for the tests
-        /// </summary>
-        private void SetUpCollaborators()
-        {
-            Collaborators = new List<Collaborator>()
-            {
-                CreateCollaborator(1, "Simon", "Green", CollaborationRight.Read),
-            };
-        }
-
-        /// <summary>
-        /// Sets up the revision for tests
-        /// </summary>
-        private void SetUpRevision()
-        {
-            var revisionMock = RevisionModels.GetValidRevisionMock();
-            revisionMock.Setup(r => r.Document)
-                .Returns(new Paper("TDL-GBR-M13-IP03", null, null, 1)
-                {Title = "Wind and the Willows"});
-            Revision = revisionMock.Object;
-            Revision.SetToDraft();
-        }
-
-        /// <summary>
-        /// Sets up mock collaboration repository for use in tests
-        /// </summary>
-        private void SetUpMockCollaborationRepository()
-        {
-            var mockDbTransaction = new Mock<ITransaction>();
-            mockDbTransaction.Setup(t => t.Commit());
-            mockDbTransaction.Setup(t => t.Rollback());
-            MockDocumentCollaborationRepository = new Mock<GenericRepository<DocumentCollaboration>>();
-            MockDocumentCollaborationRepository.Setup(service => service.BeginTransaction())
-                .Returns(mockDbTransaction.Object);
-            MockDocumentCollaborationRepository.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()));
-        }
-
-        /// <summary>
-        /// Sets up the document service for use in tests
-        /// </summary>
-        private void SetUpDocumentService()
-        {
-            var unitOfWorkMock = new Mock<UnitOfWork>();
-            unitOfWorkMock.Setup(unitOfWork => unitOfWork.GetRepository<DocumentCollaboration>())
-                .Returns(MockDocumentCollaborationRepository.Object);
-
-            MockNotificationService = new Mock<INotificationService>();
-
-            MockNotificationService.Setup(
-                service => service.SendNotification(It.IsAny<User>(), It.IsAny<Group>(), It.IsAny<Notification.Categories>(),
-                    It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()));
-
-            var mockLogger = new Mock<ILogger>();
-            DocumentsService = new DocumentsService(unitOfWorkMock.Object, MockNotificationService.Object, mockLogger.Object);
-        }
-
-        /// <summary>
-        /// Factory method to create a collaborator for use in tests
-        /// </summary>
-        /// <param name="firstName"></param>
-        /// <param name="surname"></param>
-        /// <param name="right"></param>
-        /// <returns></returns>
-        private Collaborator CreateCollaborator(int id, string firstName, string surname, CollaborationRight right)
-        {
-            return new Collaborator(new User(id)
-            {
-                FirstName = firstName,
-                LastName = surname
-            }, right);
-        }
-
         /// <summary>
         /// Ensure that the collaboration object constructed by the service has set the collaboration to end at the end of the day
         /// </summary>
@@ -340,6 +222,118 @@ namespace Nato.Cms.Domain.Services.Tests
             DocumentsService.StartCollaboration(EndDateForCollaboration, Revision, Collaborators);
 
             Assert.AreEqual(Collaborators.Count(), notificationCallCount);
+        }
+
+        /// <summary>
+        /// Ensure that Revisions that are elapsed are set back to Draft
+        /// </summary>
+        [TestMethod]
+        public void EndElapsedCollaboration_SetRevisionStatus_SetToDraft()
+        {
+            // Revision is set to UnderCollaboration here.
+            var expiredCollaborations = GetExpiredCollaborations();
+
+            MockDocumentCollaborationRepository.Setup(
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                .Returns(expiredCollaborations);
+
+            DocumentsService.EndElapsedCollaborations();
+
+            Assert.AreEqual(RevisionStatus.Draft, expiredCollaborations.First().Revision.Status);
+        }
+
+        /// <summary>
+        /// Ensure the save method is called for <see cref="DocumentCollaboration"/> when removing elapsed collaborations
+        /// </summary>
+        [TestMethod]
+        public void EndElapsedCollaborations_SavesInDatabase_SaveIsCalled()
+        {
+            var saveMethodCalled = false;
+
+            var expiredCollaborations = GetExpiredCollaborations();
+
+            MockDocumentCollaborationRepository.Setup(
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                .Returns(expiredCollaborations);
+
+            MockDocumentCollaborationRepository.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()))
+                .Callback(() => saveMethodCalled = true);
+
+            DocumentsService.EndElapsedCollaborations();
+
+            Assert.IsTrue(saveMethodCalled);
+        }
+
+        /// <summary>
+        /// If the Save method throws an Exception, then this should be re-thrown after being handled
+        /// </summary>
+        [TestMethod]
+        public void EndElapsedCollaborations_HandlesDatabaseException_ExceptionIsThrown()
+        {
+            var expiredCollaborations = GetExpiredCollaborations();
+
+            MockDocumentCollaborationRepository.Setup(
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                .Returns(expiredCollaborations);
+
+            MockDocumentCollaborationRepository.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()))
+                .Throws(new ApplicationException("Generic Test Exception"));
+
+            try
+            {
+                DocumentsService.EndElapsedCollaborations();
+                Assert.Fail("EndCollaborations method does not handle Exceptions");
+            }
+            catch (ApplicationException)
+            {
+                // Nothing to do here, expected behavior was observed
+            }
+        }
+
+        /// <summary>
+        /// Ensure notification is sent to the collaborator with correct text
+        /// </summary>
+        [TestMethod]
+        public void EndElapsedCollaborations_NotificationSentToCollaborators_CorrectCallToSendNotificationMade()
+        {
+            var sendNotificationCollaboratorCalled = false;
+            var expiredCollaborations = GetExpiredCollaborations();
+
+            MockDocumentCollaborationRepository.Setup(
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                .Returns(expiredCollaborations);
+
+            MockNotificationService.Setup(
+                service =>
+                    service.SendNotification(It.IsAny<User>(), It.IsAny<Group>(), It.IsAny<Notification.Categories>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()))
+                    .Callback(() => sendNotificationCollaboratorCalled = true);
+
+            DocumentsService.EndElapsedCollaborations();
+
+            Assert.IsTrue(sendNotificationCollaboratorCalled);
+        }
+
+        /// <summary>
+
+        /// </summary>
+        [TestMethod]
+        public void EndElapsedCollaborations_NotificationSentToCollaborators_OnlySendsEmailOnce()
+        {
+            var sendNotificationCollaboratorCalled = 0;
+            var expiredCollaborations = GetExpiredCollaborations();
+
+            MockDocumentCollaborationRepository.Setup(
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                .Returns(expiredCollaborations);
+
+            MockNotificationService.Setup(
+                service =>
+                    service.SendNotification(It.IsAny<User>(), It.IsAny<Group>(), It.IsAny<Notification.Categories>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()))
+                    .Callback(() => sendNotificationCollaboratorCalled ++);
+
+            DocumentsService.EndElapsedCollaborations();
+
+            Assert.IsTrue(sendNotificationCollaboratorCalled == 1);
         }
 
     }
