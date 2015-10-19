@@ -5,9 +5,7 @@ using System.Linq.Expressions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Models.Domain.Tests;
-using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
@@ -314,7 +312,7 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-
+        /// Check that only one email is sent to each collaborator per document that is under collaboration
         /// </summary>
         [TestMethod]
         public void EndElapsedCollaborations_NotificationSentToCollaborators_OnlySendsEmailOnce()
@@ -334,6 +332,29 @@ namespace Nato.Cms.Domain.Services.Tests
             DocumentsService.EndElapsedCollaborations();
 
             Assert.IsTrue(sendNotificationCollaboratorCalled == 1);
+        }
+
+        /// <summary>
+        /// Ensure that the super users are sent a notification message when the end collaboration fails.
+        /// </summary>
+        [TestMethod]
+        public void EndElaspsedCollaborations_ProcessFails_SendsEmailToSuperUsers()
+        {
+            var sendCollaborationFailedCalled = 0;
+
+            // Throws some unexpected error
+            MockDocumentCollaborationRepository.Setup(
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                .Throws(new NullReferenceException());
+
+            MockNotificationService.Setup(
+                service =>
+                    service.SendNotification(It.IsAny<User>(), It.IsAny<Group>(), It.IsAny<Notification.Categories>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()))
+                    .Callback(() => sendCollaborationFailedCalled++);
+
+            DocumentsService.EndElapsedCollaborations();
+
+            Assert.AreEqual(1, sendCollaborationFailedCalled);
         }
 
     }

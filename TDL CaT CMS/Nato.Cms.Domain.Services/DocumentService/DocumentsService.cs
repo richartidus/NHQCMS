@@ -314,12 +314,31 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         public void EndElapsedCollaborations()
         {
-            var documentCollaboration = GetRepository<DocumentCollaboration>().Get(dc => dc.TargetEndDate < DateTime.UtcNow
-                && dc.EndDate == null);
-
-            foreach (var collaboration in documentCollaboration)
+            try
             {
-                EndCollaboration(collaboration);
+                var documentCollaboration =
+                    GetRepository<DocumentCollaboration>().Get(dc => dc.TargetEndDate < DateTime.UtcNow && dc.EndDate == null);
+
+                foreach (var collaboration in documentCollaboration)
+                {
+                    EndCollaboration(collaboration);
+                }
+            }
+            catch (Exception)
+            {
+                AlertSuperUsersOfFailure();
+                throw;
+            }
+        }
+
+        private void AlertSuperUsersOfFailure()
+        {
+            var superUsers = GetRepository<User>().Get(u => u.SuperUser);
+
+            foreach (var superUser in superUsers)
+            {
+
+                m_notificationService.SendNotification(superUser, )
             }
         }
 
@@ -338,7 +357,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     documentCollaboration.EndDate = DateTime.UtcNow;
                     collaborationRepository.Save(documentCollaboration);
                     SendStopCollaborationNotificationsToCollaborators(documentCollaboration);
-                    transaction.Commit();                    
+                    transaction.Commit();
                 }
                 catch (Exception exception)
                 {
