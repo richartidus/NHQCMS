@@ -5,6 +5,7 @@ using System.Linq.Expressions;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
@@ -150,12 +151,20 @@ namespace Nato.Cms.Domain.Services.PermissionService
         {
             var userCanViewDraft = false;
 
-            if (documentWithDraft.UserCanWorkWithDrafts(m_user.CmsUser)
-                && HasDocumentPermissionFromProperty(documentWithDraft, document => document.ViewDraftPermission))
+            try
             {
-                userCanViewDraft = true;
+                if (documentWithDraft.UserCanWorkWithDrafts(m_user.CmsUser)
+                    && HasDocumentPermissionFromProperty(documentWithDraft, document => document.ViewDraftPermission))
+                {
+                    userCanViewDraft = true;
+                }
             }
-            else if (UserIsDraftCollaborator(documentWithDraft))
+            catch (GroupAccountNotFoundException)
+            {
+                // User doesn't have group account, so permission check failed on group permissions
+            }
+
+            if (UserIsDraftCollaborator(documentWithDraft))
             {
                 userCanViewDraft = true;
             }
@@ -194,12 +203,21 @@ namespace Nato.Cms.Domain.Services.PermissionService
         {
             var userCanEditDraft = false;
 
-            if (documentWithDraft.UserCanWorkWithDrafts(m_user.CmsUser)
-                && HasDocumentPermissionFromProperty(documentWithDraft, document => document.CheckOutInDraftPermission))
+            try
             {
-                userCanEditDraft = true;
+                if (documentWithDraft.UserCanWorkWithDrafts(m_user.CmsUser)
+                    &&
+                    HasDocumentPermissionFromProperty(documentWithDraft, document => document.CheckOutInDraftPermission))
+                {
+                    userCanEditDraft = true;
+                }
             }
-            else if (UserIsDraftCollaborator(documentWithDraft))
+            catch (GroupAccountNotFoundException)
+            {
+                // User doesn't have group account, so permission check failed on group permissions
+            }
+            
+            if (UserIsDraftCollaborator(documentWithDraft))
             {
                 userCanEditDraft = GetActiveCollaboratorsForDocument(documentWithDraft).Any(collaborator =>
                     collaborator.User.Id == m_user.CmsUser.Id
