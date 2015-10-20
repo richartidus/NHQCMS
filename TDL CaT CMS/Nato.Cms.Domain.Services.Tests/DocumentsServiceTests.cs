@@ -7,6 +7,7 @@ using Moq;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Models.Domain.Tests;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
@@ -288,5 +289,52 @@ namespace Nato.Cms.Domain.Services.Tests
                 // Nothing to do here, expected behavior was observed
             }
         }
+
+        /// <summary>
+        /// Ensure notification is sent to the collaborator with correct text
+        /// </summary>
+        [TestMethod]
+        public void EndElapsedCollaborations_NotificationSentToCollaborators_CorrectCallToSendNotificationMade()
+        {
+            var sendNotificationCollaboratorCalled = false;
+            var expiredCollaborations = GetExpiredCollaborations();
+
+            MockDocumentCollaborationRepository.Setup(
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                .Returns(expiredCollaborations);
+
+            MockNotificationService.Setup(
+                service =>
+                    service.SendNotification(It.IsAny<User>(), It.IsAny<Group>(), It.IsAny<Notification.Categories>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()))
+                    .Callback(() => sendNotificationCollaboratorCalled = true);
+
+            DocumentsService.EndElapsedCollaborations();
+
+            Assert.IsTrue(sendNotificationCollaboratorCalled);
+        }
+
+        /// <summary>
+
+        /// </summary>
+        [TestMethod]
+        public void EndElapsedCollaborations_NotificationSentToCollaborators_OnlySendsEmailOnce()
+        {
+            var sendNotificationCollaboratorCalled = 0;
+            var expiredCollaborations = GetExpiredCollaborations();
+
+            MockDocumentCollaborationRepository.Setup(
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                .Returns(expiredCollaborations);
+
+            MockNotificationService.Setup(
+                service =>
+                    service.SendNotification(It.IsAny<User>(), It.IsAny<Group>(), It.IsAny<Notification.Categories>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()))
+                    .Callback(() => sendNotificationCollaboratorCalled ++);
+
+            DocumentsService.EndElapsedCollaborations();
+
+            Assert.IsTrue(sendNotificationCollaboratorCalled == 1);
+        }
+
     }
 }

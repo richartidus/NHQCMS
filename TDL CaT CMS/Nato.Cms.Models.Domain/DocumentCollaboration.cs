@@ -1,8 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -17,7 +14,7 @@ namespace Nato.Cms.Models.Domain
         public DateTime TargetEndDate { get; private set; }
 
         /// <summary>
-        /// Date when collaboration ended
+        /// Date when collaboration ends
         /// </summary>
         public DateTime? EndDate { get; set; }
 

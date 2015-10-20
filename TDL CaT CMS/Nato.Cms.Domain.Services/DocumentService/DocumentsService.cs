@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Net.Mail;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
@@ -32,7 +33,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_unitOfWork = unitOfWork;
             m_proposalNumberBuilder = new ChangeProposalNumberBuilder(unitOfWork);
             m_logger = logger;
-
         }
 
         /// <summary>
@@ -337,7 +337,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     documentCollaboration.Revision.SetToDraft();
                     documentCollaboration.EndDate = DateTime.UtcNow;
                     collaborationRepository.Save(documentCollaboration);
-                    transaction.Commit();
+                    SendStopCollaborationNotificationsToCollaborators(documentCollaboration);
+                    transaction.Commit();                    
                 }
                 catch (Exception exception)
                 {
@@ -387,7 +388,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 try
                 {
                     collaborationRepository.Save(collaboration);
-                    SendNotificationsToCollaborators(collaboration);
+                    SendStartCollaborationNotificationsToCollaborators(collaboration);
                     transaction.Commit();
                 }
                 catch (SmtpException smtpException)
@@ -407,7 +408,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Sends a notification to each of the collaborators of a document
         /// </summary>
         /// <param name="collaboration"></param>
-        private void SendNotificationsToCollaborators(DocumentCollaboration collaboration)
+        private void SendStartCollaborationNotificationsToCollaborators(DocumentCollaboration collaboration)
         {
             foreach (var collaborator in collaboration.Collaborators)
             {
@@ -416,6 +417,23 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         @"You've been invited to collaborate on document: {0}. Collaboration on this document will end on the {1}. You have been allocated {2} access to the document.",
                         collaboration.Revision.Document.DocumentNumber, collaboration.TargetEndDate.ToLongDateString(),
                         GetDisplayTextForCollaborationRight(collaborator.CollaborationRight));
+
+                m_notificationService.SendNotification(collaborator.User, collaboration.Revision.Meeting.Group,
+                    Notification.Categories.Action,
+                    notificationMessage, "Documents", "Document", collaboration.Revision.Document.Id);
+            }
+        }
+
+
+        private void SendStopCollaborationNotificationsToCollaborators(DocumentCollaboration collaboration)
+        {
+            foreach (var collaborator in collaboration.Collaborators)
+            {
+                string notificationMessage =
+                    String.Format(
+                        @"Collaboration on document: {0} has ended. Collaboration on document has ended for the following reason: {1}",
+                        collaboration.Revision.Document.DocumentNumber,
+                        EnumHelper.GetValueDisplayName<CollaborationTermination>(CollaborationTermination.TimeExpired));
 
                 m_notificationService.SendNotification(collaborator.User, collaboration.Revision.Meeting.Group,
                     Notification.Categories.Action,
