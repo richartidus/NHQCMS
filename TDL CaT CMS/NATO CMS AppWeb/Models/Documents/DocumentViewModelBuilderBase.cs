@@ -13,6 +13,7 @@ using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using SharePointFile = Microsoft.SharePoint.Client.File;
@@ -317,6 +318,33 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
+        /// Gets the collaboration right required to use a specific draft button.
+        /// </summary>
+        /// <param name="button">The button to get the collaboration rights of.</param>
+        /// <returns>Collaboration right required to use a button.</returns>
+        private CollaborationRight GetCollaboratorRightForButton(DocumentDraftButtons button)
+        {
+            var buttonCollaborationRight = CollaborationRight.Read;
+
+            switch (button)
+            {
+                case DocumentDraftButtons.CheckIn:
+                case DocumentDraftButtons.CheckOut:
+                case DocumentDraftButtons.DiscardCheckOut:
+                case DocumentDraftButtons.Edit:
+                    buttonCollaborationRight = CollaborationRight.ReadWrite;
+                    break;
+                case DocumentDraftButtons.View:
+                    buttonCollaborationRight = CollaborationRight.Read;
+                    break;
+                default:
+                    throw new ArgumentException("Draft button permission not implemented for collaboration rights check.");
+            }
+
+            return buttonCollaborationRight;
+        }
+
+        /// <summary>
         /// Returns the button if the user the builder is for has permission to use the button.
         /// </summary>
         /// <param name="button">The button the user needs permission to use.</param>
@@ -325,11 +353,26 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             var buttonBeingChecked = DocumentDraftButtons.None;
 
-            var userAccountForDocument = m_User.GetAccountForGroup(m_Document.SubmittedTo());
-
-            if (m_permissionChecker.HasPermission(userAccountForDocument, GetPermissionForButton(button)))
+            try
             {
-                buttonBeingChecked = button;
+                var userAccountForDocument = m_User.GetAccountForGroup(m_Document.SubmittedTo());
+
+                if (m_permissionChecker.HasPermission(userAccountForDocument, GetPermissionForButton(button)))
+                {
+                    buttonBeingChecked = button;
+                }
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                var usersCollaborationRight = m_Document.GetUnpublishedRevision().ActiveCollaboration.Collaborators
+                    .First(collaborator => collaborator.User.Id == m_User.CmsUser.Id).CollaborationRight;
+                var requiredCollaborationPermission = GetCollaboratorRightForButton(button);
+
+                if (usersCollaborationRight == requiredCollaborationPermission ||
+                    (usersCollaborationRight == CollaborationRight.ReadWrite && requiredCollaborationPermission == CollaborationRight.Read))
+                {
+                    buttonBeingChecked = button;
+                }
             }
 
             return buttonBeingChecked;
@@ -410,12 +453,22 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>Result of query</returns>
         private bool UserCanPublishDocument(Revision draftRevision, CheckOutType fileCheckOutStatus)
         {
-            var userAccount = m_User.GetAccountForGroup(draftRevision.Meeting.Group);
+            var documentStatusValid = draftRevision.Status == RevisionStatus.Draft &&
+                                      fileCheckOutStatus == CheckOutType.None;
+            var userValid = false;
+            try
+            {
+                var userAccount = m_User.GetAccountForGroup(draftRevision.Meeting.Group);
+                userValid = m_User.ParticipatingEntity.Id == draftRevision.Document.Originator.Id
+                    && m_permissionChecker.HasPermission(userAccount, draftRevision.Document.PublishRejectPermission);
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                userValid = m_Document.GetUnpublishedRevision().ActiveCollaboration.Collaborators
+                    .Any(collaborator => collaborator.User.Id == m_User.CmsUser.Id);
+            }
 
-            return draftRevision.Status == RevisionStatus.Draft
-                && m_User.ParticipatingEntity.Id == draftRevision.Document.Originator.Id
-                   && fileCheckOutStatus == CheckOutType.None
-                   && m_permissionChecker.HasPermission(userAccount, draftRevision.Document.PublishRejectPermission);
+            return documentStatusValid && userValid;
         }
 
         private void AddCollaboratorsToViewModel(Revision draftRevision, DocumentsDraftViewModel draftViewModel)
@@ -440,7 +493,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
 
             m_ViewModel.IsFromOriginator = m_User.CmsUser.GetParticipatingEntity().Id == m_Document.Originator.Id;
-            m_ViewModel.IsGroupManager = m_User.GetRoleInGroup(m_latestRevision.Meeting.Group) == Role.GroupManager;
+            m_ViewModel.IsGroupManager = !m_User.GetGroupsWithRole(Role.GroupManager).Contains(m_latestRevision.Meeting.Group);
         }
 
         private void AddRevisionsToViewModel()
