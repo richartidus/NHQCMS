@@ -117,8 +117,15 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return Collaborations.FirstOrDefault(collaboration =>
+                var activeCollaboration = default(DocumentCollaboration);
+
+                if (Collaborations != null)
+                {
+                    activeCollaboration = Collaborations.FirstOrDefault(collaboration =>
                     collaboration.TargetEndDate.Date >= DateTime.UtcNow.Date);
+                }
+
+                return activeCollaboration;
             }
         }
 
