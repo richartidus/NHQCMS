@@ -135,7 +135,6 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 DocumentId = m_Document.Id,
                 RevisionStatus = draftRevision.Status,
-                UsersRole = m_User.GetRoleInGroup(m_latestRevision.Meeting.Group),
                 UserCanStartCollaborationOnDocument = m_User.CanCollaborateOnDocument(m_Document),
                 DraftButtons = GetDraftButtons(),
                 SharePointFileExists = SharePointDraftExists()
