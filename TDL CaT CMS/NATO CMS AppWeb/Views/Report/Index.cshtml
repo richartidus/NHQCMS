@@ -2351,16 +2351,24 @@
 
         $("#addActionItemForm").on("click", "#addNationToIncludedActionees", function (e) {
             e.preventDefault();
-            if ($("#selectFromActionees option:selected")[0] != null) {
-                $("#selectActionees")[0].options.add($("#selectFromActionees option:selected")[0]);
+            var selected = document.getElementById("selectFromActionees");
+            if (selected != null) {
+                var selectedActionee = document.getElementById("selectActionees");
+                var actionee = $("#selectFromActionees option:selected")[0];
+                selectedActionee.add(new Option(actionee.text, actionee.value));
+                $("#selectFromActionees option:selected").first().remove();
             }
         });
 
 
         $("#addActionItemForm").on("click", "#addNationToExemptActionees", function (e) {
             e.preventDefault();
-            if ($("#selectFromActionees option:selected")[0] != null) {
-                $("#selectExemptions")[0].options.add($("#selectFromActionees option:selected")[0]);
+            var selected = document.getElementById("selectFromActionees");
+            if (selected != null) {
+                var selectedActionee = document.getElementById("selectExemptions");
+                var actionee = $("#selectFromActionees option:selected")[0];
+                selectedActionee.add(new Option(actionee.text, actionee.value));
+                $("#selectFromActionees option:selected").first().remove();
             }
         });
 
