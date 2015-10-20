@@ -491,9 +491,26 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         private void AddUserInformationToViewModel()
         {
-
+            m_ViewModel.IsCollaborator = UserIsCollaborator();
             m_ViewModel.IsFromOriginator = m_User.CmsUser.GetParticipatingEntity().Id == m_Document.Originator.Id;
             m_ViewModel.IsGroupManager = !m_User.GetGroupsWithRole(Role.GroupManager).Contains(m_latestRevision.Meeting.Group);
+        }
+
+        /// <summary>
+        /// If the current user is a collaborator on the document if there is a draft.
+        /// </summary>
+        /// <returns>True if the user is a collaborator, false otherwise.</returns>
+        private bool UserIsCollaborator()
+        {
+            var isCollaborator = false;
+
+            if (m_Document.GetUnpublishedRevision() != null && m_Document.GetUnpublishedRevision().ActiveCollaboration != null)
+            {
+                var revisionPermissionService = new RevisionPermissionService(m_Document.GetUnpublishedRevision(), m_User);
+                isCollaborator = revisionPermissionService.UserIsActiveCollaborator();
+            }
+
+            return isCollaborator;
         }
 
         private void AddRevisionsToViewModel()

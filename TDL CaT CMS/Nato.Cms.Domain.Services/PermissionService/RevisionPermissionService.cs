@@ -54,7 +54,7 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// Checks to see if the user the service is for is an active collaborator on the revision.
         /// </summary>
         /// <returns>True if the user is a collaborator, false otherwise.</returns>
-        private bool UserIsActiveCollaborator()
+        public bool UserIsActiveCollaborator()
         {
             return m_revision.ActiveCollaboration != null &&
                 m_revision.ActiveCollaboration.Collaborators.Any(collaborator => collaborator.User.Id == m_user.CmsUser.Id);
