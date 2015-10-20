@@ -2122,8 +2122,8 @@
                 Edited: isEdited,
                 All: $('#allNationsSCs').prop('checked'),
                 AgendaItemId: $('select[id="dropDownAgenda"]').val(),
-                OpenClosed: $('#openClosed :selected').val()
-            };
+                OpenClosed: $('#openClosed').val()
+        };
             $.post('@Url.Action("SaveActionItem", "ActionItem")', data, function (response) {
                 $(".actionItemHideable").show();
                 $('.close').click();
