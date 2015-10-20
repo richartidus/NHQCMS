@@ -2023,11 +2023,12 @@
         function ExemptActionee() {
             //Move Actionee to the Exemptions Box
             //Add to exemptions list
-            if ($("#selectActionees option:selected")[0] != null) {
-                $("#selectExemptions")[0].options.add($("#selectActionees option:selected")[0]);
+            var actionee = $("#selectActionees option:selected")[0];
+            if (actionee != null) {
+                var selectActionees = document.getElementById("selectExemptions");
+                selectActionees.add(new Option(actionee.text, actionee.value));
+                $("#selectActionees option:selected").first().remove();
             }
-            //Remove from actionees list
-            //$("#SelectActionees option:selected").remove();
             sortActionableNations();
         }
 
@@ -2037,10 +2038,12 @@
         }
 
         function AddActionee() {
-
             //Move from exemptions and place in actionnee box
-            if ($("#selectExemptions option:selected")[0] != null) {
-                $("#selectActionees")[0].options.add($("#selectExemptions option:selected")[0]);
+            var actionee = $("#selectExemptions option:selected")[0];
+            if (actionee != null) {
+                var selectActionees = document.getElementById("selectActionees");
+                selectActionees.add(new Option(actionee.text, actionee.value));
+                $("#selectExemptions option:selected").first().remove();
             }
             sortActionableNations();
         }
