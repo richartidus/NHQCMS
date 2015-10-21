@@ -663,7 +663,7 @@
         <!--======================================================================================-->
         <!--            Contains all the DOM elements to do with the Action Items.                -->
         <!------------------------------------------------------------------------------------------>
-        <div class="panel panel-success" id="reportActions">
+        <div class="panel panel-success" id="reportActionItems">
             <div class="panel-heading">
                 <h3 class="panel-title">Action Items</h3>
             </div>
@@ -1206,8 +1206,7 @@
                         $("#dropDownAgenda").hide();
                         $("#ReferenceView").hide();
                         $("#reportActions").hide();
-                        $("#reportActions").hide();
-
+                        $("#reportActionItems").hide();
                     }
                 },
                 fail: function (response) {
@@ -1219,6 +1218,7 @@
 
         function EnableActionItems() {
             $("#reportActions").show();
+            $("#reportActionItems").show();
             GetActionItems('@Model.MeetingId', $('select[id="dropDownAgenda"]').val());
         };
 
