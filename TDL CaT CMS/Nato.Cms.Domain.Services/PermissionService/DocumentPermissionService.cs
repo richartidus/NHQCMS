@@ -191,7 +191,15 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// <returns>Enumerable of collaborators that are associated with the active collaborators of the draft.</returns>
         private IEnumerable<Collaborator> GetActiveCollaboratorsForDocument(Document documentWithDraft)
         {
-            return documentWithDraft.GetUnpublishedRevision().ActiveCollaboration.Collaborators;
+            var activeCollaborators = new List<Collaborator>();
+
+            var activeCollaboration = documentWithDraft.GetUnpublishedRevision().ActiveCollaboration;
+            if (activeCollaboration != null)
+            {
+                activeCollaborators = activeCollaboration.Collaborators.ToList();
+            }
+
+            return activeCollaborators;
         }
 
         /// <summary>
