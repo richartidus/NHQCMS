@@ -91,24 +91,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures a missing rank when the Military status is chosen marks model as invalid.
-        /// </summary>
-        [TestMethod]
-        public void RequireRankOnMilitary_Test()
-        {
-            var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
-            invalidModel.Status = User.Statuses.Military;
-            invalidModel.RankId = null;
-            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
-
-            var result = validator.Validate();
-
-            Assert.IsFalse(result.IsValid);
-            Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_RANK_REQUIRED));
-        }
-
-        /// <summary>
         /// Ensures a missing title when the Industry status is chosen marks model as invalid.
         /// </summary>
         [TestMethod]
