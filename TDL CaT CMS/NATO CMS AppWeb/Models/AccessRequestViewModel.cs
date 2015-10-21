@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.Models
         /// The status the user belongs to.
         /// </summary>
         [Required]
-        [DisplayName("Status- Mil/Civ/NATO/Industry")]
+        [DisplayName("Working Entity")]
         public User.Statuses? Status { get; set; }
 
         /// <summary>

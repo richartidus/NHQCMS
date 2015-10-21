@@ -16,14 +16,13 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum Statuses
         {
-            Military = 0,
-            Government = 1,
+            National = 1,
             NATO = 2,
             Industry = 3
         }
 
         /// <summary>
-        /// The sub sector the person belongs to. Used when sector is set to Government or NATO.
+        /// The sub sector the person belongs to. Used when sector is set to National or NATO.
         /// </summary>
         public enum SubStatuses
         {
