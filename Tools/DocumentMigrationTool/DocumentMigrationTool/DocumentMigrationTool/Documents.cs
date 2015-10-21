@@ -57,11 +57,14 @@ namespace DocumentMigrationTool
                         m_fileSystemFiles.FirstOrDefault(file => Path.GetFileName(file) == dbFile.FullFileName);
                     if (fileSystemFile != null)
                     {
-                        var fileStream = new FileStream(fileSystemFile, FileMode.Open, FileAccess.Read);
-                        var sharePointDraftCreator = new SharePointDraftCreator(SharePoint.Context, dbFile.Revision,
-                            fileStream, Repositories.GetRepository<FileType>().GetDocx());
+                        using (var fileStream = new FileStream(fileSystemFile, FileMode.Open, FileAccess.Read))
+                        {
+                            var sharePointDraftCreator = new SharePointDraftCreator(SharePoint.Context, dbFile.Revision,
+                                fileStream, Repositories.GetRepository<FileType>().GetDocx());
 
-                        sharePointDraftCreator.SaveDraftAndCheckIn("Migration from CMDB.");
+                            sharePointDraftCreator.SaveDraftAndCheckIn("Migration from CMDB.");
+                        }
+
                         Output.Write("\r--Document uploaded to draft location");
 
                         if (dbFile.Revision.Status == RevisionStatus.Approved)
