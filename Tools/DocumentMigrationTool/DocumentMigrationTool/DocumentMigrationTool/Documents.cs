@@ -82,29 +82,27 @@ namespace DocumentMigrationTool
                             }
                         }
 
-                        Output.Write("\r--Document uploaded to draft location");
-
                         if (dbFile.Revision.Status == RevisionStatus.Approved)
                         {
                             var documentSharePointConnector = new DocumentSharePointConnector(SharePoint.Context, Repositories.UnitOfWork,
                                 new Mock<ILogger>().Object);
                             var publishSharePointFile = documentSharePointConnector.PublishDraft(dbFile.Revision);
-                            Output.Write("\r--Document published to group");
+                            Output.WriteLine("--Document published to group");
 
                             if (WasValidator.CanConvertFile(publishSharePointFile))
                             {
                                 dbFile.Type = Repositories.GetRepository<FileType>().GetPdf();
                                 Repositories.GetRepository<File>().Save(dbFile);
-                                Output.Write("\r--Document converted to PDF");
+                                Output.WriteLine("--Document converted to PDF");
                             }
                             else
                             {
-                                Output.Write("\r--Conversion to PDF not possible for file format");
+                                Output.WriteLine("--Conversion to PDF not possible for file format");
                             }
                         }
                         else
                         {
-                            Output.Write("\r--Document is draft not publishing to group.");
+                            Output.WriteLine("--Document is draft not publishing to group.");
                         }
 
                         m_logDocumentsMigrated.WriteLine("DB File ID: {0} | Filename: {1}", dbFile.Id,
@@ -115,14 +113,14 @@ namespace DocumentMigrationTool
                     }
                     else
                     {
-                        Output.Write("\r--No physical file found.");
+                        Output.WriteLine("--No physical file found.");
                     }
 
                     CheckAndWriteIfFinished();
                 }
                 catch (Exception exception)
                 {
-                    ConsoleHelpers.WriteWarningString(string.Format("\rError migrating DB File ID: {0}\n{1}", dbFile.Id,
+                    ConsoleHelpers.WriteWarningString(string.Format("Error migrating DB File ID: {0}\n{1}", dbFile.Id,
                         exception.Message));
                 }
             }
