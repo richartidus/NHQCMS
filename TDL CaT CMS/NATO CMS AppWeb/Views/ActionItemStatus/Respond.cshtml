@@ -15,7 +15,7 @@ else
 }
 
 <h2>Respond to Action Item @Model.ActionItem.MeetingNumber/@Model.ActionItem.ActionItemNumber</h2>
-@Html.ActionLink("Back", "Index", "ActionItemStatus", new { id = Model.ActionItem.MeetingId }, null)
+@Html.ActionLink("Back", "Index", "ActionItemStatus", new { id = Model.ActionItem.MeetingActionItemRaisedAt.Id }, null)
 <table class="table table-bordered">
     <thead>
         <tr class="active">
