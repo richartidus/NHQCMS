@@ -175,19 +175,23 @@
                             {
                                 if (actionItem.ItemWasAddedAtMeeting(Model.Meeting))
                                 {
-                                    <li>
+                                    <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
                                         <strong>
                                             <s>
-                                                New @Model.Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                                                <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
+                                                    New @Model.Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                                                </a>
                                             </s>
                                         </strong>
                                     </li>
                                 }
                                 else
                                 {
-                                    <li>
+                                    <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
                                         <s>
-                                            @Model.Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                                            <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
+                                                @Model.Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                                            </a>
                                         </s>
                                     </li>
                                 }
@@ -196,16 +200,20 @@
                             {
                                 if (actionItem.ItemWasAddedAtMeeting(Model.Meeting))
                                 {
-                                    <li>
+                                    <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
                                         <strong>
-                                            New @Model.Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                                            <a href="@Url.Action("Index", "ActionItemStatus", new {id = @Model.Meeting.Id})#@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
+                                                New @Model.Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                                            </a>
                                         </strong>
                                     </li>
                                 }
                                 else
                                 {
-                                    <li>
-                                        @Model.Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                                    <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
+                                        <a href="@Url.Action("Index", "ActionItemStatus", new {id = @Model.Meeting.Id})#@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
+                                            @Model.Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                                        </a>
                                     </li>
                                 }
                             }
@@ -216,3 +224,12 @@
         }
     }
 }
+
+
+<script>
+    $(document).ready(function() {
+        var url = window.location.href;
+        var hash = url.substring(url.indexOf("#") + 1);
+        document.getElementById(hash).scrollIntoView(true);
+    });
+</script>
