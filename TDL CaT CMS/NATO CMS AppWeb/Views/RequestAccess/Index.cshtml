@@ -335,10 +335,7 @@
             
             var inputsToRequire = [];
             switch (selectedStatus) {
-                case Enum.Statuses.Military:
-                    inputsToRequire = [rankInput, organisationInput, positionInput, groupInput, userTypeInput];
-                    break;
-                case Enum.Statuses.Government:
+                case Enum.Statuses.National:
                     inputsToRequire = [subStatusInput, organisationInput, groupInput, userTypeInput, positionInput];
                     break;
                 case Enum.Statuses.NATO:
