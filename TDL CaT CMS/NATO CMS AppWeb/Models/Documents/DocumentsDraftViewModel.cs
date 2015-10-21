@@ -52,11 +52,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         public bool UserCanPublishDocument { get; set; }
 
-        /// <summary>
-        /// The users role in the group.
-        /// </summary>
-        public Role UsersRole { get; set; }
-
         public ICollection<CollaboratorViewModel> Collaborators { get; set; }
 
         /// <summary>

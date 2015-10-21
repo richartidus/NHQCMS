@@ -7,6 +7,7 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
@@ -103,18 +104,30 @@ namespace Nato.Cms.App.Web.Controllers
         private SideBarViewModel BuildViewModelForGroup(Group group)
         {
             var currentUser = GetCurrentUser();
+            var currentUserRoleInGroup = default(Role?);
+
+            try
+            {
+                currentUserRoleInGroup = currentUser.GetRoleInGroup(group);
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                //User is not in the group (i.e. they are a collaborator). Leave role in group null.
+            }
+
             var viewModel = new SideBarViewModel
             {
                 GroupId = group.Id,
                 GroupName = group.Name,
                 GroupLogo = "C3_Staff.png",
-                GroupUserRole = currentUser.GetRoleInGroup(group),
+                GroupUserRole = currentUserRoleInGroup,
                 NtdlipActive = false,
                 CanCastVotes = CanCurrentUserCanVote(group),
             };
 
-            if (group.Id.Equals(3))
+            if (group.Id.Equals(3) && viewModel.GroupUserRole != null)
                 viewModel.NtdlipActive = true;
+
             return viewModel;
         }
 
@@ -124,7 +137,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Result of query</returns>
         private bool CanCurrentUserCanVote(Group group)
         {
-            return UserHasGroupPermission(GetCurrentUser(), group, Permission.VotingVoteOnChangeProposals);
+            var userCanVote = false;
+            try
+            {
+                userCanVote = UserHasGroupPermission(GetCurrentUser(), group, Permission.VotingVoteOnChangeProposals);
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                //User is not in the group (i.e. they are a collaborator). Leave can vote false.
+            }
+
+            return userCanVote;
         }
 
         /// <summary>

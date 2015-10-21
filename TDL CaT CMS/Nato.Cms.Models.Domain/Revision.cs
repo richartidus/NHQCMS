@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using DocumentFormat.OpenXml.Bibliography;
 
 namespace Nato.Cms.Models.Domain
@@ -103,6 +105,29 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual Document Document { get; private set; }
 
+        /// <summary>
+        /// All collaborations for this revision.
+        /// </summary>
+        public virtual ICollection<DocumentCollaboration> Collaborations { get; set; }
+
+        /// <summary>
+        /// The active collaboration for the revision (or null if one does not exist).
+        /// </summary>
+        public DocumentCollaboration ActiveCollaboration
+        {
+            get
+            {
+                var activeCollaboration = default(DocumentCollaboration);
+
+                if (Collaborations != null)
+                {
+                    activeCollaboration = Collaborations.FirstOrDefault(collaboration =>
+                    collaboration.TargetEndDate.Date >= DateTime.UtcNow.Date);
+                }
+
+                return activeCollaboration;
+            }
+        }
 
         /// <summary>
         /// Constructor for EF
