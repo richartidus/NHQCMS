@@ -213,11 +213,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// End collaboration on any Documents where the target end date is less than the current date
         /// </summary>
         /// <returns>JSON response containing <see cref="Success"/> and <see cref="Exception"/></returns>
+        [AllowAnonymous]
         public void EndElapsedCollaborations()
         {
             try
             {
-                if (!Request.IsLocal)
+                if (Request.IsLocal)
                 {
                     DocumentsService.EndElapsedCollaborations();
                 }
