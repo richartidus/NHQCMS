@@ -229,7 +229,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 case User.Statuses.Industry:
                     ValidateTitleField();
                     break;
-                case User.Statuses.Government:
+                case User.Statuses.National:
                     ValidateSubStatusField();
                     break;
                 case User.Statuses.NATO:

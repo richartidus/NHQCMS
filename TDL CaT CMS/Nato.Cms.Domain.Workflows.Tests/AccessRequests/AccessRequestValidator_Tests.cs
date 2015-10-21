@@ -147,13 +147,13 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that sub status is required when status is set to Government.
+        /// Ensures that sub status is required when status is set to National.
         /// </summary>
         [TestMethod]
         public void RequireSubStatusOnGovernment_Test()
         {
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
-            invalidModel.Status = User.Statuses.Government;
+            invalidModel.Status = User.Statuses.National;
             invalidModel.SubStatus = null;
             var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
 
