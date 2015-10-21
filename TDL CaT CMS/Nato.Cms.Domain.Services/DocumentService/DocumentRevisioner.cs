@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
-using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService;
@@ -50,7 +49,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_unitOfWork = unitOfWork;
             m_sharePointContext = sharePointContext;
 
-            m_documentSharePointConnector = new DocumentSharePointConnector(m_sharePointContext, logger);
+            m_documentSharePointConnector = new DocumentSharePointConnector(m_sharePointContext, m_unitOfWork, logger);
         }
 
         /// <summary>
@@ -73,7 +72,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     var latestDraftSharePointFile = m_documentSharePointConnector.GetDraftRevisionFile(m_document.GetLatestRevision());
 
                     m_documentSharePointConnector.CheckInDraft(newRevision, GetFileTypeForSharePointFile(latestDraftSharePointFile),
-                        GetStreamOfSharePointFile(latestDraftSharePointFile), "", m_unitOfWork, author);
+                        GetStreamOfSharePointFile(latestDraftSharePointFile), "", author);
 
                     transaction.Commit();
                 }

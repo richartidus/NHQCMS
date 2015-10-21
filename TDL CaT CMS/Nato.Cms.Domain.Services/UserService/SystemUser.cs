@@ -917,12 +917,17 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <returns>Users role in group. Throws exception if the user is not in the group.</returns>
         public Role GetRoleInGroup(Group group)
         {
-            var roleInGroup = m_unitOfWork.GetRepository<Account>().Get().Where(account =>
-                Equals(account.User, m_cmsUser)
-                && account.Status == Account.AccountStatus.Activated
-                && Equals(account.Group, @group)).Select(account => account.Role).First();
+            var groupAccount = m_unitOfWork.GetRepository<Account>().Get()
+                .FirstOrDefault(account => Equals(account.User, m_cmsUser)
+                    && account.Status == Account.AccountStatus.Activated
+                    && Equals(account.Group, @group));
 
-            return roleInGroup;
+            if (groupAccount == null)
+            {
+                throw new GroupAccountNotFoundException(string.Format("Unable to get users role in group {0}; account does not exist.", group.Name));
+            }
+
+            return groupAccount.Role;
         }
 
         /// <summary>
