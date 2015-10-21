@@ -45,7 +45,11 @@ else
                 if (actionItem.MeetingActionItemRaisedAt.Equals(meeting))
                 {
                     <tr>
-                        <td class="col-md-1">@actionItem.MeetingNumber/@actionItem.ActionItemNumber</td>
+                        <td class="col-md-1" id="@actionItem.MeetingNumber@actionItem.ActionItemNumber">
+                            <a href="@Url.Action("RecordOfMeeting", "MeetingDocument", new {id = @Model.MeetingBeingViewed.Id})#@actionItem.MeetingNumber@actionItem.ActionItemNumber">
+                                @actionItem.MeetingNumber/@actionItem.ActionItemNumber
+                            </a>
+                        </td>
                         <td class="col-md-3">@actionItem.ActionItemDescription</td>
                         <td class="col-md-1">
                             <strong>
