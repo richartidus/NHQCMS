@@ -67,7 +67,7 @@ namespace DocumentMigrationTool
 
                         if (dbFile.Revision.Status == RevisionStatus.Approved)
                         {
-                            var documentSharePointConnector = new DocumentSharePointConnector(SharePoint.Context,
+                            var documentSharePointConnector = new DocumentSharePointConnector(SharePoint.Context, Repositories.UnitOfWork,
                                 new Mock<ILogger>().Object);
                             var publishSharePointFile = documentSharePointConnector.PublishDraft(dbFile.Revision);
                             Output.Write("\r--Document published to group");
