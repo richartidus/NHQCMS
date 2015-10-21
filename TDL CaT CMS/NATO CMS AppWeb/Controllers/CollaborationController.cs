@@ -21,7 +21,6 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller responsible for handling requests for document collaboration
     /// </summary>
-    [AllowAnonymous]
     public class CollaborationController : CmsController
     {
         /// <summary>
