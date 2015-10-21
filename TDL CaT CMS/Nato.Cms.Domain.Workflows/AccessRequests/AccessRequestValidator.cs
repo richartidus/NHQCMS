@@ -223,9 +223,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             switch (m_accessRequest.Status)
             {
-                case User.Statuses.Military:
-                    ValidateRankField();
-                    break;
                 case User.Statuses.Industry:
                     ValidateTitleField();
                     break;
