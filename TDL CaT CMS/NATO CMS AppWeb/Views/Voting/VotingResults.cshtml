@@ -1,0 +1,59 @@
+@using Nato.Cms.App.Web.Models
+@model VotingResultsViewModel
+           
+@{
+    ViewBag.Title = string.Format("{0} Voting Information", Model.GroupName);
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div class="row-fluid">
+    @Html.LabelFor(m => m.Periods)
+    <select id="periods">
+        @foreach (VotingPeriodViewModel period in Model.Periods)
+        {
+            <option id="@period.Id">@period.MeetingNumber (@period.StartDate.ToShortDateString() - @period.EndDate.ToShortDateString())</option>
+        }
+    </select>
+    <div id="results">
+        @{
+            Html.RenderPartial("DisplayTemplates/_VotingResultsTablePartial", Model.Results);
+        }
+    </div>
+</div>
+<div>
+    @{Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial");}
+</div>
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('#periods').change(function() {
+            LoadVotingInformation();
+        });
+
+        LoadVotingInformation();
+
+    });
+
+
+    function LoadVotingInformation() {
+        $('#waitingModalTrigger').click();
+        var postData = {
+            periodId: $('#periods option:selected').attr("id")
+        };
+        if (postData.periodId != null) {
+
+
+            $.ajax({
+                url: '@Url.Action("VotingResultsCollector")',
+                type: 'POST',
+                datatype: 'json',
+                data: postData,
+                success: function (returnData) {
+                    $('#results').html(returnData);
+                    $('#waitingModalTrigger').click();
+                }
+            });
+        }
+    }
+
+</script>

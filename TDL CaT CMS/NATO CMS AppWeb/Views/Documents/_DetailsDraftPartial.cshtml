@@ -1,0 +1,177 @@
+@using Microsoft.SharePoint.Client
+@using Nato.Cms.App.Web.Models.Documents
+@using Nato.Cms.App.Web.Models.Documents.Enums
+@using Nato.Cms.Models.Domain
+@model DocumentsDraftViewModel
+
+<div id="check-in-modal" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Document Check In</h4>
+            </div>
+
+            @using (Html.BeginForm("CheckInDraft", "Documents", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                <input type="hidden" name="Id" value="@Model.DocumentId" />
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="exampleInputFile">Document File</label>
+                        <input type="file" name="Document" id="exampleInputFile">
+                        <p class="help-block">Select the revised document file to check in.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exampleInputFile">Check In Message</label>
+                        <textarea name="CheckInMessage" class="form-control" rows="3" style="width: 100%; max-width: 100%;"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <input type="submit" class="btn btn-primary" value="Check In" />
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Draft Revision</h3>
+    </div>
+
+    <div class="panel-body">
+        <div class="form-horizontal">
+            @if (!Model.SharePointFileExists)
+            {
+                <div class="alert alert-warning no-margin">
+                    <span class="glyphicon glyphicon-warning-sign"></span>
+                    An electronic copy of the draft revision does not exist. A new electronic copy must be checked in below.
+                </div>
+            }
+            else
+            {
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Check Out Status</label>
+                    <div class="col-sm-10">
+                        @if (Model.CheckOutType == CheckOutType.None)
+                        {
+                            <p class="form-control-static">Checked In</p>
+                        }
+                        else
+                        {
+                            <p class="form-control-static">Checked Out</p>
+                        }
+                    </div>
+                </div>
+                if (Model.CheckOutType != CheckOutType.None)
+                {
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Checked Out To</label>
+                        <div class="col-sm-10">
+                            <p class="form-control-static">@Html.ActionLink(Model.CheckedOutTo, "Details", "User", new { id = Model.CheckedOutToCmsId }, null)</p>
+                        </div>
+                    </div>
+                }
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Publish Status</label>
+                    <div class="col-sm-10">
+                        @switch (Model.RevisionStatus)
+                        {
+                            case RevisionStatus.Draft:
+                                <p class="form-control-static">Not Published</p>
+                                break;
+                            case RevisionStatus.ApprovalPending:
+                            <p class="form-control-static">Awaiting Head of Delegation Approval</p>
+                                break;
+                            case RevisionStatus.UnderCollaboration:
+                            <p class="form-control-static">Under collaboration</p>
+                                break;
+                        }
+                    </div>
+                </div>
+                if (Model.RevisionStatus == RevisionStatus.UnderCollaboration)
+                {
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Collaborators</label>
+                        <div class="col-sm-10">
+                            @foreach (var collaborator in Model.Collaborators)
+                            {
+
+                                <p class="form-control-static">@collaborator.DisplayName
+                               (@Html.DisplayFor(m=>collaborator.CollaborationRight))
+                            </p>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+    <div class="panel-footer">
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CheckIn))
+        {
+            <a class="btn btn-default" data-toggle="modal" data-target="#check-in-modal">Check In</a>
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.View))
+        {
+            @Html.ActionLink("View", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CheckOut))
+        {
+            @Html.ActionLink("Check Out", "DraftCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Publish))
+        {
+            @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..." })
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.RequestPublish))
+        {
+            @Html.ActionLink("Request Publish", "RequestPublish", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.StartCollaboration))
+        {
+            <button id="startCollaboration-button" class="btn btn-default">Start Collaboration</button>
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Reject))
+        {
+            <button type="button" class="btn btn-default" data-toggle="modal" data-target="#reject-draft-modal">Reject</button>
+            <div id="reject-draft-modal" class="modal modal-vcenter">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        @Html.Partial("RejectDraftModal/_RejectDraftModalFormPartial", new DraftRejectionViewModel())
+                    </div>
+                </div>
+            </div>
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Edit))
+        {
+            @Html.ActionLink("Edit", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.DiscardCheckOut))
+        {
+            @Html.ActionLink("Discard Check Out", "DraftDiscardCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        }
+    </div>
+</div>
+
+<div id="collaborationModal-Target"></div>
+
+@Scripts.Render("~/bundles/jqueryajax")
+<script type="text/javascript">
+
+    $(function () {
+        $("#startCollaboration-button").click(function () {
+            $("#collaborationModal-Target").load(encodeURI("@Url.Action("Start", "Collaboration", new {id = Model.DocumentId})"), function () {
+                $("#startCollaboration-modal").modal("show");
+            });
+        });
+    });
+
+    $("#PublishButton").click(function () {
+        $(this).attr("disabled", "disabled").button("publishing");
+    });
+</script>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{BC9368D2-4C87-46B8-AFAA-44FEDB78E3A7}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Nato.Cms.Domain.Services</RootNamespace>
+    <AssemblyName>Nato.Cms.Domain.Services</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Staging|AnyCPU'">
+    <OutputPath>bin\Staging\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.SharePoint.Client, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.SharePoint.Client.Runtime, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL" />
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.Mvc, Version=5.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.0\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DocumentService\DocumentLoader.cs" />
+    <Compile Include="DocumentService\DocumentRevisioner.cs" />
+    <Compile Include="DocumentService\DocumentSharePointConnector.cs" />
+    <Compile Include="DocumentService\Enums\CollaborationTermination.cs" />
+    <Compile Include="DocumentService\Exceptions\FileExtensionErrorException.cs" />
+    <Compile Include="DocumentService\Exceptions\InvalidFileTypeException.cs" />
+    <Compile Include="DocumentService\Exceptions\PdfConversionTimeoutException.cs" />
+    <Compile Include="DocumentService\Exceptions\RevisionNotFoundException.cs" />
+    <Compile Include="DocumentService\Exceptions\RevisionFileNotFoundException.cs" />
+    <Compile Include="DocumentService\SharePointDraftCreator.cs" />
+    <Compile Include="DocumentService\GenerateDocumentResult.cs" />
+    <Compile Include="DocumentService\DocumentsService.cs" />
+    <Compile Include="DocumentService\ChangeProposalCreator.cs" />
+    <Compile Include="DocumentService\ChangeProposalNumberBuilder.cs" />
+    <Compile Include="DocumentService\Exceptions\CustomXmlPartNotFoundException.cs" />
+    <Compile Include="DocumentService\ChangeProposalModel.cs" />
+    <Compile Include="DocumentService\DocumentCreatorFactory.cs" />
+    <Compile Include="DocumentService\DocumentModel.cs" />
+    <Compile Include="DocumentService\BaseDocumentCreator.cs" />
+    <Compile Include="DocumentService\Enums\ChangeProposalExistingMultiLink.cs" />
+    <Compile Include="DocumentService\Enums\ChangeProposalType.cs" />
+    <Compile Include="DocumentService\IDocumentCreator.cs" />
+    <Compile Include="DocumentService\XDocumentExtensions.cs" />
+    <Compile Include="PermissionService\DocumentPermissionService.cs" />
+    <Compile Include="PermissionService\Exceptions\OriginatorPermissionException.cs" />
+    <Compile Include="INotificationService.cs" />
+    <Compile Include="PermissionService\Exceptions\MissingPermissionException.cs" />
+    <Compile Include="PermissionService\AccountPermissionsService.cs" />
+    <Compile Include="PermissionService\GlobalPermissionsService.cs" />
+    <Compile Include="PermissionService\IPermissionChecker.cs" />
+    <Compile Include="PermissionService\PermissionChecker.cs" />
+    <Compile Include="PermissionService\RevisionPermissionService.cs" />
+    <Compile Include="PermissionService\Exceptions\BasePermissionException.cs" />
+    <Compile Include="PermissionService\Exceptions\ReleasabilityPermissionException.cs" />
+    <Compile Include="PermissionService\Exceptions\GroupPermissionException.cs" />
+    <Compile Include="UserService\AspNet\MembershipService\IMembershipService.cs" />
+    <Compile Include="UserService\AspNet\MembershipService\AspMembershipService.cs" />
+    <Compile Include="UserService\AspNet\ProfileService\IProfileService.cs" />
+    <Compile Include="UserService\AspNet\ProfileService\ProfileService.cs" />
+    <Compile Include="UrlService\MvcUrlService.cs" />
+    <Compile Include="UrlService\IUrlService.cs" />
+    <Compile Include="NotificationService.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UserService\AspNet\IUserProfile.cs" />
+    <Compile Include="UserService\AspNet\MembershipUserHelper.cs" />
+    <Compile Include="UserService\AspNet\UserProfile.cs" />
+    <Compile Include="UserService\Exceptions\GroupAccountNotFoundException.cs" />
+    <Compile Include="UserService\Exceptions\GroupAccountExistsException.cs" />
+    <Compile Include="UserService\Exceptions\PasswordRequirementException.cs" />
+    <Compile Include="UserService\Exceptions\UserNotLoggedInException.cs" />
+    <Compile Include="UserService\SystemUser.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
+      <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>
+      <Name>Nato.Cms.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Domain.Repositories.csproj">
+      <Project>{d89e4b3c-73ea-450f-a217-b271f1ba80d2}</Project>
+      <Name>Nato.Cms.Domain.Repositories</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Models.Domain\Nato.Cms.Models.Domain.csproj">
+      <Project>{26ACE502-DCAA-4046-B780-BB67F0248A0E}</Project>
+      <Name>Nato.Cms.Models.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.SharePoint\Nato.Cms.SharePoint.csproj">
+      <Project>{FC8F83C4-443B-4665-ACB8-935B1066E8AA}</Project>
+      <Name>Nato.Cms.SharePoint</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

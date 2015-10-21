@@ -1,0 +1,29 @@
+using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.App.Web.Models.Converters;
+
+namespace Nato.Cms.App.Web.Tests
+{
+    /// <summary>
+    /// Tests for model converter
+    /// </summary>
+    [TestClass]
+    public class ConfigurationItemEditionModelConverter_Tests
+    {
+        [TestMethod]
+        public void ConvertToConfigurationItemEditionViewModel_Test()
+        {
+            var custodian = new Nation("UK");
+            var configurationItem = new ConfigurationItem("STANAG 5516","5516",custodian);
+            var edition = new ConfigurationItemEdition(1, "Edition 3");
+            edition.SetConfigurationItem(configurationItem);
+            var converter = new ConfigurationItemEditionModelConverter();
+            var viewModel = converter.ToViewModel(edition);
+
+            Assert.AreEqual(edition.Id, viewModel.Id);
+            Assert.AreEqual(edition.Name, viewModel.Name);
+            Assert.AreEqual(edition.ConfigurationItem.Id, viewModel.ConfigurationItemId);
+        }
+    }
+}

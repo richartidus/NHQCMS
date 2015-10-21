@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{0c250cfa-f8a0-4347-ba25-fc5e8b063455}"
+       Name="DocumentDate"
+       DisplayName="Document Date"
+       Type="DateTime"
+       Format="DateOnly"
+       Required="TRUE"
+       Group="NATO CMS Columns"
+       SourceID="http://schemas.microsoft.com/sharepoint/v3">
+  </Field>
+</Elements>

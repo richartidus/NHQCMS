@@ -1,0 +1,130 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Nato.Cms.Models.Domain
+{
+    /// <summary>
+    /// Represents a Releasability within the domain model
+    /// </summary>
+    public class Releasability : DataStoreEntityBase
+    {
+
+        /// <summary>
+        /// The name of the None releasability.
+        /// Used in checks to see if releasability should be added to a document template.
+        /// </summary>
+        public const string NONE_RELEASABILITY_NAME = "None";
+
+        /// <summary>
+        /// Member variable for <see cref="Name"/> property
+        /// </summary>
+        private string m_name = string.Empty;
+
+        /// <summary>
+        /// The name of this Releasability
+        /// </summary>
+        public string Name
+        {
+            get
+            {
+                return m_name;
+            }
+            set
+            {
+                value = value.Trim();
+
+                if (value == string.Empty)
+                    throw new ArgumentException("Name");
+
+                m_name = value;
+            }
+        }
+
+        /// <summary>
+        /// Whether or not this releasability is an originators choice.
+        /// </summary>
+        public bool OriginatorsChoice { get; set; }
+
+        /// <summary>
+        /// Gets the display name of the releasability.
+        /// </summary>
+        public string DisplayName
+        {
+            get
+            {
+                var displayName = Name;
+
+                if (OriginatorsChoice)
+                {
+                    displayName = GetOriginatorsChoiceDisplayName();
+                }
+                
+                return displayName;
+            }
+        }
+
+        /// <summary>
+        /// Gets the display name for use on originator choice releasabilities.
+        /// </summary>
+        /// <returns>The names of the communities and nations within an originators choice releasability.</returns>
+        private string GetOriginatorsChoiceDisplayName()
+        {
+            var communityNames = Communities.Select(community => community.Abbreviation).OrderBy(abbreviation => abbreviation).ToList();
+            var nationNames = Nations.Select(nation => nation.Name).OrderBy(name => name).ToList();
+
+            var allNames = new List<string>();
+            allNames.AddRange(communityNames);
+            allNames.AddRange(nationNames);
+
+            //List string formatting based on http://stackoverflow.com/a/14123442
+            var listOfNames = string.Join(", ", allNames.Take(allNames.Count() - 1)) + (allNames.Count() > 1 ? " and " : "") + allNames.LastOrDefault();
+            return string.Format("{0}", listOfNames);
+        }
+
+        /// <summary>
+        /// Communities that belong to this Releasability
+        /// </summary>
+        public virtual ICollection<Community> Communities { get; set; }
+
+        /// <summary>
+        /// Nations that belong to this Releasability (only nations not included by Communities are included here)
+        /// </summary>
+        public virtual ICollection<Nation> Nations { get; set; }
+
+        /// <summary>
+        /// Constructor used for loading from EF. Cannot be private else lazy loading breaks!
+        /// </summary>
+        protected Releasability()
+        {
+            OriginatorsChoice = false;
+        }
+
+        /// <summary>
+        /// Constructor for Releasability
+        /// </summary>
+        /// <param name="name">Name of the Releasability</param>
+        /// <param name="id">Database ID of the Releasability</param>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors", Justification = "Supressed as warning due to Entity framework")]
+        public Releasability(string name, int id = default(int))
+            : base(id)
+        {
+            OriginatorsChoice = false;
+            Name = name;
+
+            Communities = new List<Community>();
+            Nations = new List<Nation>();
+        }
+
+        /// <summary>
+        /// Returns the name of the revision.
+        /// </summary>
+        /// <returns>The name of the revision.</returns>
+        public override string ToString()
+        {
+            return Name;
+        }
+    }
+}

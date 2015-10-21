@@ -1,0 +1,17 @@
+@using Nato.Cms.Models.Domain
+@model Nato.Cms.App.Web.Models.HomeGroupViewModel
+
+@{
+    ViewBag.Title = "Home Page";
+}
+<div class="row-fluid">
+    
+        <h2>NHQC3S CMS</h2>
+  
+    @{
+        Html.RenderPartial("DisplayTemplates/HomeGroupPartialView", Model);
+    }
+    <div class="row">
+        <p class="text-center">@Html.ActionLink("Create Document","Index","DocumentGeneration",null,new {@class="btn btn-primary btn-lg"})</p>
+    </div>
+</div>

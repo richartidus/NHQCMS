@@ -1,0 +1,89 @@
+@using Nato.Cms.App.Web.NTDLIP.Models
+@model PlatformDetailsViewModel
+@Html.AntiForgeryToken()
+<h1>Add New Platform</h1>
+@using (Html.BeginForm("New", "Platform", FormMethod.Post, new { @class = "form-horizontal"}))
+{
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Name, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(m => m.Name, new { @class = "form-control", id = "Name" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.HiddenFor(m => m.ID)
+                @Html.LabelFor(m => m.Nation, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.HiddenFor(m => m.NationID)
+                    @Html.TextBoxFor(m => m.Nation, new { @class = "form-control", id = "Nation", @readonly ="readonly" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+
+
+                @Html.LabelFor(m => m.ServiceID, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.DropDownListFor(model => model.ServiceID, Model.Services, new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Version, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(m => m.Version, new { @class = "form-control", id = "Version" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="form-group">
+
+                @Html.LabelFor(m => m.RoleID, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-9">
+                    @Html.DropDownListFor(model => model.RoleID, Model.Roles, new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Comment, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextAreaFor(m => m.Comment, new { @rows = "6", @class = "form-control", @style = "resize: none;" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.RetirementYear, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(m => m.RetirementYear, new { @class = "form-control", @id = "RetirementYear" })
+
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.SourceReleaseDate, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(m => m.SourceReleaseDate, new { @class = "form-control", @id = "SourceReleaseDate" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-1">
+            <input type="submit" class="btn btn-primary" value="Save" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-7 col-sm-7">
+            @Html.ValidationSummary()
+        </div>
+    </div>
+}

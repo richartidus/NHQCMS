@@ -1,0 +1,15 @@
+@model Nato.Cms.App.Web.Models.Editors.MatrixTable.MatrixTableItemEditorModel
+
+@{
+    var checkboxHtmlAttributes = new Dictionary<string, object>();
+    if (Model.Disabled)
+    {
+        checkboxHtmlAttributes.Add("disabled", "disabled");
+    }
+}
+
+<td class="checkbox-cell danger">
+    @Html.HiddenFor(model => model.ColumnId)
+    @Html.HiddenFor(model => model.RowId)
+    @Html.CheckBoxFor(model => model.Checked, checkboxHtmlAttributes)
+</td>

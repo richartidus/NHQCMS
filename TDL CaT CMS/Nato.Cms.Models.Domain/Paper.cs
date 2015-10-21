@@ -1,0 +1,141 @@
+using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Models.Domain.Exceptions;
+
+namespace Nato.Cms.Models.Domain
+{
+    /// <summary>
+    /// Represents a paper within the CMS
+    /// </summary>
+    public class Paper : Document
+    {
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="originator">Originator of paper</param>
+        /// <param name="type">Type of paper</param>
+        /// <param name="id">Database id of paper</param>
+        public Paper(string documentNumberBase, DocumentOwner originator, PaperDocumentType type,
+            int id = default(int))
+            : base(documentNumberBase, originator, type, id)
+        {
+
+        }
+
+        /// <summary>
+        /// Parameterless constructor for EF lazy loading.
+        /// </summary>
+        protected Paper() : base() { }
+
+        /// <summary>
+        /// Old CMDB documents migrated into the CMS have the title set to the document number.  If they're equal it's an old document
+        /// </summary>
+        /// <returns></returns>
+        private bool IsMigratedPaper()
+        {
+            return Title == DocumentNumberBase;
+        }
+
+        /// <summary>
+        /// Conducts additional checks on whether a paper can be revised 
+        /// </summary>
+        /// <param name="meetingToBeRaisedAt">Meeting to be raised at</param>
+        protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
+        {
+            if (GetRevision(0) != null)
+            {
+                if (!NewRevisionMeetingSameAsRevisionZero(meetingToBeRaisedAt))
+                {
+                    throw new CannotReviseDocumentException("Can only revise a document during the same meeting");
+                }
+            }
+        }
+
+        /// <summary>
+        /// Determines if this document was raised at the specified meeting
+        /// </summary>
+        /// <param name="meetingToBeRaisedAt">Meeting to check</param>
+        /// <returns>Result of querry</returns>
+        private bool NewRevisionMeetingSameAsRevisionZero(Meeting meetingToBeRaisedAt)
+        {
+            return meetingToBeRaisedAt.Equals(GetRevision(0).Meeting);
+        }
+
+        /// <summary>
+        /// The permission required to view a papers metadata.
+        /// </summary>
+        public override Permission ViewPublishedMetadataPermission
+        {
+            get { return Permission.DocumentsViewMetadata; }
+        }
+
+        /// <summary>
+        /// The permission required to raise a new revision.
+        /// </summary>
+        public override Permission NewRevisionPermission
+        {
+            get { return Permission.DocumentsRaiseNewRevision; }
+        }
+
+        /// <summary>
+        /// The permission required to check out/in a draft revision.
+        /// </summary>
+        public override Permission CheckOutInDraftPermission
+        {
+            get { return Permission.DocumentsCheckOutInDraft; }
+        }
+
+        /// <summary>
+        /// The permission required to view draft revisions.
+        /// </summary>
+        public override Permission ViewDraftPermission
+        {
+            get { return Permission.DocumentsViewDraftDocuments; }
+        }
+
+        /// <summary>
+        /// The permission required to view published documents.
+        /// </summary>
+        public override Permission ViewPublishedRevisionPermission
+        {
+            get { return Permission.DocumentsViewPublishedDocuments; }
+        }
+
+        /// <summary>
+        /// The permission required to request a draft to be published.
+        /// </summary>
+        public override Permission RequestPublishPermission
+        {
+            get { return Permission.DocumentsRequestPublish; }
+        }
+
+        /// <summary>
+        /// The permission required to publish or reject draft documents.
+        /// </summary>
+        public override Permission PublishRejectPermission
+        {
+            get { return Permission.DocumentsPublishReject; }
+        }
+
+        /// <summary>
+        /// Returns the document number for a specific revision
+        /// </summary>
+        /// <param name="revisionNumber">Revision number</param>
+        /// <returns>Document number</returns>
+        protected override string GetDocumentNumberForRevision(int revisionNumber)
+        {
+            string documentNumber;
+            if (revisionNumber > 0)
+            {
+                documentNumber = string.Format("{0}-R{1}-{2}", DocumentNumberBase, revisionNumber, Title);
+            }
+            else
+            {
+                documentNumber = string.Format("{0}-{1}", DocumentNumberBase, Title);
+            }
+
+            return documentNumber;
+        }
+    }
+
+
+}

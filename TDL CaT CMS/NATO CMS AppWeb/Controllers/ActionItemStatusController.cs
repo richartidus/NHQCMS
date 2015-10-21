@@ -1,0 +1,656 @@
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Common;
+using Nato.Cms.Common.Logging;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain;
+using System;
+using System.Collections.Generic;
+using System.Data.Entity.Core;
+using System.Linq;
+using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Models.Domain.Exceptions;
+
+namespace Nato.Cms.App.Web.Controllers
+{
+    public class ActionItemStatusController : CmsController
+    {
+        /// <summary>
+        /// Part constructed (membershipService and profileService) by Ninject.
+        /// </summary>
+        public ActionItemStatusController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
+
+        /// <summary>
+        /// If the current user is a HoD.
+        /// </summary>
+        bool IsHeadOfDelegation { get; set; }
+
+        /// <summary>
+        /// Is the user a Hod or a Manager.
+        /// </summary>
+        bool IsAuthorized { get; set; }
+
+        /// <summary>
+        /// The current users nationality.
+        /// </summary>
+        DocumentOwner DocumentOwner { get; set; }
+
+        /// <summary>
+        /// List of meetings that have meeting action items still open.
+        /// </summary>
+        List<Meeting> meetingsWithOpenActionItems = new List<Meeting>();
+
+
+        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.MeetingActionItemId)]
+        [GroupSideBar("id", GroupIdSource.MeetingActionItemId)]
+        public ActionResult Respond(int id)
+        {
+            // Required to see if user is still valid to respond.
+            DetermineUser(GetRepository<ActionItem>().Get(ai => ai.Id == id).Select(ai => ai.MeetingId).FirstOrDefault());
+            var actionItem = CreateActionItemResponseViewModel(GetRepository<MeetingActionItem>().Get(mai => mai.Id == id)).FirstOrDefault();
+            var documentTypeViewModel = GenerateDocumentTypeViewModel();
+            var groupsViewModel = GenerateGroupViewModel();
+            var viewModel = new RespondActionItemViewModel
+            {
+                ActionItem = actionItem,
+                DocumentTypes = documentTypeViewModel,
+                Groups = groupsViewModel,
+                CurrentGroup = GetRepository<MeetingActionItem>().Get(mai => mai.Id == id).FirstOrDefault().Meeting.GroupId,
+            };
+            return View("Respond", viewModel);
+        }
+
+        /// <summary>
+        /// Returns the documents based on the filter provided.
+        /// </summary>
+        /// <param name="filter">A specific group and type.</param>
+        /// <returns>List of documents based on the filter.</returns>
+        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "ActionItemId", GroupIdSource.MeetingActionItemId)]
+        public JsonResult GetDocumentsBasedOnGroupAndType(FilterDocumentsViewModel filter)
+        {
+            return (Json(GenerateDocumentViewModel(filter), JsonRequestBehavior.AllowGet));
+        }
+
+        /// <summary>
+        /// Return a partial view result of the action items for the current meeting of a group
+        /// </summary>
+        /// <param name="groupId">Group Id to retreive action item meetings for</param>
+        /// <returns>Partial view result of the action items for the current meeting of a gorup</returns>
+       [GroupSideBar("groupId", GroupIdSource.GroupId)]
+        [RequireGroupPermission(Permission.DocumentsViewActionItemStatusList, "groupId")]
+        public PartialViewResult ActionItemsPartial(int groupId)
+        {
+            var result = default(PartialViewResult);
+            var group = GetRepository<Group>().Get(groupId);
+           if(group != null)
+           {
+               try
+               {
+                   var meetingID = group.CurrentMeeting.Id;
+                   var actionItems = GetActionItems(meetingID);
+                   result = PartialView("~/Views/ActionItemStatus/_ActionItemStatus.cshtml", actionItems);
+               }
+               catch(NoCurrentMeetingException)
+               {
+                   Logger.Info(string.Format("No meetings available for group id {0}", groupId));
+                   result = PartialView("~/Views/ActionItemStatus/_ActionItemStatus.cshtml", null);
+               }
+           }
+           else
+           {
+               ViewBag.ErrorMessage = "The group requested does not exist.";
+               ViewBag.Title = "Error";
+               result = PartialView("ErrorAlert.cshtml");
+           }
+
+           return result;
+        }
+
+        [RequireGroupPermission(Permission.DocumentsViewActionItemStatusList, "groupId")]
+        [GroupSideBar("groupId", GroupIdSource.GroupId)]
+        public ActionResult ActionItemStatusList(int groupId)
+        {
+            var result = default(ActionResult);
+            var group = GetRepository<Group>().Get(groupId);
+            if (group != null)
+            {
+                var meetingId = 0;
+                
+                    try
+                    {
+                        meetingId = group.CurrentMeeting.Id;
+                        result = RedirectToAction("Index", "ActionItemStatus", new { id = meetingId });
+                    }
+                    catch (NoCurrentMeetingException)
+                    {
+                        Logger.Info(string.Format("No meetings available for group id {0}", groupId));
+                        result = View("Index", null);
+                    }
+                    
+           
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// Given a particular meeting and HoD, return the outstanding Action Items.
+        /// </summary>
+        /// <param name="id">The Meeting Id</param>
+        /// <returns>An ActionItemResponse view model.</returns>
+        [RequireGroupPermission(Permission.DocumentsViewActionItemStatusList, "id", GroupIdSource.MeetingId)]
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
+        [EnforceManageMeetingReleasability("id")]
+        public ActionResult Index(int id)
+        {
+            var actionItemListViewModel = GetActionItems(id);
+            return View("Index", actionItemListViewModel);
+        }
+
+        /// <summary>
+        /// Public method for retrieving a list of outstanding Action Items. 
+        /// Created for accessing in other controllers
+        /// </summary>
+        /// <param name="id">The Meeting Id to retrieve action items for</param>
+        /// <returns>An ActionItemListView Model of outstanding Action Items </returns>
+        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
+        [EnforceManageMeetingReleasability("id")]
+        private ActionItemListViewModel GetActionItems(int id)
+        {
+            DetermineUser(id);
+            var currentMeeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
+            var actionItemsForMeeting = GetAllActionItemsForGivenMeeting(id);
+            var meetingHasRecord = GetRepository<Report>().Get(r => r.MeetingId == id).Any();
+
+            //Uses the meetingHasRecord boolean value to filter the action items
+            actionItemsForMeeting = actionItemsForMeeting.Where(ai => (ai.AgendaItemId == null) == meetingHasRecord);
+
+            var actionItemListViewModel = CreateActionItemListViewModel(actionItemsForMeeting, currentMeeting);
+
+            if (currentMeeting != null)
+            {
+                var meetingNumber = currentMeeting.Number;
+                var meetingGroup = currentMeeting.Group.Name;
+                actionItemListViewModel.DocumentTitle = NumberOrdinal.Ordinal(meetingNumber) + " " + meetingGroup;
+                actionItemListViewModel.ParticipatingEntity = GetCurrentUser().ParticipatingEntity.Abbreviation;
+            }
+            return actionItemListViewModel;
+        }
+
+        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "ActionItemId", GroupIdSource.MeetingActionItemId)]
+        public JsonResult AddResponse(AddResponseViewModel viewModel)
+        {
+            var response = new SaveResultViewModel();
+            var meetingActionItem = GetRepository<MeetingActionItem>().Get(ai => ai.Id == viewModel.ActionItemId).FirstOrDefault();
+            var actionItemNations = GetRepository<ActionItemNations>().Get().Where(ain => ain.MeetingActionItemId == meetingActionItem.Id);
+            var includedNations = PopulateNationsViewModel(actionItemNations.Where(ain => ain.IsIncluded == true));
+            var excludedNations = PopulateNationsViewModel(actionItemNations.Where(ain => ain.IsIncluded == false));
+
+            DetermineUser(meetingActionItem.MeetingId);
+
+            IsAuthorized = IsEligibleForResponding(meetingActionItem, includedNations, excludedNations);
+
+            if (!DoesResponseAlreadyExist(viewModel) && IsAuthorized)
+            {
+                try
+                {
+                    SaveResponse(viewModel);
+                    response.Success = true;
+                }
+                catch (EntityException ex)
+                {
+                    response.ExceptionMessage = ex.Message;
+                }
+            }
+            else
+            {
+                if (!IsAuthorized)
+                {
+                    response.ExceptionMessage = "You can no longer respond to this Action Item";
+                }
+                else
+                {
+                    response.ExceptionMessage = "Document already exists as response";
+                }
+            }
+            return Json(response, JsonRequestBehavior.AllowGet);
+        }
+
+
+        /// <summary>
+        /// Returns all the documents for a given Action Item.
+        /// Currently used on the Respond page to populate existing Documents when the page is loaded.
+        /// </summary>
+        /// <param name="id">The <see cref="ActionItem"/> Id.</param>
+        /// <returns>JSON result of all the document names.</returns>
+        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.MeetingActionItemId)]
+        public JsonResult GetDocumentsForActionItemForRespond(int id)
+        {
+            return Json(GetDocumentNamesSubmittedForActionItem(id), JsonRequestBehavior.AllowGet);
+        }
+
+        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.MeetingActionItemId)]
+        public JsonResult ExemptSelf(int id)
+        {
+            var response = new SaveResultViewModel();
+            var user = GetCurrentLogedInUser();
+            var actionItemNation = GetRepository<ActionItemNations>()
+                .Get(ain => ain.MeetingActionItem.Id == id)
+                .Where(ain => ain.NationId == user.CmsUser.GetParticipatingEntity().Id)
+                .FirstOrDefault();
+
+            var actionItemResponse = default(ActionItemNations);
+            if (actionItemNation == null)
+            {
+                actionItemResponse = new ActionItemNations
+                {
+                    IsIncluded = false,
+                    NationId = user.CmsUser.GetParticipatingEntity().Id,
+                    MeetingActionItemId = id
+                };
+            }
+            else
+            {
+                actionItemResponse = actionItemNation;
+                actionItemResponse.IsIncluded = false;
+            }
+            try
+            {
+                GetRepository<ActionItemNations>().Save(actionItemResponse);
+                response.Success = true;
+            }
+            catch (EntityException ex)
+            {
+                response.ExceptionMessage = ex.Message;
+            }
+            return Json(response, JsonRequestBehavior.AllowGet);
+        }
+
+        private void SaveResponse(AddResponseViewModel viewModel)
+        {
+            var group = GetRepository<MeetingActionItem>().Get(viewModel.ActionItemId).Meeting.Group;
+            var response = new ActionItemResponse
+            {
+                UserId = GetCurrentLogedInUser().CmsUser.Id,
+                MeetingActionItemId = viewModel.ActionItemId,
+                RevisionId = viewModel.RevisionId,
+                IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
+            };
+            GetRepository<ActionItemResponse>().Save(response);
+        }
+
+        /// <summary>
+        /// Checks if a document has already been added to an Action Item.
+        /// </summary>
+        /// <param name="viewModel">Data from the view.</param>
+        /// <returns>True if the document already exists.</returns>
+        private bool DoesResponseAlreadyExist(AddResponseViewModel viewModel)
+        {
+            var result = default(bool);
+            var documents = GetRepository<ActionItemResponse>()
+                .Get(r => r.MeetingActionItemId == viewModel.ActionItemId);
+            foreach (var document in documents)
+            {
+                if (document.RevisionId == viewModel.RevisionId)
+                {
+                    result = true;
+                }
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// Generates a list of Document Types in view model format.
+        /// </summary>
+        /// <returns>The Id and Name of each document type in view model format. Only document types stipulated within <see cref="requiredDocumentTypes"/> are returned.</returns>
+        private SelectList GenerateDocumentTypeViewModel()
+        {
+            var documentTypes = GetRepository<PaperDocumentType>().Get();
+            documentTypes = documentTypes.OrderBy(dt => dt.Name);
+            return new SelectList(documentTypes, "Id", "Name");
+        }
+
+        /// <summary>
+        /// Generates a list of Groups as a view model.
+        /// </summary>
+        /// <returns>Groups, in view model form.</returns>
+        private SelectList GenerateGroupViewModel()
+        {
+            var groups = GetRepository<Group>().Get();
+            groups = groups.OrderBy(g => g.Name);
+            return new SelectList(groups, "Id", "Name");
+        }
+
+        /// <summary>
+        /// Builds up a view model for a File Revision aka a Document.
+        /// Includes the Group and Document type along with the File Revision Id and Title.
+        /// </summary>
+        /// <returns>Document View Model.</returns>
+        private List<DocumentViewModel> GenerateDocumentViewModel(FilterDocumentsViewModel filter)
+        {
+            var documentsViewModel = new List<DocumentViewModel>();
+            var user = GetCurrentLogedInUser();
+            var Documents = GetRepository<Document>().Get()
+                .Where(fr => fr.Originator.Id == user.CmsUser.GetParticipatingEntity().Id);
+
+            foreach (var document in Documents)
+            {
+                var latestRevision = document.GetLatestRevision();
+                if (latestRevision != null)
+                {
+                    if (latestRevision.Meeting.GroupId == filter.DocumentGroup && document.Type.Id == filter.DocumentType)
+                    {
+                        documentsViewModel.Add(new DocumentViewModel
+                        {
+                            FileRevisionId = latestRevision.Id,
+                            FileRevisionTitle = document.Title,
+                        });
+                    }
+                }
+            }
+            documentsViewModel = documentsViewModel.OrderBy(d => d.FileRevisionTitle).ToList();
+            return documentsViewModel;
+        }
+
+        /// <summary>
+        /// Contains a list of all Action Items for the given meeting and any other data related to the Meeting Action Item Status List view.
+        /// </summary>
+        /// <param name="actionItemsForMeeting">The list of Action Items.</param>
+        /// <returns>Model to be passed though to the Index view.</returns>
+        private ActionItemListViewModel CreateActionItemListViewModel(IEnumerable<MeetingActionItem> actionItemsForMeeting, Meeting meeting)
+        {
+            var minimumMeetingDate = new DateTime(2011, 10, 16);
+            var meetings = GetMeetingsSinceGivenTime(minimumMeetingDate, meeting.Group.Id);
+            var actionItems = CreateActionItemResponseViewModel(actionItemsForMeeting);
+            var group = GetRepository<Group>().Get(meeting.Group.Id);
+            var actionItemListViewModel = new ActionItemListViewModel
+            {
+                ActionItems = actionItems.OrderByDescending(a => a.MeetingNumber),
+                MeetingsWithOpenActionItems = meetingsWithOpenActionItems,
+                Meetings = meetings,
+                IsHeadOfDelegation = IsHeadOfDelegation,
+                MeetingBeingViewed = meeting
+            };
+            return actionItemListViewModel;
+        }
+
+        /// <summary>
+        /// All documents submitted for all the Meetings that the Action Item has been open for.
+        /// </summary>
+        /// <param name="actionItemId">The Id of the Action Item the Meeting Action Item belongs to.</param>
+        /// <returns>All the submitted documents for an Action Item.</returns>
+        private List<ActionItemResponse> GetDocumentsSubmittedForActionItem(int actionItemId)
+        {
+            return GetRepository<ActionItemResponse>()
+                .Get(air => air.MeetingActionItem.ActionItem.Id == actionItemId)
+                .OrderBy(air => air.Revision.Document.Title)
+                .ToList();
+        }
+
+        /// <summary>
+        /// All documents submitted for all the Meetings that the Action Item has been open for.
+        /// Selects only the name of the document.
+        /// </summary>
+        private List<RevisionViewModel> GetDocumentNamesSubmittedForActionItem(int actionItemId)
+        {
+            var returnable = new List<RevisionViewModel>();
+            var result = GetRepository<ActionItemResponse>()
+                .Get(air => air.MeetingActionItem.Id == actionItemId)
+                .OrderBy(air => air.Revision.Document.Title)
+                .ToList();
+            
+            // Get the group from the Meeting Action Item.
+            var group = GetRepository<MeetingActionItem>().Get(actionItemId).Meeting.Group;
+            
+            // Get the Group's current meeting, used to determine whether the item was added at this Meeting.
+            var meeting = GetRepository<Meeting>().GetCurrentMeeting(group);
+            
+            foreach (var item in result)
+            {
+                var revisionItem = new RevisionViewModel
+                {
+                    Id = item.Id,
+                    FileName = item.Revision.File.FullFileName,
+                    AddedAtThisMeeting = item.ItemWasAddedAtMeeting(meeting)
+                };
+
+                returnable.Add(revisionItem);
+            }
+            return returnable;
+        }
+
+        /// <summary>
+        /// Generates Action Items for the Action Item List view model.
+        /// </summary>
+        /// <param name="actionItemsForMeeting">Domain model for Action Items.</param>
+        /// <returns>View model list.</returns>
+        private List<MeetingActionItemStatusListViewModel> CreateActionItemResponseViewModel(IEnumerable<MeetingActionItem> actionItemsForMeeting)
+        {
+            var actionItemResponseViewModel = new List<MeetingActionItemStatusListViewModel>();
+            foreach (var meetingActionItem in actionItemsForMeeting)
+            {
+                var actionItemNations = GetRepository<ActionItemNations>().Get().Where(ain => ain.MeetingActionItemId == meetingActionItem.Id);
+                var includedNations = PopulateNationsViewModel(actionItemNations.Where(ain => ain.IsIncluded == true));
+                var excludedNations = PopulateNationsViewModel(actionItemNations.Where(ain => ain.IsIncluded == false));
+                var actionItemStatus = new MeetingActionItemStatusListViewModel
+                {
+                    Id = meetingActionItem.Id,
+                    ActionItemDescription = meetingActionItem.Description,
+                    ActionItemNumber = meetingActionItem.ActionItem.ActionItemNumber,
+                    CanRespond = IsEligibleForResponding(meetingActionItem, includedNations, excludedNations),
+                    Deadline = meetingActionItem.Deadline.ToShortDateString(),
+                    ExemptActionees = excludedNations.ToList(),
+                    IncludedActionees = includedNations.ToList(),
+                    MeetingNumber = meetingActionItem.ActionItem.Meeting.Number,
+                    SilenceProcedure = meetingActionItem.SilenceProcedure,
+                    NationsAndSCs = meetingActionItem.All,
+                    DocumentNames = GetDocumentsSubmittedForActionItem(meetingActionItem.ActionItem.Id),
+                    MeetingActionItemRaisedAt = meetingActionItem.ActionItem.Meeting,
+                    OpenClosed = meetingActionItem.OpenClosed,
+                };
+                KeepTrackOfMeetingsWithOpenActionItems(meetingActionItem.ActionItem.Meeting);
+                actionItemResponseViewModel.Add(actionItemStatus);
+            }
+            return actionItemResponseViewModel;
+        }
+
+        /// <summary>
+        /// Keeps track of the meetings with action items that open
+        /// </summary>
+        /// <param name="meetingNumber">A meeting number from an Action Item.</param>
+        private void KeepTrackOfMeetingsWithOpenActionItems(Meeting meeting)
+        {
+            if(!meetingsWithOpenActionItems.Contains(meeting))
+                meetingsWithOpenActionItems.Add(meeting);
+        }
+
+        /// <summary>
+        /// Figures out whether the user is a Head of Delegation or not.
+        /// Manipulates members <see cref="IsHeadOfDelegation"/> and <see cref="DocumentOwner"/>.
+        /// </summary>
+        /// <param name="id">The Id of a Meeting for the users Group.</param>
+        private void DetermineUser(int id)
+        {
+            var currentUser = GetCurrentLogedInUser();
+            var group = GetGroupForMeeting(id);
+            IsUserHeadOfDelegation(currentUser, group);
+        }
+
+        /// <summary>
+        /// Checks to see if the User is a HoD, if so, sets <see cref="IsHeadOfDelegation"/> to True and <see cref="DocumentOwner"/> to the current users Nationality.
+        /// </summary>
+        /// <param name="currentUser">Value of <see cref="GetCurrentLogedInUser()"/>.</param>
+        /// <param name="group">Value of <see cref="GetGroupForMeeting()"/></param>
+        private void IsUserHeadOfDelegation(SystemUser currentUser, Group group)
+        {
+            if (currentUser.UserHasRoleInGroup(Role.NatoHeadOfDelegation, group))
+            {
+                IsHeadOfDelegation = true;
+                DocumentOwner = currentUser.CmsUser.GetParticipatingEntity();
+            }
+        }
+
+       
+        /// <summary>
+        /// Figures out if the Head of Delegation is eligible to respond to the given Action Item. This is completed by looking to see whether
+        /// the HoD is included under "All Nations and SCs", or is in the Included Actionees list. Though, if the HoD is in the Excluded Nations
+        /// list then no Eligibility can be sort.
+        /// </summary>
+        /// <returns>True if </returns>
+        private bool IsEligibleForResponding(MeetingActionItem actionItem, IEnumerable<NationViewModel> includedNations, IEnumerable<NationViewModel> excludedNations)
+        {
+            var targetGroup = actionItem.Meeting.Group;
+            var hasPermission = CurrentUserHasGroupPermission(targetGroup, Permission.MeetingsActionItemResponse);
+            return hasPermission && IsActionOpen(actionItem) && IsBeforeDeadline(actionItem)
+                && UserNationCanView(includedNations, excludedNations, actionItem)
+                && ActionHasOpenMeeting(actionItem);
+            
+        }
+
+        /// <summary>
+        /// Returns a boolean value as to whether included nations can view the document, and excluded cannot.
+        /// </summary>
+        /// <param name="includedNations">List of Included Nations that can view the document</param>
+        /// <param name="excludedNations">List of excluded Nations that cannot view the document</param>
+        /// <param name="item">Action Item that the nation is requesting access to</param>
+        /// <returns>Boolean value as to whether included nations can view the document, and excluded cannot.</returns>
+        private bool UserNationCanView(IEnumerable<NationViewModel> includedNations, IEnumerable<NationViewModel> excludedNations, MeetingActionItem item)
+    {
+
+            bool IsEligibleForResponding = false;
+            var user = GetCurrentLogedInUser();
+            var userNationality = user.CmsUser.GetParticipatingEntity();
+            if (userNationality != null)
+            {
+                if (item.All)
+                {
+                    IsEligibleForResponding = true;
+                }
+                else
+                {
+                    foreach (var nation in includedNations)
+                    {
+                        if (nation.Id == userNationality.Id)
+                        {
+                            IsEligibleForResponding = true;
+                        }
+                    }
+                }
+                foreach (var nation in excludedNations)
+                {
+                    if (nation.Id == userNationality.Id)
+                    {
+                        IsEligibleForResponding = false;
+                    }
+                }
+            }
+            return IsEligibleForResponding;
+    }
+
+        /// <summary>
+        /// Return a boolean value as to whether the deadline for the Meeting Action Item is before the current date and time
+        /// </summary>
+        /// <param name="item">Item to determine whether the deadline is before the current date</param>
+        /// <returns>Boolean value as to whether the deadline for the Meeting Action Item is before the current date and time</returns>
+        private bool IsBeforeDeadline(MeetingActionItem item)
+        {
+            return item.Deadline >= DateTime.UtcNow;
+        }
+       
+        /// <summary>
+        /// Return a boolean value as to whether the action is currently open
+        /// </summary>
+        /// <param name="item">Action to determine whether is open</param>
+        /// <returns>Boolean value as to whether the action is currently open</returns>
+        private bool IsActionOpen(MeetingActionItem item)
+        {
+            return item.OpenClosed;
+        }
+
+      
+        /// <summary>
+        /// Return a boolean value as to whether the action has an open meeting
+        /// </summary>
+        /// <param name="item">Meeting Action Item to check whether an open meeting exists</param>
+        /// <returns>Boolean value as to wehther the Action has an open meeting</returns>
+        private bool ActionHasOpenMeeting(MeetingActionItem item)
+        {
+            return item.Meeting.Status == Cms.Models.Domain.Enums.MeetingStatus.Open;
+        }
+
+
+        /// <summary>
+        /// Given a list of nations, return a View Model representation of the data.
+        /// </summary>
+        /// <param name="nations">The list of Database Domain models.</param>
+        /// <returns>View Model representation of nations containing the Id of the Domain model and the Nation Abbreviation.</returns>
+        private IEnumerable<NationViewModel> PopulateNationsViewModel(IEnumerable<ActionItemNations> nations)
+        {
+            var nationsViewModel = new List<NationViewModel>();
+            if (nations.Count() > uint.MinValue)
+            {
+                foreach (var nation in nations)
+                {
+                    nationsViewModel.Add(new NationViewModel { Abbreviation = nation.DocumentOwner.Abbreviation, Id = nation.DocumentOwner.Id });
+                }
+            }
+            return nationsViewModel;
+        }
+
+        /// <summary>
+        /// Each meeting will have a list of Action Items. These can be returned for a given Meeting by passing in the Id of the Meeting.
+        /// </summary>
+        /// <param name="id">The Id of a Meeting.</param>
+        /// <returns>All Action Items for a given Meeting.</returns>
+        private IEnumerable<MeetingActionItem> GetAllActionItemsForGivenMeeting(int id)
+        {
+            var actionItemsForMeeting = GetRepository<MeetingActionItem>().Get(mai => mai.MeetingId == id);
+            return actionItemsForMeeting;
+        }
+
+        /// <summary>
+        /// Returns the Group for a Meeting.
+        /// </summary>
+        /// <param name="id">The Id of a meeting.</param>
+        /// <returns>The Group related to that Meeting.</returns>
+        private Group GetGroupForMeeting(int id)
+        {
+            var group = GetRepository<Meeting>()
+                .Get(m => m.Id == id)
+                .Select(m => m.Group)
+                .FirstOrDefault();
+            return group;
+        }
+
+        /// <summary>
+        /// For switching views based on a given meeting, only show meetings since a given time.
+        /// </summary>
+        /// <param name="minimumMeetingDate">Any date after the period given.</param>
+        /// <returns>A Select List for displaying in Razor drop down views.</returns>
+        private SelectList GetMeetingsSinceGivenTime(DateTime minimumMeetingDate, int groupId)
+        {
+            var meetings = new SelectList(GetRepository<Meeting>()
+                .Get(m => m.Group.Id == groupId)
+                .Where(m => m.Start > minimumMeetingDate)
+                .OrderByDescending(m => m.Number), "Id", "Number");
+            return meetings;
+        }
+
+        /// <summary>
+        /// Return information relating to the user that is currently logged in.
+        /// </summary>
+        /// <returns><see cref="SystemUser"/> information about the current logged in user.</returns>
+        private SystemUser GetCurrentLogedInUser()
+        {
+            var currentUser = SystemUser
+                .GetCurrentUser(MembershipService, ProfileService, UnitOfWork);
+            return currentUser;
+        }
+    }
+}

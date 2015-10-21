@@ -1,0 +1,20 @@
+/*Css file for the extension of bootstrap classes and identifiers*/
+
+.form-horizontal {
+width: 40em;
+}
+
+.row {
+margin-top:0.5vw;
+margin-bottom:0.5vw;
+}
+
+    .row div {
+        margin-top: 0.5vw;
+        margin-bottom: 0.5vw;
+    }
+
+.darkred {
+color: darkred;
+}
+

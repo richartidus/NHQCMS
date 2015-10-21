@@ -1,0 +1,461 @@
+@using Nato.Cms.App.Web.Helpers
+@using CmsUser = Nato.Cms.Models.Domain.User
+
+@model Nato.Cms.App.Web.Models.AccessRequestViewModel
+@{
+    ViewBag.Title = "Request Access";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div class="row-fluid">
+    @using (Html.BeginForm(null, null, null, FormMethod.Post, new { id = "request-access-form", @class = "request-access-form" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })
+
+        <div class="col-md-4">
+            <h4>Personal</h4>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Status)
+                @Html.EnumDropDownListFor(model => model.Status, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Status)
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.SubStatus)
+                @Html.EnumDropDownListFor(model => model.SubStatus, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.SubStatus)
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.RankId)
+                @Html.DropDownListFor(model => model.RankId, Model.Ranks, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.RankId)
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.TitleId)
+                @Html.DropDownListFor(model => model.TitleId, Model.Titles, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.TitleId)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.LastName)
+                @Html.TextBoxFor(model => model.LastName, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.LastName)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.FirstName)
+                @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.FirstName)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.NationId)
+                @Html.DropDownListFor(model => model.NationId, Model.Nations, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.NationId)
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.OrganisationId)
+                @Html.DropDownListFor(model => model.OrganisationId, Model.Organisations, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.OrganisationId)
+                <span id="organisation-spinner" class="hide"><i class="fa fa-circle-o-notch fa-spin"></i> Processing...</span>
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.AssociatedBodyId, "Support Staff Group")
+                @Html.DropDownListFor(model => model.AssociatedBodyId, Model.SupportStaffs, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.AssociatedBodyId, "The Support Staff is field is required.")
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.NatoAgencyId, "NATO Agency") <small class="optional-tag">Optional</small>
+                @Html.DropDownListFor(model => model.NatoAgencyId, Model.NatoAgencies, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.NatoAgencyId)
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.Organisation)
+                @Html.TextBoxFor(model => model.Organisation, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Organisation)
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.GroupId)
+                @Html.DropDownListFor(model => model.GroupId, Model.Groups, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.GroupId)
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.UserType)
+                @Html.DropDownListFor(model => model.UserType, Model.UserTypes, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.UserType)
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.Position)
+                @Html.TextBoxFor(model => model.Position, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Position)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Reason)
+                @Html.TextAreaFor(model => model.Reason, new { @class = "form-control", rows = 3 })
+                @Html.ValidationMessageFor(model => model.Reason)
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <h4>Contact</h4>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Email)
+                @Html.TextBoxFor(model => model.Email, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Email)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.AdditionalEmail) <small class="optional-tag">Optional</small>
+                @Html.TextBoxFor(model => model.AdditionalEmail, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.AdditionalEmail)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.NsnDsn) <small class="optional-tag">Optional</small>
+                @Html.TextBoxFor(model => model.NsnDsn, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.NsnDsn)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Phone)
+                <div class="input-group">
+                    <div class="input-group-addon">+</div>
+                    @Html.TextBoxFor(model => model.Phone, new { @class = "form-control" })
+                </div>
+                @Html.ValidationMessageFor(model => model.Phone)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Fax) <small class="optional-tag">Optional</small>
+                <div class="input-group">
+                    <div class="input-group-addon">+</div>
+                    @Html.TextBoxFor(model => model.Fax, new { @class = "form-control" })
+                </div>
+                @Html.ValidationMessageFor(model => model.Fax)
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <h4>Address</h4>
+            <div class="form-group">
+                @Html.LabelFor(model => model.AddressLine1)
+                @Html.TextBoxFor(model => model.AddressLine1, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.AddressLine1)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.AddressLine2)
+                @Html.TextBoxFor(model => model.AddressLine2, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.AddressLine2)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.AddressLine3)
+                @Html.TextBoxFor(model => model.AddressLine3, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.AddressLine3)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.City)
+                @Html.TextBoxFor(model => model.City, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.City)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.State) <small class="optional-tag">Optional</small>
+                @Html.TextBoxFor(model => model.State, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.State)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.ZipCode)
+                @Html.TextBoxFor(model => model.ZipCode, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.ZipCode)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.CountryId)
+                @Html.DropDownListFor(model => model.CountryId, Model.Nations, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.CountryId)
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <hr />
+
+            @Html.ActionLink("Cancel", "LogIn", new { controller = "User" }, new { @class = "btn btn-default" })
+            <button class="btn btn-primary pull-right" type="submit">Send Request <span class="glyphicon glyphicon-send" style="padding-left: 5px;"></span></button>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/bundles/formatter")
+    <script src="~/Scripts/Helpers/inputHelpers.js"></script>
+
+    @(Html.GetEnums<CmsUser.Statuses>())
+    @(Html.GetEnums<CmsUser.SubStatuses>())
+    @(Html.GetEnums<CmsUser.NatoOrganisations>())
+
+    <script type="text/javascript">
+        /// <field name="requestAccessForm" type="Object">jQuery object of the Request Access form element.</field>
+        var requestAccessForm;
+
+        /// <field name="statusInput" type="Object">jQuery object of the Status input element.</field>
+        var statusInput;
+
+        /// <field name="subStatusInput" type="Object">jQuery object of the SubStatus input element.</field>
+        var subStatusInput;
+
+        /// <field name="rankInput" type="Object">jQuery object of the Rank input element.</field>
+        var rankInput;
+
+        /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
+        var titleInput;
+
+        /// <field name="nationalityInput" type="Object">jQuery object of the Nationality input element.</field>
+        var nationalityInput;
+
+        /// <field name="natoOrganisationInput" type="Object">jQuery object of the NATO Organisation input element.</field>
+        var natoOrganisationInput;
+
+        /// <field name="associatedBodyInput" type="Object">jQuery object of the Associated Body input element.</field>
+        var associatedBodyInput;
+
+        /// <field name="natoAgencyInput" type="Object">jQuery object of the NATO Agency input element.</field>
+        var natoAgencyInput;
+
+        /// <field name="organisationInput" type="Object">jQuery object of the Organisation / Company input element.</field>
+        var organisationInput;
+
+        /// <field name="positionInput" type="Object">jQuery object of the Position / Job Title input element.</field>
+        var positionInput;
+
+        /// <field name="groupInput" type="Object">jQuery object of the Group input element.</field>
+        var groupInput;
+
+        /// <field name="userTypeInput" type="Object">jQuery object of the User Type input element.</field>
+        var userTypeInput;
+
+        /// <field name="initialNationalities" type="String">Original HTML of the Nationality input contents at page load.</field>
+        var initialNationalities;
+
+        $(document).ready(function() {
+            /// <summary>Runs initialisation functions once the DOM is ready.</summary>
+
+            assignInputsToVars();
+            storeNationalityInitialState();
+            showInputsWithValues();
+            bindEventHandlers();
+        });
+
+        function storeNationalityInitialState() {
+            /// <summary>Stores the current HTML of the Nationality input into the intialNationalities variable.</summary>
+
+            initialNationalities = nationalityInput.html();
+        }
+
+        function assignInputsToVars() {
+            /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
+
+            requestAccessForm = $("#request-access-form");
+            statusInput = $("#@Html.IdFor(model => model.Status)");
+            subStatusInput = $("#@Html.IdFor(model => model.SubStatus)");
+            rankInput = $("#@Html.IdFor(model => model.RankId)");
+            titleInput = $("#@Html.IdFor(model => model.TitleId)");
+            nationalityInput = $("#@Html.IdFor(model => model.NationId)");
+            natoOrganisationInput = $("#@Html.IdFor(model => model.OrganisationId)");
+            associatedBodyInput = $("#@Html.IdFor(model => model.AssociatedBodyId)");
+            natoAgencyInput = $("#@Html.IdFor(model => model.NatoAgencyId)");
+            organisationInput = $("#@Html.IdFor(model => model.Organisation)");
+            positionInput = $("#@Html.IdFor(model => model.Position)");
+            groupInput = $("#@Html.IdFor(model => model.GroupId)");
+            userTypeInput = $("#@Html.IdFor(model => model.UserType)");
+        }
+
+        function showInputsWithValues() {
+            /// <summary>Shows hidden status inputs that have data in them. For use on page load (e.g. when server returns form with model errors).</summary>
+
+            var inputsToCheck = [
+                subStatusInput,
+                rankInput,
+                titleInput,
+                natoOrganisationInput,
+                associatedBodyInput,
+                natoAgencyInput,
+                organisationInput,
+                positionInput,
+                groupInput,
+                userTypeInput
+            ];
+
+            jQuery.each(inputsToCheck, function (index, input) {
+                if (input.val() !== "" || input.hasClass("input-validation-error")) {
+                    inputHelpers.showInput(input);
+                }
+            });
+
+            //Extra check to make sure NATO Agency is restored since it is optional but depends on NATO Organisation.
+            if (natoOrganisationInput.val() !== "" || natoOrganisationInput.hasClass("input-validation-error")) {
+                inputHelpers.showInput(natoAgencyInput);
+            }
+        }
+
+        function bindEventHandlers() {
+            /// <summary>Attaches event handlers to DOM objects that need them.</summary>
+
+            statusInput.change(onStatusChange);
+            subStatusInput.change(onSubStatusChange);
+            natoOrganisationInput.change(onNatoOrganisationChange);
+        }
+
+        function onStatusChange() {
+            /// <summary>Event handler for when the Status field is changed. Updates/hides/shows other inputs depending on selection.</summary>
+
+            var selectedStatus = inputHelpers.getValueAsInt(statusInput);
+
+            var inputsToHide = [rankInput, titleInput, subStatusInput, natoOrganisationInput, associatedBodyInput, natoAgencyInput, groupInput, userTypeInput];
+            if (selectedStatus === Enum.Statuses.NATO || isNaN(selectedStatus)) {
+                inputsToHide.push(organisationInput, positionInput);
+            }
+            inputHelpers.hideInputs(inputsToHide);
+            
+            var inputsToRequire = [];
+            switch (selectedStatus) {
+                case Enum.Statuses.National:
+                    inputsToRequire = [subStatusInput, organisationInput, groupInput, userTypeInput, positionInput];
+                    break;
+                case Enum.Statuses.NATO:
+                    inputsToRequire = [subStatusInput, natoOrganisationInput, positionInput];
+                    break;
+                case Enum.Statuses.Industry:
+                    inputsToRequire = [titleInput, groupInput, userTypeInput, organisationInput, positionInput];
+                    break;
+            }
+
+            jQuery.each(inputsToRequire, function (index, input) {
+                inputHelpers.showAndRequireInput(input);
+            });
+
+            updateNationalityDropdown(selectedStatus);
+        }
+
+        function onSubStatusChange() {
+            /// <summary>Event handler for when the SubStatus field is changed. Updates/hides/shows other inputs depending on selection.</summary>
+
+            var inputsToHide = [rankInput, titleInput];
+            inputHelpers.hideInputs(inputsToHide);
+
+            var selectedSubStatus = inputHelpers.getValueAsInt(subStatusInput);
+
+            switch (selectedSubStatus) {
+                case Enum.SubStatuses.Military:
+                    inputHelpers.showAndRequireInput(rankInput);
+                    break;
+                case Enum.SubStatuses.Civilian:
+                    inputHelpers.showAndRequireInput(titleInput);
+                    break;
+            }
+        }
+
+        function onNatoOrganisationChange() {
+            /// <summary>Event handler for when the NATO Organisation field is changed. Updates/hides/shows other inputs depending on selection.</summary>
+
+            var selectedOrganisation = inputHelpers.getValueAsInt(natoOrganisationInput);
+
+            var inputsToHide = [];
+            if (selectedOrganisation === Enum.NatoOrganisations.NHQC3S) {
+                inputsToHide = [groupInput, userTypeInput];
+                inputHelpers.showAndRequireInput(associatedBodyInput);
+                inputHelpers.showAndRequireInput(positionInput);
+            }
+            else if (!isNaN(selectedOrganisation)) {
+                loadNatoAgenciesForBody(selectedOrganisation);
+                inputsToHide = [associatedBodyInput];
+                inputHelpers.showInput(natoAgencyInput);
+                inputHelpers.showAndRequireInput(groupInput);
+                inputHelpers.showAndRequireInput(userTypeInput);
+            }
+            else {
+                inputsToHide = [associatedBodyInput, groupInput, userTypeInput];
+            }
+
+            inputHelpers.hideInputs(inputsToHide);
+        }
+
+        function loadNatoAgenciesForBody(natoBodyId) {
+            /// <summary>Loads NATO agencies from the server for the selected NATO body.</summary>
+
+            inputHelpers.disableForm(requestAccessForm);
+            $("#organisation-spinner").removeClass("hide");
+
+            $.ajax({
+                method: "POST",
+                url: "@Url.Action("GetAssociatedAgencies")",
+                data: { id: natoBodyId }
+            }).done(function (response) {
+                populateNatoAgencyDropdown(response.Values);
+                
+                inputHelpers.enableForm(requestAccessForm);
+                $("#organisation-spinner").addClass("hide");
+            });
+        }
+
+        function populateNatoAgencyDropdown(newAgencies) {
+            /// <summary>Updates the NATO agency drop-down with the passed agencies.</summary>
+
+            natoAgencyInput.empty();
+
+            natoAgencyInput.append("<option/>");
+            newAgencies.forEach(function(agency) {
+                natoAgencyInput.append(
+                    $("<option/>").val(agency.Id).text(agency.Name)
+                );
+            });
+        }
+
+        function updateNationalityDropdown(selectedStatus) {
+            /// <summary>Restores the initial state of the Nationality input and then removes nations depending on selected Status.</summary>
+            /// <param name="selectedStatus" type="Number">The Status enum value that is currently selected.</param>
+
+            nationalityInput.html(initialNationalities);
+
+            if (selectedStatus === Enum.Statuses.NATO) {
+                nationalityInput
+                    .children("option")
+                    .not("option[value='']") //To keep blank first option
+                    .filter(nonNatoNationsValueFilter)
+                    .remove();
+            }
+        }
+
+        function nonNatoNationsValueFilter(index, element) {
+            /// <summary>Filter method (for use with jQuery.filter()). Checks if the value of an element is the same as a NATO nation ID.</summary>
+            /// <param name="index" type="Number">The array offset of the current item being filtered.</param>
+            /// <param name="element" type="object">DOM object (not jQuery) of the element being checked.</param>
+            /// <returns type="boolean">True if the passed elements value is not a NATO nation ID, false if it is a NATO nation ID.</returns>
+
+            var NATO_NATION_IDS = razorOutputWrapper(@Html.Raw(Json.Encode(Model.NatoNations.Select(nation => nation.Id))));
+            return !inputHelpers.intValueIsInArray($(element), NATO_NATION_IDS);
+        }
+
+        function razorOutputWrapper(value) {
+            /// <summary>Returns passed in value. When used with Razor output stops the editor showing Syntax Error.</summary>
+
+            return value;
+        }
+    </script>
+}

@@ -1,0 +1,146 @@
+@using Nato.Cms.App.Web.Models
+@model ActiveVotingPeriodViewModel
+
+@{
+    ViewBag.Title = string.Format("Documents Awaiting Votes from {0} in {1}", Model.NationName, Model.GroupName);
+}
+
+<div class="row-fluid">
+
+    <div id="votingWasSuccessful" class="alert alert-success" role="alert" hidden>
+        <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
+        &nbsp;
+        <strong>Vote(s) casted successfully</strong>
+    </div>
+
+    @Html.ValidationMessage("noVotesCasted", new { @class = "alert alert-danger col-md-12" }, "strong")
+    @Html.ValidationMessage("noDocuments", new { @class = "alert alert-danger col-md-12" }, "strong")
+
+    <h2>@ViewBag.Title</h2>
+
+    @using (Html.BeginForm("SubmitActiveVotingPeriodIndex", "Voting"))
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.ValidationMessage("noConfirmedVotes", new { @class = "alert alert-danger col-md-12" }, "strong")
+
+        @Html.HiddenFor(model => model.GroupName)
+        @Html.HiddenFor(model => model.NationName)
+
+        <div class="form-horizontal">
+            @if (Model.Documents != null)
+            {
+                <table class="table table-bordered">
+                    <tr>
+                        <th>CP Number</th>
+                        <th class="middle">@Html.DisplayNameFor(m => m.Documents.First().Value.Title)</th>
+                        <th class="middle">@Html.DisplayNameFor(m => m.Documents.First().Value.Section)</th>
+                        @for (int i = 0; i < Model.Movements.Count; i++)
+                        {
+                            <th class="middle">@Html.DisplayFor(m => m.Movements[i].Name)</th>
+                        }
+                    </tr>
+                    @{
+                if (Model.Documents != null)
+                {
+                    for (int i = 0; i < Model.Documents.Count; i++)
+                    {
+                        <tr id="@Model.Documents.ElementAt(i).Key">
+                            <td>
+                                @Model.Documents.ElementAt(i).Value.Name
+                                <input class="hidden" name="Documents[@i].Key" value="@Model.Documents.ElementAt(i).Key" />
+                                <input class="hidden" name="Documents[@i].Value.Name" value="@Model.Documents.ElementAt(i).Value.Name" />
+                            </td>
+                            <td>
+                                @Model.Documents.ElementAt(i).Value.DocumentTitle
+                                <input class="hidden" name="Documents[@i].Value.DocumentTitle" value="@Model.Documents.ElementAt(i).Value.DocumentTitle" />
+                                <input class="hidden" name="Documents[@i].Value.DocId" value="@Model.Documents.ElementAt(i).Value.DocId" />
+                            </td>
+                            <td class="middle">
+                                @Model.Documents.ElementAt(i).Value.Section
+                                <input class="hidden" name="Documents[@i].Value.Section" value="@Model.Documents.ElementAt(i).Value.Section" />
+                                <input class="hidden" name="Documents[@i].Value.MovementId" value="@Model.Documents.ElementAt(i).Value.SectionId" />
+                            </td>
+                            @foreach (MovementData move in Model.Movements)
+                            {
+                                if (move.AllowVote && move.MoveOrder >= Model.Documents.ElementAt(i).Value.MoveOrder)
+                                {
+                                    <td class="middle">
+                                        @Html.RadioButtonFor(m => Model.VotedMovementIds[Model.Documents.ElementAt(i).Key], move.Id)
+                                    </td>
+                                }
+                                else
+                                {
+                                    <td><span></span></td>
+                                }
+                            }
+
+                        </tr>
+                    }
+                }
+                    }
+                </table>
+
+                <div class="form-group">
+                    @for (int i = 0; i < Model.Movements.Count; i++)
+                    {
+                        <input class="hidden" name="Movements[@i].Id" value="@Model.Movements[i].Id" />
+                        <input class="hidden" name="Movements[@i].Name" value="@Model.Movements[i].Name" />
+                        <input class="hidden" name="Movements[@i].AllowVote" value="@Model.Movements[i].AllowVote.ToString()" />
+                    }
+                    <input class="hidden" name="GroupId" value="@Model.GroupId" />
+
+                </div>
+                <div class="form-group">
+                    @for (int i = 0; i < Model.VotedMovementIds.Count; i++)
+                    {
+                        <input class="hidden" name="VotedMovementIds[@i].Key" value="@Model.VotedMovementIds.ElementAt(i).Key" />
+                        <input id="moveKey_@Model.VotedMovementIds.ElementAt(i).Key" class="hidden" name="VotedMovementIds[@i].Value" value="@Model.VotedMovementIds.ElementAt(i).Value" />
+                    }
+                </div>
+
+                <div class="pull-right">
+                    <input type="submit" value="Cast Vote(s)" class="btn btn-primary" />
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info" role="alert">
+                    <span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span>
+                    <span class="sr-only">Error:</span>
+                    There are no Documents awaiting votes from @Model.NationName in @Model.GroupName
+                </div>
+            }
+        </div>
+    }
+</div>
+<script type="text/javascript">
+    // Read a page's GET URL variables and return them as an associative array.
+    function getUrlVars() {
+        var vars = [], hash;
+        var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
+        for (var i = 0; i < hashes.length; i++) {
+            hash = hashes[i].split('=');
+            vars.push(hash[0]);
+            vars[hash[0]] = hash[1];
+        }
+
+        return vars;
+    };
+
+    $(document).ready(function () {
+        $('td span').parent().addClass('grey');
+
+        $('td input').change(function () {
+            var val = this.value;
+            var id = $(this).parents('tr').attr("id");
+
+            $('#moveKey_' + id).attr('value', val);
+        });
+
+        var queryTail = getUrlVars();
+        if (queryTail.success) {
+            $('#votingWasSuccessful').show();
+        };
+    });
+</script>

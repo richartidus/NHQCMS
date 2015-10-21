@@ -1,0 +1,239 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security;
+using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Common.Logging;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Models.Domain;
+using ILogger = Nato.Cms.Common.Logging.ILogger;
+
+namespace Nato.Cms.App.Web.Controllers
+{
+    /// <summary>
+    /// Controller responsible for handling requests for document collaboration
+    /// </summary>
+    public class CollaborationController : CmsController
+    {
+        /// <summary>
+        /// Document service the controller will use
+        /// </summary>
+        private DocumentsService DocumentsService { get; set; }
+
+        /// <summary>
+        /// Returns view for starting a collaboration phase for the document
+        /// </summary>
+        /// <param name="id">Id of the document</param>
+        /// <returns>View for starting collaboration</returns>
+        [HttpGet]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        public ActionResult Start(int id)
+        {                     
+            var viewModel = new StartCollaborationViewModel()
+            {
+                DocumentId = id,
+                EndDate = DateTime.UtcNow.Date
+            };
+            return PartialView("_StartCollaborationModal", viewModel);
+        }
+
+        /// <summary>
+        /// Starts a collaboration phase using the data returned in the model.
+        /// </summary>
+        /// <param name="model">Model being returned to the controller</param>
+        /// <returns>Result of the start collaboration action</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Start(StartCollaborationViewModel model)
+        {                                    
+            ActionResult returnAction = PartialView("_StartCollaborationModalBody", model);
+
+            if (ModelState.IsValid)
+            {
+                var document = GetRepository<Document>().Get(model.DocumentId);
+
+                if (CanCurrentUserStartCollaborationOnDocument(document))
+                {
+
+                    if (document.GetUnpublishedRevision() != null)
+                    {
+                        try
+                        {
+                            DocumentsService.StartCollaboration(model.EndDate, document.GetUnpublishedRevision(),
+                                ConvertCollaboratorViewModels(model.Collaborators));
+                            returnAction = Json(new {success = true});
+                        }
+                        catch (Exception ex)
+                        {
+                            ModelState.AddModelError(string.Empty, ex.Message);
+                        }
+                    }
+                    else
+                    {
+                        ModelState.AddModelError(string.Empty,
+                            "Document does not have a draft revision.  Cannot start collaboration");
+                    }
+                }
+                else
+                {
+                    ModelState.AddModelError(string.Empty,
+                        "You don't have permission to start collaboration on this document");
+                }
+
+            }
+
+            return returnAction;
+        }
+
+        /// <summary>
+        /// Query method that determines if current user can start a collaboration phase on a document
+        /// </summary>
+        /// <param name="document"></param>
+        /// <returns></returns>
+        protected bool CanCurrentUserStartCollaborationOnDocument(Document document)
+        {
+            var currentUser = GetCurrentUser();
+            return currentUser.CanCollaborateOnDocument(document);
+        }
+
+
+        /// <summary>
+        /// Converts the provided collaborator view models into a corresponding collaborator domain object
+        /// </summary>
+        /// <param name="collaboratorViewModels"></param>
+        /// <returns></returns>
+        private IEnumerable<Collaborator> ConvertCollaboratorViewModels(IEnumerable<CollaboratorViewModel> collaboratorViewModels)
+        {
+            var collaborators = new List<Collaborator>();
+
+            foreach (var collaboratorViewModel in collaboratorViewModels)
+            {
+                var user = GetRepository<User>().Get(collaboratorViewModel.UserId);
+                var collaborator = new Collaborator(user, collaboratorViewModel.CollaborationRight);
+                collaborators.Add(collaborator);
+            }
+
+            return collaborators;
+        }
+
+        /// <summary>
+        /// Standard constructor
+        /// </summary>
+        /// <param name="logger">Service to write log messages with.</param>
+        /// <param name="unitOfWork">Primary controller repository</param>
+        /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
+        /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
+        public CollaborationController(ILogger logger, UnitOfWork unitOfWork,INotificationService notificationService, IMembershipService membershipService,
+            IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+            DocumentsService = new DocumentsService(unitOfWork,notificationService,logger);
+        }
+
+        /// <summary>
+        /// Search list of users for names matching search text
+        /// Filters out users who would not be able to work on the document due to releasability clauses
+        /// </summary>
+        /// <param name="documentId">Document to be collaborated on</param>
+        /// <param name="searchText">Text to search for</param>
+        /// <returns>Results of the search</returns>
+        [HttpPost]
+        [RequireUserInGroup("documentId", GroupIdSource.DocumentId)]
+        public JsonResult SearchForCollaborator(int documentId, string searchText)
+        {
+            var revision = GetRepository<Document>().Get(documentId)
+                .GetUnpublishedRevision();
+
+
+            var eligibleUsers = GetEligibleUsers(revision, searchText);
+    
+            var collaborators = eligibleUsers
+                        .Select(u => new
+                        {
+                            id = u.Id,
+                            title = u.NatoRankTitle.Name,
+                            name = string.Format("{0} {1}", u.FirstName, u.LastName),
+                            nation = u.Nationality.Abbreviation
+                        });
+
+            return Json(collaborators, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Returns a list of user who have the right accessibility access.
+        /// Will also filter out users who are from the same participating entity who have access to the group already
+        /// </summary>
+        /// <param name="revision"></param>
+        /// <param name="searchText"></param>
+        /// <returns></returns>
+        private IEnumerable<User> GetEligibleUsers(Revision revision, string searchText)
+        {           
+            var elgiblieUsers = GetRepository<User>().GetAllActiveUsers()
+                .Where(u =>
+                    string.Format("{0} {1}", u.FirstName, u.LastName).ToLower().Contains(searchText.ToLower())) //filter out users whose name don't match
+                .Where(u => revision.Releasability.Communities.Contains(u.Nationality.Community) ||
+                            revision.Releasability.Nations.Contains(u.Nationality))  //filter out users whose nations community prevents them from seeing the document based on releasability
+                 .Where(u=>!u.GetParticipatingEntity().Equals(revision.Document.Originator)
+                 ||u.Accounts.Count(a=>a.Group.Id == revision.Meeting.Group.Id) ==0); //filter out users who would already be able to collaborate (they are from same nation and in the group)
+
+            return elgiblieUsers;
+        }
+
+        /// <summary>
+        /// Returns a row for a collaborator
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <returns></returns>
+        public PartialViewResult GetCollaboratorRow(int userId, CollaborationRight collaborationRight)
+        {
+            var user = GetRepository<User>()
+                .Get(userId);
+
+            var model = new CollaboratorViewModel()
+            {
+                UserId = user.Id,
+                DisplayName =
+                    string.Format("{0} {1} {2}, {3}", user.NatoRankTitle.Name, user.FirstName, user.LastName,
+                        user.Nationality.Abbreviation),
+                CollaborationRight = collaborationRight
+            };
+            return PartialView("_CollaboratorRow", model);
+        }
+
+        /// <summary>
+        /// End collaboration on any Documents where the target end date is less than the current date
+        /// </summary>
+        /// <returns>JSON response containing <see cref="Success"/> and <see cref="Exception"/></returns>
+        [AllowAnonymous]
+        public void EndElapsedCollaborations()
+        {
+            try
+            {
+                if (Request.IsLocal)
+                {
+                    DocumentsService.EndElapsedCollaborations();
+                }
+                else
+                {
+                    Logger.Log("End Elapsed Collaborations was accessed externally", LogEntry.LogType.Info);
+                }
+            }
+            catch (Exception exception)
+            {
+                try
+                {
+                    Logger.LogUnhandledException(exception);
+                }
+                catch { } // If the logging fails, silently fail
+            }
+        }
+    }
+}

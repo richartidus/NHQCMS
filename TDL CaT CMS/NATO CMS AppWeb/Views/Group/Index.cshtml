@@ -1,0 +1,14 @@
+@using Nato.Cms.Models.Domain
+@model Nato.Cms.App.Web.Models.HomeGroupViewModel
+@{
+    ViewBag.Title = Model.GroupName;
+}
+
+<h2>@ViewBag.Title</h2>
+
+@{ Html.RenderPartial("DisplayTemplates/HomeGroupPartialView", Model); }
+
+
+@{Html.RenderAction("ActionItemsPartial", "ActionItemStatus", new { Model.GroupId });}
+
+

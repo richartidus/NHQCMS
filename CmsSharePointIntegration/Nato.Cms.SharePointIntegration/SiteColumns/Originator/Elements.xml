@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{7b56854f-3efd-4703-a39f-c3455880e604}"
+       Name="Originator"
+       DisplayName="Originator"
+       Type="Text"
+       Required="TRUE"
+       Group="NATO CMS Columns"
+       SourceID="http://schemas.microsoft.com/sharepoint/v3">
+  </Field>
+</Elements>

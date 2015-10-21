@@ -1,0 +1,45 @@
+<script>
+    (function () {
+        $(document).ready(function () {
+            var data = {
+                id: '@ViewBag.MeetingId'
+            };
+
+            $.get('@Url.Action("ActionPartial", "MeetingDocument")', data, function (response) {
+                $('#action').empty().append(response);
+            });
+
+            $.getJSON('@Url.Action("GetMeetings","MeetingDocument")', data, function (response) {
+                $.each(response, function (index, value) {
+                    var option = $("<option/>").val(value.Id).text(value.Number);
+                    $("#meetings").append(option);
+                });
+                    $("#meetings").val(@ViewBag.MeetingId);
+               
+            });
+            
+            $("#meetings").change(function () {
+                var url = '@Url.Action( "Action","MeetingDocument", new { id = "" })' + "/" + $("#meetings :selected").val();
+                window.location.href = url ;
+            });
+        });
+
+
+    }());
+</script>
+
+<div>
+    <div id="meeting" class="pull-left">
+        Meeting Archive: <select id="meetings"></select>
+    </div>
+
+    <div class="pull-right">
+        @Html.ActionLink("Download As Word Document", "GetAgendaWordDocument", "MeetingDocument", new { id = @ViewBag.MeetingId }, new { @class = "btn btn-primary" })
+    </div>
+</div>
+
+<br />
+
+<div id="action">
+
+</div>

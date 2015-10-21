@@ -1,0 +1,453 @@
+html, body {
+    height: 100%;
+}
+
+body {
+    background-color: #D0E4FD;
+    padding-top: 75px;
+}
+
+/* Set padding to keep content from hitting the edges */
+.body-content {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Set width on the form input elements since they're 100% wide by default */
+input,
+select,
+textarea {
+    max-width: 280px;
+}
+
+/* /// Login styles /// */
+/* Allow 100% wide text boxes on login page. */
+.login-form input {
+    max-width: 100%;
+}
+/* Make login form errors bold. */
+.login-form ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.login-form .alert {
+    font-weight: bold;
+}
+/* /// End login styles /// */
+
+/* /// Request access styles /// */
+.request-access-form input,
+.request-access-form select,
+.request-access-form textarea {
+    max-width: 100%;
+}
+
+.request-access-form .optional-tag {
+    color: #999;
+    font-style: italic;
+}
+
+.request-access-form ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.request-access-form .alert {
+    font-weight: bold;
+}
+
+.request-access-form label[for=NsnDsnOptOut] {
+    font-weight: normal;
+}
+/* /// End request access styles /// */
+
+/* /// Notification styles /// */
+.notification-table a {
+    height: 100%;
+    width: 100%;
+    display: block;
+    text-decoration: none;
+}
+/* /// End notification styles /// */
+
+/* Helper class to vertical-align table cells in the middle. */
+.table-middle td {
+    vertical-align: middle !important;
+}
+
+/* Scrollable drop-down menu for long menus */
+/* See: http://stackoverflow.com/questions/19227496/scrollable-menu-with-bootstrap-3-menu-expanding-its-container-when-it-should-n */
+.scrollable-menu {
+    height: auto;
+    max-height: 600px;
+    overflow-x: hidden;
+}
+
+/* styles for validation helpers */
+.field-validation-error {
+    color: #b94a48;
+}
+
+.field-validation-valid {
+    display: none;
+}
+
+input.input-validation-error {
+    border: 1px solid #b94a48;
+}
+
+input[type="checkbox"].input-validation-error {
+    border: 0 none;
+}
+
+.validation-summary-errors {
+    color: #b94a48;
+}
+
+.validation-summary-valid {
+    display: none;
+}
+
+.row-fluid {
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+.container > * {
+    float: left;
+}
+
+.span6 {
+    width: 50%;
+}
+
+/* George /Agenda/Manage/ */
+#dropDownHeader, #dropDownAgenda, #sectionTitle, #Add_sectionTitle, #editAgendaTitle, #agendaTitle {
+    max-width: 100%;
+}
+
+.grey {
+    background-color: grey;
+}
+
+.middle {
+    text-align: center;
+}
+
+    .middle.move {
+        width: 50px;
+    }
+
+.img-circle {
+    background-color: black;
+    height: 10px;
+    margin-left: 11px;
+    margin-top: 5px;
+    width: 10px;
+}
+
+#results table {
+    height: 687px;
+    width: 1589px;
+    max-width: 1589px;
+}
+
+#results thead, #results tbody {
+    float: left;
+    width: 1604px;
+}
+
+#results > table > tbody {
+    max-height: 630px;
+    overflow: scroll;
+}
+
+#results td, #results th {
+    float: left;
+    height: 110px;
+    width: 49px;
+    word-wrap: break-word;
+}
+
+#results th {
+    height: 58px;
+}
+
+    #results td:nth-child(2), #results th:nth-child(2) {
+        width: 76px;
+    }
+
+    #results td:first-child, #results th:first-child {
+        width: 90px;
+    }
+
+/* /// NavBar styles /// */
+.navbar-nato {
+    background: url("img/nato_compass.png") no-repeat center bottom;
+    background-color: #4798C5;
+    background: url("img/nato_compass.png") no-repeat center bottom, -moz-linear-gradient(top, #4798C5, #C7E1EE);
+    background: url("img/nato_compass.png") no-repeat center bottom, -o-linear-gradient(top, #4798C5, #C7E1EE);
+    background: url("img/nato_compass.png") no-repeat center bottom, -webkit-gradient(linear, left top, left bottom, from(#4798C5), to(#C7E1EE));
+    background: url("img/nato_compass.png") no-repeat center bottom, -webkit-linear-gradient(top, #4798C5, #C7E1EE);
+    background: url("img/nato_compass.png") no-repeat center bottom, linear-gradient(to bottom, #4798C5, #C7E1EE);
+    border-bottom: 3px solid #07B2EA;
+    font-size: 18px;
+    min-height: 73px;
+    margin-bottom: 0;
+}
+
+    .navbar-nato .navbar-brand {
+        padding: 5px;
+    }
+
+    .navbar-nato a {
+        color: #0C3A6B;
+    }
+
+    .navbar-nato .navbar-nav > li > a {
+        padding-top: 25px;
+        padding-bottom: 25px;
+    }
+
+    .navbar-nato .navbar-nav > .nav-notification-alert > a {
+        color: #FFFFFF;
+        background-color: #800000;
+        background-image: -moz-linear-gradient(top, #800000, #C71B49);
+        background-image: -o-linear-gradient(top, #800000, #C71B49);
+        background-image: -webkit-gradient(linear, left top, left bottom, from(#800000), to(#C71B49));
+        background-image: -webkit-linear-gradient(top, #800000, #C71B49);
+        background-image: linear-gradient(to bottom, #800000, #C71B49);
+    }
+
+        .navbar-nato .navbar-nav > .nav-notification-alert > a:hover,
+        .navbar-nato .navbar-nav > .nav-notification-alert > a:focus,
+        .navbar-nato .navbar-nav > .nav-notification-alert.open > a {
+            background-image: -moz-linear-gradient(top, #800000, #ED1F56);
+            background-image: -o-linear-gradient(top, #800000, #ED1F56);
+            background-image: -webkit-gradient(linear, left top, left bottom, from(#800000), to(#ED1F56));
+            background-image: -webkit-linear-gradient(top, #800000, #ED1F56);
+            background-image: linear-gradient(to bottom, #800000, #ED1F56);
+        }
+
+    .navbar-nato .navbar-nav > .nav-notification-info > a {
+        color: #FFFFFF;
+        background-color: #0C3A6B;
+        background-image: -moz-linear-gradient(top, #0C3A6B, #0890BD);
+        background-image: -o-linear-gradient(top, #0C3A6B, #0890BD);
+        background-image: -webkit-gradient(linear, left top, left bottom, from(#0C3A6B), to(#0890BD));
+        background-image: -webkit-linear-gradient(top, #0C3A6B, #0890BD);
+        background-image: linear-gradient(to bottom, #0C3A6B, #0890BD);
+    }
+
+        .navbar-nato .navbar-nav > .nav-notification-info > a:hover,
+        .navbar-nato .navbar-nav > .nav-notification-info > a:focus,
+        .navbar-nato .navbar-nav > .nav-notification-info.open > a {
+            background-image: -moz-linear-gradient(top, #0C3A6B, #07B2EA);
+            background-image: -o-linear-gradient(top, #0C3A6B, #07B2EA);
+            background-image: -webkit-gradient(linear, left top, left bottom, from(#0C3A6B), to(#07B2EA));
+            background-image: -webkit-linear-gradient(top, #0C3A6B, #07B2EA);
+            background-image: linear-gradient(to bottom, #0C3A6B, #07B2EA);
+        }
+
+    .navbar-nato .navbar-nav > .nav-notification > a {
+        padding-top: 15px;
+        padding-bottom: 22px;
+        font-size: 20px;
+    }
+
+        .navbar-nato .navbar-nav > .nav-notification > a > .glyphicon {
+            font-size: 30px;
+        }
+
+    .navbar-nato .nav > li > a:hover,
+    .navbar-nato .nav > li > a:focus,
+    .navbar-nato .nav .open > a {
+        color: #FFFFFF;
+        background-color: #0C3A6B;
+        background-image: -moz-linear-gradient(top, #0C3A6B, #07B2EA);
+        background-image: -o-linear-gradient(top, #0C3A6B, #07B2EA);
+        background-image: -webkit-gradient(linear, left top, left bottom, from(#0C3A6B), to(#07B2EA));
+        background-image: -webkit-linear-gradient(top, #0C3A6B, #07B2EA);
+        background-image: linear-gradient(to bottom, #0C3A6B, #07B2EA);
+    }
+/* /// End NavBar styles /// */
+
+.content-wrapper {
+    padding: 5px;
+    height: 100%;
+    padding-bottom: 25px;
+}
+
+/* /// SideBar styles /// */
+.left-nav {
+    width: 160px;
+    float: left;
+    background-color: #F2F8FF;
+    color: #003399;
+    border: 1px solid #6F9DD9;
+    margin-right: 5px;
+    height: 100%;
+    overflow-y: auto;
+    font-size: 13px;
+}
+
+    .left-nav > .header {
+        background-color: #D6E8FF;
+        border-top: 1px solid #6F9DD9;
+        border-bottom: 1px solid #6F9DD9;
+        padding: 1px 5px;
+        width: 100%;
+        display: block;
+        font-size: 14px;
+    }
+
+    .left-nav img {
+        max-width: 100%;
+        padding: 5px;
+    }
+
+    .left-nav ul {
+        list-style-type: square;
+        color: #990000;
+        padding-left: 30px;
+        margin: 8px 0;
+    }
+
+        .left-nav ul > li {
+            padding: 0;
+        }
+
+            .left-nav ul > li > a {
+                color: #003399;
+            }
+
+            .left-nav ul > li.disabled {
+                color: #aaa;
+            }
+/* /// End SideBar styles /// */
+
+.page-content {
+    background-color: #FFFFFF;
+    border: 1px solid #6F9DD9;
+    overflow: auto;
+    height: 100%;
+    padding: 15px;
+}
+
+    .page-content h2 {
+        margin-top: 8px;
+    }
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 20px;
+    background-color: #800000;
+    color: #FFFFFF;
+    font-size: 12px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+}
+
+.close {
+    font-size: 30px; 
+    color: darkred;
+    opacity: 1;
+    filter: none;
+}
+
+.close:hover, .close:focus {
+    color: red;
+    opacity: 1;
+    filter: none;
+}
+
+/* Class for divs that contain a check-box without a label; aligns checkbox with form-horizontal labels. */
+.checkbox-nolabel {
+    padding-top: 5px;
+}
+
+/* For list-groups that are within a panel */
+.list-group-panel {
+    margin-bottom: 0;
+}
+
+/* Removes all margins from an element. */
+.no-margin {
+    margin: 0;
+}
+
+.top-margin {
+margin-top: 2.5%;
+}
+
+/* .modal-vcenter can be added to .modal to vertically center them */
+/* Based on http://stackoverflow.com/a/31358103 */
+.modal-vcenter {
+    text-align: center;
+}
+
+@media screen and (min-width: 768px) {
+    .modal-vcenter:before {
+        display: inline-block;
+        vertical-align: middle;
+        content: " ";
+        height: 100%;
+    }
+}
+
+.modal-vcenter .modal-dialog {
+    display: inline-block;
+    text-align: left;
+    vertical-align: middle;
+}
+/* End modal-vcenter */
+.row-margin {
+    margin: 5px 0;
+}
+.releasability-members-editor {
+    overflow: auto;
+}
+
+/* CSS for modals containing originators choice */
+.modal-body-scroll > .modal-dialog {
+    overflow-y: initial !important;
+}
+.modal-body-scroll > .modal-dialog > .modal-content > .modal-body {
+    overflow-y: auto;
+    max-height: 500px;
+}
+
+.theColourRed{
+    color:red;
+}
+
+.vertical-center > tbody > tr > td {
+    vertical-align: middle;
+}
+
+/* Matrix table styles */
+.table-matrix,
+.table-matrix > thead > tr > th,
+.table-matrix > tbody > tr > td {
+    border-color: #999;
+}
+
+    .table-matrix td.checkbox-cell {
+        padding: 0;
+        text-align: center;
+        vertical-align: middle;
+        cursor: pointer;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        -khtml-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+    }
+        .table-matrix td.checkbox-cell input[type="checkbox"] {
+            cursor: pointer;
+        }
+/* End matrix table styles*/

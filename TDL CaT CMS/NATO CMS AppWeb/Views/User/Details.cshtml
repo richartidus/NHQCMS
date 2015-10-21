@@ -1,0 +1,104 @@
+@using Nato.Cms.Models.Domain.Enums
+@model Nato.Cms.App.Web.Models.UserViewModel
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>@ViewBag.Title</h2>
+
+@if (TempData["UpdateSuccess"] != null)
+{
+    <div class="row-fluid">
+        <div class="alert alert-success" role="alert">
+            <span class="glyphicon glyphicon-check"></span> Changes saved.
+        </div>
+    </div>
+}
+
+<div class="row-fluid">
+    <h3>User Information</h3>
+</div>
+
+@if (ViewBag.ShowEditButton != null)
+{
+    <a href="@Url.Action("Update", "User", new { id = Model.Id })" class="btn btn-default"><span class="glyphicon glyphicon-pencil"></span> Edit</a>
+}
+
+<div class="row-fluid">
+    @{ Html.RenderPartial("_DetailsDisplay", Model); }
+</div>
+
+<div class="row-fluid"><hr /></div>
+
+<div class="row-fluid">
+    <h3>Authorised Groups</h3>
+    <table class="table sortable-table table-middle">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>User Type</th>
+                @if (Model.IsCurrentUser)
+                {
+                    <th>Email Notifications</th>
+                }
+                <th style="width: 300px;" class="dt-no-sort"></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model.Accounts)
+            {
+                var roleName = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Role>(item.Role);
+                <tr>
+                    <td>@Html.DisplayName(item.Group.Name)</td>
+                    <td>@roleName</td>
+                    @if (Model.IsCurrentUser)
+                    {
+                        <td>@Html.CheckBoxFor(m => item.RecieveEmailNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailNotificationToggle" })</td>
+                    }
+                    <td style="text-align: right;">
+                        @if (Model.IsCurrentUser)
+                        {
+                            @Html.ActionLink("Remove Group", "Remove", "Group", new { id = item.Group.Id }, new { @class = "btn btn-sm btn-danger" })
+
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<script language="javascript">
+    $(function () {
+        $('.emailNotificationToggle').change(function () {
+            var accountId = $(this).data("accountid");
+            var toggleSetting = $(this).is(":checked");
+
+            var toggle = $(this);
+
+            toggle.attr("disabled", "disabled");
+
+            $.ajax({
+                method: "POST",
+                contentType: "application/json",
+                url: '@Url.Action("ChangeEmailNotificationSettingForAccount")',
+                data: JSON.stringify({ id: accountId, value: toggleSetting })
+            }
+                ).always(function () {
+                    toggle.removeAttr("disabled");
+                })
+                .fail(function (xhr, err) {
+                alert(xhr.responseJSON.ErrorMessage);
+
+            });
+
+        });
+    });
+
+</script>
+
+@section styles
+{@Styles.Render("~/Content/bootstraptoggle")}
+@section scripts
+{@Scripts.Render("~/bundles/bootstraptoggle")}

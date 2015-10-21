@@ -1,0 +1,264 @@
+@model Nato.Cms.App.Web.Models.RespondActionItemViewModel
+
+@if (Model.ActionItem.CanRespond)
+{
+    <div class="alert alert-info" role="alert">
+        <strong>You can respond to this item</strong>
+        until you make yourself exempt or the deadline passes.
+    </div>
+}
+else
+{
+    <div class="alert alert-warning" role="alert">
+        You can no longer respond to this Action Item.
+    </div>
+}
+
+<h2>Respond to Action Item @Model.ActionItem.MeetingNumber/@Model.ActionItem.ActionItemNumber</h2>
+@Html.ActionLink("Back", "Index", "ActionItemStatus", new { id = Model.ActionItem.MeetingActionItemRaisedAt.Id }, null)
+<table class="table table-bordered">
+    <thead>
+        <tr class="active">
+            <th class="col-md-1">AI No</th>
+            <th class="col-md-4">Action Item Description</th>
+            <th class="col-md-1">Actionees</th>
+            <th class="col-md-1">Exemptions</th>
+            <th class="col-md-1">Deadline</th>
+            <th class="col-md-3">Responses Received</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="col-md-1">@Model.ActionItem.MeetingNumber/@Model.ActionItem.ActionItemNumber</td>
+            <td class="col-md-4">@Model.ActionItem.ActionItemDescription</td>
+            <td class="col-md-1">
+                <strong>
+                    @if (Model.ActionItem.NationsAndSCs)
+                    {
+                        <span>Nations and SCs</span>
+                    }
+                    else
+                    {
+                        foreach (var actionee in Model.ActionItem.IncludedActionees)
+                        {
+                            if (Model.ActionItem.IncludedActionees.Count() == 1 || actionee == Model.ActionItem.IncludedActionees.Last())
+                            {
+                                <span>@actionee.Abbreviation</span>
+                            }
+                            else
+                            {
+                                <span>@actionee.Abbreviation, </span>
+                            }
+                        }
+                    }
+                </strong>
+            </td>
+            <td class="col-md-1">
+                <strong>
+                    @foreach (var actionee in Model.ActionItem.ExemptActionees)
+                    {
+                        if (Model.ActionItem.ExemptActionees.Count() == 1 || actionee == Model.ActionItem.ExemptActionees.Last())
+                        {
+                            <span>@actionee.Abbreviation</span>
+                        }
+                        else
+                        {
+                            <span>@actionee.Abbreviation, </span>
+                        }
+                    }
+                </strong>
+                <br />
+                <br />
+                @if (Model.ActionItem.CanRespond)
+                {
+                    <div class="text-center">
+                        <button class="btn btn-danger" id="exemptSelf">Exempt Self</button>
+                    </div>
+                }
+            </td>
+            <td class="col-md-1">
+                <strong>
+                    @Model.ActionItem.Deadline
+                </strong>
+            </td>
+            <td>
+                <div id="responsesReceived">
+                    <ul></ul>
+                </div>
+            </td>
+    </tbody>
+</table>
+
+@if (Model.ActionItem.CanRespond)
+{
+    @section scripts {
+        <script>
+            (function () {
+                $(document).ready(function () {
+                    var exemptSelfSure = false;
+                    $('#exemptSelf').on("click", function () {
+                        $(this).text("Are You Sure?");
+                        if (exemptSelfSure) {
+                            var data = {
+                                id: '@Model.ActionItem.Id'
+                            };
+                            $.post('@Url.Action("ExemptSelf", "ActionItemStatus")', data, function (response) {
+                                if (response.Success) {
+                                    location.reload();
+                                }
+                            });
+                        };
+                        exemptSelfSure = true;
+                    });
+                    GetExistingDocumentResponseDisplayed();
+                    $('#documentGroups').val('@Model.CurrentGroup');
+                    $('#documentGroups').change(function () {
+                        PopulateDocumentDropdown();
+                    });
+                    $('#documentTypes').change(function () {
+                        PopulateDocumentDropdown();
+                    });
+                    $('#documents').change(function () {
+                        $('#saveMessage').empty();
+                        $('#documentConformation').empty();
+                        $('#documentConformation').append($('#documents :selected').text());
+                    });
+                    PopulateDocumentDropdown();
+                    $('#addResponse').on("click", function () {
+                        AddResponse();
+                    });
+                });
+
+                function PopulateDocumentDropdown() {
+                    $('.documentSelector').hide();
+                    $('#noDocumentsFound').hide();
+                    $('#loading').show();
+                    var data = {
+                        ActionItemId: '@Model.ActionItem.Id',
+                        DocumentType: $('#documentTypes :selected').val(),
+                        DocumentGroup: $('#documentGroups :selected').val()
+                    };
+                    $.getJSON('@Url.Action("GetDocumentsBasedOnGroupAndType", "ActionItemStatus")', data, function (response) {
+                        $('#documents').empty();
+                        if (response.length === 0) {
+                            $('#loading').hide();
+                            $('#documents').hide();
+                            $('#noDocumentsFound').show();
+                        } else {
+                            $.each(response, function (key, value) {
+                                $('#noDocumentsFound').hide();
+                                $('#documents').show();
+                                var option = $('<option/>').val(value.FileRevisionId).text(value.FileRevisionTitle);
+                                $('#documents').append(option);
+                            });
+                            $('#loading').hide();
+                            $('.documentSelector').show();
+                            $('#documents').trigger("change");
+                        };
+                    });
+                };
+
+                function AddResponse() {
+                    $('#saveMessage').empty();
+                    var data = {
+                        ActionItemId: '@Model.ActionItem.Id',
+                        RevisionId: $('#documents :selected').val(),
+                    };
+                    $.post('@Url.Action("AddResponse", "ActionItemStatus")', data, function (response) {
+                        console.log(response);
+                        if (response.Success) {
+                            AddResponseToResponsesReceived();
+                        } else {
+                            $('#addDocumentPanel #saveMessage').text(response.ExceptionMessage + ".");
+                        };
+                    });
+                };
+
+                function AddResponseToResponsesReceived(responseData) {
+                    var document = $('<li/>').text($('#documentConformation').text());
+                    $('#responsesReceived ul').append(document);
+                };
+
+                function GetExistingDocumentResponseDisplayed() {
+                    var data = {
+                        id: '@Model.ActionItem.Id'
+                    };
+                    $.getJSON('@Url.Action("GetDocumentsForActionItemForRespond", "ActionItemStatus")', data, function (response) {
+
+                        var uri = '@Url.Action("ViewRevision", "Documents")';
+                        $.each(response, function (key, value) {
+                            var document = '<li><a href="' + uri + "/" + value.Id + '">' + value.FileName + '</a></li>';
+                            if (value.AddedAtThisMeeting) {
+                                document = '<strong>' + document + '</strong>';
+                            }
+                            $('#responsesReceived ul').append(document);
+                        });
+                    });
+                };
+            }());
+        </script>
+    }
+
+
+    <div class="col-sm-4">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title">Filter Documents By:</h3>
+            </div>
+            <div class="panel-body">
+                <label>Group:</label>
+                @Html.DropDownList("documentGroups", Model.Groups, new { @class = "form-control" })<br />
+                <label>Type:</label>
+                @Html.DropDownList("documentTypes", Model.DocumentTypes, new { @class = "form-control" })
+                <br />
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8" id="addDocumentPanel">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">Documents:</h3>
+            </div>
+            <div class="panel-body">
+                <div id="loading">
+                    <h4>Please Wait...</h4>
+                </div>
+                <div id="noDocumentsFound" hidden>
+                    <h4>No documents found</h4>
+                </div>
+                <div class="documentSelector">
+                    <label>Documents:</label>
+                    <select id="documents" class="form-control"></select>
+                    <br />
+                    <label>Response To Add:</label>
+                    <p id="documentConformation"></p>
+                </div>
+            </div>
+            <div class="documentSelector">
+                <div class="panel-footer">
+                    <button class="btn btn-success" id="addResponse">Add Response</button>
+                    <span id="saveMessage" class="mark"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    @section scripts {
+        <script>
+            (function () {
+                $(document).ready(function () {
+                    var data = {
+                        id: '@Model.ActionItem.Id'
+                    };
+                    $.getJSON('@Url.Action("GetDocumentsForActionItemForRespond", "ActionItemStatus")', data, function (response) {
+                        $.each(response, function (key, value) {
+                            $('#responsesReceived ul').append($(value));
+                        });
+                    });
+                });
+            }());
+        </script>
+    }
+}

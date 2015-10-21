@@ -1,0 +1,22 @@
+using Nato.Cms.Models.Domain;
+using System;
+namespace Nato.Cms.Domain.Services
+{
+    /// <summary>
+    /// Notification services are responsible for raising and sending notifications to the user
+    /// </summary>
+    public interface INotificationService
+    {
+        /// <summary>
+        /// Sends notification to user 
+        /// </summary>
+        /// <param name="user">User to send notification to</param>
+        /// <param name="source">Group notification is from</param>
+        /// <param name="category">Category of notification</param>
+        /// <param name="message">Notification message</param>
+        /// <param name="controller">Controller to send to</param>
+        /// <param name="action">Controller action</param>
+        /// <param name="actionId">Action id</param>
+        void SendNotification(User user, Group source, Notification.Categories category, string message, string controller = null, string action = null, int? actionId = null);
+    }
+}

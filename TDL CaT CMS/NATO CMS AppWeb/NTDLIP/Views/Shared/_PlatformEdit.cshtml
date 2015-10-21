@@ -1,0 +1,241 @@
+@using Nato.Cms.App.Web.NTDLIP.Models
+@model PlatformDetailsViewModel 
+@Html.AntiForgeryToken()
+@using (Html.BeginForm("Edit", "Platform", FormMethod.Post, new { @class = "form-horizontal", @id="PlatformForm" }))
+{
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.HiddenFor(m => m.ID)
+                @Html.LabelFor(m => m.Nation, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.HiddenFor(m => m.NationID)
+                    @Html.TextBoxFor(m => m.Nation, new { @readonly="readonly", @class = "form-control", id = "Nation" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Name, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(m => m.Name, new { @class = "form-control", id = "Name" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+            
+        
+                @Html.LabelFor(m => m.ServiceID, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.DropDownListFor(model => model.ServiceID, Model.Services, new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Version, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(m => m.Version, new { @class = "form-control", id = "Version" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="form-group">
+    
+                @Html.LabelFor(m => m.RoleID, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-9">
+                    @Html.DropDownListFor(model => model.RoleID, Model.Roles, new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Comment, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextAreaFor(m => m.Comment, new { @rows = "6", @class = "form-control", @style = "resize: none;" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.RetirementYear, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(m => m.RetirementYear, new { @class = "form-control", @id = "RetirementYear" })
+      
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.SourceReleaseDate, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(m => m.SourceReleaseDate, new { @class = "form-control", @id = "SourceReleaseDate" })
+                </div>
+            </div>
+        </div>
+         </div>
+    <div id="DataLinks">
+    @Html.EditorFor(m => m.DataLinks)
+        </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.DataLinks, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+
+                @{
+                    var dataLinksList = Model.DataLinks.Select(m => new SelectListItem()
+                   {
+                   Text = m.DataLinkName,
+                   Value = m.DataLinkID.ToString()
+                   });
+                   }
+                    @Html.ListBox("Data Links",dataLinksList, new { @class = "form-control input-lg", id = "lstDataLinks"})
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.Priority, new {@class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    <input id="Priority" class="form-control" type="text" readonly="readonly"/>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.StartDate, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    <input id="StartYear" class="form-control" type="text" readonly="readonly" />
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.EndDate, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    <input id="EndYear" class="form-control" type="text" readonly="readonly" />
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <span style="margin-left:5%">
+                    @Model.FeedbackMessage
+                </span>
+               
+            </div>
+        </div>
+        <div class="col-md-7 col-sm-7">
+            @Html.ValidationSummary()
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <div class="col-md-8">
+                    @Html.ActionLink("Add Link", "AddLink", new {@platformId = Model.ID}, new {@class="btn btn-primary"})
+                    <input type="button" class="btn btn-primary" onclick="EditLink()" id="editLink" value="Edit" />
+                    <input type="button" class="btn btn-primary" onclick="SavePlatform()" id="save" value="Save" />
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+}
+
+
+<script type="text/javascript">
+
+    var editLink = '@Url.Action("EditLink","Platform")';
+
+    $(function()
+    {
+        selectFirstDataLinkOption();
+    });
+
+    function selectFirstDataLinkOption()
+    {
+        var sel = document.getElementById('lstDataLinks');
+        if(sel.length > 0)
+        {
+            sel.selectedIndex = 0;
+            PopulateDataLink(sel.options[0].value);
+        }
+    }
+
+    $('#add').click(function()
+    {
+        $.ajax({
+            url: '@Url.Action("NewLinkImplementation", "DataLink")',
+            datatype: 'json',
+            type: 'POST',
+            success: function(returnData){
+                $('#DataLinkBody').html(returnData);
+                $('#DataLinkModal').modal('show');
+            },
+        });
+    });
+
+    function EditLink()
+    {
+        var selectedLinkId = $('#lstDataLinks option:selected').val();
+        var platformId = @Model.ID
+        editLink = editLink + '?linkId=' + selectedLinkId + '&platformId='+platformId;
+        if(selectedLinkId)
+        {
+            window.location.href = editLink;
+        }
+    }
+
+    function SavePlatform()
+    {
+        var form = $('#PlatformForm').serialize();
+        $.ajax({
+            url: '@Url.Action("Edit", "Platform")',
+            datatype: 'json',
+            type: "POST",
+            data : form,
+            success: function(postData) {
+                $('#platformDetailsBody').html(postData);
+            }
+        
+        });
+    }
+
+
+    function PopulateDataLink(dataLinkId) {
+
+        $.ajax({
+            url: '@Url.Action("GetModelDataLink", "Platform")',
+            datatype: 'json',
+            type: "GET",
+            data: { dataLinkId: dataLinkId, platformId: @Model.ID },
+            success: function (postdata) {
+                PopulateDataLinkFields(postdata);
+            },
+            error: function () { alert("Failed!") }
+        });
+
+    };
+
+    function PopulateDataLinkFields(data)
+    {
+        $('#Priority').val(data['Priority']);
+        $('#StartYear').val(data['StartYear']);
+        $('#EndYear').val(data['EndYear']);
+    }
+
+    $(document).on("change","#lstDataLinks",function()
+    {
+        PopulateDataLink(this.value);
+    }
+    );
+
+</script>
+
+
+    
+

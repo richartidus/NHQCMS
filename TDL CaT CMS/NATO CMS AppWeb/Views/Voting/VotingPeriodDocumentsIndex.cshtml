@@ -1,0 +1,42 @@
+@using Nato.Cms.App.Web.Models;
+@model VotingPeriodIndexViewModel
+
+@{
+    ViewBag.Title = string.Format("Voting Management for {0}", Model.GroupName);
+}
+
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+
+<h2>@ViewBag.Title Meeting @Model.Meeting.Number</h2>
+
+<div class="row-fluid" id="VotingPeriodsList">
+
+</div>
+
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        GetMeetingVotingInformation();
+    });
+
+    function GetMeetingVotingInformation() {
+        var postData = {
+            meetingId: '@Model.Meeting.Id'
+        };
+        $.ajax({
+            url: '@Url.Action("DocumentsByVotingPeriodByMeeting")',
+            type: 'POST',
+            datatype: 'json',
+            data: postData,
+            success: function (returnData) {
+                $('#VotingPeriodsList').html(returnData);
+                $("#VotingPeriodsList").show();
+            }
+        });
+    };
+</script>
+
