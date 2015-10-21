@@ -16,7 +16,6 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum Statuses
         {
-            Military = 0,
             Government = 1,
             NATO = 2,
             Industry = 3
