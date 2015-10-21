@@ -182,7 +182,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Ensure sub status is retrieved from the request when the status is set to National.
         /// </summary>
         [TestMethod]
-        public void SubStatusOnGovernmentStatus_Test()
+        public void SubStatusOnNationalStatus_Test()
         {
             const User.SubStatuses TEST_SUB_STATUSES = User.SubStatuses.Civilian;
 
@@ -205,7 +205,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Ensure sub status is null when the status is not set to NATO or National.
         /// </summary>
         [TestMethod]
-        public void SubStatusOnNonNatoGovernment_Test()
+        public void SubStatusOnNonNatoNational_Test()
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = User.Statuses.Industry;
