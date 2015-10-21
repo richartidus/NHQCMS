@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
 using System.Linq;
+using Microsoft.SharePoint.Client;
 using Moq;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories.Extensions;
@@ -59,10 +60,26 @@ namespace DocumentMigrationTool
                     {
                         using (var fileStream = new FileStream(fileSystemFile, FileMode.Open, FileAccess.Read))
                         {
-                            var sharePointDraftCreator = new SharePointDraftCreator(SharePoint.Context, dbFile.Revision,
-                                fileStream, Repositories.GetRepository<FileType>().GetDocx());
+                            try
+                            {
+                                var sharePointDraftCreator = new SharePointDraftCreator(SharePoint.Context,
+                                    dbFile.Revision,
+                                    fileStream, Repositories.GetRepository<FileType>().GetFileTypeFromFileName(fileSystemFile));
 
-                            sharePointDraftCreator.SaveDraftAndCheckIn("Migration from CMDB.");
+                                sharePointDraftCreator.SaveDraftAndCheckIn("Migration from CMDB.");
+                                Output.WriteLine("--Document uploaded to draft location");
+                            }
+                            catch (ServerException serverException)
+                            {
+                                if (serverException.ServerErrorCode == -2130575257)
+                                {
+                                    Output.WriteLine("{0} draft already in SharePoint draft list.", fileSystemFile);
+                                }
+                                else
+                                {
+                                    throw;
+                                }
+                            }
                         }
 
                         Output.Write("\r--Document uploaded to draft location");
