@@ -663,7 +663,7 @@
         <!--======================================================================================-->
         <!--            Contains all the DOM elements to do with the Action Items.                -->
         <!------------------------------------------------------------------------------------------>
-        <div class="panel panel-success" id="reportActions">
+        <div class="panel panel-success" id="reportActionItems">
             <div class="panel-heading">
                 <h3 class="panel-title">Action Items</h3>
             </div>
@@ -1206,8 +1206,7 @@
                         $("#dropDownAgenda").hide();
                         $("#ReferenceView").hide();
                         $("#reportActions").hide();
-                        $("#reportActions").hide();
-
+                        $("#reportActionItems").hide();
                     }
                 },
                 fail: function (response) {
@@ -1219,6 +1218,7 @@
 
         function EnableActionItems() {
             $("#reportActions").show();
+            $("#reportActionItems").show();
             GetActionItems('@Model.MeetingId', $('select[id="dropDownAgenda"]').val());
         };
 
@@ -2023,11 +2023,12 @@
         function ExemptActionee() {
             //Move Actionee to the Exemptions Box
             //Add to exemptions list
-            if ($("#selectActionees option:selected")[0] != null) {
-                $("#selectExemptions")[0].options.add($("#selectActionees option:selected")[0]);
+            var actionee = $("#selectActionees option:selected")[0];
+            if (actionee != null) {
+                var selectActionees = document.getElementById("selectExemptions");
+                selectActionees.add(new Option(actionee.text, actionee.value));
+                $("#selectActionees option:selected").first().remove();
             }
-            //Remove from actionees list
-            //$("#SelectActionees option:selected").remove();
             sortActionableNations();
         }
 
@@ -2037,10 +2038,12 @@
         }
 
         function AddActionee() {
-
             //Move from exemptions and place in actionnee box
-            if ($("#selectExemptions option:selected")[0] != null) {
-                $("#selectActionees")[0].options.add($("#selectExemptions option:selected")[0]);
+            var actionee = $("#selectExemptions option:selected")[0];
+            if (actionee != null) {
+                var selectActionees = document.getElementById("selectActionees");
+                selectActionees.add(new Option(actionee.text, actionee.value));
+                $("#selectExemptions option:selected").first().remove();
             }
             sortActionableNations();
         }
@@ -2122,7 +2125,7 @@
                 Edited: isEdited,
                 All: $('#allNationsSCs').prop('checked'),
                 AgendaItemId: $('select[id="dropDownAgenda"]').val(),
-                OpenClosed: $('#openClosed :selected').val()
+                OpenClosed: $('#openClosed').val()
             };
             $.post('@Url.Action("SaveActionItem", "ActionItem")', data, function (response) {
                 $(".actionItemHideable").show();
@@ -2351,59 +2354,43 @@
 
         $("#addActionItemForm").on("click", "#addNationToIncludedActionees", function (e) {
             e.preventDefault();
-            if ($("#selectFromActionees option:selected")[0] != null) {
-                $("#selectActionees")[0].options.add($("#selectFromActionees option:selected")[0]);
+            var actionee = $("#selectFromActionees option:selected")[0];
+            if (actionee != null) {
+                var selectedActionee = document.getElementById("selectActionees");
+                selectedActionee.add(new Option(actionee.text, actionee.value));
+                $("#selectFromActionees option:selected").first().remove();
             }
         });
 
 
         $("#addActionItemForm").on("click", "#addNationToExemptActionees", function (e) {
             e.preventDefault();
-            if ($("#selectFromActionees option:selected")[0] != null) {
-                $("#selectExemptions")[0].options.add($("#selectFromActionees option:selected")[0]);
+            var actionee = $("#selectFromActionees option:selected")[0];
+            if (actionee != null) {
+                var selectedActionee = document.getElementById("selectExemptions");
+                selectedActionee.add(new Option(actionee.text, actionee.value));
+                $("#selectFromActionees option:selected").first().remove();
             }
         });
 
         $("#addActionItemForm").on("click", "#deleteIncludedActionee", function (e) {
             e.preventDefault();
-            if ($("#addActionItemForm #selectActionees option:selected")[0] != null) {
-                var id = $("#addActionItemForm #selectActionees option:selected").val();
-                var meetingId = '@Model.MeetingId';
-                var data = {
-                    Id: id,
-                    MeetingId: meetingId
-                };
-                $("#addActionItemForm #selectActionees option:selected").remove();
-
-                $.post('@Url.Action("DeleteActionee", "ActionItem")', data, function (response) {
-                    if (response.Success) {
-                        $("#selectActionees").empty();
-                        $("#selectExemptions").empty();
-                        getActionees(actionItemEditId);
-                    };
-                });
+            var itemToRemove = $("#selectActionees option:selected")[0];
+            if (itemToRemove != null) {
+                var selected = document.getElementById("selectFromActionees");
+                selected.add(new Option(itemToRemove.text, itemToRemove.value));
+                $("#selectActionees option:selected").first().remove();
             }
         });
 
 
         $("#addActionItemForm").on("click", "#deleteExemptActionee", function (e) {
             e.preventDefault();
-            if ($("#addActionItemForm #selectExemptions option:selected")[0] != null) {
-                var id = $("#addActionItemForm #selectExemptions option:selected").val();
-                var meetingId = '@Model.MeetingId';
-                var data = {
-                    Id: id,
-                    MeetingId: meetingId
-                };
-                $("#addActionItemForm #selectExemptions option:selected").remove();
-
-                $.post('@Url.Action("DeleteActionee", "ActionItem")', data, function (response) {
-                    if (response.Success) {
-                        $("#selectExemptions").empty();
-                        $("#selectActionees").empty();
-                        getActionees(actionItemEditId);
-                    };
-                });
+            var itemToRemove = $("#selectExemptions option:selected")[0];
+            if (itemToRemove != null) {
+                var selected = document.getElementById("selectFromActionees");
+                selected.add(new Option(itemToRemove.text, itemToRemove.value));
+                $("#selectExemptions option:selected").first().remove();
             }
         });
 
@@ -2488,9 +2475,9 @@
             var date = $('#actionItemDeadline').val();
 
             if (!validateDate(date)) {
-                    $('#actionItemDeadlineError').show();
-                    $('#actionItemDeadline').addClass('')
-                    returnValue = false; 
+                $('#actionItemDeadlineError').show();
+                $('#actionItemDeadline').addClass('')
+                returnValue = false;
             };
 
             if ($("#selectActionees option:selected")[0] === null && $('#allNationsSCs').prop("checked") === false) {

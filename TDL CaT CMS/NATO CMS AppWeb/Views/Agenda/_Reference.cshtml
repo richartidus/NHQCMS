@@ -106,7 +106,7 @@
     $('select[id="referenceType"]').change(function () {
         GetDocuments();
     });
-    $("#saveAgendaReference").on("click", function (even) {
+    $("#saveAgendaReference").on("click", function (event) {
         event.preventDefault();
         SaveAgendaReference();
     });
