@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
 using System.Linq;
-using Microsoft.SharePoint.Client;
 using Moq;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories.Extensions;
