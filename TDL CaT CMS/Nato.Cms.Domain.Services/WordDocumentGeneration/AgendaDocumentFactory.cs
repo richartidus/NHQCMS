@@ -30,7 +30,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 
             IWordDocumentStyler styler = new StandardAgendaWordDocumentStyler();
             WordprocessingDocumentFacade wordDocument = new WordprocessingDocumentFacade();
-            string documentName = DetermineWordFileName(agenda);
+            string documentName = DetermineWordFileName(agenda.Meeting);
             AgendaWordDocument standardDocument = new AgendaWordDocument(agenda, releasability, meetingActionItem, documentName, styler, documentBodyWriter, wordDocument);
             standardDocument.WriteAgendaDocument(agenda.Meeting.Group);
 
@@ -55,16 +55,20 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             };
             var documentBodyWriter = new RecordOfMeetingWordDocument(setUpParameters, unitOfWork);
 
+            IWordDocumentStyler styler = new StandardAgendaWordDocumentStyler();
+            WordprocessingDocumentFacade wordDocument = new WordprocessingDocumentFacade();
+            string documentName = DetermineWordFileName(meeting);
 
+            var standardDocument = new RecordOfMeetingWord
 
             return documentBodyWriter;
         }
 
-        private static string DetermineWordFileName(Agenda agenda)
+        private static string DetermineWordFileName(Meeting meeting)
         {
-            string meetingNumber = agenda.Meeting.Number.ToString();
+            string meetingNumber = meeting.Number.ToString();
 
-            return DetermineWordFileName(meetingNumber, agenda.Meeting.Group);
+            return DetermineWordFileName(meetingNumber, meeting.Group);
         }
 
         public static string DetermineWordFileName(string mNumber, Group group)

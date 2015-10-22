@@ -12,7 +12,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
     /// <summary>
     /// Responsible for writing out the Record of Meeting document body
     /// </summary>
-    public class RecordOfMeetingWordDocument
+    public class RecordOfMeetingDocumentBodyWriter
     {
         private readonly IROMSectionHeaderWriter m_sectionHeaderWriter;
         private readonly IROMAgendaItemWriter m_agendaItemWriter;
@@ -27,7 +27,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// </summary>
         private WordprocessingDocumentFacade m_wordDocument;
 
-        public RecordOfMeetingWordDocument(RecordOfMeetingDocumentBodyWriterSetUpParameters setUpParameters, UnitOfWork unitOfWork)
+        public RecordOfMeetingDocumentBodyWriter(RecordOfMeetingDocumentBodyWriterSetUpParameters setUpParameters, UnitOfWork unitOfWork)
         {
             m_sectionHeaderWriter     = setUpParameters.RecordOfMeetingSectionHeaderWriter;
             m_agendaItemWriter        = setUpParameters.RecordOfMeetingAgendaItemWriter;
