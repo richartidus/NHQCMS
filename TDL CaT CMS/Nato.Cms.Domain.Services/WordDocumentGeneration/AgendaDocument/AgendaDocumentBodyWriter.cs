@@ -80,7 +80,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
         /// <summary>Writes to the body of the document the agenda.</summary>
         /// <param name="agenda"></param>
-        ///<param name="wordDocument">Word document to write the ai report to</param>
+        /// <param name="wordDocument">Word document to write the ai report to</param>
         public void WriteDocumentBody(Agenda agenda, IEnumerable<MeetingActionItem> meetingActionItem, WordprocessingDocumentFacade wordDocument)
         {
             m_wordDocument = wordDocument;

@@ -19,12 +19,24 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                 returnValue.Add(
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.Revision.Document.Title,
                         AgendaDocumentStyleInformation.NewAgendaReferenceStyleId));
+                if (!string.IsNullOrEmpty(reportReference.FreeText))
+                {
+                    returnValue.Add(
+                        WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.FreeText,
+                            AgendaDocumentStyleInformation.NewAgendaReferenceStyleId));
+                }
             }
             else
             {
                 returnValue.Add(
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.Revision.Document.Title,
                         AgendaDocumentStyleInformation.AgendaReferenceStyleId));
+                if (!string.IsNullOrEmpty(reportReference.FreeText))
+                {
+                    returnValue.Add(
+                        WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.FreeText,
+                            AgendaDocumentStyleInformation.AgendaReferenceStyleId));
+                }
             }
             return returnValue;
         }

@@ -1,8 +1,9 @@
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters
 {
-    class RecordOfMeetingDocumentBodyWriterSetUpParameters
+    public class RecordOfMeetingDocumentBodyWriterSetUpParameters
     {
         public IROMSectionHeaderWriter RecordOfMeetingSectionHeaderWriter { get; set; }
 
@@ -13,5 +14,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         public IROMActionWriter RecordOfMeetingActionWriter { get; set; }
 
         public IROMMeetingActionItemWriter RecordOfMeetingMeetingActionItemWriter { get; set; }
+
+        public Meeting Meeting { get; set; }
     }
 }
