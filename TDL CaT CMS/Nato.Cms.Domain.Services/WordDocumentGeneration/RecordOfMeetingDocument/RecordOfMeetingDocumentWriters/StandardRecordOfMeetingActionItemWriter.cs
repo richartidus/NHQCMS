@@ -12,7 +12,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         public List<Paragraph> WriteParagraph(MeetingActionItem meetingActionItem)
         {
             var returnValue = new List<Paragraph>();
-            if (meetingActionItem.ItemWasAddedAtMeeting(meetingActionItem.AgendaItem.Section_Header.Meeting.Id))
+            if (meetingActionItem.ItemWasAddedAtMeeting(meetingActionItem.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id))
             {
                 returnValue.Add(
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle(

@@ -3,6 +3,7 @@ using System.Linq;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
 using Nato.Cms.Models.Domain;
@@ -112,7 +113,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// </summary>
         private void WriteReferences(ReportAgendaItem agendaItem)
         {
-            var referenceHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Reference:");
+            var referenceHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("REFERENCE:");
             m_wordDocument.AppendParagraph(referenceHeadingParagraph);
             foreach (var reference in agendaItem.ReportReferences.OrderBy(r => r.Order))
             {
@@ -129,7 +130,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// </summary>
         private void WriteActions(ReportAgendaItem agendaItem)
         {
-            var actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Actions:");
+            var actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("ACTIONS:");
             m_wordDocument.AppendParagraph(actionHeadingParagraph);
             foreach (var action in agendaItem.ReportActions.OrderBy(r => r.Order))
             {
@@ -147,7 +148,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// <param name="meetingActionItems"></param>
         private void WriteMeetingActionItem(IEnumerable<MeetingActionItem> meetingActionItems)
         {
-            var meetingActionItemHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Action Items:");
+            var meetingActionItemHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("ACTION ITEMS:");
             m_wordDocument.AppendParagraph(meetingActionItemHeadingParagraph);
             foreach (var meetingActionItem in meetingActionItems)
             {
