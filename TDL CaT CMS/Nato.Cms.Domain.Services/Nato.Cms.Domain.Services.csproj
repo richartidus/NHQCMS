@@ -158,6 +158,7 @@
     <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\StandardRecordOfMeetingReferenceWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\StandardRecordOfMeetingSectionHeaderWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentBodyWriter.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\StandardNatoDocumentFooterCreator.cs" />
     <Compile Include="WordDocumentGeneration\StandardNatoDocumentHeaderCreator.cs" />
   </ItemGroup>
