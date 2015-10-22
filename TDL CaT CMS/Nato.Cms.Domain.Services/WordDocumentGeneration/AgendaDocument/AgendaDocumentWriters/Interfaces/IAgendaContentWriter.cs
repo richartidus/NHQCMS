@@ -7,7 +7,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
     /// Objects that implement this interface write content for a word processing document report for the TDL CaT 
     /// </summary>
     /// <typeparam name="T">The Agenda Subcontent type that the writer handles</typeparam>
-    interface INatoReportContentWriter<T>
+    public interface INatoReportContentWriter<T>
     {
 
         /// <summary>

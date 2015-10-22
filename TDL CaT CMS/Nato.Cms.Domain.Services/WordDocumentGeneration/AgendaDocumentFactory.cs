@@ -1,9 +1,12 @@
 using System.Collections.Generic;
 using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration
@@ -16,11 +19,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 
             AgendaDocumentBodyWriterSetUpParameters setUpParameters = new AgendaDocumentBodyWriterSetUpParameters();
 
-            setUpParameters.AgendaItemWriter = new StandardAgendaItemWriter();
-            setUpParameters.MeetingActionWriter = new StandardAgendaMeetingActionWriter();
-            setUpParameters.ActionItemWriter = new StandardAgendaActionItemWriter();
-            setUpParameters.ReferenceWriter = new StandardAgendaReferenceWriter(agenda);
             setUpParameters.SectionHeaderWriter = new StandardAgendaSectionHeaderWriter();
+            setUpParameters.AgendaItemWriter = new StandardAgendaItemWriter();
+            setUpParameters.ReferenceWriter = new StandardAgendaReferenceWriter(agenda);
+            setUpParameters.ActionItemWriter = new StandardAgendaActionItemWriter();
+            setUpParameters.MeetingActionWriter = new StandardAgendaMeetingActionWriter();
             AgendaDocumentBodyWriter documentBodyWriter = new AgendaDocumentBodyWriter(setUpParameters);
 
             IWordDocumentStyler styler = new StandardAgendaWordDocumentStyler();
@@ -30,6 +33,20 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             standardDocument.WriteAgendaDocument(agenda.Meeting.Group);
 
             return standardDocument;
+        }
+
+        /// <summary>
+        /// Create the Record of Meeting Word Document based on a <see cref="Meeting"/>
+        /// </summary>
+        /// <param name="meeting">The Meeting to return the Record of Meeting for</param>
+        /// <returns>Record of Meeting Word Document</returns>
+        public static RecordOfMeetingWordDocument CreateRecordOfMeetingWordDocument(Meeting meeting)
+        {
+            var setUpParameters = new RecordOfMeetingDocumentBodyWriterSetUpParameters
+            {
+                RecordOfMeetingSectionHeaderWriter = new StandardRecordOfMeetingSectionHeaderWriter(),
+
+            };
         }
 
         private static string DetermineWordFileName(Agenda agenda)

@@ -138,7 +138,7 @@
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\StandardAgendaMeetingActionWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\StandardAgendaReferenceWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\StandardAgendaSectionHeaderWriter.cs" />
-    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaWordDocumentWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\StandardAgendaWordDocumentStyler.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\ZipFolderAgendaDocumentStyler.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecordWordDocument.cs" />
@@ -146,6 +146,10 @@
     <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordDocumentFactory.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\StandardMovementRecordDLCPWriter.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\StandardMovementRecordSubmissionWriter.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\Interfaces\IROMSectionHeaderWriter.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\RecordOfMeetingDocumentBodyWriterSetUpParameters.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\StandardRecordOfMeetingSectionHeaderWriter.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\StandardNatoDocumentFooterCreator.cs" />
     <Compile Include="WordDocumentGeneration\StandardNatoDocumentHeaderCreator.cs" />
   </ItemGroup>
