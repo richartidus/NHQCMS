@@ -8,13 +8,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
 {
     class StandardAgendaReferenceWriter : IAgendaReferenceWriter
     {
-        private Agenda m_Agenda = default(Agenda);
-
-        public StandardAgendaReferenceWriter(Agenda agenda)
-        {
-            m_Agenda = agenda;
-        }
-
         public List<Paragraph> WriteParagraph(AgendaReferences reference)
         {
             List<Paragraph> referenceParagraphs = new List<Paragraph>();

@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
@@ -16,14 +15,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 
         public static AgendaWordDocument CreateStandardAgendaDocument(Agenda agenda, string releasability, IEnumerable<MeetingActionItem> meetingActionItem)
         {
-
             AgendaDocumentBodyWriterSetUpParameters setUpParameters = new AgendaDocumentBodyWriterSetUpParameters();
 
             setUpParameters.SectionHeaderWriter = new StandardAgendaSectionHeaderWriter();
-            setUpParameters.AgendaItemWriter = new StandardAgendaItemWriter();
-            setUpParameters.ReferenceWriter = new StandardAgendaReferenceWriter(agenda);
-            setUpParameters.ActionItemWriter = new StandardAgendaActionItemWriter();
+            setUpParameters.AgendaItemWriter    = new StandardAgendaItemWriter();
+            setUpParameters.ReferenceWriter     = new StandardAgendaReferenceWriter();
             setUpParameters.MeetingActionWriter = new StandardAgendaMeetingActionWriter();
+            setUpParameters.ActionItemWriter    = new StandardAgendaActionItemWriter();
             AgendaDocumentBodyWriter documentBodyWriter = new AgendaDocumentBodyWriter(setUpParameters);
 
             IWordDocumentStyler styler = new StandardAgendaWordDocumentStyler();
@@ -44,8 +42,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         {
             var setUpParameters = new RecordOfMeetingDocumentBodyWriterSetUpParameters
             {
-                RecordOfMeetingSectionHeaderWriter = new StandardRecordOfMeetingSectionHeaderWriter(),
-
+                RecordOfMeetingSectionHeaderWriter     = new StandardRecordOfMeetingSectionHeaderWriter(),
+                RecordOfMeetingAgendaItemWriter        = new StandardRecordOfMeetingAgendaItemWriter(),
+                RecordOfMeetingReferenceWriter         = new StandardRecordOfMeetingReferenceWriter(),
+                RecordOfMeetingActionWriter            = new StandardRecordOfMeetingActionWriter(),
+                RecordOfMeetingMeetingActionItemWriter = new StandardRecordOfMeetingActionItemWriter()
             };
         }
 

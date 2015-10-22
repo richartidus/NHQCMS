@@ -146,8 +146,16 @@
     <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordDocumentFactory.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\StandardMovementRecordDLCPWriter.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\StandardMovementRecordSubmissionWriter.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\Interfaces\IROMActionWriter.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\Interfaces\IROMAgendaItemWriter.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\Interfaces\IROMMeetingActionItemWriter.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\Interfaces\IROMReferenceWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\Interfaces\IROMSectionHeaderWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\RecordOfMeetingDocumentBodyWriterSetUpParameters.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\StandardRecordOfMeetingActionItemWriter.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\StandardRecordOfMeetingActionWriter.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\StandardRecordOfMeetingAgendaItemWriter.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\StandardRecordOfMeetingReferenceWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\StandardRecordOfMeetingSectionHeaderWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\StandardNatoDocumentFooterCreator.cs" />
