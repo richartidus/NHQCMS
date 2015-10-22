@@ -13,10 +13,10 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
-using Nato.Cms.Models.Domain.WordDocumentGeneration;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.Domain.Services.WordDocumentGeneration;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using WebGrease.Css.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers

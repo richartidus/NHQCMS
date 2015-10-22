@@ -9,10 +9,6 @@ using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.WordDocumentGeneration;
-using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem;
-using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem.AIDocumentWriters;
-using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -20,6 +16,9 @@ using System.Linq;
 using System.Web.Mvc;
 using System.Xml.Linq;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.Domain.Services.WordDocumentGeneration;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
