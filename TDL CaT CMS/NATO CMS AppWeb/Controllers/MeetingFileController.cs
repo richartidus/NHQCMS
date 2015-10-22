@@ -25,6 +25,8 @@ namespace Nato.Cms.App.Web.Controllers
 {
     public class MeetingFileController : CmsController
     {
+        private UnitOfWork unitOfWork;
+
         /// <summary>
         /// Constructor with simple repository pattern.
         /// </summary>
@@ -32,7 +34,7 @@ namespace Nato.Cms.App.Web.Controllers
         public MeetingFileController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
-
+            this.unitOfWork = unitOfWork;
         }
 
         /// <summary>
@@ -176,7 +178,18 @@ namespace Nato.Cms.App.Web.Controllers
                 string agendaLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_Agenda, wordDoc.DocumentName);
                 zipFile.AddFile(wordDoc.GetStream(), agendaLocationInZip);
             }
+
+            // Add Record of Meeting to the Zip file
+            if (document.IsClosed)
+            {
+                var meeting = GetRepository<Meeting>().Get(meetingId);
+                var wordDocument = AgendaDocumentFactory.CreateRecordOfMeetingWordDocument(meeting, unitOfWork);
+                string reportLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_Record, wordDocument.DocumentName);
+                zipFile.AddFile(wordDocument.GetStream(), reportLocationInZip);
+            }
+
         }
+
 
         private string GetReleasability(int meetingId)
         {
