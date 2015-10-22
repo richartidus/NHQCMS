@@ -433,8 +433,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         private void CheckInNewDraftFile(Revision draftRevision, Stream fileStream, FileType fileType, string checkInComment)
         {
-            var sharePointDraftCreator = new SharePointDraftCreator(m_context, draftRevision, fileStream, fileType);
-            sharePointDraftCreator.SaveDraftAndCheckIn(checkInComment);
+            var sharePointDraftCreator = new SharePointDraftCreator(m_context);
+            sharePointDraftCreator.SaveDraftAndCheckIn(checkInComment, draftRevision, fileStream, fileType);
         }
 
         private void CheckInExistingDraftFile(SharePointFile file, Revision draftRevision, Stream fileStream, string checkInComment)
