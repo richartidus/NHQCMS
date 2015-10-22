@@ -29,6 +29,7 @@ using Group = Nato.Cms.Models.Domain.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -585,12 +586,14 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var documentCheckingOut = GetRepository<Document>().Get(id);
 
-                m_documentPermissionService.RequiresDocumentPermissionFromProperty(
-                    documentCheckingOut, document => document.CheckOutInDraftPermission);
+                if (!m_documentPermissionService.CanEditDraft(documentCheckingOut))
+                {
+                    throw new MissingPermissionException("User does not have permission to discard draft of document ID: " + documentCheckingOut.Id);
+                }
 
                 var currentUser = GetCurrentUser();
 
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
                 documentSharePointConnector.DraftCheckOut(documentCheckingOut, currentUser);
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
@@ -641,12 +644,14 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var documentDiscarding = GetRepository<Document>().Get(id);
 
-                m_documentPermissionService.RequiresDocumentPermissionFromProperty(
-                    documentDiscarding, document => document.CheckOutInDraftPermission);
+                if (!m_documentPermissionService.CanEditDraft(documentDiscarding))
+                {
+                    throw new MissingPermissionException("User does not have permission to discard draft of document ID: " + documentDiscarding.Id);
+                }
 
                 var currentUser = GetCurrentUser();
 
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
                 documentSharePointConnector.DraftDiscardCheckOut(documentDiscarding, GetCurrentUser());
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
@@ -676,10 +681,6 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var requestedDocument = GetRepository<Document>().Get(id);
-
-                m_documentPermissionService.RequiresDocumentPermissionFromProperty(
-                    requestedDocument, document => document.ViewDraftPermission);
-
                 var revision = requestedDocument.GetUnpublishedRevision();
 
                 if (revision == null)
@@ -687,12 +688,12 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new Exception("No draft revision.");
                 }
 
-                if (!DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, requestedDocument.Originator))
+                if (!m_documentPermissionService.CanViewDraft(requestedDocument))
                 {
-                    throw new UnauthorizedAccessException("User does not have the correct permissions to download the draft.");
+                    throw new MissingPermissionException("User does not have permission to view draft of document ID: " + id);
                 }
 
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
                 var documentStream = documentSharePointConnector.GetDraftStream(revision, GetCurrentUser());
 
                 result = new FileStreamResult(documentStream, revision.File.Type.ContentType)
@@ -720,7 +721,7 @@ namespace Nato.Cms.App.Web.Controllers
                 m_documentPermissionService.RequiresDocumentPermissionFromProperty(
                     revision.Document, document => document.ViewPublishedRevisionPermission);
 
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
                 var documentStream = documentSharePointConnector.GetRevisionStream(revision, GetCurrentUser());
 
                 result = new FileStreamResult(documentStream, revision.File.Type.ContentType)
@@ -761,8 +762,10 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var documentCheckingIn = GetRepository<Document>().Get(model.Id);
 
-                m_documentPermissionService.RequiresDocumentPermissionFromProperty(
-                    documentCheckingIn, document => document.CheckOutInDraftPermission);
+                if (!m_documentPermissionService.CanEditDraft(documentCheckingIn))
+                {
+                    throw new MissingPermissionException("User does not have permission to check in a draft of document ID: " + documentCheckingIn.Id);
+                }
 
                 var revision = documentCheckingIn.GetUnpublishedRevision();
 
@@ -771,22 +774,14 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new Exception("No draft revision.");
                 }
 
-                if (
-                    !DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group,
-                        documentCheckingIn.Originator))
-                {
-                    throw new UnauthorizedAccessException(
-                        "User does not have the correct permissions to check in the draft.");
-                }
-
                 if (!CheckedUploadedFile(model.Document))
                 {
                     throw new InvalidFileTypeException("Invalid file format.");
                 }
 
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
                 documentSharePointConnector.CheckInDraft(revision, model.Document, model.CheckInMessage,
-                    UnitOfWork, GetCurrentUser());
+                    GetCurrentUser());
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
                 notificationService.NotifyDraftCheckedIn(documentCheckingIn, GetCurrentUser());

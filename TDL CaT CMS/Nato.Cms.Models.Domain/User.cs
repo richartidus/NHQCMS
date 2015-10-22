@@ -16,14 +16,13 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum Statuses
         {
-            Military = 0,
-            Government = 1,
+            National = 1,
             NATO = 2,
             Industry = 3
         }
 
         /// <summary>
-        /// The sub sector the person belongs to. Used when sector is set to Government or NATO.
+        /// The sub sector the person belongs to. Used when sector is set to National or NATO.
         /// </summary>
         public enum SubStatuses
         {
@@ -73,7 +72,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Regular expression for emails, using format from: http://stackoverflow.com/questions/16167983/best-regular-expression-for-email-validation-in-c-sharp
         /// </summary>
-        private const string VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION = @"[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?";
+        private const string VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION = @"[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?";
 
         /// <summary>
         /// Regular expression for removing whitespace.

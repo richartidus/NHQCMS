@@ -233,7 +233,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var subStatus = default(User.SubStatuses?);
 
-            if (request.Status == User.Statuses.NATO || request.Status == User.Statuses.Government)
+            if (request.Status == User.Statuses.NATO || request.Status == User.Statuses.National)
             {
                 subStatus = request.SubStatus;
             }

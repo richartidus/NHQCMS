@@ -49,7 +49,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Returns an appropriate work flow for the passed user type. Optionally gets a work flow for an account.
         /// </summary>
-        /// <param name="status">The status the user belongs to (e.g. NATO, Industry, Government etc.).</param>
+        /// <param name="status">The status the user belongs to (e.g. NATO, Industry, National etc.).</param>
         /// <param name="organisationId">The ID of the NATO organisation the request is for (or null for a non-NATO status).</param>
         /// <param name="urlService">Service for getting system URLs.</param>
         /// <param name="mailHandler">Handler to use when send mail messages.</param>

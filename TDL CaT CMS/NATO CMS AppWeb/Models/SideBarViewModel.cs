@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Role of the user within the group
         /// </summary>
-        public Role GroupUserRole { get; set; }
+        public Role? GroupUserRole { get; set; }
 
         /// <summary>
         /// Whether the user can cast votes

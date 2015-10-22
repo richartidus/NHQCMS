@@ -1,9 +1,11 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
@@ -147,8 +149,90 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// <returns>True if user the service is for can view drafts, false otherwise.</returns>
         public bool CanViewDraft(Document documentWithDraft)
         {
-            return documentWithDraft.UserCanWorkWithDrafts(m_user.CmsUser)
-                && HasDocumentPermissionFromProperty(documentWithDraft, document => document.ViewDraftPermission);
+            var userCanViewDraft = false;
+
+            try
+            {
+                if (documentWithDraft.UserCanWorkWithDrafts(m_user.CmsUser)
+                    && HasDocumentPermissionFromProperty(documentWithDraft, document => document.ViewDraftPermission))
+                {
+                    userCanViewDraft = true;
+                }
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                // User doesn't have group account, so permission check failed on group permissions
+            }
+
+            if (UserIsDraftCollaborator(documentWithDraft))
+            {
+                userCanViewDraft = true;
+            }
+
+            return userCanViewDraft;
+        }
+
+        /// <summary>
+        /// Checks if the user the service is for has collaboration rights on a draft document.
+        /// </summary>
+        /// <param name="documentWithDraft">Document containing a draft revision.</param>
+        /// <returns>True if user is a collaborator within an active collaboration on the draft for the document, false otherwise.</returns>
+        /// <exception cref="NullReferenceException">Thrown if the passed document does not contain a draft revision.</exception>
+        private bool UserIsDraftCollaborator(Document documentWithDraft)
+        {
+            return GetActiveCollaboratorsForDocument(documentWithDraft)
+                .Any(collaborator => collaborator.User.Id == m_user.CmsUser.Id);
+        }
+
+        /// <summary>
+        /// Gets any collaborators associated with the active collaboration of a draft document.
+        /// </summary>
+        /// <param name="documentWithDraft">Document containing the draft revision.</param>
+        /// <returns>Enumerable of collaborators that are associated with the active collaborators of the draft.</returns>
+        private IEnumerable<Collaborator> GetActiveCollaboratorsForDocument(Document documentWithDraft)
+        {
+            var activeCollaborators = new List<Collaborator>();
+
+            var activeCollaboration = documentWithDraft.GetUnpublishedRevision().ActiveCollaboration;
+            if (activeCollaboration != null)
+            {
+                activeCollaborators = activeCollaboration.Collaborators.ToList();
+            }
+
+            return activeCollaborators;
+        }
+
+        /// <summary>
+        /// Checks if the user has permission to edit a draft document.
+        /// </summary>
+        /// <param name="documentWithDraft">The document containing the draft.</param>
+        /// <returns>True if the user has permission to edit draft documents, false otherwise.</returns>
+        public bool CanEditDraft(Document documentWithDraft)
+        {
+            var userCanEditDraft = false;
+
+            try
+            {
+                if (documentWithDraft.UserCanWorkWithDrafts(m_user.CmsUser)
+                    &&
+                    HasDocumentPermissionFromProperty(documentWithDraft, document => document.CheckOutInDraftPermission))
+                {
+                    userCanEditDraft = true;
+                }
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                // User doesn't have group account, so permission check failed on group permissions
+            }
+            
+            if (UserIsDraftCollaborator(documentWithDraft))
+            {
+                userCanEditDraft = GetActiveCollaboratorsForDocument(documentWithDraft).Any(collaborator =>
+                    collaborator.User.Id == m_user.CmsUser.Id
+                    && collaborator.CollaborationRight == CollaborationRight.ReadWrite);
+            }
+
+            return userCanEditDraft;
         }
     }
 }
