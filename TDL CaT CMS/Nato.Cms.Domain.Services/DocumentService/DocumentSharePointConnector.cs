@@ -171,7 +171,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var groupDraftLibraryTitle = string.Format("{0} Drafts", revision.Document.SubmittedTo().Name);
             var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(groupDraftLibraryTitle);
 
-            var draftFileName = revision.File.FullFileName;
+            var draftFileName = SharePointHelper.GetUrlOfString(revision.File.FullFileName);
             if (revision.Status == RevisionStatus.Approved)
             {
                 var draftFiles = GetFilesFromLibraryList(documentOwnerWeb, groupDraftLibraryUrl);
