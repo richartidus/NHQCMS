@@ -45,6 +45,8 @@ namespace DocumentMigrationTool
 
             var totalDbFiles = m_databaseFiles.Count();
 
+            var sharePointDraftCreator = new SharePointDraftCreator(SharePoint.Context);
+
             for (var dbFileIndex = totalDbFiles - 1; dbFileIndex >= 0; dbFileIndex--)
             {
                 var dbFile = m_databaseFiles[dbFileIndex];
@@ -62,11 +64,7 @@ namespace DocumentMigrationTool
                         {
                             try
                             {
-                                var sharePointDraftCreator = new SharePointDraftCreator(SharePoint.Context,
-                                    dbFile.Revision,
-                                    fileStream, Repositories.GetRepository<FileType>().GetFileTypeFromFileName(fileSystemFile));
-
-                                sharePointDraftCreator.SaveDraftAndCheckIn("Migration from CMDB.");
+                                sharePointDraftCreator.SaveDraftAndCheckIn("Migration from CMDB.", dbFile.Revision, fileStream, Repositories.GetRepository<FileType>().GetFileTypeFromFileName(fileSystemFile));
                                 Output.WriteLine("--Document uploaded to draft location");
                             }
                             catch (ServerException serverException)
