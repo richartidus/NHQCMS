@@ -24,12 +24,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly UnitOfWork m_unitOfWork;
         private readonly ChangeProposalNumberBuilder m_proposalNumberBuilder;
         private DocumentModel m_documentModel;
-        private readonly INotificationService m_notificationService;
+        private readonly CollaborationMailBuilder m_collaborationMailBuilder;
         private ILogger m_logger;
 
         public DocumentsService(UnitOfWork unitOfWork, INotificationService notificationService, ILogger logger)
         {
-            m_notificationService = notificationService;
+            m_collaborationMailBuilder = new CollaborationMailBuilder(notificationService);
             m_unitOfWork = unitOfWork;
             m_proposalNumberBuilder = new ChangeProposalNumberBuilder(unitOfWork);
             m_logger = logger;
@@ -320,7 +320,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             foreach (var collaboration in documentCollaboration)
             {
                 EndCollaboration(collaboration);
-                SendStopCollaborationNotificationsToCollaborators(collaboration);
             }
         }
 
@@ -338,7 +337,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     documentCollaboration.Revision.SetToDraft();
                     documentCollaboration.EndDate = DateTime.UtcNow;
                     collaborationRepository.Save(documentCollaboration);
-                    transaction.Commit();                    
+                    SendStopCollaborationNotificationsToCollaborators(documentCollaboration);
+                    transaction.Commit();
                 }
                 catch (Exception exception)
                 {
@@ -405,57 +405,27 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Sends a notification to each of the collaborators of a document
+        /// Sends a notification to each of the collaborators of a document when a new collaboration is started
         /// </summary>
         /// <param name="collaboration"></param>
         private void SendStartCollaborationNotificationsToCollaborators(DocumentCollaboration collaboration)
         {
-            foreach (var collaborator in collaboration.Collaborators)
-            {
-                string notificationMessage =
-                    string.Format(
-                        @"You've been invited to collaborate on document: {0}. Collaboration on this document will end on the {1}. You have been allocated {2} access to the document.",
-                        collaboration.Revision.Document.DocumentNumber, collaboration.TargetEndDate.ToLongDateString(),
-                        GetDisplayTextForCollaborationRight(collaborator.CollaborationRight));
-
-                m_notificationService.SendNotification(collaborator.User, collaboration.Revision.Meeting.Group,
-                    Notification.Categories.Action,
-                    notificationMessage, "Documents", "Document", collaboration.Revision.Document.Id);
-            }
-        }
-
-
-        private void SendStopCollaborationNotificationsToCollaborators(DocumentCollaboration collaboration)
-        {
-            foreach (var collaborator in collaboration.Collaborators)
-            {
-                string notificationMessage =
-                    String.Format(
-                        @"Collaboration on document: {0} has ended. Collaboration on document has ended for the following reason: {1}",
-                        collaboration.Revision.Document.DocumentNumber,
-                        EnumHelper.GetValueDisplayName<CollaborationTermination>(CollaborationTermination.TimeExpired));
-
-                m_notificationService.SendNotification(collaborator.User, collaboration.Revision.Meeting.Group,
-                    Notification.Categories.Action,
-                    notificationMessage, "Documents", "Document", collaboration.Revision.Document.Id);
-            }
+            m_collaborationMailBuilder
+                .SetDocumentCollaboration(collaboration)
+                .SetReason(CollaborationChangeReason.NewCollaboration)
+                .Send();
         }
 
         /// <summary>
-        /// Gets the display text for the collaboration right
+        /// Send a notification to each of the collaborators of a document when the time to collaborate has expired
         /// </summary>
-        /// <returns></returns>
-        private string GetDisplayTextForCollaborationRight(CollaborationRight right)
+        /// <param name="collaboration"></param>
+        private void SendStopCollaborationNotificationsToCollaborators(DocumentCollaboration collaboration)
         {
-
-            var fieldInfo = right.GetType().GetField(right.ToString());
-
-            var descriptionAttributes = fieldInfo.GetCustomAttributes(
-                typeof(DisplayAttribute), false) as DisplayAttribute[];
-
-            if (descriptionAttributes == null) return string.Empty;
-            return (descriptionAttributes.Length > 0) ? descriptionAttributes[0].Name : right.ToString();
-
+            m_collaborationMailBuilder
+                .SetDocumentCollaboration(collaboration)
+                .SetReason(CollaborationChangeReason.TimeExpired)
+                .Send();
         }
 
         /// <summary>

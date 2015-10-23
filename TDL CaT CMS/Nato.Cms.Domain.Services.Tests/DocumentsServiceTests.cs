@@ -314,7 +314,8 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-
+        /// Ensure that the collaborator only gets one email (and not an email for each time the 
+        /// document was put under collaboration)
         /// </summary>
         [TestMethod]
         public void EndElapsedCollaborations_NotificationSentToCollaborators_OnlySendsEmailOnce()
@@ -336,5 +337,51 @@ namespace Nato.Cms.Domain.Services.Tests
             Assert.IsTrue(sendNotificationCollaboratorCalled == 1);
         }
 
+        /// <summary>
+        /// Test that setting the document collaboration returns the same mail builder
+        /// </summary>
+        [TestMethod]
+        public void SetDocumentCollaboration_ReturnsCollaborationMailBuilder_IsCorrectType()
+        {
+            var collaborationMailBuilder = new CollaborationMailBuilder(It.IsAny<INotificationService>());
+
+            var actual = collaborationMailBuilder.SetDocumentCollaboration(GetExpiredCollaborations().FirstOrDefault());
+
+            Assert.AreSame(collaborationMailBuilder, actual);
+        }
+
+        /// <summary>
+        /// Test that when the document collaboration is set with no collaborators, an <see cref="ArgumentException"/> is thrown
+        /// </summary>
+        [TestMethod]
+        public void SetDocumentCollaboration_SetWithEmptyCollaborators_ThrowsArgumentException()
+        {
+            var collaborationMailBuilder = new CollaborationMailBuilder(It.IsAny<INotificationService>());
+            var expiredCollaborations = GetExpiredCollaborations().FirstOrDefault();
+            expiredCollaborations.Collaborators.Clear();
+
+            try
+            {
+                collaborationMailBuilder.SetDocumentCollaboration(expiredCollaborations);
+                Assert.Fail("No Argument Exception was thrown for an empty collaborators list");
+            }
+            catch (ArgumentException)
+            {
+                // Nothing to do here, expected behavior was observed
+            }
+        }
+
+        /// <summary>
+        /// Test that when setting the reason for ending collaboration, that the type returned is the builder object
+        /// </summary>
+        [TestMethod]
+        public void SetReason_ReturnsCollaborationMailBuilder_IsCorrectType()
+        {
+            var collaborationMailBuilder = new CollaborationMailBuilder(It.IsAny<INotificationService>());
+
+            var actual = collaborationMailBuilder.SetReason(CollaborationChangeReason.TimeExpired);
+
+            Assert.AreSame(collaborationMailBuilder, actual);
+        }
     }
 }

@@ -5,9 +5,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.Enums
     /// <summary>
     /// Contains reasons for Document Collaboration termination
     /// </summary>
-    public enum CollaborationTermination
+    public enum CollaborationChangeReason
     {
         [Display(Name = "Time Expired")]
-        TimeExpired
+        TimeExpired,
+
+        [Display(Name = "Originator Stopped Collaboration")]
+        OriginatorStoppedCollaboration,
+
+        [Display(Name = "New Collaboration")]
+        NewCollaboration
     }
 }

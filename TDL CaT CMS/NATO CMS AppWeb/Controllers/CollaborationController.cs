@@ -272,18 +272,31 @@ namespace Nato.Cms.App.Web.Controllers
         /// Stops the collaboration and produces an appropriate action result
         /// </summary>
         /// <param name="id">Document Id</param>
-        public void Stop(int id)
+        public RedirectToRouteResult Stop(int id)
         {
-            // Get all revisions where status is under collaborations, take all collaborations for these revisions
-            var documentCollaborations = GetRepository<Document>()
+            try
+            {
+                // Get all revisions where status is under collaborations, take all collaborations for these revisions
+                var documentCollaborations = GetRepository<Document>()
                     .Get(id).Revisions
                     .Where(r => r.Status == RevisionStatus.UnderCollaboration)
-                    .SelectMany(r => r.Collaborations);
+                    .SelectMany(r => r.Collaborations.Where(c => c.EndDate == null));
 
-            foreach (var documentCollaboration in documentCollaborations)
-            {
-                DocumentsService.EndCollaboration(documentCollaboration);
+                foreach (var documentCollaboration in documentCollaborations)
+                {
+                    DocumentsService.EndCollaboration(documentCollaboration);
+                }
             }
+            catch (NullReferenceException exception)
+            {
+                try
+                {
+                    Logger.LogUnhandledException(exception);
+                }
+                catch { } // If the logging fails, silently fail
+            }
+
+            return RedirectToAction("Document", "Documents", new { id });
         }
 
         /// <summary>
