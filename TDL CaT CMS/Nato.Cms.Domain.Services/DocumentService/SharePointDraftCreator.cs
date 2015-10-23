@@ -83,7 +83,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             fields["DocumentGroup"]  = revision.Meeting.Group.DocumentPrefix;
             fields["Title"]          = revision.Document.Title;
 
-            var changeProposal = m_revision.Document as ChangeProposal;
+            var changeProposal = revision.Document as ChangeProposal;
             if (changeProposal != null)
             {
                 fields["ConfigurationItemVersion"] = changeProposal.ConfigurationItem.Name;
