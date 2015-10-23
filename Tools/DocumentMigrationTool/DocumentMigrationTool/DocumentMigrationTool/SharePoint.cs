@@ -61,7 +61,7 @@ namespace DocumentMigrationTool
             }
         }
 
-        static FormsAuthenticationLoginInfo GetFormsAuthenticationLoginInfo()
+        public static FormsAuthenticationLoginInfo GetFormsAuthenticationLoginInfo()
         {
             var systemAccountUsername = ConfigurationManager.AppSettings["CMS_System_Username"];
             var systemAccountPassword = ConfigurationManager.AppSettings["CMS_System_Password"];
