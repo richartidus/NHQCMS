@@ -15,6 +15,8 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -47,7 +49,7 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
-        public void SetActionItemCarryOver(int Id, bool Value)
+        private void SetActionItemCarryOver(int Id, bool Value)
         {
             var meetingActionItem = GetRepository<MeetingActionItem>().Get(ai => ai.Id == Id).FirstOrDefault();
             meetingActionItem.CarryOver = Value;
@@ -68,7 +70,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Database as the Meeting Action Item should belong to the existing Action Item.
         /// </param>
         /// <returns>A <see cref="SaveResultViewModel"/> that reflects the progress of the action in JSON format.</returns>
-        [RequireUserInGroup("MeetingId", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public JsonResult SaveActionItem(ActionItemViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
@@ -82,7 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
                 meetingActionItem.SilenceProcedure = viewModel.SilenceProcedure;
                 meetingActionItem.All = viewModel.All;
                 meetingActionItem.OpenClosed = viewModel.OpenClosed;
-
+                SetActionItemCarryOver(viewModel.Id, viewModel.OpenClosed);
                 EditActionItemRecordOfMeeting(viewModel, returnable, meetingActionItem);
             }
             else
@@ -97,6 +99,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Id of the Meeting Action Item.</param>
         /// <returns>Whether or not the update was successful</returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.ReportActionId)]
         public JsonResult UpdateActionStatus(int id, string status)
         {
             var response = new SaveResultViewModel();
@@ -119,6 +122,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Id of the Meeting Action Item.</param>
         /// <returns>Whether or not the update was successful</returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingActionItemId)]
         public JsonResult UpdateActionItemStatus(int id, string status)
         {
             var response = new SaveResultViewModel();
@@ -136,20 +140,17 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(response, JsonRequestBehavior.AllowGet);
         }
 
+        [RequireGroupPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public JsonResult SaveAgendaActionItem(ActionItemViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
-            var meetingActionItem = new MeetingActionItem(viewModel.Id)
-            {
-                ActionItemId = viewModel.ActionItemId,
-                Deadline = Convert.ToDateTime(viewModel.Deadline),
-                Description = viewModel.ActionDescription,
-                MeetingId = viewModel.MeetingId,
-                SilenceProcedure = viewModel.SilenceProcedure,
-                All = viewModel.All,
-                AgendaItemId = viewModel.AgendaItemId
-            };
-            EditActionItem(viewModel, returnable, meetingActionItem);
+            var existingActionItem = GetRepository<MeetingActionItem>().Get(viewModel.ActionItemId);
+            existingActionItem.Deadline = Convert.ToDateTime(viewModel.Deadline);
+            existingActionItem.Description =  viewModel.ActionDescription;
+            existingActionItem.SilenceProcedure = viewModel.SilenceProcedure;
+            existingActionItem.All = viewModel.All;
+
+            EditActionItem(viewModel, returnable, existingActionItem);
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
@@ -158,7 +159,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">Containing the MeetingId and the Id of the element to delete.</param>
         /// <returns>Whether this action was successful or not.</returns>
-        [RequireUserInGroup("MeetingId", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public JsonResult DeleteActionee(ActionItemViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
@@ -265,14 +266,35 @@ namespace Nato.Cms.App.Web.Controllers
             }
         }
 
+        /// <summary>
+        /// Delete a Meeting Action Item
+        /// </summary>
+        /// <param name="viewModel">View model containing the Meeting Action Item Id to delete</param>
+        /// <returns>Json data describing the success of the operation</returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.MeetingActionItemId)]
+        public JsonResult DeleteMeetingActionItem(ActionItemViewModel viewModel)
+        {
+            var result = new SaveResultViewModel();
+            try
+            {
+                GetRepository<MeetingActionItem>().Delete(viewModel.Id);
+                result.Success = true;
+            }
+            catch(DbUpdateException ex)
+            {
+                result.ExceptionMessage = ex.Message;
+            }
+            return Json(result, JsonRequestBehavior.AllowGet);
+        }
 
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.ActionItemId)]
         public JsonResult DeleteActionItem(ActionItemViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
             try
             {
 
-                GetRepository<AgendaAction>().Delete(viewModel.Id);
+                GetRepository<ActionItem>().Delete(viewModel.ActionItemId);
                 returnable.Success = true;
             }
             catch (DbUpdateException ex)
@@ -282,22 +304,13 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
-        /// <summary>
-        /// Get Action Items for a meeting.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns></returns>
-        public JsonResult GetActionItemsForMeeting(ActionItemViewModel viewModel)
-        {
-            var response = FindMeetingActionsForMeeting(viewModel);
-            return Json(response, JsonRequestBehavior.AllowGet);
-        }
 
         /// <summary>
         /// Returns a requested Action Item.
         /// </summary>
         /// <param name="id">The Id of the Action Item to be returned.</param>
         /// <returns>Json formated Meeting Action Item with the nations attached too.</returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingActionItemId)]
         public JsonResult GetActionItemForEditing(int id)
         {
             var returnable = new ActionItemViewModel();
@@ -412,6 +425,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The Meeting Action Item (which is now stored in the database).</returns>
         private MeetingActionItem CreateNewMeetingActionItem(ActionItemViewModel viewModel, ActionItem actionItem)
         {
+            var group = GetRepository<Meeting>().Get(viewModel.MeetingId).Group;
+
+            if (!GetCurrentUser().GetActiveGroups().Contains(group))
+                throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
+
             var meetingActionItem = new MeetingActionItem
             {
                 ActionItemId = actionItem.Id,
@@ -423,7 +441,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ReportAgendaItemId = viewModel.AgendaItemId,
                 CarryOver = true,
                 Status = "NotDiscussed",
-                OpenClosed = viewModel.OpenClosed
+                OpenClosed = viewModel.OpenClosed,
+                IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
             };
             meetingActionItem.Deadline = meetingActionItem.Deadline.AddDays(1).AddSeconds(-1);
             GetRepository<MeetingActionItem>().Save(meetingActionItem);
@@ -473,6 +492,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel"></param>
         /// <returns></returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public JsonResult GetPreviousMeetingActions(ActionItemViewModel viewModel)
         {
             viewModel.MeetingId = viewModel.MeetingId - 1;
@@ -496,6 +516,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel"></param>
         /// <returns></returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public JsonResult GetMeetingActions(ActionItemViewModel viewModel)
         {
             var response = FindMeetingActionsForMeeting(viewModel);
@@ -503,6 +524,7 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(response, JsonRequestBehavior.AllowGet);
         }
 
+        [RequireGroupPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public JsonResult GetAgendaActions(ActionItemViewModel viewModel)
         {
             var response = FindMeetingActionsForAgenda(viewModel);
@@ -571,6 +593,7 @@ namespace Nato.Cms.App.Web.Controllers
                 MeetingNumber = meetingActionItem.ActionItem.Meeting.Number,
                 All = meetingActionItem.All,
                 Status = meetingActionItem.Status,
+                OpenClosed = meetingActionItem.OpenClosed,
                 Checked = (meetingActionItem.CarryOver) ? "checked" : ""
             };
             return actionItemViewModel;

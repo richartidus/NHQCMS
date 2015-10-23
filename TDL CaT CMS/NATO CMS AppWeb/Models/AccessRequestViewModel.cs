@@ -1,9 +1,10 @@
+using System.Collections.Generic;
 using Nato.Cms.Models.Domain;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
-using Nato.Cms.Common;
 using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -23,13 +24,13 @@ namespace Nato.Cms.App.Web.Models
         /// The role the user has requested in the group.
         /// </summary>
         [DisplayName("User Type")]
-        public Account.Roles? UserType { get; set; }
+        public Role? UserType { get; set; }
 
         /// <summary>
         /// The status the user belongs to.
         /// </summary>
         [Required]
-        [DisplayName("Status- Mil/Civ/NATO/Industry")]
+        [DisplayName("Working Entity")]
         public User.Statuses? Status { get; set; }
 
         /// <summary>
@@ -192,6 +193,12 @@ namespace Nato.Cms.App.Web.Models
         public int? AssociatedBodyId { get; set; }
 
         /// <summary>
+        /// ID of the NATO agency the user is associated with.
+        /// </summary>
+        [DisplayName("NATO Agency")]
+        public int? NatoAgencyId { get; set; }
+
+        /// <summary>
         /// The reason the user is requesting access.
         /// </summary>
         [Required]
@@ -234,6 +241,17 @@ namespace Nato.Cms.App.Web.Models
         /// List of support staff for the support staff drop-down.
         /// </summary>
         public SelectList SupportStaffs { get; set; }
+
+        /// <summary>
+        /// List of NATO agencies for the NATO agency drop-down.
+        /// </summary>
+        public SelectList NatoAgencies { get; set; }
         #endregion
+
+        /// <summary>
+        /// All nations that are a part of NATO.
+        /// Used in JavaScript to filter Nationality select lists.
+        /// </summary>
+        public IEnumerable<Nation> NatoNations { get; set; }
     }
 }

@@ -29,19 +29,14 @@ namespace Nato.Cms.App.Web.Models.Documents
         public int ClassificationId { get; set; }
 
         /// <summary>
-        /// Releasability of the new revision. null = None releasability.
-        /// </summary>
-        [DisplayName("Releasability")]
-        public int? ReleasabilityId { get; set; }
-
-        /// <summary>
         /// SelectList of Classifications.
         /// </summary>
         public SelectList Classifications { get; set; }
-
+        
         /// <summary>
-        /// SelectList of Releasabilities.
+        /// Contains releasability information for the new revision
         /// </summary>
-        public SelectList Releasabilities { get; set; }
+        public EditorForReleasabilityViewModel Releasability { get; set; }
+
     }
 }

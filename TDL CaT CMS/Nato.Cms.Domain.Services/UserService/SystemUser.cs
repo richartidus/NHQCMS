@@ -6,11 +6,13 @@ using Nato.Cms.App.Web.Users.AspNet;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService.AspNet;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using User = Nato.Cms.Models.Domain.User;
 using SpUser = Microsoft.SharePoint.Client.User;
 
@@ -810,7 +812,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// </summary>
         /// <param name="role">The role to find.</param>
         /// <returns>Enumerable of groups where this user has the passed role.</returns>
-        public IEnumerable<Group> GetGroupsWithRole(Account.Roles role)
+        public IEnumerable<Group> GetGroupsWithRole(Role role)
         {
             var groupResults = m_unitOfWork.GetRepository<Account>().Get().Where(account =>
                 Equals(account.User, m_cmsUser)
@@ -827,7 +829,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="role">The role to check for.</param>
         /// <param name="group">The group to get the users role from.</param>
         /// <returns>True if the user has the role in the group, false otherwise.</returns>
-        public bool UserHasRoleInGroup(Account.Roles role, Group group)
+        public bool UserHasRoleInGroup(Role role, Group group)
         {
             var groupAccount = m_unitOfWork.GetRepository<Account>().Get().Where(account =>
                 Equals(account.User, m_cmsUser)
@@ -859,7 +861,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="group">The group to check for an account.</param>
         /// <param name="role">The role the user needs to have.</param>
         /// <returns>True if the user is in the group with an active account and the specified role, false otherwise.</returns>
-        public bool IsActiveInGroupWithRole(Group group, Account.Roles role)
+        public bool IsActiveInGroupWithRole(Group group, Role role)
         {
             var groupAccount = m_unitOfWork.GetRepository<Account>().Get().FirstOrDefault(account => 
                 Equals(account.User, m_cmsUser)
@@ -913,23 +915,38 @@ namespace Nato.Cms.Domain.Services.UserService
         /// </summary>
         /// <param name="group">The group to get the role from.</param>
         /// <returns>Users role in group. Throws exception if the user is not in the group.</returns>
-        public Account.Roles GetRoleInGroup(Group group)
+        public Role GetRoleInGroup(Group group)
         {
-            var roleInGroup = default(Account.Roles);
+            var groupAccount = m_unitOfWork.GetRepository<Account>().Get()
+                .FirstOrDefault(account => Equals(account.User, m_cmsUser)
+                    && account.Status == Account.AccountStatus.Activated
+                    && Equals(account.Group, @group));
 
-            if (SuperUser)
+            if (groupAccount == null)
             {
-                roleInGroup = Account.Roles.Manager;
-            }
-            else
-            {
-                roleInGroup = m_unitOfWork.GetRepository<Account>().Get().Where(account =>
-                Equals(account.User, m_cmsUser)
-                && account.Status == Account.AccountStatus.Activated
-                && Equals(account.Group, group)).Select(account => account.Role).First();
+                throw new GroupAccountNotFoundException(string.Format("Unable to get users role in group {0}; account does not exist.", group.Name));
             }
 
-            return roleInGroup;
+            return groupAccount.Role;
+        }
+
+        /// <summary>
+        /// Gets the users account for the passed group.
+        /// </summary>
+        /// <param name="group">The group to get the users account for.</param>
+        /// <returns>The users account for the passed group.</returns>
+        /// <exception cref="GroupAccountNotFoundException">Throw if the user does not have an account for the requested group.</exception>
+        public Account GetAccountForGroup(Group group)
+        {
+            try
+            {
+                return m_unitOfWork.GetRepository<Account>().Get(CmsUser, group);
+            }
+            catch (EntityNotFoundException)
+            {
+                throw new GroupAccountNotFoundException(string.Format("User ID '{0}' does not have an account for the group '{1}'.",
+                    CmsUser.Id, group.Name));
+            }
         }
 
         /// <summary>
@@ -1046,8 +1063,13 @@ namespace Nato.Cms.Domain.Services.UserService
         {
             var currentMembershipUser = GetCurrentMembershipUser(membershipService);
             var currentProfile = GetProfileForMembershipUser(profileService, currentMembershipUser);
-            var currentCmsUser = GetCmsUserByMembershipUser(unitOfWork.GetRepository<User>(), currentMembershipUser);
             
+            var currentCmsUser = GetCmsUserByMembershipUser(unitOfWork.GetRepository<User>(), currentMembershipUser);
+            if (currentCmsUser == null)
+            {
+                throw new NullReferenceException("User is logged in to ASP.NET membership but could not be found within the CMS database.");
+            }
+
             var currentUser = new SystemUser(currentMembershipUser, currentProfile, currentCmsUser, unitOfWork);
             return currentUser;
         }
@@ -1084,9 +1106,10 @@ namespace Nato.Cms.Domain.Services.UserService
         public static SystemUser GetUserBySharePointUser(SpUser sharePointUser,
             IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork, ILogger logger)
         {
-            logger.Trace("Getting SystemUser for SharePoint/Extranet user: " + sharePointUser.Email);
+            logger.Trace("Getting SystemUser for SharePoint/Extranet user: " + sharePointUser.UserId.NameId);
+            var membershipUser = membershipService.GetUser(sharePointUser.UserId.NameId);
             var cmsUser = unitOfWork.GetRepository<User>().Get(user =>
-                user.Email.ToLower() == sharePointUser.Email.ToLower())
+                user.AspNetMembershipId == (Guid)membershipUser.ProviderUserKey)
                 .First();
 
             return GetByUser(cmsUser, membershipService, profileService, unitOfWork);
@@ -1170,6 +1193,33 @@ namespace Nato.Cms.Domain.Services.UserService
         {
             return IsActiveInGroup(document.SubmittedTo()) &&
                    ParticipatingEntity.Equals(document.Originator);
+        }
+
+        /// <summary>
+        /// Changes the password for the underlying ASP.NET membership user.
+        /// </summary>
+        /// <param name="oldPassword">The users current password.</param>
+        /// <param name="newPassword">The users new password.</param>
+        /// <exception cref="MembershipPasswordException">
+        /// Thrown when the password could not be updated.
+        /// Can be caused by an invalid current password or new password or an ASP.NET error.
+        /// </exception>
+        /// <exception cref="ArgumentException">
+        /// Thrown when the passed passwords does not meet the necessary requirements.
+        /// </exception>
+        public void ChangePassword(string oldPassword, string newPassword)
+        {
+            try
+            {
+                if (!m_membershipUser.ChangePassword(oldPassword, newPassword))
+                {
+                    throw new MembershipPasswordException("ASP.NET membership was unable to change the password.");
+                }
+            }
+            catch (ArgumentException exception) //Appears to be thrown on password requirements not being met.
+            {
+                throw new PasswordRequirementException(exception.Message);
+            }
         }
     }
 }

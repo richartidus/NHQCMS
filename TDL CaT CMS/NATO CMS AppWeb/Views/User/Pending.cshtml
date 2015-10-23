@@ -54,7 +54,7 @@ else
             </p>
             @foreach (var account in Model.PendingHoDApprovals)
             {
-                var requestedRole = Nato.Cms.App.Web.Helpers.EnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Account.Roles>(account.Role);
+                var requestedRole = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Enums.Role>(account.Role);
                 using (Html.BeginForm())
                 {
                     @Html.AntiForgeryToken()
@@ -164,7 +164,7 @@ else
 
                         <div class="panel-footer">
                             <div class="btn-toolbar pull-right" >
-                                <div class="input-group" style="max-width: 350px;">
+                                <div class="input-group" style="max-width: 400px;">
                                     <span class="input-group-addon">Requested User Type</span>
                                     <input type="text" value="@requestedRole" class="form-control" readonly />
                                 </div>
@@ -200,7 +200,7 @@ else
             </p>
             @foreach (var account in Model.PendingManagerApprovals)
             {
-                var requestedRole = Nato.Cms.App.Web.Helpers.EnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Account.Roles>(account.Role);
+                var requestedRole = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Enums.Role>(account.Role);
                 using (Html.BeginForm())
                 {
                     @Html.AntiForgeryToken()
@@ -311,7 +311,7 @@ else
 
                         <div class="panel-footer">
                             <div class="btn-toolbar pull-right">
-                                <div class="input-group" style="max-width: 350px;">
+                                <div class="input-group" style="max-width: 400px;">
                                     <span class="input-group-addon">Requested User Type</span>
                                     <input type="text" value="@requestedRole" class="form-control" readonly />
                                 </div>
@@ -354,7 +354,7 @@ else
             </p>
             @foreach (var account in Model.PendingSupportStaffApprovals)
             {
-                var requestedRole = Nato.Cms.App.Web.Helpers.EnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Account.Roles>(account.Role);
+                var requestedRole = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Enums.Role>(account.Role);
                 using (Html.BeginForm())
                 {
                     @Html.AntiForgeryToken()

@@ -9,7 +9,7 @@
 <h2>@ViewBag.Title</h2>
 
 <div class="row-fluid">
-    @using (Html.BeginForm(null, null, null, FormMethod.Post, new { @class = "request-access-form" }))
+    @using (Html.BeginForm(null, null, null, FormMethod.Post, new { id = "request-access-form", @class = "request-access-form" }))
     {
         @Html.AntiForgeryToken()
         @Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })
@@ -62,12 +62,19 @@
                 @Html.LabelFor(model => model.OrganisationId)
                 @Html.DropDownListFor(model => model.OrganisationId, Model.Organisations, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.OrganisationId)
+                <span id="organisation-spinner" class="hide"><i class="fa fa-circle-o-notch fa-spin"></i> Processing...</span>
             </div>
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.AssociatedBodyId, "Support Staff Group")
                 @Html.DropDownListFor(model => model.AssociatedBodyId, Model.SupportStaffs, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.AssociatedBodyId, "The Support Staff is field is required.")
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.NatoAgencyId, "NATO Agency") <small class="optional-tag">Optional</small>
+                @Html.DropDownListFor(model => model.NatoAgencyId, Model.NatoAgencies, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.NatoAgencyId)
             </div>
 
             <div class="form-group hide">
@@ -204,6 +211,9 @@
     @(Html.GetEnums<CmsUser.NatoOrganisations>())
 
     <script type="text/javascript">
+        /// <field name="requestAccessForm" type="Object">jQuery object of the Request Access form element.</field>
+        var requestAccessForm;
+
         /// <field name="statusInput" type="Object">jQuery object of the Status input element.</field>
         var statusInput;
 
@@ -216,11 +226,17 @@
         /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
         var titleInput;
 
+        /// <field name="nationalityInput" type="Object">jQuery object of the Nationality input element.</field>
+        var nationalityInput;
+
         /// <field name="natoOrganisationInput" type="Object">jQuery object of the NATO Organisation input element.</field>
         var natoOrganisationInput;
 
         /// <field name="associatedBodyInput" type="Object">jQuery object of the Associated Body input element.</field>
         var associatedBodyInput;
+
+        /// <field name="natoAgencyInput" type="Object">jQuery object of the NATO Agency input element.</field>
+        var natoAgencyInput;
 
         /// <field name="organisationInput" type="Object">jQuery object of the Organisation / Company input element.</field>
         var organisationInput;
@@ -234,23 +250,36 @@
         /// <field name="userTypeInput" type="Object">jQuery object of the User Type input element.</field>
         var userTypeInput;
 
-        $(document).ready(function () {
+        /// <field name="initialNationalities" type="String">Original HTML of the Nationality input contents at page load.</field>
+        var initialNationalities;
+
+        $(document).ready(function() {
             /// <summary>Runs initialisation functions once the DOM is ready.</summary>
 
             assignInputsToVars();
+            storeNationalityInitialState();
             showInputsWithValues();
             bindEventHandlers();
         });
 
+        function storeNationalityInitialState() {
+            /// <summary>Stores the current HTML of the Nationality input into the intialNationalities variable.</summary>
+
+            initialNationalities = nationalityInput.html();
+        }
+
         function assignInputsToVars() {
             /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
 
+            requestAccessForm = $("#request-access-form");
             statusInput = $("#@Html.IdFor(model => model.Status)");
             subStatusInput = $("#@Html.IdFor(model => model.SubStatus)");
             rankInput = $("#@Html.IdFor(model => model.RankId)");
             titleInput = $("#@Html.IdFor(model => model.TitleId)");
+            nationalityInput = $("#@Html.IdFor(model => model.NationId)");
             natoOrganisationInput = $("#@Html.IdFor(model => model.OrganisationId)");
             associatedBodyInput = $("#@Html.IdFor(model => model.AssociatedBodyId)");
+            natoAgencyInput = $("#@Html.IdFor(model => model.NatoAgencyId)");
             organisationInput = $("#@Html.IdFor(model => model.Organisation)");
             positionInput = $("#@Html.IdFor(model => model.Position)");
             groupInput = $("#@Html.IdFor(model => model.GroupId)");
@@ -266,6 +295,7 @@
                 titleInput,
                 natoOrganisationInput,
                 associatedBodyInput,
+                natoAgencyInput,
                 organisationInput,
                 positionInput,
                 groupInput,
@@ -274,9 +304,14 @@
 
             jQuery.each(inputsToCheck, function (index, input) {
                 if (input.val() !== "" || input.hasClass("input-validation-error")) {
-                    inputHelpers.showAndRequireInput(input);
+                    inputHelpers.showInput(input);
                 }
             });
+
+            //Extra check to make sure NATO Agency is restored since it is optional but depends on NATO Organisation.
+            if (natoOrganisationInput.val() !== "" || natoOrganisationInput.hasClass("input-validation-error")) {
+                inputHelpers.showInput(natoAgencyInput);
+            }
         }
 
         function bindEventHandlers() {
@@ -292,7 +327,7 @@
 
             var selectedStatus = inputHelpers.getValueAsInt(statusInput);
 
-            var inputsToHide = [rankInput, titleInput, subStatusInput, natoOrganisationInput, associatedBodyInput, groupInput, userTypeInput];
+            var inputsToHide = [rankInput, titleInput, subStatusInput, natoOrganisationInput, associatedBodyInput, natoAgencyInput, groupInput, userTypeInput];
             if (selectedStatus === Enum.Statuses.NATO || isNaN(selectedStatus)) {
                 inputsToHide.push(organisationInput, positionInput);
             }
@@ -300,10 +335,7 @@
             
             var inputsToRequire = [];
             switch (selectedStatus) {
-                case Enum.Statuses.Military:
-                    inputsToRequire = [rankInput, organisationInput, positionInput, groupInput, userTypeInput];
-                    break;
-                case Enum.Statuses.Government:
+                case Enum.Statuses.National:
                     inputsToRequire = [subStatusInput, organisationInput, groupInput, userTypeInput, positionInput];
                     break;
                 case Enum.Statuses.NATO:
@@ -317,6 +349,8 @@
             jQuery.each(inputsToRequire, function (index, input) {
                 inputHelpers.showAndRequireInput(input);
             });
+
+            updateNationalityDropdown(selectedStatus);
         }
 
         function onSubStatusChange() {
@@ -348,8 +382,10 @@
                 inputHelpers.showAndRequireInput(associatedBodyInput);
                 inputHelpers.showAndRequireInput(positionInput);
             }
-            else if(!isNaN(selectedOrganisation)) {
+            else if (!isNaN(selectedOrganisation)) {
+                loadNatoAgenciesForBody(selectedOrganisation);
                 inputsToHide = [associatedBodyInput];
+                inputHelpers.showInput(natoAgencyInput);
                 inputHelpers.showAndRequireInput(groupInput);
                 inputHelpers.showAndRequireInput(userTypeInput);
             }
@@ -358,6 +394,68 @@
             }
 
             inputHelpers.hideInputs(inputsToHide);
+        }
+
+        function loadNatoAgenciesForBody(natoBodyId) {
+            /// <summary>Loads NATO agencies from the server for the selected NATO body.</summary>
+
+            inputHelpers.disableForm(requestAccessForm);
+            $("#organisation-spinner").removeClass("hide");
+
+            $.ajax({
+                method: "POST",
+                url: "@Url.Action("GetAssociatedAgencies")",
+                data: { id: natoBodyId }
+            }).done(function (response) {
+                populateNatoAgencyDropdown(response.Values);
+                
+                inputHelpers.enableForm(requestAccessForm);
+                $("#organisation-spinner").addClass("hide");
+            });
+        }
+
+        function populateNatoAgencyDropdown(newAgencies) {
+            /// <summary>Updates the NATO agency drop-down with the passed agencies.</summary>
+
+            natoAgencyInput.empty();
+
+            natoAgencyInput.append("<option/>");
+            newAgencies.forEach(function(agency) {
+                natoAgencyInput.append(
+                    $("<option/>").val(agency.Id).text(agency.Name)
+                );
+            });
+        }
+
+        function updateNationalityDropdown(selectedStatus) {
+            /// <summary>Restores the initial state of the Nationality input and then removes nations depending on selected Status.</summary>
+            /// <param name="selectedStatus" type="Number">The Status enum value that is currently selected.</param>
+
+            nationalityInput.html(initialNationalities);
+
+            if (selectedStatus === Enum.Statuses.NATO) {
+                nationalityInput
+                    .children("option")
+                    .not("option[value='']") //To keep blank first option
+                    .filter(nonNatoNationsValueFilter)
+                    .remove();
+            }
+        }
+
+        function nonNatoNationsValueFilter(index, element) {
+            /// <summary>Filter method (for use with jQuery.filter()). Checks if the value of an element is the same as a NATO nation ID.</summary>
+            /// <param name="index" type="Number">The array offset of the current item being filtered.</param>
+            /// <param name="element" type="object">DOM object (not jQuery) of the element being checked.</param>
+            /// <returns type="boolean">True if the passed elements value is not a NATO nation ID, false if it is a NATO nation ID.</returns>
+
+            var NATO_NATION_IDS = razorOutputWrapper(@Html.Raw(Json.Encode(Model.NatoNations.Select(nation => nation.Id))));
+            return !inputHelpers.intValueIsInArray($(element), NATO_NATION_IDS);
+        }
+
+        function razorOutputWrapper(value) {
+            /// <summary>Returns passed in value. When used with Razor output stops the editor showing Syntax Error.</summary>
+
+            return value;
         }
     </script>
 }

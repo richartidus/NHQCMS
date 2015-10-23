@@ -63,6 +63,7 @@
     <Compile Include="DocumentService\DocumentLoader.cs" />
     <Compile Include="DocumentService\DocumentRevisioner.cs" />
     <Compile Include="DocumentService\DocumentSharePointConnector.cs" />
+    <Compile Include="DocumentService\Enums\CollaborationTermination.cs" />
     <Compile Include="DocumentService\Exceptions\FileExtensionErrorException.cs" />
     <Compile Include="DocumentService\Exceptions\InvalidFileTypeException.cs" />
     <Compile Include="DocumentService\Exceptions\PdfConversionTimeoutException.cs" />
@@ -82,7 +83,14 @@
     <Compile Include="DocumentService\Enums\ChangeProposalType.cs" />
     <Compile Include="DocumentService\IDocumentCreator.cs" />
     <Compile Include="DocumentService\XDocumentExtensions.cs" />
+    <Compile Include="PermissionService\DocumentPermissionService.cs" />
+    <Compile Include="PermissionService\Exceptions\OriginatorPermissionException.cs" />
     <Compile Include="INotificationService.cs" />
+    <Compile Include="PermissionService\Exceptions\MissingPermissionException.cs" />
+    <Compile Include="PermissionService\AccountPermissionsService.cs" />
+    <Compile Include="PermissionService\GlobalPermissionsService.cs" />
+    <Compile Include="PermissionService\IPermissionChecker.cs" />
+    <Compile Include="PermissionService\PermissionChecker.cs" />
     <Compile Include="PermissionService\RevisionPermissionService.cs" />
     <Compile Include="PermissionService\Exceptions\BasePermissionException.cs" />
     <Compile Include="PermissionService\Exceptions\ReleasabilityPermissionException.cs" />
@@ -98,6 +106,9 @@
     <Compile Include="UserService\AspNet\IUserProfile.cs" />
     <Compile Include="UserService\AspNet\MembershipUserHelper.cs" />
     <Compile Include="UserService\AspNet\UserProfile.cs" />
+    <Compile Include="UserService\Exceptions\GroupAccountNotFoundException.cs" />
+    <Compile Include="UserService\Exceptions\GroupAccountExistsException.cs" />
+    <Compile Include="UserService\Exceptions\PasswordRequirementException.cs" />
     <Compile Include="UserService\Exceptions\UserNotLoggedInException.cs" />
     <Compile Include="UserService\SystemUser.cs" />
   </ItemGroup>

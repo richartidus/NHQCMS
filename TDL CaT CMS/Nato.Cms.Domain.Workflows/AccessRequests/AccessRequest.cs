@@ -1,4 +1,5 @@
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -12,7 +13,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// The role the user has requested in the group.
         /// </summary>
-        public Account.Roles? UserType { get; set; }
+        public Role? UserType { get; set; }
 
         /// <summary>
         /// The ID of the user within the CMS database.
@@ -150,6 +151,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// ID of the associated body the user is associated with.
         /// </summary>
         public int? AssociatedBodyId { get; set; }
+
+        /// <summary>
+        /// The ID of the NATO Agency the request is for.
+        /// </summary>
+        public int? NatoAgencyId { get; set; }
 
         /// <summary>
         /// The reason the user is requesting access.

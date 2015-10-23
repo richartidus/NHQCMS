@@ -38,7 +38,10 @@ namespace Nato.Cms.App.Web.Models
         public bool IsGroupManager { get; set; }
         public bool IsFromOriginator { get; set; }
 
-
+        /// <summary>
+        /// Whether the current user is a collaborator on the document or not.
+        /// </summary>
+        public bool IsCollaborator { get; set; }
 
         public IEnumerable<RevisionViewModel> Revisions
         {

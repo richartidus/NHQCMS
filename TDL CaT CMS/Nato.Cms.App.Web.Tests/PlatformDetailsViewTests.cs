@@ -18,6 +18,7 @@ using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Data.Tests;
 using System.Collections.Generic;
+using Nato.Cms.App.Web.Tests.Helpers;
 
 namespace Nato.Cms.App.Web.Tests.NTDLIP
 {
@@ -33,10 +34,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
         public void TestInitialize()
       
         {
-            mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockGroupSetup().Object);
-            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
-            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockAccountSetup().Object);
+            mockUnitOfWork = MockPermissionObjectsHelper.GetMockUnitOfWork();
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockPlatformSetup().Object);
        
             var mockMembershipService = UserMocks.GetMockMembershipService();
@@ -146,8 +144,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
 
         private PlatformController GetPlatformController()
         {
-
-            var mockMembershipService = UserMocks.GetMockMembershipService();
+            var mockMembershipService = MockPermissionObjectsHelper.GetMockMembershipService();
             var mockProfile = new Mock<IProfileService>();
             var mockLogger = new Mock<ILogger>();
 

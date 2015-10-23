@@ -15,14 +15,13 @@
                     $("#meetings").append(option);
                 });
                     $("#meetings").val(@ViewBag.MeetingId);
-
             });
-            var url = '/MeetingDocument/RecordOfMeeting/';
+            
             $("#meetings").change(function () {
-                window.location.href = url + $("#meetings").val();
+                var url = '@Url.Action("RecordOfMeeting", "MeetingDocument", new { id = "" })' + "/" + $("#meetings").val();
+                window.location.href = url;
             });
         });
-
 
     }());
 </script>

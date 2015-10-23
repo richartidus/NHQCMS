@@ -142,6 +142,7 @@
     var keepRunning = true;
     $("#actionItemDeadline").datepicker({ dateFormat: 'dd-mm-yy' });
 
+ 
     var data = {
         id: '@Model.MeetingId'
     };
@@ -216,12 +217,14 @@
                         .replace('{{edit-action-item}}', value.Id);
                     console.log(row);
                     $('#actionItemTable').append(row);
-                })
+                }
+                )
             } else {
                 $("#actionItemTableContainer").hide();
                 $("#thereAreNoActionItems").show();
             }
         });
+     
     };
 
 
@@ -229,11 +232,9 @@
         var data = {
             Id: ActionItemId
         };
-        console.log(data);
-        $.post('@Url.Action("DeleteActionItem", "ActionItem")', data, function (response) {
+        $.post('@Url.Action("DeleteMeetingActionItem", "ActionItem")', data, function (response) {
             if (response.Success) {
-                //GetActionItems('@Model.MeetingId', $('#dropDownAgenda :selected').val());
-                RenderAction($('select[name="Agenda_Items"]').val());
+                GetActionItems();
             };
         });
     });
@@ -344,6 +345,16 @@
 
 
 <script>
+    var ActionItemId = null;
+    $("body").on("click", ".DeleteAction", function () {
+        var id = $(this).data("delete-action-id");
+        ActionItemId = id;
+    });
+
+    $("body").on("click", ".ActionItemDelete", function () {
+        var id = $(this).attr("data-reference-id");
+        ActionItemId = id;
+    })
 
     var editedActionItemId = null;
     var editedActionItemNumber = null;
@@ -351,54 +362,59 @@
         $("#selectActionees").empty();
         $("#selectExemptions").empty();
         var id = $(this).data('edit-reference-id');
-        $.ajax({
-            type: "POST",
-            url: '@Url.Action("GetListOfNations", "ActionItem")',
-            dataType: 'json',
-            data: '',
-            success: function (response) {
-                $('#selectFromActionees').empty();
-                $.each(response, function (key, value) {
-                    var option = $('<option/>').val(value.Id).text(value.Abbreviation)
-                    $("#selectFromActionees").append(option);
-                });
-            }
-        })
+
         var data = {
             id: id
         };
-        $.getJSON('@Url.Action("GetActionItemForEditing", "ActionItem")', data, function (response) {
-            if (response.Success) {
-                console.log("success");
-                $("#newActionItem #actionItemDescripton").val(response.ActionDescription);
-                $("#newActionItem #actionItemDeadline").val(response.Deadline);
-                if (response.SilenceProcedure) {
-                    $('#newActionItem #silentProcedure').prop('checked', true);
-                };
-                if (response.All) {
-                    $('#newActionItem #allNationsSCs').prop('checked', true);
-                    $("#selectActionees").empty();
-                    $(".actionItemHideable").hide();
-                };
-                editedActionItemId = response.ActionItemId;
-                editedActionItemNumber = response.ActionItemNumber;
 
-                // This code removes nations that are already in the exempt or allowed list.
-                $.each(response.Nations, function (key, value) {
-                    if ($("#addActionItemForm #selectFromActionees option:contains(" + value.Abbreviation + ")")) {
-                        $("select#selectFromActionees option:contains(" + value.Abbreviation + ")").remove();
-                    }
-                    var option = $('<option/>').val(value.Id).text(value.Abbreviation)
-                    if (value.IsIncluded) {
-                        $("#newActionItem #selectActionees").append(option);
-                    } else {
-                        $("#newActionItem #selectExemptions").append(option);
-                    }
-                });
-                $("#newActionItem #saveActionItem").data('edit-id', response.Id);
-            };
+        if (data.id !== null) {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("GetListOfNations", "ActionItem")',
+                dataType: 'json',
+                data: data,
+                success: function (response) {
+                    $('#selectFromActionees').empty();
+                    $.each(response, function (key, value) {
+                        var option = $('<option/>').val(value.Id).text(value.Abbreviation)
+                        $("#selectFromActionees").append(option);
+                    });
+                }
+            })
 
-        });
+            $.getJSON('@Url.Action("GetActionItemForEditing", "ActionItem")', data, function (response) {
+                if (response.Success) {
+                    console.log("success");
+                    $("#newActionItem #actionItemDescripton").val(response.ActionDescription);
+                    $("#newActionItem #actionItemDeadline").val(response.Deadline);
+                    if (response.SilenceProcedure) {
+                        $('#newActionItem #silentProcedure').prop('checked', true);
+                    };
+                    if (response.All) {
+                        $('#newActionItem #allNationsSCs').prop('checked', true);
+                        $("#selectActionees").empty();
+                        $(".actionItemHideable").hide();
+                    };
+                    editedActionItemId = response.ActionItemId;
+                    editedActionItemNumber = response.ActionItemNumber;
+
+                    // This code removes nations that are already in the exempt or allowed list.
+                    $.each(response.Nations, function (key, value) {
+                        if ($("#addActionItemForm #selectFromActionees option:contains(" + value.Abbreviation + ")")) {
+                            $("select#selectFromActionees option:contains(" + value.Abbreviation + ")").remove();
+                        }
+                        var option = $('<option/>').val(value.Id).text(value.Abbreviation)
+                        if (value.IsIncluded) {
+                            $("#newActionItem #selectActionees").append(option);
+                        } else {
+                            $("#newActionItem #selectExemptions").append(option);
+                        }
+                    });
+                    $("#newActionItem #saveActionItem").data('edit-id', response.Id);
+                };
+
+            });
+        }
     });
 
     function getActionees(id) {
@@ -456,13 +472,7 @@
         }
     });
 
-    var ActionItemId = null;
-    $("body").on("click", ".DeleteAction", function () {
-        console.log("getting this far?");
-        var id = $(this).data("delete-action-id");
-        ActionItemId = id;
-        console.log(id);
-    });
+
 
     $("#addActionItemForm").on("click", "#deleteExemptActionee", function (e) {
         e.preventDefault();
@@ -667,14 +677,14 @@
 </script>
 
 <script>
-    (function(){
+    (function () {
         var postData = {
-            id : '@Model.MeetingId'
+            id: '@Model.MeetingId'
         };
-        $.getJSON('@Url.Action("CanAgendaBeAgreed", "AgreeAgenda")', postData, function(response) {
+        $.getJSON('@Url.Action("CanAgendaBeAgreed", "AgreeAgenda")', postData, function (response) {
             if (response.AgendaCanBeAgreed) {
                 $('#agreeTheAgendaButton').show();
-            } else{
+            } else {
                 $('#agreeTheAgendaButton').hide();
             };
         });

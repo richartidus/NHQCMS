@@ -1,3 +1,4 @@
+using System.IO;
 using System.Linq;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
@@ -40,6 +41,19 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         {
             const string FILE_EXTENSION = "pdf";
             return repository.Get(ft => ft.Extension == FILE_EXTENSION).First();
+        }
+
+        /// <summary>
+        /// Gets the file type for the provided file name
+        /// </summary>
+        /// <param name="repository">Repository of type FileType</param>
+        /// <param name="fileName">File name</param>
+        /// <returns>The file type</returns>
+        public static FileType GetFileTypeFromFileName(this GenericRepository<FileType> repository, string fileName)
+        {
+            var fileExtension = Path.GetExtension(fileName);
+            fileExtension = fileExtension.Replace(".", "");
+            return repository.Get(type => type.Extension == fileExtension).First();
         }
     }
 }

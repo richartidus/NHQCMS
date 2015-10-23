@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Net.Mail;
-using System.Reflection;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
@@ -12,6 +12,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
+using User = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -20,7 +21,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// </summary>
     public class DocumentsService
     {
-
         private readonly UnitOfWork m_unitOfWork;
         private readonly ChangeProposalNumberBuilder m_proposalNumberBuilder;
         private DocumentModel m_documentModel;
@@ -33,7 +33,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_unitOfWork = unitOfWork;
             m_proposalNumberBuilder = new ChangeProposalNumberBuilder(unitOfWork);
             m_logger = logger;
-
         }
 
         /// <summary>
@@ -85,7 +84,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private string CreatePaperNumber(Meeting meeting, DocumentOwner originator,
             PaperDocumentType paperType)
         {
-
             var nextPaperNumber = GetNextPaperSequenceNumber(meeting, originator, paperType);
             var documentNumberPrefix = string.Format("{0}-{1}-M{2:00}-{3}{4:00}",
                 meeting.Group.DocumentPrefix,
@@ -115,8 +113,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             return currentPaperNumber + 1;
         }
-
-
 
         public string NewChangeProposalNumber(ChangeProposalType type, ConfigurationItem configurationItem, Meeting meeting, DocumentOwner origingator, MultiDocumentGroup multiDocumentGroup = default(MultiDocumentGroup))
         {
@@ -188,7 +184,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var revision = paper.GetUnpublishedRevision();
             var fileType = GetRepository<FileType>().GetDocx();
 
-            var file = new Models.Domain.File(paper.DocumentNumber + "-R" + revision.RevisionNumber, fileType, m_documentModel.Author);
+            var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType, m_documentModel.Author);
             revision.AttachFile(file);
 
             var paperCreator = new BaseDocumentCreator(sharePointContext,
@@ -243,7 +239,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var revision = changeProposal.GetUnpublishedRevision();
             var fileType = GetRepository<FileType>().GetDocx();
-            var file = new Models.Domain.File(changeProposal.DocumentNumber, fileType, changeProposalDetails.Author);
+            var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType, changeProposalDetails.Author);
             revision.AttachFile(file);
 
             GetRepository<ChangeProposal>().Save(changeProposal);
@@ -314,6 +310,45 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Stop collaboration for all documents that have exceeded the <see cref="DocumentCollaboration"/> TargetEndDate
+        /// </summary>
+        public void EndElapsedCollaborations()
+        {
+            var documentCollaboration = GetRepository<DocumentCollaboration>().Get(dc => dc.TargetEndDate < DateTime.UtcNow
+                && dc.EndDate == null);
+
+            foreach (var collaboration in documentCollaboration)
+            {
+                EndCollaboration(collaboration);
+            }
+        }
+
+        /// <summary>
+        /// Ends the collaboration in the CMS
+        /// </summary>
+        /// <param name="documentCollaborations">List of collaborations to update in the database</param>
+        private void EndCollaboration(DocumentCollaboration documentCollaboration)
+        {
+            var collaborationRepository = GetRepository<DocumentCollaboration>();
+            using (var transaction = collaborationRepository.BeginTransaction())
+            {
+                try
+                {
+                    documentCollaboration.Revision.SetToDraft();
+                    documentCollaboration.EndDate = DateTime.UtcNow;
+                    collaborationRepository.Save(documentCollaboration);
+                    SendStopCollaborationNotificationsToCollaborators(documentCollaboration);
+                    transaction.Commit();                    
+                }
+                catch (Exception exception)
+                {
+                    transaction.Rollback();
+                    HandleException(string.Format("An error occurred while ending collaboration {0}.", documentCollaboration.Id), exception);
+                }
+            }
+        }
+
+        /// <summary>
         /// Factory method that creates the collaboration
         /// </summary>
         /// <param name="endDate"></param>
@@ -353,7 +388,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 try
                 {
                     collaborationRepository.Save(collaboration);
-                    SendNotificationsToCollaborators(collaboration);
+                    SendStartCollaborationNotificationsToCollaborators(collaboration);
                     transaction.Commit();
                 }
                 catch (SmtpException smtpException)
@@ -373,7 +408,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Sends a notification to each of the collaborators of a document
         /// </summary>
         /// <param name="collaboration"></param>
-        private void SendNotificationsToCollaborators(DocumentCollaboration collaboration)
+        private void SendStartCollaborationNotificationsToCollaborators(DocumentCollaboration collaboration)
         {
             foreach (var collaborator in collaboration.Collaborators)
             {
@@ -382,6 +417,23 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         @"You've been invited to collaborate on document: {0}. Collaboration on this document will end on the {1}. You have been allocated {2} access to the document.",
                         collaboration.Revision.Document.DocumentNumber, collaboration.TargetEndDate.ToLongDateString(),
                         GetDisplayTextForCollaborationRight(collaborator.CollaborationRight));
+
+                m_notificationService.SendNotification(collaborator.User, collaboration.Revision.Meeting.Group,
+                    Notification.Categories.Action,
+                    notificationMessage, "Documents", "Document", collaboration.Revision.Document.Id);
+            }
+        }
+
+
+        private void SendStopCollaborationNotificationsToCollaborators(DocumentCollaboration collaboration)
+        {
+            foreach (var collaborator in collaboration.Collaborators)
+            {
+                string notificationMessage =
+                    String.Format(
+                        @"Collaboration on document: {0} has ended. Collaboration on document has ended for the following reason: {1}",
+                        collaboration.Revision.Document.DocumentNumber,
+                        EnumHelper.GetValueDisplayName<CollaborationTermination>(CollaborationTermination.TimeExpired));
 
                 m_notificationService.SendNotification(collaborator.User, collaboration.Revision.Meeting.Group,
                     Notification.Categories.Action,
@@ -443,6 +495,117 @@ namespace Nato.Cms.Domain.Services.DocumentService
             if (numberOfDuplicatedCollaborators > 0)
                 throw new ArgumentException("The list of collaborators contains duplicates", "collaborators");
 
+        }
+
+        /// <summary>
+        /// Raises a new comment sheet revision. Creates a comment sheet if one does not already exist.
+        /// </summary>
+        /// <param name="changeProposal">The change proposal the comment sheet is for.</param>
+        /// <param name="raisingUser">The user raising the comment sheet.</param>
+        /// <param name="classification">The classification for the comment sheet.</param>
+        /// <param name="releasability">The releasability of the comment sheet.</param>
+        /// <param name="sharePointContext">Context to use when working with SharePoint.</param>
+        /// <returns>ID of the comment sheet the comment sheet revision belongs to.</returns>
+        public int RaiseCommentSheet(ChangeProposal changeProposal, User raisingUser, Classification classification, Releasability releasability, ClientContext sharePointContext)
+        {
+            var commentSheetType = GetRepository<CapabilityTeamDocumentType>().GetCommentSheetType();
+
+            return GenerateNewCommentSheet(commentSheetType, changeProposal,
+                raisingUser, classification, releasability,
+                sharePointContext, SharePointContentTypes.COMMENT_SHEET);
+        }
+
+        /// <summary>
+        /// Generates a new comment sheet revision. Creates a comment sheet if one does not already exist.
+        /// </summary>
+        /// <param name="commentSheetType">Should always be the comment sheet type.</param>
+        /// <param name="changeProposal">The change proposal the comment sheet is for.</param>
+        /// <param name="raisingUser">The user raising the comment sheet.</param>
+        /// <param name="classification">The classification for the comment sheet.</param>
+        /// <param name="releasability">The releasability of the comment sheet.</param>
+        /// <param name="sharePointContext">Context to use when working with SharePoint.</param>
+        /// <param name="contentType">The SharePoint content type for a comment sheet.</param>
+        /// <returns>ID of the comment sheet the comment sheet revision belongs to.</returns>
+        private int GenerateNewCommentSheet(CapabilityTeamDocumentType commentSheetType, ChangeProposal changeProposal,
+            User raisingUser, Classification classification, Releasability releasability,
+            ClientContext sharePointContext, SharePointContentTypes contentType)
+        {
+            var commentSheetRevision = changeProposal.RaiseCommentSheet(
+                raisingUser.GetParticipatingEntity(), changeProposal.SubmittedTo().CurrentMeeting, classification, releasability, commentSheetType);
+
+            GetRepository<ChangeProposal>().Save(changeProposal);
+            var commentSheet = commentSheetRevision.Document;
+
+            var docxFileType = GetRepository<FileType>().GetDocx();
+
+            var file = new Models.Domain.File(commentSheetRevision.DocumentNumberForRevision, docxFileType, raisingUser);
+            commentSheetRevision.AttachFile(file);
+
+            var documentCreator = new BaseDocumentCreator(sharePointContext, contentType, commentSheet);
+
+            GetRepository<ChangeProposal>().Save(changeProposal);
+
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, commentSheetRevision, documentCreator.GenerateDocumentStream(), docxFileType);
+            sharePointDraftCreator.SaveDraft();
+
+            return commentSheet.Id;
+        }
+
+        /// <summary>
+        /// Raises a new comment sheet revision for a multi document.
+        /// Creates a comment sheet if one does not already exist.
+        /// </summary>
+        /// <param name="multiGroupBase">The multi document group the comment sheet is for.</param>
+        /// <param name="raisingUser">The user raising the comment sheet.</param>
+        /// <param name="classification">The classification for the comment sheet.</param>
+        /// <param name="releasability">The releasability of the comment sheet.</param>
+        /// <param name="sharePointContext">Context to use when working with SharePoint.</param>
+        /// <returns>ID of the comment sheet the comment sheet revision belongs to.</returns>
+        public int RaiseMultiLinkCommentSheet(ChangeProposalGroupBase multiGroupBase, User raisingUser,
+            Classification classification, Releasability releasability, ClientContext sharePointContext)
+        {
+            var commentSheetType = GetRepository<CapabilityTeamDocumentType>().GetCommentSheetType();
+
+            return GenerateNewMultiLinkCommentSheet(commentSheetType, multiGroupBase,
+                raisingUser, classification, releasability,
+                sharePointContext, SharePointContentTypes.COMMENT_SHEET);
+        }
+
+        /// <summary>
+        /// Raises a new comment sheet revision for a multi document.
+        /// Creates a comment sheet if one does not already exist.
+        /// </summary>
+        /// <param name="commentSheetType">Should always be the comment sheet type.</param>
+        /// <param name="multiGroupBase">The multi document group the comment sheet is for.</param>
+        /// <param name="raisingUser">The user raising the comment sheet.</param>
+        /// <param name="classification">The classification for the comment sheet.</param>
+        /// <param name="releasability">The releasability of the comment sheet.</param>
+        /// <param name="sharePointContext">Context to use when working with SharePoint.</param>
+        /// <param name="contentType">The SharePoint content type for a comment sheet.</param>
+        /// <returns>ID of the comment sheet the comment sheet revision belongs to.</returns>
+        private int GenerateNewMultiLinkCommentSheet(CapabilityTeamDocumentType commentSheetType, ChangeProposalGroupBase multiGroupBase,
+            User raisingUser, Classification classification, Releasability releasability,
+            ClientContext sharePointContext, SharePointContentTypes contentType)
+        {
+            var commentSheetRevision = multiGroupBase.RaiseCommentSheet(
+                raisingUser.GetParticipatingEntity(), multiGroupBase.Group.CurrentMeeting, classification, releasability, commentSheetType);
+
+            GetRepository<ChangeProposalGroupBase>().Save(multiGroupBase);
+            var commentSheet = commentSheetRevision.Document;
+
+            var docxFileType = GetRepository<FileType>().GetDocx();
+
+            var file = new Models.Domain.File(commentSheetRevision.DocumentNumberForRevision, docxFileType, raisingUser);
+            commentSheetRevision.AttachFile(file);
+
+            var documentCreator = new BaseDocumentCreator(sharePointContext, contentType, commentSheet);
+
+            GetRepository<ChangeProposalGroupBase>().Save(multiGroupBase);
+
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, commentSheetRevision, documentCreator.GenerateDocumentStream(), docxFileType);
+            sharePointDraftCreator.SaveDraft();
+
+            return commentSheet.Id;
         }
     }
 }

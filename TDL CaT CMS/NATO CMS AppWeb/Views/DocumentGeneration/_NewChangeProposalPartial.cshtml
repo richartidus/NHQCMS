@@ -239,17 +239,10 @@
     function onFormSubmit() {
         /// <summary>Checks if the form is valid and shows a loading button if necessary.</summary>
 
-        if (formIsValid(newCpForm)) {
+        if (inputHelpers.formIsValid(newCpForm)) {
             var submitButton = newCpForm.find(":submit");
             submitButton.attr("disabled", "disabled").button("creating");
         }
-    }
-
-    function formIsValid(form) {
-        /// <summary>Checks with jQuery validate to see if the passed form is valid.</summary>
-        /// <param name="form" type="object">jQuery object of the form to validate.</param>
-
-        return form.validate().errorList.length === 0;
     }
 
     function onTypeChange() {

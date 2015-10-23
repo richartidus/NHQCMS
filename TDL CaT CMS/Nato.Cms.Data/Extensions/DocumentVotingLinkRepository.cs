@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         {
             foreach (var documentVotingLink in documentLinks)
             {
-                repository.Save(documentVotingLink);
+                    repository.Save(documentVotingLink);
             }
         }
 

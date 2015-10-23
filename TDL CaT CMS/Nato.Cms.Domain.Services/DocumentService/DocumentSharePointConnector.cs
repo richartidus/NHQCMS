@@ -5,11 +5,13 @@ using System.Web;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using CmsUser = Nato.Cms.Models.Domain.User;
@@ -29,9 +31,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly ClientContext m_context;
 
         /// <summary>
+        /// Unit of Work to use for repository access.
+        /// </summary>
+        private readonly UnitOfWork m_unitOfWork;
+
+        /// <summary>
         /// Logger to write messages to.
         /// </summary>
         private readonly ILogger m_logger;
+
+        /// <summary>
+        /// Service to use when checking permissions.
+        /// </summary>
+        private readonly IPermissionChecker m_permissionChecker;
 
         /// <summary>
         /// Name of the SP site which contains group sub sites.
@@ -57,11 +69,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Create a new instance of DocumentSharePointConnector.
         /// </summary>
         /// <param name="context">The SharePoint context to work with.</param>
+        /// <param name="unitOfWork">Unit of Work to use for repository access.</param>
         /// <param name="logger">Logger to write log messages to.</param>
-        public DocumentSharePointConnector(ClientContext context, ILogger logger)
+        public DocumentSharePointConnector(ClientContext context, UnitOfWork unitOfWork, ILogger logger)
         {
             m_context = context;
+            m_unitOfWork = unitOfWork;
             m_logger = logger;
+            m_permissionChecker = new PermissionChecker(m_unitOfWork.GetRepository<GlobalPermission>(), m_unitOfWork.GetRepository<AccountPermission>());
         }
 
         /// <summary>
@@ -156,7 +171,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var groupDraftLibraryTitle = string.Format("{0} Drafts", revision.Document.SubmittedTo().Name);
             var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(groupDraftLibraryTitle);
 
-            var draftFileName = GetDraftFileName(revision.File);
+            var draftFileName = revision.File.FullFileName;
+            if (revision.Status == RevisionStatus.Approved)
+            {
+                var draftFiles = GetFilesFromLibraryList(documentOwnerWeb, groupDraftLibraryUrl);
+                if (!draftFiles.Any(file => file.Name == draftFileName))
+                {
+                    draftFileName = Path.GetFileNameWithoutExtension(draftFileName) + ".docx";
+                }
+            }
+
             var fileNameUrl = SharePointHelper.GetUrlOfString(draftFileName);
 
             var revisionUrl = string.Format("{0}/{1}/{2}",
@@ -170,21 +194,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Gets the full file name of a draft file (changes .pdf extensions to .docx).
+        /// Gets the files from the specified list
         /// </summary>
-        /// <param name="file">The file to get the draft file name of.</param>
-        /// <returns>The draft file name of the file.</returns>
-        public static string GetDraftFileName(File file)
+        /// <param name="documentOwnerWeb">SharePoint web containing the library</param>
+        /// <param name="libraryUrl">The url of the library</param>
+        /// <returns></returns>
+        private FileCollection GetFilesFromLibraryList(Web documentOwnerWeb, string libraryUrl)
         {
-            var fileName = file.FullFileName;
-            var fileExtension = Path.GetExtension(fileName);
+            var libraryList =
+                documentOwnerWeb.GetList(string.Format("{0}/{1}", documentOwnerWeb.ServerRelativeUrl,
+                    libraryUrl));
 
-            if (fileExtension == ".pdf")
-            {
-                fileName = Path.GetFileNameWithoutExtension(fileName) + ".docx";
-            }
+            m_context.Load(libraryList,list=>list.RootFolder.Files);
+            m_context.ExecuteQuery();
 
-            return fileName;
+            return libraryList.RootFolder.Files;
         }
 
         public void DraftDiscardCheckOut(Document document, SystemUser userDiscarding)
@@ -242,7 +266,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var revision = GetDraftRevision(document);
 
-            if (!UserCanEditDrafts(user, revision.Meeting.Group, document.Originator))
+            var documentPermissionService = new DocumentPermissionService(m_permissionChecker, user);
+
+            if (!documentPermissionService.CanEditDraft(document))
             {
                 throw new UnauthorizedAccessException(
                     "User does not have the correct permissions to check out the draft.");
@@ -343,23 +369,24 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="draftRevision">The CMS DB draft revision to check in for.</param>
         /// <param name="postedFile">The submitted file to check in.</param>
         /// <param name="checkInComment">Comment to check the file in with.</param>
-        /// <param name="unitOfWork">Unit of Work for data access.</param>
         /// <param name="author">The user performing the check in.</param>
-        public void CheckInDraft(Revision draftRevision, HttpPostedFileBase postedFile, string checkInComment, UnitOfWork unitOfWork, SystemUser author)
+        public void CheckInDraft(Revision draftRevision, HttpPostedFileBase postedFile, string checkInComment, SystemUser author)
         {
-            CheckInDraft(draftRevision, postedFile.FileName, postedFile.InputStream, checkInComment, unitOfWork, author);
+            var fileType = m_unitOfWork.GetRepository<FileType>()
+                .GetFileTypeFromFileName(postedFile.FileName);
+
+            CheckInDraft(draftRevision, fileType, postedFile.InputStream, checkInComment, author);
         }
 
         /// <summary>
         /// Checks in a draft document to SharePoint.
         /// </summary>
         /// <param name="draftRevision">The CMS DB draft revision to check in for.</param>
-        /// <param name="fileName">The name of the file to check in.</param>
+        /// <param name="fileType">The type of file to be check in.</param>
         /// <param name="fileStream">The stream containing the files contents.</param>
         /// <param name="checkInComment">Comment to check the file in with.</param>
-        /// <param name="unitOfWork">Unit of Work for data access.</param>
         /// <param name="author">The user performing the check in.</param>
-        public void CheckInDraft(Revision draftRevision, string fileName, Stream fileStream, string checkInComment, UnitOfWork unitOfWork, SystemUser author)
+        public void CheckInDraft(Revision draftRevision, FileType fileType, Stream fileStream, string checkInComment, SystemUser author)
         {
             try
             {
@@ -371,14 +398,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
             catch (RevisionFileNotFoundException)
             {
-                CheckInDraftAndCreateFileModel(draftRevision, fileName, fileStream, checkInComment, unitOfWork, author);
+                CheckInDraftAndCreateFileModel(draftRevision, fileType, fileStream, checkInComment, author);
             }
             catch (ServerException exception)
             {
                 if (exception.ServerErrorCode == SharePointErrorCode.DIRECTORY_NOT_FOUND
                     || exception.ServerErrorCode == SharePointErrorCode.FILE_NOT_FOUND)
                 {
-                    CheckInDraftAndCreateFileModel(draftRevision, fileName, fileStream, checkInComment, unitOfWork, author);
+                    CheckInDraftAndCreateFileModel(draftRevision, fileType, fileStream, checkInComment, author);
                 }
                 else
                 {
@@ -391,21 +418,17 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Checks in a draft and creates the File object within the CMS database.
         /// </summary>
         /// <param name="draftRevision">Revision the check in is for.</param>
-        /// <param name="fileName">The file name to check in.</param>
+        /// <param name="fileType">The file type being checked in.</param>
         /// <param name="fileStream">The stream of the file to check in.</param>
         /// <param name="checkInComment">Comment to check in with.</param>
-        /// <param name="unitOfWork">Unit of Work for accessing data.</param>
         /// <param name="author">User performing the check in.</param>
-        private void CheckInDraftAndCreateFileModel(Revision draftRevision, string fileName, Stream fileStream, string checkInComment,
-            UnitOfWork unitOfWork, SystemUser author)
+        private void CheckInDraftAndCreateFileModel(Revision draftRevision, FileType fileType, Stream fileStream, string checkInComment,
+            SystemUser author)
         {
-            var fileExtension = GetFileExtension(fileName);
-            var fileType = unitOfWork.GetRepository<FileType>().Get(type =>
-                type.Extension == fileExtension).First();
             CheckInNewDraftFile(draftRevision, fileStream, fileType, checkInComment);
-            var cmsFile = new File(draftRevision.Document.DocumentNumber + "-R" + draftRevision.RevisionNumber, fileType, author.CmsUser);
+            var cmsFile = new File(draftRevision.DocumentNumberForRevision, fileType, author.CmsUser);
             draftRevision.AttachFile(cmsFile);
-            unitOfWork.GetRepository<Revision>().Save(draftRevision);
+            m_unitOfWork.GetRepository<Revision>().Save(draftRevision);
         }
 
         private void CheckInNewDraftFile(Revision draftRevision, Stream fileStream, FileType fileType, string checkInComment)
@@ -421,9 +444,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var fields = file.ListItemAllFields;
             fields["Classification"] = draftRevision.Classification.Name;
-            fields["Releasability"] = draftRevision.Releasability.DisplayName;
+            if (!string.Equals(draftRevision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
+            {
+                fields["Releasability"] = string.Format("Releasable to {0}", draftRevision.Releasability.DisplayName);
+            }
             fields["DocumentDate"] = DateTime.Now.ToString("u");
-            fields["DocumentNumber"] = draftRevision.Document.DocumentNumberBase;
+            fields["DocumentNumber"] = draftRevision.DocumentNumberForRevision;
             fields["Meeting"] = draftRevision.Meeting.Number;
             fields["Revision"] = draftRevision.RevisionNumber;
             fields["Originator"] = draftRevision.Document.Originator.Abbreviation;
@@ -437,7 +463,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 file.CheckIn(checkInComment, CheckinType.MinorCheckIn);
             }
-            
+
             m_context.ExecuteQuery();
         }
 
@@ -487,27 +513,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
 
             return streamResult.Value;
-        }
-
-        public static bool UserCanEditDrafts(SystemUser user, Group group, DocumentOwner documentOwner)
-        {
-            var userCanEditDrafts = false;
-
-            var userRoleInGroup = user.GetRoleInGroup(group);
-
-            switch (userRoleInGroup)
-            {
-                case Account.Roles.Administrator:
-                case Account.Roles.Manager:
-                    userCanEditDrafts = true;
-                    break;
-                case Account.Roles.HeadOfDelegation:
-                case Account.Roles.User:
-                    userCanEditDrafts = user.CmsUser.GetParticipatingEntity().Id == documentOwner.Id;
-                    break;
-            }
-
-            return userCanEditDrafts;
         }
 
         /// <summary>

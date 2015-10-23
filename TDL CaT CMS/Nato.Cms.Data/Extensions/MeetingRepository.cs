@@ -1,11 +1,8 @@
-using System;
-using System.Collections.Generic;
-using System.Dynamic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Nato.Cms.Domain.Repositories.Extensions
 {
@@ -14,35 +11,34 @@ namespace Nato.Cms.Domain.Repositories.Extensions
     /// </summary>
     public static class MeetingRepository
     {
-
-        //var existingMeetingsForGroup = this.Get(meeting.Group);
-        //    var meetingValidatior = new MeetingDateValidator(existingMeetingsForGroup);
-        //    meetingValidatior.Validate(meeting);
-                      
-        //    base.Save(meeting);
-
-        public static IEnumerable<Meeting> Get(this GenericRepository<Meeting> repository, Group group)
+        /// <summary>
+        /// Get all the Meetings for the specified Group.
+        /// Used for both the <see cref="Get"/> and <see cref="GetCurrentMeeting"/> actions.
+        /// </summary>
+        /// <returns>List of Meetings for a Group.</returns>
+        private static IEnumerable<Meeting> GetMeetingsForGroup(GenericRepository<Meeting> repository, Group group)
         {
-            var meetingsForGroup = repository.Get(meeting => meeting.Group.Id == group.Id);     
-            return meetingsForGroup;
+            return repository.Get(meeting => meeting.Group.Id == group.Id);     
         }
 
         /// <summary>
-        /// Gets the current meeting for the passed group.
+        /// Get all the Meetings for the specified Group.
         /// </summary>
-        /// <param name="group">The group to get the meeting for.</param>
-        /// <returns>The current meeting for the group if there is one, null otherwise.</returns>
-        public static Meeting GetCurrentMeetingForGroup(this GenericRepository<Meeting> repository, Group group)
+        /// <returns>All Meetings for the specified Group.</returns>
+        public static IEnumerable<Meeting> Get(this GenericRepository<Meeting> repository, Group group)
         {
-            var currentDate = DateTime.Now;
+            return GetMeetingsForGroup(repository, group);
+        }
 
-            var currentMeeting = repository.Get(meeting =>
-                    meeting.Group.Id == group.Id
-                    && meeting.End > currentDate)
-                .OrderBy(meeting => meeting.End)
+        /// <summary>
+        /// Get the current Open <see cref="MeetingStatus"/> Meeting for a Group.
+        /// </summary>
+        /// <returns>The current Meeting for a Group.</returns>
+        public static Meeting GetCurrentMeeting(this GenericRepository<Meeting> repository, Group group)
+        {
+            return GetMeetingsForGroup(repository, group)
+                .Where(m => m.Status == MeetingStatus.Open)
                 .FirstOrDefault();
-
-            return currentMeeting;
         }
     }
 }

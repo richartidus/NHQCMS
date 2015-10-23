@@ -6,11 +6,13 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
+using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -70,27 +72,23 @@ namespace Nato.Cms.App.Web.Tests
 
             groupRepo.Setup(r => r.Get(sampleGroup.Id)).Returns(sampleGroup);
 
-            var accRepo = new Mock<GenericRepository<Account>>();
+            
             Account account = new Account
             {
                 Group = sampleGroup,
-                Role = Account.Roles.Manager,
+                Role = Role.GroupManager,
                 User = UnitOfWorkMocker.MockUserSetup().Object.Get(1),
                 Approved = true,
                 Activated = true,
                 Status = Account.AccountStatus.Activated
             };
-
-            accRepo.Setup(a => a.Get(false)).Returns(new List<Account>
-            {
-                account
-            });
+            var accRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(new List<Account>{account});
 
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             
             mockUnitOfWork.RegisterMockRepository(groupRepo.Object)
                 .RegisterMockRepository(accRepo.Object)
-                .RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
+                .RegisterMockRepository(UnitOfWorkMocker.MockUserSetup(account).Object);
 
 
             return mockUnitOfWork.Object;

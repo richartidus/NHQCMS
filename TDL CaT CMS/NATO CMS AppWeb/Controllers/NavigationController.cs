@@ -2,13 +2,14 @@ using System.Web.Security;
 using Nato.Cms.App.Web.Models;
 using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Services;
 using System;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -18,6 +19,13 @@ namespace Nato.Cms.App.Web.Controllers
     [AllowAnonymous]
     public class NavigationController : CmsController
     {
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="logger">Logger this object will use</param>
+        /// <param name="unitOfWork">Unit of work this controller will use</param>
+        /// <param name="membershipService">Membership service to be used</param>
+        /// <param name="profileService">Profile service to used</param>
         public NavigationController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
 
@@ -68,27 +76,85 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var group = GetRepository<Group>().Get(Convert.ToInt32(TempData["SideBar_GroupId"]));
-                var currentUser = GetCurrentUser();
-
-                var viewModel = new SideBarViewModel
-                {
-                    GroupId = group.Id,
-                    GroupName = group.Name,
-                    GroupLogo = "C3_Staff.png",
-                    GroupUserRole = currentUser.GetRoleInGroup(group),
-                    NtdlipActive = false
-                };
-
-                if (group.Id.Equals(3))
-                    viewModel.NtdlipActive = true;
-
-                view = PartialView("_SideBar", viewModel);
+                var groupId = Convert.ToInt32(TempData["SideBar_GroupId"]);
+                view = BuildSideBarView(groupId);
             }
 
             return view;
         }
 
+        /// <summary>
+        /// Produces the partial view model that is to be returned
+        /// </summary>
+        /// <param name="groupId">Id of the group the side bar is for</param>
+        /// <returns></returns>
+        private PartialViewResult BuildSideBarView(int groupId)
+        {
+            var group = GetRepository<Group>().Get(groupId);
+            var viewModel = BuildViewModelForGroup(group);
+            var view = PartialView("_SideBar", viewModel);
+            return view;
+        }
+
+        /// <summary>
+        /// Builds  the side bar view model for the supplied group
+        /// </summary>
+        /// <param name="group"></param>
+        /// <returns></returns>
+        private SideBarViewModel BuildViewModelForGroup(Group group)
+        {
+            var currentUser = GetCurrentUser();
+            var currentUserRoleInGroup = default(Role?);
+
+            try
+            {
+                currentUserRoleInGroup = currentUser.GetRoleInGroup(group);
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                //User is not in the group (i.e. they are a collaborator). Leave role in group null.
+            }
+
+            var viewModel = new SideBarViewModel
+            {
+                GroupId = group.Id,
+                GroupName = group.Name,
+                GroupLogo = "C3_Staff.png",
+                GroupUserRole = currentUserRoleInGroup,
+                NtdlipActive = false,
+                CanCastVotes = CanCurrentUserCanVote(group),
+            };
+
+            if (group.Id.Equals(3) && viewModel.GroupUserRole != null)
+                viewModel.NtdlipActive = true;
+
+            return viewModel;
+        }
+
+        /// <summary>
+        /// Determines if the currently logged in user can vote
+        /// </summary>
+        /// <returns>Result of query</returns>
+        private bool CanCurrentUserCanVote(Group group)
+        {
+            var userCanVote = false;
+            try
+            {
+                userCanVote = UserHasGroupPermission(GetCurrentUser(), group, Permission.VotingVoteOnChangeProposals);
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                //User is not in the group (i.e. they are a collaborator). Leave can vote false.
+            }
+
+            return userCanVote;
+        }
+
+        /// <summary>
+        /// Handles ajax requests for the view model
+        /// </summary>
+        /// <param name="model">View model to populate</param>
+        /// <returns>Build partial view</returns>
         [HttpPost]
         public PartialViewResult SideBarAjax(SideBarViewModel model)
         {
@@ -100,22 +166,10 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var group = GetRepository<Group>().Get((int)model.GroupId);
-                var currentUser = GetCurrentUser();
-
-                model.GroupId = group.Id;
-                model.GroupName = group.Name;
-                model.GroupLogo = "C3_Staff.png";
-                model.GroupUserRole = currentUser.GetRoleInGroup(group);
-                model.NtdlipActive = false;
-
-                if (group.Id.Equals(3))
-                    model.NtdlipActive = true;
-
-                result = PartialView("_SideBar", model);
+                result = BuildSideBarView(model.GroupId.Value);
             }
 
             return result;
         }
-	}
+    }
 }

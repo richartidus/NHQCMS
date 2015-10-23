@@ -61,6 +61,11 @@ namespace Nato.Cms.App.Web.Models
 
         public List<ActionItemResponse> DocumentNames { get; set; }
 
-        public int MeetingId { get; set; }
+        /// <summary>
+        /// The Meeting the action item was raised at
+        /// </summary>
+        public Meeting MeetingActionItemRaisedAt { get; set; }
+
+
     }
 }

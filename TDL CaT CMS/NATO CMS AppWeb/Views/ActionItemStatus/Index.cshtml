@@ -1,166 +1,32 @@
 @model Nato.Cms.App.Web.Models.ActionItemListViewModel
-Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
-
-<div class="pull-right">
-@Html.ActionLink("Download as Word Document", "GetActionItemStatusWordDocument", "MeetingFile", new { id = (ViewContext.RouteData.Values["Id"]) }, new { @class = "btn btn-sm btn-primary" })
-</div>
-
-<script>
-    (function () {
-        var currentMeetingId = '@(ViewContext.RouteData.Values["Id"])';
-
-        $('#currentMeeting').on("change", function () {
-            var selectedMeeting = $('#currentMeeting :selected').val();
-            window.location.href = "/ActionItemStatus/Index/" + selectedMeeting;
-        });
-
-        $(document).ready(function () {
-            $('#currentMeeting').val(currentMeetingId);
-        });
-    }());
-</script>
-<hr />
-<h2>@Model.DocumentTitle Meeting Action Item Status List</h2>
-
-<br />
-<table class="table table-bordered">
-    <thead>
-        <tr class="active">
-            <th class="col-md-1">AI No</th>
-            <th class="col-md-3">Action Item Description</th>
-            <th class="col-md-1">Actionees</th>
-            <th class="col-md-1">Exemptions</th>
-            <th class="col-md-1">Deadline</th>
-            <th class="col-md-3">Responses Received</th>
-            @if (Model.IsHeadOfDelegation)
-            {
-                <th class="col-md-1">Action</th>
-            }
-            <th class="col-md-1">Status</th>
-        </tr>
-    </thead>
-</table>
-
-
-@foreach (var meeting in Model.MeetingNumbers)
+@if (Model != null)
 {
-    <h3>Meeting @meeting Action Items</h3>
-    <table class="table table-bordered">
+    <text>
+        Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)</text>
 
-        @foreach (var actionItem in Model.ActionItems)
-        {
-            if (actionItem.MeetingNumber == meeting)
-            {
-                <tr>
-                    <td class="col-md-1">@actionItem.MeetingNumber/@actionItem.ActionItemNumber</td>
-                    <td class="col-md-3">@actionItem.ActionItemDescription</td>
-                    <td class="col-md-1">
-                        <strong>
-                            @if (actionItem.NationsAndSCs)
-                            {
-                                <span>Nations and SCs</span>
-                            }
-                            else
-                            {
-                                foreach (var actionee in actionItem.IncludedActionees)
-                                {
-                                    if (actionItem.IncludedActionees.Count() == 1 || actionee == actionItem.IncludedActionees.Last())
-                                    {
-                                        if (Model.ParticipatingEntity == actionee.Abbreviation)
-                                        {
-                                            <span class="label label-primary">@actionee.Abbreviation</span>
-                                        }
-                                        else
-                                        {
-                                            <span>@actionee.Abbreviation</span>
-                                        }
-                                    }
-                                    else
-                                    {
-                                        if (Model.ParticipatingEntity == actionee.Abbreviation)
-                                        {
-                                            <span class="label label-primary">@actionee.Abbreviation,</span> 
-                                        }
-                                        else
-                                        {
-                                            <span>@actionee.Abbreviation, </span>
-                                        }
-                                    }
-                                }
-                            }
-                        </strong>
-                    </td>
-                    <td class="col-md-1">
-                        <strong>
-                            @foreach (var actionee in actionItem.ExemptActionees)
-                            {
-                                if (actionItem.ExemptActionees.Count() == 1 || actionee == actionItem.ExemptActionees.Last())
-                                {
-                                    if (Model.ParticipatingEntity == actionee.Abbreviation)
-                                    {
-                                        <span class="label label-danger">@actionee.Abbreviation</span>
-                                    }
-                                    else
-                                    {
-                                        <span>@actionee.Abbreviation</span>
-                                    }
-                                }
-                                else
-                                {
-                                    if (Model.ParticipatingEntity == actionee.Abbreviation)
-                                    {
-                                        <span class="label label-danger">@actionee.Abbreviation,</span> 
-                                    }
-                                    else
-                                    {
-                                        <span>@actionee.Abbreviation, </span>
-                                    }
-                                }
-                            }
-                        </strong>
-                    </td>
-                    <td class="col-md-1">
-                        <strong>
-                            @actionItem.Deadline
-                        </strong>
-                    </td>
-                    <td class="col-md-3">
-                        @if (actionItem.DocumentNames.Count() > 0)
-                        {
-                            <ul>
-                                @foreach (var document in actionItem.DocumentNames)
-                                {
-                                    <li><a href="/Documents/ViewRevision/@document.Revision.Id">@document.Revision.Document.Title</a></li>
-                                }
-                            </ul>
-                        }
-                    </td>
-                    @if (Model.IsHeadOfDelegation)
-                    {
-                        <td class="col-md-1 text-center">
-                            @if (actionItem.CanRespond)
-                            {
-                                @Html.ActionLink("Action", "Respond", "ActionItemStatus", new { id = actionItem.Id }, new { @class = "btn btn-primary" });
-                            }
-                        </td>
-                    }
+    <div class="pull-right">
+        @Html.ActionLink("Download as Word Document", "GetActionItemStatusWordDocument", "MeetingFile", new { id = (ViewContext.RouteData.Values["Id"]) }, new { @class = "btn btn-sm btn-primary" })
+    </div>
 
-                    @if (actionItem.OpenClosed == true)
-                    {
-                        <td class="col-md-1 text-center warning">
-                            <strong class="alert-warning">Open</strong>
-                        </td>
-                    }
-                    else
-                    {
-                        <td class="col-md-1 text-center success">
-                            <strong class="alert-success">Closed</strong>
-                        </td>
-                    }
+    <script>
+        (function () {
+            var currentMeetingId = '@(ViewContext.RouteData.Values["Id"])';
 
-                </tr>
-            }
-        }
+            $('#currentMeeting').on("change", function () {
 
-    </table>
+                var url = '@Url.Action( "Index","ActionItemStatus", new { id = "" })' + "/Index/" + $("#currentMeeting :selected").val();
+                window.location.href = url;
+            });
+
+            $(document).ready(function () {
+                $('#currentMeeting').val(currentMeetingId);
+            });
+        }());
+    </script>
+    <hr />
+    Html.RenderPartial("~/Views/ActionItemStatus/_ActionItemStatus.cshtml");
+}
+else
+{
+    Html.RenderPartial("~/Views/ActionItemStatus/_ActionItemStatus.cshtml", null);
 }

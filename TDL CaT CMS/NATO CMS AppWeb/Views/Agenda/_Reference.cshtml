@@ -66,7 +66,7 @@
 
             </div>
         </div>
-        <div id="referenceNotFound"></div>
+        <div id="referenceNotFound"><p align='center' class='bg-warning'>The current selected Agenda Item has no References.</p></div>
         <div id="referenceTable">
             <table class="table table-condensed">
                 <thead>
@@ -106,7 +106,7 @@
     $('select[id="referenceType"]').change(function () {
         GetDocuments();
     });
-    $("#saveAgendaReference").on("click", function (even) {
+    $("#saveAgendaReference").on("click", function (event) {
         event.preventDefault();
         SaveAgendaReference();
     });
@@ -173,8 +173,10 @@
                 $("#selectDocumentForm").hide();
                 $("#selectDocumentFormError").show();
                 $("#selectDocumentFormError").empty();
+                $("#ReferenceView .panel").removeClass("panel-success").addClass("panel-warning");
                 $("#selectDocumentFormError").append("<p align='center' class='bg-warning'>No Documents Found!</p>");
             } else {
+                $("#ReferenceView .panel").removeClass("panel-warning").addClass("panel-success");
                 $.each(data, function (key, value) {
                     $("#selectDocumentForm").show();
                     $("#selectDocumentFormError").hide();
@@ -199,17 +201,13 @@
             url: "@Url.Action("GetExistingReferences", "Agenda")",
             data: viewModel,
             success: function (data) {
-                if (data == "") {
-                    $("#referenceTable").hide();
-                    $("#referenceNotFound").show();
-                    EmptyDisplayReferences();
+                if (data == "") {                                  
                     $("#ReferenceView .panel").removeClass("panel-success").addClass("panel-warning");
-                    $("#referenceNotFound").append("<p align='center' class='bg-warning'>The current selected Agenda Item has no References.</p>");
+                    DisplayReferenceItems(data);
                 } else {
                     $("#ReferenceView .panel").removeClass("panel-warning").addClass("panel-success");
                     DisplayReferenceItems(data);
                 }
-                GetNextPositionReferences();
             },
             error: function (data) {
                 console.log(data);
@@ -220,23 +218,29 @@
 
     function EmptyDisplayReferences() {
         $("#addedReference").empty();
-        $("#referenceNotFound").empty();
+        $("#referenceNotFound").hide();
     };
 
     function DisplayReferenceItems(data) {
-        $("#referenceTable").show();
-        EmptyDisplayReferences();
-        $.each(data, function (index, value) {
-            var templateCopy = $("#addedReferenceTemplate").clone().html();
-            var html = templateCopy
-                .replace('{{unique-id}}', value.RevisionId)
-                .replace('{{order}}', value.Order)
-                .replace('{{group}}', value.Group)
-                .replace('{{type}}', value.Type)
-                .replace('{{documentname}}', value.RevisionName)
-                .replace('{{delete}}', value.Id);
-            $("#addedReference").append(html);
-        });
+        if (data.length > 0) {
+            $("#referenceTable").show();
+            EmptyDisplayReferences();
+            $.each(data, function (index, value) {
+                var templateCopy = $("#addedReferenceTemplate").clone().html();
+                var html = templateCopy
+                    .replace('{{unique-id}}', value.RevisionId)
+                    .replace('{{order}}', value.Order)
+                    .replace('{{group}}', value.Group)
+                    .replace('{{type}}', value.Type)
+                    .replace('{{documentname}}', value.RevisionName)
+                    .replace('{{delete}}', value.Id);
+                $("#addedReference").append(html);
+            });
+        }
+        else {
+            $("#referenceTable").hide();
+            $("#referenceNotFound").show();
+        }
     };
 
     function SaveAgendaReference() {
@@ -285,16 +289,6 @@
                 console.log("failed");
                 $('#referenceTable tr[data-document-revision=' + referenceId + ']').addClass("warning");
             }
-        });
-    };
-
-    function GetNextPositionReferences() {
-        var data = {
-            id: $('#dropDownAgenda :selected').val()
-        };
-        $.getJSON('@Url.Action("GetNextReferencePosition", "Agenda")', data, function (response) {
-            $('#referenceOrder').empty();
-            $('#referenceOrder').val(response.Position);
         });
     };
 

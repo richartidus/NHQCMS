@@ -7,11 +7,11 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data;
-
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -179,15 +179,15 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensure sub status is retrieved from the request when the status is set to Government.
+        /// Ensure sub status is retrieved from the request when the status is set to National.
         /// </summary>
         [TestMethod]
-        public void SubStatusOnGovernmentStatus_Test()
+        public void SubStatusOnNationalStatus_Test()
         {
             const User.SubStatuses TEST_SUB_STATUSES = User.SubStatuses.Civilian;
 
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            accessRequest.Status = User.Statuses.Government;
+            accessRequest.Status = User.Statuses.National;
             accessRequest.SubStatus = TEST_SUB_STATUSES;
             var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
             var passedUser = default(User);
@@ -202,10 +202,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensure sub status is null when the status is not set to NATO or Government.
+        /// Ensure sub status is null when the status is not set to NATO or National.
         /// </summary>
         [TestMethod]
-        public void SubStatusOnNonNatoGovernment_Test()
+        public void SubStatusOnNonNatoNational_Test()
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = User.Statuses.Industry;
@@ -278,7 +278,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.AreEqual(passedUser, passedAccount.User);
             Assert.AreEqual(accessRequest.GroupId, passedAccount.Group.Id);
-            Assert.AreEqual(Account.Roles.User, passedAccount.Role);
+            Assert.AreEqual(Role.NatoUser, passedAccount.Role);
             Assert.AreEqual(false, passedAccount.Approved);
             Assert.AreEqual(false, passedAccount.Activated);
         }
@@ -419,7 +419,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var account = GetSampleAccountAwaitingHodApproval();
             var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories(account);
 
-            workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[0], Account.Roles.User);
+            workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[0], Role.NatoUser);
 
             Assert.AreEqual(Account.AccountStatus.AwaitingActivation, account.Status);
         }
@@ -439,7 +439,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                     passedMessage = mailMessage;
                 });
 
-            workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[0], Account.Roles.User);
+            workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[0], Role.NatoUser);
 
             var expectedUsers = AccessRequestTestShared.GetSampleUsers();
             Assert.IsFalse(passedMessage.To.Contains(new MailAddress(expectedUsers[0].Email)));
@@ -458,7 +458,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             try
             {
-                workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[2], Account.Roles.User);
+                workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[2], Role.NatoUser);
                 Assert.Fail("Exception not thrown.");
             }
             catch (UnauthorizedAccessException) { }
@@ -476,7 +476,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             try
             {
-                workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[0], Account.Roles.User);
+                workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[0], Role.NatoUser);
                 Assert.Fail("Exception not thrown.");
             }
             catch (InvalidAccountStatusException) { }
@@ -560,7 +560,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void ActivateSetsUserTypeIfRequired_Test()
         {
-            const Account.Roles TARGET_ROLE = Account.Roles.HeadOfDelegation;
+            const Role TARGET_ROLE = Role.NatoHeadOfDelegation;
 
             var account = GetSampleAccountAwaitingActivation();
             account.Approved = false;
@@ -582,7 +582,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 User = new User { Nationality = AccessRequestTestShared.GetSampleNation() },
                 Group = AccessRequestTestShared.GetSampleGroups()[0],
                 Status = Account.AccountStatus.AwaitingApproval,
-                Approved = false
+                Approved = false,
+                Role = Role.NatoUser
             };
 
             return account;

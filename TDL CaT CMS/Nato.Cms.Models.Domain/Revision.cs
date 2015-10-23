@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using DocumentFormat.OpenXml.Bibliography;
 
 namespace Nato.Cms.Models.Domain
@@ -29,11 +31,11 @@ namespace Nato.Cms.Models.Domain
         public int RevisionNumber { get; private set; }
 
         /// <summary>
-        /// Returns the document number for the Movement Record/
+        /// Returns the document number of the revision
         /// </summary>
-        public string RevisionNumberName
+        public string DocumentNumberForRevision
         {
-            get { return string.Format("{0}-R{1}", Document.DocumentNumberBase, RevisionNumber); }
+            get { return Document.DocumentNumberForRevision(RevisionNumber); }
         }
 
         /// <summary>
@@ -103,6 +105,29 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual Document Document { get; private set; }
 
+        /// <summary>
+        /// All collaborations for this revision.
+        /// </summary>
+        public virtual ICollection<DocumentCollaboration> Collaborations { get; set; }
+
+        /// <summary>
+        /// The active collaboration for the revision (or null if one does not exist).
+        /// </summary>
+        public DocumentCollaboration ActiveCollaboration
+        {
+            get
+            {
+                var activeCollaboration = default(DocumentCollaboration);
+
+                if (Collaborations != null)
+                {
+                    activeCollaboration = Collaborations.FirstOrDefault(collaboration =>
+                    collaboration.TargetEndDate.Date >= DateTime.UtcNow.Date);
+                }
+
+                return activeCollaboration;
+            }
+        }
 
         /// <summary>
         /// Constructor for EF
@@ -120,13 +145,14 @@ namespace Nato.Cms.Models.Domain
         /// <param name="classification">The Classification for this Document's revision.</param>
         /// <param name="releasability">The Releasability of the Document.</param>
         /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
-        public Revision(int revsionNumber, Meeting meeting, Classification classification, Releasability releasability,int id = default (int))
+        public Revision(int revsionNumber, Meeting meeting, Classification classification, Releasability releasability,Document document,int id = default (int))
             : base(id)
         {          
             Meeting = meeting;
             RevisionNumber = revsionNumber;
             Classification = classification;
             Releasability = releasability;
+            Document = document;
         }
 
         /// <summary>

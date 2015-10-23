@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
+using Nato.Cms.Models.Domain.MeetingManagement;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -7,7 +8,7 @@ namespace Nato.Cms.Models.Domain
     /// Object representation of a Reference.
     /// A Reference belongs to an Agenda Item.
     /// </summary>
-    public class ReportReference : DataStoreEntityBase
+    public class ReportReference : BoldItem
     {
         protected ReportReference() { }
 

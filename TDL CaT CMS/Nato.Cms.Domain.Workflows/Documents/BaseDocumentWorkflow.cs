@@ -77,7 +77,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
                 throw new NoDraftDocumentException("Document does not contain a draft revision.");
             }
 
-            var documentSharePointConnector = new DocumentSharePointConnector(m_sharePointContext, m_logger);
+            var documentSharePointConnector = new DocumentSharePointConnector(m_sharePointContext, UnitOfWork, m_logger);
             var publishedFile = documentSharePointConnector.PublishDraft(revisionToPublish);
 
             if (publishedFile.ConvertsToPdf())
@@ -112,7 +112,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
             //Time (milliseconds) to wait before polling SharePoint to see if the PDF file exists yet.
             const int PDF_CONVERSION_CHECK_INTERVAL = 1000;
 
-            var sharePointConnector = new DocumentSharePointConnector(m_sharePointContext, m_logger);
+            var sharePointConnector = new DocumentSharePointConnector(m_sharePointContext, UnitOfWork, m_logger);
             var publishedList = sharePointConnector.GetPublishedRevisionsList(revision);
 
             var pdfFileType = UnitOfWork.GetRepository<FileType>().GetPdf();

@@ -51,15 +51,20 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord
             var result = new List<Paragraph>();
 
             if (submissions.Count() > 0)
-            {
+            {                                          
                 submissions.ToList()
                     .ForEach(submission =>
                     {
-                        var paragraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(submission.Value, m_subStyleId);
+                        var paragraphText = submission.Element("DocumentNumber").Value;
+                        var paragraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraphText, m_subStyleId);
                         paragraph.ParagraphProperties = new ParagraphProperties() { ParagraphStyleId = new ParagraphStyleId() { Val = m_subStyleId } };
 
-                        //if (m_movementRecords.Root.Attribute("MeetingID").Value == submission.Element("MeetingSubmitted").Attribute("MeetingID").Value)
+                        // If the Comment Sheet was added at this meeting then make it bold.
+                        if (m_movementRecords.Root.Attribute("MeetingID").Value == submission.Element("MeetingSubmitted").Attribute("MeetingId").Value)
                             paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId() { Val = m_newSubStyleId };
+                        else // do not make it bold.
+                            paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId() { Val = m_subStyleId };
+
 
                         result.Add(paragraph);
                     });

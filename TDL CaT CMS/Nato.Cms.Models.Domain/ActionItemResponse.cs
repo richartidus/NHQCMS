@@ -5,10 +5,11 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Nato.Cms.Models.Domain.MeetingManagement;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class ActionItemResponse : DataStoreEntityBase
+    public class ActionItemResponse : BoldItem
     {
         [Required]
         [ForeignKey("User")]

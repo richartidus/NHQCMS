@@ -1,0 +1,19 @@
+@model Nato.Cms.App.Web.Models.Permissions.GlobalPermissionsMatrixViewModel
+@{
+    ViewBag.Title = "Permissions Matrix";
+}
+
+<h2>@ViewBag.Title</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.ValidationSummary(true, "Unable to update permission matrix.", new { @class = "alert alert-danger" }, "strong")
+    @Html.AntiForgeryToken()
+    
+    <p><input type="submit" class="btn btn-primary" value="Save" /></p>
+    @Html.EditorFor(model => model.PermissionsMatrix)
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}

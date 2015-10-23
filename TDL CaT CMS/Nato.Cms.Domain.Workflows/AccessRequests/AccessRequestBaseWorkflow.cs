@@ -1,31 +1,14 @@
 using System;
 using System.Linq;
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Data;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
-{
-    public class InvalidAccountStatusException : Exception
-    {
-        /// <summary>
-        /// Exception thrown when an account is not the correct status for the action being performed.
-        /// </summary>
-        public InvalidAccountStatusException(string message) : base(message) { }
-    }
-
-    public class NoNotificationUsersException : Exception
-    {
-        /// <summary>
-        /// Exception thrown if there are no users to notify.
-        /// </summary>
-        public NoNotificationUsersException(string message) : base(message) { }
-    }
-
+{   
     /// <summary>
     /// Base work flow that contains common logic to all work flows.
     /// </summary>
@@ -59,12 +42,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Creates a new work flow to handle access requests.
         /// </summary>
-        /// <param name="rankTitleRepository">Repository to access rank/title data.</param>
-        /// <param name="documentOwnerRepository">Repository to access participating entity data.</param>
-        /// <param name="userRepository">Repository to access user data.</param>
-        /// <param name="accountRepository">Repository to access account data.</param>
-        /// <param name="notificationRepository">Repository to access notification data.</param>
-        /// <param name="groupRepository">Repository to access group data.</param>
+        /// <param name="unitOfWork">Unit of work to use for data access.</param>
         /// <param name="urlService">Service for working with URLs.</param>
         /// <param name="mailHandler">Handler to use to send email.</param>
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
@@ -98,14 +76,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="invoker">The user performing the approval.</param>
         /// <param name="actualRole">The actual role of the access request.</param>
-        public abstract void Approve(User invoker, Account.Roles actualRole);
+        public abstract void Approve(User invoker, Role actualRole);
 
         /// <summary>
         /// Activates a users account.
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
         /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
-        public abstract void Activate(User invoker, Account.Roles? actualRole = null);
+        public abstract void Activate(User invoker, Role? actualRole = null);
 
         /// <summary>
         /// Creates a User object using data in the work flows access request.
@@ -128,6 +106,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 LastName = request.LastName,
                 FirstName = request.FirstName,
                 Nationality = nationality,
+                AssociatedBody = GetAssociatedBodyFromRequest(request),
+                NatoAgency = GetNatoAgency(request.NatoAgencyId),
 
                 Organisation = GetOrganisation(request),
                 Position = request.Position,
@@ -149,6 +129,44 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             };
 
             return userModel;
+        }
+
+        /// <summary>
+        /// Gets the associated body the request is for (if any).
+        /// </summary>
+        /// <param name="request">The access request.</param>
+        /// <returns>Associated body if one was selected, otherwise null.</returns>
+        private DocumentOwner GetAssociatedBodyFromRequest(IAccessRequest request)
+        {
+            var associatedBody = default(DocumentOwner);
+
+            if (request.OrganisationId != null && request.OrganisationId != (int)User.NatoOrganisations.NHQC3S)
+            {
+                associatedBody = UnitOfWork.GetRepository<NatoBody>().Get((int) request.OrganisationId);
+            }
+            else if (request.AssociatedBodyId != null && request.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
+            {
+                associatedBody = UnitOfWork.GetRepository<DocumentOwner>().Get((int) request.AssociatedBodyId);
+            }
+
+            return associatedBody;
+        }
+
+        /// <summary>
+        /// Gets the NATO agency the request is for (if any).
+        /// </summary>
+        /// <param name="natoAgencyId">The NATO agency ID if a NATO agency was selected.</param>
+        /// <returns>NATO agency if one was selected, otherwise null.</returns>
+        private NatoAgency GetNatoAgency(int? natoAgencyId)
+        {
+            var natoAgency = default(NatoAgency);
+
+            if (natoAgencyId != null)
+            {
+                natoAgency = UnitOfWork.GetRepository<NatoAgency>().Get((int)natoAgencyId);
+            }
+
+            return natoAgency;
         }
 
         /// <summary>
@@ -215,7 +233,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var subStatus = default(User.SubStatuses?);
 
-            if (request.Status == User.Statuses.NATO || request.Status == User.Statuses.Government)
+            if (request.Status == User.Statuses.NATO || request.Status == User.Statuses.National)
             {
                 subStatus = request.SubStatus;
             }
@@ -249,7 +267,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 User = User,
                 Group = requestedGroup,
                 Role = GetRole(request),
-                Status = GetPendingStatus(request, requestedGroup, User.Nationality),
+                Status = GetPendingStatus(request, requestedGroup, User.GetParticipatingEntity()),
                 RequestReason = request.Reason,
                 RecieveEmailNotifications = true
             };
@@ -262,20 +280,73 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="request">The request to determine the role from.</param>
         /// <returns>The role/user type of the access request.</returns>
-        private Account.Roles GetRole(IAccessRequest request)
+        private Role GetRole(IAccessRequest request)
         {
-            var role = default(Account.Roles);
+            var role = default(Role);
 
             if (RequestIsForSupportStaff(request))
             {
-                role = Account.Roles.Manager;
+                role = Role.GroupManager;
             }
             else
             {
-                role = (Account.Roles)request.UserType;
+                role = GetNatoOrLimitedRole(request);
             }
 
             return role;
+        }
+
+        /// <summary>
+        /// Gets the correct NATO or Limited role for an access request.
+        /// </summary>
+        /// <param name="request">The access request to get the role of.</param>
+        /// <returns>The correct limited or NATO role for the request.</returns>
+        private Role GetNatoOrLimitedRole(IAccessRequest request)
+        {
+            var requestedRole = (Role)request.UserType;
+            var nationality = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
+
+            return GetNatoOrLimitedRole(nationality, requestedRole);
+        }
+
+        /// <summary>
+        /// Gets the correct NATO or Limited role for a nationality and target role.
+        /// </summary>
+        /// <param name="nationality">The nationality of the user the request is for.</param>
+        /// <param name="targetRole">The role that has been requested/selected for the users account.</param>
+        /// <returns>The correct role for the request.</returns>
+        protected Role GetNatoOrLimitedRole(Nation nationality, Role targetRole)
+        {
+            if (!nationality.Community.IsNatoCommunity)
+            {
+                targetRole = GetLimitedRole(targetRole);
+            }
+
+            return targetRole;
+        }
+
+        /// <summary>
+        /// Gets the limited equivalent of the passed role.
+        /// </summary>
+        /// <param name="natoRole">The NATO role.</param>
+        /// <returns>Limited version of the passed NATO role.</returns>
+        private static Role GetLimitedRole(Role natoRole)
+        {
+            var limitedRole = default(Role);
+
+            switch (natoRole)
+            {
+                case Role.NatoHeadOfDelegation:
+                    limitedRole = Role.LimitedHeadOfDelegation;
+                    break;
+                case Role.NatoUser:
+                    limitedRole = Role.LimitedUser;
+                    break;
+                default:
+                    throw new ArgumentException("The passed role does not have a limited equivalent.");
+            }
+
+            return limitedRole;
         }
 
         /// <summary>
@@ -289,17 +360,18 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
-        /// Gets the pending status to use for the passed group and nation ID.
+        /// Gets the pending status to use for the passed group and entity ID.
         /// </summary>
         /// <param name="request">The access request to determine the pending status for.</param>
         /// <param name="group">The group the account is for.</param>
-        /// <param name="nationality">The nationality of the user the account is for.</param>
+        /// <param name="participatingEntity">The entity of the user the account is for.</param>
         /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
-        private Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group, Nation nationality)
+        private Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group, DocumentOwner participatingEntity)
         {
             var status = Account.AccountStatus.AwaitingApproval;
 
-            if (RequestIsForSupportStaff(request) || !CheckHodAvailability(group, nationality))
+            if (RequestIsForSupportStaff(request) ||
+                !CheckHodAvailability(group, participatingEntity, GetNatoOrLimitedHod(GetNatoOrLimitedRole(request))))
             {
                 status = Account.AccountStatus.AwaitingActivation;
             }
@@ -308,22 +380,22 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
-        /// Checks a group to see if it has any HoDs for the passed nation.
+        /// Checks a group to see if it has any HoDs for the passed entity.
         /// </summary>
         /// <param name="group">The group to check for HoDs.</param>
-        /// <param name="nationality">The nationality of HoDs to look for.</param>
-        /// <returns>True if a HoD for the group/nationality passed can approve an account, false otherwise.</returns>
-        private bool CheckHodAvailability(Group group, Nation nationality)
+        /// <param name="participatingEntity">The entity of HoDs to look for.</param>
+        /// <returns>True if a HoD for the group/entity passed can approve an account, false otherwise.</returns>
+        private bool CheckHodAvailability(Group group, DocumentOwner participatingEntity, Role requiredHodRole)
         {
-            var containsActiveHod = UnitOfWork.GetRepository<Account>()
+            var hodUsersInGroup = UnitOfWork.GetRepository<Account>()
                 .Get(account =>
                     account.Group.Id == group.Id
-                    && account.Role == Account.Roles.HeadOfDelegation
-                    && account.User.Nationality.Id == nationality.Id
+                    && account.Role == requiredHodRole
                     && account.Status == Account.AccountStatus.Activated)
-                .Any();
+                .Select(account => account.User)
+                .ToList();
 
-            return containsActiveHod;
+            return hodUsersInGroup.Any(user => user.GetParticipatingEntity().Id == participatingEntity.Id);
         }
 
         /// <summary>
@@ -383,6 +455,32 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             MailHandler.SendMessage(email);
 
             Account.Status = Account.AccountStatus.AwaitingUserCreation;
+        }
+
+        /// <summary>
+        /// Gets the correct HoD role for the passed access request role.
+        /// </summary>
+        /// <param name="requestRole">The role the access request is for.</param>
+        /// <returns>NATO or Limited HoD, depending on passed request.</returns>
+        protected static Role GetNatoOrLimitedHod(Role? requestRole)
+        {
+            var associatedHod = default(Role);
+
+            switch (requestRole)
+            {
+                case Role.NatoHeadOfDelegation:
+                case Role.NatoUser:
+                    associatedHod = Role.NatoHeadOfDelegation;
+                    break;
+                case Role.LimitedHeadOfDelegation:
+                case Role.LimitedUser:
+                    associatedHod = Role.LimitedHeadOfDelegation;
+                    break;
+                default:
+                    throw new ArgumentException("The role in the request is not a NATO or Limited role.");
+            }
+
+            return associatedHod;
         }
     }
 }

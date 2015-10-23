@@ -1,5 +1,6 @@
 using System.ServiceModel.Channels;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -21,13 +22,13 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Marks an account as approved by heads of delegation, sets status to awaiting manager activation and notifies managers.
         /// </summary>
-        void Approve(User invoker, Account.Roles actualRole);
+        void Approve(User invoker, Role actualRole);
 
         /// <summary>
         /// Activates a users account.
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
         /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
-        void Activate(User invoker, Account.Roles? actualRole = null);
+        void Activate(User invoker, Role? actualRole = null);
     }
 }

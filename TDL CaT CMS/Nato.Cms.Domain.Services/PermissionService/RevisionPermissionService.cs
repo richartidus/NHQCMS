@@ -1,3 +1,4 @@
+using System.Linq;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
@@ -37,8 +38,26 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// <exception cref="BasePermissionException">User does not have permission to view the revision.</exception>
         public void CheckUserCanView()
         {
-            ValidateUserInRevisionGroup();
-            ValidateUserInRevisionReleasability();
+            if (!UserIsActiveCollaborator())
+            {
+                ValidateUserInRevisionGroup();
+                ValidateUserInRevisionReleasability();
+            }
+
+            if (m_revision.Status == RevisionStatus.Draft || m_revision.Status == RevisionStatus.ApprovalPending)
+            {
+                ValidateUserInRevisionOriginator();
+            }
+        }
+
+        /// <summary>
+        /// Checks to see if the user the service is for is an active collaborator on the revision.
+        /// </summary>
+        /// <returns>True if the user is a collaborator, false otherwise.</returns>
+        public bool UserIsActiveCollaborator()
+        {
+            return m_revision.ActiveCollaboration != null &&
+                m_revision.ActiveCollaboration.Collaborators.Any(collaborator => collaborator.User.Id == m_user.CmsUser.Id);
         }
 
         /// <summary>
@@ -67,6 +86,21 @@ namespace Nato.Cms.Domain.Services.PermissionService
             {
                 throw new GroupPermissionException(string.Format(
                     "User does not have an active account for the revision's group '{0}'.", revisionGroup));
+            }
+        }
+
+        /// <summary>
+        /// Checks to make sure that a user belongs to the same participating entity as the owner of a document.
+        /// </summary>
+        /// <exception cref="OriginatorPermissionException">Thrown if user does not belong to the same entity as the document originator.</exception>
+        private void ValidateUserInRevisionOriginator()
+        {
+            var documentOriginator = m_revision.Document.Originator;
+
+            if (m_user.ParticipatingEntity.Id != documentOriginator.Id)
+            {
+                throw new OriginatorPermissionException(string.Format(
+                    "User's participating entity is not the same as the owner of the revision's document ('{0}').", documentOriginator));
             }
         }
     }

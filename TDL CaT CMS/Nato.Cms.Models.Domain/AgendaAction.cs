@@ -1,8 +1,10 @@
 using Nato.Cms.Models.Domain.Interfaces;
 using System.ComponentModel.DataAnnotations.Schema;
+using Nato.Cms.Models.Domain.MeetingManagement;
+
 namespace Nato.Cms.Models.Domain
 {
-    public class AgendaAction : DataStoreEntityBase, IAgendaModel
+    public class AgendaAction : BoldItem, IAgendaModel
     {
         protected AgendaAction() { }
 

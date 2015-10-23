@@ -1,0 +1,40 @@
+@model Nato.Cms.App.Web.Models.MeetingLogViewModel
+
+Select a meeting to generate report: @Html.DropDownListFor(m => m.Id, Model.OtherMeetings)
+
+<h1>@Model.GroupName Meeting @Model.MeetingNumber Submission Log</h1>
+<hr />
+
+@foreach (var documentRevision in Model.DocumentRevisions)
+{
+    <h2>
+        @documentRevision.DateTime.Date.ToLongDateString()
+    </h2>
+
+    foreach (var documentType in Model.DocumentType)
+    {
+        bool displayHeading = true;
+        foreach (var revision in documentRevision.Revisions)
+        {
+            if (revision.Document.Type.Name == documentType.Name)
+            {
+                if (displayHeading)
+                {
+                    displayHeading = false;
+                    <h3>@documentType.Name</h3>
+                }
+                string uri = Url.Action("ViewRevision", "Documents", new { id = revision.Id });
+                <a href="@uri"> @revision.DocumentNumberForRevision</a> <br />
+            }
+        }
+    }
+    <br />
+    <br />
+}
+
+<script>
+    $('#Id').on("change", function () {
+        var id = $('#Id :selected').val();
+        location.href = '@Url.Action("Log", "SubmissionLog", new { id = String.Empty })' + "/" + id;
+    });
+</script>

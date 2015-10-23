@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using Document = Nato.Cms.Models.Domain.Document;
 
 namespace Nato.Cms.Domain.Services
@@ -137,7 +138,7 @@ namespace Nato.Cms.Domain.Services
 
             foreach (var userToNotify in usersToNotify)
             {
-                var notificationMessage = string.Format("The {0} has published '{1}' ({2}) to the {3} group.",
+                var notificationMessage = string.Format("{0} has published '{1}' ({2}) to the {3} group.",
                     document.Originator.Name, document.Title, document.DocumentNumber, latestRevision.Meeting.Group.Name);
 
                 SendNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
@@ -173,7 +174,7 @@ namespace Nato.Cms.Domain.Services
         /// <returns>IEnumerable of users to notify.</returns>
         private IEnumerable<User> GetUsersToNotifyForDraftPublishRequest(Revision draftRevision)
         {
-            var hodsInGroup = GetHoDsInGroup(draftRevision);
+            var hodsInGroup = GetHoDsInGroupOfRevision(draftRevision);
 
             //Filter list down to only users with the same entity as the document's owner.
             var draftHoDs = hodsInGroup.Where(user =>
@@ -198,7 +199,12 @@ namespace Nato.Cms.Domain.Services
             return draftUsers;
         }
 
-        private IEnumerable<User> GetHoDsInGroup(Revision draftRevision)
+        /// <summary>
+        /// Gets head of delegations associated with a group (regardless of NATO/limited status).
+        /// </summary>
+        /// <param name="draftRevision">Revision to get the group HoDs for.</param>
+        /// <returns>HoDs of the group of the draft revision.</returns>
+        private IEnumerable<User> GetHoDsInGroupOfRevision(Revision draftRevision)
         {
             var associatedGroup = draftRevision.Meeting.Group;
 
@@ -206,7 +212,7 @@ namespace Nato.Cms.Domain.Services
             var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(account =>
                 account.Group.Id == associatedGroup.Id
                 && account.Status == Account.AccountStatus.Activated
-                && account.Role == Account.Roles.HeadOfDelegation)
+                && (account.Role == Role.NatoHeadOfDelegation || account.Role == Role.LimitedHeadOfDelegation))
                 .Select(account => account.User).ToList();
 
             return usersInGroup;
@@ -220,8 +226,8 @@ namespace Nato.Cms.Domain.Services
             var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(account =>
                 account.Group.Id == associatedGroup.Id
                 && account.Status == Account.AccountStatus.Activated
-                && account.Role != Account.Roles.Administrator
-                && account.Role != Account.Roles.Manager)
+                && account.Role != Role.Administrator
+                && account.Role != Role.GroupManager)
                 .Select(account => account.User).ToList();
 
             return usersInGroup;

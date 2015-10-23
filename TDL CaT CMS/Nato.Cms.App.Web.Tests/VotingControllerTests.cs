@@ -99,25 +99,6 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         [TestMethod]
-        public void IndexTest()
-        {
-            var index = _controller.Index(1) as ViewResult;
-
-            Assert.IsNotNull(index);
-            Assert.AreEqual("Index", index.ViewName);
-        }
-
-        [TestMethod]
-        public void VotingPeriodsIndexTest()
-        {
-            var view = _controller.VotingPeriodsIndex(1) as ViewResult;
-
-            Assert.IsNotNull(view);
-
-            Assert.AreEqual("VotingPeriodsIndex", view.ViewName);
-        }
-
-        [TestMethod]
         public void VotingPeriodDocumentsIndexTest()
         {
             var view = _controller.VotingPeriodDocumentsIndex(1) as ViewResult;
@@ -156,28 +137,6 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.IsNotNull(httpResult);
             Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpResult.StatusCode);
-        }
-
-        [TestMethod]
-        public void EditPeriodGetTest()
-        {
-            var view = _controller.EditPeriod(2) as ViewResult;
-            var endDate = DateTime.UtcNow.AddMonths(2);
-            Assert.IsNotNull(view);
-            Assert.AreEqual("EditPeriod", view.ViewName);
-
-            var model = new VotingPeriodViewModel
-            {
-                EndDate = endDate,
-                Id = 2,
-                MeetingId = 2,
-                StartDate = DateTime.UtcNow
-            };
-
-            view = _controller.EditPeriod(model) as ViewResult;
-
-            Assert.IsNotNull(view);
-            Assert.AreEqual("EditPeriod", view.ViewName);
         }
 
         /// <summary>

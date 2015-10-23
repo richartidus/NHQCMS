@@ -6,7 +6,7 @@
 
 <h2>@ViewBag.Title</h2>
 <div class="row-fluid">
-    @using (Html.BeginForm())
+    @using (Html.BeginForm("Update", "Group", FormMethod.Post, new { id = "update-form" }))
     {
         @Html.AntiForgeryToken()
 
@@ -59,7 +59,7 @@
 
             <div class="form-group">
                 <div class="col-md-offset-2 col-md-10">
-                    <input type="submit" value="Save" class="btn btn-primary" />
+                    <button type="submit" class="btn btn-primary">Update</button>
                 </div>
             </div>
         </div>
@@ -69,3 +69,24 @@
         @Html.ActionLink("Back to List", "Manage")
     </div>
 </div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#update-form").submit(onFormSubmit);
+        });
+
+        function onFormSubmit() {
+            /// <summary>Checks if the form is valid and shows a loading button if necessary.</summary>
+
+            var submittedForm = $(this);
+            if (inputHelpers.formIsValid(submittedForm)) {
+                inputHelpers.disableForm(submittedForm);
+                var submitButton = submittedForm.find(":submit");
+                inputHelpers.setButtonProcessingState(submitButton);
+            }
+        }
+    </script>
+}

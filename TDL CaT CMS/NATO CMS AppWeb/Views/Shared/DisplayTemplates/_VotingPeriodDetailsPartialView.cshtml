@@ -7,9 +7,9 @@
         <tr>
             <th>@Html.DisplayNameFor(model => model.First().StartDate)</th>
             <th>@Html.DisplayNameFor(model => model.First().EndDate)</th>
+            <th>@Html.DisplayNameFor(model => model.First().VotingAssociationEndDate)</th>
             <th>@Html.DisplayNameFor(model => model.First().Status)</th>
             <th>Edit Voting Period</th>
-            <th>Close Period</th>
         </tr>
     </thead>
     <tbody>
@@ -20,16 +20,9 @@
             <tr>
                 <td>@Html.DisplayFor(m => model.StartDate)</td>
                 <td>@Html.DisplayFor(m => model.EndDate)</td>
+                <td>@Html.DisplayFor(m => model.VotingAssociationEndDate)</td>
                 <td>@Html.DisplayFor(m => model.Status)</td>
                 <td>@Html.ActionLink("Edit Voting Period", "EditPeriod", "Voting", new { id = model.Id }, null)</td>
-                @if (model.Status.Equals("Closed") && model.EndDate < DateTime.UtcNow)
-                {
-                    <td></td>
-                }
-                else
-                {
-                    <td><button class="btn btn-primary changeStatus" id="@(model.Id)">@text</button> </td>
-                }
             </tr>
         }
     </tbody>

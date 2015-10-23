@@ -4,10 +4,11 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Nato.Cms.Models.Domain.MeetingManagement;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class MeetingActionItem : DataStoreEntityBase
+    public class MeetingActionItem : BoldItem
     {
         protected MeetingActionItem()
         {
@@ -83,7 +84,7 @@ namespace Nato.Cms.Models.Domain
 
         public virtual Meeting Meeting { get; set; }
 
-        public virtual Report ReportAgendaItem { get; set; }
+        public virtual ReportAgendaItem ReportAgendaItem { get; set; }
 
         public virtual AgendaItem AgendaItem { get; set; }
 

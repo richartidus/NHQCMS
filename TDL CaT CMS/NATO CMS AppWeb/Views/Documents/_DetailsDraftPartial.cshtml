@@ -1,7 +1,8 @@
 @using Microsoft.SharePoint.Client
 @using Nato.Cms.App.Web.Models.Documents
+@using Nato.Cms.App.Web.Models.Documents.Enums
 @using Nato.Cms.Models.Domain
-@model Nato.Cms.App.Web.Models.Documents.DocumentsDraftViewModel
+@model DocumentsDraftViewModel
 
 <div id="check-in-modal" class="modal fade">
     <div class="modal-dialog">
@@ -119,55 +120,48 @@
     </div>
 
     <div class="panel-footer">
-        @if (!Model.SharePointFileExists)
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CheckIn))
         {
             <a class="btn btn-default" data-toggle="modal" data-target="#check-in-modal">Check In</a>
         }
-        else if (Model.CheckOutType == CheckOutType.None)
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.View))
         {
             @Html.ActionLink("View", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
-            if (Model.RevisionStatus != RevisionStatus.ApprovalPending)
-            {
-                <span><!-- Empty span to space buttons out. --></span>
-                @Html.ActionLink("Check Out", "DraftCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
-                <span><!-- Empty span to space buttons out. --></span>
-
-                if (Model.RevisionStatus != RevisionStatus.UnderCollaboration)
-                {
-                    if (Model.UsersRole == Account.Roles.HeadOfDelegation)
-                    {
-                        @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..." })
-                    }
-                    else
-                    {
-                        @Html.ActionLink("Request Publish", "RequestPublish", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
-                    }
-                }
-            }
-            else if (Model.RevisionStatus == RevisionStatus.ApprovalPending && Model.UsersRole == Account.Roles.HeadOfDelegation)
-            {
-                <span><!-- Empty span to space buttons out. --></span>
-                @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..." })
-                <span><!-- Empty span to space buttons out. --></span>
-                <button type="button" class="btn btn-default" data-toggle="modal" data-target="#reject-draft-modal">Reject</button>
-                <div id="reject-draft-modal" class="modal modal-vcenter">
-                    <div class="modal-dialog">
-                        <div class="modal-content">
-                            @Html.Partial("RejectDraftModal/_RejectDraftModalFormPartial", new DraftRejectionViewModel())
-                        </div>
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CheckOut))
+        {
+            @Html.ActionLink("Check Out", "DraftCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Publish))
+        {
+            @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..." })
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.RequestPublish))
+        {
+            @Html.ActionLink("Request Publish", "RequestPublish", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.StartCollaboration))
+        {
+            <button id="startCollaboration-button" class="btn btn-default">Start Collaboration</button>
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Reject))
+        {
+            <button type="button" class="btn btn-default" data-toggle="modal" data-target="#reject-draft-modal">Reject</button>
+            <div id="reject-draft-modal" class="modal modal-vcenter">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        @Html.Partial("RejectDraftModal/_RejectDraftModalFormPartial", new DraftRejectionViewModel())
                     </div>
                 </div>
-            }
+            </div>
         }
-        else if (Model.CheckedOutToCurrentUser)
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Edit))
         {
             @Html.ActionLink("Edit", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
-            <a class="btn btn-default" data-toggle="modal" data-target="#check-in-modal">Check In</a>
-            @Html.ActionLink("Discard Check Out", "DraftDiscardCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
         }
-        else
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.DiscardCheckOut))
         {
-            @Html.ActionLink("View", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+            @Html.ActionLink("Discard Check Out", "DraftDiscardCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
         }
         @if (Model.RevisionStatus == RevisionStatus.Draft && Model.UserHasPermissionToStartOrCancelCollaborationOnDocument)
         {
@@ -192,7 +186,7 @@
 
     $(function () {
         $("#startCollaboration-button").click(function () {
-            $("#collaborationModal-Target").load("@Url.Action("Start", "Collaboration", new {id = Model.DocumentId})", function () {
+            $("#collaborationModal-Target").load(encodeURI("@Url.Action("Start", "Collaboration", new {id = Model.DocumentId})"), function () {
                 $("#startCollaboration-modal").modal("show");
             });
         });

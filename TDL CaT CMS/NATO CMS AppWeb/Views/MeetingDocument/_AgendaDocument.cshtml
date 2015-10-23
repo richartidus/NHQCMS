@@ -1,0 +1,111 @@
+@using Nato.Cms.Models.Domain
+@model IEnumerable<SectionHeader>
+
+<style>
+    i {
+        color: navy;
+    }
+</style>
+
+<hr />
+
+<strong>
+    @if (Model.Any())
+    {
+        <h1 class="text-center">
+            @Model.FirstOrDefault().Meeting.Group.Name Meeting @Model.FirstOrDefault().Meeting.Number Agenda
+        </h1>
+    }
+</strong>
+
+<hr />
+
+@{
+    var headingCount = 0;
+}
+
+@foreach (var sectionHeader in Model.OrderBy(s => s.Position))
+{
+    var subHeadingCount = 0;
+    headingCount++;
+
+    <h2 class="text-uppercase">
+        <span>
+            @headingCount. @sectionHeader.Name
+        </span>
+    </h2>
+
+    foreach (var agendaItem in sectionHeader.AgendaItems.OrderBy(a => a.Position))
+    {
+        subHeadingCount++;
+        <h3 class="text-capitalize">
+            <span>
+                @subHeadingCount. @agendaItem.Name
+            </span>
+        </h3>
+
+        <h4>
+            References:
+        </h4>
+        <ol type="a">
+            @foreach (var reference in agendaItem.References)
+            {
+                <li>
+                    @if (reference.ItemWasAddedAtMeeting(Model.FirstOrDefault().Meeting.Id))
+                    {
+                        <strong>
+                            @Html.ActionLink(reference.Revision.File.Name, "ViewRevision", "Documents", new { id = @reference.Revision.Id }, null)
+                        </strong>
+                    }
+                    else
+                    {
+                        @Html.ActionLink(reference.Revision.File.Name, "ViewRevision", "Documents", new { id = @reference.Revision.Id }, null)
+                    }
+                </li>
+            }
+        </ol>
+
+        <h4>
+            Actions:
+        </h4>
+        <ol type="a">
+            @foreach (var reportAction in agendaItem.MeetingActions)
+            {
+                <li>
+                    @if (reportAction.ItemWasAddedAtMeeting(Model.FirstOrDefault().Meeting.Id))
+                    {
+                        <strong>
+                            @reportAction.Description
+                        </strong>
+                    }
+                    else
+                    {
+                        @reportAction.Description
+                    }
+                </li>
+            }
+
+            @if (agendaItem.MeetingActions.Any())
+            {
+                foreach (var actionItem in agendaItem.AgendActionItems)
+                {
+
+                    if (actionItem.ItemWasAddedAtMeeting(Model.FirstOrDefault().Meeting))
+                    {
+                        <li>
+                            <strong>
+                                New @Model.FirstOrDefault().Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                            </strong>
+                        </li>
+                    }
+                    else
+                    {
+                        <li>
+                            @Model.FirstOrDefault().Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                        </li>
+                    }
+                }
+            }
+        </ol>
+    }
+}

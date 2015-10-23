@@ -15,6 +15,10 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Models.Domain.Interfaces;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.Models.Domain.Enums;
+using System.Data.Entity.Infrastructure;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -27,8 +31,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// Given a Meeting Id, we return the matching Agenda for the Meeting.
         /// </summary>
         /// <returns>View with Manage Agenda options.</returns>
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
+        [EnforceManageMeetingReleasability("id")]
         public ActionResult Manage(int id)
         {
             var meetingForGroup = GetRepository<Meeting>().Get(id);
@@ -55,7 +60,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingForGroup"></param>
         private void CreateAgendaReport(int id)
         {
-            var agenda =  GetRepository<Agenda>().Get(r => r.MeetingId == id);
+            var agenda = GetRepository<Agenda>().Get(r => r.MeetingId == id);
             if (agenda.Count() == uint.MinValue)
             {
                 var newAgenda = new Agenda
@@ -89,7 +94,7 @@ namespace Nato.Cms.App.Web.Controllers
         private int GetReportIdFromMeetingId(int meetingId)
         {
             var returnable = default(int);
-            returnable =  GetRepository<Report>()
+            returnable = GetRepository<Report>()
             .Get(rr => rr.MeetingId == meetingId)
             .Select(rr => rr.Id)
             .FirstOrDefault();
@@ -101,9 +106,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>SectionHeaderItems in JSON format.</returns>
         [HttpGet]
+        [RequireGroupPermission(Permission.MeetingsManage, "meetingId", GroupIdSource.MeetingId)]
         public JsonResult GetSectionHeaders(int meetingId)
         {
-            var sectionHeaders =  GetRepository<SectionHeader>().Get()
+            var sectionHeaders = GetRepository<SectionHeader>().Get()
                 .Where(headers => headers.MeetingId == meetingId);
             var FormattedSectionHeaders = new List<GetSectionHeadersViewModel>();
 
@@ -135,6 +141,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Exception = null if Success = true. Else, the exception message and validation error(s) otherwise.
         /// </returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "Section_Header_Meeting_Id", GroupIdSource.MeetingId)]
         public JsonResult SaveSectionHeader(AgendaViewModel saveSectionHeader)
         {
             var success = default(Boolean);
@@ -150,7 +157,7 @@ namespace Nato.Cms.App.Web.Controllers
                     MeetingId = saveSectionHeader.Section_Header_Meeting_Id,
                 };
 
-                 GetRepository<SectionHeader>().Save(newSectionHeader);
+                GetRepository<SectionHeader>().Save(newSectionHeader);
                 success = true; // We were able to save, thus we were successful.
             }
             catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
@@ -163,6 +170,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "Section_Header_Id", GroupIdSource.SectionHeaderId)]
         public JsonResult UpdateSectionHeader(AgendaViewModel saveSectionHeader)
         {
             var success = default(Boolean);
@@ -197,6 +205,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="Id"></param>
         /// <returns></returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.SectionHeaderId)]
         public JsonResult GetAgendaItems(int Id)
         {
             var agendaItems = GetRepository<AgendaItem>().Get()
@@ -231,6 +240,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Exception = null if Success = true. Else, the exception message and validation message.
         /// </returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "SectionHeaderId", GroupIdSource.SectionHeaderId)]
         public JsonResult SaveAgendaItem(AgendaItemSaveViewModel newAgendaItem)
         {
             var success = default(Boolean);
@@ -260,9 +270,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// Get the next position for the Section Headers.
         /// </summary>
         /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
         public JsonResult GetNextSectionHeaderPosition(int id)
         {
-            var model = GetRepository<SectionHeader>().Get(s=>s.Meeting.Id == id);
+            var model = GetRepository<SectionHeader>().Get(s => s.Meeting.Id == id);
             var nextPosition = default(int);
             if (model.Count() == 0)
             {
@@ -279,6 +290,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Get the next position for the Agenda Item.
         /// </summary>
         /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.SectionHeaderId)]
         public JsonResult GetNextAgendaItemPosition(int id)
         {
             var model = GetRepository<AgendaItem>().Get(ai => ai.SectionHeaderId == id);
@@ -295,28 +307,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Get the next position for the Agenda References.
-        /// </summary>
-        /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
-        public JsonResult GetNextReferencePosition(int id)
-        {
-            var model = GetRepository<AgendaReferences>().Get(ai => ai.AgendaItemId == id);
-            var nextPosition = default(int);
-            if (model.Count() == 0)
-            {
-                nextPosition = 1;
-            }
-            else
-            {
-                nextPosition = model.Select(sh => sh.Position).Max() + 1;
-            }
-            return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
         /// Get the next position for the Agenda Action.
         /// </summary>
         /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.AgendaItemId)]
         public JsonResult GetNextActionPosition(int id)
         {
             var model = GetRepository<AgendaAction>().Get(ai => ai.Agenda_Item_Id == id);
@@ -338,6 +332,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="updatedAgendaItem">The values passed in from the view.</param>
         /// <returns>A JSON object representation with information on the success of the update operation.</returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "AgendaItemId", GroupIdSource.AgendaItemId)]
         public JsonResult UpdateAgendaItems(AgendaItemSaveViewModel updatedAgendaItem)
         {
             var success = default(Boolean);
@@ -374,6 +369,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="Id">The Id of the Section Header that you want to delete.</param>
         /// <returns>A JSON result containing whether the action was successful or not.</returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.SectionHeaderId)]
         public JsonResult DeleteSectionHeader(int Id)
         {
             var success = default(Boolean);
@@ -381,7 +377,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                 GetRepository<SectionHeader>().Delete(Id);
+                GetRepository<SectionHeader>().Delete(Id);
                 success = true; // We were able to save, thus we were successful.
             }
             catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
@@ -399,6 +395,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="Id">The Id of the Agenda that we want to delete.</param>
         /// <returns>A JSON result containing whether the action was successful or not.</returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.AgendaItemId)]
         public JsonResult DeleteAgendaItem(int Id)
         {
             var success = default(Boolean);
@@ -423,14 +420,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="AgendaItemId">Used when looking up all Actions that belong to an Agenda.</param>
         /// <returns>Partial view for either no preexisting data or a partial view containing the Actions.</returns>
         [HttpPost]
-        public ActionResult DisplayAgendaActionItems(int? AgendaItemId)
+        [RequireGroupPermission(Permission.MeetingsManage, "AgendaItemId", GroupIdSource.AgendaItemId)]
+        public ActionResult DisplayAgendaActionItems(int AgendaItemId)
         {
             var returnable = default(ActionResult);
             var viewModel = new List<AgendaActionViewModel>();
             if (AgendaItemId != null)
             {
                 var allItems = GetRepository<AgendaAction>().Get();
-                var query = SelectActionsBasedOnAgendaItemRelationship(allItems, (int)AgendaItemId);
+                var query = SelectActionsBasedOnAgendaItemRelationship(allItems, AgendaItemId);
 
                 foreach (var item in query)
                 {
@@ -462,7 +460,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Given <paramref name="AgendaItemId"/>, select from query items that match.
         /// </summary>
         /// <returns>Agenda Actions where the foreign key for the Agenda Item Id matches that of <param name="agendaItemId"></param></returns>
-        public IEnumerable<AgendaAction> SelectActionsBasedOnAgendaItemRelationship(IEnumerable<AgendaAction> query, int agendaItemId)
+        private IEnumerable<AgendaAction> SelectActionsBasedOnAgendaItemRelationship(IEnumerable<AgendaAction> query, int agendaItemId)
         {
             return query.Where(a => a.Agenda_Item_Id == agendaItemId);
         }
@@ -473,6 +471,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="postData">All required parameters of the AgendaActionViewModel object.</param>
         /// <returns>JSON which contains whether or not the update was successful (and any exception message).</returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "Agenda_Item_Id", GroupIdSource.AgendaItemId)]
         public JsonResult SaveAction(AgendaActionViewModel postData)
         {
             var success = default(Boolean);
@@ -481,11 +480,17 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
+                var group = GetRepository<AgendaItem>().Get(postData.Agenda_Item_Id).Section_Header.Meeting.Group;
+
+                if (!GetCurrentUser().GetActiveGroups().Contains(group))
+                    throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
+
                 agendaAction = new AgendaAction(postData.Id)
                 {
                     Agenda_Item_Id = postData.Agenda_Item_Id,
                     Description = postData.Description,
-                    Position = postData.Order
+                    Position = postData.Order,
+                    IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
                 };
 
                 GetRepository<AgendaAction>().Save(agendaAction);
@@ -505,9 +510,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The unique identifier of the object to be updated.</param>
         /// <returns>Partial view with the model existing populated with the existing properties.</returns>
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.AgendaActionId)]
         public PartialViewResult EditAction(int id)
         {
-            var ActionToBeEdited =  GetRepository<AgendaAction>().Get().Where(a => a.Id == id);
+            var ActionToBeEdited = GetRepository<AgendaAction>().Get().Where(a => a.Id == id);
             var ViewModel = new List<AgendaActionViewModel>();
             foreach (var item in ActionToBeEdited)
             {
@@ -528,6 +534,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The Id of the Action that we want to delete.</param>
         /// <returns>JSON object with two properties; Error is only populated when success = false.</returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.AgendaActionId)]
         public JsonResult DeleteAction(int id)
         {
             var success = default(bool);
@@ -552,7 +559,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public JsonResult GetListOfGroups()
         {
-            var groups =  GetRepository<Group>().Get();
+            var groups = GetRepository<Group>().Get();
             var groupViewModel = new List<GroupViewModel>();
             foreach (var item in groups)
             {
@@ -587,11 +594,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>Based on Group and Type, a JSON representation of Documents.</returns>
         [HttpGet]
+        [RequireGroupPermission(Permission.MeetingsManage, "GroupId")]
         public JsonResult GetListOfDocuments(AgendaReferenceDocumentQueryViewModel viewModel)
         {
             var publishedGroupDocuments = GetRepository<Document>()
                 .GetAllPublishedDocumentsOfTypeForGroup(viewModel.GroupId, viewModel.TypeId);
             var matchingReferences = publishedGroupDocuments
+                .Where(m => m.GetLatestRevision().File != null)
                 .Select(document => new AgendaReferenceViewModel()
                     {
                         RevisionId = document.GetLatestRevision().Id,
@@ -600,27 +609,30 @@ namespace Nato.Cms.App.Web.Controllers
             matchingReferences = matchingReferences.OrderBy(r => r.RevisionName);
             return Json(matchingReferences, JsonRequestBehavior.AllowGet);
         }
-         
+
         /// <summary>
-            //return repository.FileBaseRepository.Get<FileRevision>(file => file.Meeting.GroupId == groupId);
-            //var documentsWithMatchingType = repository.DocumentRepository
-            //return repository.DocumentRepository
+        //return repository.FileBaseRepository.Get<FileRevision>(file => file.Meeting.GroupId == groupId);
+        //var documentsWithMatchingType = repository.DocumentRepository
+        //return repository.DocumentRepository
         /// Save a Reference to an Agenda Item.
         ///     Exceptions: Throws ArgumentException on RevisionName for string.IsNullOrWhiteSpace.
         /// </summary>
         /// <param name="newReference">The Reference pertaining to the Agenda Item.</param>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "AgendaId", GroupIdSource.AgendaItemId)]
         public JsonResult SaveAgendaReference(AgendaReferenceViewModel newReference)
         {
-            var elementAlreadyExists =  GetRepository<AgendaReferences>().Get(r => r.RevisionId == newReference.RevisionId && r.AgendaItem.Id == newReference.AgendaId);
-            if (elementAlreadyExists.Count() == uint.MinValue)
+            var elementAlreadyExists = GetRepository<AgendaReferences>().Get(r => r.RevisionId == newReference.RevisionId && r.AgendaItem.Id == newReference.AgendaId);
+            var group = GetRepository<AgendaItem>().Get(newReference.AgendaId).Section_Header.Meeting.Group;
+
+            if (!elementAlreadyExists.Any() && GetCurrentUser().GetActiveGroups().Contains(group))
             {
                 var reference = new AgendaReferences
                 {
                     AgendaItemId = newReference.AgendaId,
                     RevisionId = newReference.RevisionId,
                     Position = newReference.Order,
-                    //DocumentTypeId = newReference.DocumentId
+                    IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
                 };
                 GetRepository<AgendaReferences>().Save(reference);
             }
@@ -633,6 +645,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"></param>
         /// <returns></returns>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "GroupId")]
         public JsonResult GetExistingReferences(AgendaReferenceViewModel viewModel)
         {
             var referencesBasedOnAgendaId = ReferencesBasedOnAgendaId(viewModel.AgendaId);
@@ -686,6 +699,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="ReferenceIdToDelete">The Unique Id of the Reference within the Reference table in the database.</param>
         [HttpPost]
+        [RequireGroupPermission(Permission.MeetingsManage, "ReferenceIdToDelete", GroupIdSource.AgendaReferenceId)]
         public JsonResult DeleteAgendaReference(int ReferenceIdToDelete)
         {
             var deleteWasSuccessful = false;
@@ -694,7 +708,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                     GetRepository<AgendaReferences>().Delete(ReferenceIdToDelete);
+                    GetRepository<AgendaReferences>().Delete(ReferenceIdToDelete);
                     deleteWasSuccessful = true;
                 }
                 catch (Exception) // Unable to access EF exceptions.
@@ -710,6 +724,157 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(new { Success = deleteWasSuccessful, Exception = exceptionMessage }, JsonRequestBehavior.AllowGet);
         }
 
+
+        /// <summary>
+        /// Populate and save a report object within the database
+        /// </summary>
+        /// <param name="report">Report object to populate and save</param>
+        private void PopulateReport(Report report)
+        {
+            var agendaSectionHeaders = GetRepository<SectionHeader>()
+                .Get(sh => sh.MeetingId == report.MeetingId);
+            var sectionHeaders = PopulateSectionHeaders(agendaSectionHeaders, report.Id);
+            report.ReportSectionHeaders = sectionHeaders.ToList();
+            GetRepository<Report>().Save(report);
+
+            CarryOverRecordOfMeetingActionItems(report);
+       
+        }
+
+        /// <summary>
+        /// Carry over a list of MeetingActionItems, provided via a report object
+        /// </summary>
+        /// <param name="report">Report object to carry over MeetingActionItems from</param>
+        private void CarryOverRecordOfMeetingActionItems(Report report)
+        {
+            foreach (var sectionHeader in report.ReportSectionHeaders)
+            {
+                foreach (var agendaItem in sectionHeader.ReportAgendaItems)
+                {
+
+                    var actionItems = GetRepository<MeetingActionItem>()
+                        .Get().Where(mai => mai.AgendaItemId == agendaItem.AgendaItemId);
+
+                        foreach (var actionItem in actionItems)
+                        {
+                            var meetingActionItem = new MeetingActionItem()
+                            {
+                                Deadline = actionItem.Deadline,
+                                Description = actionItem.Description,
+                                SilenceProcedure = actionItem.SilenceProcedure,
+                                ActionItemId = actionItem.ActionItemId,
+                                MeetingId = actionItem.MeetingId,
+                                Status = actionItem.Status,
+                                All = actionItem.All,
+                                ReportAgendaItemId = agendaItem.Id,
+                                CarryOver = true,
+                                OpenClosed = actionItem.OpenClosed,
+                                IntroducedAtMeeting = actionItem.IntroducedAtMeeting
+                            };
+                            GetRepository<MeetingActionItem>().Save(meetingActionItem);
+                            var agendaNationsHelper = new AgendaNationsHelper(UnitOfWork);
+                            agendaNationsHelper.CarryOverRecordOfMeetingActionItemsNations(actionItem, meetingActionItem);
+                        }
+                }
+            }
+        }
+
+        private IEnumerable<ReportSectionHeader> PopulateSectionHeaders(IEnumerable<SectionHeader> agendaSectionHeaders, int reportId)
+        {
+            var sectionHeaders = new List<ReportSectionHeader>();
+            foreach (var sectionHeader in agendaSectionHeaders)
+            {
+                var agendaItems = GetRepository<AgendaItem>()
+                    .Get(ai => ai.SectionHeaderId == sectionHeader.Id);
+
+                sectionHeaders.Add(new ReportSectionHeader
+                    {
+                        Name = sectionHeader.Name,
+                        Position = sectionHeader.Position,
+                        ReportId = reportId,
+                        ReportAgendaItems = ConvertAgendaItemsToRecordOfMeetingItems(agendaItems).ToList(),
+                        AddToNextAgenda = true
+                    });
+
+            }
+            return sectionHeaders;
+        }
+
+        private IEnumerable<ReportAgendaItem> ConvertAgendaItemsToRecordOfMeetingItems(IEnumerable<AgendaItem> agendaItems)
+        {
+            var reportAgendaItems = new List<ReportAgendaItem>();
+            foreach (var agendaItem in agendaItems)
+            {
+                var agendaReferences = GetRepository<AgendaReferences>()
+                    .Get(r => r.AgendaItemId == agendaItem.Id);
+
+                var agendaActions = GetRepository<AgendaAction>()
+                    .Get(a => a.Agenda_Item_Id == agendaItem.Id);
+
+                var agendaActionItem = GetRepository<MeetingActionItem>()
+                    .Get(e => e.AgendaItemId == agendaItem.Id);
+
+
+                var reportAgendaItem = new ReportAgendaItem
+                {
+                    Name = agendaItem.Name,
+                    Position = agendaItem.Position,
+                    ReportReferences = PopulateReferences(agendaReferences).ToList(),
+                    ReportActions = PopulateActions(agendaActions).ToList(),
+                    AddToNextAgenda = true,
+                    AgendaItemId = agendaItem.Id,
+                };
+
+
+                reportAgendaItems.Add(reportAgendaItem);
+            }
+            return reportAgendaItems;
+        }
+
+        private IEnumerable<ReportReference> PopulateReferences(IEnumerable<AgendaReferences> agendaReferences)
+        {
+            var reportAgendaReferences = new List<ReportReference>();
+            foreach (var reference in agendaReferences)
+            {
+                reportAgendaReferences.Add(new ReportReference
+                {
+                    RevisionId = reference.RevisionId,
+                    Order = reference.Position,
+                    IntroducedAtMeeting = reference.IntroducedAtMeeting
+                });
+            }
+            return reportAgendaReferences;
+        }
+
+        private IEnumerable<ReportAction> PopulateActions(IEnumerable<AgendaAction> agendaActions)
+        {
+            var reportAgendaActions = new List<ReportAction>();
+            foreach (var action in agendaActions)
+            {
+                reportAgendaActions.Add(new ReportAction
+                {
+                    Description = action.Description,
+                    Order = action.Position,
+                    AddToNextAgenda = true,
+                    Status = "NotDiscussed",
+                    IntroducedAtMeeting = action.IntroducedAtMeeting
+                });
+            }
+            return reportAgendaActions;
+        }
+
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
+        public ViewResult AgreeAgenda(int id)
+        {
+            var model = new AgreeAgendaViewModel
+            {
+                MeetingId = id
+            };
+            return View("AgreeAgenda", model);
+        }
+
+
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
         [HttpGet]
         public ActionResult CreateReport(int id)
         {
@@ -738,133 +903,12 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                returnValue =  RedirectToAction("Manage", "Agenda", new { id = id });
+                returnValue = RedirectToAction("Manage", "Agenda", new { id = id });
             }
 
             return returnValue;
         }
 
-        private void PopulateReport(Report report)
-        {
-            var agendaSectionHeaders = GetRepository<SectionHeader>()
-                .Get(sh => sh.MeetingId == report.MeetingId);
-            var sectionHeaders = PopulateSectionHeaders(agendaSectionHeaders, report.Id);
-            report.ReportSectionHeaders = sectionHeaders.ToList();
-            GetRepository<Report>().Save(report);
-
-            foreach (var sectionHeader in report.ReportSectionHeaders)
-            {
-                foreach (var agendaItem in sectionHeader.ReportAgendaItems)
-                {
-                    var actionItem = GetRepository<MeetingActionItem>()
-                        .Get().Where(mai => mai.AgendaItemId == agendaItem.AgendaItemId);
-                    if (actionItem != null)
-                    {
-                        foreach (var ai in actionItem)
-                        {
-                            var meetingActionItem = new MeetingActionItem()
-                            {
-                                Deadline = ai.Deadline,
-                                Description = ai.Description,
-                                SilenceProcedure = ai.SilenceProcedure,
-                                ActionItemId = ai.ActionItemId,
-                                MeetingId = ai.MeetingId,
-                                All = ai.All,
-                                ReportAgendaItemId = agendaItem.Id,
-                                CarryOver = true
-                            };
-                            GetRepository<MeetingActionItem>().Save(meetingActionItem);
-                        }
-
-                    }
-                }
-            }
-        }
-
-        private IEnumerable<ReportSectionHeader> PopulateSectionHeaders(IEnumerable<SectionHeader> agendaSectionHeaders, int reportId)
-        {
-            var sectionHeaders = new List<ReportSectionHeader>();
-            foreach (var sectionHeader in agendaSectionHeaders)
-            {
-                var agendaItems = GetRepository<AgendaItem>()
-                    .Get(ai => ai.SectionHeaderId == sectionHeader.Id);
-
-                sectionHeaders.Add(new ReportSectionHeader
-                    {
-                        Name = sectionHeader.Name,
-                        Position = sectionHeader.Position,
-                        ReportId = reportId,
-                        ReportAgendaItems = PopulateAgendaItems(agendaItems).ToList(),
-                        AddToNextAgenda = true
-                    });
-
-            }
-            return sectionHeaders;
-        }
-
-        private IEnumerable<ReportAgendaItem> PopulateAgendaItems(IEnumerable<AgendaItem> agendaItems)
-        {
-            var reportAgendaItems = new List<ReportAgendaItem>();
-            foreach (var agendaItem in agendaItems)
-            {
-                var agendaReferences = GetRepository<AgendaReferences>()
-                    .Get(r => r.AgendaItemId == agendaItem.Id);
-
-                var agendaActions = GetRepository<AgendaAction>()
-                    .Get(a => a.Agenda_Item_Id == agendaItem.Id);
-
-                var agendaActionItem = GetRepository<MeetingActionItem>()
-                    .Get(e => e.AgendaItemId == agendaItem.Id);
-
-
-                var reportAgendaItem = new ReportAgendaItem
-                {
-                    Name = agendaItem.Name,
-                    Position = agendaItem.Position,
-                    ReportReferences = PopulateReferences(agendaReferences).ToList(),
-                    ReportActions = PopulateActions(agendaActions).ToList(),
-                    AddToNextAgenda = true
-                };
-
-                if (agendaActionItem.Count() > 0)
-                {
-                    reportAgendaItem.AgendaItemId = agendaActionItem.FirstOrDefault().Id;
-                }
-
-                reportAgendaItems.Add(reportAgendaItem);
-            }
-            return reportAgendaItems;
-        }
-
-        private IEnumerable<ReportReference> PopulateReferences(IEnumerable<AgendaReferences> agendaReferences)
-        {
-            var reportAgendaReferences = new List<ReportReference>();
-            foreach (var reference in agendaReferences)
-            {
-                reportAgendaReferences.Add(new ReportReference
-                {
-                    RevisionId = reference.RevisionId,
-                    Order = reference.Position
-                });
-            }
-            return reportAgendaReferences;
-        }
-
-        private IEnumerable<ReportAction> PopulateActions(IEnumerable<AgendaAction> agendaActions)
-        {
-            var reportAgendaActions = new List<ReportAction>();
-            foreach (var action in agendaActions)
-            {
-                reportAgendaActions.Add(new ReportAction
-                {
-                    Description = action.Description,
-                    Order = action.Position,
-                    AddToNextAgenda = true,
-                    Status = "NotDiscussed"
-                });
-            }
-            return reportAgendaActions;
-        }
 
     }
 }

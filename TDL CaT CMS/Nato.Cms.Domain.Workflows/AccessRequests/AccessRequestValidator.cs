@@ -1,6 +1,9 @@
 using System;
+using System.Linq;
 using System.Linq.Expressions;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -65,6 +68,16 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public const string ERROR_SUBSTATUS_INVALID = "Sub Status is invalid.";
 
         /// <summary>
+        /// Error show when the email address is already in use in the CMS
+        /// </summary>
+        public const string ERROR_EMAIL_ALREADY_TAKEN = "Email already in use. Please use another.";
+
+        /// <summary>
+        /// Error shown when all address line fields are left blank.
+        /// </summary>
+        public const string ERROR_NON_NATO_NATIONALITY = "The selected nationality is not allowed when Status is NATO.";
+
+        /// <summary>
         /// The request to be validated.
         /// </summary>
         private readonly IAccessRequest m_accessRequest;
@@ -74,14 +87,18 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private readonly AccessRequestValidationResult m_result;
 
+        private readonly UnitOfWork m_unitOfWork;
+
         /// <summary>
         /// Creates a new validator for Request Access view models.
         /// </summary>
         /// <param name="viewModel">The access request to be validated.</param>
-        public AccessRequestValidator(IAccessRequest viewModel)
+        /// <param name="unitOfWork">Unit of work this validator will use to make checks in the database</param>
+        public AccessRequestValidator(IAccessRequest viewModel,UnitOfWork unitOfWork)
         {
-            m_accessRequest = viewModel;
+            m_accessRequest = viewModel;            
             m_result = new AccessRequestValidationResult();
+            m_unitOfWork = unitOfWork;
         }
 
         /// <summary>
@@ -93,8 +110,24 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             ValidateAddressLineFields();
             ValidateStatusFields();
             ValidateOrganisationFields();
-
+            ValidateEmailAddressNotUsed();
             return m_result;
+        }
+
+        /// <summary>
+        /// Checks to see if the email address is already in use
+        /// </summary>
+        private void ValidateEmailAddressNotUsed()
+        {
+            if (m_accessRequest.Email != null)
+            {
+                var emailToCheck = m_accessRequest.Email.Trim();
+                var userRepository = m_unitOfWork.GetRepository<User>();
+                
+                var emailMatches = userRepository.Get(u => u.Email == emailToCheck);
+                if (emailMatches.Any())
+                    m_result.AddFieldError(GetFieldName<IAccessRequest, string>(field => field.Email), ERROR_EMAIL_ALREADY_TAKEN);
+            }
         }
 
         /// <summary>
@@ -168,7 +201,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             if (m_accessRequest.UserType == null)
             {
-                m_result.AddFieldError(GetFieldName<IAccessRequest, Account.Roles?>(field => field.UserType), ERROR_USERTYPE_REQUIRED);
+                m_result.AddFieldError(GetFieldName<IAccessRequest, Role?>(field => field.UserType), ERROR_USERTYPE_REQUIRED);
             }
         }
 
@@ -190,19 +223,31 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             switch (m_accessRequest.Status)
             {
-                case User.Statuses.Military:
-                    ValidateRankField();
-                    break;
                 case User.Statuses.Industry:
                     ValidateTitleField();
                     break;
-                case User.Statuses.Government:
+                case User.Statuses.National:
+                    ValidateSubStatusField();
+                    break;
                 case User.Statuses.NATO:
+                    ValidateNationalityFieldIsNato();
                     ValidateSubStatusField();
                     break;
                 default:
                     m_result.AddFieldError(GetFieldName<IAccessRequest, User.Statuses?>(field => field.Status), ERROR_STATUS_INVALID);
                     break;
+            }
+        }
+
+        /// <summary>
+        /// Validates that the selected nationality is a NATO nationality. Called when Status is set to NATO.
+        /// </summary>
+        private void ValidateNationalityFieldIsNato()
+        {
+            var selectedNationality = m_unitOfWork.GetRepository<Nation>().Get(m_accessRequest.NationId);
+            if (!selectedNationality.Community.IsNatoCommunity)
+            {
+                m_result.AddFieldError(GetFieldName<IAccessRequest, int>(field => field.NationId), ERROR_NON_NATO_NATIONALITY);
             }
         }
 

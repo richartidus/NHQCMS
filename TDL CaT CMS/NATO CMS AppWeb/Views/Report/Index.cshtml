@@ -308,14 +308,10 @@
                 <option class="Revisited">Revisit</option>
             </select>
         </td>
-        @*<td><button class="btn btn-xs btn-danger ActionItemDelete" data-toggle="modal" data-target="#deleteActionItem" data-reference-id="{{delete-action-item}}">Delete</button></td>*@
-        <td><input type="checkbox" {{checked}} class="ActionItemCarryOver" data-reference-id="{{reference-id}}" /></td>
     </tr>
 </script>
 <!--End template for the Action Items-->
-<div class="pull-right">
-    @Html.ActionLink("Close Meeting", "CloseMeeting", "CloseMeeting", new { id = Model.MeetingId }, new { @class = "btn btn-danger" })
-</div>
+
 <h2>Record of Meeting </h2>
 <!--Repose Exception Messages end up here.-->
 <div id="reportSectionHeaderException" class="alert alert-warning" role="alert"></div>
@@ -326,15 +322,7 @@
         <h3 class="panel-title">Quick Reports</h3>
     </div>
     <div class="panel-body">
-
         @Html.ActionLink("View Record of Meeting", "RecordOfMeeting", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-default", target = "_blank" })
-
-        @*@Html.ActionLink("View Agenda", "Action", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-default", target = "_blank" })*@
-
-
-        @*@Html.ActionLink("View Action Item Status List", "action", "controller", null, new { @class = "btn btn-default" })
-
-            @Html.ActionLink("View Movement Record", "action", "controller", null, new { @class = "btn btn-default" })*@
     </div>
 </div>
 
@@ -675,7 +663,7 @@
         <!--======================================================================================-->
         <!--            Contains all the DOM elements to do with the Action Items.                -->
         <!------------------------------------------------------------------------------------------>
-        <div class="panel panel-success" id="reportActions">
+        <div class="panel panel-success" id="reportActionItems">
             <div class="panel-heading">
                 <h3 class="panel-title">Action Items</h3>
             </div>
@@ -693,8 +681,6 @@
                             <th>Silent Procedure?</th>
                             <th>Edit</th>
                             <th>Status</th>
-                            @*<th>Delete</th>*@
-                            <th>Carry Over to Next Meeting</th>
                         </tr>
                     </thead>
                     <tbody id="actionItemTable">
@@ -789,7 +775,7 @@
 
             getPreview();
 
-            $("#actionItemDeadline").datepicker({ dateFormat: 'dd-mm-yy' });
+            $("#actionItemDeadline").datepicker({ dateFormat: 'dd/mm/yy' });
 
 
             $("#selectAllActionees").on("click", function (item) {
@@ -1220,8 +1206,7 @@
                         $("#dropDownAgenda").hide();
                         $("#ReferenceView").hide();
                         $("#reportActions").hide();
-                        $("#reportActions").hide();
-
+                        $("#reportActionItems").hide();
                     }
                 },
                 fail: function (response) {
@@ -1233,6 +1218,7 @@
 
         function EnableActionItems() {
             $("#reportActions").show();
+            $("#reportActionItems").show();
             GetActionItems('@Model.MeetingId', $('select[id="dropDownAgenda"]').val());
         };
 
@@ -2037,11 +2023,12 @@
         function ExemptActionee() {
             //Move Actionee to the Exemptions Box
             //Add to exemptions list
-            if ($("#selectActionees option:selected")[0] != null) {
-                $("#selectExemptions")[0].options.add($("#selectActionees option:selected")[0]);
+            var actionee = $("#selectActionees option:selected")[0];
+            if (actionee != null) {
+                var selectActionees = document.getElementById("selectExemptions");
+                selectActionees.add(new Option(actionee.text, actionee.value));
+                $("#selectActionees option:selected").first().remove();
             }
-            //Remove from actionees list
-            //$("#SelectActionees option:selected").remove();
             sortActionableNations();
         }
 
@@ -2051,10 +2038,12 @@
         }
 
         function AddActionee() {
-
             //Move from exemptions and place in actionnee box
-            if ($("#selectExemptions option:selected")[0] != null) {
-                $("#selectActionees")[0].options.add($("#selectExemptions option:selected")[0]);
+            var actionee = $("#selectExemptions option:selected")[0];
+            if (actionee != null) {
+                var selectActionees = document.getElementById("selectActionees");
+                selectActionees.add(new Option(actionee.text, actionee.value));
+                $("#selectExemptions option:selected").first().remove();
             }
             sortActionableNations();
         }
@@ -2136,7 +2125,7 @@
                 Edited: isEdited,
                 All: $('#allNationsSCs').prop('checked'),
                 AgendaItemId: $('select[id="dropDownAgenda"]').val(),
-                OpenClosed: $('#openClosed :selected').val()
+                OpenClosed: $('#openClosed').val()
             };
             $.post('@Url.Action("SaveActionItem", "ActionItem")', data, function (response) {
                 $(".actionItemHideable").show();
@@ -2319,102 +2308,89 @@
             var data = {
                 id: id
             };
-            $.getJSON('@Url.Action("GetActionItemForEditing", "ActionItem")', data, function (response) {
-                if (response.Success) {
-                    $("#newActionItem #actionItemDescripton").val(response.ActionDescription);
-                    $("#newActionItem #actionItemDeadline").val(response.Deadline);
-                    if (response.SilenceProcedure) {
-                        $('#newActionItem #silentProcedure').prop('checked', true);
-                    };
-                    if (response.All) {
-                        $('#newActionItem #allNationsSCs').prop('checked', true);
-                        $("#selectActionees").empty();
-                        $(".actionItemHideable").hide();
-                    };
 
-                    editedActionItemId = response.ActionItemId;
-                    editedActionItemNumber = response.ActionItemNumber;
+            if (data.id !== undefined) {
+                $.getJSON('@Url.Action("GetActionItemForEditing", "ActionItem")', data, function (response) {
+                    if (response.Success) {
+                        $("#newActionItem #actionItemDescripton").val(response.ActionDescription);
+                        $("#newActionItem #actionItemDeadline").val(response.Deadline);
+                        if (response.SilenceProcedure) {
+                            $('#newActionItem #silentProcedure').prop('checked', true);
+                        };
+                        if (response.All) {
+                            $('#newActionItem #allNationsSCs').prop('checked', true);
+                            $("#selectActionees").empty();
+                            $(".actionItemHideable").hide();
+                        };
 
-                    // This code removes nations that are already in the exempt or allowed list.
-                    $.each(response.Nations, function (key, value) {
-                        if ($("#addActionItemForm #selectFromActionees option:contains(" + value.Abbreviation + ")")) {
-                            $("select#selectFromActionees option:contains(" + value.Abbreviation + ")").remove();
-                        }
-                        var option = $('<option/>').val(value.Id).text(value.Abbreviation)
-                        if (value.IsIncluded) {
-                            $("#newActionItem #selectActionees").append(option);
+                        editedActionItemId = response.ActionItemId;
+                        editedActionItemNumber = response.ActionItemNumber;
+
+                        // This code removes nations that are already in the exempt or allowed list.
+                        $.each(response.Nations, function (key, value) {
+                            if ($("#addActionItemForm #selectFromActionees option:contains(" + value.Abbreviation + ")")) {
+                                $("select#selectFromActionees option:contains(" + value.Abbreviation + ")").remove();
+                            }
+                            var option = $('<option/>').val(value.Id).text(value.Abbreviation)
+                            if (value.IsIncluded) {
+                                $("#newActionItem #selectActionees").append(option);
+                            } else {
+                                $("#newActionItem #selectExemptions").append(option);
+                            }
+                        });
+                        $("#newActionItem #saveActionItem").data('edit-id', response.Id);
+
+                        if (response.OpenClosed == false) {
+                            $('#openClosed').val("false");
                         } else {
-                            $("#newActionItem #selectExemptions").append(option);
+                            $('#openClosed').val("true");
                         }
-                    });
-                    $("#newActionItem #saveActionItem").data('edit-id', response.Id);
 
-                    if (response.OpenClosed == false) {
-                        $('#openClosed').val("false");
-                    } else {
-                        $('#openClosed').val("true");
-                    }
+                    };
 
-                };
-
-            });
+                });
+            }
         };
 
         $("#addActionItemForm").on("click", "#addNationToIncludedActionees", function (e) {
             e.preventDefault();
-            if ($("#selectFromActionees option:selected")[0] != null) {
-                $("#selectActionees")[0].options.add($("#selectFromActionees option:selected")[0]);
+            var actionee = $("#selectFromActionees option:selected")[0];
+            if (actionee != null) {
+                var selectedActionee = document.getElementById("selectActionees");
+                selectedActionee.add(new Option(actionee.text, actionee.value));
+                $("#selectFromActionees option:selected").first().remove();
             }
         });
 
 
         $("#addActionItemForm").on("click", "#addNationToExemptActionees", function (e) {
             e.preventDefault();
-            if ($("#selectFromActionees option:selected")[0] != null) {
-                $("#selectExemptions")[0].options.add($("#selectFromActionees option:selected")[0]);
+            var actionee = $("#selectFromActionees option:selected")[0];
+            if (actionee != null) {
+                var selectedActionee = document.getElementById("selectExemptions");
+                selectedActionee.add(new Option(actionee.text, actionee.value));
+                $("#selectFromActionees option:selected").first().remove();
             }
         });
 
         $("#addActionItemForm").on("click", "#deleteIncludedActionee", function (e) {
             e.preventDefault();
-            if ($("#addActionItemForm #selectActionees option:selected")[0] != null) {
-                var id = $("#addActionItemForm #selectActionees option:selected").val();
-                var meetingId = '@Model.MeetingId';
-                var data = {
-                    Id: id,
-                    MeetingId: meetingId
-                };
-                $("#addActionItemForm #selectActionees option:selected").remove();
-
-                $.post('@Url.Action("DeleteActionee", "ActionItem")', data, function (response) {
-                    if (response.Success) {
-                        $("#selectActionees").empty();
-                        $("#selectExemptions").empty();
-                        getActionees(actionItemEditId);
-                    };
-                });
+            var itemToRemove = $("#selectActionees option:selected")[0];
+            if (itemToRemove != null) {
+                var selected = document.getElementById("selectFromActionees");
+                selected.add(new Option(itemToRemove.text, itemToRemove.value));
+                $("#selectActionees option:selected").first().remove();
             }
         });
 
 
         $("#addActionItemForm").on("click", "#deleteExemptActionee", function (e) {
             e.preventDefault();
-            if ($("#addActionItemForm #selectExemptions option:selected")[0] != null) {
-                var id = $("#addActionItemForm #selectExemptions option:selected").val();
-                var meetingId = '@Model.MeetingId';
-                var data = {
-                    Id: id,
-                    MeetingId: meetingId
-                };
-                $("#addActionItemForm #selectExemptions option:selected").remove();
-
-                $.post('@Url.Action("DeleteActionee", "ActionItem")', data, function (response) {
-                    if (response.Success) {
-                        $("#selectExemptions").empty();
-                        $("#selectActionees").empty();
-                        getActionees(actionItemEditId);
-                    };
-                });
+            var itemToRemove = $("#selectExemptions option:selected")[0];
+            if (itemToRemove != null) {
+                var selected = document.getElementById("selectFromActionees");
+                selected.add(new Option(itemToRemove.text, itemToRemove.value));
+                $("#selectExemptions option:selected").first().remove();
             }
         });
 
@@ -2475,22 +2451,6 @@
             })
         });
 
-        $('#actionItemTableContainer').on("click", ".ActionItemCarryOver", function () {
-            if ($(this).prop('checked')) {
-                var data = {
-                    Id: $(this).data('reference-id'),
-                    Value: true
-                };
-                $.post('@Url.Action("SetActionItemCarryOver", "ActionItem")', data);
-            } else {
-                var data = {
-                    Id: $(this).data('reference-id'),
-                    Value: false
-                };
-                $.post('@Url.Action("SetActionItemCarryOver", "ActionItem")', data);
-            };
-        });
-
         $('#actionsTable').on("click", ".AddActionToNextAgenda", function () {
             var data = {
                 id: $(this).data('reference-id'),
@@ -2515,9 +2475,9 @@
             var date = $('#actionItemDeadline').val();
 
             if (!validateDate(date)) {
-                    $('#actionItemDeadlineError').show();
-                    $('#actionItemDeadline').addClass('')
-                    returnValue = false; 
+                $('#actionItemDeadlineError').show();
+                $('#actionItemDeadline').addClass('')
+                returnValue = false;
             };
 
             if ($("#selectActionees option:selected")[0] === null && $('#allNationsSCs').prop("checked") === false) {
@@ -2531,7 +2491,7 @@
         // Something quick to check that a date is valid. Returns true if it is valid, and false if it isn't.
         function validateDate(date) {
             if (date === "") return false;
-            try { $.datepicker.parseDate('dd-mm-yy', date); return true; }
+            try { $.datepicker.parseDate('dd/mm/yy', date); return true; }
             catch (e) {
                 return false;
             }

@@ -1,5 +1,4 @@
-@using DocumentFormat.OpenXml.Office.CustomUI
-@using Nato.Cms.Models.Domain
+@using Nato.Cms.Models.Domain.Enums
 @model Nato.Cms.App.Web.Models.UserViewModel
 @{
     ViewBag.Title = "Details";
@@ -49,7 +48,7 @@
         <tbody>
             @foreach (var item in Model.Accounts)
             {
-                var roleName = Nato.Cms.App.Web.Helpers.EnumHelper.GetValueDisplayName<Account.Roles>(item.Role);
+                var roleName = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Role>(item.Role);
                 <tr>
                     <td>@Html.DisplayName(item.Group.Name)</td>
                     <td>@roleName</td>

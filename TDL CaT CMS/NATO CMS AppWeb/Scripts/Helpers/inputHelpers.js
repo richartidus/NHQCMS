@@ -85,5 +85,45 @@ var inputHelpers = {
         /// <returns type="Number">Value of the field as a boolean.</returns>
 
         return field.prop("checked");
+    },
+
+    setButtonProcessingState: function(button) {
+        /// <summary>Changes a button element to show a processing message and spinner.</summary>
+        /// <param name="button" type="object">jQuery object of the button to change.</param>
+
+        button.attr("disabled", "disabled").html('<i class="fa fa-spinner fa-spin"></i> Processing...');
+    },
+
+    formIsValid: function(form) {
+        /// <summary>Checks with jQuery validate to see if the passed form is valid.</summary>
+        /// <param name="form" type="object">jQuery object of the form to validate.</param>
+
+        return form.validate().errorList.length === 0;
+    },
+
+    disableForm: function (form) {
+        /// <summary>Sets all input elements in a form to read-only.</summary>
+        /// <param name="form" type="object">jQuery object of the form to disable.</param>
+
+        form.find(":input").attr("readonly", "readonly");
+        form.find("select").attr("disabled", "disabled");
+    },
+
+    enableForm: function(form) {
+        /// <summary>Sets all input elements in a form to remove read-only.</summary>
+        /// <param name="form" type="object">jQuery object of the form to disable.</param>
+
+        form.find(":input").removeAttr("readonly");
+        form.find("select").removeAttr("disabled");
+    },
+
+    intValueIsInArray: function(element, array) {
+        /// <summary>Checks to see if the integer value of an input element is present in an array of integers.</summary>
+        /// <param name="element" type="object">jQuery object of the element to get the integer value from.</param>
+        /// <param name="array" type="Array">Array of integer values to look for.</param>
+        /// <returns type="boolean">True if the integer value of the element is in the array, false otherwise.</returns>
+
+        var VALUE_NOT_FOUND = -1;
+        return jQuery.inArray(inputHelpers.getValueAsInt(element), array) !== VALUE_NOT_FOUND;
     }
 };

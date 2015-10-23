@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -9,7 +10,7 @@ namespace Nato.Cms.App.Web.Models
         
         public string Group { get; set; }
         public string Nation { get; set; }
-        public Account.Roles UserRole { get; set; }
+        public Role UserRole { get; set; }
 
         public IEnumerable<PendingDocumentDetailsViewModel> PendingDocuments
         {

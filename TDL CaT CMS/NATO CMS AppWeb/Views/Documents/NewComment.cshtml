@@ -1,0 +1,38 @@
+@model Nato.Cms.App.Web.Models.Documents.NewCommentViewModel
+@{
+    ViewBag.Title = "New Comment for " + Model.DocumentNumber;
+}
+
+<h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.DocumentId)
+
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true, "Unable to create new comment.", new { @class = "alert alert-danger" }, "strong")
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.ClassificationId, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.ClassificationId)
+                </div>
+            </div>
+
+            @Html.EditorFor(m=>m.Releasability)
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <input type="submit" value="Create" class="btn btn-primary"/>
+                    @Html.ActionLink("Cancel", "Document", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts{
+    @Scripts.Render("~/bundles/jqueryval")
+}

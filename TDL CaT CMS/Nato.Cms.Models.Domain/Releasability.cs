@@ -11,6 +11,13 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class Releasability : DataStoreEntityBase
     {
+
+        /// <summary>
+        /// The name of the None releasability.
+        /// Used in checks to see if releasability should be added to a document template.
+        /// </summary>
+        public const string NONE_RELEASABILITY_NAME = "None";
+
         /// <summary>
         /// Member variable for <see cref="Name"/> property
         /// </summary>
@@ -74,7 +81,7 @@ namespace Nato.Cms.Models.Domain
 
             //List string formatting based on http://stackoverflow.com/a/14123442
             var listOfNames = string.Join(", ", allNames.Take(allNames.Count() - 1)) + (allNames.Count() > 1 ? " and " : "") + allNames.LastOrDefault();
-            return string.Format("Releasable to {0}", listOfNames);
+            return string.Format("{0}", listOfNames);
         }
 
         /// <summary>
