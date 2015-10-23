@@ -271,11 +271,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Stops the collaboration and produces an appropriate action result
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
-        public ActionResult Stop(int id)
+        /// <param name="id">Document Id</param>
+        public void Stop(int id)
         {
-            throw new NotImplementedException();
+            // Get all revisions where status is under collaborations, take all collaborations for these revisions
+            var documentCollaborations = GetRepository<Document>()
+                    .Get(id).Revisions
+                    .Where(r => r.Status == RevisionStatus.UnderCollaboration)
+                    .SelectMany(r => r.Collaborations);
+
+            foreach (var documentCollaboration in documentCollaborations)
+            {
+                DocumentsService.EndCollaboration(documentCollaboration);
+            }
         }
 
         /// <summary>

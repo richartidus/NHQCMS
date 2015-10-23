@@ -320,6 +320,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             foreach (var collaboration in documentCollaboration)
             {
                 EndCollaboration(collaboration);
+                SendStopCollaborationNotificationsToCollaborators(collaboration);
             }
         }
 
@@ -327,7 +328,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Ends the collaboration in the CMS
         /// </summary>
         /// <param name="documentCollaborations">List of collaborations to update in the database</param>
-        private void EndCollaboration(DocumentCollaboration documentCollaboration)
+        public void EndCollaboration(DocumentCollaboration documentCollaboration)
         {
             var collaborationRepository = GetRepository<DocumentCollaboration>();
             using (var transaction = collaborationRepository.BeginTransaction())
@@ -337,7 +338,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     documentCollaboration.Revision.SetToDraft();
                     documentCollaboration.EndDate = DateTime.UtcNow;
                     collaborationRepository.Save(documentCollaboration);
-                    SendStopCollaborationNotificationsToCollaborators(documentCollaboration);
                     transaction.Commit();                    
                 }
                 catch (Exception exception)

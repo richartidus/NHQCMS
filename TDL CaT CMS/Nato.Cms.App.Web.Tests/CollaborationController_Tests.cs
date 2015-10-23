@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Linq.Expressions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Controllers;
@@ -21,6 +23,14 @@ namespace Nato.Cms.App.Web.Tests
     [TestClass]
     public class CollaborationController_Tests : DocumentsServiceBase
     {
+        private bool callback;
+
+        [TestInitialize()]
+        public void Initialize()
+        {
+            callback = false;
+        }
+
         /// <summary>
         /// Get a <see cref="CollaborationController"/> for use within a test.
         /// Other repositories can be passed in
@@ -31,9 +41,38 @@ namespace Nato.Cms.App.Web.Tests
         private CollaborationController GetMockedCollaborationsController<TEntity>(GenericRepository<TEntity> repository)
             where TEntity : DataStoreEntityBase
         {
+            var mockedDocumentRepository = new Mock<GenericRepository<Document>>();
+            mockedDocumentRepository.Setup(setup => setup.Get(It.IsAny<int>()))
+                .Returns(GetMockedDocument())
+                .Callback(() => callback = true);
+
             var mockContext = UnitOfWorkMocker.MockUnitOfWork();
             mockContext.RegisterMockRepository(repository);
+            mockContext.RegisterMockRepository(mockedDocumentRepository.Object);
             return GetCollaborationController(mockContext);
+        }
+
+        /// <summary>
+        /// Get a document for use in Mocks.
+        /// </summary>
+        /// <returns>With expired collaborations</returns>
+        private Document GetMockedDocument()
+        {
+            var document = new ChangeProposal(It.IsAny<string>(), It.IsAny<DocumentOwner>(), It.IsAny<ConfigurationItem>(), It.IsAny<int>(), It.IsAny<CapabilityTeamDocumentType>(), 789);
+
+            var meeting = new Meeting(1234, new DateTime(2015, 1, 2), new DateTime(2015, 2, 3), It.IsAny<Group>());
+
+            var classification = new Classification("Test Classification", true);
+
+            var releasability = new Releasability("Test Releasability");
+
+            document.NewRevision(meeting, classification, releasability);
+
+            document.Revisions.FirstOrDefault().Collaborations = GetExpiredCollaborations().ToList();
+
+            document.Revisions.FirstOrDefault().SetToUnderCollaboration();
+
+            return document;
         }
 
         /// <summary>
@@ -84,6 +123,19 @@ namespace Nato.Cms.App.Web.Tests
             {
                 Assert.Fail("Exceptions was not handled");
             }
+        }
+
+        /// <summary>
+        /// Stop all collaborations for a given document. Check that the Revision is set back to draft
+        /// </summary>
+        [TestMethod]
+        public void Stop_GetsDocument_SetsCallbackToTrue()
+        {
+            var controller = GetMockedCollaborationsController(MockDocumentCollaborationRepository.Object);
+
+            controller.Stop(It.IsAny<int>());
+
+            Assert.IsTrue(callback);
         }
     }
 }
