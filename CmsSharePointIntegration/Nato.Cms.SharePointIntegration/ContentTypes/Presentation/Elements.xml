@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+  <!-- Parent ContentType: Document Revision (Nato.Cms.SharePointIntegration\DocumentRevision) (0x010100A4227B11226946D3AE103A1282F39DF3) -->
+  <ContentType ID="0x010100A4227B11226946D3AE103A1282F39DF30036CA60F4D8564DDAAE51D7045688F76D" Name="Presentation" Group="NATO CMS Types" Description="My Content Type" Inherits="TRUE" Version="0" ReadOnly="TRUE">
+    <FieldRefs></FieldRefs>
+  </ContentType>
+</Elements>
