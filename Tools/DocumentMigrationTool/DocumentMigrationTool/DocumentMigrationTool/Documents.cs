@@ -45,8 +45,6 @@ namespace DocumentMigrationTool
 
             var totalDbFiles = m_databaseFiles.Count();
 
-            var sharePointDraftCreator = new SharePointDraftCreator(SharePoint.Context);
-
             for (var dbFileIndex = totalDbFiles - 1; dbFileIndex >= 0; dbFileIndex--)
             {
                 var dbFile = m_databaseFiles[dbFileIndex];
@@ -54,7 +52,7 @@ namespace DocumentMigrationTool
                 try
                 {
                     m_filesProcessedCounter++;
-                    Output.Write("Preparing to migrate document {0}/{1} ({2})...", m_filesProcessedCounter, totalDbFiles,dbFile.Name);
+                    Output.WriteLine("Preparing to migrate document {0}/{1} ({2} => {3})...", m_filesProcessedCounter, totalDbFiles, dbFile.Name, dbFile.FullFileName);
 
                     var fileSystemFile =
                         m_fileSystemFiles.FirstOrDefault(file => Path.GetFileName(file) == dbFile.FullFileName);
@@ -64,14 +62,24 @@ namespace DocumentMigrationTool
                         {
                             try
                             {
-                                sharePointDraftCreator.SaveDraftAndCheckIn("Migration from CMDB.", dbFile.Revision, fileStream, Repositories.GetRepository<FileType>().GetFileTypeFromFileName(fileSystemFile));
-                                Output.WriteLine("--Document uploaded to draft location");
+                                var clientContext = new ClientContext(ConfigurationManager.AppSettings["SharePoint_Site_Url"])
+                                {
+                                    AuthenticationMode = ClientAuthenticationMode.FormsAuthentication,
+                                    FormsAuthenticationLoginInfo = SharePoint.GetFormsAuthenticationLoginInfo()
+                                };
+                                using (clientContext)
+                                {
+                                    var sharePointDraftCreator = new SharePointDraftCreator(clientContext);
+
+                                    sharePointDraftCreator.SaveDraftAndCheckIn("Migration from CMDB.", dbFile.Revision, fileStream, Repositories.GetRepository<FileType>().GetFileTypeFromFileName(fileSystemFile));
+                                    ConsoleHelpers.WriteSuccessString("--Document uploaded to draft location");
+                                }
                             }
                             catch (ServerException serverException)
                             {
                                 if (serverException.ServerErrorCode == -2130575257)
                                 {
-                                    Output.WriteLine("{0} draft already in SharePoint draft list.", fileSystemFile);
+                                    ConsoleHelpers.WriteWarningString(string.Format("{0} draft already in SharePoint draft list.", fileSystemFile));
                                 }
                                 else
                                 {
@@ -82,20 +90,27 @@ namespace DocumentMigrationTool
 
                         if (dbFile.Revision.Status == RevisionStatus.Approved)
                         {
-                            var documentSharePointConnector = new DocumentSharePointConnector(SharePoint.Context, Repositories.UnitOfWork,
+                            var clientContext = new ClientContext(ConfigurationManager.AppSettings["SharePoint_Site_Url"])
+                                {
+                                    AuthenticationMode = ClientAuthenticationMode.FormsAuthentication,
+                                    FormsAuthenticationLoginInfo = SharePoint.GetFormsAuthenticationLoginInfo()
+                                };
+                            using (clientContext)
+                            {
+                                var documentSharePointConnector = new DocumentSharePointConnector(clientContext, Repositories.UnitOfWork,
                                 new Mock<ILogger>().Object);
-                            var publishSharePointFile = documentSharePointConnector.PublishDraft(dbFile.Revision);
-                            Output.WriteLine("--Document published to group");
-
-                            if (WasValidator.CanConvertFile(publishSharePointFile))
-                            {
-                                dbFile.Type = Repositories.GetRepository<FileType>().GetPdf();
-                                Repositories.GetRepository<File>().Save(dbFile);
-                                Output.WriteLine("--Document converted to PDF");
-                            }
-                            else
-                            {
-                                Output.WriteLine("--Conversion to PDF not possible for file format");
+                                var publishSharePointFile = documentSharePointConnector.PublishDraft(dbFile.Revision);
+                                Output.WriteLine("--Document published to group");
+                                if (WasValidator.CanConvertFile(publishSharePointFile))
+                                {
+                                    dbFile.Type = Repositories.GetRepository<FileType>().GetPdf();
+                                    Repositories.GetRepository<File>().Save(dbFile);
+                                    Output.WriteLine("--Document converted to PDF");
+                                }
+                                else
+                                {
+                                    Output.WriteLine("--Conversion to PDF not possible for file format");
+                                }
                             }
                         }
                         else
@@ -160,7 +175,7 @@ namespace DocumentMigrationTool
             }
             else
             {
-                Output.Write("\r--Finished processing file\r");
+                Output.WriteLine("--Finished processing file");
             }
         }
 
