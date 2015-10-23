@@ -163,17 +163,9 @@
         {
             @Html.ActionLink("Discard Check Out", "DraftDiscardCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
         }
-        @if (Model.RevisionStatus == RevisionStatus.Draft && Model.UserHasPermissionToStartOrCancelCollaborationOnDocument)
+        @if (Model.RevisionStatus.HasFlag(RevisionStatus.UnderCollaboration) && Model.UserHasPermissionToStartOrCancelCollaborationOnDocument)
         {
-            <span><!-- Empty span to space buttons out. --></span>
-            <button id="startCollaboration-button" class="btn btn-default">Start Collaboration</button>
-            <span><!-- Empty span to space buttons out. --></span>
-        }
-        else if (Model.RevisionStatus == RevisionStatus.UnderCollaboration && Model.UserHasPermissionToStartOrCancelCollaborationOnDocument)
-        {
-            <span><!-- Empty span to space buttons out. --></span>
             <button id="stopCollaboration-button" class="btn btn-default">Stop Collaboration</button>
-            <span><!-- Empty span to space buttons out. --></span>
         }
 
     </div>
