@@ -4,6 +4,7 @@ using System.Linq;
 using Nato.Cms.Models.Domain.Exceptions;
 using System;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -320,5 +321,35 @@ namespace Nato.Cms.Models.Domain
             get { return !GetPublishedRevisions().Any(); }
         }
 
+        /// <summary>
+        /// Gets the SharePoint Content Type for this type of document.
+        /// </summary>
+        public SharePointContentTypes SharePointContentType
+        {
+            get
+            {
+                var contentType = default(SharePointContentTypes);
+
+                switch (Type.Name)
+                {
+                    case "Change Proposal":
+                        contentType = SharePointContentTypes.CHANGE_PROPOSAL;
+                        break;
+                    case "Information Paper":
+                        contentType = SharePointContentTypes.INFORMATION_PAPER;
+                        break;
+                    case "Working Paper":
+                        contentType = SharePointContentTypes.WORKING_PAPER;
+                        break;
+                    case "Comment Sheet":
+                        contentType = SharePointContentTypes.COMMENT_SHEET;
+                        break;
+                    default:
+                        throw new NotImplementedException("The document's type does not have an associated SharePoint content type.");
+                }
+
+                return contentType;
+            }
+        }
     }
 }
