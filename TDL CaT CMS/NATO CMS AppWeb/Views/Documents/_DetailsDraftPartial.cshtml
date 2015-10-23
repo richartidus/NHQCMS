@@ -192,7 +192,7 @@
         });
 
         $("#stopCollaboration-button").click(function () {
-            $("#collaborationModal-Target").load("@Url.Action("ConfirmStopModal","Collaboration",new {id=Model.DocumentId})", function () {
+            $("#collaborationModal-Target").load(encodeURI("@Url.Action("ConfirmStopModal","Collaboration",new {id=Model.DocumentId})"), function () {
                 $("#stopCollaboration-modal").modal("show");
             });
         });
