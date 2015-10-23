@@ -13,7 +13,7 @@ namespace Nato.Cms.SharePoint
         /// <summary>
         /// Content type for Working Papers.
         /// </summary>
-        public static readonly SharePointContentTypes WORKING_PAPER = 
+        public static readonly SharePointContentTypes WORKING_PAPER =
             new SharePointContentTypes("0x010100A4227B11226946D3AE103A1282F39DF3006349C0E906D44376B9A4BF54E2DAEB4E");
 
         /// <summary>

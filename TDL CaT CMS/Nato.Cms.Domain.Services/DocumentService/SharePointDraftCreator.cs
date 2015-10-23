@@ -48,6 +48,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="context">SharePoint context to use when working with SharePoint.</param>
         /// <param name="revision">The document revision of the draft to be stored.</param>
         /// <param name="stream">Stream containing the file content of the draft.</param>
+        /// <param name="fileType">The file type of the file for the revision.</param>
         public SharePointDraftCreator(ClientContext context, Revision revision, Stream stream, FileType fileType)
         {
             m_context = context;
@@ -86,7 +87,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var sharePointFileHandler = new SharePointFileHandler(m_context);
             var sharePointFile = sharePointFileHandler.StoreFileInList(draftsList, m_fileName, m_stream);
-            
+
             var fields = sharePointFile.ListItemAllFields;
             fields["Classification"] = m_revision.Classification.Name;
             if (!string.Equals(m_revision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
@@ -118,10 +119,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var containerWebs = m_context.Web.Webs;
             m_context.Load(containerWebs);
             m_context.ExecuteQuery();
-            
+
             var containerWeb = containerWebs.First(web =>
                 web.Title == GetOwnerTypeContainerSiteTitle(m_documentOwner.GetType()));
-            
+
             m_context.Load(containerWeb, web => web.Webs);
             m_context.ExecuteQuery();
 

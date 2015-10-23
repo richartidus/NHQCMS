@@ -26,9 +26,9 @@ namespace Nato.Cms.Models.Domain
         /// Title of the document
         /// </summary>
         public string Title { get; set; }
-        
+
         /// <summary>
-        /// Identifying number for the document 
+        /// Identifying number for the document
         /// </summary>
         public string DocumentNumber
         {
@@ -42,7 +42,7 @@ namespace Nato.Cms.Models.Domain
         /// The base part of the document number that will not change
         /// </summary>
         public string DocumentNumberBase { get; private set; }
-    
+
         /// <summary>
         /// Revisions for this document
         /// </summary>
@@ -61,11 +61,11 @@ namespace Nato.Cms.Models.Domain
             {
                 return Revisions.OrderByDescending(r => r.RevisionNumber)
                     .First().Classification;
-            }            
+            }
         }
 
         /// <summary>
-        /// Current Releasability of the document 
+        /// Current Releasability of the document
         /// </summary>
         public Releasability Releasability
         {
@@ -136,9 +136,9 @@ namespace Nato.Cms.Models.Domain
             Type = type;
             DocumentNumberBase = documentNumberBase;
         }
-      
+
         /// <summary>
-        /// Returns the revisions of this document that are publicly available 
+        /// Returns the revisions of this document that are publicly available
         /// </summary>
         /// <returns></returns>
         public IEnumerable<Revision> GetPublishedRevisions()
@@ -160,7 +160,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Gets the document number for a given revision from the class inheriting this 
+        /// Gets the document number for a given revision from the class inheriting this
         /// </summary>
         /// <param name="revisionNumber">Revision number to get revision for</param>
         /// <returns></returns>
