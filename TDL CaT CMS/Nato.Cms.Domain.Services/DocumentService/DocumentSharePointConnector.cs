@@ -443,6 +443,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             file.SaveBinary(fileSaveInformation);
 
             var fields = file.ListItemAllFields;
+            fields["ContentTypeId"] = draftRevision.Document.SharePointContentType.GetId();
             fields["Classification"] = draftRevision.Classification.Name;
             if (!string.Equals(draftRevision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
             {
@@ -455,6 +456,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
             fields["Originator"] = draftRevision.Document.Originator.Abbreviation;
             fields["DocumentGroup"] = draftRevision.Meeting.Group.DocumentPrefix;
             fields["Title"] = draftRevision.Document.Title;
+
+            var changeProposal = draftRevision.Document as ChangeProposal;
+            if (changeProposal != null)
+            {
+                fields["ConfigurationItemVersion"] = changeProposal.ConfigurationItem.Name;
+                fields["CoordinatedImplementation"] = changeProposal.CoordinatedImplementationRequired.ToString().ToLower();
+            }
+
             fields.Update();
 
             m_context.Load(file, f => f.CheckOutType);
@@ -531,8 +540,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
 
             var spFileHandler = new SharePointFileHandler(m_context);
-            var publishedFile = spFileHandler.StoreFileInList(targetList, draftFile.Name, stream.Value);
 
+            var publishedFile = spFileHandler.StoreFileInList(targetList, draftFile.Name, stream.Value);
+            m_context.ExecuteQuery();
+
+            var publishedFileFields = publishedFile.ListItemAllFields;
+
+            publishedFileFields["ContentTypeId"] = draftRevision.Document.SharePointContentType.GetId();
+
+            publishedFileFields.Update();
             m_context.ExecuteQuery();
 
             return publishedFile;

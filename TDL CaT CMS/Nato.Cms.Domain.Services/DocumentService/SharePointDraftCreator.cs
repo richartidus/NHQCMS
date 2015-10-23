@@ -89,6 +89,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var sharePointFile = sharePointFileHandler.StoreFileInList(draftsList, m_fileName, m_stream);
 
             var fields = sharePointFile.ListItemAllFields;
+            fields["ContentTypeId"] = m_revision.Document.SharePointContentType.GetId();
             fields["Classification"] = m_revision.Classification.Name;
             if (!string.Equals(m_revision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
             {
@@ -101,6 +102,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
             fields["Originator"]     = m_documentOwner.Abbreviation;
             fields["DocumentGroup"]  = m_revision.Meeting.Group.DocumentPrefix;
             fields["Title"]          = m_revision.Document.Title;
+
+            var changeProposal = m_revision.Document as ChangeProposal;
+            if (changeProposal != null)
+            {
+                fields["ConfigurationItemVersion"] = changeProposal.ConfigurationItem.Name;
+                fields["CoordinatedImplementation"] = changeProposal.CoordinatedImplementationRequired.ToString().ToLower();
+            }
+
             fields.Update();
             m_context.ExecuteQuery();
 

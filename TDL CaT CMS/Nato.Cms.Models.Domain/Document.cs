@@ -344,6 +344,15 @@ namespace Nato.Cms.Models.Domain
                     case "Comment Sheet":
                         contentType = SharePointContentTypes.COMMENT_SHEET;
                         break;
+                    case "Document":
+                        contentType = SharePointContentTypes.DOCUMENT_PAPER;
+                        break;
+                    case "Presentation":
+                        contentType = SharePointContentTypes.PRESENTATION;
+                        break;
+                    case "Note":
+                        contentType = SharePointContentTypes.NOTE_DOCUMENT;
+                        break;
                     default:
                         throw new NotImplementedException("The document's type does not have an associated SharePoint content type.");
                 }
