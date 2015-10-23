@@ -100,12 +100,12 @@ namespace DocumentMigrationTool
                                 var documentSharePointConnector = new DocumentSharePointConnector(clientContext, Repositories.UnitOfWork,
                                 new Mock<ILogger>().Object);
                                 var publishSharePointFile = documentSharePointConnector.PublishDraft(dbFile.Revision);
-                                Output.WriteLine("--Document published to group");
+                                ConsoleHelpers.WriteSuccessString("--Document published to group");
                                 if (WasValidator.CanConvertFile(publishSharePointFile))
                                 {
                                     dbFile.Type = Repositories.GetRepository<FileType>().GetPdf();
                                     Repositories.GetRepository<File>().Save(dbFile);
-                                    Output.WriteLine("--Document converted to PDF");
+                                    ConsoleHelpers.WriteSuccessString("--Document converted to PDF");
                                 }
                                 else
                                 {
@@ -126,7 +126,7 @@ namespace DocumentMigrationTool
                     }
                     else
                     {
-                        Output.WriteLine("--No physical file found.");
+                        ConsoleHelpers.WriteWarningString("--No physical file found.");
                     }
 
                     CheckAndWriteIfFinished();
@@ -175,7 +175,7 @@ namespace DocumentMigrationTool
             }
             else
             {
-                Output.WriteLine("--Finished processing file");
+                Output.WriteLine("--Finished processing file\n");
             }
         }
 
