@@ -547,6 +547,25 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var publishedFileFields = publishedFile.ListItemAllFields;
 
             publishedFileFields["ContentTypeId"] = draftRevision.Document.SharePointContentType.GetId();
+            publishedFileFields["Classification"] = draftRevision.Classification.Name;
+            if (!string.Equals(draftRevision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
+            {
+                publishedFileFields["Releasability"] = string.Format("Releasable to {0}", draftRevision.Releasability.DisplayName);
+            }
+            publishedFileFields["DocumentDate"] = DateTime.Now.ToString("u");
+            publishedFileFields["DocumentNumber"] = draftRevision.DocumentNumberForRevision;
+            publishedFileFields["Meeting"] = draftRevision.Meeting.Number;
+            publishedFileFields["Revision"] = draftRevision.RevisionNumber;
+            publishedFileFields["Originator"] = draftRevision.Document.Originator.Abbreviation;
+            publishedFileFields["DocumentGroup"] = draftRevision.Meeting.Group.DocumentPrefix;
+            publishedFileFields["Title"] = draftRevision.Document.Title;
+
+            var changeProposal = draftRevision.Document as ChangeProposal;
+            if (changeProposal != null)
+            {
+                publishedFileFields["ConfigurationItemVersion"] = changeProposal.ConfigurationItem.Name;
+                publishedFileFields["CoordinatedImplementation"] = changeProposal.CoordinatedImplementationRequired.ToString().ToLower();
+            }
 
             publishedFileFields.Update();
             m_context.ExecuteQuery();
