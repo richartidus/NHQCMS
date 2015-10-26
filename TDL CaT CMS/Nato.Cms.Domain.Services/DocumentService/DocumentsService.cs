@@ -352,6 +352,17 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Send a message to a collaborator that the originator wishes to end the collaboration
+        /// </summary>
+        public void NotifyIntensionToStopCollabotation(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason)
+        {
+            m_collaborationMailBuilder
+                .SetDocumentCollaboration(documentCollaboration)
+                .SetReason(reason)
+                .Send();
+        }
+
+        /// <summary>
         /// Factory method that creates the collaboration
         /// </summary>
         /// <param name="endDate"></param>
