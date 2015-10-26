@@ -26,7 +26,7 @@
             <input type="submit" value="Save" class="btn btn-primary" />
         </div>
         <div class="col-sm-5">
-            <input type="submit" formaction="Delete" value="Delete" class="btn btn-primary" />
+            @Html.ActionLink("Delete", "Delete", "DataLink", new { @dataLinkId = Model.DataLinkID }, new { @class = "btn btn-primary" })
         </div>
     </div>
     <div class="row">
