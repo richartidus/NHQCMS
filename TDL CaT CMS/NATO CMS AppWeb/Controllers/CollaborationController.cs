@@ -296,6 +296,29 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Send a message to all collaborators notifying them that the originator wishes to end collaboration
+        /// </summary>
+        /// <param name="id">Document Id</param>
+        public RedirectToRouteResult NotifyOfIntentionToStop(int id)
+        {
+            try
+            {
+                var document = GetRepository<Document>().Get(id);
+                NotifyIntensionToStopCollabotation(document);
+            }
+            catch (NullReferenceException exception)
+            {
+                try
+                {
+                    Logger.LogUnhandledException(exception);
+                }
+                catch { } // If the logging fails, silently fail
+            }
+
+            return RedirectToAction("Document", "Documents", new { id });
+        }
+
+        /// <summary>
         /// Given a document, discard any checkout.
         /// </summary>
         /// <param name="document">The document to discard checkout for.</param>
@@ -311,15 +334,37 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="document"></param>
         private void StopCollaboration(Document document)
         {
-            // Get all revisions where status is under collaborations, take all collaborations for these revisions
-            var documentCollaborations = document.Revisions
-                .Where(r => r.Status == RevisionStatus.UnderCollaboration)
-                .SelectMany(r => r.Collaborations.Where(c => c.EndDate == null));
+            var documentCollaborations = DocumentCollaborations(document);
 
             foreach (var documentCollaboration in documentCollaborations)
             {
                 DocumentsService.EndCollaboration(documentCollaboration, CollaborationChangeReason.OriginatorStoppedCollaboration);
             }
+        }
+
+        /// <summary>
+        /// Notify all collaborators that the originator wishes to stop collaboration
+        /// </summary>
+        /// <param name="document"></param>
+        private void NotifyIntensionToStopCollabotation(Document document)
+        {
+            var documentCollaborations = DocumentCollaborations(document);
+
+            foreach (var documentCollaboration in documentCollaborations)
+            {
+                DocumentsService.NotifyIntensionToStopCollabotation(documentCollaboration, CollaborationChangeReason.OriginatorWantsToStopCollaboration);
+            }
+        }
+
+        /// <summary>
+        ///  Get all revisions where status is under collaborations, take all collaborations for these revisions
+        /// </summary>
+        private IEnumerable<DocumentCollaboration> DocumentCollaborations(Document document)
+        {
+            var documentCollaborations = document.Revisions
+                .Where(r => r.Status == RevisionStatus.UnderCollaboration)
+                .SelectMany(r => r.Collaborations.Where(c => c.EndDate == null));
+            return documentCollaborations;
         }
 
         /// <summary>
