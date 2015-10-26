@@ -245,6 +245,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return returnValue;
         }
 
+        /// <summary>
+        /// Disgard the checkout without, discarding any changes made by others
+        /// </summary>
+        /// <param name="document"></param>
+        /// <param name="discardingUser"></param>
         public void ForceDiscardCheckout(Document document, SystemUser discardingUser)
         {
             var revision = GetDraftRevision(document);
