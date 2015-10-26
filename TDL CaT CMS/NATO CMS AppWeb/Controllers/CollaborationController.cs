@@ -14,6 +14,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Models.Domain;
 using User = Nato.Cms.Models.Domain.User;
 using ILogger = Nato.Cms.Common.Logging.ILogger;
@@ -284,7 +285,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 foreach (var documentCollaboration in documentCollaborations)
                 {
-                    DocumentsService.EndCollaboration(documentCollaboration);
+                    DocumentsService.EndCollaboration(documentCollaboration, CollaborationChangeReason.OriginatorStoppedCollaboration);
                 }
             }
             catch (NullReferenceException exception)

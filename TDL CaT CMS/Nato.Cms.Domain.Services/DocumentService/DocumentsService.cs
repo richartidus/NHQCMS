@@ -319,7 +319,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             foreach (var collaboration in documentCollaboration)
             {
-                EndCollaboration(collaboration);
+                EndCollaboration(collaboration, CollaborationChangeReason.TimeExpired);
             }
         }
 
@@ -327,7 +327,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Ends the collaboration in the CMS
         /// </summary>
         /// <param name="documentCollaborations">List of collaborations to update in the database</param>
-        public void EndCollaboration(DocumentCollaboration documentCollaboration)
+        public void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason)
         {
             var collaborationRepository = GetRepository<DocumentCollaboration>();
             using (var transaction = collaborationRepository.BeginTransaction())
@@ -337,7 +337,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     documentCollaboration.Revision.SetToDraft();
                     documentCollaboration.EndDate = DateTime.UtcNow;
                     collaborationRepository.Save(documentCollaboration);
-                    SendStopCollaborationNotificationsToCollaborators(documentCollaboration);
+                    m_collaborationMailBuilder
+                        .SetDocumentCollaboration(documentCollaboration)
+                        .SetReason(reason)
+                        .Send();
                     transaction.Commit();
                 }
                 catch (Exception exception)
@@ -388,7 +391,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 try
                 {
                     collaborationRepository.Save(collaboration);
-                    SendStartCollaborationNotificationsToCollaborators(collaboration);
+                    m_collaborationMailBuilder
+                        .SetDocumentCollaboration(collaboration)
+                        .SetReason(CollaborationChangeReason.NewCollaboration)
+                        .Send();
                     transaction.Commit();
                 }
                 catch (SmtpException smtpException)
@@ -402,30 +408,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     HandleException("An error occurred while starting the collaboration.", exception);
                 }
             }
-        }
-
-        /// <summary>
-        /// Sends a notification to each of the collaborators of a document when a new collaboration is started
-        /// </summary>
-        /// <param name="collaboration"></param>
-        private void SendStartCollaborationNotificationsToCollaborators(DocumentCollaboration collaboration)
-        {
-            m_collaborationMailBuilder
-                .SetDocumentCollaboration(collaboration)
-                .SetReason(CollaborationChangeReason.NewCollaboration)
-                .Send();
-        }
-
-        /// <summary>
-        /// Send a notification to each of the collaborators of a document when the time to collaborate has expired
-        /// </summary>
-        /// <param name="collaboration"></param>
-        private void SendStopCollaborationNotificationsToCollaborators(DocumentCollaboration collaboration)
-        {
-            m_collaborationMailBuilder
-                .SetDocumentCollaboration(collaboration)
-                .SetReason(CollaborationChangeReason.TimeExpired)
-                .Send();
         }
 
         /// <summary>

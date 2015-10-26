@@ -14,6 +14,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.Enums
         OriginatorStoppedCollaboration,
 
         [Display(Name = "New Collaboration")]
-        NewCollaboration
+        NewCollaboration,
+
+        [Display(Name = "The originator wishes to end collaboration")]
+        OriginatorWantsToStopCollaboration
     }
 }

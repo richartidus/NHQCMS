@@ -105,13 +105,16 @@ namespace Nato.Cms.Domain.Services
             switch (m_changeReason)
             {
                 case CollaborationChangeReason.TimeExpired:
-                    m_notificationMessage = NotificationMessageTimeExpired();
+                    m_notificationMessage = CollaborationEnded();
                     break;
                 case CollaborationChangeReason.OriginatorStoppedCollaboration:
-                    m_notificationMessage = NotificationMessageOriginatorStoppedCollaboration();
+                    m_notificationMessage = CollaborationEnded();
                     break;
                 case CollaborationChangeReason.NewCollaboration:
-                    m_notificationMessage = NotificationMessageStartCollaboration();
+                    m_notificationMessage = CollaborationStarted();
+                    break;
+                case CollaborationChangeReason.OriginatorWantsToStopCollaboration:
+                    m_notificationMessage = OriginatorWantsToEndCollaboration();
                     break;
                 default:
                     m_notificationMessage = string.Format(
@@ -151,7 +154,7 @@ namespace Nato.Cms.Domain.Services
             var fieldInfo = right.GetType().GetField(right.ToString());
 
             var descriptionAttributes = fieldInfo.GetCustomAttributes(
-                typeof(DisplayAttribute), false) as DisplayAttribute[];
+                typeof (DisplayAttribute), false) as DisplayAttribute[];
 
             if (descriptionAttributes == null) return string.Empty;
             return (descriptionAttributes.Length > 0) ? descriptionAttributes[0].Name : right.ToString();
@@ -161,7 +164,7 @@ namespace Nato.Cms.Domain.Services
         /// Email body message for collaborations that have expired
         /// </summary>
         /// <returns>Message body</returns>
-        private string NotificationMessageTimeExpired()
+        private string CollaborationEnded()
         {
             return string.Format(
                 @"Collaboration on document: {0} has ended. Collaboration on document has ended for the following reason: {1}",
@@ -169,19 +172,21 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
-        /// Email body message for collaborations that have been stopped by the Originator
+        /// Email body message for when the collaborator wants to end the collaboration
         /// </summary>
         /// <returns>Message body</returns>
-        private string NotificationMessageOriginatorStoppedCollaboration()
+        private string OriginatorWantsToEndCollaboration()
         {
-            throw new NotImplementedException();
+            return string.Format(
+                @"{0} on document: {1}. Please check in your copy or cancel check in",
+                m_changeReasonDisplayName, m_documentCollaboration.Revision.Document.DocumentNumber);
         }
 
         /// <summary>
         /// Email body message for collaborations that have been started
         /// </summary>
         /// <returns>Message body</returns>
-        private string NotificationMessageStartCollaboration()
+        private string CollaborationStarted()
         {
             return string.Format(
                 @"You've been invited to collaborate on document: {0}. Collaboration on this document will end on the {1}. You have been allocated {2} access to the document.",
@@ -189,5 +194,7 @@ namespace Nato.Cms.Domain.Services
                 m_documentCollaboration.TargetEndDate.ToLongDateString(),
                 GetDisplayTextForCollaborationRight(m_collaborator.CollaborationRight));
         }
+
+
     }
 }
