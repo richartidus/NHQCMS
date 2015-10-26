@@ -198,6 +198,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <returns>View for creating a new platform</returns>
         [HttpGet]
+        [TdlCatGroupSideBar()]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult New ()
         {
