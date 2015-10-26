@@ -105,8 +105,6 @@ namespace Nato.Cms.Domain.Services
             switch (m_changeReason)
             {
                 case CollaborationChangeReason.TimeExpired:
-                    m_notificationMessage = CollaborationEnded();
-                    break;
                 case CollaborationChangeReason.OriginatorStoppedCollaboration:
                     m_notificationMessage = CollaborationEnded();
                     break;
@@ -178,7 +176,7 @@ namespace Nato.Cms.Domain.Services
         private string OriginatorWantsToEndCollaboration()
         {
             return string.Format(
-                @"{0} on document: {1}. Please check in your copy or cancel check in",
+                @"{0} on document: {1}. Please either check in your edited copy or discard your checkout.",
                 m_changeReasonDisplayName, m_documentCollaboration.Revision.Document.DocumentNumber);
         }
 
@@ -194,7 +192,5 @@ namespace Nato.Cms.Domain.Services
                 m_documentCollaboration.TargetEndDate.ToLongDateString(),
                 GetDisplayTextForCollaborationRight(m_collaborator.CollaborationRight));
         }
-
-
     }
 }
