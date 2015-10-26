@@ -244,6 +244,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Implementation </returns>
         [HttpPost]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [TdlCatGroupSideBar()]
         public ActionResult EditLink(DataLinkViewModel model)
         {
             var result = default(ActionResult);
@@ -288,6 +289,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Partial View or HTTP Not Found</returns>
         [HttpGet]
         [RequireTdlCatPermission(Permission.NtdlipViewExport)]
+        [TdlCatGroupSideBar()]
         public ActionResult ViewDetails(int platformId)
         {
             ActionResult result;
