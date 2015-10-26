@@ -8,7 +8,7 @@
             </div>
             <div class="modal-body">
                 <div class="alert alert-warning" role="alert">
-                    <p class="form-control-static"><strong> <span class="glyphicon glyphicon-warning-sign"></span>  This revision is currently checked out to a collaborator.</strong></p>
+                    <p class="form-control-static"><strong> <span class="glyphicon glyphicon-warning-sign"></span>  This revision is currently checked out to a collaborator</strong></p>
                 </div>
                 <p>
                     <strong>You can either:</strong>
@@ -24,8 +24,8 @@
                     <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
                 </div>
                 <div class="pull-right">
-                    @Html.ActionLink("Discard check out and stop", "Stop", "Collaboration", new { id = Model.DocumentId }, new { @class = "btn btn-danger" })
-                    <button type="button" class="btn btn-primary">Notify collaborator of intent to stop</button>
+                    @Html.ActionLink("Discard", "Stop", "Collaboration", new { id = Model.DocumentId }, new { @class = "btn btn-danger" })
+                    @Html.ActionLink("Notify collaborator", "NotifyOfIntentionToStop", "Collaboration", new { id = Model.DocumentId }, new { @class = "btn btn-primary" })
                 </div>
             </div>
 
