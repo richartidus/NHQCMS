@@ -15,6 +15,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using User = Nato.Cms.Models.Domain.User;
 using ILogger = Nato.Cms.Common.Logging.ILogger;
@@ -277,16 +278,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             try
             {
-                // Get all revisions where status is under collaborations, take all collaborations for these revisions
-                var documentCollaborations = GetRepository<Document>()
-                    .Get(id).Revisions
-                    .Where(r => r.Status == RevisionStatus.UnderCollaboration)
-                    .SelectMany(r => r.Collaborations.Where(c => c.EndDate == null));
-
-                foreach (var documentCollaboration in documentCollaborations)
-                {
-                    DocumentsService.EndCollaboration(documentCollaboration, CollaborationChangeReason.OriginatorStoppedCollaboration);
-                }
+                var document = GetRepository<Document>().Get(id);
+                if (IsRevisionCheckedOut(document.GetUnpublishedRevision()))
+                    DiscardCheckout(document);
+                StopCollaboration(document);
             }
             catch (NullReferenceException exception)
             {
@@ -298,6 +293,33 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return RedirectToAction("Document", "Documents", new { id });
+        }
+
+        /// <summary>
+        /// Given a document, discard any checkout.
+        /// </summary>
+        /// <param name="document">The document to discard checkout for.</param>
+        private void DiscardCheckout(Document document)
+        {
+            var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
+            documentSharePointConnector.ForceDiscardCheckout(document, GetCurrentUser());
+        }
+
+        /// <summary>
+        /// Stop collaboration on a document
+        /// </summary>
+        /// <param name="document"></param>
+        private void StopCollaboration(Document document)
+        {
+            // Get all revisions where status is under collaborations, take all collaborations for these revisions
+            var documentCollaborations = document.Revisions
+                .Where(r => r.Status == RevisionStatus.UnderCollaboration)
+                .SelectMany(r => r.Collaborations.Where(c => c.EndDate == null));
+
+            foreach (var documentCollaboration in documentCollaborations)
+            {
+                DocumentsService.EndCollaboration(documentCollaboration, CollaborationChangeReason.OriginatorStoppedCollaboration);
+            }
         }
 
         /// <summary>
