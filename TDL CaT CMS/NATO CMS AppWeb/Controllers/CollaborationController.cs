@@ -72,7 +72,7 @@ namespace Nato.Cms.App.Web.Controllers
                         try
                         {
                             DocumentsService.StartCollaboration(model.EndDate, document.GetUnpublishedRevision(),
-                                ConvertCollaboratorViewModels(model.Collaborators));
+                                ConvertCollaboratorViewModels(model.Collaborators), GetCurrentUser());
                             returnAction = Json(new {success = true});
                         }
                         catch (Exception ex)
