@@ -701,6 +701,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the document to get the draft revision of.</param>
         /// <returns>Stream containing the draft document, or error view on failure.</returns>
         [HttpGet]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult ViewDraft(int id)
         {
             var result = default(ActionResult);
@@ -737,6 +738,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpGet]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult ViewRevision(int id)
         {
             var result = default(ActionResult);
@@ -781,6 +783,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model containing the draft document to check in.</param>
         /// <returns>Redirect to document with TempData on success, error view otherwise.</returns>
         [HttpPost]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult CheckInDraft(DocumentCheckInViewModel model)
         {
             var result = default(ActionResult);
@@ -933,6 +936,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Database ID of the document containing a draft.</param>
         /// <returns>Redirect to document view on success, error view otherwise.</returns>
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult PublishDraft(int id)
         {
             var documentPublishing = GetRepository<Document>().Get(id);
@@ -957,6 +961,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to document details with outcome in TempData.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public PartialViewResult RejectDraft(DraftRejectionViewModel model)
         {
             var result = default(PartialViewResult);
