@@ -86,6 +86,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="dataLinkId">Data link to display confirmation page for</param>
         /// <returns>Delete view for data link</returns>
+        [TdlCatGroupSideBar()]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult Delete(int dataLinkId)
         {
