@@ -10,6 +10,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using User = Nato.Cms.Models.Domain.User;
@@ -301,10 +302,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="revision">Revision to be collaborated on</param>
         /// <param name="collaborators">People to collaborate on document</param>
         /// <returns>Created collaboration document</returns>
-        public DocumentCollaboration StartCollaboration(DateTime endDate, Revision revision, IEnumerable<Collaborator> collaborators)
+        public DocumentCollaboration StartCollaboration(DateTime endDate, Revision revision, IEnumerable<Collaborator> collaborators, SystemUser user)
         {
             ValidateStartCollaborationParameters(endDate, revision, collaborators);
             var collaboration = CreateCollaboration(endDate, revision, collaborators);
+            collaboration.SetUserWhoStartedCollaboration(user.CmsUser);
             InitiateCollaboration(collaboration);
             return collaboration;
         }
