@@ -15,7 +15,6 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using User = Nato.Cms.Models.Domain.User;
 using ILogger = Nato.Cms.Common.Logging.ILogger;
@@ -56,6 +55,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Result of the start collaboration action</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult Start(StartCollaborationViewModel model)
         {                                    
             ActionResult returnAction = PartialView("_StartCollaborationModalBody", model);
@@ -245,6 +245,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the document to stop collaboration on</param>
         /// <returns>View for stopping collaboration</returns>
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult ConfirmStopModal(int id)
         {
             var document = GetRepository<Document>().Get(id);
@@ -274,6 +275,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Stops the collaboration and produces an appropriate action result
         /// </summary>
         /// <param name="id">Document Id</param>
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public RedirectToRouteResult Stop(int id)
         {
             try
@@ -299,6 +301,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Send a message to all collaborators notifying them that the originator wishes to end collaboration
         /// </summary>
         /// <param name="id">Document Id</param>
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public RedirectToRouteResult NotifyOfIntentionToStop(int id)
         {
             try
