@@ -59,18 +59,35 @@ namespace Nato.Cms.Domain.Services
             foreach (var collaborator in m_documentCollaboration.Collaborators)
             {
                 m_collaborator = collaborator;
-                DetermineSetNotificationMessage();
-
-                m_notificationService.SendNotification(
-                    collaborator.User,
-                    m_documentCollaboration.Revision.Meeting.Group,
-                    Notification.Categories.Action,
-                    m_notificationMessage,
-                    "Documents",
-                    "Document",
-                    m_documentCollaboration.Revision.Document.Id);
+                SendNotification(collaborator.User);
             }
             ResetBuilder();
+        }
+
+        /// <summary>
+        /// Notify the user who started collaboration that the originator has actioned their check out
+        /// </summary>
+        public void NotifyOriginator()
+        {
+            SendNotification(m_documentCollaboration.OriginatorUser);
+            ResetBuilder();
+        }
+
+        /// <summary>
+        /// Send notifications to a user
+        /// </summary>
+        /// <param name="user">User to send notifications to</param>
+        private void SendNotification(User user)
+        {
+            DetermineSetNotificationMessage();
+            m_notificationService.SendNotification(
+                user,
+                m_documentCollaboration.Revision.Meeting.Group,
+                Notification.Categories.Action,
+                m_notificationMessage,
+                "Documents",
+                "Document",
+                m_documentCollaboration.Revision.Document.Id);
         }
 
         /// <summary>
@@ -115,9 +132,7 @@ namespace Nato.Cms.Domain.Services
                     m_notificationMessage = OriginatorWantsToEndCollaboration();
                     break;
                 default:
-                    m_notificationMessage = string.Format(
-                        "Collaboration on document: {0} has been updated.",
-                        m_documentCollaboration.Revision.Document.DocumentNumber);
+                    m_notificationMessage = CollaborationActioned();
                     break;
             }
         }
@@ -191,6 +206,17 @@ namespace Nato.Cms.Domain.Services
                 m_documentCollaboration.Revision.Document.DocumentNumber,
                 m_documentCollaboration.TargetEndDate.ToLongDateString(),
                 GetDisplayTextForCollaborationRight(m_collaborator.CollaborationRight));
+        }
+
+        /// <summary>
+        /// Email body message for collaborations that have been actioned (generic)
+        /// </summary>
+        /// <returns></returns>
+        private string CollaborationActioned()
+        {
+            return string.Format(
+            "Collaboration on document: {0} has been actioned by the collaborator.",
+            m_documentCollaboration.Revision.Document.DocumentNumber);
         }
     }
 }
