@@ -86,8 +86,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="dataLinkId">Data link to display confirmation page for</param>
         /// <returns>Delete view for data link</returns>
+        [HttpGet]
         [TdlCatGroupSideBar()]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [ValidateAntiForgeryToken]
         public ActionResult Delete(int dataLinkId)
         {
               var dataLinkRepo = GetRepository<DataLink>();
@@ -102,6 +104,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">Model containing data required to delete data link</param>
         /// <returns>Manage view</returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
+        [TdlCatGroupSideBar]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult Delete(DataLinkViewModel model)
         {
