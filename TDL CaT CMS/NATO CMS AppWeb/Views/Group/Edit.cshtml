@@ -1,6 +1,5 @@
 @using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.HomeGroupViewModel
-
 @{
     ViewBag.Title = "Edit";
 }
@@ -9,4 +8,16 @@
 {
     Html.HiddenFor(m => m.GroupName);
     Html.RenderPartial("DisplayTemplates/_HomeGroupScreenDetails", Model);
+}
+@section Styles{
+    <!--[if lte IE 8]>
+    <style type="text/css">
+        .wysibb-toolbar-btn { display: inline !important; }
+        .wysibb-toolbar-container {display:inline !important;}
+        .wysibb .wysibb-toolbar .wysibb-toolbar-container .wysibb-toolbar-btn SPAN.btn-inner {display: inline !important;}
+        .wysibb-toolbar {width: auto !important; float: none !important;}
+        .wysibb-text {border-top: 1px solid #ccc !important; margin-left: 0px !important; padding: 15px;}
+        .row {margin-top:10px !important; margin-bottom: 10px !important;}
+    </style>
+    <![endif]-->
 }
