@@ -65,6 +65,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         [HttpPost]
+        [TdlCatGroupSideBar]
+        [ValidateAntiForgeryToken]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult Edit(DataLinkViewModel model)
         {
@@ -87,6 +89,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">Model containing data required to delete data link</param>
         /// <returns>Manage view</returns>
         [HttpPost]
+        [TdlCatGroupSideBar]
+        [ValidateAntiForgeryToken]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult Delete(DataLinkViewModel model)
         {
@@ -100,6 +104,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <returns>View for the adding of a new data link</returns>
         [HttpGet]
+        [ValidateAntiForgeryToken]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         [TdlCatGroupSideBar()]
         public ActionResult Add()
@@ -114,6 +119,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">Model to save to the database</param>
         /// <returns></returns>
         [HttpPost]
+        [TdlCatGroupSideBar]
+        [ValidateAntiForgeryToken]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult Add(DataLinkViewModel model)
         {
