@@ -25,8 +25,7 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet
         public static MembershipUser CreateUser(User cmsUser, string password,
             GenericRepository<User> userRepository, IMembershipService membershipService, IProfileService profileService)
         {
-            var userName = GetUniqueUsername(cmsUser.LastName, cmsUser.FirstName, membershipService);
-            var membershipUser = CreateMembershipUser(userName, password, cmsUser, membershipService, profileService);
+            var membershipUser = CreateMembershipUser(password, cmsUser, membershipService, profileService);
 
             if (membershipUser.ProviderUserKey != null)
             {
@@ -35,7 +34,7 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet
             }
             else
             {
-                membershipService.DeleteUser(userName);
+                membershipService.DeleteUser(cmsUser.Email);
                 throw new MembershipCreateUserException("Provider user key was not set.");
             }
             
@@ -96,17 +95,16 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet
         /// <summary>
         /// Creates a new user in the ASP.NET Membership database, used by SharePoint/Extranet Collaboration Manager.
         /// </summary>
-        /// <param name="userName">The user name the user will use to log in.</param>
         /// <param name="password">The password the user will use to log in.</param>
         /// <param name="model">The User model of the user.</param>
         /// <param name="membershipService">The MembershipService to use for working with ASP.NET Membership.</param>
         /// <param name="profileService">The service to use to work with ASP.NET profiles.</param>
         /// <returns>MembershipUser of the new user, or null on creation failure.</returns>
-        public static MembershipUser CreateMembershipUser(string userName, string password, User model, IMembershipService membershipService, IProfileService profileService)
+        public static MembershipUser CreateMembershipUser(string password, User model, IMembershipService membershipService, IProfileService profileService)
         {
-            var membershipUser = membershipService.CreateUser(userName, password, model.Email);
+            var membershipUser = membershipService.CreateUser(model.Email, password, model.Email);
 
-            var profile = profileService.GetUserProfile(userName);
+            var profile = profileService.GetUserProfile(model.Email);
             profile.FirstName = model.FirstName;
             profile.LastName = model.LastName;
             profile.CompanyName = model.Organisation;
