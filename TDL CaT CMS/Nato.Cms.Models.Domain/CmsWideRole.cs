@@ -17,7 +17,12 @@ namespace Nato.Cms.Models.Domain
        /// <summary>
        /// User that has been associated to the role
        /// </summary>
-       public virtual User user { get; set; }
+       public virtual User User { get; set; }
+
+       /// <summary>
+       /// ID of the user account that has been associated for the role. Used by EF for navigation.
+       /// </summary>
+       public int UserId { get; set; }
 
        /// <summary>
        /// Role that the user has been associated to
