@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
@@ -39,6 +40,19 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
+        /// Returns a mock of the posted image
+        /// </summary>
+        /// <param name="stream"></param>
+        /// <returns></returns>
+        private static Mock<HttpPostedFileBase> MockPostedFile(MemoryStream stream, string imageType)
+        {
+            var mockPostedFile = new Mock<HttpPostedFileBase>();
+            mockPostedFile.Setup(file => file.ContentType).Returns(imageType);
+            mockPostedFile.Setup(file => file.InputStream).Returns(stream);
+            return mockPostedFile;
+        }
+
+        /// <summary>
         /// Returns a Logo Controller for use in testing
         /// </summary>
         /// <returns></returns>
@@ -74,16 +88,17 @@ namespace Nato.Cms.App.Web.Tests
         {
             var stream = GetImageMemoryStream(800, ImageFormat.Png);
 
-            var mockPostedFile = new Mock<HttpPostedFileBase>();
-            mockPostedFile.Setup(file => file.ContentType).Returns("image/png");
-            mockPostedFile.Setup(file => file.InputStream).Returns(stream);
+            var mockPostedFile = MockPostedFile(stream, "image/png");
 
             JsonResult controllerResult = GetController().Save(mockPostedFile.Object);
 
             var actual = serializer.Serialize(controllerResult.Data);
 
             Assert.AreEqual("{\"Success\":true}", actual);
+
+            stream.Dispose();
         }
+
 
         /// <summary>
         /// When an invalid image type is uploaded, return error
@@ -93,15 +108,48 @@ namespace Nato.Cms.App.Web.Tests
         {
             var stream = GetImageMemoryStream(800, ImageFormat.Tiff);
 
-            var mockPostedFile = new Mock<HttpPostedFileBase>();
-            mockPostedFile.Setup(file => file.ContentType).Returns("image/x-tiff");
-            mockPostedFile.Setup(file => file.InputStream).Returns(stream);
+            var mockPostedFile = MockPostedFile(stream, "image/png");
 
             JsonResult controllerResult = GetController().Save(mockPostedFile.Object);
 
             var actual = serializer.Serialize(controllerResult.Data);
 
             Assert.AreEqual("{\"Success\":false}", actual);
+
+            stream.Dispose();
+        }
+
+        /// <summary>
+        /// For each image type, assert that the image type is allowed
+        /// </summary>
+        [TestMethod]
+        public void Save_ValidImageTypes_ReturnSuccess()
+        {
+            var stream = GetImageMemoryStream(800, ImageFormat.Tiff);
+
+            var listOfAcceptableFileTypes = new List<string>
+            {
+                "image/gif",
+                "image/jpeg",
+                "image/pjpeg",
+                "image/png"
+            };
+
+            foreach (var fileType in listOfAcceptableFileTypes)
+            {
+                var mockPostedFile = MockPostedFile(stream, fileType);
+                JsonResult controllerResult = GetController().Save(mockPostedFile.Object);
+                var actual = serializer.Serialize(controllerResult.Data);
+                Assert.AreEqual("{\"Success\":true}", actual);
+            }
+
+            stream.Dispose();
+        }
+
+        [TestMethod]
+        public void Save_InvalidFileSize_ReturnsError()
+        {
+            
         }
     }
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Controllers;
@@ -19,9 +20,17 @@ namespace Nato.Cms.App.Web.Tests
 
         public JsonResult Save(HttpPostedFileBase image)
         {
-            if (image.InputStream == null)
-            return Json(new { Success = false });
-                return Json(new { Success = true });                
+            var listOfAcceptableFileTypes = new List<string>
+            {
+                "image/gif",
+                "image/jpeg",
+                "image/pjpeg",
+                "image/png"
+            };
+
+            if (image.InputStream != null && listOfAcceptableFileTypes.Contains(image.ContentType))
+            return Json(new { Success = true });
+                return Json(new { Success = false });
         }
     }
 }
