@@ -11,6 +11,21 @@ namespace Nato.Cms.App.Web.Helpers
     /// </summary>
     public static class CmsGlobalRoleHelper
     {
-        public static bool IsAllowedMultipleUsers(CmsGlobalRole)
+        /// <summary>
+        /// Return a boolean value as to whether a specific global role is allowed multiple users.
+        /// </summary>
+        /// <param name="Role">Role to determine whether multiple users can be added to the role</param>
+        /// <returns>Boolean value as to whether multiple users can be added to the role</returns>
+        public static bool IsAllowedMultipleUsers(CmsGlobalRole Role)
+        {
+            var isAllowed = false;
+            switch(Role)
+            {
+                case CmsGlobalRole.iHubPublishing:
+                    isAllowed = true;
+                    break;
+            }
+            return isAllowed;
+        }
     }
 }
