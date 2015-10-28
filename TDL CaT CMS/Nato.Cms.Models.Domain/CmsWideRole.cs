@@ -1,0 +1,40 @@
+using Nato.Cms.Models.Domain.Enums;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Nato.Cms.Models.Domain
+{
+    /// <summary>
+    /// Represents a CMS wide role.
+    /// </summary>
+   public class CmsWideRole : DataStoreEntityBase
+    {
+       
+       /// <summary>
+       /// User that has been associated to the role
+       /// </summary>
+       public virtual User user { get; set; }
+
+       /// <summary>
+       /// Role that the user has been associated to
+       /// </summary>
+       public Role Role { get; set; }
+
+       /// <summary>
+       /// Create a new CmsWideRole, providing the user and the role that is to be associated with the user
+       /// </summary>
+       /// <param name="user">User that the role is to be associated to</param>
+       /// <param name="role"></param>
+       public CmsWideRole(User user, Role role) { }
+
+       /// <summary>
+       /// Creates a new CmsWideRole, using the passed database id
+       /// </summary>
+       /// <param name="id">The database ID for the role</param>
+       public CmsWideRole(int id) : base(id) { }
+    }
+}

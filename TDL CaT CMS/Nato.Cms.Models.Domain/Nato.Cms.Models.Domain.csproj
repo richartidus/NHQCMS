@@ -81,6 +81,7 @@
     <Compile Include="AgendaReferences.cs" />
     <Compile Include="CapabilityTeamDocumentType.cs" />
     <Compile Include="ChangeProposal.cs" />
+    <Compile Include="CmsWideRole.cs" />
     <Compile Include="CollaborationRight.cs" />
     <Compile Include="Collaborator.cs" />
     <Compile Include="CommentSheet.cs" />
@@ -96,6 +97,7 @@
     <Compile Include="ConfigurationItem.cs" />
     <Compile Include="ConfigurationItemEdition.cs" />
     <Compile Include="DocumentType.cs" />
+    <Compile Include="Enums\CmsWideRole.cs" />
     <Compile Include="Enums\MeetingStatus.cs" />
     <Compile Include="Enums\Permission.cs" />
     <Compile Include="Enums\Role.cs" />
