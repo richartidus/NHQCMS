@@ -37,7 +37,10 @@ namespace Nato.Cms.App.Web.Models
             {
                 return CmsGlobalRoleHelper.IsAllowedMultipleUsers(Role);
             }
-            set;
+            set
+            {
+                AllowMultipeUsers = value;
+            }
         }
 
         /// <summary>
