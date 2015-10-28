@@ -1,0 +1,48 @@
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.Common.Logging;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+
+namespace Nato.Cms.App.Web.Controllers
+{
+    /// <summary>
+    /// Controller responsible for handling request for Cms-wide role management
+    /// </summary>
+    public class CmsWideRoleController : CmsController
+    {
+        /// <summary>
+        /// Constructs the controller, providing the needed objects to inherit from the base class
+        /// </summary>
+        /// <param name="logger">Service to write log messages with.</param>
+        /// <param name="unitOfWork">Primary controller repository</param>
+        /// <param name="notificationService">Notification service to use for providing notifications</param>
+        /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
+        /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
+        public CmsWideRoleController(ILogger logger, UnitOfWork unitOfWork, INotificationService notificationService,
+            IMembershipService membershipService, IProfileService profileService)
+            :base(logger,unitOfWork,membershipService,profileService)
+        {
+        }
+
+        /// Returns a view for managing the cms-wide roles within the system
+        /// </summary>
+        /// <returns>A view for managing the cms-wide roles within the system</returns>
+        [HttpGet]
+        [ValidateAntiForgeryToken]
+        [RequireSuperUser]
+        public ActionResult Manage()
+        {
+            throw new NotImplementedException();
+        }
+
+
+
+    }
+}
