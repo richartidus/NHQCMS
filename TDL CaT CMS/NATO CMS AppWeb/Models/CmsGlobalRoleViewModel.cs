@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The global role that has been applied
         /// </summary>
-        public CmsGlobalRole Role { get; set; }
+        public GlobalRole Role { get; set; }
         
         /// <summary>
         /// The user(s) associated with the role. Depending on the AllowMultipleUsers flag, multiple users 
@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Models
         /// <param name="role">Role that the view model will store</param>
         /// <param name="user">Users that the view model will store</param>
         /// <param name="id">Id of the role that the view model will store</param>
-        public CmsGlobalRoleViewModel(CmsGlobalRole role, List<UserViewModel> users, int id = 0)
+        public CmsGlobalRoleViewModel(GlobalRole role, List<UserViewModel> users, int id = 0)
         {
             Id = id;
             Role = role;

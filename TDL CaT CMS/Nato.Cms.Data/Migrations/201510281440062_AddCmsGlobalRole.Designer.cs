@@ -13,7 +13,7 @@ namespace Nato.Cms.Data.Migrations
         
         string IMigrationMetadata.Id
         {
-            get { return "201510281234190_AddCmsGlobalRole"; }
+            get { return "201510281440062_AddCmsGlobalRole"; }
         }
         
         string IMigrationMetadata.Source

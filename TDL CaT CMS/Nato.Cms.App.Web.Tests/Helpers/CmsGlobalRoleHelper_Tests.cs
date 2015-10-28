@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         public void IsAllowedMultipleUsersIHubPublishing()
         {
             var expectedValue = true;
-            Assert.AreEqual(expectedValue, CmsGlobalRoleHelper.IsAllowedMultipleUsers(CmsGlobalRole.iHubPublishing));
+            Assert.AreEqual(expectedValue, CmsGlobalRoleHelper.IsAllowedMultipleUsers(GlobalRole.iHubPublishing));
         }
 
         /// <summary>
@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         public void IsAllowedMultipleUsersDeputyDirector()
         {
             var expectedValue = false;
-            Assert.AreEqual(expectedValue, CmsGlobalRoleHelper.IsAllowedMultipleUsers(CmsGlobalRole.DeputyDirector));
+            Assert.AreEqual(expectedValue, CmsGlobalRoleHelper.IsAllowedMultipleUsers(GlobalRole.DeputyDirector));
         }
 
         /// <summary>
@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         public void IsAllowedMultipleUsersViceChairman()
         {
             var expectedValue = false;
-            Assert.AreEqual(expectedValue, CmsGlobalRoleHelper.IsAllowedMultipleUsers(CmsGlobalRole.NationalCoViceChairman));
+            Assert.AreEqual(expectedValue, CmsGlobalRoleHelper.IsAllowedMultipleUsers(GlobalRole.NationalCoViceChairman));
         }
 
         /// <summary>
@@ -52,7 +52,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         public void IsAllowedMultipleUsersDirector()
         {
             var expectedValue = false;
-            Assert.AreEqual(expectedValue, CmsGlobalRoleHelper.IsAllowedMultipleUsers(CmsGlobalRole.Director));
+            Assert.AreEqual(expectedValue, CmsGlobalRoleHelper.IsAllowedMultipleUsers(GlobalRole.Director));
         }
     }
 

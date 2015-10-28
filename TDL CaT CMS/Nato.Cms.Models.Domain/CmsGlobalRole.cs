@@ -27,12 +27,14 @@ namespace Nato.Cms.Models.Domain
        /// <summary>
        /// Role that the user has been associated to
        /// </summary>
-       public Role Role { get; set; }
+       public GlobalRole Role { get; set; }
 
        /// <summary>
-       /// Create a new CmsWideRole
+       /// Create a new CmsWideRole, providing the user and the role that is to be associated with the user
        /// </summary>
-       public CmsGlobalRole() { }
+       /// <param name="user">User that the role is to be associated to</param>
+       /// <param name="role"></param>
+       public CmsGlobalRole(User user, Role role) { }
 
        /// <summary>
        /// Creates a new CmsWideRole, using the passed database id

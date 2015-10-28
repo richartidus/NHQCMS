@@ -895,6 +895,7 @@
     <Content Include="Views\MySubmissions\Papers\_ApprovalPending.cshtml">
       <SubType>Code</SubType>
     </Content>
+    <Content Include="Views\CmsGlobalRole\Manage.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
