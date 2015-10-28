@@ -285,24 +285,24 @@ namespace Nato.Cms.Domain.Services
         /// <summary>
         /// Checks if the user wishes to receive email notifications for the specified group
         /// </summary>
-        /// <param name="user"></param>
-        /// <param name="group"></param>
-        /// <returns></returns>
+        /// <param name="user">The user to check the email notifications of.</param>
+        /// <param name="group">The group the notification is for.</param>
+        /// <returns>True if user has email notifications enabled in the group, false otherwise.</returns>
         private bool IsRecieveEmailNotificationsOn(User user, Group group)
         {
             // default to true as fail safe.  If the user isn't part of the group send email anyway
             var emailNotificationOn = true;
-                        
+
             var groupAccountMatches =
                 m_unitOfWork.GetRepository<Account>()
                     .Get(account => account.User.Id == user.Id && account.Group.Id == group.Id);
 
             if (groupAccountMatches.Any())
             {
-                emailNotificationOn =  groupAccountMatches.First().RecieveEmailNotifications;
+                emailNotificationOn = groupAccountMatches.First().RecieveEmailNotifications;
             }
-          
-                return emailNotificationOn;
+
+            return emailNotificationOn;
         }
 
         /// <summary>
