@@ -785,7 +785,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// </summary>
         /// <param name="status">The status to find.</param>
         /// <returns>Enumerable of accounts where this user has the passed status.</returns>
-        public IEnumerable<Account> GetAccountsWithStatus(Account.AccountStatus status)
+        private IEnumerable<Account> GetAccountsWithStatus(Account.AccountStatus status)
         {
             var accountResults = m_unitOfWork.GetRepository<Account>().Get().Where(account =>
                 Equals(account.User, m_cmsUser)
@@ -797,7 +797,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <summary>
         /// Sets all accounts for the user with the status AwaitingUserCreation to Activated.
         /// </summary>
-        public void ActivateAccountsAwaitingUserCreation()
+        private void ActivateAccountsAwaitingUserCreation()
         {
             var accountsToBeActivated = GetAccountsWithStatus(Account.AccountStatus.AwaitingUserCreation);
             foreach (var account in accountsToBeActivated)
