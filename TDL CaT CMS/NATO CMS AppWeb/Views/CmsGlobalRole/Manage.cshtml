@@ -6,6 +6,9 @@
 
 <h2>@ViewBag.Title</h2>
 
+@Html.BeginForm()
+{
+
 <table class="table table-bordered table-hover table-matrix sortable-table">
     <thead>
         <tr>
@@ -20,12 +23,27 @@
         <tr>
             <td>
                 @Html.DisplayFor(m => role.Role)
-                    </td>
-                    <td>
-                        @Html.TextBoxFor(m => role.Users.First().FirstName)
-                    </td>
-                </tr>
+            </td>
+            @if (role.AllowMultipeUsers == false)
+            {
+                <td>
+                    @Html.TextBoxFor(m => role.Users.First().FirstName, new { @class = "form-control" })
+                </td>
+            }
+            else
+            {
+                <td>
+                    @foreach (var user in role.Users)
+                    {
+                        if (user != null)
+                        {
+                            <b>@user.FirstName @user.LastName</b><br />
+                        }
+                    }
+                </td>
+            }
+        </tr>
     }
 </table>
-
-
+<p><input type="submit" class="btn btn-primary" value="Save" /></p>
+}
