@@ -1092,6 +1092,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="membershipService">The service to use for working with ASP.NET membership data.</param>
         /// <param name="profileService">The service to use for working with ASP.NET profile data.</param>
         /// <param name="unitOfWork">The unit of work to use for database operations.</param>
+        /// <param name="logger">Logger to write log messages to.</param>
         /// <returns>SystemUser for the passed SharePoint user.</returns>
         /// <exception cref="EntityNotFoundException">Thrown if user does not exist in the CMS database.</exception>
         public static SystemUser GetUserBySharePointUser(SpUser sharePointUser,
