@@ -13,6 +13,6 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// List of Roles that are to be managed
         /// </summary>
-        List<CmsGlobalRoleViewModel> Roles { get; set; }
+        public List<CmsGlobalRoleViewModel> Roles { get; set; }
     }
 }
