@@ -195,8 +195,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             GetRepository<Paper>().Save(paper);
 
-            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, revision, paperCreator.GenerateDocumentStream(), GetRepository<FileType>().GetDocx());
-            sharePointDraftCreator.SaveDraft();
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+            sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateDocumentStream(), GetRepository<FileType>().GetDocx());
 
             return paper.Id;
         }
@@ -245,8 +245,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             GetRepository<ChangeProposal>().Save(changeProposal);
 
-            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, revision, changeProposalCreator.GenerateDocumentStream(), GetRepository<FileType>().GetDocx());
-            sharePointDraftCreator.SaveDraft();
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+            sharePointDraftCreator.SaveDraft(revision, changeProposalCreator.GenerateDocumentStream(), GetRepository<FileType>().GetDocx());
 
             return changeProposal.Id;
         }
@@ -510,8 +510,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             GetRepository<ChangeProposal>().Save(changeProposal);
 
-            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, commentSheetRevision, documentCreator.GenerateDocumentStream(), docxFileType);
-            sharePointDraftCreator.SaveDraft();
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+            sharePointDraftCreator.SaveDraft(commentSheetRevision, documentCreator.GenerateDocumentStream(), docxFileType);
 
             return commentSheet.Id;
         }
@@ -567,8 +567,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             GetRepository<ChangeProposalGroupBase>().Save(multiGroupBase);
 
-            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, commentSheetRevision, documentCreator.GenerateDocumentStream(), docxFileType);
-            sharePointDraftCreator.SaveDraft();
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+            sharePointDraftCreator.SaveDraft(commentSheetRevision, documentCreator.GenerateDocumentStream(), docxFileType);
 
             return commentSheet.Id;
         }

@@ -173,7 +173,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var groupDraftLibraryTitle = string.Format("{0} Drafts", revision.Document.SubmittedTo().Name);
             var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(groupDraftLibraryTitle);
 
-            var draftFileName = revision.File.FullFileName;
+            var draftFileName = SharePointHelper.GetUrlOfString(revision.File.FullFileName);
             if (revision.Status == RevisionStatus.Approved)
             {
                 var draftFiles = GetFilesFromLibraryList(documentOwnerWeb, groupDraftLibraryUrl);
@@ -472,8 +472,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         private void CheckInNewDraftFile(Revision draftRevision, Stream fileStream, FileType fileType, string checkInComment)
         {
-            var sharePointDraftCreator = new SharePointDraftCreator(m_context, draftRevision, fileStream, fileType);
-            sharePointDraftCreator.SaveDraftAndCheckIn(checkInComment);
+            var sharePointDraftCreator = new SharePointDraftCreator(m_context);
+            sharePointDraftCreator.SaveDraftAndCheckIn(checkInComment, draftRevision, fileStream, fileType);
         }
 
         private void CheckInExistingDraftFile(SharePointFile file, Revision draftRevision, Stream fileStream, string checkInComment)

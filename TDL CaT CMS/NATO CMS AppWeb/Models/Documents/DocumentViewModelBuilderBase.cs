@@ -496,7 +496,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             m_ViewModel.IsCollaborator = UserIsCollaborator();
             m_ViewModel.IsFromOriginator = m_User.CmsUser.GetParticipatingEntity().Id == m_Document.Originator.Id;
-            m_ViewModel.IsGroupManager = !m_User.GetGroupsWithRole(Role.GroupManager).Contains(m_latestRevision.Meeting.Group);
+            m_ViewModel.IsGroupManager = m_User.GetGroupsWithRole(Role.GroupManager).Contains(m_latestRevision.Meeting.Group);
         }
 
         /// <summary>
