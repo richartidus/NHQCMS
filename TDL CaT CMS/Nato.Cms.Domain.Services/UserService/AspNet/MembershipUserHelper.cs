@@ -1,5 +1,4 @@
 using System;
-using System.Text.RegularExpressions;
 using System.Web.Security;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -13,11 +12,6 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet
     /// </summary>
     public static class MembershipUserHelper
     {
-        /// <summary>
-        /// Regex to check if user name contains any invalid characters.
-        /// </summary>
-        private const string ALLOWED_USERNAME_REGEX = "[^a-zA-Z]";
-
         /// <summary>
         /// Creates a new user in ASP.NET Membership (incl. SharePoint & Extranet) using an existing user from the CMS database.
         /// </summary>
@@ -37,59 +31,8 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet
                 membershipService.DeleteUser(cmsUser.Email);
                 throw new MembershipCreateUserException("Provider user key was not set.");
             }
-            
+
             return membershipUser;
-        }
-
-        /// <summary>
-        /// Converts a users last & first name into a unique user name with only valid characters in it.
-        /// </summary>
-        /// <param name="lastName">The last name of the user.</param>
-        /// <param name="firstName">The first name of the user.</param>
-        /// <param name="membershipService">The IMembershipService to use for working with ASP.NET membership data.</param>
-        /// <returns>User name in the format [Last Name][FirstInitial][Unique 2 digit number] (e.g. Newman Ben -> NewmanB01).</returns>
-        public static string GetUniqueUsername(string lastName, string firstName, IMembershipService membershipService)
-        {
-            var regex = new Regex(ALLOWED_USERNAME_REGEX);
-
-            //Escape last name
-            var escapedLastName = regex.Replace(lastName, "");
-            if (escapedLastName == string.Empty)
-            {
-                throw new ArgumentException("Last name does not contain any alphabetical characters.");
-            }
-
-            //Check first initial is letter
-            if (regex.IsMatch(firstName.Substring(0, 1)))
-            {
-                throw new ArgumentException("First name can only start with an alphabetical character.");
-            }
-
-            var baseUserName = escapedLastName + firstName.Substring(0, 1).ToUpper();
-
-            //Search for a unique user name by incrementing number and checking if user exists.
-            var nameIsUnique = false;
-            var uniqueNumber = 1;
-            var userName = string.Empty;
-            while (!nameIsUnique)
-            {
-                userName = string.Format(baseUserName + "{0:D2}", uniqueNumber);
-
-                if (membershipService.GetUser(userName) == null)
-                {
-                    nameIsUnique = true;
-                }
-                else
-                {
-                    uniqueNumber++;
-                    if (uniqueNumber > 99)
-                    {
-                        throw new Exception("More than 99 users with the same name exist in the system.");
-                    }
-                }
-            }
-
-            return userName;
         }
 
         /// <summary>
