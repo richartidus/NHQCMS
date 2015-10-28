@@ -29,7 +29,7 @@
         </table>
         
         <div class="pull-right">
-            @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-default" })
+            @Html.ActionLink("Cancel", "Index", new { @id = Model.ConfigurationItemId }, new { @class = "btn btn-default" })
             <button type="submit" class="btn btn-danger">Delete</button>
         </div>
     }
