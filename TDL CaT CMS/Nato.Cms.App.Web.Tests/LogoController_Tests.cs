@@ -44,11 +44,12 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         /// <param name="stream"></param>
         /// <returns></returns>
-        private static Mock<HttpPostedFileBase> MockPostedFile(MemoryStream stream, string imageType)
+        private static Mock<HttpPostedFileBase> MockPostedFile(MemoryStream stream, string imageType, string fileName)
         {
             var mockPostedFile = new Mock<HttpPostedFileBase>();
             mockPostedFile.Setup(file => file.ContentType).Returns(imageType);
             mockPostedFile.Setup(file => file.InputStream).Returns(stream);
+            mockPostedFile.Setup(file => file.FileName).Returns(fileName);
             return mockPostedFile;
         }
 
@@ -88,7 +89,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var stream = GetImageMemoryStream(800, ImageFormat.Png);
 
-            var mockPostedFile = MockPostedFile(stream, "image/png");
+            var mockPostedFile = MockPostedFile(stream, "image/png", new string('*', 99));
 
             JsonResult controllerResult = GetController().Save(mockPostedFile.Object);
 
@@ -106,9 +107,9 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Save_InvalidImageType_ReturnsError()
         {
-            var stream = GetImageMemoryStream(800, ImageFormat.Tiff);
+            var stream = GetImageMemoryStream(800, ImageFormat.Png);
 
-            var mockPostedFile = MockPostedFile(stream, "image/png");
+            var mockPostedFile = MockPostedFile(stream, "invalid file type", new string('*', 99));
 
             JsonResult controllerResult = GetController().Save(mockPostedFile.Object);
 
@@ -125,7 +126,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Save_ValidImageTypes_ReturnSuccess()
         {
-            var stream = GetImageMemoryStream(800, ImageFormat.Tiff);
+            var stream = GetImageMemoryStream(800, ImageFormat.Png);
 
             var listOfAcceptableFileTypes = new List<string>
             {
@@ -137,7 +138,7 @@ namespace Nato.Cms.App.Web.Tests
 
             foreach (var fileType in listOfAcceptableFileTypes)
             {
-                var mockPostedFile = MockPostedFile(stream, fileType);
+                var mockPostedFile = MockPostedFile(stream, fileType, new string('*', 99));
                 JsonResult controllerResult = GetController().Save(mockPostedFile.Object);
                 var actual = serializer.Serialize(controllerResult.Data);
                 Assert.AreEqual("{\"Success\":true}", actual);
@@ -146,10 +147,23 @@ namespace Nato.Cms.App.Web.Tests
             stream.Dispose();
         }
 
+        /// <summary>
+        /// Do not allow file names that are longer than 100 characters long
+        /// </summary>
         [TestMethod]
         public void Save_InvalidFileSize_ReturnsError()
         {
-            
+            var stream = GetImageMemoryStream(800, ImageFormat.Png);
+
+            var mockPostedFile = MockPostedFile(stream, "image/png", new string('*', 100));
+
+            var controllerResult = GetController().Save(mockPostedFile.Object);
+
+            var actual = serializer.Serialize(controllerResult.Data);
+
+            Assert.AreEqual("{\"Success\":false}", actual);
+
+            stream.Dispose();
         }
     }
 }

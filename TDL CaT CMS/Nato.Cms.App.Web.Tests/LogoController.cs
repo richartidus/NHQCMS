@@ -16,7 +16,8 @@ namespace Nato.Cms.App.Web.Tests
     class LogoController : CmsController
     {
         public LogoController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService,
-            IProfileService profileService) : base(logger, unitOfWork, membershipService, profileService) { }
+            IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         public JsonResult Save(HttpPostedFileBase image)
         {
@@ -28,9 +29,11 @@ namespace Nato.Cms.App.Web.Tests
                 "image/png"
             };
 
-            if (image.InputStream != null && listOfAcceptableFileTypes.Contains(image.ContentType))
-            return Json(new { Success = true });
-                return Json(new { Success = false });
+            if (image.InputStream != null
+                && listOfAcceptableFileTypes.Contains(image.ContentType)
+                && image.FileName.Length < 100)
+                return Json(new { Success = true });
+            return Json(new { Success = false });
         }
     }
 }
