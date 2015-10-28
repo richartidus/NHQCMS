@@ -30,7 +30,7 @@
 //            List<Paragraph> meetingActionParagraphs = new List<Paragraph>();
 
 //            Paragraph meetingActionParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(meetingAction.Description, 
-//.MeetingActionStyleId);
+//.ExistingAgendaItemStyleId);
 //            List<Paragraph> actionDetails = null;
 
 //            //add action items

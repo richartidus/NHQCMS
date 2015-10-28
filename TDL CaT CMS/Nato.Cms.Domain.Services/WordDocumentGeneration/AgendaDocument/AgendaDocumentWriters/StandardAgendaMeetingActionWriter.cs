@@ -26,7 +26,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
             }
             else
             {
-                meetingActionParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(meetingAction.Description, AgendaDocumentStyleInformation.MeetingActionStyleId);                
+                meetingActionParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(meetingAction.Description, AgendaDocumentStyleInformation.ExistingAgendaItemStyleId);                
             }
 
             meetingActionParagraphs.Add(meetingActionParagraph);

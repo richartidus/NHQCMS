@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
             }
             else
             {
-                agendaItemParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(actionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber + " " + actionItem.Description, AgendaDocumentStyleInformation.MeetingActionStyleId);
+                agendaItemParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(actionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber + " " + actionItem.Description, AgendaDocumentStyleInformation.ExistingAgendaItemStyleId);
             }
             
             agendaItemParagraphs.Add(agendaItemParagraph);

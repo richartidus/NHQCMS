@@ -28,7 +28,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                         meetingActionItem.Meeting.Group.Name + " " +
                         meetingActionItem.Description + " " +
                         meetingActionItem.IntroducedAtMeeting.Number + "/" + meetingActionItem.ActionItem.ActionItemNumber,
-                        AgendaDocumentStyleInformation.MeetingActionStyleId));
+                        AgendaDocumentStyleInformation.ExistingAgendaItemStyleId));
             }
             return returnValue;
         }

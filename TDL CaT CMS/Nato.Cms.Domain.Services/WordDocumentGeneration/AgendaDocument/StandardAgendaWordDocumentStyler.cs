@@ -103,7 +103,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
             newReferenceStyle.StyleId = AgendaDocumentStyleInformation.NewAgendaItemStyleId;
             newReferenceStyle.StyleName = new StyleName { Val = "New Agenda Style" };
-            newReferenceStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.MeetingActionStyleId };
+            newReferenceStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.ExistingAgendaItemStyleId };
 
             //add bold property
             newReferenceStyle.StyleRunProperties = new StyleRunProperties();
@@ -125,7 +125,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <returns></returns>
         private Style CreateMeetingActionStyle()
         {
-            Style meetingActionStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.ActionItemLevelIndex, AgendaDocumentStyleInformation.MeetingActionStyleId, "Meeting Action Style", "Arial", "22", 1.25, 0.1, 0.1);
+            Style meetingActionStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.ActionItemLevelIndex, AgendaDocumentStyleInformation.ExistingAgendaItemStyleId, "Meeting Action Style", "Arial", "22", 1.25, 0.1, 0.1);
             return meetingActionStyle;
         }
 
