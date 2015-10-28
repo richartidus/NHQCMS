@@ -196,7 +196,27 @@ namespace Nato.Cms.Domain.Services
             var draftUsers = usersInGroup.Where(user =>
                 user.GetParticipatingEntity().Id == draftRevision.Document.Originator.Id).ToList();
 
+            //Add any draft collaborators on the document.
+            draftUsers.AddRange(GetDraftCollaborators(draftRevision));
+
             return draftUsers;
+        }
+
+        /// <summary>
+        /// Gets the collaborators associated with a revision if there is an active collaboration.
+        /// </summary>
+        /// <param name="draftRevision">The draft revision to get collaborators of.</param>
+        /// <returns>Enumerable of users that are collaborators, or empty enumerable if there is no active collaboration.</returns>
+        private static IEnumerable<User> GetDraftCollaborators(Revision draftRevision)
+        {
+            var collaborators = default(IEnumerable<User>);
+
+            if (draftRevision.ActiveCollaboration != null)
+            {
+                collaborators = draftRevision.ActiveCollaboration.Collaborators.Select(collaborator => collaborator.User);
+            }
+
+            return collaborators;
         }
 
         /// <summary>
