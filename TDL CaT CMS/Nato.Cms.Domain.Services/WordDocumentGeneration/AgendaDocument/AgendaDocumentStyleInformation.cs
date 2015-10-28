@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
         public const string ListItemStyleId = "ListItemStyle";
 
-        public const string NewAgendaReferenceStyleId = "NewAgendaReferenceStyle";
+        public const string FreeTextId = "FreeText";
 
         /// <summary>
         /// The ID for the abstract numbering object for the word document
@@ -41,6 +41,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         public const int ReferenceLevelIndex = 2;
 
         public const int ActionItemLevelIndex = 3;
+        
+        public const string NewAgendaReferenceStyleId = "NewAgendaReferenceStyle";
 
         public const string AgendaReferenceHyperLinkStyleID = "AgendaReferenceHyperLinkStyle";
 

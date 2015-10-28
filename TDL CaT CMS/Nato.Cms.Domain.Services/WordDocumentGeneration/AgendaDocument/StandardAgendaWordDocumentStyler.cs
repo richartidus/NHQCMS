@@ -26,7 +26,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             wordDocument.AppendStyle(CreateAgendaReferenceStyle());
             wordDocument.AppendStyle(CreateNewAgendaReferenceStyle());
             wordDocument.AppendStyle(CreateNewAgendaStyle());
-
+            wordDocument.AppendStyle(CreateFreeTextStyle());
         }
 
 
@@ -67,6 +67,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         {
             Style agendaItemStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.AgendaItemLevelIndex, AgendaDocumentStyleInformation.AgendaItemStyleId, "Agenda Item Style", "Arial", "24", 1, 0.5, 0.1);
             agendaItemStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
+            return agendaItemStyle;
+        }
+
+        private Style CreateFreeTextStyle()
+        {
+            Style agendaItemStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.ActionItemLevelIndex, AgendaDocumentStyleInformation.FreeTextId, "Agenda Item Style", "Arial", "18", 1, 0.0, 0.3);
+            agendaItemStyle.StyleRunProperties.Color = new Color { Val = "0000ff" };
+            agendaItemStyle.StyleRunProperties.AppendChild<Italic>(new Italic());
             return agendaItemStyle;
         }
 

@@ -18,7 +18,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                     AgendaDocumentStyleInformation.NewAgendaItemStyleId));
                 if (!string.IsNullOrEmpty(reportAction.FreeText))
                 {
-                    returnValue.Add(WordprocessingMLHelper.QuickParagraphCreate(reportAction.FreeText));
+                    returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAction.FreeText, AgendaDocumentStyleInformation.FreeTextId));
                 }
 
             }
@@ -28,7 +28,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                     AgendaDocumentStyleInformation.ExistingAgendaItemStyleId));
                 if (!string.IsNullOrEmpty(reportAction.FreeText))
                 {
-                    returnValue.Add(WordprocessingMLHelper.QuickParagraphCreate(reportAction.FreeText));
+                    returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAction.FreeText, AgendaDocumentStyleInformation.FreeTextId));
                 }
             }
             return returnValue;

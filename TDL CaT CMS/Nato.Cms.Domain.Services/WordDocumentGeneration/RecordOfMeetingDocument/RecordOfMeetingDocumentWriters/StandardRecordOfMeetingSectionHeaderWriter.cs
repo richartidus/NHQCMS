@@ -16,8 +16,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             agendaItemParagraphs.Add(agendaItemParagraph);
             if (!string.IsNullOrEmpty(reportSectionHeader.FreeText))
             {
-                Paragraph freetext = WordprocessingMLHelper.QuickParagraphCreate(reportSectionHeader.FreeText);
-                agendaItemParagraphs.Add(freetext);
+                agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportSectionHeader.FreeText, AgendaDocumentStyleInformation.FreeTextId));
+
             }
             return agendaItemParagraphs;
         }
