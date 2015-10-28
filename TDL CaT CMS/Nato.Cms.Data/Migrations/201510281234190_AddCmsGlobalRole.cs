@@ -3,12 +3,12 @@ namespace Nato.Cms.Data.Migrations
     using System;
     using System.Data.Entity.Migrations;
     
-    public partial class AddCmsWideRole : DbMigration
+    public partial class AddCmsGlobalRole : DbMigration
     {
         public override void Up()
         {
             CreateTable(
-                "dbo.CmsWideRole",
+                "dbo.CmsGlobalRole",
                 c => new
                     {
                         Id = c.Int(nullable: false, identity: true),
@@ -24,9 +24,9 @@ namespace Nato.Cms.Data.Migrations
         
         public override void Down()
         {
-            DropForeignKey("dbo.CmsWideRole", "UserId", "dbo.User");
-            DropIndex("dbo.CmsWideRole", "ix_cmswiderole_user_role_unique");
-            DropTable("dbo.CmsWideRole");
+            DropForeignKey("dbo.CmsGlobalRole", "UserId", "dbo.User");
+            DropIndex("dbo.CmsGlobalRole", "ix_cmswiderole_user_role_unique");
+            DropTable("dbo.CmsGlobalRole");
         }
     }
 }

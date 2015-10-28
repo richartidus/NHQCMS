@@ -7,13 +7,13 @@ namespace Nato.Cms.Data.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.1-30610")]
-    public sealed partial class AddCmsWideRole : IMigrationMetadata
+    public sealed partial class AddCmsGlobalRole : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddCmsWideRole));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AddCmsGlobalRole));
         
         string IMigrationMetadata.Id
         {
-            get { return "201510281202146_AddCmsWideRole"; }
+            get { return "201510281234190_AddCmsGlobalRole"; }
         }
         
         string IMigrationMetadata.Source
