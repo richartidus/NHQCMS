@@ -886,15 +886,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// Checks if the user already has login credentials (an ASP.NET Membership account).
-        /// </summary>
-        /// <returns>True if user has login credentials, false otherwise.</returns>
-        public bool HasLoginCredentials()
-        {
-            return m_membershipUser != null;
-        }
-
-        /// <summary>
         /// Creates an ASP.NET MembershipUser using the existing CMS user model. If MembershipUser already exists does nothing.
         /// Creation token is also cleared and any accounts awaiting user creation are changed to Activated.
         /// </summary>
