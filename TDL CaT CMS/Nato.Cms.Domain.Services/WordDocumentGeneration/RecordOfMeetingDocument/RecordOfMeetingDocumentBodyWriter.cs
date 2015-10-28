@@ -148,8 +148,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// <param name="meetingActionItems"></param>
         private void WriteMeetingActionItem(IEnumerable<MeetingActionItem> meetingActionItems)
         {
-            var meetingActionItemHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("ACTION ITEMS:");
-            m_wordDocument.AppendParagraph(meetingActionItemHeadingParagraph);
             foreach (var meetingActionItem in meetingActionItems)
             {
                 var paragraphs = m_meetingActionItemWriter.WriteParagraph(meetingActionItem);

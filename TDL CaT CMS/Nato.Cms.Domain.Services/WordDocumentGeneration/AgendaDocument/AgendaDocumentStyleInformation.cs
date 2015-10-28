@@ -46,5 +46,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
         public const string NewAgendaReferenceHyperLinkStyleID = "NewAgendaReferenceHyperLinkStyle";
 
+        public const string NewAgendaItemStyleId = "NewAgendaItemStyle";
+
+        public const string NewMeetingActionStyleId = "NewMeetingActionStyle";
+
     }
 }

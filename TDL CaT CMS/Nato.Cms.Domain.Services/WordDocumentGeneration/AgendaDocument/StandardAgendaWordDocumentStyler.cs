@@ -96,6 +96,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             return newReferenceStyle;
         }
 
+
+
         private Style CreateBaseAgendaReferenceStyle(string referenceStyleID, string referenceStyleName)
         {
             Style referenceBaseStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.ReferenceLevelIndex, referenceStyleID, referenceStyleName, "Arial", "22", 1.25, 0.1, 0.1);

@@ -29,7 +29,8 @@
 //        {
 //            List<Paragraph> meetingActionParagraphs = new List<Paragraph>();
 
-//            Paragraph meetingActionParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(meetingAction.Description, AgendaDocumentStyleInformation.MeetingActionStyleId);
+//            Paragraph meetingActionParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(meetingAction.Description, 
+//.MeetingActionStyleId);
 //            List<Paragraph> actionDetails = null;
 
 //            //add action items
@@ -144,7 +145,3 @@
 //        }
 //    }
 //}
-
-namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters
-{
-}

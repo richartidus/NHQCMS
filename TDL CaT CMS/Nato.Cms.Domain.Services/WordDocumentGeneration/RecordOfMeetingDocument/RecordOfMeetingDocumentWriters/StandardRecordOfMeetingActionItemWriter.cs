@@ -16,14 +16,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             {
                 returnValue.Add(
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                        meetingActionItem.Meeting.Number + "/" + meetingActionItem.ActionItem.ActionItemNumber + " " +
-                        meetingActionItem.Description, AgendaDocumentStyleInformation.NewAgendaReferenceStyleId));
+                        "New " + meetingActionItem.Meeting.Group.Name + " " +
+                        meetingActionItem.Description, AgendaDocumentStyleInformation.NewMeetingActionStyleId));
             }
             else
             {
                 returnValue.Add(
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                        meetingActionItem.Meeting.Number + "/" + meetingActionItem.ActionItem.ActionItemNumber + " " +
+                        meetingActionItem.Meeting.Group.Name + " " +
                         meetingActionItem.Description, AgendaDocumentStyleInformation.MeetingActionStyleId));
             }
             return returnValue;
