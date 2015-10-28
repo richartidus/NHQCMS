@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Models
         /// The user(s) associated with the role. Depending on the AllowMultipleUsers flag, multiple users 
         /// may or may not be allowed.
         /// </summary>
-        public List<User> Users{ get; set; }
+        public User User{ get; set; }
         
         /// <summary>
         /// Boolean value indicating whether multiple users can be associated with this role

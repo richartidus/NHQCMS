@@ -1,3 +1,4 @@
+@using Nato.Cms.Models.Domain.Enums;
 @model Nato.Cms.App.Web.Models.CmsGlobalRoleManageViewModel
 
 @{
@@ -7,8 +8,6 @@
 <h2>@ViewBag.Title</h2>
 
 @Html.BeginForm()
-{
-
 <table class="table table-bordered table-hover table-matrix sortable-table">
     <thead>
         <tr>
@@ -16,34 +15,46 @@
             <th>User(s)</th>
         </tr>
     </thead>
-
-
     @foreach (var role in Model.Roles)
     {
+        if (role.Role == GlobalRole.DeputyDirector)
+        {
+            <tr>
+                <td>
+                    Deputy Director
+                </td>
+                <td>
+                    @Html.TextBoxFor(m => role.User, new { @class = "form-control" })
+                </td>
+            </tr>
+        }
+        
+        if (role.Role == GlobalRole.Director)
+        {
+            <tr>
+                <td>
+                    Director
+                </td>
+                <td>
+                    @Html.TextBoxFor(m => role.User, new { @class = "form-control" })
+                </td>
+            </tr>
+        }
+        
+        if(role.Role == GlobalRole.NationalCoViceChairman)
+        { 
         <tr>
             <td>
-                @Html.DisplayFor(m => role.Role)
+                National Co Voice Chairman
             </td>
-            @if (role.AllowMultipeUsers == false)
-            {
-                <td>
-                    @Html.TextBoxFor(m => role.Users.First().FirstName, new { @class = "form-control" })
-                </td>
-            }
-            else
-            {
-                <td>
-                    @foreach (var user in role.Users)
-                    {
-                        if (user != null)
-                        {
-                            <b>@user.FirstName @user.LastName</b><br />
-                        }
-                    }
-                </td>
-            }
+            <td>
+
+                @Html.TextBoxFor(m => role.User, new { @class = "form-control" })
+            </td>
         </tr>
+        }
+        
+
     }
 </table>
 <p><input type="submit" class="btn btn-primary" value="Save" /></p>
-}

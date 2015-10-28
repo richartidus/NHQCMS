@@ -47,6 +47,13 @@ namespace Nato.Cms.App.Web.Controllers
             return View(viewModel);
         }
 
+        [HttpPost]
+        [RequireSuperUser]
+        public ActionResult Manage(CmsGlobalRoleManageViewModel viewModel)
+        {
+            return default(ActionResult);
+        }
+
         /// <summary>
         /// Convert a list of roles to a manage view model
         /// </summary>
@@ -57,10 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
             var converter = new CmsGlobalRoleConverter();
             var globalRoles = GetRepository<CmsGlobalRole>().Get();
             var models = converter.ToViewModels(globalRoles);
-            var manageViewModel = new CmsGlobalRoleManageViewModel()
-            {
-                Roles = models.ToList()
-            };
+            var manageViewModel = new CmsGlobalRoleManageViewModel() { Roles = models.ToList() };
 
             return manageViewModel;
         }

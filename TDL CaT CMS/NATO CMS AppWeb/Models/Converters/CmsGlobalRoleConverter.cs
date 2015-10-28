@@ -22,9 +22,8 @@ namespace Nato.Cms.App.Web.Models.Converters
             var viewModel = new CmsGlobalRoleViewModel(role.Id)
             {
                 Role = role.Role,
-                Users = new List<User>()
+                User = role.User
             };
-            viewModel.Users.Add(role.User);
             return viewModel;
         }
 
