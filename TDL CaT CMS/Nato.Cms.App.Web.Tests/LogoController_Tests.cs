@@ -53,5 +53,24 @@ namespace Nato.Cms.App.Web.Tests
             Assert.AreEqual("{\"Success\":false}", actual);
         }
 
+        /// <summary>
+        /// Ensure that a valid post returns success = true
+        /// </summary>
+        [TestMethod]
+        public void Save_SavesSuccessfully_ReturnsSuccess()
+        {
+            var stream = GetImageMemoryStream(800, ImageFormat.Png);
+
+            var mockPostedFile = new Mock<HttpPostedFileBase>();
+            mockPostedFile.Setup(file => file.ContentType).Returns("image/png");
+            mockPostedFile.Setup(file => file.InputStream).Returns(stream);
+
+            JsonResult controllerResult = GetController().Save(mockPostedFile.Object);
+
+            var actual = serializer.Serialize(controllerResult.Data);
+
+            Assert.AreEqual("{\"Success\":true}", actual);
+        }
+
     }
 }

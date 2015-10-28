@@ -19,7 +19,9 @@ namespace Nato.Cms.App.Web.Tests
 
         public JsonResult Save(HttpPostedFileBase image)
         {
+            if (image.InputStream == null)
             return Json(new { Success = false });
+                return Json(new { Success = true });                
         }
     }
 }
