@@ -1015,7 +1015,7 @@ namespace Nato.Cms.Domain.Services.UserService
             if (user.AspNetMembershipId != null)
             {
                 membershipUser = membershipService.GetUser(user.AspNetMembershipId);
-            }    
+            }
 
             UserProfile profile = null;
             if (membershipUser != null)
@@ -1054,7 +1054,7 @@ namespace Nato.Cms.Domain.Services.UserService
         {
             var currentMembershipUser = GetCurrentMembershipUser(membershipService);
             var currentProfile = GetProfileForMembershipUser(profileService, currentMembershipUser);
-            
+
             var currentCmsUser = GetCmsUserByMembershipUser(unitOfWork.GetRepository<User>(), currentMembershipUser);
             if (currentCmsUser == null)
             {
@@ -1153,7 +1153,7 @@ namespace Nato.Cms.Domain.Services.UserService
         private static MembershipUser GetCurrentMembershipUser(IMembershipService membershipService)
         {
             var currentUser = membershipService.GetUser();
-            
+
             if (currentUser == null)
             {
                 throw new UserNotLoggedInException("Cannot get the current user when no user is logged in.");
