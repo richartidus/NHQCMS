@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -63,6 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             return manageViewModel;
         }
+
 
     }
 }

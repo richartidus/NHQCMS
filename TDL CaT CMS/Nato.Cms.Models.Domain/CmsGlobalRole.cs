@@ -22,7 +22,7 @@ namespace Nato.Cms.Models.Domain
        /// <summary>
        /// ID of the user account that has been associated for the role. Used by EF for navigation.
        /// </summary>
-       public int UserId { get; set; }
+       public int? UserId { get; set; }
 
        /// <summary>
        /// Role that the user has been associated to

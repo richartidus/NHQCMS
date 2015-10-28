@@ -17,6 +17,9 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             ToTable("CmsGlobalRole");
             HasKey(role => role.Id);
 
+            Property(role => role.UserId)
+                .IsOptional();
+
             Property(role => role.Role)
                 .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("ix_cmswiderole_user_role_unique", 1) { IsUnique = true }));
 

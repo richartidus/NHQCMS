@@ -747,9 +747,9 @@
     <Compile Include="Migrations\201510151534189_AddEndDateToDocumentCollaboration.Designer.cs">
       <DependentUpon>201510151534189_AddEndDateToDocumentCollaboration.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201510281440062_AddCmsGlobalRole.cs" />
-    <Compile Include="Migrations\201510281440062_AddCmsGlobalRole.Designer.cs">
-      <DependentUpon>201510281440062_AddCmsGlobalRole.cs</DependentUpon>
+    <Compile Include="Migrations\201510281557467_AddCmsGlobalRole.cs" />
+    <Compile Include="Migrations\201510281557467_AddCmsGlobalRole.Designer.cs">
+      <DependentUpon>201510281557467_AddCmsGlobalRole.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -1463,8 +1463,8 @@
     <EmbeddedResource Include="Migrations\201510151534189_AddEndDateToDocumentCollaboration.resx">
       <DependentUpon>201510151534189_AddEndDateToDocumentCollaboration.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201510281440062_AddCmsGlobalRole.resx">
-      <DependentUpon>201510281440062_AddCmsGlobalRole.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201510281557467_AddCmsGlobalRole.resx">
+      <DependentUpon>201510281557467_AddCmsGlobalRole.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
