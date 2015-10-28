@@ -1,14 +1,57 @@
 using System;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Web;
+using System.Web.Mvc;
+using System.Web.Script.Serialization;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.App.Web.Tests.Helpers;
+using Nato.Cms.Common.Logging;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.App.Web.Tests
 {
+    /// <summary>
+    /// Unit Tests for <see cref="LogoController"/>
+    /// </summary>
     [TestClass]
     public class LogoController_Tests
     {
-        [TestMethod]
-        public void TestMethod1()
+        /// <summary>
+        /// Use for converting JSON to string
+        /// </summary>
+        private JavaScriptSerializer serializer = new JavaScriptSerializer();
+
+        /// <summary>
+        /// Returns a Logo Controller for use in testing
+        /// </summary>
+        /// <returns></returns>
+        private LogoController GetController()
         {
+            var unitOfWorkMock = MockPermissionObjectsHelper.GetMockUnitOfWork();
+            unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
+            unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockDataLinkSetup().Object);
+            var controller = new LogoController(MockObject.Get<ILogger>(), unitOfWorkMock.Object, MockPermissionObjectsHelper.GetMockMembershipService().Object, MockObject.Get<IProfileService>());
+            return controller;
         }
+
+        /// <summary>
+        /// Ensure that an empty image file is rejected resulting in an error being returned
+        /// </summary>
+        [TestMethod]
+        public void Save_ChecksForEmptyImage_ReturnsError()
+        {
+            var mockPostedFile = new Mock<HttpPostedFileBase>();
+
+            JsonResult controllerResult = GetController().Save(mockPostedFile.Object);
+
+            var actual = serializer.Serialize(controllerResult.Data);
+
+            Assert.AreEqual("{\"Success\":false}", actual);
+        }
+
     }
 }

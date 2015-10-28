@@ -1,8 +1,6 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Web;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -11,10 +9,17 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 
 namespace Nato.Cms.App.Web.Tests
 {
+    /// <summary>
+    /// Responsible for uploading and fetching <see cref="Group"/> logos
+    /// </summary>
     class LogoController : CmsController
     {
-        public LogoController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService) : base(logger, unitOfWork, membershipService, profileService)
+        public LogoController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService,
+            IProfileService profileService) : base(logger, unitOfWork, membershipService, profileService) { }
+
+        public JsonResult Save(HttpPostedFileBase image)
         {
+            return Json(new { Success = false });
         }
     }
 }
