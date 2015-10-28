@@ -26,6 +26,19 @@ namespace Nato.Cms.App.Web.Tests
         private JavaScriptSerializer serializer = new JavaScriptSerializer();
 
         /// <summary>
+        /// Get an image as a byte array
+        /// </summary>
+        /// <param name="size">width and height of the image</param>
+        /// <returns>Returns an image</returns>
+        private MemoryStream GetImageMemoryStream(int size, ImageFormat format)
+        {
+            var image = new Bitmap(size, size);
+            var memoryStream = new MemoryStream();
+            image.Save(memoryStream, format);
+            return memoryStream;
+        }
+
+        /// <summary>
         /// Returns a Logo Controller for use in testing
         /// </summary>
         /// <returns></returns>
@@ -71,6 +84,7 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.AreEqual("{\"Success\":true}", actual);
         }
+
 
     }
 }
