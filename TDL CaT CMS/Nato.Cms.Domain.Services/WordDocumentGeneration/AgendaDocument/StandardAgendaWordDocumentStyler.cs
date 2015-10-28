@@ -25,6 +25,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             wordDocument.AppendStyle(CreateMeetingActionStyle());
             wordDocument.AppendStyle(CreateAgendaReferenceStyle());
             wordDocument.AppendStyle(CreateNewAgendaReferenceStyle());
+            wordDocument.AppendStyle(CreateNewAgendaStyle());
 
         }
 
@@ -87,7 +88,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             Style newReferenceStyle = new Style();
 
             newReferenceStyle.StyleId = AgendaDocumentStyleInformation.NewAgendaReferenceStyleId;
-            newReferenceStyle.StyleName = new StyleName { Val = "New Agenda Reference Stlye" };
+            newReferenceStyle.StyleName = new StyleName { Val = "New Agenda Reference Style" };
             newReferenceStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.AgendaReferenceStyleId };
 
             //add bold property
@@ -96,7 +97,19 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             return newReferenceStyle;
         }
 
+        private Style CreateNewAgendaStyle()
+        {
+            Style newReferenceStyle = new Style();
 
+            newReferenceStyle.StyleId = AgendaDocumentStyleInformation.NewAgendaItemStyleId;
+            newReferenceStyle.StyleName = new StyleName { Val = "New Agenda Style" };
+            newReferenceStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.MeetingActionStyleId };
+
+            //add bold property
+            newReferenceStyle.StyleRunProperties = new StyleRunProperties();
+            newReferenceStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
+            return newReferenceStyle;
+        }
 
         private Style CreateBaseAgendaReferenceStyle(string referenceStyleID, string referenceStyleName)
         {
