@@ -1,0 +1,6 @@
+@model Nato.Cms.App.Web.Models.CmsGlobalRoleManageViewModel
+
+@foreach(var model in Model.Roles)
+{
+    @Html.DisplayFor(m => model.Role)
+}

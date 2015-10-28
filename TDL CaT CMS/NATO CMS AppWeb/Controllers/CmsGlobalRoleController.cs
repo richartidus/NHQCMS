@@ -1,9 +1,12 @@
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -35,14 +38,31 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>A view for managing the cms-wide roles within the system</returns>
         [HttpGet]
-        [ValidateAntiForgeryToken]
         [RequireSuperUser]
         public ActionResult Manage()
         {
-            throw new NotImplementedException();
+            var roles = GetRepository<CmsGlobalRole>().Get();
+            var viewModel = ConvertRolesToManageViewModel(roles);
+            return View(viewModel);
         }
 
+        /// <summary>
+        /// Convert a list of roles to a manage view model
+        /// </summary>
+        /// <param name="roles">Roles to convert to a manage view model</param>
+        /// <returns>A manage view model</returns>
+        private CmsGlobalRoleManageViewModel ConvertRolesToManageViewModel(IEnumerable<CmsGlobalRole> roles)
+        {
+            var converter = new CmsGlobalRoleConverter();
+            var globalRoles = GetRepository<CmsGlobalRole>().Get();
+            var models = converter.ToViewModels(globalRoles);
+            var manageViewModel = new CmsGlobalRoleManageViewModel()
+            {
+                Roles = models.ToList()
+            };
 
+            return manageViewModel;
+        }
 
     }
 }
