@@ -118,14 +118,14 @@ namespace Nato.Cms.App.Web.Tests.AspNetMembership
         {
             var testValues = new[]
             {
-                new{UserName = "NewmanB01", Password = "TestPassword", User = new User{Email = "Ben.Newman@borwell.com", FirstName = "Ben", LastName = "Newman", Organisation = "borwell Ltd.", Position = "Junior Software Engineer"}},
-                new{UserName = "MaddersonJ01", Password = "TestPassword", User = new User{Email = "Jack.Madderson@borwell.com", FirstName = "Jack", LastName = "Madderson", Organisation = "borwell Ltd.", Position = "Software Engineer"}},
-                new{UserName = "GreenS01", Password = "TestPassword", User = new User{Email = "simon@borwell.com", FirstName = "Simon", LastName = "Green", Organisation = "borwell Ltd.", Position = "Software Engineer"}}
+                new{Password = "TestPassword", User = new User{Email = "Ben.Newman@borwell.com", FirstName = "Ben", LastName = "Newman", Organisation = "borwell Ltd.", Position = "Junior Software Engineer"}},
+                new{Password = "TestPassword", User = new User{Email = "Jack.Madderson@borwell.com", FirstName = "Jack", LastName = "Madderson", Organisation = "borwell Ltd.", Position = "Software Engineer"}},
+                new{Password = "TestPassword", User = new User{Email = "simon@borwell.com", FirstName = "Simon", LastName = "Green", Organisation = "borwell Ltd.", Position = "Software Engineer"}}
             };
 
             foreach (var test in testValues)
             {
-                MembershipUserHelper.CreateMembershipUser(test.UserName, test.Password, test.User, GetMembershipService().Object, GetProfileService().Object);
+                MembershipUserHelper.CreateMembershipUser(test.Password, test.User, GetMembershipService().Object, GetProfileService().Object);
             }
         }
 
