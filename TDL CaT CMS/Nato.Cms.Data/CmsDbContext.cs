@@ -93,7 +93,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new DocumentCollaborationMap());
             modelBuilder.Configurations.Add(new GlobalPermissionMap());
             modelBuilder.Configurations.Add(new AccountPermissionMap());
-            modelBuilder.Configurations.Add(new CmsWideRoleMap());
+            modelBuilder.Configurations.Add(new CmsGlobalRoleMap());
         }
 
         /// <summary>

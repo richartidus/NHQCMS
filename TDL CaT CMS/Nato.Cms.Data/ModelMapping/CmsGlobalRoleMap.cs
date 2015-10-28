@@ -10,11 +10,11 @@ using System.Threading.Tasks;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
-    class CmsWideRoleMap : EntityTypeConfiguration<CmsWideRole>
+    class CmsGlobalRoleMap : EntityTypeConfiguration<CmsGlobalRole>
     {
-        public CmsWideRoleMap()
+        public CmsGlobalRoleMap()
         {
-            ToTable("CmsWideRole");
+            ToTable("CmsGlobalRole");
             HasKey(role => role.Id);
 
             Property(role => role.Role)

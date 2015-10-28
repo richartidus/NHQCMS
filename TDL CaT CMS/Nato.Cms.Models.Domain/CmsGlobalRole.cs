@@ -11,7 +11,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a CMS wide role.
     /// </summary>
-   public class CmsWideRole : DataStoreEntityBase
+   public class CmsGlobalRole : DataStoreEntityBase
     {
        
        /// <summary>
@@ -34,12 +34,12 @@ namespace Nato.Cms.Models.Domain
        /// </summary>
        /// <param name="user">User that the role is to be associated to</param>
        /// <param name="role"></param>
-       public CmsWideRole(User user, Role role) { }
+       public CmsGlobalRole(User user, Role role) { }
 
        /// <summary>
        /// Creates a new CmsWideRole, using the passed database id
        /// </summary>
        /// <param name="id">The database ID for the role</param>
-       public CmsWideRole(int id) : base(id) { }
+       public CmsGlobalRole(int id) : base(id) { }
     }
 }

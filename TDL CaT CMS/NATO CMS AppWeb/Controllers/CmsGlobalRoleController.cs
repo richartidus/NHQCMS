@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller responsible for handling request for Cms-wide role management
     /// </summary>
-    public class CmsWideRoleController : CmsController
+    public class CmsGlobalRoleController : CmsController
     {
         /// <summary>
         /// Constructs the controller, providing the needed objects to inherit from the base class
@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="notificationService">Notification service to use for providing notifications</param>
         /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
         /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
-        public CmsWideRoleController(ILogger logger, UnitOfWork unitOfWork, INotificationService notificationService,
+        public CmsGlobalRoleController(ILogger logger, UnitOfWork unitOfWork, INotificationService notificationService,
             IMembershipService membershipService, IProfileService profileService)
             :base(logger,unitOfWork,membershipService,profileService)
         {
