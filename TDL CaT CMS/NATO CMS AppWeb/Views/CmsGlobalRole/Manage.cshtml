@@ -6,12 +6,26 @@
 
 <h2>@ViewBag.Title</h2>
 
-<div class="row">
-    <div class="col-lg-8">
-        
-    </div>
+<table class="table table-bordered table-hover table-matrix sortable-table">
+    <thead>
+        <tr>
+            <th>Role</th>
+            <th>User(s)</th>
+        </tr>
+    </thead>
 
-    <div class="col-lg-4">
-        
-    </div>
-</div>
+
+    @foreach (var role in Model.Roles)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(m => role.Role)
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(m => role.Users.First().FirstName)
+                    </td>
+                </tr>
+    }
+</table>
+
+
