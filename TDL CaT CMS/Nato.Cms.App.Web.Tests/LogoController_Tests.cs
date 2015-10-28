@@ -85,6 +85,23 @@ namespace Nato.Cms.App.Web.Tests
             Assert.AreEqual("{\"Success\":true}", actual);
         }
 
+        /// <summary>
+        /// When an invalid image type is uploaded, return error
+        /// </summary>
+        [TestMethod]
+        public void Save_InvalidImageType_ReturnsError()
+        {
+            var stream = GetImageMemoryStream(800, ImageFormat.Tiff);
 
+            var mockPostedFile = new Mock<HttpPostedFileBase>();
+            mockPostedFile.Setup(file => file.ContentType).Returns("image/x-tiff");
+            mockPostedFile.Setup(file => file.InputStream).Returns(stream);
+
+            JsonResult controllerResult = GetController().Save(mockPostedFile.Object);
+
+            var actual = serializer.Serialize(controllerResult.Data);
+
+            Assert.AreEqual("{\"Success\":false}", actual);
+        }
     }
 }
