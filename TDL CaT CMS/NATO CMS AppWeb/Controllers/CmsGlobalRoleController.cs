@@ -109,7 +109,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Where(u => HasSupportStaff(u))
                 .Select(u => new
             {
-                FullName = string.Format("{0} {1}", u.FirstName, u.LastName),
+                FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
                 Id = u.Id
             });
 
