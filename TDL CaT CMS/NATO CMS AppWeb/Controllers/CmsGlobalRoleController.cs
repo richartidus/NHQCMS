@@ -94,10 +94,13 @@ namespace Nato.Cms.App.Web.Controllers
             manageViewModel.DirectorUserRoleId = RetrieveUserRoleId(GlobalRole.Director, globalRoles);
             manageViewModel.DirectorUserId = RetrieveIdForRole(GlobalRole.Director, globalRoles);
 
+            manageViewModel.IHubUsers = RetrieveIHubUsers(globalRoles);
+
             manageViewModel.Users = GetUsersSelectList();
 
             return manageViewModel;
         }
+
 
         /// <summary>
         /// Build the Select List for the Users drop down list
@@ -114,6 +117,25 @@ namespace Nato.Cms.App.Web.Controllers
             });
 
             return new SelectList(users.OrderBy(u => u.FullName), "Id", "Fullname");
+        }
+
+        /// <summary>
+        /// Retrieves the users that have the IHubPublishing role
+        /// </summary>
+        /// <param name="roles">Roles that contain the users</param>
+        /// <returns>List of users that have the IHubPublishing role</returns>
+        private List<iHubPublishingUserViewModel> RetrieveIHubUsers(IEnumerable<CmsGlobalRole> roles)
+        {
+            var users = new List<iHubPublishingUserViewModel>();
+            var iHubUsers = roles
+                .Where(r => r.Role == GlobalRole.iHubPublishing)
+                .Select(r => new iHubPublishingUserViewModel
+                {
+                    iHubPublishingId = r.Id,
+                    UserId = r.User.Id,
+                    UserName = UserHelper.GetFullUserName(r.User)
+                });
+            return iHubUsers.ToList();
         }
 
         /// <summary>

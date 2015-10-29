@@ -41,6 +41,11 @@ namespace Nato.Cms.App.Web.Models
         public int ChairmanId { get; set; }
 
         /// <summary>
+        /// List of users who hold the IHubPublishing Role
+        /// </summary>
+        public IEnumerable<iHubPublishingUserViewModel> IHubUsers { get; set; }
+
+        /// <summary>
         /// List of available users for drop-downs. This is not stored in the actual model.
         /// </summary>
         public SelectList Users { get; set; }
