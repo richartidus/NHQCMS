@@ -321,7 +321,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void AddConfigurationItemToGroup_Test()
         {
-            var group = new Group("TDL CaT");
+            var group = new CapabilityTeam("TDL CaT");
             var nation = new Mock<Nation>();
             var configurationItem = new ConfigurationItem("STANAG 5516","5516",nation.Object);
 
@@ -336,7 +336,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void AddNullConfigurationItemFails_Test()
         {
-            var group = new Group("TDL CaT");
+            var group = new CapabilityTeam("TDL CaT");
 
             try
             {
@@ -355,7 +355,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void GetCurrentMeetingReturns_Test()
         {
-            var group = new Group("TDL CaT");
+            var group = new CapabilityTeam("TDL CaT");
             var testCurrentMeeting = new Meeting(3, DateTime.Now.Subtract(TimeSpan.FromDays(7)), DateTime.Now.AddDays(7),
                 group) {Status = MeetingStatus.Open};
 
@@ -376,7 +376,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void GetCurrentMeetingThrows_Test()
         {
-            var group = new Group("TDL CaT");
+            var group = new CapabilityTeam("TDL CaT");
             var testMeetings = new List<Meeting>
             {
                 new Meeting(1, new DateTime(2000, 1, 1), new DateTime(2000, 1, 8), group), //Old meeting

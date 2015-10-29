@@ -79,7 +79,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroup("id", GroupIdSource.GroupId)]
         public ActionResult RecordOfMeetingByGroup(int id)
         {
-            var group = GetRepository<Group>().Get(id);
+            var group = GetRepository<CapabilityTeam>().Get(id);
             if (group.Meetings.Any())
             {
                 var defaultMeeting = group.Meetings

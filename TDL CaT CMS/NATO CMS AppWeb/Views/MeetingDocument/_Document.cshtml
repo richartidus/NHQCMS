@@ -12,7 +12,7 @@
 {
     <h1 class="text-center">
         <strong>
-            @Model.Meeting.Group.Name Meeting @Model.Meeting.Number Record of Meeting
+            @Model.Meeting.CapabilityTeam.Name Meeting @Model.Meeting.Number Record of Meeting
         </strong>
     </h1>
 
@@ -179,7 +179,7 @@
                                         <strong>
                                             <s>
                                                 <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
-                                                    New @Model.Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                                                    New @Model.Meeting.CapabilityTeam.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
                                                 </a>
                                             </s>
                                         </strong>
@@ -190,7 +190,7 @@
                                     <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
                                         <s>
                                             <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
-                                                @Model.Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                                                @Model.Meeting.CapabilityTeam.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
                                             </a>
                                         </s>
                                     </li>
@@ -203,7 +203,7 @@
                                     <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
                                         <strong>
                                             <a href="@Url.Action("Index", "ActionItemStatus", new {id = @Model.Meeting.Id})#@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
-                                                New @Model.Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                                                New @Model.Meeting.CapabilityTeam.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
                                             </a>
                                         </strong>
                                     </li>
@@ -212,7 +212,7 @@
                                 {
                                     <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
                                         <a href="@Url.Action("Index", "ActionItemStatus", new {id = @Model.Meeting.Id})#@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
-                                            @Model.Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                                            @Model.Meeting.CapabilityTeam.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
                                         </a>
                                     </li>
                                 }

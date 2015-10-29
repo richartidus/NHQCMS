@@ -31,7 +31,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DataLink>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DocumentOwner>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<PlatformRole>>().Object);
-            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Group>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<CapabilityTeam>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Meeting>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Document>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Classification>>().Object);
@@ -79,15 +79,15 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         private static readonly Guid USER_GUID = Guid.Parse("12341234-1234-1234-1234-123412341234");
       
 
-        public static Mock<GenericRepository<Group>> MockGroupSetup()
+        public static Mock<GenericRepository<CapabilityTeam>> MockGroupSetup()
         {
-            Group sampleGroup = new Group(1, "TDL CaT")
+            CapabilityTeam sampleGroup = new CapabilityTeam(1, "TDL CaT")
             {
                 DocumentPrefix = "TDL",
                 GroupType = GroupType.CATLevel
             };
 
-            var groupRepo = new Mock<GenericRepository<Group>>();
+            var groupRepo = new Mock<GenericRepository<CapabilityTeam>>();
 
             groupRepo.Setup(r => r.Get(sampleGroup.Id)).Returns(sampleGroup);
 
@@ -199,7 +199,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 
         public static Mock<GenericRepository<Meeting>> MockMeetingSetup()
         {
-            Group group = MockGroupSetup().Object.Get(1);
+            CapabilityTeam group = MockGroupSetup().Object.Get(1);
             List<Meeting> meetings = new List<Meeting>
             {
                 new Meeting(1, DateTime.Parse("17/10/2011"), DateTime.Parse("20/10/2011"), group, 1)

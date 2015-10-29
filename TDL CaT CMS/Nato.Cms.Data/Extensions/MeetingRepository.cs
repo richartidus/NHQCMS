@@ -18,7 +18,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <returns>List of Meetings for a Group.</returns>
         private static IEnumerable<Meeting> GetMeetingsForGroup(GenericRepository<Meeting> repository, Group group)
         {
-            return repository.Get(meeting => meeting.Group.Id == group.Id);     
+            return repository.Get(meeting => meeting.Group.Id == group.Id);
         }
 
         /// <summary>

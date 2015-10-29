@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.Tests
         /// <summary>
         /// Sample group for use in unit tests
         /// </summary>
-        private Group m_SampleGroup { get; set; }
+        private CapabilityTeam m_SampleGroup { get; set; }
 
         /// <summary>
         /// Sample nation for use in tests

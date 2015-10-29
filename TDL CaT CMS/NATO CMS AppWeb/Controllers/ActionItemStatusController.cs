@@ -12,10 +12,12 @@ using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
+using Group = Nato.Cms.Models.Domain.Group;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -88,7 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult ActionItemsPartial(int groupId)
         {
             var result = default(PartialViewResult);
-            var group = GetRepository<Group>().Get(groupId);
+            var group = GetRepository<CapabilityTeam>().Get(groupId);
            if(group != null)
            {
                try
@@ -118,7 +120,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult ActionItemStatusList(int groupId)
         {
             var result = default(ActionResult);
-            var group = GetRepository<Group>().Get(groupId);
+            var group = GetRepository<CapabilityTeam>().Get(groupId);
             if (group != null)
             {
                 var meetingId = 0;

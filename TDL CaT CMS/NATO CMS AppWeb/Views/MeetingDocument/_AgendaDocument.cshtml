@@ -13,7 +13,7 @@
     @if (Model.Any())
     {
         <h1 class="text-center">
-            @Model.FirstOrDefault().Meeting.Group.Name Meeting @Model.FirstOrDefault().Meeting.Number Agenda
+            @Model.FirstOrDefault().Meeting.CapabilityTeam.Name Meeting @Model.FirstOrDefault().Meeting.Number Agenda
         </h1>
     }
 </strong>
@@ -94,14 +94,14 @@
                     {
                         <li>
                             <strong>
-                                New @Model.FirstOrDefault().Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                                New @Model.FirstOrDefault().Meeting.CapabilityTeam.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
                             </strong>
                         </li>
                     }
                     else
                     {
                         <li>
-                            @Model.FirstOrDefault().Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                            @Model.FirstOrDefault().Meeting.CapabilityTeam.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
                         </li>
                     }
                 }

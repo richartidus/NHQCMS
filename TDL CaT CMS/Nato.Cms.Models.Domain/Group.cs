@@ -24,31 +24,12 @@ namespace Nato.Cms.Models.Domain
         /// Collection of Children for this group
         /// </summary>
         private ICollection<Group> m_children = new Collection<Group>();
-
-        /// <summary>
-        /// Collection of configuration items this group manages
-        /// </summary>
-        private ICollection<ConfigurationItem> m_ConfigurationItems = new Collection<ConfigurationItem>();
-
+      
         /// <summary>
         /// Navigation property to accounts that belong to this group.
         /// </summary>
         public virtual ICollection<Account> Accounts { get; set; }
-
-        /// <summary>
-        /// Member variable for <see cref="Meetings"/>.
-        /// </summary>
-        private ICollection<Meeting> m_meetings = new Collection<Meeting>();
-
-        /// <summary>
-        /// Meetings that are run by the group.
-        /// </summary>
-        public virtual ICollection<Meeting> Meetings
-        {
-            get { return m_meetings; }
-            set { m_meetings = value; }
-        }
-
+        
         /// <summary>
         /// Member variable for the <see cref="Name"/> property
         /// </summary>
@@ -108,18 +89,7 @@ namespace Nato.Cms.Models.Domain
                 return m_children;
             }
         }
-
-        /// <summary>
-        /// The configuration items the group is responsible for managing
-        /// </summary>
-        public virtual ICollection<ConfigurationItem> ConfigurationItems
-        {
-            get
-            {
-                return m_ConfigurationItems;
-            }
-        }
-
+       
         /// <summary>
         /// The type of this group
         /// </summary>
@@ -129,17 +99,7 @@ namespace Nato.Cms.Models.Domain
         /// Prefix that will be used in the generation of document numbers for the group
         /// </summary>
         public string DocumentPrefix { get; set; }
-
-        /// <summary>
-        /// ID of the groups support staff. Used by EF for navigation.
-        /// </summary>
-        public int? SupportStaffId { get; set; }
-
-        /// <summary>
-        /// The support staff for the group.
-        /// </summary>
-        public virtual SupportStaff SupportStaff { get; set; }
-
+       
         /// <summary>
         /// Constructor for EF
         /// </summary>
@@ -260,66 +220,6 @@ namespace Nato.Cms.Models.Domain
                 child.ChangeParent(null);
 
             m_children.Remove(child);
-        }
-
-        /// <summary>
-        /// Adds a configuration item to the group
-        /// </summary>
-        /// <param name="item"></param>
-        public void AddConfigurationItem(ConfigurationItem item)
-        {
-
-            if (item == null)
-                throw new ArgumentNullException("item");
-
-            if(!this.Equals(item.Group))
-                item.SetGroup(this);
-
-            if(!m_ConfigurationItems.Contains(item))
-                m_ConfigurationItems.Add(item);
-
-        }
-
-        /// <summary>
-        /// The current meeting for the group.
-        /// </summary>
-        /// <exception cref="NoCurrentMeetingException">Thrown if the group does not have a current meeting.</exception>
-        public Meeting CurrentMeeting
-        {
-            get
-            {
-                var currentMeeting = GetCurrentMeeting();
-
-                if (currentMeeting == null)
-                {
-                    throw new NoCurrentMeetingException(string.Format("{0} does not have a current meeting.", Name));
-                }
-
-                return currentMeeting;
-            }
-        }
-
-        /// <summary>
-        /// Whether the group has an active current meeting.
-        /// </summary>
-        public bool HasCurrentMeeting
-        {
-            get
-            {
-                return GetCurrentMeeting() != null;
-            }
-        }
-
-        /// <summary>
-        /// Gets the current meeting for the group.
-        /// </summary>
-        /// <returns>The current meeting for the group, or null if there isn't one.</returns>
-        private Meeting GetCurrentMeeting()
-        {
-            return Meetings
-                    .Where(meeting => meeting.End >= DateTime.Now.Date && meeting.Status == MeetingStatus.Open)
-                    .OrderBy(meeting => meeting.End)
-                    .FirstOrDefault();
         }
 
         /// <summary>
