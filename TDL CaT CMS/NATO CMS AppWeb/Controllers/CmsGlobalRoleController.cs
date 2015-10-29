@@ -67,14 +67,51 @@ namespace Nato.Cms.App.Web.Controllers
             var manageViewModel = new CmsGlobalRoleManageViewModel() { 
            
             };
-
-            manageViewModel.DeputyDirectorId = globalRoles.Where(r => r.Role == GlobalRole.DeputyDirector).FirstOrDefault().User.Id;
-            manageViewModel.DeputyDirectorName = UserHelper.GetFullUserName(globalRoles.Where(m => m.Role == GlobalRole.DeputyDirector).FirstOrDefault().User);
-            manageViewModel.ChairmanId = globalRoles.Where(r => r.Role == GlobalRole.NationalCoViceChairman).FirstOrDefault().User.Id;
-            manageViewModel.ChairmanName = UserHelper.GetFullUserName(globalRoles.Where(r => r.Role == GlobalRole.NationalCoViceChairman).FirstOrDefault().User);
-            manageViewModel.DirectorUserId = globalRoles.Where(r => r.Role == GlobalRole.Director).FirstOrDefault().User.Id;
-            manageViewModel.DirectorName = UserHelper.GetFullUserName(globalRoles.Where(r => r.Role == GlobalRole.Director).FirstOrDefault().User);
+            manageViewModel.DeputyDirectorId = RetrieveIdForRole(GlobalRole.DeputyDirector, globalRoles);
+            manageViewModel.DeputyDirectorName = RetrieveUserNameForRole(GlobalRole.DeputyDirector, globalRoles);
+            manageViewModel.ChairmanId = RetrieveIdForRole(GlobalRole.NationalCoViceChairman, globalRoles);
+            manageViewModel.ChairmanName = RetrieveUserNameForRole(GlobalRole.NationalCoViceChairman, globalRoles);
+            manageViewModel.DirectorUserId = RetrieveIdForRole(GlobalRole.Director, globalRoles);
+            manageViewModel.DirectorName = RetrieveUserNameForRole(GlobalRole.Director, globalRoles);
             return manageViewModel;
+        }
+
+        /// <summary>
+        /// Retrieve the username for a user that has a specific role
+        /// Note - this is designed for a 1-to-1 relationship, meaning that
+        /// One role can have one user
+        /// </summary>
+        /// <param name="role">Role to find the user for</param>
+        /// <param name="roles">List of role associations currently within the system</param>
+        /// <returns>String value of the user that owns the provided role - first and second name.</returns>
+        private string RetrieveUserNameForRole(GlobalRole role, IEnumerable<CmsGlobalRole> roles)
+        {
+            var username = "";
+            var user = roles.Where(r => r.Role == role).FirstOrDefault();
+            if(user != null)
+            {
+                username = UserHelper.GetFullUserName(user.User);
+            }
+            return username;
+        }
+
+        /// <summary>
+        /// Retrieve the Id for a user that has a specific role
+        /// Note - this is desigend for a 1-to-1 relationship, meaning that one role can have one user
+        /// </summary>
+        /// <param name="role">Role to find the user for</param>
+        /// <param name="roles">List of role associations currently within the system</param>
+        /// <returns>Id value of the user that owns the provided role</returns>
+        private int RetrieveIdForRole(GlobalRole role, IEnumerable<CmsGlobalRole> roles)
+        {
+            var id = 0;
+            var user = roles.Where(r => r.Role == role).FirstOrDefault();
+            if (user != null)
+            {
+                id = user.Id;
+            }
+
+            return id;
         }
 
         

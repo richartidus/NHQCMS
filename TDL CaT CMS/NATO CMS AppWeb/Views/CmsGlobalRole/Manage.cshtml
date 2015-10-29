@@ -39,66 +39,6 @@
             </td>
         </tr>
     </tbody>
- 
-   @* @foreach (var role in Model.Roles)
-    {
-
-        if (role.Role == GlobalRole.DeputyDirector)
-        {
-            <tr>
-                <td>
-                    Deputy Director
-                </td>
-                <td>
-                    @Html.HiddenFor(m => role.UserId)
-                    @Html.TextBoxFor(m => role.UserFullName, new { @class = "form-control" })
-                </td>
-            </tr>
-        }
-
-        if (role.Role == GlobalRole.Director)
-        {
-            <tr>
-                <td>
-                    Director
-                </td>
-                <td>
-                    @Html.HiddenFor(m => role.UserId)
-                    @Html.TextBoxFor(m => role.UserFullName, new { @class = "form-control" })
-                </td>
-            </tr>
-        }
-
-        if(role.Role == GlobalRole.NationalCoViceChairman)
-        {
-        <tr>
-            <td>
-                National Co Voice Chairman
-            </td>
-            <td>
-                @Html.HiddenFor(m => role.UserId)
-                @Html.TextBoxFor(m => role.UserFullName, new { @class = "form-control" })
-            </td>
-        </tr>
-        }
-    }
-    @if(iHubModels.Count() > 0)
-    {
-        <tr>
-            <td>
-                iHub Publishing
-            </td>
-            <td>
-                @foreach(var model in iHubModels)
-                {
-                @Html.HiddenFor(m => model.UserId)
-                @Html.DisplayFor(m => model.UserFullName)<br/>
-
-                }
-            </td>
-        </tr>
-    }
-*@
 </table>
 <p><input type="submit" class="btn btn-primary" value="Save" /></p>
 }
