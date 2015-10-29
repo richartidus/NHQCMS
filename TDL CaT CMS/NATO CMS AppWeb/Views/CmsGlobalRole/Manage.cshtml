@@ -9,7 +9,7 @@
 @Styles.Render("~/Content/font-awesome")
 @using(Html.BeginForm())
 { 
-<table class="table table-bordered table-hover table-matrix sortable-table">
+<table class="table table-bordered table-matrix sortable-table">
     <thead>
         <tr>
             <th>Role</th>
@@ -67,7 +67,7 @@
                 @Html.DropDownListFor(m => m.DirectorUserRoleId, Model.Users, "Please Select...", new {@id ="addUserDropdown", @class = "form-control", @style="display:inline-block; margin-right:15px;" })
                 <button id="iHubAddUser" type="button" value="Add" class="btn btn-primary"><i class="fa fa-plus"></i></button>
                 <div id="iHubPublishingUsers">
-                    @{Html.RenderPartial("~/Views/CmsGlobalRole/_IHubPublishing.cshtml", Model.IHubUsers);}
+                    @Html.Partial("~/Views/CmsGlobalRole/_IHubPublishing.cshtml", Model.IHubUsers)
                 </div>
             </td>
         </tr>
@@ -82,7 +82,7 @@
     $("#iHubAddUser").click(function()
     {
         var userId = $("#addUserDropdown").val();
-        if('null' != userId)
+        if(userId)
         {
             $.ajax({
                 type: "POST",
@@ -98,7 +98,7 @@
 
     function DeleteUser(userId)
     {
-        if('null' != userId)
+        if(userId)
         {
             $.ajax({
                 type: "POST",

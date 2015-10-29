@@ -1,4 +1,6 @@
 @using System.Collections.Generic
 @model List<Nato.Cms.App.Web.Models.iHubPublishingUserViewModel>
-@Html.EditorFor(m => Model)
-
+<h4>Users</h4>
+<table class= "table table-responsive" >
+    @Html.EditorFor(m => Model)
+</table>
