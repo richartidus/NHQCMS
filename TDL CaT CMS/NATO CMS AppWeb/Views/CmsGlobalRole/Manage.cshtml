@@ -73,9 +73,17 @@
             </tr>
         </tbody>
     </table>
-    <p><input type="submit" class="btn btn-primary" value="Save" /></p>
+    <p>
+    @Html.ActionLink("Cancel", "Index", "Home", null, new { @class="btn btn-primary"})
+    <input type="submit" class="btn btn-primary" value="Save" /></p>
+    if (Model.SaveSuccess)
+    {
+        <div class="alert alert-success">
+            <strong>Success</strong> - Roles saved successfully.
+        </div>
+    }
 }
-
+@Html.ValidationSummary()
 
 <script>
 

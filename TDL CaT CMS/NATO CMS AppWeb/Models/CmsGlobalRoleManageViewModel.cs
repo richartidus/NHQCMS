@@ -50,5 +50,10 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public SelectList Users { get; set; }
 
+        /// <summary>
+        /// Indicates whether the save operation was a success
+        /// </summary>
+        public bool SaveSuccess { get; set; }
+
     }
 }

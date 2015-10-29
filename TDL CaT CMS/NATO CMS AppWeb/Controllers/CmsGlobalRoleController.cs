@@ -110,8 +110,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Management view, containg the success and error messages where necessary </returns>
         [HttpPost]
         [RequireSuperUser]
+        
         public ActionResult Manage(CmsGlobalRoleManageViewModel viewModel)
-        {   
+        {
+            viewModel.SaveSuccess = false;
             var roleRepo = GetRepository<CmsGlobalRole>();
             if (ModelState.IsValid)
             {
@@ -122,9 +124,11 @@ namespace Nato.Cms.App.Web.Controllers
                     if (role.UserId != null)
                     {
                         roleRepo.Save(role);
+                        viewModel.SaveSuccess = true;
                     }
                 }
             }
+           
             viewModel.Users = GetUsersSelectList();
             viewModel.IHubUsers = RetrieveIHubUsers(roleRepo.Get());
 
