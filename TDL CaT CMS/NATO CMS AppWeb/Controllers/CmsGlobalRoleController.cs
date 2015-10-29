@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
         public CmsGlobalRoleController(ILogger logger, UnitOfWork unitOfWork, INotificationService notificationService,
             IMembershipService membershipService, IProfileService profileService)
-            :base(logger,unitOfWork,membershipService,profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
         {
         }
 
@@ -48,22 +48,27 @@ namespace Nato.Cms.App.Web.Controllers
             return View(viewModel);
         }
 
+        /// <summary>
+        /// Post action for updating roles within the Global Role Management
+        /// </summary>
+        /// <param name="viewModel">View Model containing the roles to be updated</param>
+        /// <returns>Management view, containg the success and error messages where necessary </returns>
         [HttpPost]
         [RequireSuperUser]
         public ActionResult Manage(CmsGlobalRoleManageViewModel viewModel)
         {
-            if(ModelState.IsValid)
+            if (ModelState.IsValid)
             {
                 var roleRepo = GetRepository<CmsGlobalRole>();
                 var converter = new CmsGlobalRoleConverter();
                 var roleDomainModels = converter.ToDomainModel(viewModel);
-                foreach(var role in roleDomainModels)
+                foreach (var role in roleDomainModels)
                 {
                     roleRepo.Save(role);
                 }
             }
 
-            return default(ActionResult);
+            return View(viewModel);
         }
 
         /// <summary>
@@ -74,13 +79,14 @@ namespace Nato.Cms.App.Web.Controllers
         private CmsGlobalRoleManageViewModel ConvertRolesToManageViewModel(IEnumerable<CmsGlobalRole> roles)
         {
             var globalRoles = GetRepository<CmsGlobalRole>().Get();
-            var users = GetRepository<User>().Get().Select(u => new 
+            var users = GetRepository<User>().Get().Select(u => new
             {
-                FullName = string.Format("{0} {1}",u.FirstName, u.LastName),
+                FullName = string.Format("{0} {1}", u.FirstName, u.LastName),
                 Id = u.Id
             });
-            var manageViewModel = new CmsGlobalRoleManageViewModel() { 
-           
+            var manageViewModel = new CmsGlobalRoleManageViewModel()
+            {
+
             };
             manageViewModel.DeputyDirectoryUserRoleId = RetrieveUserRoleId(GlobalRole.DeputyDirector, globalRoles);
             manageViewModel.DeputyDirectorId = RetrieveIdForRole(GlobalRole.DeputyDirector, globalRoles);
@@ -93,7 +99,7 @@ namespace Nato.Cms.App.Web.Controllers
             manageViewModel.DirectorUserRoleId = RetrieveUserRoleId(GlobalRole.Director, globalRoles);
             manageViewModel.DirectorUserId = RetrieveIdForRole(GlobalRole.Director, globalRoles);
             manageViewModel.DirectorName = RetrieveUserNameForRole(GlobalRole.Director, globalRoles);
-            manageViewModel.Users = new SelectList(users.OrderBy(u => u.FullName),"Id", "Fullname");
+            manageViewModel.Users = new SelectList(users.OrderBy(u => u.FullName), "Id", "Fullname");
             return manageViewModel;
         }
 
@@ -108,7 +114,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var id = 0;
             var userRole = roles.Where(r => r.Role == role).FirstOrDefault();
-            if(userRole != null)
+            if (userRole != null)
             {
                 id = userRole.Id;
             }
@@ -127,7 +133,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var username = "";
             var user = roles.Where(r => r.Role == role).FirstOrDefault();
-            if(user != null)
+            if (user != null)
             {
                 username = UserHelper.GetFullUserName(user.User);
             }
@@ -152,7 +158,5 @@ namespace Nato.Cms.App.Web.Controllers
 
             return id;
         }
-
-        
     }
 }
