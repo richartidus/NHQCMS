@@ -1,3 +1,4 @@
+using System.IO;
 using System.Text.RegularExpressions;
 
 namespace Nato.Cms.SharePoint
@@ -10,17 +11,48 @@ namespace Nato.Cms.SharePoint
         /// <summary>
         /// Escapes any illegal characters from the passed file name.
         /// </summary>
-        /// <param name="filename">The file name to escape.</param>
+        /// <param name="fullFilename">The file name to escape.</param>
         /// <returns>Escaped file name for use in SharePoint.</returns>
-        public static string GetValidSharePointFilename(string filename)
+        public static string GetValidSharePointFilename(string fullFilename)
         {
-            var validFilename = filename;
+            var illegalCharactersRegex = new Regex(@"[~""#%&*:<>?/{|}\\]");
+            fullFilename = illegalCharactersRegex.Replace(fullFilename, "_");
 
-            var illegalCharactersRegex = new Regex(@"([~""#%&*:<>?/{|}\\])");
+            while (fullFilename.StartsWith("_") || fullFilename.StartsWith("."))
+            {
+                fullFilename = fullFilename.Remove(0, 1);
+            }
 
-            validFilename = illegalCharactersRegex.Replace(filename, "_");
+            var fileName = Path.GetFileNameWithoutExtension(fullFilename);
+            var fileExtension = Path.GetExtension(fullFilename);
 
-            return validFilename;
+            while (fileName.Contains(".."))
+            {
+                fileName = fileName.Replace("..", ".");
+            }
+
+            while (fileName.EndsWith("."))
+            {
+                fileName = fileName.Substring(0, fileName.Length - 1);
+            }
+
+            var invalidFilenameEndings = new[]
+            {
+                ".files", "_files", "-Dateien", "_fichiers", "_bestanden", "_file", "_archivos",
+                "-filer", "_tiedostot", "_pliki", "_soubory", "_elemei", "_ficheiros", "_arquivos",
+                "_dosyalar", "_datoteke", "_fitxers", "_failid", "_fails", "_bylos", "_fajlovi", "_fitxategiak"
+            };
+
+            foreach (var invalidEnding in invalidFilenameEndings)
+            {
+                while (fileName.EndsWith(invalidEnding))
+                {
+                    fileName = fileName.Substring(0, fileName.Length - invalidEnding.Length);
+                }
+            }
+
+            fullFilename = fileName + fileExtension;
+            return fullFilename;
         }
     }
 }
