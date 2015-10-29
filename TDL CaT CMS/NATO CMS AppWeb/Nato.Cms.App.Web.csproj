@@ -899,6 +899,7 @@
     </Content>
     <Content Include="Views\CmsGlobalRole\Manage.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\iHubPublishingUserViewModel.cshtml" />
+    <Content Include="Views\CmsGlobalRole\_IHubPublishing.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

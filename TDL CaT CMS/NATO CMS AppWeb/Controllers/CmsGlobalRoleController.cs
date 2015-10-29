@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             var globalRoles = GetRepository<CmsGlobalRole>().Get();
             var iHubUsers = RetrieveIHubUsers(globalRoles);
-            returnView = PartialView("@~/Views/Shared/EditorTemplates/iHubPublishingUserViewModel.cshtml", iHubUsers);
+            returnView = PartialView("~/Views/CmsGlobalRole/_IHubPublishing.cshtml", iHubUsers);
             return returnView;
         }
 
