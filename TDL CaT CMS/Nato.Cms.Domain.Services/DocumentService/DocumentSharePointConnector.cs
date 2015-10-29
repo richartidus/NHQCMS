@@ -144,7 +144,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.Load(groupWeb, web => web.ServerRelativeUrl);
             m_context.ExecuteQuery();
 
-            var fileNameUrl = SharePointHelper.GetUrlOfString(revision.File.FullFileName);
+            var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(revision.File.FullFileName);
 
             var revisionUrl = string.Format("{0}/{1}/{2}",
                 groupWeb.ServerRelativeUrl,
@@ -171,7 +171,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var groupDraftLibraryTitle = string.Format("{0} Drafts", revision.Document.SubmittedTo().Name);
             var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(groupDraftLibraryTitle);
 
-            var draftFileName = SharePointHelper.GetUrlOfString(revision.File.FullFileName);
+            var draftFileName = SharePointFilenameValidator.GetValidSharePointFilename(revision.File.FullFileName);
             if (revision.Status == RevisionStatus.Approved)
             {
                 var draftFiles = GetFilesFromLibraryList(documentOwnerWeb, groupDraftLibraryUrl);
@@ -181,7 +181,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 }
             }
 
-            var fileNameUrl = SharePointHelper.GetUrlOfString(draftFileName);
+            var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(draftFileName);
 
             var revisionUrl = string.Format("{0}/{1}/{2}",
                 documentOwnerWeb.ServerRelativeUrl,
