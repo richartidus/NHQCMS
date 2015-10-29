@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Id of the Director User 
         /// </summary>
-        public int DirectorUserId { get; set; }
+        public int? DirectorUserId { get; set; }
 
         /// <summary>
         /// Database Id of the DirectorUserRoleId
@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Id of the Deputy Director
         /// </summary>
-        public int DeputyDirectorId { get; set; }
+        public int? DeputyDirectorId { get; set; }
 
         /// <summary>
         /// Database Id of the DirectorUserRoleId
@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// User Id of the Chairman
         /// </summary>
-        public int ChairmanId { get; set; }
+        public int? ChairmanId { get; set; }
 
         /// <summary>
         /// List of users who hold the IHubPublishing Role

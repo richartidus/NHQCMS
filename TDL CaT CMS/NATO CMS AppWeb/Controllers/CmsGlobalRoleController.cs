@@ -111,18 +111,22 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [RequireSuperUser]
         public ActionResult Manage(CmsGlobalRoleManageViewModel viewModel)
-        {
+        {   
+            var roleRepo = GetRepository<CmsGlobalRole>();
             if (ModelState.IsValid)
             {
-                var roleRepo = GetRepository<CmsGlobalRole>();
                 var converter = new CmsGlobalRoleConverter();
                 var roleDomainModels = converter.ToDomainModel(viewModel);
                 foreach (var role in roleDomainModels)
                 {
-                    roleRepo.Save(role);
+                    if (role.UserId != null)
+                    {
+                        roleRepo.Save(role);
+                    }
                 }
             }
             viewModel.Users = GetUsersSelectList();
+            viewModel.IHubUsers = RetrieveIHubUsers(roleRepo.Get());
 
             return View(viewModel);
         }
