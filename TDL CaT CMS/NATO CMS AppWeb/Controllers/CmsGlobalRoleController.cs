@@ -63,7 +63,11 @@ namespace Nato.Cms.App.Web.Controllers
         private CmsGlobalRoleManageViewModel ConvertRolesToManageViewModel(IEnumerable<CmsGlobalRole> roles)
         {
             var globalRoles = GetRepository<CmsGlobalRole>().Get();
-    
+            var users = GetRepository<User>().Get().Select(u => new 
+            {
+                FullName = string.Format("{0} {1}",u.FirstName, u.LastName),
+                Id = u.Id
+            });
             var manageViewModel = new CmsGlobalRoleManageViewModel() { 
            
             };
@@ -73,6 +77,7 @@ namespace Nato.Cms.App.Web.Controllers
             manageViewModel.ChairmanName = RetrieveUserNameForRole(GlobalRole.NationalCoViceChairman, globalRoles);
             manageViewModel.DirectorUserId = RetrieveIdForRole(GlobalRole.Director, globalRoles);
             manageViewModel.DirectorName = RetrieveUserNameForRole(GlobalRole.Director, globalRoles);
+            manageViewModel.Users = new SelectList(users.OrderBy(u => u.FullName),"Id", "Fullname");
             return manageViewModel;
         }
 

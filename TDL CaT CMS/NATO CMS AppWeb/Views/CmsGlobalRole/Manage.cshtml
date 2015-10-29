@@ -20,22 +20,40 @@
         <tr>
             <td>Director</td>
             <td>
-                @Html.HiddenFor(m => m.DirectorUserId)
-                @Html.TextBoxFor(m => m.DirectorName, new { @class = "form-control" })
+                @if(Model.DirectorUserId == 0)
+                {
+                    @Html.DropDownListFor(m => m.DirectorUserId, Model.Users, string.Empty, new { @class = "form-control" })
+                }
+                else
+                {
+                    @Html.DropDownListFor(m => m.DirectorUserId, Model.Users, new { @class="form-control"})
+                }
             </td>
         </tr>
         <tr>
         <td>Deputy Director</td>
         <td>
-            @Html.HiddenFor(m => m.DeputyDirectorId)
-            @Html.TextBoxFor(m => m.DeputyDirectorName, new { @class = "form-control" })
+            @if(Model.DeputyDirectorId == 0)
+            { 
+            @Html.DropDownListFor(m => m.DeputyDirectorId, Model.Users, string.Empty, new { @class = "form-control" })
+            }
+            else
+            {
+                @Html.DropDownListFor(m => m.DeputyDirectorId, Model.Users, new { @class = "form-control"})
+            }
         </td>
         </tr>
         <tr>
             <td>National Co Vice Chairman</td>
-            <td>
-                @Html.HiddenFor(m => m.ChairmanId)
-                @Html.TextBoxFor(m => m.ChairmanName, new { @class = "form-control" })
+            <td>               
+                @if(Model.ChairmanId == 0)
+                { 
+                @Html.DropDownListFor(m => m.ChairmanId, Model.Users, string.Empty, new { @class = "form-control" })
+                }
+                else
+                {
+                    @Html.DropDownListFor(m => m.ChairmanId, Model.Users, new { @class = "form-control" })
+                }
             </td>
         </tr>
     </tbody>

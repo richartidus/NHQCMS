@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -40,7 +41,11 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public string ChairmanName { get; set; }
 
-      
+
+        /// <summary>
+        /// List of available users for drop-downs. This is not stored in the actual model.
+        /// </summary>
+        public SelectList Users { get; set; }
 
     }
 }
