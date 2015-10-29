@@ -48,6 +48,12 @@ namespace Nato.Cms.App.Web.Controllers
             return View(viewModel);
         }
 
+        /// <summary>
+        /// Delete a user from the iHubPublishing role, and return a partial view with an updated view of users
+        /// </summary>
+        /// <param name="userToDelete">Id of the User to delete from the iHubPublishing role</param>
+        /// <returns>Partial view with an updated view of users</returns>
+        [HttpPost]
         [RequireSuperUser]
         public PartialViewResult DeleteUserFromIHub(int userToDelete)
         {
@@ -61,6 +67,40 @@ namespace Nato.Cms.App.Web.Controllers
             var iHubUsers = RetrieveIHubUsers(globalRoles);
             returnView = PartialView("~/Views/CmsGlobalRole/_IHubPublishing.cshtml", iHubUsers);
             return returnView;
+        }
+
+        /// <summary>
+        /// Delete a user from the iHubPublishing role, and return a partial view with an updated view of users
+        /// </summary>
+        /// <param name="userToAdd">Id of the user to add to the iHubPublishing role</param>
+        /// <returns>Partial view with an updated view of users</returns>
+        [HttpPost]
+        [RequireSuperUser]
+        public PartialViewResult AddUsertoIHub(int userToAdd)
+        {
+            var returnView = default(PartialViewResult);
+            var roleRepo = GetRepository<CmsGlobalRole>();
+            var user = GetRepository<User>().Get(userToAdd);
+            if(user != null)
+            {
+                var globalRoles = roleRepo.Get();
+                var ihubUsers = RetrieveIHubUsers(globalRoles);
+                if(!ihubUsers.Any(u => u.UserId == user.Id))
+                {
+                    var newRole = new CmsGlobalRole()
+                    {
+                        Role = GlobalRole.iHubPublishing,
+                        User = user,
+                        UserId = user.Id
+                    };
+                    roleRepo.Save(newRole);
+                }
+            }
+
+            var roles = roleRepo.Get();
+            var iHubUsers = RetrieveIHubUsers(roles);
+            returnView = PartialView("~/Views/CmsGlobalRole/_IHubPublishing.cshtml", iHubUsers);
+            return returnView;        
         }
 
         /// <summary>
