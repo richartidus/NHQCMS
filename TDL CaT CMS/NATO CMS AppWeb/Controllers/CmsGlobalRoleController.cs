@@ -69,7 +69,11 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             manageViewModel.DeputyDirectorId = globalRoles.Where(r => r.Role == GlobalRole.DeputyDirector).FirstOrDefault().User.Id;
-            manageViewModel.DeptyDirectorName = UserHelper.GetFullUserName(globalRoles.Where(m => m.Role == GlobalRole.DeputyDirector).FirstOrDefault().User);
+            manageViewModel.DeputyDirectorName = UserHelper.GetFullUserName(globalRoles.Where(m => m.Role == GlobalRole.DeputyDirector).FirstOrDefault().User);
+            manageViewModel.ChairmanId = globalRoles.Where(r => r.Role == GlobalRole.NationalCoViceChairman).FirstOrDefault().User.Id;
+            manageViewModel.ChairmanName = UserHelper.GetFullUserName(globalRoles.Where(r => r.Role == GlobalRole.NationalCoViceChairman).FirstOrDefault().User);
+            manageViewModel.DirectorUserId = globalRoles.Where(r => r.Role == GlobalRole.Director).FirstOrDefault().User.Id;
+            manageViewModel.DirectorName = UserHelper.GetFullUserName(globalRoles.Where(r => r.Role == GlobalRole.Director).FirstOrDefault().User);
             return manageViewModel;
         }
 

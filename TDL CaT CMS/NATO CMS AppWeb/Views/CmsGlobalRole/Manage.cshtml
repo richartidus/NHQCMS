@@ -18,11 +18,25 @@
     </thead>
     <tbody>
         <tr>
+            <td>Director</td>
+            <td>
+                @Html.HiddenFor(m => m.DirectorUserId)
+                @Html.TextBoxFor(m => m.DirectorName, new { @class = "form-control" })
+            </td>
+        </tr>
+        <tr>
         <td>Deputy Director</td>
         <td>
             @Html.HiddenFor(m => m.DeputyDirectorId)
-            @Html.DisplayFor(m => m.DeuptyDirectorName)
+            @Html.TextBoxFor(m => m.DeputyDirectorName, new { @class = "form-control" })
         </td>
+        </tr>
+        <tr>
+            <td>National Co Vice Chairman</td>
+            <td>
+                @Html.HiddenFor(m => m.ChairmanId)
+                @Html.TextBoxFor(m => m.ChairmanName, new { @class = "form-control" })
+            </td>
         </tr>
     </tbody>
  
