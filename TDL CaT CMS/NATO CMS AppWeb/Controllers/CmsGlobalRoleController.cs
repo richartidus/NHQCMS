@@ -48,6 +48,21 @@ namespace Nato.Cms.App.Web.Controllers
             return View(viewModel);
         }
 
+        [RequireSuperUser]
+        public PartialViewResult DeleteUserFromIHub(int userToDelete)
+        {
+            var returnView = default(PartialViewResult);
+            var role = GetRepository<CmsGlobalRole>().Get(r => r.UserId == userToDelete && r.Role == GlobalRole.iHubPublishing).FirstOrDefault();
+            if(role != null)
+            {
+                GetRepository<CmsGlobalRole>().Delete(role.Id);
+            }
+            var globalRoles = GetRepository<CmsGlobalRole>().Get();
+            var iHubUsers = RetrieveIHubUsers(globalRoles);
+            returnView = PartialView("@~/Views/Shared/EditorTemplates/iHubPublishingUserViewModel.cshtml", iHubUsers);
+            return returnView;
+        }
+
         /// <summary>
         /// Post action for updating roles within the Global Role Management
         /// </summary>

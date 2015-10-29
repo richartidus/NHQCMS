@@ -1,0 +1,12 @@
+@using Nato.Cms.Models.Domain.Enums;
+@model Nato.Cms.App.Web.Models.iHubPublishingUserViewModel
+
+@Html.HiddenFor(m => m.iHubPublishingId)
+@Html.HiddenFor(m => m.UserId)
+@Html.DisplayFor(m => m.UserName) 
+<a id="deleteUser" href="#" onclick="DeleteUser(@Model.UserId)">
+    <i class="fa fa-minus-square" style="color:red;"></i>
+    </a><br />
+
+@Styles.Render("~/Content/font-awesome")
+

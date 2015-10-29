@@ -63,7 +63,7 @@
             <td>
                 iHub Publishing
             </td>
-            <td>
+            <td id="iHubPublishingUsers">
              @Html.EditorFor(m => m.IHubUsers)
             </td>
         </tr>
@@ -71,3 +71,26 @@
 </table>
 <p><input type="submit" class="btn btn-primary" value="Save" /></p>
 }
+
+
+<script>
+    function DeleteUser(userId)
+    {
+        if('null' != userId)
+        {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("DeleteUserFromIHub", "CmsGlobalRole")',
+                dataType: 'json',
+                data: { userToDelete: userId },
+                success: function (response) {
+                    alert(response);
+                    $("#iHubPublishingUsers").html(response);
+                },
+                error: function(data){
+                    alert(data);
+                }
+            });
+        }
+    }
+</script>
