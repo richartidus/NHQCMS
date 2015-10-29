@@ -36,6 +36,7 @@ namespace Nato.Cms.App.Web.Tests
             var image = new Bitmap(size, size);
             var memoryStream = new MemoryStream();
             image.Save(memoryStream, format);
+
             return memoryStream;
         }
 
@@ -50,6 +51,7 @@ namespace Nato.Cms.App.Web.Tests
             mockPostedFile.Setup(file => file.ContentType).Returns(imageType);
             mockPostedFile.Setup(file => file.InputStream).Returns(stream);
             mockPostedFile.Setup(file => file.FileName).Returns(fileName);
+
             return mockPostedFile;
         }
 
@@ -63,6 +65,7 @@ namespace Nato.Cms.App.Web.Tests
             unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
             unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockDataLinkSetup().Object);
             var controller = new LogoController(MockObject.Get<ILogger>(), unitOfWorkMock.Object, MockPermissionObjectsHelper.GetMockMembershipService().Object, MockObject.Get<IProfileService>());
+
             return controller;
         }
 
@@ -73,7 +76,6 @@ namespace Nato.Cms.App.Web.Tests
         public void Save_ChecksForEmptyImage_ReturnsError()
         {
             var mockPostedFile = new Mock<HttpPostedFileBase>();
-
             JsonResult controllerResult = GetController().Save(mockPostedFile.Object);
 
             var actual = serializer.Serialize(controllerResult.Data);
@@ -88,9 +90,7 @@ namespace Nato.Cms.App.Web.Tests
         public void Save_SavesSuccessfully_ReturnsSuccess()
         {
             var stream = GetImageMemoryStream(800, ImageFormat.Png);
-
             var mockPostedFile = MockPostedFile(stream, "image/png", new string('*', 99));
-
             JsonResult controllerResult = GetController().Save(mockPostedFile.Object);
 
             var actual = serializer.Serialize(controllerResult.Data);
@@ -100,7 +100,6 @@ namespace Nato.Cms.App.Web.Tests
             stream.Dispose();
         }
 
-
         /// <summary>
         /// When an invalid image type is uploaded, return error
         /// </summary>
@@ -108,9 +107,7 @@ namespace Nato.Cms.App.Web.Tests
         public void Save_InvalidImageType_ReturnsError()
         {
             var stream = GetImageMemoryStream(800, ImageFormat.Png);
-
             var mockPostedFile = MockPostedFile(stream, "invalid file type", new string('*', 99));
-
             JsonResult controllerResult = GetController().Save(mockPostedFile.Object);
 
             var actual = serializer.Serialize(controllerResult.Data);
@@ -154,9 +151,7 @@ namespace Nato.Cms.App.Web.Tests
         public void Save_InvalidFileSize_ReturnsError()
         {
             var stream = GetImageMemoryStream(800, ImageFormat.Png);
-
             var mockPostedFile = MockPostedFile(stream, "image/png", new string('*', 100));
-
             var controllerResult = GetController().Save(mockPostedFile.Object);
 
             var actual = serializer.Serialize(controllerResult.Data);
