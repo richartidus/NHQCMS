@@ -11,8 +11,10 @@ using Moq;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Common.Logging;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -62,9 +64,15 @@ namespace Nato.Cms.App.Web.Tests
         /// <returns></returns>
         private LogoController GetController()
         {
-            var unitOfWorkMock = MockPermissionObjectsHelper.GetMockUnitOfWork();
+            var unitOfWorkMock = UnitOfWorkMocker.MockUnitOfWork();
+
             unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
             unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockDataLinkSetup().Object);
+            var mockGroup = new Mock<GenericRepository<Group>>();
+            var mockTransaction = new Mock<ITransaction>();
+            mockGroup.Setup(mg => mg.BeginTransaction()).Returns(mockTransaction.Object);
+            unitOfWorkMock.RegisterMockRepository(mockGroup.Object);
+
             var controller = new LogoController(MockObject.Get<ILogger>(), unitOfWorkMock.Object, MockPermissionObjectsHelper.GetMockMembershipService().Object, MockObject.Get<IProfileService>(), "http://www.example.com/");
 
             return controller;

@@ -1,3 +1,4 @@
+using System;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Helpers;
@@ -6,6 +7,7 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -14,20 +16,6 @@ namespace Nato.Cms.App.Web.Tests
     /// </summary>
     class LogoController : CmsController
     {
-        public LogoController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService,
-            IProfileService profileService, string serverPath = "")
-            : base(logger, unitOfWork, membershipService, profileService)
-        {
-            if (serverPath == "")
-            {
-                m_serverPath = System.Web.HttpContext.Current.Server.MapPath(m_groupLogoDirectory);
-            }
-            else
-            {
-                m_serverPath = serverPath;
-            }
-        }
-
         /// <summary>
         /// Location of the logo images that groups use
         /// </summary>
@@ -36,8 +24,20 @@ namespace Nato.Cms.App.Web.Tests
         /// <summary>
         /// Local store for the servers path (i.e. the url of the server)
         /// </summary>
-        private string m_serverPath;
+        private readonly string m_serverPath;
 
+        public LogoController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService,
+            IProfileService profileService, string serverPath = "")
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+            m_serverPath = serverPath == "" ? System.Web.HttpContext.Current.Server.MapPath(m_groupLogoDirectory) : serverPath;
+        }
+
+        /// <summary>
+        /// Used to 
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <returns></returns>
         public JsonResult Save(LogoViewModel viewModel)
         {
             var returnValue = Json(new { Success = false });
@@ -45,14 +45,24 @@ namespace Nato.Cms.App.Web.Tests
 
             if (viewModel.IsValid())
             {
-                var imageLocation = logoHelper
-                    .SetViewModel(viewModel)
-                    .SaveToFile(m_serverPath)
-                    .ToString();
-
-
-
-                returnValue = Json(new { Success = true });
+                var groupRepository = GetRepository<Group>();
+                using (var transaction = groupRepository.BeginTransaction())
+                {
+                    try
+                    {
+                        var group = groupRepository.Get(viewModel.GroupId);
+                        group.GroupLogoLocation = logoHelper
+                            .SetViewModel(viewModel)
+                            .SaveToFile(m_serverPath)
+                            .ToString();
+                        transaction.Commit();
+                        returnValue = Json(new { Success = true });
+                    }
+                    catch (Exception)
+                    {
+                        transaction.Rollback();
+                    }
+                }
             }
 
             return returnValue;
