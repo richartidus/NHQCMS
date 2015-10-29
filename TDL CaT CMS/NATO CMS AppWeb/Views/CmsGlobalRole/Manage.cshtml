@@ -20,6 +20,7 @@
         <tr>
             <td>Director</td>
             <td>
+                @Html.HiddenFor(m => m.DirectorUserRoleId)
                 @if(Model.DirectorUserId == 0)
                 {
                     @Html.DropDownListFor(m => m.DirectorUserId, Model.Users, string.Empty, new { @class = "form-control" })
@@ -33,6 +34,7 @@
         <tr>
         <td>Deputy Director</td>
         <td>
+            @Html.HiddenFor(m => m.DeputyDirectoryUserRoleId)
             @if(Model.DeputyDirectorId == 0)
             { 
             @Html.DropDownListFor(m => m.DeputyDirectorId, Model.Users, string.Empty, new { @class = "form-control" })
@@ -45,7 +47,8 @@
         </tr>
         <tr>
             <td>National Co Vice Chairman</td>
-            <td>               
+            <td>
+                @Html.HiddenFor(m => m.ChairmanUserRoleId)               
                 @if(Model.ChairmanId == 0)
                 { 
                 @Html.DropDownListFor(m => m.ChairmanId, Model.Users, string.Empty, new { @class = "form-control" })

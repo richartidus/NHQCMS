@@ -52,6 +52,17 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireSuperUser]
         public ActionResult Manage(CmsGlobalRoleManageViewModel viewModel)
         {
+            if(ModelState.IsValid)
+            {
+                var roleRepo = GetRepository<CmsGlobalRole>();
+                var converter = new CmsGlobalRoleConverter();
+                var roleDomainModels = converter.ToDomainModel(viewModel);
+                foreach(var role in roleDomainModels)
+                {
+                    roleRepo.Save(role);
+                }
+            }
+
             return default(ActionResult);
         }
 
@@ -71,14 +82,37 @@ namespace Nato.Cms.App.Web.Controllers
             var manageViewModel = new CmsGlobalRoleManageViewModel() { 
            
             };
+            manageViewModel.DeputyDirectoryUserRoleId = RetrieveUserRoleId(GlobalRole.DeputyDirector, globalRoles);
             manageViewModel.DeputyDirectorId = RetrieveIdForRole(GlobalRole.DeputyDirector, globalRoles);
             manageViewModel.DeputyDirectorName = RetrieveUserNameForRole(GlobalRole.DeputyDirector, globalRoles);
+
+            manageViewModel.ChairmanUserRoleId = RetrieveUserRoleId(GlobalRole.NationalCoViceChairman, globalRoles);
             manageViewModel.ChairmanId = RetrieveIdForRole(GlobalRole.NationalCoViceChairman, globalRoles);
             manageViewModel.ChairmanName = RetrieveUserNameForRole(GlobalRole.NationalCoViceChairman, globalRoles);
+
+            manageViewModel.DirectorUserRoleId = RetrieveUserRoleId(GlobalRole.Director, globalRoles);
             manageViewModel.DirectorUserId = RetrieveIdForRole(GlobalRole.Director, globalRoles);
             manageViewModel.DirectorName = RetrieveUserNameForRole(GlobalRole.Director, globalRoles);
             manageViewModel.Users = new SelectList(users.OrderBy(u => u.FullName),"Id", "Fullname");
             return manageViewModel;
+        }
+
+
+        /// <summary>
+        /// Retrieve the base user role id for a role, if it exists within the database
+        /// </summary>
+        /// <param name="role">Role to retrieve base user role id for</param>
+        /// <param name="roles">List of roles to search for the base user role id </param>
+        /// <returns>Base user role id for a role</returns>
+        private int RetrieveUserRoleId(GlobalRole role, IEnumerable<CmsGlobalRole> roles)
+        {
+            var id = 0;
+            var userRole = roles.Where(r => r.Role == role).FirstOrDefault();
+            if(userRole != null)
+            {
+                id = userRole.Id;
+            }
+            return id;
         }
 
         /// <summary>

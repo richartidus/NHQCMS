@@ -11,6 +11,12 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class CmsGlobalRoleManageViewModel
     {
+
+        /// <summary>
+        /// Database Id of the DirectorUserRoleId
+        /// </summary>
+        public int DirectorUserRoleId { get; set; }
+
         /// <summary>
         /// Id of the Director User 
         /// </summary>
@@ -22,6 +28,11 @@ namespace Nato.Cms.App.Web.Models
         public string DirectorName { get; set; }
 
         /// <summary>
+        /// Database Id of the DirectorUserRoleId
+        /// </summary>
+        public int DeputyDirectoryUserRoleId { get; set; }
+
+        /// <summary>
         /// Id of the Deputy Director
         /// </summary>
         public int DeputyDirectorId { get; set; }
@@ -31,6 +42,10 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public string DeputyDirectorName { get; set; }
 
+        /// <summary>
+        /// Database Id of the DirectorUserRoleId
+        /// </summary>
+        public int ChairmanUserRoleId { get; set; }
         /// <summary>
         /// User Id of the Chairman
         /// </summary>
