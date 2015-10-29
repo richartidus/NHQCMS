@@ -105,13 +105,28 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Select list of users for the Users drop down list</returns>
         private SelectList GetUsersSelectList()
         {
-            var users = GetRepository<User>().Get().Select(u => new
+            var users = GetRepository<User>().Get()
+                .Where(u => HasSupportStaff(u))
+                .Select(u => new
             {
                 FullName = string.Format("{0} {1}", u.FirstName, u.LastName),
                 Id = u.Id
             });
 
             return new SelectList(users.OrderBy(u => u.FullName), "Id", "Fullname");
+        }
+
+        /// <summary>
+        /// Returns a boolean value as to whether a user's participating entity  matches the id of a support staff
+        /// </summary>
+        /// <param name="user">the participating entity to compare against support staff</param>
+        /// <returns>Boolean value indicating whether the participating entity provided is of a support staff entity.</returns>
+        private bool HasSupportStaff(User user)
+        {
+            var participatingEntity = user.GetParticipatingEntity();
+            var supportStaff = GetRepository<SupportStaff>().Get();
+            var isSupportStaff = supportStaff.Any(u => u.Id == participatingEntity.Id);
+            return isSupportStaff;
         }
 
         /// <summary>
