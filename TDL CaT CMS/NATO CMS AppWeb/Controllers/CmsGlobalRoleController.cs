@@ -157,10 +157,10 @@ namespace Nato.Cms.App.Web.Controllers
         private string RetrieveUserNameForRole(GlobalRole role, IEnumerable<CmsGlobalRole> roles)
         {
             var username = "";
-            var user = roles.Where(r => r.Role == role).FirstOrDefault();
-            if (user != null)
+            var retrievedRole = roles.Where(r => r.Role == role).FirstOrDefault();
+            if (retrievedRole != null)
             {
-                username = UserHelper.GetFullUserName(user.User);
+                username = UserHelper.GetFullUserName(retrievedRole.User);
             }
             return username;
         }
@@ -175,10 +175,10 @@ namespace Nato.Cms.App.Web.Controllers
         private int RetrieveIdForRole(GlobalRole role, IEnumerable<CmsGlobalRole> roles)
         {
             var id = 0;
-            var user = roles.Where(r => r.Role == role).FirstOrDefault();
-            if (user != null)
+            var retrievedRole = roles.Where(r => r.Role == role).FirstOrDefault();
+            if (retrievedRole != null)
             {
-                id = user.Id;
+                id = retrievedRole.User.Id;
             }
 
             return id;
