@@ -21,6 +21,7 @@ namespace Nato.Cms.App.Web.Tests
 
         public JsonResult Save(HttpPostedFileBase image)
         {
+            var returnValue = Json(new { Success = false });
             var listOfAcceptableFileTypes = new List<string>
             {
                 "image/gif",
@@ -32,8 +33,11 @@ namespace Nato.Cms.App.Web.Tests
             if (image.InputStream != null
                 && listOfAcceptableFileTypes.Contains(image.ContentType)
                 && image.FileName.Length < 100)
-                return Json(new { Success = true });
-            return Json(new { Success = false });
+            {
+                returnValue = Json(new { Success = true });                
+            }
+
+            return returnValue;
         }
     }
 }
