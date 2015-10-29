@@ -7,7 +7,8 @@
 
 <h2>@ViewBag.Title</h2>
 
-@Html.BeginForm()
+@using(Html.BeginForm())
+{ 
 <table class="table table-bordered table-hover table-matrix sortable-table">
     <thead>
         <tr>
@@ -15,8 +16,19 @@
             <th>User(s)</th>
         </tr>
     </thead>
-    @foreach (var role in Model.Roles)
+    <tbody>
+        <tr>
+        <td>Deputy Director</td>
+        <td>
+            @Html.HiddenFor(m => m.DeputyDirectorId)
+            @Html.DisplayFor(m => m.DeuptyDirectorName)
+        </td>
+        </tr>
+    </tbody>
+ 
+   @* @foreach (var role in Model.Roles)
     {
+
         if (role.Role == GlobalRole.DeputyDirector)
         {
             <tr>
@@ -24,11 +36,12 @@
                     Deputy Director
                 </td>
                 <td>
-                    @Html.TextBoxFor(m => role.User, new { @class = "form-control" })
+                    @Html.HiddenFor(m => role.UserId)
+                    @Html.TextBoxFor(m => role.UserFullName, new { @class = "form-control" })
                 </td>
             </tr>
         }
-        
+
         if (role.Role == GlobalRole.Director)
         {
             <tr>
@@ -36,25 +49,42 @@
                     Director
                 </td>
                 <td>
-                    @Html.TextBoxFor(m => role.User, new { @class = "form-control" })
+                    @Html.HiddenFor(m => role.UserId)
+                    @Html.TextBoxFor(m => role.UserFullName, new { @class = "form-control" })
                 </td>
             </tr>
         }
-        
+
         if(role.Role == GlobalRole.NationalCoViceChairman)
-        { 
+        {
         <tr>
             <td>
                 National Co Voice Chairman
             </td>
             <td>
-
-                @Html.TextBoxFor(m => role.User, new { @class = "form-control" })
+                @Html.HiddenFor(m => role.UserId)
+                @Html.TextBoxFor(m => role.UserFullName, new { @class = "form-control" })
             </td>
         </tr>
         }
-        
-
     }
+    @if(iHubModels.Count() > 0)
+    {
+        <tr>
+            <td>
+                iHub Publishing
+            </td>
+            <td>
+                @foreach(var model in iHubModels)
+                {
+                @Html.HiddenFor(m => model.UserId)
+                @Html.DisplayFor(m => model.UserFullName)<br/>
+
+                }
+            </td>
+        </tr>
+    }
+*@
 </table>
 <p><input type="submit" class="btn btn-primary" value="Save" /></p>
+}

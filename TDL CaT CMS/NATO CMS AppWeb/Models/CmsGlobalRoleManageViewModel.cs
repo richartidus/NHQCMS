@@ -11,11 +11,36 @@ namespace Nato.Cms.App.Web.Models
     public class CmsGlobalRoleManageViewModel
     {
         /// <summary>
-        /// List of Global Roles
+        /// Id of the Director User 
         /// </summary>
-        public List<CmsGlobalRoleViewModel> Roles { get; set; }
+        public int DirectorUserId { get; set; }
 
- 
+        /// <summary>
+        /// Name of the Director User
+        /// </summary>
+        public string DirectorName { get; set; }
+
+        /// <summary>
+        /// Id of the Deputy Director
+        /// </summary>
+        public int DeputyDirectorId { get; set; }
+
+        /// <summary>
+        /// Name of the Deputy Director
+        /// </summary>
+        public string DeputyDirectorName { get; set; }
+
+        /// <summary>
+        /// User Id of the Chairman
+        /// </summary>
+        public int ChairmanId { get; set; }
+
+        /// <summary>
+        /// Name of the Chairman User
+        /// </summary>
+        public string ChairmanName { get; set; }
+
+      
 
     }
 }

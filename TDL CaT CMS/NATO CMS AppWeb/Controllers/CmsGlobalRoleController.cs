@@ -1,4 +1,5 @@
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Common.Logging;
@@ -61,14 +62,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>A manage view model</returns>
         private CmsGlobalRoleManageViewModel ConvertRolesToManageViewModel(IEnumerable<CmsGlobalRole> roles)
         {
-            var converter = new CmsGlobalRoleConverter();
             var globalRoles = GetRepository<CmsGlobalRole>().Get();
-            var models = converter.ToViewModels(globalRoles);
-            var manageViewModel = new CmsGlobalRoleManageViewModel() { Roles = models.ToList() };
+    
+            var manageViewModel = new CmsGlobalRoleManageViewModel() { 
+           
+            };
 
+            manageViewModel.DeputyDirectorId = globalRoles.Where(r => r.Role == GlobalRole.DeputyDirector).FirstOrDefault().User.Id;
+            manageViewModel.DeptyDirectorName = UserHelper.GetFullUserName(globalRoles.Where(m => m.Role == GlobalRole.DeputyDirector).FirstOrDefault().User);
             return manageViewModel;
         }
 
-
+        
     }
 }
