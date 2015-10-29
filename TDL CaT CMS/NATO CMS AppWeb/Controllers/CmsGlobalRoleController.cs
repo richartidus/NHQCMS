@@ -67,6 +67,7 @@ namespace Nato.Cms.App.Web.Controllers
                     roleRepo.Save(role);
                 }
             }
+            viewModel.Users = GetUsersSelectList();
 
             return View(viewModel);
         }
@@ -79,30 +80,39 @@ namespace Nato.Cms.App.Web.Controllers
         private CmsGlobalRoleManageViewModel ConvertRolesToManageViewModel(IEnumerable<CmsGlobalRole> roles)
         {
             var globalRoles = GetRepository<CmsGlobalRole>().Get();
-            var users = GetRepository<User>().Get().Select(u => new
-            {
-                FullName = string.Format("{0} {1}", u.FirstName, u.LastName),
-                Id = u.Id
-            });
+           
             var manageViewModel = new CmsGlobalRoleManageViewModel()
             {
 
             };
             manageViewModel.DeputyDirectoryUserRoleId = RetrieveUserRoleId(GlobalRole.DeputyDirector, globalRoles);
             manageViewModel.DeputyDirectorId = RetrieveIdForRole(GlobalRole.DeputyDirector, globalRoles);
-            manageViewModel.DeputyDirectorName = RetrieveUserNameForRole(GlobalRole.DeputyDirector, globalRoles);
 
             manageViewModel.ChairmanUserRoleId = RetrieveUserRoleId(GlobalRole.NationalCoViceChairman, globalRoles);
             manageViewModel.ChairmanId = RetrieveIdForRole(GlobalRole.NationalCoViceChairman, globalRoles);
-            manageViewModel.ChairmanName = RetrieveUserNameForRole(GlobalRole.NationalCoViceChairman, globalRoles);
 
             manageViewModel.DirectorUserRoleId = RetrieveUserRoleId(GlobalRole.Director, globalRoles);
             manageViewModel.DirectorUserId = RetrieveIdForRole(GlobalRole.Director, globalRoles);
-            manageViewModel.DirectorName = RetrieveUserNameForRole(GlobalRole.Director, globalRoles);
-            manageViewModel.Users = new SelectList(users.OrderBy(u => u.FullName), "Id", "Fullname");
+
+            manageViewModel.Users = GetUsersSelectList();
+
             return manageViewModel;
         }
 
+        /// <summary>
+        /// Build the Select List for the Users drop down list
+        /// </summary>
+        /// <returns>Select list of users for the Users drop down list</returns>
+        private SelectList GetUsersSelectList()
+        {
+            var users = GetRepository<User>().Get().Select(u => new
+            {
+                FullName = string.Format("{0} {1}", u.FirstName, u.LastName),
+                Id = u.Id
+            });
+
+            return new SelectList(users.OrderBy(u => u.FullName), "Id", "Fullname");
+        }
 
         /// <summary>
         /// Retrieve the base user role id for a role, if it exists within the database

@@ -11,7 +11,6 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class CmsGlobalRoleManageViewModel
     {
-
         /// <summary>
         /// Database Id of the DirectorUserRoleId
         /// </summary>
@@ -21,11 +20,6 @@ namespace Nato.Cms.App.Web.Models
         /// Id of the Director User 
         /// </summary>
         public int DirectorUserId { get; set; }
-
-        /// <summary>
-        /// Name of the Director User
-        /// </summary>
-        public string DirectorName { get; set; }
 
         /// <summary>
         /// Database Id of the DirectorUserRoleId
@@ -38,11 +32,6 @@ namespace Nato.Cms.App.Web.Models
         public int DeputyDirectorId { get; set; }
 
         /// <summary>
-        /// Name of the Deputy Director
-        /// </summary>
-        public string DeputyDirectorName { get; set; }
-
-        /// <summary>
         /// Database Id of the DirectorUserRoleId
         /// </summary>
         public int ChairmanUserRoleId { get; set; }
@@ -50,12 +39,6 @@ namespace Nato.Cms.App.Web.Models
         /// User Id of the Chairman
         /// </summary>
         public int ChairmanId { get; set; }
-
-        /// <summary>
-        /// Name of the Chairman User
-        /// </summary>
-        public string ChairmanName { get; set; }
-
 
         /// <summary>
         /// List of available users for drop-downs. This is not stored in the actual model.
