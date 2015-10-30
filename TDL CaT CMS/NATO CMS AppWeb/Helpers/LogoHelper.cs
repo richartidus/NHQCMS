@@ -28,14 +28,34 @@ namespace Nato.Cms.App.Web.Helpers
         private string m_serverPath;
 
         /// <summary>
+        /// Contains a random file name
+        /// </summary>
+        private string m_newFileName;
+
+        /// <summary>
         /// Saves a valid image to a location on disk
         /// </summary>
         public LogoHelper SaveToFile(string serverPath)
         {
             m_serverPath = serverPath;
             DetermineImageSaveLocation();
-            m_viewModel.Image.SaveAs(m_imagePath);
+
+            var filetype =
+                m_viewModel.m_listOfAcceptableFileTypes
+                .Where(t => t.Key.Equals(m_viewModel.Image.ContentType))
+                .Select(d => d.Value)
+                .FirstOrDefault();
+
+            m_viewModel.Image.SaveAs(m_imagePath + filetype);
             return this;
+        }
+
+        /// <summary>
+        /// Generates a new Guid for the file name
+        /// </summary>
+        private void SanitizeImageName()
+        {
+            m_newFileName = Guid.NewGuid().ToString();
         }
 
         /// <summary>
@@ -45,6 +65,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <returns>This <see cref="LogoHelper"/></returns>
         public LogoHelper SetViewModel(LogoViewModel viewModel)
         {
+            SanitizeImageName();
             m_viewModel = viewModel;
             return this;
         }
@@ -55,16 +76,16 @@ namespace Nato.Cms.App.Web.Helpers
         /// </summary>
         private void DetermineImageSaveLocation()
         {
-            m_imagePath = Path.Combine(m_serverPath, m_viewModel.Image.FileName);
+            m_imagePath = Path.Combine(m_serverPath, m_newFileName);
         }
 
         /// <summary>
-        /// Returns the path of the image so that the group can know where the image is
+        /// Returns the image name 
         /// </summary>
         /// <returns>URI to the image</returns>
         public override string ToString()
         {
-            return m_imagePath;
+            return m_newFileName;
         }
     }
 }
