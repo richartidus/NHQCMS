@@ -30,7 +30,7 @@ else
 
 @Html.ActionLink("Movement Record", "MovementRecord", "MovementRecord", new { id = @Model.MeetingId }, new { @class = "btn btn-sm btn-primary" })
 
-@Html.ActionLink("Action Item Status List", "ActionItemStatusList", "ActionItemStatus", new { groupId = @Model.Meeting.CapabilityTeam.Id }, new { @class = "btn btn-sm btn-primary" })
+@Html.ActionLink("Action Item Status List", "ActionItemStatusList", "ActionItemStatus", new { groupId = @Model.Meeting.Group.Id }, new { @class = "btn btn-sm btn-primary" })
 
 @Html.ActionLink("Meeting Submission Log", "Log", "SubmissionLog", new { id = @Model.MeetingId }, new { @class = "btn btn-sm btn-primary" })
 
