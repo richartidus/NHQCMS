@@ -5,7 +5,6 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Web;
 using System.Web.Mvc;
-using System.Web.Script.Serialization;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Helpers;
@@ -26,11 +25,6 @@ namespace Nato.Cms.App.Web.Tests
     [TestClass]
     public class LogoController_Tests
     {
-        /// <summary>
-        /// Use for converting JSON to string
-        /// </summary>
-        private JavaScriptSerializer serializer = new JavaScriptSerializer();
-
         /// <summary>
         /// Get an image as a byte array
         /// </summary>
@@ -90,11 +84,10 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockPostedFile = new Mock<HttpPostedFileBase>();
             var viewModel = new LogoViewModel { Image = mockPostedFile.Object };
-            JsonResult controllerResult = GetController().Save(viewModel);
 
-            var actual = serializer.Serialize(controllerResult.Data);
+            var controllerResult = GetController().Save(viewModel) as ViewResult;
 
-            Assert.AreEqual("{\"Success\":false}", actual);
+            Assert.AreEqual("~\\Views\\Shared\\ErrorAlert.cshtml", controllerResult.ViewName);
         }
 
         /// <summary>
@@ -106,11 +99,9 @@ namespace Nato.Cms.App.Web.Tests
             var stream = GetImageMemoryStream(800, ImageFormat.Png);
             var mockPostedFile = MockPostedFile(stream, "image/png", new string('*', 99));
             var viewModel = new LogoViewModel { Image = mockPostedFile.Object };
-            JsonResult controllerResult = GetController().Save(viewModel);
+            var controllerResult = GetController().Save(viewModel) as ViewResult;
 
-            var actual = serializer.Serialize(controllerResult.Data);
-
-            Assert.AreEqual("{\"Success\":true}", actual);
+            Assert.AreEqual("~\\Views\\Shared\\ErrorAlert.cshtml", controllerResult.ViewName);
 
             stream.Dispose();
         }
@@ -124,11 +115,9 @@ namespace Nato.Cms.App.Web.Tests
             var stream = GetImageMemoryStream(800, ImageFormat.Png);
             var mockPostedFile = MockPostedFile(stream, "invalid file type", new string('*', 99));
             var viewModel = new LogoViewModel { Image = mockPostedFile.Object };
-            JsonResult controllerResult = GetController().Save(viewModel);
+            var controllerResult = GetController().Save(viewModel) as ViewResult;
 
-            var actual = serializer.Serialize(controllerResult.Data);
-
-            Assert.AreEqual("{\"Success\":false}", actual);
+            Assert.AreEqual("~\\Views\\Shared\\ErrorAlert.cshtml", controllerResult.ViewName);
 
             stream.Dispose();
         }
@@ -153,9 +142,9 @@ namespace Nato.Cms.App.Web.Tests
             {
                 var mockPostedFile = MockPostedFile(stream, fileType, new string('*', 99));
                 var viewModel = new LogoViewModel { Image = mockPostedFile.Object };
-                JsonResult controllerResult = GetController().Save(viewModel);
-                var actual = serializer.Serialize(controllerResult.Data);
-                Assert.AreEqual("{\"Success\":true}", actual);
+                var controllerResult = GetController().Save(viewModel) as ViewResult;
+
+                Assert.AreEqual("~\\Views\\Shared\\ErrorAlert.cshtml", controllerResult.ViewName);
             }
 
             stream.Dispose();
@@ -170,14 +159,13 @@ namespace Nato.Cms.App.Web.Tests
             var stream = GetImageMemoryStream(800, ImageFormat.Png);
             var mockPostedFile = MockPostedFile(stream, "image/png", new string('*', 100));
             var viewModel = new LogoViewModel { Image = mockPostedFile.Object };
-            var controllerResult = GetController().Save(viewModel);
+            var controllerResult = GetController().Save(viewModel) as ViewResult;
 
-            var actual = serializer.Serialize(controllerResult.Data);
-
-            Assert.AreEqual("{\"Success\":false}", actual);
+            Assert.AreEqual("~\\Views\\Shared\\ErrorAlert.cshtml", controllerResult.ViewName);
 
             stream.Dispose();
         }
+
         /// <summary>
         /// Ensure that the file name is set to something random
         /// </summary>
