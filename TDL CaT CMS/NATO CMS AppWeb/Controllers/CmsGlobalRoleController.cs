@@ -230,25 +230,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             return id;
         }
-
-        /// <summary>
-        /// Retrieve the username for a user that has a specific role
-        /// Note - this is designed for a 1-to-1 relationship, meaning that
-        /// One role can have one user
-        /// </summary>
-        /// <param name="role">Role to find the user for</param>
-        /// <param name="roles">List of role associations currently within the system</param>
-        /// <returns>String value of the user that owns the provided role - first and second name.</returns>
-        private string RetrieveUserNameForRole(GlobalRole role, IEnumerable<CmsGlobalRole> roles)
-        {
-            var username = "";
-            var retrievedRole = roles.Where(r => r.Role == role).FirstOrDefault();
-            if (retrievedRole != null)
-            {
-                username = UserHelper.GetFullUserName(retrievedRole.User);
-            }
-            return username;
-        }
+  
 
         /// <summary>
         /// Retrieve the Id for a user that has a specific role
