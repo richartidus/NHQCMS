@@ -149,6 +149,25 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
+        /// Retrieve the confirmation page for deleting a data implementation link
+        /// </summary>
+        /// <param name="linkId">Data Link that the implementation belongs to</param>
+        /// <param name="platformId">Platform that the implementation is made against</param>
+        /// <returns>Confirmation page view for a data link implementation</returns>
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [TdlCatGroupSideBar()]
+        [HttpGet]
+        public ActionResult Delete(int linkId, int platformId)
+        {
+            var dataLink = GetRepository<DataLink>().Get(linkId);
+            var implementations = GetRepository<DataLinkImplementationDetail>().Get()
+                .Where(i => i.DataLinkId == dataLink.Id)
+                .Where(i => i.PlatformId == platformId).ToList();
+           var dataLinkViewModel = CreateDataLinkModels(implementations).First();
+           return View("../../NTDLIP/Views/Platform/DeleteDataLink", dataLinkViewModel);
+        }
+
+        /// <summary>
         /// Delete a data link implementation
         /// </summary>
         /// <param name="model">Model containing the data link implementation id</param>
@@ -510,6 +529,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 dataLinkModels.Add(new DataLinkViewModel()
                     {
                         DataLinkID = implementation.DataLinkId,
+                        PlatformId = dataLinkImplementations.First().PlatformId,
                         DataLinkName = implementation.DataLink.Name,
                         DataLinks = new SelectList(dataLinks,"Id","Name"),
                         ImplementationDetail = new DataLinkImplementationViewModel()

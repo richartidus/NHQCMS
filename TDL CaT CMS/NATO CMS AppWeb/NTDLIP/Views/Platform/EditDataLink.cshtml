@@ -55,7 +55,7 @@
         @if(Model.DataLinkID != 0)
         {
     
-            <input type="submit" formaction="DeleteLink" value="Delete"   class="btn btn-primary"/>
+            @Html.ActionLink("Delete", "Delete", "Platform", new { @linkId = Model.DataLinkID, @platformId = Model.ImplementationDetail.PlatformID }, new { @class = "btn btn-primary" })
         }
         </div>
     </div>
