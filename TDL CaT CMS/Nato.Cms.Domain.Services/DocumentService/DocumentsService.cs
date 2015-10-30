@@ -25,12 +25,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly UnitOfWork m_unitOfWork;
         private readonly ChangeProposalNumberBuilder m_proposalNumberBuilder;
         private DocumentModel m_documentModel;
-        private readonly CollaborationMailBuilder m_collaborationMailBuilder;
+        private readonly CollaborationMailSender m_collaborationMailBuilder;
         private ILogger m_logger;
 
         public DocumentsService(UnitOfWork unitOfWork, INotificationService notificationService, ILogger logger)
         {
-            m_collaborationMailBuilder = new CollaborationMailBuilder(notificationService);
+            m_collaborationMailBuilder = new CollaborationMailSender(notificationService);
             m_unitOfWork = unitOfWork;
             m_proposalNumberBuilder = new ChangeProposalNumberBuilder(unitOfWork);
             m_logger = logger;

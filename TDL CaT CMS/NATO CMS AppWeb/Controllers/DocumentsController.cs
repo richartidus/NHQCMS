@@ -62,7 +62,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Send mail and notifications regarding collaboration
         /// </summary>
-        private readonly CollaborationMailBuilder m_collaborationMailBuilder;
+        private readonly CollaborationMailSender m_collaborationMailBuilder;
 
         /// <summary>
         /// Creates a new instance of the Documents controller.
@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
             m_urlService = urlService;
             m_documentsService = new DocumentsService(UnitOfWork, notificationService, Logger);
             m_documentPermissionService = new DocumentPermissionService(PermissionChecker, GetCurrentUser());
-            m_collaborationMailBuilder = new CollaborationMailBuilder(notificationService);
+            m_collaborationMailBuilder = new CollaborationMailSender(notificationService);
         }
 
         /// <summary>

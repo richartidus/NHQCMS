@@ -10,7 +10,7 @@ namespace Nato.Cms.Domain.Services
     /// <summary>
     /// Responsible for sending collaboration notifications
     /// </summary>
-    public class CollaborationMailBuilder
+    public class CollaborationMailSender
     {
         /// <summary>
         /// Email body
@@ -46,7 +46,7 @@ namespace Nato.Cms.Domain.Services
         /// Constructor
         /// </summary>
         /// <param name="notificationService">Build with <see cref="INotificationService"/> to enable sending notifications</param>
-        public CollaborationMailBuilder(INotificationService notificationService)
+        public CollaborationMailSender(INotificationService notificationService)
         {
             m_notificationService = notificationService;
         }
@@ -106,8 +106,8 @@ namespace Nato.Cms.Domain.Services
         /// Set the collaboration termination reason
         /// </summary>
         /// <param name="changeReason">Reason for ending the collaboration</param>
-        /// <returns>This <see cref="CollaborationMailBuilder"/></returns>
-        public CollaborationMailBuilder SetReason(CollaborationChangeReason changeReason)
+        /// <returns>This <see cref="CollaborationMailSender"/></returns>
+        public CollaborationMailSender SetReason(CollaborationChangeReason changeReason)
         {
             m_changeReasonDisplayName = EnumHelper.GetValueDisplayName<CollaborationChangeReason>(changeReason);
             m_changeReason            = changeReason;
@@ -141,8 +141,8 @@ namespace Nato.Cms.Domain.Services
         /// Set the Document Collaboration
         /// </summary>
         /// <param name="documentCollaboration">Containing the Collaborators for a Revision</param>
-        /// <returns>This <see cref="CollaborationMailBuilder"/></returns>
-        public CollaborationMailBuilder SetDocumentCollaboration(DocumentCollaboration documentCollaboration)
+        /// <returns>This <see cref="CollaborationMailSender"/></returns>
+        public CollaborationMailSender SetDocumentCollaboration(DocumentCollaboration documentCollaboration)
         {
             m_documentCollaboration = documentCollaboration;
             CheckDocumentCollaboration();

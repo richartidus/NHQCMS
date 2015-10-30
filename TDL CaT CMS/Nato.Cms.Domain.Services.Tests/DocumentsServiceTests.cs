@@ -359,7 +359,7 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void SetDocumentCollaboration_ReturnsCollaborationMailBuilder_IsCorrectType()
         {
-            var collaborationMailBuilder = new CollaborationMailBuilder(It.IsAny<INotificationService>());
+            var collaborationMailBuilder = new CollaborationMailSender(It.IsAny<INotificationService>());
 
             var actual = collaborationMailBuilder.SetDocumentCollaboration(GetExpiredCollaborations().FirstOrDefault());
 
@@ -372,7 +372,7 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void SetDocumentCollaboration_SetWithEmptyCollaborators_ThrowsArgumentException()
         {
-            var collaborationMailBuilder = new CollaborationMailBuilder(It.IsAny<INotificationService>());
+            var collaborationMailBuilder = new CollaborationMailSender(It.IsAny<INotificationService>());
             var expiredCollaborations = GetExpiredCollaborations().FirstOrDefault();
             expiredCollaborations.Collaborators.Clear();
 
@@ -393,7 +393,7 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void SetReason_ReturnsCollaborationMailBuilder_IsCorrectType()
         {
-            var collaborationMailBuilder = new CollaborationMailBuilder(It.IsAny<INotificationService>());
+            var collaborationMailBuilder = new CollaborationMailSender(It.IsAny<INotificationService>());
 
             var actual = collaborationMailBuilder.SetReason(CollaborationChangeReason.TimeExpired);
 
