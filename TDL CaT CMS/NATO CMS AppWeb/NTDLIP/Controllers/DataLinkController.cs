@@ -89,7 +89,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpGet]
         [TdlCatGroupSideBar()]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
-        [ValidateAntiForgeryToken]
         public ActionResult Delete(int dataLinkId)
         {
               var dataLinkRepo = GetRepository<DataLink>();

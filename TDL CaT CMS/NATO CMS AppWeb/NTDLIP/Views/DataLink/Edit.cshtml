@@ -3,8 +3,10 @@
 @model DataLinkViewModel
 
 <h3>Edit Data Link</h3>
+
 @using (Html.BeginForm("Edit", "DataLink", FormMethod.Post, new { @class = "form-horizontal" }))
 {
+    @Html.AntiForgeryToken()
     <div class="form-group top-margin">
         @Html.HiddenFor(m => m.DataLinkID)
         @Html.LabelFor(m => m.DataLinkName, new { @class = "col-sm-1 control-label" })
