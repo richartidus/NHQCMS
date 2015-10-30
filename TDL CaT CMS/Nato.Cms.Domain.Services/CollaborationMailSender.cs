@@ -56,6 +56,11 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         public void Send()
         {
+            if (m_changeReason == CollaborationChangeReason.OriginatorWantsToStopCollaboration)
+            {
+                
+            }
+
             foreach (var collaborator in m_documentCollaboration.Collaborators)
             {
                 m_collaborator = collaborator;
