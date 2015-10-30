@@ -128,10 +128,12 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                 }
             }
-            viewModel.Users = GetUsersSelectList();
-            viewModel.IHubUsers = RetrieveIHubUsers(roleRepo.Get());
 
-            return View(viewModel);
+            var returnViewModel = ConvertRolesToManageViewModel(roleRepo.Get());
+            returnViewModel.Users = GetUsersSelectList();
+            returnViewModel.SaveSuccess = viewModel.SaveSuccess;
+            ModelState.Clear(); ///Needed to return correct user role ids
+            return View(returnViewModel);
         }
 
         /// <summary>
@@ -194,7 +196,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     iHubPublishingId = r.Id,
                     UserId = r.User.Id,
-                    UserName = UserHelper.GetFullUserName(r.User)
+                    UserName = UserHelper.GetFullUserName(r.User),
                 });
             return iHubUsers.ToList();
         }
@@ -236,13 +238,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="role">Role to find the user for</param>
         /// <param name="roles">List of role associations currently within the system</param>
         /// <returns>Id value of the user that owns the provided role</returns>
-        private int RetrieveIdForRole(GlobalRole role, IEnumerable<CmsGlobalRole> roles)
+        private int? RetrieveIdForRole(GlobalRole role, IEnumerable<CmsGlobalRole> roles)
         {
-            var id = 0;
+            int? id = 0;
             var retrievedRole = roles.FirstOrDefault(r => r.Role == role);
             if (retrievedRole != null)
             {
-                id = retrievedRole.User.Id;
+                id = retrievedRole.UserId;
             }
 
             return id;
