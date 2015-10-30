@@ -119,7 +119,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 GroupId = group.Id,
                 GroupName = group.Name,
-                GroupLogo = "C3_Staff.png",
+                GroupLogo = group.GroupLogoLocation,
                 GroupUserRole = currentUserRoleInGroup,
                 NtdlipActive = false,
                 CanCastVotes = CanCurrentUserCanVote(group),
