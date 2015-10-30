@@ -35,7 +35,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="groupId">Id of the group </param>
         /// <returns>Action result appropriate for the carried out action</returns>
         [RequireTdlCatPermission(Permission.NtdlipViewExport)]
-        [GroupSideBar("id")]
         [TdlCatGroupSideBar]
         public ActionResult Index()
         {
@@ -79,6 +78,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Model with data</returns>
         [HttpPost]
         [TdlCatGroupSideBar]
+        [ValidateAntiForgeryToken]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult Edit(PlatformDetailsViewModel model)
         {
@@ -177,6 +177,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>View of Platform Details</returns>
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         [TdlCatGroupSideBar]
         public ActionResult DeleteLink(DataLinkViewModel model)
         {
@@ -244,6 +245,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpPost]
         [TdlCatGroupSideBar]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [ValidateAntiForgeryToken]
         public ActionResult New(PlatformDetailsViewModel model)
         {
             var returnView = default(ActionResult);
@@ -270,6 +272,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpPost]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         [TdlCatGroupSideBar()]
+        [ValidateAntiForgeryToken]
         public ActionResult EditLink(DataLinkViewModel model)
         {
             var result = default(ActionResult);
