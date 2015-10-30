@@ -1,10 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.Models.Domain
@@ -24,12 +20,12 @@ namespace Nato.Cms.Models.Domain
         /// Collection of Children for this group
         /// </summary>
         private ICollection<Group> m_children = new Collection<Group>();
-      
+
         /// <summary>
         /// Navigation property to accounts that belong to this group.
         /// </summary>
         public virtual ICollection<Account> Accounts { get; set; }
-        
+
         /// <summary>
         /// Member variable for the <see cref="Name"/> property
         /// </summary>
@@ -75,7 +71,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Id of the parent. Used by EF for navigation 
+        /// Id of the parent. Used by EF for navigation
         /// </summary>
         public int? ParentId { get; set; }
 
@@ -89,7 +85,7 @@ namespace Nato.Cms.Models.Domain
                 return m_children;
             }
         }
-       
+
         /// <summary>
         /// The type of this group
         /// </summary>
@@ -99,7 +95,7 @@ namespace Nato.Cms.Models.Domain
         /// Prefix that will be used in the generation of document numbers for the group
         /// </summary>
         public string DocumentPrefix { get; set; }
-       
+
         /// <summary>
         /// Constructor for EF
         /// </summary>
@@ -158,7 +154,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Ensures that the hierarchy of containers is not recursive 
+        /// Ensures that the hierarchy of containers is not recursive
         /// </summary>
         /// <exception cref="CyclicHeirarchException">Thrown when the group encounters itself in the seen groups list</exception>
         public void RecursiveParentageCheck(ICollection<Group> seenGroups)
