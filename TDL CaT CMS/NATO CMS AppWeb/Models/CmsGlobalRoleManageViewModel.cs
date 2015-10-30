@@ -41,6 +41,11 @@ namespace Nato.Cms.App.Web.Models
         public int? ChairmanId { get; set; }
 
         /// <summary>
+        /// Property used to correctly build drop down boxes, and represents the selected user
+        /// </summary>
+        public int? SelectedIHubUser { get; set; }
+
+        /// <summary>
         /// List of users who hold the IHubPublishing Role
         /// </summary>
         public IEnumerable<iHubPublishingUserViewModel> IHubUsers { get; set; }
