@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web;
 using Nato.Cms.Models.Domain;
@@ -19,17 +20,18 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The image returned from the view
         /// </summary>
+        [Display(Name = "Logo Image")]
         public HttpPostedFileBase Image { get; set; }
         
         /// <summary>
         /// List of file types that are allowed to be returned from the view
         /// </summary>
-        private List<string> m_listOfAcceptableFileTypes = new List<string>
+        internal Dictionary<string,string> m_listOfAcceptableFileTypes = new Dictionary<string,string>
             {
-                "image/gif",
-                "image/jpeg",
-                "image/pjpeg",
-                "image/png"
+                {"image/gif",   ".gif"},
+                {"image/jpeg",  ".jpg"},
+                {"image/pjpeg", ".jpeg"},
+                {"image/png",   ".png"}
             };
 
         /// <summary>
@@ -44,7 +46,7 @@ namespace Nato.Cms.App.Web.Models
         public bool IsValid()
         {
             return Image.InputStream != null
-                   && m_listOfAcceptableFileTypes.Contains(Image.ContentType)
+                   && m_listOfAcceptableFileTypes.Keys.Contains(Image.ContentType)
                    && Image.FileName.Length < m_maximumFileNameLength;
         }
     }
