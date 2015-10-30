@@ -104,7 +104,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <returns>View for the adding of a new data link</returns>
         [HttpGet]
-        [ValidateAntiForgeryToken]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         [TdlCatGroupSideBar()]
         public ActionResult Add()
