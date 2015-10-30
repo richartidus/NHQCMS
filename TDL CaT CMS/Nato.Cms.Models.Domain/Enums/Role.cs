@@ -33,5 +33,5 @@ namespace Nato.Cms.Models.Domain.Enums
         Industry = 6
     };
 
- 
+
 }
