@@ -119,7 +119,6 @@
     <Compile Include="Helpers\MockPermissionObjectsHelper.cs" />
     <Compile Include="Helpers\WebEnumHelper_Tests.cs" />
     <Compile Include="Filters\SharePointAuthorizeFilter_Tests.cs" />
-    <Compile Include="LogoController.cs" />
     <Compile Include="NatoAgencyControllerTests.cs" />
     <Compile Include="MainViewControllerTests.cs" />
     <Compile Include="PlatformDetailsViewTests.cs" />

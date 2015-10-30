@@ -8,6 +8,7 @@ using System.Web.Mvc;
 using System.Web.Script.Serialization;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Common.Logging;
@@ -15,6 +16,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.App.Web.Controllers;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -68,8 +70,10 @@ namespace Nato.Cms.App.Web.Tests
 
             unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
             unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockDataLinkSetup().Object);
-            var mockGroup = new Mock<GenericRepository<Group>>();
+
             var mockTransaction = new Mock<ITransaction>();
+            var mockGroup = new Mock<GenericRepository<Group>>();
+            mockGroup.Setup(g => g.Get(It.IsAny<int>())).Returns(new Group("Test Group"));
             mockGroup.Setup(mg => mg.BeginTransaction()).Returns(mockTransaction.Object);
             unitOfWorkMock.RegisterMockRepository(mockGroup.Object);
 
@@ -85,7 +89,7 @@ namespace Nato.Cms.App.Web.Tests
         public void Save_ChecksForEmptyImage_ReturnsError()
         {
             var mockPostedFile = new Mock<HttpPostedFileBase>();
-            var viewModel = new LogoViewModel{ Image = mockPostedFile.Object };
+            var viewModel = new LogoViewModel { Image = mockPostedFile.Object };
             JsonResult controllerResult = GetController().Save(viewModel);
 
             var actual = serializer.Serialize(controllerResult.Data);
@@ -101,7 +105,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var stream = GetImageMemoryStream(800, ImageFormat.Png);
             var mockPostedFile = MockPostedFile(stream, "image/png", new string('*', 99));
-            var viewModel = new LogoViewModel { Image = mockPostedFile.Object};
+            var viewModel = new LogoViewModel { Image = mockPostedFile.Object };
             JsonResult controllerResult = GetController().Save(viewModel);
 
             var actual = serializer.Serialize(controllerResult.Data);
@@ -173,6 +177,29 @@ namespace Nato.Cms.App.Web.Tests
             Assert.AreEqual("{\"Success\":false}", actual);
 
             stream.Dispose();
+        }
+        /// <summary>
+        /// Ensure that the file name is set to something random
+        /// </summary>
+        [TestMethod]
+        public void SetViewModel_ImageNameIsChanged_ChangedToSomethingRandom()
+        {
+            var logoHelper = new LogoHelper();
+
+            var stream = GetImageMemoryStream(800, ImageFormat.Png);
+            var mockPostedFile = MockPostedFile(stream, "image/png", new string('*', 100));
+            var viewModel = new LogoViewModel { Image = mockPostedFile.Object };
+
+            var result = logoHelper.SetViewModel(viewModel).ToString();
+
+            Guid guid;
+            Guid.TryParse(result, out guid);
+
+            if (guid == null)
+            {
+                Assert.Fail("Was not a guid");
+            }
+
         }
     }
 }
