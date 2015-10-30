@@ -36,6 +36,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
         }
 
+        ///<summary>
         /// Returns a view for managing the cms-wide roles within the system
         /// </summary>
         /// <returns>A view for managing the cms-wide roles within the system</returns>
@@ -100,7 +101,7 @@ namespace Nato.Cms.App.Web.Controllers
             var roles = roleRepo.Get();
             var iHubUsers = RetrieveIHubUsers(roles);
             returnView = PartialView("~/Views/CmsGlobalRole/_IHubPublishing.cshtml", iHubUsers);
-            return returnView;        
+            return returnView;
         }
 
         /// <summary>
@@ -110,7 +111,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Management view, containg the success and error messages where necessary </returns>
         [HttpPost]
         [RequireSuperUser]
-        
         public ActionResult Manage(CmsGlobalRoleManageViewModel viewModel)
         {
             viewModel.SaveSuccess = false;
@@ -128,7 +128,6 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                 }
             }
-           
             viewModel.Users = GetUsersSelectList();
             viewModel.IHubUsers = RetrieveIHubUsers(roleRepo.Get());
 
@@ -143,7 +142,6 @@ namespace Nato.Cms.App.Web.Controllers
         private CmsGlobalRoleManageViewModel ConvertRolesToManageViewModel(IEnumerable<CmsGlobalRole> roles)
         {
             var globalRoles = GetRepository<CmsGlobalRole>().Get();
-           
             var manageViewModel = new CmsGlobalRoleManageViewModel()
             {
 
@@ -172,7 +170,7 @@ namespace Nato.Cms.App.Web.Controllers
         private SelectList GetUsersSelectList()
         {
             var users = GetRepository<User>().Get()
-                .Where(u => HasSupportStaff(u))
+                .Where(HasSupportStaff)
                 .Select(u => new
             {
                 FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
@@ -223,14 +221,13 @@ namespace Nato.Cms.App.Web.Controllers
         private int RetrieveUserRoleId(GlobalRole role, IEnumerable<CmsGlobalRole> roles)
         {
             var id = 0;
-            var userRole = roles.Where(r => r.Role == role).FirstOrDefault();
+            var userRole = roles.FirstOrDefault(r => r.Role == role);
             if (userRole != null)
             {
                 id = userRole.Id;
             }
             return id;
         }
-  
 
         /// <summary>
         /// Retrieve the Id for a user that has a specific role
@@ -242,7 +239,7 @@ namespace Nato.Cms.App.Web.Controllers
         private int RetrieveIdForRole(GlobalRole role, IEnumerable<CmsGlobalRole> roles)
         {
             var id = 0;
-            var retrievedRole = roles.Where(r => r.Role == role).FirstOrDefault();
+            var retrievedRole = roles.FirstOrDefault(r => r.Role == role);
             if (retrievedRole != null)
             {
                 id = retrievedRole.User.Id;
