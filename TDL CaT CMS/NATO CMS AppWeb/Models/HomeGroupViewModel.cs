@@ -32,8 +32,6 @@ namespace Nato.Cms.App.Web.Models
             QuickLinks = new List<HomeGroupLinkViewModel>();
         }
 
-
-
         /// <summary>
         /// Create a domain model and return it
         /// </summary>
