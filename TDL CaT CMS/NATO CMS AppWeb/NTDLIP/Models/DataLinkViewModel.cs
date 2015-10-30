@@ -11,7 +11,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
 {
     public class DataLinkViewModel
     {
-       
+        public int PlatformId { get; set; }
         public int DataLinkID { get; set; }
         [DisplayName("Name")]
         [Required()]

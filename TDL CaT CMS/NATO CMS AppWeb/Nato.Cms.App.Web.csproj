@@ -591,6 +591,7 @@
     <Content Include="NTDLIP\Views\DataLink\Edit.cshtml" />
     <Content Include="NTDLIP\Views\Platform\Add.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\Delete.cshtml" />
+    <Content Include="NTDLIP\Views\Platform\DeleteDataLink.cshtml" />
     <None Include="Properties\PublishProfiles\NCMS-STAGE-IIS.pubxml" />
     <Content Include="Scripts\bootstrap-toggle.js" />
     <Content Include="Scripts\Editors\MatrixTableEditor.js" />
