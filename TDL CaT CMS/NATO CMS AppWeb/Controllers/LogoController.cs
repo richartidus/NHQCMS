@@ -1,5 +1,7 @@
 using System;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
@@ -7,6 +9,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -37,6 +40,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">Data from the view</param>
         /// <returns>Success = true if the action was a success</returns>
+        [RequireGroupPermission(Permission.GroupsManage, "GroupId")]
         public ActionResult Save(LogoViewModel viewModel)
         {
             var errorAlertView = new ErrorAlertView
@@ -82,6 +86,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Loads the page for uploading a new image
         /// </summary>
+        [RequireGroupPermission(Permission.GroupsManage, "id")]
+        [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
             var viewModel = new LogoViewModel
