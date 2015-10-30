@@ -173,6 +173,7 @@
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
+    <Compile Include="Controllers\LogoController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
     <Compile Include="Controllers\MovementRecordController.cs" />
     <Compile Include="Controllers\MySubmissionsController.cs" />
@@ -894,6 +895,7 @@
     <Content Include="Views\MySubmissions\Papers\_ApprovalPending.cshtml">
       <SubType>Code</SubType>
     </Content>
+    <Content Include="Views\Logo\Index.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

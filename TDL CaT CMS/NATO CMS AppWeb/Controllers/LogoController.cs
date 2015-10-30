@@ -1,6 +1,5 @@
 using System;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
@@ -9,12 +8,12 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.App.Web.Tests
+namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
     /// Responsible for uploading and fetching <see cref="Group"/> logos
     /// </summary>
-    class LogoController : CmsController
+    public class LogoController : CmsController
     {
         /// <summary>
         /// Location of the logo images that groups use
@@ -34,10 +33,10 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Used to 
+        /// Used to save a <see cref="Group"/> logo
         /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns></returns>
+        /// <param name="viewModel">Data from the view</param>
+        /// <returns>Success = true if the action was a success</returns>
         public JsonResult Save(LogoViewModel viewModel)
         {
             var returnValue = Json(new { Success = false });
@@ -55,6 +54,7 @@ namespace Nato.Cms.App.Web.Tests
                             .SetViewModel(viewModel)
                             .SaveToFile(m_serverPath)
                             .ToString();
+                        groupRepository.Save(group);
                         transaction.Commit();
                         returnValue = Json(new { Success = true });
                     }
@@ -66,6 +66,12 @@ namespace Nato.Cms.App.Web.Tests
             }
 
             return returnValue;
+        }
+
+        public ActionResult Index()
+        {
+            var logoViewModel = new LogoViewModel();
+            return View(logoViewModel);
         }
     }
 }
