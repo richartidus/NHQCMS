@@ -1,8 +1,6 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Web;
 using Nato.Cms.App.Web.Models;
 
 namespace Nato.Cms.App.Web.Helpers
@@ -33,6 +31,11 @@ namespace Nato.Cms.App.Web.Helpers
         private string m_newFileName;
 
         /// <summary>
+        /// File type of the logo
+        /// </summary>
+        private string m_fileType;
+
+        /// <summary>
         /// Saves a valid image to a location on disk
         /// </summary>
         public LogoHelper SaveToFile(string serverPath)
@@ -40,13 +43,13 @@ namespace Nato.Cms.App.Web.Helpers
             m_serverPath = serverPath;
             DetermineImageSaveLocation();
 
-            var filetype =
+            m_fileType =
                 m_viewModel.m_listOfAcceptableFileTypes
                 .Where(t => t.Key.Equals(m_viewModel.Image.ContentType))
                 .Select(d => d.Value)
                 .FirstOrDefault();
 
-            m_viewModel.Image.SaveAs(m_imagePath + filetype);
+            m_viewModel.Image.SaveAs(m_imagePath + m_fileType);
             return this;
         }
 
@@ -80,12 +83,12 @@ namespace Nato.Cms.App.Web.Helpers
         }
 
         /// <summary>
-        /// Returns the image name 
+        /// Returns the image name
         /// </summary>
         /// <returns>URI to the image</returns>
         public override string ToString()
         {
-            return m_newFileName;
+            return m_newFileName + m_fileType;
         }
     }
 }
