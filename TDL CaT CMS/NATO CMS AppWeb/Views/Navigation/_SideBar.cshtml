@@ -4,14 +4,17 @@
 {
     if (Model.GroupLogo != string.Empty)
     {
-        <img src="~/Content/img/GroupLogos/@Model.GroupLogo" alt="Logo" />
+        <img src="~/Content/img/GroupLogos/@Model.GroupLogo" alt="Logo"/>
     }
     else
     {
         <img src="~/Content/img/C3_Staff.png" alt="C3S Logo" />
     }
 }
-
+else
+{
+    <img src="~/Content/img/C3_Staff.png" alt="C3S Logo" />
+}
 
 @if (Model != null)
 {
