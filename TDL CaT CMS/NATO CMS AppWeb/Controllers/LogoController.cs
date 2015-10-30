@@ -37,41 +37,59 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">Data from the view</param>
         /// <returns>Success = true if the action was a success</returns>
-        public JsonResult Save(LogoViewModel viewModel)
+        public ActionResult Save(LogoViewModel viewModel)
         {
-            var returnValue = Json(new { Success = false });
-            var logoHelper  = new LogoHelper();
-
-            if (viewModel.IsValid())
+            var errorAlertView = new ErrorAlertView
             {
-                var groupRepository = GetRepository<Group>();
-                using (var transaction = groupRepository.BeginTransaction())
+                Message = "Logo Upload Failed",
+                Title = "Failed to save the Groups logo",
+                Description = "If the problem persists, please contact your administrator"
+            };
+            ActionResult returnValue = errorAlertView.ErrorViewResult;
+
+            var logoHelper = new LogoHelper();
+
+            var groupRepository = GetRepository<Group>();
+            using (var transaction = groupRepository.BeginTransaction())
+            {
+                try
                 {
-                    try
+                    var group = groupRepository.Get(viewModel.GroupId);
+                    if (GetCurrentUser().IsActiveInGroup(group) && viewModel.IsValid())
                     {
-                        var group = groupRepository.Get(viewModel.GroupId);
                         group.GroupLogoLocation = logoHelper
                             .SetViewModel(viewModel)
                             .SaveToFile(m_serverPath)
                             .ToString();
                         groupRepository.Save(group);
                         transaction.Commit();
-                        returnValue = Json(new { Success = true });
+                        returnValue = RedirectToAction("Edit", "Group", new { groupId = viewModel.GroupId });
                     }
-                    catch (Exception)
+                    else
                     {
-                        transaction.Rollback();
+                        errorAlertView.Message = "You have tried to upload an image to a Group you are not part of";
                     }
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
                 }
             }
 
             return returnValue;
         }
 
-        public ActionResult Index()
+        /// <summary>
+        /// Loads the page for uploading a new image
+        /// </summary>
+        public ActionResult Index(int id)
         {
-            var logoViewModel = new LogoViewModel();
-            return View(logoViewModel);
+            var viewModel = new LogoViewModel
+            {
+                GroupId = id
+            };
+
+            return View(viewModel);
         }
     }
 }
