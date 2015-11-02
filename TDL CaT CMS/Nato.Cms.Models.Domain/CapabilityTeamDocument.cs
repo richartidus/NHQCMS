@@ -1,6 +1,9 @@
 
 namespace Nato.Cms.Models.Domain
 {
+    /// <summary>
+    /// Subtype of document which is only raised and submitted at the Capability team level.
+    /// </summary>
     public abstract class CapabilityTeamDocument : Document
     {
         /// <summary>
