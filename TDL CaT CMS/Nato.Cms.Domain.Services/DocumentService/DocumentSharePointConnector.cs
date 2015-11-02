@@ -546,15 +546,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             if (publishedFile.ConvertsToPdf())
             {
-                try
-                {
-                    publishedFile = VerifyPdfConversion(draftRevision, publishedFile);
-                }
-                catch (PdfConversionTimeoutException)
-                {
-                    //TODO: Handle this. Possible revert the document to draft if file could not be published.
-                    throw;
-                }
+                publishedFile = VerifyPdfConversion(draftRevision, publishedFile);
             }
 
             var publishedFileFields = publishedFile.ListItemAllFields;
