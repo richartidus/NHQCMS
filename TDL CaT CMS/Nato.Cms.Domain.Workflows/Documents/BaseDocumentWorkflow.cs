@@ -78,9 +78,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
             }
 
             var documentSharePointConnector = new DocumentSharePointConnector(m_sharePointContext, UnitOfWork, m_logger);
-            var publishedFile = documentSharePointConnector.PublishDraft(revisionToPublish);
-
-            
+            documentSharePointConnector.PublishDraft(revisionToPublish);
 
             revisionToPublish.SetToApproved(DateTime.Now);
 
