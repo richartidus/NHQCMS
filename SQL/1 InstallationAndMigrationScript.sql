@@ -846,6 +846,13 @@ BEGIN
 	INSERT INTO [cms].[dbo].[Meeting] ("Id","Number","Start","End","Location","HostId","GroupId","Status")
 	SELECT *,0 FROM @TempMeeting
 	SET IDENTITY_INSERT [cms].[dbo].[Meeting] OFF;
+
+	UPDATE [cms].[dbo].[Meeting]
+	SET [Status] = 1
+	WHERE [Start] > GETDATE();
+
+	INSERT INTO [cms].[dbo].[AgendaReleasabilities] (Archived, Meeting_Id, Releasability_Id)
+	SELECT 0, [Id], 1 FROM [cms].[dbo].[Meeting] WHERE [Status] = 1;
 END
 --------------------------------------------------------------------------------------------------------------------------
 INSERT INTO @badMeetings
