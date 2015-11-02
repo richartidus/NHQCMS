@@ -7,7 +7,7 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class CommentSheet : CapabilityTeamDocument
     {
-     
+
         /// <summary>
         /// Constructor for EF
         /// </summary>
@@ -25,11 +25,11 @@ namespace Nato.Cms.Models.Domain
 
         /// <summary>
         /// Constructor
-        /// </summary>        
+        /// </summary>
         public CommentSheet(string documentNumberBase, DocumentOwner originator, CapabilityTeamDocumentType type, int id = default(int))
             : base(documentNumberBase, originator, type, id)
         {
-      
+
         }
 
         /// <summary>
@@ -104,12 +104,12 @@ namespace Nato.Cms.Models.Domain
         /// <returns>Document number</returns>
         protected override string GetDocumentNumberForRevision(int revisionNumber)
         {
-            var documentNumber= DocumentNumberBase;
+            var documentNumber = DocumentNumberBase;
             if (revisionNumber > 0)
             {
                 documentNumber = string.Format("{0}-R{1}", documentNumber, revisionNumber);
             }
-            
+
             return documentNumber;
         }
     }
