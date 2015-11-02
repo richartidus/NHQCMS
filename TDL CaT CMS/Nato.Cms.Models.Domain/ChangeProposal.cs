@@ -32,7 +32,7 @@ namespace Nato.Cms.Models.Domain
         public bool CoordinatedImplementationRequired { get; set; }
 
         /// <summary>
-        /// When the proposed change would need to be implemented by 
+        /// When the proposed change would need to be implemented by
         /// </summary>
         public DateTime? NatoEffectiveDate { get; set; }
 
