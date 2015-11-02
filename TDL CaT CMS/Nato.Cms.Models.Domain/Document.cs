@@ -160,7 +160,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Gets the document number for a given revision from the class inheriting this 
+        /// Gets the document number for a given revision from the class inheriting this
         /// </summary>
         /// <param name="revisionNumber">Revision number to get revision for</param>
         /// <returns></returns>
