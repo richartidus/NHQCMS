@@ -2,7 +2,6 @@ using Nato.Cms.Data.Conventions;
 using Nato.Cms.Data.ModelMapping;
 using System.Data.Entity;
 using System.Data.Entity.ModelConfiguration.Conventions;
-using Nato.Cms.Models.Domain;
 using Nato.Cms.Domain.Repositories.ModelMapping;
 
 namespace Nato.Cms.Data
@@ -25,7 +24,7 @@ namespace Nato.Cms.Data
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             SetUpDatabaseEntityMaps(modelBuilder);
-            SetUpDatabaseConventions(modelBuilder);         
+            SetUpDatabaseConventions(modelBuilder);
         }
 
         /// <summary>
@@ -49,7 +48,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new SectionMap());
             modelBuilder.Configurations.Add(new ChangeProposalMap());
             modelBuilder.Configurations.Add(new MovementMap());
-            modelBuilder.Configurations.Add(new CommentSheetMap());   
+            modelBuilder.Configurations.Add(new CommentSheetMap());
             modelBuilder.Configurations.Add(new AccountMap());
             modelBuilder.Configurations.Add(new NotificationMap());
             modelBuilder.Configurations.Add(new VotingPeriodMap());
@@ -77,7 +76,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new DataLinkImplementationPriorityMap());
             modelBuilder.Configurations.Add(new PlatformRoleMap());
             modelBuilder.Configurations.Add(new AgendaReferenceMap());
-            modelBuilder.Configurations.Add(new NatoAgencyModelMap());     
+            modelBuilder.Configurations.Add(new NatoAgencyModelMap());
             modelBuilder.Configurations.Add(new PaperMap());
             modelBuilder.Configurations.Add(new MeetingActionItemMap());
             modelBuilder.Configurations.Add(new ActionItemMap());
