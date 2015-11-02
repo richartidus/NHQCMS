@@ -551,6 +551,7 @@
     <Content Include="Content\wysibb\lang\ua.js" />
     <Content Include="Content\wysibb\lang\vn.js" />
     <Content Include="Content\wysibb\preset\phpbb3.js" />
+    <Content Include="Content\wysibb\theme\default\wbbie8fixes.css" />
     <Content Include="Content\wysibb\theme\default\wbbtheme.css" />
     <Content Include="favicon.ico" />
     <Content Include="fonts\fontawesome-webfont.svg" />
@@ -590,6 +591,7 @@
     <Content Include="NTDLIP\Views\DataLink\Manage.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\Edit.cshtml" />
     <Content Include="NTDLIP\Views\Platform\Add.cshtml" />
+    <Content Include="NTDLIP\Views\DataLink\Delete.cshtml" />
     <Content Include="NTDLIP\Views\Platform\DeleteDataLink.cshtml" />
     <None Include="Properties\PublishProfiles\NCMS-STAGE-IIS.pubxml" />
     <Content Include="Scripts\bootstrap-toggle.js" />
