@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Web;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
@@ -11,7 +12,6 @@ using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using CmsUser = Nato.Cms.Models.Domain.User;
@@ -544,6 +544,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var publishedFile = spFileHandler.StoreFileInList(targetList, draftFile.Name, stream.Value);
             m_context.ExecuteQuery();
 
+            if (publishedFile.ConvertsToPdf())
+            {
+                try
+                {
+                    publishedFile = VerifyPdfConversion(draftRevision, publishedFile);
+                }
+                catch (PdfConversionTimeoutException)
+                {
+                    //TODO: Handle this. Possible revert the document to draft if file could not be published.
+                    throw;
+                }
+            }
+
             var publishedFileFields = publishedFile.ListItemAllFields;
 
             publishedFileFields["ContentTypeId"] = draftRevision.Document.SharePointContentType.GetId();
@@ -577,7 +590,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Gets the list that stores draft documents for the document owner and group.
         /// </summary>
         /// <returns>List for draft documents owned by the owner and targets the document group.</returns>
-        public List GetPublishedRevisionsList(Revision draftRevision)
+        private List GetPublishedRevisionsList(Revision draftRevision)
         {
             var containerWebs = m_context.Web.Webs;
             m_context.Load(containerWebs);
@@ -594,6 +607,59 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var draftsList = ownerWeb.Lists.FirstOrDefault(list => list.Title == PUBLISHED_REVISIONS_LIBRARY_NAME);
             return draftsList;
+        }
+
+        /// <summary>
+        /// Checks to see if an uploaded document has been converted to a PDF by the SharePoint server.
+        /// </summary>
+        /// <param name="revision">The revision that has been published.</param>
+        /// <param name="originalFile">The current file that has been published but has not been converted.</param>
+        private SharePointFile VerifyPdfConversion(Revision revision, SharePointFile originalFile)
+        {
+            //Time (seconds) to wait before the PDF conversion is considered to have failed.
+            const int PDF_CONVERSION_TIMEOUT = 30;
+
+            //Time (milliseconds) to wait before polling SharePoint to see if the PDF file exists yet.
+            const int PDF_CONVERSION_CHECK_INTERVAL = 1000;
+
+            var pdfFile = default(SharePointFile);
+
+            var sharePointConnector = new DocumentSharePointConnector(m_context, m_unitOfWork, m_logger);
+            var publishedList = sharePointConnector.GetPublishedRevisionsList(revision);
+
+            var pdfFileType = m_unitOfWork.GetRepository<FileType>().GetPdf();
+            var pdfFileName = Path.GetFileNameWithoutExtension(originalFile.Name) + ".pdf";
+
+            var startTime = DateTime.Now;
+            var secondsSinceFirstCheck = default(double);
+
+            do
+            {
+                Thread.Sleep(PDF_CONVERSION_CHECK_INTERVAL);
+
+                m_context.Load(publishedList.RootFolder.Files);
+                m_context.ExecuteQuery();
+
+                pdfFile = publishedList.RootFolder.Files.FirstOrDefault(file => file.Name == pdfFileName);
+                if (pdfFile != null)
+                {
+                    revision.File.Type = pdfFileType;
+                }
+
+                var currentTime = DateTime.Now;
+                var timePassed = currentTime - startTime;
+                secondsSinceFirstCheck = timePassed.TotalSeconds;
+            } while (secondsSinceFirstCheck <= PDF_CONVERSION_TIMEOUT
+                && revision.File.Type.Id != pdfFileType.Id);
+
+            if (revision.File.Type.Id != pdfFileType.Id)
+            {
+                var errorMessage = string.Format("PDF conversion timed out for revision ID: {0}.", revision.Id);
+                m_logger.Error(errorMessage);
+                throw new PdfConversionTimeoutException(errorMessage);
+            }
+
+            return pdfFile;
         }
     }
 }
