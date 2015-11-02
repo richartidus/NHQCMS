@@ -36,7 +36,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Conducts additional checks on whether a paper can be revised 
+        /// Conducts additional checks on whether a paper can be revised
         /// </summary>
         /// <param name="meetingToBeRaisedAt">Meeting to be raised at</param>
         protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
