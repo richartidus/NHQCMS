@@ -32,4 +32,6 @@ namespace Nato.Cms.Models.Domain.Enums
         [Display(Name = "Industry")]
         Industry = 6
     };
+
+
 }
