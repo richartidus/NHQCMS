@@ -170,6 +170,7 @@
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\AgreeAgendaController.cs" />
     <Compile Include="Controllers\CloseMeetingController.cs" />
+    <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
@@ -219,12 +220,16 @@
     <Compile Include="Helpers\AntiForgeryHelper.cs" />
     <Compile Include="Helpers\CheckableListTableHelpers.cs" />
     <Compile Include="Helpers\BundleExtensions.cs" />
+    <Compile Include="Helpers\CmsGlobalRoleHelper.cs" />
+    <Compile Include="Helpers\UserHelper.cs" />
     <Compile Include="Helpers\MeetingDatesHelper.cs" />
     <Compile Include="Helpers\ReleasabilityHelper.cs" />
     <Compile Include="Helpers\ReleasabilityMembersHelper.cs" />
     <Compile Include="Helpers\CssRewriteUrlTransformWrapper.cs" />
     <Compile Include="Models\AgreeAgendaViewModel.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
+    <Compile Include="Models\CmsGlobalRoleManageViewModel.cs" />
+    <Compile Include="Models\Converters\CmsGlobalRoleConverter.cs" />
     <Compile Include="Models\Documents\Enums\DocumentDraftButtons.cs" />
     <Compile Include="Models\Editors\MatrixTable\MatrixTableItemEditorModel.cs" />
     <Compile Include="Models\Editors\MatrixTable\MatrixTableRowEditorModel.cs" />
@@ -241,6 +246,7 @@
     <Compile Include="Models\Documents\NewCommentBaseViewModel.cs" />
     <Compile Include="Models\Editors\MatrixTable\RowColumnMismatchException.cs" />
     <Compile Include="Models\EditVotingRevisionViewModel.cs" />
+    <Compile Include="Models\iHubPublishingUserViewModel.cs" />
     <Compile Include="Models\MovementRecordMultiDocumentGroupViewModel.cs" />
     <Compile Include="Models\Permissions\AccountPermissionsMatrixViewModel.cs" />
     <Compile Include="Models\Permissions\GlobalPermissionsMatrixViewModel.cs" />
@@ -893,6 +899,9 @@
     <Content Include="Views\MySubmissions\Papers\_ApprovalPending.cshtml">
       <SubType>Code</SubType>
     </Content>
+    <Content Include="Views\CmsGlobalRole\Manage.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\iHubPublishingUserViewModel.cshtml" />
+    <Content Include="Views\CmsGlobalRole\_IHubPublishing.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
