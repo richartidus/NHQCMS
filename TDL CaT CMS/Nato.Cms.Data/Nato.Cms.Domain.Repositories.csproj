@@ -747,6 +747,10 @@
     <Compile Include="Migrations\201510151534189_AddEndDateToDocumentCollaboration.Designer.cs">
       <DependentUpon>201510151534189_AddEndDateToDocumentCollaboration.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201510281557467_AddCmsGlobalRole.cs" />
+    <Compile Include="Migrations\201510281557467_AddCmsGlobalRole.Designer.cs">
+      <DependentUpon>201510281557467_AddCmsGlobalRole.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201510291524060_AddDiscriminatorColumnToGroup.cs" />
     <Compile Include="Migrations\201510291524060_AddDiscriminatorColumnToGroup.Designer.cs">
       <DependentUpon>201510291524060_AddDiscriminatorColumnToGroup.cs</DependentUpon>
@@ -828,6 +832,7 @@
     <Compile Include="ModelMapping\AgendaMap.cs" />
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
     <Compile Include="ModelMapping\AgendaReleasabilityMap.cs" />
+    <Compile Include="ModelMapping\CmsGlobalRoleMap.cs" />
     <Compile Include="ModelMapping\DocumentCollaborationMap.cs" />
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
     <Compile Include="ModelMapping\FileMap.cs" />
@@ -1461,6 +1466,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201510151534189_AddEndDateToDocumentCollaboration.resx">
       <DependentUpon>201510151534189_AddEndDateToDocumentCollaboration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201510281557467_AddCmsGlobalRole.resx">
+      <DependentUpon>201510281557467_AddCmsGlobalRole.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201510291524060_AddDiscriminatorColumnToGroup.resx">
       <DependentUpon>201510291524060_AddDiscriminatorColumnToGroup.cs</DependentUpon>
