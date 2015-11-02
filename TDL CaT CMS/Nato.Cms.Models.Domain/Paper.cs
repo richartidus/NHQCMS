@@ -6,7 +6,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a paper within the CMS
     /// </summary>
-    public class Paper : Document
+    public class Paper : CapabilityTeamDocument
     {
         /// <summary>
         /// Constructor

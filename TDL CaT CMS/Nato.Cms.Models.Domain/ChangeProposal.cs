@@ -9,7 +9,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// A proposed change to a configuration item
     /// </summary>
-    public class ChangeProposal : Document
+    public class ChangeProposal : CapabilityTeamDocument
     {
         /// <summary>
         /// Comment sheets of change proposal

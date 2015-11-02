@@ -5,7 +5,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Comment sheet made against a change proposal or multi document group
     /// </summary>
-    public class CommentSheet : Document
+    public class CommentSheet : CapabilityTeamDocument
     {
      
         /// <summary>
