@@ -25,7 +25,7 @@ namespace Nato.Cms.Models.Domain
         /// Used for the title on the multi documents.
         /// </summary>
         public int Number { get; private set; }
-            
+
         /// <summary>
         /// Change proposed is mandatory for implementation by National and NATO systems
         /// </summary>
@@ -40,7 +40,7 @@ namespace Nato.Cms.Models.Domain
         /// The edition of the configuration item being targeted
         /// </summary>
         public virtual ConfigurationItemEdition TargetEdition { get; set; }
-   
+
         /// <summary>
         /// The configuration item the change proposal is being raised against
         /// </summary>
@@ -54,7 +54,8 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Comment made against the change proposal
         /// </summary>
-        public virtual ICollection<CommentSheet> CommentSheets {
+        public virtual ICollection<CommentSheet> CommentSheets
+        {
             get { return m_CommentSheets; }
             private set { m_CommentSheets = value; }
         }
@@ -95,10 +96,10 @@ namespace Nato.Cms.Models.Domain
         /// <param name="number"></param>
         /// <param name="type"></param>
         /// <param name="id"></param>
-        public ChangeProposal(string longNumber,DocumentOwner originator,  ConfigurationItem configurationItem, int number,CapabilityTeamDocumentType type, int id = default(int))
-            : base(longNumber,originator,type, id)
+        public ChangeProposal(string longNumber, DocumentOwner originator, ConfigurationItem configurationItem, int number, CapabilityTeamDocumentType type, int id = default(int))
+            : base(longNumber, originator, type, id)
         {
-           
+
             ConfigurationItem = configurationItem;
             Number = number;
         }
@@ -110,7 +111,7 @@ namespace Nato.Cms.Models.Domain
         public Section CurrentSection()
         {
             //code!
-            var nonArchivedSectionMovements = Movements.Where(m => m.Archived == false).OrderByDescending(m=>m.MovedTime).ThenByDescending(m=>m.Section.MovementOrder).Select(m=>m.Section);
+            var nonArchivedSectionMovements = Movements.Where(m => m.Archived == false).OrderByDescending(m => m.MovedTime).ThenByDescending(m => m.Section.MovementOrder).Select(m => m.Section);
             return nonArchivedSectionMovements.FirstOrDefault();
         }
 
