@@ -49,24 +49,5 @@ namespace Nato.Cms.Models.Domain.Tests
             }
         }
 
-        [TestMethod]
-        public void TestIncreaseUserPosition()
-        {
-            var workflow = new DgwmWorkflow(DocumentModels.GetValidImsDocument());
-            try
-            {
-                workflow.IncreaseReviewerOrder(1);
-                Assert.Fail(); //Not implemented not thrown
-            }
-            catch (NotImplementedException ex)
-            {
-                Assert.AreEqual(ex.GetType(), Type.GetType("NotImplementedException"));
-            }
-        
-        }
-
-
-
-
     }
 }
