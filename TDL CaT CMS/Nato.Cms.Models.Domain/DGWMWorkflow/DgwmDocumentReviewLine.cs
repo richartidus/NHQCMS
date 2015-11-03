@@ -30,6 +30,11 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         public List<DgwmWorkflowComment> Comments { get; set; }
 
         /// <summary>
+        /// Order of the Review Line in the current workflow process
+        /// </summary>
+        public int Order { get; set; }
+
+        /// <summary>
         /// Creates a new Review Line
         /// </summary>
         public DgwmDocumentReviewLine()
@@ -43,9 +48,8 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <param name="id"></param>
         public DgwmDocumentReviewLine(int id) : base(id) { }
 
-        /// <summary>
-        /// Order of the Review Line in the current workflow process
-        /// </summary>
-        public int Order { get; set; }
+  
+
+
     }
 }

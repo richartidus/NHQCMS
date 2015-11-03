@@ -8,7 +8,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
     /// <summary>
     /// Class representing a comment in a Dgwm Document Review Line
     /// </summary>
-    public class DgwmWorkflowComment
+    public class DgwmWorkflowComment : DataStoreEntityBase
     {
         /// <summary>
         /// Content of the comment made
@@ -47,5 +47,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
             User = user;
             CommentTime = DateTime.UtcNow;
         }
+
+        public DgwmWorkflowComment(int id) : base(id) { }
     }
 }
