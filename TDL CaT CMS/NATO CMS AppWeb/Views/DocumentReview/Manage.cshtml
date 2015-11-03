@@ -1,23 +1,26 @@
 @model Nato.Cms.App.Web.Models.DgwmWorkflowProcessViewModel
+@{
+    ViewBag.Title = "Document Review Workflow";
+}
 
+<h2>@ViewBag.Title</h2>
 @using (Html.BeginForm("Start","DocumentReview",FormMethod.Post))
 {
     @Html.AntiForgeryToken()
     @Html.HiddenFor(m => m.DocumentId)
-    <table class="table table-hover table-responsive">
+    <table class="table table-responsive table-bordered sortable-table">
         <thead>
-        <tr>
-            <td>Order</td>
-            <td>Review Position</td>
-            <td>Reviewer</td>
-            <td>Current Status</td>
-            <td>Comment</td>
-            <td>Edit</td>
-        </tr>
+            <tr>
+                <td><b>Order</b></td>
+                <td><b>Review Position</b></td>
+                <td><b>Reviewer</b></td>
+                <td><b>Current Status</b></td>
+                <td><b>Comment</b></td>
+                <td><b>Edit</b></td>
+            </tr>
         </thead>
         <tbody>
-        @Html.EditorFor(m => m.ReviewLines)
+            @Html.EditorFor(m => m.ReviewLines)
         </tbody>
     </table>
-    <input type="submit" class="btn btn-primary" value="Start Approval Process"/>    
 }
