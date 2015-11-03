@@ -85,7 +85,15 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <param name="document">Document to start the review process for</param>
         public DgwmWorkflowProcess(ImsDocument document)
         {
-            throw new NotImplementedException();
+            if (document == null)
+            {
+                throw new ArgumentNullException("document", "Document cannot be null.");
+            }
+
+            if (document.Id == 0)
+            {
+                throw new ArgumentException("Document has not been saved.");
+            }
         }
 
     }

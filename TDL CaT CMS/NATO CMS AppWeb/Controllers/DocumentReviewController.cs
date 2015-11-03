@@ -13,6 +13,7 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.DGWMWorkflow;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -74,15 +75,17 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Start the review process, and return a view containing the review process
+        /// Start the review process, and return a view containing the current review process
         /// </summary>
-        /// <param name="viewModel">View model returned from the client</param>
+        /// <param name="id">Id of the document to start a review process for</param>
         /// <returns>View containing the current review process</returns>
-        [ValidateAntiForgeryToken]
-        [HttpPost]
-        public ActionResult Start(ImsDocumentViewModel viewModel)
+        [HttpGet]
+        public ActionResult Start(int id)
         {
-            return default(ActionResult);
+            ActionResult returnResult = default(ActionResult);
+            var document = GetRepository<ImsDocument>().Get(id);
+            var newWorkflow = new DgwmWorkflowProcess(document);
+            return returnResult;
         }
     }
 }

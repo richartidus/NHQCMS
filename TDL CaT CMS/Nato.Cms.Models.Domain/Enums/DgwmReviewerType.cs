@@ -5,7 +5,7 @@ namespace Nato.Cms.Models.Domain.Enums
     /// <summary>
     /// Enum resembling the different types of reviewers
     /// </summary>
-    public enum DgwymReviewerType
+    public enum DgwmReviewerType
     {
 
         Originator = 0,

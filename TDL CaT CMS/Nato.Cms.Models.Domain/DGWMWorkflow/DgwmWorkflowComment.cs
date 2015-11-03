@@ -48,6 +48,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
             CommentTime = DateTime.UtcNow;
         }
 
-        public DgwmWorkflowComment(int id) : base(id) { }
+        protected DgwmWorkflowComment()
+        { }
     }
 }

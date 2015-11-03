@@ -43,7 +43,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// Retrieve an existing workflow from the database
         /// </summary>
         /// <param name="id">Id of the workflow, to retrieve it from the database</param>
-        public DgwmWorkflow(int id) : base(id)
+        protected DgwmWorkflow()
         { }
 
         /// <summary>

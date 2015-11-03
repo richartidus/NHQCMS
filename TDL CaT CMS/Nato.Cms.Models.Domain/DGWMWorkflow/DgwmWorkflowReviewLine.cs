@@ -7,6 +7,9 @@ using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain.DGWMWorkflow
 {
+    /// <summary>
+    /// Class resembling a single review line in the workflow process
+    /// </summary>
     public class DgwmDocumentReviewLine : DataStoreEntityBase
     {
         /// <summary>
@@ -17,7 +20,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <summary>
         /// Type of reviewer
         /// </summary>
-        public DgwymReviewerType ReviewerType { get; set; }
+        public DgwmReviewerType ReviewerType { get; set; }
 
         /// <summary>
         /// Current state of the Review Line
@@ -37,17 +40,9 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <summary>
         /// Creates a new Review Line
         /// </summary>
-        public DgwmDocumentReviewLine()
+        protected DgwmDocumentReviewLine()
         {
-            State = DgwmWorkflowState.PendingAction;
+
         }
-
-        /// <summary>
-        /// Creates a Review Line from an existing entity within the database
-        /// </summary>
-        /// <param name="id"></param>
-        public DgwmDocumentReviewLine(int id) : base(id) { }
-
-
     }
 }
