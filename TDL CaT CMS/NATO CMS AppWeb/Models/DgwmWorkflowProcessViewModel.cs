@@ -2,14 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Nato.Cms.Models.Domain.DGWMWorkflow;
 
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
     /// View model representing an ImsDocument
     /// </summary>
-    public class ImsDocumentViewModel
+    public class DgwmWorkflowProcessViewModel
     {
-        public int DocumentId { get; set; }
+       public int DocumentId { get; set; }
+
+       public List<DgwmWorkflowReviewLine> ReviewLines { get; set; }
     }
 }
