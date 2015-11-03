@@ -23,7 +23,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Group type that documents of this type can be submitted to
         /// </summary>
-        public GroupType GroupTypeSubmissibleTo { get; private set; }
+        public GroupType? GroupTypeSubmissibleTo { get; private set; }
 
         /// <summary>
         /// Constructor for EF
