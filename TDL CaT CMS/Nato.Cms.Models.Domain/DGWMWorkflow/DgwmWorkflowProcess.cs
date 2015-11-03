@@ -98,5 +98,20 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
             Workflow = new DgwmWorkflow(document);
         }
 
+        /// <summary>
+        /// Creates a new Workflow Process wrapper, providing it an existing workflow object
+        /// </summary>
+        /// <param name="workflow">Constructed workflow to build</param>
+        public DgwmWorkflowProcess(DgwmWorkflow workflow)
+        {
+            if (workflow == null)
+            {
+                throw new ArgumentNullException("workflow", "Workflow cannot be null.");
+            }
+
+            Workflow = workflow;
+
+        }
+
     }
 }
