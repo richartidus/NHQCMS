@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class DocumentGenerationController : CmsController
     {
-        
+
         private readonly DocumentsService m_documentsService;
 
         /// <summary>
@@ -37,11 +37,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService">Service to use for accessing ASP.NET Membership information.</param>
         /// <param name="profileService">Service to use for accessing ASP.NET Profile information.</param>
         /// <param name="logger">Logger to write event messages to.</param>
-        public DocumentGenerationController(ILogger logger, UnitOfWork unitOfWork,INotificationService notificationService, IMembershipService membershipService,
+        public DocumentGenerationController(ILogger logger, UnitOfWork unitOfWork, INotificationService notificationService, IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
-        {           
-            m_documentsService= new DocumentsService(unitOfWork,notificationService,logger);
+        {
+            m_documentsService = new DocumentsService(unitOfWork, notificationService, logger);
         }
 
         /// <summary>
@@ -82,7 +82,7 @@ namespace Nato.Cms.App.Web.Controllers
             supportedTypes.AddRange(GetDocumentTypesSupportedByGroup(group));
 
             var supportedTypesPropertiesToReturn = supportedTypes
-                .Select(type =>new {typeName = type.Name,id=type.Id});
+                .Select(type => new { typeName = type.Name, id = type.Id });
 
             return Json(supportedTypesPropertiesToReturn);
         }
@@ -103,7 +103,7 @@ namespace Nato.Cms.App.Web.Controllers
         private IEnumerable<DocumentType> GetImsDocumentTypes()
         {
             var repository = GetRepository<ImsDocumentType>();
-            return repository.Get(type=>type.CanCreate && !type.Archived && !type.IsDeprecated);
+            return repository.Get(type => type.CanCreate && !type.Archived && !type.IsDeprecated);
         }
 
         /// <summary>
@@ -117,7 +117,7 @@ namespace Nato.Cms.App.Web.Controllers
                 type.IsDeprecated == false
                 && type.CanCreate
                 && type.GroupTypeSubmissibleTo == @group.GroupType)
-                .OrderBy(type=>type.Name);
+                .OrderBy(type => type.Name);
         }
 
         /// <summary>
@@ -188,7 +188,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Classification = GetRepository<Classification>().Get(model.ClassificationId),
                     Releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId),
                     Author = currentUser,
-                    Meeting = currentMeeting,                  
+                    Meeting = currentMeeting,
                     Title = model.Title
                 };
 
@@ -209,12 +209,12 @@ namespace Nato.Cms.App.Web.Controllers
                 result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model, GetRepository<PaperDocumentType>().GetWorkingPaperType()));
             }
 
-            return result;          
+            return result;
         }
 
         [RequireGroupPermission(Permission.ChangeProposalCreate, "ConfigurationItemId", GroupIdSource.ConfigurationItemId)]
         public JsonResult GetNewChangeProposalNumber(ChangeProposalJsonDocumentNumberRequest request)
-        {           
+        {
             var result = new JsonContainer();
 
             var currentUser = GetCurrentUser().CmsUser;
@@ -226,11 +226,11 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 existingMultiDocumentGroup = GetRepository<MultiDocumentGroup>().Get((int)request.MultiLinkId);
             }
-            
-            var newCpNumber =  m_documentsService.NewChangeProposalNumber(
+
+            var newCpNumber = m_documentsService.NewChangeProposalNumber(
                 request.Type, configurationItem, currentMeeting, currentUser.GetParticipatingEntity(), existingMultiDocumentGroup);
 
-            newCpNumber = string.Format("{0}-R0",newCpNumber);
+            newCpNumber = string.Format("{0}-R0", newCpNumber);
             result.Success = true;
             result.Values = newCpNumber;
 
@@ -321,7 +321,7 @@ namespace Nato.Cms.App.Web.Controllers
                 result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model, GetRepository<PaperDocumentType>().GetInformationPaperType()));
             }
 
-            return result;          
+            return result;
         }
 
         /// <summary>
@@ -413,7 +413,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Meeting = currentMeeting,
                     Author = currentUser,
                     Title = model.Title,
-                    ConfigurationItem = configurationItem,                    
+                    ConfigurationItem = configurationItem,
                     CoordinatedImplementation = model.Cir,
                     MultiDocumentGroup = existingMultiLink,
                     ChangeProposalType = model.Type.Value,
@@ -438,8 +438,8 @@ namespace Nato.Cms.App.Web.Controllers
                 result = View("_NewChangeProposalPartial", PopulateNewChangeProposalViewModel(model));
             }
 
-            return result;         
-          
+            return result;
+
         }
 
         /// <summary>
@@ -592,7 +592,7 @@ namespace Nato.Cms.App.Web.Controllers
                 OriginatorsChoice = originatorsChoiceViewModelModal,
                 GroupId = group.Id,
                 GroupName = group.Name,
-                DocumentNumberPrefix = string.Format("{0}-", m_documentsService.NextWorkingInformationPaperNumber(documentType, currentMeeting,currentUser.GetParticipatingEntity()))
+                DocumentNumberPrefix = string.Format("{0}-", m_documentsService.NextWorkingInformationPaperNumber(documentType, currentMeeting, currentUser.GetParticipatingEntity()))
             };
 
             return populatedModel;
@@ -610,7 +610,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
 
-      
+
         /// <summary>
         /// Gets a JSON object of configuration item editions for the passed configuration item.
         /// </summary>
