@@ -18,27 +18,27 @@ namespace Nato.Cms.Models.Domain.Enums
 
         Contributer = 3,
 
-        [Display("Group Secretary")]
+        [Display(Name = "Group Secretary")]
         GroupSecretary = 4,
 
-        [Display("Branch Head")]
+        [Display(Name = "Branch Head")]
         BranchHead = 5,
 
-        [Display("C3B Secretary")]
+        [Display(Name = "C3B Secretary")]
         C3BSecretary = 6,
 
-        [Display("Group Chairman")]
+        [Display(Name = "Group Chairman")]
         GroupChairman = 7,
 
-        [Display("Deputy Director")]
+        [Display(Name = "Deputy Director")]
         DeputyDirector = 8,
 
-        [Display("National Co Vice Chairman")]
+        [Display(Name = "National Co Vice Chairman")]
         NationalCoViceChairman = 9,
 
         Director = 10,
 
-        [Display("iHub Publishing")]
+        [Display(Name = "iHub Publishing")]
         IHubPublishing = 11
     }
 }
