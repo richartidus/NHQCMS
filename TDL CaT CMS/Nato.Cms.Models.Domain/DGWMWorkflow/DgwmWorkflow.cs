@@ -15,7 +15,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <summary>
         /// The document that the workflow has been created for
         /// </summary>
-        public ImsDocument Document { get; private set; }
+        public virtual ImsDocument Document { get; private set; }
 
         /// <summary>
         /// An enumerable object of reviewers that are to review the document
