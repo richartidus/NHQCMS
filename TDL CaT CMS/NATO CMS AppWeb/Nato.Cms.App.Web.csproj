@@ -231,6 +231,7 @@
     <Compile Include="Models\ChangeProposalViewModel.cs" />
     <Compile Include="Models\CmsGlobalRoleManageViewModel.cs" />
     <Compile Include="Models\Converters\CmsGlobalRoleConverter.cs" />
+    <Compile Include="Models\Converters\DgwmWorkflowProcessConverter.cs" />
     <Compile Include="Models\Documents\Enums\DocumentDraftButtons.cs" />
     <Compile Include="Models\Editors\MatrixTable\MatrixTableItemEditorModel.cs" />
     <Compile Include="Models\Editors\MatrixTable\MatrixTableRowEditorModel.cs" />
@@ -248,7 +249,7 @@
     <Compile Include="Models\Editors\MatrixTable\RowColumnMismatchException.cs" />
     <Compile Include="Models\EditVotingRevisionViewModel.cs" />
     <Compile Include="Models\iHubPublishingUserViewModel.cs" />
-    <Compile Include="Models\ImsDocumentViewModel.cs" />
+    <Compile Include="Models\DgwmWorkflowProcessViewModel.cs" />
     <Compile Include="Models\MovementRecordMultiDocumentGroupViewModel.cs" />
     <Compile Include="Models\Permissions\AccountPermissionsMatrixViewModel.cs" />
     <Compile Include="Models\Permissions\GlobalPermissionsMatrixViewModel.cs" />
