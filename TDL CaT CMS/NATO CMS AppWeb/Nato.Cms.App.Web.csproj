@@ -172,6 +172,7 @@
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
+    <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
     <Compile Include="Controllers\MovementRecordController.cs" />
@@ -247,6 +248,7 @@
     <Compile Include="Models\Editors\MatrixTable\RowColumnMismatchException.cs" />
     <Compile Include="Models\EditVotingRevisionViewModel.cs" />
     <Compile Include="Models\iHubPublishingUserViewModel.cs" />
+    <Compile Include="Models\ImsDocumentViewModel.cs" />
     <Compile Include="Models\MovementRecordMultiDocumentGroupViewModel.cs" />
     <Compile Include="Models\Permissions\AccountPermissionsMatrixViewModel.cs" />
     <Compile Include="Models\Permissions\GlobalPermissionsMatrixViewModel.cs" />
@@ -902,6 +904,7 @@
     <Content Include="Views\CmsGlobalRole\Manage.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\iHubPublishingUserViewModel.cshtml" />
     <Content Include="Views\CmsGlobalRole\_IHubPublishing.cshtml" />
+    <Content Include="Views\DocumentReview\Manage.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
