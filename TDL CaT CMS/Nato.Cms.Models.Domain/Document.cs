@@ -130,7 +130,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="originator">Originator of the document</param>
         /// <param name="type">Type of document</param>
         /// <param name="id">Id of the document</param>
-        protected Document(string documentNumberBase ,DocumentOwner originator,DocumentType type, int id = default(int))
+        protected Document(string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
             : base(id)
         {
             Originator = originator;
@@ -229,7 +229,7 @@ namespace Nato.Cms.Models.Domain
             if (publishedRevisions.Any())
             {
                 var latestRevisionNumber = publishedRevisions.Max(r => r.RevisionNumber);
-                latestRevision =publishedRevisions.FirstOrDefault(r => r.RevisionNumber == latestRevisionNumber);
+                latestRevision = publishedRevisions.FirstOrDefault(r => r.RevisionNumber == latestRevisionNumber);
             }
             return latestRevision;
         }
@@ -252,7 +252,7 @@ namespace Nato.Cms.Models.Domain
         public Revision GetLatestRevisionAvailableAtMeeting(Meeting meeting)
         {
             var publishedRevisions = GetPublishedRevisions();
-            return publishedRevisions.Where(r => r.ApprovedDate <= meeting.End).OrderByDescending(r=>r.RevisionNumber).FirstOrDefault();
+            return publishedRevisions.Where(r => r.ApprovedDate <= meeting.End).OrderByDescending(r => r.RevisionNumber).FirstOrDefault();
         }
 
         /// <summary>
@@ -277,7 +277,7 @@ namespace Nato.Cms.Models.Domain
         {
             CheckIsRevisable(meetingRaisedAt);
             var newRevisionNumber = Revisions.Any() ? Revisions.Count() : 0;
-            var newRevision = new Revision(newRevisionNumber, meetingRaisedAt, classification, releasability,this);
+            var newRevision = new Revision(newRevisionNumber, meetingRaisedAt, classification, releasability, this);
             Revisions.Add(newRevision);
 
             return newRevision;
