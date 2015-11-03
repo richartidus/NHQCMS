@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
@@ -71,15 +72,52 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult GetSupportedDocumentTypesForGroup(int id)
         {
             var group = GetRepository<Group>().Get(id);
+            var supportedTypes = new List<DocumentType>();
 
-            var documentTypes = GetRepository<DocumentType>().Get(type =>
+            if (CurrentUserNatoHqStaff())
+            {
+                supportedTypes.AddRange(GetImsDocumentTypes());
+            }
+
+            supportedTypes.AddRange(GetDocumentTypesSupportedByGroup(group));
+
+            var supportedTypesPropertiesToReturn = supportedTypes
+                .Select(type =>new {typeName = type.Name,id=type.Id});
+
+            return Json(supportedTypesPropertiesToReturn);
+        }
+
+        /// <summary>
+        /// Determines whether the current user is from NATO HQ Staff
+        /// </summary>
+        /// <returns></returns>
+        private bool CurrentUserNatoHqStaff()
+        {
+            return GetCurrentUser().ParticipatingEntity is SupportStaff;
+        }
+
+        /// <summary>
+        /// Gets the Ims document types from the database
+        /// </summary>
+        /// <returns></returns>
+        private IEnumerable<DocumentType> GetImsDocumentTypes()
+        {
+            var repository = GetRepository<ImsDocumentType>();
+            return repository.Get(type=>type.CanCreate && !type.Archived && !type.IsDeprecated);
+        }
+
+        /// <summary>
+        /// Gets the document types supported by the supplied group
+        /// </summary>
+        /// <param name="group"></param>
+        /// <returns></returns>
+        private IOrderedEnumerable<DocumentType> GetDocumentTypesSupportedByGroup(Group group)
+        {
+            return GetRepository<DocumentType>().Get(type =>
                 type.IsDeprecated == false
                 && type.CanCreate
-                && type.GroupTypeSubmissibleTo == group.GroupType)
-                .OrderBy(type=>type.Name)
-                .Select(type =>new {typeName = type.Name,id=type.Id});
-                                       
-            return Json(documentTypes);
+                && type.GroupTypeSubmissibleTo == @group.GroupType)
+                .OrderBy(type=>type.Name);
         }
 
         /// <summary>
