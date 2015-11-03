@@ -36,7 +36,7 @@ namespace Nato.Cms.Models.Domain
         /// Constructor
         /// </summary>
         /// <param name="name">Name of the type</param>
-        /// <param name="isDeprecated">Whether document type is deprecated</param> 
+        /// <param name="isDeprecated">Whether document type is deprecated</param>
         protected DocumentType(string name,bool isDeprecated)
         {
             Name = name;
