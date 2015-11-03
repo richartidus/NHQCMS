@@ -1,7 +1,7 @@
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Abstract class that 
+    /// Abstract class that
     /// </summary>
     public abstract class DocumentType:DataStoreEntityBase
     {
