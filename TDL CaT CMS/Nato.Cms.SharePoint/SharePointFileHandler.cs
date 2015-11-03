@@ -36,7 +36,7 @@ namespace Nato.Cms.SharePoint
             {
                 ContentStream = stream,
                 Overwrite = false,
-                Url = SharePointHelper.GetUrlOfString(fileName)
+                Url = SharePointFilenameValidator.GetValidSharePointFilename(fileName)
             };
 
             var createdFile = list.RootFolder.Files.Add(fileCreationInformation);

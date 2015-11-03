@@ -4,6 +4,7 @@ using System.Linq;
 using Nato.Cms.Models.Domain.Exceptions;
 using System;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -65,7 +66,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Current Releasability of the document 
+        /// Current Releasability of the document
         /// </summary>
         public Releasability Releasability
         {
@@ -138,7 +139,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Returns the revisions of this document that are publicly available 
+        /// Returns the revisions of this document that are publicly available
         /// </summary>
         /// <returns></returns>
         public IEnumerable<Revision> GetPublishedRevisions()
@@ -320,5 +321,44 @@ namespace Nato.Cms.Models.Domain
             get { return !GetPublishedRevisions().Any(); }
         }
 
+        /// <summary>
+        /// Gets the SharePoint Content Type for this type of document.
+        /// </summary>
+        public SharePointContentTypes SharePointContentType
+        {
+            get
+            {
+                var contentType = default(SharePointContentTypes);
+
+                switch (Type.Name)
+                {
+                    case "Change Proposal":
+                        contentType = SharePointContentTypes.CHANGE_PROPOSAL;
+                        break;
+                    case "Information Paper":
+                        contentType = SharePointContentTypes.INFORMATION_PAPER;
+                        break;
+                    case "Working Paper":
+                        contentType = SharePointContentTypes.WORKING_PAPER;
+                        break;
+                    case "Comment Sheet":
+                        contentType = SharePointContentTypes.COMMENT_SHEET;
+                        break;
+                    case "Document":
+                        contentType = SharePointContentTypes.DOCUMENT_PAPER;
+                        break;
+                    case "Presentation":
+                        contentType = SharePointContentTypes.PRESENTATION;
+                        break;
+                    case "Note":
+                        contentType = SharePointContentTypes.NOTE_DOCUMENT;
+                        break;
+                    default:
+                        throw new NotImplementedException("The document's type does not have an associated SharePoint content type.");
+                }
+
+                return contentType;
+            }
+        }
     }
 }

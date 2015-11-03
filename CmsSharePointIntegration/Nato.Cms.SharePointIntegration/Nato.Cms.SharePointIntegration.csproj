@@ -68,8 +68,17 @@
     <None Include="ContentTypes\CommentSheet\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{c64b152c-1109-4b2f-864b-ee872356d159}</SharePointProjectItemId>
     </None>
+    <None Include="ContentTypes\DocumentPaper\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{5801709b-5bb8-4900-abb4-62fadb644459}</SharePointProjectItemId>
+    </None>
     <None Include="ContentTypes\InformationPaper\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{b90c9776-6661-471e-8759-8bbba588f377}</SharePointProjectItemId>
+    </None>
+    <None Include="ContentTypes\NoteDocument\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{41329c6c-71bd-4cdd-a420-eb99088f2231}</SharePointProjectItemId>
+    </None>
+    <None Include="ContentTypes\Presentation\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{d607e95c-610a-4b3b-bb5a-8b3cd3fb5378}</SharePointProjectItemId>
     </None>
     <None Include="Features\CmsIntegrationWebFeature\CmsIntegrationWebFeature.feature">
       <FeatureId>{9ffc2dd9-b7ce-4cb3-9c08-e7160839ad25}</FeatureId>
@@ -150,7 +159,10 @@
   <ItemGroup>
     <Content Include="ContentTypes\ChangeProposal\Elements.xml" />
     <Content Include="ContentTypes\CommentSheet\Elements.xml" />
+    <Content Include="ContentTypes\DocumentPaper\Elements.xml" />
     <Content Include="ContentTypes\InformationPaper\Elements.xml" />
+    <Content Include="ContentTypes\NoteDocument\Elements.xml" />
+    <Content Include="ContentTypes\Presentation\Elements.xml" />
     <Content Include="Features\CmsIntegrationWebFeature\CmsIntegrationWebFeature.Template.xml">
       <DependentUpon>CmsIntegrationWebFeature.feature</DependentUpon>
     </Content>
