@@ -186,10 +186,10 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The group the document was submitted to
+        /// The capability the document was submitted to
         /// </summary>
         /// <returns></returns>
-        public Group SubmittedTo()
+        public CapabilityTeam SubmittedTo()
         {
             return Revisions.FirstOrDefault().Meeting.Group;
         }

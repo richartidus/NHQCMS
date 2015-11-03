@@ -83,7 +83,6 @@
 
             var submittedForm = $(this);
             if (inputHelpers.formIsValid(submittedForm)) {
-                inputHelpers.disableForm(submittedForm);
                 var submitButton = submittedForm.find(":submit");
                 inputHelpers.setButtonProcessingState(submitButton);
             }

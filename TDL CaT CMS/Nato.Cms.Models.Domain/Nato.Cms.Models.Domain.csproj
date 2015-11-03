@@ -80,6 +80,7 @@
     <Compile Include="AgendaItem.cs" />
     <Compile Include="AgendaReferences.cs" />
     <Compile Include="CapabilityTeamDocument.cs" />
+    <Compile Include="CapabilityTeam.cs" />
     <Compile Include="CapabilityTeamDocumentType.cs" />
     <Compile Include="ChangeProposal.cs" />
     <Compile Include="CmsGlobalRole.cs" />

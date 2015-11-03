@@ -110,7 +110,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var account = new Account
             {
                 Role = Role.NatoHeadOfDelegation,
-                Group = new Group("Test group") { SupportStaff = new SupportStaff("Test Support Staff") },
+                Group = new CapabilityTeam("Test group") { SupportStaff = new SupportStaff("Test Support Staff") },
                 User = new User { Status = User.Statuses.Industry }
             };
 

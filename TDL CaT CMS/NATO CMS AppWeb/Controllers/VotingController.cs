@@ -75,7 +75,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("groupId")]
         public ActionResult VotingPeriodDocumentsIndex(int groupId)
         {
-            Group group = GetRepository<Group>().Get(groupId);
+            Group group = GetRepository<CapabilityTeam>().Get(groupId);
             VotingPeriodIndexViewModel model = new VotingPeriodIndexViewModel
             {
                 GroupName = group.Name,
@@ -101,7 +101,7 @@ namespace Nato.Cms.App.Web.Controllers
             ActionResult result;
             try
             {
-                Group group = GetRepository<Group>().Get(groupId);
+                CapabilityTeam group = GetRepository<CapabilityTeam>().Get(groupId);
                 List<VotingPeriod> periods = GetRepository<VotingPeriod>().Get(group).OrderByDescending(p => p.Id).ToList();
                 VotingResultsViewModel model = new VotingResultsViewModel
                 {
@@ -155,7 +155,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActiveVotingPeriodViewModel BuildVotingViewModel(int groupId)
         {
             Nation nation = GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser().CmsUser)).Nationality;
-            Group group = GetRepository<Group>().Get(groupId);
+            Group group = GetRepository<CapabilityTeam>().Get(groupId);
             ActiveVotingPeriodViewModel model = new ActiveVotingPeriodViewModel
             {
                 GroupId = groupId,
