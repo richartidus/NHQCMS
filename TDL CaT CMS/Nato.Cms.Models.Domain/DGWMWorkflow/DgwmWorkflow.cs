@@ -19,7 +19,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <summary>
         /// An enumerable object of reviewers that are to review the document
         /// </summary>
-        public IEnumerable<DgwmDocumentReviewLine> ReviewerLines { get; set; }
+        public virtual ICollection<DgwmDocumentReviewLine> ReviewerLines { get; set; }
 
         /// <summary>
         /// Create a new workflow, providing the document that the workflow is for
