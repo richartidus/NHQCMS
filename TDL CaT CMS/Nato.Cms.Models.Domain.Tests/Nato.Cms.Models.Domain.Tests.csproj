@@ -66,6 +66,7 @@
   </Choose>
   <ItemGroup>
     <Compile Include="ConfigurationItemEdition_Tests.cs" />
+    <Compile Include="DgwmWorkflowTests.cs" />
     <Compile Include="DocumentsServiceBase.cs" />
     <Compile Include="DocumentTests.cs" />
     <Compile Include="DocumentVotingLinkTests.cs" />
@@ -73,6 +74,7 @@
     <Compile Include="MeetingDateValidator_Tests.cs" />
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="MockModels\AccountModels.cs" />
+    <Compile Include="MockModels\DocumentModels.cs" />
     <Compile Include="MockModels\MeetingModels.cs" />
     <Compile Include="MockModels\NationModels.cs" />
     <Compile Include="MockModels\ReleasabilityModels.cs" />
