@@ -1,11 +1,23 @@
-@model Nato.Cms.App.Web.Models.ImsDocumentViewModel
-<div class="col-md-12">
-    <h2>Metadata</h2>
-</div>
+@model Nato.Cms.App.Web.Models.DgwmWorkflowProcessViewModel
 
 @using (Html.BeginForm("Start","DocumentReview",FormMethod.Post))
 {
-@Html.AntiForgeryToken()
+    @Html.AntiForgeryToken()
     @Html.HiddenFor(m => m.DocumentId)
+    <table class="table table-hover table-responsive">
+        <thead>
+        <tr>
+            <td>Order</td>
+            <td>Review Position</td>
+            <td>Reviewer</td>
+            <td>Current Status</td>
+            <td>Comment</td>
+            <td>Edit</td>
+        </tr>
+        </thead>
+        <tbody>
+        @Html.EditorFor(m => m.ReviewLines)
+        </tbody>
+    </table>
     <input type="submit" class="btn btn-primary" value="Start Approval Process"/>    
 }

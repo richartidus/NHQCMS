@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data;
@@ -46,23 +47,22 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Return the Manage view for viewing a document's metadata and starting the review process
+        /// Return the Manage view for managing a document's workflow process
         /// </summary>
-        /// <param name="id">Id of the document to view</param>
-        /// <returns>Manage view for viewing a document's metadata</returns>
+        /// <param name="id">Id of the workflow process to view</param>
+        /// <returns>Manage view for managing a workflow process</returns>
         [HttpGet]
         public ActionResult Manage(int id)
         {
             ActionResult returnResult;
-            var imsRepo = GetRepository<ImsDocument>();
+            var workflowRepo = GetRepository<DgwmWorkflow>();
             try
             {
-                var document = imsRepo.Get(id);
-                var imsModel = new ImsDocumentViewModel()
-                {
-                    DocumentId = document.Id
-                };
-                returnResult = View(imsModel);
+                var workflow = workflowRepo.Get(id);
+                var workflowProcess = new DgwmWorkflowProcess(workflow);
+                var viewModelConverter = new DgwmWorkflowProcessConverter();
+                var viewModel = viewModelConverter.ToViewModel(workflowProcess);
+                returnResult = View(viewModel);
             }
             catch (EntityNotFoundException)
             {
@@ -82,10 +82,10 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Start(int id)
         {
-            ActionResult returnResult = default(ActionResult);
             var document = GetRepository<ImsDocument>().Get(id);
             var newWorkflow = new DgwmWorkflowProcess(document);
-            return returnResult;
+            GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
+            return RedirectToAction("Manage", new {id = newWorkflow.Workflow.Id});
         }
     }
 }
