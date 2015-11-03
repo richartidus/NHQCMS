@@ -79,7 +79,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The group this account belongs to.
         /// </summary>
-        public virtual Group Group { get; set; }
+        public virtual CapabilityTeam Group { get; set; }
 
         /// <summary>
         /// The status of the users account for this group.

@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireSuperUser]
         public ActionResult Manage()
         {
-            var groups = GetRepository<Group>().Get().Select(ConvertToViewModel);
+            var groups = GetRepository<CapabilityTeam>().Get().Select(ConvertToViewModel);
             return View("Manage", groups);
         }
 
@@ -86,7 +86,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void AddAvailableParentsToViewBag()
         {
-            var availableParents = GetRepository<Group>().Get().Select(ConvertToViewModel);
+            var availableParents = GetRepository<CapabilityTeam>().Get().Select(ConvertToViewModel);
             ViewBag.ParentSelection = availableParents;
         }
 
@@ -164,7 +164,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var group = GetRepository<Group>().Get(id);
+                var group = GetRepository<CapabilityTeam>().Get(id);
                 var viewModel = ConvertToViewModel(group);
                 AddAvailableParentsToViewBag();
                 AddSupportGroupsToViewBag();
@@ -251,7 +251,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="group">Group to change</param>
         /// <returns></returns>
-        private static GroupViewModel ConvertToViewModel(Group group)
+        private static GroupViewModel ConvertToViewModel(CapabilityTeam group)
         {
 
             var viewGroup = new GroupViewModel
@@ -276,7 +276,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Convert domain object</returns>
         private Group ConvertToDomainModel(GroupViewModel viewModel)
         {
-            var group = new Group(viewModel.Id, viewModel.Name)
+            var group = new CapabilityTeam(viewModel.Id, viewModel.Name)
                         {
                             GroupType = viewModel.GroupType,
                             DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
@@ -284,7 +284,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (viewModel.ParentId != null)
             {
-                group.ChangeParent(GetRepository<Group>().Get(viewModel.ParentId.Value));
+                group.ChangeParent(GetRepository<CapabilityTeam>().Get(viewModel.ParentId.Value));
             }
 
             if (viewModel.SupportStaffId != null)
@@ -311,7 +311,7 @@ namespace Nato.Cms.App.Web.Controllers
             
             HomeGroupModel homeModel;
             var homeGroupRepo = GetRepository<HomeGroupModel>();
-            var group = GetRepository<Group>().Get(id);
+            var group = GetRepository<CapabilityTeam>().Get(id);
             var groupView = ConvertToViewModel(group);
             //groupView.DocumentTypes= _repositoryFacade.DocumentTypeRepository.Get().Select(dt => dt).ToList();
 
@@ -623,7 +623,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var currentUser = GetCurrentUser();
 
-            var groupViewModels = GetRepository<Group>().Get()
+            var groupViewModels = GetRepository<CapabilityTeam>().Get()
                 //Where groups have an active manager
                 .Where(group => group.Accounts.Any(account => account.Role == Role.GroupManager))
                 .Select(group => new JoinGroupListViewModel
@@ -648,7 +648,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var group = GetRepository<Group>().Get(id);
+                var group = GetRepository<CapabilityTeam>().Get(id);
 
                 if (CurrentUserHasGroupAccount(group))
                 {
@@ -696,7 +696,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var group = GetRepository<Group>().Get(model.GroupId);
+                    var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
 
                     if (CurrentUserHasGroupAccount(group))
                     {
@@ -742,7 +742,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Populated view model.</returns>
         private RequestAccountViewModel PopulateJoinGroupRequestViewModel(RequestAccountViewModel model)
         {
-            var group = GetRepository<Group>().Get(model.GroupId);
+            var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
 
             model.GroupName = group.Name;
             model.UserTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));

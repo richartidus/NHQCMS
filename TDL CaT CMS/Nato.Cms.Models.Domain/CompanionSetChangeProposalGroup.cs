@@ -22,7 +22,7 @@ namespace Nato.Cms.Models.Domain
         /// Constructor
         /// </summary>
         /// <param name="number"></param>
-        public CompanionSetChangeProposalGroup(Group group,int number) : base(group,number) { }
+        public CompanionSetChangeProposalGroup(CapabilityTeam group,int number) : base(group,number) { }
 
     }
 }

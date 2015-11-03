@@ -19,7 +19,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <summary>
         /// Group used in the tests
         /// </summary>
-        private Group Group { get; set; }
+        private CapabilityTeam Group { get; set; }
 
         /// <summary>
         /// Meeting used within the tests
@@ -44,7 +44,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TestInitialize()
         {
             DocumentsUnderTest = new List<Tuple<Document, string>>();
-            Group = new Group(1, "TDL CaT");
+            Group = new CapabilityTeam(1, "TDL CaT");
             Meeting = new Meeting(13, DateTime.Now, DateTime.Now.AddDays(1), Group, 1);
             Classification = new Classification("Unclassified", true, 1);
             Releasability = new Releasability("NATO", 1);
