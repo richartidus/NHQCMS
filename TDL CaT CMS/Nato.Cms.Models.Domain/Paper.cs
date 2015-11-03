@@ -6,7 +6,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a paper within the CMS
     /// </summary>
-    public class Paper : Document
+    public class Paper : CapabilityTeamDocument
     {
         /// <summary>
         /// Constructor
@@ -36,7 +36,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Conducts additional checks on whether a paper can be revised 
+        /// Conducts additional checks on whether a paper can be revised
         /// </summary>
         /// <param name="meetingToBeRaisedAt">Meeting to be raised at</param>
         protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)

@@ -79,6 +79,7 @@
     <Compile Include="AgendaAction.cs" />
     <Compile Include="AgendaItem.cs" />
     <Compile Include="AgendaReferences.cs" />
+    <Compile Include="CapabilityTeamDocument.cs" />
     <Compile Include="CapabilityTeam.cs" />
     <Compile Include="CapabilityTeamDocumentType.cs" />
     <Compile Include="ChangeProposal.cs" />
@@ -111,6 +112,7 @@
     <Compile Include="Exceptions\InvalidStatusException.cs" />
     <Compile Include="Exceptions\NoCurrentMeetingException.cs" />
     <Compile Include="GlobalPermission.cs" />
+    <Compile Include="ImsDocument.cs" />
     <Compile Include="Interfaces\IMovementRecordDLCPWriter.cs" />
     <Compile Include="Interfaces\IMovementRecordSubmissionWriter.cs" />
     <Compile Include="AgendaReleasability.cs">
