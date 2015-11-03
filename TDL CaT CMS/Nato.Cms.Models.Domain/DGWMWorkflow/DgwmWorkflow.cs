@@ -46,6 +46,24 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         public DgwmWorkflow(int id) : base(id)
         { }
 
+        /// <summary>
+        /// Increase a reviewer's order in the list of reviewer lines
+        /// </summary>
+        /// <param name="userId">Id of the user to increase order for</param>
+        public void IncreaseReviewerOrder(int reviewLineId)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Lower a reviewer's order in the list of reviewer lines
+        /// </summary>
+        /// <param name="userId">Id of the user to lower order for</param>
+        public void DecreaseReviewerOrder(int reviewLineId)
+        {
+            throw new NotImplementedException();
+        }
+
 
     }
 }

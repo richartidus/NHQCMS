@@ -1,0 +1,92 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Nato.Cms.Models.Domain.DGWMWorkflow
+{
+    /// <summary>
+    /// Represents a workflow process for a document within the DGWM
+    /// </summary>
+    public class DgwmWorkflowProcess
+    {
+        /// <summary>
+        /// The workflow that is being used for the current document
+        /// </summary>
+        public DgwmWorkflow Workflow { get; private set; }
+
+        /// <summary>
+        /// Close the document review process
+        /// </summary>
+        public void CloseWorkflow()
+        {
+            throw  new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Change a specific review line's status
+        /// </summary>
+        /// <param name="reviewLineId">The Id of the review line to change the vote for</param>
+        /// <param name="vote">Revision status to change to the review line to</param>
+        public void ChangeReviewLineStatus(int reviewLineId, RevisionStatus vote)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Increase the order of a Review Line
+        /// </summary>
+        /// <param name="reviewLineId">The Id of the review line to increase order for</param>
+        public void IncreaseReviewLineOrder(int reviewLineId)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Decrease the order of a Review Line
+        /// </summary>
+        /// <param name="reviewerId">The Id of the review line to decrease order for</param>
+        public void DecreaseReviewerOrder(int reviewerId)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Return the current view line that is reviewing the document
+        /// </summary>
+        /// <returns>The current view line that is reviewing the document</returns>
+        public DgwmDocumentReviewLine GetCurrentViewLine()
+        {
+           throw new NotImplementedException(); 
+        }
+
+        /// <summary>
+        /// Assign an active review line
+        /// </summary>
+        /// <param name="reviewLineId">Id of the review line to assign as active</param>
+        public void AssignActiveReviewer(int reviewLineId)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Replace the list of Review Lines within the workflow
+        /// </summary>
+        /// <param name="reviewLines">Review Lines to replace the existing workflow's with</param>
+        public void AmmendReviewerLines(IEnumerable<DgwmDocumentReviewLine> reviewLines)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Creates a new workflow process and workflow object using the document provided
+        /// </summary>
+        /// <param name="document">Document to start the review process for</param>
+        public DgwmWorkflowProcess(ImsDocument document)
+        {
+            throw new NotImplementedException();
+        }
+
+    }
+}
