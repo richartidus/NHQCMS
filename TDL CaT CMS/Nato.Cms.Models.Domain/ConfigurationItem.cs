@@ -31,7 +31,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for property <see cref="Group"/>
         /// </summary>
-        private Group m_Group = default(Group);
+        private CapabilityTeam m_Group = default(CapabilityTeam);
 
         private ICollection<ConfigurationItemEdition> m_Editions = new Collection<ConfigurationItemEdition>();
 
@@ -113,7 +113,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         ///Group that manages this configuration item 
         /// </summary>
-        public virtual Group Group
+        public virtual CapabilityTeam Group
         {
             get
             {
@@ -154,16 +154,16 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Sets the group this item is configuration managed by
+        /// Sets the capability team this item is configuration managed by
         /// </summary>
-        /// <param name="group">Group</param>
-        public void SetGroup(Group group)
+        /// <param name="capabilityTeam">Capability Team</param>
+        public void SetGroup(CapabilityTeam capabilityTeam)
         {
-            if (group == null)
-                throw new ArgumentNullException("Configuration item must be managed by a group", "group");
+            if (capabilityTeam == null)
+                throw new ArgumentNullException("Configuration item must be managed by a Capability Team", "capabilityTeam");
 
-            this.Group = group;
-            group.AddConfigurationItem(this);
+            this.Group = capabilityTeam;
+            capabilityTeam.AddConfigurationItem(this);
 
         }
 

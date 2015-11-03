@@ -26,9 +26,9 @@ namespace Nato.Cms.Models.Domain
         /// Title of the document
         /// </summary>
         public string Title { get; set; }
-        
+
         /// <summary>
-        /// Identifying number for the document 
+        /// Identifying number for the document
         /// </summary>
         public string DocumentNumber
         {
@@ -42,7 +42,7 @@ namespace Nato.Cms.Models.Domain
         /// The base part of the document number that will not change
         /// </summary>
         public string DocumentNumberBase { get; private set; }
-    
+
         /// <summary>
         /// Revisions for this document
         /// </summary>
@@ -61,7 +61,7 @@ namespace Nato.Cms.Models.Domain
             {
                 return Revisions.OrderByDescending(r => r.RevisionNumber)
                     .First().Classification;
-            }            
+            }
         }
 
         /// <summary>
@@ -129,14 +129,14 @@ namespace Nato.Cms.Models.Domain
         /// <param name="originator">Originator of the document</param>
         /// <param name="type">Type of document</param>
         /// <param name="id">Id of the document</param>
-        protected Document(string documentNumberBase ,DocumentOwner originator,DocumentType type, int id = default(int))
+        protected Document(string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
             : base(id)
         {
             Originator = originator;
             Type = type;
             DocumentNumberBase = documentNumberBase;
         }
-      
+
         /// <summary>
         /// Returns the revisions of this document that are publicly available 
         /// </summary>
@@ -160,7 +160,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Gets the document number for a given revision from the class inheriting this 
+        /// Gets the document number for a given revision from the class inheriting this
         /// </summary>
         /// <param name="revisionNumber">Revision number to get revision for</param>
         /// <returns></returns>
@@ -186,10 +186,10 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The group the document was submitted to
+        /// The capability the document was submitted to
         /// </summary>
         /// <returns></returns>
-        public Group SubmittedTo()
+        public CapabilityTeam SubmittedTo()
         {
             return Revisions.FirstOrDefault().Meeting.Group;
         }
@@ -228,7 +228,7 @@ namespace Nato.Cms.Models.Domain
             if (publishedRevisions.Any())
             {
                 var latestRevisionNumber = publishedRevisions.Max(r => r.RevisionNumber);
-                latestRevision =publishedRevisions.FirstOrDefault(r => r.RevisionNumber == latestRevisionNumber);
+                latestRevision = publishedRevisions.FirstOrDefault(r => r.RevisionNumber == latestRevisionNumber);
             }
             return latestRevision;
         }
@@ -251,7 +251,7 @@ namespace Nato.Cms.Models.Domain
         public Revision GetLatestRevisionAvailableAtMeeting(Meeting meeting)
         {
             var publishedRevisions = GetPublishedRevisions();
-            return publishedRevisions.Where(r => r.ApprovedDate <= meeting.End).OrderByDescending(r=>r.RevisionNumber).FirstOrDefault();
+            return publishedRevisions.Where(r => r.ApprovedDate <= meeting.End).OrderByDescending(r => r.RevisionNumber).FirstOrDefault();
         }
 
         /// <summary>
@@ -276,7 +276,7 @@ namespace Nato.Cms.Models.Domain
         {
             CheckIsRevisable(meetingRaisedAt);
             var newRevisionNumber = Revisions.Any() ? Revisions.Count() : 0;
-            var newRevision = new Revision(newRevisionNumber, meetingRaisedAt, classification, releasability,this);
+            var newRevision = new Revision(newRevisionNumber, meetingRaisedAt, classification, releasability, this);
             Revisions.Add(newRevision);
 
             return newRevision;
