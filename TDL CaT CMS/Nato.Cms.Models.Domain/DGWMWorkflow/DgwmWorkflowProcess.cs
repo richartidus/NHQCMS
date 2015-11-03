@@ -58,7 +58,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <returns>The current view line that is reviewing the document</returns>
         public DgwmDocumentReviewLine GetCurrentViewLine()
         {
-           throw new NotImplementedException(); 
+           throw new NotImplementedException();
         }
 
         /// <summary>

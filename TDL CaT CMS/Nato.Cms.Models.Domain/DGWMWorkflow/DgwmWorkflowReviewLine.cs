@@ -48,8 +48,6 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <param name="id"></param>
         public DgwmDocumentReviewLine(int id) : base(id) { }
 
-  
-
 
     }
 }
