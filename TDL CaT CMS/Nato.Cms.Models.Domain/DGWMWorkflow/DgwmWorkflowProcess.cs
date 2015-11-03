@@ -56,7 +56,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// Return the current view line that is reviewing the document
         /// </summary>
         /// <returns>The current view line that is reviewing the document</returns>
-        public DgwmDocumentReviewLine GetCurrentViewLine()
+        public DgwmWorkflowReviewLine GetCurrentViewLine()
         {
            throw new NotImplementedException();
         }
@@ -74,7 +74,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// Replace the list of Review Lines within the workflow
         /// </summary>
         /// <param name="reviewLines">Review Lines to replace the existing workflow's with</param>
-        public void AmmendReviewerLines(IEnumerable<DgwmDocumentReviewLine> reviewLines)
+        public void AmmendReviewerLines(IEnumerable<DgwmWorkflowReviewLine> reviewLines)
         {
             throw new NotImplementedException();
         }
@@ -94,6 +94,8 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
             {
                 throw new ArgumentException("Document has not been saved.");
             }
+
+            Workflow = new DgwmWorkflow(document);
         }
 
     }

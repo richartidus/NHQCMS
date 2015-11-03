@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain.DGWMWorkflow
 {
@@ -19,7 +20,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <summary>
         /// An enumerable object of reviewers that are to review the document
         /// </summary>
-        public virtual ICollection<DgwmDocumentReviewLine> ReviewerLines { get; set; }
+        public virtual ICollection<DgwmWorkflowReviewLine> ReviewerLines { get; set; }
 
         /// <summary>
         /// Create a new workflow, providing the document that the workflow is for
@@ -37,6 +38,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
                 throw new ArgumentException("Document has not yet been created.");
             }
             Document = document;
+            ConstructReviewerLines();
         }
 
         /// <summary>
@@ -64,6 +66,35 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
             throw new NotImplementedException();
         }
 
+        /// <summary>
+        /// Create a new list of Review Lines and assign them to the ReviewerLines property
+        /// </summary>
+        private void ConstructReviewerLines()
+        {
+            var reviewLines = new List<DgwmWorkflowReviewLine>()
+            {
+                (new DgwmWorkflowReviewLine(DgwmReviewerType.Originator, DgwmWorkflowState.Approved)),
+                (new DgwmWorkflowReviewLine(DgwmReviewerType.ActionOfficer)),
+                (new DgwmWorkflowReviewLine(DgwmReviewerType.StaffAssistant)),
+                (new DgwmWorkflowReviewLine(DgwmReviewerType.Contributer)),
+                (new DgwmWorkflowReviewLine(DgwmReviewerType.GroupSecretary)),
+                (new DgwmWorkflowReviewLine(DgwmReviewerType.BranchHead)),
+                (new DgwmWorkflowReviewLine(DgwmReviewerType.C3BSecretary)),
+                (new DgwmWorkflowReviewLine(DgwmReviewerType.GroupChairman)),
+                (new DgwmWorkflowReviewLine(DgwmReviewerType.DeputyDirector)),
+                (new DgwmWorkflowReviewLine(DgwmReviewerType.NationalCoViceChairman)),
+                (new DgwmWorkflowReviewLine(DgwmReviewerType.Director)),
+                (new DgwmWorkflowReviewLine(DgwmReviewerType.IHubPublishing))
+            };
+            var startIndex = 1;
+            foreach (var line in reviewLines)
+            {
+                line.Order = startIndex;
+                startIndex++;
+            }
+
+            ReviewerLines = reviewLines.OrderBy(line => line.Order).ToList();
+        }
 
     }
 }

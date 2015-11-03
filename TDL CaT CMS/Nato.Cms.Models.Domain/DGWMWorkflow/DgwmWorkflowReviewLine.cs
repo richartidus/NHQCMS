@@ -10,27 +10,27 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
     /// <summary>
     /// Class resembling a single review line in the workflow process
     /// </summary>
-    public class DgwmDocumentReviewLine : DataStoreEntityBase
+    public class DgwmWorkflowReviewLine : DataStoreEntityBase
     {
         /// <summary>
         /// User who is currently reviewing the document
         /// </summary>
-        public User Reviewer { get; set; }
+        public User Reviewer { get; private set; }
 
         /// <summary>
         /// Type of reviewer
         /// </summary>
-        public DgwmReviewerType ReviewerType { get; set; }
+        public DgwmReviewerType ReviewerType { get; private set; }
 
         /// <summary>
         /// Current state of the Review Line
         /// </summary>
-        public DgwmWorkflowState State { get; set; }
+        public DgwmWorkflowState State { get; private set; }
 
         /// <summary>
         /// A list of comments against the Review Line
         /// </summary>
-        public List<DgwmWorkflowComment> Comments { get; set; }
+        public List<DgwmWorkflowComment> Comments { get; private set; }
 
         /// <summary>
         /// Order of the Review Line in the current workflow process
@@ -38,9 +38,27 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         public int Order { get; set; }
 
         /// <summary>
+        /// Construct a new review line, via the properties provided
+        /// </summary>
+        /// <param name="reviewer">Reviewer of the review line</param>
+        /// <param name="reviewerType">The type of reviewer that is reviewing the workflow</param>
+        /// <param name="state">The current state of the workflow</param>
+        public DgwmWorkflowReviewLine(DgwmReviewerType reviewerType, DgwmWorkflowState state = DgwmWorkflowState.PendingAction, User reviewer = null)
+        {
+            if (reviewer == null)
+            {
+                Reviewer = reviewer;
+            }
+
+            ReviewerType = reviewerType;
+            State = state;
+
+        }
+
+        /// <summary>
         /// Creates a new Review Line
         /// </summary>
-        protected DgwmDocumentReviewLine()
+        protected DgwmWorkflowReviewLine()
         {
 
         }
