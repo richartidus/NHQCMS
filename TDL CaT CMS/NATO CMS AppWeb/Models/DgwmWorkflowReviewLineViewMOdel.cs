@@ -1,0 +1,27 @@
+using Nato.Cms.Models.Domain.Enums;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace Nato.Cms.App.Web.Models
+{
+    /// <summary>
+    /// Class representing a Review Line for the Document Review process
+    /// </summary>
+    public class DgwmWorkflowReviewLineViewModel
+    {
+        public int? ReviewLineID { get; set; }
+
+        public int? ReviewerID { get; set; }
+
+        public string ReviewerName { get; set; }
+
+        public  DgwmReviewerType ReviewerType { get; set; }
+
+        public DgwmWorkflowState State { get; set; }
+
+        public int Order { get; set; }
+
+    }
+}

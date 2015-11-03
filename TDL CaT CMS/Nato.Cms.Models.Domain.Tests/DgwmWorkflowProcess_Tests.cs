@@ -15,7 +15,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             try
             {
-                var workflow = new DgwmWorkflowProcess(null);
+                var doc = default(ImsDocument);
+                var workflow = new DgwmWorkflowProcess(doc);
                 Assert.Fail(); //If the test has got this far, the argument null exception was not thrown. Fail.
             }
             catch (ArgumentNullException ex)

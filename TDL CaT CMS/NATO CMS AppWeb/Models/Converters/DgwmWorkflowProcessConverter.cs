@@ -19,11 +19,13 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <returns>View model derived from the domain model</returns>
         public DgwmWorkflowProcessViewModel ToViewModel(DgwmWorkflowProcess domainModel)
         {
+            var converter = new DgwmWorkflowReviewLineConverter();
             var viewModel = new DgwmWorkflowProcessViewModel()
             {
                 DocumentId = domainModel.Workflow.Document.Id,
-                ReviewLines = domainModel.Workflow.ReviewerLines.ToList()
+                ReviewLines = converter.ToViewModels(domainModel.Workflow.ReviewerLines).ToList()
             };
+       
             return viewModel;
         }
     }

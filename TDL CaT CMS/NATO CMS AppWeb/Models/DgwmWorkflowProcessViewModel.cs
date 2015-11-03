@@ -13,6 +13,6 @@ namespace Nato.Cms.App.Web.Models
     {
        public int DocumentId { get; set; }
 
-       public List<DgwmWorkflowReviewLine> ReviewLines { get; set; }
+       public List<DgwmWorkflowReviewLineViewModel> ReviewLines { get; set; }
     }
 }
