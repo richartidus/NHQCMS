@@ -584,6 +584,12 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
             };
+
+            var paperNumberGenerator = new PaperNumberGenerator(UnitOfWork);
+            paperNumberGenerator.SetPaperType(documentType)
+                .SetMeeting(currentMeeting)
+                .SetOriginator(currentUser.GetParticipatingEntity());
+
             var populatedModel = new NewWorkingInformationPaperViewModel
             {
                 Classifications = GetClassificationsSelectList(),
@@ -592,7 +598,7 @@ namespace Nato.Cms.App.Web.Controllers
                 OriginatorsChoice = originatorsChoiceViewModelModal,
                 GroupId = group.Id,
                 GroupName = group.Name,
-                DocumentNumberPrefix = string.Format("{0}-", m_documentsService.NextWorkingInformationPaperNumber(documentType, currentMeeting, currentUser.GetParticipatingEntity()))
+                DocumentNumberPrefix = string.Format("{0}-", paperNumberGenerator.GetNumber())
             };
 
             return populatedModel;
@@ -608,8 +614,6 @@ namespace Nato.Cms.App.Web.Controllers
                 .OrderBy(classification => classification.Name), "Id", "Name");
             return classificationsList;
         }
-
-
 
         /// <summary>
         /// Gets a JSON object of configuration item editions for the passed configuration item.
