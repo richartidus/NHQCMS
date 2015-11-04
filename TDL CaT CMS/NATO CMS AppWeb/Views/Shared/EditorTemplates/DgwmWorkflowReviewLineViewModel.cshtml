@@ -2,10 +2,9 @@
 @using Nato.Cms.App.Web.Helpers
 @using Nato.Cms.Models.Domain.Enums;
 @Html.HiddenFor(m => m.ReviewLineID)
-@Html.HiddenFor(m => m.ReviewerID)
 <tr>
     @Html.HiddenFor(m => m.ReviewLineID)
-    @Html.HiddenFor(m => m.ReviewerID)
+    @Html.HiddenFor(m => m.State)
     <td>
         @Html.HiddenFor(m => m.Order)
         @Html.DisplayFor(m => m.Order)
@@ -14,22 +13,27 @@
         @Html.DisplayFor(m => m.ReviewerType)
     </td>
     <td>
-        @Html.DisplayFor(m => m.ReviewerName)
+        @if (!Model.EditReviewers)
+        {
+            @Html.DisplayFor(m => m.ReviewerName)
+        }
+        else
+        {
+           @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, string.Empty, new { @class = "form-control" })
+        }
     </td>
     @if (!Model.EditReviewers)
     {
         <td>
             @Html.DisplayFor(m => m.State)
         </td>
+        <td></td>
         <td>
-
-        </td>
-        <td>
-            <input type="button" value="Edit" class="btn btn-primary"/>
+            <input type="button" value="Edit" class="btn btn-primary" />
         </td>
     }
     else
     {
-        @Html.HiddenFor(m => m.State)
+      
     }
 </tr>
