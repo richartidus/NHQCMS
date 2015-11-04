@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <param name="group"></param>
         /// <param name="type"></param>
         /// <returns></returns>
-        public static IEnumerable<Document> GetAllPublishedDocumentsOfTypeForGroup(this GenericRepository<Document>repository,int groupId, int typeId)
+        public static IEnumerable<Document> GetAllPublishedDocumentsOfTypeForGroup(this GenericRepository<Document> repository, int groupId, int typeId)
         {
             var publishedGroupDocuments = repository.Get(
                 document => document.Revisions.FirstOrDefault().Meeting.GroupId == groupId
@@ -50,7 +50,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
             {
                 specificationBuilder.AddAnd(d => d.Archived == false);
             }
-      
+
             specificationBuilder.AddAnd(d => d.Revisions.FirstOrDefault().Meeting.Group.Id == group.Id);
             specificationBuilder.AddAnd(d => d.Revisions.Any(r => r.Status == RevisionStatus.Approved));
             var specification = specificationBuilder.ToSpecification();
@@ -59,7 +59,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
 
         }
 
-      
+
 
     }
 }

@@ -113,9 +113,9 @@ namespace Nato.Cms.Models.Domain
         public int GroupId { get; set; }
 
         /// <summary>
-        /// Group holding the meeting       
+        /// Group holding the meeting
         /// </summary>
-        public virtual Group Group
+        public virtual CapabilityTeam Group
         {
             get;
             protected set;
@@ -138,11 +138,11 @@ namespace Nato.Cms.Models.Domain
         /// <param name="number">Meeting number</param>
         /// <param name="id">Id of the meeting</param>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors", Justification = "Supressed warning as property is only virtual due to Entity framework")]
-        public Meeting(int number, DateTime start, DateTime end, Group group, int id = default(int))
+        public Meeting(int number, DateTime start, DateTime end, CapabilityTeam capabilityTeam, int id = default(int))
             : base(id)
         {
             Number = number;
-            Group = group;
+            Group = capabilityTeam;
             ChangesDates(start, end);
 
         }

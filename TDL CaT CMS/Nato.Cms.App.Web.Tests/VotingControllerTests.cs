@@ -118,14 +118,14 @@ namespace Nato.Cms.App.Web.Tests
 
         /// <summary>
         /// Tests providing a group ID that does not exist to the controller
-        /// Expected behaviour is that a HTTP Not Found error is shown
+        /// Expected behavior is that a HTTP Not Found error is shown
         /// </summary>
         [TestMethod]
         public void VotingResultsNoGroupTest()
         {
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
 
-            var groupRepo = new Mock<GenericRepository<Group>>();
+            var groupRepo = new Mock<GenericRepository<CapabilityTeam>>();
             groupRepo.Setup(repo => repo.Get(It.IsAny<int>()))
                 .Throws(new EntityNotFoundException("Could not find group"));
 

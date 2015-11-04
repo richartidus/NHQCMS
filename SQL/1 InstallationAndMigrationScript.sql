@@ -171,6 +171,7 @@ BEGIN
 	(306),
 	(307),
 	(308),
+	(309),
 	(310),
 	(311),
 	(312),
@@ -201,52 +202,52 @@ BEGIN
 	(338);
 
 	SET IDENTITY_INSERT [cms].[dbo].[Group] ON;
-	INSERT INTO [cms].[dbo].[Group] ("Id", "Name", "ParentId","DocumentPrefix","GroupType","Archived", "SupportStaffId") VALUES
-	(3, 'TDL CaT', 11,'TDL',3, 0, 308),
-	(4, 'C3 Board', NULL,'AC/322',1, 0, 300),
-	(5, 'MC3 CaT', 4,'MC3',3, 0, 301),
-	(6, 'NIMA', 4,'NIMA',0, 0, 302),
-	(7, 'Architecture CaT', 4,'Architecture',3, 0, 303),
-	(8, 'Interop Profiles CaT', 4,'Interop Profiles',3, 0, 304),
-	(10, 'NPMA-NPAG', 4,'NPMA-NPAG',0, 0, 306),
-	(11, 'CaP/1 CIS', 4,'AC/322(CP1)',2, 0, 307),
-	(13, 'TDL CaT NMS', 3,'TDL NMS',3, 0, 310),
-	(14, 'TDL CaT XMLS', 3,'TDL XMLS',3, 0, 311),
-	(15, 'ALTBMD Workshop',3, 'TDL ALTBMDWS',3, 0, 312),
-	(16, 'Link 22 Transition Workshop', 3,'TDL L22TWS',3, 0, 313),
-	(18, 'LOS Comms CaT', 11,'LOS Comms',3, 0, 315),
-	(19, 'NACPWS', 18,'NACPWS',3, 0, 316),
-	(20, 'BLOS Comms', 18,'BLOS Comms',3, 0, 317),
-	(21, 'MTF CaT', 11,'MTF',3, 0, 318),
-	(22, 'SATCOM CaT', 11,'SATCOM',3, 0, 319),
-	(23, 'Network AND Security', 11,'Network AND Security',3, 0, 320),
-	(24, 'IIS CaT', 11,'IIS',3, 0, 321),
-	(25, 'NSG', 24,'NSG',3, 0, 322),
-	(26, 'CaP/2 Nav/Ident', 4,'AC/322(CP2)',2, 0, 323),
-	(27, 'FFT CaT', 26,'FFT',3, 0, 324),
-	(28, 'BCID CaT', 26,'BCID',3, 0, 325),
-	(29, 'IFF CaT', 26,'IFF',3, 0, 326),
-	(30, 'NAVWAR CaT',26, 'NAVWAR',3, 0, 327),
-	(32, 'CaP/3 Civ/Mil Spectrum', 4,'AC/322(CP3)',2, 0, 329),
-	(33, 'SpA CaT',32,'SpA',3, 0, 330),
-	(34, 'WRC15 CaT', 32,'WRC15',3, 0, 331),
-	(35, 'ISTCCT', 32,'ISTCCT',3, 0, 332),
-	(36, 'UHF REORG CaT', 32,'UHF REORG',3, 0, 333),
-	(37, 'CaP/4 IA & Cyber Defence', 4,'AC/322(CP4)',2, 0, 334),
-	(38, 'IA CD Workshops', NULL,NULL,3, 0, 335),
-	(39, 'Crypto CaT', 37,'Crypto',3, 0, 336),
-	(40, 'Common Criteria CaT',37,'Common Criteria',3, 0, 337),
-	(41, 'Cyber Defence CaT', 37,'Cyber Defence',3, 0, 338),
-	(42, 'Interop Assessment', NULL,NULL,3, 0, NULL),
-	(43, 'C3B CFI', 37,'C3B CFI',3, 0, NULL),
-	(44, 'NCPAC Workshop', 37,'NCPACWS',3, 0, NULL),
-	(45, 'SC (CISS)', 37,'SC (CISS)',3, 0, NULL),
-	(47, 'Meta Data Harmonisation', 37,'Meta Data Harmonisation',3, 0, NULL),
-	(48, 'WECDIS CaT', 37,'WECDIS',3, 0, 328),
-	(49, 'IMSTAM',4,'IMSTAM(NHQC3S)',5,0,NULL),
-	(50, 'IMSWM',4,'IMSWM',5,0,NULL),
-	(51,'IMSM',4,'IMSM',5,0,NULL),
-	(52,'MCM',4,'MCM',5,0,NULL); 
+	INSERT INTO [cms].[dbo].[Group] ("Id", "Name", "ParentId","DocumentPrefix","GroupType","Archived","Discriminator", "SupportStaffId") VALUES
+	(3, 'TDL CaT', 11,'TDL',3, 0,'CapabilityTeam', 308),
+	(4, 'C3 Board', NULL,'AC/322',1, 0,'CapabilityTeam', 300),
+	(5, 'MC3 CaT', 4,'MC3',3, 0,'CapabilityTeam', 301),
+	(6, 'NIMA', 4,'NIMA',0, 0,'CapabilityTeam', 302),
+	(7, 'Architecture CaT', 4,'Architecture',3, 0,'CapabilityTeam', 303),
+	(8, 'Interop Profiles CaT', 4,'Interop Profiles',3, 0,'CapabilityTeam', 304),
+	(10, 'NPMA-NPAG', 4,'NPMA-NPAG',0, 0,'CapabilityTeam', 306),
+	(11, 'CaP/1 CIS', 4,'AC/322(CP1)',2, 0,'CapabilityTeam', 307),
+	(13, 'TDL CaT NMS', 3,'TDL NMS',3, 0,'CapabilityTeam', 310),
+	(14, 'TDL CaT XMLS', 3,'TDL XMLS',3, 0,'CapabilityTeam', 311),
+	(15, 'ALTBMD Workshop',3, 'TDL ALTBMDWS',3, 0,'CapabilityTeam', 312),
+	(16, 'Link 22 Transition Workshop', 3,'TDL L22TWS',3, 0,'CapabilityTeam', 313),
+	(18, 'LOS Comms CaT', 11,'LOS Comms',3, 0,'CapabilityTeam', 315),
+	(19, 'NACPWS', 18,'NACPWS',3, 0,'CapabilityTeam', 316),
+	(20, 'BLOS Comms', 18,'BLOS Comms',3, 0,'CapabilityTeam', 317),
+	(21, 'MTF CaT', 11,'MTF',3, 0,'CapabilityTeam', 318),
+	(22, 'SATCOM CaT', 11,'SATCOM',3, 0,'CapabilityTeam', 319),
+	(23, 'Network AND Security', 11,'Network AND Security',3, 0,'CapabilityTeam', 320),
+	(24, 'IIS CaT', 11,'IIS',3, 0,'CapabilityTeam', 321),
+	(25, 'NSG', 24,'NSG',3, 0,'CapabilityTeam', 322),
+	(26, 'CaP/2 Nav/Ident', 4,'AC/322(CP2)',2, 0,'CapabilityTeam', 323),
+	(27, 'FFT CaT', 26,'FFT',3, 0,'CapabilityTeam', 324),
+	(28, 'BCID CaT', 26,'BCID',3, 0,'CapabilityTeam', 325),
+	(29, 'IFF CaT', 26,'IFF',3, 0,'CapabilityTeam', 326),
+	(30, 'NAVWAR CaT',26, 'NAVWAR',3, 0,'CapabilityTeam', 327),
+	(32, 'CaP/3 Civ/Mil Spectrum', 4,'AC/322(CP3)',2, 0,'CapabilityTeam', 329),
+	(33, 'SpA CaT',32,'SpA',3, 0,'CapabilityTeam', 330),
+	(34, 'WRC15 CaT', 32,'WRC15',3, 0,'CapabilityTeam', 331),
+	(35, 'ISTCCT', 32,'ISTCCT',3, 0,'CapabilityTeam', 332),
+	(36, 'UHF REORG CaT', 32,'UHF REORG',3, 0,'CapabilityTeam', 333),
+	(37, 'CaP/4 IA & Cyber Defence', 4,'AC/322(CP4)',2, 0,'CapabilityTeam', 334),
+	(38, 'IA CD Workshops', NULL,NULL,3, 0,'CapabilityTeam', 335),
+	(39, 'Crypto CaT', 37,'Crypto',3, 0,'CapabilityTeam', 336),
+	(40, 'Common Criteria CaT',37,'Common Criteria',3, 0,'CapabilityTeam', 337),
+	(41, 'Cyber Defence CaT', 37,'Cyber Defence',3, 0,'CapabilityTeam', 338),
+	(42, 'Interop Assessment', NULL,NULL,3, 0,'CapabilityTeam', NULL),
+	(43, 'C3B CFI', 37,'C3B CFI',3, 0,'CapabilityTeam', NULL),
+	(44, 'NCPAC Workshop', 37,'NCPACWS',3, 0,'CapabilityTeam', NULL),
+	(45, 'SC (CISS)', 37,'SC (CISS)',3, 0,'CapabilityTeam', NULL),
+	(47, 'Meta Data Harmonisation', 37,'Meta Data Harmonisation',3, 0,'CapabilityTeam', NULL),
+	(48, 'WECDIS CaT', 37,'WECDIS',3, 0,'CapabilityTeam', 328),
+	(49, 'IMSTAM',4,'IMSTAM(NHQC3S)',5,0,'CapabilityTeam',NULL),
+	(50, 'IMSWM',4,'IMSWM',5,0,'CapabilityTeam',NULL),
+	(51,'IMSM',4,'IMSM',5,0,'CapabilityTeam',NULL),
+	(52,'MCM',4,'MCM',5,0,'CapabilityTeam',NULL); 
 	SET IDENTITY_INSERT [cms].[dbo].[Group] OFF;
 
 
@@ -845,6 +846,13 @@ BEGIN
 	INSERT INTO [cms].[dbo].[Meeting] ("Id","Number","Start","End","Location","HostId","GroupId","Status")
 	SELECT *,0 FROM @TempMeeting
 	SET IDENTITY_INSERT [cms].[dbo].[Meeting] OFF;
+
+	UPDATE [cms].[dbo].[Meeting]
+	SET [Status] = 1
+	WHERE [Start] > GETDATE();
+
+	INSERT INTO [cms].[dbo].[AgendaReleasabilities] (Archived, Meeting_Id, Releasability_Id)
+	SELECT 0, [Id], 1 FROM [cms].[dbo].[Meeting] WHERE [Status] = 1;
 END
 --------------------------------------------------------------------------------------------------------------------------
 INSERT INTO @badMeetings

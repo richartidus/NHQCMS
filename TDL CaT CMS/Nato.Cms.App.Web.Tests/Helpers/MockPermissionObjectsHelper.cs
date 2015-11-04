@@ -118,9 +118,9 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         /// Gets a sample TDL CaT group.
         /// </summary>
         /// <returns>Group called TDL CaT.</returns>
-        private static Group GetSampleTdlCatGroup()
+        private static CapabilityTeam GetSampleTdlCatGroup()
         {
-            return new Group(1, "TDL CaT");
+            return new CapabilityTeam(1, "TDL CaT");
         }
 
         /// <summary>
