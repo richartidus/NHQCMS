@@ -8,7 +8,7 @@ namespace Nato.Cms.App.Web.Helpers
     /// <summary>
     /// Responsible for saving a <see cref="Group"/> logo onto the file system
     /// </summary>
-    public class LogoHelper
+    public class Logo
     {
         /// <summary>
         /// View model from the server
@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <summary>
         /// Saves a valid image to a location on disk
         /// </summary>
-        public LogoHelper SaveToFile(string serverPath)
+        public Logo SaveToFile(string serverPath)
         {
             m_serverPath = serverPath;
             DetermineImageSaveLocation();
@@ -65,8 +65,8 @@ namespace Nato.Cms.App.Web.Helpers
         /// Store the data from the view
         /// </summary>
         /// <param name="viewModel">Containing the view</param>
-        /// <returns>This <see cref="LogoHelper"/></returns>
-        public LogoHelper SetViewModel(LogoViewModel viewModel)
+        /// <returns>This <see cref="Logo"/></returns>
+        public Logo SetViewModel(LogoViewModel viewModel)
         {
             SanitizeImageName();
             m_viewModel = viewModel;

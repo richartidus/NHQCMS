@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Description = "If the problem persists, please contact your administrator"
             };
 
-            var logoHelper = new LogoHelper();
+            var logoHelper = new Logo();
             ActionResult returnValue = errorAlertView.ErrorViewResult;
 
             var groupRepository = GetRepository<Group>();

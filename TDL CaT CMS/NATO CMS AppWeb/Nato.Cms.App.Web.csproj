@@ -221,7 +221,7 @@
     <Compile Include="Helpers\AntiForgeryHelper.cs" />
     <Compile Include="Helpers\CheckableListTableHelpers.cs" />
     <Compile Include="Helpers\BundleExtensions.cs" />
-    <Compile Include="Helpers\LogoHelper.cs" />
+    <Compile Include="Helpers\Logo.cs" />
     <Compile Include="Helpers\MeetingDatesHelper.cs" />
     <Compile Include="Helpers\ReleasabilityHelper.cs" />
     <Compile Include="Helpers\ReleasabilityMembersHelper.cs" />

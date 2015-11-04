@@ -218,7 +218,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void SetViewModel_ImageNameIsChanged_ChangedToSomethingRandom()
         {
-            var logoHelper = new LogoHelper();
+            var logoHelper = new Logo();
 
             var stream = GetImageMemoryStream(800, ImageFormat.Png);
             var mockPostedFile = MockPostedFile(stream, "image/png", new string('*', 100));
