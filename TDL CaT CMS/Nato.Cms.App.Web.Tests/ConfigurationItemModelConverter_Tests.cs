@@ -49,7 +49,7 @@ namespace Nato.Cms.Models.Domain.Tests
             {
                 Abbreviation = "5511"
             };
-            var group = new Group("TDL CaT");
+            var group = new CapabilityTeam("TDL CaT");
             ci.SetGroup(group);
             ci.AddEdition(CreateConfigurationItemEdition(1,"Edition 3"));
             ci.AddEdition(CreateConfigurationItemEdition(2, "Edition 2"));

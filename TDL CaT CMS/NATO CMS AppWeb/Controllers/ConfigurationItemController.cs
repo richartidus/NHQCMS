@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var group = GetRepository<Group>().Get(id);
+                var group = GetRepository<CapabilityTeam>().Get(id);
                 ViewBag.GroupName = group.Name;
                 ViewBag.GroupId = group.Id;
                 var configurationItems =  GetRepository<ConfigurationItem>().Get()
@@ -115,7 +115,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var custodian = GetRepository<DocumentOwner>().Get(model.CustodianId);
             var domainModel = new ConfigurationItem(model.Id, model.Name, model.Abbreviation, custodian);
-            domainModel.SetGroup(GetRepository<Group>().Get(model.GroupId));
+            domainModel.SetGroup(GetRepository<CapabilityTeam>().Get(model.GroupId));
             return domainModel;
         }
 

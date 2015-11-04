@@ -304,7 +304,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new CloseMeetingViewModel();
             var meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id);
-            
+
             var nextMeeting = GetNextMeeting(meeting.Group);
 
             var votingDateHelper = new MeetingDatesHelper();

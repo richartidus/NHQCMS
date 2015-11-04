@@ -11,7 +11,7 @@ namespace Nato.Cms.Data.ModelMapping
     /// <summary>
     /// Maps the meeting entity into the database
     /// </summary>
-    public class MeetingModelMap:EntityTypeConfiguration<Meeting>
+    public class MeetingModelMap : EntityTypeConfiguration<Meeting>
     {
         /// <summary>
         /// Constructor
@@ -19,14 +19,14 @@ namespace Nato.Cms.Data.ModelMapping
         public MeetingModelMap()
         {
             this.ToTable("Meeting");
-            this.HasKey(meeting=>meeting.Id);
+            this.HasKey(meeting => meeting.Id);
 
-         
+
             this.Property(meeting => meeting.Start).IsRequired();
             this.Property(meeting => meeting.End).IsRequired();
             this.Property(meeting => meeting.Number).IsRequired();
             this.HasRequired(meeting => meeting.Group);
-            
+
         }
 
     }
