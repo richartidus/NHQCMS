@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Web;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
@@ -12,7 +13,6 @@ using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using CmsUser = Nato.Cms.Models.Domain.User;
@@ -146,7 +146,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.Load(groupWeb, web => web.ServerRelativeUrl);
             m_context.ExecuteQuery();
 
-            var fileNameUrl = SharePointHelper.GetUrlOfString(revision.File.FullFileName);
+            var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(revision.File.FullFileName);
 
             var revisionUrl = string.Format("{0}/{1}/{2}",
                 groupWeb.ServerRelativeUrl,
@@ -173,7 +173,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var groupDraftLibraryTitle = string.Format("{0} Drafts", revision.Document.SubmittedTo().Name);
             var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(groupDraftLibraryTitle);
 
-            var draftFileName = SharePointHelper.GetUrlOfString(revision.File.FullFileName);
+            var draftFileName = SharePointFilenameValidator.GetValidSharePointFilename(revision.File.FullFileName);
             if (revision.Status == RevisionStatus.Approved)
             {
                 var draftFiles = GetFilesFromLibraryList(documentOwnerWeb, groupDraftLibraryUrl);
@@ -183,7 +183,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 }
             }
 
-            var fileNameUrl = SharePointHelper.GetUrlOfString(draftFileName);
+            var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(draftFileName);
 
             var revisionUrl = string.Format("{0}/{1}/{2}",
                 documentOwnerWeb.ServerRelativeUrl,
@@ -482,6 +482,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             file.SaveBinary(fileSaveInformation);
 
             var fields = file.ListItemAllFields;
+            fields["ContentTypeId"] = draftRevision.Document.SharePointContentType.GetId();
             fields["Classification"] = draftRevision.Classification.Name;
             if (!string.Equals(draftRevision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
             {
@@ -494,6 +495,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
             fields["Originator"] = draftRevision.Document.Originator.Abbreviation;
             fields["DocumentGroup"] = draftRevision.Meeting.Group.DocumentPrefix;
             fields["Title"] = draftRevision.Document.Title;
+
+            var changeProposal = draftRevision.Document as ChangeProposal;
+            if (changeProposal != null)
+            {
+                fields["ConfigurationItemVersion"] = changeProposal.ConfigurationItem.Name;
+                fields["CoordinatedImplementation"] = changeProposal.CoordinatedImplementationRequired.ToString().ToLower();
+            }
+
             fields.Update();
 
             m_context.Load(file, f => f.CheckOutType);
@@ -570,8 +579,39 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
 
             var spFileHandler = new SharePointFileHandler(m_context);
-            var publishedFile = spFileHandler.StoreFileInList(targetList, draftFile.Name, stream.Value);
 
+            var publishedFile = spFileHandler.StoreFileInList(targetList, draftFile.Name, stream.Value);
+            m_context.ExecuteQuery();
+
+            if (publishedFile.ConvertsToPdf())
+            {
+                publishedFile = VerifyPdfConversion(draftRevision, publishedFile);
+            }
+
+            var publishedFileFields = publishedFile.ListItemAllFields;
+
+            publishedFileFields["ContentTypeId"] = draftRevision.Document.SharePointContentType.GetId();
+            publishedFileFields["Classification"] = draftRevision.Classification.Name;
+            if (!string.Equals(draftRevision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
+            {
+                publishedFileFields["Releasability"] = string.Format("Releasable to {0}", draftRevision.Releasability.DisplayName);
+            }
+            publishedFileFields["DocumentDate"] = DateTime.Now.ToString("u");
+            publishedFileFields["DocumentNumber"] = draftRevision.DocumentNumberForRevision;
+            publishedFileFields["Meeting"] = draftRevision.Meeting.Number;
+            publishedFileFields["Revision"] = draftRevision.RevisionNumber;
+            publishedFileFields["Originator"] = draftRevision.Document.Originator.Abbreviation;
+            publishedFileFields["DocumentGroup"] = draftRevision.Meeting.Group.DocumentPrefix;
+            publishedFileFields["Title"] = draftRevision.Document.Title;
+
+            var changeProposal = draftRevision.Document as ChangeProposal;
+            if (changeProposal != null)
+            {
+                publishedFileFields["ConfigurationItemVersion"] = changeProposal.ConfigurationItem.Name;
+                publishedFileFields["CoordinatedImplementation"] = changeProposal.CoordinatedImplementationRequired.ToString().ToLower();
+            }
+
+            publishedFileFields.Update();
             m_context.ExecuteQuery();
 
             return publishedFile;
@@ -581,7 +621,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Gets the list that stores draft documents for the document owner and group.
         /// </summary>
         /// <returns>List for draft documents owned by the owner and targets the document group.</returns>
-        public List GetPublishedRevisionsList(Revision draftRevision)
+        private List GetPublishedRevisionsList(Revision draftRevision)
         {
             var containerWebs = m_context.Web.Webs;
             m_context.Load(containerWebs);
@@ -598,6 +638,59 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var draftsList = ownerWeb.Lists.FirstOrDefault(list => list.Title == PUBLISHED_REVISIONS_LIBRARY_NAME);
             return draftsList;
+        }
+
+        /// <summary>
+        /// Checks to see if an uploaded document has been converted to a PDF by the SharePoint server.
+        /// </summary>
+        /// <param name="revision">The revision that has been published.</param>
+        /// <param name="originalFile">The current file that has been published but has not been converted.</param>
+        private SharePointFile VerifyPdfConversion(Revision revision, SharePointFile originalFile)
+        {
+            //Time (seconds) to wait before the PDF conversion is considered to have failed.
+            const int PDF_CONVERSION_TIMEOUT = 30;
+
+            //Time (milliseconds) to wait before polling SharePoint to see if the PDF file exists yet.
+            const int PDF_CONVERSION_CHECK_INTERVAL = 1000;
+
+            var pdfFile = default(SharePointFile);
+
+            var sharePointConnector = new DocumentSharePointConnector(m_context, m_unitOfWork, m_logger);
+            var publishedList = sharePointConnector.GetPublishedRevisionsList(revision);
+
+            var pdfFileType = m_unitOfWork.GetRepository<FileType>().GetPdf();
+            var pdfFileName = Path.GetFileNameWithoutExtension(originalFile.Name) + ".pdf";
+
+            var startTime = DateTime.Now;
+            var secondsSinceFirstCheck = default(double);
+
+            do
+            {
+                Thread.Sleep(PDF_CONVERSION_CHECK_INTERVAL);
+
+                m_context.Load(publishedList.RootFolder.Files);
+                m_context.ExecuteQuery();
+
+                pdfFile = publishedList.RootFolder.Files.FirstOrDefault(file => file.Name == pdfFileName);
+                if (pdfFile != null)
+                {
+                    revision.File.Type = pdfFileType;
+                }
+
+                var currentTime = DateTime.Now;
+                var timePassed = currentTime - startTime;
+                secondsSinceFirstCheck = timePassed.TotalSeconds;
+            } while (secondsSinceFirstCheck <= PDF_CONVERSION_TIMEOUT
+                && revision.File.Type.Id != pdfFileType.Id);
+
+            if (revision.File.Type.Id != pdfFileType.Id)
+            {
+                var errorMessage = string.Format("PDF conversion timed out for revision ID: {0}.", revision.Id);
+                m_logger.Error(errorMessage);
+                throw new PdfConversionTimeoutException(errorMessage);
+            }
+
+            return pdfFile;
         }
     }
 }

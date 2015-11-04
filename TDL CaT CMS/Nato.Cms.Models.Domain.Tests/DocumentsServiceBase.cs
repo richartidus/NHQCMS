@@ -136,7 +136,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var classification = new Classification("Test Classification", true);
             var releasability = new Releasability("Test Releasability");
-            var group = new Group("Test Group");
+            var group = new CapabilityTeam("Test Group");
             var document = new ChangeProposal(It.IsAny<string>(), It.IsAny<DocumentOwner>(), It.IsAny<ConfigurationItem>(), It.IsAny<int>(), It.IsAny<CapabilityTeamDocumentType>(), 1234);
             var revision = new Revision(It.IsAny<int>(),
                                  new Meeting(It.IsAny<int>(),

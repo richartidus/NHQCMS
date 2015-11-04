@@ -75,7 +75,7 @@ namespace DocumentMigrationTool
                     Approved = true,
                     Activated = true,
                     User = cmsUser,
-                    Group = Repositories.GetRepository<Group>().Get(group => group.Name == "TDL CaT").First(),
+                    Group = Repositories.GetRepository<CapabilityTeam>().Get(group => group.Name == "TDL CaT").First(),
                     Role = Role.GroupManager,
                     Status = Account.AccountStatus.Activated
                 };

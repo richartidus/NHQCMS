@@ -132,7 +132,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
 
                 var currentUser = GetCurrentUser().CmsUser;
-                var group = GetRepository<Group>().Get(model.GroupId);
+                var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
 
                 if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
@@ -244,7 +244,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
 
                 var currentUser = GetCurrentUser().CmsUser;
-                var group = GetRepository<Group>().Get(model.GroupId);
+                var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
 
                 if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
@@ -421,7 +421,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private NewChangeProposalViewModel PopulateNewChangeProposalViewModel(NewChangeProposalViewModel model)
         {
-            var group = GetRepository<Group>().Get(model.GroupId);
+            var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
 
             var currentMeeting = group.CurrentMeeting;
 
@@ -534,7 +534,7 @@ namespace Nato.Cms.App.Web.Controllers
         private NewWorkingInformationPaperViewModel PopulateNewWorkingInformationPaperViewModel
             (NewWorkingInformationPaperViewModel model, PaperDocumentType documentType)
         {
-            var group = GetRepository<Group>().Get(model.GroupId);
+            var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
 
             var currentUser = GetCurrentUser().CmsUser;
 

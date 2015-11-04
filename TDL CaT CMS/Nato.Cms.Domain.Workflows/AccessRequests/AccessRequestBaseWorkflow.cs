@@ -247,15 +247,15 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>Account with User role created from access request data.</returns>
         protected Account GetAccountFromRequestAndUser(IAccessRequest request)
         {
-            var requestedGroup = default(Group);
+            var requestedGroup = default(CapabilityTeam);
 
             if (RequestIsForSupportStaff(request))
             {
-                requestedGroup = UnitOfWork.GetRepository<Group>().Get(group => group.SupportStaff.Id == request.AssociatedBodyId).First();
+                requestedGroup = UnitOfWork.GetRepository<CapabilityTeam>().Get(group => group.SupportStaff.Id == request.AssociatedBodyId).First();
             }
             else if (request.GroupId != null)
             {
-                requestedGroup = UnitOfWork.GetRepository<Group>().Get((int)request.GroupId);
+                requestedGroup = UnitOfWork.GetRepository<CapabilityTeam>().Get((int)request.GroupId);
             }
             else
             {

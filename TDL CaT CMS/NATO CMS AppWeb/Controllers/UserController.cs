@@ -541,7 +541,7 @@ namespace Nato.Cms.App.Web.Controllers
             var model = new CreateAccountViewModel
             {
                 CreationToken = token,
-                UserName = MembershipUserHelper.GetUniqueUsername(creatingUser.LastName, creatingUser.FirstName, MembershipService)
+                UserName = creatingUser.Email
             };
 
             return View("CreateFromEmailVerification", model);

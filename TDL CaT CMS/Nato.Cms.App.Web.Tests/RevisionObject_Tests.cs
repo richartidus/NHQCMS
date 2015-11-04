@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Tests
             var meetingEnd = new DateTime(1999, 12, 21);
             var meetingId = 1234;
             var meetingNumber = 4567;
-            var meeting = new Meeting(meetingNumber, meetingStart, meetingEnd, new Group("Test Group"), meetingId);
+            var meeting = new Meeting(meetingNumber, meetingStart, meetingEnd, new CapabilityTeam("Test Group"), meetingId);
             var classification = new Classification("Test Classification", true);
             var releasability = new Releasability("Test Releasability");
             var revisionUnderTest = new Revision(revisionNumber, meeting, classification, releasability,testDocument);
