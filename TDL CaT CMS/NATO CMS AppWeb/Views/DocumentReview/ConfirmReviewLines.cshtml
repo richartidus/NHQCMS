@@ -4,20 +4,5 @@
 }
 
 <h2>@ViewBag.Title</h2>
-@Html.AntiForgeryToken()
-@Html.HiddenFor(m => m.DocumentId)
-@using (Html.BeginForm())
-{
-    <table class="table table-responsive table-bordered sortable-table">
-        <thead>
-        <tr>
-            <td><b>Order</b></td>
-            <td><b>Review Position</b></td>
-            <td><b>Reviewer</b></td>
-        </tr>
-        </thead>
-        <tbody>
-        @{ Html.RenderPartial("DisplayTemplates/_EditReviewLines", Model); }
-        </tbody>
-    </table>
-}
+ @{ Html.RenderPartial("DisplayTemplates/_EditReviewLines", Model); }
+
