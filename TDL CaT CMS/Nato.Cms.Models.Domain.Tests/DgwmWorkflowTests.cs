@@ -32,22 +32,6 @@ namespace Nato.Cms.Models.Domain.Tests
             }
         }
 
-        /// <summary>
-        /// Test that providing a new document, that has not yet been saved, throws an argument exception
-        /// </summary>
-        [TestMethod]
-        public void TestConstructorUnsavedDocument()
-        {
-            try
-            {
-                var workflow = new DgwmWorkflow(new ImsDocument());
-                Assert.Fail(); //If the test has got this far, the argument exception was not thrown. Fail.
-            }
-            catch (ArgumentException ex)
-            {
-                Assert.AreEqual("Document has not yet been created.", ex.Message);
-            }
-        }
 
     }
 }

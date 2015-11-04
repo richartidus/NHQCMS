@@ -1,6 +1,10 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
@@ -26,20 +30,53 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Test that providing a new document, that has not yet been saved, throws an argument exception
+        /// Test that providing review lines with a null review line throws an argument null exception
         /// </summary>
         [TestMethod]
-        public void TestConstructorWorkflowProcessUnsavedDocument()
+        public void TestAmmendReviewLinesNullReviewLines()
         {
+            
+            var document = GetDocument(666);
             try
             {
-                var workflow = new DgwmWorkflowProcess(new ImsDocument());
-                Assert.Fail(); //If the test has got this far, the argument exception was not thrown. Fail.
+                var workflowProcess = new DgwmWorkflowProcess(document);
+                var reviewLines = new List<DgwmWorkflowReviewLine>();
+                reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.DeputyDirector));
+                reviewLines.Add(null);
+                workflowProcess.AmmendReviewerLines(reviewLines);
+                Assert.Fail();
             }
-            catch (ArgumentException ex)
+            catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("Document has not yet been created.", ex.Message);
+               Assert.AreEqual("reviewLines", ex.ParamName);
             }
+        }
+
+        /// <summary>
+        /// Test that providing ammended review lines copies them as expected
+        /// </summary>
+        [TestMethod]
+        public void TestAmmendReviewLines()
+        {
+            var document = GetDocument(666);
+            var workflowProcess = new DgwmWorkflowProcess(document);
+            var reviewLines = new List<DgwmWorkflowReviewLine>();
+            reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.DeputyDirector));
+            workflowProcess.AmmendReviewerLines(reviewLines);
+            CollectionAssert.AreEqual(reviewLines, workflowProcess.Workflow.ReviewerLines.ToList());
+        }
+
+
+        /// <summary>
+        /// Retrieve a new document object, containing the id provided
+        /// </summary>
+        /// <param name="id">Id provided for the new document</param>
+        /// <returns>A new document object, containing the id provided</returns>
+        private ImsDocument GetDocument(int id)
+        {
+            var newDocument = new ImsDocument("FFFF",new Nation("Test nation",3), new PaperDocumentType("Test document", true), id);
+            return newDocument;
+
         }
     }
 }
