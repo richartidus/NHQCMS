@@ -15,7 +15,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <summary>
         /// User who is currently reviewing the document
         /// </summary>
-        public virtual User Reviewer { get; private set; }
+        public virtual User Reviewer { get; set; }
 
         /// <summary>
         /// Type of reviewer

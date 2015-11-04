@@ -70,5 +70,28 @@ namespace Nato.Cms.App.Web.Models.Converters
         {
             return domainModels.Select(ToViewModel).ToList();
         }
+
+        /// <summary>
+        /// Convert a list of view models to a list of domain models
+        /// </summary>
+        /// <param name="models">View models to convert to domain models</param>
+        /// <returns>A list of domain models, derived from the view models provided</returns>
+        public IEnumerable<DgwmWorkflowReviewLine> ToDomainModels(List<DgwmWorkflowReviewLineViewModel> models)
+        {
+            return models.Select(ToDomainModel).ToList().OrderBy(m => m.Order);
+        }
+
+        /// <summary>
+        /// Convert a view model to a domain model
+        /// </summary>
+        /// <param name="model">View model to convert to a domain model</param>
+        /// <returns>A domain model, derived from the view model provided</returns>
+        public DgwmWorkflowReviewLine ToDomainModel(DgwmWorkflowReviewLineViewModel model)
+        {
+            var existingLine = m_unitOfWork.GetRepository<DgwmWorkflowReviewLine>().Get(model.ReviewLineID);
+            existingLine.Order = model.Order;
+            existingLine.Reviewer = m_unitOfWork.GetRepository<User>().Get(model.ReviewerID);
+            return existingLine;
+        }
     }
 }

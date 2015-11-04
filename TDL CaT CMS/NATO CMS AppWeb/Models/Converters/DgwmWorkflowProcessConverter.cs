@@ -51,5 +51,16 @@ namespace Nato.Cms.App.Web.Models.Converters
             };
             return viewModel;
         }
+
+
+        public DgwmWorkflowProcess ToDomainModel(DgwmWorkflowProcessViewModel viewModel)
+        {
+            var converter = new DgwmWorkflowReviewLineConverter(m_unitOfWork);
+            var reviewLines = converter.ToDomainModels(viewModel.ReviewLines);
+            var workflow = m_unitOfWork.GetRepository<DgwmWorkflow>().Get(viewModel.WorkfFlowId);
+            var workflowProcess = new DgwmWorkflowProcess(workflow);
+            workflowProcess.AmmendReviewerLines(reviewLines);
+            return workflowProcess;
+        }
     }
 }
