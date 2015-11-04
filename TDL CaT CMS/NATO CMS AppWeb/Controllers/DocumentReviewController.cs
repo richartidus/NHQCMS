@@ -108,7 +108,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// confirmation of the review lines
         /// </summary>
         /// <param name="viewModel">View model returned from the server</param>
-        /// <returns>View for</returns>
+        /// <returns>View for confirming view lines</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult ConfirmReviewLines(DgwmWorkflowProcessViewModel viewModel)
@@ -136,7 +136,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View model, derived from the workflow process provided</returns>
         private DgwmWorkflowProcessViewModel ConvertToProcessViewModel(DgwmWorkflowProcess process)
         {
-            var viewModelConverter = new DgwmWorkflowProcessConverter();
+            var viewModelConverter = new DgwmWorkflowProcessConverter(UnitOfWork);
             var viewModel = viewModelConverter.ToViewModel(process);
             return viewModel;
         }

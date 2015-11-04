@@ -2,7 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using System.Web.Mvc;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.Converters
 {
@@ -12,6 +15,21 @@ namespace Nato.Cms.App.Web.Models.Converters
     /// </summary>
     public class DgwmWorkflowProcessConverter
     {
+
+        private UnitOfWork m_unitOfWork;
+        /// <summary>
+        /// Constructer for the Convert, passing in a unit of work for accessing repositories
+        /// </summary>
+        /// <param name="unitOfWork">Unit of work to access repositories</param>
+        public DgwmWorkflowProcessConverter(UnitOfWork unitOfWork)
+        {
+            if (unitOfWork == null)
+            {
+                throw new ArgumentNullException("unitOfWork","Unit of work cannot be null");
+            }
+            m_unitOfWork = unitOfWork;
+        }
+
         /// <summary>
         /// Convert the domain model to the view model
         /// </summary>
@@ -19,13 +37,18 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <returns>View model derived from the domain model</returns>
         public DgwmWorkflowProcessViewModel ToViewModel(DgwmWorkflowProcess domainModel)
         {
-            var converter = new DgwmWorkflowReviewLineConverter();
+            var converter = new DgwmWorkflowReviewLineConverter(m_unitOfWork);
+            var users = m_unitOfWork.GetRepository<User>().Get()
+                  .Select(u => new
+            {
+                FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
+                Id = u.Id
+            });;
             var viewModel = new DgwmWorkflowProcessViewModel()
             {
                 DocumentId = domainModel.Workflow.Document.Id,
-                ReviewLines = converter.ToViewModels(domainModel.Workflow.ReviewerLines).ToList()
+                ReviewLines = converter.ToViewModels(domainModel.Workflow.ReviewerLines).ToList(),
             };
-       
             return viewModel;
         }
     }

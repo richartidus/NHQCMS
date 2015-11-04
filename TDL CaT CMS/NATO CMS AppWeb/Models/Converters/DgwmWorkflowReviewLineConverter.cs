@@ -4,6 +4,9 @@ using System.Linq;
 using System.Web;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
+using System.Web.Mvc;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.Converters
 {
@@ -14,12 +17,36 @@ namespace Nato.Cms.App.Web.Models.Converters
     public class DgwmWorkflowReviewLineConverter
     {
         /// <summary>
+        /// Private member variable for the unit of work, responsible for database interaction
+        /// </summary>
+        private UnitOfWork m_unitOfWork;
+
+        /// <summary>
+        /// Constructer for the Converter, passing in a unit of work for accessing repositories
+        /// </summary>
+        /// <param name="unitOfWork">Unit of work to access repositories</param>
+        public DgwmWorkflowReviewLineConverter(UnitOfWork unitOfWork)
+        {
+            if (unitOfWork == null)
+            {
+                throw new ArgumentNullException("unitOfWork","Unit of work cannot be null");
+            }
+            m_unitOfWork = unitOfWork;
+        }
+
+        /// <summary>
         /// Convert the domain model to a view model
         /// </summary>
         /// <param name="domainModel">Domain model, to be converted to a view model</param>
         /// <returns>Domain model, derived from a view model</returns>
         public DgwmWorkflowReviewLineViewModel ToViewModel(DgwmWorkflowReviewLine domainModel)
         {
+            var users = m_unitOfWork.GetRepository<User>().Get()
+                  .Select(u => new
+            {
+                FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
+                Id = u.Id
+            });
             var viewModel = new DgwmWorkflowReviewLineViewModel()
             {
                 ReviewLineID = domainModel.Id,
@@ -28,7 +55,8 @@ namespace Nato.Cms.App.Web.Models.Converters
                 ReviewerType = domainModel.ReviewerType,
                 ReviewerName = "John Doe",
                 ReviewerID = (domainModel.Reviewer != null) ? domainModel.Reviewer.Id : 0,
-                EditReviewers = false
+                EditReviewers = false,
+                Reviewers =  new SelectList(users.OrderBy(u => u.FullName), "Id", "Fullname")
             };
             return viewModel;
         }
