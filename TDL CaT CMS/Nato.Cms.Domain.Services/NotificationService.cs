@@ -245,9 +245,7 @@ namespace Nato.Cms.Domain.Services
             //Get the users in the group with the correct roles, then ToList so we can use GetParticipatingEntity later.
             var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(account =>
                 account.Group.Id == associatedGroup.Id
-                && account.Status == Account.AccountStatus.Activated
-                && account.Role != Role.Administrator
-                && account.Role != Role.GroupManager)
+                && account.Status == Account.AccountStatus.Activated)
                 .Select(account => account.User).ToList();
 
             return usersInGroup;
