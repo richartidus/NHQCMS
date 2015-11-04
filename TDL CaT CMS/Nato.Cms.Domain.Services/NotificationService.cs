@@ -209,7 +209,7 @@ namespace Nato.Cms.Domain.Services
         /// <returns>Enumerable of users that are collaborators, or empty enumerable if there is no active collaboration.</returns>
         private static IEnumerable<User> GetDraftCollaborators(Revision draftRevision)
         {
-            var collaborators = default(IEnumerable<User>);
+            IEnumerable<User> collaborators = new List<User>();
 
             if (draftRevision.ActiveCollaboration != null)
             {
