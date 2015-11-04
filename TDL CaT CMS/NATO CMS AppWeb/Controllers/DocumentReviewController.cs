@@ -58,10 +58,8 @@ namespace Nato.Cms.App.Web.Controllers
             var workflowRepo = GetRepository<DgwmWorkflow>();
             try
             {
-                var workflow = workflowRepo.Get(id);
-                var workflowProcess = new DgwmWorkflowProcess(workflow);
-                var viewModelConverter = new DgwmWorkflowProcessConverter();
-                var viewModel = viewModelConverter.ToViewModel(workflowProcess);
+                var workflowProcess = GetWorkflowProcess(id);
+                var viewModel = ConvertToProcessViewModel(workflowProcess);
                 returnResult = View(viewModel);
             }
             catch (EntityNotFoundException)
@@ -85,7 +83,50 @@ namespace Nato.Cms.App.Web.Controllers
             var document = GetRepository<ImsDocument>().Get(id);
             var newWorkflow = new DgwmWorkflowProcess(document);
             GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
-            return RedirectToAction("Manage", new {id = newWorkflow.Workflow.Id});
+            return RedirectToAction("ConfirmReviewLines", new {id = newWorkflow.Workflow.Id});
+        }
+
+        /// <summary>
+        /// Returns a view for editing the review lines order and reviewers of a workflow process
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult ConfirmReviewLines(int id)
+        {
+            var workflowProcess = GetWorkflowProcess(id);
+            var viewModel = ConvertToProcessViewModel(workflowProcess);
+            foreach (var reviewLine in viewModel.ReviewLines)
+            {
+                reviewLine.EditReviewers = true;
+            }
+            return View(viewModel);
+
+        }
+
+        /// <summary>
+        /// Return a WorkflowProcess object from a workflow Id
+        /// </summary>
+        /// <param name="workflowId">Id of the workflow to construct a workflow process from</param>
+        /// <returns>Workflow process, derived from the workflow id provided</returns>
+        private DgwmWorkflowProcess GetWorkflowProcess(int workflowId)
+        {
+            var workflow = GetRepository<DgwmWorkflow>().Get(workflowId);
+            var workflowProcess = new DgwmWorkflowProcess(workflow);
+            return workflowProcess;
+        }
+
+
+        /// <summary>
+        /// Convert a workflow process to a view model, using the converter classes
+        /// </summary>
+        /// <param name="process">Process to convert to a view model</param>
+        /// <returns>View model, derived from the workflow process provided</returns>
+        private DgwmWorkflowProcessViewModel ConvertToProcessViewModel(DgwmWorkflowProcess process)
+        {
+            var viewModelConverter = new DgwmWorkflowProcessConverter();
+            var viewModel = viewModelConverter.ToViewModel(process);
+            return viewModel;
         }
     }
 }

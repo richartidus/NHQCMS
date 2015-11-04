@@ -14,13 +14,16 @@
     <td>
         @Html.DisplayFor(m => m.ReviewerName)
     </td>
-    <td>
-        @Html.DisplayFor(m => m.State)
-    </td>
-    <td>
-       
-    </td>
-    <td>
-        <input type="button" value="Edit" class="btn btn-primary"/>
-    </td>
+    @if (!Model.EditReviewers)
+    {
+        <td>
+            @Html.DisplayFor(m => m.State)
+        </td>
+        <td>
+
+        </td>
+        <td>
+            <input type="button" value="Edit" class="btn btn-primary"/>
+        </td>
+    }
 </tr>

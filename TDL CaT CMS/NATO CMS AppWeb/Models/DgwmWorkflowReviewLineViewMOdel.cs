@@ -21,6 +21,8 @@ namespace Nato.Cms.App.Web.Models
 
         public DgwmWorkflowState State { get; set; }
 
+        public bool EditReviewers { get; set; }
+
         public int Order { get; set; }
 
     }

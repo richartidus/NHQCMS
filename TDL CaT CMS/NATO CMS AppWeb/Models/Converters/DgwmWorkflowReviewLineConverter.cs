@@ -27,7 +27,8 @@ namespace Nato.Cms.App.Web.Models.Converters
                 Order = domainModel.Order,
                 ReviewerType = domainModel.ReviewerType,
                 ReviewerName = "John Doe",
-                ReviewerID = (domainModel.Reviewer != null) ? domainModel.Reviewer.Id : 0
+                ReviewerID = (domainModel.Reviewer != null) ? domainModel.Reviewer.Id : 0,
+                EditReviewers = false
             };
             return viewModel;
         }
