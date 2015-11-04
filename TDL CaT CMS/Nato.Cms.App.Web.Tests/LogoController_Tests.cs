@@ -61,7 +61,7 @@ namespace Nato.Cms.App.Web.Tests
         /// <returns>Returns a mocked group where the user is apart of group (id = 0 by default)</returns>
         private Mock<GenericRepository<Account>> GetMockedAccount()
         {
-            return MockAccount(new Group("Test Group"));
+            return MockAccount(new CapabilityTeam("Test Group"));
         }
 
         /// <summary>
@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Tests
         /// <returns>Returns a mocked group where the user is apart of group (id = 8)</returns>
         private Mock<GenericRepository<Account>> GetMockedAccountWrongGroup()
         {
-            return MockAccount(new Group(8, "Test Group"));
+            return MockAccount(new CapabilityTeam(8, "Test Group"));
         }
 
         /// <summary>
@@ -78,7 +78,7 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         /// <param name="group">Group of the account</param>
         /// <returns>Mocked Account object</returns>
-        private static Mock<GenericRepository<Account>> MockAccount(Group group)
+        private static Mock<GenericRepository<Account>> MockAccount(CapabilityTeam group)
         {
             var mockAccount = new Mock<GenericRepository<Account>>();
             mockAccount.Setup(setup => setup.Get(false))
