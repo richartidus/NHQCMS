@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var workflowProcess = GetWorkflowProcess(id);
-                var viewModel = ConvertToProcessViewModel(workflowProcess);
+                var viewModel = ConvertToProcessViewModel(workflowProcess, false);
                 returnResult = View(viewModel);
             }
             catch (EntityNotFoundException)
@@ -95,11 +95,8 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult ConfirmReviewLines(int id)
         {
             var workflowProcess = GetWorkflowProcess(id);
-            var viewModel = ConvertToProcessViewModel(workflowProcess);
-            foreach (var reviewLine in viewModel.ReviewLines)
-            {
-                reviewLine.EditReviewers = true;
-            }
+            var viewModel = ConvertToProcessViewModel(workflowProcess, true);
+           
             return View(viewModel);
         }
 
@@ -118,7 +115,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var domainModel = converter.ToDomainModel(viewModel);
                 var repo = GetRepository<DgwmWorkflow>();
                 repo.Save(domainModel.Workflow);
-            return default(ActionResult);
+            viewModel = ConvertToProcessViewModel(domainModel, true);
+            return View(viewModel);
         }
 
         /// <summary>
@@ -139,10 +137,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="process">Process to convert to a view model</param>
         /// <returns>View model, derived from the workflow process provided</returns>
-        private DgwmWorkflowProcessViewModel ConvertToProcessViewModel(DgwmWorkflowProcess process)
+        private DgwmWorkflowProcessViewModel ConvertToProcessViewModel(DgwmWorkflowProcess process, bool editReviewers)
         {
             var viewModelConverter = new DgwmWorkflowProcessConverter(UnitOfWork);
             var viewModel = viewModelConverter.ToViewModel(process);
+            foreach (var reviewLine in viewModel.ReviewLines)
+            {
+                reviewLine.EditReviewers = editReviewers;
+            }
             return viewModel;
         }
 

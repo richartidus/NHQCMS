@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Models
     {
         public int ReviewLineID { get; set; }
 
-        public int ReviewerID { get; set; }
+        public int? ReviewerID { get; set; }
 
         public string ReviewerName { get; set; }
 

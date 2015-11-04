@@ -90,7 +90,14 @@ namespace Nato.Cms.App.Web.Models.Converters
         {
             var existingLine = m_unitOfWork.GetRepository<DgwmWorkflowReviewLine>().Get(model.ReviewLineID);
             existingLine.Order = model.Order;
-            existingLine.Reviewer = m_unitOfWork.GetRepository<User>().Get(model.ReviewerID);
+            if (model.ReviewerID.HasValue)
+            {
+                existingLine.Reviewer = m_unitOfWork.GetRepository<User>().Get(model.ReviewerID.Value);
+            }
+            else
+            {
+                existingLine.Reviewer = null;
+            }
             return existingLine;
         }
     }
