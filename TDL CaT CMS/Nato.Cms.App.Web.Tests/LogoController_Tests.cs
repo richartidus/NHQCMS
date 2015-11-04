@@ -17,6 +17,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.App.Web.Models.GroupsLogo;
 
 namespace Nato.Cms.App.Web.Tests
 {

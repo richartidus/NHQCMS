@@ -4,7 +4,7 @@ using System.Linq;
 using System.Web;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.GroupsLogo
 {
     /// <summary>
     /// Responsible for handling new logos from the <see cref="Group"/>
