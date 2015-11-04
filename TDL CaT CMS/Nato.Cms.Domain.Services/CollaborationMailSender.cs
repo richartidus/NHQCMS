@@ -56,11 +56,6 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         public void Send()
         {
-            if (m_changeReason == CollaborationChangeReason.OriginatorWantsToStopCollaboration)
-            {
-                
-            }
-
             foreach (var collaborator in m_documentCollaboration.Collaborators)
             {
                 m_collaborator = collaborator;
@@ -111,7 +106,7 @@ namespace Nato.Cms.Domain.Services
         /// Set the collaboration termination reason
         /// </summary>
         /// <param name="changeReason">Reason for ending the collaboration</param>
-        /// <returns>This <see cref="CollaborationMailSender"/></returns>
+        /// <returns>This <see cref="CollaborationMailBuilder"/></returns>
         public CollaborationMailSender SetReason(CollaborationChangeReason changeReason)
         {
             m_changeReasonDisplayName = EnumHelper.GetValueDisplayName<CollaborationChangeReason>(changeReason);
@@ -146,7 +141,7 @@ namespace Nato.Cms.Domain.Services
         /// Set the Document Collaboration
         /// </summary>
         /// <param name="documentCollaboration">Containing the Collaborators for a Revision</param>
-        /// <returns>This <see cref="CollaborationMailSender"/></returns>
+        /// <returns>This <see cref="CollaborationMailBuilder"/></returns>
         public CollaborationMailSender SetDocumentCollaboration(DocumentCollaboration documentCollaboration)
         {
             m_documentCollaboration = documentCollaboration;

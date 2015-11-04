@@ -61,7 +61,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var document = new ChangeProposal(It.IsAny<string>(), It.IsAny<DocumentOwner>(), It.IsAny<ConfigurationItem>(), It.IsAny<int>(), It.IsAny<CapabilityTeamDocumentType>(), 789);
 
-            var meeting = new Meeting(1234, new DateTime(2015, 1, 2), new DateTime(2015, 2, 3), It.IsAny<Group>());
+            var meeting = new Meeting(1234, new DateTime(2015, 1, 2), new DateTime(2015, 2, 3), It.IsAny<CapabilityTeam>());
 
             var classification = new Classification("Test Classification", true);
 
