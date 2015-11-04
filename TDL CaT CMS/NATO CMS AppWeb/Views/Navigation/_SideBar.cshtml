@@ -2,7 +2,7 @@
 
 @if (Model != null)
 {
-    if (Model.GroupLogo != string.Empty && Model.GroupLogo != null)
+    if (!string.IsNullOrEmpty(Model.GroupLogo))
     {
         <img src="~/Content/img/GroupLogos/@Model.GroupLogo" alt="Logo"/>
     }
