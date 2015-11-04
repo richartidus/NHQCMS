@@ -12,7 +12,7 @@ namespace Nato.Cms.App.Web.Models
     public class LogoViewModel
     {
         /// <summary>
-        /// If of the <see cref="Group"/> that the logo is being uploaded for
+        /// Id of the <see cref="Group"/> that the logo is being uploaded for
         /// </summary>
         public int GroupId { get; set; }
 
