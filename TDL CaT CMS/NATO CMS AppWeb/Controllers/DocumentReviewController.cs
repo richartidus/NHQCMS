@@ -113,6 +113,11 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult ConfirmReviewLines(DgwmWorkflowProcessViewModel viewModel)
         {
+     
+                var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
+                var domainModel = converter.ToDomainModel(viewModel);
+                var repo = GetRepository<DgwmWorkflow>();
+                repo.Save(domainModel.Workflow);
             return default(ActionResult);
         }
 
@@ -139,6 +144,19 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModelConverter = new DgwmWorkflowProcessConverter(UnitOfWork);
             var viewModel = viewModelConverter.ToViewModel(process);
             return viewModel;
+        }
+
+
+        /// <summary>
+        /// Convert a view model to a domain model
+        /// </summary>
+        /// <param name="viewModel">View model to convert to a domain model</param>
+        /// <returns>Domain model, derived from the view model provided</returns>
+        private DgwmWorkflowProcess ConvertToDomainProcessModel(DgwmWorkflowProcessViewModel viewModel)
+        {
+            var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
+            var domainModel = converter.ToDomainModel(viewModel);
+            return domainModel;
         }
     }
 }

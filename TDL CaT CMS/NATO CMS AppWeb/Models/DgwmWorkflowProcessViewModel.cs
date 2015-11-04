@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Id of the workflow that the view model represents
         /// </summary>
-       public int WorkfFlowId { get; set; }
+       public int WorkFlowId { get; set; }
 
         /// <summary>
         /// A list of review lines that are attached to the workflow

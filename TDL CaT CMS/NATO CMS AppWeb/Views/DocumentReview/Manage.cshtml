@@ -7,7 +7,7 @@
 @using (Html.BeginForm("Start","DocumentReview",FormMethod.Post))
 {
     @Html.AntiForgeryToken()
-    @Html.HiddenFor(m => m.WorkfFlowId)
+    @Html.HiddenFor(m => m.WorkFlowId)
     <table class="table table-responsive table-bordered sortable-table">
         <thead>
             <tr>
