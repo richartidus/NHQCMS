@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Models.Converters
             });;
             var viewModel = new DgwmWorkflowProcessViewModel()
             {
-                DocumentId = domainModel.Workflow.Document.Id,
+                WorkfFlowId = domainModel.Workflow.Id,
                 ReviewLines = converter.ToViewModels(domainModel.Workflow.ReviewerLines).ToList(),
             };
             return viewModel;

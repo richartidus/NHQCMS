@@ -12,7 +12,7 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class DgwmWorkflowProcessViewModel
     {
-       public int DocumentId { get; set; }
+       public int WorkfFlowId { get; set; }
 
        public List<DgwmWorkflowReviewLineViewModel> ReviewLines { get; set; }
 
