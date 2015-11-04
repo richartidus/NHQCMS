@@ -1,12 +1,14 @@
 @model Nato.Cms.App.Web.Models.DgwmWorkflowReviewLineViewModel
 @using Nato.Cms.App.Web.Helpers
 @using Nato.Cms.Models.Domain.Enums;
-
 @Html.HiddenFor(m => m.ReviewLineID)
 @Html.HiddenFor(m => m.ReviewerID)
 <tr>
+    @Html.HiddenFor(m => m.ReviewLineID)
+    @Html.HiddenFor(m => m.ReviewerID)
     <td>
-      @Html.DisplayTextFor(m => m.Order)
+        @Html.HiddenFor(m => m.Order)
+        @Html.DisplayFor(m => m.Order)
     </td>
     <td>
         @Html.DisplayFor(m => m.ReviewerType)
@@ -25,5 +27,9 @@
         <td>
             <input type="button" value="Edit" class="btn btn-primary"/>
         </td>
+    }
+    else
+    {
+        @Html.HiddenFor(m => m.State)
     }
 </tr>

@@ -1,21 +1,16 @@
 @using Nato.Cms.App.Web.Models
 @using Nato.Cms.Models.Domain
 @model DgwmWorkflowProcessViewModel
-@Html.AntiForgeryToken()
-@Html.HiddenFor(m => m.DocumentId)
-@using (Html.BeginForm())
-{
     <table class="table table-responsive table-bordered sortable-table">
         <thead>
-            <tr>
-                <td><b>Order</b></td>
-                <td><b>Review Position</b></td>
-                <td><b>Reviewer</b></td>
-            </tr>
+        <tr>
+            <td><b>Order</b></td>
+            <td><b>Review Position</b></td>
+            <td><b>Reviewer</b></td>
+        </tr>
         </thead>
         <tbody>
-            @Html.EditorFor(m => m.ReviewLines)
+        @Html.EditorFor(m => m.ReviewLines)
         </tbody>
     </table>
-}
 

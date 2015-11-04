@@ -4,5 +4,10 @@
 }
 
 <h2>@ViewBag.Title</h2>
- @{ Html.RenderPartial("DisplayTemplates/_EditReviewLines", Model); }
-
+@Html.HiddenFor(m => m.DocumentId)
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.Partial("DisplayTemplates/_EditReviewLines", Model);
+    <input type="submit" value="Confirm" class="btn btn-primary" />
+}

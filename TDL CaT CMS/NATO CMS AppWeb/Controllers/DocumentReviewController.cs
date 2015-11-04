@@ -89,8 +89,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Returns a view for editing the review lines order and reviewers of a workflow process
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
+        /// <param name="id">Id of the workflow to confirm review lines for</param>
+        /// <returns>View for confirming the review lines</returns>
         [HttpGet]
         public ActionResult ConfirmReviewLines(int id)
         {
@@ -101,7 +101,19 @@ namespace Nato.Cms.App.Web.Controllers
                 reviewLine.EditReviewers = true;
             }
             return View(viewModel);
+        }
 
+        /// <summary>
+        /// Post action for confirming review lines. User will be navigated to the Manage view upon
+        /// confirmation of the review lines
+        /// </summary>
+        /// <param name="viewModel">View model returned from the server</param>
+        /// <returns>View for</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult ConfirmReviewLines(DgwmWorkflowProcessViewModel viewModel)
+        {
+            return default(ActionResult);
         }
 
         /// <summary>
