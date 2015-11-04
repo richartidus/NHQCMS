@@ -227,8 +227,14 @@ namespace Nato.Cms.App.Web.Controllers
                 existingMultiDocumentGroup = GetRepository<MultiDocumentGroup>().Get((int)request.MultiLinkId);
             }
 
-            var newCpNumber = m_documentsService.NewChangeProposalNumber(
-                request.Type, configurationItem, currentMeeting, currentUser.GetParticipatingEntity(), existingMultiDocumentGroup);
+            var documentNumberGenerator = new ChangeProposalNumberGenerator(UnitOfWork)
+                .SetChangeProposalType(request.Type)
+                .SetConfigurationItem(configurationItem)
+                .SetMeeting(currentMeeting)
+                .SetOriginator(currentUser.GetParticipatingEntity())
+                .SetMultiDocumentGroup(existingMultiDocumentGroup);
+
+            var newCpNumber = documentNumberGenerator.GetNumber();
 
             newCpNumber = string.Format("{0}-R0", newCpNumber);
             result.Success = true;
@@ -424,11 +430,11 @@ namespace Nato.Cms.App.Web.Controllers
                 var newDocumentId = default(int);
                 if (model.CreateTemplate)
                 {
-                    newDocumentId = m_documentsService.GenerateNewChangeProposal(changeProposalModel, sharePointFactory.GetSharePointContext());
+                    newDocumentId = m_documentsService.GenerateNewChangeProposal(changeProposalModel, sharePointFactory.GetSharePointContext()).Id;
                 }
                 else
                 {
-                    newDocumentId = m_documentsService.CreateNewChangeProposal(changeProposalModel);
+                    newDocumentId = m_documentsService.GenerateChangeProposal(changeProposalModel).Id;
                 }
 
                 result = RedirectToAction("Document", "Documents", new { id = newDocumentId });

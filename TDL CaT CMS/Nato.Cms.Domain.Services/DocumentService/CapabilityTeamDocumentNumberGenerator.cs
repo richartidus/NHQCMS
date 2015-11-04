@@ -13,12 +13,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Meeting the document will be submitted to
         /// </summary>
-        protected Meeting m_meeting;
+        public Meeting Meeting { get; set; }
 
         /// <summary>
         /// Originator of the document
         /// </summary>
-        protected DocumentOwner m_originator;
+        public DocumentOwner Originator { get; set; }
 
         /// <summary>
         /// Data store to use for queries
@@ -35,30 +35,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Sets the meeting to generate a number for
-        /// </summary>
-        /// <param name="meeting">Meeting document will be submitted to</param>
-        /// <returns>This number generator</returns>
-        public CapabilityTeamDocumentNumberGenerator SetMeeting(Meeting meeting)
-        {
-            m_meeting = meeting;
-
-            return this;
-        }
-
-        /// <summary>
-        /// The originator of the document
-        /// </summary>
-        /// <param name="originator">Originator of the document</param>
-        /// <returns>This number generator</returns>
-        public CapabilityTeamDocumentNumberGenerator SetOriginator(DocumentOwner originator)
-        {
-            m_originator = originator;
-
-            return this;
-        }
-
-        /// <summary>
         /// Gets a repository for requested type
         /// </summary>
         /// <typeparam name="TEntity">Database entity for document type</typeparam>
@@ -67,5 +43,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             return m_unitOfWork.GetRepository<TEntity>();
         }
+
+        /// <summary>
+        /// Gets document number
+        /// </summary>
+        /// <returns></returns>
+        public abstract string GetNumber();
     }
 }

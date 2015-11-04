@@ -22,25 +22,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
     public class DocumentsService
     {
         private readonly UnitOfWork m_unitOfWork;
-        private readonly ChangeProposalNumberBuilder m_proposalNumberBuilder;
         private DocumentModel m_documentModel;
         private readonly INotificationService m_notificationService;
         private ILogger m_logger;
-       
+
         public DocumentsService(UnitOfWork unitOfWork, INotificationService notificationService, ILogger logger)
         {
             m_notificationService = notificationService;
             m_unitOfWork = unitOfWork;
-            m_proposalNumberBuilder = new ChangeProposalNumberBuilder(unitOfWork);
             m_logger = logger;
-        }
-
-        public string NewChangeProposalNumber(ChangeProposalType type, ConfigurationItem configurationItem, Meeting meeting, DocumentOwner origingator, MultiDocumentGroup multiDocumentGroup = default(MultiDocumentGroup))
-        {
-            var newCpNumber = m_proposalNumberBuilder.GetChangeProposalDocumentNumber(
-                type, configurationItem, origingator, meeting, multiDocumentGroup);
-
-            return newCpNumber;
         }
 
         /// <summary>
@@ -139,39 +129,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return paper.Id;
         }
 
-        public int GenerateNewChangeProposal(ChangeProposalModel changeProposalDetails, ClientContext sharePointContext)
+        public ChangeProposal GenerateNewChangeProposal(ChangeProposalModel changeProposalDetails, ClientContext sharePointContext)
         {
-
-            var changeProposalType = GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType();
-            var cpLongNumber = NewChangeProposalNumber(changeProposalDetails.ChangeProposalType, changeProposalDetails.ConfigurationItem,
-                changeProposalDetails.Meeting, changeProposalDetails.Author.GetParticipatingEntity(), changeProposalDetails.MultiDocumentGroup);
-
-            var cpNumber = m_proposalNumberBuilder.GetNextChangeProposalNumber(changeProposalDetails.ConfigurationItem, changeProposalDetails.Meeting);
-
-            var changeProposal = new ChangeProposal(cpLongNumber, changeProposalDetails.Author.GetParticipatingEntity(),
-                changeProposalDetails.ConfigurationItem, cpNumber, changeProposalType);
-
-            changeProposal.NewRevision(changeProposalDetails.Meeting, changeProposalDetails.Classification, changeProposalDetails.Releasability);
-
-            changeProposal.CoordinatedImplementationRequired = changeProposalDetails.CoordinatedImplementation;
-            changeProposal.NatoEffectiveDate = changeProposalDetails.Ned;
-            changeProposal.TargetEdition = changeProposalDetails.TargetEdition;
-            changeProposal.Title = changeProposalDetails.Title;
-
-            if (changeProposalDetails.ChangeProposalType == ChangeProposalType.MultiLink)
-            {
-                if (changeProposalDetails.MultiDocumentGroup != null)
-                {
-                    changeProposal.ChangeProposalGroup = changeProposalDetails.MultiDocumentGroup;
-                }
-                else
-                {
-                    var nextDocumentGroupNumber =
-                        m_proposalNumberBuilder.GetNextMultiLinkNumber(changeProposalDetails.Meeting.Group);
-                    var newDocumentGroup = new MultiDocumentGroup(changeProposalDetails.Meeting.Group, nextDocumentGroupNumber);
-                    changeProposal.ChangeProposalGroup = newDocumentGroup;
-                }
-            }
+            var changeProposal = GenerateChangeProposal(changeProposalDetails);
 
             var changeProposalCreator = DocumentCreatorFactory.GetChangeProposalDocumentCreator(
                   sharePointContext, changeProposal);
@@ -186,16 +146,22 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
             sharePointDraftCreator.SaveDraft(revision, changeProposalCreator.GenerateDocumentStream(), GetRepository<FileType>().GetDocx());
 
-            return changeProposal.Id;
+            return changeProposal;
         }
 
-        public int CreateNewChangeProposal(ChangeProposalModel changeProposalDetails)
+        public ChangeProposal GenerateChangeProposal(ChangeProposalModel changeProposalDetails)
         {
-            var changeProposalType = GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType();
-            var cpLongNumber = NewChangeProposalNumber(changeProposalDetails.ChangeProposalType, changeProposalDetails.ConfigurationItem,
-                changeProposalDetails.Meeting, changeProposalDetails.Author.GetParticipatingEntity(), changeProposalDetails.MultiDocumentGroup);
+            var documentNumberGenerator = new ChangeProposalNumberGenerator(m_unitOfWork);
 
-            var cpNumber = m_proposalNumberBuilder.GetNextChangeProposalNumber(changeProposalDetails.ConfigurationItem, changeProposalDetails.Meeting);
+            var changeProposalType = GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType();
+            var cpLongNumber = documentNumberGenerator.SetChangeProposalType(changeProposalDetails.ChangeProposalType)
+                .SetConfigurationItem(changeProposalDetails.ConfigurationItem)
+                .SetMultiDocumentGroup(changeProposalDetails.MultiDocumentGroup)
+                .SetMeeting(changeProposalDetails.Meeting)
+                .SetOriginator(changeProposalDetails.Author.GetParticipatingEntity())
+                .GetNumber();
+
+            var cpNumber = documentNumberGenerator.GetNextChangeProposalNumber();
 
             var changeProposal = new ChangeProposal(cpLongNumber, changeProposalDetails.Author.GetParticipatingEntity(),
                 changeProposalDetails.ConfigurationItem, cpNumber, changeProposalType);
@@ -216,7 +182,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 else
                 {
                     var nextDocumentGroupNumber =
-                        m_proposalNumberBuilder.GetNextMultiLinkNumber(changeProposalDetails.Meeting.Group);
+                        documentNumberGenerator.GetNextMultiLinkNumber();
                     var newDocumentGroup = new MultiDocumentGroup(changeProposalDetails.Meeting.Group, nextDocumentGroupNumber);
                     changeProposal.ChangeProposalGroup = newDocumentGroup;
                 }
@@ -224,7 +190,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             GetRepository<ChangeProposal>().Save(changeProposal);
 
-            return changeProposal.Id;
+            return changeProposal;
         }
 
 
@@ -277,7 +243,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     documentCollaboration.EndDate = DateTime.UtcNow;
                     collaborationRepository.Save(documentCollaboration);
                     SendStopCollaborationNotificationsToCollaborators(documentCollaboration);
-                    transaction.Commit();                    
+                    transaction.Commit();
                 }
                 catch (Exception exception)
                 {

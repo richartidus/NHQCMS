@@ -1,12 +1,5 @@
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Nato.Cms.Data;
-using Nato.Cms.Data.Migrations;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.DocumentService
@@ -45,13 +38,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Returns the next available document number
         /// </summary>
         /// <returns></returns>
-        public string GetNumber()
+        public override string GetNumber()
         {
             var nextPaperNumber = GetNextPaperSequenceNumber();
             var documentNumberPrefix = string.Format("{0}-{1}-M{2:00}-{3}{4:00}",
-                m_meeting.Group.DocumentPrefix,
-                m_originator.Abbreviation,
-                m_meeting.Number,
+                Meeting.Group.DocumentPrefix,
+                Originator.Abbreviation,
+                Meeting.Number,
                 m_paperType.PaperTypeAbbreviaton,
                 nextPaperNumber);
 
@@ -66,8 +59,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var currentPaperNumber = GetRepository<Document>().Get(document =>
                 document.Type.Id == m_paperType.Id
-                && document.Originator.Id == m_originator.Id
-                && document.Revisions.Count(revision => revision.Meeting.Id == m_meeting.Id && revision.RevisionNumber == 0) > 0)
+                && document.Originator.Id == Originator.Id
+                && document.Revisions.Count(revision => revision.Meeting.Id == Meeting.Id && revision.RevisionNumber == 0) > 0)
                 .Count();
 
             return currentPaperNumber + 1;
