@@ -129,6 +129,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return paper.Id;
         }
 
+        /// <summary>
+        /// Generates a new change proposal with the basic template
+        /// </summary>
+        /// <param name="changeProposalDetails">Change Proposal Details</param>
+        /// <param name="sharePointContext">SharePoint Context to manipulate SharePoint with</param>
+        /// <returns>New Change Proposal</returns>
         public ChangeProposal GenerateNewChangeProposal(ChangeProposalModel changeProposalDetails, ClientContext sharePointContext)
         {
             var changeProposal = GenerateChangeProposal(changeProposalDetails);
@@ -149,6 +155,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return changeProposal;
         }
 
+        /// <summary>
+        /// Generate change proposal without the using a word template.
+        /// </summary>
+        /// <param name="changeProposalDetails"></param>
+        /// <returns></returns>
         public ChangeProposal GenerateChangeProposal(ChangeProposalModel changeProposalDetails)
         {
             var documentNumberGenerator = new ChangeProposalNumberGenerator(m_unitOfWork);
