@@ -84,6 +84,13 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Constructor for the document object
+        /// </summary>
+        protected ImsDocument()
+        {
+        }
+
+        /// <summary>
         /// Constructor for mocking
         /// </summary>
         /// <param name="numberBase">Number base of the document</param>
