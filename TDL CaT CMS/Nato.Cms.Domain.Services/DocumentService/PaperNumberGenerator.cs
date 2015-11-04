@@ -14,35 +14,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// <summary>
     /// Generator of document numbers for Capability Team papers
     /// </summary>
-    public class PaperNumberGenerator
+    public class PaperNumberGenerator : CapabilityTeamDocumentNumberGenerator
     {
-        /// <summary>
-        /// Meeting the document will be submitted to
-        /// </summary>
-        private Meeting m_meeting;
-
-        /// <summary>
-        /// Originator of the document
-        /// </summary>
-        private DocumentOwner m_originator;
-
         /// <summary>
         /// Paper type being generated
         /// </summary>
         private PaperDocumentType m_paperType;
 
         /// <summary>
-        /// Data store to use for queries
-        /// </summary>
-        private readonly UnitOfWork m_unitOfWork;
-
-        /// <summary>
         /// Generator of document numbers for Capability Team papers
         /// </summary>
         /// <param name="unitOfWork">Data store to use for queries</param>
-        public PaperNumberGenerator(UnitOfWork unitOfWork)
+        public PaperNumberGenerator(UnitOfWork unitOfWork) : base(unitOfWork)
         {
-            m_unitOfWork = unitOfWork;
         }
 
         /// <summary>
@@ -53,30 +37,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public PaperNumberGenerator SetPaperType(PaperDocumentType paperType)
         {
             m_paperType = paperType;
-
-            return this;
-        }
-
-        /// <summary>
-        /// Sets the meeting to generate a number for
-        /// </summary>
-        /// <param name="meeting">Meeting document will be submitted to</param>
-        /// <returns>This number generator</returns>
-        public PaperNumberGenerator SetMeeting(Meeting meeting)
-        {
-            m_meeting = meeting;
-
-            return this;
-        }
-
-        /// <summary>
-        /// The originator of the document
-        /// </summary>
-        /// <param name="originator">Originator of the document</param>
-        /// <returns>This number generator</returns>
-        public PaperNumberGenerator SetOriginator(DocumentOwner originator)
-        {
-            m_originator = originator;
 
             return this;
         }
@@ -111,16 +71,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 .Count();
 
             return currentPaperNumber + 1;
-        }
-
-        /// <summary>
-        /// Gets a repository for requested type
-        /// </summary>
-        /// <typeparam name="TEntity">Database entity for document type</typeparam>
-        /// <returns>Repository</returns>
-        private GenericRepository<TEntity> GetRepository<TEntity>() where TEntity : DataStoreEntityBase
-        {
-            return m_unitOfWork.GetRepository<TEntity>();
         }
     }
 }
