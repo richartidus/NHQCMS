@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="groupId">Id of the group </param>
         /// <returns>Action result appropriate for the carried out action</returns>
         [RequireTdlCatPermission(Permission.NtdlipViewExport)]
-        [GroupSideBar("id")]
+        [TdlCatGroupSideBar]
         public ActionResult Index()
         {
 
@@ -77,6 +77,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">Platform model</param>
         /// <returns>Model with data</returns>
         [HttpPost]
+        [TdlCatGroupSideBar]
+        [ValidateAntiForgeryToken]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult Edit(PlatformDetailsViewModel model)
         {
@@ -133,6 +135,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>View for the new data link</returns>
         [HttpGet]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [TdlCatGroupSideBar]
         public ActionResult AddLink (int platformId)
         {
             var priorities = GetRepository<DataLinkImplementationPriority>().Get();
@@ -149,12 +152,33 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
+        /// Retrieve the confirmation page for deleting a data implementation link
+        /// </summary>
+        /// <param name="linkId">Data Link that the implementation belongs to</param>
+        /// <param name="platformId">Platform that the implementation is made against</param>
+        /// <returns>Confirmation page view for a data link implementation</returns>
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [TdlCatGroupSideBar()]
+        [HttpGet]
+        public ActionResult Delete(int linkId, int platformId)
+        {
+            var dataLink = GetRepository<DataLink>().Get(linkId);
+            var implementations = GetRepository<DataLinkImplementationDetail>().Get()
+                .Where(i => i.DataLinkId == dataLink.Id)
+                .Where(i => i.PlatformId == platformId).ToList();
+           var dataLinkViewModel = CreateDataLinkModels(implementations).First();
+           return View("../../NTDLIP/Views/Platform/DeleteDataLink", dataLinkViewModel);
+        }
+
+        /// <summary>
         /// Delete a data link implementation
         /// </summary>
         /// <param name="model">Model containing the data link implementation id</param>
         /// <returns>View of Platform Details</returns>
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         [HttpPost]
+        [ValidateAntiForgeryToken]
+        [TdlCatGroupSideBar]
         public ActionResult DeleteLink(DataLinkViewModel model)
         {
             var result = default(ActionResult);
@@ -174,7 +198,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             }
             return result;
         }
-    
+
+        [TdlCatGroupSideBar]
         [HttpGet]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult EditLink(int linkId, int platformId)
@@ -198,6 +223,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <returns>View for creating a new platform</returns>
         [HttpGet]
+        [TdlCatGroupSideBar()]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult New ()
         {
@@ -217,7 +243,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">Model to save to the database</param>
         /// <returns>View after saving</returns>
         [HttpPost]
+        [TdlCatGroupSideBar]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [ValidateAntiForgeryToken]
         public ActionResult New(PlatformDetailsViewModel model)
         {
             var returnView = default(ActionResult);
@@ -243,6 +271,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Implementation </returns>
         [HttpPost]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [TdlCatGroupSideBar()]
+        [ValidateAntiForgeryToken]
         public ActionResult EditLink(DataLinkViewModel model)
         {
             var result = default(ActionResult);
@@ -287,6 +317,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Partial View or HTTP Not Found</returns>
         [HttpGet]
         [RequireTdlCatPermission(Permission.NtdlipViewExport)]
+        [TdlCatGroupSideBar()]
         public ActionResult ViewDetails(int platformId)
         {
             ActionResult result;
@@ -510,6 +541,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 dataLinkModels.Add(new DataLinkViewModel()
                     {
                         DataLinkID = implementation.DataLinkId,
+                        PlatformId = dataLinkImplementations.First().PlatformId,
                         DataLinkName = implementation.DataLink.Name,
                         DataLinks = new SelectList(dataLinks,"Id","Name"),
                         ImplementationDetail = new DataLinkImplementationViewModel()

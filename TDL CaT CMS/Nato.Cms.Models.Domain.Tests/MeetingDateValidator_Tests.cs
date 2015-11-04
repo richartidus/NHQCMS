@@ -23,7 +23,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <summary>
         /// Group used by tests
         /// </summary>
-        private Group TdlCaT { get; set; }
+        private CapabilityTeam TdlCaT { get; set; }
 
         /// <summary>
         /// Sets up data for each test
@@ -31,7 +31,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestInitialize()]
         public void Initialize()
         {
-            TdlCaT = new Group("TDL CaT");
+            TdlCaT = new CapabilityTeam("TDL CaT");
             var meetings = new List<Meeting>()
             {
                 new Meeting(9,DateTime.ParseExact("16/06/2014","dd/MM/yyyy",null),DateTime.ParseExact("19/06/2014","dd/MM/yyyy",null),TdlCaT),
@@ -346,7 +346,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <param name="existingMeetings">Meetings that already exist</param>
         /// <param name="newMeetingStart">New meeting start</param>
         /// <param name="newMeetingFinish">New meeting end</param>
-        private static void AssertMeetingCreateFails_TestHelper(Group group, List<Meeting> existingMeetings, DateTime newMeetingStart, DateTime newMeetingFinish)
+        private static void AssertMeetingCreateFails_TestHelper(CapabilityTeam group, List<Meeting> existingMeetings, DateTime newMeetingStart, DateTime newMeetingFinish)
         {
             try
             {
@@ -416,7 +416,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <param name="existingMeetings">Meetings that already exist</param>
         /// <param name="newMeetingStart">New meeting start</param>
         /// <param name="newMeetingFinish">New meeting end</param>
-        private static void AssertMeetingCreateFails_TestHelper(Group group, List<Meeting> existingMeetings, string newMeetingStart, string newMeetingFinish)
+        private static void AssertMeetingCreateFails_TestHelper(CapabilityTeam group, List<Meeting> existingMeetings, string newMeetingStart, string newMeetingFinish)
         {
             var start = DateTime.ParseExact(newMeetingStart, "dd/MM/yyyy", null);
             var end = DateTime.ParseExact(newMeetingFinish, "dd/MM/yyyy", null);

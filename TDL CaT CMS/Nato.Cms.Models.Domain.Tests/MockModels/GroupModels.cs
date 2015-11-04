@@ -9,20 +9,20 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// Gets a group that is considered to be valid for use in tests.
         /// </summary>
         /// <returns>Valid group model.</returns>
-        public static Group GetValidGroup()
+        public static CapabilityTeam GetValidGroup()
         {
             const int VALID_GROUP_ID = 1;
-            return new Group(VALID_GROUP_ID, "Valid Group");
+            return new CapabilityTeam(VALID_GROUP_ID, "Valid Group");
         }
 
         /// <summary>
         /// Gets a group that is considered to be invalid for use in tests.
         /// </summary>
         /// <returns>Invalid group model.</returns>
-        public static Group GetInvalidGroup()
+        public static CapabilityTeam GetInvalidGroup()
         {
             const int INVALID_GROUP_ID = 2;
-            return new Group(INVALID_GROUP_ID, "Invalid Group");
+            return new CapabilityTeam(INVALID_GROUP_ID, "Invalid Group");
         }
     }
 }

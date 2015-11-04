@@ -40,6 +40,9 @@ namespace Nato.Cms.App.Web
             bundles.Add(new ScriptBundle("~/bundles/jqueryajax").Include(
                 "~/Scripts/jquery.unobtrusive-ajax*"));
 
+            bundles.Add(new ScriptBundle("~/bundles/wbbiefixes").Include(
+                "~/Content/wysibb/theme/default/wbbie8fixes.css"));
+
             // Use the development version of Modernizr to develop with and learn from. Then, when you're
             // ready for production, use the build tool at http://modernizr.com to pick only the tests you need.
             bundles.Add(new ScriptBundle("~/bundles/modernizr").Include(

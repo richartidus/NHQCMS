@@ -13,7 +13,7 @@ namespace Nato.Cms.SharePoint
         /// <summary>
         /// Content type for Working Papers.
         /// </summary>
-        public static readonly SharePointContentTypes WORKING_PAPER = 
+        public static readonly SharePointContentTypes WORKING_PAPER =
             new SharePointContentTypes("0x010100A4227B11226946D3AE103A1282F39DF3006349C0E906D44376B9A4BF54E2DAEB4E");
 
         /// <summary>
@@ -33,6 +33,24 @@ namespace Nato.Cms.SharePoint
         /// </summary>
         public static readonly SharePointContentTypes COMMENT_SHEET =
             new SharePointContentTypes("0x010100A4227B11226946D3AE103A1282F39DF3004637D9AD934D44AE896B15AF4608E5EA");
+
+        /// <summary>
+        /// Content type of Documents.
+        /// </summary>
+        public static readonly SharePointContentTypes DOCUMENT_PAPER =
+            new SharePointContentTypes("0x010100A4227B11226946D3AE103A1282F39DF300F2DDD9F294394FD9A03CF97C35BB20FD");
+
+        /// <summary>
+        /// Content type of Presentations.
+        /// </summary>
+        public static readonly SharePointContentTypes PRESENTATION =
+            new SharePointContentTypes("0x010100A4227B11226946D3AE103A1282F39DF30036CA60F4D8564DDAAE51D7045688F76D");
+
+        /// <summary>
+        /// Content type of Notes.
+        /// </summary>
+        public static readonly SharePointContentTypes NOTE_DOCUMENT =
+            new SharePointContentTypes("0x010100A4227B11226946D3AE103A1282F39DF30097BA8DFDF7E14BE4B87E7BFE01888217");
 
         /// <summary>
         /// Creates a new SharePoint Content Type.
