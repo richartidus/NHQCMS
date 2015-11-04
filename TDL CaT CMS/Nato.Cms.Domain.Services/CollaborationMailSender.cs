@@ -56,6 +56,11 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         public void Send()
         {
+            if (m_changeReason == CollaborationChangeReason.OriginatorWantsToStopCollaboration)
+            {
+
+            }
+
             foreach (var collaborator in m_documentCollaboration.Collaborators)
             {
                 m_collaborator = collaborator;
@@ -95,22 +100,22 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         private void ResetBuilder()
         {
-            m_notificationMessage     = default(string);
-            m_documentCollaboration   = default(DocumentCollaboration);
+            m_notificationMessage = default(string);
+            m_documentCollaboration = default(DocumentCollaboration);
             m_changeReasonDisplayName = default(string);
-            m_changeReason            = default(CollaborationChangeReason);
-            m_collaborator            = default(Collaborator);
+            m_changeReason = default(CollaborationChangeReason);
+            m_collaborator = default(Collaborator);
         }
 
         /// <summary>
         /// Set the collaboration termination reason
         /// </summary>
         /// <param name="changeReason">Reason for ending the collaboration</param>
-        /// <returns>This <see cref="CollaborationMailBuilder"/></returns>
+        /// <returns>This <see cref="CollaborationMailSender"/></returns>
         public CollaborationMailSender SetReason(CollaborationChangeReason changeReason)
         {
             m_changeReasonDisplayName = EnumHelper.GetValueDisplayName<CollaborationChangeReason>(changeReason);
-            m_changeReason            = changeReason;
+            m_changeReason = changeReason;
             return this;
         }
 
@@ -141,7 +146,7 @@ namespace Nato.Cms.Domain.Services
         /// Set the Document Collaboration
         /// </summary>
         /// <param name="documentCollaboration">Containing the Collaborators for a Revision</param>
-        /// <returns>This <see cref="CollaborationMailBuilder"/></returns>
+        /// <returns>This <see cref="CollaborationMailSender"/></returns>
         public CollaborationMailSender SetDocumentCollaboration(DocumentCollaboration documentCollaboration)
         {
             m_documentCollaboration = documentCollaboration;
@@ -154,7 +159,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         private void CheckDocumentCollaboration()
         {
-            if (!m_documentCollaboration.Collaborators.Any()) 
+            if (!m_documentCollaboration.Collaborators.Any())
                 throw new ArgumentException("Collaborators cannot be empty");
         }
 
@@ -167,7 +172,7 @@ namespace Nato.Cms.Domain.Services
             var fieldInfo = right.GetType().GetField(right.ToString());
 
             var descriptionAttributes = fieldInfo.GetCustomAttributes(
-                typeof (DisplayAttribute), false) as DisplayAttribute[];
+                typeof(DisplayAttribute), false) as DisplayAttribute[];
 
             if (descriptionAttributes == null) return string.Empty;
             return (descriptionAttributes.Length > 0) ? descriptionAttributes[0].Name : right.ToString();
