@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
+using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -55,21 +56,64 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
+        /// Get a mock <see cref="Group"/> under the normal circumstances
+        /// </summary>
+        /// <returns>Returns a mocked group where the user is apart of group (id = 0 by default)</returns>
+        private Mock<GenericRepository<Account>> GetMockedAccount()
+        {
+            return MockAccount(new Group("Test Group"));
+        }
+
+        /// <summary>
+        /// Get a mock <see cref="Group"/> where the user is not part of the group being changed
+        /// </summary>
+        /// <returns>Returns a mocked group where the user is apart of group (id = 8)</returns>
+        private Mock<GenericRepository<Account>> GetMockedAccountWrongGroup()
+        {
+            return MockAccount(new Group(8, "Test Group"));
+        }
+
+        /// <summary>
+        /// Returns a MockAccount object for use with building a controller
+        /// </summary>
+        /// <param name="group">Group of the account</param>
+        /// <returns>Mocked Account object</returns>
+        private static Mock<GenericRepository<Account>> MockAccount(Group group)
+        {
+            var mockAccount = new Mock<GenericRepository<Account>>();
+            mockAccount.Setup(setup => setup.Get(false))
+                .Returns(new List<Account>
+                {
+                    new Account
+                    {
+                        User = new User(1),
+                        Group = group,
+                        Status = Account.AccountStatus.Activated
+                    }
+                });
+
+            return mockAccount;
+        }
+
+        /// <summary>
         /// Returns a Logo Controller for use in testing
         /// </summary>
         /// <returns></returns>
-        private LogoController GetController()
+        private LogoController GetController(IMock<GenericRepository<Account>> mockAccount = null)
         {
             var unitOfWorkMock = UnitOfWorkMocker.MockUnitOfWork();
 
-            unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
-            unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockDataLinkSetup().Object);
+            unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object)
+                .RegisterMockRepository(UnitOfWorkMocker.MockDataLinkSetup().Object)
+                .RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
 
             var mockTransaction = new Mock<ITransaction>();
             var mockGroup = new Mock<GenericRepository<Group>>();
             mockGroup.Setup(g => g.Get(It.IsAny<int>())).Returns(new Group("Test Group"));
             mockGroup.Setup(mg => mg.BeginTransaction()).Returns(mockTransaction.Object);
             unitOfWorkMock.RegisterMockRepository(mockGroup.Object);
+
+            unitOfWorkMock.RegisterMockRepository(mockAccount.Object);
 
             var controller = new LogoController(MockObject.Get<ILogger>(), unitOfWorkMock.Object, MockPermissionObjectsHelper.GetMockMembershipService().Object, MockObject.Get<IProfileService>(), "http://www.example.com/");
 
@@ -85,23 +129,23 @@ namespace Nato.Cms.App.Web.Tests
             var mockPostedFile = new Mock<HttpPostedFileBase>();
             var viewModel = new LogoViewModel { Image = mockPostedFile.Object };
 
-            var controllerResult = GetController().Save(viewModel) as ViewResult;
+            var controllerResult = GetController(GetMockedAccount()).Save(viewModel) as ViewResult;
 
             Assert.AreEqual("~\\Views\\Shared\\ErrorAlert.cshtml", controllerResult.ViewName);
         }
 
         /// <summary>
-        /// Ensure that a valid post returns success = true
+        /// Should not be able to upload an image to a group you are not a part of
         /// </summary>
         [TestMethod]
-        public void Save_SavesSuccessfully_ReturnsSuccess()
+        public void Save_TryToUploadImageToWrongGroup_ReturnsCorrectError()
         {
             var stream = GetImageMemoryStream(800, ImageFormat.Png);
             var mockPostedFile = MockPostedFile(stream, "image/png", new string('*', 99));
             var viewModel = new LogoViewModel { Image = mockPostedFile.Object };
-            var controllerResult = GetController().Save(viewModel) as ViewResult;
+            var controllerResult = GetController(GetMockedAccountWrongGroup()).Save(viewModel) as ViewResult;
 
-            Assert.AreEqual("~\\Views\\Shared\\ErrorAlert.cshtml", controllerResult.ViewName);
+            Assert.AreEqual("You have tried to upload an image to a Group you are not part of", controllerResult.ViewData["ErrorMessage"]);
 
             stream.Dispose();
         }
@@ -115,7 +159,7 @@ namespace Nato.Cms.App.Web.Tests
             var stream = GetImageMemoryStream(800, ImageFormat.Png);
             var mockPostedFile = MockPostedFile(stream, "invalid file type", new string('*', 99));
             var viewModel = new LogoViewModel { Image = mockPostedFile.Object };
-            var controllerResult = GetController().Save(viewModel) as ViewResult;
+            var controllerResult = GetController(GetMockedAccount()).Save(viewModel) as ViewResult;
 
             Assert.AreEqual("~\\Views\\Shared\\ErrorAlert.cshtml", controllerResult.ViewName);
 
@@ -142,9 +186,11 @@ namespace Nato.Cms.App.Web.Tests
             {
                 var mockPostedFile = MockPostedFile(stream, fileType, new string('*', 99));
                 var viewModel = new LogoViewModel { Image = mockPostedFile.Object };
-                var controllerResult = GetController().Save(viewModel) as ViewResult;
+                var controllerResult = GetController(GetMockedAccount()).Save(viewModel) as RedirectToRouteResult;
 
-                Assert.AreEqual("~\\Views\\Shared\\ErrorAlert.cshtml", controllerResult.ViewName);
+                Assert.AreEqual("Edit", controllerResult.RouteValues.Values.FirstOrDefault(value => ReferenceEquals(value, "Edit")));
+                Assert.AreEqual("Group", controllerResult.RouteValues.Values.FirstOrDefault(value => ReferenceEquals(value, "Group")));
+
             }
 
             stream.Dispose();
@@ -159,7 +205,7 @@ namespace Nato.Cms.App.Web.Tests
             var stream = GetImageMemoryStream(800, ImageFormat.Png);
             var mockPostedFile = MockPostedFile(stream, "image/png", new string('*', 100));
             var viewModel = new LogoViewModel { Image = mockPostedFile.Object };
-            var controllerResult = GetController().Save(viewModel) as ViewResult;
+            var controllerResult = GetController(GetMockedAccount()).Save(viewModel) as ViewResult;
 
             Assert.AreEqual("~\\Views\\Shared\\ErrorAlert.cshtml", controllerResult.ViewName);
 

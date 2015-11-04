@@ -49,9 +49,9 @@ namespace Nato.Cms.App.Web.Controllers
                 Title = "Failed to save the Groups logo",
                 Description = "If the problem persists, please contact your administrator"
             };
-            ActionResult returnValue = errorAlertView.ErrorViewResult;
 
             var logoHelper = new LogoHelper();
+            ActionResult returnValue = errorAlertView.ErrorViewResult;
 
             var groupRepository = GetRepository<Group>();
             using (var transaction = groupRepository.BeginTransaction())
@@ -71,7 +71,13 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                     else
                     {
-                        errorAlertView.Message = "You have tried to upload an image to a Group you are not part of";
+                        errorAlertView = new ErrorAlertView
+                        {
+                            Message = "You have tried to upload an image to a Group you are not part of",
+                            Title = "Failed to save the Groups logo",
+                            Description = "If the problem persists, please contact your administrator"
+                        };
+                        returnValue = errorAlertView.ErrorViewResult;
                     }
                 }
                 catch (Exception)
