@@ -101,18 +101,8 @@ namespace DocumentMigrationTool
                             {
                                 var documentSharePointConnector = new DocumentSharePointConnector(clientContext, Repositories.UnitOfWork,
                                 new Mock<ILogger>().Object);
-                                var publishSharePointFile = documentSharePointConnector.PublishDraft(dbFile.Revision);
+                                documentSharePointConnector.PublishDraft(dbFile.Revision);
                                 ConsoleHelpers.WriteSuccessString("--Document published to group");
-                                if (WasValidator.CanConvertFile(publishSharePointFile))
-                                {
-                                    dbFile.Type = Repositories.GetRepository<FileType>().GetPdf();
-                                    Repositories.GetRepository<File>().Save(dbFile);
-                                    ConsoleHelpers.WriteSuccessString("--Document converted to PDF");
-                                }
-                                else
-                                {
-                                    Output.WriteLine("--Conversion to PDF not possible for file format");
-                                }
                             }
                         }
                         else
@@ -142,7 +132,7 @@ namespace DocumentMigrationTool
 
             LogRemainingDatabaseFiles();
             LogRemainingFileSystemFiles();
-            
+
             CloseLogs();
         }
 
