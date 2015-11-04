@@ -675,6 +675,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 if (pdfFile != null)
                 {
                     revision.File.Type = pdfFileType;
+                    m_unitOfWork.GetRepository<File>().Save(revision.File);
                 }
 
                 var currentTime = DateTime.Now;
