@@ -2,7 +2,6 @@ using System;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using Nato.Cms.Common.Helpers;
-using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Models.Domain;
 
@@ -63,15 +62,13 @@ namespace Nato.Cms.Domain.Services
         public void Send()
         {
             if (m_CheckOutUser != null)
-            {
                 SendNotification(m_CheckOutUser);
-            }
             else
             {
                 foreach (var collaborator in m_documentCollaboration.Collaborators)
                 {
-                   m_collaborator = collaborator;
-                  SendNotification(collaborator.User);
+                    m_collaborator = collaborator;
+                    SendNotification(collaborator.User);
                 }
             }
 
