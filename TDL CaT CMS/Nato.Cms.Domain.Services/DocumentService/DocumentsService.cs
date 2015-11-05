@@ -314,6 +314,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         public void EndElapsedCollaborations()
         {
+            var itemUnderCollaboration = default(DocumentCollaboration);
             try
             {
                 var documentCollaboration =
@@ -321,24 +322,41 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                 foreach (var collaboration in documentCollaboration)
                 {
+                    itemUnderCollaboration = collaboration;
                     EndCollaboration(collaboration);
                 }
             }
             catch (Exception)
             {
-                AlertSuperUsersOfFailure();
+                AlertSuperUsersOfFailure(itemUnderCollaboration);
                 throw;
             }
         }
 
-        private void AlertSuperUsersOfFailure()
+        /// <summary>
+        /// Send notification to super users if the automatic termination of collaboration fails
+        /// </summary>
+        /// <param name="itemUnderCollaboration">The item where the collaboration has not ended</param>
+        private void AlertSuperUsersOfFailure(DocumentCollaboration itemUnderCollaboration)
         {
             var superUsers = GetRepository<User>().Get(u => u.SuperUser);
 
             foreach (var superUser in superUsers)
             {
+                var accounts = GetRepository<Account>().Get(g => g.User.Id == superUser.Id);
 
-                m_notificationService.SendNotification(superUser, )
+                foreach (var account in accounts)
+                {
+                    m_notificationService.SendNotification(
+                        superUser,
+                        account.Group,
+                        Notification.Categories.Information,
+                        string.Format("Automatic termination of collaboration failed for document: {0}",
+                        itemUnderCollaboration.Revision.File.FullFileName),
+                        "Documents",
+                        "Document",
+                        itemUnderCollaboration.Revision.Document.Id);
+                }
             }
         }
 
