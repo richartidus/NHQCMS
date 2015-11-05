@@ -88,7 +88,7 @@ namespace Nato.Cms.App.Web.Tests
         /// <summary>
         /// Sample group tests can use
         /// </summary>
-        private Group m_SampleGroup { get; set; }
+        private CapabilityTeam m_SampleGroup { get; set; }
 
         /// <summary>
         /// Sample host nation for use in tests and by the sample repositories
@@ -106,7 +106,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestInitialize]
         public void InitaliseTests()
         {
-            m_SampleGroup = new Group(1, "TDL CaT");
+            m_SampleGroup = new CapabilityTeam(1, "TDL CaT");
             m_sampleHostNation = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
             MockRepositoryFacade = UnitOfWorkMocker.MockUnitOfWork();
             PrepareMeetingRepository();

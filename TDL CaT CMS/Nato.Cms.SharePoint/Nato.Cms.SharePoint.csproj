@@ -72,6 +72,7 @@
     <Compile Include="SharePointErrorCode.cs" />
     <Compile Include="SharePointFileHandler.cs" />
     <Compile Include="SharePointContextFactory.cs" />
+    <Compile Include="SharePointFilenameValidator.cs" />
     <Compile Include="SharePointHelper.cs" />
     <Compile Include="SharePointSiteDefinitions.cs" />
     <Compile Include="WasValidator.cs" />

@@ -37,7 +37,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// </summary>
         /// <param name="currentRevision">The revision to change the group of.</param>
         /// <param name="newGroup">The group to use for the revision.</param>
-        public static void SetMockRevisionGroup(Revision currentRevision, Group newGroup)
+        public static void SetMockRevisionGroup(Revision currentRevision, CapabilityTeam newGroup)
         {
             var meetingWithNewGroupMock = Mock.Get(MeetingModels.GetValidMeeting());
             meetingWithNewGroupMock.Setup(meeting => meeting.Group).Returns(newGroup);

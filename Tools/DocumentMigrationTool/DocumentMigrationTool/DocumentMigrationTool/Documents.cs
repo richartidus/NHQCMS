@@ -52,40 +52,62 @@ namespace DocumentMigrationTool
                 try
                 {
                     m_filesProcessedCounter++;
-                    Output.Write("Preparing to migrate document {0}/{1} ({2})...", m_filesProcessedCounter, totalDbFiles,dbFile.Name);
+                    Output.WriteLine("Preparing to migrate document {0}/{1} ({2} => {3})...", m_filesProcessedCounter, totalDbFiles, dbFile.Name, dbFile.FullFileName);
 
                     var fileSystemFile =
                         m_fileSystemFiles.FirstOrDefault(file => Path.GetFileName(file) == dbFile.FullFileName);
                     if (fileSystemFile != null)
                     {
-                        var fileStream = new FileStream(fileSystemFile, FileMode.Open, FileAccess.Read);
-                        var sharePointDraftCreator = new SharePointDraftCreator(SharePoint.Context, dbFile.Revision,
-                            fileStream, Repositories.GetRepository<FileType>().GetDocx());
+                        using (var fileStream = new FileStream(fileSystemFile, FileMode.Open, FileAccess.Read))
+                        {
+                            try
+                            {
+                                var clientContext = new ClientContext(ConfigurationManager.AppSettings["SharePoint_Site_Url"])
+                                {
+                                    AuthenticationMode = ClientAuthenticationMode.FormsAuthentication,
+                                    FormsAuthenticationLoginInfo = SharePoint.GetFormsAuthenticationLoginInfo()
+                                };
+                                using (clientContext)
+                                {
+                                    var sharePointDraftCreator = new SharePointDraftCreator(clientContext);
 
-                        sharePointDraftCreator.SaveDraftAndCheckIn("Migration from CMDB.");
-                        Output.Write("\r--Document uploaded to draft location");
+                                    sharePointDraftCreator.SaveDraftAndCheckIn("Migration from CMDB.", dbFile.Revision, fileStream, Repositories.GetRepository<FileType>().GetFileTypeFromFileName(fileSystemFile));
+                                    dbFile.Name = Path.GetFileNameWithoutExtension(SharePointFilenameValidator.GetValidSharePointFilename(dbFile.FullFileName));
+                                    Repositories.GetRepository<File>().Save(dbFile);
+                                    ConsoleHelpers.WriteSuccessString("--Document uploaded to draft location as " + dbFile.FullFileName);
+                                }
+                            }
+                            catch (ServerException serverException)
+                            {
+                                if (serverException.ServerErrorCode == -2130575257)
+                                {
+                                    ConsoleHelpers.WriteWarningString(string.Format("{0} draft already in SharePoint draft list.", fileSystemFile));
+                                }
+                                else
+                                {
+                                    throw;
+                                }
+                            }
+                        }
 
                         if (dbFile.Revision.Status == RevisionStatus.Approved)
                         {
-                            var documentSharePointConnector = new DocumentSharePointConnector(SharePoint.Context, Repositories.UnitOfWork,
+                            var clientContext = new ClientContext(ConfigurationManager.AppSettings["SharePoint_Site_Url"])
+                                {
+                                    AuthenticationMode = ClientAuthenticationMode.FormsAuthentication,
+                                    FormsAuthenticationLoginInfo = SharePoint.GetFormsAuthenticationLoginInfo()
+                                };
+                            using (clientContext)
+                            {
+                                var documentSharePointConnector = new DocumentSharePointConnector(clientContext, Repositories.UnitOfWork,
                                 new Mock<ILogger>().Object);
-                            var publishSharePointFile = documentSharePointConnector.PublishDraft(dbFile.Revision);
-                            Output.Write("\r--Document published to group");
-
-                            if (WasValidator.CanConvertFile(publishSharePointFile))
-                            {
-                                dbFile.Type = Repositories.GetRepository<FileType>().GetPdf();
-                                Repositories.GetRepository<File>().Save(dbFile);
-                                Output.Write("\r--Document converted to PDF");
-                            }
-                            else
-                            {
-                                Output.Write("\r--Conversion to PDF not possible for file format");
+                                documentSharePointConnector.PublishDraft(dbFile.Revision);
+                                ConsoleHelpers.WriteSuccessString("--Document published to group");
                             }
                         }
                         else
                         {
-                            Output.Write("\r--Document is draft not publishing to group.");
+                            Output.WriteLine("--Document is draft not publishing to group.");
                         }
 
                         m_logDocumentsMigrated.WriteLine("DB File ID: {0} | Filename: {1}", dbFile.Id,
@@ -96,21 +118,21 @@ namespace DocumentMigrationTool
                     }
                     else
                     {
-                        Output.Write("\r--No physical file found.");
+                        ConsoleHelpers.WriteWarningString("--No physical file found.");
                     }
 
                     CheckAndWriteIfFinished();
                 }
                 catch (Exception exception)
                 {
-                    ConsoleHelpers.WriteWarningString(string.Format("\rError migrating DB File ID: {0}\n{1}", dbFile.Id,
+                    ConsoleHelpers.WriteWarningString(string.Format("Error migrating DB File ID: {0}\n{1}", dbFile.Id,
                         exception.Message));
                 }
             }
 
             LogRemainingDatabaseFiles();
             LogRemainingFileSystemFiles();
-            
+
             CloseLogs();
         }
 
@@ -145,7 +167,7 @@ namespace DocumentMigrationTool
             }
             else
             {
-                Output.Write("\r--Finished processing file\r");
+                Output.WriteLine("--Finished processing file\n");
             }
         }
 

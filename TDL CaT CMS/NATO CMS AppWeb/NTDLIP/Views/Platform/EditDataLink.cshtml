@@ -5,6 +5,7 @@
 <h3>@ViewData["DataLinkMessage"]</h3>
 @using (Html.BeginForm("EditLink","Platform", FormMethod.Post, new { @class = "form-horizontal" }))
 {
+    @Html.AntiForgeryToken()
 <div class="row">
     <div class="col-md-6">
         <div class="form-group">
@@ -55,7 +56,7 @@
         @if(Model.DataLinkID != 0)
         {
     
-            <input type="submit" formaction="DeleteLink" value="Delete"   class="btn btn-primary"/>
+            @Html.ActionLink("Delete", "Delete", "Platform", new { @linkId = Model.DataLinkID, @platformId = Model.ImplementationDetail.PlatformID }, new { @class = "btn btn-primary" })
         }
         </div>
     </div>

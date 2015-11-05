@@ -1,12 +1,12 @@
 @using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.HomeGroupViewModel
-
 @{
     ViewBag.Title = "Edit";
 }
 
-@using (Html.BeginForm("Edit", "Group", new {groupId = Model.GroupId}, FormMethod.Post))
+@using (Html.BeginForm("Edit", "Group", new { groupId = Model.GroupId }, FormMethod.Post))
 {
     Html.HiddenFor(m => m.GroupName);
     Html.RenderPartial("DisplayTemplates/_HomeGroupScreenDetails", Model);
 }
+@Styles.Render("~/bundles/wbbiefixes")
