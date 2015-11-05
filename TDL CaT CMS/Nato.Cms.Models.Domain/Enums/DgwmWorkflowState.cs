@@ -1,36 +1,24 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain.Enums
 {
-    /// <summary>
-    /// Enum representing the possible states for a Dgwm Review Line.
-    /// </summary>
-    public enum DgwmWorkflowState
-    {
         /// <summary>
-        /// No action has been assigned to the Review Line
+        /// Enum representing the state of a workflow
         /// </summary>
-        [Display(Name="Pending Action")]
-        PendingAction = 0,
+        public enum DgwmWorkflowState
+        {
+            /// <summary>
+            /// The workflow when it is under review
+            /// </summary>
+            UnderReview,
 
-        /// <summary>
-        /// The Review Line has been approved
-        /// </summary>
-        Approved = 1,
-
-        /// <summary>
-        /// The Review Line has been rejected
-        /// </summary>
-        Rejected = 2,
-
-        /// <summary>
-        /// The Review Line is currently being reviewed
-        /// </summary>
-        Reviewing = 3,
-    }
+            /// <summary>
+            /// The workflow when it has been closed
+            /// </summary>
+            Closed
+        }
 }

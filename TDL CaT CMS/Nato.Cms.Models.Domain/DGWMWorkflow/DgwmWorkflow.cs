@@ -19,6 +19,11 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         public virtual ImsDocument Document { get; private set; }
 
         /// <summary>
+        /// The state that the workflow is current in.
+        /// </summary>
+        public DgwmWorkflowState State { get; set; }
+
+        /// <summary>
         /// An enumerable object of reviewers that are to review the document
         /// </summary>
         public virtual ICollection<DgwmWorkflowReviewLine> ReviewerLines { get; set; }
@@ -114,8 +119,8 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         {
             var reviewLines = new List<DgwmWorkflowReviewLine>()
             {
-                (new DgwmWorkflowReviewLine(DgwmReviewerType.Originator, DgwmWorkflowState.Approved)),
-                (new DgwmWorkflowReviewLine(DgwmReviewerType.ActionOfficer, DgwmWorkflowState.Reviewing)),
+                (new DgwmWorkflowReviewLine(DgwmReviewerType.Originator, DgwmWorkflowReviewLineState.Approved)),
+                (new DgwmWorkflowReviewLine(DgwmReviewerType.ActionOfficer, DgwmWorkflowReviewLineState.Reviewing)),
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.StaffAssistant)),
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.Contributer)),
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.GroupSecretary)),

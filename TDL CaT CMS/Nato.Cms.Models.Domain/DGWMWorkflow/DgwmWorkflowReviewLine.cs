@@ -25,7 +25,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <summary>
         /// Current state of the Review Line
         /// </summary>
-        public DgwmWorkflowState State { get; private set; }
+        public DgwmWorkflowReviewLineState ReviewLineState { get; private set; }
 
         /// <summary>
         /// A list of comments against the Review Line
@@ -42,8 +42,8 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// </summary>
         /// <param name="reviewer">Reviewer of the review line</param>
         /// <param name="reviewerType">The type of reviewer that is reviewing the workflow</param>
-        /// <param name="state">The current state of the workflow</param>
-        public DgwmWorkflowReviewLine(DgwmReviewerType reviewerType, DgwmWorkflowState state = DgwmWorkflowState.PendingAction, User reviewer = null)
+        /// <param name="reviewLineState">The current state of the workflow</param>
+        public DgwmWorkflowReviewLine(DgwmReviewerType reviewerType, DgwmWorkflowReviewLineState reviewLineState = DgwmWorkflowReviewLineState.PendingAction, User reviewer = null)
         {
             if (reviewer == null)
             {
@@ -51,7 +51,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
             }
 
             ReviewerType = reviewerType;
-            State = state;
+            ReviewLineState = reviewLineState;
 
         }
 
