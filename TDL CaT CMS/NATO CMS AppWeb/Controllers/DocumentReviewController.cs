@@ -214,17 +214,6 @@ namespace Nato.Cms.App.Web.Controllers
             return viewModel;
         }
 
-        /// <summary>
-        /// Save the model for for a Dgwm Workflow
-        /// </summary>
-        /// <param name="viewModel">View model to save</param>
-        [HttpPost]
-        public void SaveModel(DgwmWorkflowProcessViewModel viewModel)
-        {
-            var workflowProcess = ConvertToDomainProcessModel(viewModel);
-            var repo = GetRepository<DgwmWorkflow>();
-            repo.Save(workflowProcess.Workflow);
-        }
 
         /// <summary>
         /// Increase a Review Line's order within a list of Review lines in a workflow
@@ -234,13 +223,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Partial view containing the updated list of review lines</returns>
         [ValidateAjaxAntiForgeryToken]
         [HttpPost]
-        public PartialViewResult IncreaseReviewLineOrder(int reviewLineId, int workflowId)
+        public PartialViewResult IncreaseReviewLineOrder(int reviewLineId, DgwmWorkflowProcessViewModel process)
         {
-            var workflow = GetRepository<DgwmWorkflow>().Get(workflowId);
-            var workflowProcess = new DgwmWorkflowProcess(workflow);
+            var workflowProcess = ConvertToDomainProcessModel(process);
             workflowProcess.IncreaseReviewLineOrder(reviewLineId);
-            GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
             var viewModel = ConvertToProcessViewModel(workflowProcess, true);
+            ModelState.Clear();
             return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
         }
 
@@ -252,13 +240,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Partial view containing the updated list of review lines</returns>
         [ValidateAjaxAntiForgeryToken]
         [HttpPost]
-        public PartialViewResult DecreaseReviewLineOrder(int reviewLineId, int workflowId)
+        public PartialViewResult DecreaseReviewLineOrder(int reviewLineId, DgwmWorkflowProcessViewModel process)
         {
-            var workflow = GetRepository<DgwmWorkflow>().Get(workflowId);
-            var workflowProcess = new DgwmWorkflowProcess(workflow);
+            var workflowProcess = ConvertToDomainProcessModel(process);
             workflowProcess.DecreaseReviewerOrder(reviewLineId);
-            GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
             var viewModel = ConvertToProcessViewModel(workflowProcess, true);
+            ModelState.Clear();
             return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
         }
 

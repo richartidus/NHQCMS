@@ -10,17 +10,17 @@
         @if (Model.EditReviewers)
         {
             if (Model.Order > 1)
-             {
-                 <a class="btn btn-primary pull-right" style="margin-left: 5px;" onclick="IncreaseActionLine(@Model.ReviewLineID)">
-                     <i class="fa fa-arrow-up"></i>
-                 </a>
-             }
+            {
+                <a class="btn btn-primary pull-right" style="margin-left: 5px;" onclick="IncreaseActionLine(@Model.ReviewLineID)">
+                    <i class="fa fa-arrow-up"></i>
+                </a>
+            }
             if (Model.Order < 12)
-             {
-                 <a class="btn btn-primary pull-right" onclick="DecreaseActionLine(@Model.ReviewLineID)">
-                     <i class="fa fa-arrow-down"></i>
-                 </a>
-             }
+            {
+                <a class="btn btn-primary pull-right" onclick="DecreaseActionLine(@Model.ReviewLineID)">
+                    <i class="fa fa-arrow-down"></i>
+                </a>
+            }
         }
     </td>
     <td>
@@ -30,15 +30,8 @@
         }
         else
         {
-            if (Model.ReviewerID != null && Model.ReviewerID != 0)
-            {
-                @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, new {@class = "form-control reviewer"})
-            }
-            else
-            {
-                 @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, string.Empty, new {@class = "form-control reviewer"})
-            }
-           
+
+            @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, string.Empty, new { @class = "form-control reviewer" })
         }
     </td>
     @if (!Model.EditReviewers)
@@ -48,11 +41,10 @@
         </td>
         <td></td>
         <td>
-            <input type="button" value="Edit" class="btn btn-primary"/>
+            <input type="button" value="Edit" class="btn btn-primary" />
         </td>
     }
-   
+
 </tr>
 
 
- 

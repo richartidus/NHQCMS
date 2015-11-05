@@ -74,12 +74,18 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <returns>Boolean value as to whether the user is the originator of the document.</returns>
         public bool UserIsOriginator(int workFlowId, User user)
         {
+            var userIsOriginator = false;
             var originatorUser =
                 m_unitOfWork.GetRepository<DgwmWorkflow>()
                     .Get(workFlowId)
                     .ReviewerLines
                     .FirstOrDefault(r => r.ReviewerType == DgwmReviewerType.Originator).Reviewer;
-            return originatorUser.Id == user.Id;
+
+            if (originatorUser != null)
+            {
+                userIsOriginator = originatorUser.Id == user.Id;
+            }
+            return userIsOriginator;
 
         }
     }
