@@ -172,7 +172,7 @@
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
-    <Compile Include="Models\NewDocumentViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewDocumentViewModel.cs" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
@@ -328,7 +328,7 @@
     <Compile Include="Models\MovementRecordChangeProposalViewModel.cs" />
     <Compile Include="Models\MovementRecordConfigurationItemViewModel.cs" />
     <Compile Include="Models\MovementRecordViewModel.cs" />
-    <Compile Include="Models\NewDocumentPartialViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewDocumentPartialViewRequest.cs" />
     <Compile Include="Models\FreeTextViewModel.cs" />
     <Compile Include="Models\MovementViewModel.cs" />
     <Compile Include="Models\MultiDocuemntComponentsViewModel.cs" />
@@ -340,7 +340,7 @@
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
     <Compile Include="Models\JsonContainer.cs" />
     <Compile Include="Models\HomeGroupLinkViewModel.cs" />
-    <Compile Include="Models\NewChangeProposalViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewChangeProposalViewModel.cs" />
     <Compile Include="Models\HeadingViewModel.cs" />
     <Compile Include="Models\MeetingDocumentViewModel.cs" />
     <Compile Include="Models\PaperSearchHitViewModel.cs" />
@@ -351,7 +351,7 @@
     <Compile Include="Models\RespondActionItemViewModel.cs" />
     <Compile Include="Models\StrikeThroughViewModel.cs" />
     <Compile Include="Models\NatoAgencyViewModel.cs" />
-    <Compile Include="Models\NewCapabilityTeamDocumentViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewCapabilityTeamDocumentViewModel.cs" />
     <Compile Include="Models\SubHeadingViewModel.cs" />
     <Compile Include="Models\RemoveGroupViewModel.cs" />
     <Compile Include="Models\SubmissionMeetingListViewModel.cs" />

@@ -4,7 +4,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.NewDocument
 {
     /// <summary>
     /// Base view model containing logic common to all view models used in the generation of new documents

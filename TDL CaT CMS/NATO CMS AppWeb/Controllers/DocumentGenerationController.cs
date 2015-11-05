@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -643,22 +644,22 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [RequireUserInGroup("GroupId")]
-        public ActionResult NewDocumentPartial(NewDocumentPartialViewModel model)
+        public ActionResult NewDocumentPartial(NewDocumentPartialViewRequest request)
         {
             var result = default(ActionResult);
 
-            var documentType = GetRepository<DocumentType>().Get(model.DocumentTypeId);
+            var documentType = GetRepository<DocumentType>().Get(request.DocumentTypeId);
 
             switch (documentType.Name)
             {
                 case "Working Paper":
-                    result = NewWorkingPaper(model.GroupId);
+                    result = NewWorkingPaper(request.GroupId);
                     break;
                 case "Information Paper":
-                    result = NewInformationPaper(model.GroupId);
+                    result = NewInformationPaper(request.GroupId);
                     break;
                 case "Change Proposal":
-                    result = NewChangeProposal(model.GroupId);
+                    result = NewChangeProposal(request.GroupId);
                     break;
             }
 

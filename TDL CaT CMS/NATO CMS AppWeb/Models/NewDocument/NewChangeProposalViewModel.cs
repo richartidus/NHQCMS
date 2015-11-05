@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.NewDocument
 {
     /// <summary>
     /// View model used on the NewWorkingPaper view.

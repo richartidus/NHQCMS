@@ -2,6 +2,7 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
@@ -160,23 +161,15 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
 
-            var releasabilityHelper = new ReleasabilityHelper(m_currentUser, GetRepository<Releasability>());
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
-            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
-            {
-                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), m_currentUser.Nationality)
-            };
             var populatedModel = new NewChangeProposalViewModel
             {
-                Classifications = GetClassificationsSelectList(),
-                Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
-                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
-                OriginatorsChoice = originatorsChoiceViewModelModal,
                 GroupId = group.Id,
                 GroupName = group.Name,
                 ExistingMultiLinkNumbers = GetExistingMultiLinkNumbersSelectList(),
                 ConfigurationItems = GetConfigurationItemsSelectList(group.Id)
             };
+
+            PopulateNewDocumentViewModelProperties(populatedModel);
 
             return populatedModel;
         }

@@ -1,10 +1,6 @@
-using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Web.Mvc;
-using Nato.Cms.App.Web.Models.Releasabilities;
-using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.NewDocument
 {
 
     /// <summary>
