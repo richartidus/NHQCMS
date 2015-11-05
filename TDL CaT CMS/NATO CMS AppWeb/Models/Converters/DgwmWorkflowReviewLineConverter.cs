@@ -53,7 +53,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                 State = domainModel.State,
                 Order = domainModel.Order,
                 ReviewerType = domainModel.ReviewerType,
-                ReviewerName = "John Doe",
+                ReviewerName = domainModel.Reviewer == null ? "" : UserHelper.GetFullUserName(domainModel.Reviewer),
                 ReviewerID = (domainModel.Reviewer != null) ? domainModel.Reviewer.Id : 0,
                 EditReviewers = false,
                 Reviewers =  new SelectList(users.OrderBy(u => u.FullName), "Id", "Fullname")
