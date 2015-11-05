@@ -172,6 +172,8 @@
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
+    <Compile Include="Models\NewDocumentViewModel.cs" />
+    <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
     <Compile Include="Controllers\MovementRecordController.cs" />
@@ -349,7 +351,7 @@
     <Compile Include="Models\RespondActionItemViewModel.cs" />
     <Compile Include="Models\StrikeThroughViewModel.cs" />
     <Compile Include="Models\NatoAgencyViewModel.cs" />
-    <Compile Include="Models\NewWorkingInformationPaperViewModel.cs" />
+    <Compile Include="Models\NewCapabilityTeamDocumentViewModel.cs" />
     <Compile Include="Models\SubHeadingViewModel.cs" />
     <Compile Include="Models\RemoveGroupViewModel.cs" />
     <Compile Include="Models\SubmissionMeetingListViewModel.cs" />
@@ -436,6 +438,7 @@
     <Compile Include="Ninject\ProfileServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MembershipServiceDependancyResolver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ViewConfigurationFactories\ViewConfiguration.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

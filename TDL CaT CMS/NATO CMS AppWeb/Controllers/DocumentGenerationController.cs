@@ -158,7 +158,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>FileStream containing the generated document or a view on error.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult NewWorkingPaper(NewWorkingInformationPaperViewModel model)
+        public ActionResult NewWorkingPaper(NewCapabilityTeamDocumentViewModel model)
         {
             var targetGroup = GetRepository<Group>().Get(model.GroupId);
             RequireCurrentUserHasGroupPermission(targetGroup, Permission.DocumentsCreateDraftDocuments);
@@ -276,7 +276,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult NewInformationPaper(NewWorkingInformationPaperViewModel model)
+        public ActionResult NewInformationPaper(NewCapabilityTeamDocumentViewModel model)
         {
             var targetGroup = GetRepository<Group>().Get(model.GroupId);
             RequireCurrentUserHasGroupPermission(targetGroup, Permission.DocumentsCreateDraftDocuments);
@@ -559,9 +559,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId">The ID of the group the view is for.</param>
         /// <param name="documentType">The type of document the model is for.</param>
         /// <returns>View model with data populated.</returns>
-        private NewWorkingInformationPaperViewModel PopulateNewWorkingInformationPaperViewModel(int groupId, PaperDocumentType documentType)
+        private NewCapabilityTeamDocumentViewModel PopulateNewWorkingInformationPaperViewModel(int groupId, PaperDocumentType documentType)
         {
-            var model = new NewWorkingInformationPaperViewModel
+            var model = new NewCapabilityTeamDocumentViewModel
             {
                 GroupId = groupId
             };
@@ -575,8 +575,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Existing view model to populate.</param>
         /// <param name="documentType">The type of document the model is for.</param>
         /// <returns>View model with data populated.</returns>
-        private NewWorkingInformationPaperViewModel PopulateNewWorkingInformationPaperViewModel
-            (NewWorkingInformationPaperViewModel model, PaperDocumentType documentType)
+        private NewCapabilityTeamDocumentViewModel PopulateNewWorkingInformationPaperViewModel
+            (NewCapabilityTeamDocumentViewModel model, PaperDocumentType documentType)
         {
             var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
 
@@ -596,7 +596,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .SetMeeting(currentMeeting)
                 .SetOriginator(currentUser.GetParticipatingEntity());
 
-            var populatedModel = new NewWorkingInformationPaperViewModel
+            var populatedModel = new NewCapabilityTeamDocumentViewModel
             {
                 Classifications = GetClassificationsSelectList(),
                 Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
