@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Models.Converters
 
         private UnitOfWork m_unitOfWork;
         /// <summary>
-        /// Constructer for the Convert, passing in a unit of work for accessing repositories
+        /// Constructor for the Convert, passing in a unit of work for accessing repositories
         /// </summary>
         /// <param name="unitOfWork">Unit of work to access repositories</param>
         public DgwmWorkflowProcessConverter(UnitOfWork unitOfWork)
@@ -38,12 +38,6 @@ namespace Nato.Cms.App.Web.Models.Converters
         public DgwmWorkflowProcessViewModel ToViewModel(DgwmWorkflowProcess domainModel)
         {
             var converter = new DgwmWorkflowReviewLineConverter(m_unitOfWork);
-            var users = m_unitOfWork.GetRepository<User>().Get()
-                  .Select(u => new
-            {
-                FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
-                Id = u.Id
-            });;
             var viewModel = new DgwmWorkflowProcessViewModel()
             {
                 WorkFlowId = domainModel.Workflow.Id,
