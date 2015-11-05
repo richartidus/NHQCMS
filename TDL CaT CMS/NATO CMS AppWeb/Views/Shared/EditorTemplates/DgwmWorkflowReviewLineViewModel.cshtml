@@ -27,7 +27,15 @@
         }
         else
         {
-            @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, string.Empty, new {@class = "form-control reviewer"})
+            if (Model.ReviewerID != null && Model.ReviewerID != 0)
+            {
+                @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, new {@class = "form-control reviewer"})
+            }
+            else
+            {
+                 @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, string.Empty, new {@class = "form-control reviewer"})
+            }
+           
         }
     </td>
     @if (!Model.EditReviewers)
