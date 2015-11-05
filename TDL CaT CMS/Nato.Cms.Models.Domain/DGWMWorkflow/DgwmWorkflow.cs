@@ -101,7 +101,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
             var reviewLine = ReviewerLines.FirstOrDefault(l => l.Id == reviewLineId);
             if (reviewLine != null)
             {
-                if (reviewLine.Order < ReviewerLines.Count - 1)
+                if (reviewLine.Order < ReviewerLines.Count)
                 {
                     var reviewLineToSwap = ReviewerLines.FirstOrDefault(l => l.Order == reviewLine.Order + 1);
                     if (reviewLineToSwap != null)
