@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Data.Entity.Core;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
@@ -65,8 +66,8 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                ViewBag["Title"] = "Error";
-                ViewBag["ErrorMessage"] = "Error occured retrieving document.";
+                ViewData["Title"] = "Error";
+                ViewData["ErrorMessage"] = "Error occured retrieving document.";
                 returnResult = View("ErrorAlert");
             }
 
@@ -84,7 +85,7 @@ namespace Nato.Cms.App.Web.Controllers
             var document = GetRepository<ImsDocument>().Get(id);
             var newWorkflow = new DgwmWorkflowProcess(document);
             GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
-            return RedirectToAction("ConfirmReviewLines", new {id = newWorkflow.Workflow.Id});
+            return RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
         }
 
         /// <summary>
@@ -110,11 +111,23 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult ConfirmReviewLines(DgwmWorkflowProcessViewModel viewModel)
         {
+            var returnResult = default(ActionResult);
             var domainModel = ConvertToDomainProcessModel(viewModel);
-                var repo = GetRepository<DgwmWorkflow>();
+            var repo = GetRepository<DgwmWorkflow>();
+            try
+            {
                 repo.Save(domainModel.Workflow);
-            viewModel = ConvertToProcessViewModel(domainModel, true);
-            return View(viewModel);
+                viewModel = ConvertToProcessViewModel(domainModel, false);
+                returnResult = View("Manage", viewModel);
+            }
+            catch (EntityException ex)
+            {
+                Logger.Log(ex.Message,LogEntry.LogType.Error);
+                viewModel = ConvertToProcessViewModel(domainModel, true);
+                returnResult = View(viewModel);
+            }
+
+            return returnResult;
         }
 
         /// <summary>
@@ -174,7 +187,7 @@ namespace Nato.Cms.App.Web.Controllers
             workflowProcess.IncreaseReviewLineOrder(reviewLineId);
             GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
             var viewModel = ConvertToProcessViewModel(workflowProcess, true);
-            return PartialView("DisplayTemplates/_EditReviewLines",viewModel);
+            return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
         }
 
         /// <summary>
