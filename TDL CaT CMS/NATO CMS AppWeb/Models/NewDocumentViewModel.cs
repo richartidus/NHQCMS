@@ -9,7 +9,7 @@ namespace Nato.Cms.App.Web.Models
     /// <summary>
     /// Base view model containing logic common to all view models used in the generation of new documents
     /// </summary>
-    public class NewDocumentViewModelBase
+    public class NewDocumentViewModel
     {
         private string m_title = string.Empty;
 
@@ -80,7 +80,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Constructor
         /// </summary>
-        protected NewDocumentViewModelBase()
+        protected NewDocumentViewModel()
         {
             //Start create template as true.
             CreateTemplate = true;
