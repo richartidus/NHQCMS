@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Models.Converters
             var viewModel = new DgwmWorkflowReviewLineViewModel()
             {
                 ReviewLineID = domainModel.Id,
-                State = domainModel.State,
+                ReviewLineState = domainModel.ReviewLineState,
                 Order = domainModel.Order,
                 ReviewerType = domainModel.ReviewerType,
                 ReviewerName = domainModel.Reviewer == null ? "" : UserHelper.GetFullUserName(domainModel.Reviewer),

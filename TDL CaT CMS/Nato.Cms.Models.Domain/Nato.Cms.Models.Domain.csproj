@@ -103,8 +103,9 @@
     <Compile Include="ConfigurationItem.cs" />
     <Compile Include="ConfigurationItemEdition.cs" />
     <Compile Include="DocumentType.cs" />
-    <Compile Include="Enums\DgwmWorkflowState.cs" />
+    <Compile Include="Enums\DgwmWorkflowReviewLineState.cs" />
     <Compile Include="Enums\DgwmReviewerType.cs" />
+    <Compile Include="Enums\DgwmWorkflowState.cs" />
     <Compile Include="Enums\GlobalRole.cs" />
     <Compile Include="Enums\MeetingStatus.cs" />
     <Compile Include="Enums\Permission.cs" />

@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Models
 
         public  DgwmReviewerType ReviewerType { get; set; }
 
-        public DgwmWorkflowState State { get; set; }
+        public DgwmWorkflowReviewLineState ReviewLineState { get; set; }
 
         public SelectList Reviewers { get; set; }
 

@@ -4,7 +4,7 @@
 @Html.HiddenFor(m => m.ReviewLineID)
 <tr>
     @Html.HiddenFor(m => m.Order)
-    @Html.HiddenFor(m => m.State)
+    @Html.HiddenFor(m => m.ReviewLineState)
     <td>
         @Html.DisplayFor(m => m.ReviewerType)
         @if (Model.EditReviewers)
@@ -44,7 +44,7 @@
     @if (!Model.EditReviewers)
     {
         <td>
-            @Html.DisplayFor(m => m.State)
+            @Html.DisplayFor(m => m.ReviewLineState)
         </td>
         <td></td>
         <td>
