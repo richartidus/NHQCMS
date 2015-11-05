@@ -46,10 +46,10 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <summary>
         /// Decrease the order of a Review Line
         /// </summary>
-        /// <param name="reviewerId">The Id of the review line to decrease order for</param>
-        public void DecreaseReviewerOrder(int reviewerId)
+        /// <param name="reviewLineId">The Id of the review line to decrease order for</param>
+        public void DecreaseReviewerOrder(int reviewLineId)
         {
-            throw new NotImplementedException();
+            Workflow.DecreaseReviewerOrder(reviewLineId);
         }
 
         /// <summary>

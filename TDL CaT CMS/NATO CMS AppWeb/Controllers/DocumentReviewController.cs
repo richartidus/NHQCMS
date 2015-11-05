@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Common.Logging;
@@ -147,11 +148,24 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Save the model for for a Dgwm Workflow
+        /// </summary>
+        /// <param name="viewModel">View model to save</param>
+        [HttpPost]
+        public void SaveModel(DgwmWorkflowProcessViewModel viewModel)
+        {
+            var workflowProcess = ConvertToDomainProcessModel(viewModel);
+            var repo = GetRepository<DgwmWorkflow>();
+            repo.Save(workflowProcess.Workflow);
+        }
+
+        /// <summary>
         /// Increase a Review Line's order within a list of Review lines in a workflow
         /// </summary>
         /// <param name="reviewLineId">The Id of the review line to increase order for</param>
         /// <param name="workflowId">The workflow that the review line is included within</param>
         /// <returns>Partial view containing the updated list of review lines</returns>
+        [ValidateAjaxAntiForgeryToken]
         [HttpPost]
         public PartialViewResult IncreaseReviewLineOrder(int reviewLineId, int workflowId)
         {
@@ -161,6 +175,24 @@ namespace Nato.Cms.App.Web.Controllers
             GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
             var viewModel = ConvertToProcessViewModel(workflowProcess, true);
             return PartialView("DisplayTemplates/_EditReviewLines",viewModel);
+        }
+
+        /// <summary>
+        /// Decrease a Review Line's order within a list of Review Lines in a workflow
+        /// </summary>
+        /// <param name="reviewLineId">The id of the review line to increase order for</param>
+        /// <param name="workflowId">The workflow that the review line is included within</param>
+        /// <returns>Partial view containing the updated list of review lines</returns>
+        [ValidateAjaxAntiForgeryToken]
+        [HttpPost]
+        public PartialViewResult DecreaseReviewLineOrder(int reviewLineId, int workflowId)
+        {
+            var workflow = GetRepository<DgwmWorkflow>().Get(workflowId);
+            var workflowProcess = new DgwmWorkflowProcess(workflow);
+            workflowProcess.DecreaseReviewerOrder(reviewLineId);
+            GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
+            var viewModel = ConvertToProcessViewModel(workflowProcess, true);
+            return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
         }
 
         /// <summary>

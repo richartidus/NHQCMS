@@ -68,7 +68,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <returns>A list of view models, derived from a list of domain models</returns>
         public IEnumerable<DgwmWorkflowReviewLineViewModel> ToViewModels(IEnumerable<DgwmWorkflowReviewLine> domainModels)
         {
-            return domainModels.Select(ToViewModel).ToList();
+            return domainModels.Select(ToViewModel).OrderBy(l => l.Order).ToList();
         }
 
         /// <summary>

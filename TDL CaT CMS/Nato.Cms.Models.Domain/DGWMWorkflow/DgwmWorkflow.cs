@@ -58,7 +58,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
             var reviewLine = ReviewerLines.FirstOrDefault(l => l.Id == reviewLineId);
             if (reviewLine != null)
             {
-                if (reviewLine.Order > 0)
+                if (reviewLine.Order > 1)
                 {
                     var reviewLineToSwap = ReviewerLines.FirstOrDefault(l => l.Order == reviewLine.Order - 1);
                     if (reviewLineToSwap != null)
@@ -93,7 +93,18 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <param name="reviewLineId">Id of the user to lower order for</param>
         public void DecreaseReviewerOrder(int reviewLineId)
         {
-            throw new NotImplementedException();
+            var reviewLine = ReviewerLines.FirstOrDefault(l => l.Id == reviewLineId);
+            if (reviewLine != null)
+            {
+                if (reviewLine.Order < ReviewerLines.Count - 1)
+                {
+                    var reviewLineToSwap = ReviewerLines.FirstOrDefault(l => l.Order == reviewLine.Order + 1);
+                    if (reviewLineToSwap != null)
+                    {
+                        ExchangeOrder(reviewLine, reviewLineToSwap);
+                    }
+                }
+            }
         }
 
         /// <summary>
