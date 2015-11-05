@@ -121,7 +121,7 @@ namespace Nato.Cms.App.Web.Controllers
                 && type.GroupTypeSubmissibleTo == @group.GroupType)
                 .OrderBy(type => type.Name);
         }
-      
+
         /// <summary>
         /// Handles a request to create a new working paper document.
         /// </summary>
@@ -177,7 +177,12 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model, GetRepository<PaperDocumentType>().GetWorkingPaperType()));
+                result =
+                    GetNewDocumentPartial(new NewDocumentPartialViewRequest()
+                    {
+                        DocumentTypeId = GetRepository<PaperDocumentType>().GetWorkingPaperType().Id,
+                        GroupId = model.GroupId
+                    });
             }
 
             return result;
@@ -264,7 +269,12 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model, GetRepository<PaperDocumentType>().GetInformationPaperType()));
+                result =
+                    GetNewDocumentPartial(new NewDocumentPartialViewRequest()
+                    {
+                        DocumentTypeId = GetRepository<PaperDocumentType>().GetInformationPaperType().Id,
+                        GroupId = model.GroupId
+                    });
             }
 
             return result;
@@ -350,43 +360,17 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                result = View("_NewChangeProposalPartial", PopulateNewChangeProposalViewModel(model));
+                result = GetNewDocumentPartial(new NewDocumentPartialViewRequest()
+                {
+                    DocumentTypeId = GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType().Id,
+                    GroupId = model.GroupId
+
+                });
+
             }
 
             return result;
 
-        }
-
-        private NewChangeProposalViewModel PopulateNewChangeProposalViewModel(NewChangeProposalViewModel model)
-        {
-            var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
-
-            var currentMeeting = group.CurrentMeeting;
-
-            if (currentMeeting == null)
-            {
-                throw new NoCurrentMeetingException("There is no current meeting for the group.");
-            }
-
-            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
-            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
-            {
-                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
-            };
-            var populatedModel = new NewChangeProposalViewModel
-            {
-                Classifications = GetClassificationsSelectList(),
-                Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
-                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
-                OriginatorsChoice = originatorsChoiceViewModelModal,
-                GroupId = group.Id,
-                GroupName = group.Name,
-                ExistingMultiLinkNumbers = GetExistingMultiLinkNumbersSelectList(),
-                ConfigurationItems = GetConfigurationItemsSelectList(group.Id)
-            };
-
-            return populatedModel;
         }
 
         /// <summary>
@@ -412,85 +396,6 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return Json(jsonContainer);
-        }
-
-        /// <summary>
-        /// Gets a SelectList of configuration items ordered by name.
-        /// </summary>
-        /// <param name="groupId">The ID of the group the configuration items belong to.</param>
-        /// <returns>SelectList of configuration items ordered by name.</returns>
-        private SelectList GetConfigurationItemsSelectList(int groupId)
-        {
-            var configurationItems = GetRepository<ConfigurationItem>()
-                .Get(configurationItem => configurationItem.Group.Id == groupId);
-
-            var configurationItemsList = new SelectList(
-                configurationItems.OrderBy(configurationItem => configurationItem.Name),
-                "Id", "Name");
-            return configurationItemsList;
-        }
-
-        /// <summary>
-        /// Gets a SelectList of existing multi link numbers ordered by number.
-        /// </summary>
-        /// <returns>SelectList of existing ML numbers ordered by number.</returns>
-        private SelectList GetExistingMultiLinkNumbersSelectList()
-        {
-            var existingMlList = new SelectList(GetRepository<MultiDocumentGroup>().Get()
-                .OrderByDescending(multiDocumentGroup => multiDocumentGroup.Number), "Id", "Number");
-            return existingMlList;
-        }
-
-        /// <summary>
-        /// Populates the NewWorkingPaperViewModel with data needed by the view.
-        /// </summary>
-        /// <param name="model">Existing view model to populate.</param>
-        /// <param name="documentType">The type of document the model is for.</param>
-        /// <returns>View model with data populated.</returns>
-        private NewCapabilityTeamDocumentViewModel PopulateNewWorkingInformationPaperViewModel
-            (NewCapabilityTeamDocumentViewModel model, PaperDocumentType documentType)
-        {
-            var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
-
-            var currentUser = GetCurrentUser().CmsUser;
-
-            var currentMeeting = group.CurrentMeeting;
-
-            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
-            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
-            {
-                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
-            };
-
-            var paperNumberGenerator = new PaperNumberGenerator(UnitOfWork);
-            paperNumberGenerator.SetPaperType(documentType)
-                .SetMeeting(currentMeeting)
-                .SetOriginator(currentUser.GetParticipatingEntity());
-
-            var populatedModel = new NewPaperViewModel()
-            {
-                Classifications = GetClassificationsSelectList(),
-                Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
-                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
-                OriginatorsChoice = originatorsChoiceViewModelModal,
-                GroupId = group.Id,
-                GroupName = group.Name,
-                DocumentNumberPrefix = string.Format("{0}-", paperNumberGenerator.GetNumber())
-            };
-
-            return populatedModel;
-        }
-
-        /// <summary>
-        /// Gets a SelectList of classifications ordered by name.
-        /// </summary>
-        /// <returns>SelectList of classifications ordered by name.</returns>
-        private SelectList GetClassificationsSelectList()
-        {
-            var classificationsList = new SelectList(GetRepository<Classification>().Get()
-                .OrderBy(classification => classification.Name), "Id", "Name");
-            return classificationsList;
         }
 
         /// <summary>
