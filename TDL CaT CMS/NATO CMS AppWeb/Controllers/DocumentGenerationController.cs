@@ -419,16 +419,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="groupId">The ID of the group the configuration items belong to.</param>
         /// <returns>SelectList of configuration items ordered by name.</returns>
-        private SelectList GetConfigurationItemsSelectList(int groupId, MultiDocumentGroup multiDocumentGroup = null)
+        private SelectList GetConfigurationItemsSelectList(int groupId)
         {
             var configurationItems = GetRepository<ConfigurationItem>()
                 .Get(configurationItem => configurationItem.Group.Id == groupId);
-
-            if (multiDocumentGroup != null)
-            {
-                var existingConfigurationItems = multiDocumentGroup.ChangeProposals.Select(cp => cp.ConfigurationItem).ToList();
-                configurationItems = configurationItems.Except(existingConfigurationItems);
-            }
 
             var configurationItemsList = new SelectList(
                 configurationItems.OrderBy(configurationItem => configurationItem.Name),
