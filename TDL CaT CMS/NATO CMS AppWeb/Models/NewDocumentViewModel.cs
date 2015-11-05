@@ -80,7 +80,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Constructor
         /// </summary>
-        public NewDocumentViewModelBase()
+        protected NewDocumentViewModelBase()
         {
             //Start create template as true.
             CreateTemplate = true;
