@@ -3,23 +3,22 @@
 @using Nato.Cms.Models.Domain.Enums;
 @Html.HiddenFor(m => m.ReviewLineID)
 <tr>
+    @Html.HiddenFor(m => m.Order)
     @Html.HiddenFor(m => m.State)
     <td>
-        @Html.HiddenFor(m => m.Order)
-        @if (Model.EditReviewers)
-        {
-            if (Model.Order > 1)
-            {
-                <input type="button" value="Up" class="btn btn-primary " onclick="IncreaseActionLine(@Model.ReviewLineID)"/>
-            }
-            if (Model.Order < 12)
-            {
-                <input type="button" value="Down" class="btn btn-primary" onclick="DecreaseActionLine(@Model.ReviewLineID)"/>
-            }
-        }
-    </td>
-    <td>
         @Html.DisplayFor(m => m.ReviewerType)
+        @if (Model.Order > 1)
+        {
+            <a class="btn btn-primary pull-right" style="margin-left: 5px;" onclick="IncreaseActionLine(@Model.ReviewLineID)">
+                <i class="fa fa-arrow-up"></i>
+            </a>
+        }
+        @if (Model.Order < 12)
+        {
+            <a class="btn btn-primary pull-right" onclick="DecreaseActionLine(@Model.ReviewLineID)">
+                <i class="fa fa-arrow-down"></i>
+            </a>
+        }
     </td>
     <td>
         @if (!Model.EditReviewers)

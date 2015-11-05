@@ -5,7 +5,7 @@
 
 <h2>@ViewBag.Title</h2>
 
-@using (Html.BeginForm("ConfirmReviewLines","DocumentReview",FormMethod.Post,new {@Id = "editReviewLinesForm"}))
+@using (Html.BeginForm("ConfirmReviewLines", "DocumentReview", FormMethod.Post, new { @Id = "editReviewLinesForm" }))
 {
     @Html.HiddenFor(m => m.WorkFlowId)
     @Html.AntiForgeryToken()
@@ -16,6 +16,10 @@
 }
 
 <script>
+
+    $((function() {
+        AssignEventHandlers();
+    }));
     //Ajax call to the IncreaseActionLine method, increases the order of
     //The action line
     function IncreaseActionLine(id) {
@@ -26,43 +30,47 @@
                 url: '@Url.Action("IncreaseReviewLineOrder", "DocumentReview")',
                 dataType: 'html',
                 data: { reviewLineId: id, workflowId: '@Model.WorkFlowId' },
-                success: function(response) {
+                success: function (response) {
                     $("#reviewLines").html(response);
-                },
+                    AssignEventHandlers();
+                }
             });
         }
     };
 
     ///When a drop down's index is changed, Save the model.
-    $(".reviewer").change(function() {
-        SaveModel();
-    });
+    function AssignEventHandlers() {
+        $(".reviewer").on('change', (function () {
+            SaveModel();
+        }));
+    }
 
     ///Save the model, via the form data
     function SaveModel() {
         var serialisedForm = $("#editReviewLinesForm").serialize();
         if (serialisedForm) {
-            $.ajax({   
+            $.ajax({
                 type: "POST",
                 url: '@Url.Action("SaveModel", "DocumentReview")',
                 data: serialisedForm
-        });
+            });
         }
-};
+    };
 
-        //Ajax call to the DecreaseActionLine method, decreases the order of the
-        //Action line
-        function DecreaseActionLine(id) {
-            if (id) {
-                $.ajax({
-                    type: "POST",
-                    url: '@Url.Action("DecreaseReviewLineOrder", "DocumentReview")',
-                    dataType: 'html',
-                    data: { reviewLineId: id, workflowId: '@Model.WorkFlowId' },
-                    success: function(response) {
-                        $("#reviewLines").html(response);
-                    },
-                });
-            }
-        };
+    //Ajax call to the DecreaseActionLine method, decreases the order of the
+    //Action line
+    function DecreaseActionLine(id) {
+        if (id) {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("DecreaseReviewLineOrder", "DocumentReview")',
+                dataType: 'html',
+                data: { reviewLineId: id, workflowId: '@Model.WorkFlowId' },
+                success: function (response) {
+                    $("#reviewLines").html(response);
+                    AssignEventHandlers();
+                },
+            });
+        }
+    };
 </script>
