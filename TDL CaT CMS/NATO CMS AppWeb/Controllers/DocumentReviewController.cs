@@ -154,6 +154,20 @@ namespace Nato.Cms.App.Web.Controllers
 
             return returnResult;
         }
+
+        /// <summary>
+        /// Post action for the editing of review lines. User will be 
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <returns></returns>
+        [ValidateAntiForgeryToken]
+        [HttpPost]
+        public ActionResult EditReviewLines(DgwmWorkflowProcessViewModel viewModel)
+        {
+            var returnResult = SaveViewModel(viewModel,"Manage","EditReviewLines");
+            return returnResult;
+        }
+
         /// <summary>
         /// Post action for confirming review lines. User will be navigated to the Manage view upon
         /// confirmation of the review lines
@@ -164,6 +178,17 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult ConfirmReviewLines(DgwmWorkflowProcessViewModel viewModel)
         {
+            var returnResult = SaveViewModel(viewModel,"Manage","ConfirmReviewLines");
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Save a view model and return the relevant view
+        /// </summary>
+        /// <param name="viewModel">View model to save into the database</param>
+        /// <returns>Relevant view, depending on the success of the save operation</returns>
+        private ActionResult SaveViewModel(DgwmWorkflowProcessViewModel viewModel, string returnAction, string originatorAction)
+        {
             var returnResult = default(ActionResult);
             var domainModel = ConvertToDomainProcessModel(viewModel);
             var repo = GetRepository<DgwmWorkflow>();
@@ -171,13 +196,13 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 repo.Save(domainModel.Workflow);
                 viewModel = ConvertToProcessViewModel(domainModel, false);
-                returnResult = View("Manage", viewModel);
+                returnResult = View(returnAction, viewModel);
             }
             catch (EntityException ex)
             {
-                Logger.Log(ex.Message,LogEntry.LogType.Error);
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
                 viewModel = ConvertToProcessViewModel(domainModel, true);
-                returnResult = View(viewModel);
+                returnResult = View(originatorAction,viewModel);
             }
 
             return returnResult;
