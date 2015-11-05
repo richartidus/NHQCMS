@@ -4,6 +4,7 @@ using System.Data.Entity.Core;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Microsoft.IdentityModel.Protocols.WSTrust;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
@@ -17,6 +18,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -66,8 +68,8 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                ViewData["Title"] = "Error";
-                ViewData["ErrorMessage"] = "Error occured retrieving document.";
+                ViewData["ErrorTitle"] = "Error";
+                ViewData["ErrorMessage"] = "Error occured retrieving workflow for the document.";
                 returnResult = View("ErrorAlert");
             }
 
@@ -82,10 +84,36 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Start(int id)
         {
-            var document = GetRepository<ImsDocument>().Get(id);
-            var newWorkflow = new DgwmWorkflowProcess(document);
-            GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
-            return RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
+            var returnResult = default(ActionResult);
+            try
+            {
+                var document = GetRepository<ImsDocument>().Get(id);
+                if (!DocumentHasWorfkflow(document.Id))
+                {
+                    var newWorkflow = new DgwmWorkflowProcess(document);
+                    GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
+                    returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
+                }
+                else
+                {
+                    var workflowId =
+                        GetRepository<DgwmWorkflow>()
+                            .Get(w => w.Document.Id == document.Id && w.State == DgwmWorkflowState.UnderReview)
+                            .FirstOrDefault()
+                            .Id;
+                    returnResult = RedirectToAction("Manage", new { id = workflowId });
+                }
+
+            }
+            catch (EntityNotFoundException)
+            {
+                ViewData["ErrorTitle"] = "Document Not Found";
+                ViewData["ErrorMessage"] = "The requested document could not be found or does not exist.";
+                returnResult = View("ErrorAlert");
+            }
+
+           
+            return returnResult;
         }
 
         /// <summary>
@@ -218,6 +246,17 @@ namespace Nato.Cms.App.Web.Controllers
             var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
             var domainModel = converter.ToDomainModel(viewModel);
             return domainModel;
+        }
+
+        /// <summary>
+        /// Return a boolean value as to whether a document has an in-progress workflow
+        /// </summary>
+        /// <param name="documentId">Document Id to process whether or not has a workflow that is not closed</param>
+        /// <returns>Boolean value as to whether a document has a workflow that is in progress</returns>
+        private bool DocumentHasWorfkflow(int documentId)
+        {
+            var workflow = GetRepository<DgwmWorkflow>().Get(w => w.Document.Id == documentId).FirstOrDefault();
+            return workflow != null && workflow.State != DgwmWorkflowState.Closed;
         }
     }
 }
