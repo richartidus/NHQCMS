@@ -25,12 +25,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly UnitOfWork m_unitOfWork;
         private readonly ChangeProposalNumberBuilder m_proposalNumberBuilder;
         private DocumentModel m_documentModel;
-        private readonly CollaborationMailSender m_collaborationMailBuilder;
+        private readonly CollaborationMailSender m_collaborationMailSender;
         private ILogger m_logger;
 
         public DocumentsService(UnitOfWork unitOfWork, INotificationService notificationService, ILogger logger)
         {
-            m_collaborationMailBuilder = new CollaborationMailSender(notificationService);
+            m_collaborationMailSender = new CollaborationMailSender(notificationService);
             m_unitOfWork = unitOfWork;
             m_proposalNumberBuilder = new ChangeProposalNumberBuilder(unitOfWork);
             m_logger = logger;
@@ -339,7 +339,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     documentCollaboration.Revision.SetToDraft();
                     documentCollaboration.EndDate = DateTime.UtcNow;
                     collaborationRepository.Save(documentCollaboration);
-                    m_collaborationMailBuilder
+                    m_collaborationMailSender
                         .SetDocumentCollaboration(documentCollaboration)
                         .SetReason(reason)
                         .Send();
@@ -356,11 +356,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Send a message to a collaborator that the originator wishes to end the collaboration
         /// </summary>
-        public void NotifyIntensionToStopCollabotation(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason)
+        public void NotifyIntensionToStopCollabotation(
+            DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User userCheckedOutTo)
         {
-            m_collaborationMailBuilder
+            m_collaborationMailSender
                 .SetDocumentCollaboration(documentCollaboration)
                 .SetReason(reason)
+                .SetCheckedOutUser(userCheckedOutTo)
                 .Send();
         }
 
@@ -404,7 +406,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 try
                 {
                     collaborationRepository.Save(collaboration);
-                    m_collaborationMailBuilder
+                    m_collaborationMailSender
                         .SetDocumentCollaboration(collaboration)
                         .SetReason(CollaborationChangeReason.NewCollaboration)
                         .Send();

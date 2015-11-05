@@ -2,6 +2,7 @@ using System;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using Nato.Cms.Common.Helpers;
+using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Models.Domain;
 
@@ -43,6 +44,11 @@ namespace Nato.Cms.Domain.Services
         private readonly INotificationService m_notificationService;
 
         /// <summary>
+        /// Holds the user that has <see cref="m_documentCollaboration"/> checked out
+        /// </summary>
+        private User m_CheckOutUser;
+
+        /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="notificationService">Build with <see cref="INotificationService"/> to enable sending notifications</param>
@@ -56,16 +62,19 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         public void Send()
         {
-            if (m_changeReason == CollaborationChangeReason.OriginatorWantsToStopCollaboration)
+            if (m_CheckOutUser != null)
             {
-
+                SendNotification(m_CheckOutUser);
+            }
+            else
+            {
+                foreach (var collaborator in m_documentCollaboration.Collaborators)
+                {
+                   m_collaborator = collaborator;
+                  SendNotification(collaborator.User);
+                }
             }
 
-            foreach (var collaborator in m_documentCollaboration.Collaborators)
-            {
-                m_collaborator = collaborator;
-                SendNotification(collaborator.User);
-            }
             ResetBuilder();
         }
 
@@ -100,11 +109,12 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         private void ResetBuilder()
         {
-            m_notificationMessage = default(string);
-            m_documentCollaboration = default(DocumentCollaboration);
+            m_notificationMessage     = default(string);
+            m_documentCollaboration   = default(DocumentCollaboration);
             m_changeReasonDisplayName = default(string);
-            m_changeReason = default(CollaborationChangeReason);
-            m_collaborator = default(Collaborator);
+            m_changeReason            = default(CollaborationChangeReason);
+            m_collaborator            = default(Collaborator);
+            m_CheckOutUser            = default(User);
         }
 
         /// <summary>
@@ -115,7 +125,7 @@ namespace Nato.Cms.Domain.Services
         public CollaborationMailSender SetReason(CollaborationChangeReason changeReason)
         {
             m_changeReasonDisplayName = EnumHelper.GetValueDisplayName<CollaborationChangeReason>(changeReason);
-            m_changeReason = changeReason;
+            m_changeReason            = changeReason;
             return this;
         }
 
@@ -151,6 +161,21 @@ namespace Nato.Cms.Domain.Services
         {
             m_documentCollaboration = documentCollaboration;
             CheckDocumentCollaboration();
+            return this;
+        }
+
+        /// <summary>
+        /// State the user who has the document checked out
+        /// </summary>
+        /// <param name="user">User who has the document checked out</param>
+        /// <returns>This <see cref="CollaborationMailSender"/></returns>
+        public CollaborationMailSender SetCheckedOutUser(User user)
+        {
+            if (user != null)
+            {
+                m_CheckOutUser = user;
+            }
+
             return this;
         }
 
