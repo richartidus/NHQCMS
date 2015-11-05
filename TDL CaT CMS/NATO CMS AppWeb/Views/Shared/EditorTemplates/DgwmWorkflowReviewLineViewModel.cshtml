@@ -11,13 +11,13 @@
         {
             if (Model.Order > 1)
             {
-                <a class="btn btn-primary pull-right" style="margin-left: 5px;" onclick="IncreaseActionLine(@Model.ReviewLineID)">
+                <a class="btn btn-primary pull-right" style="margin-left: 5px;" onclick="IncreaseActionLine('@Model.ReviewLineID','@Url.Action("IncreaseReviewLineOrder","DocumentReview")')">
                     <i class="fa fa-arrow-up"></i>
                 </a>
             }
             if (Model.Order < 12)
             {
-                <a class="btn btn-primary pull-right" onclick="DecreaseActionLine(@Model.ReviewLineID)">
+                <a class="btn btn-primary pull-right" onclick="DecreaseActionLine('@Model.ReviewLineID', '@Url.Action("DecreaseReviewLineOrder","DocumentReview")')">
                     <i class="fa fa-arrow-down"></i>
                 </a>
             }
