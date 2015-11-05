@@ -15,7 +15,7 @@ using Nato.Cms.Models.Domain.Exceptions;
 namespace Nato.Cms.App.Web.ViewConfigurationFactories
 {
     /// <summary>
-    /// Responsible for building the view that will be returned to generate a document
+    /// Responsible for building an object containing information on how a view should be configured to generate a new document
     /// </summary>
     public class DocumentGenerationPartialViewConfigurationFactory
     {
@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         public DocumentGenerationPartialViewConfigurationFactory(UnitOfWork unitOfWork, SystemUser currentUser)
         {
             m_unitOfWork = unitOfWork;
-            m_currentUser = currentUser;    
+            m_currentUser = currentUser;
         }
 
         /// <summary>
@@ -141,11 +141,24 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             return viewConfiguration;
         }
 
+        /// <summary>
+        /// Populates the NewChangeProposalViewModel with data needed by the view.
+        /// </summary>
+        /// <param name="groupId">The ID of the group the view is for.</param>
+        /// <returns>View model with data populated.</returns>
+        private NewChangeProposalViewModel PopulateNewChangeProposalViewModel(int groupId)
+        {
+            var model = new NewChangeProposalViewModel
+            {
+                GroupId = groupId
+            };
+
+            return PopulateNewChangeProposalViewModel(model);
+        }
+
         private NewChangeProposalViewModel PopulateNewChangeProposalViewModel(NewChangeProposalViewModel model)
         {
             var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
-
-
 
             var releasabilityHelper = new ReleasabilityHelper(m_currentUser, GetRepository<Releasability>());
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
@@ -202,21 +215,6 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         }
 
         /// <summary>
-        /// Populates the NewChangeProposalViewModel with data needed by the view.
-        /// </summary>
-        /// <param name="groupId">The ID of the group the view is for.</param>
-        /// <returns>View model with data populated.</returns>
-        private NewChangeProposalViewModel PopulateNewChangeProposalViewModel(int groupId)
-        {
-            var model = new NewChangeProposalViewModel
-            {
-                GroupId = groupId
-            };
-
-            return PopulateNewChangeProposalViewModel(model);
-        }
-
-        /// <summary>
         /// Populates the NewWorkingInformationPaperViewModel with data needed by the view.
         /// </summary>
         /// <param name="groupId">The ID of the group the view is for.</param>
@@ -247,13 +245,6 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
 
             var currentMeeting = group.CurrentMeeting;
 
-            var releasabilityHelper = new ReleasabilityHelper(m_currentUser, GetRepository<Releasability>());
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
-            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
-            {
-                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), m_currentUser.Nationality)
-            };
-
             var numberGenerator = new PaperNumberGenerator(m_unitOfWork);
             numberGenerator.SetPaperType(documentType)
                 .SetOriginator(currentUser.GetParticipatingEntity())
@@ -261,16 +252,33 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
 
             var populatedModel = new NewCapabilityTeamDocumentViewModel
             {
-                Classifications = GetClassificationsSelectList(),
-                Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
-                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
-                OriginatorsChoice = originatorsChoiceViewModelModal,
                 GroupId = group.Id,
                 GroupName = group.Name,
                 DocumentNumberPrefix = string.Format("{0}-", numberGenerator.GetNumber())
             };
 
+            PopulateNewDocumentViewModelProperties(populatedModel);
+
             return populatedModel;
+        }
+
+        /// <summary>
+        /// Populates the properties used by all the document
+        /// </summary>
+        /// <param name="documentViewModel"></param>
+        private void PopulateNewDocumentViewModelProperties(NewDocumentViewModel documentViewModel)
+        {
+            var releasabilityHelper = new ReleasabilityHelper(m_currentUser, GetRepository<Releasability>());
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
+            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
+            {
+                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), m_currentUser.Nationality)
+            };
+
+            documentViewModel.Classifications = GetClassificationsSelectList();
+            documentViewModel.Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList();
+            documentViewModel.OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice();
+            documentViewModel.OriginatorsChoice = originatorsChoiceViewModelModal;
         }
 
         /// <summary>
