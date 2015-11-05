@@ -40,7 +40,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <param name="reviewLineId">The Id of the review line to increase order for</param>
         public void IncreaseReviewLineOrder(int reviewLineId)
         {
-            throw new NotImplementedException();
+            Workflow.IncreaseReviewerOrder(reviewLineId);
         }
 
         /// <summary>

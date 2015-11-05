@@ -96,7 +96,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var workflowProcess = GetWorkflowProcess(id);
             var viewModel = ConvertToProcessViewModel(workflowProcess, true);
-           
             return View(viewModel);
         }
 
@@ -110,9 +109,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult ConfirmReviewLines(DgwmWorkflowProcessViewModel viewModel)
         {
-     
-                var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
-                var domainModel = converter.ToDomainModel(viewModel);
+            var domainModel = ConvertToDomainProcessModel(viewModel);
                 var repo = GetRepository<DgwmWorkflow>();
                 repo.Save(domainModel.Workflow);
             viewModel = ConvertToProcessViewModel(domainModel, true);
@@ -136,11 +133,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// Convert a workflow process to a view model, using the converter classes
         /// </summary>
         /// <param name="process">Process to convert to a view model</param>
+        /// <param name="editReviewers">Boolean value as to whether the model should represent reviewers being edited</param>
         /// <returns>View model, derived from the workflow process provided</returns>
         private DgwmWorkflowProcessViewModel ConvertToProcessViewModel(DgwmWorkflowProcess process, bool editReviewers)
         {
-            var viewModelConverter = new DgwmWorkflowProcessConverter(UnitOfWork);
-            var viewModel = viewModelConverter.ToViewModel(process);
+            var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
+            var viewModel = converter.ToViewModel(process);
             foreach (var reviewLine in viewModel.ReviewLines)
             {
                 reviewLine.EditReviewers = editReviewers;
@@ -148,6 +146,22 @@ namespace Nato.Cms.App.Web.Controllers
             return viewModel;
         }
 
+        /// <summary>
+        /// Increase a Review Line's order within a list of Review lines in a workflow
+        /// </summary>
+        /// <param name="reviewLineId">The Id of the review line to increase order for</param>
+        /// <param name="workflowId">The workflow that the review line is included within</param>
+        /// <returns>Partial view containing the updated list of review lines</returns>
+        [HttpPost]
+        public PartialViewResult IncreaseReviewLineOrder(int reviewLineId, int workflowId)
+        {
+            var workflow = GetRepository<DgwmWorkflow>().Get(workflowId);
+            var workflowProcess = new DgwmWorkflowProcess(workflow);
+            workflowProcess.IncreaseReviewLineOrder(reviewLineId);
+            GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
+            var viewModel = ConvertToProcessViewModel(workflowProcess, true);
+            return PartialView("DisplayTemplates/_EditReviewLines",viewModel);
+        }
 
         /// <summary>
         /// Convert a view model to a domain model

@@ -6,7 +6,17 @@
     @Html.HiddenFor(m => m.State)
     <td>
         @Html.HiddenFor(m => m.Order)
-        @Html.DisplayFor(m => m.Order)
+        @if (Model.EditReviewers)
+        {
+            if (Model.Order > 1)
+            {
+                <input type="button" value="Up" class="btn btn-primary " onclick="IncreaseActionLine(@Model.ReviewLineID)"/>
+            }
+            if (Model.Order < 12)
+            {
+                <input type="button" value="Down" class="btn btn-primary" onclick="DecreaseActionLine(@Model.ReviewLineID)"/>
+            }
+        }
     </td>
     <td>
         @Html.DisplayFor(m => m.ReviewerType)
@@ -18,7 +28,7 @@
         }
         else
         {
-           @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, string.Empty, new { @class = "form-control" })
+            @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, string.Empty, new {@class = "form-control"})
         }
     </td>
     @if (!Model.EditReviewers)
@@ -28,11 +38,14 @@
         </td>
         <td></td>
         <td>
-            <input type="button" value="Edit" class="btn btn-primary" />
+            <input type="button" value="Edit" class="btn btn-primary"/>
         </td>
     }
     else
     {
-      
+
     }
 </tr>
+
+
+ 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DocumentFormat.OpenXml.Drawing.Charts;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain.DGWMWorkflow
@@ -54,7 +55,36 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <param name="reviewLineId">Id of the user to increase order for</param>
         public void IncreaseReviewerOrder(int reviewLineId)
         {
-            throw new NotImplementedException();
+            var reviewLine = ReviewerLines.FirstOrDefault(l => l.Id == reviewLineId);
+            if (reviewLine != null)
+            {
+                if (reviewLine.Order > 0)
+                {
+                    var reviewLineToSwap = ReviewerLines.FirstOrDefault(l => l.Order == reviewLine.Order - 1);
+                    if (reviewLineToSwap != null)
+                    {
+                        ExchangeOrder(reviewLine, reviewLineToSwap);
+                    }
+                }
+            }
+
+        }
+
+        /// <summary>
+        /// Exchange the order of two review lines
+        /// </summary>
+        /// <param name="reviewLineLeft">Review line left to exchange order for</param>
+        /// <param name="reviewLineRight">Review line right to exchange order for</param>
+        private void ExchangeOrder(DgwmWorkflowReviewLine reviewLineLeft, DgwmWorkflowReviewLine reviewLineRight)
+        {
+            var tempList = ReviewerLines.ToList();
+            var leftIndex = tempList.IndexOf(reviewLineLeft);
+            var rightIndex = tempList.IndexOf(reviewLineRight);
+            int leftOrder = reviewLineLeft.Order;
+            int rightOrder = reviewLineRight.Order;
+            tempList[rightIndex].Order = leftOrder;
+            tempList[leftIndex].Order = rightOrder;
+            ReviewerLines = tempList.OrderBy(l => l.Order).ToList();
         }
 
         /// <summary>

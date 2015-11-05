@@ -9,6 +9,39 @@
 {
     @Html.HiddenFor(m => m.WorkFlowId)
     @Html.AntiForgeryToken()
-    @Html.Partial("DisplayTemplates/_EditReviewLines", Model);
+    <div id="reviewLines">
+        @Html.Partial("DisplayTemplates/_EditReviewLines", Model);
+    </div>
     <input type="submit" value="Confirm" class="btn btn-primary" />
 }
+
+<script>
+    function IncreaseActionLine(id) {
+
+        if (id) {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("IncreaseReviewLineOrder", "DocumentReview")',
+                dataType: 'html',
+                data: { reviewLineId: id, workflowId : '@Model.WorkFlowId' },
+                success: function (response) {
+                    $("#reviewLines").html(response);
+                },
+            });
+        }
+    }
+    
+    function DecreaseActionLine(id) {
+        if (id) {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("DecreaseReviewLineOrder", "DocumentReview")',
+                dataType: 'html',
+                data: { reviewLineId: id, workflowId: '@Model.WorkFlowId' },
+                success: function (response) {
+                    $("#reviewLines").html(response);
+                },
+            });
+        }
+    }
+</script>
