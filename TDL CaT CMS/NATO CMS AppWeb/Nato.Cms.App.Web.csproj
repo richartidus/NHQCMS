@@ -911,6 +911,7 @@
     <Content Include="Views\Shared\EditorTemplates\DgwmWorkflowReviewLineViewModel.cshtml" />
     <Content Include="Views\DocumentReview\ConfirmReviewLines.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_EditReviewLines.cshtml" />
+    <Content Include="Views\DocumentReview\EditReviewLines.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

@@ -22,5 +22,10 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
        public List<DgwmWorkflowReviewLineViewModel> ReviewLines { get; set; }
 
+        /// <summary>
+        /// A boolean value indicating whether or not the currently logged in user is the originator of the document.
+        /// </summary>
+       public bool UserIsOriginator { get; set; }
+
     }
 }

@@ -130,6 +130,31 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Returns a view for editing the review lines
+        /// </summary>
+        /// <param name="id">Id of the workflow to edit review lines for</param>
+        /// <returns>View for editing hte review lines</returns>
+        [HttpGet]
+        public ActionResult EditReviewLines(int id)
+        {
+            var returnResult = default(ActionResult);
+            try
+            {
+                var workflowProcess = GetWorkflowProcess(id);
+                var viewModel = ConvertToProcessViewModel(workflowProcess, true);
+                returnResult = View(viewModel);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                ViewData["ErrorTitle"] = "Workflow not found";
+                ViewData["ErrorMessage"] = "The requested workflow";
+                returnResult = View("ErrorAlert");
+            }
+
+            return returnResult;
+        }
+        /// <summary>
         /// Post action for confirming review lines. User will be navigated to the Manage view upon
         /// confirmation of the review lines
         /// </summary>
@@ -181,6 +206,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
             var viewModel = converter.ToViewModel(process);
+            viewModel.UserIsOriginator = converter.UserIsOriginator(viewModel.WorkFlowId, GetCurrentUser().CmsUser);
             foreach (var reviewLine in viewModel.ReviewLines)
             {
                 reviewLine.EditReviewers = editReviewers;

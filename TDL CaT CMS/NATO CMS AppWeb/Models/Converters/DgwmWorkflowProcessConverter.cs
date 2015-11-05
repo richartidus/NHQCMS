@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models.Converters
 {
@@ -65,6 +66,21 @@ namespace Nato.Cms.App.Web.Models.Converters
             var workflowProcess = new DgwmWorkflowProcess(workflow);
             workflowProcess.AmmendReviewerLines(reviewLines);
             return workflowProcess;
+        }
+
+        /// <summary>
+        /// Returns a boolean value as to whether the user is the originator of the document.
+        /// </summary>
+        /// <returns>Boolean value as to whether the user is the originator of the document.</returns>
+        public bool UserIsOriginator(int workFlowId, User user)
+        {
+            var originatorUser =
+                m_unitOfWork.GetRepository<DgwmWorkflow>()
+                    .Get(workFlowId)
+                    .ReviewerLines
+                    .FirstOrDefault(r => r.ReviewerType == DgwmReviewerType.Originator).Reviewer;
+            return originatorUser.Id == user.Id;
+
         }
     }
 }
