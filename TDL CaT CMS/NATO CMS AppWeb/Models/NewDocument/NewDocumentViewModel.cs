@@ -11,13 +11,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     /// </summary>
     public class NewDocumentViewModel
     {
-        private string m_title = string.Empty;
-
         /// <summary>
-        /// The document number but without the document title (title is added client-side).
+        /// Variable behind property <see cref="Title"/>
         /// </summary>
-        [DisplayName("Document Number")]
-        public string DocumentNumberPrefix { get; set; }
+        private string m_title = string.Empty;
 
         /// <summary>
         /// The classification of the new working paper.
@@ -84,7 +81,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
             //Start create template as true.
             CreateTemplate = true;
-
             OriginatorsChoice = new ReleasabilityMembersViewModelModal();
         }
     }

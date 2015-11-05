@@ -23,17 +23,17 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <summary>
         /// Group document is being generated for.
         /// </summary>
-        private CapabilityTeam m_Group;
+        private CapabilityTeam m_capabilityTeam;
 
         /// <summary>
         /// Unit of work to be used by the factory.
         /// </summary>
-        private UnitOfWork m_unitOfWork;
+        private readonly UnitOfWork m_unitOfWork;
 
         /// <summary>
         /// User the view is being built for.
         /// </summary>
-        private SystemUser m_currentUser;
+        private readonly SystemUser m_currentUser;
 
         /// <summary>
         /// Responsible for building the view that will be returned to generate a document
@@ -54,16 +54,16 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             var result = default(ViewConfiguration);
 
-            m_Group = group;
+            m_capabilityTeam = group;
             CheckGroupHasMeeting();
 
             switch (documentType.Name)
             {
                 case "Working Paper":
-                    result = NewWorkingPaper();
+                    result = NewPaper("_NewWorkingPaperPartial", GetRepository<PaperDocumentType>().GetWorkingPaperType());
                     break;
                 case "Information Paper":
-                    result = NewInformationPaper();
+                    result = NewPaper("_NewInformationPaperPartial", GetRepository<PaperDocumentType>().GetInformationPaperType());
                     break;
                 case "Change Proposal":
                     result = NewChangeProposal();
@@ -79,7 +79,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <exception cref="NoCurrentMeetingException">Thrown if there is no current meeting</exception>
         private void CheckGroupHasMeeting()
         {
-            var currentMeeting = m_Group.CurrentMeeting;
+            var currentMeeting = m_capabilityTeam.CurrentMeeting;
 
             if (currentMeeting == null)
             {
@@ -89,18 +89,16 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         }
 
         /// <summary>
-        /// Gets a view to create a new working paper document.
+        /// Gets a view to create a new paper document.
         /// </summary>
         /// <param name="id">The database ID of the group the working paper is for.</param>
         /// <returns>View containing a form to generate a new working paper.</returns>
-        private ViewConfiguration NewWorkingPaper()
+        private ViewConfiguration NewPaper(string paperPartialName, PaperDocumentType paperType)
         {
             var viewConfiguration = new ViewConfiguration()
             {
-                Model =
-                    PopulateNewWorkingInformationPaperViewModel(m_Group.Id,
-                        GetRepository<PaperDocumentType>().GetWorkingPaperType()),
-                ViewName = "_NewWorkingPaperPartial",
+                Model = GetPaperViewModel(paperType),
+                ViewName = paperPartialName,
                 Permission = Permission.DocumentsCreateDraftDocuments
             };
 
@@ -108,21 +106,20 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         }
 
         /// <summary>
-        /// Gets a view to create a new information paper document.
+        /// Produces view model for use in new paper views
         /// </summary>
-        /// <param name="id">The database ID of the group the information paper is for.</param>
-        /// <returns>View containing a form to generate a new information paper.</returns>
-        private ViewConfiguration NewInformationPaper()
+        /// <param name="paperType">Paper type</param>
+        /// <returns>Built view model</returns>
+        private NewPaperViewModel GetPaperViewModel(PaperDocumentType paperType)
         {
-            var viewConfiguration = new ViewConfiguration()
+            var viewModelFactory = new NewPaperViewModelFactory(m_unitOfWork, m_currentUser)
             {
-                Model = PopulateNewWorkingInformationPaperViewModel(m_Group.Id,
-                    GetRepository<PaperDocumentType>().GetInformationPaperType()),
-                ViewName = "_NewInformationPaperPartial",
-                Permission = Permission.DocumentsCreateDraftDocuments
+                CapabilityTeam = m_capabilityTeam,
+                PaperType = paperType
             };
 
-            return viewConfiguration;
+            var viewModel = viewModelFactory.Build();
+            return viewModel;
         }
 
         /// <summary>
@@ -135,7 +132,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             var viewConfiguration = new ViewConfiguration()
             {
                 ViewName = "_NewChangeProposalPartial",
-                Model = PopulateNewChangeProposalViewModel(m_Group.Id),
+                Model = GetNewChangeProposalViewModel(),
                 Permission = Permission.ChangeProposalCreate
             };
 
@@ -143,146 +140,17 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         }
 
         /// <summary>
-        /// Populates the NewChangeProposalViewModel with data needed by the view.
+        /// Gets Change proposal view model for display in view
         /// </summary>
-        /// <param name="groupId">The ID of the group the view is for.</param>
-        /// <returns>View model with data populated.</returns>
-        private NewChangeProposalViewModel PopulateNewChangeProposalViewModel(int groupId)
+        /// <returns>New Change proposal view model</returns>
+        private NewChangeProposalViewModel GetNewChangeProposalViewModel()
         {
-            var model = new NewChangeProposalViewModel
+            var changeProposalViewModelBuilder = new NewChangeProposalViewModelFactory(m_unitOfWork, m_currentUser)
             {
-                GroupId = groupId
+                CapabilityTeam = m_capabilityTeam
             };
-
-            return PopulateNewChangeProposalViewModel(model);
-        }
-
-        private NewChangeProposalViewModel PopulateNewChangeProposalViewModel(NewChangeProposalViewModel model)
-        {
-            var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
-
-            var populatedModel = new NewChangeProposalViewModel
-            {
-                GroupId = group.Id,
-                GroupName = group.Name,
-                ExistingMultiLinkNumbers = GetExistingMultiLinkNumbersSelectList(),
-                ConfigurationItems = GetConfigurationItemsSelectList(group.Id)
-            };
-
-            PopulateNewDocumentViewModelProperties(populatedModel);
-
-            return populatedModel;
-        }
-
-        /// <summary>
-        /// Gets a SelectList of configuration items ordered by name.
-        /// </summary>
-        /// <param name="groupId">The ID of the group the configuration items belong to.</param>
-        /// <returns>SelectList of configuration items ordered by name.</returns>
-        private SelectList GetConfigurationItemsSelectList(int groupId, MultiDocumentGroup multiDocumentGroup = null)
-        {
-            var configurationItems = GetRepository<ConfigurationItem>()
-                .Get(configurationItem => configurationItem.Group.Id == groupId);
-
-            if (multiDocumentGroup != null)
-            {
-                var existingConfigurationItems = multiDocumentGroup.ChangeProposals.Select(cp => cp.ConfigurationItem).ToList();
-                configurationItems = configurationItems.Except(existingConfigurationItems);
-            }
-
-            var configurationItemsList = new SelectList(
-                configurationItems.OrderBy(configurationItem => configurationItem.Name),
-                "Id", "Name");
-            return configurationItemsList;
-        }
-
-        /// <summary>
-        /// Gets a SelectList of existing multi link numbers ordered by number.
-        /// </summary>
-        /// <returns>SelectList of existing ML numbers ordered by number.</returns>
-        private SelectList GetExistingMultiLinkNumbersSelectList()
-        {
-            var existingMlList = new SelectList(GetRepository<MultiDocumentGroup>().Get()
-                .OrderByDescending(multiDocumentGroup => multiDocumentGroup.Number), "Id", "Number");
-            return existingMlList;
-        }
-
-        /// <summary>
-        /// Populates the NewWorkingInformationPaperViewModel with data needed by the view.
-        /// </summary>
-        /// <param name="groupId">The ID of the group the view is for.</param>
-        /// <param name="documentType">The type of document the model is for.</param>
-        /// <returns>View model with data populated.</returns>
-        private NewCapabilityTeamDocumentViewModel PopulateNewWorkingInformationPaperViewModel(int groupId, PaperDocumentType documentType)
-        {
-            var model = new NewCapabilityTeamDocumentViewModel
-            {
-                GroupId = groupId
-            };
-
-            return PopulateNewWorkingInformationPaperViewModel(model, documentType);
-        }
-
-        /// <summary>
-        /// Populates the NewWorkingPaperViewModel with data needed by the view.
-        /// </summary>
-        /// <param name="model">Existing view model to populate.</param>
-        /// <param name="documentType">The type of document the model is for.</param>
-        /// <returns>View model with data populated.</returns>
-        private NewCapabilityTeamDocumentViewModel PopulateNewWorkingInformationPaperViewModel
-            (NewCapabilityTeamDocumentViewModel model, PaperDocumentType documentType)
-        {
-            var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
-
-            var currentUser = m_currentUser.CmsUser;
-
-            var currentMeeting = group.CurrentMeeting;
-
-            var numberGenerator = new PaperNumberGenerator(m_unitOfWork);
-            numberGenerator.SetPaperType(documentType)
-                .SetOriginator(currentUser.GetParticipatingEntity())
-                .SetMeeting(currentMeeting);
-
-            var populatedModel = new NewCapabilityTeamDocumentViewModel
-            {
-                GroupId = group.Id,
-                GroupName = group.Name,
-                DocumentNumberPrefix = string.Format("{0}-", numberGenerator.GetNumber())
-            };
-
-            PopulateNewDocumentViewModelProperties(populatedModel);
-
-            return populatedModel;
-        }
-
-        /// <summary>
-        /// Populates the properties used by all the document
-        /// </summary>
-        /// <param name="documentViewModel"></param>
-        private void PopulateNewDocumentViewModelProperties(NewDocumentViewModel documentViewModel)
-        {
-            var releasabilityHelper = new ReleasabilityHelper(m_currentUser, GetRepository<Releasability>());
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
-            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
-            {
-                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), m_currentUser.Nationality)
-            };
-
-            documentViewModel.Classifications = GetClassificationsSelectList();
-            documentViewModel.Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList();
-            documentViewModel.OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice();
-            documentViewModel.OriginatorsChoice = originatorsChoiceViewModelModal;
-        }
-
-        /// <summary>
-        /// Gets a SelectList of classifications ordered by name.
-        /// </summary>
-        /// <returns>SelectList of classifications ordered by name.</returns>
-        private SelectList GetClassificationsSelectList()
-        {
-            var classificationsList = new SelectList(GetRepository<Classification>().Get()
-                .OrderBy(classification => classification.Name), "Id", "Name");
-            return classificationsList;
+            var viewModel = changeProposalViewModelBuilder.Build();
+            return viewModel;
         }
 
         /// <summary>

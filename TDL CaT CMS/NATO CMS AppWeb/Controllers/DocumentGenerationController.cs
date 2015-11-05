@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.App.Web.ViewConfigurationFactories;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
@@ -120,38 +121,7 @@ namespace Nato.Cms.App.Web.Controllers
                 && type.GroupTypeSubmissibleTo == @group.GroupType)
                 .OrderBy(type => type.Name);
         }
-
-        /// <summary>
-        /// Gets a view to create a new working paper document.
-        /// </summary>
-        /// <param name="id">The database ID of the group the working paper is for.</param>
-        /// <returns>View containing a form to generate a new working paper.</returns>
-        [HttpGet]
-        public PartialViewResult NewWorkingPaper(int id)
-        {
-            var targetGroup = GetRepository<Group>().Get(id);
-            RequireCurrentUserHasGroupPermission(targetGroup, Permission.DocumentsCreateDraftDocuments);
-
-            var result = default(PartialViewResult);
-
-            try
-            {
-                var model = PopulateNewWorkingInformationPaperViewModel(id, GetRepository<PaperDocumentType>().GetWorkingPaperType());
-                result = PartialView("_NewWorkingPaperPartial", model);
-            }
-            catch (NoCurrentMeetingException)
-            {
-                var error = new ErrorAlertView
-                {
-                    Title = "No Current Meeting",
-                    Message = "There is no active meeting for the selected group."
-                };
-                result = error.ErrorPartialViewResult;
-            }
-
-            return result;
-        }
-
+      
         /// <summary>
         /// Handles a request to create a new working paper document.
         /// </summary>
@@ -244,37 +214,6 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(result);
         }
 
-        /// <summary>
-        /// Gets a view to create a new information paper document.
-        /// </summary>
-        /// <param name="id">The database ID of the group the information paper is for.</param>
-        /// <returns>View containing a form to generate a new information paper.</returns>
-        [HttpGet]
-        public PartialViewResult NewInformationPaper(int id)
-        {
-            var targetGroup = GetRepository<Group>().Get(id);
-            RequireCurrentUserHasGroupPermission(targetGroup, Permission.DocumentsCreateDraftDocuments);
-
-            var result = default(PartialViewResult);
-
-            try
-            {
-                var model = PopulateNewWorkingInformationPaperViewModel(id, GetRepository<PaperDocumentType>().GetInformationPaperType());
-                result = PartialView("_NewInformationPaperPartial", model);
-            }
-            catch (NoCurrentMeetingException)
-            {
-                var error = new ErrorAlertView
-                {
-                    Title = "No Current Meeting",
-                    Message = "There is no active meeting for the selected group."
-                };
-                result = error.ErrorPartialViewResult;
-            }
-
-            return result;
-        }
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult NewInformationPaper(NewCapabilityTeamDocumentViewModel model)
@@ -326,37 +265,6 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model, GetRepository<PaperDocumentType>().GetInformationPaperType()));
-            }
-
-            return result;
-        }
-
-        /// <summary>
-        /// Gets a view to create a new change proposal document.
-        /// </summary>
-        /// <param name="id">The database ID of the group the change proposal is for.</param>
-        /// <returns>View containing a form to generate a new change proposal.</returns>
-        [HttpGet]
-        public PartialViewResult NewChangeProposal(int id)
-        {
-            var targetGroup = GetRepository<Group>().Get(id);
-            RequireCurrentUserHasGroupPermission(targetGroup, Permission.ChangeProposalCreate);
-
-            var result = default(PartialViewResult);
-
-            try
-            {
-                var model = PopulateNewChangeProposalViewModel(id);
-                result = PartialView("_NewChangeProposalPartial", model);
-            }
-            catch (NoCurrentMeetingException)
-            {
-                var error = new ErrorAlertView
-                {
-                    Title = "No Current Meeting",
-                    Message = "There is no active meeting for the selected group."
-                };
-                result = error.ErrorPartialViewResult;
             }
 
             return result;
@@ -447,21 +355,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             return result;
 
-        }
-
-        /// <summary>
-        /// Populates the NewChangeProposalViewModel with data needed by the view.
-        /// </summary>
-        /// <param name="groupId">The ID of the group the view is for.</param>
-        /// <returns>View model with data populated.</returns>
-        private NewChangeProposalViewModel PopulateNewChangeProposalViewModel(int groupId)
-        {
-            var model = new NewChangeProposalViewModel
-            {
-                GroupId = groupId
-            };
-
-            return PopulateNewChangeProposalViewModel(model);
         }
 
         private NewChangeProposalViewModel PopulateNewChangeProposalViewModel(NewChangeProposalViewModel model)
@@ -555,22 +448,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Populates the NewWorkingInformationPaperViewModel with data needed by the view.
-        /// </summary>
-        /// <param name="groupId">The ID of the group the view is for.</param>
-        /// <param name="documentType">The type of document the model is for.</param>
-        /// <returns>View model with data populated.</returns>
-        private NewCapabilityTeamDocumentViewModel PopulateNewWorkingInformationPaperViewModel(int groupId, PaperDocumentType documentType)
-        {
-            var model = new NewCapabilityTeamDocumentViewModel
-            {
-                GroupId = groupId
-            };
-
-            return PopulateNewWorkingInformationPaperViewModel(model, documentType);
-        }
-
-        /// <summary>
         /// Populates the NewWorkingPaperViewModel with data needed by the view.
         /// </summary>
         /// <param name="model">Existing view model to populate.</param>
@@ -597,7 +474,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .SetMeeting(currentMeeting)
                 .SetOriginator(currentUser.GetParticipatingEntity());
 
-            var populatedModel = new NewCapabilityTeamDocumentViewModel
+            var populatedModel = new NewPaperViewModel()
             {
                 Classifications = GetClassificationsSelectList(),
                 Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
@@ -648,22 +525,39 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
 
-            var documentType = GetRepository<DocumentType>().Get(request.DocumentTypeId);
-
-            switch (documentType.Name)
+            try
             {
-                case "Working Paper":
-                    result = NewWorkingPaper(request.GroupId);
-                    break;
-                case "Information Paper":
-                    result = NewInformationPaper(request.GroupId);
-                    break;
-                case "Change Proposal":
-                    result = NewChangeProposal(request.GroupId);
-                    break;
+                result = GetNewDocumentPartial(request);
+            }
+            catch (NoCurrentMeetingException)
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "No Current Meeting",
+                    Message = "There is no active meeting for the selected group."
+                };
+                result = error.ErrorPartialViewResult;
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Gets appropriate partial view for request
+        /// </summary>
+        /// <param name="request">View request data</param>
+        /// <returns></returns>
+        private ActionResult GetNewDocumentPartial(NewDocumentPartialViewRequest request)
+        {
+            var documentType = GetRepository<DocumentType>().Get(request.DocumentTypeId);
+            var capabilityTeam = GetRepository<CapabilityTeam>().Get(request.GroupId);
+            var viewConfigurator = new DocumentGenerationPartialViewConfigurationFactory(UnitOfWork,
+                GetCurrentUser());
+            var viewConfigutation = viewConfigurator.GetDocumentGenerationPartialViewConfiguration(documentType,
+                capabilityTeam);
+            RequireCurrentUserHasGroupPermission(capabilityTeam, viewConfigutation.Permission);
+
+            return PartialView(viewConfigutation.ViewName, viewConfigutation.Model);
         }
     }
 }

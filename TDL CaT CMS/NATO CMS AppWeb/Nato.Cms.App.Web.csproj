@@ -172,7 +172,13 @@
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
+    <Compile Include="Models\NewDocument\NewCapabilityTeamDocumentViewModelFactory.cs" />
+    <Compile Include="Models\NewDocument\NewChangeProposalViewModelFactory.cs" />
     <Compile Include="Models\NewDocument\NewDocumentViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewDocumentViewModelFactory.cs" />
+    <Compile Include="Models\NewDocument\NewDocumentViewModelFactoryBase.cs" />
+    <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
