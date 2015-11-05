@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Logging;
@@ -102,14 +103,27 @@ namespace Nato.Cms.Models.Domain.Tests
             unitOfWorkMock.Setup(unitOfWork => unitOfWork.GetRepository<DocumentCollaboration>())
                 .Returns(MockDocumentCollaborationRepository.Object);
 
+            unitOfWorkMock.Setup(repo => repo.GetRepository<User>().Get(It.IsAny<Expression<Func<User, bool>>>(), false))
+                .Returns(new List<User> { new User(8) { SuperUser = true } });
+
+            unitOfWorkMock.Setup(
+                repo => repo.GetRepository<Account>().Get(It.IsAny<Expression<Func<Account, bool>>>(), false))
+                .Returns(new List<Account>
+                {
+                    new Account() {Group = new CapabilityTeam("Test CT"), User = new User(8) {SuperUser = true}}
+                });
+
             MockNotificationService = new Mock<INotificationService>();
 
             MockNotificationService.Setup(
-                service => service.SendNotification(It.IsAny<User>(), It.IsAny<Group>(), It.IsAny<Notification.Categories>(),
-                    It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()));
+                service =>
+                    service.SendNotification(It.IsAny<User>(), It.IsAny<Group>(), It.IsAny<Notification.Categories>(),
+                        It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()));
 
             var mockLogger = new Mock<ILogger>();
-            DocumentsService = new DocumentsService(unitOfWorkMock.Object, MockNotificationService.Object, mockLogger.Object);
+
+            DocumentsService = new DocumentsService(unitOfWorkMock.Object, MockNotificationService.Object,
+                mockLogger.Object);
         }
 
         /// <summary>
