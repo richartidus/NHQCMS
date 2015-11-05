@@ -7,17 +7,20 @@
     @Html.HiddenFor(m => m.State)
     <td>
         @Html.DisplayFor(m => m.ReviewerType)
-        @if (Model.Order > 1)
+        @if (Model.EditReviewers)
         {
-            <a class="btn btn-primary pull-right" style="margin-left: 5px;" onclick="IncreaseActionLine(@Model.ReviewLineID)">
-                <i class="fa fa-arrow-up"></i>
-            </a>
-        }
-        @if (Model.Order < 12)
-        {
-            <a class="btn btn-primary pull-right" onclick="DecreaseActionLine(@Model.ReviewLineID)">
-                <i class="fa fa-arrow-down"></i>
-            </a>
+            if (Model.Order > 1)
+             {
+                 <a class="btn btn-primary pull-right" style="margin-left: 5px;" onclick="IncreaseActionLine(@Model.ReviewLineID)">
+                     <i class="fa fa-arrow-up"></i>
+                 </a>
+             }
+            if (Model.Order < 12)
+             {
+                 <a class="btn btn-primary pull-right" onclick="DecreaseActionLine(@Model.ReviewLineID)">
+                     <i class="fa fa-arrow-down"></i>
+                 </a>
+             }
         }
     </td>
     <td>
@@ -48,10 +51,7 @@
             <input type="button" value="Edit" class="btn btn-primary"/>
         </td>
     }
-    else
-    {
-
-    }
+   
 </tr>
 
 
