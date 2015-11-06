@@ -196,7 +196,27 @@ namespace Nato.Cms.Domain.Services
             var draftUsers = usersInGroup.Where(user =>
                 user.GetParticipatingEntity().Id == draftRevision.Document.Originator.Id).ToList();
 
+            //Add any draft collaborators on the document.
+            draftUsers.AddRange(GetDraftCollaborators(draftRevision));
+
             return draftUsers;
+        }
+
+        /// <summary>
+        /// Gets the collaborators associated with a revision if there is an active collaboration.
+        /// </summary>
+        /// <param name="draftRevision">The draft revision to get collaborators of.</param>
+        /// <returns>Enumerable of users that are collaborators, or empty enumerable if there is no active collaboration.</returns>
+        private static IEnumerable<User> GetDraftCollaborators(Revision draftRevision)
+        {
+            IEnumerable<User> collaborators = new List<User>();
+
+            if (draftRevision.ActiveCollaboration != null)
+            {
+                collaborators = draftRevision.ActiveCollaboration.Collaborators.Select(collaborator => collaborator.User);
+            }
+
+            return collaborators;
         }
 
         /// <summary>
@@ -225,9 +245,7 @@ namespace Nato.Cms.Domain.Services
             //Get the users in the group with the correct roles, then ToList so we can use GetParticipatingEntity later.
             var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(account =>
                 account.Group.Id == associatedGroup.Id
-                && account.Status == Account.AccountStatus.Activated
-                && account.Role != Role.Administrator
-                && account.Role != Role.GroupManager)
+                && account.Status == Account.AccountStatus.Activated)
                 .Select(account => account.User).ToList();
 
             return usersInGroup;
@@ -265,24 +283,24 @@ namespace Nato.Cms.Domain.Services
         /// <summary>
         /// Checks if the user wishes to receive email notifications for the specified group
         /// </summary>
-        /// <param name="user"></param>
-        /// <param name="group"></param>
-        /// <returns></returns>
+        /// <param name="user">The user to check the email notifications of.</param>
+        /// <param name="group">The group the notification is for.</param>
+        /// <returns>True if user has email notifications enabled in the group, false otherwise.</returns>
         private bool IsRecieveEmailNotificationsOn(User user, Group group)
         {
             // default to true as fail safe.  If the user isn't part of the group send email anyway
             var emailNotificationOn = true;
-                        
+
             var groupAccountMatches =
                 m_unitOfWork.GetRepository<Account>()
                     .Get(account => account.User.Id == user.Id && account.Group.Id == group.Id);
 
             if (groupAccountMatches.Any())
             {
-                emailNotificationOn =  groupAccountMatches.First().RecieveEmailNotifications;
+                emailNotificationOn = groupAccountMatches.First().RecieveEmailNotifications;
             }
-          
-                return emailNotificationOn;
+
+            return emailNotificationOn;
         }
 
         /// <summary>
