@@ -44,8 +44,6 @@ namespace Nato.Cms.App.Web.Tests
         /// <summary>
         /// Returns a mock of the posted image
         /// </summary>
-        /// <param name="stream"></param>
-        /// <returns></returns>
         private static Mock<HttpPostedFileBase> MockPostedFile(MemoryStream stream, string imageType, string fileName)
         {
             var mockPostedFile = new Mock<HttpPostedFileBase>();
@@ -99,7 +97,6 @@ namespace Nato.Cms.App.Web.Tests
         /// <summary>
         /// Returns a Logo Controller for use in testing
         /// </summary>
-        /// <returns></returns>
         private LogoController GetController(IMock<GenericRepository<Account>> mockAccount = null)
         {
             var unitOfWorkMock = UnitOfWorkMocker.MockUnitOfWork();

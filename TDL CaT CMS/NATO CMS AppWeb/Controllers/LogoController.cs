@@ -7,6 +7,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.GroupsLogo;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
@@ -41,18 +42,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">Data from the view</param>
         /// <returns>Success = true if the action was a success</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         [RequireGroupPermission(Permission.GroupsManage, "GroupId")]
         public ActionResult Save(LogoViewModel viewModel)
         {
             var errorAlertView = new ErrorAlertView
             {
-                Message = "Logo Upload Failed",
-                Title = "Failed to save the Groups logo",
+                Message     = "Logo Upload Failed",
+                Title       = "Failed to save the Groups logo",
                 Description = "If the problem persists, please contact your administrator"
             };
 
-            var logoHelper = new Logo();
             ActionResult returnValue = errorAlertView.ErrorViewResult;
+            var logoHelper = new Logo();
 
             var groupRepository = GetRepository<Group>();
             using (var transaction = groupRepository.BeginTransaction())
@@ -60,7 +63,8 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var group = groupRepository.Get(viewModel.GroupId);
-                    if (GetCurrentUser().IsActiveInGroup(group) && viewModel.IsValid())
+                    RequireCurrentUserHasGroupPermission(group, Permission.GroupsManage);
+                    if (viewModel.IsValid())
                     {
                         group.GroupLogoLocation = logoHelper
                             .SetViewModel(viewModel)
@@ -68,18 +72,20 @@ namespace Nato.Cms.App.Web.Controllers
                             .ToString();
                         groupRepository.Save(group);
                         transaction.Commit();
-                        returnValue = RedirectToAction("Edit", "Group", new { groupId = viewModel.GroupId });
+                        returnValue = RedirectToAction("Edit", "Group", new {groupId = viewModel.GroupId});
                     }
-                    else
+                }
+                catch (MissingPermissionException missingPermissionException)
+                {
+                    transaction.Rollback();
+
+                    errorAlertView = new ErrorAlertView
                     {
-                        errorAlertView = new ErrorAlertView
-                        {
-                            Message = "You have tried to upload an image to a Group you are not part of",
-                            Title = "Failed to save the Groups logo",
-                            Description = "If the problem persists, please contact your administrator"
-                        };
-                        returnValue = errorAlertView.ErrorViewResult;
-                    }
+                        Message     = missingPermissionException.Message,
+                        Title       = "Failed to save the Groups logo",
+                        Description = "If the problem persists, please contact your administrator"
+                    };
+                    returnValue = errorAlertView.ErrorViewResult;
                 }
                 catch (Exception)
                 {
