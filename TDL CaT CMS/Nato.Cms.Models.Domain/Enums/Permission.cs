@@ -267,7 +267,7 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Meetings: Meeting Management")]
         MeetingsManage = 900,
-        
+
         /// <summary>
         /// Meetings: Respond to Action Items
         /// </summary>
@@ -280,7 +280,17 @@ namespace Nato.Cms.Models.Domain.Enums
         /// Groups: Manage Group
         /// </summary>
         [Display(Name = "Groups: Manage Group")]
-        GroupsManage = 1000
+        GroupsManage = 1000,
         #endregion
+
+        #region
+        /// <summary>
+        /// DGWM: Create AC322 Document
+        /// </summary>
+        [Display(Name="DGWM: Create AC322 Document")]
+        CreateAc322Document =1100,
+
+        #endregion
+
     }
 }

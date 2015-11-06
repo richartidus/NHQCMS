@@ -68,9 +68,26 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
                 case "Change Proposal":
                     result = NewChangeProposal();
                     break;
+                case "AC/322":
+                    result = NewAc322Document();
+                    break;
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Generates a view configuration
+        /// </summary>
+        /// <returns>View configuration for generating a new AC322 document</returns>
+        private ViewConfiguration NewAc322Document()
+        {
+            return new ViewConfiguration()
+            {
+                ViewName = "_NewAc322Partial",
+                Model = null,
+                Permission = Permission.CreateAc322Document
+            };
         }
 
         /// <summary>
