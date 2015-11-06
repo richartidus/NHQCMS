@@ -933,7 +933,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Database ID of the document containing a draft.</param>
         /// <returns>Redirect to document view on success, error view otherwise.</returns>
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult PublishDraft(int id)
         {
             var documentPublishing = GetRepository<Document>().Get(id);
