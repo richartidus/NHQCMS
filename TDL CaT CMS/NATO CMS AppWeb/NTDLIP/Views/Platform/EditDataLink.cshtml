@@ -5,6 +5,7 @@
 <h3>@ViewData["DataLinkMessage"]</h3>
 @using (Html.BeginForm("EditLink","Platform", FormMethod.Post, new { @class = "form-horizontal" }))
 {
+    @Html.AntiForgeryToken()
 <div class="row">
     <div class="col-md-6">
         <div class="form-group">

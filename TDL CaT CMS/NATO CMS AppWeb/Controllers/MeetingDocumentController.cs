@@ -13,7 +13,6 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
@@ -85,7 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroup("id", GroupIdSource.GroupId)]
         public ActionResult RecordOfMeetingByGroup(int id)
         {
-            var group = GetRepository<Group>().Get(id);
+            var group = GetRepository<CapabilityTeam>().Get(id);
             if (group.Meetings.Any())
             {
                 var defaultMeeting = group.Meetings

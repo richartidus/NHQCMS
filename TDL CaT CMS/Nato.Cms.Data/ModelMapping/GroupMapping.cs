@@ -27,9 +27,6 @@ namespace Nato.Cms.Data.ModelMapping
 
             this.HasOptional(group => group.Parent)
                 .WithMany(group=>group.Children);
-
-            this.HasMany(group => group.ConfigurationItems);
-
         }
     }
 }

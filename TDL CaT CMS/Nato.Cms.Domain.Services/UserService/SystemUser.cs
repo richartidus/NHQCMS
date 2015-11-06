@@ -785,7 +785,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// </summary>
         /// <param name="status">The status to find.</param>
         /// <returns>Enumerable of accounts where this user has the passed status.</returns>
-        public IEnumerable<Account> GetAccountsWithStatus(Account.AccountStatus status)
+        private IEnumerable<Account> GetAccountsWithStatus(Account.AccountStatus status)
         {
             var accountResults = m_unitOfWork.GetRepository<Account>().Get().Where(account =>
                 Equals(account.User, m_cmsUser)
@@ -797,7 +797,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <summary>
         /// Sets all accounts for the user with the status AwaitingUserCreation to Activated.
         /// </summary>
-        public void ActivateAccountsAwaitingUserCreation()
+        private void ActivateAccountsAwaitingUserCreation()
         {
             var accountsToBeActivated = GetAccountsWithStatus(Account.AccountStatus.AwaitingUserCreation);
             foreach (var account in accountsToBeActivated)
@@ -883,15 +883,6 @@ namespace Nato.Cms.Domain.Services.UserService
                 && account.Status == Account.AccountStatus.Activated).Select(account => account.Group);
 
             return groupResults;
-        }
-
-        /// <summary>
-        /// Checks if the user already has login credentials (an ASP.NET Membership account).
-        /// </summary>
-        /// <returns>True if user has login credentials, false otherwise.</returns>
-        public bool HasLoginCredentials()
-        {
-            return m_membershipUser != null;
         }
 
         /// <summary>
@@ -1024,7 +1015,7 @@ namespace Nato.Cms.Domain.Services.UserService
             if (user.AspNetMembershipId != null)
             {
                 membershipUser = membershipService.GetUser(user.AspNetMembershipId);
-            }    
+            }
 
             UserProfile profile = null;
             if (membershipUser != null)
@@ -1063,7 +1054,7 @@ namespace Nato.Cms.Domain.Services.UserService
         {
             var currentMembershipUser = GetCurrentMembershipUser(membershipService);
             var currentProfile = GetProfileForMembershipUser(profileService, currentMembershipUser);
-            
+
             var currentCmsUser = GetCmsUserByMembershipUser(unitOfWork.GetRepository<User>(), currentMembershipUser);
             if (currentCmsUser == null)
             {
@@ -1101,6 +1092,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="membershipService">The service to use for working with ASP.NET membership data.</param>
         /// <param name="profileService">The service to use for working with ASP.NET profile data.</param>
         /// <param name="unitOfWork">The unit of work to use for database operations.</param>
+        /// <param name="logger">Logger to write log messages to.</param>
         /// <returns>SystemUser for the passed SharePoint user.</returns>
         /// <exception cref="EntityNotFoundException">Thrown if user does not exist in the CMS database.</exception>
         public static SystemUser GetUserBySharePointUser(SpUser sharePointUser,
@@ -1162,7 +1154,7 @@ namespace Nato.Cms.Domain.Services.UserService
         private static MembershipUser GetCurrentMembershipUser(IMembershipService membershipService)
         {
             var currentUser = membershipService.GetUser();
-            
+
             if (currentUser == null)
             {
                 throw new UserNotLoggedInException("Cannot get the current user when no user is logged in.");

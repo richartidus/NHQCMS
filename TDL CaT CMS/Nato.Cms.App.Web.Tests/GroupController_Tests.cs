@@ -262,10 +262,10 @@ namespace Nato.Cms.App.Web.Tests
         /// Gets a group repository with no groups in it.
         /// </summary>
         /// <returns></returns>
-        private Mock<GenericRepository<Group>> GetGroupRepoWithNoGroup()
+        private Mock<GenericRepository<CapabilityTeam>> GetGroupRepoWithNoGroup()
         {
-            var mockGroupRepo = new Mock<GenericRepository<Group>> { DefaultValue = DefaultValue.Mock };
-            mockGroupRepo.Setup(repo => repo.Get(false)).Returns(new List<Group>());
+            var mockGroupRepo = new Mock<GenericRepository<CapabilityTeam>> { DefaultValue = DefaultValue.Mock };
+            mockGroupRepo.Setup(repo => repo.Get(false)).Returns(new List<CapabilityTeam>());
             mockGroupRepo.Setup(r => r.Get((int)1)).Throws<EntityNotFoundException>();
 
             return mockGroupRepo;

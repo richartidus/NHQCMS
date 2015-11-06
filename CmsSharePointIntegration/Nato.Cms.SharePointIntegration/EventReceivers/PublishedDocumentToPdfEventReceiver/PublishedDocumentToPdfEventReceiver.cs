@@ -47,7 +47,7 @@ namespace Nato.Cms.SharePointIntegration.EventReceivers.PublishedDocumentToPdfEv
                 "ConfigurationItemVersion",  "DocumentNumber",
                 "Releasability",             "NationalCode",
                 "CoordinatedImplementation", "Revision",
-                "vti_title"
+                "vti_title",                 "ContentTypeId"
             };
 
             foreach (var property in propertiesToCopy)

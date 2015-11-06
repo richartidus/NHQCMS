@@ -1,0 +1,28 @@
+
+        .wysibb-toolbar-btn {
+            display: inline !important;
+        }
+
+        .wysibb-toolbar-container {
+            display: inline !important;
+        }
+
+        .wysibb .wysibb-toolbar .wysibb-toolbar-container .wysibb-toolbar-btn SPAN.btn-inner {
+            display: inline !important;
+        }
+
+        .wysibb-toolbar {
+            width: auto !important;
+            float: none !important;
+        }
+
+        .wysibb-text {
+            border-top: 1px solid #ccc !important;
+            margin-left: 0px !important;
+            padding: 15px;
+        }
+
+        .row {
+            margin-top: 10px !important;
+            margin-bottom: 10px !important;
+        }
