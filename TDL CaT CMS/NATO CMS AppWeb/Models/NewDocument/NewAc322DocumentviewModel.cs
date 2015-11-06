@@ -97,6 +97,18 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public string Remarks { get; set; }
 
         /// <summary>
+        /// The type of action to be taken with the document
+        /// </summary>
+        [Required]
+        [DisplayName("Action")]
+        public Ac322ActionType ActionType { get; set; }
+
+        /// <summary>
+        /// List of action types to select from
+        /// </summary>
+        public SelectList ActionTypes { get; set; }
+
+        /// <summary>
         /// Addressee of the document
         /// </summary>
         [DisplayName("SSDL or Addressee")]
