@@ -1,4 +1,6 @@
 using System;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Models.Domain;
 
@@ -7,11 +9,12 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     /// <summary>
     /// View model to be used when generating a new AC322 document
     /// </summary>
-    public class NewAc322DocumentviewModel:NewDocumentViewModel
+    public class NewAc322DocumentviewModel : NewDocumentViewModel
     {
         /// <summary>
         /// Year of the document
         /// </summary>
+        [Required]
         public int Year { get; set; }
 
         /// <summary>
@@ -22,6 +25,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// Id of Substructure element (e.g. C3 Board or Capability Panel) the document is being submitted to
         /// </summary>
+        [Required]
+        [DisplayName("Panel")]
         public int? TargetSubstructureId { get; set; }
 
         /// <summary>
@@ -32,6 +37,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// Subtype of the document
         /// </summary>
+        [Required]
+        [DisplayName("Document Type")]
         public Ac322DocumentSubType? SubType { get; set; }
 
         /// <summary>
@@ -42,6 +49,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// Id of the Community that owns this document
         /// </summary>
+        [Required]
+        [DisplayName("Caveat")]
         public int? CommunityId { get; set; }
 
         /// <summary>
@@ -52,26 +61,34 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// Id of the action officer
         /// </summary>
+        [Required]
+        [DisplayName("Action Officer")]
         public int? ActionOfficerId { get; set; }
 
         /// <summary>
         /// Date when comment or silence is due
         /// </summary>
+        [DisplayName("End of Comment/Silence")]
         public DateTime EndOfCommentOrSilence { get; set; }
 
         /// <summary>
         /// Time when the comment or silence is due
         /// </summary>
+        [DisplayName("Time (hh:mm)")]
         public string Time { get; set; }
 
         /// <summary>
         /// Where an action sheet is required
         /// </summary>
+        [Required]
+        [DisplayName("Action Sheet")]
         public bool ActionSheetRequired { get; set; }
 
         /// <summary>
         /// Whether French translation is required
         /// </summary>
+        [Required]
+        [DisplayName("French")]
         public bool FrenchTranslationRequired { get; set; }
 
         /// <summary>
@@ -82,6 +99,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// Addressee of the document
         /// </summary>
+        [DisplayName("SSDL or Addressee")]
         public string Addressee { get; set; }
 
     }
