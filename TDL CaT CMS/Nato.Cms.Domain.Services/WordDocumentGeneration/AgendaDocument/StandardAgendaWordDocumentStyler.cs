@@ -23,6 +23,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             wordDocument.AppendStyle(CreateSectionHeaderStyle());
             wordDocument.AppendStyle(CreateStrikedThroughSectionHeaderStyle());
             wordDocument.AppendStyle(CreateAgendaItemStyle());
+            wordDocument.AppendStyle(CreateStrikeThroughAgendaItemStyle());
             wordDocument.AppendStyle(CreateMeetingActionStyle());
             wordDocument.AppendStyle(CreateAgendaReferenceStyle());
             wordDocument.AppendStyle(CreateNewAgendaReferenceStyle());
@@ -69,6 +70,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             Style headerStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.SectionHeaderLevelIndex, AgendaDocumentStyleInformation.SectionStrikeThroughHeaderStyleId, "Section Header Style", "Arial", "28", 0.75, 1, 0.1);
             headerStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
             headerStyle.StyleRunProperties.AppendChild<Strike>(new Strike());
+            headerStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.SectionHeaderStyleId };
             return headerStyle;
         }
 
@@ -82,6 +84,16 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             agendaItemStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
             return agendaItemStyle;
         }
+
+        private Style CreateStrikeThroughAgendaItemStyle()
+        {
+            Style agendaItemStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.AgendaItemLevelIndex, AgendaDocumentStyleInformation.AgendaStrikeThroughItemStyleId, "Agenda Item Style", "Arial", "24", 1, 0.5, 0.1);
+            agendaItemStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
+            agendaItemStyle.StyleRunProperties.AppendChild<Strike>(new Strike());
+            agendaItemStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.AgendaItemStyleId };
+            return agendaItemStyle;
+        }
+
 
         private Style CreateFreeTextStyle()
         {

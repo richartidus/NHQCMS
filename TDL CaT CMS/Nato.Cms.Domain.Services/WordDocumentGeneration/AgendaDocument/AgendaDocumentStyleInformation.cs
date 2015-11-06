@@ -9,6 +9,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
         public const string AgendaItemStyleId = "AgendaItemStyle";
 
+        public const string AgendaStrikeThroughItemStyleId = "AgendaStrikeThroughItemStyle";
+
         public const string ExistingAgendaItemStyleId = "MeetingActionStyle";
 
         public const string AgendaReferenceStyleId = "AgendaReferenceStyle";

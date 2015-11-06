@@ -7,16 +7,27 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters
 {
-    class StandardRecordOfMeetingAgendaItemWriter : IROMAgendaItemWriter
+    internal class StandardRecordOfMeetingAgendaItemWriter : IROMAgendaItemWriter
     {
-        public List<Paragraph> WriteParagraph(ReportAgendaItem reprotAgendaItem)
+        public List<Paragraph> WriteParagraph(ReportAgendaItem reportAgendaItem)
         {
             List<Paragraph> agendaItemParagraphs = new List<Paragraph>();
-            Paragraph agendaItemParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(reprotAgendaItem.Name.ToUpper(), AgendaDocumentStyleInformation.AgendaItemStyleId);
+            Paragraph agendaItemParagraph = default(Paragraph);
+
+            if (reportAgendaItem.IsDeleted)
+                agendaItemParagraph =
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAgendaItem.Name.ToUpper(),
+                        AgendaDocumentStyleInformation.AgendaStrikeThroughItemStyleId);
+            else
+                agendaItemParagraph =
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAgendaItem.Name.ToUpper(),
+                        AgendaDocumentStyleInformation.AgendaItemStyleId);
+
             agendaItemParagraphs.Add(agendaItemParagraph);
-            if (!string.IsNullOrEmpty(reprotAgendaItem.FreeText))
+            if (!string.IsNullOrEmpty(reportAgendaItem.FreeText))
             {
-                agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reprotAgendaItem.FreeText, AgendaDocumentStyleInformation.FreeTextId));
+                agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(
+                    reportAgendaItem.FreeText, AgendaDocumentStyleInformation.FreeTextId));
             }
             return agendaItemParagraphs;
         }
