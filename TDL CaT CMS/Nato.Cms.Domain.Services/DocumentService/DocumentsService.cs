@@ -329,7 +329,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             catch (Exception)
             {
                 AlertSuperUsersOfFailure(itemUnderCollaboration);
-                throw;
             }
         }
 

@@ -263,32 +263,6 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// If the Save method throws an Exception, then this should be re-thrown after being handled
-        /// </summary>
-        [TestMethod]
-        public void EndElapsedCollaborations_HandlesDatabaseException_ExceptionIsThrown()
-        {
-            var expiredCollaborations = GetExpiredCollaborations();
-
-            MockDocumentCollaborationRepository.Setup(
-                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
-                .Returns(expiredCollaborations);
-
-            MockDocumentCollaborationRepository.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()))
-                .Throws(new ApplicationException("Generic Test Exception"));
-
-            try
-            {
-                DocumentsService.EndElapsedCollaborations();
-                Assert.Fail("EndCollaborations method does not handle Exceptions");
-            }
-            catch (ApplicationException)
-            {
-                // Nothing to do here, expected behavior was observed
-            }
-        }
-
-        /// <summary>
         /// Ensure notification is sent to the collaborator with correct text
         /// </summary>
         [TestMethod]
@@ -332,29 +306,6 @@ namespace Nato.Cms.Domain.Services.Tests
             DocumentsService.EndElapsedCollaborations();
 
             Assert.IsTrue(sendNotificationCollaboratorCalled == 1);
-        }
-
-        /// <summary>
-        /// Ensure that the super users are sent a notification message when the end collaboration fails.
-        /// </summary>
-        [TestMethod]
-        public void EndElaspsedCollaborations_ProcessFails_SendsEmailToSuperUsers()
-        {
-            var sendCollaborationFailedCalled = 0;
-
-            // Throws some unexpected error
-            MockDocumentCollaborationRepository.Setup(
-                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
-                .Throws(new NullReferenceException());
-
-            MockNotificationService.Setup(
-                service =>
-                    service.SendNotification(It.IsAny<User>(), It.IsAny<Group>(), It.IsAny<Notification.Categories>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()))
-                    .Callback(() => sendCollaborationFailedCalled++);
-
-            DocumentsService.EndElapsedCollaborations();
-
-            Assert.AreEqual(1, sendCollaborationFailedCalled);
         }
 
     }
