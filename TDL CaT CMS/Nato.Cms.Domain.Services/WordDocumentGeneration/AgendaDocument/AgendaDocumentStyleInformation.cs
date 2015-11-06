@@ -19,6 +19,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
         public const string FreeTextId = "FreeText";
 
+        public const string AgendaStrikeThroughReferenceStyleId = "StrikeThroughReference";
+
+        public const string NewAgendaStrikeThroughReferenceStyleId = "StrikeThroughBoldReference";
+
         /// <summary>
         /// The ID for the abstract numbering object for the word document
         /// </summary>

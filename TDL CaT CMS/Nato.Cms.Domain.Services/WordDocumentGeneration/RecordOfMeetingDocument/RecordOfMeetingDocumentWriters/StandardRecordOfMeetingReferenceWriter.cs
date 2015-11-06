@@ -12,29 +12,60 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         public List<Paragraph> WriteParagraph(ReportReference reportReference)
         {
             var returnValue = new List<Paragraph>();
-            if (
-                reportReference.ItemWasAddedAtMeeting(
-                    reportReference.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id))
-            {
-                returnValue.Add(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.Revision.Document.Title,
-                        AgendaDocumentStyleInformation.NewAgendaReferenceStyleId));
-                if (!string.IsNullOrEmpty(reportReference.FreeText))
-                {
-                    returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.FreeText, AgendaDocumentStyleInformation.FreeTextId));
 
+            if (reportReference.IsDeleted)
+            {
+                if (
+                    reportReference.ItemWasAddedAtMeeting(
+                        reportReference.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id))
+                {
+                    returnValue.Add(
+                        WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.Revision.Document.Title,
+                            AgendaDocumentStyleInformation.NewAgendaStrikeThroughReferenceStyleId));
+                    if (!string.IsNullOrEmpty(reportReference.FreeText))
+                    {
+                        returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.FreeText, AgendaDocumentStyleInformation.FreeTextId));
+
+                    }
+                }
+                else
+                {
+                    returnValue.Add(
+                        WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.Revision.Document.Title,
+                            AgendaDocumentStyleInformation.AgendaStrikeThroughReferenceStyleId));
+                    if (!string.IsNullOrEmpty(reportReference.FreeText))
+                    {
+                        returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.FreeText, AgendaDocumentStyleInformation.FreeTextId));
+                    }
                 }
             }
             else
             {
-                returnValue.Add(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.Revision.Document.Title,
-                        AgendaDocumentStyleInformation.AgendaReferenceStyleId));
-                if (!string.IsNullOrEmpty(reportReference.FreeText))
+                if (
+    reportReference.ItemWasAddedAtMeeting(
+        reportReference.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id))
                 {
-                    returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.FreeText, AgendaDocumentStyleInformation.FreeTextId));
+                    returnValue.Add(
+                        WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.Revision.Document.Title,
+                            AgendaDocumentStyleInformation.NewAgendaReferenceStyleId));
+                    if (!string.IsNullOrEmpty(reportReference.FreeText))
+                    {
+                        returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.FreeText, AgendaDocumentStyleInformation.FreeTextId));
+
+                    }
+                }
+                else
+                {
+                    returnValue.Add(
+                        WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.Revision.Document.Title,
+                            AgendaDocumentStyleInformation.AgendaReferenceStyleId));
+                    if (!string.IsNullOrEmpty(reportReference.FreeText))
+                    {
+                        returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.FreeText, AgendaDocumentStyleInformation.FreeTextId));
+                    }
                 }
             }
+
             return returnValue;
         }
     }

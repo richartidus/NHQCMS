@@ -26,6 +26,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             wordDocument.AppendStyle(CreateStrikeThroughAgendaItemStyle());
             wordDocument.AppendStyle(CreateMeetingActionStyle());
             wordDocument.AppendStyle(CreateAgendaReferenceStyle());
+            wordDocument.AppendStyle(CreateAgendaStrikeThroughReferenceStyle());
+            wordDocument.AppendStyle(CreateNewAgendaStrikeThroughReferenceStyle());
             wordDocument.AppendStyle(CreateNewAgendaReferenceStyle());
             wordDocument.AppendStyle(CreateNewAgendaStyle());
             wordDocument.AppendStyle(CreateFreeTextStyle());
@@ -112,6 +114,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             return CreateBaseAgendaReferenceStyle(AgendaDocumentStyleInformation.AgendaReferenceStyleId, "Agenda Reference Style");
         }
 
+        private Style CreateAgendaStrikeThroughReferenceStyle()
+        {
+            var style = CreateBaseAgendaReferenceStyle(AgendaDocumentStyleInformation.AgendaStrikeThroughReferenceStyleId, "Agenda Reference Style");
+            style.StyleRunProperties.AppendChild<Italic>(new Italic());
+            return style;
+        }
+
         /// <summary>
         /// References added during the meeting period should appear bold this style should be applied to those instead of the normal agenda reference style.
         /// </summary>
@@ -127,6 +136,20 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             //add bold property
             newReferenceStyle.StyleRunProperties = new StyleRunProperties();
             newReferenceStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
+            return newReferenceStyle;
+        }
+
+        private Style CreateNewAgendaStrikeThroughReferenceStyle()
+        {
+            Style newReferenceStyle = new Style();
+
+            newReferenceStyle.StyleId = AgendaDocumentStyleInformation.NewAgendaStrikeThroughReferenceStyleId;
+            newReferenceStyle.StyleName = new StyleName { Val = "New Agenda Reference Style" };
+            newReferenceStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.AgendaReferenceStyleId };
+
+            newReferenceStyle.StyleRunProperties = new StyleRunProperties();
+            newReferenceStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
+            newReferenceStyle.StyleRunProperties.AppendChild<Strike>(new Strike());
             return newReferenceStyle;
         }
 
