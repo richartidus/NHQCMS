@@ -737,7 +737,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpGet]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult ViewRevision(int id)
         {
             var result = default(ActionResult);
