@@ -21,6 +21,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             DocDefaults documentDefaultStyling = CreateDocumentDefaultStyle();
             wordDocument.AppendDocumentDefaultStyle(documentDefaultStyling);
             wordDocument.AppendStyle(CreateSectionHeaderStyle());
+            wordDocument.AppendStyle(CreateStrikedThroughSectionHeaderStyle());
             wordDocument.AppendStyle(CreateAgendaItemStyle());
             wordDocument.AppendStyle(CreateMeetingActionStyle());
             wordDocument.AppendStyle(CreateAgendaReferenceStyle());
@@ -56,6 +57,18 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         {
             Style headerStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.SectionHeaderLevelIndex, AgendaDocumentStyleInformation.SectionHeaderStyleId, "Section Header Style", "Arial", "28", 0.75, 1, 0.1);
             headerStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
+            return headerStyle;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private Style CreateStrikedThroughSectionHeaderStyle()
+        {
+            Style headerStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.SectionHeaderLevelIndex, AgendaDocumentStyleInformation.SectionStrikeThroughHeaderStyleId, "Section Header Style", "Arial", "28", 0.75, 1, 0.1);
+            headerStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
+            headerStyle.StyleRunProperties.AppendChild<Strike>(new Strike());
             return headerStyle;
         }
 

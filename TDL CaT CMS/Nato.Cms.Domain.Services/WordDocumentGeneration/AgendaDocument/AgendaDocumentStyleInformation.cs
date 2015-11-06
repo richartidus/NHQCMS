@@ -5,6 +5,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
     {
         public const string SectionHeaderStyleId = "SectionHeaderStyle";
 
+        public const string SectionStrikeThroughHeaderStyleId = "StrikedThroughHeaderStyle";
+
         public const string AgendaItemStyleId = "AgendaItemStyle";
 
         public const string ExistingAgendaItemStyleId = "MeetingActionStyle";

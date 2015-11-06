@@ -12,7 +12,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         public List<Paragraph> WriteParagraph(ReportSectionHeader reportSectionHeader)
         {
             List<Paragraph> agendaItemParagraphs = new List<Paragraph>();
-            Paragraph agendaItemParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportSectionHeader.Name.ToUpper(), AgendaDocumentStyleInformation.SectionHeaderStyleId);
+            Paragraph agendaItemParagraph = default(Paragraph);
+
+            if (reportSectionHeader.IsDeleted)
+                agendaItemParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportSectionHeader.Name.ToUpper(), AgendaDocumentStyleInformation.SectionStrikeThroughHeaderStyleId);
+            else
+                agendaItemParagraph=WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportSectionHeader.Name.ToUpper(), AgendaDocumentStyleInformation.SectionHeaderStyleId);
+
             agendaItemParagraphs.Add(agendaItemParagraph);
             if (!string.IsNullOrEmpty(reportSectionHeader.FreeText))
             {
