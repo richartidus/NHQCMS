@@ -132,3 +132,29 @@
 }
 
 @Scripts.Render("~/bundles/jqueryval")
+
+
+<script type="text/javascript">
+
+    function DetermineDisplayActionControls() {
+        if ($("#@Html.IdFor(model => model.ActionType)").find('option:selected').val() === '0') {
+            inputHelpers.hideInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
+            inputHelpers.hideInput($("#@Html.IdFor(model => model.Time)"));
+        }
+        else {
+            inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
+            inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.Time)"));
+        }
+    }
+
+    $(document).ready(function () {
+        /// <summary>Initialise the page once the DOM is ready.</summary>
+        DetermineDisplayActionControls();
+        $("#@Html.IdFor(model => model.ActionType)")
+        .change(function () {
+            DetermineDisplayActionControls();
+        }
+        );
+    });
+
+</script>
