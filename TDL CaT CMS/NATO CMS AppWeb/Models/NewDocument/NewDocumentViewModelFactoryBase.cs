@@ -1,5 +1,7 @@
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
@@ -34,6 +36,16 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <returns>New view model</returns>
         public abstract T Build();
+
+        /// <summary>
+        /// Get a repository
+        /// </summary>
+        /// <typeparam name="TEntity">Entity type repository to be used with</typeparam>
+        /// <returns>Generic repository</returns>
+        protected GenericRepository<TEntity> GetRepository<TEntity>() where TEntity : DataStoreEntityBase
+        {
+            return m_unitOfWork.GetRepository<TEntity>();
+        }
 
     }
 }
