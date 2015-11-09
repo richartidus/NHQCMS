@@ -68,6 +68,9 @@
     <None Include="ContentTypes\CommentSheet\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{c64b152c-1109-4b2f-864b-ee872356d159}</SharePointProjectItemId>
     </None>
+    <None Include="ContentTypes\DGWM\DgwmRevision\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{757abbd1-4183-4f08-b891-3a5bc2774c80}</SharePointProjectItemId>
+    </None>
     <None Include="ContentTypes\DocumentPaper\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{5801709b-5bb8-4900-abb4-62fadb644459}</SharePointProjectItemId>
     </None>
@@ -105,6 +108,9 @@
     <None Include="SiteColumns\DocumentGroup\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{1a73f02f-7d40-4f55-a272-e726983c92a3}</SharePointProjectItemId>
     </None>
+    <None Include="SiteColumns\HeaderLogo\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{9f265f68-4d3e-4064-a2d7-349765a4ecf9}</SharePointProjectItemId>
+    </None>
     <None Include="SiteColumns\Meeting\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{cc2624f9-461f-4027-9e06-49c6ea92f934}</SharePointProjectItemId>
     </None>
@@ -116,6 +122,9 @@
     </None>
     <None Include="SiteColumns\Originator\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{36df58d2-5c00-4432-bb50-7ed90fb4269d}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\Ownership\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{a4e9b8fc-b0d8-4d88-961a-65fee57652da}</SharePointProjectItemId>
     </None>
     <None Include="SiteColumns\Revision\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{52abf116-11b5-481b-8347-c4e3da4e55fe}</SharePointProjectItemId>
@@ -159,6 +168,7 @@
   <ItemGroup>
     <Content Include="ContentTypes\ChangeProposal\Elements.xml" />
     <Content Include="ContentTypes\CommentSheet\Elements.xml" />
+    <Content Include="ContentTypes\DGWM\DgwmRevision\Elements.xml" />
     <Content Include="ContentTypes\DocumentPaper\Elements.xml" />
     <Content Include="ContentTypes\InformationPaper\Elements.xml" />
     <Content Include="ContentTypes\NoteDocument\Elements.xml" />
@@ -179,10 +189,12 @@
     <Content Include="SiteColumns\ConfigurationItemVersion\Elements.xml" />
     <Content Include="SiteColumns\CoordinatedImplementation\Elements.xml" />
     <Content Include="SiteColumns\DocumentGroup\Elements.xml" />
+    <Content Include="SiteColumns\HeaderLogo\Elements.xml" />
     <Content Include="SiteColumns\Meeting\Elements.xml" />
     <Content Include="SiteColumns\NationalCode\Elements.xml" />
     <Content Include="SiteColumns\NatoEffectiveDate\Elements.xml" />
     <Content Include="SiteColumns\Originator\Elements.xml" />
+    <Content Include="SiteColumns\Ownership\Elements.xml" />
     <Content Include="SiteColumns\Revision\Elements.xml" />
     <Content Include="Lists\PublishedRevisions\EditDlg.htm" />
     <Content Include="Lists\PublishedRevisions\Elements.xml" />

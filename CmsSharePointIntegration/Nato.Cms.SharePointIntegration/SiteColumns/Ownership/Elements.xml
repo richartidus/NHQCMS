@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{71817155-dc21-46f4-9250-f7c62392bbd3}"
+       Name="Ownership"
+       DisplayName="Ownership"
+       Type="Text"
+       Required="TRUE"
+       Group="NATO CMS Columns - DGWM"
+       SourceID="http://schemas.microsoft.com/sharepoint/v3">
+  </Field>
+</Elements>
