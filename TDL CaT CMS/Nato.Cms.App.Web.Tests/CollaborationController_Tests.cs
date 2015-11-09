@@ -85,5 +85,15 @@ namespace Nato.Cms.App.Web.Tests
                 Assert.Fail("Exceptions was not handled");
             }
         }
+
+        /// <summary>
+        /// Return all the documents that a user has been entered into collaboration for
+        /// </summary>
+        [TestMethod]
+        public void MyCollaborations_DocumentsTheyAreCollaboratingOn_ReturnDocumentsTheyHaveBeenAddedToCollaborationFor()
+        {
+            var controller = GetMockedCollaborationsController();
+
+        }
     }
 }

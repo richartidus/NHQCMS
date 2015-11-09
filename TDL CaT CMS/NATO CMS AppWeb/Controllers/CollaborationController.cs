@@ -235,5 +235,10 @@ namespace Nato.Cms.App.Web.Controllers
                 catch { } // If the logging fails, silently fail
             }
         }
+
+        public ActionResult MyCollaborations()
+        {
+
+        }
     }
 }
