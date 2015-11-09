@@ -132,9 +132,6 @@
     <None Include="SiteColumns\DocumentGroup\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{1a73f02f-7d40-4f55-a272-e726983c92a3}</SharePointProjectItemId>
     </None>
-    <None Include="SiteColumns\DGWM\HeaderLogo\SharePointProjectItem.spdata">
-      <SharePointProjectItemId>{9f265f68-4d3e-4064-a2d7-349765a4ecf9}</SharePointProjectItemId>
-    </None>
     <None Include="SiteColumns\Meeting\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{cc2624f9-461f-4027-9e06-49c6ea92f934}</SharePointProjectItemId>
     </None>
@@ -232,7 +229,6 @@
     <Content Include="SiteColumns\DGWM\DocumentAnnexes\Elements.xml" />
     <Content Include="SiteColumns\DGWM\DocumentEnclosures\Elements.xml" />
     <Content Include="SiteColumns\DocumentGroup\Elements.xml" />
-    <Content Include="SiteColumns\DGWM\HeaderLogo\Elements.xml" />
     <Content Include="SiteColumns\Meeting\Elements.xml" />
     <Content Include="SiteColumns\NationalCode\Elements.xml" />
     <Content Include="SiteColumns\NatoEffectiveDate\Elements.xml" />
