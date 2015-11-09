@@ -67,6 +67,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public int? ActionOfficerId { get; set; }
 
         /// <summary>
+        /// Available action officers
+        /// </summary>
+        public SelectList ActionOfficers { get; set; }
+
+        /// <summary>
         /// Date when comment or silence is due
         /// </summary>
         [DisplayName("End of Comment/Silence")]
@@ -111,7 +116,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public string Addressee { get; set; }
 
         public NewAc322DocumentViewModel()
-        {          
+        {
         }
 
     }
