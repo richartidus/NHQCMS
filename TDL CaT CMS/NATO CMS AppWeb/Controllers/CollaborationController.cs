@@ -243,7 +243,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         public ActionResult MyCollaborations()
         {
-
+            throw new NotImplementedException();
         }
         
         /// <summary>
