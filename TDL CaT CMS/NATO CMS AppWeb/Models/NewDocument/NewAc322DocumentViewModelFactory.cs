@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// Factory that will build a view model for the generate AC/322 document view.
         /// </summary>
         /// <param name="unitOfWork">Unit of work factory will use</param>
-        /// <param name="currentUser">The user attempting to veiw the generate document page</param>
+        /// <param name="currentUser">The user attempting to view the generate document page</param>
         public NewAc322DocumentViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser)
             : base(unitOfWork, currentUser)
         {
