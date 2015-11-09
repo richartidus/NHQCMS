@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{8ddf7086-508a-402d-9190-0a5d7a43e6cc}"
+       Name="Reference"
+       DisplayName="Reference"
+       Type="Text"
+       Required="FALSE"
+       Group="NATO CMS Columns - DGWM">
+  </Field>
+</Elements>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{cc7761d5-4307-435e-a17a-2126a5deda61}"
+       Name="CopyTo"
+       DisplayName="Copy To"
+       Type="Note"
+       Required="FALSE"
+       Group="NATO CMS Columns - DGWM">
+  </Field>
+</Elements>

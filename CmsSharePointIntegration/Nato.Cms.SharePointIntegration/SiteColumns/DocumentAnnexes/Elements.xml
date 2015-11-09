@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{2fd8fe4a-2d20-4a83-8fbe-eeea3f2363e1}"
+       Name="DocumentAnnexes"
+       DisplayName="Document Annexes"
+       Type="Note"
+       Required="FALSE"
+       Group="NATO CMS Columns - DGWM">
+  </Field>
+</Elements>

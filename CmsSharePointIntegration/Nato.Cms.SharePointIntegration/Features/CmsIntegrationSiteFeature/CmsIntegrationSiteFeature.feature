@@ -24,10 +24,5 @@
     <projectItemReference itemId="5801709b-5bb8-4900-abb4-62fadb644459" />
     <projectItemReference itemId="d607e95c-610a-4b3b-bb5a-8b3cd3fb5378" />
     <projectItemReference itemId="41329c6c-71bd-4cdd-a420-eb99088f2231" />
-    <projectItemReference itemId="757abbd1-4183-4f08-b891-3a5bc2774c80" />
-    <projectItemReference itemId="a4e9b8fc-b0d8-4d88-961a-65fee57652da" />
-    <projectItemReference itemId="9f265f68-4d3e-4064-a2d7-349765a4ecf9" />
-    <projectItemReference itemId="87853a9b-ae62-45ba-ab73-b1b4c21c7443" />
-    <projectItemReference itemId="6d36cf78-0eef-40cb-ab90-472ed2a2cf09" />
   </projectItems>
 </feature>

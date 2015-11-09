@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{474bb98e-2a4e-4c9c-a6f8-d73c6d1f7499}"
+       Name="ActionOfficerName"
+       DisplayName="Action Officer Name"
+       Type="Text"
+       Required="TRUE"
+       Group="NATO CMS Columns - DGWM">
+  </Field>
+</Elements>

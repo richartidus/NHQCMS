@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feature xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" Id="23999520-3061-42c7-b1f7-b5a66d7cbfef" description="Adds resources required for the NATO CMS application to integrate the Document Generation Workflow Management (DGWM) with SharePoint sites." featureId="23999520-3061-42c7-b1f7-b5a66d7cbfef" imageUrl="" scope="Site" solutionId="00000000-0000-0000-0000-000000000000" title="NATO CMS SharePoint DGWM Integration" version="" deploymentPath="$SharePoint.Project.FileNameWithoutExtension$_$SharePoint.Feature.FileNameWithoutExtension$" xmlns="http://schemas.microsoft.com/VisualStudio/2008/SharePointTools/FeatureModel">
+  <activationDependencies>
+    <referencedFeatureActivationDependency minimumVersion="" itemId="cb204cbc-0f87-499f-a360-da6463421899" />
+  </activationDependencies>
+  <projectItems>
+    <projectItemReference itemId="66e31b73-ea62-4ce7-b667-e9e3b8954ca2" />
+    <projectItemReference itemId="bad631fd-02dc-4997-9c8b-3ab75a31d9b4" />
+    <projectItemReference itemId="43483037-20f4-4309-be6c-a901e62d6f0d" />
+    <projectItemReference itemId="198b7bf5-1a7f-4f6f-8639-7ce946d4df31" />
+    <projectItemReference itemId="f3086663-eecd-4460-a94f-7474f192131f" />
+    <projectItemReference itemId="e5e0f9a3-98ca-4fb9-a7ff-04a227e47f1c" />
+    <projectItemReference itemId="99e969b6-34cf-41fa-b9be-bdf1b77a5e95" />
+    <projectItemReference itemId="0f96ee20-49ee-4f29-ba07-5045e466433b" />
+  </projectItems>
+</feature>
