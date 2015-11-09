@@ -60,10 +60,11 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CollaborationMailSender.cs" />
     <Compile Include="DocumentService\DocumentLoader.cs" />
     <Compile Include="DocumentService\DocumentRevisioner.cs" />
     <Compile Include="DocumentService\DocumentSharePointConnector.cs" />
-    <Compile Include="DocumentService\Enums\CollaborationTermination.cs" />
+    <Compile Include="DocumentService\Enums\CollaborationChangeReason.cs" />
     <Compile Include="DocumentService\Exceptions\FileExtensionErrorException.cs" />
     <Compile Include="DocumentService\Exceptions\InvalidFileTypeException.cs" />
     <Compile Include="DocumentService\Exceptions\PdfConversionTimeoutException.cs" />
