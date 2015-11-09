@@ -9,11 +9,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
         public const string AgendaItemStyleId = "AgendaItemStyle";
 
-        public const string AgendaStrikeThroughItemStyleId = "AgendaStrikeThroughItemStyle";
-
         public const string ExistingAgendaItemStyleId = "MeetingActionStyle";
 
         public const string AgendaReferenceStyleId = "AgendaReferenceStyle";
+
+        public const string AgendaStrikeThroughItemStyleId = "AgendaStrikeThroughItemStyle";
 
         public const string ListItemStyleId = "ListItemStyle";
 
@@ -22,6 +22,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         public const string AgendaStrikeThroughReferenceStyleId = "StrikeThroughReference";
 
         public const string NewAgendaStrikeThroughReferenceStyleId = "StrikeThroughBoldReference";
+
+        public const string NewActionStrikeThroughItemStyleId = "StrikeThroughBoldActionItemStyle";
+
+        public const string ActionStrikeThroughItemStyleId = "StrikeThroughActionItemStyle";
+
 
         /// <summary>
         /// The ID for the abstract numbering object for the word document

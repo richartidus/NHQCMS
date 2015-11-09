@@ -31,6 +31,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             wordDocument.AppendStyle(CreateNewAgendaReferenceStyle());
             wordDocument.AppendStyle(CreateNewAgendaStyle());
             wordDocument.AppendStyle(CreateFreeTextStyle());
+            wordDocument.AppendStyle(CreateBoldStrikeMeetingActionStyle());
+            wordDocument.AppendStyle(CreateStrikeMeetingActionStyle());
         }
 
 
@@ -95,7 +97,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             agendaItemStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.AgendaItemStyleId };
             return agendaItemStyle;
         }
-
 
         private Style CreateFreeTextStyle()
         {
@@ -182,6 +183,23 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Style CreateMeetingActionStyle()
         {
             Style meetingActionStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.ActionItemLevelIndex, AgendaDocumentStyleInformation.ExistingAgendaItemStyleId, "Meeting Action Style", "Arial", "22", 1.25, 0.1, 0.1);
+            return meetingActionStyle;
+        }
+
+        private Style CreateBoldStrikeMeetingActionStyle()
+        {
+            Style meetingActionStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.ActionItemLevelIndex, AgendaDocumentStyleInformation.NewActionStrikeThroughItemStyleId, "Meeting Action Style", "Arial", "22", 1.25, 0.1, 0.1);
+            meetingActionStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
+            meetingActionStyle.StyleRunProperties.AppendChild<Strike>(new Strike());
+            meetingActionStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.ExistingAgendaItemStyleId };
+            return meetingActionStyle;
+        }
+
+        private Style CreateStrikeMeetingActionStyle()
+        {
+            Style meetingActionStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.ActionItemLevelIndex, AgendaDocumentStyleInformation.ActionStrikeThroughItemStyleId, "Meeting Action Style", "Arial", "22", 1.25, 0.1, 0.1);
+            meetingActionStyle.StyleRunProperties.AppendChild<Strike>(new Strike());
+            meetingActionStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.ExistingAgendaItemStyleId };
             return meetingActionStyle;
         }
 

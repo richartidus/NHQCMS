@@ -21,7 +21,6 @@ namespace Nato.Cms.App.Web.Controllers
 {
     public class ActionItemController : CmsController
     {
-
         /// <summary>
         /// Constructor with simple repository pattern.
         /// </summary>
