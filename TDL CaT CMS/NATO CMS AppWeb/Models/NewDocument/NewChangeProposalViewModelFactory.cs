@@ -11,7 +11,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     /// <summary>
     /// Factory that builds a view model used in the new change proposal view
     /// </summary>
-    public class NewChangeProposalViewModelFactory:NewDocumentViewModelFactoryBase<NewChangeProposalViewModel>
+    public class NewChangeProposalViewModelFactory : NewDocumentViewModelFactoryBase<NewChangeProposalViewModel>
     {
         /// <summary>
         /// Capability team the change proposal is for
@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <param name="currentUser">User the view is for</param>
         public NewChangeProposalViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser)
             : base(unitOfWork, currentUser)
-        {}
+        { }
 
         /// <summary>
         /// Builds the view model that will be used in the generate change proposal view
