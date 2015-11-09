@@ -1,14 +1,7 @@
-using System;
-using System.Linq;
-using System.Web.Mvc;
-using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.NewDocument;
-using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
@@ -91,28 +84,15 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             };
         }
 
+        /// <summary>
+        /// Gets the view model to be displayed in the Generate AC/322 document view.
+        /// </summary>
+        /// <returns>New view model</returns>
         private NewAc322DocumentViewModel GetNewAc322DocumentviewModel()
         {
-            var model = new NewAc322DocumentViewModel();
+            var viewModelFactory = new NewAc322DocumentViewModelFactory(m_unitOfWork, m_currentUser);
 
-            var currentYear = DateTime.UtcNow.Year;
-            var validYears = new int[3] {currentYear,currentYear-1, currentYear-2 };
-            model.ValidYears = new SelectList(validYears,currentYear);
-
-            var communities =
-                GetRepository<Community>()
-                    .Get(community => community.IsNatoCommunity || community.Abbreviation == "EAPC");
-
-            model.Communities = new SelectList(communities,"Id","Abbreviation");
-
-            var targetSubstructures =
-                GetRepository<Group>()
-                    .Get(group => group.GroupType == GroupType.Board || group.GroupType == GroupType.CAP);
-
-            model.TargetSubstructures = new SelectList(targetSubstructures,"Id","Name");
-
-
-            return model;
+            return viewModelFactory.Build();
         }
 
         /// <summary>
