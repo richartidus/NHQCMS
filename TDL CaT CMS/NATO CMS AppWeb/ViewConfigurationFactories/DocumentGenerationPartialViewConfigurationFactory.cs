@@ -91,9 +91,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             };
         }
 
-        private NewAc322DocumentviewModel GetNewAc322DocumentviewModel()
+        private NewAc322DocumentViewModel GetNewAc322DocumentviewModel()
         {
-            var model = new NewAc322DocumentviewModel();
+            var model = new NewAc322DocumentViewModel();
 
             var currentYear = DateTime.UtcNow.Year;
             var validYears = new int[3] {currentYear,currentYear-1, currentYear-2 };

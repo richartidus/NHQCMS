@@ -378,7 +378,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
-        public ActionResult NewAc322Document(NewAc322DocumentviewModel model)
+        public ActionResult NewAc322Document(NewAc322DocumentViewModel model)
         {
             throw new NotImplementedException();
         }

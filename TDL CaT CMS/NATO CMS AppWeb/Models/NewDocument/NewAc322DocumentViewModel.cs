@@ -9,7 +9,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     /// <summary>
     /// View model to be used when generating a new AC322 document
     /// </summary>
-    public class NewAc322DocumentviewModel : NewDocumentViewModel
+    public class NewAc322DocumentViewModel : NewDocumentViewModel
     {
         /// <summary>
         /// Year of the document
@@ -110,7 +110,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         [DisplayName("SSDL or Addressee")]
         public string Addressee { get; set; }
 
-        public NewAc322DocumentviewModel()
+        public NewAc322DocumentViewModel()
         {          
         }
 
