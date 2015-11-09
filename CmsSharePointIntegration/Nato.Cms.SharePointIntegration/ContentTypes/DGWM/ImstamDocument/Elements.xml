@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Elements xmlns="http://schemas.microsoft.com/sharepoint/">
   <!-- Parent ContentType: DGWM Revision (Nato.Cms.SharePointIntegration\DgwmRevision) (0x0101002CB337AF6B7D4E628A727A3A36DB9ABD) -->
-  <ContentType ID="0x0101002CB337AF6B7D4E628A727A3A36DB9ABD00C311B0D553594E12854CDC2E0857A141" Name="IMSTAM Document" Group="NATO CMS Types - DGWM" Description="Represents a revision of an IMSTAM document within the NATO CMS application." Inherits="TRUE" Version="0">
+  <ContentType ID="0x0101002CB337AF6B7D4E628A727A3A36DB9ABD00C311B0D553594E12854CDC2E0857A141" Name="IMSTAM Document" Group="NATO CMS Types - DGWM" Description="Represents a revision of an IMSTAM document within the NATO CMS application." Inherits="TRUE" Version="0" ReadOnly="TRUE">
     <FieldRefs>
       <FieldRef ID="{474bb98e-2a4e-4c9c-a6f8-d73c6d1f7499}" DisplayName="Action Officer Name" Required="TRUE" Name="ActionOfficerName" />
       <FieldRef ID="{ef2187b6-dfb2-4784-ac73-0e0bdd023ed0}" DisplayName="Addressee" Required="TRUE" Name="Addressee" />
