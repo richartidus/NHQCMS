@@ -147,9 +147,6 @@
     <None Include="SiteColumns\DGWM\DocumentReferences\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{f3086663-eecd-4460-a94f-7474f192131f}</SharePointProjectItemId>
     </None>
-    <None Include="SiteColumns\DGWM\Reference\SharePointProjectItem.spdata">
-      <SharePointProjectItemId>{0f96ee20-49ee-4f29-ba07-5045e466433b}</SharePointProjectItemId>
-    </None>
     <None Include="SiteColumns\Revision\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{52abf116-11b5-481b-8347-c4e3da4e55fe}</SharePointProjectItemId>
     </None>
@@ -231,7 +228,6 @@
     <Content Include="SiteColumns\NatoEffectiveDate\Elements.xml" />
     <Content Include="SiteColumns\Originator\Elements.xml" />
     <Content Include="SiteColumns\DGWM\DocumentReferences\Elements.xml" />
-    <Content Include="SiteColumns\DGWM\Reference\Elements.xml" />
     <Content Include="SiteColumns\Revision\Elements.xml" />
     <Content Include="Lists\PublishedRevisions\EditDlg.htm" />
     <Content Include="Lists\PublishedRevisions\Elements.xml" />
