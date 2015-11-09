@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
@@ -85,9 +86,33 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             return new ViewConfiguration()
             {
                 ViewName = "_NewAc322Partial",
-                Model = null,
+                Model = GetNewAc322DocumentviewModel(),
                 Permission = Permission.CreateAc322Document
             };
+        }
+
+        private NewAc322DocumentviewModel GetNewAc322DocumentviewModel()
+        {
+            var model = new NewAc322DocumentviewModel();
+
+            var currentYear = DateTime.UtcNow.Year;
+            var validYears = new int[3] {currentYear,currentYear-1, currentYear-2 };
+            model.ValidYears = new SelectList(validYears,currentYear);
+
+            var communities =
+                GetRepository<Community>()
+                    .Get(community => community.IsNatoCommunity || community.Abbreviation == "EAPC");
+
+            model.Communities = new SelectList(communities,"Id","Abbreviation");
+
+            var targetSubstructures =
+                GetRepository<Group>()
+                    .Get(group => group.GroupType == GroupType.Board || group.GroupType == GroupType.CAP);
+
+            model.TargetSubstructures = new SelectList(targetSubstructures,"Id","Name");
+
+
+            return model;
         }
 
         /// <summary>

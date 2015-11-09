@@ -35,16 +35,17 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public SelectList TargetSubstructures { get; set; }
 
         /// <summary>
+        /// The Source group of the document
+        /// </summary>
+        [Required]
+        public int SourceSubstructure { get; set; }
+
+        /// <summary>
         /// Subtype of the document
         /// </summary>
         [Required]
         [DisplayName("Document Type")]
         public Ac322DocumentSubType? SubType { get; set; }
-
-        /// <summary>
-        /// List of subtypes that can be selected
-        /// </summary>
-        public SelectList DocumentSubtypes { get; set; }
 
         /// <summary>
         /// Id of the Community that owns this document
@@ -104,15 +105,14 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public Ac322ActionType ActionType { get; set; }
 
         /// <summary>
-        /// List of action types to select from
-        /// </summary>
-        public SelectList ActionTypes { get; set; }
-
-        /// <summary>
         /// Addressee of the document
         /// </summary>
         [DisplayName("SSDL or Addressee")]
         public string Addressee { get; set; }
+
+        public NewAc322DocumentviewModel()
+        {          
+        }
 
     }
 }

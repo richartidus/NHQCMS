@@ -374,6 +374,16 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Creates a new AC322 document with the supplied view model
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        public ActionResult NewAc322Document(NewAc322DocumentviewModel model)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// Gets a information about an existing Multi Document group.
         /// </summary>
         /// <param name="id">The database ID of the multi document group.</param>
