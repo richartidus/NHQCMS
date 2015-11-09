@@ -243,7 +243,22 @@ namespace Nato.Cms.App.Web.Controllers
 
         public ActionResult MyCollaborations()
         {
-            throw new NotImplementedException();
+            var documentsAsCollaborator = GetRepository<DocumentCollaboration>().Get(c => c.EndDate == null)
+                .Where(dc => dc.Collaborators.Any(c => c.User.Email == GetCurrentUser().Email))
+                .ToList();
+
+            var documentsAsOriginator = GetRepository<DocumentCollaboration>().Get(c => c.EndDate == null)
+                .Where(c => c.OriginatorUser.Email == GetCurrentUser().Email)
+                .ToList();
+
+            var viewModel = new MyCollaborationViewModel
+            {
+                DocumentsAsCollaborators = documentsAsCollaborator,
+                DocumentsAsOriginators   = documentsAsOriginator,
+                UsersEmail               = GetCurrentUser().Email
+            };
+
+            return View("MyCollaborations", viewModel);
         }
         
         /// <summary>

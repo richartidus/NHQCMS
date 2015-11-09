@@ -1,0 +1,106 @@
+@model Nato.Cms.App.Web.Models.MyCollaborationViewModel
+
+@{
+    ViewBag.Title = "My Collaborations";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title"><span class="glyphicon glyphicon-edit" aria-hidden="true"></span> Documents you have been invited to collaborate on</h3>
+            </div>
+            @if (Model.DocumentsAsCollaborators.Any())
+            {
+                <table class="table table-condensed">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>End Date</th>
+                            <th>Access Rights</th>
+                        </tr>
+                    </thead>
+                    <tr>
+                        @foreach (var collaboration in Model.DocumentsAsCollaborators)
+                        {
+                            <td>
+                                @Html.ActionLink(collaboration.Revision.Document.Title, "Document", "Documents", new { id = collaboration.Revision.Document.Id }, null)
+                            </td>
+                            <td>
+                                @collaboration.TargetEndDate.ToShortDateString()
+                            </td>
+                            <td>
+                                @collaboration.Collaborators.Where(c => c.User.Email == Model.UsersEmail).Select(c => c.CollaborationRight).FirstOrDefault().ToString()
+                            </td>
+                        }
+                    </tr>
+                </table>
+            }
+            else
+            {
+                <div class="panel-body">
+                    <mark>You have not been granted access to any documents</mark>
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title"><span class="glyphicon glyphicon-share" aria-hidden="true"></span> Documents you have opened for collaboration</h3>
+            </div>
+            @if (Model.DocumentsAsOriginators.Any())
+            {
+                <table class="table table-condensed">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Collaboration Ends</th>
+                        </tr>
+                    </thead>
+                    <tr>
+                        @foreach (var origination in Model.DocumentsAsOriginators)
+                        {
+                            <td>
+                                @Html.ActionLink(origination.Revision.Document.Title, "Document", "Documents", new { id = origination.Revision.Document.Id }, null)
+                            </td>
+                            <td>
+                                @origination.TargetEndDate.ToShortDateString()
+                            </td>
+                        }
+                    </tr>
+                </table>
+            }
+            else
+            {
+                <div class="panel-body">
+                    <mark>You have no open collaborations</mark>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}
+
+<script>
+    $(document).ready(function () {
+        $('.table').DataTable({
+            "paging": false,
+            "info": false,
+            "searching": false
+        });
+    });
+</script>
