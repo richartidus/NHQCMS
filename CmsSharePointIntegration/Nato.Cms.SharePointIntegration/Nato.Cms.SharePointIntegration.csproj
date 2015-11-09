@@ -68,6 +68,9 @@
     <None Include="ContentTypes\CommentSheet\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{c64b152c-1109-4b2f-864b-ee872356d159}</SharePointProjectItemId>
     </None>
+    <None Include="ContentTypes\DGWM\C3bDocument\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{87853a9b-ae62-45ba-ab73-b1b4c21c7443}</SharePointProjectItemId>
+    </None>
     <None Include="ContentTypes\DGWM\DgwmRevision\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{757abbd1-4183-4f08-b891-3a5bc2774c80}</SharePointProjectItemId>
     </None>
@@ -168,6 +171,7 @@
   <ItemGroup>
     <Content Include="ContentTypes\ChangeProposal\Elements.xml" />
     <Content Include="ContentTypes\CommentSheet\Elements.xml" />
+    <Content Include="ContentTypes\DGWM\C3bDocument\Elements.xml" />
     <Content Include="ContentTypes\DGWM\DgwmRevision\Elements.xml" />
     <Content Include="ContentTypes\DocumentPaper\Elements.xml" />
     <Content Include="ContentTypes\InformationPaper\Elements.xml" />
