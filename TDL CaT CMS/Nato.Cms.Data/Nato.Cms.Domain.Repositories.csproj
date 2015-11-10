@@ -754,7 +754,7 @@
     <Compile Include="Migrations\201511021443219_IntroductionOfImsDocument.cs" />
     <Compile Include="Migrations\201511021443219_IntroductionOfImsDocument.Designer.cs">
       <DependentUpon>201511021443219_IntroductionOfImsDocument.cs</DependentUpon>
-    </Compile>  
+    </Compile>
     <Compile Include="Migrations\201510281557467_AddCmsGlobalRole.cs" />
     <Compile Include="Migrations\201510281557467_AddCmsGlobalRole.Designer.cs">
       <DependentUpon>201510281557467_AddCmsGlobalRole.cs</DependentUpon>
@@ -1481,7 +1481,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511021443219_IntroductionOfImsDocument.resx">
       <DependentUpon>201511021443219_IntroductionOfImsDocument.cs</DependentUpon>
-    </EmbeddedResource>  
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201510281557467_AddCmsGlobalRole.resx">
       <DependentUpon>201510281557467_AddCmsGlobalRole.cs</DependentUpon>
     </EmbeddedResource>
