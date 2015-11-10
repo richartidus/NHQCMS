@@ -15,6 +15,7 @@
                 <table class="table table-condensed">
                     <thead>
                         <tr>
+                            <th>File Name</th>
                             <th>Title</th>
                             <th>End Date</th>
                             <th>Access Rights</th>
@@ -24,7 +25,10 @@
                         @foreach (var collaboration in Model.DocumentsAsCollaborators)
                         {
                             <td>
-                                @Html.ActionLink(collaboration.Revision.Document.Title, "Document", "Documents", new { id = collaboration.Revision.Document.Id }, null)
+                                @Html.ActionLink(collaboration.Revision.File.FullFileName, "Document", "Documents", new { id = collaboration.Revision.Document.Id }, null)
+                            </td>
+                            <td>
+                                @collaboration.Revision.Document.Title
                             </td>
                             <td>
                                 @if (DateTime.UtcNow.Date >= collaboration.TargetEndDate.Date)
@@ -65,6 +69,7 @@
                 <table class="table table-condensed">
                     <thead>
                         <tr>
+                            <th>File Name</th>
                             <th>Title</th>
                             <th>Collaboration Ends</th>
                         </tr>
@@ -73,7 +78,10 @@
                         @foreach (var origination in Model.DocumentsAsOriginators)
                         {
                             <td>
-                                @Html.ActionLink(origination.Revision.Document.Title, "Document", "Documents", new { id = origination.Revision.Document.Id }, null)
+                                @Html.ActionLink(origination.Revision.File.FullFileName, "Document", "Documents", new { id = origination.Revision.Document.Id }, null)
+                            </td>
+                            <td>
+                                @origination.Revision.Document.Title
                             </td>
                             <td>
                                 @if (DateTime.UtcNow.Date >= origination.TargetEndDate.Date)
@@ -99,21 +107,3 @@
         </div>
     </div>
 </div>
-
-@section styles{
-    @Styles.Render("~/Content/DataTables")
-}
-@section scripts{
-    @Scripts.Render("~/bundles/DataTables-Generic")
-}
-
-<script>
-    $(document).ready(function () {
-        $('.table').DataTable({
-            "paging": false,
-            "info": false,
-            "searching": false
-        });
-    });
-</script>
-

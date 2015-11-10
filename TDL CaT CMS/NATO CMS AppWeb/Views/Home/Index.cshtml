@@ -23,3 +23,19 @@
     </div>
 </div>
 
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}
+
+<script>
+    $(document).ready(function () {
+        $('.table').DataTable({
+            "paging": false,
+            "info": false,
+            "searching": false
+        });
+    });
+</script>
