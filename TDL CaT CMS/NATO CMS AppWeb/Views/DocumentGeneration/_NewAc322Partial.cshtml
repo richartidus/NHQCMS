@@ -198,7 +198,10 @@
     function SetUpDateTimePicker() {
         ///<summary>Sets up the date picker for the End of comment or silence check box</summary>
 
-        $("#@Html.IdFor(model=>model.EndOfCommentOrSilence)").datepicker({ dateFormat: 'dd/mm/yy' })
+        $("#@Html.IdFor(model=>model.EndOfCommentOrSilence)").datepicker({
+            dateFormat: 'dd/mm/yy',
+            minDate:0
+        })
         .on('change', function () {
             $("#@Html.IdFor(model=>model.EndOfCommentOrSilence)").valid();
         });
