@@ -61,7 +61,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         {
             var currentViewLine =
                 Workflow.ReviewerLines
-                    .FirstOrDefault(l => l.ReviewLineState == DgwmWorkflowReviewLineState.PendingAction);
+                    .FirstOrDefault(l => l.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing);
             if (currentViewLine == null)
             {
                 throw new KeyNotFoundException("The current reviewer line cannot be found.");
