@@ -8,5 +8,7 @@
     <ProjectItemFile Source="Templates\CommentSheet.docx" Target="OfficeDocuments\Templates\" Type="ElementFile" />
     <ProjectItemFile Source="Templates\DGWM\IMSTAM.docx" Target="OfficeDocuments\Templates\DGWM\" Type="ElementFile" />
     <ProjectItemFile Source="Templates\DGWM\IMSWM.docx" Target="OfficeDocuments\Templates\DGWM\" Type="ElementFile" />
+    <ProjectItemFile Source="Templates\DGWM\IMSM.docx" Target="OfficeDocuments\Templates\DGWM\" Type="ElementFile" />
+    <ProjectItemFile Source="Templates\DGWM\MCM.docx" Target="OfficeDocuments\Templates\DGWM\" Type="ElementFile" />
   </Files>
 </ProjectItem>

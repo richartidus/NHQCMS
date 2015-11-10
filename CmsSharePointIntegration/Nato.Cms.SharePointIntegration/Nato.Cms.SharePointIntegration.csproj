@@ -71,11 +71,17 @@
     <None Include="ContentTypes\DGWM\DgwmRevision\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{757abbd1-4183-4f08-b891-3a5bc2774c80}</SharePointProjectItemId>
     </None>
+    <None Include="ContentTypes\DGWM\ImsmDocument\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{4b90bf80-5a01-4f67-870e-a6c350f33206}</SharePointProjectItemId>
+    </None>
     <None Include="ContentTypes\DGWM\ImstamDocument\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{27f3ec0b-21a7-4944-8398-8301cd0b787c}</SharePointProjectItemId>
     </None>
     <None Include="ContentTypes\DGWM\ImswmDocument\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{c65c2f9f-2282-4b1a-a125-98b4ba9bc53a}</SharePointProjectItemId>
+    </None>
+    <None Include="ContentTypes\DGWM\McmDocument\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{22a72735-ec13-4a14-bcf5-96aeb9f042cf}</SharePointProjectItemId>
     </None>
     <None Include="ContentTypes\DocumentPaper\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{5801709b-5bb8-4900-abb4-62fadb644459}</SharePointProjectItemId>
@@ -103,8 +109,10 @@
       <SharePointProjectItemId>{52033148-e5d4-4f8e-8709-16c909b9a841}</SharePointProjectItemId>
     </None>
     <None Include="OfficeDocuments\Templates\CommentSheet.docx" />
+    <None Include="OfficeDocuments\Templates\DGWM\IMSM.docx" />
     <None Include="OfficeDocuments\Templates\DGWM\IMSTAM.docx" />
     <None Include="OfficeDocuments\Templates\DGWM\IMSWM.docx" />
+    <None Include="OfficeDocuments\Templates\DGWM\MCM.docx" />
     <None Include="OfficeDocuments\Templates\InformationPaper.docx" />
     <None Include="OfficeDocuments\Templates\WorkingPaper.docx" />
     <None Include="EventReceivers\PublishedDocumentToPdfEventReceiver\SharePointProjectItem.spdata">
@@ -201,8 +209,10 @@
     <Content Include="ContentTypes\ChangeProposal\Elements.xml" />
     <Content Include="ContentTypes\CommentSheet\Elements.xml" />
     <Content Include="ContentTypes\DGWM\DgwmRevision\Elements.xml" />
+    <Content Include="ContentTypes\DGWM\ImsmDocument\Elements.xml" />
     <Content Include="ContentTypes\DGWM\ImstamDocument\Elements.xml" />
     <Content Include="ContentTypes\DGWM\ImswmDocument\Elements.xml" />
+    <Content Include="ContentTypes\DGWM\McmDocument\Elements.xml" />
     <Content Include="ContentTypes\DocumentPaper\Elements.xml" />
     <Content Include="ContentTypes\InformationPaper\Elements.xml" />
     <Content Include="ContentTypes\NoteDocument\Elements.xml" />

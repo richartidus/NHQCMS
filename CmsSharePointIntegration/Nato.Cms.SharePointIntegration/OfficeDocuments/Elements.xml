@@ -7,5 +7,7 @@
     <File Path="OfficeDocuments\Templates\CommentSheet.docx" Url="OfficeDocuments/Templates/CommentSheet.docx" />
     <File Path="OfficeDocuments\Templates\DGWM\IMSTAM.docx" Url="OfficeDocuments/Templates/DGWM/IMSTAM.docx" />
     <File Path="OfficeDocuments\Templates\DGWM\IMSWM.docx" Url="OfficeDocuments/Templates/DGWM/IMSWM.docx" />
+    <File Path="OfficeDocuments\Templates\DGWM\IMSM.docx" Url="OfficeDocuments/Templates/DGWM/IMSM.docx" />
+    <File Path="OfficeDocuments\Templates\DGWM\MCM.docx" Url="OfficeDocuments/Templates/DGWM/MCM.docx" />
   </Module>
 </Elements>
