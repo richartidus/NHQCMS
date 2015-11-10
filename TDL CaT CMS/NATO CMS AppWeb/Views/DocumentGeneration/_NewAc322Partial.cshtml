@@ -170,11 +170,36 @@
         );
     }
 
+    function SetUpDateTimePicker() {
+        ///<summary>Sets up the date picker for the End of comment or silence check box</summary>
+
+        $("#@Html.IdFor(model=>model.EndOfCommentOrSilence)").datepicker({ dateFormat: 'dd/mm/yy' })
+        .on('change', function () {
+            $("#@Html.IdFor(model=>model.EndOfCommentOrSilence)").valid();
+        });
+
+        $.validator.addMethod('date', function (value, element, params) {
+            if (this.optional(element)) {
+                return true;
+            }
+
+            var ok = true;
+            try {
+                $.datepicker.parseDate('dd/mm/yy', value);
+            }
+            catch (err) {
+                ok = false;
+            }
+            return ok;
+        });
+    }
+
     $(document).ready(function () {
         /// <summary>Initialise the page once the DOM is ready.</summary>
 
         DetermineDisplayActionControls();
         SetUpActionTypeSelectListEventHandler();
+        SetUpDateTimePicker();
 
     });
 
