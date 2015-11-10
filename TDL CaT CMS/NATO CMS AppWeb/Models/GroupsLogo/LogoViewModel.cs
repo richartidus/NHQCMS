@@ -39,6 +39,11 @@ namespace Nato.Cms.App.Web.Models.GroupsLogo
         private const uint m_maximumFileNameLength = 100;
 
         /// <summary>
+        /// 2 Megabyte is 2097152 Bytes
+        /// </summary>
+        private int m_maximumFileSize = 2097152;
+
+        /// <summary>
         /// IsValid that the image is valid
         /// </summary>
         /// <returns>True if the image is valid</returns>
@@ -46,7 +51,7 @@ namespace Nato.Cms.App.Web.Models.GroupsLogo
         {
             return m_listOfAcceptableFileTypes.Keys.Contains(Image.ContentType)
                    && Image.FileName.Length < m_maximumFileNameLength
-                   && Image.ContentLength < 2000000;
+                   && Image.ContentLength < m_maximumFileSize;
         }
     }
 }

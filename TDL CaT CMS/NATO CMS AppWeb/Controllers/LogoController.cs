@@ -51,7 +51,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Message     = "Logo Upload Failed",
                 Title       = "Failed to save the Groups logo",
-                Description = "If the problem persists, please contact your administrator"
+                Description = "Please check that the file is under 2 Megabytes. If the problem persists, please contact your administrator"
             };
 
             ActionResult returnValue = errorAlertView.ErrorViewResult;
