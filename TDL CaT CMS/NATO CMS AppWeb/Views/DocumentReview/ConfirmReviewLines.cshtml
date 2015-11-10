@@ -8,6 +8,7 @@
 @using (Html.BeginForm("ConfirmReviewLines", "DocumentReview", FormMethod.Post, new { @Id = "editReviewLinesForm" }))
 {
     @Html.HiddenFor(m => m.WorkFlowId)
+    @Html.HiddenFor(m => m.State)
     @Html.AntiForgeryToken()
     <div id="reviewLines">
         @Html.Partial("DisplayTemplates/_EditReviewLines", Model)

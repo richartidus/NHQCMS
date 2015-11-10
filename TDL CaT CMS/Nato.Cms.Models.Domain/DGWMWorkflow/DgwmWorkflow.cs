@@ -46,6 +46,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
             }
             Document = document;
             ConstructReviewerLines(user);
+            State = DgwmWorkflowState.Starting;
         }
 
         /// <summary>

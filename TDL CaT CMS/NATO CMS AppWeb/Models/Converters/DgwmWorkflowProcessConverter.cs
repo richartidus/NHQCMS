@@ -46,7 +46,8 @@ namespace Nato.Cms.App.Web.Models.Converters
                 WorkFlowId = domainModel.Workflow.Id,
                 ReviewLines = converter.ToViewModels(domainModel.Workflow.ReviewerLines).ToList(),
                 IsEditing = isEditing,
-                IsActiveReviewer = isActiveReviewer
+                IsActiveReviewer = isActiveReviewer,
+                State = domainModel.Workflow.State
             };
 
             return viewModel;
@@ -63,6 +64,7 @@ namespace Nato.Cms.App.Web.Models.Converters
             var reviewLines = converter.ToDomainModels(viewModel.ReviewLines);
             var workflow = m_unitOfWork.GetRepository<DgwmWorkflow>().Get(viewModel.WorkFlowId);
             var workflowProcess = new DgwmWorkflowProcess(workflow);
+            workflowProcess.ChangeState(viewModel.State);
             workflowProcess.AmmendReviewerLines(reviewLines);
             return workflowProcess;
         }

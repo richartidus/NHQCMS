@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -23,6 +24,10 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
        public List<DgwmWorkflowReviewLineViewModel> ReviewLines { get; set; }
 
+        /// <summary>
+        /// Current state of the workflow
+        /// </summary>
+       public DgwmWorkflowState State { get; set; }
 
        /// <summary>
        /// A boolean value as to whether the line is the active line

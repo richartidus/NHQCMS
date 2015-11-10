@@ -88,10 +88,13 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var document = GetRepository<ImsDocument>().Get(id);
-                if (!DocumentHasWorfkflow(document.Id))
+                if (!DocumentIsInState(document.Id, DgwmWorkflowState.Starting))
                 {
                     var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser);
                     GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
+                    newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
+                    GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
+
                     returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
                 }
                 else
@@ -206,6 +209,8 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 repo.Save(domainModel.Workflow);
+                domainModel.ChangeState(DgwmWorkflowState.UnderReview);
+                repo.Save(domainModel.Workflow);
                 returnResult = RedirectToAction("Manage", new {@id = viewModel.WorkFlowId});
             }
             catch (EntityException ex)
@@ -270,18 +275,28 @@ namespace Nato.Cms.App.Web.Controllers
         {
 
             var reviewLines = new List<int>();
-            if (model.IsActiveReviewer)
+            if (model.State == DgwmWorkflowState.ConfirmingLines)
             {
-                var currentReviewLine =
-                    model.ReviewLines
-                        .FirstOrDefault(l => l.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing);
-                if (currentReviewLine != null)
+                foreach (var line in model.ReviewLines)
                 {
-                    foreach (var line in model.ReviewLines)
+                    reviewLines.Add(line.ReviewLineID);
+                }
+            }
+            else
+            {
+                if (model.IsActiveReviewer)
+                {
+                    var currentReviewLine =
+                        model.ReviewLines
+                            .FirstOrDefault(l => l.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing);
+                    if (currentReviewLine != null)
                     {
-                        if (line.Order > currentReviewLine.Order)
+                        foreach (var line in model.ReviewLines)
                         {
-                            reviewLines.Add(line.ReviewLineID);
+                            if (line.Order > currentReviewLine.Order)
+                            {
+                                reviewLines.Add(line.ReviewLineID);
+                            }
                         }
                     }
                 }
@@ -301,7 +316,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var workflowProcess = ConvertToDomainProcessModel(process);
             workflowProcess.IncreaseReviewLineOrder(reviewLineId);
-            var viewModel = ConvertToProcessViewModel(workflowProcess, true, true);
+            var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
             ModelState.Clear();
             return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
         }
@@ -336,14 +351,15 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Return a boolean value as to whether a document has an in-progress workflow
+        /// Return a boolean value as to whether a document is in a specific state
         /// </summary>
         /// <param name="documentId">Document Id to process whether or not has a workflow that is not closed</param>
+        /// <param name="state">State to determine whether the document is in</param>
         /// <returns>Boolean value as to whether a document has a workflow that is in progress</returns>
-        private bool DocumentHasWorfkflow(int documentId)
+        private bool DocumentIsInState(int documentId, DgwmWorkflowState state)
         {
             var workflow = GetRepository<DgwmWorkflow>().Get(w => w.Document.Id == documentId).FirstOrDefault();
-            return workflow != null && workflow.State != DgwmWorkflowState.Closed;
+            return workflow != null && workflow.State != state;
         }
     }
 }

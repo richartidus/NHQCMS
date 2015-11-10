@@ -126,5 +126,14 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
 
         }
 
+        /// <summary>
+        /// Change the state of the workflow
+        /// </summary>
+        /// <param name="state">State to change the workflow to</param>
+        public void ChangeState(DgwmWorkflowState state)
+        {
+            Workflow.State = state;
+        }
+
     }
 }
