@@ -164,7 +164,20 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult EditReviewLines(DgwmWorkflowProcessViewModel viewModel)
         {
-            var returnResult = SaveViewModel(viewModel,"Manage","EditReviewLines");
+            var returnResult = default(ActionResult);
+            var domainModel = ConvertToDomainProcessModel(viewModel);
+            var repo = GetRepository<DgwmWorkflow>();
+            try
+            {
+                repo.Save(domainModel.Workflow);
+                returnResult = RedirectToAction("Manage", new {@id = viewModel.WorkFlowId});
+            }
+            catch (EntityException ex)
+            {
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                viewModel = ConvertToProcessViewModel(domainModel, true);
+                returnResult = View("EditReviewLines", viewModel);
+            }
             return returnResult;
         }
 
@@ -178,33 +191,20 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult ConfirmReviewLines(DgwmWorkflowProcessViewModel viewModel)
         {
-            var returnResult = SaveViewModel(viewModel,"Manage","ConfirmReviewLines");
-            return returnResult;
-        }
-
-        /// <summary>
-        /// Save a view model and return the relevant view
-        /// </summary>
-        /// <param name="viewModel">View model to save into the database</param>
-        /// <returns>Relevant view, depending on the success of the save operation</returns>
-        private ActionResult SaveViewModel(DgwmWorkflowProcessViewModel viewModel, string returnAction, string originatorAction)
-        {
             var returnResult = default(ActionResult);
             var domainModel = ConvertToDomainProcessModel(viewModel);
             var repo = GetRepository<DgwmWorkflow>();
             try
             {
                 repo.Save(domainModel.Workflow);
-                viewModel = ConvertToProcessViewModel(domainModel, false);
-                returnResult = View(returnAction, viewModel);
+                returnResult = RedirectToAction("Manage", new {@id = viewModel.WorkFlowId});
             }
             catch (EntityException ex)
             {
                 Logger.Log(ex.Message, LogEntry.LogType.Error);
                 viewModel = ConvertToProcessViewModel(domainModel, true);
-                returnResult = View(originatorAction,viewModel);
+                returnResult = View("ConfirmReviewLines", viewModel);
             }
-
             return returnResult;
         }
 
@@ -231,7 +231,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
             var viewModel = converter.ToViewModel(process);
-            viewModel.UserIsOriginator = converter.UserIsOriginator(viewModel.WorkFlowId, GetCurrentUser().CmsUser);
+            viewModel.UserIsOriginator = converter.UserIsOriginator(process, GetCurrentUser().CmsUser);
+            viewModel.IsActiveReviewer = converter.UserIsActiveReviewer(process, GetCurrentUser().CmsUser);
             foreach (var reviewLine in viewModel.ReviewLines)
             {
                 reviewLine.EditReviewers = editReviewers;

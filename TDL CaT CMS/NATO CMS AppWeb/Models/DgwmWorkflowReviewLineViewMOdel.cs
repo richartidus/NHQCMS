@@ -12,20 +12,45 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class DgwmWorkflowReviewLineViewModel
     {
+        /// <summary>
+        /// Id of the review line
+        /// </summary>
         public int ReviewLineID { get; set; }
 
+        /// <summary>
+        /// Id of the user that is reviewing the line
+        /// </summary>
         public int? ReviewerID { get; set; }
 
+        /// <summary>
+        /// The name of the reviewer that is reviewing the line
+        /// </summary>
         public string ReviewerName { get; set; }
 
+
+        /// <summary>
+        /// The type of reviewer that is reviewing the line
+        /// </summary>
         public  DgwmReviewerType ReviewerType { get; set; }
 
+        /// <summary>
+        /// The state of the line
+        /// </summary>
         public DgwmWorkflowReviewLineState ReviewLineState { get; set; }
 
+        /// <summary>
+        /// A select list of the reviewers that are available
+        /// </summary>
         public SelectList Reviewers { get; set; }
 
+        /// <summary>
+        /// A boolean value as to whether the view should allow editing of the line
+        /// </summary>
         public bool EditReviewers { get; set; }
 
+        /// <summary>
+        /// The order in the list of review lines
+        /// </summary>
         public int Order { get; set; }
 
     }

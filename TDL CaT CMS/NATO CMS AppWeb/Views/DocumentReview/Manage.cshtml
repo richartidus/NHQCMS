@@ -23,7 +23,7 @@
     </table>
 }
 
-@if (Model.UserIsOriginator)
+@if (Model.UserIsOriginator || Model.IsActiveReviewer)
 {
     @Html.ActionLink("Edit Review Lines","EditReviewLines","DocumentReview",new{id = Model.WorkFlowId}, new{@class ="btn btn-primary"})
 }

@@ -27,5 +27,10 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
        public bool UserIsOriginator { get; set; }
 
+       /// <summary>
+       /// A boolean value as to whether the line is the active line
+       /// </summary>
+       public bool IsActiveReviewer { get; set; }
+
     }
 }

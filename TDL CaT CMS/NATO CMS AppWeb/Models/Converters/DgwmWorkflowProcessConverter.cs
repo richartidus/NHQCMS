@@ -66,13 +66,10 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// Returns a boolean value as to whether the user is the originator of the document.
         /// </summary>
         /// <returns>Boolean value as to whether the user is the originator of the document.</returns>
-        public bool UserIsOriginator(int workFlowId, User user)
+        public bool UserIsOriginator(DgwmWorkflowProcess process, User user)
         {
             var userIsOriginator = false;
-            var originatorUser =
-                m_unitOfWork.GetRepository<DgwmWorkflow>()
-                    .Get(workFlowId)
-                    .ReviewerLines
+            var originatorUser = process.Workflow.ReviewerLines
                     .FirstOrDefault(r => r.ReviewerType == DgwmReviewerType.Originator).Reviewer;
 
             if (originatorUser != null)
@@ -81,6 +78,23 @@ namespace Nato.Cms.App.Web.Models.Converters
             }
             return userIsOriginator;
 
+        }
+
+        /// <summary>
+        /// Returns a boolean value as to whether the user is the active reviewer of the document
+        /// </summary>
+        /// <param name="process">Process to check whether the user is the active reviewer of the document</param>
+        /// <param name="user">User to determine whether is the active reviewer of the document</param>
+        /// <returns>Boolean value as to whether the user is the active reviewer of the document</returns>
+        public bool UserIsActiveReviewer(DgwmWorkflowProcess process, User user)
+        {
+            var isActive = false;
+            var currentViewLine = process.GetCurrentViewLine();
+            if (currentViewLine.Reviewer != null)
+            {
+             isActive = currentViewLine.Reviewer.Id == user.Id;   
+            }
+            return isActive;
         }
     }
 }

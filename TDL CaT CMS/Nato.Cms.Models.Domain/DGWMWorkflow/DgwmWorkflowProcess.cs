@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain.DGWMWorkflow
 {
@@ -58,7 +59,14 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <returns>The current view line that is reviewing the document</returns>
         public DgwmWorkflowReviewLine GetCurrentViewLine()
         {
-           throw new NotImplementedException();
+            var currentViewLine =
+                Workflow.ReviewerLines
+                    .FirstOrDefault(l => l.ReviewLineState == DgwmWorkflowReviewLineState.PendingAction);
+            if (currentViewLine == null)
+            {
+                throw new KeyNotFoundException("The current reviewer line cannot be found.");
+            }
+            return currentViewLine;
         }
 
         /// <summary>
