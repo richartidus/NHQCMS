@@ -125,6 +125,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var workflowProcess = GetWorkflowProcess(id);
             var viewModel = ConvertToProcessViewModel(workflowProcess, true);
+            foreach (var line in viewModel.ReviewLines)
+            {
+                line.EditReviewer = true;
+            }
             return View(viewModel);
         }
 
@@ -229,14 +233,57 @@ namespace Nato.Cms.App.Web.Controllers
         private DgwmWorkflowProcessViewModel ConvertToProcessViewModel(DgwmWorkflowProcess process, bool editReviewers)
         {
             var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
-            var viewModel = converter.ToViewModel(process, editReviewers);
-            viewModel.IsActiveReviewer = converter.UserIsActiveReviewer(process, GetCurrentUser().CmsUser);
+            var userIsActiveReviewer = converter.UserIsActiveReviewer(process, GetCurrentUser().CmsUser);
+            var viewModel = converter.ToViewModel(process, editReviewers, userIsActiveReviewer);
+            viewModel.EditableReviewLines = GetEditableReviewLines(viewModel);
+          
+            foreach (var line in viewModel.ReviewLines)
+            {
+                if(viewModel.EditableReviewLines.Contains(line.ReviewLineID))
+                {
+                    line.EditReviewer = true;
+                }
+            }
+
+            var firstEditableReviewLine = viewModel.ReviewLines.FirstOrDefault(l => l.EditReviewer);
+            if (firstEditableReviewLine != null)
+            {
+                firstEditableReviewLine.AllowIncreaseOrder = false;
+            }
 
             return viewModel;
         }
 
-
         /// <summary>
+        /// Return the editable review lines, editable meaning that the order is greater than
+        /// The line being reviewed.
+        /// </summary>
+        /// <param name="model">Model containing the existing review lines</param>
+        /// <returns>A list of editable review line ids</returns>
+        private List<int> GetEditableReviewLines(DgwmWorkflowProcessViewModel model)
+        {
+
+            var reviewLines = new List<int>();
+            if (model.IsActiveReviewer)
+            {
+                var currentReviewLine =
+                    model.ReviewLines
+                        .FirstOrDefault(l => l.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing);
+                if (currentReviewLine != null)
+                {
+                    foreach (var line in model.ReviewLines)
+                    {
+                        if (line.Order > currentReviewLine.Order)
+                        {
+                            reviewLines.Add(line.ReviewLineID);
+                        }
+                    }
+                }
+            }
+            return reviewLines;
+        }
+
+            /// <summary>
         /// Increase a Review Line's order within a list of Review lines in a workflow
         /// </summary>
         /// <param name="reviewLineId">The Id of the review line to increase order for</param>

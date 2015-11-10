@@ -46,12 +46,16 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// A boolean value as to whether the view should allow editing of the line
         /// </summary>
-        public bool EditReviewers { get; set; }
+        public bool EditReviewer { get; set; }
 
         /// <summary>
         /// The order in the list of review lines
         /// </summary>
         public int Order { get; set; }
 
+        /// <summary>
+        /// Boolean value as to whether the increase in order for the line should be allowed
+        /// </summary>
+        public bool AllowIncreaseOrder { get; set; }
     }
 }

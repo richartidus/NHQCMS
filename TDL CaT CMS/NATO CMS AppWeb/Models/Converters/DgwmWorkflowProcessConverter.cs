@@ -35,16 +35,20 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// Convert the domain model to the view model
         /// </summary>
         /// <param name="domainModel">Domain model to convert to a view model</param>
+        /// <param name="isEditing">Depicts whether the view model is for editing or not</param>
+        /// <param name="isActiveReviewer">Depicts whether the currently logged in user is the active reviewer </param>
         /// <returns>View model derived from the domain model</returns>
-        public DgwmWorkflowProcessViewModel ToViewModel(DgwmWorkflowProcess domainModel, bool isEditing)
+        public DgwmWorkflowProcessViewModel ToViewModel(DgwmWorkflowProcess domainModel, bool isEditing, bool isActiveReviewer)
         {
             var converter = new DgwmWorkflowReviewLineConverter(m_unitOfWork);
             var viewModel = new DgwmWorkflowProcessViewModel()
             {
                 WorkFlowId = domainModel.Workflow.Id,
                 ReviewLines = converter.ToViewModels(domainModel.Workflow.ReviewerLines).ToList(),
-                IsEditing = isEditing
+                IsEditing = isEditing,
+                IsActiveReviewer = isActiveReviewer
             };
+
             return viewModel;
         }
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 
 namespace Nato.Cms.App.Web.Models
@@ -32,6 +33,11 @@ namespace Nato.Cms.App.Web.Models
         /// A boolean value as to whether the process is to be shown as an editing view
         /// </summary>
        public bool IsEditing { get; set; }
+
+        /// <summary>
+        /// Contains a list of Ids of editable review lines by the current logged in user
+        /// </summary>
+       public List<int> EditableReviewLines { get; set; }
 
     }
 }

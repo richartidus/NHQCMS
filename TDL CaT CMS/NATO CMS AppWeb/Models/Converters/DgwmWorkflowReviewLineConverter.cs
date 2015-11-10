@@ -55,8 +55,8 @@ namespace Nato.Cms.App.Web.Models.Converters
                 ReviewerType = domainModel.ReviewerType,
                 ReviewerName = domainModel.Reviewer == null ? "" : UserHelper.GetFullUserName(domainModel.Reviewer),
                 ReviewerID = (domainModel.Reviewer != null) ? domainModel.Reviewer.Id : 0,
-                EditReviewers = false,
-                Reviewers =  new SelectList(users.OrderBy(u => u.FullName), "Id", "Fullname")
+                Reviewers =  new SelectList(users.OrderBy(u => u.FullName), "Id", "Fullname"),
+                AllowIncreaseOrder = true
             };
             return viewModel;
         }

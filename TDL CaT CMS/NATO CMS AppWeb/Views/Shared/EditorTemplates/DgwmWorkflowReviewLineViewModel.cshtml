@@ -7,21 +7,32 @@
     @Html.HiddenFor(m => m.ReviewLineState)
     <td>
         @Html.DisplayFor(m => m.ReviewerType)
-            @if (Model.Order > 1)
-            {
-                <a class="btn btn-primary pull-right" style="margin-left: 5px;" onclick="IncreaseActionLine('@Model.ReviewLineID','@Url.Action("IncreaseReviewLineOrder","DocumentReview")')">
-                    <i class="fa fa-arrow-up"></i>
-                </a>
-            }
-            @if (Model.Order < 12)
-            {
-                <a class="btn btn-primary pull-right" onclick="DecreaseActionLine('@Model.ReviewLineID', '@Url.Action("DecreaseReviewLineOrder","DocumentReview")')">
-                    <i class="fa fa-arrow-down"></i>
-                </a>
-            }
+        @if (Model.EditReviewer)
+        {
+            if (Model.Order > 1 && Model.AllowIncreaseOrder)
+             {
+                 <a class="btn btn-primary pull-right" style="margin-left: 5px;" onclick="IncreaseActionLine('@Model.ReviewLineID', '@Url.Action("IncreaseReviewLineOrder", "DocumentReview")')">
+                     <i class="fa fa-arrow-up"></i>
+                 </a>
+             }
+            if (Model.Order < 12)
+             {
+                 <a class="btn btn-primary pull-right" onclick="DecreaseActionLine('@Model.ReviewLineID', '@Url.Action("DecreaseReviewLineOrder", "DocumentReview")')">
+                     <i class="fa fa-arrow-down"></i>
+                 </a>
+             }
+        }
     </td>
     <td>
-            @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, string.Empty, new { @class = "form-control reviewer" })
+        @if (Model.EditReviewer)
+        {
+            @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, string.Empty, new {@class = "form-control reviewer"})
+        }
+        else
+        {
+            @Html.HiddenFor(m =>m .ReviewerID)
+            @Html.DisplayFor(m => m.ReviewerName)
+        }
     </td>
 
 </tr>
