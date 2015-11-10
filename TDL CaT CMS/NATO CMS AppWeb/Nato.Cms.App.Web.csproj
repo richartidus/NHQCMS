@@ -159,6 +159,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Views\AgreeAgenda\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
@@ -260,6 +261,7 @@
     <Compile Include="Models\StartCollaborationViewModel.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityMembersViewModel.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityMembersViewModelModal.cs" />
+    <Compile Include="Models\StopCollaborationViewModel.cs" />
     <Compile Include="Models\UnpublishedDocumentListItemViewModel.cs" />
     <Compile Include="Models\UnpublishedDocumentListViewModel.cs" />
     <Compile Include="Models\Documents\ChangeProposalDocumentViewModelBuilder.cs" />
@@ -864,6 +866,8 @@
     <Content Include="Views\Movements\ChangeMovement.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModelModal.cshtml" />
     <Content Include="Views\Agenda\AgreeAgenda.cshtml" />
+    <Content Include="Views\Collaboration\_StopCollaborationRevisionNotCheckedOutModal.cshtml" />
+    <Content Include="Views\Collaboration\_StopCollaborationRevisionCheckedOutModal.cshtml" />
     <Content Include="Views\Meeting\CreateVotingPeriodForMeeting.cshtml" />
     <Content Include="Views\Group\_RemoveParticipantModal.cshtml" />
     <Content Include="Views\Group\_RemoveParticipantModalBody.cshtml" />
