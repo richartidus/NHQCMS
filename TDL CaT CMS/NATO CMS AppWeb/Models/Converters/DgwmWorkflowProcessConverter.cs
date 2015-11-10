@@ -63,23 +63,6 @@ namespace Nato.Cms.App.Web.Models.Converters
             return workflowProcess;
         }
 
-        /// <summary>
-        /// Returns a boolean value as to whether the user is the originator of the document.
-        /// </summary>
-        /// <returns>Boolean value as to whether the user is the originator of the document.</returns>
-        public bool UserIsOriginator(DgwmWorkflowProcess process, User user)
-        {
-            var userIsOriginator = false;
-            var originatorUser = process.Workflow.ReviewerLines
-                    .FirstOrDefault(r => r.ReviewerType == DgwmReviewerType.Originator).Reviewer;
-
-            if (originatorUser != null)
-            {
-                userIsOriginator = originatorUser.Id == user.Id;
-            }
-            return userIsOriginator;
-
-        }
 
         /// <summary>
         /// Returns a boolean value as to whether the user is the active reviewer of the document

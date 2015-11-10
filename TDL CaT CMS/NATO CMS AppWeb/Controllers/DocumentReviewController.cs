@@ -112,7 +112,6 @@ namespace Nato.Cms.App.Web.Controllers
                 returnResult = View("ErrorAlert");
             }
 
-           
             return returnResult;
         }
 
@@ -231,7 +230,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
             var viewModel = converter.ToViewModel(process, editReviewers);
-            viewModel.UserIsOriginator = converter.UserIsOriginator(process, GetCurrentUser().CmsUser);
             viewModel.IsActiveReviewer = converter.UserIsActiveReviewer(process, GetCurrentUser().CmsUser);
 
             return viewModel;
