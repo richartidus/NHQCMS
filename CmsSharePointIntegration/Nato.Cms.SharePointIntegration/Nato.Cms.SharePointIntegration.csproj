@@ -127,6 +127,12 @@
     <None Include="SiteColumns\DGWM\DocumentEnclosures\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{43483037-20f4-4309-be6c-a901e62d6f0d}</SharePointProjectItemId>
     </None>
+    <None Include="SiteColumns\DGWM\DowngradeInstructions\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{dccc6185-2ee2-44a8-99ea-5f6873d159d2}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DGWM\SilenceProcedure\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{f797bc92-a288-41ce-b131-895b99245ad2}</SharePointProjectItemId>
+    </None>
     <None Include="SiteColumns\DocumentGroup\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{1a73f02f-7d40-4f55-a272-e726983c92a3}</SharePointProjectItemId>
     </None>
@@ -219,6 +225,8 @@
     <Content Include="SiteColumns\DGWM\CopyTo\Elements.xml" />
     <Content Include="SiteColumns\DGWM\DocumentAnnexes\Elements.xml" />
     <Content Include="SiteColumns\DGWM\DocumentEnclosures\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\DowngradeInstructions\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\SilenceProcedure\Elements.xml" />
     <Content Include="SiteColumns\DocumentGroup\Elements.xml" />
     <Content Include="SiteColumns\Meeting\Elements.xml" />
     <Content Include="SiteColumns\NationalCode\Elements.xml" />

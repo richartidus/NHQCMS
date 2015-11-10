@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{009cac83-fd41-4cda-84b0-abefea234206}"
+       Name="SilenceProcedure"
+       DisplayName="Silence Procedure"
+       Type="Text"
+       Required="TRUE"
+       Group="NATO CMS Columns - DGWM">
+  </Field>
+</Elements>
