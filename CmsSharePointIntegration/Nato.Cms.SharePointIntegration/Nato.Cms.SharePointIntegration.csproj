@@ -148,6 +148,9 @@
     <None Include="SiteColumns\DGWM\GroupIdentification\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{94493b12-0569-4eb5-8676-5535af9a88f9}</SharePointProjectItemId>
     </None>
+    <None Include="SiteColumns\DGWM\OriginalLanguage\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{32abb7af-e5ba-43c5-a75c-bcec2b12fcd5}</SharePointProjectItemId>
+    </None>
     <None Include="SiteColumns\DGWM\SignatureHeader\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{118856a7-41a9-4406-ac3e-ff07c1a3265e}</SharePointProjectItemId>
     </None>
@@ -252,6 +255,7 @@
     <Content Include="SiteColumns\DGWM\DocumentNumbers\Elements.xml" />
     <Content Include="SiteColumns\DGWM\DowngradeInstructions\Elements.xml" />
     <Content Include="SiteColumns\DGWM\GroupIdentification\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\OriginalLanguage\Elements.xml" />
     <Content Include="SiteColumns\DGWM\SignatureHeader\Elements.xml" />
     <Content Include="SiteColumns\DGWM\SilenceProcedure\Elements.xml" />
     <Content Include="SiteColumns\DocumentGroup\Elements.xml" />
