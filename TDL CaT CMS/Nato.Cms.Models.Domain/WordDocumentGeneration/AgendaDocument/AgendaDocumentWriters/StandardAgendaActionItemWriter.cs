@@ -15,15 +15,28 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDoc
             List<Paragraph> agendaItemParagraphs = new List<Paragraph>();
             Paragraph agendaItemParagraph = default(Paragraph);
 
-            if (actionItem.ItemWasAddedAtMeeting(actionItem.AgendaItem.Section_Header.Meeting.Id))
+            if (actionItem.ItemWasAddedAtMeeting(actionItem.Meeting))
             {
-                agendaItemParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(actionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber + " " + actionItem.Description, AgendaDocumentStyleInformation.NewAgendaReferenceStyleId);
+                agendaItemParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(
+                    "New " +
+                    actionItem.Meeting.Group.Name +
+                    " Action Item " +
+                    actionItem.IntroducedAtMeeting.Number +
+                    "/" +
+                    actionItem.ActionItem.ActionItemNumber,
+                    AgendaDocumentStyleInformation.NewAgendaReferenceStyleId
+                    );
             }
             else
             {
-                agendaItemParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(actionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber + " " + actionItem.Description, AgendaDocumentStyleInformation.MeetingActionStyleId);
+                agendaItemParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(actionItem.Meeting.Group.Name +
+                    " Action Item " +
+                    actionItem.IntroducedAtMeeting.Number +
+                    "/" +
+                    actionItem.ActionItem.ActionItemNumber,
+                    AgendaDocumentStyleInformation.MeetingActionStyleId);
             }
-            
+
             agendaItemParagraphs.Add(agendaItemParagraph);
             return agendaItemParagraphs;
         }
