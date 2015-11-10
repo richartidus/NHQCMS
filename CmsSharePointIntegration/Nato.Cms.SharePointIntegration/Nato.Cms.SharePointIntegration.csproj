@@ -68,6 +68,9 @@
     <None Include="ContentTypes\CommentSheet\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{c64b152c-1109-4b2f-864b-ee872356d159}</SharePointProjectItemId>
     </None>
+    <None Include="ContentTypes\DGWM\Ac322Document\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{7b2900d0-3f5b-4566-b22e-9ffa5b5815e6}</SharePointProjectItemId>
+    </None>
     <None Include="ContentTypes\DGWM\DgwmRevision\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{757abbd1-4183-4f08-b891-3a5bc2774c80}</SharePointProjectItemId>
     </None>
@@ -109,6 +112,7 @@
       <SharePointProjectItemId>{52033148-e5d4-4f8e-8709-16c909b9a841}</SharePointProjectItemId>
     </None>
     <None Include="OfficeDocuments\Templates\CommentSheet.docx" />
+    <None Include="OfficeDocuments\Templates\DGWM\AC322.docx" />
     <None Include="OfficeDocuments\Templates\DGWM\IMSM.docx" />
     <None Include="OfficeDocuments\Templates\DGWM\IMSTAM.docx" />
     <None Include="OfficeDocuments\Templates\DGWM\IMSWM.docx" />
@@ -156,6 +160,9 @@
     </None>
     <None Include="SiteColumns\DGWM\SilenceProcedure\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{f797bc92-a288-41ce-b131-895b99245ad2}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DGWM\DocumentSubject\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{65e0df24-cfd4-41be-aee2-28bb0663847e}</SharePointProjectItemId>
     </None>
     <None Include="SiteColumns\DocumentGroup\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{1a73f02f-7d40-4f55-a272-e726983c92a3}</SharePointProjectItemId>
@@ -220,6 +227,7 @@
   <ItemGroup>
     <Content Include="ContentTypes\ChangeProposal\Elements.xml" />
     <Content Include="ContentTypes\CommentSheet\Elements.xml" />
+    <Content Include="ContentTypes\DGWM\Ac322Document\Elements.xml" />
     <Content Include="ContentTypes\DGWM\DgwmRevision\Elements.xml" />
     <Content Include="ContentTypes\DGWM\ImsmDocument\Elements.xml" />
     <Content Include="ContentTypes\DGWM\ImstamDocument\Elements.xml" />
@@ -258,6 +266,7 @@
     <Content Include="SiteColumns\DGWM\OriginalLanguage\Elements.xml" />
     <Content Include="SiteColumns\DGWM\SignatureHeader\Elements.xml" />
     <Content Include="SiteColumns\DGWM\SilenceProcedure\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\DocumentSubject\Elements.xml" />
     <Content Include="SiteColumns\DocumentGroup\Elements.xml" />
     <Content Include="SiteColumns\Meeting\Elements.xml" />
     <Content Include="SiteColumns\NationalCode\Elements.xml" />

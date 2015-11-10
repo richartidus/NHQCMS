@@ -10,5 +10,6 @@
     <ProjectItemFile Source="Templates\DGWM\IMSWM.docx" Target="OfficeDocuments\Templates\DGWM\" Type="ElementFile" />
     <ProjectItemFile Source="Templates\DGWM\IMSM.docx" Target="OfficeDocuments\Templates\DGWM\" Type="ElementFile" />
     <ProjectItemFile Source="Templates\DGWM\MCM.docx" Target="OfficeDocuments\Templates\DGWM\" Type="ElementFile" />
+    <ProjectItemFile Source="Templates\DGWM\AC322.docx" Target="OfficeDocuments\Templates\DGWM\" Type="ElementFile" />
   </Files>
 </ProjectItem>
