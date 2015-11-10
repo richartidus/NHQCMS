@@ -63,7 +63,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var workflowProcess = GetWorkflowProcess(id);
-                var viewModel = ConvertToProcessViewModel(workflowProcess, false);
+                var viewModel = ConvertToProcessViewModel(workflowProcess, false, false);
                 returnResult = View(viewModel);
             }
             catch (EntityNotFoundException)
@@ -124,11 +124,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult ConfirmReviewLines(int id)
         {
             var workflowProcess = GetWorkflowProcess(id);
-            var viewModel = ConvertToProcessViewModel(workflowProcess, true);
-            foreach (var line in viewModel.ReviewLines)
-            {
-                line.EditReviewer = true;
-            }
+            var viewModel = ConvertToProcessViewModel(workflowProcess, true, true);
             return View(viewModel);
         }
 
@@ -144,7 +140,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var workflowProcess = GetWorkflowProcess(id);
-                var viewModel = ConvertToProcessViewModel(workflowProcess, true);
+                var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
                 returnResult = View(viewModel);
             }
             catch (EntityNotFoundException ex)
@@ -178,7 +174,7 @@ namespace Nato.Cms.App.Web.Controllers
             catch (EntityException ex)
             {
                 Logger.Log(ex.Message, LogEntry.LogType.Error);
-                viewModel = ConvertToProcessViewModel(domainModel, true);
+                viewModel = ConvertToProcessViewModel(domainModel, true, false);
                 returnResult = View("EditReviewLines", viewModel);
             }
             return returnResult;
@@ -205,7 +201,7 @@ namespace Nato.Cms.App.Web.Controllers
             catch (EntityException ex)
             {
                 Logger.Log(ex.Message, LogEntry.LogType.Error);
-                viewModel = ConvertToProcessViewModel(domainModel, true);
+                viewModel = ConvertToProcessViewModel(domainModel, true, true);
                 returnResult = View("ConfirmReviewLines", viewModel);
             }
             return returnResult;
@@ -228,18 +224,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// Convert a workflow process to a view model, using the converter classes
         /// </summary>
         /// <param name="process">Process to convert to a view model</param>
-        /// <param name="editReviewers">Boolean value as to whether the model should represent reviewers being edited</param>
+        /// <param name="editView">Boolean value as to whether the model should prompt the view to be editable</param>
         /// <returns>View model, derived from the workflow process provided</returns>
-        private DgwmWorkflowProcessViewModel ConvertToProcessViewModel(DgwmWorkflowProcess process, bool editReviewers)
+        private DgwmWorkflowProcessViewModel ConvertToProcessViewModel(DgwmWorkflowProcess process, bool editView, bool editAllReviewers)
         {
             var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
             var userIsActiveReviewer = converter.UserIsActiveReviewer(process, GetCurrentUser().CmsUser);
-            var viewModel = converter.ToViewModel(process, editReviewers, userIsActiveReviewer);
+            var viewModel = converter.ToViewModel(process, editView, userIsActiveReviewer);
             viewModel.EditableReviewLines = GetEditableReviewLines(viewModel);
           
             foreach (var line in viewModel.ReviewLines)
             {
-                if(viewModel.EditableReviewLines.Contains(line.ReviewLineID))
+                if(viewModel.EditableReviewLines.Contains(line.ReviewLineID)  || editAllReviewers)
                 {
                     line.EditReviewer = true;
                 }
@@ -295,7 +291,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var workflowProcess = ConvertToDomainProcessModel(process);
             workflowProcess.IncreaseReviewLineOrder(reviewLineId);
-            var viewModel = ConvertToProcessViewModel(workflowProcess, true);
+            var viewModel = ConvertToProcessViewModel(workflowProcess, true, true);
             ModelState.Clear();
             return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
         }
@@ -312,7 +308,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var workflowProcess = ConvertToDomainProcessModel(process);
             workflowProcess.DecreaseReviewerOrder(reviewLineId);
-            var viewModel = ConvertToProcessViewModel(workflowProcess, true);
+            var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
             ModelState.Clear();
             return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
         }
