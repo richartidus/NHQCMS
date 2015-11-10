@@ -74,6 +74,9 @@
     <None Include="ContentTypes\DGWM\ImstamDocument\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{27f3ec0b-21a7-4944-8398-8301cd0b787c}</SharePointProjectItemId>
     </None>
+    <None Include="ContentTypes\DGWM\ImswmDocument\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{c65c2f9f-2282-4b1a-a125-98b4ba9bc53a}</SharePointProjectItemId>
+    </None>
     <None Include="ContentTypes\DocumentPaper\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{5801709b-5bb8-4900-abb4-62fadb644459}</SharePointProjectItemId>
     </None>
@@ -101,6 +104,7 @@
     </None>
     <None Include="OfficeDocuments\Templates\CommentSheet.docx" />
     <None Include="OfficeDocuments\Templates\DGWM\IMSTAM.docx" />
+    <None Include="OfficeDocuments\Templates\DGWM\IMSWM.docx" />
     <None Include="OfficeDocuments\Templates\InformationPaper.docx" />
     <None Include="OfficeDocuments\Templates\WorkingPaper.docx" />
     <None Include="EventReceivers\PublishedDocumentToPdfEventReceiver\SharePointProjectItem.spdata">
@@ -198,6 +202,7 @@
     <Content Include="ContentTypes\CommentSheet\Elements.xml" />
     <Content Include="ContentTypes\DGWM\DgwmRevision\Elements.xml" />
     <Content Include="ContentTypes\DGWM\ImstamDocument\Elements.xml" />
+    <Content Include="ContentTypes\DGWM\ImswmDocument\Elements.xml" />
     <Content Include="ContentTypes\DocumentPaper\Elements.xml" />
     <Content Include="ContentTypes\InformationPaper\Elements.xml" />
     <Content Include="ContentTypes\NoteDocument\Elements.xml" />
