@@ -240,26 +240,6 @@ namespace Nato.Cms.App.Web.Controllers
                 catch { } // If the logging fails, silently fail
             }
         }
-
-        public ActionResult MyCollaborations()
-        {
-            var documentsAsCollaborator = GetRepository<DocumentCollaboration>().Get(c => c.EndDate == null)
-                .Where(dc => dc.Collaborators.Any(c => c.User.Email == GetCurrentUser().Email))
-                .ToList();
-
-            var documentsAsOriginator = GetRepository<DocumentCollaboration>().Get(c => c.EndDate == null)
-                .Where(c => c.OriginatorUser.Email == GetCurrentUser().Email)
-                .ToList();
-
-            var viewModel = new MyCollaborationViewModel
-            {
-                DocumentsAsCollaborators = documentsAsCollaborator,
-                DocumentsAsOriginators   = documentsAsOriginator,
-                UsersEmail               = GetCurrentUser().Email
-            };
-
-            return View("MyCollaborations", viewModel);
-        }
         
         /// <summary>
         /// Produces a modal to confirm user wants to stop the collaboration

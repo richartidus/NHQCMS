@@ -1,7 +1,12 @@
 @using Nato.Cms.App.Web.Models.MySubmissions
 @model MySubmissionsViewModel
 
-<h2>My Submissions</h2>
+<div class="pull-left">
+    <h2>My Submissions</h2>
+</div>
+<div class="pull-right">
+    @Html.ActionLink("", "Document", "Documents", new { id =  }, null)
+</div>
 <hr />
 
 @if (Model.ChangeProposals != null)

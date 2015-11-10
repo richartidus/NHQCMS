@@ -200,33 +200,5 @@ namespace Nato.Cms.App.Web.Tests
                 // Nothing to do here, expected behavior was observed
             }
         }
-
-        /// <summary>
-        /// Return all the documents that a user has been entered into collaboration for
-        /// </summary>
-        [TestMethod]
-        public void MyCollaborations_DocumentsTheyAreCollaboratingOn_ReturnDocumentsTheyHaveBeenAddedToCollaborationFor()
-        {
-            var documentCollaborations = new List<DocumentCollaboration>
-            {
-                new DocumentCollaboration
-                {
-                    OriginatorUser = new User{ Id = 8 }
-                },
-                new DocumentCollaboration()
-            };
-            MockDocumentCollaborationRepository.Setup(repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration>>>(), It.IsAny<bool>()))
-                .Returns(documentCollaborations)
-                
-
-            var controller = GetMockedCollaborationsController();
-
-            var result = controller.MyCollaborations() as ViewResult;
-
-            Assert.AreEqual(1, result.Model)
-
-        }
-
-
     }
 }

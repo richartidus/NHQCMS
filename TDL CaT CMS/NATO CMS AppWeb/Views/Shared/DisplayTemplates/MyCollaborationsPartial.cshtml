@@ -1,10 +1,6 @@
 @model Nato.Cms.App.Web.Models.MyCollaborationViewModel
 
-@{
-    ViewBag.Title = "My Collaborations";
-}
-
-<h2>@ViewBag.Title</h2>
+<h2>My Collaborations</h2>
 
 <hr />
 
@@ -31,7 +27,16 @@
                                 @Html.ActionLink(collaboration.Revision.Document.Title, "Document", "Documents", new { id = collaboration.Revision.Document.Id }, null)
                             </td>
                             <td>
-                                @collaboration.TargetEndDate.ToShortDateString()
+                                @if (DateTime.UtcNow.Date >= collaboration.TargetEndDate.Date)
+                                {
+                                    <mark>
+                                        @collaboration.TargetEndDate.ToShortDateString()
+                                    </mark>
+                                }
+                                else
+                                {
+                                    @collaboration.TargetEndDate.ToShortDateString()
+                                }
                             </td>
                             <td>
                                 @collaboration.Collaborators.Where(c => c.User.Email == Model.UsersEmail).Select(c => c.CollaborationRight).FirstOrDefault().ToString()
@@ -43,7 +48,7 @@
             else
             {
                 <div class="panel-body">
-                    <mark>You have not been granted access to any documents</mark>
+                    <i>You have not been granted access to any documents</i>
                 </div>
             }
 
@@ -71,7 +76,14 @@
                                 @Html.ActionLink(origination.Revision.Document.Title, "Document", "Documents", new { id = origination.Revision.Document.Id }, null)
                             </td>
                             <td>
-                                @origination.TargetEndDate.ToShortDateString()
+                                @if (DateTime.UtcNow.Date >= origination.TargetEndDate.Date)
+                                {
+                                    <mark>@origination.TargetEndDate.ToShortDateString()</mark>
+                                }
+                                else
+                                {
+                                    @origination.TargetEndDate.ToShortDateString()
+                                }
                             </td>
                         }
                     </tr>
@@ -80,7 +92,7 @@
             else
             {
                 <div class="panel-body">
-                    <mark>You have no open collaborations</mark>
+                    <i>You have no open collaborations</i>
                 </div>
             }
 
@@ -104,3 +116,4 @@
         });
     });
 </script>
+
