@@ -378,9 +378,54 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult NewAc322Document(NewAc322DocumentViewModel model)
         {
-            throw new NotImplementedException();
+            var result = default(ActionResult);
+            AdditionalValidationChecks(model);
+
+            if (ModelState.IsValid)
+            {
+                //create the document and create redirect action
+                result = RedirectToAction("Index");
+
+            }
+            else
+            {
+                result = GetNewDocumentPartial(new NewDocumentPartialViewRequest()
+                {
+                    DocumentTypeId = GetRepository<ImsDocumentType>().GetAc322ImsDocumentType().Id,
+                    GroupId = model.SourceSubstructureId
+
+                });
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Makes additional checks against the model to ensure it is valid
+        /// </summary>
+        /// <param name="model">Model to check</param>
+        private void AdditionalValidationChecks(NewAc322DocumentViewModel model)
+        {
+            ValidateActionTypeProperties(model);
+        }
+
+        private void ValidateActionTypeProperties(NewAc322DocumentViewModel model)
+        {
+            if (model.ActionType != Ac322ActionType.None)
+            {
+                if (model.EndOfCommentOrSilence == DateTime.MinValue)
+                    AddErrorToModelState<NewAc322DocumentViewModel>(m => m.EndOfCommentOrSilence,
+                        "End of comment/silence must be specified");
+                else if(model.EndOfCommentOrSilence < DateTime.UtcNow.Date)
+                    AddErrorToModelState<NewAc322DocumentViewModel>(m=>m.EndOfCommentOrSilence,"End of comment/silence cannot be before todays date");
+                if (string.IsNullOrWhiteSpace(model.Time))
+                    AddErrorToModelState<NewAc322DocumentViewModel>(m => m.Time,
+                        "End time for comment/Silence must be specified");
+            }
         }
 
         /// <summary>
