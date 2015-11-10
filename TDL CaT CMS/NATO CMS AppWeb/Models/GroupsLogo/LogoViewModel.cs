@@ -45,7 +45,8 @@ namespace Nato.Cms.App.Web.Models.GroupsLogo
         public bool IsValid()
         {
             return m_listOfAcceptableFileTypes.Keys.Contains(Image.ContentType)
-                   && Image.FileName.Length < m_maximumFileNameLength;
+                   && Image.FileName.Length < m_maximumFileNameLength
+                   && Image.ContentLength < 2000000;
         }
     }
 }
