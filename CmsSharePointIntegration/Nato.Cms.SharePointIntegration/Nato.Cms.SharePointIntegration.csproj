@@ -155,7 +155,7 @@
     <None Include="SiteColumns\DGWM\DowngradeInstructions\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{dccc6185-2ee2-44a8-99ea-5f6873d159d2}</SharePointProjectItemId>
     </None>
-    <None Include="SiteColumns\DGWM\From\SharePointProjectItem.spdata">
+    <None Include="SiteColumns\DGWM\DocumentFrom\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{53a704af-d994-48e2-a9ac-ae17404e3251}</SharePointProjectItemId>
     </None>
     <None Include="SiteColumns\DGWM\GroupIdentification\SharePointProjectItem.spdata">
@@ -173,7 +173,7 @@
     <None Include="SiteColumns\DGWM\DocumentSubject\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{65e0df24-cfd4-41be-aee2-28bb0663847e}</SharePointProjectItemId>
     </None>
-    <None Include="SiteColumns\DGWM\To\SharePointProjectItem.spdata">
+    <None Include="SiteColumns\DGWM\DocumentTo\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{076a7c37-d9ab-4a37-99cf-0eb772ef7347}</SharePointProjectItemId>
     </None>
     <None Include="SiteColumns\DocumentGroup\SharePointProjectItem.spdata">
@@ -276,13 +276,13 @@
     <Content Include="SiteColumns\DGWM\DocumentEnclosures\Elements.xml" />
     <Content Include="SiteColumns\DGWM\DocumentNumbers\Elements.xml" />
     <Content Include="SiteColumns\DGWM\DowngradeInstructions\Elements.xml" />
-    <Content Include="SiteColumns\DGWM\From\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\DocumentFrom\Elements.xml" />
     <Content Include="SiteColumns\DGWM\GroupIdentification\Elements.xml" />
     <Content Include="SiteColumns\DGWM\OriginalLanguage\Elements.xml" />
     <Content Include="SiteColumns\DGWM\SignatureHeader\Elements.xml" />
     <Content Include="SiteColumns\DGWM\SilenceProcedure\Elements.xml" />
     <Content Include="SiteColumns\DGWM\DocumentSubject\Elements.xml" />
-    <Content Include="SiteColumns\DGWM\To\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\DocumentTo\Elements.xml" />
     <Content Include="SiteColumns\DocumentGroup\Elements.xml" />
     <Content Include="SiteColumns\Meeting\Elements.xml" />
     <Content Include="SiteColumns\NationalCode\Elements.xml" />
