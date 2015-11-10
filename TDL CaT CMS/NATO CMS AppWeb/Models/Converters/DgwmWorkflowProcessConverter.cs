@@ -36,13 +36,14 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// </summary>
         /// <param name="domainModel">Domain model to convert to a view model</param>
         /// <returns>View model derived from the domain model</returns>
-        public DgwmWorkflowProcessViewModel ToViewModel(DgwmWorkflowProcess domainModel)
+        public DgwmWorkflowProcessViewModel ToViewModel(DgwmWorkflowProcess domainModel, bool isEditing)
         {
             var converter = new DgwmWorkflowReviewLineConverter(m_unitOfWork);
             var viewModel = new DgwmWorkflowProcessViewModel()
             {
                 WorkFlowId = domainModel.Workflow.Id,
                 ReviewLines = converter.ToViewModels(domainModel.Workflow.ReviewerLines).ToList(),
+                IsEditing = isEditing
             };
             return viewModel;
         }

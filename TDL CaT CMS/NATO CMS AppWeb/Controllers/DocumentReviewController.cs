@@ -230,13 +230,10 @@ namespace Nato.Cms.App.Web.Controllers
         private DgwmWorkflowProcessViewModel ConvertToProcessViewModel(DgwmWorkflowProcess process, bool editReviewers)
         {
             var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
-            var viewModel = converter.ToViewModel(process);
+            var viewModel = converter.ToViewModel(process, editReviewers);
             viewModel.UserIsOriginator = converter.UserIsOriginator(process, GetCurrentUser().CmsUser);
             viewModel.IsActiveReviewer = converter.UserIsActiveReviewer(process, GetCurrentUser().CmsUser);
-            foreach (var reviewLine in viewModel.ReviewLines)
-            {
-                reviewLine.EditReviewers = editReviewers;
-            }
+
             return viewModel;
         }
 

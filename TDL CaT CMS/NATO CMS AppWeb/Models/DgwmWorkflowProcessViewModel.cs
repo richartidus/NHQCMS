@@ -32,5 +32,10 @@ namespace Nato.Cms.App.Web.Models
        /// </summary>
        public bool IsActiveReviewer { get; set; }
 
+        /// <summary>
+        /// A boolean value as to whether the process is to be shown as an editing view
+        /// </summary>
+       public bool IsEditing { get; set; }
+
     }
 }
