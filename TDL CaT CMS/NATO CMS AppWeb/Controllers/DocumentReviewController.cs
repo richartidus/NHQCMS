@@ -141,7 +141,17 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var workflowProcess = GetWorkflowProcess(id);
                 var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
-                returnResult = View(viewModel);
+                if (viewModel.EditableReviewLines.Count == 0)
+                {
+                    ViewData["ErrorTitle"] = "Permission Error";
+                    ViewData["ErrorMessage"] = "You are not the reviewer of this workflow.";
+                    returnResult = View("ErrorAlert");
+                }
+                else
+                {
+                    returnResult = View(viewModel);
+                }
+                
             }
             catch (EntityNotFoundException ex)
             {
