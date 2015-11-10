@@ -32,7 +32,8 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// Create a new workflow, providing the document that the workflow is for
         /// </summary>
         /// <param name="document">Document to create the new workflow for</param>
-        public DgwmWorkflow(ImsDocument document)
+        /// <param name="user">Current logged in user, to set orginator to default</param>
+        public DgwmWorkflow(ImsDocument document, User user)
         {
             if (document == null)
             {
@@ -44,7 +45,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
                 throw new ArgumentException("Document has not yet been created.");
             }
             Document = document;
-            ConstructReviewerLines();
+            ConstructReviewerLines(user);
         }
 
         /// <summary>
@@ -115,11 +116,12 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <summary>
         /// Create a new list of Review Lines and assign them to the ReviewerLines property
         /// </summary>
-        private void ConstructReviewerLines()
+        /// <param name="user">Currently logged in user, to assign as the originator immediately</param>
+        private void ConstructReviewerLines(User user)
         {
             var reviewLines = new List<DgwmWorkflowReviewLine>()
             {
-                (new DgwmWorkflowReviewLine(DgwmReviewerType.Originator, DgwmWorkflowReviewLineState.Approved)),
+                (new DgwmWorkflowReviewLine(DgwmReviewerType.Originator, DgwmWorkflowReviewLineState.Approved, user)),
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.ActionOfficer, DgwmWorkflowReviewLineState.Reviewing)),
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.StaffAssistant)),
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.Contributer)),
@@ -132,6 +134,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.Director)),
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.IHubPublishing))
             };
+
             var startIndex = 1;
             foreach (var line in reviewLines)
             {

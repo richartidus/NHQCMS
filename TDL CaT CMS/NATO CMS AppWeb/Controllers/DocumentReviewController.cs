@@ -90,7 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var document = GetRepository<ImsDocument>().Get(id);
                 if (!DocumentHasWorfkflow(document.Id))
                 {
-                    var newWorkflow = new DgwmWorkflowProcess(document);
+                    var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser);
                     GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
                     returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
                 }

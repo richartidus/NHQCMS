@@ -95,7 +95,8 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// Creates a new workflow process and workflow object using the document provided
         /// </summary>
         /// <param name="document">Document to start the review process for</param>
-        public DgwmWorkflowProcess(ImsDocument document)
+        /// <param name="originatorUser">User to be the originator of the document</param>
+        public DgwmWorkflowProcess(ImsDocument document, User originatorUser)
         {
             if (document == null)
             {
@@ -107,7 +108,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
                 throw new ArgumentException("Document has not been saved.");
             }
 
-            Workflow = new DgwmWorkflow(document);
+            Workflow = new DgwmWorkflow(document, originatorUser);
         }
 
         /// <summary>
