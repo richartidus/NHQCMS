@@ -143,7 +143,7 @@ namespace Nato.Cms.App.Web.Tests
             var viewModel = new LogoViewModel { Image = mockPostedFile.Object };
             var controllerResult = GetController(GetMockedAccountWrongGroup()).Save(viewModel) as ViewResult;
 
-            Assert.AreEqual("You have tried to upload an image to a Group you are not part of", controllerResult.ViewData["ErrorMessage"]);
+            Assert.AreEqual("Logo Upload Failed", controllerResult.ViewData["ErrorMessage"]);
 
             stream.Dispose();
         }
@@ -188,7 +188,6 @@ namespace Nato.Cms.App.Web.Tests
 
                 Assert.AreEqual("Edit", controllerResult.RouteValues.Values.FirstOrDefault(value => ReferenceEquals(value, "Edit")));
                 Assert.AreEqual("Group", controllerResult.RouteValues.Values.FirstOrDefault(value => ReferenceEquals(value, "Group")));
-
             }
 
             stream.Dispose();

@@ -63,8 +63,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var group = groupRepository.Get(viewModel.GroupId);
-                    RequireCurrentUserHasGroupPermission(group, Permission.GroupsManage);
-                    if (viewModel.IsValid())
+                    if (viewModel.IsValid() && GetCurrentUser().IsActiveInGroup(group))
                     {
                         group.GroupLogoLocation = logoHelper
                             .SetViewModel(viewModel)
@@ -74,18 +73,6 @@ namespace Nato.Cms.App.Web.Controllers
                         transaction.Commit();
                         returnValue = RedirectToAction("Edit", "Group", new {groupId = viewModel.GroupId});
                     }
-                }
-                catch (MissingPermissionException missingPermissionException)
-                {
-                    transaction.Rollback();
-
-                    errorAlertView = new ErrorAlertView
-                    {
-                        Message     = missingPermissionException.Message,
-                        Title       = "Failed to save the Groups logo",
-                        Description = "If the problem persists, please contact your administrator"
-                    };
-                    returnValue = errorAlertView.ErrorViewResult;
                 }
                 catch (Exception)
                 {
