@@ -90,7 +90,10 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <returns>New view model</returns>
         private NewAc322DocumentViewModel GetNewAc322DocumentviewModel()
         {
-            var viewModelFactory = new NewAc322DocumentViewModelFactory(m_unitOfWork, m_currentUser);
+            var viewModelFactory = new NewAc322DocumentViewModelFactory(m_unitOfWork, m_currentUser)
+            {
+                SourceGroup = m_capabilityTeam
+            };
 
             return viewModelFactory.Build();
         }

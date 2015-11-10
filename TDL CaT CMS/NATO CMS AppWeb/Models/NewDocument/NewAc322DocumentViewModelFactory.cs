@@ -12,6 +12,12 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     /// </summary>
     public class NewAc322DocumentViewModelFactory : NewDocumentViewModelFactoryBase<NewAc322DocumentViewModel>
     {
+
+        /// <summary>
+        /// The group that the document is being generated from
+        /// </summary>
+        public Group SourceGroup { get; set; }
+
         /// <summary>
         /// The view model the factory is currently building
         /// </summary>
@@ -48,6 +54,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                 m_currentUser);
 
             var viewModel = documentViewFactory.Build();
+            viewModel.SourceSubstructureId = SourceGroup.Id;
+
             m_viewModelBeingBuilt = viewModel;
         }
 

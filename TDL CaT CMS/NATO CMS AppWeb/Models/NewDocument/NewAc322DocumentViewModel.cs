@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// The Source group of the document
         /// </summary>
         [Required]
-        public int SourceSubstructure { get; set; }
+        public int SourceSubstructureId { get; set; }
 
         /// <summary>
         /// Subtype of the document

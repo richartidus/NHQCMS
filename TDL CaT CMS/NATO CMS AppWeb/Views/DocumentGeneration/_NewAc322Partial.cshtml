@@ -6,6 +6,8 @@
     @Html.ValidationSummary(true, "New AC322 document could not be generated.", new { @class = "alert alert-danger" }, "strong")
 
     @Html.AntiForgeryToken()
+    
+    @Html.HiddenFor(model=>model.SourceSubstructureId)
 
     <div class="form-group">
         @Html.LabelFor(model => model.Year, new { @class = "col-sm-5 control-label" })
