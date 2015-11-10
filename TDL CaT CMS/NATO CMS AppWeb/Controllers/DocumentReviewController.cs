@@ -126,9 +126,42 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult ConfirmReviewLines(int id)
         {
+            var returnResult = default(ActionResult);
             var workflowProcess = GetWorkflowProcess(id);
-            var viewModel = ConvertToProcessViewModel(workflowProcess, true, true);
-            return View(viewModel);
+            var documentIsInState = DocumentIsInState(workflowProcess.Workflow.Document.Id,
+                DgwmWorkflowState.ConfirmingLines);
+
+            if (documentIsInState)
+            {
+                var viewModel = ConvertToProcessViewModel(workflowProcess, true, true);
+                returnResult = View(viewModel);
+            }
+            else
+            {
+                returnResult = GetWorkflowAction(workflowProcess);
+            }
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Return the relevant controller action for a workflow process object
+        /// </summary>
+        /// <param name="workflowprocess">Workflow process to determine action for</param>
+        /// <returns>Action result for the workflow process</returns>
+        private ActionResult GetWorkflowAction(DgwmWorkflowProcess workflowprocess)
+        {
+            var actionResult = default(ActionResult);
+            switch (workflowprocess.Workflow.State)
+            {
+                case DgwmWorkflowState.ConfirmingLines:
+                    actionResult = RedirectToAction("ConfirmReviewLines", new { @id = workflowprocess.Workflow.Id });
+                    break;
+                case DgwmWorkflowState.UnderReview:
+                    actionResult = RedirectToAction("Manage", new { @id = workflowprocess.Workflow.Id });
+                    break;
+            }
+
+            return actionResult;
         }
 
         /// <summary>
@@ -143,18 +176,28 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var workflowProcess = GetWorkflowProcess(id);
-                var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
-                if (viewModel.EditableReviewLines.Count == 0)
+                var documentIsInState = DocumentIsInState(workflowProcess.Workflow.Document.Id,
+                DgwmWorkflowState.UnderReview);
+                if (documentIsInState)
                 {
-                    ViewData["ErrorTitle"] = "Permission Error";
-                    ViewData["ErrorMessage"] = "You are not the reviewer of this workflow.";
-                    returnResult = View("ErrorAlert");
+                    var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
+                    if (viewModel.EditableReviewLines.Count == 0)
+                    {
+                        ViewData["ErrorTitle"] = "Permission Error";
+                        ViewData["ErrorMessage"] = "You are not the reviewer of this workflow.";
+                        returnResult = View("ErrorAlert");
+                    }
+                    else
+                    {
+                        ModelState.Clear();
+                        returnResult = View(viewModel);
+                    }
                 }
                 else
                 {
-                    returnResult = View(viewModel);
+                    returnResult = GetWorkflowAction(workflowProcess);
                 }
-                
+
             }
             catch (EntityNotFoundException ex)
             {
@@ -182,7 +225,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 repo.Save(domainModel.Workflow);
-                returnResult = RedirectToAction("Manage", new {@id = viewModel.WorkFlowId});
+                returnResult = RedirectToAction("Manage", new { @id = viewModel.WorkFlowId });
             }
             catch (EntityException ex)
             {
@@ -211,7 +254,7 @@ namespace Nato.Cms.App.Web.Controllers
                 repo.Save(domainModel.Workflow);
                 domainModel.ChangeState(DgwmWorkflowState.UnderReview);
                 repo.Save(domainModel.Workflow);
-                returnResult = RedirectToAction("Manage", new {@id = viewModel.WorkFlowId});
+                returnResult = RedirectToAction("Manage", new { @id = viewModel.WorkFlowId });
             }
             catch (EntityException ex)
             {
@@ -247,10 +290,10 @@ namespace Nato.Cms.App.Web.Controllers
             var userIsActiveReviewer = converter.UserIsActiveReviewer(process, GetCurrentUser().CmsUser);
             var viewModel = converter.ToViewModel(process, editView, userIsActiveReviewer);
             viewModel.EditableReviewLines = GetEditableReviewLines(viewModel);
-          
+
             foreach (var line in viewModel.ReviewLines)
             {
-                if(viewModel.EditableReviewLines.Contains(line.ReviewLineID)  || editAllReviewers)
+                if (viewModel.EditableReviewLines.Contains(line.ReviewLineID) || editAllReviewers)
                 {
                     line.EditReviewer = true;
                 }
@@ -304,7 +347,7 @@ namespace Nato.Cms.App.Web.Controllers
             return reviewLines;
         }
 
-            /// <summary>
+        /// <summary>
         /// Increase a Review Line's order within a list of Review lines in a workflow
         /// </summary>
         /// <param name="reviewLineId">The Id of the review line to increase order for</param>
@@ -359,7 +402,7 @@ namespace Nato.Cms.App.Web.Controllers
         private bool DocumentIsInState(int documentId, DgwmWorkflowState state)
         {
             var workflow = GetRepository<DgwmWorkflow>().Get(w => w.Document.Id == documentId).FirstOrDefault();
-            return workflow != null && workflow.State != state;
+            return workflow != null && workflow.State == state;
         }
     }
 }

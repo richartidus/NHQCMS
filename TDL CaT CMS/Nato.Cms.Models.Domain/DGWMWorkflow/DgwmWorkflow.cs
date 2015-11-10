@@ -63,7 +63,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         public void IncreaseReviewerOrder(int reviewLineId)
         {
             var reviewLine = ReviewerLines.FirstOrDefault(l => l.Id == reviewLineId);
-            if (reviewLine != null)
+            if (reviewLine != null && reviewLine.ReviewerType != DgwmReviewerType.Originator)
             {
                 if (reviewLine.Order > 1)
                 {
@@ -101,7 +101,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         public void DecreaseReviewerOrder(int reviewLineId)
         {
             var reviewLine = ReviewerLines.FirstOrDefault(l => l.Id == reviewLineId);
-            if (reviewLine != null)
+            if (reviewLine != null && reviewLine.ReviewerType != DgwmReviewerType.Originator)
             {
                 if (reviewLine.Order < ReviewerLines.Count)
                 {

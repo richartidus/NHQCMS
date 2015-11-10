@@ -9,13 +9,14 @@
         @Html.DisplayFor(m => m.ReviewerType)
         @if (Model.EditReviewer)
         {
-            if (Model.Order > 1 && Model.AllowIncreaseOrder)
+            {/*Guarantee that the Originator will never be moved*/}
+            if (Model.Order > 2 && Model.AllowIncreaseOrder && Model.ReviewerType != DgwmReviewerType.Originator)
              {
                  <a class="btn btn-primary pull-right" style="margin-left: 5px;" onclick="IncreaseActionLine('@Model.ReviewLineID', '@Url.Action("IncreaseReviewLineOrder", "DocumentReview")')">
                      <i class="fa fa-arrow-up"></i>
                  </a>
              }
-            if (Model.Order < 12)
+            if (Model.Order < 12 && Model.ReviewerType != DgwmReviewerType.Originator)
              {
                  <a class="btn btn-primary pull-right" onclick="DecreaseActionLine('@Model.ReviewLineID', '@Url.Action("DecreaseReviewLineOrder", "DocumentReview")')">
                      <i class="fa fa-arrow-down"></i>
