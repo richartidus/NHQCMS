@@ -183,8 +183,6 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 
         private void WriteMeetingActionItem(IEnumerable<MeetingActionItem> actionItems, AgendaItem agendaitem)
         {
-            Paragraph actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Action Items:");
-            m_wordDocument.AppendParagraph(actionHeadingParagraph);
             //iterate meeting actions
             foreach (var actionItem in actionItems)
             {
