@@ -5,6 +5,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
@@ -20,7 +21,7 @@ namespace Nato.Cms.Models.Domain.Tests
             try
             {
                 var doc = default(ImsDocument);
-                var workflow = new DgwmWorkflowProcess(doc);
+                var workflow = new DgwmWorkflowProcess(doc,UserModels.GetValidUser());
                 Assert.Fail(); //If the test has got this far, the argument null exception was not thrown. Fail.
             }
             catch (ArgumentNullException ex)
@@ -39,7 +40,7 @@ namespace Nato.Cms.Models.Domain.Tests
             var document = GetDocument(666);
             try
             {
-                var workflowProcess = new DgwmWorkflowProcess(document);
+                var workflowProcess = new DgwmWorkflowProcess(document, UserModels.GetValidUser());
                 var reviewLines = new List<DgwmWorkflowReviewLine>();
                 reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.DeputyDirector));
                 reviewLines.Add(null);
@@ -59,7 +60,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TestAmmendReviewLines()
         {
             var document = GetDocument(666);
-            var workflowProcess = new DgwmWorkflowProcess(document);
+            var workflowProcess = new DgwmWorkflowProcess(document, UserModels.GetValidUser());
             var reviewLines = new List<DgwmWorkflowReviewLine>();
             reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.DeputyDirector));
             workflowProcess.AmmendReviewerLines(reviewLines);
