@@ -10,6 +10,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using User = Nato.Cms.Models.Domain.User;
@@ -24,12 +25,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly UnitOfWork m_unitOfWork;
         private readonly ChangeProposalNumberBuilder m_proposalNumberBuilder;
         private DocumentModel m_documentModel;
-        private readonly INotificationService m_notificationService;
+        private readonly CollaborationMailSender m_collaborationMailSender;
         private ILogger m_logger;
 
         public DocumentsService(UnitOfWork unitOfWork, INotificationService notificationService, ILogger logger)
         {
-            m_notificationService = notificationService;
+            m_collaborationMailSender = new CollaborationMailSender(notificationService);
             m_unitOfWork = unitOfWork;
             m_proposalNumberBuilder = new ChangeProposalNumberBuilder(unitOfWork);
             m_logger = logger;
@@ -301,10 +302,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="revision">Revision to be collaborated on</param>
         /// <param name="collaborators">People to collaborate on document</param>
         /// <returns>Created collaboration document</returns>
-        public DocumentCollaboration StartCollaboration(DateTime endDate, Revision revision, IEnumerable<Collaborator> collaborators)
+        public DocumentCollaboration StartCollaboration(DateTime endDate, Revision revision, IEnumerable<Collaborator> collaborators, SystemUser user)
         {
             ValidateStartCollaborationParameters(endDate, revision, collaborators);
             var collaboration = CreateCollaboration(endDate, revision, collaborators);
+            collaboration.SetUserWhoStartedCollaboration(user.CmsUser);
             InitiateCollaboration(collaboration);
             return collaboration;
         }
@@ -319,7 +321,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             foreach (var collaboration in documentCollaboration)
             {
-                EndCollaboration(collaboration);
+                EndCollaboration(collaboration, CollaborationChangeReason.TimeExpired);
             }
         }
 
@@ -327,7 +329,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Ends the collaboration in the CMS
         /// </summary>
         /// <param name="documentCollaborations">List of collaborations to update in the database</param>
-        private void EndCollaboration(DocumentCollaboration documentCollaboration)
+        public void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason)
         {
             var collaborationRepository = GetRepository<DocumentCollaboration>();
             using (var transaction = collaborationRepository.BeginTransaction())
@@ -337,8 +339,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     documentCollaboration.Revision.SetToDraft();
                     documentCollaboration.EndDate = DateTime.UtcNow;
                     collaborationRepository.Save(documentCollaboration);
-                    SendStopCollaborationNotificationsToCollaborators(documentCollaboration);
-                    transaction.Commit();                    
+                    m_collaborationMailSender
+                        .SetDocumentCollaboration(documentCollaboration)
+                        .SetReason(reason)
+                        .Send();
+                    transaction.Commit();
                 }
                 catch (Exception exception)
                 {
@@ -346,6 +351,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     HandleException(string.Format("An error occurred while ending collaboration {0}.", documentCollaboration.Id), exception);
                 }
             }
+        }
+
+        /// <summary>
+        /// Send a message to a collaborator that the originator wishes to end the collaboration
+        /// </summary>
+        public void NotifyIntensionToStopCollabotation(
+            DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User userCheckedOutTo)
+        {
+            m_collaborationMailSender
+                .SetDocumentCollaboration(documentCollaboration)
+                .SetReason(reason)
+                .SetCheckedOutUser(userCheckedOutTo)
+                .Send();
         }
 
         /// <summary>
@@ -388,7 +406,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 try
                 {
                     collaborationRepository.Save(collaboration);
-                    SendStartCollaborationNotificationsToCollaborators(collaboration);
+                    m_collaborationMailSender
+                        .SetDocumentCollaboration(collaboration)
+                        .SetReason(CollaborationChangeReason.NewCollaboration)
+                        .Send();
                     transaction.Commit();
                 }
                 catch (SmtpException smtpException)
@@ -402,60 +423,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     HandleException("An error occurred while starting the collaboration.", exception);
                 }
             }
-        }
-
-        /// <summary>
-        /// Sends a notification to each of the collaborators of a document
-        /// </summary>
-        /// <param name="collaboration"></param>
-        private void SendStartCollaborationNotificationsToCollaborators(DocumentCollaboration collaboration)
-        {
-            foreach (var collaborator in collaboration.Collaborators)
-            {
-                string notificationMessage =
-                    string.Format(
-                        @"You've been invited to collaborate on document: {0}. Collaboration on this document will end on the {1}. You have been allocated {2} access to the document.",
-                        collaboration.Revision.Document.DocumentNumber, collaboration.TargetEndDate.ToLongDateString(),
-                        GetDisplayTextForCollaborationRight(collaborator.CollaborationRight));
-
-                m_notificationService.SendNotification(collaborator.User, collaboration.Revision.Meeting.Group,
-                    Notification.Categories.Action,
-                    notificationMessage, "Documents", "Document", collaboration.Revision.Document.Id);
-            }
-        }
-
-
-        private void SendStopCollaborationNotificationsToCollaborators(DocumentCollaboration collaboration)
-        {
-            foreach (var collaborator in collaboration.Collaborators)
-            {
-                string notificationMessage =
-                    String.Format(
-                        @"Collaboration on document: {0} has ended. Collaboration on document has ended for the following reason: {1}",
-                        collaboration.Revision.Document.DocumentNumber,
-                        EnumHelper.GetValueDisplayName<CollaborationTermination>(CollaborationTermination.TimeExpired));
-
-                m_notificationService.SendNotification(collaborator.User, collaboration.Revision.Meeting.Group,
-                    Notification.Categories.Action,
-                    notificationMessage, "Documents", "Document", collaboration.Revision.Document.Id);
-            }
-        }
-
-        /// <summary>
-        /// Gets the display text for the collaboration right
-        /// </summary>
-        /// <returns></returns>
-        private string GetDisplayTextForCollaborationRight(CollaborationRight right)
-        {
-
-            var fieldInfo = right.GetType().GetField(right.ToString());
-
-            var descriptionAttributes = fieldInfo.GetCustomAttributes(
-                typeof(DisplayAttribute), false) as DisplayAttribute[];
-
-            if (descriptionAttributes == null) return string.Empty;
-            return (descriptionAttributes.Length > 0) ? descriptionAttributes[0].Name : right.ToString();
-
         }
 
         /// <summary>

@@ -137,13 +137,14 @@ namespace Nato.Cms.App.Web.Models.Documents
                 DocumentId = m_Document.Id,
                 RevisionStatus = draftRevision.Status,
                 UserCanStartCollaborationOnDocument = m_User.CanCollaborateOnDocument(m_Document),
+                UserHasPermissionToStartOrCancelCollaborationOnDocument = m_User.CanCollaborateOnDocument(m_Document),
                 DraftButtons = GetDraftButtons(),
                 SharePointFileExists = SharePointDraftExists()
             };
 
             if (draftRevision.Status == RevisionStatus.UnderCollaboration)
             {
-                AddCollaboratorsToViewModel(draftRevision, draftViewModel);
+                AddCollaboratorDataToViewModel(draftRevision, draftViewModel);          
             }
 
             if (SharePointDraftExists())
@@ -471,10 +472,12 @@ namespace Nato.Cms.App.Web.Models.Documents
             return documentStatusValid && userValid;
         }
 
-        private void AddCollaboratorsToViewModel(Revision draftRevision, DocumentsDraftViewModel draftViewModel)
+        private void AddCollaboratorDataToViewModel(Revision draftRevision, DocumentsDraftViewModel draftViewModel)
         {
             var collaboration = draftRevision.ActiveCollaboration;
 
+            draftViewModel.CollaborationTargetEndDate = collaboration.TargetEndDate;
+       
             foreach (var collaborator in collaboration.Collaborators)
             {
                 draftViewModel.Collaborators.Add(new CollaboratorViewModel()
