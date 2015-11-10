@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{cd42b107-f91a-42eb-abcf-f2cdb48a002c}"
+       Name="DocumentAttachments"
+       DisplayName="Document Attachments"
+       Type="Note"
+       Required="FALSE"
+       Group="NATO CMS Columns - DGWM">
+  </Field>
+</Elements>
