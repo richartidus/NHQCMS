@@ -272,11 +272,10 @@ namespace Nato.Cms.Domain.Services
         private string ExpiredCollaborationsFailedToStop()
         {
             return string.Format(
-                "Automatic termination of collaboration failed for document: {0}" +
+                "Automatic termination of collaboration failed" +
                 Environment.NewLine +
                 Environment.NewLine +
-                "Please contact your system administrator",
-                    m_documentCollaboration.Revision.File.FullFileName);
+                "Please contact your system administrator");
         }
     }
 }

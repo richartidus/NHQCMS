@@ -318,39 +318,32 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         public void EndElapsedCollaborations()
         {
-            var itemUnderCollaboration = default(List<DocumentCollaboration>);
-            try
-            {
-                itemUnderCollaboration = GetRepository<DocumentCollaboration>()
-                    .Get(dc => dc.TargetEndDate < DateTime.UtcNow && dc.EndDate == null)
-                    .ToList();
+            throw new Exception();
 
-                foreach (var collaboration in itemUnderCollaboration)
-                {
-                    EndCollaboration(collaboration, CollaborationChangeReason.TimeExpired);
-                }
-            }
-            catch (Exception)
+            var itemUnderCollaboration = default(List<DocumentCollaboration>);
+
+            itemUnderCollaboration = GetRepository<DocumentCollaboration>()
+                .Get(dc => dc.TargetEndDate < DateTime.UtcNow && dc.EndDate == null)
+                .ToList();
+
+            foreach (var collaboration in itemUnderCollaboration)
             {
-                foreach (var collaboration in itemUnderCollaboration)
-                {
-                    AlertSuperUsersOfFailure(collaboration);
-                }
+                EndCollaboration(collaboration, CollaborationChangeReason.TimeExpired);
             }
+
         }
 
         /// <summary>
         /// Send notification to super users if the automatic termination of collaboration fails
         /// </summary>
         /// <param name="itemUnderCollaboration">The item where the collaboration has not ended</param>
-        private void AlertSuperUsersOfFailure(DocumentCollaboration itemUnderCollaboration)
+        public void AlertSuperUsersOfFailure()
         {
             var superUsers = GetRepository<User>().Get(u => u.SuperUser);
 
             foreach (var superUser in superUsers)
             {
                 m_collaborationMailSender
-                    .SetDocumentCollaboration(itemUnderCollaboration)
                     .NotifyOfAutomaticCollaborationEndFailure(superUser);
             }
         }
