@@ -836,6 +836,7 @@
     <Compile Include="Migrations\201501061301431_AddLogEntry.Designer.cs">
       <DependentUpon>201501061301431_AddLogEntry.cs</DependentUpon>
     </Compile>
+    <Compile Include="ModelMapping\Ac322DocumentMap.cs" />
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
     <Compile Include="ModelMapping\ActionItemMap.cs" />
     <Compile Include="ModelMapping\ActionItemNationsMap.cs" />
