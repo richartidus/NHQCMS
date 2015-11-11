@@ -61,11 +61,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         {
             var currentViewLine =
                 Workflow.ReviewerLines
-                    .FirstOrDefault(l => l.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing);
-            if (currentViewLine == null)
-            {
-                throw new KeyNotFoundException("The current reviewer line cannot be found.");
-            }
+                    .FirstOrDefault(l => l.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing); 
             return currentViewLine;
         }
 
@@ -75,7 +71,14 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <param name="reviewLineId">Id of the review line to assign as active</param>
         public void AssignActiveReviewer(int reviewLineId)
         {
-            throw new NotImplementedException();
+            var reviewLine =
+                Workflow.ReviewerLines.FirstOrDefault(
+                    rl => rl.ReviewerId.HasValue && rl.ReviewerId.Value == reviewLineId);
+
+            if (reviewLine != null)
+            {
+                reviewLine.ReviewLineState = DgwmWorkflowReviewLineState.Reviewing;
+            }
         }
 
         /// <summary>

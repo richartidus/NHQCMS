@@ -80,9 +80,9 @@ namespace Nato.Cms.App.Web.Models.Converters
         {
             var isActive = false;
             var currentViewLine = process.GetCurrentViewLine();
-            if (currentViewLine.Reviewer != null)
+            if (currentViewLine != null)
             {
-             isActive = currentViewLine.Reviewer.Id == user.Id;   
+             isActive = currentViewLine.ReviewerId == user.Id;   
             }
             return isActive;
         }

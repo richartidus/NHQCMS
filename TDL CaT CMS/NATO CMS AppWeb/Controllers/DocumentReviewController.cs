@@ -250,21 +250,34 @@ namespace Nato.Cms.App.Web.Controllers
             var domainModel = ConvertToDomainProcessModel(viewModel);
             var repo = GetRepository<DgwmWorkflow>();
             var transaction = repo.BeginTransaction();
-            try
+            var defaultActiveReviewerId = GetDefaultActiveReviewer(viewModel);
+
+            
+            if (GetDefaultActiveReviewer(viewModel) == null)
             {
-      
-                domainModel.ChangeState(DgwmWorkflowState.UnderReview);
-                repo.Save(domainModel.Workflow);
-                transaction.Commit();
-                returnResult = RedirectToAction("Manage", new { @id = viewModel.WorkFlowId });
-            }
-            catch (EntityException ex)
-            {
-                transaction.Rollback();
-                Logger.Log(ex.Message, LogEntry.LogType.Error);
-                viewModel = ConvertToProcessViewModel(domainModel, true, true);
+                //Validation to guarantee at least two users are selected
+                ModelState.AddModelError("No Reviewers", "Please select an additional reviewer to allow review process.");
                 returnResult = View("ConfirmReviewLines", viewModel);
             }
+            else
+            {
+                try
+                {
+                    domainModel.ChangeState(DgwmWorkflowState.UnderReview);
+                    domainModel.AssignActiveReviewer(GetDefaultActiveReviewer(viewModel).Value); ///Assigns next active reviewer
+                    repo.Save(domainModel.Workflow);
+                    transaction.Commit();
+                    returnResult = RedirectToAction("Manage", new {@id = viewModel.WorkFlowId});
+                }
+                catch (EntityException ex)
+                {
+                    transaction.Rollback();
+                    Logger.Log(ex.Message, LogEntry.LogType.Error);
+                    viewModel = ConvertToProcessViewModel(domainModel, true, true);
+                    returnResult = View("ConfirmReviewLines", viewModel);
+                }
+            }
+
             return returnResult;
         }
 
@@ -394,13 +407,25 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Return a boolean value as to whether a document is in a specific state
         /// </summary>
-        /// <param name="documentId">Document Id to process whether or not has a workflow that is not closed</param>
+        /// <param name="documentId">Document Id to process whether or not has a workflow that is in a specific state closed</param>
         /// <param name="state">State to determine whether the document is in</param>
-        /// <returns>Boolean value as to whether a document has a workflow that is in progress</returns>
+        /// <returns>Boolean value as to whether the document is in a specific state</returns>
         private bool DocumentIsInState(int documentId, DgwmWorkflowState state)
         {
             var workflow = GetRepository<DgwmWorkflow>().Get(w => w.Document.Id == documentId).FirstOrDefault();
             return workflow != null && workflow.State == state;
+        }
+
+        /// <summary>
+        /// Return the default active reviewer - the first reviewer after the originator - id from a view model
+        /// </summary>
+        /// <param name="viewModel">View model to retrieve the default active reviewer from</param>
+        /// <returns>Id of the default active reviewer, being the first reviewer after the originator</returns>
+        private int? GetDefaultActiveReviewer(DgwmWorkflowProcessViewModel viewModel)
+        {
+            var activeReviewer =
+                viewModel.ReviewLines.FirstOrDefault(m => m.ReviewerType != DgwmReviewerType.Originator && m.ReviewerID != null);
+            return activeReviewer.ReviewerID;
         }
     }
 }

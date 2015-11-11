@@ -123,7 +123,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
             var reviewLines = new List<DgwmWorkflowReviewLine>()
             {
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.Originator, DgwmWorkflowReviewLineState.Approved, user)),
-                (new DgwmWorkflowReviewLine(DgwmReviewerType.ActionOfficer, DgwmWorkflowReviewLineState.Reviewing)),
+                (new DgwmWorkflowReviewLine(DgwmReviewerType.ActionOfficer)),
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.StaffAssistant)),
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.Contributer)),
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.GroupSecretary)),
