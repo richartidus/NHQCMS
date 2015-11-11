@@ -49,6 +49,7 @@ namespace Nato.Cms.SharePoint.ContentTypes
         protected DocumentContentType(File sharePointFile, string contentTypeId) : base(contentTypeId)
         {
             m_sharePointFile = sharePointFile;
+            ListItemAllFields["ContentTypeId"] = contentTypeId;
         }
     }
 }
