@@ -5,7 +5,7 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
     /// <summary>
     /// Represents a file that is a revision of a Comment Sheet within SharePoint.
     /// </summary>
-    public class CommentSheet : DocumentRevision
+    public class CommentSheet : DocumentRevisionContentType
     {
         /// <summary>
         /// The ID of the content type within SharePoint.

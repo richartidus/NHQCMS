@@ -333,13 +333,13 @@ namespace Nato.Cms.Models.Domain
                 switch (Type.Name)
                 {
                     case "Change Proposal":
-                        contentType = CapabilityTeamContentTypes.ChangeProposal.CONTENT_TYPE_ID;
+                        contentType = CapabilityTeamContentTypes.ChangeProposalContentType.CONTENT_TYPE_ID;
                         break;
                     case "Information Paper":
                         contentType = CapabilityTeamContentTypes.InformationPaper.CONTENT_TYPE_ID;
                         break;
                     case "Working Paper":
-                        contentType = CapabilityTeamContentTypes.WorkingPaper.CONTENT_TYPE_ID;
+                        contentType = CapabilityTeamContentTypes.WorkingPaperContentType.CONTENT_TYPE_ID;
                         break;
                     case "Comment Sheet":
                         contentType = CapabilityTeamContentTypes.CommentSheet.CONTENT_TYPE_ID;

@@ -148,7 +148,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var workingPaperType =
             GetRepository<PaperDocumentType>().GetWorkingPaperType();
-            return GenerateNewPaper(workingPaperType, newDocumentDetails, sharePointContext, CapabilityTeamContentTypes.WorkingPaper.CONTENT_TYPE_ID);
+            return GenerateNewPaper(workingPaperType, newDocumentDetails, sharePointContext, CapabilityTeamContentTypes.WorkingPaperContentType.CONTENT_TYPE_ID);
         }
 
         public int CreateNewWorkingPaper(DocumentModel newDocumentDetails)

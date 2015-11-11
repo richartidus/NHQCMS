@@ -5,7 +5,7 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
     /// <summary>
     /// Represents a file that is a revision of a Note Document within SharePoint.
     /// </summary>
-    public class NoteDocument : DocumentRevision
+    public class NoteDocument : DocumentRevisionContentType
     {
         /// <summary>
         /// The ID of the content type within SharePoint.

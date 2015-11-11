@@ -63,16 +63,16 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ContentTypes\CapabilityTeamTypes\ChangeProposal.cs" />
+    <Compile Include="ContentTypes\CapabilityTeamTypes\ChangeProposalContentType.cs" />
     <Compile Include="ContentTypes\DocumentContentType.cs" />
     <Compile Include="ContentTypes\CapabilityTeamTypes\DocumentPaper.cs" />
-    <Compile Include="ContentTypes\CapabilityTeamTypes\DocumentRevision.cs" />
+    <Compile Include="ContentTypes\CapabilityTeamTypes\DocumentRevisionContentType.cs" />
     <Compile Include="ContentTypes\CapabilityTeamTypes\InformationPaper.cs" />
     <Compile Include="ContentTypes\CapabilityTeamTypes\NoteDocument.cs" />
     <Compile Include="ContentTypes\CapabilityTeamTypes\Presentation.cs" />
     <Compile Include="ContentTypes\SharePointContentType.cs" />
     <Compile Include="ContentTypes\CapabilityTeamTypes\CommentSheet.cs" />
-    <Compile Include="ContentTypes\CapabilityTeamTypes\WorkingPaper.cs" />
+    <Compile Include="ContentTypes\CapabilityTeamTypes\WorkingPaperContentType.cs" />
     <Compile Include="Exceptions\SharePointSiteExistsException.cs" />
     <Compile Include="Extensions\ClientContextExtensions.cs" />
     <Compile Include="SharePointFileExtensions.cs" />
