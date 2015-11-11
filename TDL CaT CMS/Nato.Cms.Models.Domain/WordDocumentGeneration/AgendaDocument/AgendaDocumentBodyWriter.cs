@@ -1,0 +1,200 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using DocumentFormat.OpenXml.Wordprocessing;
+using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
+using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
+
+
+namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
+{
+    /// <summary>
+    /// Responsible for writing the agenda document body
+    /// </summary>
+    class AgendaDocumentBodyWriter
+    {
+        /*
+         *   Writes AgendaDocument with the following Format:
+         *   
+         *   1. SectionHeader
+         *       1.1 AgendaItem
+         *  References:
+         *          a)
+         *          b)
+         *   Actions: 
+         *          a)
+         *          b)
+         *   Action Items:
+         *          a)
+         *          b)
+         *      1.2 AgendaItem 2
+         *          etc.
+         *  2. SectionHeader 2
+         *      .etc
+         *
+        */
+
+
+        /// <summary>
+        /// Writer that will write the section header to the document
+        /// </summary>
+        private ISectionHeaderWriter m_sectionHeaderWriter = default(ISectionHeaderWriter);
+
+        /// <summary>
+        /// Writer that will write the agendaItem to the document
+        /// </summary>
+        private IAgendaItemWriter m_agendaItemWriter = default(IAgendaItemWriter);
+
+        /// <summary>
+        /// Writer that will write the Meeting Action to the document
+        /// </summary>
+        private IMeetingActionWriter m_meetingActionWriter = default(IMeetingActionWriter);
+
+        /// <summary>
+        /// Writer that will write the Reference to the document
+        /// </summary>
+        private IAgendaReferenceWriter m_referenceWriter = default(IAgendaReferenceWriter);
+
+        /// <summary>
+        /// Writer that will write the Action Items to the document
+        /// </summary>
+        private IAgendaActionItemWriter m_actionItemWriter = default(IAgendaActionItemWriter);
+
+        /// <summary>
+        /// Document that the agenda will be written to.
+        /// </summary>
+        private WordprocessingDocumentFacade m_wordDocument = default(WordprocessingDocumentFacade);
+
+        private IEnumerable<MeetingActionItem> m_meetingActionItem = default(IEnumerable<MeetingActionItem>);
+
+        public AgendaDocumentBodyWriter(AgendaDocumentBodyWriterSetUpParameters setUpParameters)
+        {
+            m_sectionHeaderWriter = setUpParameters.SectionHeaderWriter;
+            m_agendaItemWriter = setUpParameters.AgendaItemWriter;
+            m_meetingActionWriter = setUpParameters.MeetingActionWriter;
+            m_referenceWriter = setUpParameters.ReferenceWriter;
+            m_actionItemWriter = setUpParameters.ActionItemWriter;
+        }
+
+
+        /// <summary>Writes to the body of the document the agenda.</summary>
+        /// <param name="agenda"></param>
+        ///<param name="wordDocument">Word document to write the ai report to</param>
+        public void WriteDocumentBody(Agenda agenda, IEnumerable<MeetingActionItem> meetingActionItem, WordprocessingDocumentFacade wordDocument)
+        {
+            m_wordDocument = wordDocument;
+            m_meetingActionItem = meetingActionItem;
+
+            //order section headers before writing
+            foreach (var header in agenda.SectionHeaders.OrderBy(sh => sh.Position))
+            {
+                WriteSectionHeaderWithSubContent(header);
+            }
+        }
+
+        /// <summary>
+        /// Writes The section header details to document and then iterates through its subcontent to be displayed on document
+        /// </summary>
+        /// <param name="header"></param>
+        private void WriteSectionHeaderWithSubContent(SectionHeader header)
+        {
+            List<Paragraph> sectionHeaderParagraph = m_sectionHeaderWriter.WriteParagraph(header);
+            foreach (Paragraph P in sectionHeaderParagraph)
+                m_wordDocument.AppendParagraph(P);
+
+            //sort agenda items into agenda order
+   
+            foreach (var agendaItem in header.AgendaItems.OrderBy(ai => ai.Position))
+            {
+                WriteAgendaItemWithSubContent(agendaItem);
+            }
+        }
+
+        /// <summary>
+        /// Writes the agenda item to the document body along with references and actions
+        /// </summary>
+        /// <param name="agendaItem"></param>
+        private void WriteAgendaItemWithSubContent(AgendaItem agendaItem)
+        {
+            List<Paragraph> agendaItemParagraph = m_agendaItemWriter.WriteParagraph(agendaItem);
+            foreach (Paragraph P in agendaItemParagraph)
+                m_wordDocument.AppendParagraph(P);
+            //sort action items and references
+            if (agendaItem.References.Any())
+            {
+                WriteAgendaReference(agendaItem);
+            }
+            if (agendaItem.MeetingActions.Any())
+            {
+                WriteActionItem(agendaItem);
+            }
+            var containsActionItem = default(bool);
+
+            foreach (var actionItem in m_meetingActionItem)
+            {
+                if (actionItem.AgendaItemId == agendaItem.Id)
+                {
+                    containsActionItem = true;
+                }
+            }
+            if (containsActionItem)
+            {
+                WriteMeetingActionItem(m_meetingActionItem, agendaItem);
+            }
+
+        }
+
+        /// <summary>
+        /// Writes action items to body
+        /// </summary>
+        /// <param name="agendaitem"></param>
+        private void WriteActionItem(AgendaItem agendaitem)
+        {
+            Paragraph actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Actions:");
+            m_wordDocument.AppendParagraph(actionHeadingParagraph);
+            //iterate meeting actions
+            foreach (var meetingAction in agendaitem.MeetingActions.OrderBy(a=>a.Position))
+            {
+                List<Paragraph> meetingActionParagraph = m_meetingActionWriter.WriteParagraph(meetingAction);
+                foreach (Paragraph P in meetingActionParagraph)
+                    m_wordDocument.AppendParagraph(P);
+            }
+        }
+
+        /// <summary>
+        /// Writes agenda references to the document
+        /// </summary>
+        /// <param name="agendaitem"></param>
+        private void WriteAgendaReference(AgendaItem agendaitem)
+        {
+            //add a heading for references  and then iterate the references
+            Paragraph referenceHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Reference:");
+            m_wordDocument.AppendParagraph(referenceHeadingParagraph);
+            foreach (var reference in agendaitem.References.OrderBy(r=>r.Position))
+            {
+                List<Paragraph> referenceParagraph = m_referenceWriter.WriteParagraph(reference);
+                foreach (Paragraph P in referenceParagraph)
+                    m_wordDocument.AppendParagraph(P);
+            }
+        }
+
+        private void WriteMeetingActionItem(IEnumerable<MeetingActionItem> actionItems, AgendaItem agendaitem)
+        {
+            //iterate meeting actions
+            foreach (var actionItem in actionItems)
+            {
+                if (actionItem.AgendaItemId == agendaitem.Id)
+                {
+                    List<Paragraph> meetingActionParagraph = m_actionItemWriter.WriteParagraph(actionItem);
+                    foreach (Paragraph P in meetingActionParagraph)
+                        m_wordDocument.AppendParagraph(P);
+                }
+
+            }
+        }
+
+    }
+}

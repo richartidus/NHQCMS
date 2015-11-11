@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DocumentFormat.OpenXml.Bibliography;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -122,7 +121,8 @@ namespace Nato.Cms.Models.Domain
                 if (Collaborations != null)
                 {
                     activeCollaboration = Collaborations.FirstOrDefault(collaboration =>
-                    collaboration.TargetEndDate.Date >= DateTime.UtcNow.Date);
+                    collaboration.TargetEndDate.Date >= DateTime.UtcNow.Date
+                    && collaboration.EndDate == null);
                 }
 
                 return activeCollaboration;
