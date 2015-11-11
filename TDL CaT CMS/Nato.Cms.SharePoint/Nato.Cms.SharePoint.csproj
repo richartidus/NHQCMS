@@ -63,6 +63,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ContentTypes\Document.cs" />
+    <Compile Include="ContentTypes\DocumentRevision.cs" />
+    <Compile Include="ContentTypes\SharePointContentType.cs" />
+    <Compile Include="ContentTypes\WorkingPaper.cs" />
     <Compile Include="Exceptions\SharePointSiteExistsException.cs" />
     <Compile Include="Extensions\ClientContextExtensions.cs" />
     <Compile Include="SharePointFileExtensions.cs" />
