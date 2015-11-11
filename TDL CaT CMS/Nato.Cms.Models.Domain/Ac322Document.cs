@@ -23,11 +23,6 @@ namespace Nato.Cms.Models.Domain
         public int Number { get; private set; }
 
         /// <summary>
-        /// Substructure element (e.g. C3 Board or Capability Panel) the document is has been submitted to
-        /// </summary>
-        public virtual Group TargetSubstructure { get; private set; }
-
-        /// <summary>
         /// The Source group of the document
         /// </summary>
         public virtual Group SourceSubstructure { get; set; }
@@ -35,12 +30,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Subtype of the document
         /// </summary>
-        public Ac322DocumentSubType SubType { get;  private set; }
-
-        /// <summary>
-        /// The Community that owns this document
-        /// </summary>
-        public virtual Community Community { get; private set; }
+        public Ac322DocumentSubType SubType { get; private set; }
 
         /// <summary>
         /// The action officer
@@ -58,23 +48,28 @@ namespace Nato.Cms.Models.Domain
         public bool ActionSheetRequired { get; set; }
 
         /// <summary>
-        /// Whether French translation is required
-        /// </summary>
-        public bool FrenchTranslationRequired { get; set; }
-
-        /// <summary>
-        /// Remarks made by the originator
-        /// </summary>
-        public string Remarks { get; set; }
-
-        /// <summary>
         /// The type of action to be taken with the document
         /// </summary>
         public Ac322ActionType ActionType { get; set; }
 
         /// <summary>
-        /// Addressee of the document
+        /// EF constructor
         /// </summary>
-        public string Addressee { get; set; }
+        protected Ac322Document()
+        {
+        }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="documentNumberBase">Immutable part of the document number</param>
+        /// <param name="originator">Originator of the document</param>
+        /// <param name="type">Type of document</param>
+        /// <param name="id">Id of the document</param>
+        protected Ac322Document(string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
+            : base(documentNumberBase, originator, type, id)
+        {
+        }
+
     }
 }

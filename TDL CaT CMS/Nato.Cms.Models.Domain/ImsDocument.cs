@@ -8,6 +8,47 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class ImsDocument : Document
     {
+
+        /// <summary>
+        /// Whether French translation is required
+        /// </summary>
+        public bool FrenchTranslationRequired { get; set; }
+
+        /// <summary>
+        /// Remarks made by the originator
+        /// </summary>
+        public string Remarks { get; set; }
+
+        /// <summary>
+        /// The Community that owns this document
+        /// </summary>
+        public virtual Community Community { get; private set; }
+
+        /// <summary>
+        /// Substructure element (e.g. C3 Board or Capability Panel) the document is has been submitted to
+        /// </summary>
+        public virtual Group TargetSubstructure { get; private set; }
+
+        /// <summary>
+        /// EF constructor
+        /// </summary>
+        protected ImsDocument()
+        {
+        }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="documentNumberBase">Immutable part of the document number</param>
+        /// <param name="originator">Originator of the document</param>
+        /// <param name="type">Type of document</param>
+        /// <param name="id">Id of the document</param>
+        protected ImsDocument(string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
+            : base(documentNumberBase, originator, type, id)
+        {
+        }
+
+        #region Permissions
         /// <summary>
         /// The permission required to view metadata of the document.
         /// </summary>
@@ -15,6 +56,11 @@ namespace Nato.Cms.Models.Domain
         {
             get { throw new NotImplementedException(); }
         }
+
+        /// <summary>
+        /// Addressee of the document
+        /// </summary>
+        public string Addressee { get; set; }
 
         /// <summary>
         /// The permission required to create a new revision.
@@ -63,6 +109,8 @@ namespace Nato.Cms.Models.Domain
         {
             get { throw new NotImplementedException(); }
         }
+
+        #endregion
 
         /// <summary>
         /// Gets the document number for a given revision from the class inheriting this
