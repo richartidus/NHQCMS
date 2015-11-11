@@ -89,6 +89,10 @@
     <Compile Include="CommentSheet.cs" />
     <Compile Include="CommentSheetExtensions.cs" />
     <Compile Include="CompanionSetChangeProposalGroup.cs" />
+    <Compile Include="DGWMWorkflow\DgwmWorkflow.cs" />
+    <Compile Include="DGWMWorkflow\DgwmWorkflowComment.cs" />
+    <Compile Include="DGWMWorkflow\DgwmWorkflowReviewLine.cs" />
+    <Compile Include="DGWMWorkflow\DgwmWorkflowProcess.cs" />
     <Compile Include="DocumentCollaboration.cs" />
     <Compile Include="DocumentFileGenerator.cs" />
     <Compile Include="DocumentFilter.cs" />
@@ -99,6 +103,9 @@
     <Compile Include="ConfigurationItem.cs" />
     <Compile Include="ConfigurationItemEdition.cs" />
     <Compile Include="DocumentType.cs" />
+    <Compile Include="Enums\DgwmWorkflowReviewLineState.cs" />
+    <Compile Include="Enums\DgwmReviewerType.cs" />
+    <Compile Include="Enums\DgwmWorkflowState.cs" />
     <Compile Include="Enums\GlobalRole.cs" />
     <Compile Include="Enums\MeetingStatus.cs" />
     <Compile Include="Enums\Permission.cs" />
