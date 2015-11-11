@@ -76,11 +76,12 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <param name="reviewLines">Review Lines to replace the existing workflow's with</param>
         public void AmmendReviewerLines(IEnumerable<DgwmWorkflowReviewLine> reviewLines)
         {
-            if (reviewLines.Any(line => line == null))
+            var dgwmWorkflowReviewLines = reviewLines as IList<DgwmWorkflowReviewLine> ?? reviewLines.ToList();
+            if (dgwmWorkflowReviewLines.Any(line => line == null))
             {
                 throw new ArgumentNullException("reviewLines", "A review line cannot be null.");
             }
-            Workflow.ReviewerLines = reviewLines.ToList();
+            Workflow.ReviewerLines = dgwmWorkflowReviewLines.ToList();
         }
 
         /// <summary>

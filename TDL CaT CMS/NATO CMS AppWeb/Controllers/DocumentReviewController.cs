@@ -126,6 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var workflowProcess = GetWorkflowProcess(id);
             var viewModel = ConvertToProcessViewModel(workflowProcess, true);
+            ModelState.Clear();
             return View(viewModel);
         }
 
@@ -146,6 +147,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 repo.Save(domainModel.Workflow);
                 viewModel = ConvertToProcessViewModel(domainModel, false);
+                ModelState.Clear();
                 returnResult = View("Manage", viewModel);
             }
             catch (EntityException ex)
@@ -195,9 +197,26 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public void SaveModel(DgwmWorkflowProcessViewModel viewModel)
         {
-            var workflowProcess = ConvertToDomainProcessModel(viewModel);
             var repo = GetRepository<DgwmWorkflow>();
-            repo.Save(workflowProcess.Workflow);
+            var reviewLineRepo = GetRepository<DgwmWorkflowReviewLine>();
+            var existingReviewLines = repo.Get(viewModel.WorkFlowId).ReviewerLines;
+            var workflowRepoTrans = repo.BeginTransaction();
+            try
+            {
+                foreach (var line in existingReviewLines.ToList())
+                {
+                    reviewLineRepo.Delete(line.Id);
+                }
+                var workflowProcess = ConvertToDomainProcessModel(viewModel);
+                repo.Save(workflowProcess.Workflow);
+                workflowRepoTrans.Commit();
+            }
+            catch (Exception)
+            {
+               workflowRepoTrans.Rollback();
+            }
+
+            ModelState.Clear();
         }
 
         /// <summary>
@@ -215,6 +234,7 @@ namespace Nato.Cms.App.Web.Controllers
             workflowProcess.IncreaseReviewLineOrder(reviewLineId);
             GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
             var viewModel = ConvertToProcessViewModel(workflowProcess, true);
+            ModelState.Clear();
             return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
         }
 
@@ -233,6 +253,7 @@ namespace Nato.Cms.App.Web.Controllers
             workflowProcess.DecreaseReviewerOrder(reviewLineId);
             GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
             var viewModel = ConvertToProcessViewModel(workflowProcess, true);
+            ModelState.Clear();
             return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
         }
 

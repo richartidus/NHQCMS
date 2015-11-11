@@ -17,15 +17,16 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// </summary>
         public virtual User Reviewer { get; set; }
 
+
         /// <summary>
         /// Type of reviewer
         /// </summary>
-        public DgwmReviewerType ReviewerType { get; private set; }
+        public DgwmReviewerType ReviewerType { get; set; }
 
         /// <summary>
         /// Current state of the Review Line
         /// </summary>
-        public DgwmWorkflowReviewLineState ReviewLineState { get; private set; }
+        public DgwmWorkflowReviewLineState ReviewLineState { get; set; }
 
         /// <summary>
         /// A list of comments against the Review Line
@@ -54,6 +55,9 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
             ReviewLineState = reviewLineState;
 
         }
+
+        public DgwmWorkflowReviewLine(int id) : base(id)
+        { }
 
         /// <summary>
         /// Creates a new Review Line

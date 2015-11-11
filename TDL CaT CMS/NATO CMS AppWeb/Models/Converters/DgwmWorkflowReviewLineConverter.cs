@@ -76,9 +76,14 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// </summary>
         /// <param name="models">View models to convert to domain models</param>
         /// <returns>A list of domain models, derived from the view models provided</returns>
-        public IEnumerable<DgwmWorkflowReviewLine> ToDomainModels(List<DgwmWorkflowReviewLineViewModel> models)
+        public IEnumerable<DgwmWorkflowReviewLine> ToDomainModels(IEnumerable<DgwmWorkflowReviewLineViewModel> models)
         {
-            return models.Select(ToDomainModel).ToList().OrderBy(m => m.Order);
+            var domainModels = new List<DgwmWorkflowReviewLine>();
+            foreach (var line in models)
+            {   
+                domainModels.Add(ToDomainModel(line));
+            }
+            return domainModels.OrderBy(m => m.Order);
         }
 
         /// <summary>
@@ -88,17 +93,15 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <returns>A domain model, derived from the view model provided</returns>
         public DgwmWorkflowReviewLine ToDomainModel(DgwmWorkflowReviewLineViewModel model)
         {
-            var existingLine = m_unitOfWork.GetRepository<DgwmWorkflowReviewLine>().Get(model.ReviewLineID);
-            existingLine.Order = model.Order;
-            if (model.ReviewerID.HasValue)
+            var line = new DgwmWorkflowReviewLine(model.ReviewLineID)
             {
-                existingLine.Reviewer = m_unitOfWork.GetRepository<User>().Get(model.ReviewerID.Value);
-            }
-            else
-            {
-                existingLine.Reviewer = null;
-            }
-            return existingLine;
+                Reviewer =
+                    model.ReviewerID.HasValue ? m_unitOfWork.GetRepository<User>().Get(model.ReviewerID.Value) : null,
+                ReviewerType = model.ReviewerType,
+                ReviewLineState = model.ReviewLineState,
+                Order = model.Order
+            };
+            return line;
         }
     }
 }
