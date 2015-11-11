@@ -146,6 +146,7 @@
     <Compile Include="DocumentOwner.cs" />
     <Compile Include="FileType.cs" />
     <Compile Include="GroupType.cs" />
+    <Compile Include="Revision.cs" />
     <Compile Include="RevisionStatus.cs" />
     <Compile Include="Document.cs" />
     <Compile Include="Group.cs" />
