@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Web;
+using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -15,6 +16,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using CmsUser = Nato.Cms.Models.Domain.User;
+using Document = Nato.Cms.Models.Domain.Document;
 using File = Nato.Cms.Models.Domain.File;
 using Group = Nato.Cms.Models.Domain.Group;
 
@@ -223,6 +225,43 @@ namespace Nato.Cms.Domain.Services.DocumentService
             if (!FileIsCheckedOutToUser(file, userDiscarding))
             {
                 throw new UnauthorizedAccessException("File is not checked out to the user attempting to discard the check out.");
+            }
+
+            file.UndoCheckOut();
+            m_context.ExecuteQuery();
+        }
+
+        private bool IsCollaboratorOriginator(Revision revision, SystemUser systemUser)
+        {
+            var returnValue = false;
+            if (revision.ActiveCollaboration != null)
+            {
+                if (systemUser.IsActiveInGroup(revision.Document.SubmittedTo()) 
+                    && systemUser.ParticipatingEntity.Id == revision.Document.Originator.Id)
+                {
+                    returnValue = true;
+                }
+            }
+            return returnValue;
+        }
+
+        /// <summary>
+        /// Disgard the checkout without, discarding any changes made by others
+        /// </summary>
+        /// <param name="document"></param>
+        /// <param name="discardingUser"></param>
+        public void ForceDiscardCheckout(Document document, SystemUser discardingUser)
+        {
+            var revision = GetDraftRevision(document);
+            var file = GetDraftRevisionFile(revision);
+
+            m_context.Load(file);
+            m_context.ExecuteQuery();
+            m_logger.Trace("Discarding checkout on file: " + file.ServerRelativeUrl);
+
+            if (!IsCollaboratorOriginator(revision, discardingUser))
+            {
+                throw new UnauthorizedAccessException("User is not a collaboration originator.");
             }
 
             file.UndoCheckOut();

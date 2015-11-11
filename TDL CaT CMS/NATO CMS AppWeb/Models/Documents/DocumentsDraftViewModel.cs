@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models.Documents.Enums;
@@ -48,6 +49,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         public bool UserCanStartCollaborationOnDocument { get; set; }
 
         /// <summary>
+        /// Flag as to whether user is allowed to start collaboration on a document
+        /// </summary>
+        public bool UserHasPermissionToStartOrCancelCollaborationOnDocument { get; set; }
+
+        /// <summary>
         /// Whether the current user can publish the document
         /// </summary>
         public bool UserCanPublishDocument { get; set; }
@@ -59,6 +65,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         public DocumentDraftButtons DraftButtons { get; set; }
 
+        /// <summary>
+        /// Date the collaboration is set to end
+        /// </summary>
+        public DateTime CollaborationTargetEndDate { get; set; }
+    
         /// <summary>
         /// Constructor
         /// </summary>
