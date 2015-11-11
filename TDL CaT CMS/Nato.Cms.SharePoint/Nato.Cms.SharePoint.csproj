@@ -65,6 +65,7 @@
   <ItemGroup>
     <Compile Include="ContentTypes\Document.cs" />
     <Compile Include="ContentTypes\DocumentRevision.cs" />
+    <Compile Include="ContentTypes\InformationPaper.cs" />
     <Compile Include="ContentTypes\SharePointContentType.cs" />
     <Compile Include="ContentTypes\WorkingPaper.cs" />
     <Compile Include="Exceptions\SharePointSiteExistsException.cs" />
