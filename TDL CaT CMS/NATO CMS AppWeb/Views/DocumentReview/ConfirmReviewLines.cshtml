@@ -1,0 +1,21 @@
+@model Nato.Cms.App.Web.Models.DgwmWorkflowProcessViewModel
+@{
+    ViewBag.Title = "Confirm Review Actions";
+}
+
+<h2>@ViewBag.Title</h2>
+
+@using (Html.BeginForm("ConfirmReviewLines", "DocumentReview", FormMethod.Post, new { @Id = "editReviewLinesForm" }))
+{
+    @Html.HiddenFor(m => m.WorkFlowId)
+    @Html.HiddenFor(m => m.State)
+    @Html.AntiForgeryToken()
+    <div id="reviewLines">
+        @Html.Partial("DisplayTemplates/_EditReviewLines", Model)
+    </div>
+    <input type="submit" value="Confirm" class="btn btn-primary" />
+}
+@Html.ValidationSummary()
+@section Scripts{
+    @Scripts.Render("~/bundles/dgwm")
+}
