@@ -304,6 +304,15 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
+        /// Get the object responsible for dealing with sending emails to users within the system
+        /// </summary>
+        /// <returns>Returns a <see cref="IMailHandler"/> for sending emails directly to a user</returns>
+        public IMailHandler GetEmailHandler()
+        {
+            return m_mailHandler;
+        }
+
+        /// <summary>
         /// Sends an email about a notification to the user the notification is for.
         /// </summary>
         /// <param name="notification">The notification to email.</param>
