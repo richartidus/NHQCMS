@@ -112,7 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
                 returnResult = View("ErrorAlert");
             }
 
-           
+
             return returnResult;
         }
 
@@ -152,7 +152,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityException ex)
             {
-                Logger.Log(ex.Message,LogEntry.LogType.Error);
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
                 viewModel = ConvertToProcessViewModel(domainModel, true);
                 returnResult = View(viewModel);
             }
@@ -198,25 +198,8 @@ namespace Nato.Cms.App.Web.Controllers
         public void SaveModel(DgwmWorkflowProcessViewModel viewModel)
         {
             var repo = GetRepository<DgwmWorkflow>();
-            var reviewLineRepo = GetRepository<DgwmWorkflowReviewLine>();
-            var existingReviewLines = repo.Get(viewModel.WorkFlowId).ReviewerLines;
-            var workflowRepoTrans = repo.BeginTransaction();
-            try
-            {
-                foreach (var line in existingReviewLines.ToList())
-                {
-                    reviewLineRepo.Delete(line.Id);
-                }
-                var workflowProcess = ConvertToDomainProcessModel(viewModel);
-                repo.Save(workflowProcess.Workflow);
-                workflowRepoTrans.Commit();
-            }
-            catch (Exception)
-            {
-               workflowRepoTrans.Rollback();
-            }
-
-            ModelState.Clear();
+            var workflowProcess = ConvertToDomainProcessModel(viewModel);
+            repo.Save(workflowProcess.Workflow);
         }
 
         /// <summary>
