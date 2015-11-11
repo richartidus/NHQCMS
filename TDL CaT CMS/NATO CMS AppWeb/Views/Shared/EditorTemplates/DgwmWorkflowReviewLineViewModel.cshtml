@@ -6,21 +6,22 @@
     @Html.HiddenFor(m => m.Order)
     @Html.HiddenFor(m => m.ReviewLineState)
     <td>
+        @Html.HiddenFor(m => m.ReviewerType)
         @Html.DisplayFor(m => m.ReviewerType)
         @if (Model.EditReviewers)
         {
             if (Model.Order > 1)
-             {
-                 <a class="btn btn-primary pull-right" style="margin-left: 5px;" onclick="IncreaseActionLine(@Model.ReviewLineID)">
-                     <i class="fa fa-arrow-up"></i>
-                 </a>
-             }
+            {
+                <a class="btn btn-primary pull-right" style="margin-left: 5px;" onclick="IncreaseActionLine(@Model.ReviewLineID)">
+                    <i class="fa fa-arrow-up"></i>
+                </a>
+            }
             if (Model.Order < 12)
-             {
-                 <a class="btn btn-primary pull-right" onclick="DecreaseActionLine(@Model.ReviewLineID)">
-                     <i class="fa fa-arrow-down"></i>
-                 </a>
-             }
+            {
+                <a class="btn btn-primary pull-right" onclick="DecreaseActionLine(@Model.ReviewLineID)">
+                    <i class="fa fa-arrow-down"></i>
+                </a>
+            }
         }
     </td>
     <td>
