@@ -27,6 +27,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private DocumentModel m_documentModel;
         private readonly CollaborationMailSender m_collaborationMailSender;
         private ILogger m_logger;
+        private INotificationService m_notificationService;
 
         public DocumentsService(UnitOfWork unitOfWork, INotificationService notificationService, ILogger logger)
         {
@@ -34,6 +35,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_unitOfWork = unitOfWork;
             m_proposalNumberBuilder = new ChangeProposalNumberBuilder(unitOfWork);
             m_logger = logger;
+            m_notificationService = notificationService;
         }
 
         /// <summary>
