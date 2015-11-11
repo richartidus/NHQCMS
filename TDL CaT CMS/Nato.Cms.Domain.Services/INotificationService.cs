@@ -1,3 +1,4 @@
+using Nato.Cms.Common.Mail;
 using Nato.Cms.Models.Domain;
 using System;
 namespace Nato.Cms.Domain.Services
@@ -18,5 +19,11 @@ namespace Nato.Cms.Domain.Services
         /// <param name="action">Controller action</param>
         /// <param name="actionId">Action id</param>
         void SendNotification(User user, Group source, Notification.Categories category, string message, string controller = null, string action = null, int? actionId = null);
+
+        /// <summary>
+        /// Get the object responsible for dealing with sending emails to users within the system
+        /// </summary>
+        /// <returns>Returns a <see cref="IMailHandler"/> for sending emails directly to a user</returns>
+        IMailHandler GetEmailHandler();
     }
 }
