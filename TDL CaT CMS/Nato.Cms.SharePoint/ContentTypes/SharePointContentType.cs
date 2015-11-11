@@ -8,7 +8,7 @@ namespace Nato.Cms.SharePoint.ContentTypes
         /// <summary>
         /// The ID of the content type within SharePoint.
         /// </summary>
-        private string m_contentTypeId;
+        private string ContentTypeId { get; set; }
 
         /// <summary>
         /// Create a new SharePointContentType.
@@ -16,7 +16,7 @@ namespace Nato.Cms.SharePoint.ContentTypes
         /// <param name="contentTypeId">The SharePoint ID of the content type.</param>
         protected SharePointContentType(string contentTypeId)
         {
-            m_contentTypeId = contentTypeId;
+            ContentTypeId = contentTypeId;
         }
     }
 }
