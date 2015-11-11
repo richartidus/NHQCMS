@@ -22,6 +22,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public int? ReviewerID { get; set; }
 
+
         /// <summary>
         /// The name of the reviewer that is reviewing the line
         /// </summary>

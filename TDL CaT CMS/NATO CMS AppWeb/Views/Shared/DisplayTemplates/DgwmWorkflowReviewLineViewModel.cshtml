@@ -5,6 +5,8 @@
 <tr>
     @Html.HiddenFor(m => m.Order)
     @Html.HiddenFor(m => m.ReviewLineState)
+    @Html.HiddenFor(m => m.ReviewerID)
+    @Html.HiddenFor(m => m.ReviewerType)
     <td>
         @Html.DisplayFor(m => m.ReviewerType)
     </td>
@@ -32,19 +34,18 @@
                                     @{
                                         var dropDownListOptions = new List<DgwmWorkflowReviewLineState>()
                                         {
-                                            DgwmWorkflowReviewLineState.Approved,
-                                            DgwmWorkflowReviewLineState.Rejected
+                                            DgwmWorkflowReviewLineState.Approved
                                         };
                                     }
 
-                                    @Html.DropDownList("ReviewChoice", new SelectList(dropDownListOptions), new {@class = "form-control"})
+                                    @Html.DropDownList("ReviewChoice", new SelectList(dropDownListOptions), new {@class = "form-control", @id="reviewChoice"})
                                 </div>
 
                             </div>
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                            <button id="SubmitReviewDecision" type="button" class="btn btn-primary">Save</button>
+                            <button id="SubmitReviewDecision" type="button" class="btn btn-primary" value="@Model.ReviewLineID">Save</button>
                         </div>
                     </div>
 

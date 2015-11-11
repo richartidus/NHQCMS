@@ -82,6 +82,28 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         }
 
         /// <summary>
+        /// Progress the workflow to the next available reviewer. If no reviewers exit, close the workflow
+        /// </summary>
+        public void ProgressWorkflow()
+        {
+            var lineCount = Workflow.ReviewerLines.Count();
+            var currentLine = GetCurrentViewLine();
+            if (currentLine != null)
+            {
+                var nextLine = Workflow.ReviewerLines.FirstOrDefault(rl => rl.Order > currentLine.Order
+                                 && rl.ReviewerId != null);
+                if (nextLine != null)
+                {
+                    AssignActiveReviewer(nextLine.Id);
+                }
+                else
+                {
+                    ChangeState(DgwmWorkflowState.Closed);
+                }
+            }
+        }
+
+        /// <summary>
         /// Replace the list of Review Lines within the workflow
         /// </summary>
         /// <param name="reviewLines">Review Lines to replace the existing workflow's with</param>

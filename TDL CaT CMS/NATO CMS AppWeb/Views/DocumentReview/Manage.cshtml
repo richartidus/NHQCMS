@@ -4,7 +4,7 @@
 }
 
 <h2>@ViewBag.Title</h2>
-@using (Html.BeginForm("Start","DocumentReview",FormMethod.Post))
+@using (Html.BeginForm("Start","DocumentReview",FormMethod.Post, new{@id = "manageWorkflowForm"}))
 {
     @Html.AntiForgeryToken()
     @Html.HiddenFor(m => m.WorkFlowId)
@@ -35,3 +35,21 @@
 {
     @Html.ActionLink("Edit Review Lines","EditReviewLines","DocumentReview",new{id = Model.WorkFlowId}, new{@class ="btn btn-primary"})
 }
+
+<script>
+    $("#SubmitReviewDecision").click(function() {
+        var decision = $("#reviewChoice").val();
+        if (decision) {
+            var serialisedForm = $("#manageWorkflowForm").serialize() + '&' + 'decision=' + decision;
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("Vote","DocumentReview")',
+                dataType: 'html',
+                data: serialisedForm,
+                success: function (response) {
+                    alert("yay.");
+                }
+            });
+        }
+    });
+</script>

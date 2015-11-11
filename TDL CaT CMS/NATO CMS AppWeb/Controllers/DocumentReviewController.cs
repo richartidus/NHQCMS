@@ -282,6 +282,44 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Provides a vote on a specific review line
+        /// </summary>
+        /// <param name="viewModel">The view model returned from the view</param>
+        /// <param name="vote">A string representation of the vote casted</param>
+        /// <returns>The Manage view with an updated list of review lines</returns>
+        [ValidateAntiForgeryToken]
+        [HttpPost]
+        public JavaScriptResult Vote(DgwmWorkflowProcessViewModel viewModel, string decision)
+        {
+            var returnResult = default(JavaScriptResult);
+            var domainModel = ConvertToDomainProcessModel(viewModel);
+            var currentLine = domainModel.GetCurrentViewLine();
+            if (currentLine != null)
+            {
+                var currentUser = GetCurrentUser().CmsUser;
+                if (currentLine.ReviewerId == currentUser.Id)
+                {
+                    switch (decision)
+                    {
+                        case "Approved":
+                            domainModel.ProgressWorkflow();
+                            GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
+                            returnResult = JavaScript("window.location = '" + Url.Action("Manage", "DocumentReview", new {@id = viewModel.WorkFlowId}) +"'");
+                            break;
+                    }
+                }
+            }
+            else
+            {
+                ViewData["ErrorTitle"] = "Review Line Not Found";
+                ViewData["ErrorMessage"] = "Could not find a Review Line that is under review.";
+                returnResult = JavaScript("ErrorAlert");
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
         /// Return a WorkflowProcess object from a workflow Id
         /// </summary>
         /// <param name="workflowId">Id of the workflow to construct a workflow process from</param>
@@ -299,6 +337,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="process">Process to convert to a view model</param>
         /// <param name="editView">Boolean value as to whether the model should prompt the view to be editable</param>
+        /// <param name="editAllReviewers">Boolean value as to whether the model should allow the editing of all users</param>
         /// <returns>View model, derived from the workflow process provided</returns>
         private DgwmWorkflowProcessViewModel ConvertToProcessViewModel(DgwmWorkflowProcess process, bool editView, bool editAllReviewers)
         {
