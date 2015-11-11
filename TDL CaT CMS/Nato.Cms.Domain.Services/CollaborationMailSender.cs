@@ -102,6 +102,21 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
+        /// If the automatic collaboration ending fails, notify a given user
+        /// </summary>
+        /// <param name="user">Typically a Super User</param>
+        public void NotifyOfAutomaticCollaborationEndFailure(User user)
+        {
+            var emailHandler = m_notificationService.GetEmailHandler();
+            var email        = emailHandler.NewMailMessageFromSystem(user.Email, user.AdditionalEmail);
+
+            email.Subject    = "[CMS System Alert] Failed to end collaborations that have expired!";
+            email.Body       = ExpiredCollaborationsFailedToStop();
+
+            emailHandler.SendMessage(email);
+        }
+
+        /// <summary>
         /// Resets all the internal properties once it has build an object
         /// </summary>
         private void ResetBuilder()
@@ -122,7 +137,7 @@ namespace Nato.Cms.Domain.Services
         public CollaborationMailSender SetReason(CollaborationChangeReason changeReason)
         {
             m_changeReasonDisplayName = EnumHelper.GetValueDisplayName<CollaborationChangeReason>(changeReason);
-            m_changeReason            = changeReason;
+            m_changeReason = changeReason;
             return this;
         }
 
@@ -208,7 +223,8 @@ namespace Nato.Cms.Domain.Services
         {
             return string.Format(
                 @"Collaboration on document: {0} has ended. Collaboration on document has ended for the following reason: {1}",
-                m_documentCollaboration.Revision.Document.DocumentNumber, m_changeReasonDisplayName);
+                    m_documentCollaboration.Revision.Document.DocumentNumber,
+                    m_changeReasonDisplayName);
         }
 
         /// <summary>
@@ -219,7 +235,8 @@ namespace Nato.Cms.Domain.Services
         {
             return string.Format(
                 @"{0} on document: {1}. Please either check in your edited copy or discard your checkout.",
-                m_changeReasonDisplayName, m_documentCollaboration.Revision.Document.DocumentNumber);
+                    m_changeReasonDisplayName,
+                    m_documentCollaboration.Revision.Document.DocumentNumber);
         }
 
         /// <summary>
@@ -230,20 +247,34 @@ namespace Nato.Cms.Domain.Services
         {
             return string.Format(
                 @"You've been invited to collaborate on document: {0}. Collaboration on this document will end on the {1}. You have been allocated {2} access to the document.",
-                m_documentCollaboration.Revision.Document.DocumentNumber,
-                m_documentCollaboration.TargetEndDate.ToLongDateString(),
-                GetDisplayTextForCollaborationRight(m_collaborator.CollaborationRight));
+                    m_documentCollaboration.Revision.Document.DocumentNumber,
+                    m_documentCollaboration.TargetEndDate.ToLongDateString(),
+                    GetDisplayTextForCollaborationRight(m_collaborator.CollaborationRight));
         }
 
         /// <summary>
         /// Email body message for collaborations that have been actioned (generic)
         /// </summary>
-        /// <returns></returns>
+        /// <returns>Message body</returns>
         private string CollaborationActioned()
         {
             return string.Format(
             "Collaboration on document: {0} has been actioned by the collaborator.",
-            m_documentCollaboration.Revision.Document.DocumentNumber);
+                m_documentCollaboration.Revision.Document.DocumentNumber);
+        }
+
+        /// <summary>
+        /// Email body message for when the collaboration expired tool has failed
+        /// </summary>
+        /// <returns>Message body</returns>
+        private string ExpiredCollaborationsFailedToStop()
+        {
+            return string.Format(
+                "Automatic termination of collaboration failed for document: {0}" +
+                Environment.NewLine +
+                Environment.NewLine +
+                "Please contact your system administrator",
+                    m_documentCollaboration.Revision.File.FullFileName);
         }
     }
 }
