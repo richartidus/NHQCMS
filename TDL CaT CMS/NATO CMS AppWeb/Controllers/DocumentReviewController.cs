@@ -252,10 +252,10 @@ namespace Nato.Cms.App.Web.Controllers
             var transaction = repo.BeginTransaction();
             var defaultActiveReviewerId = GetDefaultActiveReviewer(viewModel);
 
-            
-            if (GetDefaultActiveReviewer(viewModel) == null)
+            if (!defaultActiveReviewerId.HasValue)
             {
                 //Validation to guarantee at least two users are selected
+                viewModel = ConvertToProcessViewModel(domainModel, true, true);
                 ModelState.AddModelError("No Reviewers", "Please select an additional reviewer to allow review process.");
                 returnResult = View("ConfirmReviewLines", viewModel);
             }
@@ -264,7 +264,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     domainModel.ChangeState(DgwmWorkflowState.UnderReview);
-                    domainModel.AssignActiveReviewer(GetDefaultActiveReviewer(viewModel).Value); ///Assigns next active reviewer
+                    domainModel.AssignActiveReviewer(defaultActiveReviewerId.Value); ///Assigns next active reviewer
                     repo.Save(domainModel.Workflow);
                     transaction.Commit();
                     returnResult = RedirectToAction("Manage", new {@id = viewModel.WorkFlowId});
@@ -423,9 +423,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Id of the default active reviewer, being the first reviewer after the originator</returns>
         private int? GetDefaultActiveReviewer(DgwmWorkflowProcessViewModel viewModel)
         {
+            var returnId = default(int?);
             var activeReviewer =
                 viewModel.ReviewLines.FirstOrDefault(m => m.ReviewerType != DgwmReviewerType.Originator && m.ReviewerID != null);
-            return activeReviewer.ReviewerID;
+            if (activeReviewer != null)
+            {
+                returnId = activeReviewer.ReviewerID;
+            }
+            return returnId;
         }
     }
 }
