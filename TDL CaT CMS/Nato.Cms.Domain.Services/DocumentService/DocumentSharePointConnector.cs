@@ -9,6 +9,7 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.DocumentService.SharePointMetadata;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
@@ -481,29 +482,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = fileStream };
             file.SaveBinary(fileSaveInformation);
 
-            var fields = file.ListItemAllFields;
-            fields["ContentTypeId"] = draftRevision.Document.SharePointContentTypeId;
-            fields["Classification"] = draftRevision.Classification.Name;
-            if (!string.Equals(draftRevision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
-            {
-                fields["Releasability"] = string.Format("Releasable to {0}", draftRevision.Releasability.DisplayName);
-            }
-            fields["DocumentDate"] = DateTime.Now.ToString("u");
-            fields["DocumentNumber"] = draftRevision.DocumentNumberForRevision;
-            fields["Meeting"] = draftRevision.Meeting.Number;
-            fields["Revision"] = draftRevision.RevisionNumber;
-            fields["Originator"] = draftRevision.Document.Originator.Abbreviation;
-            fields["DocumentGroup"] = draftRevision.Meeting.Group.DocumentPrefix;
-            fields["Title"] = draftRevision.Document.Title;
-
-            var changeProposal = draftRevision.Document as ChangeProposal;
-            if (changeProposal != null)
-            {
-                fields["ConfigurationItemVersion"] = changeProposal.ConfigurationItem.Name;
-                fields["CoordinatedImplementation"] = changeProposal.CoordinatedImplementationRequired.ToString().ToLower();
-            }
-
-            fields.Update();
+            var metadataMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(draftRevision.Document.Type, file);
+            metadataMapper.UpdateMetadata(draftRevision);
 
             m_context.Load(file, f => f.CheckOutType);
             m_context.ExecuteQuery();
@@ -588,31 +568,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 publishedFile = VerifyPdfConversion(draftRevision, publishedFile);
             }
 
-            var publishedFileFields = publishedFile.ListItemAllFields;
-
-            publishedFileFields["ContentTypeId"] = draftRevision.Document.SharePointContentTypeId;
-            publishedFileFields["Classification"] = draftRevision.Classification.Name;
-            if (!string.Equals(draftRevision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
-            {
-                publishedFileFields["Releasability"] = string.Format("Releasable to {0}", draftRevision.Releasability.DisplayName);
-            }
-            publishedFileFields["DocumentDate"] = DateTime.Now.ToString("u");
-            publishedFileFields["DocumentNumber"] = draftRevision.DocumentNumberForRevision;
-            publishedFileFields["Meeting"] = draftRevision.Meeting.Number;
-            publishedFileFields["Revision"] = draftRevision.RevisionNumber;
-            publishedFileFields["Originator"] = draftRevision.Document.Originator.Abbreviation;
-            publishedFileFields["DocumentGroup"] = draftRevision.Meeting.Group.DocumentPrefix;
-            publishedFileFields["Title"] = draftRevision.Document.Title;
-
-            var changeProposal = draftRevision.Document as ChangeProposal;
-            if (changeProposal != null)
-            {
-                publishedFileFields["ConfigurationItemVersion"] = changeProposal.ConfigurationItem.Name;
-                publishedFileFields["CoordinatedImplementation"] = changeProposal.CoordinatedImplementationRequired.ToString().ToLower();
-            }
-
-            publishedFileFields.Update();
-            m_context.ExecuteQuery();
+            var metadataMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(draftRevision.Document.Type, publishedFile);
+            metadataMapper.UpdateMetadata(draftRevision);
 
             return publishedFile;
         }
