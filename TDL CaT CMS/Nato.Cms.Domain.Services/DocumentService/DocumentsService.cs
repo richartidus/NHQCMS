@@ -318,8 +318,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         public void EndElapsedCollaborations()
         {
-            throw new Exception();
-
             var itemUnderCollaboration = default(List<DocumentCollaboration>);
 
             itemUnderCollaboration = GetRepository<DocumentCollaboration>()
