@@ -457,7 +457,7 @@ namespace Nato.Cms.App.Web.Controllers
                 viewModel.ReviewLines.FirstOrDefault(m => m.ReviewerType != DgwmReviewerType.Originator && m.ReviewerID != null);
             if (activeReviewer != null)
             {
-                returnId = activeReviewer.ReviewerID;
+                returnId = activeReviewer.ReviewLineID;
             }
             return returnId;
         }

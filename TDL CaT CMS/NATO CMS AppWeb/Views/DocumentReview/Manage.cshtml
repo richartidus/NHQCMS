@@ -3,7 +3,11 @@
     ViewBag.Title = "Document Review Workflow";
 }
 
+
 <h2>@ViewBag.Title</h2>
+<div class="alert alert-info" role="alert">
+    Current State: @Model.State
+</div>
 @using (Html.BeginForm("Start","DocumentReview",FormMethod.Post, new{@id = "manageWorkflowForm"}))
 {
     @Html.AntiForgeryToken()
