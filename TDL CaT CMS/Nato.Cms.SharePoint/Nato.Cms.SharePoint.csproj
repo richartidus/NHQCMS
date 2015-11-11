@@ -67,6 +67,8 @@
     <Compile Include="ContentTypes\DocumentPaper.cs" />
     <Compile Include="ContentTypes\DocumentRevision.cs" />
     <Compile Include="ContentTypes\InformationPaper.cs" />
+    <Compile Include="ContentTypes\NoteDocument.cs" />
+    <Compile Include="ContentTypes\Presentation.cs" />
     <Compile Include="ContentTypes\SharePointContentType.cs" />
     <Compile Include="ContentTypes\CommentSheet.cs" />
     <Compile Include="ContentTypes\WorkingPaper.cs" />

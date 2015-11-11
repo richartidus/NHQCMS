@@ -1,0 +1,19 @@
+namespace Nato.Cms.SharePoint.ContentTypes
+{
+    /// <summary>
+    /// Represents a file that is a revision of a Note Document within SharePoint.
+    /// </summary>
+    class NoteDocument : DocumentRevision
+    {
+        /// <summary>
+        /// The ID of the content type within SharePoint.
+        /// </summary>
+        private const string CONTENT_TYPE_ID =
+            "0x010100A4227B11226946D3AE103A1282F39DF30097BA8DFDF7E14BE4B87E7BFE01888217";
+
+        /// <summary>
+        /// Content type for a file that is a revision of a Note Document within SharePoint.
+        /// </summary>
+        public NoteDocument() : base(CONTENT_TYPE_ID) { }
+    }
+}
