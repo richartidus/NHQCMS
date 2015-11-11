@@ -5,12 +5,17 @@ using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadata
 {
     /// <summary>
-    /// Base SharePonit mapper for content types that inherit the Document Revision content type.
+    /// Base SharePoint mapper for content types that inherit the Document Revision content type.
     /// </summary>
     /// <typeparam name="TDocumentContentType">The type of content type inheriting from DocumentRevision.</typeparam>
     abstract class BaseCapabilityTeamDocumentMetadataMapper<TDocumentContentType> : ISharePointMetadataMapper
         where TDocumentContentType : DocumentRevisionContentType
     {
+        /// <summary>
+        /// The string used by string.Format when formatting the releasability name.
+        /// </summary>
+        private const string RELEASABILITY_FORMAT_STRING = "Releasable to {0}";
+
         /// <summary>
         /// The instance of the content type to update the metadata of.
         /// </summary>
@@ -44,10 +49,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadata
         private void UpdateBaseMetadata(Revision revision)
         {
             ContentTypeInstance.Classification = revision.Classification.Name;
-            if (!string.Equals(revision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
-            {
-                ContentTypeInstance.Releasability = string.Format("Releasable to {0}", revision.Releasability.DisplayName);
-            }
             ContentTypeInstance.DocumentDate = DateTime.Now;
             ContentTypeInstance.DocumentNumber = revision.DocumentNumberForRevision;
             ContentTypeInstance.Meeting = revision.Meeting.Number;
@@ -55,6 +56,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadata
             ContentTypeInstance.Originator = revision.Document.Originator.Abbreviation;
             ContentTypeInstance.Group = revision.Meeting.Group.DocumentPrefix;
             ContentTypeInstance.Title = revision.Document.Title;
+
+            if (!ReleasabilityIsNone(revision))
+            {
+                ContentTypeInstance.Releasability = string.Format(RELEASABILITY_FORMAT_STRING, revision.Releasability.DisplayName);
+            }
         }
 
         /// <summary>
@@ -62,5 +68,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadata
         /// </summary>
         /// <param name="revision">The CMS revision object to get data from.</param>
         protected abstract void UpdateAdditionalMetadata(Revision revision);
+
+        /// <summary>
+        /// Checks if a revisions releasability is the "None" releasability.
+        /// </summary>
+        /// <param name="revision">The revision to check the releasability of.</param>
+        /// <returns>True if the releasability is None, false otherwise.</returns>
+        private static bool ReleasabilityIsNone(Revision revision)
+        {
+            return string.Equals(revision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME,
+                StringComparison.OrdinalIgnoreCase);
+        }
     }
 }
