@@ -1,3 +1,4 @@
+@using Nato.Cms.Models.Domain.Enums
 @model Nato.Cms.App.Web.Models.DgwmWorkflowProcessViewModel
 @{
     ViewBag.Title = "Document Review Workflow";
@@ -34,15 +35,16 @@
 
 
 <div class="alert alert-info" role="alert">
-    Current State: <b>@Html.DisplayFor(m => Model.State)</b><br />
+    Current State: <b>@Html.DisplayFor(m => Model.State)</b><br/>
     @if (Model.IsActiveReviewer)
     {<p>
-        You are
-        the current
-        reviewer.
-    </p>
+         You are
+         the current
+         reviewer.
+     </p>
     }
 </div>
+
 @if (Model.IsActiveReviewer)
 {
     @Html.ActionLink("Edit Review Lines", "EditReviewLines", "DocumentReview", new { id = Model.WorkFlowId }, new { @class = "btn btn-primary" })
@@ -50,7 +52,63 @@
 }
 
 
+<div id="myModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Submit Review Decision</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-horizontal">
+                    <div class="form-group">
+                        <label for="reviewChoice" class="control-label col-sm-4">Review Decision:</label>
+                        <div class="col-sm-8">
+                            @{
+                                var dropDownListOptions = new List<DgwmWorkflowReviewLineState>()
+                                        {
+                                            DgwmWorkflowReviewLineState.Approved,
+                                            DgwmWorkflowReviewLineState.Rejected,
+                                        };
+                            }
+
+                            @Html.DropDownList("ReviewChoice", new SelectList(dropDownListOptions), new { @class = "form-control", @id = "reviewChoice" })
+                        </div>
+                    </div>
+                    <div class="form-group" id="rejectedPanel" hidden>
+                        <label for="rejectReviewers" class="control-label col-sm-4">Select Reviewer:</label>
+                        <div class="col-sm-8">
+                            @Html.DropDownList("rejectionReviewers", new SelectList(dropDownListOptions), new { @class = "form-control", @id = "rejectionReviewers" })
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button id="SubmitReviewDecision" type="button" data-dismiss="modal" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
 <script>
+
+    $("#reviewChoice").on('change', function() {
+        var selectedVal = $(this).val();
+        if (selectedVal && selectedVal === "Rejected") {
+            $("#rejectedPanel").show();
+        }
+        else if(selectedVal && selectedVal === "Approved") {
+            $("#rejectedPanel").hide();
+        }
+    });
+  
     $("#SubmitReviewDecision").click(function () {
         var decision = $("#reviewChoice").val();
         if (decision) {
