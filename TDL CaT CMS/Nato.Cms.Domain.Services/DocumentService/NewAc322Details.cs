@@ -75,7 +75,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Date and time when comment or silence is due
         /// </summary>
-        public DateTime EndOfCommentOrSilence { get; set; }
+        public DateTime? EndOfCommentOrSilence { get; set; }
 
         /// <summary>
         /// Where an action sheet is required
@@ -101,6 +101,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Addressee of the document
         /// </summary>
         public string Addressee { get; set; }
+
+        /// <summary>
+        /// User creating the document
+        /// </summary>
+        public User DocumentCreator { get; set; }
 
     }
 }

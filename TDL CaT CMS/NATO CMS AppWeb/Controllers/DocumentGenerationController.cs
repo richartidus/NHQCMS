@@ -144,20 +144,10 @@ namespace Nato.Cms.App.Web.Controllers
                 var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
 
-                if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
-                {
-                    var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
-                        GetRepository<Nation>());
-                    var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
-                        .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(model.OriginatorsChoice.Members);
-                    GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
-                    model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
-                }
-
                 var workingPaperModel = new DocumentModel
                 {
                     Classification = GetRepository<Classification>().Get(model.ClassificationId),
-                    Releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId),
+                    Releasability = DetermineReleasabilityFromViewModel(model),
                     Author = currentUser,
                     Meeting = currentMeeting,
                     Title = model.Title
@@ -236,20 +226,10 @@ namespace Nato.Cms.App.Web.Controllers
                 var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
 
-                if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
-                {
-                    var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
-                        GetRepository<Nation>());
-                    var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
-                        .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(model.OriginatorsChoice.Members);
-                    GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
-                    model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
-                }
-
                 var informationPaperModel = new DocumentModel
                 {
                     Classification = GetRepository<Classification>().Get(model.ClassificationId),
-                    Releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId),
+                    Releasability = DetermineReleasabilityFromViewModel(model),
                     Author = currentUser,
                     Meeting = currentMeeting,
                     Title = model.Title
@@ -321,20 +301,12 @@ namespace Nato.Cms.App.Web.Controllers
                     existingMultiLink = GetRepository<MultiDocumentGroup>().Get((int)model.ExistingMultilinkId);
                 }
 
-                if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
-                {
-                    var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
-                        GetRepository<Nation>());
-                    var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
-                        .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(model.OriginatorsChoice.Members);
-                    GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
-                    model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
-                }
+
 
                 var changeProposalModel = new ChangeProposalModel
                 {
                     Classification = GetRepository<Classification>().Get(model.ClassificationId),
-                    Releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId),
+                    Releasability = DetermineReleasabilityFromViewModel(model),
                     Meeting = currentMeeting,
                     Author = currentUser,
                     Title = model.Title,
@@ -388,7 +360,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var details = CreateNewDocumentDetailsFromModel(model);
-                m_documentsService.GenerateNewAC322Document(details);
+                var newDocument m_documentsService.GenerateNewAC322Document(details);
                 //create the document and create redirect action
                 result = RedirectToAction("Index");
 
@@ -409,10 +381,50 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Creates object with the details of the new AC322 document that needs to be generated.
         /// </summary>
-        /// <param name="model"></param>
+        /// <param name="model">View model to generate details from</param>
         private NewAc322Details CreateNewDocumentDetailsFromModel(NewAc322DocumentViewModel model)
         {
-            throw new NotImplementedException();
+            var details = new NewAc322Details
+            {
+                Year = model.Year,
+                Classification = GetRepository<Classification>().Get(model.ClassificationId),
+                Releasability = DetermineReleasabilityFromViewModel(model),
+                Title = model.Title,
+                TargetSubstructure = GetRepository<Group>().Get(model.TargetSubstructureId.Value),
+                SourceSubstructure = GetRepository<Group>().Get(model.SourceSubstructureId),
+                SubType = model.SubType.Value,
+                Community = GetRepository<Community>().Get(model.CommunityId.Value),
+                ActionOfficer = GetRepository<User>().Get(model.ActionOfficerId.Value),
+                EndOfCommentOrSilence = GetEndTimeForSilenceFromModel(model),
+                ActionSheetRequired = model.ActionSheetRequired,
+                FrenchTranslationRequired = model.FrenchTranslationRequired,
+                Remarks = model.Remarks,
+                ActionType = model.ActionType,
+                Addressee = model.Addressee,
+                DocumentCreator = GetCurrentUser().CmsUser
+            };
+            return details;
+        }
+
+        /// <summary>
+        /// Gets the time that silence is due to end.
+        /// </summary>
+        /// <param name="model">Model to retrieve time from</param>
+        /// <returns>The end time</returns>
+        /// <remarks>Returns null if an end time for the silence is not required</remarks>
+        private DateTime? GetEndTimeForSilenceFromModel(NewAc322DocumentViewModel model)
+        {
+            DateTime? endOfSilence = null;
+
+            if (model.ActionType != Ac322ActionType.None)
+            {
+                var endDate = model.EndOfCommentOrSilence;
+                var endTime = TimeSpan.Parse(model.Time);
+                endDate = endDate.Add(endTime);
+                endOfSilence = endDate;
+            }
+
+            return endOfSilence;
         }
 
         /// <summary>
@@ -431,8 +443,8 @@ namespace Nato.Cms.App.Web.Controllers
                 if (model.EndOfCommentOrSilence == DateTime.MinValue)
                     AddErrorToModelState<NewAc322DocumentViewModel>(m => m.EndOfCommentOrSilence,
                         "End of comment/silence must be specified");
-                else if(model.EndOfCommentOrSilence < DateTime.UtcNow.Date)
-                    AddErrorToModelState<NewAc322DocumentViewModel>(m=>m.EndOfCommentOrSilence,"End of comment/silence cannot be before todays date");
+                else if (model.EndOfCommentOrSilence < DateTime.UtcNow.Date)
+                    AddErrorToModelState<NewAc322DocumentViewModel>(m => m.EndOfCommentOrSilence, "End of comment/silence cannot be before todays date");
                 if (string.IsNullOrWhiteSpace(model.Time))
                     AddErrorToModelState<NewAc322DocumentViewModel>(m => m.Time,
                         "End time for comment/Silence must be specified");
@@ -523,6 +535,25 @@ namespace Nato.Cms.App.Web.Controllers
             RequireCurrentUserHasGroupPermission(capabilityTeam, viewConfigutation.Permission);
 
             return PartialView(viewConfigutation.ViewName, viewConfigutation.Model);
+        }
+
+        /// <summary>
+        /// Determines and sets the models releasability if required
+        /// </summary>
+        /// <param name="model"></param>
+        private Releasability DetermineReleasabilityFromViewModel(NewDocumentViewModel model)
+        {
+            if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
+            {
+                var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
+                    GetRepository<Nation>());
+                var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
+                    .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(model.OriginatorsChoice.Members);
+                GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
+                model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
+            }
+
+            return GetRepository<Releasability>().Get(model.ReleasabilityId.Value);
         }
     }
 }
