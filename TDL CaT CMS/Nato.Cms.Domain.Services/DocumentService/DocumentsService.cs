@@ -345,20 +345,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             foreach (var superUser in superUsers)
             {
-                var accounts = GetRepository<Account>().Get(g => g.User.Id == superUser.Id);
-
-                foreach (var account in accounts)
-                {
-                    m_notificationService.SendNotification(
-                        superUser,
-                        account.Group,
-                        Notification.Categories.Information,
-                        string.Format("Automatic termination of collaboration failed for document: {0}",
-                        itemUnderCollaboration.Revision.File.FullFileName),
-                        "Documents",
-                        "Document",
-                        itemUnderCollaboration.Revision.Document.Id);
-                }
+                m_collaborationMailSender
+                    .SetDocumentCollaboration(itemUnderCollaboration)
+                    .NotifyOfAutomaticCollaborationEndFailure(superUser);
             }
         }
 
