@@ -1,4 +1,5 @@
 using System;
+using Microsoft.SharePoint.Client;
 
 namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
 {
@@ -36,6 +37,7 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
         /// <summary>
         /// Content type for a file that is a revision of a Change Proposal within SharePoint.
         /// </summary>
-        public ChangeProposal() : base(CONTENT_TYPE_ID) { }
+        /// <param name="sharePointFile">The File within SharePoint that uses the content type.</param>
+        public ChangeProposal(File sharePointFile) : base(sharePointFile, CONTENT_TYPE_ID) { }
     }
 }

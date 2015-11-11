@@ -64,7 +64,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ContentTypes\CapabilityTeamTypes\ChangeProposal.cs" />
-    <Compile Include="ContentTypes\Document.cs" />
+    <Compile Include="ContentTypes\DocumentContentType.cs" />
     <Compile Include="ContentTypes\CapabilityTeamTypes\DocumentPaper.cs" />
     <Compile Include="ContentTypes\CapabilityTeamTypes\DocumentRevision.cs" />
     <Compile Include="ContentTypes\CapabilityTeamTypes\InformationPaper.cs" />
