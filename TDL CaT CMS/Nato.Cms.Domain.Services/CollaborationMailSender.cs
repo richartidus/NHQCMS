@@ -137,7 +137,7 @@ namespace Nato.Cms.Domain.Services
         public CollaborationMailSender SetReason(CollaborationChangeReason changeReason)
         {
             m_changeReasonDisplayName = EnumHelper.GetValueDisplayName<CollaborationChangeReason>(changeReason);
-            m_changeReason = changeReason;
+            m_changeReason            = changeReason;
             return this;
         }
 
