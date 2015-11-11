@@ -5,10 +5,7 @@
 
 
 <h2>@ViewBag.Title</h2>
-<div class="alert alert-info" role="alert">
-    Current State: @Model.State
-</div>
-@using (Html.BeginForm("Start","DocumentReview",FormMethod.Post, new{@id = "manageWorkflowForm"}))
+@using (Html.BeginForm("Start", "DocumentReview", FormMethod.Post, new { @id = "manageWorkflowForm" }))
 {
     @Html.AntiForgeryToken()
     @Html.HiddenFor(m => m.WorkFlowId)
@@ -22,30 +19,39 @@
             </tr>
         </thead>
         <tbody>
-        @if (Model.IsEditing)
-        {
-            @Html.EditorFor(m => m.ReviewLines)
-        }
-        else
-        {
-            @Html.DisplayFor(m => m.ReviewLines)
-        }
+            @if (Model.IsEditing)
+            {
+                @Html.EditorFor(m => m.ReviewLines)
+            }
+            else
+            {
+                @Html.DisplayFor(m => m.ReviewLines)
+            }
 
         </tbody>
     </table>
 }
 
+
+<div class="alert alert-info" role="alert">
+    Current State: <b>@Html.DisplayFor(m => Model.State)</b><br />
+    @if (Model.IsActiveReviewer)
+    {<p>
+        You are
+        the current
+        reviewer.
+    </p>
+    }
+</div>
 @if (Model.IsActiveReviewer)
 {
-    <div class="alert alert-info" role="alert">
-        You are the current reviewer. 
-    </div>
-        @Html.ActionLink("Edit Review Lines", "EditReviewLines", "DocumentReview", new {id = Model.WorkFlowId}, new {@class = "btn btn-primary"})
-        <button type="button" class="btn btn-success" data-toggle="modal" data-target="#myModal">Review</button> 
+    @Html.ActionLink("Edit Review Lines", "EditReviewLines", "DocumentReview", new { id = Model.WorkFlowId }, new { @class = "btn btn-primary" })
+    <button type="button" class="btn btn-success" data-toggle="modal" data-target="#myModal">Review</button>
 }
 
+
 <script>
-    $("#SubmitReviewDecision").click(function() {
+    $("#SubmitReviewDecision").click(function () {
         var decision = $("#reviewChoice").val();
         if (decision) {
             var serialisedForm = $("#manageWorkflowForm").serialize() + '&' + 'decision=' + decision;
@@ -53,7 +59,7 @@
                 type: "POST",
                 url: '@Url.Action("Vote","DocumentReview")',
                 data: serialisedForm,
-                success: function(success) {
+                success: function (success) {
                     location.reload();
                 }
             });

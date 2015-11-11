@@ -51,6 +51,15 @@
                 </div>
             </div>
         }
+        @if (Model.ReviewLineState == DgwmWorkflowReviewLineState.Approved)
+        {
+            <i class="fa fa-check pull-right" style="color:green"></i>
+        }
+        @if (Model.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
+        {
+            <i class="fa fa-search pull-right" style="color:blue"></i>
+        }
+     
     </td>
     <td></td>
 </tr>
