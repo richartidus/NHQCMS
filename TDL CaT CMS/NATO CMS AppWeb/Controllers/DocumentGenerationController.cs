@@ -555,5 +555,32 @@ namespace Nato.Cms.App.Web.Controllers
 
             return GetRepository<Releasability>().Get(model.ReleasabilityId.Value);
         }
+
+        /// <summary>
+        /// Returns document number for a new AC/322 document
+        /// </summary>
+        /// <param name="request">Request data</param>
+        /// <returns>New number</returns>
+        public JsonResult GetNewAc322Number(NewAc322NumberJsonRequest request)
+        {
+            var result = new JsonContainer();
+
+            var numberGenerator = new Ac322DocumentNumberGenerator(UnitOfWork)
+            {
+                Year = request.Year,
+                DocumentType = request.Type,
+                TargetSubStructure = GetRepository<Group>().Get(request.TargetSubStructureId),
+                Caveat = GetRepository<Community>().Get(request.CaveatId)
+            };
+
+            var newDocumentNumber = numberGenerator.GetNumber();
+
+            result.Success = true;
+            result.Values = newDocumentNumber;
+
+            return Json(result);
+        }
     }
+
+
 }

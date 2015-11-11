@@ -173,6 +173,7 @@
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
+    <Compile Include="Models\NewDocument\NewAc322NumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentViewModelFactory.cs" />
     <Compile Include="Models\NewDocument\NewCapabilityTeamDocumentViewModelFactory.cs" />
