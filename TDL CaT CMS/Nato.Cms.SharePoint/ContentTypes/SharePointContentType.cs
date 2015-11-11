@@ -3,7 +3,7 @@ namespace Nato.Cms.SharePoint.ContentTypes
     /// <summary>
     /// Base content type properties that all SharePoint content types must contain.
     /// </summary>
-    abstract class SharePointContentType
+    public abstract class SharePointContentType
     {
         /// <summary>
         /// The ID of the content type within SharePoint.

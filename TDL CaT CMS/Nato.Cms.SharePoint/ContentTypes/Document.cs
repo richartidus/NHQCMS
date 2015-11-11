@@ -3,7 +3,7 @@ namespace Nato.Cms.SharePoint.ContentTypes
     /// <summary>
     /// Represents a document within SharePoint.
     /// </summary>
-    abstract class Document : SharePointContentType
+    public abstract class Document : SharePointContentType
     {
         /// <summary>
         /// The title of the document (not the file name).

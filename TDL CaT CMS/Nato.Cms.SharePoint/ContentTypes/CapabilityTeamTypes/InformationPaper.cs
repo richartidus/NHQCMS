@@ -3,12 +3,12 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
     /// <summary>
     /// Represents a file that is a revision of an Information Paper within SharePoint.
     /// </summary>
-    class InformationPaper : DocumentRevision
+    public class InformationPaper : DocumentRevision
     {
         /// <summary>
         /// The ID of the content type within SharePoint.
         /// </summary>
-        private const string CONTENT_TYPE_ID =
+        public const string CONTENT_TYPE_ID =
             "0x010100A4227B11226946D3AE103A1282F39DF3008F782F8AD37442128CDEE94166427FDA";
 
         /// <summary>

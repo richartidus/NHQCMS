@@ -5,7 +5,7 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
     /// <summary>
     /// Base content type for the file of a Capability Team document revision.
     /// </summary>
-    abstract class DocumentRevision : Document
+    public abstract class DocumentRevision : Document
     {
         /// <summary>
         /// The classification of the file.
