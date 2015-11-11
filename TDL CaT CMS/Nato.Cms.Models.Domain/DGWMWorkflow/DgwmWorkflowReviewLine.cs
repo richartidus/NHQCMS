@@ -20,7 +20,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <summary>
         /// The id of the reviewer
         /// </summary>
-        public int ReviewerId { get; set; }
+        public int? ReviewerId { get; set; }
 
         /// <summary>
         /// Type of reviewer
