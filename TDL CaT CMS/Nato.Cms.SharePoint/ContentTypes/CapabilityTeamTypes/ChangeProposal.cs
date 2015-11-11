@@ -1,0 +1,41 @@
+using System;
+
+namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
+{
+    /// <summary>
+    /// Represents a file that is a revision of a Change Proposal within SharePoint.
+    /// </summary>
+    class ChangeProposal : DocumentRevision
+    {
+        /// <summary>
+        /// The ID of the content type within SharePoint.
+        /// </summary>
+        private const string CONTENT_TYPE_ID =
+            "0x010100A4227B11226946D3AE103A1282F39DF300471F83D7744A4CEAAB493A23C4F6C944";
+
+        /// <summary>
+        /// The Configuration / Sponsored Item Version the proposal is for.
+        /// </summary>
+        public string ConfigurationItemVersion { get; set; }
+
+        /// <summary>
+        /// Whether or not the proposal requires Co-ordinated Implementation.
+        /// </summary>
+        public bool CoordinatedImplementation { get; set; }
+
+        /// <summary>
+        /// The NATO Effective Date of the proposal.
+        /// </summary>
+        public DateTime NatoEffectiveDate { get; set; }
+
+        /// <summary>
+        /// The national code for the change proposal.
+        /// </summary>
+        public string NationalCode { get; set; }
+
+        /// <summary>
+        /// Content type for a file that is a revision of a Change Proposal within SharePoint.
+        /// </summary>
+        public ChangeProposal() : base(CONTENT_TYPE_ID) { }
+    }
+}
