@@ -482,7 +482,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             file.SaveBinary(fileSaveInformation);
 
             var fields = file.ListItemAllFields;
-            fields["ContentTypeId"] = draftRevision.Document.SharePointContentType.GetId();
+            fields["ContentTypeId"] = draftRevision.Document.SharePointContentTypeId;
             fields["Classification"] = draftRevision.Classification.Name;
             if (!string.Equals(draftRevision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
             {
@@ -590,7 +590,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var publishedFileFields = publishedFile.ListItemAllFields;
 
-            publishedFileFields["ContentTypeId"] = draftRevision.Document.SharePointContentType.GetId();
+            publishedFileFields["ContentTypeId"] = draftRevision.Document.SharePointContentTypeId;
             publishedFileFields["Classification"] = draftRevision.Classification.Name;
             if (!string.Equals(draftRevision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
             {

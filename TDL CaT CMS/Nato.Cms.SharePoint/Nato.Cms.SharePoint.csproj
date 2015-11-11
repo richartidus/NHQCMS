@@ -78,7 +78,6 @@
     <Compile Include="SharePointFileExtensions.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SharePointAdmin.cs" />
-    <Compile Include="SharePointContentTypes.cs" />
     <Compile Include="SharePointErrorCode.cs" />
     <Compile Include="SharePointFileHandler.cs" />
     <Compile Include="SharePointContextFactory.cs" />

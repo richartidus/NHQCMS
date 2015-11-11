@@ -69,7 +69,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var sharePointFile = sharePointFileHandler.StoreFileInList(draftsList, fileName, stream);
 
             var fields = sharePointFile.ListItemAllFields;
-            fields["ContentTypeId"] = revision.Document.SharePointContentType.GetId();
+            fields["ContentTypeId"] = revision.Document.SharePointContentTypeId;
             fields["Classification"] = revision.Classification.Name;
             if (!string.Equals(revision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
             {

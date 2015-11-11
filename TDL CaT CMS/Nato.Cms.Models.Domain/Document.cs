@@ -4,7 +4,7 @@ using System.Linq;
 using Nato.Cms.Models.Domain.Exceptions;
 using System;
 using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.SharePoint;
+using CapabilityTeamContentTypes = Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -324,34 +324,34 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Gets the SharePoint Content Type for this type of document.
         /// </summary>
-        public SharePointContentTypes SharePointContentType
+        public string SharePointContentTypeId
         {
             get
             {
-                var contentType = default(SharePointContentTypes);
+                var contentType = default(string);
 
                 switch (Type.Name)
                 {
                     case "Change Proposal":
-                        contentType = SharePointContentTypes.CHANGE_PROPOSAL;
+                        contentType = CapabilityTeamContentTypes.ChangeProposal.CONTENT_TYPE_ID;
                         break;
                     case "Information Paper":
-                        contentType = SharePointContentTypes.INFORMATION_PAPER;
+                        contentType = CapabilityTeamContentTypes.InformationPaper.CONTENT_TYPE_ID;
                         break;
                     case "Working Paper":
-                        contentType = SharePointContentTypes.WORKING_PAPER;
+                        contentType = CapabilityTeamContentTypes.WorkingPaper.CONTENT_TYPE_ID;
                         break;
                     case "Comment Sheet":
-                        contentType = SharePointContentTypes.COMMENT_SHEET;
+                        contentType = CapabilityTeamContentTypes.CommentSheet.CONTENT_TYPE_ID;
                         break;
                     case "Document":
-                        contentType = SharePointContentTypes.DOCUMENT_PAPER;
+                        contentType = CapabilityTeamContentTypes.DocumentPaper.CONTENT_TYPE_ID;
                         break;
                     case "Presentation":
-                        contentType = SharePointContentTypes.PRESENTATION;
+                        contentType = CapabilityTeamContentTypes.Presentation.CONTENT_TYPE_ID;
                         break;
                     case "Note":
-                        contentType = SharePointContentTypes.NOTE_DOCUMENT;
+                        contentType = CapabilityTeamContentTypes.NoteDocument.CONTENT_TYPE_ID;
                         break;
                     default:
                         throw new NotImplementedException("The document's type does not have an associated SharePoint content type.");

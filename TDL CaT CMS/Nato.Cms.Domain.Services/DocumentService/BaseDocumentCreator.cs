@@ -10,7 +10,6 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Models.Domain;
 using SharePointFile = Microsoft.SharePoint.Client.File;
-using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -44,7 +43,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// The content type in SharePoint for the new document.
         /// </summary>
-        private readonly SharePointContentTypes m_sharePointContentType;
+        private readonly string m_sharePointContentTypeId;
 
         /// <summary>
         /// Model defining the data the document should be created with.
@@ -55,12 +54,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Get a new Document factory.
         /// </summary>
         /// <param name="sharePointContext">The SharePoint context to use in SharePoint operations.</param>
-        /// <param name="sharePointContentType">The Content Type of the document within SharePoint.</param>
+        /// <param name="sharePointContentTypeId">The Content Type of the document within SharePoint.</param>
         /// <param name="document">Data to create the document from.</param>
-        public BaseDocumentCreator(ClientContext sharePointContext, SharePointContentTypes sharePointContentType, Models.Domain.Document document)
+        public BaseDocumentCreator(ClientContext sharePointContext, string sharePointContentTypeId, Models.Domain.Document document)
         {
             m_sharePointContext = sharePointContext;
-            m_sharePointContentType = sharePointContentType;
+            m_sharePointContentTypeId = sharePointContentTypeId;
             m_document = document;
         }
 
@@ -188,7 +187,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Relative URL to the document template file on the SharePoint server.</returns>
         private string GetTemplateRelativeUrl()
         {
-            var documentContentType = m_sharePointContext.Web.AvailableContentTypes.GetById(m_sharePointContentType.GetId());
+            var documentContentType = m_sharePointContext.Web.AvailableContentTypes.GetById(m_sharePointContentTypeId);
             m_sharePointContext.Load(documentContentType, type => type.DocumentTemplateUrl);
             m_sharePointContext.ExecuteQuery();
 
