@@ -29,10 +29,14 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// Change a specific review line's status
         /// </summary>
         /// <param name="reviewLineId">The Id of the review line to change the vote for</param>
-        /// <param name="vote">Revision status to change to the review line to</param>
-        public void ChangeReviewLineStatus(int reviewLineId, RevisionStatus vote)
+        /// <param name="vote">Review status to change to the review line to</param>
+        public void ChangeReviewLineStatus(int reviewLineId, DgwmWorkflowReviewLineState vote)
         {
-            throw new NotImplementedException();
+            var reviewLine = Workflow.ReviewerLines.Single(r => r.Id == reviewLineId);
+            if (reviewLine != null)
+            {
+                reviewLine.ReviewLineState = vote;
+            }
         }
 
         /// <summary>
@@ -72,8 +76,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         public void AssignActiveReviewer(int reviewLineId)
         {
             var reviewLine =
-                Workflow.ReviewerLines.FirstOrDefault(
-                    rl => rl.ReviewerId.HasValue && rl.ReviewerId.Value == reviewLineId);
+                Workflow.ReviewerLines.Single(r => r.Id == reviewLineId);
 
             if (reviewLine != null)
             {
@@ -94,6 +97,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
                                  && rl.ReviewerId != null);
                 if (nextLine != null)
                 {
+                    ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
                     AssignActiveReviewer(nextLine.Id);
                 }
                 else

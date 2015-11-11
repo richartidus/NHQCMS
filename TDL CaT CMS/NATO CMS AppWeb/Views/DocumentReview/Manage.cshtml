@@ -44,12 +44,12 @@
             $.ajax({
                 type: "POST",
                 url: '@Url.Action("Vote","DocumentReview")',
-                dataType: 'html',
                 data: serialisedForm,
-                success: function (response) {
-                    alert("yay.");
+                success: function(success) {
+                    location.reload();
                 }
             });
+
         }
     });
 </script>

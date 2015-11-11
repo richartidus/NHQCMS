@@ -289,9 +289,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The Manage view with an updated list of review lines</returns>
         [ValidateAntiForgeryToken]
         [HttpPost]
-        public JavaScriptResult Vote(DgwmWorkflowProcessViewModel viewModel, string decision)
+        public void Vote(DgwmWorkflowProcessViewModel viewModel, string decision)
         {
-            var returnResult = default(JavaScriptResult);
             var domainModel = ConvertToDomainProcessModel(viewModel);
             var currentLine = domainModel.GetCurrentViewLine();
             if (currentLine != null)
@@ -304,19 +303,10 @@ namespace Nato.Cms.App.Web.Controllers
                         case "Approved":
                             domainModel.ProgressWorkflow();
                             GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
-                            returnResult = JavaScript("window.location = '" + Url.Action("Manage", "DocumentReview", new {@id = viewModel.WorkFlowId}) +"'");
                             break;
                     }
                 }
             }
-            else
-            {
-                ViewData["ErrorTitle"] = "Review Line Not Found";
-                ViewData["ErrorMessage"] = "Could not find a Review Line that is under review.";
-                returnResult = JavaScript("ErrorAlert");
-            }
-
-            return returnResult;
         }
 
         /// <summary>
