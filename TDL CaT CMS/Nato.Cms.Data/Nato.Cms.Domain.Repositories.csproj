@@ -767,6 +767,10 @@
     <Compile Include="Migrations\201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.Designer.cs">
       <DependentUpon>201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511111341161_AddAc322Table.cs" />
+    <Compile Include="Migrations\201511111341161_AddAc322Table.Designer.cs">
+      <DependentUpon>201511111341161_AddAc322Table.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1495,6 +1499,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.resx">
       <DependentUpon>201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511111341161_AddAc322Table.resx">
+      <DependentUpon>201511111341161_AddAc322Table.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
