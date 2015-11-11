@@ -126,14 +126,14 @@ namespace Nato.Cms.Models.Domain
         /// that the revision belongs to, the Classification, Releasability and the Id which
         /// is passed to the base constructor <see cref="DataStoreEntityBase"/>.
         /// </summary>
-        /// <param name="revsionNumber">Containing the new revision of the <see cref="Document"/>.</param>
+        /// <param name="revisionNumber">Number of the new revision of the <see cref="Document"/>.</param>
         /// <param name="classification">The Classification for this Document's revision.</param>
         /// <param name="releasability">The Releasability of the Document.</param>
         /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
-        public Revision(int revsionNumber, Classification classification, Releasability releasability, Document document, int id = default (int))
+        protected Revision(int revisionNumber, Classification classification, Releasability releasability, Document document, int id = default (int))
             : base(id)
         {
-            RevisionNumber = revsionNumber;
+            RevisionNumber = revisionNumber;
             Classification = classification;
             Releasability = releasability;
             Document = document;

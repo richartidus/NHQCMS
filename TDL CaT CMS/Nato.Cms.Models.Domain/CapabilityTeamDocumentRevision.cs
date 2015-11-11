@@ -37,17 +37,17 @@ namespace Nato.Cms.Models.Domain
 
         /// <summary>
         /// Called when a new document revision is created (that is not a working paper).
-        /// The Revision is set up with the current date as the approved date, the meeting 
+        /// The Revision is set up with the current date as the approved date, the meeting
         /// that the revision belongs to, the Classification, Releasability and the Id which
         /// is passed to the base constructor <see cref="DataStoreEntityBase"/>.
         /// </summary>
-        /// <param name="revsionNumber">Containing the new revision of the <see cref="Document"/>.</param>
+        /// <param name="revisionNumber">Containing the new revision of the <see cref="Document"/>.</param>
         /// <param name="meeting">The Meeting object that this Revision of the Document belongs to.</param>
         /// <param name="classification">The Classification for this Document's revision.</param>
         /// <param name="releasability">The Releasability of the Document.</param>
         /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
-        public CapabilityTeamDocumentRevision(int revsionNumber, Meeting meeting, Classification classification, Releasability releasability, Document document, int id = default (int))
-            : base(revsionNumber, classification, releasability, document, id)
+        public CapabilityTeamDocumentRevision(int revisionNumber, Meeting meeting, Classification classification, Releasability releasability, Document document, int id = default (int))
+            : base(revisionNumber, classification, releasability, document, id)
         {
             Meeting = meeting;
         }
