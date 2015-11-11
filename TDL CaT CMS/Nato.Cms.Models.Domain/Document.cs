@@ -16,7 +16,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Private collection behind <see cref="Revisions"/>
         /// </summary>
-        private readonly ICollection<Revision> m_revisions = new Collection<Revision>();
+        private readonly ICollection<CapabilityTeamDocumentRevision> m_revisions = new Collection<CapabilityTeamDocumentRevision>();
 
         /// <summary>
         /// Source of the document
@@ -47,7 +47,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Revisions for this document
         /// </summary>
-        public virtual ICollection<Revision> Revisions
+        public virtual ICollection<CapabilityTeamDocumentRevision> Revisions
         {
             get
             { return m_revisions; }
@@ -142,7 +142,7 @@ namespace Nato.Cms.Models.Domain
         /// Returns the revisions of this document that are publicly available
         /// </summary>
         /// <returns></returns>
-        public IEnumerable<Revision> GetPublishedRevisions()
+        public IEnumerable<CapabilityTeamDocumentRevision> GetPublishedRevisions()
         {
             return Revisions.Where(r => r.Status == RevisionStatus.Approved);
         }
@@ -181,7 +181,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="meeting">The Meeting object to return Documents for.</param>
         /// <returns></returns>
-        public IEnumerable<Revision> GetPublishedRevisions(Meeting meeting)
+        public IEnumerable<CapabilityTeamDocumentRevision> GetPublishedRevisions(Meeting meeting)
         {
             return GetPublishedRevisions().Where(revision => revision.Meeting.Id == meeting.Id);
         }
@@ -200,7 +200,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="revisionNumber"></param>
         /// <returns></returns>
-        public Revision GetRevision(int revisionNumber)
+        public CapabilityTeamDocumentRevision GetRevision(int revisionNumber)
         {
             return Revisions.FirstOrDefault(r => r.RevisionNumber == revisionNumber);
         }
@@ -221,9 +221,9 @@ namespace Nato.Cms.Models.Domain
         /// Used to find the latest published version of a Document for displaying in the Reference view.
         /// </summary>
         /// <returns></returns>
-        public Revision GetLatestRevision()
+        public CapabilityTeamDocumentRevision GetLatestRevision()
         {
-            Revision latestRevision = default(Revision);
+            CapabilityTeamDocumentRevision latestRevision = default(CapabilityTeamDocumentRevision);
             var publishedRevisions = GetPublishedRevisions();
 
             if (publishedRevisions.Any())
@@ -239,7 +239,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <returns>The unpublished revision</returns>
         /// <remarks>Returns null if no draft available</remarks>
-        public Revision GetUnpublishedRevision()
+        public CapabilityTeamDocumentRevision GetUnpublishedRevision()
         {
             return Revisions.FirstOrDefault(r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending || r.Status == RevisionStatus.UnderCollaboration);
         }
@@ -249,7 +249,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="meeting">Meeting to check for</param>
         /// <returns>Result of query</returns>
-        public Revision GetLatestRevisionAvailableAtMeeting(Meeting meeting)
+        public CapabilityTeamDocumentRevision GetLatestRevisionAvailableAtMeeting(Meeting meeting)
         {
             var publishedRevisions = GetPublishedRevisions();
             return publishedRevisions.Where(r => r.ApprovedDate <= meeting.End).OrderByDescending(r => r.RevisionNumber).FirstOrDefault();
@@ -273,11 +273,11 @@ namespace Nato.Cms.Models.Domain
         /// <param name="classification">Classification of the revision</param>
         /// <param name="releasability">Releasability of the revision</param>
         /// <returns>New revision</returns>
-        public Revision NewRevision(Meeting meetingRaisedAt, Classification classification, Releasability releasability)
+        public CapabilityTeamDocumentRevision NewRevision(Meeting meetingRaisedAt, Classification classification, Releasability releasability)
         {
             CheckIsRevisable(meetingRaisedAt);
             var newRevisionNumber = Revisions.Any() ? Revisions.Count() : 0;
-            var newRevision = new Revision(newRevisionNumber, meetingRaisedAt, classification, releasability, this);
+            var newRevision = new CapabilityTeamDocumentRevision(newRevisionNumber, meetingRaisedAt, classification, releasability, this);
             Revisions.Add(newRevision);
 
             return newRevision;

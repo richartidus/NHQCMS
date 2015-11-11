@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Containing all the Documents for a meeting.
         /// </summary>
-        private List<Revision> m_RevisionsSubmittedDuringMeeting = new List<Revision>();
+        private List<CapabilityTeamDocumentRevision> m_RevisionsSubmittedDuringMeeting = new List<CapabilityTeamDocumentRevision>();
 
         /// <summary>
         /// Contains all the distinct dates for the view.

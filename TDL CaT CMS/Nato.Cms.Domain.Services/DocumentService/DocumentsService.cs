@@ -490,5 +490,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             return commentSheet.Id;
         }
+
+        /// <summary>
+        /// Generates a new AC322 document from the details provided
+        /// </summary>
+        /// <param name="details">Details of the new document</param>
+        public void GenerateAC322Document(NewAc322Details details)
+        {
+            
+        }
     }
 }

@@ -51,6 +51,6 @@ namespace Nato.Cms.Models.Domain
             VotingEnded = newDate;
         }
 
-        public virtual Revision Revision { get; set; }
+        public virtual CapabilityTeamDocumentRevision Revision { get; set; }
     }
 }

@@ -387,6 +387,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
+                var details = CreateNewDocumentDetailsFromModel(model);
+                m_documentsService.GenerateNewAC322Document(details);
                 //create the document and create redirect action
                 result = RedirectToAction("Index");
 
@@ -402,6 +404,15 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Creates object with the details of the new AC322 document that needs to be generated.
+        /// </summary>
+        /// <param name="model"></param>
+        private NewAc322Details CreateNewDocumentDetailsFromModel(NewAc322DocumentViewModel model)
+        {
+            throw new NotImplementedException();
         }
 
         /// <summary>

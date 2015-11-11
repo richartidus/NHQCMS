@@ -64,11 +64,11 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// The published file is then converted to PDF.
         /// The <see cref="RevisionStatus"/> is then set to Approved.
         /// The published date of the draft document is then set to now.
-        /// The <see cref="Revision"/> is then saved.
+        /// The <see cref="CapabilityTeamDocumentRevision"/> is then saved.
         /// </summary>
         /// <returns>The revision that has been published.</returns>
         /// <exception cref="NoDraftDocumentException">Thrown if a draft document does not contain a revision.</exception>
-        public virtual Revision Publish()
+        public virtual CapabilityTeamDocumentRevision Publish()
         {
             var revisionToPublish = m_document.GetUnpublishedRevision();
 
@@ -82,7 +82,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
 
             revisionToPublish.SetToApproved(DateTime.Now);
 
-            UnitOfWork.GetRepository<Revision>().Save(revisionToPublish);
+            UnitOfWork.GetRepository<CapabilityTeamDocumentRevision>().Save(revisionToPublish);
 
             return revisionToPublish;
         }

@@ -131,7 +131,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="meeting">The meeting the comment sheet was raised at.</param>
         /// <param name="changeProposalRevision">The Change Proposal revision the comment sheet is for.</param>
         /// <returns>The latest published comment sheet for the change proposal and passed parameters.</returns>
-        public CommentSheet GetLatestCommentSheet(DocumentOwner documentOwner, Meeting meeting, Revision changeProposalRevision)
+        public CommentSheet GetLatestCommentSheet(DocumentOwner documentOwner, Meeting meeting, CapabilityTeamDocumentRevision changeProposalRevision)
         {
             var documentOwnerCommentSheets = CommentSheets
                 .Where(commentSheet =>
@@ -152,7 +152,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="releasability">The releasability of the new comment sheet.</param>
         /// <param name="documentType">The document type (should always be a comment sheet).</param>
         /// <returns>The created comment sheet revision.</returns>
-        public Revision RaiseCommentSheet(DocumentOwner documentOwner, Meeting meeting, Classification classification, Releasability releasability, CapabilityTeamDocumentType documentType)
+        public CapabilityTeamDocumentRevision RaiseCommentSheet(DocumentOwner documentOwner, Meeting meeting, Classification classification, Releasability releasability, CapabilityTeamDocumentType documentType)
         {
             var currentPublishedRevision = GetLatestRevision();
             if (currentPublishedRevision == null)

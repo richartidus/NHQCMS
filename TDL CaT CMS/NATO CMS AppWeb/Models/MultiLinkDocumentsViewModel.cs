@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Models
 
     public class LinkDocumentsListModel
     {
-        public List<Revision> Files { get; set; }
+        public List<CapabilityTeamDocumentRevision> Files { get; set; }
     }
 
     public class LinkNumbersViewModel

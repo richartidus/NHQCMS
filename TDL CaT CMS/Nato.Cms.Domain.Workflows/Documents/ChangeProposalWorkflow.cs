@@ -37,7 +37,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// Publishes the Change Proposal and moves it to section B if it is revision 0.
         /// </summary>
         /// <returns>The publish Change Proposal.</returns>
-        public override Revision Publish()
+        public override CapabilityTeamDocumentRevision Publish()
         {
             var publishedRevision = base.Publish();
 
@@ -56,7 +56,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// the Active Voting Period for the Meeting <see cref="getVotingPeriod()"/>.
         /// </summary>
         /// <param name="publishedRevision">The Revision to add or not add to a Meeting's Voting Period.</param>
-        private void AddDocumentToVotingPeriod(Revision publishedRevision)
+        private void AddDocumentToVotingPeriod(CapabilityTeamDocumentRevision publishedRevision)
         {
             if (publishedRevision.ApprovedDate <= GetVotingPeriod(publishedRevision).VotingAssociationDate)
                 AddToActiveVotingPeriod(publishedRevision);
@@ -72,7 +72,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// Meeting's Active Voting Period.
         /// </param>
         /// <returns>The whole voting period object.</returns>
-        private VotingPeriod GetVotingPeriod(Revision publishedRevision)
+        private VotingPeriod GetVotingPeriod(CapabilityTeamDocumentRevision publishedRevision)
         {
             return UnitOfWork.GetRepository<VotingPeriod>()
                 .Get(vp => vp.Meeting.Id == publishedRevision.Meeting.Id)
@@ -98,7 +98,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// Adds the passed revision to the active voting period.
         /// </summary>
         /// <param name="publishedRevision">The revision to add to an active voting period.</param>
-        private void AddToActiveVotingPeriod(Revision publishedRevision)
+        private void AddToActiveVotingPeriod(CapabilityTeamDocumentRevision publishedRevision)
         {
             var activeVotingPeriod = UnitOfWork.GetRepository<VotingPeriod>().Get(period =>
                 period.Meeting.Id == publishedRevision.Meeting.Id
