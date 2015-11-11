@@ -1,0 +1,37 @@
+@model Nato.Cms.App.Web.Models.DgwmWorkflowProcessViewModel
+@{
+    ViewBag.Title = "Document Review Workflow";
+}
+
+<h2>@ViewBag.Title</h2>
+@using (Html.BeginForm("Start","DocumentReview",FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.WorkFlowId)
+    <table class="table table-responsive table-bordered sortable-table">
+        <thead>
+            <tr>
+                <td><b>Review Position</b></td>
+                <td><b>Reviewer</b></td>
+                <td><b>Current Status</b></td>
+                <td><b>Comment</b></td>
+            </tr>
+        </thead>
+        <tbody>
+        @if (Model.IsEditing)
+        {
+            @Html.EditorFor(m => m.ReviewLines)
+        }
+        else
+        {
+            @Html.DisplayFor(m => m.ReviewLines)
+        }
+
+        </tbody>
+    </table>
+}
+
+@if (Model.IsActiveReviewer)
+{
+    @Html.ActionLink("Edit Review Lines","EditReviewLines","DocumentReview",new{id = Model.WorkFlowId}, new{@class ="btn btn-primary"})
+}

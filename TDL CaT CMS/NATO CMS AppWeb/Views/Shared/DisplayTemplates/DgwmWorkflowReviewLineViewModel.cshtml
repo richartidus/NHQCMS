@@ -1,0 +1,18 @@
+@model Nato.Cms.App.Web.Models.DgwmWorkflowReviewLineViewModel
+@using Nato.Cms.App.Web.Helpers
+@using Nato.Cms.Models.Domain.Enums;
+@Html.HiddenFor(m => m.ReviewLineID)
+<tr>
+    @Html.HiddenFor(m => m.Order)
+    @Html.HiddenFor(m => m.ReviewLineState)
+    <td>
+        @Html.DisplayFor(m => m.ReviewerType)
+    </td>
+    <td>
+            @Html.DisplayFor(m => m.ReviewerName)
+    </td>
+        <td>
+            @Html.DisplayFor(m => m.ReviewLineState)
+        </td>
+        <td></td>
+</tr>

@@ -763,6 +763,22 @@
     <Compile Include="Migrations\201510291524060_AddDiscriminatorColumnToGroup.Designer.cs">
       <DependentUpon>201510291524060_AddDiscriminatorColumnToGroup.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511031614389_addDgwmWorkflow.cs" />
+    <Compile Include="Migrations\201511031614389_addDgwmWorkflow.Designer.cs">
+      <DependentUpon>201511031614389_addDgwmWorkflow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511051413294_addStateToDgwmWorkflow.cs" />
+    <Compile Include="Migrations\201511051413294_addStateToDgwmWorkflow.Designer.cs">
+      <DependentUpon>201511051413294_addStateToDgwmWorkflow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511111158133_AddReviewerIdToReviewLine.cs" />
+    <Compile Include="Migrations\201511111158133_AddReviewerIdToReviewLine.Designer.cs">
+      <DependentUpon>201511111158133_AddReviewerIdToReviewLine.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511111203457_addRevierIdNull.cs" />
+    <Compile Include="Migrations\201511111203457_addRevierIdNull.Designer.cs">
+      <DependentUpon>201511111203457_addRevierIdNull.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -841,6 +857,7 @@
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
     <Compile Include="ModelMapping\AgendaReleasabilityMap.cs" />
     <Compile Include="ModelMapping\CmsGlobalRoleMap.cs" />
+    <Compile Include="ModelMapping\DgwmWorfklowMap.cs" />
     <Compile Include="ModelMapping\DocumentCollaborationMap.cs" />
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
     <Compile Include="ModelMapping\FileMap.cs" />
@@ -1487,6 +1504,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201510291524060_AddDiscriminatorColumnToGroup.resx">
       <DependentUpon>201510291524060_AddDiscriminatorColumnToGroup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511031614389_addDgwmWorkflow.resx">
+      <DependentUpon>201511031614389_addDgwmWorkflow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511051413294_addStateToDgwmWorkflow.resx">
+      <DependentUpon>201511051413294_addStateToDgwmWorkflow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511111158133_AddReviewerIdToReviewLine.resx">
+      <DependentUpon>201511111158133_AddReviewerIdToReviewLine.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511111203457_addRevierIdNull.resx">
+      <DependentUpon>201511111203457_addRevierIdNull.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
