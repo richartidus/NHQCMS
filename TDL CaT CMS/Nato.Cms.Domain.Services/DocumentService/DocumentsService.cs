@@ -321,17 +321,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var itemUnderCollaboration = default(DocumentCollaboration);
             try
             {
-                var documentCollaboration =
-                    GetRepository<DocumentCollaboration>().Get(dc => dc.TargetEndDate < DateTime.UtcNow && dc.EndDate == null);
+                itemUnderCollaboration = GetRepository<DocumentCollaboration>()
+                    .Get(dc => dc.TargetEndDate < DateTime.UtcNow && dc.EndDate == null)
+                    .ToList();
 
-                foreach (var collaboration in documentCollaboration)
+                foreach (var collaboration in itemUnderCollaboration)
                 {
                     EndCollaboration(collaboration, CollaborationChangeReason.TimeExpired);
                 }
             }
             catch (Exception)
             {
-                AlertSuperUsersOfFailure(itemUnderCollaboration);
+                foreach (var collaboration in itemUnderCollaboration)
+                {
+                    AlertSuperUsersOfFailure(collaboration);
+                }
             }
         }
 
