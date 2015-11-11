@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DocumentFormat.OpenXml.Wordprocessing;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -62,13 +63,23 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Constructor
         /// </summary>
+        /// <param name="originatingUser">User that created the document</param>
         /// <param name="documentNumberBase">Immutable part of the document number</param>
         /// <param name="originator">Originator of the document</param>
         /// <param name="type">Type of document</param>
         /// <param name="id">Id of the document</param>
-        protected Ac322Document(string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
-            : base(documentNumberBase, originator, type, id)
+        /// <param name="subType">Sub Type of document </param>
+        /// <param name="owner">Community that owns this document</param>
+        /// <param name="targetSubstructure">Group document is being submitted to</param>
+        /// <param name="year">Year document was generated</param>
+        /// <param name="number">Sequence number for the document</param>
+        public Ac322Document(int year, int number, Ac322DocumentSubType subType,Community owner, Group targetSubstructure,
+            User originatingUser, string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
+            : base(owner, targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
         {
+            Year = year;
+            Number = number;
+            SubType = subType;
         }
 
     }

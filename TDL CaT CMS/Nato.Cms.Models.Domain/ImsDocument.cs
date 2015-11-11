@@ -22,12 +22,17 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The Community that owns this document
         /// </summary>
-        public virtual Community Community { get; private set; }
+        public virtual Community Owner { get; private set; }
 
         /// <summary>
         /// Substructure element (e.g. C3 Board or Capability Panel) the document is has been submitted to
         /// </summary>
         public virtual Group TargetSubstructure { get; private set; }
+
+        /// <summary>
+        /// User that creating the document
+        /// </summary>
+        public virtual User OriginatingUser { get; private set; }
 
         /// <summary>
         /// EF constructor
@@ -39,13 +44,19 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Constructor
         /// </summary>
+        /// <param name="originatingUser">User that created the document</param>
         /// <param name="documentNumberBase">Immutable part of the document number</param>
         /// <param name="originator">Originator of the document</param>
         /// <param name="type">Type of document</param>
         /// <param name="id">Id of the document</param>
-        protected ImsDocument(string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
+        /// <param name="owner">Community that owns this document</param>
+        /// <param name="targetSubstructure">Group document is being submitted to</param>
+        protected ImsDocument(Community owner, Group targetSubstructure, User originatingUser, string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
             : base(documentNumberBase, originator, type, id)
         {
+            Owner = owner;
+            TargetSubstructure = targetSubstructure;
+            OriginatingUser = originatingUser;
         }
 
         #region Permissions
