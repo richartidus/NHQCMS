@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Mail handler for sending email throughout the document review workflow
         /// </summary>
-        private IMailHandler _mMailHandler;
+        private IMailHandler m_MailHandler;
 
         /// <summary>
         /// Create a new instance of the DocumentReviewWorkflow controller.
@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.Controllers
             INotificationService notificationService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
-            _mMailHandler = mailHandler;
+            m_MailHandler = mailHandler;
         }
 
         /// <summary>
@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
             catch (EntityNotFoundException)
             {
                 ViewData["ErrorTitle"] = "Error";
-                ViewData["ErrorMessage"] = "Error occured retrieving workflow for the document.";
+                ViewData["ErrorMessage"] = "Error occurred retrieving workflow for the document.";
                 returnResult = View("ErrorAlert");
             }
 

@@ -10,7 +10,7 @@
     @Html.HiddenFor(m => m.WorkFlowId)
     @Html.AntiForgeryToken()
     <div id="reviewLines">
-        @Html.Partial("DisplayTemplates/_EditReviewLines", Model);
+        @Html.Partial("DisplayTemplates/_EditReviewLines", Model)
     </div>
     <input type="submit" value="Confirm" class="btn btn-primary" />
 }
