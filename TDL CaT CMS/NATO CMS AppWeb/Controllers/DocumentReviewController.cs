@@ -249,14 +249,18 @@ namespace Nato.Cms.App.Web.Controllers
             var returnResult = default(ActionResult);
             var domainModel = ConvertToDomainProcessModel(viewModel);
             var repo = GetRepository<DgwmWorkflow>();
+            var transaction = repo.BeginTransaction();
             try
             {
+      
+                domainModel.ChangeState(DgwmWorkflowState.UnderReview);
                 repo.Save(domainModel.Workflow);
-               domainModel.ChangeState(DgwmWorkflowState.UnderReview);
+                transaction.Commit();
                 returnResult = RedirectToAction("Manage", new { @id = viewModel.WorkFlowId });
             }
             catch (EntityException ex)
             {
+                transaction.Rollback();
                 Logger.Log(ex.Message, LogEntry.LogType.Error);
                 viewModel = ConvertToProcessViewModel(domainModel, true, true);
                 returnResult = View("ConfirmReviewLines", viewModel);
@@ -355,7 +359,6 @@ namespace Nato.Cms.App.Web.Controllers
             workflowProcess.IncreaseReviewLineOrder(reviewLineId);
             var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
             ModelState.Clear();
-            ModelState.Clear();
             return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
         }
 
@@ -372,7 +375,6 @@ namespace Nato.Cms.App.Web.Controllers
             var workflowProcess = ConvertToDomainProcessModel(process);
             workflowProcess.DecreaseReviewerOrder(reviewLineId);
             var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
-            ModelState.Clear();
             ModelState.Clear();
             return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
         }
