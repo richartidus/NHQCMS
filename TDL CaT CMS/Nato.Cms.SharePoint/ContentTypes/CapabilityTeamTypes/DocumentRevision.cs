@@ -1,6 +1,6 @@
 using System;
 
-namespace Nato.Cms.SharePoint.ContentTypes
+namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
 {
     /// <summary>
     /// Base content type for the file of a Capability Team document revision.

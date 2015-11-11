@@ -1,4 +1,4 @@
-namespace Nato.Cms.SharePoint.ContentTypes
+namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
 {
     /// <summary>
     /// Represents a file that is a revision of a Working Paper within SharePoint.

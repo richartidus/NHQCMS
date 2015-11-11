@@ -64,14 +64,14 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ContentTypes\Document.cs" />
-    <Compile Include="ContentTypes\DocumentPaper.cs" />
-    <Compile Include="ContentTypes\DocumentRevision.cs" />
-    <Compile Include="ContentTypes\InformationPaper.cs" />
-    <Compile Include="ContentTypes\NoteDocument.cs" />
-    <Compile Include="ContentTypes\Presentation.cs" />
+    <Compile Include="ContentTypes\CapabilityTeamTypes\DocumentPaper.cs" />
+    <Compile Include="ContentTypes\CapabilityTeamTypes\DocumentRevision.cs" />
+    <Compile Include="ContentTypes\CapabilityTeamTypes\InformationPaper.cs" />
+    <Compile Include="ContentTypes\CapabilityTeamTypes\NoteDocument.cs" />
+    <Compile Include="ContentTypes\CapabilityTeamTypes\Presentation.cs" />
     <Compile Include="ContentTypes\SharePointContentType.cs" />
-    <Compile Include="ContentTypes\CommentSheet.cs" />
-    <Compile Include="ContentTypes\WorkingPaper.cs" />
+    <Compile Include="ContentTypes\CapabilityTeamTypes\CommentSheet.cs" />
+    <Compile Include="ContentTypes\CapabilityTeamTypes\WorkingPaper.cs" />
     <Compile Include="Exceptions\SharePointSiteExistsException.cs" />
     <Compile Include="Extensions\ClientContextExtensions.cs" />
     <Compile Include="SharePointFileExtensions.cs" />
@@ -94,6 +94,9 @@
       <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>
       <Name>Nato.Cms.Common</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ContentTypes\DgwmTypes\README.txt" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
