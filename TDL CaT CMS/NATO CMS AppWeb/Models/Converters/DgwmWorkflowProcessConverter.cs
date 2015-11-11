@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Models.Converters
     public class DgwmWorkflowProcessConverter
     {
 
-        private UnitOfWork m_unitOfWork;
+        private readonly UnitOfWork m_unitOfWork;
         /// <summary>
         /// Constructor for the Convert, passing in a unit of work for accessing repositories
         /// </summary>
