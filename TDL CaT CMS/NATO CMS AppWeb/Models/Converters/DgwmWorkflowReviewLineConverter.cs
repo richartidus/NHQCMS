@@ -54,7 +54,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                 Order = domainModel.Order,
                 ReviewerType = domainModel.ReviewerType,
                 ReviewerName = domainModel.Reviewer == null ? "" : UserHelper.GetFullUserName(domainModel.Reviewer),
-                ReviewerID = (domainModel.Reviewer != null) ? domainModel.Reviewer.Id : 0,
+                ReviewerID = (domainModel.ReviewerId != null) ? domainModel.ReviewerId : null,
                 Reviewers =  new SelectList(users.OrderBy(u => u.FullName), "Id", "Fullname"),
                 AllowIncreaseOrder = true
             };
@@ -93,15 +93,12 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <returns>A domain model, derived from the view model provided</returns>
         public DgwmWorkflowReviewLine ToDomainModel(DgwmWorkflowReviewLineViewModel model)
         {
-            var line = new DgwmWorkflowReviewLine(model.ReviewLineID)
-            {
-                Reviewer =
-                    model.ReviewerID.HasValue ? m_unitOfWork.GetRepository<User>().Get(model.ReviewerID.Value) : null,
-                ReviewerType = model.ReviewerType,
-                ReviewLineState = model.ReviewLineState,
-                Order = model.Order
-            };
-            return line;
+            var existingLine = m_unitOfWork.GetRepository<DgwmWorkflowReviewLine>().Get(model.ReviewLineID);
+            existingLine.ReviewerId = model.ReviewerID;
+            existingLine.Order = model.Order;
+            existingLine.ReviewerType = model.ReviewerType;
+            existingLine.ReviewLineState = model.ReviewLineState;
+            return existingLine;
         }
     }
 }

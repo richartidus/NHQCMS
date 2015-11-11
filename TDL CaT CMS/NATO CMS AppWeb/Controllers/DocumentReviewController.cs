@@ -318,14 +318,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             var reviewLines = new List<int>();
             if (model.State == DgwmWorkflowState.ConfirmingLines)
-            {
                 foreach (var line in model.ReviewLines)
-                {
                     reviewLines.Add(line.ReviewLineID);
-                }
-            }
             else
-            {
                 if (model.IsActiveReviewer)
                 {
                     var currentReviewLine =
@@ -342,7 +337,7 @@ namespace Nato.Cms.App.Web.Controllers
                         }
                     }
                 }
-            }
+            
             return reviewLines;
         }
 

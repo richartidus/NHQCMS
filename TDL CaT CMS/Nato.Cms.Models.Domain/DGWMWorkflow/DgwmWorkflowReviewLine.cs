@@ -17,6 +17,10 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// </summary>
         public virtual User Reviewer { get; set; }
 
+        /// <summary>
+        /// The id of the reviewer
+        /// </summary>
+        public int? ReviewerId { get; set; }
 
         /// <summary>
         /// Type of reviewer
