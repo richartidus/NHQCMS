@@ -192,10 +192,12 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
-        /// Checks that the document collaboration has every
+        /// Checks that the document collaboration has every collaborator
         /// </summary>
         private void CheckDocumentCollaboration()
         {
+            if (m_documentCollaboration == null)
+                throw new NullReferenceException("There are no document collaborations");
             if (!m_documentCollaboration.Collaborators.Any())
                 throw new ArgumentException("Collaborators cannot be empty");
         }
