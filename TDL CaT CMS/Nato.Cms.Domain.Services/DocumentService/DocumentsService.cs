@@ -318,7 +318,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         public void EndElapsedCollaborations()
         {
-            var itemUnderCollaboration = default(DocumentCollaboration);
+            var itemUnderCollaboration = default(List<DocumentCollaboration>);
             try
             {
                 itemUnderCollaboration = GetRepository<DocumentCollaboration>()
