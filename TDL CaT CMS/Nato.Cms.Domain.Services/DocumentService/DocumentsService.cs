@@ -415,7 +415,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
 
             var group = changeProposal.SubmittedTo() as CapabilityTeam;
-            
+
             var commentSheetRevision = changeProposal.RaiseCommentSheet(
                 raisingUser.GetParticipatingEntity(), group.CurrentMeeting, classification, releasability, commentSheetType);
 
@@ -524,12 +524,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 FrenchTranslationRequired = details.FrenchTranslationRequired,
                 Remarks = details.Remarks,
                 Addressee = details.Addressee,
-                ActionType = details.ActionType
+                ActionType = details.ActionType,
+                ActionSheetRequired = details.ActionSheetRequired
             };
 
-            //via a revision
             ac322Document.NewRevision(details.Classification, details.Releasability);
-
             var repository = GetRepository<Ac322Document>();
             repository.Save(ac322Document);
 
