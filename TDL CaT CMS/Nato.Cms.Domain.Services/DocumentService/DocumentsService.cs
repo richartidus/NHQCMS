@@ -525,16 +525,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
             };
 
             //via a revision
-            //classification
-            //releasability
+            ac322Document.NewRevision(details.Classification, details.Releasability);
 
-            //save
+            var repository = GetRepository<Ac322Document>();
+            repository.Save(ac322Document);
 
             //Ben does some things to create document,
 
-            //return
-
-            throw new NotImplementedException();
+            return ac322Document;
         }
 
     }

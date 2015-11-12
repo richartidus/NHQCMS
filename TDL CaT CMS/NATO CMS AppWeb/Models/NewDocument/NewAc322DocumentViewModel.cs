@@ -77,7 +77,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         [DisplayName("End of Comment/Silence")]
         [DataType(DataType.Date)]
         [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
-        public DateTime EndOfCommentOrSilence { get; set; }
+        public DateTime? EndOfCommentOrSilence { get; set; }
 
         /// <summary>
         /// Time when the comment or silence is due

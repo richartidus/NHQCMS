@@ -417,7 +417,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (model.ActionType != Ac322ActionType.None)
             {
-                var endDate = model.EndOfCommentOrSilence;
+                var endDate = model.EndOfCommentOrSilence.Value;
                 var endTime = TimeSpan.Parse(model.Time);
                 endDate = endDate.Add(endTime);
                 endOfSilence = endDate;

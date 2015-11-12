@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain
@@ -123,6 +124,22 @@ namespace Nato.Cms.Models.Domain
         }
 
         #endregion
+
+        /// <summary>
+        /// Factory method that creates a new revision of the document
+        /// </summary>
+        /// <param name="meetingRaisedAt">Meeting the revision is being raised at</param>
+        /// <param name="classification">Classification of the revision</param>
+        /// <param name="releasability">Releasability of the revision</param>
+        /// <returns>New revision</returns>
+        public Revision NewRevision(Classification classification, Releasability releasability)
+        {
+            var newRevisionNumber = Revisions.Any() ? Revisions.Count() : 0;
+            var newRevision = new Revision(newRevisionNumber, classification, releasability, this);
+            Revisions.Add(newRevision);
+
+            return newRevision;
+        }
 
         /// <summary>
         /// Gets the document number for a given revision from the class inheriting this
