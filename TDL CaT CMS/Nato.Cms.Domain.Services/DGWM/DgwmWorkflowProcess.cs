@@ -65,7 +65,7 @@ namespace Nato.Cms.Domain.Services.DGWM
         /// </summary>
         public void CloseWorkflow()
         {
-            throw new NotImplementedException();
+            ChangeState(DgwmWorkflowState.Closed);
         }
 
         /// <summary>
@@ -177,7 +177,8 @@ namespace Nato.Cms.Domain.Services.DGWM
                 }
                 else
                 {
-                    ChangeState(DgwmWorkflowState.Closed);
+                    ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
+                    CloseWorkflow();
                 }
             }
         }

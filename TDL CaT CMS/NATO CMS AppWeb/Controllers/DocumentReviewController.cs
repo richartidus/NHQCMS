@@ -95,8 +95,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-
-
                 var document = GetRepository<ImsDocument>().Get(id);
                 var workflow = GetWorkflowFromDocument(document.Id);
                 if (workflow == null)
@@ -110,7 +108,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                     else
                     {
-                    var workflowProcess = new DgwmWorkflowProcess(workflow);
+                    var workflowProcess = new DgwmWorkflowProcess(workflow, m_notificationService);
                     var returnAction = GetWorkflowAction(workflowProcess);
                     returnResult = returnAction;
                     }
