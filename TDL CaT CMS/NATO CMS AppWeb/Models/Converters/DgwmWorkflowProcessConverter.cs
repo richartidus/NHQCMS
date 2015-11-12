@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain;
@@ -55,7 +57,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                 .Where(rl => currentViewLine != null && rl.Order < currentViewLine.Order)
                 .Select(rl => new
                 {
-                    FullName = string.Format("{0}, {1}", rl.ReviewerName, rl.ReviewerType),
+                    FullName = string.Format("{0}, {1}", rl.ReviewerName, EnumHelper.GetValueDisplayName<DgwmReviewerType>(rl.ReviewerType)),
                     Id = rl.ReviewLineID
                 });
             viewModel.ReturnReviewers = new SelectList(returnReviewers.OrderBy(u => u.FullName),"Id","FullName");
