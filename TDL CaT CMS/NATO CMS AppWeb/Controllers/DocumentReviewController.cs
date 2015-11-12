@@ -90,7 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var document = GetRepository<ImsDocument>().Get(id);
                 if (!DocumentIsInState(document.Id, DgwmWorkflowState.Starting))
                 {
-                    var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser);
+                    var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser, m_MailHandler);
                     GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
                     newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
                     GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
