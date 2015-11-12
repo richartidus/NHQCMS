@@ -227,17 +227,16 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult EditReviewLines(DgwmWorkflowProcessViewModel viewModel)
         {
             var returnResult = default(ActionResult);
-            var domainModel = ConvertToDGWMWorkflowProcess(viewModel);
-            var repo = GetRepository<DgwmWorkflow>();
+            var workflowProcess = ConvertToDGWMWorkflowProcess(viewModel);
             try
             {
-                repo.Save(domainModel.Workflow);
+                GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
                 returnResult = RedirectToAction("Manage", new { @id = viewModel.WorkFlowId });
             }
             catch (EntityException ex)
             {
                 Logger.Log(ex.Message, LogEntry.LogType.Error);
-                viewModel = ConvertToProcessViewModel(domainModel, true, false);
+                viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
                 returnResult = View("EditReviewLines", viewModel);
             }
             return returnResult;
