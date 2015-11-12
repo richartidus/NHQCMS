@@ -1,0 +1,36 @@
+@model Nato.Cms.App.Web.Models.DgwmWorkflowReviewLineViewModel
+@using Nato.Cms.App.Web.Helpers
+@using Nato.Cms.Models.Domain.Enums;
+@Html.HiddenFor(m => m.ReviewLineID)
+
+@{
+    var className = Model.IsCurrentReviewLine ? "info" : "";
+}
+<tr class="@className">
+@Html.HiddenFor(m => m.Order)
+    @Html.HiddenFor(m => m.ReviewLineState)
+    @Html.HiddenFor(m => m.ReviewerID)
+    @Html.HiddenFor(m => m.ReviewerType)
+    <td>
+        @Html.DisplayFor(m => m.ReviewerType)
+    </td>
+    <td>
+        @Html.DisplayFor(m => m.ReviewerName)
+    </td>
+    <td>
+        @Html.DisplayFor(m => m.ReviewLineState)
+        @if (Model.ReviewLineState == DgwmWorkflowReviewLineState.Approved)
+        {
+            <i class="fa fa-check pull-right" style="color:green"></i>
+        }
+        @if (Model.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
+        {
+            <i class="fa fa-search pull-right" style="color:blue"></i>
+        }
+        @if (Model.ReviewLineState == DgwmWorkflowReviewLineState.Rejected)
+        {
+            <i class="fa fa-times pull-right" style="color: red"></i>
+        }
+    </td>
+    <td></td>
+</tr>
