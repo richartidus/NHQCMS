@@ -151,12 +151,14 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var documentBeingRevised = GetRepository<Document>().Get(id);
+                var documentBeingRevised = GetRepository<CapabilityTeamDocument>().Get(id);
 
                 m_documentPermissionService.RequiresDocumentPermissionFromProperty(
                     documentBeingRevised, document => document.NewRevisionPermission);
 
-                documentBeingRevised.CheckIsRevisable(documentBeingRevised.SubmittedTo().CurrentMeeting);
+                var group = documentBeingRevised.SubmittedTo() as CapabilityTeam;
+
+                documentBeingRevised.CheckIsRevisable(group.CurrentMeeting);
 
                 var viewModel = new NewRevisionViewModel
                 {
@@ -230,10 +232,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
 
-            var documentBeingRevised = default(Document);
+            var documentBeingRevised = default(CapabilityTeamDocument);
             try
             {
-                documentBeingRevised = GetRepository<Document>().Get(model.DocumentId);
+                documentBeingRevised = GetRepository<CapabilityTeamDocument>().Get(model.DocumentId);
 
                 m_documentPermissionService.RequiresDocumentPermissionFromProperty(
                     documentBeingRevised, document => document.NewRevisionPermission);
@@ -323,7 +325,7 @@ namespace Nato.Cms.App.Web.Controllers
                 m_documentPermissionService.RequiresDocumentPermission(
                     changeProposal, Permission.ChangeProposalCommentSheetGenerate);
 
-                if (!changeProposal.SubmittedTo().HasCurrentMeeting)
+                if (!changeProposal.SubmittedTo().AcceptingNewSubmissions())
                 {
                     throw new NoCurrentMeetingException();
                 }
@@ -424,7 +426,7 @@ namespace Nato.Cms.App.Web.Controllers
                 m_documentPermissionService.RequiresDocumentPermission(
                     changeProposalGroup.ChangeProposals.First(), Permission.ChangeProposalCommentSheetGenerate);
 
-                if (!changeProposalGroup.ChangeProposals.First().SubmittedTo().HasCurrentMeeting)
+                if (!changeProposalGroup.ChangeProposals.First().SubmittedTo().AcceptingNewSubmissions())
                 {
                     throw new NoCurrentMeetingException();
                 }

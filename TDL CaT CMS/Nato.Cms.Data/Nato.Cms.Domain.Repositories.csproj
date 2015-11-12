@@ -763,6 +763,22 @@
     <Compile Include="Migrations\201510291524060_AddDiscriminatorColumnToGroup.Designer.cs">
       <DependentUpon>201510291524060_AddDiscriminatorColumnToGroup.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.cs" />
+    <Compile Include="Migrations\201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.Designer.cs">
+      <DependentUpon>201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511111341161_AddAc322Table.cs" />
+    <Compile Include="Migrations\201511111341161_AddAc322Table.Designer.cs">
+      <DependentUpon>201511111341161_AddAc322Table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511120908416_MakeEndDateOfSilenceOrCommentNullable.cs" />
+    <Compile Include="Migrations\201511120908416_MakeEndDateOfSilenceOrCommentNullable.Designer.cs">
+      <DependentUpon>201511120908416_MakeEndDateOfSilenceOrCommentNullable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511121423328_RemoveRequiredMeetingContraintInRevision.cs" />
+    <Compile Include="Migrations\201511121423328_RemoveRequiredMeetingContraintInRevision.Designer.cs">
+      <DependentUpon>201511121423328_RemoveRequiredMeetingContraintInRevision.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -832,6 +848,7 @@
     <Compile Include="Migrations\201501061301431_AddLogEntry.Designer.cs">
       <DependentUpon>201501061301431_AddLogEntry.cs</DependentUpon>
     </Compile>
+    <Compile Include="ModelMapping\Ac322DocumentMap.cs" />
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
     <Compile Include="ModelMapping\ActionItemMap.cs" />
     <Compile Include="ModelMapping\ActionItemNationsMap.cs" />
@@ -1487,6 +1504,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201510291524060_AddDiscriminatorColumnToGroup.resx">
       <DependentUpon>201510291524060_AddDiscriminatorColumnToGroup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.resx">
+      <DependentUpon>201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511111341161_AddAc322Table.resx">
+      <DependentUpon>201511111341161_AddAc322Table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511120908416_MakeEndDateOfSilenceOrCommentNullable.resx">
+      <DependentUpon>201511120908416_MakeEndDateOfSilenceOrCommentNullable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511121423328_RemoveRequiredMeetingContraintInRevision.resx">
+      <DependentUpon>201511121423328_RemoveRequiredMeetingContraintInRevision.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

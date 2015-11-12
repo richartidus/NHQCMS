@@ -4,12 +4,12 @@ using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.NewDocument
 {
     /// <summary>
     /// View model used on the NewWorkingPaper view.
     /// </summary>
-    public class NewChangeProposalViewModel : NewWorkingInformationPaperViewModel
+    public class NewChangeProposalViewModel : NewCapabilityTeamDocumentViewModel
     {
         /// <summary>
         /// Whether the proposal is a single or multi-link.
@@ -38,7 +38,6 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("Target Configuration Item Edition")]
         public int? ConfigurationItemEditionId { get; set; }
 
-        
         [DisplayName("NED")]
         [DataType(DataType.Date)]
         [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]

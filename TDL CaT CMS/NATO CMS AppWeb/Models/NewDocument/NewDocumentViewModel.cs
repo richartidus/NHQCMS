@@ -4,29 +4,17 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.NewDocument
 {
     /// <summary>
-    /// View model used on the NewWorkingPaper view.
+    /// Base view model containing logic common to all view models used in the generation of new documents
     /// </summary>
-    public class NewWorkingInformationPaperViewModel
+    public class NewDocumentViewModel
     {
         /// <summary>
-        /// The document number but without the document title (title is added client-side).
+        /// Variable behind property <see cref="Title"/>
         /// </summary>
-        [DisplayName("Document Number")]
-        public string DocumentNumberPrefix { get; set; }
-
-        /// <summary>
-        /// The display name of the group.
-        /// </summary>
-        public string GroupName { get; set; }
-
-        /// <summary>
-        /// The ID number of the group.
-        /// </summary>
-        [Required]
-        public int GroupId { get; set; }
+        private string m_title = string.Empty;
 
         /// <summary>
         /// The classification of the new working paper.
@@ -42,13 +30,12 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("Releasability")]
         public int? ReleasabilityId { get; set; }
 
-        private string m_title = string.Empty;
-
         /// <summary>
         /// The Title of the new working paper.
         /// </summary>
         [Required]
-        public string Title {
+        public string Title
+        {
             get
             {
                 return m_title;
@@ -90,11 +77,10 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Constructor
         /// </summary>
-        public NewWorkingInformationPaperViewModel()
+        protected NewDocumentViewModel()
         {
             //Start create template as true.
             CreateTemplate = true;
-
             OriginatorsChoice = new ReleasabilityMembersViewModelModal();
         }
     }
