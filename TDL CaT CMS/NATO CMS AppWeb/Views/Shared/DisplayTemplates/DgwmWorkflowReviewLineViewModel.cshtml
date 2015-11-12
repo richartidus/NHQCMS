@@ -27,6 +27,10 @@
         {
             <i class="fa fa-search pull-right" style="color:blue"></i>
         }
+        @if (Model.ReviewLineState == DgwmWorkflowReviewLineState.Rejected)
+        {
+            <i class="fa fa-times pull-right" style="color: red"></i>
+        }
     </td>
     <td></td>
 </tr>

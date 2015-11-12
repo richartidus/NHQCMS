@@ -304,7 +304,28 @@ namespace Nato.Cms.App.Web.Controllers
                             domainModel.ProgressWorkflow();
                             GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
                             break;
+
+                        case "Rejected":
+                            if (reviewLineId.HasValue)
+                            {
+                                var reviewLine = viewModel.ReviewLines.FirstOrDefault(rl => rl.ReviewLineID == reviewLineId.Value);
+                                if (reviewLine != null)
+                                {
+                                    domainModel.RegressWorkflow(reviewLineId.Value);
+                                    GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
+                                }
+                                else
+                                {
+                                    throw new AccessViolationException("Review Line is not part of the workflow in review.");
+
+                                }
+                            }
+                            break;
                     }
+                }
+                else
+                {
+                    throw new AccessViolationException("User is not the current reviewer.");
                 }
             }
         }
