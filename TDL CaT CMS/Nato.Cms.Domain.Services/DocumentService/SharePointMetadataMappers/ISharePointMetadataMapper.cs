@@ -1,6 +1,6 @@
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadata
+namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers
 {
     /// <summary>
     /// Interface that SharePoint metadata mappers must implement.

@@ -83,11 +83,11 @@
     <Compile Include="DocumentService\Enums\ChangeProposalExistingMultiLink.cs" />
     <Compile Include="DocumentService\Enums\ChangeProposalType.cs" />
     <Compile Include="DocumentService\IDocumentCreator.cs" />
-    <Compile Include="DocumentService\SharePointMetadata\ChangeProposalMetadataMapper.cs" />
-    <Compile Include="DocumentService\SharePointMetadata\ISharePointMetadataMapper.cs" />
-    <Compile Include="DocumentService\SharePointMetadata\BaseCapabilityTeamDocumentMetadataMapper.cs" />
-    <Compile Include="DocumentService\SharePointMetadata\SharePointMetadataMapperFactory.cs" />
-    <Compile Include="DocumentService\SharePointMetadata\WorkingPaperMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\ChangeProposalMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\ISharePointMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\BaseCapabilityTeamDocumentMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\SharePointMetadataMapperFactory.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\WorkingPaperMetadataMapper.cs" />
     <Compile Include="DocumentService\XDocumentExtensions.cs" />
     <Compile Include="PermissionService\DocumentPermissionService.cs" />
     <Compile Include="PermissionService\Exceptions\OriginatorPermissionException.cs" />

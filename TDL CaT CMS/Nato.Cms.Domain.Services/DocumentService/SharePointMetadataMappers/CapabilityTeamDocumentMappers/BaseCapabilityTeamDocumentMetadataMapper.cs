@@ -2,7 +2,7 @@ using System;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 
-namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadata
+namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.CapabilityTeamDocumentMappers
 {
     /// <summary>
     /// Base SharePoint mapper for content types that inherit the Document Revision content type.

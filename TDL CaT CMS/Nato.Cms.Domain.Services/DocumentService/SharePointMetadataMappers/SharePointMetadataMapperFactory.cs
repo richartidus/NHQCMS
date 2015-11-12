@@ -1,8 +1,9 @@
 using System;
+using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.CapabilityTeamDocumentMappers;
 using Nato.Cms.Models.Domain;
 using File = Microsoft.SharePoint.Client.File;
 
-namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadata
+namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers
 {
     /// <summary>
     /// Factory class that gets the correct SharePoint metadata mapper for a document type.
