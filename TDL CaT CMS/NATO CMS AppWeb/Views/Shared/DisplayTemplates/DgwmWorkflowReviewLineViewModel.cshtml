@@ -2,8 +2,12 @@
 @using Nato.Cms.App.Web.Helpers
 @using Nato.Cms.Models.Domain.Enums;
 @Html.HiddenFor(m => m.ReviewLineID)
-<tr>
-    @Html.HiddenFor(m => m.Order)
+
+@{
+    var className = Model.IsCurrentReviewLine ? "info" : "";
+}
+<tr class="@className">
+@Html.HiddenFor(m => m.Order)
     @Html.HiddenFor(m => m.ReviewLineState)
     @Html.HiddenFor(m => m.ReviewerID)
     @Html.HiddenFor(m => m.ReviewerType)
