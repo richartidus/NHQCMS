@@ -25,7 +25,7 @@ namespace Nato.Cms.Models.Domain
         /// Navigation property to accounts that belong to this group.
         /// </summary>
         public virtual ICollection<Account> Accounts { get; set; }
-   
+
         /// <summary>
         /// Member variable for the <see cref="Name"/> property
         /// </summary>
@@ -108,14 +108,14 @@ namespace Nato.Cms.Models.Domain
         /// Constructor
         /// </summary>
         /// <param name="name">Name of the group</param>
-        public Group(string name) : this(default(int), name) { }
+        protected Group(string name) : this(default(int), name) { }
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="id">Id of the object</param>
         /// <param name="name">Name of the group</param>
-        public Group(int id, string name)
+        protected Group(int id, string name)
             : base(id)
         {
             this.Name = name;
