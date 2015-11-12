@@ -490,20 +490,6 @@ namespace Nato.Cms.App.Web.Controllers
             return workflow;
         }
 
-        /// <summary>
-        /// Retrieve an open workflow, if it exists, from a document id
-        /// </summary>
-        /// <param name="documentId">Document Id to retrieve a workflow for</param>
-        /// <returns>Workflow object for the document id</returns>
-        private DgwmWorkflow GetWorkflowFromDocument(int documentId)
-        {
-            var workflow =
-                GetRepository<DgwmWorkflow>()
-                    .Get(w => w.Document.Id == documentId && w.State != DgwmWorkflowState.Closed)
-                    .FirstOrDefault();
-            return workflow;
-        }
-
 
         /// <summary>
         /// Return the default active reviewer - the first reviewer after the originator - id from a view model
