@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain
@@ -134,12 +135,23 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Additional checks that a derived class would need to make
+        /// Whether the user can edit the draft of this document
         /// </summary>
-        /// <param name="meetingToBeRaisedAt">Meeting revision is being raised at</param>
-        protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
+        /// <param name="user"></param>
+        /// <returns></returns>
+        public override bool UserCanWorkWithDrafts(User user)
         {
             throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Group document was submitted to
+        /// </summary>
+        /// <returns></returns>
+        public override CapabilityTeam SubmittedTo()
+        {
+            throw new NotImplementedException();
+            //return TargetSubstructure;
         }
     }
 }

@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// The document to work against.
         /// </summary>
-        private readonly Document m_document;
+        private readonly CapabilityTeamDocument m_document;
 
         /// <summary>
         /// Unit of Work to use for data access.
@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         /// <param name="sharePointContext">Context to run SharePoint operations with.</param>
         /// <param name="logger">Logger to write log messages to.</param>
-        public DocumentRevisioner(Document document, UnitOfWork unitOfWork, ClientContext sharePointContext, ILogger logger)
+        public DocumentRevisioner(CapabilityTeamDocument document, UnitOfWork unitOfWork, ClientContext sharePointContext, ILogger logger)
         {
             m_document = document;
             m_unitOfWork = unitOfWork;
