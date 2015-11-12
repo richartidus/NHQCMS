@@ -124,14 +124,14 @@ namespace Nato.Cms.Domain.Services.DGWM
             if (reviewLine != null)
             {
                 reviewLine.ReviewLineState = DgwmWorkflowReviewLineState.Reviewing;
-                Notify();
+                NotifyReviewerAndOriginator();
             }
         }
 
         /// <summary>
         /// Notify appropriate users of the system that activity has occurred
         /// </summary>
-        private void Notify()
+        private void NotifyReviewerAndOriginator()
         {
             // Get the originator of the document
             // Get the current reviewer of the document
