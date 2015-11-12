@@ -123,6 +123,7 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="MeetingManagement\BoldItem.cs" />
+    <Compile Include="NhqGroup.cs" />
     <Compile Include="Paper.cs" />
     <Compile Include="AgendaMeetingDocument.cs" />
     <Compile Include="Interfaces\IAgendaModel.cs" />
