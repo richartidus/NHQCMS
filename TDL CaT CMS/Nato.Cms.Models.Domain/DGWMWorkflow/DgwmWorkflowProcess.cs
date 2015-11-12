@@ -111,8 +111,16 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
             }
         }
 
+        /// <summary>
+        /// Notify appropriate users of the system that activity has occurred
+        /// </summary>
         private void Notify()
         {
+            // Get the originator of the document
+            // Get the current reviewer of the document
+            // Send email to the originator stating that the workflow has new activity
+            // Send an email to the current reviewer that they are now reviewing the document
+
             m_mailHandler.NewMailMessageFromSystem("");
         }
 
