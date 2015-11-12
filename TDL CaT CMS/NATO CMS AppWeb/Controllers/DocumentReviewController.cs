@@ -91,8 +91,8 @@ namespace Nato.Cms.App.Web.Controllers
 
 
                 var document = GetRepository<ImsDocument>().Get(id);
-                    var workflow = GetWorkflowFromDocument(document.Id);
-                    if (workflow == null)
+                var workflow = GetWorkflowFromDocument(document.Id);
+                if (workflow == null)
                     {
                         var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser);
                         GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
@@ -103,9 +103,9 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                     else
                     {
-                        var workflowProcess = new DgwmWorkflowProcess(workflow);
-                        var returnAction = GetWorkflowAction(workflowProcess);
-                        returnResult = returnAction;
+                    var workflowProcess = new DgwmWorkflowProcess(workflow);
+                    var returnAction = GetWorkflowAction(workflowProcess);
+                    returnResult = returnAction;
                     }
             }
             catch (EntityNotFoundException ex)
@@ -474,6 +474,20 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var workflow = GetRepository<DgwmWorkflow>().Get(w => w.Id == workflowId).FirstOrDefault();
             return workflow != null && workflow.State == state;
+        }
+
+        /// <summary>
+        /// Retrieve an open workflow, if it exists, from a document id
+        /// </summary>
+        /// <param name="documentId">Document Id to retrieve a workflow for</param>
+        /// <returns>Workflow object for the document id</returns>
+        private DgwmWorkflow GetWorkflowFromDocument(int documentId)
+        {
+            var workflow =
+                GetRepository<DgwmWorkflow>()
+                    .Get(w => w.Document.Id == documentId && w.State != DgwmWorkflowState.Closed)
+                    .FirstOrDefault();
+            return workflow;
         }
 
         /// <summary>
