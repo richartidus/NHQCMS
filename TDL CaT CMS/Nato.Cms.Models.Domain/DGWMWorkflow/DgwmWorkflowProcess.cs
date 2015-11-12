@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Common.Mail;
 
 namespace Nato.Cms.Models.Domain.DGWMWorkflow
 {
@@ -17,7 +18,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// </summary>
         /// <param name="document">Document to start the review process for</param>
         /// <param name="originatorUser">User to be the originator of the document</param>
-        public DgwmWorkflowProcess(ImsDocument document, User originatorUser)
+        public DgwmWorkflowProcess(ImsDocument document, User originatorUser, IMailHandler mailHandler)
         {
             if (document == null)
             {
