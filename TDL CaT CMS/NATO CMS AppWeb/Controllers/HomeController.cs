@@ -85,7 +85,6 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireSuperUser]
         public ActionResult Edit(HomeGroupViewModel model)
         {
-            var homeGroupRepo = GetRepository<HomeGroupModel>();
             var homeLinksRepo = GetRepository<HomeGroupLinkModel>();
             if (ModelState.IsValid)
             {
