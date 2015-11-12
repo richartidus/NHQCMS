@@ -117,6 +117,7 @@
     <Compile Include="GlobalPermission.cs" />
     <Compile Include="ImsDocument.cs" />
     <Compile Include="ImsDocumentType.cs" />
+    <Compile Include="ImsRevision.cs" />
     <Compile Include="Interfaces\IMovementRecordDLCPWriter.cs" />
     <Compile Include="Interfaces\IMovementRecordSubmissionWriter.cs" />
     <Compile Include="AgendaReleasability.cs">
