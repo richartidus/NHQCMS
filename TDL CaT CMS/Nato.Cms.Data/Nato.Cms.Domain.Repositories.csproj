@@ -771,6 +771,10 @@
     <Compile Include="Migrations\201511111341161_AddAc322Table.Designer.cs">
       <DependentUpon>201511111341161_AddAc322Table.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511120908416_MakeEndDateOfSilenceOrCommentNullable.cs" />
+    <Compile Include="Migrations\201511120908416_MakeEndDateOfSilenceOrCommentNullable.Designer.cs">
+      <DependentUpon>201511120908416_MakeEndDateOfSilenceOrCommentNullable.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1502,6 +1506,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511111341161_AddAc322Table.resx">
       <DependentUpon>201511111341161_AddAc322Table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511120908416_MakeEndDateOfSilenceOrCommentNullable.resx">
+      <DependentUpon>201511120908416_MakeEndDateOfSilenceOrCommentNullable.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
