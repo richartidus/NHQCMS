@@ -41,6 +41,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         public DgwmWorkflowProcessViewModel ToViewModel(DgwmWorkflowProcess domainModel, bool isEditing, bool isActiveReviewer)
         {
             var converter = new DgwmWorkflowReviewLineConverter(m_unitOfWork);
+
             var viewModel = new DgwmWorkflowProcessViewModel()
             {
                 WorkFlowId = domainModel.Workflow.Id,
@@ -49,9 +50,28 @@ namespace Nato.Cms.App.Web.Models.Converters
                 IsActiveReviewer = isActiveReviewer,
                 State = domainModel.Workflow.State
             };
+            var currentViewLine = domainModel.GetCurrentViewLine();
+            var returnReviewers = viewModel.ReviewLines
+                .Where(rl => currentViewLine != null && rl.Order < currentViewLine.Order)
+                .Select(rl => new
+                {
+                    FullName = string.Format("{0}, {1}", rl.ReviewerName, rl.ReviewerType),
+                    Id = rl.ReviewLineID
+                });
+            viewModel.ReturnReviewers = new SelectList(returnReviewers.OrderBy(u => u.FullName),"Id","FullName");
 
+            // Assign current review line
+            foreach (var reviewLine in viewModel.ReviewLines)
+            {
+                if (currentViewLine != null && reviewLine.ReviewLineID == currentViewLine.Id)
+                {
+                    reviewLine.IsCurrentReviewLine = true;
+                }
+            }
             return viewModel;
         }
+
+ 
 
         /// <summary>
         /// Convert the view model to the domain model

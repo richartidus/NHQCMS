@@ -80,7 +80,7 @@
                     <div class="form-group" id="rejectedPanel" hidden>
                         <label for="rejectReviewers" class="control-label col-sm-4">Select Reviewer:</label>
                         <div class="col-sm-8">
-                            @Html.DropDownList("rejectionReviewers", new SelectList(dropDownListOptions), new { @class = "form-control", @id = "rejectionReviewers" })
+                            @Html.DropDownListFor(m => Model.ReturnReviewers, Model.ReturnReviewers, string.Empty, new { @class = "form-control", @id = "rejectionReviewers" })
                         </div>
                     </div>
 
