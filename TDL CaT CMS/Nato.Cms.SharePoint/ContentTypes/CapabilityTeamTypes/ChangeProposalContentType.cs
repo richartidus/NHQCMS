@@ -19,7 +19,6 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
         /// </summary>
         public string ConfigurationItemVersion
         {
-            get { return (string)ListItemAllFields["ConfigurationItemVersion"]; }
             set { ListItemAllFields["ConfigurationItemVersion"] = value; }
         }
 
@@ -28,7 +27,6 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
         /// </summary>
         public bool CoordinatedImplementation
         {
-            get { return (bool)ListItemAllFields["CoordinatedImplementation"]; }
             set { ListItemAllFields["CoordinatedImplementation"] = value; }
         }
 
@@ -37,7 +35,6 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
         /// </summary>
         public DateTime NatoEffectiveDate
         {
-            get { return DateTime.Parse((string)ListItemAllFields["NatoEffectiveDate"]); }
             set { ListItemAllFields["NatoEffectiveDate"] = value.ToString("u"); }
         }
 
@@ -46,7 +43,6 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
         /// </summary>
         public string NationalCode
         {
-            get { return (string)ListItemAllFields["NationalCode"]; }
             set { ListItemAllFields["NationalCode"] = value; }
         }
 

@@ -28,7 +28,6 @@ namespace Nato.Cms.SharePoint.ContentTypes
         /// The title of the document (not the file name).
         /// </summary>
         public string Title {
-            get { return (string)ListItemAllFields["Title"]; }
             set { ListItemAllFields["Title"] = value; }
         }
 

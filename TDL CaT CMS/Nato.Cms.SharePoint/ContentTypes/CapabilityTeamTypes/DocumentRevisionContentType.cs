@@ -12,7 +12,6 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
         /// The classification of the file.
         /// </summary>
         public string Classification {
-            get { return (string)ListItemAllFields["Classification"]; }
             set { ListItemAllFields["Classification"] = value; }
         }
 
@@ -20,7 +19,6 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
         /// The releasability of the file.
         /// </summary>
         public string Releasability {
-            get { return (string) ListItemAllFields["Releasability"]; }
             set { ListItemAllFields["Releasability"] = value; }
         }
 
@@ -29,7 +27,6 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
         /// </summary>
         public DateTime DocumentDate
         {
-            get { return DateTime.Parse((string)ListItemAllFields["DocumentDate"]); }
             set { ListItemAllFields["DocumentDate"] = value.ToString("u"); }
         }
 
@@ -37,7 +34,6 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
         /// The document number of the file.
         /// </summary>
         public string DocumentNumber {
-            get { return (string) ListItemAllFields["DocumentNumber"]; }
             set { ListItemAllFields["DocumentNumber"] = value; }
         }
 
@@ -45,7 +41,6 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
         /// The number (not database ID) of the meeting the file was raised against.
         /// </summary>
         public int Meeting {
-            get { return (int) ListItemAllFields["Meeting"]; }
             set { ListItemAllFields["Meeting"] = value; }
         }
 
@@ -53,7 +48,6 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
         /// The number of the revision the file is for.
         /// </summary>
         public int Revision {
-            get { return (int) ListItemAllFields["Revision"]; }
             set { ListItemAllFields["Revision"] = value; }
         }
 
@@ -61,7 +55,6 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
         /// The abbreviation of the originator of the file.
         /// </summary>
         public string Originator {
-            get { return (string) ListItemAllFields["Originator"]; }
             set { ListItemAllFields["Originator"] = value; }
         }
 
@@ -69,7 +62,6 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
         /// The abbreviation of the group that the file is raised against.
         /// </summary>
         public string Group {
-            get { return (string) ListItemAllFields["DocumentGroup"]; }
             set { ListItemAllFields["DocumentGroup"] = value; }
         }
 
