@@ -289,7 +289,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The Manage view with an updated list of review lines</returns>
         [ValidateAntiForgeryToken]
         [HttpPost]
-        public void Vote(DgwmWorkflowProcessViewModel viewModel, string decision)
+        public void Vote(DgwmWorkflowProcessViewModel viewModel, string decision, int? reviewLineId)
         {
             var domainModel = ConvertToDomainProcessModel(viewModel);
             var currentLine = domainModel.GetCurrentViewLine();
@@ -304,7 +304,28 @@ namespace Nato.Cms.App.Web.Controllers
                             domainModel.ProgressWorkflow();
                             GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
                             break;
+
+                        case "Rejected":
+                            if (reviewLineId.HasValue)
+                            {
+                                var reviewLine = viewModel.ReviewLines.FirstOrDefault(rl => rl.ReviewLineID == reviewLineId.Value);
+                                if (reviewLine != null)
+                                {
+                                    domainModel.RegressWorkflow(reviewLineId.Value);
+                                    GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
+                                }
+                                else
+                                {
+                                    throw new AccessViolationException("Review Line is not part of the workflow in review.");
+
+                                }
+                            }
+                            break;
                     }
+                }
+                else
+                {
+                    throw new AccessViolationException("User is not the current reviewer.");
                 }
             }
         }

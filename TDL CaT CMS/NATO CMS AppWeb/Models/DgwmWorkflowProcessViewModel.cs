@@ -44,5 +44,10 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
        public List<int> EditableReviewLines { get; set; }
 
+       /// <summary>
+       /// A select list of the reviewers that a rejected document can be sent to
+       /// </summary>
+       public SelectList ReturnReviewers { get; set; }
+
     }
 }
