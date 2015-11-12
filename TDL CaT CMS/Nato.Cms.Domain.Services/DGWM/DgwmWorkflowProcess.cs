@@ -66,6 +66,7 @@ namespace Nato.Cms.Domain.Services.DGWM
         public void CloseWorkflow()
         {
             ChangeState(DgwmWorkflowState.Closed);
+            SendEmailAndNotification("The review workflow has finished and is now closed", Workflow.GetOriginatorUser());
         }
 
         /// <summary>
