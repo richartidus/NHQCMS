@@ -130,7 +130,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var informationPaperType =
                 GetRepository<PaperDocumentType>().GetInformationPaperType();
 
-            return GenerateNewPaper(informationPaperType, newDocumentDetails, sharePointContext, CapabilityTeamContentTypes.InformationPaper.CONTENT_TYPE_ID);
+            return GenerateNewPaper(informationPaperType, newDocumentDetails, sharePointContext, CapabilityTeamContentTypes.InformationPaperContentType.CONTENT_TYPE_ID);
         }
 
         private Paper BuildDomainModel(PaperDocumentType paperType)
@@ -477,7 +477,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             return GenerateNewCommentSheet(commentSheetType, changeProposal,
                 raisingUser, classification, releasability,
-                sharePointContext, CapabilityTeamContentTypes.CommentSheet.CONTENT_TYPE_ID);
+                sharePointContext, CapabilityTeamContentTypes.CommentSheetContentType.CONTENT_TYPE_ID);
         }
 
         /// <summary>
@@ -533,7 +533,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             return GenerateNewMultiLinkCommentSheet(commentSheetType, multiGroupBase,
                 raisingUser, classification, releasability,
-                sharePointContext, CapabilityTeamContentTypes.CommentSheet.CONTENT_TYPE_ID);
+                sharePointContext, CapabilityTeamContentTypes.CommentSheetContentType.CONTENT_TYPE_ID);
         }
 
         /// <summary>

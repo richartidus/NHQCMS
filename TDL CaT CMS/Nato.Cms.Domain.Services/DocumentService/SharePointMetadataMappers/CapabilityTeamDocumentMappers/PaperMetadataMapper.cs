@@ -7,14 +7,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Cap
     /// <summary>
     /// Maps metadata between Working Paper document revisions and the stored file within SharePoint.
     /// </summary>
-    class WorkingPaperMetadataMapper : BaseCapabilityTeamDocumentMetadataMapper<WorkingPaperContentType>
+    class PaperMetadataMapper<T> : BaseCapabilityTeamDocumentMetadataMapper<T> where T : DocumentRevisionContentType
     {
         /// <summary>
         /// Creates a mapper for the passed SharePoint file.
         /// </summary>
         /// <param name="sharePointFile">The SharePoint file to update the metadata of.</param>
-        public WorkingPaperMetadataMapper(File sharePointFile)
-            : base(new WorkingPaperContentType(sharePointFile)) { }
+        public PaperMetadataMapper(T contentType)
+            : base(contentType) { }
 
         /// <summary>
         /// Updates metadata that is not included in the base mapper.

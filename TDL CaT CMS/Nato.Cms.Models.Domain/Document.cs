@@ -336,22 +336,22 @@ namespace Nato.Cms.Models.Domain
                         contentType = CapabilityTeamContentTypes.ChangeProposalContentType.CONTENT_TYPE_ID;
                         break;
                     case "Information Paper":
-                        contentType = CapabilityTeamContentTypes.InformationPaper.CONTENT_TYPE_ID;
+                        contentType = CapabilityTeamContentTypes.InformationPaperContentType.CONTENT_TYPE_ID;
                         break;
                     case "Working Paper":
                         contentType = CapabilityTeamContentTypes.WorkingPaperContentType.CONTENT_TYPE_ID;
                         break;
                     case "Comment Sheet":
-                        contentType = CapabilityTeamContentTypes.CommentSheet.CONTENT_TYPE_ID;
+                        contentType = CapabilityTeamContentTypes.CommentSheetContentType.CONTENT_TYPE_ID;
                         break;
                     case "Document":
-                        contentType = CapabilityTeamContentTypes.DocumentPaper.CONTENT_TYPE_ID;
+                        contentType = CapabilityTeamContentTypes.DocumentPaperContentType.CONTENT_TYPE_ID;
                         break;
                     case "Presentation":
-                        contentType = CapabilityTeamContentTypes.Presentation.CONTENT_TYPE_ID;
+                        contentType = CapabilityTeamContentTypes.PresentationContentType.CONTENT_TYPE_ID;
                         break;
                     case "Note":
-                        contentType = CapabilityTeamContentTypes.NoteDocument.CONTENT_TYPE_ID;
+                        contentType = CapabilityTeamContentTypes.NoteDocumentContentType.CONTENT_TYPE_ID;
                         break;
                     default:
                         throw new NotImplementedException("The document's type does not have an associated SharePoint content type.");

@@ -1,6 +1,7 @@
 using System;
 using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.CapabilityTeamDocumentMappers;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers
@@ -23,7 +24,28 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers
             switch (type.Name)
             {
                 case "Working Paper":
-                    mapper = new WorkingPaperMetadataMapper(sharePointFile);
+                    mapper = new PaperMetadataMapper<WorkingPaperContentType>(
+                        new WorkingPaperContentType(sharePointFile));
+                    break;
+                case "Information Paper":
+                    mapper = new PaperMetadataMapper<InformationPaperContentType>(
+                        new InformationPaperContentType(sharePointFile));
+                    break;
+                case "Comment Sheet":
+                    mapper = new PaperMetadataMapper<CommentSheetContentType>(
+                        new CommentSheetContentType(sharePointFile));
+                    break;
+                case "Document":
+                    mapper = new PaperMetadataMapper<DocumentPaperContentType>(
+                        new DocumentPaperContentType(sharePointFile));
+                    break;
+                case "Note":
+                    mapper = new PaperMetadataMapper<NoteDocumentContentType>(
+                        new NoteDocumentContentType(sharePointFile));
+                    break;
+                case "Presentation":
+                    mapper = new PaperMetadataMapper<PresentationContentType>(
+                        new PresentationContentType(sharePointFile));
                     break;
                 case "Change Proposal":
                     mapper = new ChangeProposalMetadataMapper(sharePointFile);
