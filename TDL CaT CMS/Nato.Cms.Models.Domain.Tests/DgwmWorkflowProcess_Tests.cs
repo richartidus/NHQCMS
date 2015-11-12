@@ -14,6 +14,18 @@ namespace Nato.Cms.Models.Domain.Tests
     public class DgwmWorkflowProcessTests
     {
         /// <summary>
+        /// Retrieve a new document object, containing the id provided
+        /// </summary>
+        /// <param name="id">Id provided for the new document</param>
+        /// <returns>A new document object, containing the id provided</returns>
+        private ImsDocument GetDocument(int id)
+        {
+            var newDocument = new ImsDocument("FFFF", new Nation("Test nation", 3), new PaperDocumentType("Test document", true), id);
+
+            return newDocument;
+        }
+
+        /// <summary>
         /// Test that providing a null object to the constructor throws an argument null exception
         /// </summary>
         [TestMethod]
@@ -69,16 +81,6 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
 
-        /// <summary>
-        /// Retrieve a new document object, containing the id provided
-        /// </summary>
-        /// <param name="id">Id provided for the new document</param>
-        /// <returns>A new document object, containing the id provided</returns>
-        private ImsDocument GetDocument(int id)
-        {
-            var newDocument = new ImsDocument("FFFF",new Nation("Test nation",3), new PaperDocumentType("Test document", true), id);
-            return newDocument;
 
-        }
     }
 }
