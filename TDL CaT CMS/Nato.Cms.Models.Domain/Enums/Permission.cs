@@ -285,10 +285,40 @@ namespace Nato.Cms.Models.Domain.Enums
 
         #region
         /// <summary>
-        /// DGWM: Create AC322 Document
+        /// DGWM: Create DGWM Document
         /// </summary>
-        [Display(Name="DGWM: Create AC322 Document")]
-        CreateAc322Document =1100,
+        [Display(Name = "DGWM: Create Document")]
+        CreateDgwmDocument = 1100,
+
+        /// <summary>
+        /// DGWM: View Published document Metadata
+        /// </summary>
+        [Display(Name = "DGWM: View Published DGWM Document Metadata")]
+        ViewPublishedDgwmDocumentMetadata = 1101,
+
+        /// <summary>
+        /// DGWM: Create New DGWM Document Revision
+        /// </summary>
+        [Display(Name = "DGWM: New DGWM Document Revision")]
+        NewDgwmDocumentRevision = 1102,
+
+        /// <summary>
+        /// DGWM: Check in/out DGWM Document Draft
+        /// </summary>
+        [Display(Name = "DGWM: Check out/in draft DGWM document")]
+        CheckOutInDgwmDraft = 1103,
+
+        /// <summary>
+        /// DGWM: View Draft DGWM Document
+        /// </summary>
+        [Display(Name = "DGWM: View Draft DGWM Document")]
+        ViewDgwmDraft = 1104,
+
+        /// <summary>
+        /// DGWM: View Published DGWM Document Revision
+        /// </summary>
+        [Display(Name = "DGWM: View Published DGWM Document Revision")]
+        ViewPublishedDgwmDocumentRevision = 1105,
 
         #endregion
 

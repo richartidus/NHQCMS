@@ -80,7 +80,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             {
                 ViewName = "_NewAc322Partial",
                 Model = GetNewAc322DocumentviewModel(),
-                Permission = Permission.CreateAc322Document
+                Permission = Permission.CreateDgwmDocument
             };
         }
 

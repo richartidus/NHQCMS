@@ -8,7 +8,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a document produced by the NATO Head quarters staff
     /// </summary>
-    public class ImsDocument : Document
+    public abstract class ImsDocument : Document
     {
 
         /// <summary>
@@ -37,6 +37,11 @@ namespace Nato.Cms.Models.Domain
         public virtual User OriginatingUser { get; private set; }
 
         /// <summary>
+        /// Addressee of the document
+        /// </summary>
+        public string Addressee { get; set; }
+
+        /// <summary>
         /// EF constructor
         /// </summary>
         protected ImsDocument()
@@ -61,70 +66,6 @@ namespace Nato.Cms.Models.Domain
             OriginatingUser = originatingUser;
         }
 
-        #region Permissions
-        /// <summary>
-        /// The permission required to view metadata of the document.
-        /// </summary>
-        public override Permission ViewPublishedMetadataPermission
-        {
-            get { throw new NotImplementedException(); }
-        }
-
-        /// <summary>
-        /// Addressee of the document
-        /// </summary>
-        public string Addressee { get; set; }
-
-        /// <summary>
-        /// The permission required to create a new revision.
-        /// </summary>
-        public override Permission NewRevisionPermission
-        {
-            get { throw new NotImplementedException(); }
-        }
-
-        /// <summary>
-        /// The permission required to check out/in a draft revision.
-        /// </summary>
-        public override Permission CheckOutInDraftPermission
-        {
-            get { throw new NotImplementedException(); }
-        }
-
-        /// <summary>
-        /// The permission required to view draft documents.
-        /// </summary>
-        public override Permission ViewDraftPermission
-        {
-            get { throw new NotImplementedException(); }
-        }
-
-        /// <summary>
-        /// The permission required to view published revisions.
-        /// </summary>
-        public override Permission ViewPublishedRevisionPermission
-        {
-            get { throw new NotImplementedException(); }
-        }
-
-        /// <summary>
-        /// The permission required to request that a draft be published.
-        /// </summary>
-        public override Permission RequestPublishPermission
-        {
-            get { throw new NotImplementedException(); }
-        }
-
-        /// <summary>
-        /// The permission required to publish or reject a draft revision.
-        /// </summary>
-        public override Permission PublishRejectPermission
-        {
-            get { throw new NotImplementedException(); }
-        }
-
-        #endregion
-
         /// <summary>
         /// Factory method that creates a new revision of the document
         /// </summary>
@@ -148,7 +89,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns></returns>
         protected override string GetDocumentNumberForRevision(int revisionNumber)
         {
-            throw new NotImplementedException();
+            return DocumentNumberBase;
         }
 
         /// <summary>
@@ -158,7 +99,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns></returns>
         public override bool UserCanWorkWithDrafts(User user)
         {
-            throw new NotImplementedException();
+            return user.Id == OriginatingUser.Id;
         }
 
         /// <summary>
@@ -167,8 +108,66 @@ namespace Nato.Cms.Models.Domain
         /// <returns></returns>
         public override Group SubmittedTo()
         {
-            throw new NotImplementedException();
-            //return TargetSubstructure;
+            return TargetSubstructure;
         }
+
+        #region Permissions
+        /// <summary>
+        /// The permission required to view metadata of the document.
+        /// </summary>
+        public override Permission ViewPublishedMetadataPermission
+        {
+            get { return Permission.ViewPublishedDgwmDocumentMetadata; }
+        }
+
+        /// <summary>
+        /// The permission required to create a new revision.
+        /// </summary>
+        public override Permission NewRevisionPermission
+        {
+            get { return Permission.NewDgwmDocumentRevision; }
+        }
+
+        /// <summary>
+        /// The permission required to check out/in a draft revision.
+        /// </summary>
+        public override Permission CheckOutInDraftPermission
+        {
+            get { return Permission.CheckOutInDgwmDraft; }
+        }
+
+        /// <summary>
+        /// The permission required to view draft documents.
+        /// </summary>
+        public override Permission ViewDraftPermission
+        {
+            get { return Permission.ViewDgwmDraft; }
+        }
+
+        /// <summary>
+        /// The permission required to view published revisions.
+        /// </summary>
+        public override Permission ViewPublishedRevisionPermission
+        {
+            get { return Permission.ViewPublishedDgwmDocumentRevision; }
+        }
+
+        /// <summary>
+        /// The permission required to request that a draft be published.
+        /// </summary>
+        public override Permission RequestPublishPermission
+        {
+            get { throw new NotSupportedException("DGWM Documents don't support this permission"); }
+        }
+
+        /// <summary>
+        /// The permission required to publish or reject a draft revision.
+        /// </summary>
+        public override Permission PublishRejectPermission
+        {
+            get { throw new NotSupportedException("DGWM Documents don't support this permission"); }
+        }
+
+        #endregion
     }
 }
