@@ -68,8 +68,8 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                ViewData["ErrorTitle"] = "Error";
-                ViewData["ErrorMessage"] = "Error occurred retrieving workflow for the document.";
+                ViewData["ErrorTitle"] = "Workflow Not Found";
+                ViewData["ErrorMessage"] = "The requested workflow could not be found or does not exist.";
                 returnResult = View("ErrorAlert");
             }
 
@@ -85,34 +85,34 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Start(int id)
         {
             var returnResult = default(ActionResult);
+
             try
             {
+
+
                 var document = GetRepository<ImsDocument>().Get(id);
-                if (!DocumentIsInState(document.Id, DgwmWorkflowState.Starting))
-                {
-                    var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser);
-                    GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
-                    newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
-                    GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
+                    var workflow = GetWorkflowFromDocument(document.Id);
+                    if (workflow == null)
+                    {
+                        var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser);
+                        GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
+                        newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
+                        GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
 
-                    returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
-                }
-                else
-                {
-                    var workflowId =
-                        GetRepository<DgwmWorkflow>()
-                            .Get(w => w.Document.Id == document.Id && w.State == DgwmWorkflowState.UnderReview)
-                            .FirstOrDefault()
-                            .Id;
-                    returnResult = RedirectToAction("Manage", new { id = workflowId });
-                }
-
+                        returnResult = RedirectToAction("ConfirmReviewLines", new {id = newWorkflow.Workflow.Id});
+                    }
+                    else
+                    {
+                        var workflowProcess = new DgwmWorkflowProcess(workflow);
+                        var returnAction = GetWorkflowAction(workflowProcess);
+                        returnResult = returnAction;
+                    }
             }
-            catch (EntityNotFoundException)
+            catch (EntityNotFoundException ex)
             {
-                ViewData["ErrorTitle"] = "Document Not Found";
-                ViewData["ErrorMessage"] = "The requested document could not be found or does not exist.";
-                returnResult = View("ErrorAlert");
+                    ViewData["ErrorTitle"] = "Document Not Found";
+                    ViewData["ErrorMessage"] = "The requested document could not be found or does not exist.";
+                    returnResult = View("ErrorAlert");
             }
 
             return returnResult;
@@ -127,18 +127,28 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult ConfirmReviewLines(int id)
         {
             var returnResult = default(ActionResult);
-            var workflowProcess = GetWorkflowProcess(id);
-            var documentIsInState = DocumentIsInState(workflowProcess.Workflow.Document.Id,
-                DgwmWorkflowState.ConfirmingLines);
+            try
+            {
+                var workflowProcess = GetWorkflowProcess(id);
+                var documentIsInState = WorkflowIsInState(workflowProcess.Workflow.Id,
+                    DgwmWorkflowState.ConfirmingLines);
 
-            if (documentIsInState)
-            {
-                var viewModel = ConvertToProcessViewModel(workflowProcess, true, true);
-                returnResult = View(viewModel);
+                if (documentIsInState)
+                {
+                    var viewModel = ConvertToProcessViewModel(workflowProcess, true, true);
+                    returnResult = View(viewModel);
+                }
+                else
+                {
+                    returnResult = GetWorkflowAction(workflowProcess);
+                }
+                return returnResult;
             }
-            else
+            catch (EntityNotFoundException)
             {
-                returnResult = GetWorkflowAction(workflowProcess);
+                ViewData["ErrorTitle"] = "Workflow Not Found";
+                ViewData["ErrorMessage"] = "The requested workflow could not be found or does not exist.";
+                returnResult = View("ErrorAlert");
             }
             return returnResult;
         }
@@ -176,9 +186,9 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var workflowProcess = GetWorkflowProcess(id);
-                var documentIsInState = DocumentIsInState(workflowProcess.Workflow.Document.Id,
+                var workflowIsInState = WorkflowIsInState(workflowProcess.Workflow.Id,
                 DgwmWorkflowState.UnderReview);
-                if (documentIsInState)
+                if (workflowIsInState)
                 {
                     var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
                     if (viewModel.EditableReviewLines.Count == 0)
@@ -267,7 +277,7 @@ namespace Nato.Cms.App.Web.Controllers
                     domainModel.AssignActiveReviewer(defaultActiveReviewerId.Value); ///Assigns next active reviewer
                     repo.Save(domainModel.Workflow);
                     transaction.Commit();
-                    returnResult = RedirectToAction("Manage", new {@id = viewModel.WorkFlowId});
+                    returnResult = RedirectToAction("Manage", new { @id = viewModel.WorkFlowId });
                 }
                 catch (EntityException ex)
                 {
@@ -404,7 +414,7 @@ namespace Nato.Cms.App.Web.Controllers
                         }
                     }
                 }
-            
+
             return reviewLines;
         }
 
@@ -455,16 +465,31 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Return a boolean value as to whether a document is in a specific state
+        /// Return a boolean value as to whether a workflow is in a specific state
         /// </summary>
-        /// <param name="documentId">Document Id to process whether or not has a workflow that is in a specific state closed</param>
-        /// <param name="state">State to determine whether the document is in</param>
-        /// <returns>Boolean value as to whether the document is in a specific state</returns>
-        private bool DocumentIsInState(int documentId, DgwmWorkflowState state)
+        /// <param name="workflowId">Document Id to process whether or not has a workflow that is in a specific state closed</param>
+        /// <param name="state">State to determine whether the workflow is in</param>
+        /// <returns>Boolean value as to whether the worfklow is in a specific state</returns>
+        private bool WorkflowIsInState(int workflowId, DgwmWorkflowState state)
         {
-            var workflow = GetRepository<DgwmWorkflow>().Get(w => w.Document.Id == documentId).FirstOrDefault();
+            var workflow = GetRepository<DgwmWorkflow>().Get(w => w.Id == workflowId).FirstOrDefault();
             return workflow != null && workflow.State == state;
         }
+
+        /// <summary>
+        /// Retrieve an open workflow, if it exists, from a document id
+        /// </summary>
+        /// <param name="documentId">Document Id to retrieve a workflow for</param>
+        /// <returns>Workflow object for the document id</returns>
+        private DgwmWorkflow GetWorkflowFromDocument(int documentId)
+        {
+            var workflow =
+                GetRepository<DgwmWorkflow>()
+                    .Get(w => w.Document.Id == documentId && w.State != DgwmWorkflowState.Closed)
+                    .FirstOrDefault();
+            return workflow;
+        }
+
 
         /// <summary>
         /// Return the default active reviewer - the first reviewer after the originator - id from a view model
