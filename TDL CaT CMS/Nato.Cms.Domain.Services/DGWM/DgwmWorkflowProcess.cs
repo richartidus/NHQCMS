@@ -15,7 +15,10 @@ namespace Nato.Cms.Domain.Services.DGWM
     /// </summary>
     public class DgwmWorkflowProcess
     {
-        private IMailHandler m_mailHandler;
+        /// <summary>
+        /// Used for sending out notifications to users within the system
+        /// </summary>
+        private INotificationService m_notificationService;
 
         /// <summary>
         /// Creates a new workflow process and workflow object using the document provided
@@ -23,21 +26,38 @@ namespace Nato.Cms.Domain.Services.DGWM
         /// <param name="document">Document to start the review process for</param>
         /// <param name="originatorUser">User to be the originator of the document</param>
         /// <param name="mailHandler">From the controller, used to send mail to users within the system</param>
-        public DgwmWorkflowProcess(ImsDocument document, User originatorUser, IMailHandler mailHandler)
+        public DgwmWorkflowProcess(ImsDocument document, User originatorUser, INotificationService notificationService)
         {
-            m_mailHandler = mailHandler;
+            m_notificationService = notificationService;
 
             if (document == null)
-            {
                 throw new ArgumentNullException("document", "Document cannot be null.");
-            }
 
             if (document.Id == 0)
-            {
                 throw new ArgumentException("Document has not been saved.");
-            }
 
             Workflow = new DgwmWorkflow(document, originatorUser);
+        }
+
+        /// <summary>
+        /// Creates a new Workflow Process wrapper, providing it an existing workflow object
+        /// </summary>
+        /// <param name="workflow">Constructed workflow to build</param>
+        public DgwmWorkflowProcess(DgwmWorkflow workflow, INotificationService notificationService)
+            : this (workflow)
+        {
+            m_notificationService = notificationService;
+        }
+
+        /// <summary>
+        /// Creates a new Workflow Process wrapper, providing it an existing workflow object
+        /// </summary>
+        /// <param name="workflow">Constructed workflow to build</param>
+        public DgwmWorkflowProcess(DgwmWorkflow workflow)
+        {
+            if (workflow == null)
+                throw new ArgumentNullException("workflow", "Workflow cannot be null.");
+            Workflow = workflow;
         }
 
         /// <summary>
@@ -50,7 +70,7 @@ namespace Nato.Cms.Domain.Services.DGWM
         /// </summary>
         public void CloseWorkflow()
         {
-            throw  new NotImplementedException();
+            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -93,7 +113,7 @@ namespace Nato.Cms.Domain.Services.DGWM
         {
             var currentViewLine =
                 Workflow.ReviewerLines
-                    .FirstOrDefault(l => l.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing); 
+                    .FirstOrDefault(l => l.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing);
             return currentViewLine;
         }
 
@@ -123,7 +143,26 @@ namespace Nato.Cms.Domain.Services.DGWM
             // Send email to the originator stating that the workflow has new activity
             // Send an email to the current reviewer that they are now reviewing the document
 
-            m_mailHandler.NewMailMessageFromSystem("");
+            m_notificationService.SendNotification(
+                Workflow.GetOriginatorUser(),
+                Workflow.GetGroup(),
+                Notification.Categories.Action,
+                "New activity on document workflow",
+                "Manage",
+                "DocumentReview",
+                Workflow.Id
+                );
+
+            m_notificationService.SendNotification(
+                Workflow.GetCurrentReviewer(),
+                Workflow.GetGroup(),
+                Notification.Categories.Action,
+                "A document is ready for your approval",
+                "Manage",
+                "DocumentReview",
+                Workflow.Id
+                );
+
         }
 
         /// <summary>
@@ -165,7 +204,7 @@ namespace Nato.Cms.Domain.Services.DGWM
                 }
                 else
                 {
-                    throw new ArgumentException("Review Line does not exist.","reviewLineToDegressTo");
+                    throw new ArgumentException("Review Line does not exist.", "reviewLineToDegressTo");
                 }
             }
         }
@@ -182,21 +221,6 @@ namespace Nato.Cms.Domain.Services.DGWM
                 throw new ArgumentNullException("reviewLines", "A review line cannot be null.");
             }
             Workflow.ReviewerLines = dgwmWorkflowReviewLines.ToList();
-        }
-
-        /// <summary>
-        /// Creates a new Workflow Process wrapper, providing it an existing workflow object
-        /// </summary>
-        /// <param name="workflow">Constructed workflow to build</param>
-        public DgwmWorkflowProcess(DgwmWorkflow workflow)
-        {
-            if (workflow == null)
-            {
-                throw new ArgumentNullException("workflow", "Workflow cannot be null.");
-            }
-
-            Workflow = workflow;
-
         }
 
         /// <summary>

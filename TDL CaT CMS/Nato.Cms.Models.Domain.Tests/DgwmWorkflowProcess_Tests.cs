@@ -36,7 +36,7 @@ namespace Nato.Cms.Models.Domain.Tests
             try
             {
                 var doc = default(ImsDocument);
-                var workflow = new DgwmWorkflowProcess(doc, UserModels.GetValidUser(), It.IsAny<IMailHandler>());
+                var workflow = new DgwmWorkflowProcess(doc, UserModels.GetValidUser(), It.IsAny<INotificationService>());
                 Assert.Fail(); //If the test has got this far, the argument null exception was not thrown. Fail.
             }
             catch (ArgumentNullException ex)
@@ -55,7 +55,7 @@ namespace Nato.Cms.Models.Domain.Tests
             var document = GetDocument(666);
             try
             {
-                var workflowProcess = new DgwmWorkflowProcess(document, UserModels.GetValidUser(), It.IsAny<IMailHandler>());
+                var workflowProcess = new DgwmWorkflowProcess(document, UserModels.GetValidUser(), It.IsAny<INotificationService>());
                 var reviewLines = new List<DgwmWorkflowReviewLine>();
                 reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.DeputyDirector));
                 reviewLines.Add(null);
@@ -69,35 +69,17 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Test that providing ammended review lines copies them as expected
+        /// Test that providing amended review lines copies them as expected
         /// </summary>
         [TestMethod]
         public void TestAmmendReviewLines()
         {
             var document = GetDocument(666);
-            var workflowProcess = new DgwmWorkflowProcess(document, UserModels.GetValidUser(), It.IsAny<IMailHandler>());
+            var workflowProcess = new DgwmWorkflowProcess(document, UserModels.GetValidUser(), It.IsAny<INotificationService>());
             var reviewLines = new List<DgwmWorkflowReviewLine>();
             reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.DeputyDirector));
             workflowProcess.AmmendReviewerLines(reviewLines);
             CollectionAssert.AreEqual(reviewLines, workflowProcess.Workflow.ReviewerLines.ToList());
-        }
-
-        /// <summary>
-        /// When a Reviewer is made the active reviewer, a message should be sent to the Originator notifying them of this
-        /// </summary>
-        [TestMethod]
-        public void AssignActiveReviewer_SendsEmail_CheckNewMailMessageFromSystemIsCalled()
-        {
-            var methodWasCalled = false;
-            var mockMailHandler = new Mock<IMailHandler>();
-            mockMailHandler
-                .Setup(mailHandler => mailHandler.NewMailMessageFromSystem(It.IsAny<string>(), It.IsAny<string>()))
-                .Callback(() => methodWasCalled = true);
-            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser(), mockMailHandler.Object);
-
-            documentWorkflowProcess.AssignActiveReviewer(It.IsAny<int>());
-
-            Assert.IsTrue(methodWasCalled);
         }
 
         /// <summary>
@@ -111,7 +93,11 @@ namespace Nato.Cms.Models.Domain.Tests
             mockNotificationSerivce.Setup(notificationService => notificationService
                 .SendNotification(It.IsAny<User>(), It.IsAny<Group>(), Notification.Categories.Action, It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()))
                 .Callback(() => methodWasCalled = true);
+            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser(), mockNotificationSerivce.Object);
 
+            documentWorkflowProcess.AssignActiveReviewer(It.IsAny<int>());
+
+            Assert.IsTrue(methodWasCalled);
         }
     }
 }

@@ -34,6 +34,11 @@ namespace Nato.Cms.App.Web.Controllers
         private IMailHandler m_MailHandler;
 
         /// <summary>
+        /// Notification service for sending out notifications to users within the system
+        /// </summary>
+        private INotificationService m_notificationService;
+
+        /// <summary>
         /// Create a new instance of the DocumentReviewWorkflow controller.
         /// </summary>
         /// <param name="logger">Service to write log messages with</param>
@@ -49,6 +54,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork, membershipService, profileService)
         {
             m_MailHandler = mailHandler;
+            m_notificationService = notificationService;
         }
 
         /// <summary>
@@ -91,7 +97,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var document = GetRepository<ImsDocument>().Get(id);
                 if (!DocumentIsInState(document.Id, DgwmWorkflowState.Starting))
                 {
-                    var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser, m_MailHandler);
+                    var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser, m_notificationService);
                     GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
                     newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
                     GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
@@ -339,7 +345,7 @@ namespace Nato.Cms.App.Web.Controllers
         private DgwmWorkflowProcess GetWorkflowProcess(int workflowId)
         {
             var workflow = GetRepository<DgwmWorkflow>().Get(workflowId);
-            var workflowProcess = new DgwmWorkflowProcess(workflow);
+            var workflowProcess = new DgwmWorkflowProcess(workflow, m_notificationService);
             return workflowProcess;
         }
 

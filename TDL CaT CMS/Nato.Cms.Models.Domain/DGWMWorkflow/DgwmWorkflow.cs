@@ -146,5 +146,36 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
             ReviewerLines = reviewLines.OrderBy(line => line.Order).ToList();
         }
 
+        /// <summary>
+        /// Get the user who started the workflow
+        /// </summary>
+        /// <returns>Returns the user who started the workflow</returns>
+        public User GetOriginatorUser()
+        {
+            return ReviewerLines
+                .Where(line => line.ReviewerType == DgwmReviewerType.Originator)
+                .Select(originator => originator.Reviewer)
+                .FirstOrDefault();
+        }
+
+        /// <summary>
+        /// Get the current reviewer
+        /// </summary>
+        /// <returns>User who is pending action on a document</returns>
+        public User GetCurrentReviewer()
+        {
+            return ReviewerLines
+                .FirstOrDefault(line => line.ReviewLineState == DgwmWorkflowReviewLineState.PendingAction)
+                .Reviewer;
+        }
+
+        /// <summary>
+        /// Get the <see cref="Group"/> that the latest revision was submitted to
+        /// </summary>
+        /// <returns>Group of the latest revision</returns>
+        public Group GetGroup()
+        {
+            return Document.GetLatestRevision().Meeting.Group;
+        }
     }
 }
