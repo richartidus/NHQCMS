@@ -64,6 +64,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ContentTypes\CapabilityTeamTypes\ChangeProposalContentType.cs" />
+    <Compile Include="ContentTypes\DgwmTypes\ImsmDocumentContentType.cs" />
     <Compile Include="ContentTypes\DgwmTypes\Ac322ContentType.cs" />
     <Compile Include="ContentTypes\DgwmTypes\DgwmRevisionContentType.cs" />
     <Compile Include="ContentTypes\DocumentContentType.cs" />
