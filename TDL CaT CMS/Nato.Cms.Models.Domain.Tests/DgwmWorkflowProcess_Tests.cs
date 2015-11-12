@@ -34,7 +34,7 @@ namespace Nato.Cms.Models.Domain.Tests
             try
             {
                 var doc = default(ImsDocument);
-                var workflow = new DgwmWorkflowProcess(doc,UserModels.GetValidUser(), It.IsAny<IMailHandler>());
+                var workflow = new DgwmWorkflowProcess(doc, UserModels.GetValidUser(), It.IsAny<IMailHandler>());
                 Assert.Fail(); //If the test has got this far, the argument null exception was not thrown. Fail.
             }
             catch (ArgumentNullException ex)
@@ -49,7 +49,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void TestAmmendReviewLinesNullReviewLines()
         {
-            
+
             var document = GetDocument(666);
             try
             {
@@ -62,7 +62,7 @@ namespace Nato.Cms.Models.Domain.Tests
             }
             catch (ArgumentNullException ex)
             {
-               Assert.AreEqual("reviewLines", ex.ParamName);
+                Assert.AreEqual("reviewLines", ex.ParamName);
             }
         }
 
@@ -80,7 +80,23 @@ namespace Nato.Cms.Models.Domain.Tests
             CollectionAssert.AreEqual(reviewLines, workflowProcess.Workflow.ReviewerLines.ToList());
         }
 
+        /// <summary>
+        /// When a Reviewer is made the active reviewer, a message should be sent to the Originator notifying them of this
+        /// </summary>
+        [TestMethod]
+        public void AssignActiveReviewer_SendsEmailToOriginator_NotifyThatWorkflowHasProgressed()
+        {
+            var methodWasCalled = false;
+            var mockMailHandler = new Mock<IMailHandler>();
+            mockMailHandler
+                .Setup(mailHandler => mailHandler.NewMailMessageFromSystem(It.IsAny<string>(), It.IsAny<string>()))
+                .Callback(() => methodWasCalled = true);
+            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser(), mockMailHandler.Object);
 
+            documentWorkflowProcess.AssignActiveReviewer(It.IsAny<int>());
+
+            Assert.IsTrue(methodWasCalled);
+        }
 
     }
 }

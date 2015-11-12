@@ -13,13 +13,18 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
     /// </summary>
     public class DgwmWorkflowProcess
     {
+        private IMailHandler m_mailHandler;
+
         /// <summary>
         /// Creates a new workflow process and workflow object using the document provided
         /// </summary>
         /// <param name="document">Document to start the review process for</param>
         /// <param name="originatorUser">User to be the originator of the document</param>
+        /// <param name="mailHandler">From the controller, used to send mail to users within the system</param>
         public DgwmWorkflowProcess(ImsDocument document, User originatorUser, IMailHandler mailHandler)
         {
+            m_mailHandler = mailHandler;
+
             if (document == null)
             {
                 throw new ArgumentNullException("document", "Document cannot be null.");
@@ -97,12 +102,18 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         public void AssignActiveReviewer(int reviewLineId)
         {
             var reviewLine =
-                Workflow.ReviewerLines.Single(r => r.Id == reviewLineId);
+                Workflow.ReviewerLines.FirstOrDefault(r => r.Id == reviewLineId);
 
             if (reviewLine != null)
             {
                 reviewLine.ReviewLineState = DgwmWorkflowReviewLineState.Reviewing;
+                Notify();
             }
+        }
+
+        private void Notify()
+        {
+            m_mailHandler.NewMailMessageFromSystem("");
         }
 
         /// <summary>
