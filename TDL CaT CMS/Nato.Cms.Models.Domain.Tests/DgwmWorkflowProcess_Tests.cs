@@ -23,6 +23,13 @@ namespace Nato.Cms.Models.Domain.Tests
         private ImsDocument GetDocument(int id)
         {
             var newDocument = new ImsDocument("FFFF", new Nation("Test nation", 3), new PaperDocumentType("Test document", true), id);
+            var meeting = new Meeting(It.IsAny<int>(), DateTime.UtcNow, DateTime.UtcNow.AddDays(1), new CapabilityTeam("test"));
+
+            var revision = new Revision(It.IsAny<int>(), meeting, new Classification("test", true), new Releasability("Test Releasability"), It.IsAny<Document>(), It.IsAny<int>());
+
+            revision.SetToApproved(DateTime.UtcNow);
+
+            newDocument.Revisions.Add(revision);
 
             return newDocument;
         }

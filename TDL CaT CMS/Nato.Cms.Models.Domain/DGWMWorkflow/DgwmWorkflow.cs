@@ -165,7 +165,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         public User GetCurrentReviewer()
         {
             return ReviewerLines
-                .FirstOrDefault(line => line.ReviewLineState == DgwmWorkflowReviewLineState.PendingAction)
+                .FirstOrDefault(line => line.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
                 .Reviewer;
         }
 

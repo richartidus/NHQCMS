@@ -39,26 +39,21 @@ namespace Nato.Cms.Domain.Services.DGWM
             Workflow = new DgwmWorkflow(document, originatorUser);
         }
 
+ 
         /// <summary>
         /// Creates a new Workflow Process wrapper, providing it an existing workflow object
         /// </summary>
         /// <param name="workflow">Constructed workflow to build</param>
         public DgwmWorkflowProcess(DgwmWorkflow workflow, INotificationService notificationService)
-            : this (workflow)
-        {
-            m_notificationService = notificationService;
-        }
-
-        /// <summary>
-        /// Creates a new Workflow Process wrapper, providing it an existing workflow object
-        /// </summary>
-        /// <param name="workflow">Constructed workflow to build</param>
-        public DgwmWorkflowProcess(DgwmWorkflow workflow)
         {
             if (workflow == null)
                 throw new ArgumentNullException("workflow", "Workflow cannot be null.");
             Workflow = workflow;
+
+            m_notificationService = notificationService;
         }
+
+
 
         /// <summary>
         /// The workflow that is being used for the current document
@@ -143,26 +138,26 @@ namespace Nato.Cms.Domain.Services.DGWM
             // Send email to the originator stating that the workflow has new activity
             // Send an email to the current reviewer that they are now reviewing the document
 
+            SendEmailAndNotification("New activity on document workflow", Workflow.GetOriginatorUser());
+            SendEmailAndNotification("A document is ready for your approval", Workflow.GetCurrentReviewer());
+        }
+
+
+        /// <summary>
+        /// Email a user with a message
+        /// </summary>
+        /// <param name="message">Body of the email and notification</param>
+        private void SendEmailAndNotification(string message, User user)
+        {
             m_notificationService.SendNotification(
-                Workflow.GetOriginatorUser(),
+                user,
                 Workflow.GetGroup(),
                 Notification.Categories.Action,
-                "New activity on document workflow",
-                "Manage",
+                message,
                 "DocumentReview",
+                "Manage",
                 Workflow.Id
                 );
-
-            m_notificationService.SendNotification(
-                Workflow.GetCurrentReviewer(),
-                Workflow.GetGroup(),
-                Notification.Categories.Action,
-                "A document is ready for your approval",
-                "Manage",
-                "DocumentReview",
-                Workflow.Id
-                );
-
         }
 
         /// <summary>
