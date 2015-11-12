@@ -84,7 +84,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// When a Reviewer is made the active reviewer, a message should be sent to the Originator notifying them of this
         /// </summary>
         [TestMethod]
-        public void AssignActiveReviewer_SendsEmailToOriginator_NotifyThatWorkflowHasProgressed()
+        public void AssignActiveReviewer_SendsEmail_CheckNewMailMessageFromSystemIsCalled()
         {
             var methodWasCalled = false;
             var mockMailHandler = new Mock<IMailHandler>();
@@ -98,5 +98,13 @@ namespace Nato.Cms.Models.Domain.Tests
             Assert.IsTrue(methodWasCalled);
         }
 
+        /// <summary>
+        /// Ensure that the originator is included in the email notification.
+        /// </summary>
+        [TestMethod]
+        public void AssignActiveReviewer_SendsEmailToOriginator_CheckOriginatorIsLookedup()
+        {
+
+        }
     }
 }
