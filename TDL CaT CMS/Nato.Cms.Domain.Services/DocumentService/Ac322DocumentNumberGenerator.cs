@@ -76,7 +76,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return string.Format(format,
                     TargetSubStructure.DocumentPrefix,
                     GetDocumentTypeAbbreviation(),
-                    Year, GetSequenceNumber());
+                    Year, GetNextSequenceNumber());
         }
 
         /// <summary>
@@ -93,7 +93,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Gets the next available sequence number for the document type
         /// </summary>
         /// <returns></returns>
-        private int GetSequenceNumber()
+        public int GetNextSequenceNumber()
         {
             int sequenceNumber = 1;
             var highestAc322Document = GetHighestAc322Document();

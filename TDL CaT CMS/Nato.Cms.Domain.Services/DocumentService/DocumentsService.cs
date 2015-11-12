@@ -495,9 +495,47 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Generates a new AC322 document from the details provided
         /// </summary>
         /// <param name="details">Details of the new document</param>
-        public void GenerateNewAC322Document(NewAc322Details details)
+        public Ac322Document GenerateNewAC322Document(NewAc322Details details)
         {
-            
+            var documentNumberGenerator = new Ac322DocumentNumberGenerator(m_unitOfWork)
+            {
+                Caveat = details.Community,
+                DocumentType = details.SubType,
+                TargetSubStructure = details.TargetSubstructure,
+                Year = details.Year
+            };
+
+            var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322ImsDocumentType();
+
+            var documentNumber = documentNumberGenerator.GetNumber();
+            var sequenceNumber = documentNumberGenerator.GetNextSequenceNumber();
+
+            var ac322Document = new Ac322Document(details.Year, sequenceNumber, details.SubType, details.Community,
+                details.TargetSubstructure, details.DocumentCreator,
+                documentNumber, details.DocumentCreator.GetParticipatingEntity(), ac322DocumentType)
+            {
+                Title = details.Title,
+                SourceSubstructure = details.SourceSubstructure,
+                ActionOfficer = details.ActionOfficer,
+                EndOfCommentOrSilence = details.EndOfCommentOrSilence,
+                FrenchTranslationRequired = details.FrenchTranslationRequired,
+                Remarks = details.Remarks,
+                Addressee = details.Addressee,
+                ActionType = details.ActionType
+            };
+
+            //via a revision
+            //classification
+            //releasability
+
+            //save
+
+            //Ben does some things to create document,
+
+            //return
+
+            throw new NotImplementedException();
         }
+
     }
 }
