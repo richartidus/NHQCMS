@@ -17,22 +17,38 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
         /// <summary>
         /// The Configuration / Sponsored Item Version the proposal is for.
         /// </summary>
-        public string ConfigurationItemVersion { get; set; }
+        public string ConfigurationItemVersion
+        {
+            get { return (string)ListItemAllFields["ConfigurationItemVersion"]; }
+            set { ListItemAllFields["ConfigurationItemVersion"] = value; }
+        }
 
         /// <summary>
         /// Whether or not the proposal requires Co-ordinated Implementation.
         /// </summary>
-        public bool CoordinatedImplementation { get; set; }
+        public bool CoordinatedImplementation
+        {
+            get { return (bool)ListItemAllFields["CoordinatedImplementation"]; }
+            set { ListItemAllFields["CoordinatedImplementation"] = value; }
+        }
 
         /// <summary>
         /// The NATO Effective Date of the proposal.
         /// </summary>
-        public DateTime NatoEffectiveDate { get; set; }
+        public DateTime NatoEffectiveDate
+        {
+            get { return DateTime.Parse((string)ListItemAllFields["NatoEffectiveDate"]); }
+            set { ListItemAllFields["NatoEffectiveDate"] = value.ToString("u"); }
+        }
 
         /// <summary>
         /// The national code for the change proposal.
         /// </summary>
-        public string NationalCode { get; set; }
+        public string NationalCode
+        {
+            get { return (string)ListItemAllFields["NationalCode"]; }
+            set { ListItemAllFields["NationalCode"] = value; }
+        }
 
         /// <summary>
         /// Content type for a file that is a revision of a Change Proposal within SharePoint.

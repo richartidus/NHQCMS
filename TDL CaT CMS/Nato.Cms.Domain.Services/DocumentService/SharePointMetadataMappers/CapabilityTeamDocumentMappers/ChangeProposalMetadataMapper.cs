@@ -1,3 +1,4 @@
+using System;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using File = Microsoft.SharePoint.Client.File;
@@ -24,8 +25,19 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Cap
         {
             var changeProposal = revision.Document as ChangeProposal;
 
+            if (changeProposal == null)
+            {
+                throw new NullReferenceException(
+                    "Document associated with the revision could not be cast to a Change Proposal.");
+            }
+
             ContentTypeInstance.ConfigurationItemVersion = changeProposal.ConfigurationItem.Name;
             ContentTypeInstance.CoordinatedImplementation = changeProposal.CoordinatedImplementationRequired;
+
+            if (changeProposal.NatoEffectiveDate != null)
+            {
+                ContentTypeInstance.NatoEffectiveDate = (DateTime)changeProposal.NatoEffectiveDate;
+            }
         }
     }
 }
