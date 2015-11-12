@@ -83,6 +83,12 @@ namespace Nato.Cms.Models.Domain
         public virtual DocumentType Type { get; private set; }
 
         /// <summary>
+        /// Group the document was submitted to
+        /// </summary>
+        /// <returns></returns>
+        public abstract Group SubmittedTo();
+
+        /// <summary>
         /// The permission required to view metadata of the document.
         /// </summary>
         public abstract Permission ViewPublishedMetadataPermission { get; }
@@ -175,13 +181,7 @@ namespace Nato.Cms.Models.Domain
         {
             return Revisions.Any(r => r.RevisionNumber == revisionNumber);
         }
-
-        /// <summary>
-        /// The capability the document was submitted to
-        /// </summary>
-        /// <returns></returns>
-        public abstract CapabilityTeam SubmittedTo();
-
+  
         /// <summary>
         /// Returns version of document
         /// </summary>

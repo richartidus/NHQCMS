@@ -413,8 +413,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             User raisingUser, Classification classification, Releasability releasability,
             ClientContext sharePointContext, SharePointContentTypes contentType)
         {
+
+            var group = changeProposal.SubmittedTo() as CapabilityTeam;
+            
             var commentSheetRevision = changeProposal.RaiseCommentSheet(
-                raisingUser.GetParticipatingEntity(), changeProposal.SubmittedTo().CurrentMeeting, classification, releasability, commentSheetType);
+                raisingUser.GetParticipatingEntity(), group.CurrentMeeting, classification, releasability, commentSheetType);
 
             GetRepository<ChangeProposal>().Save(changeProposal);
             var commentSheet = commentSheetRevision.Document;

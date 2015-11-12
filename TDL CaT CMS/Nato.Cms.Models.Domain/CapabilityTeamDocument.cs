@@ -41,7 +41,7 @@ namespace Nato.Cms.Models.Domain
         /// The capability the document was submitted to
         /// </summary>
         /// <returns></returns>
-        public override CapabilityTeam SubmittedTo()
+        public override Group SubmittedTo()
         {
             return Revisions.FirstOrDefault().Meeting.Group;
         }

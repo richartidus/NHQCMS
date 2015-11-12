@@ -165,7 +165,7 @@ namespace Nato.Cms.Models.Domain
         /// Group document was submitted to
         /// </summary>
         /// <returns></returns>
-        public override CapabilityTeam SubmittedTo()
+        public override Group SubmittedTo()
         {
             throw new NotImplementedException();
             //return TargetSubstructure;

@@ -8,7 +8,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a group within the C3 board structure
     /// </summary>
-    public class Group : DataStoreEntityBase
+    public abstract class Group : DataStoreEntityBase
     {
 
         /// <summary>
@@ -25,7 +25,7 @@ namespace Nato.Cms.Models.Domain
         /// Navigation property to accounts that belong to this group.
         /// </summary>
         public virtual ICollection<Account> Accounts { get; set; }
-
+   
         /// <summary>
         /// Member variable for the <see cref="Name"/> property
         /// </summary>
@@ -226,5 +226,10 @@ namespace Nato.Cms.Models.Domain
         {
             return Name;
         }
+
+        /// <summary>
+        /// Whether the group is currently accepting new submissions
+        /// </summary>
+        public abstract bool AcceptingNewSubmissions();
     }
 }
