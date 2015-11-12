@@ -227,7 +227,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult EditReviewLines(DgwmWorkflowProcessViewModel viewModel)
         {
             var returnResult = default(ActionResult);
-            var domainModel = ConvertToDomainProcessModel(viewModel);
+            var domainModel = ConvertToDGWMWorkflowProcess(viewModel);
             var repo = GetRepository<DgwmWorkflow>();
             try
             {
@@ -254,7 +254,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult ConfirmReviewLines(DgwmWorkflowProcessViewModel viewModel)
         {
             var returnResult = default(ActionResult);
-            var domainModel = ConvertToDomainProcessModel(viewModel);
+            var workflowProcess = ConvertToDGWMWorkflowProcess(viewModel);
             var repo = GetRepository<DgwmWorkflow>();
             var transaction = repo.BeginTransaction();
             var defaultActiveReviewerId = GetDefaultActiveReviewer(viewModel);
@@ -262,7 +262,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (!defaultActiveReviewerId.HasValue)
             {
                 //Validation to guarantee at least two users are selected
-                viewModel = ConvertToProcessViewModel(domainModel, true, true);
+                viewModel = ConvertToProcessViewModel(workflowProcess, true, true);
                 ModelState.AddModelError("No Reviewers", "Please select an additional reviewer to allow review process.");
                 returnResult = View("ConfirmReviewLines", viewModel);
             }
@@ -270,9 +270,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    domainModel.ChangeState(DgwmWorkflowState.UnderReview);
-                    domainModel.AssignActiveReviewer(defaultActiveReviewerId.Value); ///Assigns next active reviewer
-                    repo.Save(domainModel.Workflow);
+                    workflowProcess.ChangeState(DgwmWorkflowState.UnderReview);
+                    workflowProcess.AssignActiveReviewer(defaultActiveReviewerId.Value); ///Assigns next active reviewer
+                    repo.Save(workflowProcess.Workflow);
                     transaction.Commit();
                     returnResult = RedirectToAction("Manage", new {@id = viewModel.WorkFlowId});
                 }
@@ -280,7 +280,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     transaction.Rollback();
                     Logger.Log(ex.Message, LogEntry.LogType.Error);
-                    viewModel = ConvertToProcessViewModel(domainModel, true, true);
+                    viewModel = ConvertToProcessViewModel(workflowProcess, true, true);
                     returnResult = View("ConfirmReviewLines", viewModel);
                 }
             }
@@ -298,8 +298,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public void Vote(DgwmWorkflowProcessViewModel viewModel, string decision, int? reviewLineId)
         {
-            var domainModel = ConvertToDomainProcessModel(viewModel);
-            var currentLine = domainModel.GetCurrentViewLine();
+            var workflowProcess = ConvertToDGWMWorkflowProcess(viewModel);
+            var currentLine = workflowProcess.GetCurrentViewLine();
             if (currentLine != null)
             {
                 var currentUser = GetCurrentUser().CmsUser;
@@ -308,8 +308,8 @@ namespace Nato.Cms.App.Web.Controllers
                     switch (decision)
                     {
                         case "Approved":
-                            domainModel.ProgressWorkflow();
-                            GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
+                            workflowProcess.ProgressWorkflow();
+                            GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
                             break;
 
                         case "Rejected":
@@ -318,8 +318,8 @@ namespace Nato.Cms.App.Web.Controllers
                                 var reviewLine = viewModel.ReviewLines.FirstOrDefault(rl => rl.ReviewLineID == reviewLineId.Value);
                                 if (reviewLine != null)
                                 {
-                                    domainModel.RegressWorkflow(reviewLineId.Value);
-                                    GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
+                                    workflowProcess.RegressWorkflow(reviewLineId.Value);
+                                    GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
                                 }
                                 else
                                 {
@@ -425,7 +425,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public PartialViewResult IncreaseReviewLineOrder(int reviewLineId, DgwmWorkflowProcessViewModel process)
         {
-            var workflowProcess = ConvertToDomainProcessModel(process);
+            var workflowProcess = ConvertToDGWMWorkflowProcess(process);
             workflowProcess.IncreaseReviewLineOrder(reviewLineId);
             var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
             ModelState.Clear();
@@ -442,7 +442,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public PartialViewResult DecreaseReviewLineOrder(int reviewLineId, DgwmWorkflowProcessViewModel process)
         {
-            var workflowProcess = ConvertToDomainProcessModel(process);
+            var workflowProcess = ConvertToDGWMWorkflowProcess(process);
             workflowProcess.DecreaseReviewerOrder(reviewLineId);
             var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
             ModelState.Clear();
@@ -454,10 +454,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">View model to convert to a domain model</param>
         /// <returns>Domain model, derived from the view model provided</returns>
-        private DgwmWorkflowProcess ConvertToDomainProcessModel(DgwmWorkflowProcessViewModel viewModel)
+        private DgwmWorkflowProcess ConvertToDGWMWorkflowProcess(DgwmWorkflowProcessViewModel viewModel)
         {
             var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
-            var domainModel = converter.ToDomainModel(viewModel);
+            var domainModel = converter.ToDomainModel(viewModel, m_notificationService);
             return domainModel;
         }
 
