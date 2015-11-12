@@ -1,6 +1,5 @@
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
-using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.CapabilityTeamDocumentMappers
 {
