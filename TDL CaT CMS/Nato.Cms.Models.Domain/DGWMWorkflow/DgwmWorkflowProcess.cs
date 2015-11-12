@@ -13,6 +13,26 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
     public class DgwmWorkflowProcess
     {
         /// <summary>
+        /// Creates a new workflow process and workflow object using the document provided
+        /// </summary>
+        /// <param name="document">Document to start the review process for</param>
+        /// <param name="originatorUser">User to be the originator of the document</param>
+        public DgwmWorkflowProcess(ImsDocument document, User originatorUser)
+        {
+            if (document == null)
+            {
+                throw new ArgumentNullException("document", "Document cannot be null.");
+            }
+
+            if (document.Id == 0)
+            {
+                throw new ArgumentException("Document has not been saved.");
+            }
+
+            Workflow = new DgwmWorkflow(document, originatorUser);
+        }
+
+        /// <summary>
         /// The workflow that is being used for the current document
         /// </summary>
         public DgwmWorkflow Workflow { get; private set; }
@@ -119,26 +139,6 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
                 throw new ArgumentNullException("reviewLines", "A review line cannot be null.");
             }
             Workflow.ReviewerLines = dgwmWorkflowReviewLines.ToList();
-        }
-
-        /// <summary>
-        /// Creates a new workflow process and workflow object using the document provided
-        /// </summary>
-        /// <param name="document">Document to start the review process for</param>
-        /// <param name="originatorUser">User to be the originator of the document</param>
-        public DgwmWorkflowProcess(ImsDocument document, User originatorUser)
-        {
-            if (document == null)
-            {
-                throw new ArgumentNullException("document", "Document cannot be null.");
-            }
-
-            if (document.Id == 0)
-            {
-                throw new ArgumentException("Document has not been saved.");
-            }
-
-            Workflow = new DgwmWorkflow(document, originatorUser);
         }
 
         /// <summary>
