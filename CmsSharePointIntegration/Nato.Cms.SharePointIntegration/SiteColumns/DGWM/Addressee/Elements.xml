@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{ef2187b6-dfb2-4784-ac73-0e0bdd023ed0}"
+       Name="Addressee"
+       DisplayName="Addressee"
+       Type="Note"
+       Required="TRUE"
+       Group="NATO CMS Columns - DGWM">
+  </Field>
+</Elements>
