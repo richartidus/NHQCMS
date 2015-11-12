@@ -5,8 +5,10 @@ using System.Text;
 using System.Threading.Tasks;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.DGWMWorkflow;
 
-namespace Nato.Cms.Models.Domain.DGWMWorkflow
+namespace Nato.Cms.Domain.Services.DGWM
 {
     /// <summary>
     /// Represents a workflow process for a document within the DGWM

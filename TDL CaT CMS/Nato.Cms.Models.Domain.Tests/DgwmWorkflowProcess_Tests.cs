@@ -7,6 +7,8 @@ using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Tests.MockModels;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.DGWM;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
@@ -99,11 +101,16 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Ensure that the originator is included in the email notification.
+        /// Ensure that the user gets a notification within the system
         /// </summary>
         [TestMethod]
-        public void AssignActiveReviewer_SendsEmailToOriginator_CheckOriginatorIsLookedup()
+        public void AssignActiveReviewer_SendsNotification_CheckSendNotificationIsCalled()
         {
+            var methodWasCalled = false;
+            var mockNotificationSerivce = new Mock<INotificationService>();
+            mockNotificationSerivce.Setup(notificationService => notificationService
+                .SendNotification(It.IsAny<User>(), It.IsAny<Group>(), Notification.Categories.Action, It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()))
+                .Callback(() => methodWasCalled = true);
 
         }
     }

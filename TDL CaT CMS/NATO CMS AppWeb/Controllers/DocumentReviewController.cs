@@ -19,6 +19,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Services.DGWM;
 
 namespace Nato.Cms.App.Web.Controllers
 {

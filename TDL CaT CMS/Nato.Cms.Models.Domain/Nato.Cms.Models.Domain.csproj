@@ -92,7 +92,6 @@
     <Compile Include="DGWMWorkflow\DgwmWorkflow.cs" />
     <Compile Include="DGWMWorkflow\DgwmWorkflowComment.cs" />
     <Compile Include="DGWMWorkflow\DgwmWorkflowReviewLine.cs" />
-    <Compile Include="DGWMWorkflow\DgwmWorkflowProcess.cs" />
     <Compile Include="DocumentCollaboration.cs" />
     <Compile Include="DocumentFileGenerator.cs" />
     <Compile Include="DocumentFilter.cs" />
