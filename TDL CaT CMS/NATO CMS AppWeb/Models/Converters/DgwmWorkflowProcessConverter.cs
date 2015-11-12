@@ -53,14 +53,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                 State = domainModel.Workflow.State
             };
             var currentViewLine = domainModel.GetCurrentViewLine();
-            var returnReviewers = viewModel.ReviewLines
-                .Where(rl => currentViewLine != null && rl.Order < currentViewLine.Order)
-                .Select(rl => new
-                {
-                    FullName = string.Format("{0}, {1}", rl.ReviewerName, EnumHelper.GetValueDisplayName<DgwmReviewerType>(rl.ReviewerType)),
-                    Id = rl.ReviewLineID
-                });
-            viewModel.ReturnReviewers = new SelectList(returnReviewers.OrderBy(u => u.FullName),"Id","FullName");
+            viewModel.ReturnReviewers = GetReturnReviewersSelectList(viewModel.ReviewLines, currentViewLine);
 
             // Assign current review line
             foreach (var reviewLine in viewModel.ReviewLines)
@@ -73,7 +66,33 @@ namespace Nato.Cms.App.Web.Models.Converters
             return viewModel;
         }
 
- 
+        /// <summary>
+        /// Return a select list of previous reviewers for a reviewer that rejects the document
+        /// </summary>
+        /// <param name="reviewLines">The review lines that within the workflow</param>
+        /// <param name="currentViewLine">The current view line within the workflow</param>
+        /// <returns>Select list of previous reviewers for a reviewer that rejects the document</returns>
+        private SelectList GetReturnReviewersSelectList(IEnumerable<DgwmWorkflowReviewLineViewModel> reviewLines, DgwmWorkflowReviewLine currentViewLine)
+        {
+            var returnReviewers = reviewLines
+                .Where(rl => currentViewLine != null && rl.ReviewerID != null && rl.Order < currentViewLine.Order)
+                .OrderByDescending(r => r.Order)
+                .Select(rl => new
+                {
+                    FullName =
+                        string.Format("{0}, {1}", rl.ReviewerName,
+                            EnumHelper.GetValueDisplayName<DgwmReviewerType>(rl.ReviewerType)),
+                    Id = rl.ReviewLineID
+                });
+            var selectlist = new SelectList(returnReviewers.OrderBy(u => u.FullName), "Id", "FullName");
+
+            if (selectlist.Any())
+            {
+                selectlist.First().Selected = true;
+            }
+            return selectlist;
+        }
+
 
         /// <summary>
         /// Convert the view model to the domain model

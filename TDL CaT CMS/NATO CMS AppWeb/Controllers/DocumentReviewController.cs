@@ -289,7 +289,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The Manage view with an updated list of review lines</returns>
         [ValidateAntiForgeryToken]
         [HttpPost]
-        public void Vote(DgwmWorkflowProcessViewModel viewModel, string decision)
+        public void Vote(DgwmWorkflowProcessViewModel viewModel, string decision, int? reviewLineId)
         {
             var domainModel = ConvertToDomainProcessModel(viewModel);
             var currentLine = domainModel.GetCurrentViewLine();
