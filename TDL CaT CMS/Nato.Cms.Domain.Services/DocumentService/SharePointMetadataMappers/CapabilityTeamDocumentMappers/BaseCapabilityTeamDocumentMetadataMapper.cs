@@ -49,7 +49,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Cap
         private void UpdateBaseMetadata(Revision revision)
         {
             ContentTypeInstance.Classification = revision.Classification.Name;
-            ContentTypeInstance.DocumentDate = DateTime.Now;
+            ContentTypeInstance.DocumentDate = revision.ApprovedDate ?? DateTime.UtcNow;
             ContentTypeInstance.DocumentNumber = revision.DocumentNumberForRevision;
             ContentTypeInstance.Meeting = revision.Meeting.Number;
             ContentTypeInstance.Revision = revision.RevisionNumber;
