@@ -32,7 +32,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="meeting">The Meeting object to return Documents for.</param>
         /// <returns></returns>
-        public IEnumerable<CapabilityTeamDocumentRevision> GetPublishedRevisions(Meeting meeting)
+        public IEnumerable<Revision> GetPublishedRevisions(Meeting meeting)
         {
             return GetPublishedRevisions().Where(revision => revision.Meeting.Id == meeting.Id);
         }
@@ -51,7 +51,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="meeting">Meeting to check for</param>
         /// <returns>Result of query</returns>
-        public CapabilityTeamDocumentRevision GetLatestRevisionAvailableAtMeeting(Meeting meeting)
+        public Revision GetLatestRevisionAvailableAtMeeting(Meeting meeting)
         {
             var publishedRevisions = GetPublishedRevisions();
             return publishedRevisions.Where(r => r.ApprovedDate <= meeting.End).OrderByDescending(r => r.RevisionNumber).FirstOrDefault();
@@ -64,11 +64,11 @@ namespace Nato.Cms.Models.Domain
         /// <param name="classification">Classification of the revision</param>
         /// <param name="releasability">Releasability of the revision</param>
         /// <returns>New revision</returns>
-        public CapabilityTeamDocumentRevision NewRevision(Meeting meetingRaisedAt, Classification classification, Releasability releasability)
+        public Revision NewRevision(Meeting meetingRaisedAt, Classification classification, Releasability releasability)
         {
             CheckIsRevisable(meetingRaisedAt);
             var newRevisionNumber = Revisions.Any() ? Revisions.Count() : 0;
-            var newRevision = new CapabilityTeamDocumentRevision(newRevisionNumber, meetingRaisedAt, classification, releasability, this);
+            var newRevision = new Revision(newRevisionNumber, meetingRaisedAt, classification, releasability, this);
             Revisions.Add(newRevision);
 
             return newRevision;

@@ -12,7 +12,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// Gets a Revision that is considered valid within tests.
         /// </summary>
         /// <returns>Revision that is valid in tests.</returns>
-        public static CapabilityTeamDocumentRevision GetValidRevision()
+        public static Revision GetValidRevision()
         {
             return GetValidRevisionMock().Object;
         }
@@ -21,9 +21,9 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// Gets a mock of a revision that can be further edited
         /// </summary>
         /// <returns></returns>
-        public static Mock<CapabilityTeamDocumentRevision> GetValidRevisionMock()
+        public static Mock<Revision> GetValidRevisionMock()
         {
-            var mockRevision = new Mock<CapabilityTeamDocumentRevision>();
+            var mockRevision = new Mock<Revision>();
             mockRevision.Object.SetToApproved(DateTime.Now);
             mockRevision.SetupGet(revision => revision.Meeting).Returns(MeetingModels.GetValidMeeting);
             var releasability = ReleasabilityModels.GetValidReleasability();
@@ -37,7 +37,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// </summary>
         /// <param name="currentRevision">The revision to change the group of.</param>
         /// <param name="newGroup">The group to use for the revision.</param>
-        public static void SetMockRevisionGroup(CapabilityTeamDocumentRevision currentRevision, CapabilityTeam newGroup)
+        public static void SetMockRevisionGroup(Revision currentRevision, CapabilityTeam newGroup)
         {
             var meetingWithNewGroupMock = Mock.Get(MeetingModels.GetValidMeeting());
             meetingWithNewGroupMock.Setup(meeting => meeting.Group).Returns(newGroup);
@@ -51,7 +51,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// </summary>
         /// <param name="currentRevision">The revision to change the releasability of.</param>
         /// <param name="newReleasability">Releasability to use for the revision.</param>
-        public static void SetMockRevisionReleasability(CapabilityTeamDocumentRevision currentRevision, Releasability newReleasability)
+        public static void SetMockRevisionReleasability(Revision currentRevision, Releasability newReleasability)
         {
             Mock.Get(currentRevision)
                 .Setup(revision => revision.Releasability)

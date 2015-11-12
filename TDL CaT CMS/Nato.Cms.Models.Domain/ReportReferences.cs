@@ -50,6 +50,6 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Object Link for <see cref="RevisionId"/>.
         /// </summary>
-        public virtual CapabilityTeamDocumentRevision Revision { get; set; }
+        public virtual Revision Revision { get; set; }
     }
 }

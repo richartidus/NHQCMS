@@ -218,7 +218,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="revision">Revision to be collaborated on</param>
         /// <param name="collaborators">People to collaborate on document</param>
         /// <returns>Created collaboration document</returns>
-        public DocumentCollaboration StartCollaboration(DateTime endDate, CapabilityTeamDocumentRevision revision, IEnumerable<Collaborator> collaborators, SystemUser user)
+        public DocumentCollaboration StartCollaboration(DateTime endDate, Revision revision, IEnumerable<Collaborator> collaborators, SystemUser user)
         {
             ValidateStartCollaborationParameters(endDate, revision, collaborators);
             var collaboration = CreateCollaboration(endDate, revision, collaborators);
@@ -289,7 +289,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="revision"></param>
         /// <param name="collaborators"></param>
         /// <returns></returns>
-        private static DocumentCollaboration CreateCollaboration(DateTime endDate, CapabilityTeamDocumentRevision revision, IEnumerable<Collaborator> collaborators)
+        private static DocumentCollaboration CreateCollaboration(DateTime endDate, Revision revision, IEnumerable<Collaborator> collaborators)
         {
             var collaboration = new DocumentCollaboration(endDate, revision);
             collaboration.Revision.SetToUnderCollaboration();
@@ -359,7 +359,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="endDate">End date of collaboration to be validated</param>
         /// <param name="revision">Revision to be validated</param>
         /// <param name="collaborators">Collaborators to be validated</param>
-        private static void ValidateStartCollaborationParameters(DateTime endDate, CapabilityTeamDocumentRevision revision, IEnumerable<Collaborator> collaborators)
+        private static void ValidateStartCollaborationParameters(DateTime endDate, Revision revision, IEnumerable<Collaborator> collaborators)
         {
             if (endDate.Date < DateTime.UtcNow.Date)
                 throw new ArgumentException("Collaboration cannot be set to end before today", "endDate");

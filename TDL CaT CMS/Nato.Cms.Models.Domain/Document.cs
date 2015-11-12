@@ -16,7 +16,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Private collection behind <see cref="Revisions"/>
         /// </summary>
-        private readonly ICollection<CapabilityTeamDocumentRevision> m_revisions = new Collection<CapabilityTeamDocumentRevision>();
+        private readonly ICollection<Revision> m_revisions = new Collection<Revision>();
 
         /// <summary>
         /// Source of the document
@@ -47,7 +47,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Revisions for this document
         /// </summary>
-        public virtual ICollection<CapabilityTeamDocumentRevision> Revisions
+        public virtual ICollection<Revision> Revisions
         {
             get
             { return m_revisions; }
@@ -142,7 +142,7 @@ namespace Nato.Cms.Models.Domain
         /// Returns the revisions of this document that are publicly available
         /// </summary>
         /// <returns></returns>
-        public IEnumerable<CapabilityTeamDocumentRevision> GetPublishedRevisions()
+        public IEnumerable<Revision> GetPublishedRevisions()
         {
             return Revisions.Where(r => r.Status == RevisionStatus.Approved);
         }
@@ -187,7 +187,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="revisionNumber"></param>
         /// <returns></returns>
-        public CapabilityTeamDocumentRevision GetRevision(int revisionNumber)
+        public Revision GetRevision(int revisionNumber)
         {
             return Revisions.FirstOrDefault(r => r.RevisionNumber == revisionNumber);
         }
@@ -208,9 +208,9 @@ namespace Nato.Cms.Models.Domain
         /// Used to find the latest published version of a Document for displaying in the Reference view.
         /// </summary>
         /// <returns></returns>
-        public CapabilityTeamDocumentRevision GetLatestRevision()
+        public Revision GetLatestRevision()
         {
-            CapabilityTeamDocumentRevision latestRevision = default(CapabilityTeamDocumentRevision);
+            Revision latestRevision = default(Revision);
             var publishedRevisions = GetPublishedRevisions();
 
             if (publishedRevisions.Any())
@@ -226,7 +226,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <returns>The unpublished revision</returns>
         /// <remarks>Returns null if no draft available</remarks>
-        public CapabilityTeamDocumentRevision GetUnpublishedRevision()
+        public Revision GetUnpublishedRevision()
         {
             return Revisions.FirstOrDefault(r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending || r.Status == RevisionStatus.UnderCollaboration);
         }

@@ -37,7 +37,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="revision">The document revision of the draft to be stored.</param>
         /// <param name="stream">Stream containing the file content of the draft.</param>
         /// <param name="fileType">The type of file that the revision is.</param>
-        public void SaveDraftAndCheckIn(string message, CapabilityTeamDocumentRevision revision, Stream stream, FileType fileType)
+        public void SaveDraftAndCheckIn(string message, Revision revision, Stream stream, FileType fileType)
         {
             var sharePointFile = SaveDraft(revision, stream, fileType);
 
@@ -51,7 +51,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="revision">The document revision of the draft to be stored.</param>
         /// <param name="stream">Stream containing the file content of the draft.</param>
         /// <param name="fileType">The type of file that the revision is.</param>
-        public SharePointFile SaveDraft(CapabilityTeamDocumentRevision revision, Stream stream, FileType fileType)
+        public SharePointFile SaveDraft(Revision revision, Stream stream, FileType fileType)
         {
             var draftsList = GetDraftDocumentRevisionsList(revision);
 
@@ -104,7 +104,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="revision">The document revision of the draft to be stored.</param>
         /// <returns>List for draft documents owned by the owner and targets the document group.</returns>
-        private List GetDraftDocumentRevisionsList(CapabilityTeamDocumentRevision revision)
+        private List GetDraftDocumentRevisionsList(Revision revision)
         {
             var containerWebs = m_context.Web.Webs;
             m_context.Load(containerWebs);
@@ -134,7 +134,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="revision">The document revision of the draft to be stored.</param>
         /// <returns></returns>
-        private static string GetDraftListTitle(CapabilityTeamDocumentRevision revision)
+        private static string GetDraftListTitle(Revision revision)
         {
             const string DRAFT_LIBRARY_SUFFIX = "Drafts";
 
@@ -147,7 +147,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="ownerWeb">The Web to create the draft document list in.</param>
         /// <param name="revision">The document revision of the draft to be stored.</param>
         /// <returns>The created list.</returns>
-        private List CreateDraftDocumentList(Web ownerWeb, CapabilityTeamDocumentRevision revision)
+        private List CreateDraftDocumentList(Web ownerWeb, Revision revision)
         {
             const string DOCUMENT_REVISION_LIST_FEATURE_ID = "851133EC-6716-42B2-98C1-33C4A0A6F7E4";
             const int DOCUMENT_REVISION_LIST_TEMPLATE_TYPE = 15001;

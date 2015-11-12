@@ -10,11 +10,11 @@ namespace Nato.Cms.App.Web.Models
     {
         public DateTime DateTime { get; set; }
 
-        public List<CapabilityTeamDocumentRevision> Revisions { get; set; }
+        public List<Revision> Revisions { get; set; }
 
         public MeetingLogRevisionsForDate()
         {
-            Revisions = new List<CapabilityTeamDocumentRevision>();
+            Revisions = new List<Revision>();
         }
     }
 }

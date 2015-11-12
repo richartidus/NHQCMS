@@ -18,7 +18,7 @@ namespace Nato.Cms.Domain.Services
         private string m_notificationMessage = default(string);
 
         /// <summary>
-        /// Relating to the <see cref="CapabilityTeamDocumentRevision"/> under collaboration
+        /// Relating to the <see cref="Revision"/> under collaboration
         /// </summary>
         private DocumentCollaboration m_documentCollaboration = default(DocumentCollaboration);
 

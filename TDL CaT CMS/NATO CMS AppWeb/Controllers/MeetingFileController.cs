@@ -385,7 +385,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="revision">The Document Revision that is stored within the CMS database.</param>
         /// <returns>A Stream containing the Word Document.</returns>
-        private Stream GetDocumentFromSharepoint(CapabilityTeamDocumentRevision revision)
+        private Stream GetDocumentFromSharepoint(Revision revision)
         {
             var document = default(Stream);
             try

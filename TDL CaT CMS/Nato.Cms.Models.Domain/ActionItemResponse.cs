@@ -23,7 +23,7 @@ namespace Nato.Cms.Models.Domain
         [ForeignKey("Revision")]
         public int RevisionId { get; set; }
 
-        public virtual CapabilityTeamDocumentRevision Revision { get; set; }
+        public virtual Revision Revision { get; set; }
         public virtual User User { get; set; }
         public virtual MeetingActionItem MeetingActionItem { get; set; }
     }

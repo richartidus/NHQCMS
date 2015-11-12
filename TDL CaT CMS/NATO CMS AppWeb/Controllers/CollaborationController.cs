@@ -179,7 +179,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="revision"></param>
         /// <param name="searchText"></param>
         /// <returns></returns>
-        private IEnumerable<User> GetEligibleUsers(CapabilityTeamDocumentRevision revision, string searchText)
+        private IEnumerable<User> GetEligibleUsers(Revision revision, string searchText)
         {
             var elgiblieUsers = GetRepository<User>().GetAllActiveUsers()
                 .Where(u =>
@@ -385,7 +385,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="revision">Revision make check on</param>
         /// <returns></returns>
-        private bool IsRevisionCheckedOut(CapabilityTeamDocumentRevision revision)
+        private bool IsRevisionCheckedOut(Revision revision)
         {
             var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork, Logger);
             var sharePointFile = documentLoader.GetRevisionSharePointFile(revision);

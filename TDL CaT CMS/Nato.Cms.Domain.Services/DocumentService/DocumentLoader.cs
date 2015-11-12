@@ -63,9 +63,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="group">The group the drafts belong to.</param>
         /// <param name="user">The user that needs permissions to work with the drafts.</param>
         /// <returns>IEnumerable of draft revisions that the user has permission to work with.</returns>
-        public IEnumerable<CapabilityTeamDocumentRevision> GetUnpublishedRevisionsForUser(CmsGroup group, SystemUser user)
+        public IEnumerable<Revision> GetUnpublishedRevisionsForUser(CmsGroup group, SystemUser user)
         {
-            var unpublishedRevisions = m_unitOfWork.GetRepository<CapabilityTeamDocumentRevision>().Get(revision =>
+            var unpublishedRevisions = m_unitOfWork.GetRepository<Revision>().Get(revision =>
                 revision.Meeting.Group.Id == group.Id
                 && (revision.Status == RevisionStatus.Draft||revision.Status == RevisionStatus.ApprovalPending || revision.Status == RevisionStatus.UnderCollaboration));
 
@@ -82,7 +82,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="user">The user who the filtered list will be for.</param>
         /// <param name="group">The group the documents belong to.</param>
         /// <returns>List of revisions without revisions that the user cannot view.</returns>
-        private IEnumerable<CapabilityTeamDocumentRevision> FilterUnpublishedRevisionByPermission(IEnumerable<CapabilityTeamDocumentRevision> unpublishedRevisions, SystemUser user, CmsGroup group)
+        private IEnumerable<Revision> FilterUnpublishedRevisionByPermission(IEnumerable<Revision> unpublishedRevisions, SystemUser user, CmsGroup group)
         {
             var groupAccount = user.GetAccountForGroup(group);
             var usersGroupPermissions = m_permissionChecker.GetAllAccountPermissions(groupAccount);
@@ -96,7 +96,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="role">The role the user has within the group the drafts belong to.</param>
         /// <param name="participatingEntityId">Database ID of the users participating entity.</param>
         /// <returns>Filtered list depending on the users role in the group and the participating entity they belong to.</returns>
-        private IEnumerable<CapabilityTeamDocumentRevision> FilterUnpublishedRevisionsForRole(IEnumerable<CapabilityTeamDocumentRevision> unfilteredRevisions, Role role, int participatingEntityId)
+        private IEnumerable<Revision> FilterUnpublishedRevisionsForRole(IEnumerable<Revision> unfilteredRevisions, Role role, int participatingEntityId)
         {
             switch (role)
             {
@@ -116,7 +116,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
         }
 
-        public File GetRevisionSharePointFile(CapabilityTeamDocumentRevision revision)
+        public File GetRevisionSharePointFile(Revision revision)
         {
             m_logger.Trace("Entering GetRevisionSharePointFile.");
 

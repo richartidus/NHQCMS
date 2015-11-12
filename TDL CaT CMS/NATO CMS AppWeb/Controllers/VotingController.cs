@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = new EditVotingRevisionViewModel
             {
                 DateTime = documentVotingLink.VotingEnded,
-                RevisionId = GetRepository<CapabilityTeamDocumentRevision>().Get(revisionId).Id,
+                RevisionId = GetRepository<Revision>().Get(revisionId).Id,
                 GroupId = groupId,
                 DocumentName = documentVotingLink.Revision.DocumentNumberForRevision
             };
@@ -173,7 +173,7 @@ namespace Nato.Cms.App.Web.Controllers
                     List<int> alreadyVoted = GetRepository<VotingHistory>().Get().Where(vh => vh.NationId.Equals(nation.Id) && dlcps.Contains(vh.DocumentVoting.RevisionId))
                             .Select(vh => vh.DocumentVoting.RevisionId).ToList();
                     dlcps.RemoveAll(alreadyVoted.Contains);
-                    model.Documents = GetRepository<CapabilityTeamDocumentRevision>().Get().Where(fr => dlcps.Contains(fr.Id)).ToDictionary(k => k.Id, ConvertToDocumentData);
+                    model.Documents = GetRepository<Revision>().Get().Where(fr => dlcps.Contains(fr.Id)).ToDictionary(k => k.Id, ConvertToDocumentData);
                     model.Movements = GetRepository<Section>().Get().Where(m => m.AllowVote).Select(ConvertToMovementData).OrderBy(m => m.MoveOrder).ToList();
                     model.VotedMovementIds = model.Documents.Keys.ToDictionary(k => k, v => 0);
                 }
@@ -213,14 +213,14 @@ namespace Nato.Cms.App.Web.Controllers
                 VotingPeriod vote = activeVotes.First();
                 List<int> docList = GetRepository<DocumentVotingLink>().Get().Where(dv => dv.VotingPeriodId.Equals(vote.Id)).Select(dv => dv.RevisionId).ToList();
                 int changePropDocTypeId = GetRepository<DocumentType>().Get().First(dt => dt.Name.Equals("Change Proposal")).Id;
-                List<int> latestRevisions = GetRepository<CapabilityTeamDocumentRevision>().Get().OrderByDescending(fr => fr.RevisionNumber)
+                List<int> latestRevisions = GetRepository<Revision>().Get().OrderByDescending(fr => fr.RevisionNumber)
                         .DistinctBy(fr => fr.Document.Id).Select(fr => fr.Id).ToList();
                 List<int> nonVotableDocs = (from mh in GetRepository<Movement>().Get()
-                                            join fr in GetRepository<CapabilityTeamDocumentRevision>().Get() on mh.ChangeProposal.Id equals fr.Document.Id
+                                            join fr in GetRepository<Revision>().Get() on mh.ChangeProposal.Id equals fr.Document.Id
                                             where latestRevisions.Contains(fr.Id)
                                             where !mh.Section.VoteFrom
                                             select mh.ChangeProposal.Id).Distinct().ToList();
-                var votableDocs = GetRepository<CapabilityTeamDocumentRevision>().Get(fr => latestRevisions.Contains(fr.Id) && !docList.Contains(fr.Id))
+                var votableDocs = GetRepository<Revision>().Get(fr => latestRevisions.Contains(fr.Id) && !docList.Contains(fr.Id))
                         .Where(fr => !nonVotableDocs.Contains(fr.Document.Id) && fr.Status.Equals(RevisionStatus.Approved) && fr.Document.Type.Id.Equals(changePropDocTypeId)).ToList();
                 model = votableDocs.Select(ConvertToSuggestedViewModel).ToList();
             }
@@ -455,7 +455,7 @@ namespace Nato.Cms.App.Web.Controllers
                     .Select(revisionId =>
                         new DocumentVotingLink(revisionId, activePeriod.Id, activePeriod.PeriodEnd)
                         {
-                            Revision = GetRepository<CapabilityTeamDocumentRevision>().Get(revisionId)
+                            Revision = GetRepository<Revision>().Get(revisionId)
                         })
                         .ToList();
 
@@ -504,7 +504,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Convert to the data model required for voting against a document
         /// </summary>
-        private VotingDocumentData ConvertToDocumentData(CapabilityTeamDocumentRevision revision)
+        private VotingDocumentData ConvertToDocumentData(Revision revision)
         {
             Movement movement = GetRepository<Movement>().Get(history => history.ChangeProposal.Id == revision.Document.Id)
                     .Last();
@@ -533,7 +533,7 @@ namespace Nato.Cms.App.Web.Controllers
             };
         }
 
-        private SuggestedVotingItemsViewModel ConvertToSuggestedViewModel(CapabilityTeamDocumentRevision doc)
+        private SuggestedVotingItemsViewModel ConvertToSuggestedViewModel(Revision doc)
         {
             string fileType = "";
             if (doc.File.Type.Id > 0)

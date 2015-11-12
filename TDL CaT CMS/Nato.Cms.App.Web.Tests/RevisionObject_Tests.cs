@@ -5,7 +5,7 @@ using Nato.Cms.Models.Domain;
 namespace Nato.Cms.App.Web.Tests
 {
     /// <summary>
-    /// Tests for the object <see cref="CapabilityTeamDocumentRevision"/>.
+    /// Tests for the object <see cref="Revision"/>.
     /// </summary>
     [TestClass]
     public class RevisionObject_Tests
@@ -21,8 +21,8 @@ namespace Nato.Cms.App.Web.Tests
         /// <summary>
         /// Factory method to create revision objects.
         /// </summary>
-        /// <returns>A <see cref="CapabilityTeamDocumentRevision"/> object set up with the global variables.</returns>
-        private static CapabilityTeamDocumentRevision GetARevisionObject()
+        /// <returns>A <see cref="Revision"/> object set up with the global variables.</returns>
+        private static Revision GetARevisionObject()
         {
             var testDocument = new Paper("Test Document", null, null, 0);
             
@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.Tests
             var meeting = new Meeting(meetingNumber, meetingStart, meetingEnd, new CapabilityTeam("Test Group"), meetingId);
             var classification = new Classification("Test Classification", true);
             var releasability = new Releasability("Test Releasability");
-            var revisionUnderTest = new CapabilityTeamDocumentRevision(revisionNumber, meeting, classification, releasability,testDocument);
+            var revisionUnderTest = new Revision(revisionNumber, meeting, classification, releasability,testDocument);
 
             return revisionUnderTest;
         }

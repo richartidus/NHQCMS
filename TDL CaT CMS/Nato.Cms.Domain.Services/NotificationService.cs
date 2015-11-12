@@ -172,7 +172,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="draftRevision">The draft revision to notify users about.</param>
         /// <returns>IEnumerable of users to notify.</returns>
-        private IEnumerable<User> GetUsersToNotifyForDraftPublishRequest(CapabilityTeamDocumentRevision draftRevision)
+        private IEnumerable<User> GetUsersToNotifyForDraftPublishRequest(Revision draftRevision)
         {
             var hodsInGroup = GetHoDsInGroupOfRevision(draftRevision);
 
@@ -188,7 +188,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="draftRevision">The draft revision to notify users about.</param>
         /// <returns>IEnumerable of users to notify.</returns>
-        private IEnumerable<User> GetUsersToNotifyForDraft(CapabilityTeamDocumentRevision draftRevision)
+        private IEnumerable<User> GetUsersToNotifyForDraft(Revision draftRevision)
         {
             var usersInGroup = GetUsersInGroup(draftRevision);
 
@@ -207,7 +207,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="draftRevision">The draft revision to get collaborators of.</param>
         /// <returns>Enumerable of users that are collaborators, or empty enumerable if there is no active collaboration.</returns>
-        private static IEnumerable<User> GetDraftCollaborators(CapabilityTeamDocumentRevision draftRevision)
+        private static IEnumerable<User> GetDraftCollaborators(Revision draftRevision)
         {
             IEnumerable<User> collaborators = new List<User>();
 
@@ -224,7 +224,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="draftRevision">Revision to get the group HoDs for.</param>
         /// <returns>HoDs of the group of the draft revision.</returns>
-        private IEnumerable<User> GetHoDsInGroupOfRevision(CapabilityTeamDocumentRevision draftRevision)
+        private IEnumerable<User> GetHoDsInGroupOfRevision(Revision draftRevision)
         {
             var associatedGroup = draftRevision.Meeting.Group;
 
@@ -238,7 +238,7 @@ namespace Nato.Cms.Domain.Services
             return usersInGroup;
         }
 
-        private IEnumerable<User> GetUsersInGroup(CapabilityTeamDocumentRevision draftRevision)
+        private IEnumerable<User> GetUsersInGroup(Revision draftRevision)
         {
             var associatedGroup = draftRevision.Meeting.Group;
 

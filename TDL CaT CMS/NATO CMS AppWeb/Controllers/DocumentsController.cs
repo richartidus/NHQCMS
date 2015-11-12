@@ -743,7 +743,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var revision = GetRepository<CapabilityTeamDocumentRevision>().Get(id);
+                var revision = GetRepository<Revision>().Get(id);
 
                 m_documentPermissionService.RequiresDocumentPermissionFromProperty(
                     revision.Document, document => document.ViewPublishedRevisionPermission);
@@ -857,7 +857,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="group">The group the drafts table is for.</param>
         /// <param name="draftRevisions">Draft revisions to use in the table.</param>
         /// <returns>View model containing passed draft revisions.</returns>
-        private UnpublishedDocumentListViewModel GetDocumentDraftListViewModel(Group group, IEnumerable<CapabilityTeamDocumentRevision> draftRevisions)
+        private UnpublishedDocumentListViewModel GetDocumentDraftListViewModel(Group group, IEnumerable<Revision> draftRevisions)
         {
             var viewModel = new UnpublishedDocumentListViewModel
             {
@@ -873,7 +873,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="draftRevisions">Draft revisions to convert to view models.</param>
         /// <returns>IEnumerable of view models for each draft revision.</returns>
-        private IEnumerable<UnpublishedDocumentListItemViewModel> ConvertRevisionsToDocumentDraftViewModels(IEnumerable<CapabilityTeamDocumentRevision> draftRevisions)
+        private IEnumerable<UnpublishedDocumentListItemViewModel> ConvertRevisionsToDocumentDraftViewModels(IEnumerable<Revision> draftRevisions)
         {
             var viewModels = draftRevisions.Select(revision => new UnpublishedDocumentListItemViewModel
             {
@@ -919,7 +919,7 @@ namespace Nato.Cms.App.Web.Controllers
                 draftRevision.Document, document => document.RequestPublishPermission);
 
             draftRevision.SetToApprovalPending();
-            GetRepository<CapabilityTeamDocumentRevision>().Save(draftRevision);
+            GetRepository<Revision>().Save(draftRevision);
 
             var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
             notificationService.NotifyDraftPublishRequest(draftRevision.Document, GetCurrentUser());
@@ -961,7 +961,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(PartialViewResult);
 
-            using (var transaction = GetRepository<CapabilityTeamDocumentRevision>().BeginTransaction())
+            using (var transaction = GetRepository<Revision>().BeginTransaction())
             {
                 try
                 {
@@ -976,7 +976,7 @@ namespace Nato.Cms.App.Web.Controllers
                         draftToReject.Document, document => document.PublishRejectPermission);
 
                     draftToReject.SetToDraft();
-                    GetRepository<CapabilityTeamDocumentRevision>().Save(draftToReject);
+                    GetRepository<Revision>().Save(draftToReject);
 
                     var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
                     notificationService.NotifyDraftRejection(draftToReject.Document, GetCurrentUser(), model.Reason);

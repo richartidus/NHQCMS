@@ -24,7 +24,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="docType"></param>
         /// <param name="location"></param>
         /// <returns></returns>
-        public static bool CreateNewDocument(CapabilityTeamDocumentRevision docFile, Dictionary<string, string> metaTags, string location)
+        public static bool CreateNewDocument(Revision docFile, Dictionary<string, string> metaTags, string location)
         {
             throw new NotImplementedException();
             //byte[] byteArray = System.IO.File.ReadAllBytes(string.Format(TemplatesPath, location, docType.Name));
@@ -94,7 +94,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="location"></param>
         /// <param name="docFile"></param>
         /// <returns></returns>
-        public static bool ConvertToPdf(string location, CapabilityTeamDocumentRevision docFile)
+        public static bool ConvertToPdf(string location, Revision docFile)
         {
             string path = string.Format("{0}/{1}{2}", location, docFile.File.Name,docFile.File.Type.Extension);
             string pdfName = string.Format("{0}/{1}{2}", location, docFile.File.Name, ".pdf");

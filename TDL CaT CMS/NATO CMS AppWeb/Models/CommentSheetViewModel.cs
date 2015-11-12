@@ -25,12 +25,12 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The latest revision (including drafts) of the comment sheet.
         /// </summary>
-        public CapabilityTeamDocumentRevision LatestRevision { get; set; }
+        public Revision LatestRevision { get; set; }
 
         /// <summary>
         /// The latest published revision of the comment sheet.
         /// </summary>
-        public CapabilityTeamDocumentRevision LatestPublishedRevison { get; set; }
+        public Revision LatestPublishedRevison { get; set; }
 
         /// <summary>
         /// The date the latest revision of the comment sheet was approved.

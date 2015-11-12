@@ -50,7 +50,7 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
             @foreach (var changeProposal in Model.SingleDocumentChangeProposals.Where(cp => cp.ChangeProposal.ConfigurationItem.Id == configurationItem.Id))
             {
                 <tr>
-                    @{ CapabilityTeamDocumentRevision cpRevision = changeProposal.ChangeProposal.GetLatestRevisionAvailableAtMeeting(Model.Meeting); }
+                    @{ Revision cpRevision = changeProposal.ChangeProposal.GetLatestRevisionAvailableAtMeeting(Model.Meeting); }
                     <td class="col-md-2 ">
                         @if (cpRevision.Meeting.Id == Model.Meeting.Id)
                         {
@@ -70,7 +70,7 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
                     <td class="col-md-3">
                         @foreach (var commentSheet in changeProposal.ChangeProposal.CommentSheets.Where(cs => cs.GetLatestRevision() != null).OrderBy(cs => cs.GetLatestRevision().Meeting.End).ThenBy(cs => cs.Originator.Name).ToList())
                         {
-                            CapabilityTeamDocumentRevision commentRevision = commentSheet.GetLatestRevisionAvailableAtMeeting(Model.Meeting);
+                            Revision commentRevision = commentSheet.GetLatestRevisionAvailableAtMeeting(Model.Meeting);
                             if (commentRevision != null && commentRevision.DocumentNumberForRevision != "")
                             {
                                 if (commentRevision.Meeting.Id == Model.Meeting.Id)

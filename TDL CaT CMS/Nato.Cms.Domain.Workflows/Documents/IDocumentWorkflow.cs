@@ -11,6 +11,6 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// Publishes a document.
         /// </summary>
         /// <returns>The revision that has been published.</returns>
-        CapabilityTeamDocumentRevision Publish();
+        Revision Publish();
     }
 }

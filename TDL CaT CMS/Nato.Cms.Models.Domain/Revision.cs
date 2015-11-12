@@ -7,7 +7,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Revision of a document
     /// </summary>
-    public class CapabilityTeamDocumentRevision : DataStoreEntityBase
+    public class Revision : DataStoreEntityBase
     {
 
         /// <summary>
@@ -193,7 +193,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Constructor for EF
         /// </summary>
-        protected CapabilityTeamDocumentRevision() { }
+        protected Revision() { }
 
         /// <summary>
         /// Called when a new document revision is created (that is not a working paper).
@@ -206,7 +206,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="classification">The Classification for this Document's revision.</param>
         /// <param name="releasability">The Releasability of the Document.</param>
         /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
-        public CapabilityTeamDocumentRevision(int revisionNumber, Meeting meeting, Classification classification, Releasability releasability, Document document, int id = default (int))
+        public Revision(int revisionNumber, Meeting meeting, Classification classification, Releasability releasability, Document document, int id = default (int))
             : base(id)
         {
             RevisionNumber = revisionNumber;

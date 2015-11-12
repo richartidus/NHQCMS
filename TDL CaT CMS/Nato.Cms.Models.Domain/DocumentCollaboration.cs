@@ -21,7 +21,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Revision of the document being collaborated on.
         /// </summary>
-        public virtual CapabilityTeamDocumentRevision Revision { get; private set; }
+        public virtual Revision Revision { get; private set; }
 
         /// <summary>
         /// User who started the collaboration
@@ -47,7 +47,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="endDate">End date of the collaboration</param>
         /// <param name="revision">Revision of document to be collaborated on</param>
         /// <param name="collaborators">Collaborators working on the document</param>
-        public DocumentCollaboration(DateTime endDate, CapabilityTeamDocumentRevision revision)
+        public DocumentCollaboration(DateTime endDate, Revision revision)
         {
             TargetEndDate = endDate;
             Revision = revision;

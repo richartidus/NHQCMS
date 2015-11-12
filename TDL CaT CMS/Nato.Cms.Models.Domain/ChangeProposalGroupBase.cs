@@ -99,7 +99,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="releasability">The releasability of the new comment sheet.</param>
         /// <param name="documentType">The document type (should always be a comment sheet).</param>
         /// <returns>The created comment sheet revision.</returns>
-        public CapabilityTeamDocumentRevision RaiseCommentSheet(DocumentOwner documentOwner, Meeting meeting, Classification classification, Releasability releasability, CapabilityTeamDocumentType documentType)
+        public Revision RaiseCommentSheet(DocumentOwner documentOwner, Meeting meeting, Classification classification, Releasability releasability, CapabilityTeamDocumentType documentType)
         {
             var latestCommentSheet = GetLatestCommentSheet(documentOwner, meeting);
             if (latestCommentSheet == null)

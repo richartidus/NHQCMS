@@ -31,7 +31,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <summary>
         /// Common revision for use in tests
         /// </summary>
-        protected CapabilityTeamDocumentRevision Revision { get; set; }
+        protected Revision Revision { get; set; }
 
         /// <summary>
         /// Mock notification service for use in tests
@@ -138,7 +138,7 @@ namespace Nato.Cms.Models.Domain.Tests
             var releasability = new Releasability("Test Releasability");
             var group = new CapabilityTeam("Test Group");
             var document = new ChangeProposal(It.IsAny<string>(), It.IsAny<DocumentOwner>(), It.IsAny<ConfigurationItem>(), It.IsAny<int>(), It.IsAny<CapabilityTeamDocumentType>(), 1234);
-            var revision = new CapabilityTeamDocumentRevision(It.IsAny<int>(),
+            var revision = new Revision(It.IsAny<int>(),
                                  new Meeting(It.IsAny<int>(),
                                  new DateTime(2015, 1, 2),
                                  new DateTime(2015, 3, 4), group), classification, releasability, document);

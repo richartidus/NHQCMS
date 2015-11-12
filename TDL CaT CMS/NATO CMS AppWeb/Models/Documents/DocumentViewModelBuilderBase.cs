@@ -51,7 +51,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Latest revision for the document or draft revision if there is no published revision.
         /// </summary>
-        private CapabilityTeamDocumentRevision m_latestRevision;
+        private Revision m_latestRevision;
 
         /// <summary>
         /// Service to use when checking if a user has permissions on a document.
@@ -231,7 +231,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         /// <param name="draftRevision">The draft revision to get the buttons for.</param>
         /// <returns>Buttons to show if a document is being collaborated on.</returns>
-        private DocumentDraftButtons GetDraftCollaborationButtons(CapabilityTeamDocumentRevision draftRevision)
+        private DocumentDraftButtons GetDraftCollaborationButtons(Revision draftRevision)
         {
             var buttonsToShow = default(DocumentDraftButtons);
 
@@ -252,7 +252,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         /// <param name="draftRevision">The draft revision to get the buttons of.</param>
         /// <returns>Buttons to show if the document is not being collaborated on.</returns>
-        private DocumentDraftButtons GetDraftNotCollaboratingButtons(CapabilityTeamDocumentRevision draftRevision)
+        private DocumentDraftButtons GetDraftNotCollaboratingButtons(Revision draftRevision)
         {
             var buttonsToShow = DocumentDraftButtons.None;
 
@@ -452,7 +452,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         /// <param name="draftRevision">Revision that will be </param>
         /// <returns>Result of query</returns>
-        private bool UserCanPublishDocument(CapabilityTeamDocumentRevision draftRevision, CheckOutType fileCheckOutStatus)
+        private bool UserCanPublishDocument(Revision draftRevision, CheckOutType fileCheckOutStatus)
         {
             var documentStatusValid = draftRevision.Status == RevisionStatus.Draft &&
                                       fileCheckOutStatus == CheckOutType.None;
@@ -472,7 +472,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             return documentStatusValid && userValid;
         }
 
-        private void AddCollaboratorDataToViewModel(CapabilityTeamDocumentRevision draftRevision, DocumentsDraftViewModel draftViewModel)
+        private void AddCollaboratorDataToViewModel(Revision draftRevision, DocumentsDraftViewModel draftViewModel)
         {
             var collaboration = draftRevision.ActiveCollaboration;
 

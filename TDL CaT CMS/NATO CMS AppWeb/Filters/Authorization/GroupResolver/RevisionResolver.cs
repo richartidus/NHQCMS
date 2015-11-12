@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
         /// <returns>Group associated with the object.</returns>
         public override Group GetGroup(int sourceObjectId)
         {
-            var revision = UnitOfWork.GetRepository<CapabilityTeamDocumentRevision>().Get(sourceObjectId);
+            var revision = UnitOfWork.GetRepository<Revision>().Get(sourceObjectId);
             return revision.Document.SubmittedTo();
         }
     }

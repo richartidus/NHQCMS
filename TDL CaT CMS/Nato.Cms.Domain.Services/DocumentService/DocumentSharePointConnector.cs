@@ -140,7 +140,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="revision">The revision to get the file URL of.</param>
         /// <returns>File URL as string.</returns>
-        private string GenerateRevisionPublishedFileUrl(CapabilityTeamDocumentRevision revision)
+        private string GenerateRevisionPublishedFileUrl(Revision revision)
         {
             var groupWeb = OpenGroupWeb(revision.Document.SubmittedTo());
             m_context.Load(groupWeb, web => web.ServerRelativeUrl);
@@ -164,7 +164,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="revision">The revision to get the file URL of.</param>
         /// <returns>File URL as string.</returns>
-        private string GenerateRevisionDraftFileUrl(CapabilityTeamDocumentRevision revision)
+        private string GenerateRevisionDraftFileUrl(Revision revision)
         {
             var documentOwnerWeb = OpenDocumentOwnerWeb(revision.Document.Originator);
             m_context.Load(documentOwnerWeb, web => web.ServerRelativeUrl);
@@ -231,7 +231,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
         }
 
-        private bool IsCollaboratorOriginator(CapabilityTeamDocumentRevision revision, SystemUser systemUser)
+        private bool IsCollaboratorOriginator(Revision revision, SystemUser systemUser)
         {
             var returnValue = false;
             if (revision.ActiveCollaboration != null)
@@ -284,7 +284,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return checkedOutToUser;
         }
 
-        private CapabilityTeamDocumentRevision GetDraftRevision(Document document)
+        private Revision GetDraftRevision(Document document)
         {
             var revision = document.GetUnpublishedRevision();
 
@@ -322,7 +322,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="revision">The revision to find the draft file of.</param>
         /// <returns>The draft file for the revision.</returns>
-        public SharePointFile GetDraftRevisionFile(CapabilityTeamDocumentRevision revision)
+        public SharePointFile GetDraftRevisionFile(Revision revision)
         {
             m_logger.Trace("Getting draft revision file for revision: " + revision.Id);
 
@@ -362,7 +362,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="revision">The revision to get the published file of.</param>
         /// <returns>SharePoint file for the revision.</returns>
-        private SharePointFile GetPublishedRevisionFile(CapabilityTeamDocumentRevision revision)
+        private SharePointFile GetPublishedRevisionFile(Revision revision)
         {
             if (revision.File == null)
             {
@@ -378,7 +378,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return file;
         }
 
-        private void DraftCheckOut(CapabilityTeamDocumentRevision draftRevision)
+        private void DraftCheckOut(Revision draftRevision)
         {
             var file = GetDraftRevisionFile(draftRevision);
             file.CheckOut();
@@ -409,7 +409,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="postedFile">The submitted file to check in.</param>
         /// <param name="checkInComment">Comment to check the file in with.</param>
         /// <param name="author">The user performing the check in.</param>
-        public void CheckInDraft(CapabilityTeamDocumentRevision draftRevision, HttpPostedFileBase postedFile, string checkInComment, SystemUser author)
+        public void CheckInDraft(Revision draftRevision, HttpPostedFileBase postedFile, string checkInComment, SystemUser author)
         {
             var fileType = m_unitOfWork.GetRepository<FileType>()
                 .GetFileTypeFromFileName(postedFile.FileName);
@@ -425,7 +425,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="fileStream">The stream containing the files contents.</param>
         /// <param name="checkInComment">Comment to check the file in with.</param>
         /// <param name="author">The user performing the check in.</param>
-        public void CheckInDraft(CapabilityTeamDocumentRevision draftRevision, FileType fileType, Stream fileStream, string checkInComment, SystemUser author)
+        public void CheckInDraft(Revision draftRevision, FileType fileType, Stream fileStream, string checkInComment, SystemUser author)
         {
             try
             {
@@ -461,22 +461,22 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="fileStream">The stream of the file to check in.</param>
         /// <param name="checkInComment">Comment to check in with.</param>
         /// <param name="author">User performing the check in.</param>
-        private void CheckInDraftAndCreateFileModel(CapabilityTeamDocumentRevision draftRevision, FileType fileType, Stream fileStream, string checkInComment,
+        private void CheckInDraftAndCreateFileModel(Revision draftRevision, FileType fileType, Stream fileStream, string checkInComment,
             SystemUser author)
         {
             CheckInNewDraftFile(draftRevision, fileStream, fileType, checkInComment);
             var cmsFile = new File(draftRevision.DocumentNumberForRevision, fileType, author.CmsUser);
             draftRevision.AttachFile(cmsFile);
-            m_unitOfWork.GetRepository<CapabilityTeamDocumentRevision>().Save(draftRevision);
+            m_unitOfWork.GetRepository<Revision>().Save(draftRevision);
         }
 
-        private void CheckInNewDraftFile(CapabilityTeamDocumentRevision draftRevision, Stream fileStream, FileType fileType, string checkInComment)
+        private void CheckInNewDraftFile(Revision draftRevision, Stream fileStream, FileType fileType, string checkInComment)
         {
             var sharePointDraftCreator = new SharePointDraftCreator(m_context);
             sharePointDraftCreator.SaveDraftAndCheckIn(checkInComment, draftRevision, fileStream, fileType);
         }
 
-        private void CheckInExistingDraftFile(SharePointFile file, CapabilityTeamDocumentRevision draftRevision, Stream fileStream, string checkInComment)
+        private void CheckInExistingDraftFile(SharePointFile file, Revision draftRevision, Stream fileStream, string checkInComment)
         {
             var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = fileStream };
             file.SaveBinary(fileSaveInformation);
@@ -515,7 +515,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
         }
 
-        public Stream GetDraftStream(CapabilityTeamDocumentRevision draftRevision, SystemUser userRequesting)
+        public Stream GetDraftStream(Revision draftRevision, SystemUser userRequesting)
         {
             var documentPermissionService = new RevisionPermissionService(draftRevision, userRequesting);
             documentPermissionService.CheckUserCanView();
@@ -536,7 +536,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>The file requested from SharePoint.</returns>
         /// <exception cref="RevisionFileNotFoundException">File does not exist in SharePoint.</exception>
         /// <exception cref="BasePermissionException">Thrown if requesting user does not have permission to access the file.</exception>
-        public Stream GetRevisionStream(CapabilityTeamDocumentRevision revision, SystemUser userRequesting)
+        public Stream GetRevisionStream(Revision revision, SystemUser userRequesting)
         {
             var documentPermissionService = new RevisionPermissionService(revision, userRequesting);
             documentPermissionService.CheckUserCanView();
@@ -568,7 +568,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="draftRevision">The revision to publish.</param>
         /// <returns>SharePoint file of the published revision.</returns>
-        public SharePointFile PublishDraft(CapabilityTeamDocumentRevision draftRevision)
+        public SharePointFile PublishDraft(Revision draftRevision)
         {
             var draftFile = GetDraftRevisionFile(draftRevision);
             var stream = draftFile.OpenBinaryStream();
@@ -621,7 +621,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Gets the list that stores draft documents for the document owner and group.
         /// </summary>
         /// <returns>List for draft documents owned by the owner and targets the document group.</returns>
-        private List GetPublishedRevisionsList(CapabilityTeamDocumentRevision draftRevision)
+        private List GetPublishedRevisionsList(Revision draftRevision)
         {
             var containerWebs = m_context.Web.Webs;
             m_context.Load(containerWebs);
@@ -645,7 +645,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="revision">The revision that has been published.</param>
         /// <param name="originalFile">The current file that has been published but has not been converted.</param>
-        private SharePointFile VerifyPdfConversion(CapabilityTeamDocumentRevision revision, SharePointFile originalFile)
+        private SharePointFile VerifyPdfConversion(Revision revision, SharePointFile originalFile)
         {
             //Time (seconds) to wait before the PDF conversion is considered to have failed.
             const int PDF_CONVERSION_TIMEOUT = 30;
