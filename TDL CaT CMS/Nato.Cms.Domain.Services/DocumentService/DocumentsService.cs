@@ -10,7 +10,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
-using CapabilityTeamContentTypes = Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
+using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using User = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
@@ -130,7 +130,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var informationPaperType =
                 GetRepository<PaperDocumentType>().GetInformationPaperType();
 
-            return GenerateNewPaper(informationPaperType, newDocumentDetails, sharePointContext, CapabilityTeamContentTypes.InformationPaperContentType.CONTENT_TYPE_ID);
+            return GenerateNewPaper(informationPaperType, newDocumentDetails, sharePointContext, InformationPaperContentType.CONTENT_TYPE_ID);
         }
 
         private Paper BuildDomainModel(PaperDocumentType paperType)
@@ -148,7 +148,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var workingPaperType =
             GetRepository<PaperDocumentType>().GetWorkingPaperType();
-            return GenerateNewPaper(workingPaperType, newDocumentDetails, sharePointContext, CapabilityTeamContentTypes.WorkingPaperContentType.CONTENT_TYPE_ID);
+            return GenerateNewPaper(workingPaperType, newDocumentDetails, sharePointContext, WorkingPaperContentType.CONTENT_TYPE_ID);
         }
 
         public int CreateNewWorkingPaper(DocumentModel newDocumentDetails)
@@ -477,7 +477,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             return GenerateNewCommentSheet(commentSheetType, changeProposal,
                 raisingUser, classification, releasability,
-                sharePointContext, CapabilityTeamContentTypes.CommentSheetContentType.CONTENT_TYPE_ID);
+                sharePointContext, CommentSheetContentType.CONTENT_TYPE_ID);
         }
 
         /// <summary>
@@ -533,7 +533,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             return GenerateNewMultiLinkCommentSheet(commentSheetType, multiGroupBase,
                 raisingUser, classification, releasability,
-                sharePointContext, CapabilityTeamContentTypes.CommentSheetContentType.CONTENT_TYPE_ID);
+                sharePointContext, CommentSheetContentType.CONTENT_TYPE_ID);
         }
 
         /// <summary>
