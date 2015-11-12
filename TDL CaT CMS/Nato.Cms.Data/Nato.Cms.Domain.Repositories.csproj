@@ -775,6 +775,10 @@
     <Compile Include="Migrations\201511120908416_MakeEndDateOfSilenceOrCommentNullable.Designer.cs">
       <DependentUpon>201511120908416_MakeEndDateOfSilenceOrCommentNullable.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511121423328_RemoveRequiredMeetingContraintInRevision.cs" />
+    <Compile Include="Migrations\201511121423328_RemoveRequiredMeetingContraintInRevision.Designer.cs">
+      <DependentUpon>201511121423328_RemoveRequiredMeetingContraintInRevision.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1509,6 +1513,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511120908416_MakeEndDateOfSilenceOrCommentNullable.resx">
       <DependentUpon>201511120908416_MakeEndDateOfSilenceOrCommentNullable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511121423328_RemoveRequiredMeetingContraintInRevision.resx">
+      <DependentUpon>201511121423328_RemoveRequiredMeetingContraintInRevision.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
