@@ -28,7 +28,14 @@
     <td>
         @if (Model.EditReviewer)
         {
-            @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, string.Empty, new {@class = "form-control reviewer"})
+            if (Model.ReviewerType == DgwmReviewerType.Originator)
+            {
+                @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, new {@class = "form-control reviewer"})
+            }
+            else
+            {
+                @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, null, new {@class = "form-control reviewer"})
+            }
         }
         else
         {
