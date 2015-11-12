@@ -1,1 +1,0 @@
-This folder will contain the content types for DGWM once they have been merged from branch NATO-271.
