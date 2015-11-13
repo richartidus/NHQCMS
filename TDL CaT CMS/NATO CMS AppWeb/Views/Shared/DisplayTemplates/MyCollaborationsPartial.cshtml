@@ -20,9 +20,9 @@
                             <th>Access Rights</th>
                         </tr>
                     </thead>
-                    <tr>
-                        @foreach (var collaboration in Model.DocumentsAsCollaborators)
-                        {
+                    @foreach (var collaboration in Model.DocumentsAsCollaborators)
+                    {
+                        <tr>
                             <td>
                                 @Html.ActionLink(collaboration.Revision.File.FullFileName, "Document", "Documents", new { id = collaboration.Revision.Document.Id }, null)
                             </td>
@@ -41,8 +41,8 @@
                             <td>
                                 @collaboration.Collaborators.Where(c => c.User.Email == Model.UsersEmail).Select(c => c.CollaborationRight).FirstOrDefault().ToString()
                             </td>
-                        }
-                    </tr>
+                        </tr>
+                    }
                 </table>
             }
             else
@@ -69,9 +69,9 @@
                             <th>Collaboration Ends</th>
                         </tr>
                     </thead>
-                    <tr>
-                        @foreach (var origination in Model.DocumentsAsOriginators)
-                        {
+                    @foreach (var origination in Model.DocumentsAsOriginators)
+                    {
+                        <tr>
                             <td>
                                 @Html.ActionLink(origination.Revision.File.FullFileName, "Document", "Documents", new { id = origination.Revision.Document.Id }, null)
                             </td>
@@ -85,8 +85,8 @@
                                     @origination.TargetEndDate.ToShortDateString()
                                 }
                             </td>
-                        }
-                    </tr>
+                        </tr>
+                    }
                 </table>
             }
             else
