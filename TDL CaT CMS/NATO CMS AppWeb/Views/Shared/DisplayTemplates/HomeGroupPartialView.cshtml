@@ -1,33 +1,34 @@
 @using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.HomeGroupViewModel
 
+<hr />
 
 <div class="row">
     <div class="col-md-9">
         <div class="panel panel-primary" id="WelcomeMessage">
             <div class="panel-heading">
-                @Html.HiddenFor(m => m.Id)
-                @{if(string.IsNullOrWhiteSpace(Model.WelcomeMessageHeader))
-                    {
-                        Model.WelcomeMessageHeader = "Header";
-                    }
-                 }
-                @Html.DisplayFor(m => m.WelcomeMessageHeader)
+                <div class="panel-title">
+                    @Html.HiddenFor(m => m.Id)
+                    @{if (string.IsNullOrWhiteSpace(Model.WelcomeMessageHeader)) { Model.WelcomeMessageHeader = "Header"; } }
+                    @Html.DisplayFor(m => m.WelcomeMessageHeader)
+                </div>
             </div>
             <div class="panel-body" style="overflow: auto;">
-
                 @Html.Raw(Model.WelcomeMessage)
-
             </div>
         </div>
     </div>
     <div class="col-md-3">
         <div class="panel panel-primary" id="quickLinks">
-            <div class="panel-heading">Quick Links</div>
+            <div class="panel-heading">
+                <div class="panel-title">
+                    Quick Links
+                </div>
+            </div>
             <div class="panel-body">
                 @if (Model.QuickLinks.Count < 1)
                 {
-                    <span>There are no links to display.</span>
+                    <i>There are no links to display.</i>
                 }
                 else
                 {
@@ -39,7 +40,7 @@
 
                     }
                 }
+            </div>
         </div>
-       </div>
     </div>
 </div>

@@ -1,0 +1,108 @@
+@model Nato.Cms.App.Web.Models.MyCollaborationViewModel
+
+<h2>My Collaborations</h2>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">Documents you have been invited to collaborate on</h3>
+            </div>
+            @if (Model.DocumentsAsCollaborators.Any())
+            {
+                <table class="table table-condensed">
+                    <thead>
+                        <tr>
+                            <th>File Name</th>
+                            <th>End Date</th>
+                            <th>Access Rights</th>
+                        </tr>
+                    </thead>
+                    @foreach (var collaboration in Model.DocumentsAsCollaborators)
+                    {
+                        <tr>
+                            <td>
+                                @Html.ActionLink(collaboration.Revision.DocumentNumberForRevision, "Document", "Documents", new { id = collaboration.Revision.Document.Id }, null)
+                            </td>
+                            <td>
+                                @if (DateTime.UtcNow.Date >= collaboration.TargetEndDate.Date)
+                                {
+                                    <mark>
+                                        @collaboration.TargetEndDate.ToShortDateString()
+                                    </mark>
+                                }
+                                else
+                                {
+                                    @collaboration.TargetEndDate.ToShortDateString()
+                                }
+                            </td>
+                            <td>
+                                @if (collaboration.Collaborators.Where(c => c.User.Email == Model.UsersEmail).Select(c => c.CollaborationRight).FirstOrDefault() == Nato.Cms.Models.Domain.CollaborationRight.ReadWrite)
+                                {
+                                    <span>Read/Write</span>
+                                }
+                                else
+                                {
+                                    <span>Read Only</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </table>
+            }
+            else
+            {
+                <div class="panel-body">
+                    <i>You have not been granted access to any documents</i>
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">Documents you have opened for collaboration</h3>
+            </div>
+            @if (Model.DocumentsAsOriginators.Any())
+            {
+                <table class="table table-condensed">
+                    <thead>
+                        <tr>
+                            <th>File Name</th>
+                            <th>Collaboration Ends</th>
+                        </tr>
+                    </thead>
+                    @foreach (var origination in Model.DocumentsAsOriginators)
+                    {
+                        <tr>
+                            <td>
+                                @Html.ActionLink(origination.Revision.DocumentNumberForRevision, "Document", "Documents", new { id = origination.Revision.Document.Id }, null)
+                            </td>
+                            <td>
+                                @if (DateTime.UtcNow.Date >= origination.TargetEndDate.Date)
+                                {
+                                    <mark>@origination.TargetEndDate.ToShortDateString()</mark>
+                                }
+                                else
+                                {
+                                    @origination.TargetEndDate.ToShortDateString()
+                                }
+                            </td>
+                        </tr>
+                    }
+                </table>
+            }
+            else
+            {
+                <div class="panel-body">
+                    <i>You have no open collaborations</i>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
