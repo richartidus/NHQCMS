@@ -305,7 +305,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var revision = GetDraftRevision(document);
 
-            var documentPermissionService = new DocumentPermissionService(m_permissionChecker, user);
+            var documentPermissionFactory = new DocumentPermissionServiceFactory(m_permissionChecker, user);
+            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(document);
 
             if (!documentPermissionService.CanEditDraft(document))
             {

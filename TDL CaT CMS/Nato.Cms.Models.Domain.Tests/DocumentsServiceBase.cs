@@ -138,7 +138,9 @@ namespace Nato.Cms.Models.Domain.Tests
             return new Collaborator(new User(id)
             {
                 FirstName = firstName,
-                LastName = surname
+                LastName = surname,
+                NatoRankTitle = new NatoRankTitle("Mr"),
+                Nationality = new Nation("United Kingdom")
             }, right);
         }
 
