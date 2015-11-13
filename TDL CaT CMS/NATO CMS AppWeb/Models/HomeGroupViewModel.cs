@@ -1,11 +1,8 @@
-using Nato.Cms.App.Web.Models;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Web;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -15,7 +12,7 @@ namespace Nato.Cms.App.Web.Models
         public MyCollaborationViewModel CollaborationsViewModel { get; set; }
 
         public int Id { get; set; }
-        public int? GroupId { get;  set; }
+        public int? GroupId { get; set; }
         public string GroupName { get; set; }
 
         [Display(Name = "Message Header")]
@@ -33,8 +30,6 @@ namespace Nato.Cms.App.Web.Models
         {
             QuickLinks = new List<HomeGroupLinkViewModel>();
         }
-
-
 
         /// <summary>
         /// Create a domain model and return it
