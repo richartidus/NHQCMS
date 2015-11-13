@@ -1,12 +1,27 @@
 @model Nato.Cms.App.Web.Models.SideBarViewModel
-<img src="~/Content/img/C3_Staff.png" alt="C3S Logo" />
+
+@if (Model != null)
+{
+    if (!string.IsNullOrEmpty(Model.GroupLogo))
+    {
+        <img src="~/Content/img/GroupLogos/@Model.GroupLogo" alt="Logo"/>
+    }
+    else
+    {
+        <img src="~/Content/img/C3_Staff.png" alt="C3S Logo" />
+    }
+}
+else
+{
+    <img src="~/Content/img/C3_Staff.png" alt="C3S Logo" />
+}
 
 @if (Model != null)
 {
     <span class="header">@Model.GroupName</span>
     if (Model.GroupUserRole != null)
     {
-         <ul>
+        <ul>
             <li><a href="@Url.Action("MeetingList", "Submissions", new { id = Model.GroupId })">Meetings</a></li>
             <li><a href="@Url.Action("Search", "ProposalSearch", new { groupId = Model.GroupId })">Change Proposals</a></li>
             <li><a href="@Url.Action("Search", "DocumentSearch", new { groupId = Model.GroupId })">Documents</a></li>
@@ -39,7 +54,7 @@
                 <li><a href="@Url.Action("Pending", "User", new { id = Model.GroupId })">Pending Access Requests</a></li>
                 @if (Model.CanCastVotes)
                 {
-                    <li><a href="@Url.Action("ActiveVotingPeriodIndex", "Voting", new { groupId = Model.GroupId })">Cast Votes</a></li>               
+                    <li><a href="@Url.Action("ActiveVotingPeriodIndex", "Voting", new { groupId = Model.GroupId })">Cast Votes</a></li>
                 }
             </ul>
                 break;

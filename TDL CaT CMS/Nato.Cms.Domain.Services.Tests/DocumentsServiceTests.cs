@@ -6,10 +6,9 @@ using System.Web.Security;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Domain.Services.DocumentService.Exceptions;
-using Nato.Cms.Models.Domain.Tests;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Tests;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet;
 
