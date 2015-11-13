@@ -1,0 +1,266 @@
+using System;
+using System.Collections.Generic;
+using System.Data.Entity.Core;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Microsoft.IdentityModel.Protocols.WSTrust;
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Converters;
+using Nato.Cms.Common.Logging;
+using Nato.Cms.Common.Mail;
+using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.DGWMWorkflow;
+using Nato.Cms.Models.Domain.Enums;
+
+namespace Nato.Cms.App.Web.Controllers
+{
+    /// <summary>
+    /// Controller for working with the document review workflow for DGWM
+    /// </summary>
+    public class DocumentReviewController : CmsController
+    {
+        /// <summary>
+        /// Mail handler for sending email throughout the document review workflow
+        /// </summary>
+        private IMailHandler m_MailHandler;
+
+        /// <summary>
+        /// Create a new instance of the DocumentReviewWorkflow controller.
+        /// </summary>
+        /// <param name="logger">Service to write log messages with</param>
+        /// <param name="unitOfWork">Primary controller repository</param>
+        /// <param name="membershipService">Membership service to use for working with APS.NET users</param>
+        /// <param name="profileService">Membership service to use for wortking with ASP.Net profiles</param>
+        /// <param name="mailHandler">Service to use for sending emails</param>
+        /// <param name="notificationService">Service to use for creating notifications</param>
+        public DocumentReviewController(ILogger logger, UnitOfWork unitOfWork,
+            IMembershipService membershipService,
+            IProfileService profileService, IMailHandler mailHandler,
+            INotificationService notificationService)
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+            m_MailHandler = mailHandler;
+        }
+
+        /// <summary>
+        /// Return the Manage view for managing a document's workflow process
+        /// </summary>
+        /// <param name="id">Id of the workflow process to view</param>
+        /// <returns>Manage view for managing a workflow process</returns>
+        [HttpGet]
+        public ActionResult Manage(int id)
+        {
+            ActionResult returnResult;
+            var workflowRepo = GetRepository<DgwmWorkflow>();
+            try
+            {
+                var workflowProcess = GetWorkflowProcess(id);
+                var viewModel = ConvertToProcessViewModel(workflowProcess, false);
+                returnResult = View(viewModel);
+            }
+            catch (EntityNotFoundException)
+            {
+                ViewData["ErrorTitle"] = "Error";
+                ViewData["ErrorMessage"] = "Error occurred retrieving workflow for the document.";
+                returnResult = View("ErrorAlert");
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Start the review process, and return a view containing the current review process
+        /// </summary>
+        /// <param name="id">Id of the document to start a review process for</param>
+        /// <returns>View containing the current review process</returns>
+        [HttpGet]
+        public ActionResult Start(int id)
+        {
+            var returnResult = default(ActionResult);
+            try
+            {
+                var document = GetRepository<ImsDocument>().Get(id);
+                if (!DocumentHasWorfkflow(document.Id))
+                {
+                    var newWorkflow = new DgwmWorkflowProcess(document);
+                    GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
+                    returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
+                }
+                else
+                {
+                    var workflowId =
+                        GetRepository<DgwmWorkflow>()
+                            .Get(w => w.Document.Id == document.Id && w.State == DgwmWorkflowState.UnderReview)
+                            .FirstOrDefault()
+                            .Id;
+                    returnResult = RedirectToAction("Manage", new { id = workflowId });
+                }
+
+            }
+            catch (EntityNotFoundException)
+            {
+                ViewData["ErrorTitle"] = "Document Not Found";
+                ViewData["ErrorMessage"] = "The requested document could not be found or does not exist.";
+                returnResult = View("ErrorAlert");
+            }
+
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Returns a view for editing the review lines order and reviewers of a workflow process
+        /// </summary>
+        /// <param name="id">Id of the workflow to confirm review lines for</param>
+        /// <returns>View for confirming the review lines</returns>
+        [HttpGet]
+        public ActionResult ConfirmReviewLines(int id)
+        {
+            var workflowProcess = GetWorkflowProcess(id);
+            var viewModel = ConvertToProcessViewModel(workflowProcess, true);
+            ModelState.Clear();
+            return View(viewModel);
+        }
+
+        /// <summary>
+        /// Post action for confirming review lines. User will be navigated to the Manage view upon
+        /// confirmation of the review lines
+        /// </summary>
+        /// <param name="viewModel">View model returned from the server</param>
+        /// <returns>View for confirming view lines</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult ConfirmReviewLines(DgwmWorkflowProcessViewModel viewModel)
+        {
+            var returnResult = default(ActionResult);
+            var domainModel = ConvertToDomainProcessModel(viewModel);
+            var repo = GetRepository<DgwmWorkflow>();
+            try
+            {
+                repo.Save(domainModel.Workflow);
+                viewModel = ConvertToProcessViewModel(domainModel, false);
+                ModelState.Clear();
+                returnResult = View("Manage", viewModel);
+            }
+            catch (EntityException ex)
+            {
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                viewModel = ConvertToProcessViewModel(domainModel, true);
+                returnResult = View(viewModel);
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Return a WorkflowProcess object from a workflow Id
+        /// </summary>
+        /// <param name="workflowId">Id of the workflow to construct a workflow process from</param>
+        /// <returns>Workflow process, derived from the workflow id provided</returns>
+        private DgwmWorkflowProcess GetWorkflowProcess(int workflowId)
+        {
+            var workflow = GetRepository<DgwmWorkflow>().Get(workflowId);
+            var workflowProcess = new DgwmWorkflowProcess(workflow);
+            return workflowProcess;
+        }
+
+
+        /// <summary>
+        /// Convert a workflow process to a view model, using the converter classes
+        /// </summary>
+        /// <param name="process">Process to convert to a view model</param>
+        /// <param name="editReviewers">Boolean value as to whether the model should represent reviewers being edited</param>
+        /// <returns>View model, derived from the workflow process provided</returns>
+        private DgwmWorkflowProcessViewModel ConvertToProcessViewModel(DgwmWorkflowProcess process, bool editReviewers)
+        {
+            var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
+            var viewModel = converter.ToViewModel(process);
+            foreach (var reviewLine in viewModel.ReviewLines)
+            {
+                reviewLine.EditReviewers = editReviewers;
+            }
+            return viewModel;
+        }
+
+        /// <summary>
+        /// Save the model for for a Dgwm Workflow
+        /// </summary>
+        /// <param name="viewModel">View model to save</param>
+        [HttpPost]
+        public void SaveModel(DgwmWorkflowProcessViewModel viewModel)
+        {
+            var repo = GetRepository<DgwmWorkflow>();
+            var workflowProcess = ConvertToDomainProcessModel(viewModel);
+            repo.Save(workflowProcess.Workflow);
+        }
+
+        /// <summary>
+        /// Increase a Review Line's order within a list of Review lines in a workflow
+        /// </summary>
+        /// <param name="reviewLineId">The Id of the review line to increase order for</param>
+        /// <param name="workflowId">The workflow that the review line is included within</param>
+        /// <returns>Partial view containing the updated list of review lines</returns>
+        [ValidateAjaxAntiForgeryToken]
+        [HttpPost]
+        public PartialViewResult IncreaseReviewLineOrder(int reviewLineId, int workflowId)
+        {
+            var workflow = GetRepository<DgwmWorkflow>().Get(workflowId);
+            var workflowProcess = new DgwmWorkflowProcess(workflow);
+            workflowProcess.IncreaseReviewLineOrder(reviewLineId);
+            GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
+            var viewModel = ConvertToProcessViewModel(workflowProcess, true);
+            ModelState.Clear();
+            return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
+        }
+
+        /// <summary>
+        /// Decrease a Review Line's order within a list of Review Lines in a workflow
+        /// </summary>
+        /// <param name="reviewLineId">The id of the review line to increase order for</param>
+        /// <param name="workflowId">The workflow that the review line is included within</param>
+        /// <returns>Partial view containing the updated list of review lines</returns>
+        [ValidateAjaxAntiForgeryToken]
+        [HttpPost]
+        public PartialViewResult DecreaseReviewLineOrder(int reviewLineId, int workflowId)
+        {
+            var workflow = GetRepository<DgwmWorkflow>().Get(workflowId);
+            var workflowProcess = new DgwmWorkflowProcess(workflow);
+            workflowProcess.DecreaseReviewerOrder(reviewLineId);
+            GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
+            var viewModel = ConvertToProcessViewModel(workflowProcess, true);
+            ModelState.Clear();
+            return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
+        }
+
+        /// <summary>
+        /// Convert a view model to a domain model
+        /// </summary>
+        /// <param name="viewModel">View model to convert to a domain model</param>
+        /// <returns>Domain model, derived from the view model provided</returns>
+        private DgwmWorkflowProcess ConvertToDomainProcessModel(DgwmWorkflowProcessViewModel viewModel)
+        {
+            var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
+            var domainModel = converter.ToDomainModel(viewModel);
+            return domainModel;
+        }
+
+        /// <summary>
+        /// Return a boolean value as to whether a document has an in-progress workflow
+        /// </summary>
+        /// <param name="documentId">Document Id to process whether or not has a workflow that is not closed</param>
+        /// <returns>Boolean value as to whether a document has a workflow that is in progress</returns>
+        private bool DocumentHasWorfkflow(int documentId)
+        {
+            var workflow = GetRepository<DgwmWorkflow>().Get(w => w.Document.Id == documentId).FirstOrDefault();
+            return workflow != null && workflow.State != DgwmWorkflowState.Closed;
+        }
+    }
+}

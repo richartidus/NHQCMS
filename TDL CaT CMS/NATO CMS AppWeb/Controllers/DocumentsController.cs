@@ -225,7 +225,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View with error on failure, redirect to document page on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [GroupSideBar("DocumentId", GroupIdSource.DocumentId)]
+        [GroupSideBar("WorkFlowId", GroupIdSource.DocumentId)]
         public ActionResult NewRevision([Bind(Exclude = "Id")]NewRevisionViewModel model)
         {
             var result = default(ActionResult);
