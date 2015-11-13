@@ -1,0 +1,30 @@
+using System.Collections.Generic;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
+using Nato.Cms.Models.Domain;
+using DocumentFormat.OpenXml.Wordprocessing;
+using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
+
+namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters
+{
+    class StandardRecordOfMeetingSectionHeaderWriter : IROMSectionHeaderWriter
+    {
+        public List<Paragraph> WriteParagraph(ReportSectionHeader reportSectionHeader)
+        {
+            List<Paragraph> agendaItemParagraphs = new List<Paragraph>();
+            Paragraph agendaItemParagraph = default(Paragraph);
+
+            if (reportSectionHeader.IsDeleted)
+                agendaItemParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportSectionHeader.Name.ToUpper(), AgendaDocumentStyleInformation.SectionStrikeThroughHeaderStyleId);
+            else
+                agendaItemParagraph=WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportSectionHeader.Name.ToUpper(), AgendaDocumentStyleInformation.SectionHeaderStyleId);
+
+            agendaItemParagraphs.Add(agendaItemParagraph);
+            if (!string.IsNullOrEmpty(reportSectionHeader.FreeText))
+            {
+                agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportSectionHeader.FreeText, AgendaDocumentStyleInformation.FreeTextId));
+            }
+            return agendaItemParagraphs;
+        }
+    }
+}

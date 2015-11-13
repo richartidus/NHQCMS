@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+  <!-- Parent ContentType: Document (0x0101) -->
+  <ContentType ID="0x0101002CB337AF6B7D4E628A727A3A36DB9ABD" Name="DGWM Revision" Group="NATO CMS Types - DGWM" Description="Represents a revision of a DGWM document within the NATO CMS application." Inherits="TRUE" Version="0" ReadOnly="TRUE" Hidden="TRUE">
+    <FieldRefs>
+      <FieldRef ID="{eb0f2c28-ed86-4a80-89c3-bb9948cd2367}" DisplayName="Classification" Required="TRUE" Name="Classification" />
+      <FieldRef ID="{7467b9bc-ec04-4064-b78d-108140f6e9f0}" DisplayName="Releasability" Name="Releasability" />
+      <FieldRef ID="{0c250cfa-f8a0-4347-ba25-fc5e8b063455}" DisplayName="Document Date" Required="TRUE" Name="DocumentDate" Format="DateOnly" />
+    </FieldRefs>
+    <DocumentTemplate TargetName="~site/OfficeDocuments/Templates/DGWM/AC322.docx" />
+  </ContentType>
+</Elements>

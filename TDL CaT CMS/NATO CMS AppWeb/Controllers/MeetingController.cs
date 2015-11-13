@@ -121,39 +121,13 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Number = suggestedNumber,
                 GroupId = id,
-                Start = GetNextAvailableDate(id),
-                End = GetNextAvailableDate(id).AddDays(1),
+                Start = DateTime.UtcNow,
+                End = DateTime.UtcNow.AddDays(1),
                 Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
                 OriginatorsChoice = originatorsChoiceViewModelModal,
                 OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice()
             };
             return model;
-        }
-
-        /// <summary>
-        /// Gets all the meetings for a group, then takes the newest end date.
-        /// Adds one day to this (next day). This is the suggested start date for the new meeting.
-        /// </summary>
-        /// <param name="id">Group Id.</param>
-        /// <returns>If there are no meetings, then the current datetime is returned.</returns>
-        private DateTime GetNextAvailableDate(int id)
-        {
-            var nextMeetingDate = default(DateTime);
-            var meetingsForGroup = GetRepository<Meeting>().Get(m => m.Group.Id == id);
-            if (meetingsForGroup != null && meetingsForGroup.Count() > 0)
-            {
-                nextMeetingDate = meetingsForGroup
-                    .OrderByDescending(m => m.End)
-                    .FirstOrDefault()
-                    .End
-                    .AddDays(1);
-            }
-            else
-            {
-                nextMeetingDate = DateTime.UtcNow;
-            }
-
-            return nextMeetingDate;
         }
 
         /// <summary>

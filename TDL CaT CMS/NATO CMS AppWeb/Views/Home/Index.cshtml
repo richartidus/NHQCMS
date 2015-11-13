@@ -5,13 +5,37 @@
     ViewBag.Title = "Home Page";
 }
 <div class="row-fluid">
-    
-        <h2>NHQC3S CMS</h2>
-  
+
+    <h2>NHQC3S CMS</h2>
+
     @{
         Html.RenderPartial("DisplayTemplates/HomeGroupPartialView", Model);
     }
+
+    @{
+        Html.RenderPartial("DisplayTemplates/MyCollaborationsPartial", Model.CollaborationsViewModel);
+    }
+
+    <br />
+
     <div class="row">
-        <p class="text-center">@Html.ActionLink("Create Document","Index","DocumentGeneration",null,new {@class="btn btn-primary btn-lg"})</p>
+        <p class="text-center">@Html.ActionLink("Create Document", "Index", "DocumentGeneration", null, new { @class = "btn btn-primary btn-lg" })</p>
     </div>
 </div>
+
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}
+
+<script>
+    $(document).ready(function () {
+        $('.table').DataTable({
+            "paging": false,
+            "info": false,
+            "searching": false
+        });
+    });
+</script>

@@ -323,6 +323,7 @@
     </div>
     <div class="panel-body">
         @Html.ActionLink("View Record of Meeting", "RecordOfMeeting", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-default", target = "_blank" })
+        @Html.ActionLink("Download Word Document", "GetRecordOfMeetingDocument", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-primary quickReportButtons" })
     </div>
 </div>
 
@@ -2177,6 +2178,7 @@
                 status: $("option:selected", this).attr('class')
             };
             $.post('@Url.Action("UpdateActionItemStatus", "ActionItem")', data, function (response) {
+
                 ProcessExceptionMessage(response);
             });
         });

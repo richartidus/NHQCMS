@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{00659311-bc34-4e43-ae1e-91e1ff92630b}"
+       Name="DowngradeInstructions"
+       DisplayName="Downgrade Instructions"
+       Type="Text"
+       Required="TRUE"
+       Group="NATO CMS Columns - DGWM">
+  </Field>
+</Elements>
