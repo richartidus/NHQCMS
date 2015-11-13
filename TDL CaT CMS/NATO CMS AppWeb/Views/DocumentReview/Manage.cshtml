@@ -33,5 +33,5 @@
 
 @if (Model.IsActiveReviewer)
 {
-    @Html.ActionLink("Edit Review Lines","EditReviewLines","DocumentReview",new{id = Model.WorkFlowId}, new{@class ="btn btn-primary"})
+    @Html.ActionLink("Change Order","EditReviewLines","DocumentReview",new{id = Model.WorkFlowId}, new{@class ="btn btn-primary"})
 }
