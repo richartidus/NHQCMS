@@ -122,7 +122,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.Originator, DgwmWorkflowReviewLineState.Approved)),
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.ActionOfficer, DgwmWorkflowReviewLineState.Reviewing)),
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.StaffAssistant)),
-                (new DgwmWorkflowReviewLine(DgwmReviewerType.Contributer)),
+                (new DgwmWorkflowReviewLine(DgwmReviewerType.Contributor)),
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.GroupSecretary)),
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.BranchHead)),
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.C3BSecretary)),
