@@ -5,14 +5,61 @@
 <tr>
     @Html.HiddenFor(m => m.Order)
     @Html.HiddenFor(m => m.ReviewLineState)
+    @Html.HiddenFor(m => m.ReviewerID)
+    @Html.HiddenFor(m => m.ReviewerType)
     <td>
         @Html.DisplayFor(m => m.ReviewerType)
     </td>
     <td>
-            @Html.DisplayFor(m => m.ReviewerName)
+        @Html.DisplayFor(m => m.ReviewerName)
     </td>
-        <td>
-            @Html.DisplayFor(m => m.ReviewLineState)
-        </td>
-        <td></td>
+    <td>
+        @Html.DisplayFor(m => m.ReviewLineState)
+        @if (Model.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
+        {
+            <div id="myModal" class="modal fade" role="dialog">
+                <div class="modal-dialog">
+
+                    <!-- Modal content-->
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                            <h4 class="modal-title">Submit Review Decision</h4>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-inline">
+                                <div class="form-group">
+                                    <label for="reviewChoice">Review Decision:</label>
+                                    @{
+                                        var dropDownListOptions = new List<DgwmWorkflowReviewLineState>()
+                                        {
+                                            DgwmWorkflowReviewLineState.Approved
+                                        };
+                                    }
+
+                                    @Html.DropDownList("ReviewChoice", new SelectList(dropDownListOptions), new {@class = "form-control", @id="reviewChoice"})
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                            <button id="SubmitReviewDecision" type="button" data-dismiss="modal" class="btn btn-primary" value="@Model.ReviewLineID">Save</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        }
+        @if (Model.ReviewLineState == DgwmWorkflowReviewLineState.Approved)
+        {
+            <i class="fa fa-check pull-right" style="color:green"></i>
+        }
+        @if (Model.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
+        {
+            <i class="fa fa-search pull-right" style="color:blue"></i>
+        }
+     
+    </td>
+    <td></td>
 </tr>
