@@ -34,7 +34,7 @@
             }
             else
             {
-                @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, null, new {@class = "form-control reviewer"})
+                @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, string.Empty, new {@class = "form-control reviewer"})
             }
         }
         else
