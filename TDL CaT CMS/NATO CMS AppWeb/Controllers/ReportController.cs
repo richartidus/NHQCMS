@@ -74,9 +74,9 @@ namespace Nato.Cms.App.Web.Controllers
         private void ShouldAgendaItemBeDeleted(int id)
         {
             var actions = GetRepository<ReportAction>().Get(ra => ra.ReportAgendaItemId == id).Where(ra => ra.IsDeleted == false);
-            var references = GetRepository<ReportReference>().Get(ra => ra.ReportAgendaItemId == id).Where(ra => ra.IsDeleted == false);
+            var meetingActionItems = GetRepository<MeetingActionItem>().Get(mai => mai.ReportAgendaItemId == id).Where(mai => mai.Status != "Discussed");
             var reportAgendaItem = GetRepository<ReportAgendaItem>().Get(rai => rai.Id == id).FirstOrDefault();
-            if (actions.Count() == 0 && references.Count() == 0)
+            if (actions.Count() == 0 && meetingActionItems.Count() == 0)
             {
                 MarkAgenaItemAsStrikedThrough(id, true);
             }
@@ -724,8 +724,6 @@ namespace Nato.Cms.App.Web.Controllers
                 .FirstOrDefault();
             reference.IsDeleted = setting;
 
-            ShouldAgendaItemBeDeleted(reference.ReportAgendaItemId);
-
             return reference;
         }
 
@@ -934,8 +932,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (setting)
             {
-                return MarkReferencesAndActionsAsDeleted(agendaItem);
+                return MarkActionsAsDeleted(agendaItem);
             }
+
             return agendaItem;
         }
 
@@ -944,13 +943,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="agendaItem"></param>
         /// <returns></returns>
-        private static ReportAgendaItem MarkReferencesAndActionsAsDeleted(ReportAgendaItem agendaItem)
+        private static ReportAgendaItem MarkActionsAsDeleted(ReportAgendaItem agendaItem)
         {
-            foreach (var reference in agendaItem.ReportReferences)
-            {
-                reference.IsDeleted = true;
-            }
-
             foreach (var action in agendaItem.ReportActions)
             {
                 action.IsDeleted = true;
@@ -1006,7 +1000,7 @@ namespace Nato.Cms.App.Web.Controllers
                 foreach (var agendaItem in sectionHeader.ReportAgendaItems)
                 {
                     agendaItem.IsDeleted = true;
-                    MarkReferencesAndActionsAsDeleted(agendaItem);
+                    MarkActionsAsDeleted(agendaItem);
                 }
             }
 

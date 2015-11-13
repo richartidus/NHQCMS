@@ -45,7 +45,7 @@
 </div>
 @if (Model.IsActiveReviewer)
 {
-    @Html.ActionLink("Edit Review Lines", "EditReviewLines", "DocumentReview", new { id = Model.WorkFlowId }, new { @class = "btn btn-primary" })
+    @Html.ActionLink("Change Order","EditReviewLines","DocumentReview",new{id = Model.WorkFlowId}, new{@class ="btn btn-primary"})
     <button type="button" class="btn btn-success" data-toggle="modal" data-target="#myModal">Review</button>
 }
 
