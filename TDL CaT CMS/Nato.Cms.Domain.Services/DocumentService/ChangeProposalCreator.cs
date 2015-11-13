@@ -6,7 +6,7 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.SharePoint;
+using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -36,7 +36,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="sharePointContext">Context to use when communicating with SharePoint.</param>
         /// <param name="document">Data to use when creating the Change Proposal.</param>
         public ChangeProposalCreator(ClientContext sharePointContext, ChangeProposal document)
-            : base(sharePointContext, SharePointContentTypes.CHANGE_PROPOSAL, document)
+            : base(sharePointContext, ChangeProposalContentType.CONTENT_TYPE_ID, document)
         {
             m_changeProposalDocument = document;
         }

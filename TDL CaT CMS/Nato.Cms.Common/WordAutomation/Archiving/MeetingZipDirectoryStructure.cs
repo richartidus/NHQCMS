@@ -24,8 +24,9 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
 
         //Agenda Directories
         public const string AgendaDirectory_Agenda = MeetingZipDirectoryStructure.AgendaDirectory + @"\01 Agenda";
-        public const string AgendaDirectory_ActionItemList = MeetingZipDirectoryStructure.AgendaDirectory + @"\02 Action Item Status List";
-        public const string AgendaDirectory_MovementRecord = MeetingZipDirectoryStructure.AgendaDirectory + @"\03 Movement Record";
+        public const string AgendaDirectory_Record = MeetingZipDirectoryStructure.AgendaDirectory + @"\02 Record of Meeting";
+        public const string AgendaDirectory_ActionItemList = MeetingZipDirectoryStructure.AgendaDirectory + @"\03 Action Item Status List";
+        public const string AgendaDirectory_MovementRecord = MeetingZipDirectoryStructure.AgendaDirectory + @"\04 Movement Record";
 
         //Submission Directories        
         public const string SubmissionDirectory_SlDlcps = MeetingZipDirectoryStructure.SubmissionDirectory + @"\01 Single Link (SL) DLCPs";

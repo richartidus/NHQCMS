@@ -13,17 +13,23 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
-using Nato.Cms.Models.Domain.WordDocumentGeneration;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.Domain.Services.WordDocumentGeneration;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using WebGrease.Css.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     public class MeetingDocumentController : CmsController
     {
-        public MeetingDocumentController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService) { }
+        private UnitOfWork unitOfWork;
+
+        public MeetingDocumentController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService,
+            IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+            this.unitOfWork = unitOfWork;
+        }
 
         /// <summary>
         /// Returns a Meeting Action as a HTML document.
@@ -166,7 +172,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Used to produce a word document which is then downloaded to the users computer.
+        /// Used to produce the Agenda Word document which is then downloaded to the users computer.
         /// </summary>
         /// <param name="meetingId"></param>
         /// <returns></returns>
@@ -194,6 +200,24 @@ namespace Nato.Cms.App.Web.Controllers
                 FileDownloadName = wordDoc.DocumentName + ".docx"
             };
 
+        }
+
+        /// <summary>
+        /// Used to produce the Record of Meeting Word document which is then downloaded to the users computer.
+        /// </summary>
+        [RequireGroupPermission(Permission.DocumentsViewAgenda, "id", GroupIdSource.MeetingId)]
+        [EnforceManageMeetingReleasability("id")]
+        public ActionResult GetRecordOfMeetingDocument(int id)
+        {
+            var meeting = GetRepository<Meeting>().Get(id);
+
+            var wordDocument = AgendaDocumentFactory.CreateRecordOfMeetingWordDocument(meeting, unitOfWork);
+
+            return new FileStreamResult(wordDocument.GetStream(),
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+            {
+                FileDownloadName = wordDocument.DocumentName + ".docx"
+            };
         }
 
         private string GetAgendaWordDocumentReleasability(int meetingId)

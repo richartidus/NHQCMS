@@ -16,7 +16,7 @@ namespace Nato.Cms.Models.Domain.Enums
         [Display(Name = "Staff Assistant")]
         StaffAssistant = 2,
 
-        Contributer = 3,
+        Contributor = 3,
 
         [Display(Name = "Group Secretary")]
         GroupSecretary = 4,
