@@ -24,7 +24,7 @@
                     {
                         <tr>
                             <td>
-                                @Html.ActionLink(collaboration.Revision.File.FullFileName, "Document", "Documents", new { id = collaboration.Revision.Document.Id }, null)
+                                @Html.ActionLink(collaboration.Revision.DocumentNumberForRevision, "Document", "Documents", new { id = collaboration.Revision.Document.Id }, null)
                             </td>
                             <td>
                                 @if (DateTime.UtcNow.Date >= collaboration.TargetEndDate.Date)
@@ -80,7 +80,7 @@
                     {
                         <tr>
                             <td>
-                                @Html.ActionLink(origination.Revision.File.FullFileName, "Document", "Documents", new { id = origination.Revision.Document.Id }, null)
+                                @Html.ActionLink(origination.Revision.DocumentNumberForRevision, "Document", "Documents", new { id = origination.Revision.Document.Id }, null)
                             </td>
                             <td>
                                 @if (DateTime.UtcNow.Date >= origination.TargetEndDate.Date)
