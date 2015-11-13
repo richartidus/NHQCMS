@@ -89,7 +89,6 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// </summary>
         public void ProgressWorkflow()
         {
-            var lineCount = Workflow.ReviewerLines.Count();
             var currentLine = GetCurrentViewLine();
             if (currentLine != null)
             {
@@ -103,6 +102,28 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
                 else
                 {
                     ChangeState(DgwmWorkflowState.Closed);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Constitutes a rejection of a workflow document from a user. Specifies the user to return the document to.
+        /// </summary>
+        /// <param name="reviewLineToDegressTo">Review Line id to return the document to</param>
+        public void RegressWorkflow(int reviewLineToDegressTo)
+        {
+            var currentLine = GetCurrentViewLine();
+            if (currentLine != null)
+            {
+                var lineToReturnTo = Workflow.ReviewerLines.FirstOrDefault(r => r.Id == reviewLineToDegressTo);
+                if (lineToReturnTo != null)
+                {
+                    ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Rejected);
+                    AssignActiveReviewer(lineToReturnTo.Id);
+                }
+                else
+                {
+                    throw new ArgumentException("Review Line does not exist.","reviewLineToDegressTo");
                 }
             }
         }
