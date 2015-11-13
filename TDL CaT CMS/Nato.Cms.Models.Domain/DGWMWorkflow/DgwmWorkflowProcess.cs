@@ -22,7 +22,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// </summary>
         public void CloseWorkflow()
         {
-            throw  new NotImplementedException();
+            ChangeState(DgwmWorkflowState.Closed);
         }
 
         /// <summary>
@@ -99,9 +99,10 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
                     ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
                     AssignActiveReviewer(nextLine.Id);
                 }
-                else
+                else  // No more approvers exist
                 {
-                    ChangeState(DgwmWorkflowState.Closed);
+                    ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
+                   CloseWorkflow();
                 }
             }
         }
