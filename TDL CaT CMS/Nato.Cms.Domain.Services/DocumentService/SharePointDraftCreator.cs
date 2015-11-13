@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using CmsGroup = Nato.Cms.Models.Domain.Group;
@@ -68,30 +69,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var sharePointFileHandler = new SharePointFileHandler(m_context);
             var sharePointFile = sharePointFileHandler.StoreFileInList(draftsList, fileName, stream);
 
-            var fields = sharePointFile.ListItemAllFields;
-            fields["ContentTypeId"] = revision.Document.SharePointContentType.GetId();
-            fields["Classification"] = revision.Classification.Name;
-            if (!string.Equals(revision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
-            {
-                fields["Releasability"] = string.Format("Releasable to {0}", revision.Releasability.DisplayName);
-            }
-            fields["DocumentDate"]   = DateTime.Now.ToString("u");
-            fields["DocumentNumber"] = revision.DocumentNumberForRevision;
-            fields["Meeting"]        = revision.Meeting.Number;
-            fields["Revision"]       = revision.RevisionNumber;
-            fields["Originator"]     = revision.Document.Originator.Abbreviation;
-            fields["DocumentGroup"]  = revision.Meeting.Group.DocumentPrefix;
-            fields["Title"]          = revision.Document.Title;
-
-            var changeProposal = revision.Document as ChangeProposal;
-            if (changeProposal != null)
-            {
-                fields["ConfigurationItemVersion"] = changeProposal.ConfigurationItem.Name;
-                fields["CoordinatedImplementation"] = changeProposal.CoordinatedImplementationRequired.ToString().ToLower();
-            }
-
-            fields.Update();
-            m_context.ExecuteQuery();
+            var metadataMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(revision.Document.Type, sharePointFile);
+            metadataMapper.UpdateMetadata(revision);
 
             sharePointFile.CheckOut();
             m_context.ExecuteQuery();
