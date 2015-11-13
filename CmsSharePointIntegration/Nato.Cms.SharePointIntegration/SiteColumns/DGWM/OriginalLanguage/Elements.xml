@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{fdda177b-11ba-424e-a491-4fe6f7e4e111}"
+       Name="OriginalLanguage"
+       DisplayName="Original Language"
+       Type="Text"
+       Required="TRUE"
+       Group="NATO CMS Columns - DGWM">
+  </Field>
+</Elements>

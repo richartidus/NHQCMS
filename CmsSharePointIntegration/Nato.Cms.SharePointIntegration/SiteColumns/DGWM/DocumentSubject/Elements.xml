@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{25440706-30e2-49d3-9434-0b0d093c05ba}"
+       Name="DocumentSubject"
+       DisplayName="Document Subject"
+       Type="Note"
+       Required="TRUE"
+       Group="NATO CMS Columns - DGWM">
+  </Field>
+</Elements>

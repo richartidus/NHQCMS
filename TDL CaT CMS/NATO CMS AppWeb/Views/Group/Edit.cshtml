@@ -10,3 +10,4 @@
     Html.RenderPartial("DisplayTemplates/_HomeGroupScreenDetails", Model);
 }
 @Styles.Render("~/bundles/wbbiefixes")
+@Html.ActionLink("Change " + @Model.GroupName + " Logo" , "Index", "Logo", new { id = Model.GroupId }, new { @class = "btn btn-primary" })
