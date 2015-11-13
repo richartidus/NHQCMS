@@ -41,7 +41,7 @@
                             <td>
                                 @if (collaboration.Collaborators.Where(c => c.User.Email == Model.UsersEmail).Select(c => c.CollaborationRight).FirstOrDefault() == Nato.Cms.Models.Domain.CollaborationRight.ReadWrite)
                                 {
-                                    <span>Read/Right</span>
+                                    <span>Read/Write</span>
                                 }
                                 else
                                 {
