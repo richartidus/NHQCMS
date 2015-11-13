@@ -82,5 +82,24 @@ namespace Nato.Cms.Models.Domain
         {
             throw new NotImplementedException();
         }
+
+        /// <summary>
+        /// Constructor for the document object
+        /// </summary>
+        protected ImsDocument()
+        {
+        }
+
+        /// <summary>
+        /// Constructor for mocking
+        /// </summary>
+        /// <param name="numberBase">Number base of the document</param>
+        /// <param name="docOwner">The owner of the document </param>
+        /// <param name="docType">The type of the document</param>
+        /// <param name="id">Id of the document id</param>
+        public ImsDocument(string numberBase, DocumentOwner docOwner, DocumentType docType, int id) : base(numberBase, docOwner, docType,id)
+        {
+            
+        }
     }
 }

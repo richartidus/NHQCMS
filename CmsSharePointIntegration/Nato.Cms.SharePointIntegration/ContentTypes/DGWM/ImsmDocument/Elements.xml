@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+  <!-- Parent ContentType: DGWM Revision (Nato.Cms.SharePointIntegration\DgwmRevision) (0x0101002CB337AF6B7D4E628A727A3A36DB9ABD) -->
+  <ContentType ID="0x0101002CB337AF6B7D4E628A727A3A36DB9ABD00D8B9F1F5CE3B4BBDBD6A7190D85B6695" Name="IMSM Document" Group="NATO CMS Types - DGWM" Description="Represents a revision of an IMSM document within the NATO CMS application." Inherits="TRUE" Version="0" ReadOnly="TRUE">
+    <FieldRefs>
+      <FieldRef ID="{1467827b-43ce-4d12-b861-c729a6b6feee}" DisplayName="Document Number" Required="TRUE" Name="DocumentNumber" />
+      <FieldRef ID="{474bb98e-2a4e-4c9c-a6f8-d73c6d1f7499}" DisplayName="Action Officer Name" Required="TRUE" Name="ActionOfficerName" />
+      <FieldRef ID="{ef2187b6-dfb2-4784-ac73-0e0bdd023ed0}" DisplayName="Addressee" Required="TRUE" Name="Addressee" />
+      <FieldRef ID="{35178792-1cdb-40f7-b343-993d148301d3}" DisplayName="Document References" Required="FALSE" Name="DocumentReferences" />
+      <FieldRef ID="{883f40f6-911a-432b-9ccc-d1dc3923b23d}" DisplayName="Signature Block" Required="TRUE" Name="SignatureBlock" />
+      <FieldRef ID="{6f30e42d-1f08-4bda-8dca-c6ecd4743434}" DisplayName="Document Enclosures" Required="FALSE" Name="DocumentEnclosures" />
+      <FieldRef ID="{2fd8fe4a-2d20-4a83-8fbe-eeea3f2363e1}" DisplayName="Document Annexes" Required="FALSE" Name="DocumentAnnexes" />
+      <FieldRef ID="{cc7761d5-4307-435e-a17a-2126a5deda61}" DisplayName="Copy To" Required="FALSE" Name="CopyTo" />
+    </FieldRefs>
+    <DocumentTemplate TargetName="~site/OfficeDocuments/Templates/DGWM/IMSM.docx" />
+  </ContentType>
+</Elements>
