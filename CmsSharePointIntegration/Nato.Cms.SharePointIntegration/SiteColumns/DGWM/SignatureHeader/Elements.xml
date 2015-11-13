@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{a6ae7953-b87a-43ac-93a8-337290780d64}"
+       Name="SignatureHeader"
+       DisplayName="Signature Header"
+       Type="Text"
+       Required="TRUE"
+       Group="NATO CMS Columns - DGWM">
+  </Field>
+</Elements>
