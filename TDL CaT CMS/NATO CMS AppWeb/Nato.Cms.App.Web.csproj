@@ -612,6 +612,7 @@
     <Content Include="NTDLIP\Views\Platform\DeleteDataLink.cshtml" />
     <None Include="Properties\PublishProfiles\NCMS-STAGE-IIS.pubxml" />
     <Content Include="Scripts\bootstrap-toggle.js" />
+    <Content Include="Scripts\Dgwm\review-action-sorter.js" />
     <Content Include="Scripts\Editors\MatrixTableEditor.js" />
     <Content Include="Scripts\Editors\ReleasabilityMembersEditor.js" />
     <Content Include="Views\Shared\EditorTemplates\DataLinkViewModel.cshtml" />
@@ -920,6 +921,8 @@
     <Content Include="Views\Shared\EditorTemplates\DgwmWorkflowReviewLineViewModel.cshtml" />
     <Content Include="Views\DocumentReview\ConfirmReviewLines.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_EditReviewLines.cshtml" />
+    <Content Include="Views\DocumentReview\EditReviewLines.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\DgwmWorkflowReviewLineViewModel.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

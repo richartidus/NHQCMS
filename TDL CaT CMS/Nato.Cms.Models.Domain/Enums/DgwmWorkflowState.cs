@@ -12,6 +12,17 @@ namespace Nato.Cms.Models.Domain.Enums
         public enum DgwmWorkflowState
         {
             /// <summary>
+            /// The workflow is starting
+            /// </summary>
+            Starting,
+
+            /// <summary>
+            /// The workflow is currently in the confirming review lines stage
+            /// </summary>
+            ConfirmingLines,
+
+
+            /// <summary>
             /// The workflow when it is under review
             /// </summary>
             UnderReview,

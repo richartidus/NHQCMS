@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models.Converters
 {
@@ -34,15 +35,21 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// Convert the domain model to the view model
         /// </summary>
         /// <param name="domainModel">Domain model to convert to a view model</param>
+        /// <param name="isEditing">Depicts whether the view model is for editing or not</param>
+        /// <param name="isActiveReviewer">Depicts whether the currently logged in user is the active reviewer </param>
         /// <returns>View model derived from the domain model</returns>
-        public DgwmWorkflowProcessViewModel ToViewModel(DgwmWorkflowProcess domainModel)
+        public DgwmWorkflowProcessViewModel ToViewModel(DgwmWorkflowProcess domainModel, bool isEditing, bool isActiveReviewer)
         {
             var converter = new DgwmWorkflowReviewLineConverter(m_unitOfWork);
             var viewModel = new DgwmWorkflowProcessViewModel()
             {
                 WorkFlowId = domainModel.Workflow.Id,
                 ReviewLines = converter.ToViewModels(domainModel.Workflow.ReviewerLines).ToList(),
+                IsEditing = isEditing,
+                IsActiveReviewer = isActiveReviewer,
+                State = domainModel.Workflow.State
             };
+
             return viewModel;
         }
 
@@ -57,8 +64,27 @@ namespace Nato.Cms.App.Web.Models.Converters
             var reviewLines = converter.ToDomainModels(viewModel.ReviewLines);
             var workflow = m_unitOfWork.GetRepository<DgwmWorkflow>().Get(viewModel.WorkFlowId);
             var workflowProcess = new DgwmWorkflowProcess(workflow);
+            workflowProcess.ChangeState(viewModel.State);
             workflowProcess.AmmendReviewerLines(reviewLines);
             return workflowProcess;
+        }
+
+
+        /// <summary>
+        /// Returns a boolean value as to whether the user is the active reviewer of the document
+        /// </summary>
+        /// <param name="process">Process to check whether the user is the active reviewer of the document</param>
+        /// <param name="user">User to determine whether is the active reviewer of the document</param>
+        /// <returns>Boolean value as to whether the user is the active reviewer of the document</returns>
+        public bool UserIsActiveReviewer(DgwmWorkflowProcess process, User user)
+        {
+            var isActive = false;
+            var currentViewLine = process.GetCurrentViewLine();
+            if (currentViewLine != null)
+            {
+             isActive = currentViewLine.ReviewerId == user.Id;   
+            }
+            return isActive;
         }
     }
 }
