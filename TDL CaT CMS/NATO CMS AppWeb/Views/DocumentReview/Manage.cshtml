@@ -18,7 +18,20 @@
             </tr>
         </thead>
         <tbody>
+        @if (Model.IsEditing)
+        {
             @Html.EditorFor(m => m.ReviewLines)
+        }
+        else
+        {
+            @Html.DisplayFor(m => m.ReviewLines)
+        }
+
         </tbody>
     </table>
+}
+
+@if (Model.IsActiveReviewer)
+{
+    @Html.ActionLink("Change Order","EditReviewLines","DocumentReview",new{id = Model.WorkFlowId}, new{@class ="btn btn-primary"})
 }

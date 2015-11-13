@@ -63,7 +63,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var workflowProcess = GetWorkflowProcess(id);
-                var viewModel = ConvertToProcessViewModel(workflowProcess, false);
+                var viewModel = ConvertToProcessViewModel(workflowProcess, false, false);
                 returnResult = View(viewModel);
             }
             catch (EntityNotFoundException)
@@ -85,33 +85,33 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Start(int id)
         {
             var returnResult = default(ActionResult);
+
             try
             {
                 var document = GetRepository<ImsDocument>().Get(id);
-                if (!DocumentHasWorfkflow(document.Id))
+                var workflow = GetWorkflowFromDocument(document.Id);
+                if (workflow == null)
                 {
-                    var newWorkflow = new DgwmWorkflowProcess(document);
+                    var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser);
                     GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
+                    newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
+                    GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
+
                     returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
                 }
                 else
                 {
-                    var workflowId =
-                        GetRepository<DgwmWorkflow>()
-                            .Get(w => w.Document.Id == document.Id && w.State == DgwmWorkflowState.UnderReview)
-                            .FirstOrDefault()
-                            .Id;
-                    returnResult = RedirectToAction("Manage", new { id = workflowId });
+                    var workflowProcess = new DgwmWorkflowProcess(workflow);
+                    var returnAction = GetWorkflowAction(workflowProcess);
+                    returnResult = returnAction;
                 }
-
             }
-            catch (EntityNotFoundException)
+            catch (EntityNotFoundException ex)
             {
                 ViewData["ErrorTitle"] = "Document Not Found";
                 ViewData["ErrorMessage"] = "The requested document could not be found or does not exist.";
                 returnResult = View("ErrorAlert");
             }
-
 
             return returnResult;
         }
@@ -124,10 +124,124 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult ConfirmReviewLines(int id)
         {
-            var workflowProcess = GetWorkflowProcess(id);
-            var viewModel = ConvertToProcessViewModel(workflowProcess, true);
-            ModelState.Clear();
-            return View(viewModel);
+            var returnResult = default(ActionResult);
+            try
+            {
+                var workflowProcess = GetWorkflowProcess(id);
+                var documentIsInState = WorkflowIsInState(workflowProcess.Workflow.Id,
+                    DgwmWorkflowState.ConfirmingLines);
+
+                if (documentIsInState)
+                {
+                    var viewModel = ConvertToProcessViewModel(workflowProcess, true, true);
+                    returnResult = View(viewModel);
+                }
+                else
+                {
+                    returnResult = GetWorkflowAction(workflowProcess);
+                }
+                return returnResult;
+            }
+            catch (EntityNotFoundException)
+            {
+                ViewData["ErrorTitle"] = "Workflow Not Found";
+                ViewData["ErrorMessage"] = "The requested workflow could not be found or does not exist.";
+                returnResult = View("ErrorAlert");
+            }
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Return the relevant controller action for a workflow process object
+        /// </summary>
+        /// <param name="workflowprocess">Workflow process to determine action for</param>
+        /// <returns>Action result for the workflow process</returns>
+        private ActionResult GetWorkflowAction(DgwmWorkflowProcess workflowprocess)
+        {
+            var actionResult = default(ActionResult);
+            switch (workflowprocess.Workflow.State)
+            {
+                case DgwmWorkflowState.ConfirmingLines:
+                    actionResult = RedirectToAction("ConfirmReviewLines", new { @id = workflowprocess.Workflow.Id });
+                    break;
+                case DgwmWorkflowState.UnderReview:
+                    actionResult = RedirectToAction("Manage", new { @id = workflowprocess.Workflow.Id });
+                    break;
+            }
+
+            return actionResult;
+        }
+
+        /// <summary>
+        /// Returns a view for editing the review lines
+        /// </summary>
+        /// <param name="id">Id of the workflow to edit review lines for</param>
+        /// <returns>View for editing hte review lines</returns>
+        [HttpGet]
+        public ActionResult EditReviewLines(int id)
+        {
+            var returnResult = default(ActionResult);
+            try
+            {
+                var workflowProcess = GetWorkflowProcess(id);
+                var workflowIsInState = WorkflowIsInState(workflowProcess.Workflow.Id,
+                DgwmWorkflowState.UnderReview);
+                if (workflowIsInState)
+                {
+                    var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
+                    if (viewModel.EditableReviewLines.Count == 0)
+                    {
+                        ViewData["ErrorTitle"] = "Permission Error";
+                        ViewData["ErrorMessage"] = "You are not the reviewer of this workflow.";
+                        returnResult = View("ErrorAlert");
+                    }
+                    else
+                    {
+                        ModelState.Clear();
+                        returnResult = View(viewModel);
+                    }
+                }
+                else
+                {
+                    returnResult = GetWorkflowAction(workflowProcess);
+                }
+
+            }
+            catch (EntityNotFoundException ex)
+            {
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                ViewData["ErrorTitle"] = "Workflow not found";
+                ViewData["ErrorMessage"] = "The requested workflow";
+                returnResult = View("ErrorAlert");
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Post action for the editing of review lines. User will be 
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <returns></returns>
+        [ValidateAntiForgeryToken]
+        [HttpPost]
+        public ActionResult EditReviewLines(DgwmWorkflowProcessViewModel viewModel)
+        {
+            var returnResult = default(ActionResult);
+            var domainModel = ConvertToDomainProcessModel(viewModel);
+            var repo = GetRepository<DgwmWorkflow>();
+            try
+            {
+                repo.Save(domainModel.Workflow);
+                returnResult = RedirectToAction("Manage", new { @id = viewModel.WorkFlowId });
+            }
+            catch (EntityException ex)
+            {
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                viewModel = ConvertToProcessViewModel(domainModel, true, false);
+                returnResult = View("EditReviewLines", viewModel);
+            }
+            return returnResult;
         }
 
         /// <summary>
@@ -143,18 +257,33 @@ namespace Nato.Cms.App.Web.Controllers
             var returnResult = default(ActionResult);
             var domainModel = ConvertToDomainProcessModel(viewModel);
             var repo = GetRepository<DgwmWorkflow>();
-            try
+            var transaction = repo.BeginTransaction();
+            var defaultActiveReviewerId = GetDefaultActiveReviewer(viewModel);
+
+            if (!defaultActiveReviewerId.HasValue)
             {
-                repo.Save(domainModel.Workflow);
-                viewModel = ConvertToProcessViewModel(domainModel, false);
-                ModelState.Clear();
-                returnResult = View("Manage", viewModel);
+                //Validation to guarantee at least two users are selected
+                viewModel = ConvertToProcessViewModel(domainModel, true, true);
+                ModelState.AddModelError("No Reviewers", "Please select an additional reviewer to allow review process.");
+                returnResult = View("ConfirmReviewLines", viewModel);
             }
-            catch (EntityException ex)
+            else
             {
-                Logger.Log(ex.Message, LogEntry.LogType.Error);
-                viewModel = ConvertToProcessViewModel(domainModel, true);
-                returnResult = View(viewModel);
+                try
+                {
+                    domainModel.ChangeState(DgwmWorkflowState.UnderReview);
+                    domainModel.AssignActiveReviewer(defaultActiveReviewerId.Value); ///Assigns next active reviewer
+                    repo.Save(domainModel.Workflow);
+                    transaction.Commit();
+                    returnResult = RedirectToAction("Manage", new {@id = viewModel.WorkFlowId});
+                }
+                catch (EntityException ex)
+                {
+                    transaction.Rollback();
+                    Logger.Log(ex.Message, LogEntry.LogType.Error);
+                    viewModel = ConvertToProcessViewModel(domainModel, true, true);
+                    returnResult = View("ConfirmReviewLines", viewModel);
+                }
             }
 
             return returnResult;
@@ -177,29 +306,64 @@ namespace Nato.Cms.App.Web.Controllers
         /// Convert a workflow process to a view model, using the converter classes
         /// </summary>
         /// <param name="process">Process to convert to a view model</param>
-        /// <param name="editReviewers">Boolean value as to whether the model should represent reviewers being edited</param>
+        /// <param name="editView">Boolean value as to whether the model should prompt the view to be editable</param>
         /// <returns>View model, derived from the workflow process provided</returns>
-        private DgwmWorkflowProcessViewModel ConvertToProcessViewModel(DgwmWorkflowProcess process, bool editReviewers)
+        private DgwmWorkflowProcessViewModel ConvertToProcessViewModel(DgwmWorkflowProcess process, bool editView, bool editAllReviewers)
         {
             var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
-            var viewModel = converter.ToViewModel(process);
-            foreach (var reviewLine in viewModel.ReviewLines)
+            var userIsActiveReviewer = converter.UserIsActiveReviewer(process, GetCurrentUser().CmsUser);
+            var viewModel = converter.ToViewModel(process, editView, userIsActiveReviewer);
+            viewModel.EditableReviewLines = GetEditableReviewLines(viewModel);
+
+            foreach (var line in viewModel.ReviewLines)
             {
-                reviewLine.EditReviewers = editReviewers;
+                if (viewModel.EditableReviewLines.Contains(line.ReviewLineID) || editAllReviewers)
+                {
+                    line.EditReviewer = true;
+                }
             }
+
+            var firstEditableReviewLine = viewModel.ReviewLines.FirstOrDefault(l => l.EditReviewer);
+            if (firstEditableReviewLine != null)
+            {
+                firstEditableReviewLine.AllowIncreaseOrder = false;
+            }
+
             return viewModel;
         }
 
         /// <summary>
-        /// Save the model for for a Dgwm Workflow
+        /// Return the editable review lines, editable meaning that the order is greater than
+        /// The line being reviewed.
         /// </summary>
-        /// <param name="viewModel">View model to save</param>
-        [HttpPost]
-        public void SaveModel(DgwmWorkflowProcessViewModel viewModel)
+        /// <param name="model">Model containing the existing review lines</param>
+        /// <returns>A list of editable review line ids</returns>
+        private List<int> GetEditableReviewLines(DgwmWorkflowProcessViewModel model)
         {
-            var repo = GetRepository<DgwmWorkflow>();
-            var workflowProcess = ConvertToDomainProcessModel(viewModel);
-            repo.Save(workflowProcess.Workflow);
+
+            var reviewLines = new List<int>();
+            if (model.State == DgwmWorkflowState.ConfirmingLines)
+                foreach (var line in model.ReviewLines)
+                    reviewLines.Add(line.ReviewLineID);
+            else
+                if (model.IsActiveReviewer)
+                {
+                    var currentReviewLine =
+                        model.ReviewLines
+                            .FirstOrDefault(l => l.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing);
+                    if (currentReviewLine != null)
+                    {
+                        foreach (var line in model.ReviewLines)
+                        {
+                            if (line.Order > currentReviewLine.Order)
+                            {
+                                reviewLines.Add(line.ReviewLineID);
+                            }
+                        }
+                    }
+                }
+            
+            return reviewLines;
         }
 
         /// <summary>
@@ -210,13 +374,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Partial view containing the updated list of review lines</returns>
         [ValidateAjaxAntiForgeryToken]
         [HttpPost]
-        public PartialViewResult IncreaseReviewLineOrder(int reviewLineId, int workflowId)
+        public PartialViewResult IncreaseReviewLineOrder(int reviewLineId, DgwmWorkflowProcessViewModel process)
         {
-            var workflow = GetRepository<DgwmWorkflow>().Get(workflowId);
-            var workflowProcess = new DgwmWorkflowProcess(workflow);
+            var workflowProcess = ConvertToDomainProcessModel(process);
             workflowProcess.IncreaseReviewLineOrder(reviewLineId);
-            GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
-            var viewModel = ConvertToProcessViewModel(workflowProcess, true);
+            var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
             ModelState.Clear();
             return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
         }
@@ -229,13 +391,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Partial view containing the updated list of review lines</returns>
         [ValidateAjaxAntiForgeryToken]
         [HttpPost]
-        public PartialViewResult DecreaseReviewLineOrder(int reviewLineId, int workflowId)
+        public PartialViewResult DecreaseReviewLineOrder(int reviewLineId, DgwmWorkflowProcessViewModel process)
         {
-            var workflow = GetRepository<DgwmWorkflow>().Get(workflowId);
-            var workflowProcess = new DgwmWorkflowProcess(workflow);
+            var workflowProcess = ConvertToDomainProcessModel(process);
             workflowProcess.DecreaseReviewerOrder(reviewLineId);
-            GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
-            var viewModel = ConvertToProcessViewModel(workflowProcess, true);
+            var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
             ModelState.Clear();
             return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
         }
@@ -253,14 +413,46 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Return a boolean value as to whether a document has an in-progress workflow
+        /// Return a boolean value as to whether a workflow is in a specific state
         /// </summary>
-        /// <param name="documentId">Document Id to process whether or not has a workflow that is not closed</param>
-        /// <returns>Boolean value as to whether a document has a workflow that is in progress</returns>
-        private bool DocumentHasWorfkflow(int documentId)
+        /// <param name="workflowId">Document Id to process whether or not has a workflow that is in a specific state closed</param>
+        /// <param name="state">State to determine whether the workflow is in</param>
+        /// <returns>Boolean value as to whether the worfklow is in a specific state</returns>
+        private bool WorkflowIsInState(int workflowId, DgwmWorkflowState state)
         {
-            var workflow = GetRepository<DgwmWorkflow>().Get(w => w.Document.Id == documentId).FirstOrDefault();
-            return workflow != null && workflow.State != DgwmWorkflowState.Closed;
+            var workflow = GetRepository<DgwmWorkflow>().Get(w => w.Id == workflowId).FirstOrDefault();
+            return workflow != null && workflow.State == state;
+        }
+
+        /// <summary>
+        /// Retrieve an open workflow, if it exists, from a document id
+        /// </summary>
+        /// <param name="documentId">Document Id to retrieve a workflow for</param>
+        /// <returns>Workflow object for the document id</returns>
+        private DgwmWorkflow GetWorkflowFromDocument(int documentId)
+        {
+            var workflow =
+                GetRepository<DgwmWorkflow>()
+                    .Get(w => w.Document.Id == documentId && w.State != DgwmWorkflowState.Closed)
+                    .FirstOrDefault();
+            return workflow;
+        }
+
+        /// <summary>
+        /// Return the default active reviewer - the first reviewer after the originator - id from a view model
+        /// </summary>
+        /// <param name="viewModel">View model to retrieve the default active reviewer from</param>
+        /// <returns>Id of the default active reviewer, being the first reviewer after the originator</returns>
+        private int? GetDefaultActiveReviewer(DgwmWorkflowProcessViewModel viewModel)
+        {
+            var returnId = default(int?);
+            var activeReviewer =
+                viewModel.ReviewLines.FirstOrDefault(m => m.ReviewerType != DgwmReviewerType.Originator && m.ReviewerID != null);
+            if (activeReviewer != null)
+            {
+                returnId = activeReviewer.ReviewerID;
+            }
+            return returnId;
         }
     }
 }

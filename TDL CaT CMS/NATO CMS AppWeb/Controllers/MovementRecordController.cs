@@ -7,8 +7,6 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.WordDocumentGeneration;
-using Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -17,6 +15,8 @@ using System.Web.Mvc;
 using System.Xml.Linq;
 using Nato.Cms.Models.Domain.Enums;
 using dotless.Core.Parser.Tree;
+using Nato.Cms.Domain.Services.WordDocumentGeneration;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord;
 
 namespace Nato.Cms.App.Web.Controllers
 {

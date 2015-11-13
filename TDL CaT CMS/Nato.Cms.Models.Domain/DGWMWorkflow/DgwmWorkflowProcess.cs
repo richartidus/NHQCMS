@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain.DGWMWorkflow
 {
@@ -58,7 +59,10 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <returns>The current view line that is reviewing the document</returns>
         public DgwmWorkflowReviewLine GetCurrentViewLine()
         {
-           throw new NotImplementedException();
+            var currentViewLine =
+                Workflow.ReviewerLines
+                    .FirstOrDefault(l => l.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing); 
+            return currentViewLine;
         }
 
         /// <summary>
@@ -67,7 +71,14 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <param name="reviewLineId">Id of the review line to assign as active</param>
         public void AssignActiveReviewer(int reviewLineId)
         {
-            throw new NotImplementedException();
+            var reviewLine =
+                Workflow.ReviewerLines.FirstOrDefault(
+                    rl => rl.ReviewerId.HasValue && rl.ReviewerId.Value == reviewLineId);
+
+            if (reviewLine != null)
+            {
+                reviewLine.ReviewLineState = DgwmWorkflowReviewLineState.Reviewing;
+            }
         }
 
         /// <summary>
@@ -88,7 +99,8 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// Creates a new workflow process and workflow object using the document provided
         /// </summary>
         /// <param name="document">Document to start the review process for</param>
-        public DgwmWorkflowProcess(ImsDocument document)
+        /// <param name="originatorUser">User to be the originator of the document</param>
+        public DgwmWorkflowProcess(ImsDocument document, User originatorUser)
         {
             if (document == null)
             {
@@ -100,7 +112,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
                 throw new ArgumentException("Document has not been saved.");
             }
 
-            Workflow = new DgwmWorkflow(document);
+            Workflow = new DgwmWorkflow(document, originatorUser);
         }
 
         /// <summary>
@@ -116,6 +128,15 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
 
             Workflow = workflow;
 
+        }
+
+        /// <summary>
+        /// Change the state of the workflow
+        /// </summary>
+        /// <param name="state">State to change the workflow to</param>
+        public void ChangeState(DgwmWorkflowState state)
+        {
+            Workflow.State = state;
         }
 
     }
