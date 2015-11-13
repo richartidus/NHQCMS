@@ -41,13 +41,27 @@ namespace Nato.Cms.SharePointIntegration.EventReceivers.PublishedDocumentToPdfEv
         {
             var propertiesToCopy = new string[]
             {
+                //Base SP properties
+                "vti_title",                 "ContentTypeId",
+
+                //Capability team properties
                 "DocumentGroup",             "Classification",
                 "NatoEffectiveDate",         "DocumentDate",
                 "Originator",                "Meeting",
                 "ConfigurationItemVersion",  "DocumentNumber",
                 "Releasability",             "NationalCode",
                 "CoordinatedImplementation", "Revision",
-                "vti_title",                 "ContentTypeId"
+                
+                //DGWM properties
+                "ActionOfficerName",         "Addressee",
+                "CopyTo",                    "DocumentAnnexes",
+                "DocumentAttachments",       "DocumentEnclosures",
+                "DocumentFrom",              "DocumentNumbers",
+                "DocumentReferences",        "DocumentSubject",
+                "DocumentTo",                "DowngradeInstructions",
+                "GroupIdentification",       "OriginalLanguage",
+                "SignatureBlock",            "SignatureHeader",
+                "SilenceProcedure"
             };
 
             foreach (var property in propertiesToCopy)
