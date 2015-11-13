@@ -173,6 +173,7 @@
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
+    <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\LogoController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
@@ -233,6 +234,9 @@
     <Compile Include="Models\ChangeProposalViewModel.cs" />
     <Compile Include="Models\CmsGlobalRoleManageViewModel.cs" />
     <Compile Include="Models\Converters\CmsGlobalRoleConverter.cs" />
+    <Compile Include="Models\Converters\DgwmWorkflowProcessConverter.cs" />
+    <Compile Include="Models\Converters\DgwmWorkflowReviewLineConverter.cs" />
+    <Compile Include="Models\DgwmWorkflowReviewLineViewModel.cs" />
     <Compile Include="Models\Documents\Enums\DocumentDraftButtons.cs" />
     <Compile Include="Models\Editors\MatrixTable\MatrixTableItemEditorModel.cs" />
     <Compile Include="Models\Editors\MatrixTable\MatrixTableRowEditorModel.cs" />
@@ -251,6 +255,7 @@
     <Compile Include="Models\EditVotingRevisionViewModel.cs" />
     <Compile Include="Models\GroupsLogo\LogoViewModel.cs" />
     <Compile Include="Models\iHubPublishingUserViewModel.cs" />
+    <Compile Include="Models\DgwmWorkflowProcessViewModel.cs" />
     <Compile Include="Models\MovementRecordMultiDocumentGroupViewModel.cs" />
     <Compile Include="Models\MyCollaborationViewModel.cs" />
     <Compile Include="Models\Permissions\AccountPermissionsMatrixViewModel.cs" />
@@ -912,6 +917,10 @@
     <Content Include="Views\Shared\EditorTemplates\iHubPublishingUserViewModel.cshtml" />
     <Content Include="Views\CmsGlobalRole\_IHubPublishing.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\MyCollaborationsPartial.cshtml" />
+    <Content Include="Views\DocumentReview\Manage.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\DgwmWorkflowReviewLineViewModel.cshtml" />
+    <Content Include="Views\DocumentReview\ConfirmReviewLines.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_EditReviewLines.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

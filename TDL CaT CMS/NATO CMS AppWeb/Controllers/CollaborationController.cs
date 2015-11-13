@@ -235,9 +235,11 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
+                    DocumentsService.AlertSuperUsersOfFailure();
                     Logger.LogUnhandledException(exception);
                 }
                 catch { } // If the logging fails, silently fail
+
             }
         }
         
