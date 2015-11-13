@@ -93,26 +93,26 @@ namespace Nato.Cms.App.Web.Controllers
                 var document = GetRepository<ImsDocument>().Get(id);
                 var workflow = GetWorkflowFromDocument(document.Id);
                 if (workflow == null)
-                    {
-                        var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser);
-                        GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
-                        newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
-                        GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
+                {
+                    var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser);
+                    GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
+                    newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
+                    GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
 
-                        returnResult = RedirectToAction("ConfirmReviewLines", new {id = newWorkflow.Workflow.Id});
-                    }
-                    else
-                    {
+                    returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
+                }
+                else
+                {
                     var workflowProcess = new DgwmWorkflowProcess(workflow);
                     var returnAction = GetWorkflowAction(workflowProcess);
                     returnResult = returnAction;
-                    }
+                }
             }
             catch (EntityNotFoundException ex)
             {
-                    ViewData["ErrorTitle"] = "Document Not Found";
-                    ViewData["ErrorMessage"] = "The requested document could not be found or does not exist.";
-                    returnResult = View("ErrorAlert");
+                ViewData["ErrorTitle"] = "Document Not Found";
+                ViewData["ErrorMessage"] = "The requested document could not be found or does not exist.";
+                returnResult = View("ErrorAlert");
             }
 
             return returnResult;
@@ -301,41 +301,46 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public void Vote(DgwmWorkflowProcessViewModel viewModel, string decision, int? reviewLineId)
         {
-            var domainModel = ConvertToDomainProcessModel(viewModel);
-            var currentLine = domainModel.GetCurrentViewLine();
-            if (currentLine != null)
+            var DGWMWorkFlow = GetRepository<DgwmWorkflow>().Get().FirstOrDefault(d => d.Id == viewModel.WorkFlowId);
+
+            if (DGWMWorkFlow.State == DgwmWorkflowState.UnderReview)
             {
-                var currentUser = GetCurrentUser().CmsUser;
-                if (currentLine.ReviewerId == currentUser.Id)
+                var domainModel = ConvertToDomainProcessModel(viewModel);
+                var currentLine = domainModel.GetCurrentViewLine();
+                if (currentLine != null)
                 {
-                    switch (decision)
+                    var currentUser = GetCurrentUser().CmsUser;
+                    if (currentLine.ReviewerId == currentUser.Id)
                     {
-                        case "Approved":
-                            domainModel.ProgressWorkflow();
-                            GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
-                            break;
+                        switch (decision)
+                        {
+                            case "Approved":
+                                domainModel.ProgressWorkflow();
+                                GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
+                                break;
 
-                        case "Rejected":
-                            if (reviewLineId.HasValue)
-                            {
-                                var reviewLine = viewModel.ReviewLines.FirstOrDefault(rl => rl.ReviewLineID == reviewLineId.Value);
-                                if (reviewLine != null)
+                            case "Rejected":
+                                if (reviewLineId.HasValue)
                                 {
-                                    domainModel.RegressWorkflow(reviewLineId.Value);
-                                    GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
-                                }
-                                else
-                                {
-                                    throw new AccessViolationException("Review Line is not part of the workflow in review.");
+                                    var reviewLine = viewModel.ReviewLines.FirstOrDefault(rl => rl.ReviewLineID == reviewLineId.Value);
+                                    if (reviewLine != null)
+                                    {
+                                        domainModel.RegressWorkflow(reviewLineId.Value);
+                                        GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
+                                    }
+                                    else
+                                    {
+                                        throw new AccessViolationException("Review Line is not part of the workflow in review.");
 
+                                    }
                                 }
-                            }
-                            break;
+                                break;
+                        }
                     }
-                }
-                else
-                {
-                    throw new AccessViolationException("User is not the current reviewer.");
+                    else
+                    {
+                        throw new AccessViolationException("User is not the current reviewer.");
+                    }
                 }
             }
         }
