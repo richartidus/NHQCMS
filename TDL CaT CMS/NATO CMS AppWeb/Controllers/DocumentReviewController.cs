@@ -311,7 +311,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (DGWMWorkFlow.State == DgwmWorkflowState.UnderReview)
             {
-                var domainModel = ConvertToDomainProcessModel(viewModel);
+                var domainModel = ConvertToDGWMWorkflowProcess(viewModel);
                 var currentLine = domainModel.GetCurrentViewLine();
                 if (currentLine != null)
                 {
