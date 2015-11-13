@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using Nato.Cms.Models.Domain;
+using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -20,11 +21,11 @@ namespace Nato.Cms.App.Web.Models
         /// Name to display for the collaborator
         /// </summary>
         public string DisplayName { get; set; }
+
         /// <summary>
         /// Access rights for the collaborator
         /// </summary>
+        [Display(Name = "Read/Write")]
         public CollaborationRight CollaborationRight { get; set; }
-
-    
     }
 }

@@ -1,10 +1,8 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Net.Mail;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
@@ -12,7 +10,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.SharePoint;
+using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using User = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
@@ -134,7 +132,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var informationPaperType =
                 GetRepository<PaperDocumentType>().GetInformationPaperType();
 
-            return GenerateNewPaper(informationPaperType, newDocumentDetails, sharePointContext, SharePointContentTypes.INFORMATION_PAPER);
+            return GenerateNewPaper(informationPaperType, newDocumentDetails, sharePointContext, InformationPaperContentType.CONTENT_TYPE_ID);
         }
 
         private Paper BuildDomainModel(PaperDocumentType paperType)
@@ -152,7 +150,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var workingPaperType =
             GetRepository<PaperDocumentType>().GetWorkingPaperType();
-            return GenerateNewPaper(workingPaperType, newDocumentDetails, sharePointContext, SharePointContentTypes.WORKING_PAPER);
+            return GenerateNewPaper(workingPaperType, newDocumentDetails, sharePointContext, WorkingPaperContentType.CONTENT_TYPE_ID);
         }
 
         public int CreateNewWorkingPaper(DocumentModel newDocumentDetails)
@@ -178,7 +176,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         private int GenerateNewPaper(PaperDocumentType type, DocumentModel newDocumentDetails,
-            ClientContext sharePointContext, SharePointContentTypes contentType)
+            ClientContext sharePointContext, string contentTypeId)
         {
             m_documentModel = newDocumentDetails;
 
@@ -191,7 +189,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             revision.AttachFile(file);
 
             var paperCreator = new BaseDocumentCreator(sharePointContext,
-                  contentType, paper);
+                  contentTypeId, paper);
 
             var result = new GenerateDocumentResult(file, paperCreator.GenerateDocumentStream());
 
@@ -500,7 +498,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             return GenerateNewCommentSheet(commentSheetType, changeProposal,
                 raisingUser, classification, releasability,
-                sharePointContext, SharePointContentTypes.COMMENT_SHEET);
+                sharePointContext, CommentSheetContentType.CONTENT_TYPE_ID);
         }
 
         /// <summary>
@@ -512,11 +510,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="classification">The classification for the comment sheet.</param>
         /// <param name="releasability">The releasability of the comment sheet.</param>
         /// <param name="sharePointContext">Context to use when working with SharePoint.</param>
-        /// <param name="contentType">The SharePoint content type for a comment sheet.</param>
+        /// <param name="contentTypeId">The SharePoint content type for a comment sheet.</param>
         /// <returns>ID of the comment sheet the comment sheet revision belongs to.</returns>
         private int GenerateNewCommentSheet(CapabilityTeamDocumentType commentSheetType, ChangeProposal changeProposal,
             User raisingUser, Classification classification, Releasability releasability,
-            ClientContext sharePointContext, SharePointContentTypes contentType)
+            ClientContext sharePointContext, string contentTypeId)
         {
             var commentSheetRevision = changeProposal.RaiseCommentSheet(
                 raisingUser.GetParticipatingEntity(), changeProposal.SubmittedTo().CurrentMeeting, classification, releasability, commentSheetType);
@@ -529,7 +527,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var file = new Models.Domain.File(commentSheetRevision.DocumentNumberForRevision, docxFileType, raisingUser);
             commentSheetRevision.AttachFile(file);
 
-            var documentCreator = new BaseDocumentCreator(sharePointContext, contentType, commentSheet);
+            var documentCreator = new BaseDocumentCreator(sharePointContext, contentTypeId, commentSheet);
 
             GetRepository<ChangeProposal>().Save(changeProposal);
 
@@ -556,7 +554,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             return GenerateNewMultiLinkCommentSheet(commentSheetType, multiGroupBase,
                 raisingUser, classification, releasability,
-                sharePointContext, SharePointContentTypes.COMMENT_SHEET);
+                sharePointContext, CommentSheetContentType.CONTENT_TYPE_ID);
         }
 
         /// <summary>
@@ -569,11 +567,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="classification">The classification for the comment sheet.</param>
         /// <param name="releasability">The releasability of the comment sheet.</param>
         /// <param name="sharePointContext">Context to use when working with SharePoint.</param>
-        /// <param name="contentType">The SharePoint content type for a comment sheet.</param>
+        /// <param name="contentTypeId">The SharePoint content type for a comment sheet.</param>
         /// <returns>ID of the comment sheet the comment sheet revision belongs to.</returns>
         private int GenerateNewMultiLinkCommentSheet(CapabilityTeamDocumentType commentSheetType, ChangeProposalGroupBase multiGroupBase,
             User raisingUser, Classification classification, Releasability releasability,
-            ClientContext sharePointContext, SharePointContentTypes contentType)
+            ClientContext sharePointContext, string contentTypeId)
         {
             var commentSheetRevision = multiGroupBase.RaiseCommentSheet(
                 raisingUser.GetParticipatingEntity(), multiGroupBase.Group.CurrentMeeting, classification, releasability, commentSheetType);
@@ -586,7 +584,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var file = new Models.Domain.File(commentSheetRevision.DocumentNumberForRevision, docxFileType, raisingUser);
             commentSheetRevision.AttachFile(file);
 
-            var documentCreator = new BaseDocumentCreator(sharePointContext, contentType, commentSheet);
+            var documentCreator = new BaseDocumentCreator(sharePointContext, contentTypeId, commentSheet);
 
             GetRepository<ChangeProposalGroupBase>().Save(multiGroupBase);
 

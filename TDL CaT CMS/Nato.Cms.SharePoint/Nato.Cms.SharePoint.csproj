@@ -63,12 +63,28 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ContentTypes\CapabilityTeamTypes\ChangeProposalContentType.cs" />
+    <Compile Include="ContentTypes\DgwmTypes\Nhqc3sDocumentContentType.cs" />
+    <Compile Include="ContentTypes\DgwmTypes\McmDocumentContentType.cs" />
+    <Compile Include="ContentTypes\DgwmTypes\ImswmDocumentContentType.cs" />
+    <Compile Include="ContentTypes\DgwmTypes\ImstamDocumentContentType.cs" />
+    <Compile Include="ContentTypes\DgwmTypes\ImsmDocumentContentType.cs" />
+    <Compile Include="ContentTypes\DgwmTypes\Ac322ContentType.cs" />
+    <Compile Include="ContentTypes\DgwmTypes\DgwmRevisionContentType.cs" />
+    <Compile Include="ContentTypes\DocumentContentType.cs" />
+    <Compile Include="ContentTypes\CapabilityTeamTypes\DocumentPaperContentType.cs" />
+    <Compile Include="ContentTypes\CapabilityTeamTypes\DocumentRevisionContentType.cs" />
+    <Compile Include="ContentTypes\CapabilityTeamTypes\InformationPaperContentType.cs" />
+    <Compile Include="ContentTypes\CapabilityTeamTypes\NoteDocumentContentType.cs" />
+    <Compile Include="ContentTypes\CapabilityTeamTypes\PresentationContentType.cs" />
+    <Compile Include="ContentTypes\SharePointContentType.cs" />
+    <Compile Include="ContentTypes\CapabilityTeamTypes\CommentSheetContentType.cs" />
+    <Compile Include="ContentTypes\CapabilityTeamTypes\WorkingPaperContentType.cs" />
     <Compile Include="Exceptions\SharePointSiteExistsException.cs" />
     <Compile Include="Extensions\ClientContextExtensions.cs" />
     <Compile Include="SharePointFileExtensions.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SharePointAdmin.cs" />
-    <Compile Include="SharePointContentTypes.cs" />
     <Compile Include="SharePointErrorCode.cs" />
     <Compile Include="SharePointFileHandler.cs" />
     <Compile Include="SharePointContextFactory.cs" />

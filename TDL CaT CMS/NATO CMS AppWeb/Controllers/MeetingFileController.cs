@@ -9,10 +9,6 @@ using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.WordDocumentGeneration;
-using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem;
-using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem.AIDocumentWriters;
-using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -20,12 +16,17 @@ using System.Linq;
 using System.Web.Mvc;
 using System.Xml.Linq;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.Domain.Services.WordDocumentGeneration;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     public class MeetingFileController : CmsController
     {
+        private UnitOfWork unitOfWork;
+
         /// <summary>
         /// Constructor with simple repository pattern.
         /// </summary>
@@ -33,7 +34,7 @@ namespace Nato.Cms.App.Web.Controllers
         public MeetingFileController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
-
+            this.unitOfWork = unitOfWork;
         }
 
         /// <summary>
@@ -177,7 +178,18 @@ namespace Nato.Cms.App.Web.Controllers
                 string agendaLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_Agenda, wordDoc.DocumentName);
                 zipFile.AddFile(wordDoc.GetStream(), agendaLocationInZip);
             }
+
+            // Add Record of Meeting to the Zip file
+            if (document.IsClosed)
+            {
+                var meeting = GetRepository<Meeting>().Get(meetingId);
+                var wordDocument = AgendaDocumentFactory.CreateRecordOfMeetingWordDocument(meeting, unitOfWork);
+                string reportLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_Record, wordDocument.DocumentName);
+                zipFile.AddFile(wordDocument.GetStream(), reportLocationInZip);
+            }
+
         }
+
 
         private string GetReleasability(int meetingId)
         {
