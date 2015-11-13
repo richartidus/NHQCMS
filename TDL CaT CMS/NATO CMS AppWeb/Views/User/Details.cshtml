@@ -54,7 +54,14 @@
                     <td>@roleName</td>
                     @if (Model.IsCurrentUser)
                     {
-                        <td>@Html.CheckBoxFor(m => item.RecieveEmailNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailNotificationToggle" })</td>
+                        <td>
+                            <!--[if gte IE 9]>
+                            @Html.CheckBoxFor(m => item.RecieveEmailNotifications, new {data_toggle = "toggle", data_accountId = item.Id, @class = "emailNotificationToggle"})
+                            <![endif]-->
+                            <!--[if lt IE 9]>
+                                @Html.CheckBoxFor(m => item.RecieveEmailNotifications, new {@class ="emailNotificationToggle", data_accountId = item.Id})
+                            <![endif]-->
+                        </td>
                     }
                     <td style="text-align: right;">
                         @if (Model.IsCurrentUser)
