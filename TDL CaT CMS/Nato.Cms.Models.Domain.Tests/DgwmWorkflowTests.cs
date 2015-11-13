@@ -23,7 +23,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             try
             {
-                var workflow = new DgwmWorkflow(null);
+                var workflow = new DgwmWorkflow(null, UserModels.GetValidUser());
                 Assert.Fail(); //If the test has got this far, the argument null exception was not thrown. Fail.
             }
             catch (ArgumentNullException ex)

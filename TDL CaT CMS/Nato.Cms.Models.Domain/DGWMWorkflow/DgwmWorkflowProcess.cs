@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain.DGWMWorkflow
 {
@@ -21,17 +22,21 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// </summary>
         public void CloseWorkflow()
         {
-            throw  new NotImplementedException();
+            ChangeState(DgwmWorkflowState.Closed);
         }
 
         /// <summary>
         /// Change a specific review line's status
         /// </summary>
         /// <param name="reviewLineId">The Id of the review line to change the vote for</param>
-        /// <param name="vote">Revision status to change to the review line to</param>
-        public void ChangeReviewLineStatus(int reviewLineId, RevisionStatus vote)
+        /// <param name="vote">Review status to change to the review line to</param>
+        public void ChangeReviewLineStatus(int reviewLineId, DgwmWorkflowReviewLineState vote)
         {
-            throw new NotImplementedException();
+            var reviewLine = Workflow.ReviewerLines.Single(r => r.Id == reviewLineId);
+            if (reviewLine != null)
+            {
+                reviewLine.ReviewLineState = vote;
+            }
         }
 
         /// <summary>
@@ -58,7 +63,10 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <returns>The current view line that is reviewing the document</returns>
         public DgwmWorkflowReviewLine GetCurrentViewLine()
         {
-           throw new NotImplementedException();
+            var currentViewLine =
+                Workflow.ReviewerLines
+                    .FirstOrDefault(l => l.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing); 
+            return currentViewLine;
         }
 
         /// <summary>
@@ -67,7 +75,58 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <param name="reviewLineId">Id of the review line to assign as active</param>
         public void AssignActiveReviewer(int reviewLineId)
         {
-            throw new NotImplementedException();
+            var reviewLine =
+                Workflow.ReviewerLines.Single(r => r.Id == reviewLineId);
+
+            if (reviewLine != null)
+            {
+                reviewLine.ReviewLineState = DgwmWorkflowReviewLineState.Reviewing;
+            }
+        }
+
+        /// <summary>
+        /// Progress the workflow to the next available reviewer. If no reviewers exit, close the workflow
+        /// </summary>
+        public void ProgressWorkflow()
+        {
+            var currentLine = GetCurrentViewLine();
+            if (currentLine != null)
+            {
+                var nextLine = Workflow.ReviewerLines.FirstOrDefault(rl => rl.Order > currentLine.Order
+                                 && rl.ReviewerId != null);
+                if (nextLine != null)
+                {
+                    ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
+                    AssignActiveReviewer(nextLine.Id);
+                }
+                else  // No more approvers exist
+                {
+                    ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
+                   CloseWorkflow();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Constitutes a rejection of a workflow document from a user. Specifies the user to return the document to.
+        /// </summary>
+        /// <param name="reviewLineToDegressTo">Review Line id to return the document to</param>
+        public void RegressWorkflow(int reviewLineToDegressTo)
+        {
+            var currentLine = GetCurrentViewLine();
+            if (currentLine != null)
+            {
+                var lineToReturnTo = Workflow.ReviewerLines.FirstOrDefault(r => r.Id == reviewLineToDegressTo);
+                if (lineToReturnTo != null)
+                {
+                    ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Rejected);
+                    AssignActiveReviewer(lineToReturnTo.Id);
+                }
+                else
+                {
+                    throw new ArgumentException("Review Line does not exist.","reviewLineToDegressTo");
+                }
+            }
         }
 
         /// <summary>
@@ -88,7 +147,8 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// Creates a new workflow process and workflow object using the document provided
         /// </summary>
         /// <param name="document">Document to start the review process for</param>
-        public DgwmWorkflowProcess(ImsDocument document)
+        /// <param name="originatorUser">User to be the originator of the document</param>
+        public DgwmWorkflowProcess(ImsDocument document, User originatorUser)
         {
             if (document == null)
             {
@@ -100,7 +160,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
                 throw new ArgumentException("Document has not been saved.");
             }
 
-            Workflow = new DgwmWorkflow(document);
+            Workflow = new DgwmWorkflow(document, originatorUser);
         }
 
         /// <summary>
@@ -116,6 +176,15 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
 
             Workflow = workflow;
 
+        }
+
+        /// <summary>
+        /// Change the state of the workflow
+        /// </summary>
+        /// <param name="state">State to change the workflow to</param>
+        public void ChangeState(DgwmWorkflowState state)
+        {
+            Workflow.State = state;
         }
 
     }

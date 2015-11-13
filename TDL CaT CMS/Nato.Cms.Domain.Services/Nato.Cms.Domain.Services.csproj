@@ -61,6 +61,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CollaborationMailSender.cs" />
+    <Compile Include="DGWM\DgwmWorkflowProcess.cs" />
     <Compile Include="DocumentService\DocumentLoader.cs" />
     <Compile Include="DocumentService\DocumentRevisioner.cs" />
     <Compile Include="DocumentService\DocumentSharePointConnector.cs" />

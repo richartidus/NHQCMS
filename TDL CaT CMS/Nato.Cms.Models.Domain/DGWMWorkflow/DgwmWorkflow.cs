@@ -32,7 +32,8 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// Create a new workflow, providing the document that the workflow is for
         /// </summary>
         /// <param name="document">Document to create the new workflow for</param>
-        public DgwmWorkflow(ImsDocument document)
+        /// <param name="user">Current logged in user, to set orginator to default</param>
+        public DgwmWorkflow(ImsDocument document, User user)
         {
             if (document == null)
             {
@@ -44,7 +45,8 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
                 throw new ArgumentException("Document has not yet been created.");
             }
             Document = document;
-            ConstructReviewerLines();
+            ConstructReviewerLines(user);
+            State = DgwmWorkflowState.Starting;
         }
 
         /// <summary>
@@ -61,7 +63,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         public void IncreaseReviewerOrder(int reviewLineId)
         {
             var reviewLine = ReviewerLines.FirstOrDefault(l => l.Id == reviewLineId);
-            if (reviewLine != null)
+            if (reviewLine != null && reviewLine.ReviewerType != DgwmReviewerType.Originator)
             {
                 if (reviewLine.Order > 1)
                 {
@@ -99,7 +101,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         public void DecreaseReviewerOrder(int reviewLineId)
         {
             var reviewLine = ReviewerLines.FirstOrDefault(l => l.Id == reviewLineId);
-            if (reviewLine != null)
+            if (reviewLine != null && reviewLine.ReviewerType != DgwmReviewerType.Originator)
             {
                 if (reviewLine.Order < ReviewerLines.Count)
                 {
@@ -115,12 +117,13 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <summary>
         /// Create a new list of Review Lines and assign them to the ReviewerLines property
         /// </summary>
-        private void ConstructReviewerLines()
+        /// <param name="user">Currently logged in user, to assign as the originator immediately</param>
+        private void ConstructReviewerLines(User user)
         {
             var reviewLines = new List<DgwmWorkflowReviewLine>()
             {
-                (new DgwmWorkflowReviewLine(DgwmReviewerType.Originator, DgwmWorkflowReviewLineState.Approved)),
-                (new DgwmWorkflowReviewLine(DgwmReviewerType.ActionOfficer, DgwmWorkflowReviewLineState.Reviewing)),
+                (new DgwmWorkflowReviewLine(DgwmReviewerType.Originator, DgwmWorkflowReviewLineState.Approved, user)),
+                (new DgwmWorkflowReviewLine(DgwmReviewerType.ActionOfficer)),
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.StaffAssistant)),
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.Contributor)),
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.GroupSecretary)),
@@ -132,6 +135,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.Director)),
                 (new DgwmWorkflowReviewLine(DgwmReviewerType.IHubPublishing))
             };
+
             var startIndex = 1;
             foreach (var line in reviewLines)
             {
@@ -142,5 +146,36 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
             ReviewerLines = reviewLines.OrderBy(line => line.Order).ToList();
         }
 
+        /// <summary>
+        /// Get the user who started the workflow
+        /// </summary>
+        /// <returns>Returns the user who started the workflow</returns>
+        public User GetOriginatorUser()
+        {
+            return ReviewerLines
+                .Where(line => line.ReviewerType == DgwmReviewerType.Originator)
+                .Select(originator => originator.Reviewer)
+                .FirstOrDefault();
+        }
+
+        /// <summary>
+        /// Get the current reviewer
+        /// </summary>
+        /// <returns>User who is pending action on a document</returns>
+        public User GetCurrentReviewer()
+        {
+            return ReviewerLines
+                .FirstOrDefault(line => line.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
+                .Reviewer;
+        }
+
+        /// <summary>
+        /// Get the <see cref="Group"/> that the latest revision was submitted to
+        /// </summary>
+        /// <returns>Group of the latest revision</returns>
+        public Group GetGroup()
+        {
+            return Document.GetLatestRevision().Meeting.Group;
+        }
     }
 }
