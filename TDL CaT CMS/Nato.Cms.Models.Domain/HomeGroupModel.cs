@@ -10,8 +10,6 @@ namespace Nato.Cms.Models.Domain
 {
     public class HomeGroupModel : DataStoreEntityBase
     {
-
-
         /// <summary>
         /// The id of the group owner of the Home page. 
         /// Null is assumed as the Home page for the application
@@ -23,8 +21,6 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual Group Group{ get; set; }
         
-
-
         /// <summary>
         /// Header content of the home page
         /// </summary>
@@ -34,7 +30,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Main content of the home page
         /// </summary>
-       [Display(Name = "Message Body")]
+        [Display(Name = "Message Body")]
         public string WelcomeMessage { get; set; }
 
         /// <summary>
@@ -53,7 +49,6 @@ namespace Nato.Cms.Models.Domain
         {
             QuickLinks = new List<HomeGroupLinkModel>();
         }
-
 
         /// <summary>
         /// Create a new Home Model
@@ -80,10 +75,6 @@ namespace Nato.Cms.Models.Domain
             }
             return newModel;
         }
-
-
-
-
 
     }
 }
