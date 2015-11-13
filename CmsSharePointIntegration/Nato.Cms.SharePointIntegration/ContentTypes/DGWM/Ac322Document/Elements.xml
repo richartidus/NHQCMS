@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+  <!-- Parent ContentType: DGWM Revision (Nato.Cms.SharePointIntegration\DgwmRevision) (0x0101002CB337AF6B7D4E628A727A3A36DB9ABD) -->
+  <ContentType ID="0x0101002CB337AF6B7D4E628A727A3A36DB9ABD00809CAAD1C4E947A88A59371081FE1876" Name="AC322 Document" Group="NATO CMS Types - DGWM" Description="Represents a revision of an AC/322 document within the NATO CMS application." Inherits="TRUE" Version="0" ReadOnly="TRUE">
+    <FieldRefs>
+      <FieldRef ID="{5f85e277-0633-42fe-ad64-dbbce337c41a}" DisplayName="Document Numbers" Required="TRUE" Name="DocumentNumbers" />
+      <FieldRef ID="{8bd55ef2-fa2e-47fd-896c-cd980069c8b3}" DisplayName="Group Identification" Required="TRUE" Name="GroupIdentification" />
+      <FieldRef ID="{25440706-30e2-49d3-9434-0b0d093c05ba}" DisplayName="Document Subject" Required="TRUE" Name="DocumentSubject" />
+      <FieldRef ID="{a6ae7953-b87a-43ac-93a8-337290780d64}" DisplayName="Signature Header" Required="TRUE" Name="SignatureHeader" />
+      <FieldRef ID="{883f40f6-911a-432b-9ccc-d1dc3923b23d}" DisplayName="Signature Block" Required="TRUE" Name="SignatureBlock" />
+      <FieldRef ID="{474bb98e-2a4e-4c9c-a6f8-d73c6d1f7499}" DisplayName="Action Officer Name" Required="TRUE" Name="ActionOfficerName" />
+      <FieldRef ID="{fdda177b-11ba-424e-a491-4fe6f7e4e111}" DisplayName="Original Language" Required="TRUE" Name="OriginalLanguage" />
+    </FieldRefs>
+    <DocumentTemplate TargetName="~site/OfficeDocuments/Templates/DGWM/AC322.docx" />
+  </ContentType>
+</Elements>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{6f30e42d-1f08-4bda-8dca-c6ecd4743434}"
+       Name="DocumentEnclosures"
+       DisplayName="Document Enclosures"
+       Type="Note"
+       Required="FALSE"
+       Group="NATO CMS Columns - DGWM">
+  </Field>
+</Elements>
