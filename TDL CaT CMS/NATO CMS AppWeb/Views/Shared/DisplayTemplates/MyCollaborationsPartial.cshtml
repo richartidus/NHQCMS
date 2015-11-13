@@ -39,7 +39,14 @@
                                 }
                             </td>
                             <td>
-                                @collaboration.Collaborators.Where(c => c.User.Email == Model.UsersEmail).Select(c => c.CollaborationRight).FirstOrDefault().ToString()
+                                @if (collaboration.Collaborators.Where(c => c.User.Email == Model.UsersEmail).Select(c => c.CollaborationRight).FirstOrDefault() == Nato.Cms.Models.Domain.CollaborationRight.ReadWrite)
+                                {
+                                    <span>Read/Right</span>
+                                }
+                                else
+                                {
+                                    <span>Read Only</span>
+                                }
                             </td>
                         </tr>
                     }

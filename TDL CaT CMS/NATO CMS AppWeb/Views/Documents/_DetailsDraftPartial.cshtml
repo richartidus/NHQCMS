@@ -178,7 +178,7 @@
 
     $(function () {
         $("#startCollaboration-button").click(function () {
-            $("#collaborationModal-Target").load(encodeURI("@Url.Action("Start", "Collaboration", new {id = Model.WorkfFlowId})"), function () {
+            $("#collaborationModal-Target").load(encodeURI("@Url.Action("Start", "Collaboration", new { id = Model.DocumentId })"), function () {
                 $("#startCollaboration-modal").modal("show");
             });
         });
