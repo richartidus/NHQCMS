@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+  <!-- Parent ContentType: DGWM Revision (Nato.Cms.SharePointIntegration\DgwmRevision) (0x0101002CB337AF6B7D4E628A727A3A36DB9ABD) -->
+  <ContentType ID="0x0101002CB337AF6B7D4E628A727A3A36DB9ABD00DCF6209AB4C54741969C642845E5D0CD" Name="NHQC3S Document" Group="NATO CMS Types - DGWM" Description="Represents a revision of an NHQC3S document within the NATO CMS application." Inherits="TRUE" Version="0" ReadOnly="TRUE">
+    <FieldRefs>
+      <FieldRef ID="{1467827b-43ce-4d12-b861-c729a6b6feee}" DisplayName="Document Number" Required="TRUE" Name="DocumentNumber" />
+      <FieldRef ID="{03f63bcd-bdf0-47c0-a009-9bcae763a0ce}" DisplayName="Document To" Required="TRUE" Name="DocumentTo" />
+      <FieldRef ID="{ff525f23-4358-4b95-b094-91044a3e8be7}" DisplayName="Document From" Required="TRUE" Name="DocumentFrom" />
+      <FieldRef ID="{25440706-30e2-49d3-9434-0b0d093c05ba}" DisplayName="Document Subject" Required="TRUE" Name="DocumentSubject" />
+      <FieldRef ID="{35178792-1cdb-40f7-b343-993d148301d3}" DisplayName="Document References" Required="FALSE" Name="DocumentReferences" />
+      <FieldRef ID="{883f40f6-911a-432b-9ccc-d1dc3923b23d}" DisplayName="Signature Block" Required="TRUE" Name="SignatureBlock" />
+      <FieldRef ID="{6f30e42d-1f08-4bda-8dca-c6ecd4743434}" DisplayName="Document Enclosures" Required="FALSE" Name="DocumentEnclosures" />
+      <FieldRef ID="{cd42b107-f91a-42eb-abcf-f2cdb48a002c}" DisplayName="Document Attachments" Required="FALSE" Name="DocumentAttachments" />
+      <FieldRef ID="{cc7761d5-4307-435e-a17a-2126a5deda61}" DisplayName="Copy To" Required="FALSE" Name="CopyTo" />
+    </FieldRefs>
+    <DocumentTemplate TargetName="~site/OfficeDocuments/Templates/DGWM/NHQC3S.docx" />
+  </ContentType>
+</Elements>

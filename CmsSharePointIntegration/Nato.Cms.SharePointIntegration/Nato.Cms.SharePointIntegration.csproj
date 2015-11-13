@@ -68,6 +68,27 @@
     <None Include="ContentTypes\CommentSheet\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{c64b152c-1109-4b2f-864b-ee872356d159}</SharePointProjectItemId>
     </None>
+    <None Include="ContentTypes\DGWM\Ac322Document\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{7b2900d0-3f5b-4566-b22e-9ffa5b5815e6}</SharePointProjectItemId>
+    </None>
+    <None Include="ContentTypes\DGWM\DgwmRevision\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{757abbd1-4183-4f08-b891-3a5bc2774c80}</SharePointProjectItemId>
+    </None>
+    <None Include="ContentTypes\DGWM\ImsmDocument\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{4b90bf80-5a01-4f67-870e-a6c350f33206}</SharePointProjectItemId>
+    </None>
+    <None Include="ContentTypes\DGWM\ImstamDocument\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{27f3ec0b-21a7-4944-8398-8301cd0b787c}</SharePointProjectItemId>
+    </None>
+    <None Include="ContentTypes\DGWM\ImswmDocument\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{c65c2f9f-2282-4b1a-a125-98b4ba9bc53a}</SharePointProjectItemId>
+    </None>
+    <None Include="ContentTypes\DGWM\McmDocument\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{22a72735-ec13-4a14-bcf5-96aeb9f042cf}</SharePointProjectItemId>
+    </None>
+    <None Include="ContentTypes\DGWM\Nhqc3sDocument\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{953ac3f1-237b-49e6-afaf-0a252d1be648}</SharePointProjectItemId>
+    </None>
     <None Include="ContentTypes\DocumentPaper\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{5801709b-5bb8-4900-abb4-62fadb644459}</SharePointProjectItemId>
     </None>
@@ -83,6 +104,9 @@
     <None Include="Features\CmsIntegrationWebFeature\CmsIntegrationWebFeature.feature">
       <FeatureId>{9ffc2dd9-b7ce-4cb3-9c08-e7160839ad25}</FeatureId>
     </None>
+    <None Include="Features\CmsIntegrationDgwmFeature\CmsIntegrationDgwmFeature.feature">
+      <FeatureId>{f46bac77-7581-4b73-b056-5d0643b41beb}</FeatureId>
+    </None>
     <None Include="Lists\DraftRevisions\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{703fc9c3-a007-4b12-b54f-063b817ff2f7}</SharePointProjectItemId>
     </None>
@@ -91,16 +115,67 @@
       <SharePointProjectItemId>{52033148-e5d4-4f8e-8709-16c909b9a841}</SharePointProjectItemId>
     </None>
     <None Include="OfficeDocuments\Templates\CommentSheet.docx" />
+    <None Include="OfficeDocuments\Templates\DGWM\AC322.docx" />
+    <None Include="OfficeDocuments\Templates\DGWM\IMSM.docx" />
+    <None Include="OfficeDocuments\Templates\DGWM\IMSTAM.docx" />
+    <None Include="OfficeDocuments\Templates\DGWM\IMSWM.docx" />
+    <None Include="OfficeDocuments\Templates\DGWM\MCM.docx" />
+    <None Include="OfficeDocuments\Templates\DGWM\NHQC3S.docx" />
     <None Include="OfficeDocuments\Templates\InformationPaper.docx" />
     <None Include="OfficeDocuments\Templates\WorkingPaper.docx" />
     <None Include="EventReceivers\PublishedDocumentToPdfEventReceiver\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{95b5d76f-6631-4c61-9e5e-52c9283862c9}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DGWM\ActionOfficerName\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{99e969b6-34cf-41fa-b9be-bdf1b77a5e95}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DGWM\Addressee\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{e5e0f9a3-98ca-4fb9-a7ff-04a227e47f1c}</SharePointProjectItemId>
     </None>
     <None Include="SiteColumns\ConfigurationItemVersion\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{7096b316-083f-4d80-b642-e20592f798f3}</SharePointProjectItemId>
     </None>
     <None Include="SiteColumns\CoordinatedImplementation\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{2ef22829-20e8-4022-a056-a3b03034b3de}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DGWM\CopyTo\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{bad631fd-02dc-4997-9c8b-3ab75a31d9b4}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DGWM\DocumentAnnexes\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{66e31b73-ea62-4ce7-b667-e9e3b8954ca2}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DGWM\DocumentAttachments\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{ba135b1f-c4cd-481e-aea2-07180a905482}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DGWM\DocumentEnclosures\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{43483037-20f4-4309-be6c-a901e62d6f0d}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DGWM\DocumentNumbers\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{ba51d8b9-3eb5-40ca-a2f4-0dc9033415ff}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DGWM\DowngradeInstructions\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{dccc6185-2ee2-44a8-99ea-5f6873d159d2}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DGWM\DocumentFrom\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{53a704af-d994-48e2-a9ac-ae17404e3251}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DGWM\GroupIdentification\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{94493b12-0569-4eb5-8676-5535af9a88f9}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DGWM\OriginalLanguage\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{32abb7af-e5ba-43c5-a75c-bcec2b12fcd5}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DGWM\SignatureHeader\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{118856a7-41a9-4406-ac3e-ff07c1a3265e}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DGWM\SilenceProcedure\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{f797bc92-a288-41ce-b131-895b99245ad2}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DGWM\DocumentSubject\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{65e0df24-cfd4-41be-aee2-28bb0663847e}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DGWM\DocumentTo\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{076a7c37-d9ab-4a37-99cf-0eb772ef7347}</SharePointProjectItemId>
     </None>
     <None Include="SiteColumns\DocumentGroup\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{1a73f02f-7d40-4f55-a272-e726983c92a3}</SharePointProjectItemId>
@@ -116,6 +191,9 @@
     </None>
     <None Include="SiteColumns\Originator\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{36df58d2-5c00-4432-bb50-7ed90fb4269d}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DGWM\DocumentReferences\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{f3086663-eecd-4460-a94f-7474f192131f}</SharePointProjectItemId>
     </None>
     <None Include="SiteColumns\Revision\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{52abf116-11b5-481b-8347-c4e3da4e55fe}</SharePointProjectItemId>
@@ -139,6 +217,9 @@
       <FeatureId>{cb204cbc-0f87-499f-a360-da6463421899}</FeatureId>
     </None>
     <None Include="key.snk" />
+    <None Include="SiteColumns\DGWM\SignatureBlock\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{198b7bf5-1a7f-4f6f-8639-7ce946d4df31}</SharePointProjectItemId>
+    </None>
     <None Include="SiteDefinitions\NCMS\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{ab56a967-e402-4adb-8ed1-f065a1e23144}</SharePointProjectItemId>
     </None>
@@ -159,12 +240,22 @@
   <ItemGroup>
     <Content Include="ContentTypes\ChangeProposal\Elements.xml" />
     <Content Include="ContentTypes\CommentSheet\Elements.xml" />
+    <Content Include="ContentTypes\DGWM\Ac322Document\Elements.xml" />
+    <Content Include="ContentTypes\DGWM\DgwmRevision\Elements.xml" />
+    <Content Include="ContentTypes\DGWM\ImsmDocument\Elements.xml" />
+    <Content Include="ContentTypes\DGWM\ImstamDocument\Elements.xml" />
+    <Content Include="ContentTypes\DGWM\ImswmDocument\Elements.xml" />
+    <Content Include="ContentTypes\DGWM\McmDocument\Elements.xml" />
+    <Content Include="ContentTypes\DGWM\Nhqc3sDocument\Elements.xml" />
     <Content Include="ContentTypes\DocumentPaper\Elements.xml" />
     <Content Include="ContentTypes\InformationPaper\Elements.xml" />
     <Content Include="ContentTypes\NoteDocument\Elements.xml" />
     <Content Include="ContentTypes\Presentation\Elements.xml" />
     <Content Include="Features\CmsIntegrationWebFeature\CmsIntegrationWebFeature.Template.xml">
       <DependentUpon>CmsIntegrationWebFeature.feature</DependentUpon>
+    </Content>
+    <Content Include="Features\CmsIntegrationDgwmFeature\CmsIntegrationDgwmFeature.Template.xml">
+      <DependentUpon>CmsIntegrationDgwmFeature.feature</DependentUpon>
     </Content>
     <Content Include="Lists\DraftRevisions\EditDlg.htm" />
     <Content Include="Lists\DraftRevisions\Elements.xml" />
@@ -176,13 +267,29 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="EventReceivers\PublishedDocumentToPdfEventReceiver\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\ActionOfficerName\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\Addressee\Elements.xml" />
     <Content Include="SiteColumns\ConfigurationItemVersion\Elements.xml" />
     <Content Include="SiteColumns\CoordinatedImplementation\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\CopyTo\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\DocumentAnnexes\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\DocumentAttachments\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\DocumentEnclosures\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\DocumentNumbers\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\DowngradeInstructions\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\DocumentFrom\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\GroupIdentification\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\OriginalLanguage\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\SignatureHeader\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\SilenceProcedure\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\DocumentSubject\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\DocumentTo\Elements.xml" />
     <Content Include="SiteColumns\DocumentGroup\Elements.xml" />
     <Content Include="SiteColumns\Meeting\Elements.xml" />
     <Content Include="SiteColumns\NationalCode\Elements.xml" />
     <Content Include="SiteColumns\NatoEffectiveDate\Elements.xml" />
     <Content Include="SiteColumns\Originator\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\DocumentReferences\Elements.xml" />
     <Content Include="SiteColumns\Revision\Elements.xml" />
     <Content Include="Lists\PublishedRevisions\EditDlg.htm" />
     <Content Include="Lists\PublishedRevisions\Elements.xml" />
@@ -197,6 +304,7 @@
     <Content Include="Features\CmsIntegrationSiteFeature\CmsIntegrationSiteFeature.Template.xml">
       <DependentUpon>CmsIntegrationSiteFeature.feature</DependentUpon>
     </Content>
+    <Content Include="SiteColumns\DGWM\SignatureBlock\Elements.xml" />
     <Content Include="SiteDefinitions\NCMS\default.aspx" />
     <Content Include="SiteDefinitions\NCMS\onet.xml" />
     <Content Include="SiteDefinitions\NCMS\webtemp_NCMS.xml" />
