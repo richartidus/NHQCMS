@@ -2178,6 +2178,7 @@
                 status: $("option:selected", this).attr('class')
             };
             $.post('@Url.Action("UpdateActionItemStatus", "ActionItem")', data, function (response) {
+
                 ProcessExceptionMessage(response);
             });
         });

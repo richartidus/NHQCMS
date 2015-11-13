@@ -130,6 +130,16 @@ namespace Nato.Cms.App.Web.Controllers
                 meetingActionItem.Status = status;
                 GetRepository<MeetingActionItem>().Save(meetingActionItem);
                 response.Success = true;
+
+                if (meetingActionItem.ReportAgendaItem != null)
+                {
+                    var isRecordOfMeeting = GetRepository<Report>().Get(r => r.Meeting.Id == meetingActionItem.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id).Any();
+
+                    if (isRecordOfMeeting)
+                    {
+                        CheckIfRecordOfMeetingParentItemsNeedUpdating(meetingActionItem);
+                    }
+                }
             }
             catch (DbUpdateException ex)
             {
@@ -138,13 +148,44 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(response, JsonRequestBehavior.AllowGet);
         }
 
+        private void CheckIfRecordOfMeetingParentItemsNeedUpdating(MeetingActionItem meetingActionItem)
+        {
+            var openMeetingActionItems = GetRepository<MeetingActionItem>().Get().Where(mai => mai.Status != "Discussed"
+                && mai.ReportAgendaItem.Id == meetingActionItem.ReportAgendaItem.Id);
+            var openActions = GetRepository<ReportAction>().Get().Where(ra => ra.Status != "Discussed"
+                && ra.ReportAgendaItem.Id == meetingActionItem.ReportAgendaItem.Id);
+
+            if (openMeetingActionItems.Count() == 0 && openActions.Count() == 0)
+            {
+                var reportAgendaItem = meetingActionItem.ReportAgendaItem;
+                reportAgendaItem.IsDeleted = true;
+                GetRepository<ReportAgendaItem>().Save(reportAgendaItem);
+
+                var reportAgendaItems = GetRepository<ReportAgendaItem>().Get(rai => rai.Report_Section_Header.Id == reportAgendaItem.Report_Section_Header.Id);
+                var allAgendaItemsClosed = !reportAgendaItems.Any(rai => rai.IsDeleted == false);
+
+                if (allAgendaItemsClosed)
+                {
+                    var sectionHeader = reportAgendaItems.FirstOrDefault().Report_Section_Header;
+                    sectionHeader.IsDeleted = true;
+                    GetRepository<ReportSectionHeader>().Save(sectionHeader);
+                }
+            }
+            else
+            {
+                meetingActionItem.ReportAgendaItem.IsDeleted = false;
+                meetingActionItem.ReportAgendaItem.Report_Section_Header.IsDeleted = false;
+                GetRepository<MeetingActionItem>().Save(meetingActionItem);
+            }
+        }
+
         [RequireGroupPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public JsonResult SaveAgendaActionItem(ActionItemViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
             var existingActionItem = GetRepository<MeetingActionItem>().Get(viewModel.ActionItemId);
             existingActionItem.Deadline = Convert.ToDateTime(viewModel.Deadline);
-            existingActionItem.Description =  viewModel.ActionDescription;
+            existingActionItem.Description = viewModel.ActionDescription;
             existingActionItem.SilenceProcedure = viewModel.SilenceProcedure;
             existingActionItem.All = viewModel.All;
 
@@ -278,7 +319,7 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<MeetingActionItem>().Delete(viewModel.Id);
                 result.Success = true;
             }
-            catch(DbUpdateException ex)
+            catch (DbUpdateException ex)
             {
                 result.ExceptionMessage = ex.Message;
             }

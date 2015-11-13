@@ -74,8 +74,9 @@ namespace Nato.Cms.App.Web.Controllers
         private void ShouldAgendaItemBeDeleted(int id)
         {
             var actions = GetRepository<ReportAction>().Get(ra => ra.ReportAgendaItemId == id).Where(ra => ra.IsDeleted == false);
+            var meetingActionItems = GetRepository<MeetingActionItem>().Get(mai => mai.ReportAgendaItemId == id).Where(mai => mai.Status != "Discussed");
             var reportAgendaItem = GetRepository<ReportAgendaItem>().Get(rai => rai.Id == id).FirstOrDefault();
-            if (actions.Count() == 0)
+            if (actions.Count() == 0 && meetingActionItems.Count() == 0)
             {
                 MarkAgenaItemAsStrikedThrough(id, true);
             }
@@ -933,6 +934,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 return MarkActionsAsDeleted(agendaItem);
             }
+
             return agendaItem;
         }
 
