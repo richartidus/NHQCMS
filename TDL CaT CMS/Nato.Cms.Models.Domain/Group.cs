@@ -219,6 +219,11 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Contains the path to the Groups logo
+        /// </summary>
+        public string GroupLogoLocation { get; set; }
+
+        /// <summary>
         /// Gets the name of the Group.
         /// </summary>
         /// <returns>The group's name.</returns>

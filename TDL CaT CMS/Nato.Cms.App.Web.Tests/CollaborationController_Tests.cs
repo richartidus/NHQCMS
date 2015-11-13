@@ -200,7 +200,5 @@ namespace Nato.Cms.App.Web.Tests
                 // Nothing to do here, expected behavior was observed
             }
         }
-
-
     }
 }

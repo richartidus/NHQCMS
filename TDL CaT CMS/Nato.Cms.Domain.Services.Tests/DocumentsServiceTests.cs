@@ -6,12 +6,12 @@ using System.Web.Security;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Domain.Services.DocumentService.Exceptions;
-using Nato.Cms.Models.Domain.Tests;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Tests;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
@@ -281,32 +281,6 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// If the Save method throws an Exception, then this should be re-thrown after being handled
-        /// </summary>
-        [TestMethod]
-        public void EndElapsedCollaborations_HandlesDatabaseException_ExceptionIsThrown()
-        {
-            var expiredCollaborations = GetExpiredCollaborations();
-
-            MockDocumentCollaborationRepository.Setup(
-                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
-                .Returns(expiredCollaborations);
-
-            MockDocumentCollaborationRepository.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()))
-                .Throws(new ApplicationException("Generic Test Exception"));
-
-            try
-            {
-                DocumentsService.EndElapsedCollaborations();
-                Assert.Fail("EndCollaborations method does not handle Exceptions");
-            }
-            catch (ApplicationException)
-            {
-                // Nothing to do here, expected behavior was observed
-            }
-        }
-
-        /// <summary>
         /// Ensure notification is sent to the collaborator with correct text
         /// </summary>
         [TestMethod]
@@ -330,7 +304,7 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensure that the collaborator only gets one email (and not an email for each time the 
+        /// Check that only one email is sent to each collaborator per document that is under collaboration
         /// document was put under collaboration)
         /// </summary>
         [TestMethod]

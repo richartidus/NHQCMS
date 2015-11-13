@@ -1,0 +1,20 @@
+@model Nato.Cms.App.Web.Models.GroupsLogo.LogoViewModel
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Update Group Logo</h2>
+@using (Html.BeginForm("Save", "Logo", FormMethod.Post, new { @enctype = "multipart/form-data", @id = "logoForm" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.GroupId)
+    
+    <div class="form-group">
+        @Html.TextBoxFor(m => m.Image, new {type = "file"})
+        <i>(Maximum 2 Megabytes)</i>
+    </div>
+    
+    <button class="btn btn-primary">Upload Logo</button>
+}
+<br />

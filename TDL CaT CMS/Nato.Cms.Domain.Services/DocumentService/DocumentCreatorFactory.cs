@@ -5,9 +5,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
 {
     public class DocumentCreatorFactory
     {
-        public static IDocumentCreator GetBaseDocumentCreator(ClientContext sharePointContext, SharePointContentTypes sharePointContentType, Document model)
+        public static IDocumentCreator GetBaseDocumentCreator(ClientContext sharePointContext, string sharePointContentTypeId, Document model)
         {
-            return new BaseDocumentCreator(sharePointContext, sharePointContentType, model);
+            return new BaseDocumentCreator(sharePointContext, sharePointContentTypeId, model);
         }
 
         public static IDocumentCreator GetChangeProposalDocumentCreator(ClientContext sharePointContext,
