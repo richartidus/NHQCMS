@@ -242,7 +242,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             }
         }
-        
+
         /// <summary>
         /// Produces a modal to confirm user wants to stop the collaboration
         /// </summary>
