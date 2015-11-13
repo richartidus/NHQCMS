@@ -3,7 +3,6 @@ using Nato.Cms.Data.ModelMapping;
 using System.Data.Entity;
 using System.Data.Entity.ModelConfiguration.Conventions;
 using Nato.Cms.Domain.Repositories.ModelMapping;
-using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data
 {
@@ -95,7 +94,6 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new AccountPermissionMap());
             modelBuilder.Configurations.Add(new CmsGlobalRoleMap());
             modelBuilder.Configurations.Add(new ImsDocumentMap());
-            modelBuilder.Configurations.Add(new Ac322DocumentMap());
         }
 
         /// <summary>

@@ -2,16 +2,19 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
     /// <summary>
-    /// Unit tests for the Capability Team class
+    /// Unit tests for the group class
     /// </summary>
     [TestClass]
-    public class CapabilityTeam_Tests
+    public class Group_Tests
     {
         /// <summary>
         /// Ensures constructor for group works
@@ -21,7 +24,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             string groupName = "CaP One";
 
-            var group = new CapabilityTeam(groupName);
+            var group = new Group(groupName);
             Assert.AreEqual(groupName, group.Name);
         }
 
@@ -31,7 +34,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void EnsureNameCannotBeSetEmpty_Test()
         {
-            var group = new CapabilityTeam("CaT 1");
+            var group = new Group("Cap 1");
 
             try
             {
@@ -49,7 +52,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void EnsureNameCannotBeSetToNull_Test()
         {
-            var group = new CapabilityTeam("CaT 1");
+            var group = new Group("CaP 1");
 
             try
             {
@@ -69,8 +72,8 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ChangeParentOfGroup_Test()
         {
-            var parent = new CapabilityTeam("CaT 1");
-            var child = new CapabilityTeam("TDL CaT");
+            var parent = new Group("Cap 1");
+            var child = new Group("TDL CaT");
 
             child.ChangeParent(parent);
 
@@ -83,7 +86,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void EnsureParentCannotBeSelf_Test()
         {
-            var group = new CapabilityTeam("TDL CaT");
+            var group = new Group("TDL CaT");
 
             try
             {
@@ -103,8 +106,8 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void EnsureOldParentUpdatedOnChildParentSetToNull_Test()
         {
-            var parent = new CapabilityTeam("CaT 1");
-            var child = new CapabilityTeam("TDL CaT");
+            var parent = new Group("Cap 1");
+            var child = new Group("TDL CaT");
             parent.AddChild(child);
 
             child.ChangeParent(null);
@@ -119,8 +122,8 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void AddChildToParent_Test()
         {
-            var parent = new CapabilityTeam("CaT 1");
-            var child = new CapabilityTeam("TDL CaT");
+            var parent = new Group("Cap 1");
+            var child = new Group("TDL CaT");
 
             parent.AddChild(child);
 
@@ -134,7 +137,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void EnsureNullChildFails_Test()
         {
-            var parent = new CapabilityTeam("CaT 1");
+            var parent = new Group("CaP 1");
 
             try
             {
@@ -153,9 +156,9 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void EnsureRecursiveHeirarchyFailsOnParentSet_Test()
         {
-            var levelOne = new CapabilityTeam("CaT 1");
-            var levelTwo = new CapabilityTeam("TDL CaT");
-            var levelThree = new CapabilityTeam("Xml Workshop");
+            var levelOne = new Group("CaP 1");
+            var levelTwo = new Group("TDL CaT");
+            var levelThree = new Group("Xml Workshop");
 
             levelOne.AddChild(levelTwo);
             levelTwo.AddChild(levelThree);
@@ -179,9 +182,9 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void EnsureRecursiveHeirarchFailsOnAddingChild_Test()
         {
-            var levelOne = new CapabilityTeam("CaT 1");
-            var levelTwo = new CapabilityTeam("TDL CaT");
-            var levelThree = new CapabilityTeam("Xml Workshop");
+            var levelOne = new Group("CaP 1");
+            var levelTwo = new Group("TDL CaT");
+            var levelThree = new Group("Xml Workshop");
 
             levelOne.AddChild(levelTwo);
             levelTwo.AddChild(levelThree);
@@ -205,8 +208,8 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void RemoveChildNotInParentFails_Test()
         {
-            var capOne = new CapabilityTeam("CaP 1");
-            var tdlCat = new CapabilityTeam("TDL CaT");
+            var capOne = new Group("CaP 1");
+            var tdlCat = new Group("TDL CaT");
 
             try
             {
@@ -225,8 +228,8 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void RemoveChild_Test()
         {
-            var capOne = new CapabilityTeam("CaT 1");
-            var tdlCat = new CapabilityTeam("TDL CaT");
+            var capOne = new Group("CaP 1");
+            var tdlCat = new Group("TDL CaT");
             capOne.AddChild(tdlCat);
 
             capOne.RemoveChild(tdlCat);
@@ -241,10 +244,10 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void EnsureHeirarchyValidAfterGroupMove_Test()
         {
-            var capOne = new CapabilityTeam("CaT 1");
-            var tdlCat = new CapabilityTeam("TDL CaT");
-            var fftCat = new CapabilityTeam("FFT CaT");
-            var xmlWorkshop = new CapabilityTeam("Xml Workshop");
+            var capOne = new Group("CaP 1");
+            var tdlCat = new Group("TDL CaT");
+            var fftCat = new Group("FFT CaT");
+            var xmlWorkshop = new Group("Xml Workshop");
 
             capOne.AddChild(tdlCat);
             capOne.AddChild(fftCat);
@@ -263,8 +266,8 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ParentOfChildNotNullAfterChangingToSameParent_Test()
         {
-            var capOne = new CapabilityTeam("CaT 1");
-            var tdlCat = new CapabilityTeam("TDL CaT");
+            var capOne = new Group("CaP 1");
+            var tdlCat = new Group("TDL CaT");
 
             capOne.AddChild(tdlCat);
             tdlCat.ChangeParent(capOne);
@@ -280,9 +283,9 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void EnsureParentChildRelationshipUpdatesOnChangeParent_Test()
         {
-            var capOne = new CapabilityTeam("CaT 1");
-            var tdlCat = new CapabilityTeam("TDL CaT");
-            var capTwo = new CapabilityTeam("CaP 2");
+            var capOne = new Group("CaP 1");
+            var tdlCat = new Group("TDL CaT");
+            var capTwo = new Group("CaP 2");
 
             capOne.AddChild(tdlCat);
 
@@ -299,9 +302,9 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void EnsureParentChildRelationshipUpdatesOnAddChild_Test()
         {
-            var capOne = new CapabilityTeam("CaT 1");
-            var tdlCat = new CapabilityTeam("TDL CaT");
-            var capTwo = new CapabilityTeam("CaP 2");
+            var capOne = new Group("CaP 1");
+            var tdlCat = new Group("TDL CaT");
+            var capTwo = new Group("CaP 2");
 
             capOne.AddChild(tdlCat);
 

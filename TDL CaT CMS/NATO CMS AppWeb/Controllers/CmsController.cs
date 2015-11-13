@@ -1,5 +1,4 @@
 using System;
-using System.Linq.Expressions;
 using System.Web.Mvc;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
@@ -126,35 +125,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var groupAccount = user.GetAccountForGroup(group);
             return PermissionChecker.HasPermission(groupAccount, permission);
-        }
-
-        /// <summary>
-        /// Add an error to the model state against the specified property
-        /// </summary>
-        /// <param name="property">Property with error</param>
-        /// <param name="message">Validation message for property</param>
-        protected void AddErrorToModelState<T>( Expression<Func<T,object>> property ,string message)
-        {
-            var fieldName = GetFieldName(property);
-            ModelState.AddModelError(fieldName,message);
-        }
-
-        /// <summary>
-        /// Gets the field name of a property.
-        /// Taken from: http://stackoverflow.com/questions/14159200/how-to-get-a-string-representation-of-a-property-name-of-a-model-in-mvc3
-        /// </summary>
-        /// <typeparam name="TModel">The model containing the property to get the field name for.</typeparam>
-        /// <typeparam name="TDataType">The data type of the property to get the name for.</typeparam>
-        /// <param name="field">Expression of the property.</param>
-        /// <returns>String representation of the fields name, otherwise null.</returns>
-        private static string GetFieldName<TModel, TDataType>(Expression<Func<TModel, TDataType>> field)
-        {
-            var me = field.Body as MemberExpression;
-            if (me != null)
-            {
-                return me.Member.Name;
-            }
-            return null;
         }
 
         /// <summary>

@@ -126,7 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             if (m_meeting != null)
             {
-                var documents = GetRepository<CapabilityTeamDocument>().Get();
+                var documents = GetRepository<Document>().Get();
                 foreach (var document in documents)
                 {
                     var publishedRevisions = document.GetPublishedRevisions(m_meeting);

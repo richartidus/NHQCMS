@@ -105,10 +105,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 { "Classification", m_document.Classification.Name },
                 { "DocumentDate", string.Format("{0:s}Z",DateTime.UtcNow   ) },
-                //{ "DocumentNumber", m_document.DocumentNumber },
-                //{ "Meeting", m_document.GetRevision(m_document.RevisionNumber).Meeting.Number.ToString() },
-                //{ "Revision", m_document.RevisionNumber.ToString() },
-                //{ "Originator", m_document.Originator.Abbreviation }
+                { "DocumentNumber", m_document.DocumentNumber },
+                { "Meeting", m_document.GetRevision(m_document.RevisionNumber).Meeting.Number.ToString() },
+                { "Revision", m_document.RevisionNumber.ToString() },
+                { "Originator", m_document.Originator.Abbreviation }
             };
 
             if (

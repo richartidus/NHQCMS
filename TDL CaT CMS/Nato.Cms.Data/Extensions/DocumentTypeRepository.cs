@@ -13,106 +13,39 @@ namespace Nato.Cms.Domain.Repositories.Extensions
     /// </summary>
     public static class DocumentTypeRepository
     {
-        /// <summary>
-        /// Name of the working paper document type in the database
-        /// </summary>
+
         private const string WORKING_PAPER = "Working Paper";
-
-        /// <summary>
-        /// Name of the information paper document type in the database
-        /// </summary>
         private const string INFORMATION_PAPER = "Information Paper";
-
-        /// <summary>
-        /// Name of the document document type in the database
-        /// </summary>
         private const string DOCUMENT = "Document";
-
-        /// <summary>
-        /// Name of the note document type in the database
-        /// </summary>
-        private const string NOTE = "Note";
-
-        /// <summary>
-        /// Name of the presentation document type in the database
-        /// </summary>
-        private const string PRESENTATION = "Presentation";
-
-        /// <summary>
-        /// Name of the change proposal document type in the database
-        /// </summary>
-        private const string CHANGE_PROPOSAL = "Change Proposal";
-
-        /// <summary>
-        /// Name of the AC/322 document type in the database
-        /// </summary>
+        private const string NOTE ="Note";
+        private const string PRESENTATION ="Presentation";
+        private const string CHANGE_PROPOSAL="Change Proposal";
         private const string COMMENT_SHEET = "Comment Sheet";
 
-        /// <summary>
-        /// Name of the AC/322 document type in the database
-        /// </summary>
-        private const string AC322_DOCUMENT = "AC/322";
-
-        /// <summary>
-        /// Returns the document type for information paper documents
-        /// </summary>
-        /// <param name="repository">Repository this extension method will extend</param>
-        /// <returns>The document type</returns>
         public static PaperDocumentType GetInformationPaperType(this GenericRepository<PaperDocumentType> repository)
         {
             return GetDocumentType(repository, INFORMATION_PAPER);
         }
 
-        /// <summary>
-        /// Returns the document type for working paper documents
-        /// </summary>
-        /// <param name="repository">Repository this extension method will extend</param>
-        /// <returns>The document type</returns>
         public static PaperDocumentType GetWorkingPaperType(this GenericRepository<PaperDocumentType> repository)
         {
             return GetDocumentType(repository, WORKING_PAPER);
         }
 
-        /// <summary>
-        /// Returns the document type for comment sheet documents
-        /// </summary>
-        /// <param name="repository">Repository this extension method will extend</param>
-        /// <returns>The document type</returns>
         public static CapabilityTeamDocumentType GetCommentSheetType(this GenericRepository<CapabilityTeamDocumentType> repository)
         {
             return repository.Get(type => type.Name == COMMENT_SHEET).FirstOrDefault();
         }
 
-        /// <summary>
-        /// Returns the document type for document
-        /// </summary>
-        /// <param name="repository">Repository this extension method will extend</param>
-        /// <returns>The document type</returns>
         private static PaperDocumentType GetDocumentType(GenericRepository<PaperDocumentType> repository, string documentTypeName)
         {
             return repository.Get(type => type.Name == documentTypeName).FirstOrDefault();
         }
 
-        /// <summary>
-        /// Returns the document type for change proposal documents
-        /// </summary>
-        /// <param name="repository">Repository this extension method will extend</param>
-        /// <returns>The document type</returns>
         public static CapabilityTeamDocumentType GetChangeProposalType(
             this GenericRepository<CapabilityTeamDocumentType> repository)
         {
             return repository.Get(type => type.Name == CHANGE_PROPOSAL).FirstOrDefault();
-        }
-
-        /// <summary>
-        /// Returns the document type for AC322 documents
-        /// </summary>
-        /// <param name="repository">Repository this extension method will extend</param>
-        /// <returns>The document type</returns>
-        public static ImsDocumentType GetAc322ImsDocumentType(
-            this GenericRepository<ImsDocumentType> repository)
-        {
-            return repository.Get(type => type.Name == AC322_DOCUMENT).FirstOrDefault();
         }
 
     }

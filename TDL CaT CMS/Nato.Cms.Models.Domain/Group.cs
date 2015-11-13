@@ -8,7 +8,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a group within the C3 board structure
     /// </summary>
-    public abstract class Group : DataStoreEntityBase
+    public class Group : DataStoreEntityBase
     {
 
         /// <summary>
@@ -108,14 +108,14 @@ namespace Nato.Cms.Models.Domain
         /// Constructor
         /// </summary>
         /// <param name="name">Name of the group</param>
-        protected Group(string name) : this(default(int), name) { }
+        public Group(string name) : this(default(int), name) { }
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="id">Id of the object</param>
         /// <param name="name">Name of the group</param>
-        protected Group(int id, string name)
+        public Group(int id, string name)
             : base(id)
         {
             this.Name = name;
@@ -226,10 +226,5 @@ namespace Nato.Cms.Models.Domain
         {
             return Name;
         }
-
-        /// <summary>
-        /// Whether the group is currently accepting new submissions
-        /// </summary>
-        public abstract bool AcceptingNewSubmissions();
     }
 }

@@ -267,7 +267,7 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Meetings: Meeting Management")]
         MeetingsManage = 900,
-
+        
         /// <summary>
         /// Meetings: Respond to Action Items
         /// </summary>
@@ -280,47 +280,7 @@ namespace Nato.Cms.Models.Domain.Enums
         /// Groups: Manage Group
         /// </summary>
         [Display(Name = "Groups: Manage Group")]
-        GroupsManage = 1000,
+        GroupsManage = 1000
         #endregion
-
-        #region
-        /// <summary>
-        /// DGWM: Create DGWM Document
-        /// </summary>
-        [Display(Name = "DGWM: Create Document")]
-        CreateDgwmDocument = 1100,
-
-        /// <summary>
-        /// DGWM: View Published document Metadata
-        /// </summary>
-        [Display(Name = "DGWM: View Published DGWM Document Metadata")]
-        ViewPublishedDgwmDocumentMetadata = 1101,
-
-        /// <summary>
-        /// DGWM: Create New DGWM Document Revision
-        /// </summary>
-        [Display(Name = "DGWM: New DGWM Document Revision")]
-        NewDgwmDocumentRevision = 1102,
-
-        /// <summary>
-        /// DGWM: Check in/out DGWM Document Draft
-        /// </summary>
-        [Display(Name = "DGWM: Check out/in draft DGWM document")]
-        CheckOutInDgwmDraft = 1103,
-
-        /// <summary>
-        /// DGWM: View Draft DGWM Document
-        /// </summary>
-        [Display(Name = "DGWM: View Draft DGWM Document")]
-        ViewDgwmDraft = 1104,
-
-        /// <summary>
-        /// DGWM: View Published DGWM Document Revision
-        /// </summary>
-        [Display(Name = "DGWM: View Published DGWM Document Revision")]
-        ViewPublishedDgwmDocumentRevision = 1105,
-
-        #endregion
-
     }
 }

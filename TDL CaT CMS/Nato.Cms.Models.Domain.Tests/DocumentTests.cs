@@ -168,7 +168,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// </summary>
         /// <param name="document">Document to add revision for</param>
         /// <param name="revisionNumber">Revision number of the new revision</param>
-        private void AddDraftRevisionToDocument(CapabilityTeamDocument document)
+        private void AddDraftRevisionToDocument(Document document)
         {
             var newRevision = document.NewRevision(Meeting, Classification, Releasability);
             newRevision.SetToDraft();
@@ -212,7 +212,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// </summary>
         /// <param name="document">Document to add revision to</param>
         /// <param name="revisionNumber">Revision number of the published revision</param>
-        private void AddPublishedRevisionToDocument(CapabilityTeamDocument document, int revisionNumber)
+        private void AddPublishedRevisionToDocument(Document document, int revisionNumber)
         {
             AddPublishedRevisionToDocument(document,DateTime.Now);
         }
@@ -223,7 +223,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <param name="document">Document to add revision to</param>
         /// <param name="revisionNumber">Revision number of revision</param>
         /// <param name="approvedTime">Time revision was approved</param>
-        private void AddPublishedRevisionToDocument(CapabilityTeamDocument document,DateTime approvedTime)
+        private void AddPublishedRevisionToDocument(Document document,DateTime approvedTime)
         {
             var newRevision = document.NewRevision(Meeting, Classification, Releasability);
             newRevision.SetToApproved(approvedTime);        

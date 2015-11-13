@@ -4,17 +4,29 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.App.Web.Models.NewDocument
+namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
-    /// Base view model containing logic common to all view models used in the generation of new documents
+    /// View model used on the NewWorkingPaper view.
     /// </summary>
-    public class NewDocumentViewModel
+    public class NewWorkingInformationPaperViewModel
     {
         /// <summary>
-        /// Variable behind property <see cref="Title"/>
+        /// The document number but without the document title (title is added client-side).
         /// </summary>
-        private string m_title = string.Empty;
+        [DisplayName("Document Number")]
+        public string DocumentNumberPrefix { get; set; }
+
+        /// <summary>
+        /// The display name of the group.
+        /// </summary>
+        public string GroupName { get; set; }
+
+        /// <summary>
+        /// The ID number of the group.
+        /// </summary>
+        [Required]
+        public int GroupId { get; set; }
 
         /// <summary>
         /// The classification of the new working paper.
@@ -30,12 +42,13 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         [DisplayName("Releasability")]
         public int? ReleasabilityId { get; set; }
 
+        private string m_title = string.Empty;
+
         /// <summary>
         /// The Title of the new working paper.
         /// </summary>
         [Required]
-        public string Title
-        {
+        public string Title {
             get
             {
                 return m_title;
@@ -77,10 +90,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// Constructor
         /// </summary>
-        protected NewDocumentViewModel()
+        public NewWorkingInformationPaperViewModel()
         {
             //Start create template as true.
             CreateTemplate = true;
+
             OriginatorsChoice = new ReleasabilityMembersViewModelModal();
         }
     }

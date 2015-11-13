@@ -137,12 +137,7 @@ namespace Nato.Cms.Models.Domain
                     .FirstOrDefault();
         }
 
-        /// <summary>
-        /// Whether the capability team is in a position to except new document submissions
-        /// </summary>
-        public override bool AcceptingNewSubmissions()
-        {
-            return HasCurrentMeeting;
-        }
+
+
     }
 }
