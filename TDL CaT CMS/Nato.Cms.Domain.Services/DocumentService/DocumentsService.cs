@@ -11,6 +11,7 @@ using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
+using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 using User = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
@@ -496,7 +497,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Generates a new AC322 document from the details provided
         /// </summary>
         /// <param name="details">Details of the new document</param>
-        public Ac322Document GenerateNewAC322Document(NewAc322Details details)
+        public Ac322Document GenerateNewAC322Document(NewAc322Details details, ClientContext sharePointContext)
         {
             var documentNumberGenerator = new Ac322DocumentNumberGenerator(m_unitOfWork)
             {
@@ -526,11 +527,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 ActionSheetRequired = details.ActionSheetRequired
             };
 
-            ac322Document.NewRevision(details.Classification, details.Releasability);
+            var createdRevision = ac322Document.NewRevision(details.Classification, details.Releasability);
             var repository = GetRepository<Ac322Document>();
             repository.Save(ac322Document);
 
-            //Ben does some things to create document,
+            var paperCreator = new BaseDocumentCreator(sharePointContext, Ac322ContentType.CONTENT_TYPE_ID, ac322Document);
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+            sharePointDraftCreator.SaveDraft(createdRevision, paperCreator.GenerateDocumentStream(), GetRepository<FileType>().GetDocx());
 
             return ac322Document;
         }
