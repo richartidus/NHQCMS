@@ -18,6 +18,7 @@ namespace DocumentMigrationTool
 
             var country = Repositories.GetRepository<Nation>().Get(3);
             var nationality = Repositories.GetRepository<Nation>().Get(10);
+            var rankTitle = Repositories.GetRepository<NatoRankTitle>().Get(41);
 
             var aspUser = Membership.GetUser(username);
 
@@ -57,7 +58,8 @@ namespace DocumentMigrationTool
                     Country = country,
                     Nationality = nationality,
                     Status = User.Statuses.NATO,
-                    SubStatus = User.SubStatuses.Military
+                    SubStatus = User.SubStatuses.Military,
+                    NatoRankTitle = rankTitle
                 };
                 Repositories.GetRepository<User>().Save(cmsUser);
                 ConsoleHelpers.WriteSuccessString("Done");
