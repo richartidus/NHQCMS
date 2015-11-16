@@ -42,7 +42,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         protected IMembershipService m_membershipService;
         protected IProfileService m_profileService;
         protected ILogger m_logger;
-        protected PermissionChecker m_permissionChecker;
 
         /// <summary>
         /// The SharePoint file of the draft revision of the document.
@@ -77,9 +76,9 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_logger = logger;
             m_ViewModel = ConstructViewModel();
 
-            m_permissionChecker = new PermissionChecker(unitOfWork.GetRepository<GlobalPermission>(), unitOfWork.GetRepository<AccountPermission>());
+            var permissionChecker = new PermissionChecker(unitOfWork.GetRepository<GlobalPermission>(), unitOfWork.GetRepository<AccountPermission>());
 
-            var documentPermissionFactory = new DocumentPermissionServiceFactory(m_permissionChecker, m_User);
+            var documentPermissionFactory = new DocumentPermissionServiceFactory(permissionChecker, m_User);
             m_documentPermissionService = documentPermissionFactory.GetServiceForDocument(m_Document);
 
             LoadDraftSharePointFileIfExists();
@@ -360,9 +359,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             try
             {
-                var userAccountForDocument = m_User.GetAccountForGroup(m_Document.SubmittedTo());
-
-                if (m_permissionChecker.HasPermission(userAccountForDocument, GetPermissionForButton(button)))
+                if (m_documentPermissionService.HasDocumentPermission(m_Document, GetPermissionForButton(button)))
                 {
                     buttonBeingChecked = button;
                 }
@@ -382,6 +379,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                     }
                 }
             }
+            catch (NotSupportedException) { }
 
             return buttonBeingChecked;
         }
@@ -466,15 +464,15 @@ namespace Nato.Cms.App.Web.Models.Documents
             var userValid = false;
             try
             {
-                var userAccount = m_User.GetAccountForGroup(draftRevision.Document.SubmittedTo());
                 userValid = m_User.ParticipatingEntity.Id == draftRevision.Document.Originator.Id
-                    && m_permissionChecker.HasPermission(userAccount, draftRevision.Document.PublishRejectPermission);
+                    && m_documentPermissionService.HasDocumentPermission(m_Document, draftRevision.Document.PublishRejectPermission);
             }
             catch (GroupAccountNotFoundException)
             {
                 userValid = m_Document.GetUnpublishedRevision().ActiveCollaboration.Collaborators
                     .Any(collaborator => collaborator.User.Id == m_User.CmsUser.Id);
             }
+            catch (NotSupportedException) { }
 
             return documentStatusValid && userValid;
         }
