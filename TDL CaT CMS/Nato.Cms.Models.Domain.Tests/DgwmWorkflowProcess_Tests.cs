@@ -224,6 +224,36 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
+        /// Test that providing a list of default roles assocates them, if they pass validation.
+        /// </summary>
+        [TestMethod]
+        public void TestDefaultRolesAssociation()
+        {
+            var mockNotificationService = GetMockNotificationService();
+            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser(), mockNotificationService.Object);
+            var globalRoles = new List<CmsGlobalRole>()
+            {
+                (new CmsGlobalRole(99999) {Role = GlobalRole.DeputyDirector,UserId = UserModels.GetValidUser().Id}),
+                (new CmsGlobalRole(92349234) {Role = GlobalRole.Director, UserId = UserModels.GetValidUser().Id}),
+                (new CmsGlobalRole(29349234) {Role = GlobalRole.NationalCoViceChairman, UserId = UserModels.GetValidUser().Id})
+            };
+
+                documentWorkflowProcess.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
+                Assert.IsTrue(documentWorkflowProcess.Workflow.ReviewerLines
+                    .Any(r => r.ReviewerType == DgwmReviewerType.DeputyDirector && r.ReviewerId == UserModels.GetValidUser().Id));
+
+                documentWorkflowProcess.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
+                Assert.IsTrue(documentWorkflowProcess.Workflow.ReviewerLines
+                    .Any(r => r.ReviewerType == DgwmReviewerType.Director && r.ReviewerId == UserModels.GetValidUser().Id));
+
+                documentWorkflowProcess.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
+                Assert.IsTrue(documentWorkflowProcess.Workflow.ReviewerLines
+                    .Any(r => r.ReviewerType == DgwmReviewerType.NationalCoViceChairman && r.ReviewerId == UserModels.GetValidUser().Id));
+
+
+        }
+
+        /// <summary>
         /// Get a new instance of the mock Notification Service
         /// </summary>
         /// <returns></returns>
