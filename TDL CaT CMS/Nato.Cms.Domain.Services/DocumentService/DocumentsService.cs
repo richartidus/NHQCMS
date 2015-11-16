@@ -11,6 +11,7 @@ using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
+using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 using User = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
@@ -517,7 +518,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Generates a new AC322 document from the details provided
         /// </summary>
         /// <param name="details">Details of the new document</param>
-        public Ac322Document GenerateNewAC322Document(NewAc322Details details)
+        public Ac322Document GenerateNewAC322Document(NewAc322Details details, ClientContext sharePointContext)
         {
             var documentNumberGenerator = new Ac322DocumentNumberGenerator(m_unitOfWork)
             {
@@ -551,10 +552,58 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var repository = GetRepository<Ac322Document>();
             repository.Save(ac322Document);
 
-            //Ben does some things to create document,
+            var revision = ac322Document.GetUnpublishedRevision();
+            var fileType = GetRepository<FileType>().GetDocx();
+
+            var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
+            revision.AttachFile(file);
+
+            var paperCreator = new BaseDocumentCreator(sharePointContext, Ac322ContentType.CONTENT_TYPE_ID, ac322Document);
+            var result = new GenerateDocumentResult(file, paperCreator.GenerateDocumentStream());
+
+            GetRepository<Ac322Document>().Save(ac322Document);
+
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+            sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateDocumentStream(), GetRepository<FileType>().GetDocx());
 
             return ac322Document;
         }
 
+        public Ac322Document CreateNewAC322Document(NewAc322Details details)
+        {
+            var documentNumberGenerator = new Ac322DocumentNumberGenerator(m_unitOfWork)
+            {
+                Caveat = details.Community,
+                DocumentType = details.SubType,
+                TargetSubStructure = details.TargetSubstructure,
+                Year = details.Year
+            };
+
+            var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322ImsDocumentType();
+
+            var documentNumber = documentNumberGenerator.GetNumber();
+            var sequenceNumber = documentNumberGenerator.GetNextSequenceNumber();
+
+            var ac322Document = new Ac322Document(details.Year, sequenceNumber, details.SubType, details.Community,
+                details.TargetSubstructure, details.DocumentCreator,
+                documentNumber, details.DocumentCreator.GetParticipatingEntity(), ac322DocumentType)
+            {
+                Title = details.Title,
+                SourceSubstructure = details.SourceSubstructure,
+                ActionOfficer = details.ActionOfficer,
+                EndOfCommentOrSilence = details.EndOfCommentOrSilence,
+                FrenchTranslationRequired = details.FrenchTranslationRequired,
+                Remarks = details.Remarks,
+                Addressee = details.Addressee,
+                ActionType = details.ActionType,
+                ActionSheetRequired = details.ActionSheetRequired
+            };
+
+            ac322Document.NewRevision(details.Classification, details.Releasability);
+            var repository = GetRepository<Ac322Document>();
+            repository.Save(ac322Document);
+
+            return ac322Document;
+        }
     }
 }
