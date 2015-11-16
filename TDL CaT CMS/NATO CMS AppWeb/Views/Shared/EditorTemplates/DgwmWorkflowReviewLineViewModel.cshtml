@@ -28,9 +28,10 @@
         }
     </td>
     <td>
-        @Html.HiddenFor(m => m.ReviewerID)
+    
         @if (!Model.EditReviewer)
         {
+            @Html.HiddenFor(m => m.ReviewerID)
             @Html.DisplayFor(m => m.ReviewerName)
         }
         else
@@ -39,6 +40,7 @@
             {
                 if (Model.ReadOnly)
                 {
+                    @Html.HiddenFor(m => m.ReviewerID)
                     @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, new {@disabled = "disabled", @class = "form-control reviewer"})
                 }
                 else
@@ -50,6 +52,7 @@
             {
                 if (Model.ReadOnly)
                 {
+                    @Html.HiddenFor(m => m.ReviewerID)
                     @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, string.Empty, new {@disabled = "disabled", @class = "form-control reviewer"})
                 }
                 else
