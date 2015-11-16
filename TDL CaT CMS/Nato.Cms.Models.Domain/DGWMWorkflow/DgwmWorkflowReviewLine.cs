@@ -23,6 +23,11 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         public int? ReviewerId { get; set; }
 
         /// <summary>
+        /// Boolean value indicating that the reviewer cannot be changed for the line
+        /// </summary>
+        public bool Readonly { get; set; }
+
+        /// <summary>
         /// Type of reviewer
         /// </summary>
         public DgwmReviewerType ReviewerType { get; set; }
