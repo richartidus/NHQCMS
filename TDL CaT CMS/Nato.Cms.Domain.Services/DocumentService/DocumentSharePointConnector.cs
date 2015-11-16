@@ -238,10 +238,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var returnValue = false;
             if (revision.ActiveCollaboration != null)
             {
-                if (systemUser.IsActiveInGroup(revision.Document.SubmittedTo()) 
-                    && systemUser.ParticipatingEntity.Id == revision.Document.Originator.Id)
+                if (revision.Document is CapabilityTeamDocument)
                 {
-                    returnValue = true;
+                    if (systemUser.IsActiveInGroup(revision.Document.SubmittedTo())
+                    && systemUser.ParticipatingEntity.Id == revision.Document.Originator.Id)
+                    {
+                        returnValue = true;
+                    }
+                }
+                else if (revision.Document is ImsDocument)
+                {
+                    var imsDocument = revision.Document as ImsDocument;
+                    returnValue = imsDocument.OriginatingUser.Equals(systemUser.CmsUser);
                 }
             }
             return returnValue;
