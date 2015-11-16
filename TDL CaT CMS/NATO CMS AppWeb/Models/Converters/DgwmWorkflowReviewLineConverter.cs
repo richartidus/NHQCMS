@@ -53,6 +53,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                 ReviewLineID = domainModel.Id,
                 ReviewLineState = domainModel.ReviewLineState,
                 Order = domainModel.Order,
+                ReadOnly = domainModel.Readonly,
                 ReviewerType = domainModel.ReviewerType,
                 ReviewerName = domainModel.Reviewer == null ? "" : UserHelper.GetFullUserName(domainModel.Reviewer),
                 ReviewerID = (domainModel.ReviewerId != null) ? domainModel.ReviewerId : null,

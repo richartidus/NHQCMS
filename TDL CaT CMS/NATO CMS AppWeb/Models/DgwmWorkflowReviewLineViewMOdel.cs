@@ -50,6 +50,11 @@ namespace Nato.Cms.App.Web.Models
         public bool EditReviewer { get; set; }
 
         /// <summary>
+        /// A boolean value as to whether the review line's reviewer should not be changed.
+        /// </summary>
+        public bool ReadOnly { get; set; }
+        
+        /// <summary>
         /// The order in the list of review lines
         /// </summary>
         public int Order { get; set; }
