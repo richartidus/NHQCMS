@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Web.Mvc;
+using System.Web.Security;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.Common.Logging;
@@ -11,8 +12,11 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Moq;
+using Nato.Cms.App.Web.Tests.Helpers;
+using Nato.Cms.App.Web.Tests.TestShared;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Tests;
 
@@ -47,7 +51,7 @@ namespace Nato.Cms.App.Web.Tests
                 .Returns(GetMockedDocument())
                 .Callback(() => callback = true);
 
-            var mockContext = UnitOfWorkMocker.MockUnitOfWork();
+            var mockContext = MockPermissionObjectsHelper.GetMockUnitOfWork();
             mockContext.RegisterMockRepository(repository);
             mockContext.RegisterMockRepository(mockedDocumentRepository.Object);
             return GetCollaborationController(mockContext);
@@ -59,9 +63,11 @@ namespace Nato.Cms.App.Web.Tests
         /// <returns>With expired collaborations</returns>
         private Document GetMockedDocument()
         {
-            var document = new ChangeProposal(It.IsAny<string>(), It.IsAny<DocumentOwner>(), It.IsAny<ConfigurationItem>(), It.IsAny<int>(), It.IsAny<CapabilityTeamDocumentType>(), 789);
+            var nation = new Nation("UK", 1);
 
-            var meeting = new Meeting(1234, new DateTime(2015, 1, 2), new DateTime(2015, 2, 3), It.IsAny<CapabilityTeam>());
+            var document = new ChangeProposal(It.IsAny<string>(), nation, It.IsAny<ConfigurationItem>(), It.IsAny<int>(), It.IsAny<CapabilityTeamDocumentType>(), 789);
+
+            var meeting = new Meeting(1234, new DateTime(2015, 1, 2), new DateTime(2015, 2, 3), new CapabilityTeam(1, "TDL CaT"));
 
             var classification = new Classification("Test Classification", true);
 
@@ -93,11 +99,15 @@ namespace Nato.Cms.App.Web.Tests
         /// <returns>Returns a mocked Collaboration Controller</returns>
         private CollaborationController GetCollaborationController(Mock<UnitOfWork> mockContext)
         {
+            var mockMembership = new Mock<IMembershipService>();
+            mockMembership.Setup(m => m.GetUser())
+                .Returns(UserMocks.GetMockMembershipUser());
+
             var collaborationController = new CollaborationController(
                 MockObject.Get<ILogger>(),
                 mockContext.Object,
                 MockObject.Get<INotificationService>(),
-                MockObject.Get<IMembershipService>(),
+                mockMembership.Object,
                 MockObject.Get<IProfileService>()
             );
             return collaborationController;
@@ -172,7 +182,7 @@ namespace Nato.Cms.App.Web.Tests
         public void Stop_OnFailure_ReturnsToDocumentPage()
         {
             // Causes a null reference exception
-            var controller = GetMockedCollaborationsController();
+            var controller = GetMockedCollaborationsController(MockDocumentCollaborationRepository.Object);
 
             var result = controller.Stop(It.IsAny<int>());
 

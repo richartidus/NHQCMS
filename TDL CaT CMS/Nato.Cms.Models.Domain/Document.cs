@@ -83,6 +83,12 @@ namespace Nato.Cms.Models.Domain
         public virtual DocumentType Type { get; private set; }
 
         /// <summary>
+        /// Group the document was submitted to
+        /// </summary>
+        /// <returns></returns>
+        public abstract Group SubmittedTo();
+
+        /// <summary>
         /// The permission required to view metadata of the document.
         /// </summary>
         public abstract Permission ViewPublishedMetadataPermission { get; }
@@ -175,26 +181,7 @@ namespace Nato.Cms.Models.Domain
         {
             return Revisions.Any(r => r.RevisionNumber == revisionNumber);
         }
-
-        /// <summary>
-        /// Returns the revisions of this document that are publicly available for a given meeting.
-        /// </summary>
-        /// <param name="meeting">The Meeting object to return Documents for.</param>
-        /// <returns></returns>
-        public IEnumerable<Revision> GetPublishedRevisions(Meeting meeting)
-        {
-            return GetPublishedRevisions().Where(revision => revision.Meeting.Id == meeting.Id);
-        }
-
-        /// <summary>
-        /// The capability the document was submitted to
-        /// </summary>
-        /// <returns></returns>
-        public CapabilityTeam SubmittedTo()
-        {
-            return Revisions.FirstOrDefault().Meeting.Group;
-        }
-
+  
         /// <summary>
         /// Returns version of document
         /// </summary>
@@ -245,17 +232,6 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Latest revision that was available at the time of the supplied meeting
-        /// </summary>
-        /// <param name="meeting">Meeting to check for</param>
-        /// <returns>Result of query</returns>
-        public Revision GetLatestRevisionAvailableAtMeeting(Meeting meeting)
-        {
-            var publishedRevisions = GetPublishedRevisions();
-            return publishedRevisions.Where(r => r.ApprovedDate <= meeting.End).OrderByDescending(r => r.RevisionNumber).FirstOrDefault();
-        }
-
-        /// <summary>
         /// Query function which determines if there is a draft
         /// </summary>
         /// <returns></returns>
@@ -267,51 +243,11 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Factory method that creates a new revision of the document
-        /// </summary>
-        /// <param name="meetingRaisedAt">Meeting the revision is being raised at</param>
-        /// <param name="classification">Classification of the revision</param>
-        /// <param name="releasability">Releasability of the revision</param>
-        /// <returns>New revision</returns>
-        public Revision NewRevision(Meeting meetingRaisedAt, Classification classification, Releasability releasability)
-        {
-            CheckIsRevisable(meetingRaisedAt);
-            var newRevisionNumber = Revisions.Any() ? Revisions.Count() : 0;
-            var newRevision = new Revision(newRevisionNumber, meetingRaisedAt, classification, releasability, this);
-            Revisions.Add(newRevision);
-
-            return newRevision;
-        }
-
-        /// <summary>
-        /// Check if the document can be revised
-        /// </summary>
-        /// <param name="meetingToBeRaisedAt">Meeting revision is to be raised at</param>
-        public void CheckIsRevisable(Meeting meetingToBeRaisedAt)
-        {
-            if (HasDraft())
-            {
-                throw new CannotReviseDocumentException("The document already has a document in the draft/pending process");
-            }
-
-            AdditionalNewRevisionChecks(meetingToBeRaisedAt);
-        }
-
-        /// <summary>
-        /// Additional checks that a derived class would need to make
-        /// </summary>
-        /// <param name="meetingToBeRaisedAt">Meeting revision is being raised at</param>
-        protected abstract void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt);
-
-        /// <summary>
         /// Checks if a user can work with draft documents.
         /// </summary>
         /// <param name="user">The user to check if they can work with drafts of this document.</param>
         /// <returns>True if the user can work with drafts of the document, false otherwise.</returns>
-        public bool UserCanWorkWithDrafts(User user)
-        {
-            return user.GetParticipatingEntity().Id == Originator.Id;
-        }
+        public abstract bool UserCanWorkWithDrafts(User user);
 
         /// <summary>
         /// Checks if the document only contains drafts (no published revisions).

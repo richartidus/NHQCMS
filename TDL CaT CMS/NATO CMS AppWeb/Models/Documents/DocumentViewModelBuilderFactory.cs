@@ -25,6 +25,10 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 return new CommentSheetDocumentViewModelBuilder();
             }
+            if (document is Ac322Document)
+            {
+                return new Ac322DocumentViewModelBuilder();
+            }
 
             throw new NotSupportedException("Supplied document type not supported");
         }
