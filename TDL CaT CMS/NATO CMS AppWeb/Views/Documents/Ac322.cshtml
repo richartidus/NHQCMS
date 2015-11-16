@@ -100,7 +100,8 @@
     <div class="alert alert-info" role="alert">
                 <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
         A review is currently in progress for this document. <br/>
-        Current State: <strong>@Html.DisplayFor(m => m.Workflow.State)</strong>
+        Current State: <strong>@Html.DisplayFor(m => m.Workflow.State)</strong><br/>
+        Current Reviewer: <strong>@Model.UserReviewing</strong>
             </div>
         }
     </div>

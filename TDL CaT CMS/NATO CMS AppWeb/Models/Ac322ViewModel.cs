@@ -22,6 +22,11 @@ namespace Nato.Cms.App.Web.Models
         public DgwmWorkflow Workflow { get; set; }
 
         /// <summary>
+        /// Indicates who is currently reviewing the workflow
+        /// </summary>
+        public string UserReviewing { get; set; }
+
+        /// <summary>
         /// The type of action to be taken with the document
         /// </summary>
         [DisplayName("Action")]
