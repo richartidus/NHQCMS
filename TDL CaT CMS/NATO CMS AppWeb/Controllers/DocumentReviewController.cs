@@ -99,7 +99,9 @@ namespace Nato.Cms.App.Web.Controllers
                 var workflow = GetWorkflowFromDocument(document.Id);
                 if (workflow == null)
                 {
+                    var globalRoles = GetRepository<CmsGlobalRole>().Get(m => m.Role != GlobalRole.iHubPublishing);
                     var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser, m_notificationService);
+                    newWorkflow.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
                     GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
                     newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
                     GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
