@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Web;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.DGWMWorkflow;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -14,6 +15,11 @@ namespace Nato.Cms.App.Web.Models
     {
         [DisplayName("Action Officer")]
         public string ActionOfficer { get; set; }
+
+        /// <summary>
+        /// The workflow currently open for the document
+        /// </summary>
+        public DgwmWorkflow Workflow { get; set; }
 
         /// <summary>
         /// The type of action to be taken with the document

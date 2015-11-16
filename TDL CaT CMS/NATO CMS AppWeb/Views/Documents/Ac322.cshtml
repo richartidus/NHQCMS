@@ -83,6 +83,41 @@
     </div>
 </div>
 
+<div class=" panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Document Review</h3>
+    </div>
+    <div class="panel-body">
+        @if (Model.Workflow == null)
+        {
+            <div class="alert alert-info" role="alert">
+                <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+                No review is in progress for this document. To begin a new review, click the Start Review button below.
+            </div>
+        }
+        else
+        {
+    <div class="alert alert-info" role="alert">
+                <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+        A review is currently in progress for this document. <br/>
+        Current State: <strong>@Html.DisplayFor(m => m.Workflow.State)</strong>
+            </div>
+        }
+    </div>
+    <div class="panel-footer">
+        @if (Model.Workflow == null)
+        {
+            @Html.ActionLink("Start Review", "Start", "DocumentReview", new {@id = Model.Id}, new {@class = "btn btn-default"})
+        }
+        else
+        {
+            @Html.ActionLink("Manage Review", "Manage", "DocumentReview", new { @id = Model.Workflow.Id}, new { @class = "btn btn-default" })
+        }
+    </div>
+</div>
+
+
+
 @if (Model.Draft != null)
 {
     Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
