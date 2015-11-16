@@ -82,7 +82,7 @@ namespace Nato.Cms.App.Web.Controllers
             m_mailHandler = mailHandler;
             m_urlService = urlService;
             m_documentsService = new DocumentsService(UnitOfWork, notificationService, Logger);
-            m_documentPermissionServiceFactory = new DocumentPermissionServiceFactory(PermissionChecker, GetCurrentUser());
+            m_documentPermissionServiceFactory = new DocumentPermissionServiceFactory(unitOfWork,PermissionChecker, GetCurrentUser());
             m_collaborationMailBuilder = new CollaborationMailSender(notificationService);
         }
 

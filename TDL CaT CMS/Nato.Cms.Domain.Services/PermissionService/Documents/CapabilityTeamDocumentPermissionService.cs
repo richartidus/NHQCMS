@@ -23,5 +23,11 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         {
             return User.GetAccountForGroup(document.SubmittedTo());
         }
+
+        protected override bool CanViewDraftOfDocument(Document documentWithDraft)
+        {
+            return documentWithDraft.UserCanWorkWithDrafts(User.CmsUser)
+                    && HasDocumentPermissionFromProperty(documentWithDraft, document => document.ViewDraftPermission);
+        }
     }
 }
