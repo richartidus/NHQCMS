@@ -783,6 +783,10 @@
     <Compile Include="Migrations\201511111203457_addRevierIdNull.Designer.cs">
       <DependentUpon>201511111203457_addRevierIdNull.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511161111596_AddReadonlyToDGWMReviewLine.cs" />
+    <Compile Include="Migrations\201511161111596_AddReadonlyToDGWMReviewLine.Designer.cs">
+      <DependentUpon>201511161111596_AddReadonlyToDGWMReviewLine.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1523,6 +1527,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511111203457_addRevierIdNull.resx">
       <DependentUpon>201511111203457_addRevierIdNull.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511161111596_AddReadonlyToDGWMReviewLine.resx">
+      <DependentUpon>201511161111596_AddReadonlyToDGWMReviewLine.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

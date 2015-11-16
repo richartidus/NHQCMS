@@ -70,10 +70,13 @@ namespace Nato.Cms.Domain.Services.DGWM
             }
 
             Workflow.GetReviewLineOfReviewType(DgwmReviewerType.DeputyDirector).ReviewerId = deputyDirector.UserId;
-            Workflow.GetReviewLineOfReviewType(DgwmReviewerType.DeputyDirector).ReviewerId = deputyDirector.UserId;
+            Workflow.GetReviewLineOfReviewType(DgwmReviewerType.DeputyDirector).Readonly = true; 
+
             Workflow.GetReviewLineOfReviewType(DgwmReviewerType.Director).ReviewerId = director.UserId;
-            Workflow.GetReviewLineOfReviewType(DgwmReviewerType.NationalCoViceChairman).ReviewerId =
-                nationalViceChair.UserId;
+            Workflow.GetReviewLineOfReviewType(DgwmReviewerType.Director).Readonly = true;
+
+            Workflow.GetReviewLineOfReviewType(DgwmReviewerType.NationalCoViceChairman).ReviewerId = nationalViceChair.UserId;
+            Workflow.GetReviewLineOfReviewType(DgwmReviewerType.NationalCoViceChairman).Readonly = true;
 
         }
 
