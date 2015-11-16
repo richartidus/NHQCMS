@@ -209,7 +209,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 documentOwnerWeb.GetList(string.Format("{0}/{1}", documentOwnerWeb.ServerRelativeUrl,
                     libraryUrl));
 
-            m_context.Load(libraryList,list=>list.RootFolder.Files);
+            m_context.Load(libraryList, list => list.RootFolder.Files);
             m_context.ExecuteQuery();
 
             return libraryList.RootFolder.Files;
