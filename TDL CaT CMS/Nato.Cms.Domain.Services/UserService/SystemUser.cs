@@ -1181,7 +1181,7 @@ namespace Nato.Cms.Domain.Services.UserService
             return propertyKeys;
         }
 
-        public bool CanCollaborateOnDocument(Document document)
+        public bool CanStartCollaborationOnDocument(Document document)
         {
             var canCollaborate = false;
 
