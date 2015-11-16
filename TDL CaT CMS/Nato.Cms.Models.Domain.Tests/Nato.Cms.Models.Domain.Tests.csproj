@@ -70,7 +70,7 @@
     <Compile Include="DocumentsServiceBase.cs" />
     <Compile Include="DocumentTests.cs" />
     <Compile Include="DocumentVotingLinkTests.cs" />
-    <Compile Include="Group_Tests.cs" />
+    <Compile Include="CapabilityTeam_Tests.cs" />
     <Compile Include="MeetingDateValidator_Tests.cs" />
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="MockModels\AccountModels.cs" />

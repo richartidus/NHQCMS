@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         public DgwmWorkflowReviewLineViewModel ToViewModel(DgwmWorkflowReviewLine domainModel)
         {
             var users = m_unitOfWork.GetRepository<User>().Get()
-                   .Where(m => m.HasSupportStaff())
+                   .Where(m => m.IsNatoHqStaff())
                   .Select(u => new
             {
                 FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
