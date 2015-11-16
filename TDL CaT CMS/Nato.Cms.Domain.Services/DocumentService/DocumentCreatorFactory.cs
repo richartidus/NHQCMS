@@ -1,5 +1,4 @@
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Domain.Services.DocumentService.DocumentCreation.CapabilityTeamCreators;
 using Nato.Cms.Models.Domain;
 namespace Nato.Cms.Domain.Services.DocumentService
 {
