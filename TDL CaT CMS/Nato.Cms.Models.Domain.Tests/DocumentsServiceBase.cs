@@ -63,8 +63,8 @@ namespace Nato.Cms.Models.Domain.Tests
         protected void SetUpRevision()
         {
             var revisionMock = RevisionModels.GetValidRevisionMock();
-            
-            var paper = new Paper("TDL-GBR-M13-IP03", null, null, 1) {Title = "Wind and the Willows"};
+
+            var paper = new Paper("TDL-GBR-M13-IP03", null, null, 1) { Title = "Wind and the Willows" };
             paper.Revisions.Add(revisionMock.Object);
 
             revisionMock.Setup(r => r.Document)
