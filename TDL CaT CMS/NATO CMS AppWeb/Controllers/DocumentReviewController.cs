@@ -100,13 +100,23 @@ namespace Nato.Cms.App.Web.Controllers
                 if (workflow == null)
                 {
                     var globalRoles = GetRepository<CmsGlobalRole>().Get(m => m.Role != GlobalRole.iHubPublishing);
-                    var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser, m_notificationService);
-                    newWorkflow.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
-                    GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
-                    newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
-                    GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
+                    try
+                    {
+                        var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser, m_notificationService);
+                        newWorkflow.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
+                        GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
+                        newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
+                        GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
 
-                    returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
+                        returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
+                    }
+                    catch (ArgumentException)
+                    {
+                        ViewData["ErrorTitle"] = "Global Roles Not Configured";
+                        ViewData["ErrorMessage"] = "Global CMS Roles have not been configured. Please make sure that the Director, Deputy Director and National Co Vice Chairman roles have users associated.";
+                        returnResult = View("ErrorAlert");
+                    }
+                 
                 }
                 else
                 {
