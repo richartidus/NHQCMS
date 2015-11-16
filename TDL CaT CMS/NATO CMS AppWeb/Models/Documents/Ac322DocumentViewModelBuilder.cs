@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Enums;
@@ -56,6 +57,12 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_ac322ViewModel.Workflow = m_unitOfWork.GetRepository<DgwmWorkflow>()
                 .Get(w => w.Document.Id == m_ac322Document.Id && w.State != DgwmWorkflowState.Closed)
                 .FirstOrDefault();
+            if (m_ac322ViewModel.Workflow != null)
+            {
+                var workflowProcess = new DgwmWorkflowProcess(m_ac322ViewModel.Workflow);
+                var currentReviewer = workflowProcess.GetCurrentViewLine().Reviewer;
+                m_ac322ViewModel.UserReviewing = UserHelper.GetFullUserName(currentReviewer);
+            }
         }
 
         /// <summary>
