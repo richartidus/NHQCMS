@@ -8,12 +8,12 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace Nato.Cms.Domain.Services.DocumentService.DocumentCreation.CapabilityTeamCreators
 {
     /// <summary>
     /// Class for creating new Change Proposals.
     /// </summary>
-    public class ChangeProposalCreator : BaseDocumentCreator
+    public class ChangeProposalCreator : BaseCapabilityTeamDocumentCreator
     {
         /// <summary>
         /// Model containing additional meta data used in Change Proposals.
