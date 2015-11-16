@@ -7,14 +7,10 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.DocumentService.DocumentCreation;
-using Nato.Cms.Domain.Services.DocumentService.DocumentCreation.CapabilityTeamCreators;
-using Nato.Cms.Domain.Services.DocumentService.DocumentCreation.DgwmCreators;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
-using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 using User = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
@@ -121,7 +117,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType, m_documentModel.Author);
             revision.AttachFile(file);
 
-            var paperCreator = new BaseCapabilityTeamDocumentCreator(sharePointContext,
+            var paperCreator = new BaseDocumentCreator(sharePointContext,
                   contentTypeId, paper);
 
             var result = new GenerateDocumentResult(file, paperCreator.GenerateDocumentStream());
@@ -450,7 +446,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var file = new Models.Domain.File(commentSheetRevision.DocumentNumberForRevision, docxFileType, raisingUser);
             commentSheetRevision.AttachFile(file);
 
-            var documentCreator = new BaseCapabilityTeamDocumentCreator(sharePointContext, contentTypeId, commentSheet);
+            var documentCreator = new BaseDocumentCreator(sharePointContext, contentTypeId, commentSheet);
 
             GetRepository<ChangeProposal>().Save(changeProposal);
 
@@ -507,7 +503,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var file = new Models.Domain.File(commentSheetRevision.DocumentNumberForRevision, docxFileType, raisingUser);
             commentSheetRevision.AttachFile(file);
 
-            var documentCreator = new BaseCapabilityTeamDocumentCreator(sharePointContext, contentTypeId, commentSheet);
+            var documentCreator = new BaseDocumentCreator(sharePointContext, contentTypeId, commentSheet);
 
             GetRepository<ChangeProposalGroupBase>().Save(multiGroupBase);
 
@@ -521,7 +517,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Generates a new AC322 document from the details provided
         /// </summary>
         /// <param name="details">Details of the new document</param>
-        public Ac322Document GenerateNewAC322Document(NewAc322Details details, ClientContext sharePointContext)
+        public Ac322Document GenerateNewAC322Document(NewAc322Details details)
         {
             var documentNumberGenerator = new Ac322DocumentNumberGenerator(m_unitOfWork)
             {
@@ -551,19 +547,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 ActionSheetRequired = details.ActionSheetRequired
             };
 
-            var createdRevision = ac322Document.NewRevision(details.Classification, details.Releasability);
+            ac322Document.NewRevision(details.Classification, details.Releasability);
             var repository = GetRepository<Ac322Document>();
-
-            var fileType = GetRepository<FileType>().GetDocx();
-
-            var file = new Models.Domain.File(createdRevision.DocumentNumberForRevision, fileType, details.DocumentCreator);
-            createdRevision.AttachFile(file);
-
             repository.Save(ac322Document);
 
-            var paperCreator = new Ac322DocumentCreator(sharePointContext, Ac322ContentType.CONTENT_TYPE_ID, ac322Document);
-            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
-            sharePointDraftCreator.SaveDraft(createdRevision, paperCreator.GenerateDocumentStream(), GetRepository<FileType>().GetDocx());
+            //Ben does some things to create document,
 
             return ac322Document;
         }
