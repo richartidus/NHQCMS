@@ -106,5 +106,134 @@ namespace Nato.Cms.Models.Domain.Tests
 
             Assert.IsTrue(methodWasCalled);
         }
+
+        /// <summary>
+        /// Test that providing a null object to the ConstrucTDefaultReviewersFromGlobalRoles method throws
+        /// an argument null exception.
+        /// </summary>
+        [TestMethod]
+        public void TestNullGlobalRolesList()
+        {
+            var mockNotificationSerivce = GetMockNotificationService();
+            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser(), mockNotificationSerivce.Object);
+            try
+            {
+                documentWorkflowProcess.ConstructDefaultReviewersFromGlobalRoles(null);
+                Assert.Fail("Argument Null Exception not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("globalRoles", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Test that providing a null role element in the list provided to the ConstructDefaultREviewersFromGlobalRoles
+        /// method throws an argument null exception.
+        /// </summary>
+        [TestMethod]
+        public void TestNullGlobalRolesElement()
+        {
+            var mockNotificationService = GetMockNotificationService();
+            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser(), mockNotificationService.Object);
+            var globalRoles = new List<CmsGlobalRole>();
+            globalRoles.Add(new CmsGlobalRole(23));
+            globalRoles.Add(new CmsGlobalRole(33));
+            globalRoles.Add(null);
+            try
+            {
+                documentWorkflowProcess.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
+                Assert.Fail("Argument Null Exception not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("globalRoles", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Test that providing a global role list that does not contain a deputy director throws an exception.
+        /// </summary>
+        [TestMethod]
+        public void TestNullDeputyDirector()
+        {
+            var mockNotificationService = GetMockNotificationService();
+            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser(), mockNotificationService.Object);
+            var globalRoles = new List<CmsGlobalRole>()
+            {
+                (new CmsGlobalRole(99999) {Role = GlobalRole.Director}),
+                (new CmsGlobalRole(92349234) {Role = GlobalRole.NationalCoViceChairman})
+            };
+            try
+            {
+                documentWorkflowProcess.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
+                Assert.Fail("Argument Exception not thrown.");
+            }
+            catch (ArgumentException ex)
+            {
+                Assert.AreEqual("No Deputy Director Global Role associated.", ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Test that providing a global role list that does not contain a director throws an exception.
+        /// </summary>
+        [TestMethod]
+        public void TestNullDirector()
+        {
+            var mockNotificationService = GetMockNotificationService();
+            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser(), mockNotificationService.Object);
+            var globalRoles = new List<CmsGlobalRole>()
+            {
+                (new CmsGlobalRole(99999) {Role = GlobalRole.DeputyDirector}),
+                (new CmsGlobalRole(92349234) {Role = GlobalRole.NationalCoViceChairman})
+            };
+            try
+            {
+                documentWorkflowProcess.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
+                Assert.Fail("Argument Exception not thrown.");
+            }
+            catch (ArgumentException ex)
+            {
+                Assert.AreEqual("No Director Global Role associated.", ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Test that providing a global role list that does not contain a National Co Vice Chairman throws an exception.
+        /// </summary>
+        [TestMethod]
+        public void TestNullNationalCoViceChairman()
+        {
+            var mockNotificationService = GetMockNotificationService();
+            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser(), mockNotificationService.Object);
+            var globalRoles = new List<CmsGlobalRole>()
+            {
+                (new CmsGlobalRole(99999) {Role = GlobalRole.DeputyDirector}),
+                (new CmsGlobalRole(92349234) {Role = GlobalRole.Director})
+            };
+            try
+            {
+                documentWorkflowProcess.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
+                Assert.Fail("Argument Exception not thrown.");
+            }
+            catch (ArgumentException ex)
+            {
+                Assert.AreEqual("No National Co Vice Chairman Global Role associated.", ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Get a new instance of the mock Notification Service
+        /// </summary>
+        /// <returns></returns>
+        private Mock<INotificationService> GetMockNotificationService()
+        {
+            var mockNotificationSerivce = new Mock<INotificationService>();
+            mockNotificationSerivce.Setup(notificationService => notificationService
+                .SendNotification(It.IsAny<User>(), It.IsAny<Group>(), Notification.Categories.Action,
+                    It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()));
+            return mockNotificationSerivce;
+        }
     }
 }
