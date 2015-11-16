@@ -4,6 +4,24 @@
     ViewBag.Title = "Document Review Workflow";
 }
 
+<div class="modal fade" id="addComment">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Add Comment</h4>
+            </div>
+            <div class="modal-body" id="addCommentBody">
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Add</button>
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
 
 <h2>@ViewBag.Title</h2>
 @using (Html.BeginForm("Start", "DocumentReview", FormMethod.Post, new { @id = "manageWorkflowForm" }))
@@ -28,26 +46,25 @@
             {
                 @Html.DisplayFor(m => m.ReviewLines)
             }
-
         </tbody>
     </table>
 }
 
 
 <div class="alert alert-info" role="alert">
-    Current State: <b>@Html.DisplayFor(m => Model.State)</b><br/>
+    Current State: <b>@Html.DisplayFor(m => Model.State)</b><br />
     @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
     {<p>
-         You are
-         the current
-         reviewer.
-     </p>
+        You are
+        the current
+        reviewer.
+    </p>
     }
 </div>
 
 @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
 {
-    @Html.ActionLink("Change Order","EditReviewLines","DocumentReview",new{id = Model.WorkFlowId}, new{@class ="btn btn-primary"})
+    @Html.ActionLink("Change Order", "EditReviewLines", "DocumentReview", new { id = Model.WorkFlowId }, new { @class = "btn btn-primary" })
     <button type="button" class="btn btn-success" data-toggle="modal" data-target="#myModal">Review</button>
 }
 
@@ -75,7 +92,7 @@
                                 if (Model.ReturnReviewers.Any())
                                 {
                                     dropDownListOptions.Add(DgwmWorkflowReviewLineState.Rejected);
-                                }   
+                                }
                             }
 
                             @Html.DropDownList("ReviewChoice", new SelectList(dropDownListOptions), new { @class = "form-control", @id = "reviewChoice" })
@@ -84,7 +101,7 @@
                     <div class="form-group" id="rejectedPanel" hidden>
                         <label for="rejectReviewers" class="control-label col-sm-4">Select Reviewer:</label>
                         <div class="col-sm-8">
-                            @Html.DropDownListFor(m => Model.ReturnReviewers, Model.ReturnReviewers,null, new { @class = "form-control", @id = "rejectionReviewers" })
+                            @Html.DropDownListFor(m => Model.ReturnReviewers, Model.ReturnReviewers, null, new { @class = "form-control", @id = "rejectionReviewers" })
                         </div>
                     </div>
 
@@ -102,17 +119,16 @@
 
 
 <script>
-
-    $("#reviewChoice").on('change', function() {
+    $("#reviewChoice").on('change', function () {
         var selectedVal = $(this).val();
         if (selectedVal && selectedVal === "Rejected") {
             $("#rejectedPanel").show();
         }
-        else if(selectedVal && selectedVal === "Approved") {
+        else if (selectedVal && selectedVal === "Approved") {
             $("#rejectedPanel").hide();
         }
     });
-  
+
     $("#SubmitReviewDecision").click(function () {
         var decision = $("#reviewChoice").val();
         var reviewer = $("#rejectionReviewers").val();
@@ -129,4 +145,23 @@
 
         }
     });
+
+    (function () {
+        $('.AddComment').on("click", function (event) {
+            event.preventDefault();
+            var data = {
+                id: $(this).data("review-line-id")
+            };
+
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("AddComment", "DocumentReview")',
+                data: data,
+                success: function (response) {
+                    $('#addCommentBody').html(response);
+                    $('#addComment').modal('show');
+                }
+            })
+        });
+    }());
 </script>

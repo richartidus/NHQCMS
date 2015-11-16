@@ -512,5 +512,15 @@ namespace Nato.Cms.App.Web.Controllers
             }
             return returnId;
         }
+
+        public PartialViewResult AddComment(int id)
+        {
+            var viewModel = new DgwmCommentViewModel
+            {
+                ReviewLineId = id
+            };
+
+            return PartialView("_AddComment", viewModel);
+        }
     }
 }
