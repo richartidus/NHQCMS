@@ -361,7 +361,17 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var details = CreateNewDocumentDetailsFromModel(model);
-                var newDocument = m_documentsService.GenerateNewAC322Document(details);
+
+                var newDocument = default(Ac322Document);
+                if (model.CreateTemplate)
+                {
+                    newDocument = m_documentsService.GenerateNewAC322Document(details, GetSharePointContext());
+                }
+                else
+                {
+                    newDocument = m_documentsService.CreateNewAC322Document(details);
+                }
+
                 //create the document and create redirect action
                 result = RedirectToAction("Document", "Documents", new { id = newDocument.Id });
             }
