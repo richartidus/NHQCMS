@@ -2,7 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.DGWMWorkflow;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -42,6 +45,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             m_ac322ViewModel.ActionOfficer = m_ac322Document.ActionOfficer.ToString();
             m_ac322ViewModel.ActionType = m_ac322Document.ActionType;
+            
             if (m_ac322Document.ActionType != Ac322ActionType.None)
             {
                 m_ac322ViewModel.EndOfCommentOrSilence = m_ac322Document.EndOfCommentOrSilence.Value.ToString("dd MMM yyyy hh:mm");
@@ -50,6 +54,15 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_ac322ViewModel.FrenchTranslationRequired = m_ac322Document.FrenchTranslationRequired;
             m_ac322ViewModel.Remarks = m_ac322Document.Remarks;
             m_ac322ViewModel.Addressee = m_ac322Document.Addressee;
+            m_ac322ViewModel.Workflow = m_unitOfWork.GetRepository<DgwmWorkflow>()
+                .Get(w => w.Document.Id == m_ac322Document.Id && w.State != DgwmWorkflowState.Closed)
+                .FirstOrDefault();
+            if (m_ac322ViewModel.Workflow != null)
+            {
+                var workflowProcess = new DgwmWorkflowProcess(m_ac322ViewModel.Workflow);
+                var currentReviewer = workflowProcess.GetCurrentViewLine().Reviewer;
+                m_ac322ViewModel.UserReviewing = UserHelper.GetFullUserName(currentReviewer);
+            }
         }
 
         /// <summary>

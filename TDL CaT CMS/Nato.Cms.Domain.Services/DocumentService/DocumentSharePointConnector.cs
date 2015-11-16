@@ -315,7 +315,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var revision = GetDraftRevision(document);
 
-            var documentPermissionFactory = new DocumentPermissionServiceFactory(m_permissionChecker, user);
+            var documentPermissionFactory = new DocumentPermissionServiceFactory(m_unitOfWork,m_permissionChecker, user);
             var documentPermissionService = documentPermissionFactory.GetServiceForDocument(document);
 
             if (!documentPermissionService.CanEditDraft(document))
@@ -507,7 +507,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         public Stream GetDraftStream(Revision draftRevision, SystemUser userRequesting)
         {
-            var documentPermissionFactory = new DocumentPermissionServiceFactory(m_permissionChecker, userRequesting);
+            var documentPermissionFactory = new DocumentPermissionServiceFactory(m_unitOfWork,m_permissionChecker, userRequesting);
             var documentPermissionService = documentPermissionFactory.GetServiceForDocument(draftRevision.Document);
             documentPermissionService.CanViewDraft(draftRevision.Document);
 
@@ -529,7 +529,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <exception cref="BasePermissionException">Thrown if requesting user does not have permission to access the file.</exception>
         public Stream GetRevisionStream(Revision revision, SystemUser userRequesting)
         {
-            var documentPermissionFactory = new DocumentPermissionServiceFactory(m_permissionChecker, userRequesting);
+            var documentPermissionFactory = new DocumentPermissionServiceFactory(m_unitOfWork,m_permissionChecker, userRequesting);
             var documentPermissionService = documentPermissionFactory.GetServiceForDocument(revision.Document);
             documentPermissionService.HasDocumentPermission(revision.Document, Permission.DocumentsViewPublishedDocuments);
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using Nato.Cms.Common.Helpers;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
@@ -150,11 +151,9 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
 
             try
             {
-                if (documentWithDraft.UserCanWorkWithDrafts(User.CmsUser)
-                    && HasDocumentPermissionFromProperty(documentWithDraft, document => document.ViewDraftPermission))
-                {
-                    userCanViewDraft = true;
-                }
+
+                userCanViewDraft = CanViewDraftOfDocument(documentWithDraft);
+
             }
             catch (GroupAccountNotFoundException)
             {
@@ -168,6 +167,13 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
 
             return userCanViewDraft;
         }
+
+        /// <summary>
+        /// Child classes are expected to implement the check on whether a user can edit a document
+        /// </summary>
+        /// <param name="documentWithDraft">Document permission check is required on</param>
+        /// <returns>Result of query</returns>
+        protected abstract bool CanViewDraftOfDocument(Document documentWithDraft);
 
         /// <summary>
         /// Checks if the user the service is for has collaboration rights on a draft document.
