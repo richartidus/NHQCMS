@@ -162,6 +162,7 @@ namespace Nato.Cms.Models.Domain.Tests
                                  new Meeting(It.IsAny<int>(),
                                  new DateTime(2015, 1, 2),
                                  new DateTime(2015, 3, 4), group), classification, releasability, document);
+            document.Revisions.Add(revision);
 
             revision.SetToUnderCollaboration();
 
