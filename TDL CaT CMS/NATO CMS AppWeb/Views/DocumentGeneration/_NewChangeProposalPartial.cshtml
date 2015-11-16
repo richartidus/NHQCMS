@@ -1,6 +1,6 @@
 @using Nato.Cms.App.Web.Helpers
 @using Nato.Cms.Domain.Services.DocumentService.Enums
-@model Nato.Cms.App.Web.Models.NewChangeProposalViewModel
+@model Nato.Cms.App.Web.Models.NewDocument.NewChangeProposalViewModel
 
 @using (Html.BeginForm("NewChangeProposal", "DocumentGeneration", FormMethod.Post, new { @class = "form-horizontal", id = "new-cp-form" }))
 {
@@ -98,7 +98,7 @@
     </div>
 
     <div class="form-group">
-        @Html.LabelFor(model => model.DocumentNumberPrefix, new { @class = "col-sm-5 control-label" })
+        <label class="col-sm-5 control-label">Document Number</label>
         <div class="col-sm-7">
             <p class="form-control-static">
                 <span id="DocumentNumber"></span>

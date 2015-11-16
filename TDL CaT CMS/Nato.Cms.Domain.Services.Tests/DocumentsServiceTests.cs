@@ -11,7 +11,6 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Tests;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet;
-using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
