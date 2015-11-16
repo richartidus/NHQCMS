@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Web.Mvc;
+using System.Web.Security;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.Common.Logging;
@@ -11,8 +12,10 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Moq;
+using Nato.Cms.App.Web.Tests.TestShared;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Tests;
 
@@ -48,6 +51,7 @@ namespace Nato.Cms.App.Web.Tests
                 .Callback(() => callback = true);
 
             var mockContext = UnitOfWorkMocker.MockUnitOfWork();
+            mockContext.RegisterMockRepository(UserMocks.GetMockUserRepoWithUser().Object);
             mockContext.RegisterMockRepository(repository);
             mockContext.RegisterMockRepository(mockedDocumentRepository.Object);
             return GetCollaborationController(mockContext);
@@ -93,11 +97,15 @@ namespace Nato.Cms.App.Web.Tests
         /// <returns>Returns a mocked Collaboration Controller</returns>
         private CollaborationController GetCollaborationController(Mock<UnitOfWork> mockContext)
         {
+            var mockMembership = new Mock<IMembershipService>();
+            mockMembership.Setup(m => m.GetUser())
+                .Returns(UserMocks.GetMockMembershipUser());
+            
             var collaborationController = new CollaborationController(
                 MockObject.Get<ILogger>(),
                 mockContext.Object,
                 MockObject.Get<INotificationService>(),
-                MockObject.Get<IMembershipService>(),
+                mockMembership.Object,
                 MockObject.Get<IProfileService>()
             );
             return collaborationController;

@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Start(int id)
         {
-            RequireUserCanCollaborate(id);
+            RequireUserCanStartCollaboration(id);
 
             var viewModel = new StartCollaborationViewModel()
             {
@@ -57,7 +57,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Start(StartCollaborationViewModel model)
         {
-            RequireUserCanCollaborate(model.DocumentId);
+            RequireUserCanStartCollaboration(model.DocumentId);
 
             ActionResult returnAction = PartialView("_StartCollaborationModalBody", model);
 
@@ -65,7 +65,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var document = GetRepository<Document>().Get(model.DocumentId);
 
-                if (CanCurrentUserCollaborationOnDocument(document))
+                if (CanCurrentUserStartCollaborationOnDocument(document))
                 {
 
                     if (document.GetUnpublishedRevision() != null)
@@ -103,21 +103,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="document"></param>
         /// <returns></returns>
-        protected bool CanCurrentUserCollaborationOnDocument(Document document)
+        protected bool CanCurrentUserStartCollaborationOnDocument(Document document)
         {
             var currentUser = GetCurrentUser();
-            return currentUser.CanCollaborateOnDocument(document);
+            return currentUser.CanStartCollaborationOnDocument(document);
         }
 
         /// <summary>
         /// Requires that the current user can collaborate on a document.
         /// </summary>
         /// <param name="documentId">The database ID of the document to perform a collaboration action on.</param>
-        private void RequireUserCanCollaborate(int documentId)
+        private void RequireUserCanStartCollaboration(int documentId)
         {
             var document = GetRepository<Document>().Get(documentId);
 
-            if (!CanCurrentUserCollaborationOnDocument(document))
+            if (!CanCurrentUserStartCollaborationOnDocument(document))
             {
                 throw new MissingPermissionException("User does not have permission to start collaboration on the document.");
             }
@@ -166,7 +166,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public JsonResult SearchForCollaborator(int documentId, string searchText)
         {
-            RequireUserCanCollaborate(documentId);
+            RequireUserCanStartCollaboration(documentId);
 
             var revision = GetRepository<Document>().Get(documentId).GetUnpublishedRevision();
 
@@ -314,7 +314,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View for stopping collaboration</returns>
         public ActionResult ConfirmStopModal(int id)
         {
-            RequireUserCanCollaborate(id);
+            RequireUserCanStartCollaboration(id);
 
             var document = GetRepository<Document>().Get(id);
             var revision = document.GetUnpublishedRevision();
@@ -345,7 +345,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Document Id</param>
         public RedirectToRouteResult Stop(int id)
         {
-            RequireUserCanCollaborate(id);
+            RequireUserCanStartCollaboration(id);
 
             try
             {
@@ -372,7 +372,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Document Id</param>
         public RedirectToRouteResult NotifyOfIntentionToStop(int id)
         {
-            RequireUserCanCollaborate(id);
+            RequireUserCanStartCollaboration(id);
 
             try
             {
