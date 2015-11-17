@@ -61,7 +61,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 var workflowProcess = new DgwmWorkflowProcess(m_ac322ViewModel.Workflow);
                 var currentReviewer = workflowProcess.GetCurrentViewLine();
-                m_ac322ViewModel.UserReviewing = currentReviewer != null ? UserHelper.GetFullUserName(currentReviewer.Reviewer) : null;
+                m_ac322ViewModel.UserReviewing = currentReviewer.Reviewer != null ? UserHelper.GetFullUserName(currentReviewer.Reviewer) : null;
             }
         }
 
