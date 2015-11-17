@@ -51,7 +51,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         public GroupController(ILogger logger, UnitOfWork unitOfWork,
             IMembershipService membershipService, IProfileService profileService,
-            IUrlService urlService, IMailHandler mailHandler,INotificationService notificationService)
+            IUrlService urlService, IMailHandler mailHandler, INotificationService notificationService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
             m_urlService = urlService;
@@ -279,26 +279,60 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Convert domain object</returns>
         private Group ConvertToDomainModel(GroupViewModel viewModel)
         {
-            var group = new CapabilityTeam(viewModel.Id, viewModel.Name)
-                        {
-                            GroupType = viewModel.GroupType,
-                            DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
-                        };
+            var group = ConstructGroupObject(viewModel);
 
             if (viewModel.ParentId != null)
             {
                 group.ChangeParent(GetRepository<CapabilityTeam>().Get(viewModel.ParentId.Value));
             }
+            if (group is CapabilityTeam)
+                AddCapabilityTeamSpecificProperties(viewModel, group as CapabilityTeam);
 
+            return group;
+        }
+
+        /// <summary>
+        /// Adds properties specific to capability teams
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <param name="group"></param>
+        private void AddCapabilityTeamSpecificProperties(GroupViewModel viewModel, CapabilityTeam group)
+        {
             if (viewModel.SupportStaffId != null)
             {
-                group.SupportStaffId = viewModel.SupportStaffId;
+                @group.SupportStaffId = viewModel.SupportStaffId;
             }
             else
             {
-                group.SupportStaffId = null;
+                @group.SupportStaffId = null;
             }
+        }
 
+        /// <summary>
+        /// Creates the group object from the view model data
+        /// </summary>
+        /// <param name="viewModel">View model with data</param>
+        /// <returns>Constructed group</returns>
+        private Group ConstructGroupObject(GroupViewModel viewModel)
+        {
+            var group = default(Group);
+
+            if (viewModel.GroupType == GroupType.CATLevel)
+            {
+                group = new CapabilityTeam(viewModel.Id, viewModel.Name)
+                {
+                    GroupType = viewModel.GroupType,
+                    DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
+                };
+            }
+            else
+            {
+                group = new NhqGroup(viewModel.Id, viewModel.Name)
+                {
+                    GroupType = viewModel.GroupType,
+                    DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
+                };
+            }
             return group;
         }
 
@@ -311,7 +345,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
-            
+
             HomeGroupModel homeModel;
             var homeGroupRepo = GetRepository<HomeGroupModel>();
             var group = GetRepository<CapabilityTeam>().Get(id);
@@ -333,11 +367,11 @@ namespace Nato.Cms.App.Web.Controllers
                 homeGroupRepo.Save(homeModel);
             }
             var viewModel = HomeViewHelper.ConvertToViewModel(homeModel);
-  
+
             return View("Index", viewModel);
         }
 
-     
+
         /// <summary>
         /// Returns a view for editing the landing page of a specific group
         /// </summary>
@@ -544,13 +578,13 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException entityNotFoundException)
             {
-                HandleRemoveParticipantExceptionHelper(entityNotFoundException,"Participant not found. They may have already been removed.  Refresh the list and try again.");
+                HandleRemoveParticipantExceptionHelper(entityNotFoundException, "Participant not found. They may have already been removed.  Refresh the list and try again.");
             }
             catch (Exception exception)
             {
 
                 HandleRemoveParticipantExceptionHelper(exception, "Error preparing the remove user from group modal. Please try again");
-            }                      
+            }
             return PartialView("_RemoveParticipantModal", viewModel);
         }
 
@@ -563,8 +597,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireGroupPermission(Permission.GroupsManage, "AccountId", GroupIdSource.AccountId)]
         [ValidateAntiForgeryToken]
         public ActionResult RemoveParticipant(RemoveParticipantViewModel model)
-        {            
-            ActionResult actionResult = PartialView("_RemoveParticipantModalBody",model);
+        {
+            ActionResult actionResult = PartialView("_RemoveParticipantModalBody", model);
 
             try
             {
@@ -586,7 +620,7 @@ namespace Nato.Cms.App.Web.Controllers
                     m_notificationService.SendNotification(user, group, Notification.Categories.Information,
                         notificationMessage);
                     transaction.Commit();
-                    actionResult = Json(new {success = true});
+                    actionResult = Json(new { success = true });
                 }
             }
             catch (SmtpException smtpException)
@@ -596,11 +630,11 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException entityNotFoundException)
             {
-                HandleRemoveParticipantExceptionHelper(entityNotFoundException,"Participant not found. They may already have been removed.  Refresh the page and try again.  If the problem persists please contact system support with the error reference:");
+                HandleRemoveParticipantExceptionHelper(entityNotFoundException, "Participant not found. They may already have been removed.  Refresh the page and try again.  If the problem persists please contact system support with the error reference:");
             }
             catch (Exception exception)
             {
-                HandleRemoveParticipantExceptionHelper(exception,"Error when moving participant. Please contact system support with error reference:");
+                HandleRemoveParticipantExceptionHelper(exception, "Error when moving participant. Please contact system support with error reference:");
             }
             return actionResult;
         }
@@ -614,7 +648,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var errorId = Logger.LogUnhandledException(exception);
             var modelErrorMessage = string.Format("{0} {1}", userMessage, errorId);
-            ModelState.AddModelError("",modelErrorMessage);
+            ModelState.AddModelError("", modelErrorMessage);
         }
 
         /// <summary>
