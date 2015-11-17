@@ -309,6 +309,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 if (!string.IsNullOrEmpty(viewModel.Comment))
                 {
+                    viewModel.Comment = viewModel.Comment + " [" + viewModel.Decision + "]";
                     var comment = new DgwmWorkflowComment(viewModel.Comment, GetCurrentUser().CmsUser);
                     currentLine.Comments.Add(comment);
                 }
