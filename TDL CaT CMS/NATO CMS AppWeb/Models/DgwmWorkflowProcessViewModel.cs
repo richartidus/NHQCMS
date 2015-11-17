@@ -15,6 +15,8 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class DgwmWorkflowProcessViewModel
     {
+        public int DocumentId { get; set; }
+
         /// <summary>
         /// Id of the workflow that the view model represents
         /// </summary>

@@ -1,7 +1,9 @@
 using System.Linq;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
@@ -11,13 +13,19 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
     /// </summary>
     public class ImsDocumentPermissionService : BaseDocumentPermissionService
     {
+
+        private UnitOfWork m_unitOfWork;
+
         /// <summary>
         /// Checks permissions for IMS documents.
         /// </summary>
         /// <param name="permissionChecker">Permission checker service to use.</param>
         /// <param name="user">The user interacting with the document.</param>
-        public ImsDocumentPermissionService(IPermissionChecker permissionChecker, SystemUser user)
-            : base(permissionChecker, user) { }
+        public ImsDocumentPermissionService(UnitOfWork unitOfWork, IPermissionChecker permissionChecker, SystemUser user)
+            : base(permissionChecker, user)
+        {
+            m_unitOfWork = unitOfWork;
+        }
 
         /// <summary>
         /// Gets the users manager account to check for permissions against.
@@ -39,6 +47,50 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             }
 
             return User.GetAccountForGroup(groupsWithGroupManagerRole.First());
+        }
+
+        protected override bool CanViewDraftOfDocument(Document documentWithDraft)
+        {
+            var canViewDraft = false;
+
+            var workflowProcess = GetWorkflowProcessForDocument(documentWithDraft);
+
+
+            if (workflowProcess != null)
+            {
+                canViewDraft = workflowProcess.Workflow.ReviewerLines.Any(l => l.ReviewerId == User.CmsUser.Id);
+
+            }
+            else
+            {
+                canViewDraft = documentWithDraft.UserCanWorkWithDrafts(User.CmsUser)
+                               &&
+                               HasDocumentPermissionFromProperty(documentWithDraft,
+                                   document => document.ViewDraftPermission);
+            }
+
+
+            return canViewDraft;
+        }
+
+        /// <summary>
+        /// Returns a workflow process for a document, if it exists
+        /// </summary>
+        /// <param name="documentWithDocument">Document to retrieve workfow process for</param>
+        /// <returns></returns>
+        private DgwmWorkflowProcess GetWorkflowProcessForDocument(Document documentWithDocument)
+        {
+            var workflowProcess = default(DgwmWorkflowProcess);
+            var workflow = m_unitOfWork.GetRepository<DgwmWorkflow>()
+                .Get(w => w.Document.Id == documentWithDocument.Id && w.State != DgwmWorkflowState.Closed)
+                .FirstOrDefault();
+
+            if (workflow != null)
+            {
+                workflowProcess = new DgwmWorkflowProcess(workflow);
+            }
+
+            return workflowProcess;
         }
     }
 }

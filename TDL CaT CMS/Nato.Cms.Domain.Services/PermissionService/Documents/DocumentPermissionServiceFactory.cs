@@ -1,4 +1,5 @@
 using System;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 
@@ -15,6 +16,11 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         private readonly IPermissionChecker m_permissionChecker;
 
         /// <summary>
+        /// Repository for database interaction
+        /// </summary>
+        private readonly UnitOfWork m_unitOfWork;
+
+        /// <summary>
         /// The user to check the permissions of.
         /// </summary>
         private readonly SystemUser m_systemUser;
@@ -24,10 +30,11 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// </summary>
         /// <param name="permissionChecker">The permission checker the services will use.</param>
         /// <param name="systemUser">The user to check the permissions against.</param>
-        public DocumentPermissionServiceFactory(IPermissionChecker permissionChecker, SystemUser systemUser)
+        public DocumentPermissionServiceFactory(UnitOfWork unitOfWork,IPermissionChecker permissionChecker, SystemUser systemUser)
         {
             m_permissionChecker = permissionChecker;
             m_systemUser = systemUser;
+            m_unitOfWork = unitOfWork;
         }
 
         /// <summary>
@@ -45,7 +52,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             }
             else if (document is ImsDocument)
             {
-                documentPermissionService = new ImsDocumentPermissionService(m_permissionChecker, m_systemUser);
+                documentPermissionService = new ImsDocumentPermissionService(m_unitOfWork,m_permissionChecker, m_systemUser);
             }
             else
             {

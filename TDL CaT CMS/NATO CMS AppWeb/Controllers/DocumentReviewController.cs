@@ -58,13 +58,20 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Manage(int id)
         {
-            ActionResult returnResult;
-            var workflowRepo = GetRepository<DgwmWorkflow>();
+            ActionResult returnResult;    
             try
             {
                 var workflowProcess = GetWorkflowProcess(id);
-                var viewModel = ConvertToProcessViewModel(workflowProcess, false, false);
-                returnResult = View(viewModel);
+                if (workflowProcess.Workflow.State != DgwmWorkflowState.UnderReview && workflowProcess.Workflow.State != DgwmWorkflowState.Closed)
+                {
+                    returnResult = GetWorkflowAction(workflowProcess);
+                }
+                else
+                {
+                    var viewModel = ConvertToProcessViewModel(workflowProcess, false, false);
+                    returnResult = View(viewModel);
+                }
+
             }
             catch (EntityNotFoundException)
             {
@@ -168,6 +175,9 @@ namespace Nato.Cms.App.Web.Controllers
                     break;
                 case DgwmWorkflowState.UnderReview:
                     actionResult = RedirectToAction("Manage", new { @id = workflowprocess.Workflow.Id });
+                    break;
+                    case DgwmWorkflowState.Closed:
+                    actionResult = RedirectToAction("Manage", new {@id = workflowprocess.Workflow.Id});
                     break;
             }
 

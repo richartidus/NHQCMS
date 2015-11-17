@@ -78,7 +78,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             var permissionChecker = new PermissionChecker(unitOfWork.GetRepository<GlobalPermission>(), unitOfWork.GetRepository<AccountPermission>());
 
-            var documentPermissionFactory = new DocumentPermissionServiceFactory(permissionChecker, m_User);
+            var documentPermissionFactory = new DocumentPermissionServiceFactory(m_unitOfWork,permissionChecker, m_User);
             m_documentPermissionService = documentPermissionFactory.GetServiceForDocument(m_Document);
 
             LoadDraftSharePointFileIfExists();
