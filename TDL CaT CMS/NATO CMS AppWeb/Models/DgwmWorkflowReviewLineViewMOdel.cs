@@ -44,11 +44,6 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public SelectList Reviewers { get; set; }
 
-        /// <summary>
-        /// List of IHub Users, to be displayed if the review line
-        /// is of the IHubPublishing state
-        /// </summary>
-        public List<User> IHubUsers { get; set; }
 
         /// <summary>
         /// A boolean value as to whether the view should allow editing of the line
@@ -64,6 +59,12 @@ namespace Nato.Cms.App.Web.Models
         /// Boolean value as to whether the increase in order for the line should be allowed
         /// </summary>
         public bool AllowIncreaseOrder { get; set; }
+
+
+        /// <summary>
+        /// Boolean value as to whether the decrease in order for the line should be allowed
+        /// </summary>
+        public bool AllowDecreaseOrder { get; set; }
 
         /// <summary>
         /// Boolean value as to whether the review line is the current review line

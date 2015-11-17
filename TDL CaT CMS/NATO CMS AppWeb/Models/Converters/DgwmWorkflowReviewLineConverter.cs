@@ -58,16 +58,28 @@ namespace Nato.Cms.App.Web.Models.Converters
                 ReviewerName = domainModel.Reviewer == null ? "" : UserHelper.GetFullUserName(domainModel.Reviewer),
                 ReviewerID = (domainModel.ReviewerId != null) ? domainModel.ReviewerId : null,
                 Reviewers =  new SelectList(users.OrderBy(u => u.FullName), "Id", "Fullname"),
-                AllowIncreaseOrder = true
+                AllowIncreaseOrder = true,
+                AllowDecreaseOrder = true
             };
+            return viewModel;
+        }
+
+        /// <summary>
+        /// Retrieves the current IHub users
+        /// </summary>
+        /// <param name="viewModel">The review line view model</param>
+        /// <returns>The current Ihub users within the system</returns>
+        private List<User> GetIHubUsers(DgwmWorkflowReviewLineViewModel viewModel)
+        {
+            var users = new List<User>();
             if (viewModel.ReviewerType == DgwmReviewerType.IHubPublishing)
             {
-                viewModel.IHubUsers = m_unitOfWork.GetRepository<CmsGlobalRole>().Get()
+                 users = m_unitOfWork.GetRepository<CmsGlobalRole>().Get()
                     .Where(m => m.Role == GlobalRole.iHubPublishing)
-                    .Select(f => m_unitOfWork.GetRepository<User>().Get(f.Id)).ToList();
+                    .Select(f => m_unitOfWork.GetRepository<User>().Get(f.UserId.Value)).ToList();
 
             }
-            return viewModel;
+            return users;
         }
 
         /// <summary>

@@ -62,7 +62,9 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var workflowProcess = GetWorkflowProcess(id);
-                if (workflowProcess.Workflow.State != DgwmWorkflowState.UnderReview && workflowProcess.Workflow.State != DgwmWorkflowState.Closed)
+                if (workflowProcess.Workflow.State != DgwmWorkflowState.UnderReview 
+                    && workflowProcess.Workflow.State != DgwmWorkflowState.Closed
+                    && workflowProcess.Workflow.State != DgwmWorkflowState.iHubPublishing)
                 {
                     returnResult = GetWorkflowAction(workflowProcess);
                 }
@@ -174,10 +176,9 @@ namespace Nato.Cms.App.Web.Controllers
                     actionResult = RedirectToAction("ConfirmReviewLines", new { @id = workflowprocess.Workflow.Id });
                     break;
                 case DgwmWorkflowState.UnderReview:
+                case DgwmWorkflowState.iHubPublishing:
+                case DgwmWorkflowState.Closed:
                     actionResult = RedirectToAction("Manage", new { @id = workflowprocess.Workflow.Id });
-                    break;
-                    case DgwmWorkflowState.Closed:
-                    actionResult = RedirectToAction("Manage", new {@id = workflowprocess.Workflow.Id});
                     break;
             }
 
@@ -396,6 +397,12 @@ namespace Nato.Cms.App.Web.Controllers
                 firstEditableReviewLine.AllowIncreaseOrder = false;
             }
 
+            var lastEditableReviewLine = viewModel.ReviewLines.LastOrDefault(l => l.EditReviewer);
+            if (lastEditableReviewLine != null)
+            {
+                lastEditableReviewLine.AllowDecreaseOrder = false;
+            }
+
             return viewModel;
         }
 
@@ -424,7 +431,10 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             if (line.Order > currentReviewLine.Order)
                             {
-                                reviewLines.Add(line.ReviewLineID);
+                                if (line.ReviewerType != DgwmReviewerType.IHubPublishing)
+                                {
+                                    reviewLines.Add(line.ReviewLineID);
+                                }
                             }
                         }
                     }
