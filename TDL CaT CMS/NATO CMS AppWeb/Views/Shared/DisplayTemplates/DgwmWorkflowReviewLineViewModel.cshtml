@@ -15,6 +15,13 @@
         @Html.DisplayFor(m => m.ReviewerType)
     </td>
     <td>
+        @if (Model.ReviewerType == DgwmReviewerType.IHubPublishing)
+        {
+            foreach (var user in Model.IHubUsers)
+            {
+                @Html.DisplayFor(m => user)
+            }
+        }
         @Html.DisplayFor(m => m.ReviewerName)
     </td>
     <td>

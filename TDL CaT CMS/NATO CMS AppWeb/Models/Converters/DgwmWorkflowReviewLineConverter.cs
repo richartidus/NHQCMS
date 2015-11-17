@@ -7,6 +7,7 @@ using Nato.Cms.Models.Domain.DGWMWorkflow;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models.Converters
 {
@@ -59,6 +60,13 @@ namespace Nato.Cms.App.Web.Models.Converters
                 Reviewers =  new SelectList(users.OrderBy(u => u.FullName), "Id", "Fullname"),
                 AllowIncreaseOrder = true
             };
+            if (viewModel.ReviewerType == DgwmReviewerType.IHubPublishing)
+            {
+                viewModel.IHubUsers = m_unitOfWork.GetRepository<CmsGlobalRole>().Get()
+                    .Where(m => m.Role == GlobalRole.iHubPublishing)
+                    .Select(f => m_unitOfWork.GetRepository<User>().Get(f.Id)).ToList();
+
+            }
             return viewModel;
         }
 

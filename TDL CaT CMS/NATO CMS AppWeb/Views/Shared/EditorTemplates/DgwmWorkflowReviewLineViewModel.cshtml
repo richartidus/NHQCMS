@@ -32,6 +32,13 @@
             {
                 @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, new {@class = "form-control reviewer"})
             }
+            else if (Model.ReviewerType == DgwmReviewerType.IHubPublishing)
+            {
+             foreach (var user in Model.IHubUsers)
+              {
+                  @Html.DisplayFor(m => user)
+              }   
+            }
             else
             {
                 @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, string.Empty, new {@class = "form-control reviewer"})

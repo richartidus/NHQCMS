@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -43,6 +44,11 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public SelectList Reviewers { get; set; }
 
+        /// <summary>
+        /// List of IHub Users, to be displayed if the review line
+        /// is of the IHubPublishing state
+        /// </summary>
+        public List<User> IHubUsers { get; set; }
 
         /// <summary>
         /// A boolean value as to whether the view should allow editing of the line
