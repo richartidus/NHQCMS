@@ -64,23 +64,6 @@ namespace Nato.Cms.App.Web.Models.Converters
             return viewModel;
         }
 
-        /// <summary>
-        /// Retrieves the current IHub users
-        /// </summary>
-        /// <param name="viewModel">The review line view model</param>
-        /// <returns>The current Ihub users within the system</returns>
-        private List<User> GetIHubUsers(DgwmWorkflowReviewLineViewModel viewModel)
-        {
-            var users = new List<User>();
-            if (viewModel.ReviewerType == DgwmReviewerType.IHubPublishing)
-            {
-                 users = m_unitOfWork.GetRepository<CmsGlobalRole>().Get()
-                    .Where(m => m.Role == GlobalRole.iHubPublishing)
-                    .Select(f => m_unitOfWork.GetRepository<User>().Get(f.UserId.Value)).ToList();
-
-            }
-            return users;
-        }
 
         /// <summary>
         /// Convert a list of domain models to a view model
