@@ -58,11 +58,11 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Manage(int id)
         {
-            ActionResult returnResult;    
+            ActionResult returnResult;
             try
             {
                 var workflowProcess = GetWorkflowProcess(id);
-                if (workflowProcess.Workflow.State != DgwmWorkflowState.UnderReview 
+                if (workflowProcess.Workflow.State != DgwmWorkflowState.UnderReview
                     && workflowProcess.Workflow.State != DgwmWorkflowState.Closed
                     && workflowProcess.Workflow.State != DgwmWorkflowState.iHubPublishing)
                 {
@@ -144,7 +144,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 if (documentIsInState)
                 {
-                    var viewModel = ConvertToProcessViewModel(workflowProcess, true, true);
+                    var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
                     returnResult = View(viewModel);
                 }
                 else
@@ -417,14 +417,21 @@ namespace Nato.Cms.App.Web.Controllers
 
             var reviewLines = new List<int>();
             if (model.State == DgwmWorkflowState.ConfirmingLines)
+            {
                 foreach (var line in model.ReviewLines)
-                    reviewLines.Add(line.ReviewLineID);
+                {
+                    if (line.ReviewerType != DgwmReviewerType.Originator &&
+                        line.ReviewerType != DgwmReviewerType.IHubPublishing)
+                    {
+                        reviewLines.Add(line.ReviewLineID);
+                    }
+                }
+            }
             else
+            {
                 if (model.IsActiveReviewer)
                 {
-                    var currentReviewLine =
-                        model.ReviewLines
-                            .FirstOrDefault(l => l.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing);
+                    var currentReviewLine = model.ReviewLines.FirstOrDefault(l => l.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing);
                     if (currentReviewLine != null)
                     {
                         foreach (var line in model.ReviewLines)
@@ -439,6 +446,7 @@ namespace Nato.Cms.App.Web.Controllers
                         }
                     }
                 }
+            }
 
             return reviewLines;
         }
