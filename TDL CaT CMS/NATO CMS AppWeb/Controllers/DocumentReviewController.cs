@@ -522,5 +522,44 @@ namespace Nato.Cms.App.Web.Controllers
 
             return PartialView("_AddComment", viewModel);
         }
+
+        /// <summary>
+        /// Save a comment against a workflow line. Does not save the comment is the comment is empty
+        /// </summary>
+        /// <param name="viewModel">Containing the review line id and the comment content</param>
+        /// <returns>Back to the manage screen that the user was on</returns>
+        [ValidateAntiForgeryToken]
+        public RedirectToRouteResult SaveComment(DgwmCommentViewModel viewModel)
+        {
+            var comment = new DgwmWorkflowComment(viewModel.Comment, GetCurrentUser().CmsUser);
+            var reviewLine = GetRepository<DgwmWorkflowReviewLine>().Get(viewModel.ReviewLineId);
+            reviewLine.Comments.Add(comment);
+            var workFlow = GetRepository<DgwmWorkflow>().Get(w => w.ReviewerLines.Any(r => r.Id == reviewLine.Id)).FirstOrDefault();
+
+            if (!string.IsNullOrEmpty(viewModel.Comment) && reviewLine.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
+                GetRepository<DgwmWorkflowReviewLine>().Save(reviewLine);
+
+            return RedirectToAction("Manage", "DocumentReview", new { Id = workFlow.Id });
+        }
+
+        /// <summary>
+        /// Remove a comment from the review line.
+        /// </summary>
+        /// <param name="id">Id of the comment to remove</param>
+        /// <returns>back to the manage screen that the user was on</returns>
+        [ValidateAntiForgeryToken]
+        public void RemoveComment(int id)
+        {
+            var reviewLine = GetRepository<DgwmWorkflowReviewLine>().Get(r => r.Comments.Where(c => c.Id == id).Any()).FirstOrDefault();
+            if (reviewLine.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
+            {
+                var comment = reviewLine.Comments.Where(c => c.Id == id).FirstOrDefault();
+                if (comment != null)
+                {
+                    reviewLine.Comments.Remove(comment);
+                    GetRepository<DgwmWorkflowReviewLine>().Save(reviewLine);
+                }
+            }
+        }
     }
 }

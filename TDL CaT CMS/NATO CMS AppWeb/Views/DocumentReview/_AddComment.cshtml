@@ -1,11 +1,18 @@
 @model Nato.Cms.App.Web.Models.DgwmCommentViewModel
 
-@using (Html.BeginForm("SaveComment", "DocumentReview", FormMethod.Post))
+@using (Html.BeginForm("SaveComment", "DocumentReview", FormMethod.Post, new { @id = "commentForm" }))
 {
     @Html.AntiForgeryToken()
 
     @Html.HiddenFor(model => model.ReviewLineId)
 
     @Html.TextAreaFor(model => model.Comment, new { @class = "commentInput" })
-
 }
+
+<script>
+    (function () {
+        $('#submitComment').on("click", function () {
+            $('#commentForm').submit();
+        });
+    }());
+</script>
