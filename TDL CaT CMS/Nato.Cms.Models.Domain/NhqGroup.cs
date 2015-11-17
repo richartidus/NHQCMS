@@ -1,19 +1,17 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Represents a Nhq group
+    /// Represents a NATO Head Quarters group
     /// </summary>
-    public class NhqGroup:Group
+    public class NhqGroup : Group
     {
+        /// <summary>
+        /// Query function that determines Whether the group is accepting new submissions
+        /// </summary>
+        /// <returns>Result of query</returns>
         public override bool AcceptingNewSubmissions()
         {
-            throw new NotImplementedException();
+            return true;
         }
     }
 }
