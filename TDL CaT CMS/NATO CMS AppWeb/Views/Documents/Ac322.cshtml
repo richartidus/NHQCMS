@@ -99,8 +99,8 @@
         {
             <div class="alert alert-info" role="alert">
                 <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
-                A review is currently in progress for this document. <br />
-                Current State: <strong>@Html.DisplayFor(m => m.Workflow.State)</strong><br />
+                A review is currently in progress for this document. <br/>
+                Current State: <strong>@Html.DisplayFor(m => m.Workflow.State)</strong><br/>
                 @if (Model.UserReviewing != null)
                 {
                     <p>
@@ -109,6 +109,7 @@
                 }
 
             </div>
+        }
             <div class="panel-footer">
                 @if (Model.Workflow == null)
                 {
@@ -120,7 +121,6 @@
                 }
 
             </div>
-        }
     </div>
 </div>
 
