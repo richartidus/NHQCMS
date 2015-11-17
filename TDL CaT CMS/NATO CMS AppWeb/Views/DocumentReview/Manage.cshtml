@@ -63,6 +63,7 @@
             <div class="modal-body">
                 <div class="form-horizontal">
                     <div class="form-group">
+
                         <label for="reviewChoice" class="control-label col-sm-4">Review Decision:</label>
                         <div class="col-sm-8">
                             @{
@@ -80,12 +81,17 @@
                             @Html.DropDownList("ReviewChoice", new SelectList(dropDownListOptions), new { @class = "form-control", @id = "reviewChoice" })
                         </div>
                     </div>
+
                     <div class="form-group" id="rejectedPanel" hidden>
                         <label for="rejectReviewers" class="control-label col-sm-4">Select Reviewer:</label>
                         <div class="col-sm-8">
                             @Html.DropDownListFor(m => Model.ReturnReviewers, Model.ReturnReviewers, null, new { @class = "form-control", @id = "rejectionReviewers" })
                         </div>
                     </div>
+                    <label for="comment" class="control-label">
+                        @Html.DisplayNameFor(model => model.Comment):
+                    </label>
+                    @Html.TextAreaFor(model => model.Comment, new { @class = "commentInput" })
 
                 </div>
             </div>
@@ -106,7 +112,7 @@
                 <h4 class="modal-title">Add Comment</h4>
             </div>
             <div class="modal-body" id="addCommentBody">
-
+                <!-- populated via Ajax  -->
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
@@ -117,34 +123,45 @@
 </div><!-- /.modal -->
 
 <script>
-    $("#reviewChoice").on('change', function () {
-        var selectedVal = $(this).val();
-        if (selectedVal && selectedVal === "Rejected") {
-            $("#rejectedPanel").show();
-        }
-        else if (selectedVal && selectedVal === "Approved") {
-            $("#rejectedPanel").hide();
-        }
-    });
 
-    $("#SubmitReviewDecision").click(function () {
-        var decision = $("#reviewChoice").val();
-        var reviewer = $("#rejectionReviewers").val();
-        if (decision) {
-            var serialisedForm = $("#manageWorkflowForm").serialize() + '&' + 'decision=' + decision + '&' + 'reviewLineId=' + reviewer;
+    (function () {
+
+        $("#reviewChoice").on('change', function () {
+            var selectedVal = $(this).val();
+            if (selectedVal && selectedVal === "Rejected") {
+                $("#rejectedPanel").show();
+            }
+            else if (selectedVal && selectedVal === "Approved") {
+                $("#rejectedPanel").hide();
+            }
+        });
+
+        $("#SubmitReviewDecision").click(function () {
+            var form = $('#manageWorkflowForm');
+            var token = $('input[name="__RequestVerificationToken"]', form).val();
+
+            var data = {
+                __RequestVerificationToken: token,
+                Comment: $(".commentInput").val(),
+                Decision: $("#reviewChoice").val(),
+                SelectReviewerId: $("#rejectionReviewers").val(),
+                WorkFlowId: '@Model.WorkFlowId',
+                ReviewLines: '@Model.ReviewLines'
+            };
+
+            console.log(data);
+
             $.ajax({
                 type: "POST",
                 url: '@Url.Action("Vote","DocumentReview")',
-                data: serialisedForm,
-                success: function (success) {
+                data: data,
+                success: function () {
                     location.reload();
                 }
             });
 
-        }
-    });
+        });
 
-    (function () {
         $('.AddComment').on("click", function (event) {
             event.preventDefault();
             var data = {

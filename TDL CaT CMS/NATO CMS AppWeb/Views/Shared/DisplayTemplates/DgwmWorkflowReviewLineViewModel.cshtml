@@ -40,13 +40,12 @@
         {
             if (Model.Comments.Any())
             {
-                <div class="pull-left">
+                <div class="pull-left commentBox">
                     @foreach (var comment in Model.Comments.OrderBy(c => c.CommentTime))
                     {
-                        <div class="well well-sm clearfix">
+                        <div class="well well-sm clearfix commentBox">
                             @if (Model.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
                             {
-
                                 <div class="col-xs-11">
                                     <strong><small>[@comment.User.LastName@comment.User.FirstName[0].ToString().ToUpper() @@ @comment.CommentTime] </small></strong> &nbsp; @comment.Comment
                                 </div>
@@ -56,7 +55,6 @@
                                         <span title="Remove Comment" class="glyphicon glyphicon-remove" style="color:white"></span>
                                     </button>
                                 </div>
-
                             }
                             else
                             {
@@ -74,9 +72,11 @@
                     <span><i>No comments exist</i></span>
                 </div>
             }
+
             <div class="pull-right">
                 @if (Model.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
                 {
+                    <br />
                     <button class="btn btn-primary btn-xs AddComment" data-review-line-id="@Model.ReviewLineID">
                         <span class="glyphicon glyphicon-plus" title="Add Comment"></span>
                         Add

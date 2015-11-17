@@ -298,8 +298,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="vote">A string representation of the vote casted</param>
         /// <returns>The Manage view with an updated list of review lines</returns>
         [ValidateAntiForgeryToken]
-        [HttpPost]
-        public void Vote(DgwmWorkflowProcessViewModel viewModel, string decision, int? reviewLineId)
+        public void Vote(DgwmWorkflowProcessViewModel viewModel)
         {
             var DGWMWorkFlow = GetRepository<DgwmWorkflow>().Get().FirstOrDefault(d => d.Id == viewModel.WorkFlowId);
 
@@ -307,12 +306,19 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var domainModel = ConvertToDomainProcessModel(viewModel);
                 var currentLine = domainModel.GetCurrentViewLine();
+
+                if (!string.IsNullOrEmpty(viewModel.Comment))
+                {
+                    var comment = new DgwmWorkflowComment(viewModel.Comment, GetCurrentUser().CmsUser);
+                    currentLine.Comments.Add(comment);
+                }
+
                 if (currentLine != null)
                 {
                     var currentUser = GetCurrentUser().CmsUser;
                     if (currentLine.ReviewerId == currentUser.Id)
                     {
-                        switch (decision)
+                        switch (viewModel.Decision)
                         {
                             case "Approved":
                                 domainModel.ProgressWorkflow();
@@ -320,19 +326,10 @@ namespace Nato.Cms.App.Web.Controllers
                                 break;
 
                             case "Rejected":
-                                if (reviewLineId.HasValue)
+                                if (viewModel.SelectReviewerId.HasValue)
                                 {
-                                    var reviewLine = viewModel.ReviewLines.FirstOrDefault(rl => rl.ReviewLineID == reviewLineId.Value);
-                                    if (reviewLine != null)
-                                    {
-                                        domainModel.RegressWorkflow(reviewLineId.Value);
-                                        GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
-                                    }
-                                    else
-                                    {
-                                        throw new AccessViolationException("Review Line is not part of the workflow in review.");
-
-                                    }
+                                    domainModel.RegressWorkflow(viewModel.SelectReviewerId.Value);
+                                    GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
                                 }
                                 break;
                         }
