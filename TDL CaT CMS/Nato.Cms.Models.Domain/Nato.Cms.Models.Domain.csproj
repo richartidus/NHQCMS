@@ -72,6 +72,9 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Ac322ActionType.cs" />
+    <Compile Include="Ac322Document.cs" />
+    <Compile Include="Ac322DocumentSubType.cs" />
     <Compile Include="ActionItem.cs" />
     <Compile Include="ActionItemNations.cs" />
     <Compile Include="ActionItemResponse.cs" />
@@ -119,12 +122,14 @@
     <Compile Include="Exceptions\NoCurrentMeetingException.cs" />
     <Compile Include="GlobalPermission.cs" />
     <Compile Include="ImsDocument.cs" />
+    <Compile Include="ImsDocumentType.cs" />
     <Compile Include="Interfaces\IMovementRecordDLCPWriter.cs" />
     <Compile Include="Interfaces\IMovementRecordSubmissionWriter.cs" />
     <Compile Include="AgendaReleasability.cs">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="MeetingManagement\BoldItem.cs" />
+    <Compile Include="NhqGroup.cs" />
     <Compile Include="Paper.cs" />
     <Compile Include="AgendaMeetingDocument.cs" />
     <Compile Include="Interfaces\IAgendaModel.cs" />

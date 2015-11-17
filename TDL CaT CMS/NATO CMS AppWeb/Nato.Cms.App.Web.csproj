@@ -160,6 +160,7 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Content\img\GroupLogos\" />
+    <Folder Include="Views\AgreeAgenda\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
@@ -173,7 +174,20 @@
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
+    <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
+    <Compile Include="Models\Documents\Ac322DocumentViewModelBuilder.cs" />
+    <Compile Include="Models\NewDocument\NewAc322NumberJsonRequest.cs" />
+    <Compile Include="Models\NewDocument\NewAc322DocumentViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewAc322DocumentViewModelFactory.cs" />
+    <Compile Include="Models\NewDocument\NewCapabilityTeamDocumentViewModelFactory.cs" />
+    <Compile Include="Models\NewDocument\NewChangeProposalViewModelFactory.cs" />
+    <Compile Include="Models\NewDocument\NewDocumentViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewDocumentViewModelFactory.cs" />
+    <Compile Include="Models\NewDocument\NewDocumentViewModelFactoryBase.cs" />
+    <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
+    <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\LogoController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
@@ -337,7 +351,7 @@
     <Compile Include="Models\MovementRecordChangeProposalViewModel.cs" />
     <Compile Include="Models\MovementRecordConfigurationItemViewModel.cs" />
     <Compile Include="Models\MovementRecordViewModel.cs" />
-    <Compile Include="Models\NewDocumentPartialViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewDocumentPartialViewRequest.cs" />
     <Compile Include="Models\FreeTextViewModel.cs" />
     <Compile Include="Models\MovementViewModel.cs" />
     <Compile Include="Models\MultiDocuemntComponentsViewModel.cs" />
@@ -349,7 +363,7 @@
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
     <Compile Include="Models\JsonContainer.cs" />
     <Compile Include="Models\HomeGroupLinkViewModel.cs" />
-    <Compile Include="Models\NewChangeProposalViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewChangeProposalViewModel.cs" />
     <Compile Include="Models\HeadingViewModel.cs" />
     <Compile Include="Models\MeetingDocumentViewModel.cs" />
     <Compile Include="Models\PaperSearchHitViewModel.cs" />
@@ -360,7 +374,7 @@
     <Compile Include="Models\RespondActionItemViewModel.cs" />
     <Compile Include="Models\StrikeThroughViewModel.cs" />
     <Compile Include="Models\NatoAgencyViewModel.cs" />
-    <Compile Include="Models\NewWorkingInformationPaperViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewCapabilityTeamDocumentViewModel.cs" />
     <Compile Include="Models\SubHeadingViewModel.cs" />
     <Compile Include="Models\RemoveGroupViewModel.cs" />
     <Compile Include="Models\SubmissionMeetingListViewModel.cs" />
@@ -447,6 +461,7 @@
     <Compile Include="Ninject\ProfileServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MembershipServiceDependancyResolver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ViewConfigurationFactories\ViewConfiguration.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
@@ -918,6 +933,8 @@
     <Content Include="Views\Shared\EditorTemplates\iHubPublishingUserViewModel.cshtml" />
     <Content Include="Views\CmsGlobalRole\_IHubPublishing.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\MyCollaborationsPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewAc322Partial.cshtml" />
+    <Content Include="Views\Documents\Ac322.cshtml" />
     <Content Include="Views\DocumentReview\Manage.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\DgwmWorkflowReviewLineViewModel.cshtml" />
     <Content Include="Views\DocumentReview\ConfirmReviewLines.cshtml" />

@@ -96,12 +96,12 @@ namespace Nato.Cms.Models.Domain.Tests
         public void AssignActiveReviewer_SendsNotification_CheckSendNotificationIsCalled()
         {
             var methodWasCalled = false;
+            var newDocument = new Ac322Document(2015, 0, Ac322DocumentSubType.Notice, new Community("a", "a"), new NhqGroup(), new User(), "d", new Nation("Test nation", 3), new PaperDocumentType("Test document", true), id);
             var mockNotificationSerivce = new Mock<INotificationService>();
             mockNotificationSerivce.Setup(notificationService => notificationService
                 .SendNotification(It.IsAny<User>(), It.IsAny<Group>(), Notification.Categories.Action, It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()))
                 .Callback(() => methodWasCalled = true);
             var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser(), mockNotificationSerivce.Object);
-
             documentWorkflowProcess.AssignActiveReviewer(It.IsAny<int>());
 
             Assert.IsTrue(methodWasCalled);

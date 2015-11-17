@@ -48,6 +48,7 @@ namespace Nato.Cms.App.Web.Models.Converters
 
             var viewModel = new DgwmWorkflowProcessViewModel()
             {
+                DocumentId = domainModel.Workflow.Document.Id,
                 WorkFlowId = domainModel.Workflow.Id,
                 ReviewLines = converter.ToViewModels(domainModel.Workflow.ReviewerLines).ToList(),
                 IsEditing = isEditing,

@@ -45,6 +45,7 @@
     }
 </div>
 
+@Html.ActionLink("Document Details","Document","Documents", new{id = Model.DocumentId}, new {@class = "btn btn-primary"})
 @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
 {
     @Html.ActionLink("Change Order","EditReviewLines","DocumentReview",new{id = Model.WorkFlowId}, new{@class ="btn btn-primary"})
