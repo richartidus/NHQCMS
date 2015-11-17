@@ -41,6 +41,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly IMailHandler m_mailHandler;
 
+        /// <summary>
+        /// Notification service to be used by the controller
+        /// </summary>
         private readonly INotificationService m_notificationService;
 
         /// <summary>
