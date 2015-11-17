@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Services.DGWM;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -59,7 +60,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 .FirstOrDefault();
             if (m_ac322ViewModel.Workflow != null)
             {
-                var workflowProcess = new DgwmWorkflowProcess(m_ac322ViewModel.Workflow);
+                var workflowProcess = new DgwmWorkflowProcess(m_ac322ViewModel.Workflow,null);
                 var currentReviewer = workflowProcess.GetCurrentViewLine().Reviewer;
                 m_ac322ViewModel.UserReviewing = UserHelper.GetFullUserName(currentReviewer);
             }

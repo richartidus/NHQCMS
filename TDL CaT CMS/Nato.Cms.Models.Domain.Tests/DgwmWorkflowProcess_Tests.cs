@@ -22,14 +22,26 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <returns>A new document object, containing the id provided</returns>
         private ImsDocument GetDocument(int id)
         {
-            var newDocument = new ImsDocument("FFFF", new Nation("Test nation", 3), new PaperDocumentType("Test document", true), id);
+            var newDocument = new Ac322Document(
+                It.IsAny<int>(),
+                It.IsAny<int>(),
+                It.IsAny<Ac322DocumentSubType>(),
+                It.IsAny<Community>(),
+                It.IsAny<Group>(),
+                It.IsAny<User>(),
+                It.IsAny<string>(),
+                It.IsAny<DocumentOwner>(),
+                It.IsAny<DocumentType>(),
+                1234
+                );
+            
             var meeting = new Meeting(It.IsAny<int>(), DateTime.UtcNow, DateTime.UtcNow.AddDays(1), new CapabilityTeam("test"));
 
-            var revision = new Revision(It.IsAny<int>(), meeting, new Classification("test", true), new Releasability("Test Releasability"), It.IsAny<Document>(), It.IsAny<int>());
+            var revision = newDocument.NewRevision(new Classification("Test Classification", true), new Releasability("Test Releasability"));
+
+            revision = new Revision(It.IsAny<int>(), meeting, new Classification("test", true), new Releasability("Test Releasability"), It.IsAny<Document>(), It.IsAny<int>());
 
             revision.SetToApproved(DateTime.UtcNow);
-
-            newDocument.Revisions.Add(revision);
 
             return newDocument;
         }
@@ -96,7 +108,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void AssignActiveReviewer_SendsNotification_CheckSendNotificationIsCalled()
         {
             var methodWasCalled = false;
-            var newDocument = new Ac322Document(2015, 0, Ac322DocumentSubType.Notice, new Community("a", "a"), new NhqGroup(), new User(), "d", new Nation("Test nation", 3), new PaperDocumentType("Test document", true), id);
+            var newDocument = new Ac322Document(2015, 0, Ac322DocumentSubType.Notice, new Community("a", "a"), new NhqGroup(), new User(), "d", new Nation("Test nation", 3), new PaperDocumentType("Test document", true));
             var mockNotificationSerivce = new Mock<INotificationService>();
             mockNotificationSerivce.Setup(notificationService => notificationService
                 .SendNotification(It.IsAny<User>(), It.IsAny<Group>(), Notification.Categories.Action, It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()))

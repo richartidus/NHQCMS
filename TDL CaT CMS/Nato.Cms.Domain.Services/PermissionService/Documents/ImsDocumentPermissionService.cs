@@ -5,6 +5,7 @@ using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Services.DGWM;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
 {
@@ -53,12 +54,12 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         {
             var canViewDraft = false;
 
-            var workflowProcess = GetWorkflowProcessForDocument(documentWithDraft);
+            var workflow = GetWorkflowForDocument(documentWithDraft);
 
 
-            if (workflowProcess != null)
+            if (workflow != null)
             {
-                canViewDraft = workflowProcess.Workflow.ReviewerLines.Any(l => l.ReviewerId == User.CmsUser.Id);
+                canViewDraft = workflow.ReviewerLines.Any(l => l.ReviewerId == User.CmsUser.Id);
 
             }
             else
@@ -78,19 +79,13 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// </summary>
         /// <param name="documentWithDocument">Document to retrieve workfow process for</param>
         /// <returns></returns>
-        private DgwmWorkflowProcess GetWorkflowProcessForDocument(Document documentWithDocument)
+        private DgwmWorkflow GetWorkflowForDocument(Document documentWithDocument)
         {
-            var workflowProcess = default(DgwmWorkflowProcess);
             var workflow = m_unitOfWork.GetRepository<DgwmWorkflow>()
                 .Get(w => w.Document.Id == documentWithDocument.Id && w.State != DgwmWorkflowState.Closed)
                 .FirstOrDefault();
 
-            if (workflow != null)
-            {
-                workflowProcess = new DgwmWorkflowProcess(workflow);
-            }
-
-            return workflowProcess;
+            return workflow;
         }
     }
 }
