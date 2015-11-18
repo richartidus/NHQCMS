@@ -67,7 +67,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireSuperUser]
         public ActionResult Manage()
         {
-            var groups = GetRepository<CapabilityTeam>().Get().Select(ConvertToViewModel);
+            var groups = GetRepository<Group>().Get().Select(ConvertToViewModel);
             return View("Manage", groups);
         }
 
@@ -167,7 +167,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var group = GetRepository<CapabilityTeam>().Get(id);
+                var group = GetRepository<Group>().Get(id);
                 var viewModel = ConvertToViewModel(group);
                 AddAvailableParentsToViewBag();
                 AddSupportGroupsToViewBag();
@@ -254,7 +254,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="group">Group to change</param>
         /// <returns></returns>
-        private static GroupViewModel ConvertToViewModel(CapabilityTeam group)
+        private static GroupViewModel ConvertToViewModel(Group group)
         {
 
             var viewGroup = new GroupViewModel
@@ -266,9 +266,16 @@ namespace Nato.Cms.App.Web.Controllers
                 DocumentPrefix = @group.DocumentPrefix ?? string.Empty,
                 GroupType = group.GroupType,
                 ExistingName = group.Name,
-                SupportStaffId = group.SupportStaff != null ? (int?)group.SupportStaff.Id : null,
-                SupportStaffName = group.SupportStaff != null ? group.SupportStaff.Name : string.Empty
+                SupportStaffName = string.Empty
             };
+
+            if (group is CapabilityTeam)
+            {
+                var cat = (CapabilityTeam) group;
+                viewGroup.SupportStaffId = cat.SupportStaff != null ? (int?)cat.SupportStaff.Id : null;
+                viewGroup.SupportStaffName = cat.SupportStaff != null ? cat.SupportStaff.Name : string.Empty;
+            }
+
             return viewGroup;
         }
 
