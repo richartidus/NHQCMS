@@ -70,7 +70,10 @@ namespace Nato.Cms.SharePointIntegration.EventReceivers.PublishedDocumentToPdfEv
                 {
                     CopyProperty(sourceFile, destinationFile, property);
                 }
-                catch (MissingPropertyException) { }
+                catch (MissingPropertyException)
+                {
+                    //Content types do not have every property, so this is expected.
+                }
             }
 
             destinationFile.Update();
