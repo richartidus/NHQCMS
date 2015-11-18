@@ -1,4 +1,7 @@
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -14,5 +17,30 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Display Name")]
         public string DisplayName { get; set; }
+
+        /// <summary>
+        /// Converts a single ImsHeaderLogo to a view model.
+        /// </summary>
+        /// <param name="imsHeaderLogo">The domain ImsHeaderLogo object.</param>
+        /// <returns>View model for passed domain object.</returns>
+        public static ImsHeaderLogoViewModel ConvertToViewModel(ImsHeaderLogo imsHeaderLogo)
+        {
+            return new ImsHeaderLogoViewModel
+            {
+                Id = imsHeaderLogo.Id,
+                DisplayName = imsHeaderLogo.DisplayName
+            };
+        }
+
+        /// <summary>
+        /// Converts a list of ImsHeaderLogo domain models to view models.
+        /// </summary>
+        /// <param name="domainModels">Enumerable of ImsHeaderLogo domain objects.</param>
+        /// <returns>Enumerable of view models.</returns>
+        public static IEnumerable<ImsHeaderLogoViewModel> ConvertToViewModels(
+            IEnumerable<ImsHeaderLogo> domainModels)
+        {
+            return domainModels.Select(ConvertToViewModel);
+        }
     }
 }

@@ -1,4 +1,3 @@
-using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
@@ -10,22 +9,31 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    /// <summary>
+    /// Controller for managing IMS header logos.
+    /// </summary>
     [RequireSuperUser]
     public class ImsHeaderLogoController : CmsController
     {
+        /// <summary>
+        /// Creates a new IMS header logo controller.
+        /// </summary>
+        /// <param name="logger">Service to write log messages to.</param>
+        /// <param name="unitOfWork">Unit of Work to use for data access.</param>
+        /// <param name="membershipService">Service to use when working with ASP.NET membership.</param>
+        /// <param name="profileService">Service to use when working with ASP.NET profiles.</param>
         public ImsHeaderLogoController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
 
+        /// <summary>
+        /// Gets a view containing all IMS header logos to manage.
+        /// </summary>
+        /// <returns>View containing all header logos.</returns>
+        [HttpGet]
         public ActionResult Index()
         {
-            var viewModel = GetRepository<ImsHeaderLogo>().Get()
-                .Select(imsHeaderLogo => new ImsHeaderLogoViewModel
-                {
-                    Id = imsHeaderLogo.Id,
-                    DisplayName = imsHeaderLogo.DisplayName
-                });
-
-            return View("Index", viewModel);
+            var viewModels = ImsHeaderLogoViewModel.ConvertToViewModels(GetRepository<ImsHeaderLogo>().Get());
+            return View("Index", viewModels);
         }
     }
 }
