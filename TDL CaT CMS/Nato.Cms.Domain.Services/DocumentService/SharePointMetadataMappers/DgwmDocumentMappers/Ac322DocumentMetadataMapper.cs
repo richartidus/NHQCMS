@@ -1,4 +1,5 @@
 using System;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 using File = Microsoft.SharePoint.Client.File;
@@ -29,6 +30,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
             ContentTypeInstance.OriginalLanguage = "English";
             ContentTypeInstance.SignatureBlock = " ";
             ContentTypeInstance.SignatureHeader = "Note by the Secretary";
+            ContentTypeInstance.Ac322DocumentType = EnumHelper.GetValueDisplayName<Ac322DocumentSubType>(ac322Document.SubType);
         }
     }
 }
