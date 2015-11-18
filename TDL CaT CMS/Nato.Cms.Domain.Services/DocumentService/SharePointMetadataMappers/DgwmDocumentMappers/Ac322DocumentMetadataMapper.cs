@@ -28,7 +28,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
             ContentTypeInstance.DocumentSubject = ac322Document.Title;
             ContentTypeInstance.GroupIdentification = ac322Document.SubmittedTo().Name;
             ContentTypeInstance.OriginalLanguage = "English";
-            ContentTypeInstance.SignatureBlock = " ";
+            ContentTypeInstance.SignatureBlock = "Insert signature here...";
             ContentTypeInstance.SignatureHeader = "Note by the Secretary";
             ContentTypeInstance.Ac322DocumentType = EnumHelper.GetValueDisplayName<Ac322DocumentSubType>(ac322Document.SubType);
         }
