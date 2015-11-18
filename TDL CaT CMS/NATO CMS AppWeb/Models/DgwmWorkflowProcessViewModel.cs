@@ -61,5 +61,10 @@ namespace Nato.Cms.App.Web.Models
         public int? SelectReviewerId { get; set; }
 
         public string Decision { get; set; }
+
+        /// <summary>
+        /// User that is currently logged into the system
+        /// </summary>
+        public User CurrentUser { get; set; }
     }
 }

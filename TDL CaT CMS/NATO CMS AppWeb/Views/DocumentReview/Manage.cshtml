@@ -92,7 +92,7 @@
                     <label for="comment" class="control-label">
                         @Html.DisplayNameFor(model => model.Comment):
                     </label>
-                    @Html.TextAreaFor(model => model.Comment, new { @class = "commentInput" })
+                    @Html.TextAreaFor(model => model.Comment, new { @class = "commentInput", autofocus = "" })
 
                 </div>
             </div>
@@ -150,8 +150,6 @@
                 ReviewLines: '@Model.ReviewLines'
             };
 
-            console.log(data);
-
             $.ajax({
                 type: "POST",
                 url: '@Url.Action("Vote","DocumentReview")',
@@ -180,6 +178,10 @@
             })
         });
 
+        $('#addComment').on('hidden.bs.modal', function () {
+            $('#addCommentBody').empty();
+        })
+
         $('.RemoveComment').on("click", function (event) {
             $(this).attr("disabled", true);
             event.preventDefault();
@@ -188,7 +190,8 @@
 
             var data = {
                 __RequestVerificationToken: token,
-                id: $(this).data("comment-id")
+                id: $(this).data("comment-id"),
+                userId: '@Model.CurrentUser.Id'
             };
 
             $.ajax({

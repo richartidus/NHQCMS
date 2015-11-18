@@ -1,3 +1,4 @@
+using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Enums;
 using System;
@@ -67,5 +68,10 @@ namespace Nato.Cms.App.Web.Models
         /// Comments against a review line
         /// </summary>
         public List<DgwmWorkflowComment> Comments { get; set; }
+
+        /// <summary>
+        /// Stores the current logged in user
+        /// </summary>
+        public User CurrentUser { get; set; }
     }
 }

@@ -58,7 +58,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Manage(int id)
         {
-            ActionResult returnResult;    
+            ActionResult returnResult;
             try
             {
                 var workflowProcess = GetWorkflowProcess(id);
@@ -95,8 +95,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-
-
                 var document = GetRepository<ImsDocument>().Get(id);
                 var workflow = GetWorkflowFromDocument(document.Id);
                 if (workflow == null)
@@ -176,8 +174,8 @@ namespace Nato.Cms.App.Web.Controllers
                 case DgwmWorkflowState.UnderReview:
                     actionResult = RedirectToAction("Manage", new { @id = workflowprocess.Workflow.Id });
                     break;
-                    case DgwmWorkflowState.Closed:
-                    actionResult = RedirectToAction("Manage", new {@id = workflowprocess.Workflow.Id});
+                case DgwmWorkflowState.Closed:
+                    actionResult = RedirectToAction("Manage", new { @id = workflowprocess.Workflow.Id });
                     break;
             }
 
@@ -408,9 +406,14 @@ namespace Nato.Cms.App.Web.Controllers
 
             var reviewLines = new List<int>();
             if (model.State == DgwmWorkflowState.ConfirmingLines)
+            {
                 foreach (var line in model.ReviewLines)
+                {
                     reviewLines.Add(line.ReviewLineID);
+                }
+            }
             else
+            {
                 if (model.IsActiveReviewer)
                 {
                     var currentReviewLine =
@@ -427,6 +430,14 @@ namespace Nato.Cms.App.Web.Controllers
                         }
                     }
                 }
+            }
+
+            foreach (var line in model.ReviewLines)
+            {
+                line.CurrentUser = GetCurrentUser().CmsUser;
+            }
+
+            model.CurrentUser = GetCurrentUser().CmsUser;
 
             return reviewLines;
         }
@@ -544,8 +555,12 @@ namespace Nato.Cms.App.Web.Controllers
             reviewLine.Comments.Add(comment);
             var workFlow = GetRepository<DgwmWorkflow>().Get(w => w.ReviewerLines.Any(r => r.Id == reviewLine.Id)).FirstOrDefault();
 
-            if (!string.IsNullOrEmpty(viewModel.Comment) && reviewLine.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
+            if (!string.IsNullOrEmpty(viewModel.Comment)
+                && reviewLine.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing
+                && reviewLine.Reviewer.Id == GetCurrentUser().CmsUser.Id)
+            {
                 GetRepository<DgwmWorkflowReviewLine>().Save(reviewLine);
+            }
 
             return RedirectToAction("Manage", "DocumentReview", new { Id = workFlow.Id });
         }
@@ -554,12 +569,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// Remove a comment from the review line.
         /// </summary>
         /// <param name="id">Id of the comment to remove</param>
+        /// <param name="userId">Id of the user making the request to delete the comment (users can only delete their own comments)</param>
         /// <returns>back to the manage screen that the user was on</returns>
         [ValidateAntiForgeryToken]
-        public void RemoveComment(int id)
+        public void RemoveComment(int id, int userId)
         {
             var reviewLine = GetRepository<DgwmWorkflowReviewLine>().Get(r => r.Comments.Where(c => c.Id == id).Any()).FirstOrDefault();
-            if (reviewLine.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
+            if (GetCurrentUser().CmsUser.Id == userId)
             {
                 var comment = reviewLine.Comments.Where(c => c.Id == id).FirstOrDefault();
                 if (comment != null)

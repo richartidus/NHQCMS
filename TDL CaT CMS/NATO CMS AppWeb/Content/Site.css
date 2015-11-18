@@ -464,4 +464,5 @@ input[type="checkbox"].input-validation-error {
 .commentBox {
     width: 100%;
     margin: 0 auto;
+    margin-bottom: 3px;
 }
