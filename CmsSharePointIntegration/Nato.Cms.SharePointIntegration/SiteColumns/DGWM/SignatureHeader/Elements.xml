@@ -6,6 +6,7 @@
        DisplayName="Signature Header"
        Type="Text"
        Required="TRUE"
-       Group="NATO CMS Columns - DGWM">
+       Group="NATO CMS Columns - DGWM"
+       SourceID="http://schemas.microsoft.com/sharepoint/v3">
   </Field>
 </Elements>
