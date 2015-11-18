@@ -885,6 +885,7 @@
     <Compile Include="ModelMapping\ChangeProposalGroupMapping.cs" />
     <Compile Include="ModelMapping\GlobalPermissionMap.cs" />
     <Compile Include="ModelMapping\ImsDocumentMap.cs" />
+    <Compile Include="ModelMapping\ImsHeaderLogoMap.cs" />
     <Compile Include="ModelMapping\PaperMap.cs" />
     <Compile Include="ModelMapping\HomeGroupModelMap.cs" />
     <Compile Include="ModelMapping\HomePageLinkMap.cs" />
