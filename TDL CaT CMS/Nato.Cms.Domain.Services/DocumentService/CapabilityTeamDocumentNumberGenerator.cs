@@ -1,0 +1,53 @@
+using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Models.Domain;
+
+namespace Nato.Cms.Domain.Services.DocumentService
+{
+
+    /// <summary>
+    /// Generates document numbers for document types submitted to capability teams
+    /// </summary>
+    public abstract class CapabilityTeamDocumentNumberGenerator
+    {
+        /// <summary>
+        /// Meeting the document will be submitted to
+        /// </summary>
+        public Meeting Meeting { get; set; }
+
+        /// <summary>
+        /// Originator of the document
+        /// </summary>
+        public DocumentOwner Originator { get; set; }
+
+        /// <summary>
+        /// Data store to use for queries
+        /// </summary>
+        private readonly UnitOfWork m_unitOfWork;
+
+        /// <summary>
+        /// Generates document numbers for document types submitted to capability teams
+        /// </summary>
+        /// <param name="unitOfWork">unit of work to be used by the generator</param>
+        protected CapabilityTeamDocumentNumberGenerator(UnitOfWork unitOfWork)
+        {
+            m_unitOfWork = unitOfWork;
+        }
+
+        /// <summary>
+        /// Gets a repository for requested type
+        /// </summary>
+        /// <typeparam name="TEntity">Database entity for document type</typeparam>
+        /// <returns>Repository</returns>
+        protected GenericRepository<TEntity> GetRepository<TEntity>() where TEntity : DataStoreEntityBase
+        {
+            return m_unitOfWork.GetRepository<TEntity>();
+        }
+
+        /// <summary>
+        /// Gets document number
+        /// </summary>
+        /// <returns></returns>
+        public abstract string GetNumber();
+    }
+}

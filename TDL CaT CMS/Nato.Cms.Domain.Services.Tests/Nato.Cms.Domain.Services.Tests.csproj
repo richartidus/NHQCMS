@@ -74,7 +74,6 @@
     <Compile Include="DocumentsServiceTests.cs" />
     <Compile Include="MockModels\SystemUserModels.cs" />
     <Compile Include="MvcUrlServiceTests.cs" />
-    <Compile Include="PermissionService\RevisionPermissionService_Tests.cs" />
     <Compile Include="PermissionService\PermissionChecker_Tests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
