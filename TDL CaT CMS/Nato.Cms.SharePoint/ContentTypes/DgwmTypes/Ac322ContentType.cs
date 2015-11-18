@@ -70,6 +70,14 @@ namespace Nato.Cms.SharePoint.ContentTypes.DgwmTypes
         }
 
         /// <summary>
+        /// The type of AC/322 document.
+        /// </summary>
+        public string Ac322DocumentType
+        {
+            set { ListItemAllFields["Ac322DocumentType"] = value; }
+        }
+
+        /// <summary>
         /// Content type for a file that is a revision of an AC/322 document within SharePoint.
         /// </summary>
         /// <param name="sharePointFile">The File within SharePoint that uses the content type.</param>

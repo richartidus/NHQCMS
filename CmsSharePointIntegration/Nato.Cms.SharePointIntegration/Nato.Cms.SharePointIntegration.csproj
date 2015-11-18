@@ -126,6 +126,9 @@
     <None Include="EventReceivers\PublishedDocumentToPdfEventReceiver\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{95b5d76f-6631-4c61-9e5e-52c9283862c9}</SharePointProjectItemId>
     </None>
+    <None Include="SiteColumns\DGWM\Ac322DocumentType\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{5f31c964-5283-4396-83a5-baf780d081a6}</SharePointProjectItemId>
+    </None>
     <None Include="SiteColumns\DGWM\ActionOfficerName\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{99e969b6-34cf-41fa-b9be-bdf1b77a5e95}</SharePointProjectItemId>
     </None>
@@ -267,6 +270,7 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="EventReceivers\PublishedDocumentToPdfEventReceiver\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\Ac322DocumentType\Elements.xml" />
     <Content Include="SiteColumns\DGWM\ActionOfficerName\Elements.xml" />
     <Content Include="SiteColumns\DGWM\Addressee\Elements.xml" />
     <Content Include="SiteColumns\ConfigurationItemVersion\Elements.xml" />
