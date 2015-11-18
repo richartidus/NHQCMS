@@ -10,6 +10,34 @@ namespace Nato.Cms.SharePointIntegration.EventReceivers.PublishedDocumentToPdfEv
     public class PublishedDocumentToPdfEventReceiver : SPItemEventReceiver
     {
         /// <summary>
+        /// Properties containing metadata to copy from original file to PDF converted files.
+        /// </summary>
+        private static readonly string[] CMS_CONTENT_TYPE_PROPERTIES = new string[]
+        {
+            //Base SP properties
+            "vti_title",                 "ContentTypeId",
+
+            //Capability team properties
+            "DocumentGroup",             "Classification",
+            "NatoEffectiveDate",         "DocumentDate",
+            "Originator",                "Meeting",
+            "ConfigurationItemVersion",  "DocumentNumber",
+            "Releasability",             "NationalCode",
+            "CoordinatedImplementation", "Revision",
+                
+            //DGWM properties
+            "ActionOfficerName",         "Addressee",
+            "CopyTo",                    "DocumentAnnexes",
+            "DocumentAttachments",       "DocumentEnclosures",
+            "DocumentFrom",              "DocumentNumbers",
+            "DocumentReferences",        "DocumentSubject",
+            "DocumentTo",                "DowngradeInstructions",
+            "GroupIdentification",       "OriginalLanguage",
+            "SignatureBlock",            "SignatureHeader",
+            "SilenceProcedure",          "Ac322DocumentType"
+        };
+
+        /// <summary>
         /// Called when an item has been added to a Published Revisions library.
         /// </summary>
         public override void ItemAdded(SPItemEventProperties eventProperties)
@@ -39,38 +67,16 @@ namespace Nato.Cms.SharePointIntegration.EventReceivers.PublishedDocumentToPdfEv
         /// <param name="destinationFile">File to copy properties to.</param>
         private void CopyCmsProperties(SPFile sourceFile, SPFile destinationFile)
         {
-            var propertiesToCopy = new string[]
-            {
-                //Base SP properties
-                "vti_title",                 "ContentTypeId",
-
-                //Capability team properties
-                "DocumentGroup",             "Classification",
-                "NatoEffectiveDate",         "DocumentDate",
-                "Originator",                "Meeting",
-                "ConfigurationItemVersion",  "DocumentNumber",
-                "Releasability",             "NationalCode",
-                "CoordinatedImplementation", "Revision",
-                
-                //DGWM properties
-                "ActionOfficerName",         "Addressee",
-                "CopyTo",                    "DocumentAnnexes",
-                "DocumentAttachments",       "DocumentEnclosures",
-                "DocumentFrom",              "DocumentNumbers",
-                "DocumentReferences",        "DocumentSubject",
-                "DocumentTo",                "DowngradeInstructions",
-                "GroupIdentification",       "OriginalLanguage",
-                "SignatureBlock",            "SignatureHeader",
-                "SilenceProcedure"
-            };
-
-            foreach (var property in propertiesToCopy)
+            foreach (var property in CMS_CONTENT_TYPE_PROPERTIES)
             {
                 try
                 {
                     CopyProperty(sourceFile, destinationFile, property);
                 }
-                catch (MissingPropertyException) { }
+                catch (MissingPropertyException)
+                {
+                    //Content types do not have every property, so this is expected.
+                }
             }
 
             destinationFile.Update();
