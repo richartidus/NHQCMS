@@ -8,13 +8,17 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers;
 using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using CmsUser = Nato.Cms.Models.Domain.User;
+using Document = Nato.Cms.Models.Domain.Document;
 using File = Nato.Cms.Models.Domain.File;
 using Group = Nato.Cms.Models.Domain.Group;
 
@@ -205,7 +209,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 documentOwnerWeb.GetList(string.Format("{0}/{1}", documentOwnerWeb.ServerRelativeUrl,
                     libraryUrl));
 
-            m_context.Load(libraryList,list=>list.RootFolder.Files);
+            m_context.Load(libraryList, list => list.RootFolder.Files);
             m_context.ExecuteQuery();
 
             return libraryList.RootFolder.Files;
@@ -223,6 +227,51 @@ namespace Nato.Cms.Domain.Services.DocumentService
             if (!FileIsCheckedOutToUser(file, userDiscarding))
             {
                 throw new UnauthorizedAccessException("File is not checked out to the user attempting to discard the check out.");
+            }
+
+            file.UndoCheckOut();
+            m_context.ExecuteQuery();
+        }
+
+        private bool IsCollaboratorOriginator(Revision revision, SystemUser systemUser)
+        {
+            var returnValue = false;
+            if (revision.ActiveCollaboration != null)
+            {
+                if (revision.Document is CapabilityTeamDocument)
+                {
+                    if (systemUser.IsActiveInGroup(revision.Document.SubmittedTo())
+                    && systemUser.ParticipatingEntity.Id == revision.Document.Originator.Id)
+                    {
+                        returnValue = true;
+                    }
+                }
+                else if (revision.Document is ImsDocument)
+                {
+                    var imsDocument = revision.Document as ImsDocument;
+                    returnValue = imsDocument.OriginatingUser.Equals(systemUser.CmsUser);
+                }
+            }
+            return returnValue;
+        }
+
+        /// <summary>
+        /// Disgard the checkout without, discarding any changes made by others
+        /// </summary>
+        /// <param name="document"></param>
+        /// <param name="discardingUser"></param>
+        public void ForceDiscardCheckout(Document document, SystemUser discardingUser)
+        {
+            var revision = GetDraftRevision(document);
+            var file = GetDraftRevisionFile(revision);
+
+            m_context.Load(file);
+            m_context.ExecuteQuery();
+            m_logger.Trace("Discarding checkout on file: " + file.ServerRelativeUrl);
+
+            if (!IsCollaboratorOriginator(revision, discardingUser))
+            {
+                throw new UnauthorizedAccessException("User is not a collaboration originator.");
             }
 
             file.UndoCheckOut();
@@ -266,7 +315,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var revision = GetDraftRevision(document);
 
-            var documentPermissionService = new DocumentPermissionService(m_permissionChecker, user);
+            var documentPermissionFactory = new DocumentPermissionServiceFactory(m_unitOfWork,m_permissionChecker, user);
+            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(document);
 
             if (!documentPermissionService.CanEditDraft(document))
             {
@@ -442,29 +492,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = fileStream };
             file.SaveBinary(fileSaveInformation);
 
-            var fields = file.ListItemAllFields;
-            fields["ContentTypeId"] = draftRevision.Document.SharePointContentType.GetId();
-            fields["Classification"] = draftRevision.Classification.Name;
-            if (!string.Equals(draftRevision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
-            {
-                fields["Releasability"] = string.Format("Releasable to {0}", draftRevision.Releasability.DisplayName);
-            }
-            fields["DocumentDate"] = DateTime.Now.ToString("u");
-            fields["DocumentNumber"] = draftRevision.DocumentNumberForRevision;
-            fields["Meeting"] = draftRevision.Meeting.Number;
-            fields["Revision"] = draftRevision.RevisionNumber;
-            fields["Originator"] = draftRevision.Document.Originator.Abbreviation;
-            fields["DocumentGroup"] = draftRevision.Meeting.Group.DocumentPrefix;
-            fields["Title"] = draftRevision.Document.Title;
-
-            var changeProposal = draftRevision.Document as ChangeProposal;
-            if (changeProposal != null)
-            {
-                fields["ConfigurationItemVersion"] = changeProposal.ConfigurationItem.Name;
-                fields["CoordinatedImplementation"] = changeProposal.CoordinatedImplementationRequired.ToString().ToLower();
-            }
-
-            fields.Update();
+            var metadataMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(draftRevision.Document.Type, file);
+            metadataMapper.UpdateMetadata(draftRevision);
 
             m_context.Load(file, f => f.CheckOutType);
             m_context.ExecuteQuery();
@@ -478,8 +507,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         public Stream GetDraftStream(Revision draftRevision, SystemUser userRequesting)
         {
-            var documentPermissionService = new RevisionPermissionService(draftRevision, userRequesting);
-            documentPermissionService.CheckUserCanView();
+            var documentPermissionFactory = new DocumentPermissionServiceFactory(m_unitOfWork,m_permissionChecker, userRequesting);
+            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(draftRevision.Document);
+            documentPermissionService.CanViewDraft(draftRevision.Document);
 
             var file = GetDraftRevisionFile(draftRevision);
 
@@ -499,8 +529,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <exception cref="BasePermissionException">Thrown if requesting user does not have permission to access the file.</exception>
         public Stream GetRevisionStream(Revision revision, SystemUser userRequesting)
         {
-            var documentPermissionService = new RevisionPermissionService(revision, userRequesting);
-            documentPermissionService.CheckUserCanView();
+            var documentPermissionFactory = new DocumentPermissionServiceFactory(m_unitOfWork,m_permissionChecker, userRequesting);
+            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(revision.Document);
+            documentPermissionService.HasDocumentPermission(revision.Document, Permission.DocumentsViewPublishedDocuments);
 
             var file = GetPublishedRevisionFile(revision);
 
@@ -549,31 +580,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 publishedFile = VerifyPdfConversion(draftRevision, publishedFile);
             }
 
-            var publishedFileFields = publishedFile.ListItemAllFields;
-
-            publishedFileFields["ContentTypeId"] = draftRevision.Document.SharePointContentType.GetId();
-            publishedFileFields["Classification"] = draftRevision.Classification.Name;
-            if (!string.Equals(draftRevision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
-            {
-                publishedFileFields["Releasability"] = string.Format("Releasable to {0}", draftRevision.Releasability.DisplayName);
-            }
-            publishedFileFields["DocumentDate"] = DateTime.Now.ToString("u");
-            publishedFileFields["DocumentNumber"] = draftRevision.DocumentNumberForRevision;
-            publishedFileFields["Meeting"] = draftRevision.Meeting.Number;
-            publishedFileFields["Revision"] = draftRevision.RevisionNumber;
-            publishedFileFields["Originator"] = draftRevision.Document.Originator.Abbreviation;
-            publishedFileFields["DocumentGroup"] = draftRevision.Meeting.Group.DocumentPrefix;
-            publishedFileFields["Title"] = draftRevision.Document.Title;
-
-            var changeProposal = draftRevision.Document as ChangeProposal;
-            if (changeProposal != null)
-            {
-                publishedFileFields["ConfigurationItemVersion"] = changeProposal.ConfigurationItem.Name;
-                publishedFileFields["CoordinatedImplementation"] = changeProposal.CoordinatedImplementationRequired.ToString().ToLower();
-            }
-
-            publishedFileFields.Update();
-            m_context.ExecuteQuery();
+            var metadataMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(draftRevision.Document.Type, publishedFile);
+            metadataMapper.UpdateMetadata(draftRevision);
 
             return publishedFile;
         }

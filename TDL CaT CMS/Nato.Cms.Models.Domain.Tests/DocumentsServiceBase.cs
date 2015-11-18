@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Logging;
@@ -62,8 +63,12 @@ namespace Nato.Cms.Models.Domain.Tests
         protected void SetUpRevision()
         {
             var revisionMock = RevisionModels.GetValidRevisionMock();
+
+            var paper = new Paper("TDL-GBR-M13-IP03", null, null, 1) { Title = "Wind and the Willows" };
+            paper.Revisions.Add(revisionMock.Object);
+
             revisionMock.Setup(r => r.Document)
-                .Returns(new Paper("TDL-GBR-M13-IP03", null, null, 1) { Title = "Wind and the Willows" });
+                .Returns(paper);
             Revision = revisionMock.Object;
             Revision.SetToDraft();
         }
@@ -102,14 +107,27 @@ namespace Nato.Cms.Models.Domain.Tests
             unitOfWorkMock.Setup(unitOfWork => unitOfWork.GetRepository<DocumentCollaboration>())
                 .Returns(MockDocumentCollaborationRepository.Object);
 
+            unitOfWorkMock.Setup(repo => repo.GetRepository<User>().Get(It.IsAny<Expression<Func<User, bool>>>(), false))
+                .Returns(new List<User> { new User(8) { SuperUser = true } });
+
+            unitOfWorkMock.Setup(
+                repo => repo.GetRepository<Account>().Get(It.IsAny<Expression<Func<Account, bool>>>(), false))
+                .Returns(new List<Account>
+                {
+                    new Account() {Group = new CapabilityTeam("Test CT"), User = new User(8) {SuperUser = true}}
+                });
+
             MockNotificationService = new Mock<INotificationService>();
 
             MockNotificationService.Setup(
-                service => service.SendNotification(It.IsAny<User>(), It.IsAny<Group>(), It.IsAny<Notification.Categories>(),
-                    It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()));
+                service =>
+                    service.SendNotification(It.IsAny<User>(), It.IsAny<Group>(), It.IsAny<Notification.Categories>(),
+                        It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()));
 
             var mockLogger = new Mock<ILogger>();
-            DocumentsService = new DocumentsService(unitOfWorkMock.Object, MockNotificationService.Object, mockLogger.Object);
+
+            DocumentsService = new DocumentsService(unitOfWorkMock.Object, MockNotificationService.Object,
+                mockLogger.Object);
         }
 
         /// <summary>
@@ -124,7 +142,9 @@ namespace Nato.Cms.Models.Domain.Tests
             return new Collaborator(new User(id)
             {
                 FirstName = firstName,
-                LastName = surname
+                LastName = surname,
+                NatoRankTitle = new NatoRankTitle("Mr"),
+                Nationality = new Nation("United Kingdom")
             }, right);
         }
 
@@ -137,11 +157,12 @@ namespace Nato.Cms.Models.Domain.Tests
             var classification = new Classification("Test Classification", true);
             var releasability = new Releasability("Test Releasability");
             var group = new CapabilityTeam("Test Group");
-            var document = new ChangeProposal(It.IsAny<string>(), It.IsAny<DocumentOwner>(), It.IsAny<ConfigurationItem>(), It.IsAny<int>(), It.IsAny<CapabilityTeamDocumentType>());
+            var document = new ChangeProposal(It.IsAny<string>(), It.IsAny<DocumentOwner>(), It.IsAny<ConfigurationItem>(), It.IsAny<int>(), It.IsAny<CapabilityTeamDocumentType>(), 1234);
             var revision = new Revision(It.IsAny<int>(),
                                  new Meeting(It.IsAny<int>(),
                                  new DateTime(2015, 1, 2),
                                  new DateTime(2015, 3, 4), group), classification, releasability, document);
+            document.Revisions.Add(revision);
 
             revision.SetToUnderCollaboration();
 

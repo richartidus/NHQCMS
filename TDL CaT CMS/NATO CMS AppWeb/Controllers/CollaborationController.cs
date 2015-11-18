@@ -1,10 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Security;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Filters;
-using Nato.Cms.App.Web.Filters.Authorization;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -13,8 +11,12 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Models.Domain;
+using User = Nato.Cms.Models.Domain.User;
 using ILogger = Nato.Cms.Common.Logging.ILogger;
+using Nato.Cms.Domain.Services.UserService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -34,9 +36,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the document</param>
         /// <returns>View for starting collaboration</returns>
         [HttpGet]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult Start(int id)
-        {                     
+        {
+            RequireUserCanStartCollaboration(id);
+
             var viewModel = new StartCollaborationViewModel()
             {
                 DocumentId = id,
@@ -53,7 +56,9 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Start(StartCollaborationViewModel model)
-        {                                    
+        {
+            RequireUserCanStartCollaboration(model.DocumentId);
+
             ActionResult returnAction = PartialView("_StartCollaborationModalBody", model);
 
             if (ModelState.IsValid)
@@ -68,8 +73,8 @@ namespace Nato.Cms.App.Web.Controllers
                         try
                         {
                             DocumentsService.StartCollaboration(model.EndDate, document.GetUnpublishedRevision(),
-                                ConvertCollaboratorViewModels(model.Collaborators));
-                            returnAction = Json(new {success = true});
+                                ConvertCollaboratorViewModels(model.Collaborators), GetCurrentUser());
+                            returnAction = Json(new { success = true });
                         }
                         catch (Exception ex)
                         {
@@ -94,16 +99,29 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Query method that determines if current user can start a collaboration phase on a document
+        /// Query method that determines if current user can perform collaboration on a document
         /// </summary>
         /// <param name="document"></param>
         /// <returns></returns>
         protected bool CanCurrentUserStartCollaborationOnDocument(Document document)
         {
             var currentUser = GetCurrentUser();
-            return currentUser.CanCollaborateOnDocument(document);
+            return currentUser.CanStartCollaborationOnDocument(document);
         }
 
+        /// <summary>
+        /// Requires that the current user can collaborate on a document.
+        /// </summary>
+        /// <param name="documentId">The database ID of the document to perform a collaboration action on.</param>
+        private void RequireUserCanStartCollaboration(int documentId)
+        {
+            var document = GetRepository<Document>().Get(documentId);
+
+            if (!CanCurrentUserStartCollaborationOnDocument(document))
+            {
+                throw new MissingPermissionException("User does not have permission to start collaboration on the document.");
+            }
+        }
 
         /// <summary>
         /// Converts the provided collaborator view models into a corresponding collaborator domain object
@@ -131,11 +149,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork">Primary controller repository</param>
         /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
         /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
-        public CollaborationController(ILogger logger, UnitOfWork unitOfWork,INotificationService notificationService, IMembershipService membershipService,
+        public CollaborationController(ILogger logger, UnitOfWork unitOfWork, INotificationService notificationService, IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
-            DocumentsService = new DocumentsService(unitOfWork,notificationService,logger);
+            DocumentsService = new DocumentsService(unitOfWork, notificationService, logger);
         }
 
         /// <summary>
@@ -146,15 +164,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="searchText">Text to search for</param>
         /// <returns>Results of the search</returns>
         [HttpPost]
-        [RequireUserInGroup("documentId", GroupIdSource.DocumentId)]
         public JsonResult SearchForCollaborator(int documentId, string searchText)
         {
-            var revision = GetRepository<Document>().Get(documentId)
-                .GetUnpublishedRevision();
+            RequireUserCanStartCollaboration(documentId);
+
+            var revision = GetRepository<Document>().Get(documentId).GetUnpublishedRevision();
 
 
             var eligibleUsers = GetEligibleUsers(revision, searchText);
-    
+
             var collaborators = eligibleUsers
                         .Select(u => new
                         {
@@ -175,14 +193,65 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="searchText"></param>
         /// <returns></returns>
         private IEnumerable<User> GetEligibleUsers(Revision revision, string searchText)
-        {           
+        {
+            var elgiblieUsers = default(IEnumerable<User>);
+
+            if (revision.Document is CapabilityTeamDocument)
+            {
+                elgiblieUsers = GetEligibleUsersForCapabilityTeamDocument(revision, searchText);
+            }
+            else if (revision.Document is ImsDocument)
+            {
+                elgiblieUsers = GetEligibleUsersForImsDocument(revision, searchText);
+            }
+            else
+            {
+                throw new NotImplementedException(
+                    string.Format("Cannot get eligible users for document type {0}.", revision.Document.GetType()));
+            }
+
+            return elgiblieUsers;
+        }
+
+        /// <summary>
+        /// Returns a list of user who have the right accessibility access for a capability team document.
+        /// Will also filter out users who are from the same participating entity who have access to the group already
+        /// </summary>
+        /// <param name="revision">The revision to get users for.</param>
+        /// <param name="searchText">The search term to use when finding users.</param>
+        /// <returns>List of matching users.</returns>
+        private IEnumerable<User> GetEligibleUsersForCapabilityTeamDocument(Revision revision, string searchText)
+        {
             var elgiblieUsers = GetRepository<User>().GetAllActiveUsers()
                 .Where(u =>
                     string.Format("{0} {1}", u.FirstName, u.LastName).ToLower().Contains(searchText.ToLower())) //filter out users whose name don't match
                 .Where(u => revision.Releasability.Communities.Contains(u.Nationality.Community) ||
                             revision.Releasability.Nations.Contains(u.Nationality))  //filter out users whose nations community prevents them from seeing the document based on releasability
-                 .Where(u=>!u.GetParticipatingEntity().Equals(revision.Document.Originator)
-                 ||u.Accounts.Count(a=>a.Group.Id == revision.Meeting.Group.Id) ==0); //filter out users who would already be able to collaborate (they are from same nation and in the group)
+                 .Where(u => !u.GetParticipatingEntity().Equals(revision.Document.Originator)
+                 || u.Accounts.Count(a => a.Group.Id == revision.Meeting.Group.Id) == 0); //filter out users who would already be able to collaborate (they are from same nation and in the group)
+
+            return elgiblieUsers;
+        }
+
+        /// <summary>
+        /// Returns a list of user who have the right accessibility access for an IMS document.
+        /// </summary>
+        /// <param name="revision">The revision to get users for.</param>
+        /// <param name="searchText">The search term to use when finding users.</param>
+        /// <returns>List of matching users.</returns>
+        private IEnumerable<User> GetEligibleUsersForImsDocument(Revision revision, string searchText)
+        {
+            var elgiblieUsers = GetRepository<User>().GetAllActiveUsers()
+                .Where(user =>
+                    //Filter out users whose name don't match.
+                    string.Format("{0} {1}", user.FirstName, user.LastName).ToLower().Contains(searchText.ToLower()))
+                .Where(user =>
+                    //Filter out users whose nations community prevents them from seeing the document based on releasability.
+                    revision.Releasability.Communities.Contains(user.Nationality.Community) ||
+                    revision.Releasability.Nations.Contains(user.Nationality))
+                .Where(user =>
+                    //Filter out the current user.
+                    user.Id != GetCurrentUser().CmsUser.Id);
 
             return elgiblieUsers;
         }
@@ -230,10 +299,167 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
+                    DocumentsService.AlertSuperUsersOfFailure();
+                    Logger.LogUnhandledException(exception);
+                }
+                catch { } // If the logging fails, silently fail
+
+            }
+        }
+
+        /// <summary>
+        /// Produces a modal to confirm user wants to stop the collaboration
+        /// </summary>
+        /// <param name="id">Id of the document to stop collaboration on</param>
+        /// <returns>View for stopping collaboration</returns>
+        public ActionResult ConfirmStopModal(int id)
+        {
+            RequireUserCanStartCollaboration(id);
+
+            var document = GetRepository<Document>().Get(id);
+            var revision = document.GetUnpublishedRevision();
+
+            var result = default(PartialViewResult);
+
+            var viewModel = new StopCollaborationViewModel()
+            {
+                DocumentId = document.Id
+            };
+
+
+            if (IsRevisionCheckedOut(revision))
+            {
+                result = PartialView("_StopCollaborationRevisionCheckedOutModal", viewModel);
+            }
+            else
+            {
+                result = PartialView("_StopCollaborationRevisionNotCheckedOutModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Stops the collaboration and produces an appropriate action result
+        /// </summary>
+        /// <param name="id">Document Id</param>
+        public RedirectToRouteResult Stop(int id)
+        {
+            RequireUserCanStartCollaboration(id);
+
+            try
+            {
+                var document = GetRepository<Document>().Get(id);
+                if (IsRevisionCheckedOut(document.GetUnpublishedRevision()))
+                    DiscardCheckout(document);
+                StopCollaboration(document);
+            }
+            catch (NullReferenceException exception)
+            {
+                try
+                {
                     Logger.LogUnhandledException(exception);
                 }
                 catch { } // If the logging fails, silently fail
             }
+
+            return RedirectToAction("Document", "Documents", new { id });
         }
+
+        /// <summary>
+        /// Send a message to all collaborators notifying them that the originator wishes to end collaboration
+        /// </summary>
+        /// <param name="id">Document Id</param>
+        public RedirectToRouteResult NotifyOfIntentionToStop(int id)
+        {
+            RequireUserCanStartCollaboration(id);
+
+            try
+            {
+                var document = GetRepository<Document>().Get(id);
+                NotifyIntensionToStopCollabotation(document);
+            }
+            catch (NullReferenceException exception)
+            {
+                try
+                {
+                    Logger.LogUnhandledException(exception);
+                }
+                catch { } // If the logging fails, silently fail
+            }
+
+            return RedirectToAction("Document", "Documents", new { id });
+        }
+
+        /// <summary>
+        /// Given a document, discard any checkout.
+        /// </summary>
+        /// <param name="document">The document to discard checkout for.</param>
+        private void DiscardCheckout(Document document)
+        {
+            var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
+            documentSharePointConnector.ForceDiscardCheckout(document, GetCurrentUser());
+        }
+
+        /// <summary>
+        /// Stop collaboration on a document
+        /// </summary>
+        /// <param name="document"></param>
+        private void StopCollaboration(Document document)
+        {
+            var documentCollaborations = DocumentCollaborations(document);
+
+            foreach (var documentCollaboration in documentCollaborations)
+            {
+                DocumentsService.EndCollaboration(documentCollaboration, CollaborationChangeReason.OriginatorStoppedCollaboration);
+            }
+        }
+
+        /// <summary>
+        /// Notify all collaborators that the originator wishes to stop collaboration
+        /// </summary>
+        /// <param name="document"></param>
+        private void NotifyIntensionToStopCollabotation(Document document)
+        {
+            var documentCollaborations = DocumentCollaborations(document);
+
+            var sharePointContext = GetSharePointContext();
+            var documentLoader = new DocumentLoader(sharePointContext, UnitOfWork, Logger);
+
+            foreach (var documentCollaboration in documentCollaborations)
+            {
+                var sharePointFile = documentLoader.GetRevisionSharePointFile(documentCollaboration.Revision);
+                sharePointContext.Load(sharePointFile, file => file.CheckedOutByUser);
+                sharePointContext.ExecuteQuery();
+                var systemUser = SystemUser.GetUserBySharePointUser(sharePointFile.CheckedOutByUser, MembershipService,
+                    ProfileService, UnitOfWork, Logger);
+
+                DocumentsService.NotifyIntensionToStopCollabotation(documentCollaboration, CollaborationChangeReason.OriginatorWantsToStopCollaboration, systemUser.CmsUser);
+            }
+        }
+
+        /// <summary>
+        ///  Get all revisions where status is under collaborations, take all collaborations for these revisions
+        /// </summary>
+        private IEnumerable<DocumentCollaboration> DocumentCollaborations(Document document)
+        {
+            var documentCollaborations = document.Revisions
+                .Where(r => r.Status == RevisionStatus.UnderCollaboration)
+                .SelectMany(r => r.Collaborations.Where(c => c.EndDate == null));
+            return documentCollaborations;
+        }
+
+        /// <summary>
+        /// Determines whether a supplied revision is checked out in SharePoint
+        /// </summary>
+        /// <param name="revision">Revision make check on</param>
+        /// <returns></returns>
+        private bool IsRevisionCheckedOut(Revision revision)
+        {
+            var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork, Logger);
+            var sharePointFile = documentLoader.GetRevisionSharePointFile(revision);
+            return sharePointFile.CheckOutType != CheckOutType.None;
+        }
+
     }
 }

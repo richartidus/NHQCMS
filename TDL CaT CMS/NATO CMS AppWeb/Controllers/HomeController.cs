@@ -33,6 +33,24 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<HomeGroupModel>().Save(homeModel);
             }
             var viewModel = HomeViewHelper.ConvertToViewModel(homeModel);
+
+            var documentsAsCollaborator = GetRepository<DocumentCollaboration>().Get(c => c.EndDate == null)
+                .Where(dc => dc.Collaborators.Any(c => c.User.Email == GetCurrentUser().Email))
+                .ToList();
+
+            var documentsAsOriginator = GetRepository<DocumentCollaboration>().Get(c => c.EndDate == null)
+                .Where(c => c.OriginatorUser.Email == GetCurrentUser().Email)
+                .ToList();
+
+            var collaborationViewModel = new MyCollaborationViewModel
+            {
+                DocumentsAsCollaborators = documentsAsCollaborator,
+                DocumentsAsOriginators = documentsAsOriginator,
+                UsersEmail = GetCurrentUser().Email
+            };
+
+            viewModel.CollaborationsViewModel = collaborationViewModel;
+
             return View(viewModel);
         }
 
@@ -67,7 +85,6 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireSuperUser]
         public ActionResult Edit(HomeGroupViewModel model)
         {
-            var homeGroupRepo = GetRepository<HomeGroupModel>();
             var homeLinksRepo = GetRepository<HomeGroupLinkModel>();
             if (ModelState.IsValid)
             {

@@ -747,10 +747,18 @@
     <Compile Include="Migrations\201510151534189_AddEndDateToDocumentCollaboration.Designer.cs">
       <DependentUpon>201510151534189_AddEndDateToDocumentCollaboration.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201510281358527_AddGroupLogoLocationToGroup.cs" />
+    <Compile Include="Migrations\201510281358527_AddGroupLogoLocationToGroup.Designer.cs">
+      <DependentUpon>201510281358527_AddGroupLogoLocationToGroup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201510270949577_AddUserWhoStartedCollaborationToDocumentCollaboration.cs" />
+    <Compile Include="Migrations\201510270949577_AddUserWhoStartedCollaborationToDocumentCollaboration.Designer.cs">
+      <DependentUpon>201510270949577_AddUserWhoStartedCollaborationToDocumentCollaboration.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201511021443219_IntroductionOfImsDocument.cs" />
     <Compile Include="Migrations\201511021443219_IntroductionOfImsDocument.Designer.cs">
       <DependentUpon>201511021443219_IntroductionOfImsDocument.cs</DependentUpon>
-    </Compile>  
+    </Compile>
     <Compile Include="Migrations\201510281557467_AddCmsGlobalRole.cs" />
     <Compile Include="Migrations\201510281557467_AddCmsGlobalRole.Designer.cs">
       <DependentUpon>201510281557467_AddCmsGlobalRole.cs</DependentUpon>
@@ -758,6 +766,38 @@
     <Compile Include="Migrations\201510291524060_AddDiscriminatorColumnToGroup.cs" />
     <Compile Include="Migrations\201510291524060_AddDiscriminatorColumnToGroup.Designer.cs">
       <DependentUpon>201510291524060_AddDiscriminatorColumnToGroup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.cs" />
+    <Compile Include="Migrations\201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.Designer.cs">
+      <DependentUpon>201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511031614389_addDgwmWorkflow.cs" />
+    <Compile Include="Migrations\201511031614389_addDgwmWorkflow.Designer.cs">
+      <DependentUpon>201511031614389_addDgwmWorkflow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511111341161_AddAc322Table.cs" />
+    <Compile Include="Migrations\201511111341161_AddAc322Table.Designer.cs">
+      <DependentUpon>201511111341161_AddAc322Table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511051413294_addStateToDgwmWorkflow.cs" />
+    <Compile Include="Migrations\201511051413294_addStateToDgwmWorkflow.Designer.cs">
+      <DependentUpon>201511051413294_addStateToDgwmWorkflow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511120908416_MakeEndDateOfSilenceOrCommentNullable.cs" />
+    <Compile Include="Migrations\201511120908416_MakeEndDateOfSilenceOrCommentNullable.Designer.cs">
+      <DependentUpon>201511120908416_MakeEndDateOfSilenceOrCommentNullable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511111158133_AddReviewerIdToReviewLine.cs" />
+    <Compile Include="Migrations\201511111158133_AddReviewerIdToReviewLine.Designer.cs">
+      <DependentUpon>201511111158133_AddReviewerIdToReviewLine.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511121423328_RemoveRequiredMeetingContraintInRevision.cs" />
+    <Compile Include="Migrations\201511121423328_RemoveRequiredMeetingContraintInRevision.Designer.cs">
+      <DependentUpon>201511121423328_RemoveRequiredMeetingContraintInRevision.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511111203457_addRevierIdNull.cs" />
+    <Compile Include="Migrations\201511111203457_addRevierIdNull.Designer.cs">
+      <DependentUpon>201511111203457_addRevierIdNull.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -828,6 +868,7 @@
     <Compile Include="Migrations\201501061301431_AddLogEntry.Designer.cs">
       <DependentUpon>201501061301431_AddLogEntry.cs</DependentUpon>
     </Compile>
+    <Compile Include="ModelMapping\Ac322DocumentMap.cs" />
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
     <Compile Include="ModelMapping\ActionItemMap.cs" />
     <Compile Include="ModelMapping\ActionItemNationsMap.cs" />
@@ -837,6 +878,7 @@
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
     <Compile Include="ModelMapping\AgendaReleasabilityMap.cs" />
     <Compile Include="ModelMapping\CmsGlobalRoleMap.cs" />
+    <Compile Include="ModelMapping\DgwmWorfklowMap.cs" />
     <Compile Include="ModelMapping\DocumentCollaborationMap.cs" />
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
     <Compile Include="ModelMapping\FileMap.cs" />
@@ -1472,14 +1514,44 @@
     <EmbeddedResource Include="Migrations\201510151534189_AddEndDateToDocumentCollaboration.resx">
       <DependentUpon>201510151534189_AddEndDateToDocumentCollaboration.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201510281358527_AddGroupLogoLocationToGroup.resx">
+      <DependentUpon>201510281358527_AddGroupLogoLocationToGroup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201510270949577_AddUserWhoStartedCollaborationToDocumentCollaboration.resx">
+      <DependentUpon>201510270949577_AddUserWhoStartedCollaborationToDocumentCollaboration.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511021443219_IntroductionOfImsDocument.resx">
       <DependentUpon>201511021443219_IntroductionOfImsDocument.cs</DependentUpon>
-    </EmbeddedResource>  
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201510281557467_AddCmsGlobalRole.resx">
       <DependentUpon>201510281557467_AddCmsGlobalRole.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201510291524060_AddDiscriminatorColumnToGroup.resx">
       <DependentUpon>201510291524060_AddDiscriminatorColumnToGroup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.resx">
+      <DependentUpon>201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511031614389_addDgwmWorkflow.resx">
+      <DependentUpon>201511031614389_addDgwmWorkflow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511111341161_AddAc322Table.resx">
+      <DependentUpon>201511111341161_AddAc322Table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511051413294_addStateToDgwmWorkflow.resx">
+      <DependentUpon>201511051413294_addStateToDgwmWorkflow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511120908416_MakeEndDateOfSilenceOrCommentNullable.resx">
+      <DependentUpon>201511120908416_MakeEndDateOfSilenceOrCommentNullable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511111158133_AddReviewerIdToReviewLine.resx">
+      <DependentUpon>201511111158133_AddReviewerIdToReviewLine.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511121423328_RemoveRequiredMeetingContraintInRevision.resx">
+      <DependentUpon>201511121423328_RemoveRequiredMeetingContraintInRevision.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511111203457_addRevierIdNull.resx">
+      <DependentUpon>201511111203457_addRevierIdNull.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

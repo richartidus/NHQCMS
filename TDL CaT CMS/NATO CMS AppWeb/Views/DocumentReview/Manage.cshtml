@@ -1,0 +1,133 @@
+@using Nato.Cms.Models.Domain.Enums
+@model Nato.Cms.App.Web.Models.DgwmWorkflowProcessViewModel
+@{
+    ViewBag.Title = "Document Review Workflow";
+}
+
+
+<h2>@ViewBag.Title</h2>
+@using (Html.BeginForm("Start", "DocumentReview", FormMethod.Post, new { @id = "manageWorkflowForm" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.WorkFlowId)
+    <table class="table table-responsive table-bordered sortable-table">
+        <thead>
+            <tr>
+                <td><b>Review Position</b></td>
+                <td><b>Reviewer</b></td>
+                <td><b>Current Status</b></td>
+                <td><b>Comment</b></td>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.IsEditing)
+            {
+                @Html.EditorFor(m => m.ReviewLines)
+            }
+            else
+            {
+                @Html.DisplayFor(m => m.ReviewLines)
+            }
+
+        </tbody>
+    </table>
+}
+
+
+<div class="alert alert-info" role="alert">
+    Current State: <b>@Html.DisplayFor(m => Model.State)</b><br/>
+    @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
+    {<p>
+         You are
+         the current
+         reviewer.
+     </p>
+    }
+</div>
+
+@Html.ActionLink("Document Details","Document","Documents", new{id = Model.DocumentId}, new {@class = "btn btn-primary"})
+@if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
+{
+    @Html.ActionLink("Change Order","EditReviewLines","DocumentReview",new{id = Model.WorkFlowId}, new{@class ="btn btn-primary"})
+    <button type="button" class="btn btn-success" data-toggle="modal" data-target="#myModal">Review</button>
+}
+
+
+<div id="myModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Submit Review Decision</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-horizontal">
+                    <div class="form-group">
+                        <label for="reviewChoice" class="control-label col-sm-4">Review Decision:</label>
+                        <div class="col-sm-8">
+                            @{
+                                var dropDownListOptions = new List<DgwmWorkflowReviewLineState>()
+                                        {
+                                            DgwmWorkflowReviewLineState.Approved,
+                                        };
+
+                                if (Model.ReturnReviewers.Any())
+                                {
+                                    dropDownListOptions.Add(DgwmWorkflowReviewLineState.Rejected);
+                                }   
+                            }
+
+                            @Html.DropDownList("ReviewChoice", new SelectList(dropDownListOptions), new { @class = "form-control", @id = "reviewChoice" })
+                        </div>
+                    </div>
+                    <div class="form-group" id="rejectedPanel" hidden>
+                        <label for="rejectReviewers" class="control-label col-sm-4">Select Reviewer:</label>
+                        <div class="col-sm-8">
+                            @Html.DropDownListFor(m => Model.ReturnReviewers, Model.ReturnReviewers,null, new { @class = "form-control", @id = "rejectionReviewers" })
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button id="SubmitReviewDecision" type="button" data-dismiss="modal" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+<script>
+
+    $("#reviewChoice").on('change', function() {
+        var selectedVal = $(this).val();
+        if (selectedVal && selectedVal === "Rejected") {
+            $("#rejectedPanel").show();
+        }
+        else if(selectedVal && selectedVal === "Approved") {
+            $("#rejectedPanel").hide();
+        }
+    });
+  
+    $("#SubmitReviewDecision").click(function () {
+        var decision = $("#reviewChoice").val();
+        var reviewer = $("#rejectionReviewers").val();
+        if (decision) {
+            var serialisedForm = $("#manageWorkflowForm").serialize() + '&' + 'decision=' + decision + '&' + 'reviewLineId=' + reviewer;
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("Vote","DocumentReview")',
+                data: serialisedForm,
+                success: function (success) {
+                    location.reload();
+                }
+            });
+
+        }
+    });
+</script>

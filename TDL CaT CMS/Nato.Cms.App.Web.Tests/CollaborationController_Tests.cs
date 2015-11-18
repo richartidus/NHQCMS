@@ -1,5 +1,9 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Linq.Expressions;
+using System.Web.Mvc;
+using System.Web.Security;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.Common.Logging;
@@ -8,8 +12,11 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Moq;
+using Nato.Cms.App.Web.Tests.Helpers;
+using Nato.Cms.App.Web.Tests.TestShared;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Tests;
 
@@ -21,6 +28,14 @@ namespace Nato.Cms.App.Web.Tests
     [TestClass]
     public class CollaborationController_Tests : DocumentsServiceBase
     {
+        private bool callback;
+
+        [TestInitialize()]
+        public void Initialize()
+        {
+            callback = false;
+        }
+
         /// <summary>
         /// Get a <see cref="CollaborationController"/> for use within a test.
         /// Other repositories can be passed in
@@ -31,9 +46,40 @@ namespace Nato.Cms.App.Web.Tests
         private CollaborationController GetMockedCollaborationsController<TEntity>(GenericRepository<TEntity> repository)
             where TEntity : DataStoreEntityBase
         {
-            var mockContext = UnitOfWorkMocker.MockUnitOfWork();
+            var mockedDocumentRepository = new Mock<GenericRepository<Document>>();
+            mockedDocumentRepository.Setup(setup => setup.Get(It.IsAny<int>()))
+                .Returns(GetMockedDocument())
+                .Callback(() => callback = true);
+
+            var mockContext = MockPermissionObjectsHelper.GetMockUnitOfWork();
             mockContext.RegisterMockRepository(repository);
+            mockContext.RegisterMockRepository(mockedDocumentRepository.Object);
             return GetCollaborationController(mockContext);
+        }
+
+        /// <summary>
+        /// Get a document for use in Mocks.
+        /// </summary>
+        /// <returns>With expired collaborations</returns>
+        private Document GetMockedDocument()
+        {
+            var nation = new Nation("UK", 1);
+
+            var document = new ChangeProposal(It.IsAny<string>(), nation, It.IsAny<ConfigurationItem>(), It.IsAny<int>(), It.IsAny<CapabilityTeamDocumentType>(), 789);
+
+            var meeting = new Meeting(1234, new DateTime(2015, 1, 2), new DateTime(2015, 2, 3), new CapabilityTeam(1, "TDL CaT"));
+
+            var classification = new Classification("Test Classification", true);
+
+            var releasability = new Releasability("Test Releasability");
+
+            document.NewRevision(meeting, classification, releasability);
+
+            document.Revisions.FirstOrDefault().Collaborations = GetExpiredCollaborations().ToList();
+
+            document.Revisions.FirstOrDefault().SetToUnderCollaboration();
+
+            return document;
         }
 
         /// <summary>
@@ -53,11 +99,15 @@ namespace Nato.Cms.App.Web.Tests
         /// <returns>Returns a mocked Collaboration Controller</returns>
         private CollaborationController GetCollaborationController(Mock<UnitOfWork> mockContext)
         {
+            var mockMembership = new Mock<IMembershipService>();
+            mockMembership.Setup(m => m.GetUser())
+                .Returns(UserMocks.GetMockMembershipUser());
+
             var collaborationController = new CollaborationController(
                 MockObject.Get<ILogger>(),
                 mockContext.Object,
                 MockObject.Get<INotificationService>(),
-                MockObject.Get<IMembershipService>(),
+                mockMembership.Object,
                 MockObject.Get<IProfileService>()
             );
             return collaborationController;
@@ -83,6 +133,81 @@ namespace Nato.Cms.App.Web.Tests
             catch (ApplicationException)
             {
                 Assert.Fail("Exceptions was not handled");
+            }
+        }
+
+        /// <summary>
+        /// Stop all collaborations for a given document. Check that the Revision is set back to draft
+        /// </summary>
+        [TestMethod]
+        public void Stop_GetsDocument_SetsCallbackToTrue()
+        {
+            var controller = GetMockedCollaborationsController(MockDocumentCollaborationRepository.Object);
+
+            controller.Stop(It.IsAny<int>());
+
+            Assert.IsTrue(callback);
+        }
+
+        /// <summary>
+        /// Ensure that on a successful stop collaboration that the user is returned back to the document page
+        /// </summary>
+        [TestMethod]
+        public void Stop_OnSuccess_ReturnsBackToDocumentPage()
+        {
+            var controller = GetMockedCollaborationsController(MockDocumentCollaborationRepository.Object);
+
+            var result = controller.Stop(It.IsAny<int>());
+
+            Assert.IsInstanceOfType(result, typeof(RedirectToRouteResult));
+        }
+
+        /// <summary>
+        /// Ensure that on re-direct, that the correct document number is returned
+        /// </summary>
+        [TestMethod]
+        public void Stop_OnSuccess_RedirectsWithDocumentId()
+        {
+            var controller = GetMockedCollaborationsController(MockDocumentCollaborationRepository.Object);
+
+            var result = controller.Stop(1234);
+
+            Assert.AreEqual(1234, result.RouteValues.Values.First());
+        }
+
+        /// <summary>
+        /// Test that if a collaboration is ended twice just return to the documents page anyway
+        /// </summary>
+        [TestMethod]
+        public void Stop_OnFailure_ReturnsToDocumentPage()
+        {
+            // Causes a null reference exception
+            var controller = GetMockedCollaborationsController(MockDocumentCollaborationRepository.Object);
+
+            var result = controller.Stop(It.IsAny<int>());
+
+            Assert.IsInstanceOfType(result, typeof(RedirectToRouteResult));
+        }
+
+        /// <summary>
+        /// Ensure that if the problem is within the document service, that the exception is handled to 
+        /// return an error page rather than the document page
+        /// </summary>
+        [TestMethod]
+        public void Stop_OnDocumentServiceFailure_ApplicationExceptionThrown()
+        {
+            MockDocumentCollaborationRepository.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()))
+                .Throws(new ApplicationException());
+
+            var controller = GetMockedCollaborationsController(MockDocumentCollaborationRepository.Object);
+
+            try
+            {
+                controller.Stop(1234);
+            }
+            catch (ApplicationException)
+            {
+                // Nothing to do here, expected behavior was observed
             }
         }
     }

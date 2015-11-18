@@ -709,7 +709,24 @@ namespace Nato.Cms.Models.Domain
             return participatingEntity;
         }
 
-      
+        /// <summary>
+        /// To strings the user
+        /// </summary>
+        /// <returns></returns>
+        public override string ToString()
+        {
+            return string.Format("{0} {1} {2}, {3}", NatoRankTitle.Name, FirstName, LastName, Nationality.Abbreviation);
+        }
+
+        /// <summary>
+        /// Returns a boolean value as to whether a user's participating entity  matches the id of a support staff
+        /// </summary>
+        /// <returns>Boolean value indicating whether the participating entity provided is of a support staff entity.</returns>
+        public bool IsNatoHqStaff()
+        {
+            return this.GetParticipatingEntity() is SupportStaff;
+        }
+
         /// <summary>
         /// constructor
         /// </summary>

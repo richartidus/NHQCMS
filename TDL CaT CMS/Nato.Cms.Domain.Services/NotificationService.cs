@@ -190,13 +190,72 @@ namespace Nato.Cms.Domain.Services
         /// <returns>IEnumerable of users to notify.</returns>
         private IEnumerable<User> GetUsersToNotifyForDraft(Revision draftRevision)
         {
+            var notificationUsers = default(IEnumerable<User>);
+
+            if (draftRevision.Document is CapabilityTeamDocument)
+            {
+                notificationUsers = GetUsersToNotifyForCapabilityTeamDraft(draftRevision);
+            }
+            else if (draftRevision.Document is ImsDocument)
+            {
+                notificationUsers = GetUsersToNotifyForImsDraft(draftRevision);
+            }
+            else
+            {
+                throw new NotImplementedException(
+                    string.Format("Document type {0} does not have notifications implemented.", draftRevision.Document.GetType()));
+            }
+
+            return notificationUsers;
+        }
+
+        /// <summary>
+        /// Gets an enumerable of users that need to be notified about changes to an IMS draft.
+        /// </summary>
+        /// <param name="draftRevision">The draft revision to notify users about.</param>
+        /// <returns>IEnumerable of users to notify.</returns>
+        private IEnumerable<User> GetUsersToNotifyForImsDraft(Revision draftRevision)
+        {
+            //Filter list down to only users with the same entity as the document's owner.
+            var draftUsers = GetDraftCollaborators(draftRevision);
+
+            return draftUsers;
+        }
+
+        /// <summary>
+        /// Gets an enumerable of users that need to be notified about changes to a Capability Team draft.
+        /// </summary>
+        /// <param name="draftRevision">The draft revision to notify users about.</param>
+        /// <returns>IEnumerable of users to notify.</returns>
+        private IEnumerable<User> GetUsersToNotifyForCapabilityTeamDraft(Revision draftRevision)
+        {
             var usersInGroup = GetUsersInGroup(draftRevision);
 
             //Filter list down to only users with the same entity as the document's owner.
             var draftUsers = usersInGroup.Where(user =>
                 user.GetParticipatingEntity().Id == draftRevision.Document.Originator.Id).ToList();
 
+            //Add any draft collaborators on the document.
+            draftUsers.AddRange(GetDraftCollaborators(draftRevision));
+
             return draftUsers;
+        }
+
+        /// <summary>
+        /// Gets the collaborators associated with a revision if there is an active collaboration.
+        /// </summary>
+        /// <param name="draftRevision">The draft revision to get collaborators of.</param>
+        /// <returns>Enumerable of users that are collaborators, or empty enumerable if there is no active collaboration.</returns>
+        private static IEnumerable<User> GetDraftCollaborators(Revision draftRevision)
+        {
+            IEnumerable<User> collaborators = new List<User>();
+
+            if (draftRevision.ActiveCollaboration != null)
+            {
+                collaborators = draftRevision.ActiveCollaboration.Collaborators.Select(collaborator => collaborator.User);
+            }
+
+            return collaborators;
         }
 
         /// <summary>
@@ -225,9 +284,7 @@ namespace Nato.Cms.Domain.Services
             //Get the users in the group with the correct roles, then ToList so we can use GetParticipatingEntity later.
             var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(account =>
                 account.Group.Id == associatedGroup.Id
-                && account.Status == Account.AccountStatus.Activated
-                && account.Role != Role.Administrator
-                && account.Role != Role.GroupManager)
+                && account.Status == Account.AccountStatus.Activated)
                 .Select(account => account.User).ToList();
 
             return usersInGroup;
@@ -265,24 +322,33 @@ namespace Nato.Cms.Domain.Services
         /// <summary>
         /// Checks if the user wishes to receive email notifications for the specified group
         /// </summary>
-        /// <param name="user"></param>
-        /// <param name="group"></param>
-        /// <returns></returns>
+        /// <param name="user">The user to check the email notifications of.</param>
+        /// <param name="group">The group the notification is for.</param>
+        /// <returns>True if user has email notifications enabled in the group, false otherwise.</returns>
         private bool IsRecieveEmailNotificationsOn(User user, Group group)
         {
             // default to true as fail safe.  If the user isn't part of the group send email anyway
             var emailNotificationOn = true;
-                        
+
             var groupAccountMatches =
                 m_unitOfWork.GetRepository<Account>()
                     .Get(account => account.User.Id == user.Id && account.Group.Id == group.Id);
 
             if (groupAccountMatches.Any())
             {
-                emailNotificationOn =  groupAccountMatches.First().RecieveEmailNotifications;
+                emailNotificationOn = groupAccountMatches.First().RecieveEmailNotifications;
             }
-          
-                return emailNotificationOn;
+
+            return emailNotificationOn;
+        }
+
+        /// <summary>
+        /// Get the object responsible for dealing with sending emails to users within the system
+        /// </summary>
+        /// <returns>Returns a <see cref="IMailHandler"/> for sending emails directly to a user</returns>
+        public IMailHandler GetEmailHandler()
+        {
+            return m_mailHandler;
         }
 
         /// <summary>

@@ -5,5 +5,11 @@
     <File Path="OfficeDocuments\Templates\WorkingPaper.docx" Url="OfficeDocuments/Templates/WorkingPaper.docx" />
     <File Path="OfficeDocuments\Templates\InformationPaper.docx" Url="OfficeDocuments/Templates/InformationPaper.docx" />
     <File Path="OfficeDocuments\Templates\CommentSheet.docx" Url="OfficeDocuments/Templates/CommentSheet.docx" />
+    <File Path="OfficeDocuments\Templates\DGWM\IMSTAM.docx" Url="OfficeDocuments/Templates/DGWM/IMSTAM.docx" />
+    <File Path="OfficeDocuments\Templates\DGWM\IMSWM.docx" Url="OfficeDocuments/Templates/DGWM/IMSWM.docx" />
+    <File Path="OfficeDocuments\Templates\DGWM\IMSM.docx" Url="OfficeDocuments/Templates/DGWM/IMSM.docx" />
+    <File Path="OfficeDocuments\Templates\DGWM\MCM.docx" Url="OfficeDocuments/Templates/DGWM/MCM.docx" />
+    <File Path="OfficeDocuments\Templates\DGWM\AC322.docx" Url="OfficeDocuments/Templates/DGWM/AC322.docx" />
+    <File Path="OfficeDocuments\Templates\DGWM\NHQC3S.docx" Url="OfficeDocuments/Templates/DGWM/NHQC3S.docx" />
   </Module>
 </Elements>

@@ -3,6 +3,7 @@ using Nato.Cms.Common.Logging;
 using System;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 
 namespace Nato.Cms.App.Web.Filters
 {
@@ -33,12 +34,25 @@ namespace Nato.Cms.App.Web.Filters
         {
             var assignedErrorId = m_logger.LogUnhandledException(filterContext.Exception);
 
-            var errorAlert = new ErrorAlertView
+            var errorAlert = default(ErrorAlertView);
+            if (filterContext.Exception is BasePermissionException)
             {
-                Title = "System Error",
-                Message = "An unknown error has occurred within the system.",
-                Description = "Error Reference: " + assignedErrorId
-            };
+                errorAlert = new ErrorAlertView
+                {
+                    Title = "Permission Denied",
+                    Message = "You do not have the correct permission(s) to perform this action.",
+                    Description = "If you believe this to be an error contact system support with the following error reference: " + assignedErrorId
+                };
+            }
+            else
+            {
+                errorAlert = new ErrorAlertView
+                {
+                    Title = "System Error",
+                    Message = "An unknown error has occurred within the system.",
+                    Description = "Error Reference: " + assignedErrorId
+                };
+            }
 
             if (filterContext.RequestContext.HttpContext.Request.ContentType.StartsWith("application/json",
                 StringComparison.OrdinalIgnoreCase))
