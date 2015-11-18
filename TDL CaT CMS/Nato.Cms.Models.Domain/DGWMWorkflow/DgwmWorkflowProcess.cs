@@ -133,6 +133,10 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
                 {
                     ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Rejected);
                     AssignActiveReviewer(lineToReturnTo.Id);
+                    if (Workflow.State == DgwmWorkflowState.iHubPublishing)
+                    {
+                        Workflow.State = DgwmWorkflowState.UnderReview;
+                    }
                 }
                 else
                 {
