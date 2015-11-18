@@ -163,7 +163,7 @@
         {
             @Html.ActionLink("Discard Check Out", "DraftDiscardCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
         }
-        @if (Model.RevisionStatus.HasFlag(RevisionStatus.UnderCollaboration) && Model.UserHasPermissionToStartOrCancelCollaborationOnDocument)
+        @if (Model.RevisionStatus == RevisionStatus.UnderCollaboration && Model.UserHasPermissionToStartOrCancelCollaborationOnDocument)
         {
             <button id="stopCollaboration-button" class="btn btn-default">Stop Collaboration</button>
         }
