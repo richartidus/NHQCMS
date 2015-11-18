@@ -20,7 +20,7 @@ namespace Nato.Cms.Models.Domain.Enums
             /// <summary>
             /// The workflow is currently in the confirming review lines stage
             /// </summary>
-            [Display(Name="Confirming Review Lines")]
+            [Display(Name="Confirming Reviewers")]
             ConfirmingLines,
 
 

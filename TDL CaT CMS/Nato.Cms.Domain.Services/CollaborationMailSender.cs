@@ -93,7 +93,7 @@ namespace Nato.Cms.Domain.Services
             DetermineSetNotificationMessage();
             m_notificationService.SendNotification(
                 user,
-                m_documentCollaboration.Revision.Meeting.Group,
+                m_documentCollaboration.Revision.Document.SubmittedTo(),
                 Notification.Categories.Action,
                 m_notificationMessage,
                 "Documents",

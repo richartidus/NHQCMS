@@ -14,6 +14,8 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class DgwmWorkflowProcessViewModel
     {
+        public int DocumentId { get; set; }
+
         /// <summary>
         /// Id of the workflow that the view model represents
         /// </summary>
@@ -43,6 +45,11 @@ namespace Nato.Cms.App.Web.Models
         /// Contains a list of Ids of editable review lines by the current logged in user
         /// </summary>
        public List<int> EditableReviewLines { get; set; }
+
+       /// <summary>
+       /// A select list of the reviewers that a rejected document can be sent to
+       /// </summary>
+       public SelectList ReturnReviewers { get; set; }
 
     }
 }

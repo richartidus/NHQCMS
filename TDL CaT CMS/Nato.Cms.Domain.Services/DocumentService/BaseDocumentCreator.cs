@@ -101,21 +101,31 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Key pair values of the base server properties set from the model.</returns>
         protected Dictionary<string, string> GetBaseProperties()
         {
-            var properties = new Dictionary<string, string>
-            {
-                { "Classification", m_document.Classification.Name },
-                { "DocumentDate", string.Format("{0:s}Z",DateTime.UtcNow   ) },
-                { "DocumentNumber", m_document.DocumentNumber },
-                { "Meeting", m_document.GetRevision(m_document.RevisionNumber).Meeting.Number.ToString() },
-                { "Revision", m_document.RevisionNumber.ToString() },
-                { "Originator", m_document.Originator.Abbreviation }
-            };
+            var properties = new Dictionary<string, string>();
 
-            if (
-                !string.Equals(m_document.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME,
-                    StringComparison.OrdinalIgnoreCase))
+            if (m_document is CapabilityTeamDocument)
             {
-                properties.Add("Releasability", string.Format("Releasable to {0}", m_document.Releasability.DisplayName));
+                properties.Add("Classification", m_document.Classification.Name);
+                properties.Add("DocumentDate", string.Format("{0:s}Z", DateTime.UtcNow));
+                properties.Add("DocumentNumber", m_document.DocumentNumber);
+                properties.Add("Meeting", m_document.GetRevision(m_document.RevisionNumber).Meeting.Number.ToString());
+                properties.Add("Revision", m_document.RevisionNumber.ToString());
+                properties.Add("Originator", m_document.Originator.Abbreviation);
+
+                if (!string.Equals(m_document.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
+                {
+                    properties.Add("Releasability", string.Format("Releasable to {0}", m_document.Releasability.DisplayName));
+                }
+            }
+            else if (m_document is ImsDocument)
+            {
+                properties.Add("Classification", m_document.Classification.Name);
+                properties.Add("DocumentDate", string.Format("{0:s}Z", DateTime.UtcNow));
+
+                if (!string.Equals(m_document.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
+                {
+                    properties.Add("Releasability", string.Format("Releasable to {0}", m_document.Releasability.DisplayName));
+                }
             }
 
             return properties;

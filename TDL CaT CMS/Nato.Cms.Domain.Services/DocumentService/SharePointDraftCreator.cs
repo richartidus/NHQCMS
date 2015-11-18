@@ -113,11 +113,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="revision">The document revision of the draft to be stored.</param>
         /// <returns></returns>
-        private static string GetDraftListTitle(Revision revision)
+        public static string GetDraftListTitle(Revision revision)
         {
             const string DRAFT_LIBRARY_SUFFIX = "Drafts";
-
-            return string.Format("{0} {1}", revision.Meeting.Group.Name, DRAFT_LIBRARY_SUFFIX);
+            return string.Format("{0} {1}", revision.Document.SubmittedTo().Name, DRAFT_LIBRARY_SUFFIX);
         }
 
         /// <summary>
@@ -137,7 +136,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var listCreationInformation = new ListCreationInformation
             {
                 Title = draftsListTitle,
-                Description = string.Format("Drafts for {0}.", revision.Meeting.Group.Name),
                 Url = listUrl,
                 TemplateFeatureId = Guid.Parse(DOCUMENT_REVISION_LIST_FEATURE_ID),
                 TemplateType = DOCUMENT_REVISION_LIST_TEMPLATE_TYPE

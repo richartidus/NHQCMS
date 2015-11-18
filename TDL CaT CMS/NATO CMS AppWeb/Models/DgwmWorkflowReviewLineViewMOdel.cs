@@ -22,7 +22,6 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public int? ReviewerID { get; set; }
 
-
         /// <summary>
         /// The name of the reviewer that is reviewing the line
         /// </summary>
@@ -44,6 +43,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public SelectList Reviewers { get; set; }
 
+
         /// <summary>
         /// A boolean value as to whether the view should allow editing of the line
         /// </summary>
@@ -58,5 +58,11 @@ namespace Nato.Cms.App.Web.Models
         /// Boolean value as to whether the increase in order for the line should be allowed
         /// </summary>
         public bool AllowIncreaseOrder { get; set; }
+
+        /// <summary>
+        /// Boolean value as to whether the review line is the current review line
+        /// </summary>
+        public bool IsCurrentReviewLine { get; set; }
+
     }
 }

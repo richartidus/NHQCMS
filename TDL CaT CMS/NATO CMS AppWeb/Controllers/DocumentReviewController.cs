@@ -58,18 +58,25 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Manage(int id)
         {
-            ActionResult returnResult;
-            var workflowRepo = GetRepository<DgwmWorkflow>();
+            ActionResult returnResult;    
             try
             {
                 var workflowProcess = GetWorkflowProcess(id);
-                var viewModel = ConvertToProcessViewModel(workflowProcess, false, false);
-                returnResult = View(viewModel);
+                if (workflowProcess.Workflow.State != DgwmWorkflowState.UnderReview && workflowProcess.Workflow.State != DgwmWorkflowState.Closed)
+                {
+                    returnResult = GetWorkflowAction(workflowProcess);
+                }
+                else
+                {
+                    var viewModel = ConvertToProcessViewModel(workflowProcess, false, false);
+                    returnResult = View(viewModel);
+                }
+
             }
             catch (EntityNotFoundException)
             {
-                ViewData["ErrorTitle"] = "Error";
-                ViewData["ErrorMessage"] = "Error occurred retrieving workflow for the document.";
+                ViewData["ErrorTitle"] = "Workflow Not Found";
+                ViewData["ErrorMessage"] = "The requested workflow could not be found or does not exist.";
                 returnResult = View("ErrorAlert");
             }
 
@@ -88,6 +95,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
+
+
                 var document = GetRepository<ImsDocument>().Get(id);
                 var workflow = GetWorkflowFromDocument(document.Id);
                 if (workflow == null)
@@ -166,6 +175,9 @@ namespace Nato.Cms.App.Web.Controllers
                     break;
                 case DgwmWorkflowState.UnderReview:
                     actionResult = RedirectToAction("Manage", new { @id = workflowprocess.Workflow.Id });
+                    break;
+                    case DgwmWorkflowState.Closed:
+                    actionResult = RedirectToAction("Manage", new {@id = workflowprocess.Workflow.Id});
                     break;
             }
 
@@ -275,7 +287,7 @@ namespace Nato.Cms.App.Web.Controllers
                     domainModel.AssignActiveReviewer(defaultActiveReviewerId.Value); ///Assigns next active reviewer
                     repo.Save(domainModel.Workflow);
                     transaction.Commit();
-                    returnResult = RedirectToAction("Manage", new {@id = viewModel.WorkFlowId});
+                    returnResult = RedirectToAction("Manage", new { @id = viewModel.WorkFlowId });
                 }
                 catch (EntityException ex)
                 {
@@ -297,21 +309,47 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The Manage view with an updated list of review lines</returns>
         [ValidateAntiForgeryToken]
         [HttpPost]
-        public void Vote(DgwmWorkflowProcessViewModel viewModel, string decision)
+        public void Vote(DgwmWorkflowProcessViewModel viewModel, string decision, int? reviewLineId)
         {
-            var domainModel = ConvertToDomainProcessModel(viewModel);
-            var currentLine = domainModel.GetCurrentViewLine();
-            if (currentLine != null)
+            var DGWMWorkFlow = GetRepository<DgwmWorkflow>().Get().FirstOrDefault(d => d.Id == viewModel.WorkFlowId);
+
+            if (DGWMWorkFlow.State == DgwmWorkflowState.UnderReview)
             {
-                var currentUser = GetCurrentUser().CmsUser;
-                if (currentLine.ReviewerId == currentUser.Id)
+                var domainModel = ConvertToDomainProcessModel(viewModel);
+                var currentLine = domainModel.GetCurrentViewLine();
+                if (currentLine != null)
                 {
-                    switch (decision)
+                    var currentUser = GetCurrentUser().CmsUser;
+                    if (currentLine.ReviewerId == currentUser.Id)
                     {
-                        case "Approved":
-                            domainModel.ProgressWorkflow();
-                            GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
-                            break;
+                        switch (decision)
+                        {
+                            case "Approved":
+                                domainModel.ProgressWorkflow();
+                                GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
+                                break;
+
+                            case "Rejected":
+                                if (reviewLineId.HasValue)
+                                {
+                                    var reviewLine = viewModel.ReviewLines.FirstOrDefault(rl => rl.ReviewLineID == reviewLineId.Value);
+                                    if (reviewLine != null)
+                                    {
+                                        domainModel.RegressWorkflow(reviewLineId.Value);
+                                        GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
+                                    }
+                                    else
+                                    {
+                                        throw new AccessViolationException("Review Line is not part of the workflow in review.");
+
+                                    }
+                                }
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        throw new AccessViolationException("User is not the current reviewer.");
                     }
                 }
             }
@@ -391,7 +429,7 @@ namespace Nato.Cms.App.Web.Controllers
                         }
                     }
                 }
-            
+
             return reviewLines;
         }
 
@@ -466,6 +504,7 @@ namespace Nato.Cms.App.Web.Controllers
                     .FirstOrDefault();
             return workflow;
         }
+
 
         /// <summary>
         /// Return the default active reviewer - the first reviewer after the originator - id from a view model

@@ -107,7 +107,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockTransaction = new Mock<ITransaction>();
             var mockGroup = new Mock<GenericRepository<Group>>();
-            mockGroup.Setup(g => g.Get(It.IsAny<int>())).Returns(new Group("Test Group"));
+            mockGroup.Setup(g => g.Get(It.IsAny<int>())).Returns(new NhqGroup());
             mockGroup.Setup(mg => mg.BeginTransaction()).Returns(mockTransaction.Object);
             unitOfWorkMock.RegisterMockRepository(mockGroup.Object);
 
