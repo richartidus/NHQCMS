@@ -341,11 +341,12 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (Exception ex)
             {
-                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                var errorReference = Logger.LogUnhandledException(ex);
                 transaction.Rollback();
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);
-                returnModel.Message = new ProcessViewModelMessage(MessageType.Error,
-                    "Error publishing document. Please contact your system administrator.");
+                returnModel.Message = new ProcessViewModelMessage(MessageType.Error, string.Format(
+                    "Error publishing document. Please contact your system administrator. Error Reference - {0}"
+                    ,errorReference));
             }
             return returnModel;
         }
@@ -428,11 +429,12 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (Exception ex)
             {
-                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                var errorReference = Logger.LogUnhandledException(ex);
                 transaction.Rollback();
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);
-                returnModel.Message = new ProcessViewModelMessage(MessageType.Error,
-                    "Error approving. Please contact your system administrator.");
+                returnModel.Message = new ProcessViewModelMessage(MessageType.Error, string.Format(
+                    "Error publishing document. Please contact your system administrator. Error Reference - {0}"
+                    , errorReference));
             }
             return returnModel;
         }
@@ -463,11 +465,12 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                     catch (Exception ex)
                     {
-                        Logger.Log(ex.Message, LogEntry.LogType.Error);
+                        var errorReference = Logger.LogUnhandledException(ex);
                         transaction.Rollback();
                         returnModel = ConvertToProcessViewModel(domainModel, false, false);
-                        returnModel.Message = new ProcessViewModelMessage(MessageType.Error,
-                            "Error rejecting line. Please contact your system administrator.");
+                        returnModel.Message = new ProcessViewModelMessage(MessageType.Error, string.Format(
+                     "Error publishing document. Please contact your system administrator. Error Reference - {0}", 
+                     errorReference));
                     }
                 }
                 else
