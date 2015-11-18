@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{db94e42c-73c7-4efe-acc7-8c0a6000fec9}"
+       Name="Ac322DocumentType"
+       DisplayName="AC/322 Document Type"
+       Type="Choice"
+       Required="TRUE"
+       Group="NATO CMS Columns - DGWM"
+       SourceID="http://schemas.microsoft.com/sharepoint/v3">
+    <CHOICES>
+      <CHOICE>Agenda</CHOICE>
+      <CHOICE>Decision Sheet</CHOICE>
+      <CHOICE>Document</CHOICE>
+      <CHOICE>Notice</CHOICE>
+      <CHOICE>Record</CHOICE>
+      <CHOICE>Working Paper</CHOICE>
+    </CHOICES>
+  </Field>
+</Elements>

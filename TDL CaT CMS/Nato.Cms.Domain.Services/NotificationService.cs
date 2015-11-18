@@ -190,6 +190,45 @@ namespace Nato.Cms.Domain.Services
         /// <returns>IEnumerable of users to notify.</returns>
         private IEnumerable<User> GetUsersToNotifyForDraft(Revision draftRevision)
         {
+            var notificationUsers = default(IEnumerable<User>);
+
+            if (draftRevision.Document is CapabilityTeamDocument)
+            {
+                notificationUsers = GetUsersToNotifyForCapabilityTeamDraft(draftRevision);
+            }
+            else if (draftRevision.Document is ImsDocument)
+            {
+                notificationUsers = GetUsersToNotifyForImsDraft(draftRevision);
+            }
+            else
+            {
+                throw new NotImplementedException(
+                    string.Format("Document type {0} does not have notifications implemented.", draftRevision.Document.GetType()));
+            }
+
+            return notificationUsers;
+        }
+
+        /// <summary>
+        /// Gets an enumerable of users that need to be notified about changes to an IMS draft.
+        /// </summary>
+        /// <param name="draftRevision">The draft revision to notify users about.</param>
+        /// <returns>IEnumerable of users to notify.</returns>
+        private IEnumerable<User> GetUsersToNotifyForImsDraft(Revision draftRevision)
+        {
+            //Filter list down to only users with the same entity as the document's owner.
+            var draftUsers = GetDraftCollaborators(draftRevision);
+
+            return draftUsers;
+        }
+
+        /// <summary>
+        /// Gets an enumerable of users that need to be notified about changes to a Capability Team draft.
+        /// </summary>
+        /// <param name="draftRevision">The draft revision to notify users about.</param>
+        /// <returns>IEnumerable of users to notify.</returns>
+        private IEnumerable<User> GetUsersToNotifyForCapabilityTeamDraft(Revision draftRevision)
+        {
             var usersInGroup = GetUsersInGroup(draftRevision);
 
             //Filter list down to only users with the same entity as the document's owner.
