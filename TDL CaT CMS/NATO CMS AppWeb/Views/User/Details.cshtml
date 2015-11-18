@@ -54,7 +54,17 @@
                     <td>@roleName</td>
                     @if (Model.IsCurrentUser)
                     {
-                        <td>@Html.CheckBoxFor(m => item.RecieveEmailNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailNotificationToggle" })</td>
+                        <td>
+                            <![if !IE]>
+                            @Html.CheckBoxFor(m => item.RecieveEmailNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailNotificationToggle" })
+                            <![endif]>
+                            <!--[if gte IE 9]>
+                                @Html.CheckBoxFor(m => item.RecieveEmailNotifications, new {data_toggle = "toggle", data_accountId = item.Id, @class = "emailNotificationToggle"})
+                            <![endif]-->
+                            <!--[if lt IE 9]>
+                                @Html.CheckBoxFor(m => item.RecieveEmailNotifications, new {@class = "emailNotificationToggle", data_accountId = item.Id})
+                            <![endif]-->
+                        </td>
                     }
                     <td style="text-align: right;">
                         @if (Model.IsCurrentUser)
@@ -89,9 +99,9 @@
                     toggle.removeAttr("disabled");
                 })
                 .fail(function (xhr, err) {
-                alert(xhr.responseJSON.ErrorMessage);
+                    alert(xhr.responseJSON.ErrorMessage);
 
-            });
+                });
 
         });
     });
