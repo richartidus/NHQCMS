@@ -1,3 +1,4 @@
+@using System.ComponentModel.DataAnnotations
 @using Nato.Cms.App.Web.Models
 @model IEnumerable<SuggestedVotingItemsViewModel>
 
@@ -14,25 +15,16 @@
         if (Model.Count() > 1)
         {
             <div class="form-horizontal">
-                <table class="table">
-                    <tr>
-                        <th>@Html.DisplayNameFor(m => m.First().Name)</th>
-                        <th class="text-center">@Html.DisplayNameFor(m => m.First().AddToVotes)</th>
-                    </tr>
-                    @for (int i = 0; i < Model.Count(); i++)
-                    {
+                <table class="table sortable-table">
+                    <thead>
                         <tr>
-                            <td>
-                                @Html.DisplayFor(m => Model.ElementAt(i).Name)
-                                <input class="hidden" name="[@i].Name" value="@Model.ElementAt(i).Name"/>
-                                <input class="hidden" name="[@i].DocId" value="@Model.ElementAt(i).DocId"/>
-                            </td>
-                            <td class="text-center addToVotes">
-                                @Html.CheckBoxFor(m => Model.ElementAt(i).AddToVotes,new{id=i})
-                                <input class="hidden ModelAddToVotes @i" name="[@i].AddToVotes" value="@Model.ElementAt(i).AddToVotes.ToString()"/>
-                            </td>
+                            <th>@Html.DisplayNameFor(m => m.First().Name)</th>
+                            <th>@Html.DisplayNameFor(m => m.First().AddToVotes)</th>
                         </tr>
-                    }
+                    </thead>
+                    <tbody>
+                    @Html.DisplayFor(m => Model)
+                    </tbody>
                 </table>
             </div>
             <div class="form-group">
@@ -48,13 +40,4 @@
     }
 </div>
 
-<script type="text/javascript">
-    $(document).ready(function() {
-        $('td.addToVotes input').change(function () {
-            var id = $(this).attr("id");
-            var value = $(this).prop("checked");
-
-            $('.hidden.ModelAddToVotes.' + id).attr('value', value);
-        });
-    });
-</script>
+@Scripts.Render("~/bundles/DataTables-Generic")

@@ -1,0 +1,10 @@
+@using Nato.Cms.App.Web.Models
+@model SuggestedVotingItemsViewModel
+    <tr>
+        <td>
+            @Html.DisplayFor(m => m.Name)
+            @Html.HiddenFor(m => m.DocId)
+        </td>
+        <td class="text-center addToVotes">
+            @Html.EditorFor(m => m.AddToVotes)
+        </td>
