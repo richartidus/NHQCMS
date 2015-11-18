@@ -68,19 +68,22 @@
                         <label for="reviewChoice" class="control-label col-sm-4">Review Decision:</label>
                         <div class="col-sm-8">
                             @{
-                                var dropDownListOptions = new List<DgwmWorkflowReviewLineState>()
-                                        {
-                                            DgwmWorkflowReviewLineState.Approved,
-                                        };
-
-                                if (Model.ReturnReviewers.Any() && Model.State != DgwmWorkflowState.iHubPublishing)
+                                var dropDownListOptions = new List<DgwmWorkflowReviewLineState>();
+                                  
+                                if (Model.State != DgwmWorkflowState.iHubPublishing)
                                 {
-                                    dropDownListOptions.Add(DgwmWorkflowReviewLineState.Rejected);
+                                    dropDownListOptions.Add(DgwmWorkflowReviewLineState.Approved);
                                 }
+                            
                                 if (Model.State == DgwmWorkflowState.iHubPublishing)
                                 {
                                     dropDownListOptions.Add(DgwmWorkflowReviewLineState.Published);
-                                } 
+                                }
+
+                                if (Model.ReturnReviewers.Any())
+                                {
+                                    dropDownListOptions.Add(DgwmWorkflowReviewLineState.Rejected);
+                                }
                             }
 
                             @Html.DropDownList("ReviewChoice", new SelectList(dropDownListOptions), new { @class = "form-control", @id = "reviewChoice" })

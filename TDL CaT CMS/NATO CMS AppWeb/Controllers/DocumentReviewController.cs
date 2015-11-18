@@ -13,9 +13,12 @@ using Nato.Cms.Common.Mail;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Enums;
@@ -303,6 +306,31 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Publish a document that is attached to a workflow
+        /// </summary>
+        /// <param name="id">Id of the workflow to publish the document for</param>
+        private void Publish(int id)
+        {
+            var workflowProcess = GetWorkflowProcess(id);
+            workflowProcess.ProgressWorkflow();
+            var documentWorkflowFactory = DocumentWorkflowFactory.GetDocumentWorkflow(GetSharePointContext(), UnitOfWork,
+                Logger, workflowProcess.Workflow.Document);
+            documentWorkflowFactory.Publish();
+        }
+
+        /// <summary>
+        /// Return a boolean value as to whether the current user is within the iHubPublishing roles
+        /// </summary>
+        /// <returns>Boolean value as to whether the current user is within the iHubPublishing roles</returns>
+        private bool UserIsIniHub()
+        {
+            var users = GetRepository<CmsGlobalRole>()
+                .Get(m => m.Role == GlobalRole.iHubPublishing)
+                .Select(r => GetRepository<User>().Get(r.UserId.Value));
+            return users.Any(m => m.Id == GetCurrentUser().CmsUser.Id);
+        }
+
+        /// <summary>
         /// Provides a vote on a specific review line
         /// </summary>
         /// <param name="viewModel">The view model returned from the view</param>
@@ -312,16 +340,15 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public void Vote(DgwmWorkflowProcessViewModel viewModel, string decision, int? reviewLineId)
         {
-            var DGWMWorkFlow = GetRepository<DgwmWorkflow>().Get().FirstOrDefault(d => d.Id == viewModel.WorkFlowId);
+            var domainModel = ConvertToDomainProcessModel(viewModel);
 
-            if (DGWMWorkFlow.State == DgwmWorkflowState.UnderReview)
+            if (domainModel.Workflow.State == DgwmWorkflowState.UnderReview || domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing)
             {
-                var domainModel = ConvertToDomainProcessModel(viewModel);
                 var currentLine = domainModel.GetCurrentViewLine();
                 if (currentLine != null)
                 {
                     var currentUser = GetCurrentUser().CmsUser;
-                    if (currentLine.ReviewerId == currentUser.Id)
+                    if (currentLine.ReviewerId == currentUser.Id || UserIsIniHub() && domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing)
                     {
                         switch (decision)
                         {
@@ -345,6 +372,9 @@ namespace Nato.Cms.App.Web.Controllers
 
                                     }
                                 }
+                                break;
+                            case "Published":
+                               Publish(domainModel.Workflow.Id);
                                 break;
                         }
                     }
