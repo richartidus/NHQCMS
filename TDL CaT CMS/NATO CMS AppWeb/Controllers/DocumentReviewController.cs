@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
 using System.Web;
+using System.Web.Helpers;
 using System.Web.Mvc;
 using Microsoft.IdentityModel.Protocols.WSTrust;
 using Nato.Cms.App.Web.Filters;
@@ -321,8 +322,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// Publish a document that is attached to a workflow
         /// </summary>
         /// <param name="id">Id of the workflow to publish the document for</param>
-        private void Publish(int id)
+        private DgwmWorkflowProcessViewModel Publish(int id, DgwmWorkflowProcess domainModel)
         {
+            var returnModel = default(DgwmWorkflowProcessViewModel);
             var workflowProcess = GetWorkflowProcess(id);
             workflowProcess.ProgressWorkflow();
             var documentWorkflowFactory = DocumentWorkflowFactory.GetDocumentWorkflow(GetSharePointContext(), UnitOfWork,
@@ -334,12 +336,18 @@ namespace Nato.Cms.App.Web.Controllers
                 documentWorkflowFactory.Publish();
                 GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
                 transaction.Commit();
+                returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                returnModel.Message = new ProcessViewModelMessage(MessageType.Success,"Successfully published document.");
             }
             catch (Exception ex)
             {
-                Logger.Log(ex.Message,LogEntry.LogType.Error);
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
                 transaction.Rollback();
+                returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                returnModel.Message = new ProcessViewModelMessage(MessageType.Error,
+                    "Error publishing document. Please contact your system administrator.");
             }
+            return returnModel;
         }
 
         /// <summary>
@@ -364,6 +372,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public void Vote(DgwmWorkflowProcessViewModel viewModel, string decision, int? reviewLineId)
         {
+            var returnModel = default(DgwmWorkflowProcessViewModel);
             var domainModel = ConvertToDomainProcessModel(viewModel);
 
             if (domainModel.Workflow.State == DgwmWorkflowState.UnderReview || domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing)
@@ -377,28 +386,14 @@ namespace Nato.Cms.App.Web.Controllers
                         switch (decision)
                         {
                             case "Approved":
-                                domainModel.ProgressWorkflow();
-                                GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
+                                returnModel = Approve(domainModel);
                                 break;
 
                             case "Rejected":
-                                if (reviewLineId.HasValue)
-                                {
-                                    var reviewLine = viewModel.ReviewLines.FirstOrDefault(rl => rl.ReviewLineID == reviewLineId.Value);
-                                    if (reviewLine != null)
-                                    {
-                                        domainModel.RegressWorkflow(reviewLineId.Value);
-                                        GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
-                                    }
-                                    else
-                                    {
-                                        throw new AccessViolationException("Review Line is not part of the workflow in review.");
-
-                                    }
-                                }
+                                returnModel = Reject(reviewLineId, domainModel);
                                 break;
                             case "Published":
-                               Publish(domainModel.Workflow.Id);
+                               returnModel = Publish(domainModel.Workflow.Id, domainModel);
                                 break;
                         }
                     }
@@ -408,6 +403,79 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                 }
             }
+
+            TempData["Message"] = returnModel.Message;
+        }
+
+        /// <summary>
+        /// Approve a review line
+        /// </summary>
+        /// <param name="domainModel">Domain model to approve review line for</param>
+        /// <returns>A view model with success or fail message</returns>
+        private DgwmWorkflowProcessViewModel Approve(DgwmWorkflowProcess domainModel)
+        {
+            var repo = GetRepository<DgwmWorkflow>();
+            var transaction = repo.BeginTransaction();
+            var returnModel = default(DgwmWorkflowProcessViewModel);
+            try
+            {
+                domainModel.ProgressWorkflow();
+                repo.Save(domainModel.Workflow);
+                transaction.Commit();
+                returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                returnModel.Message = new ProcessViewModelMessage(MessageType.Success,
+                    "Successfully approved.");
+            }
+            catch (Exception ex)
+            {
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                transaction.Rollback();
+                returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                returnModel.Message = new ProcessViewModelMessage(MessageType.Error,
+                    "Error approving. Please contact your system administrator.");
+            }
+            return returnModel;
+        }
+
+        /// <summary>
+        /// Reject a review line
+        /// </summary>
+        /// <param name="reviewLineId">Review line to reject</param>
+        /// <param name="domainModel">Domain model to retrieve information from</param>
+        /// <returns>view model to return with message stating wether the rejectiong was successful</returns>
+        private DgwmWorkflowProcessViewModel Reject(int? reviewLineId,DgwmWorkflowProcess domainModel)
+        {
+            var repo = GetRepository<DgwmWorkflow>();
+            var returnModel = default(DgwmWorkflowProcessViewModel);
+            var transaction = repo.BeginTransaction();
+            if (reviewLineId.HasValue)
+            {
+                var reviewLine = domainModel.Workflow.ReviewerLines.FirstOrDefault(rl => rl.Id == reviewLineId.Value);
+                if (reviewLine != null)
+                {
+                    try
+                    {
+                        domainModel.RegressWorkflow(reviewLineId.Value);
+                        GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
+                        transaction.Commit();
+                        returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                        returnModel.Message = new ProcessViewModelMessage(MessageType.Success, "Successfully rejected.");
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.Log(ex.Message, LogEntry.LogType.Error);
+                        transaction.Rollback();
+                        returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                        returnModel.Message = new ProcessViewModelMessage(MessageType.Error,
+                            "Error rejecting line. Please contact your system administrator.");
+                    }
+                }
+                else
+                {
+                    throw new AccessViolationException("Review Line is not part of the workflow in review.");
+                }
+            }
+            return returnModel;
         }
 
         /// <summary>

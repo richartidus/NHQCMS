@@ -128,11 +128,16 @@
         }
         else
         {
-            <div class="alert alert-info" role="alert">
-                <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
-                This document has been reviewed and published. Click the button below to view the document.
+            <div class="panel-body">
+                <div class="alert alert-info" role="alert">
+                    <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+                    This document has been reviewed and published. Click the button below to view the document.
+                </div>
             </div>
-                @Html.ActionLink("View Document", "ViewRevision", new { id = Model.Revisions.First().Id }, new {@class ="btn btn-primary"})
+                <div class="panel-footer">
+                    @Html.ActionLink("View Document", "ViewRevision", new {id = Model.Revisions.First().Id}, new {@class = "btn btn-primary"})
+                </div>
+                
         }
 
 </div>
