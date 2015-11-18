@@ -102,14 +102,28 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var document = GetRepository<ImsDocument>().Get(id);
                 var workflow = GetWorkflowFromDocument(document.Id);
+                var repo = GetRepository<DgwmWorkflow>();
                 if (workflow == null)
                 {
                     var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser);
-                    GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
-                    newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
-                    GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
-   
-                    returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
+                    var transaction = repo.BeginTransaction();
+                    try
+                    {
+                        newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
+                        repo.Save(newWorkflow.Workflow);
+                        document.GetUnpublishedRevision().SetToUnderReview();
+                        GetRepository<Revision>().Save(document.GetUnpublishedRevision());
+                        transaction.Commit();
+                        returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.Log(ex.Message, LogEntry.LogType.Error);
+                        transaction.Rollback();
+                        ViewData["ErrorTitle"] = "Error Starting Review";
+                        ViewData["ErrorMessage"] = "An Error occured starting the workflow process. Please contact your system administrator.";
+                        returnResult = View("ErrorAlert");
+                    }
                 }
                 else
                 {
