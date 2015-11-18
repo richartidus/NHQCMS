@@ -1,11 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Security;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Filters;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -15,6 +12,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Models.Domain;
 using User = Nato.Cms.Models.Domain.User;
 using ILogger = Nato.Cms.Common.Logging.ILogger;
@@ -38,9 +36,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the document</param>
         /// <returns>View for starting collaboration</returns>
         [HttpGet]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult Start(int id)
         {
+            RequireUserCanStartCollaboration(id);
+
             var viewModel = new StartCollaborationViewModel()
             {
                 DocumentId = id,
@@ -56,9 +55,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Result of the start collaboration action</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult Start(StartCollaborationViewModel model)
         {
+            RequireUserCanStartCollaboration(model.DocumentId);
+
             ActionResult returnAction = PartialView("_StartCollaborationModalBody", model);
 
             if (ModelState.IsValid)
@@ -99,16 +99,29 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Query method that determines if current user can start a collaboration phase on a document
+        /// Query method that determines if current user can perform collaboration on a document
         /// </summary>
         /// <param name="document"></param>
         /// <returns></returns>
         protected bool CanCurrentUserStartCollaborationOnDocument(Document document)
         {
             var currentUser = GetCurrentUser();
-            return currentUser.CanCollaborateOnDocument(document);
+            return currentUser.CanStartCollaborationOnDocument(document);
         }
 
+        /// <summary>
+        /// Requires that the current user can collaborate on a document.
+        /// </summary>
+        /// <param name="documentId">The database ID of the document to perform a collaboration action on.</param>
+        private void RequireUserCanStartCollaboration(int documentId)
+        {
+            var document = GetRepository<Document>().Get(documentId);
+
+            if (!CanCurrentUserStartCollaborationOnDocument(document))
+            {
+                throw new MissingPermissionException("User does not have permission to start collaboration on the document.");
+            }
+        }
 
         /// <summary>
         /// Converts the provided collaborator view models into a corresponding collaborator domain object
@@ -151,11 +164,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="searchText">Text to search for</param>
         /// <returns>Results of the search</returns>
         [HttpPost]
-        [RequireUserInGroup("documentId", GroupIdSource.DocumentId)]
         public JsonResult SearchForCollaborator(int documentId, string searchText)
         {
-            var revision = GetRepository<Document>().Get(documentId)
-                .GetUnpublishedRevision();
+            RequireUserCanStartCollaboration(documentId);
+
+            var revision = GetRepository<Document>().Get(documentId).GetUnpublishedRevision();
 
 
             var eligibleUsers = GetEligibleUsers(revision, searchText);
@@ -181,6 +194,34 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private IEnumerable<User> GetEligibleUsers(Revision revision, string searchText)
         {
+            var elgiblieUsers = default(IEnumerable<User>);
+
+            if (revision.Document is CapabilityTeamDocument)
+            {
+                elgiblieUsers = GetEligibleUsersForCapabilityTeamDocument(revision, searchText);
+            }
+            else if (revision.Document is ImsDocument)
+            {
+                elgiblieUsers = GetEligibleUsersForImsDocument(revision, searchText);
+            }
+            else
+            {
+                throw new NotImplementedException(
+                    string.Format("Cannot get eligible users for document type {0}.", revision.Document.GetType()));
+            }
+
+            return elgiblieUsers;
+        }
+
+        /// <summary>
+        /// Returns a list of user who have the right accessibility access for a capability team document.
+        /// Will also filter out users who are from the same participating entity who have access to the group already
+        /// </summary>
+        /// <param name="revision">The revision to get users for.</param>
+        /// <param name="searchText">The search term to use when finding users.</param>
+        /// <returns>List of matching users.</returns>
+        private IEnumerable<User> GetEligibleUsersForCapabilityTeamDocument(Revision revision, string searchText)
+        {
             var elgiblieUsers = GetRepository<User>().GetAllActiveUsers()
                 .Where(u =>
                     string.Format("{0} {1}", u.FirstName, u.LastName).ToLower().Contains(searchText.ToLower())) //filter out users whose name don't match
@@ -188,6 +229,29 @@ namespace Nato.Cms.App.Web.Controllers
                             revision.Releasability.Nations.Contains(u.Nationality))  //filter out users whose nations community prevents them from seeing the document based on releasability
                  .Where(u => !u.GetParticipatingEntity().Equals(revision.Document.Originator)
                  || u.Accounts.Count(a => a.Group.Id == revision.Meeting.Group.Id) == 0); //filter out users who would already be able to collaborate (they are from same nation and in the group)
+
+            return elgiblieUsers;
+        }
+
+        /// <summary>
+        /// Returns a list of user who have the right accessibility access for an IMS document.
+        /// </summary>
+        /// <param name="revision">The revision to get users for.</param>
+        /// <param name="searchText">The search term to use when finding users.</param>
+        /// <returns>List of matching users.</returns>
+        private IEnumerable<User> GetEligibleUsersForImsDocument(Revision revision, string searchText)
+        {
+            var elgiblieUsers = GetRepository<User>().GetAllActiveUsers()
+                .Where(user =>
+                    //Filter out users whose name don't match.
+                    string.Format("{0} {1}", user.FirstName, user.LastName).ToLower().Contains(searchText.ToLower()))
+                .Where(user =>
+                    //Filter out users whose nations community prevents them from seeing the document based on releasability.
+                    revision.Releasability.Communities.Contains(user.Nationality.Community) ||
+                    revision.Releasability.Nations.Contains(user.Nationality))
+                .Where(user =>
+                    //Filter out the current user.
+                    user.Id != GetCurrentUser().CmsUser.Id);
 
             return elgiblieUsers;
         }
@@ -248,9 +312,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the document to stop collaboration on</param>
         /// <returns>View for stopping collaboration</returns>
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult ConfirmStopModal(int id)
         {
+            RequireUserCanStartCollaboration(id);
+
             var document = GetRepository<Document>().Get(id);
             var revision = document.GetUnpublishedRevision();
 
@@ -278,9 +343,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// Stops the collaboration and produces an appropriate action result
         /// </summary>
         /// <param name="id">Document Id</param>
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public RedirectToRouteResult Stop(int id)
         {
+            RequireUserCanStartCollaboration(id);
+
             try
             {
                 var document = GetRepository<Document>().Get(id);
@@ -304,9 +370,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// Send a message to all collaborators notifying them that the originator wishes to end collaboration
         /// </summary>
         /// <param name="id">Document Id</param>
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public RedirectToRouteResult NotifyOfIntentionToStop(int id)
         {
+            RequireUserCanStartCollaboration(id);
+
             try
             {
                 var document = GetRepository<Document>().Get(id);

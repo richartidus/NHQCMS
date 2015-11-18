@@ -135,7 +135,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 m_context.Web.ServerRelativeUrl,
                 SharePointHelper.GetUrlOfString(SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType())),
                 SharePointHelper.GetUrlOfString(documentOwner.Name),
-                SharePointHelper.GetUrlOfString(revision.Meeting.Group.Name + " Drafts"),
+                SharePointHelper.GetUrlOfString(SharePointDraftCreator.GetDraftListTitle(revision)),
                 SharePointFilenameValidator.GetValidSharePointFilename(revision.File.FullFileName));
             m_logger.Trace("File URL is: " + fileUrl);
             var file = m_context.Web.GetFileByServerRelativeUrl(fileUrl);

@@ -10,9 +10,11 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers;
 using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using CmsUser = Nato.Cms.Models.Domain.User;
@@ -207,7 +209,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 documentOwnerWeb.GetList(string.Format("{0}/{1}", documentOwnerWeb.ServerRelativeUrl,
                     libraryUrl));
 
-            m_context.Load(libraryList,list=>list.RootFolder.Files);
+            m_context.Load(libraryList, list => list.RootFolder.Files);
             m_context.ExecuteQuery();
 
             return libraryList.RootFolder.Files;
@@ -236,10 +238,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var returnValue = false;
             if (revision.ActiveCollaboration != null)
             {
-                if (systemUser.IsActiveInGroup(revision.Document.SubmittedTo()) 
-                    && systemUser.ParticipatingEntity.Id == revision.Document.Originator.Id)
+                if (revision.Document is CapabilityTeamDocument)
                 {
-                    returnValue = true;
+                    if (systemUser.IsActiveInGroup(revision.Document.SubmittedTo())
+                    && systemUser.ParticipatingEntity.Id == revision.Document.Originator.Id)
+                    {
+                        returnValue = true;
+                    }
+                }
+                else if (revision.Document is ImsDocument)
+                {
+                    var imsDocument = revision.Document as ImsDocument;
+                    returnValue = imsDocument.OriginatingUser.Equals(systemUser.CmsUser);
                 }
             }
             return returnValue;
@@ -305,7 +315,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var revision = GetDraftRevision(document);
 
-            var documentPermissionService = new DocumentPermissionService(m_permissionChecker, user);
+            var documentPermissionFactory = new DocumentPermissionServiceFactory(m_unitOfWork,m_permissionChecker, user);
+            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(document);
 
             if (!documentPermissionService.CanEditDraft(document))
             {
@@ -496,8 +507,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         public Stream GetDraftStream(Revision draftRevision, SystemUser userRequesting)
         {
-            var documentPermissionService = new RevisionPermissionService(draftRevision, userRequesting);
-            documentPermissionService.CheckUserCanView();
+            var documentPermissionFactory = new DocumentPermissionServiceFactory(m_unitOfWork,m_permissionChecker, userRequesting);
+            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(draftRevision.Document);
+            documentPermissionService.CanViewDraft(draftRevision.Document);
 
             var file = GetDraftRevisionFile(draftRevision);
 
@@ -517,8 +529,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <exception cref="BasePermissionException">Thrown if requesting user does not have permission to access the file.</exception>
         public Stream GetRevisionStream(Revision revision, SystemUser userRequesting)
         {
-            var documentPermissionService = new RevisionPermissionService(revision, userRequesting);
-            documentPermissionService.CheckUserCanView();
+            var documentPermissionFactory = new DocumentPermissionServiceFactory(m_unitOfWork,m_permissionChecker, userRequesting);
+            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(revision.Document);
+            documentPermissionService.HasDocumentPermission(revision.Document, Permission.DocumentsViewPublishedDocuments);
 
             var file = GetPublishedRevisionFile(revision);
 
