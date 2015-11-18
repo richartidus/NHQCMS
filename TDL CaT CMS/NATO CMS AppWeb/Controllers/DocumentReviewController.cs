@@ -100,8 +100,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-
-
                 var document = GetRepository<ImsDocument>().Get(id);
                 var workflow = GetWorkflowFromDocument(document.Id);
                 if (workflow == null)
@@ -110,7 +108,7 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
                     newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
                     GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
-
+   
                     returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
                 }
                 else
@@ -315,7 +313,19 @@ namespace Nato.Cms.App.Web.Controllers
             workflowProcess.ProgressWorkflow();
             var documentWorkflowFactory = DocumentWorkflowFactory.GetDocumentWorkflow(GetSharePointContext(), UnitOfWork,
                 Logger, workflowProcess.Workflow.Document);
-            documentWorkflowFactory.Publish();
+            var transaction = GetRepository<DgwmWorkflow>().BeginTransaction();
+
+            try
+            {
+                documentWorkflowFactory.Publish();
+                GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
+                transaction.Commit();
+            }
+            catch (Exception ex)
+            {
+                Logger.Log(ex.Message,LogEntry.LogType.Error);
+                transaction.Rollback();
+            }
         }
 
         /// <summary>
