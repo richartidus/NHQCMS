@@ -19,9 +19,14 @@ namespace Nato.Cms.App.Web.Models
         public IEnumerable<Notification> UnreadNotifications { get; set; }
 
         /// <summary>
-        /// Whether the current user is a super user or not. Used to show/hide Administration options.
+        /// Whether the current user is a super user or not. Used to show/hide Administration options
         /// </summary>
         public bool CurrentUserIsSuperUser { get; set; }
+
+        /// <summary>
+        /// Whether the current user is a NATO HQ user or not. Used to show/hide My Documents drop down
+        /// </summary>
+        public bool CurrentUserIsNatoHqStaff { get; set; }
 
         /// <summary>
         /// The ID of the current user in the CMS database.
@@ -36,6 +41,7 @@ namespace Nato.Cms.App.Web.Models
             Groups = new List<NavBarGroupModel>();
             UnreadNotifications = new List<Notification>();
             CurrentUserIsSuperUser = false;
+            CurrentUserIsNatoHqStaff = false;
         }
     }
 

@@ -239,6 +239,7 @@
     <Compile Include="Helpers\AntiForgeryHelper.cs" />
     <Compile Include="Helpers\CheckableListTableHelpers.cs" />
     <Compile Include="Helpers\BundleExtensions.cs" />
+    <Compile Include="Models\DgwmCommentViewModel.cs" />
     <Compile Include="Models\GroupsLogo\Logo.cs" />
     <Compile Include="Helpers\CmsGlobalRoleHelper.cs" />
     <Compile Include="Helpers\UserHelper.cs" />
@@ -946,6 +947,9 @@
     <Content Include="Views\ImsHeaderLogo\Index.cshtml" />
     <Content Include="Views\ImsHeaderLogo\New.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\Upload.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\SuggestedVotingItemsViewModel.cshtml" />
+    <Content Include="Views\Home\MyCollaborations.cshtml" />
+    <Content Include="Views\DocumentReview\_AddComment.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
