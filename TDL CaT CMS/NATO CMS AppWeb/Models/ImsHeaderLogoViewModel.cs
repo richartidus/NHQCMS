@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
@@ -29,6 +30,14 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         [DisplayName("IMS Document Type")]
         public int ImsDocumentTypeId { get; set; }
+
+        /// <summary>
+        /// The POSTed file to use as the header logo. Only used during new/update.
+        /// </summary>
+        [Required]
+        [DataType(DataType.Upload)]
+        [DisplayName("Header Logo File")]
+        public HttpPostedFileBase HeaderLogoFile { get; set; }
 
         /// <summary>
         /// List of IMS document types. Used when editing an IMS header logo.
