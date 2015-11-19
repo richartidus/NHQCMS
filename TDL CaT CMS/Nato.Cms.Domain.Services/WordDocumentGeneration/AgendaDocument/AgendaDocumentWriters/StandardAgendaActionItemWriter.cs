@@ -16,27 +16,12 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDoc
             List<Paragraph> agendaItemParagraphs = new List<Paragraph>();
             Paragraph agendaItemParagraph = default(Paragraph);
 
-            if (actionItem.ItemWasAddedAtMeeting(actionItem.Meeting))
-            {
-                agendaItemParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                    "New " +
-                    actionItem.Meeting.Group.Name +
-                    " Action Item " +
-                    actionItem.IntroducedAtMeeting.Number +
-                    "/" +
-                    actionItem.ActionItem.ActionItemNumber,
-                    AgendaDocumentStyleInformation.NewAgendaItemStyleId
-                    );
-            }
-            else
-            {
-                agendaItemParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(actionItem.Meeting.Group.Name +
-                    " Action Item " +
-                    actionItem.IntroducedAtMeeting.Number +
-                    "/" +
-                    actionItem.ActionItem.ActionItemNumber,
-                    AgendaDocumentStyleInformation.AgendaItemStyleId);
-            }
+            agendaItemParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(actionItem.Meeting.Group.Name +
+                " Action Item " +
+                actionItem.IntroducedAtMeeting.Number +
+                "/" +
+                actionItem.ActionItem.ActionItemNumber,
+                AgendaDocumentStyleInformation.ExistingAgendaItemStyleId);
 
             agendaItemParagraphs.Add(agendaItemParagraph);
             return agendaItemParagraphs;
