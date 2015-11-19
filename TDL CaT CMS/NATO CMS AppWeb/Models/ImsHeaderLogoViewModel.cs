@@ -32,6 +32,11 @@ namespace Nato.Cms.App.Web.Models
         public int ImsDocumentTypeId { get; set; }
 
         /// <summary>
+        /// The file name of the image file for the logo. Only used in views.
+        /// </summary>
+        public string ImageFileName { get; set; }
+
+        /// <summary>
         /// The POSTed file to use as the header logo. Only used during new/update.
         /// </summary>
         [Required]
@@ -45,6 +50,25 @@ namespace Nato.Cms.App.Web.Models
         public SelectList ImsDocumentTypes { get; set; }
 
         /// <summary>
+        /// Converts this view model to a domain model.
+        /// </summary>
+        /// <param name="unitOfWork">Unit of Work to resolve foreign domain objects.</param>
+        /// <returns>The domain model representation of this view model.</returns>
+        public ImsHeaderLogo ConvertToDomainModel(UnitOfWork unitOfWork)
+        {
+            var associatedImsDocumentType = unitOfWork.GetRepository<ImsDocumentType>().Get()
+                .FirstOrDefault(imsDocumentType => imsDocumentType.Id == ImsDocumentTypeId);
+
+            var imsHeaderLogo = new ImsHeaderLogo
+            {
+                DisplayName = DisplayName,
+                ImsDocumentType = associatedImsDocumentType
+            };
+
+            return imsHeaderLogo;
+        }
+
+        /// <summary>
         /// Converts a single ImsHeaderLogo to a view model.
         /// </summary>
         /// <param name="imsHeaderLogo">The domain ImsHeaderLogo object.</param>
@@ -55,7 +79,8 @@ namespace Nato.Cms.App.Web.Models
             {
                 Id = imsHeaderLogo.Id,
                 DisplayName = imsHeaderLogo.DisplayName,
-                ImsDocumentTypeId = imsHeaderLogo.ImsDocumentType.Id
+                ImsDocumentTypeId = imsHeaderLogo.ImsDocumentType.Id,
+                ImageFileName = imsHeaderLogo.ImageFileName
             };
         }
 

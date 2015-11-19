@@ -12,6 +12,7 @@
         <thead>
         <tr>
             <th>@Html.DisplayNameFor(model => model.DisplayName)</th>
+            <th class="dt-no-sort">Preview</th>
         </tr>
         </thead>
 
@@ -19,7 +20,12 @@
         @foreach (var item in Model)
         {
             <tr>
-                <td>@Html.ActionLink(item.DisplayName, "Update", new { item.Id })</td>
+                <td>@item.DisplayName</td>
+                <td>
+                    <img src="@Url.Content("~/Content/img/ImsHeaderLogo/" + item.ImageFileName)"
+                         alt="The @item.DisplayName header logo."
+                         style="max-width: 800px;" />
+                </td>
             </tr>
         }
         </tbody>
