@@ -35,5 +35,15 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModels = ImsHeaderLogoViewModel.ConvertToViewModels(GetRepository<ImsHeaderLogo>().Get());
             return View("Index", viewModels);
         }
+
+        /// <summary>
+        /// Gets a form to create a new IMS header logo.
+        /// </summary>
+        /// <returns>View containing the New form.</returns>
+        [HttpGet]
+        public ActionResult New()
+        {
+            return View("New");
+        }
     }
 }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using Nato.Cms.Models.Domain;
 
@@ -15,7 +16,9 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The display name of the header logo.
         /// </summary>
+        [Required]
         [DisplayName("Display Name")]
+        [MaxLength(ImsHeaderLogo.MAX_DISPLAY_NAME_LENGTH, ErrorMessage = "{0} cannot exceed {1} characters.")]
         public string DisplayName { get; set; }
 
         /// <summary>

@@ -1,3 +1,5 @@
+using System;
+
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
@@ -6,9 +8,48 @@ namespace Nato.Cms.Models.Domain
     public class ImsHeaderLogo : DataStoreEntityBase
     {
         /// <summary>
+        /// Maximum number of characters allowed in the DisplayName property.
+        /// </summary>
+        public const int MAX_DISPLAY_NAME_LENGTH = 50;
+
+        /// <summary>
+        /// The maximum length allowed for a filename on Windows and NTFS.
+        /// </summary>
+        public const int MAX_FILENAME_LENGTH = 260;
+
+        /// <summary>
+        /// Member variable for <see cref="DisplayName"/>.
+        /// </summary>
+        private string m_displayName;
+
+        /// <summary>
+        /// Member variable for <see cref="ImageFileName"/>.
+        /// </summary>
+        private string m_imageFileName;
+
+        /// <summary>
         /// The name for the header which will be shown in drop-down lists.
         /// </summary>
-        public string DisplayName { get; set; }
+        public string DisplayName
+        {
+            get { return m_displayName; }
+            set
+            {
+                value = value.Trim();
+
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("DisplayName cannot be null or whitespace.");
+                }
+                if (value.Length > MAX_DISPLAY_NAME_LENGTH)
+                {
+                    throw new ArgumentException(
+                        string.Format("DisplayName cannot exceed {0} characters.", MAX_DISPLAY_NAME_LENGTH));
+                }
+
+                m_displayName = value;
+            }
+        }
 
         /// <summary>
         /// The ID of the ImsDocumentType associated with this logo.
@@ -24,6 +65,20 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The file name of the image file containing the header on the file system.
         /// </summary>
-        public string ImageFileName { get; set; }
+        public string ImageFileName {
+            get { return m_imageFileName; }
+            set
+            {
+                //Don't trim ImageFileName, filenames can start/end with whitespace.
+
+                if (value.Length > MAX_FILENAME_LENGTH)
+                {
+                    throw new ArgumentException(
+                        string.Format("ImageFileName cannot exceed {0} characters.", MAX_FILENAME_LENGTH));
+                }
+
+                m_imageFileName = value;
+            }
+        }
     }
 }
