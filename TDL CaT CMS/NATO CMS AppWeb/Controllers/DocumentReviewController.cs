@@ -383,8 +383,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="vote">A string representation of the vote casted</param>
         /// <returns>The Manage view with an updated list of review lines</returns>
         [ValidateAntiForgeryToken]
-        [HttpPost]
-        public void Vote(DgwmWorkflowProcessViewModel viewModel, string decision, int? reviewLineId)
+        public void Vote(DgwmWorkflowProcessViewModel viewModel)
         {
             var returnModel = default(DgwmWorkflowProcessViewModel);
             var domainModel = ConvertToDomainProcessModel(viewModel);
@@ -392,6 +391,14 @@ namespace Nato.Cms.App.Web.Controllers
             if (domainModel.Workflow.State == DgwmWorkflowState.UnderReview || domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing)
             {
                 var currentLine = domainModel.GetCurrentViewLine();
+
+                if (!string.IsNullOrEmpty(viewModel.Comment))
+                {
+                    viewModel.Comment = viewModel.Comment + " [" + viewModel.Decision + "]";
+                    var comment = new DgwmWorkflowComment(viewModel.Comment, GetCurrentUser().CmsUser);
+                    currentLine.Comments.Add(comment);
+                }
+
                 if (currentLine != null)
                 {
                     var currentUser = GetCurrentUser().CmsUser;
@@ -401,7 +408,7 @@ namespace Nato.Cms.App.Web.Controllers
                             GetSharePointContext());
                         if (!helper.DocumentIsCheckedOutToUser(MembershipService,ProfileService, Logger,GetCurrentUser().CmsUser))
                         {
-                            switch (decision)
+                        switch (viewModel.Decision)
                             {
                                 case "Approved":
                                     returnModel = Approve(domainModel);
@@ -476,6 +483,8 @@ namespace Nato.Cms.App.Web.Controllers
             var transaction = repo.BeginTransaction();
             if (reviewLineId.HasValue)
             {
+                                if (reviewLineId.HasValue)
+                                {
                 var reviewLine = domainModel.Workflow.ReviewerLines.FirstOrDefault(rl => rl.Id == reviewLineId.Value);
                 if (reviewLine != null)
                 {
@@ -596,6 +605,12 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                 }
             }
+            foreach (var line in model.ReviewLines)
+            {
+                line.CurrentUser = GetCurrentUser().CmsUser;
+            }
+
+            model.CurrentUser = GetCurrentUser().CmsUser;
 
             return reviewLines;
         }
@@ -688,6 +703,60 @@ namespace Nato.Cms.App.Web.Controllers
                 returnId = activeReviewer.ReviewLineID;
             }
             return returnId;
+        }
+
+        public PartialViewResult AddComment(int id)
+        {
+            var viewModel = new DgwmCommentViewModel
+            {
+                ReviewLineId = id
+            };
+
+            return PartialView("_AddComment", viewModel);
+        }
+
+        /// <summary>
+        /// Save a comment against a workflow line. Does not save the comment is the comment is empty
+        /// </summary>
+        /// <param name="viewModel">Containing the review line id and the comment content</param>
+        /// <returns>Back to the manage screen that the user was on</returns>
+        [ValidateAntiForgeryToken]
+        public RedirectToRouteResult SaveComment(DgwmCommentViewModel viewModel)
+        {
+            var comment = new DgwmWorkflowComment(viewModel.Comment, GetCurrentUser().CmsUser);
+            var reviewLine = GetRepository<DgwmWorkflowReviewLine>().Get(viewModel.ReviewLineId);
+            reviewLine.Comments.Add(comment);
+            var workFlow = GetRepository<DgwmWorkflow>().Get(w => w.ReviewerLines.Any(r => r.Id == reviewLine.Id)).FirstOrDefault();
+
+            if (!string.IsNullOrEmpty(viewModel.Comment)
+                && reviewLine.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing
+                && reviewLine.Reviewer.Id == GetCurrentUser().CmsUser.Id)
+            {
+                GetRepository<DgwmWorkflowReviewLine>().Save(reviewLine);
+            }
+
+            return RedirectToAction("Manage", "DocumentReview", new { Id = workFlow.Id });
+        }
+
+        /// <summary>
+        /// Remove a comment from the review line.
+        /// </summary>
+        /// <param name="id">Id of the comment to remove</param>
+        /// <param name="userId">Id of the user making the request to delete the comment (users can only delete their own comments)</param>
+        /// <returns>back to the manage screen that the user was on</returns>
+        [ValidateAntiForgeryToken]
+        public void RemoveComment(int id, int userId)
+        {
+            var reviewLine = GetRepository<DgwmWorkflowReviewLine>().Get(r => r.Comments.Where(c => c.Id == id).Any()).FirstOrDefault();
+            if (GetCurrentUser().CmsUser.Id == userId)
+            {
+                var comment = reviewLine.Comments.Where(c => c.Id == id).FirstOrDefault();
+                if (comment != null)
+                {
+                    reviewLine.Comments.Remove(comment);
+                    GetRepository<DgwmWorkflowReviewLine>().Save(reviewLine);
+                }
+            }
         }
     }
 }
