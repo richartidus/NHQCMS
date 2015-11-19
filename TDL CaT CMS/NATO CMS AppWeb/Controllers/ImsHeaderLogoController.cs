@@ -36,8 +36,6 @@ namespace Nato.Cms.App.Web.Controllers
             m_imsHeaderLogoService = new ImsHeaderLogoService(unitOfWork.GetRepository<ImsHeaderLogo>(), HostingEnvironment.MapPath("~/Content/img/ImsHeaderLogo"));
         }
 
-
-
         /// <summary>
         /// Gets a view containing all IMS header logos to manage.
         /// </summary>
