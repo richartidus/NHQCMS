@@ -22,6 +22,14 @@
             </div>
 
             <div class="form-group">
+                @Html.LabelFor(model => model.ImsDocumentTypeId, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(model => model.ImsDocumentTypeId, Model.ImsDocumentTypes, string.Empty, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.ImsDocumentTypeId)
+                </div>
+            </div>
+
+            <div class="form-group">
                 <div class="col-md-offset-2 col-md-10">
                     <button type="submit" class="btn btn-primary">Create</button>
                 </div>

@@ -43,7 +43,10 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            return View("New");
+            var viewModel = new ImsHeaderLogoViewModel();
+            ImsHeaderLogoViewModel.PopulateCommonFields(viewModel, UnitOfWork);
+
+            return View("New", viewModel);
         }
     }
 }

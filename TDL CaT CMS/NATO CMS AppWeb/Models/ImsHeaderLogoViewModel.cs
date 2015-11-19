@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using System.Web.Mvc;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
@@ -22,6 +24,18 @@ namespace Nato.Cms.App.Web.Models
         public string DisplayName { get; set; }
 
         /// <summary>
+        /// The database ID of the IMS document type the logo is for.
+        /// </summary>
+        [Required]
+        [DisplayName("IMS Document Type")]
+        public int ImsDocumentTypeId { get; set; }
+
+        /// <summary>
+        /// List of IMS document types. Used when editing an IMS header logo.
+        /// </summary>
+        public SelectList ImsDocumentTypes { get; set; }
+
+        /// <summary>
         /// Converts a single ImsHeaderLogo to a view model.
         /// </summary>
         /// <param name="imsHeaderLogo">The domain ImsHeaderLogo object.</param>
@@ -31,7 +45,8 @@ namespace Nato.Cms.App.Web.Models
             return new ImsHeaderLogoViewModel
             {
                 Id = imsHeaderLogo.Id,
-                DisplayName = imsHeaderLogo.DisplayName
+                DisplayName = imsHeaderLogo.DisplayName,
+                ImsDocumentTypeId = imsHeaderLogo.ImsDocumentType.Id
             };
         }
 
@@ -44,6 +59,16 @@ namespace Nato.Cms.App.Web.Models
             IEnumerable<ImsHeaderLogo> domainModels)
         {
             return domainModels.Select(ConvertToViewModel);
+        }
+
+        /// <summary>
+        /// Populates common fields such as SelectLists on the passed view model.
+        /// </summary>
+        /// <param name="viewModel">The view model to populate.</param>
+        /// <param name="unitOfWork">Unit of Work to use to get common data.</param>
+        public static void PopulateCommonFields(ImsHeaderLogoViewModel viewModel, UnitOfWork unitOfWork)
+        {
+            viewModel.ImsDocumentTypes = new SelectList(unitOfWork.GetRepository<ImsDocumentType>().Get(), "Id", "Name");
         }
     }
 }
