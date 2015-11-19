@@ -73,7 +73,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to Index on success, otherwise form with validation results.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult New(ImsHeaderLogoViewModel submittedModel)
+        public ActionResult New(
+            [Bind(Include = "DisplayName,ImsDocumentTypeId,HeaderLogoFile")]ImsHeaderLogoViewModel submittedModel)
         {
             var result = default(ActionResult);
 
