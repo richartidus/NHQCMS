@@ -1,13 +1,13 @@
 using System;
 using System.ComponentModel.DataAnnotations;
-using System.IO;
-using Nato.Cms.Data;
-using Nato.Cms.Models.Domain;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
+using System.IO;
+using Nato.Cms.Data;
+using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Domain.Services
+namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
 {
     /// <summary>
     /// Service for working with IMS Header Logos.
@@ -136,7 +136,7 @@ namespace Nato.Cms.Domain.Services
             }
             catch (ArgumentException)
             {
-                throw new ValidationException("The provided file is not a supported image file.");
+                throw new ImsHeaderLogoImageException("The provided file is not a supported image file.");
             }
 
             return image;
@@ -152,7 +152,7 @@ namespace Nato.Cms.Domain.Services
 
             if (inputImageStream.Length > GetMegabytesAsBytes(MAX_IMAGE_SIZE_IN_MEGABYTES))
             {
-                throw new ValidationException(
+                throw new ImsHeaderLogoImageException(
                     string.Format("The provided image cannot exceed {0}MB.", MAX_IMAGE_SIZE_IN_MEGABYTES));
             }
         }
