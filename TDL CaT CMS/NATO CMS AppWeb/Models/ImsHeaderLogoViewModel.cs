@@ -9,6 +9,9 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
+    /// <summary>
+    /// Represents an ImsHeaderLogo in views.
+    /// </summary>
     public class ImsHeaderLogoViewModel
     {
         /// <summary>
