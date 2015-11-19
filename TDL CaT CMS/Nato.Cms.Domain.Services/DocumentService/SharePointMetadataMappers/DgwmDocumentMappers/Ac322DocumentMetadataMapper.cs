@@ -1,4 +1,5 @@
 using System;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 using File = Microsoft.SharePoint.Client.File;
@@ -20,13 +21,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
                     "Document associated with the revision could not be cast to an Ac322Document type.");
             }
 
-            ContentTypeInstance.ActionOfficerName = ac322Document.ActionOfficer.FirstName;
+            ContentTypeInstance.ActionOfficerName = string.Format("{0} {1}. {2}, {3}",
+                ac322Document.ActionOfficer.NatoRankTitle.Name, ac322Document.ActionOfficer.FirstName[0],
+                ac322Document.ActionOfficer.LastName, ac322Document.ActionOfficer.GetParticipatingEntity().Abbreviation);
             ContentTypeInstance.DocumentNumbers = ac322Document.DocumentNumber;
             ContentTypeInstance.DocumentSubject = ac322Document.Title;
             ContentTypeInstance.GroupIdentification = ac322Document.SubmittedTo().Name;
             ContentTypeInstance.OriginalLanguage = "English";
-            ContentTypeInstance.SignatureBlock = "Signature Block";
-            ContentTypeInstance.SignatureHeader = "Signature Header";
+            ContentTypeInstance.SignatureBlock = "Insert signature here...";
+            ContentTypeInstance.SignatureHeader = "Note by the Secretary";
+            ContentTypeInstance.Ac322DocumentType = EnumHelper.GetValueDisplayName<Ac322DocumentSubType>(ac322Document.SubType);
         }
     }
 }
