@@ -415,7 +415,7 @@ namespace Nato.Cms.App.Web.Controllers
                                     break;
 
                                 case "Rejected":
-                                    returnModel = Reject(reviewLineId, domainModel);
+                                    returnModel = Reject(viewModel.SelectReviewerId, domainModel);
                                     break;
                                 case "Published":
                                     returnModel = Publish(domainModel.Workflow.Id, domainModel);
@@ -476,43 +476,43 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="reviewLineId">Review line to reject</param>
         /// <param name="domainModel">Domain model to retrieve information from</param>
         /// <returns>view model to return with message stating wether the rejectiong was successful</returns>
-        private DgwmWorkflowProcessViewModel Reject(int? reviewLineId,DgwmWorkflowProcess domainModel)
+        private DgwmWorkflowProcessViewModel Reject(int? reviewLineId, DgwmWorkflowProcess domainModel)
         {
             var repo = GetRepository<DgwmWorkflow>();
             var returnModel = default(DgwmWorkflowProcessViewModel);
             var transaction = repo.BeginTransaction();
-            if (reviewLineId.HasValue)
-            {
-                                if (reviewLineId.HasValue)
-                                {
-                var reviewLine = domainModel.Workflow.ReviewerLines.FirstOrDefault(rl => rl.Id == reviewLineId.Value);
-                if (reviewLine != null)
+
+                if (reviewLineId.HasValue)
                 {
-                    try
+                    var reviewLine = domainModel.Workflow.ReviewerLines.FirstOrDefault(rl => rl.Id == reviewLineId.Value);
+                    if (reviewLine != null)
                     {
-                        domainModel.RegressWorkflow(reviewLineId.Value);
-                        GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
-                        transaction.Commit();
-                        returnModel = ConvertToProcessViewModel(domainModel, false, false);
-                        returnModel.Message = new ProcessViewModelMessage(MessageType.Success, "Successfully rejected.");
+                        try
+                        {
+                            domainModel.RegressWorkflow(reviewLineId.Value);
+                            GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
+                            transaction.Commit();
+                            returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                            returnModel.Message = new ProcessViewModelMessage(MessageType.Success,
+                                "Successfully rejected.");
+                        }
+                        catch (Exception ex)
+                        {
+                            var errorReference = Logger.LogUnhandledException(ex);
+                            transaction.Rollback();
+                            returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                            returnModel.Message = new ProcessViewModelMessage(MessageType.Error, string.Format(
+                                "Error publishing document. Please contact your system administrator. Error Reference - {0}",
+                                errorReference));
+                        }
                     }
-                    catch (Exception ex)
+                    else
                     {
-                        var errorReference = Logger.LogUnhandledException(ex);
-                        transaction.Rollback();
-                        returnModel = ConvertToProcessViewModel(domainModel, false, false);
-                        returnModel.Message = new ProcessViewModelMessage(MessageType.Error, string.Format(
-                     "Error publishing document. Please contact your system administrator. Error Reference - {0}", 
-                     errorReference));
+                        throw new AccessViolationException("Review Line is not part of the workflow in review.");
                     }
                 }
-                else
-                {
-                    throw new AccessViolationException("Review Line is not part of the workflow in review.");
-                }
+                return returnModel;
             }
-            return returnModel;
-        }
 
         /// <summary>
         /// Return a WorkflowProcess object from a workflow Id

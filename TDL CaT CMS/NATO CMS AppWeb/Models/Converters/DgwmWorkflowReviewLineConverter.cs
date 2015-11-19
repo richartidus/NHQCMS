@@ -60,7 +60,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                 ReviewerID = (domainModel.ReviewerId != null) ? domainModel.ReviewerId : null,
                 Reviewers =  new SelectList(users.OrderBy(u => u.FullName), "Id", "Fullname"),
                 AllowIncreaseOrder = true,
-                AllowDecreaseOrder = true
+                AllowDecreaseOrder = true,
                 Comments = domainModel.Comments == null ? new List<DgwmWorkflowComment>() : domainModel.Comments
             };
             return viewModel;
