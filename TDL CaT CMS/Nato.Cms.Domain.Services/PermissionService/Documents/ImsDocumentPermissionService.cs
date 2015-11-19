@@ -53,11 +53,9 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         {
             var canViewDraft = false;
 
-            var workflowProcess = GetWorkflowProcessForDocument(documentWithDraft);
-
-
-            if (workflowProcess != null)
+            if (DocumentUnderReview(documentWithDraft))
             {
+                var workflowProcess = GetActiveWorkflowProcessForDocument(documentWithDraft);
                 canViewDraft = workflowProcess.Workflow.ReviewerLines.Any(l => l.ReviewerId == User.CmsUser.Id);
 
             }
@@ -73,12 +71,18 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             return canViewDraft;
         }
 
+        private bool DocumentUnderReview(Document document)
+        {
+            var workflowProcess = GetActiveWorkflowProcessForDocument(document);
+            return workflowProcess != null;
+        }
+
         /// <summary>
         /// Returns a workflow process for a document, if it exists
         /// </summary>
         /// <param name="documentWithDocument">Document to retrieve workfow process for</param>
         /// <returns></returns>
-        private DgwmWorkflowProcess GetWorkflowProcessForDocument(Document documentWithDocument)
+        private DgwmWorkflowProcess GetActiveWorkflowProcessForDocument(Document documentWithDocument)
         {
             var workflowProcess = default(DgwmWorkflowProcess);
             var workflow = m_unitOfWork.GetRepository<DgwmWorkflow>()
@@ -91,6 +95,28 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             }
 
             return workflowProcess;
+        }
+
+        /// <summary>
+        /// Boolean value as to whether a user can edit a draft Ims Document
+        /// </summary>
+        /// <param name="documentWithDraft">Document to determine permission for</param>
+        /// <returns>Boolean value as to whether a user can edit the draft Ims Document provided</returns>
+        protected override bool CanEditDraftOfDocument(Document documentWithDraft)
+        {
+            var canEdit = false;
+            if (DocumentUnderReview(documentWithDraft))
+            {
+                var workflowProcess = GetActiveWorkflowProcessForDocument(documentWithDraft);
+                var currentReviewer = workflowProcess.GetCurrentViewLine().Reviewer;
+                canEdit = currentReviewer.Equals(User.CmsUser);
+            }
+            else
+            {
+                var document = documentWithDraft as ImsDocument;
+                canEdit = document.OriginatingUser.Equals(User.CmsUser);
+            }
+            return canEdit;
         }
     }
 }
