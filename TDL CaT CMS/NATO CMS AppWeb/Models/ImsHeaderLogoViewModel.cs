@@ -32,6 +32,12 @@ namespace Nato.Cms.App.Web.Models
         public int ImsDocumentTypeId { get; set; }
 
         /// <summary>
+        /// Display name for the associated IMS Document Type. Used in views.
+        /// </summary>
+        [DisplayName("IMS Document Type")]
+        public string ImsDocumentTypeName { get; set; }
+
+        /// <summary>
         /// The file name of the image file for the logo. Only used in views.
         /// </summary>
         public string ImageFileName { get; set; }
@@ -80,6 +86,7 @@ namespace Nato.Cms.App.Web.Models
                 Id = imsHeaderLogo.Id,
                 DisplayName = imsHeaderLogo.DisplayName,
                 ImsDocumentTypeId = imsHeaderLogo.ImsDocumentType.Id,
+                ImsDocumentTypeName = imsHeaderLogo.ImsDocumentType.Name,
                 ImageFileName = imsHeaderLogo.ImageFileName
             };
         }
