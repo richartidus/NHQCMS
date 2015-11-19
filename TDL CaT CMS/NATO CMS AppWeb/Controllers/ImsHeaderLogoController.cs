@@ -1,14 +1,10 @@
 using System;
-using System.ComponentModel.DataAnnotations;
-using System.Linq.Expressions;
-using System.Web;
 using System.Web.Hosting;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
@@ -25,7 +21,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service to use when working with IMS header logos.
         /// </summary>
-        private ImsHeaderLogoService m_imsHeaderLogoService;
+        private readonly ImsHeaderLogoService m_imsHeaderLogoService;
 
         /// <summary>
         /// Creates a new IMS header logo controller.
