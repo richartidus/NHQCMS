@@ -27,6 +27,11 @@ namespace Nato.Cms.App.Web.Models
         public string UserReviewing { get; set; }
 
         /// <summary>
+        /// Returns a boolean value as to whether the document is currently checked out to the current user
+        /// </summary>
+        public bool IsCheckedOutToUser { get; set; }
+
+        /// <summary>
         /// The type of action to be taken with the document
         /// </summary>
         [DisplayName("Action")]

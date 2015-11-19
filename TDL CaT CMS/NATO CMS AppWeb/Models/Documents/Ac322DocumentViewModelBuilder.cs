@@ -54,6 +54,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_ac322ViewModel.FrenchTranslationRequired = m_ac322Document.FrenchTranslationRequired;
             m_ac322ViewModel.Remarks = m_ac322Document.Remarks;
             m_ac322ViewModel.Addressee = m_ac322Document.Addressee;
+
             m_ac322ViewModel.Workflow = m_unitOfWork.GetRepository<DgwmWorkflow>()
                 .Get(w => w.Document.Id == m_ac322Document.Id && w.State != DgwmWorkflowState.Closed)
                 .FirstOrDefault();

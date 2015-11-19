@@ -87,23 +87,31 @@
     <div class="panel-heading">
         <h3 class="panel-title">Document Review</h3>
     </div>
-   
-        @if (Model.Draft != null)
-        {
-             <div class="panel-body">
+
+    @if (Model.Draft != null)
+    {
+        <div class="panel-body">
             @if (Model.Workflow == null)
             {
                 <div class="alert alert-info" role="alert">
                     <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
-                    No review is in progress for this document. To begin a new review, click the Start Review button below.
+                    @if (Model.IsCheckedOutToUser)
+                    {
+                        <span>No review is in progress for this document. To start the review, please discard or check in the document.</span>
+                    }
+                    else
+                    {
+                        <span>No review is in progress for this document. To begin a new review, click the Start Review button below.</span>
+                    }
+
                 </div>
             }
             else
             {
                 <div class="alert alert-info" role="alert">
                     <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
-                    A review is currently in progress for this document. <br/>
-                    Current State: <strong>@Html.DisplayFor(m => m.Workflow.State)</strong><br/>
+                    A review is currently in progress for this document. <br />
+                    Current State: <strong>@Html.DisplayFor(m => m.Workflow.State)</strong><br />
                     @if (Model.UserReviewing != null)
                     {
                         <p>
@@ -113,32 +121,35 @@
 
                 </div>
             }
-                </div>
-            <div class="panel-footer">
-                @if (Model.Workflow == null)
+        </div>
+        <div class="panel-footer">
+            @if (Model.Workflow == null)
+            {
+                if (!Model.IsCheckedOutToUser)
                 {
                     @Html.ActionLink("Start Review", "Start", "DocumentReview", new {@id = Model.Id}, new {@class = "btn btn-default"})
                 }
-                else
-                {
-                    @Html.ActionLink("Manage Review", "Manage", "DocumentReview", new {@id = Model.Workflow.Id}, new {@class = "btn btn-default"})
-                }
+            }
+            else
+            {
+                @Html.ActionLink("Manage Review", "Manage", "DocumentReview", new { @id = Model.Workflow.Id }, new { @class = "btn btn-default" })
+            }
 
+        </div>
+    }
+    else
+    {
+        <div class="panel-body">
+            <div class="alert alert-info" role="alert">
+                <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+                This document has been reviewed and published. Click the button below to view the document.
             </div>
-        }
-        else
-        {
-            <div class="panel-body">
-                <div class="alert alert-info" role="alert">
-                    <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
-                    This document has been reviewed and published. Click the button below to view the document.
-                </div>
-            </div>
-                <div class="panel-footer">
-                    @Html.ActionLink("View Document", "ViewRevision", new {id = Model.Revisions.First().Id}, new {@class = "btn btn-primary"})
-                </div>
-                
-        }
+        </div>
+        <div class="panel-footer">
+            @Html.ActionLink("View Document", "ViewRevision", new { id = Model.Revisions.First().Id }, new { @class = "btn btn-primary" })
+        </div>
+
+    }
 
 </div>
 
@@ -147,4 +158,3 @@
 {
     Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
 }
-
