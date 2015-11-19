@@ -1,4 +1,6 @@
 using System;
+using System.ComponentModel.DataAnnotations;
+using System.Linq.Expressions;
 using System.Web;
 using System.Web.Hosting;
 using System.Web.Mvc;
@@ -7,6 +9,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
@@ -74,28 +77,43 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
 
-            if (!ModelState.IsValid)
+            try
             {
+                if (!ModelState.IsValid) throw new ModelStateException();
+
+                m_imsHeaderLogoService.CreateImsHeaderLogo(
+                    submittedModel.ConvertToDomainModel(UnitOfWork), submittedModel.HeaderLogoFile.InputStream);
+                result = RedirectToAction("Index");
+            }
+            catch (Exception exception)
+            {
+                HandleImsHeaderLogoActionException(exception);
+
                 ImsHeaderLogoViewModel.PopulateCommonFields(submittedModel, UnitOfWork);
                 result = View("New", submittedModel);
             }
-            else
-            {
-                try
-                {
-                    m_imsHeaderLogoService.CreateImsHeaderLogo(
-                        submittedModel.ConvertToDomainModel(UnitOfWork), submittedModel.HeaderLogoFile.InputStream);
-                    result = RedirectToAction("Index");
-                }
-                catch (Exception exception)
-                {
-                    LogExceptionAndAddToModelStateError(exception);
-                    ImsHeaderLogoViewModel.PopulateCommonFields(submittedModel, UnitOfWork);
-                    result = View("New", submittedModel);
-                }
-            }
 
             return result;
+        }
+
+        /// <summary>
+        /// Handles exceptions thrown when performing an ImsHeaderLogo form action.
+        /// Adds appropriate error message to ModelState.
+        /// </summary>
+        /// <param name="exceptionThrown">The exception that was thrown.</param>
+        private void HandleImsHeaderLogoActionException(Exception exceptionThrown)
+        {
+            if (exceptionThrown is ImsHeaderLogoImageException)
+            {
+                AddErrorToModelState<ImsHeaderLogoViewModel>(
+                    viewModel => viewModel.HeaderLogoFile, exceptionThrown.Message);
+            }
+            //Don't handle ModelStateException. Errors are already added for ModelState by MVC.
+            else if(!(exceptionThrown is ModelStateException))
+            {
+                //Unknown exception, log it and show generic error message.
+                LogExceptionAndAddToModelStateError(exceptionThrown);
+            }
         }
     }
 }
