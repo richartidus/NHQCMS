@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Drawing;
 using System.IO;
 using System.Linq;
 using DocumentFormat.OpenXml;
@@ -16,9 +15,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
 {
     class Ac322DocumentCreator : BaseDocumentCreator
     {
-        private IImsHeaderLogoService m_imsHeaderLogoService;
+        private readonly IImsHeaderLogoService m_imsHeaderLogoService;
 
-        private ImsHeaderLogo m_headerLogo;
+        private readonly ImsHeaderLogo m_headerLogo;
 
         public Ac322DocumentCreator(ClientContext sharePointContext, Document document, IImsHeaderLogoService imsHeaderLogoService, ImsHeaderLogo headerLogo)
             : base(sharePointContext, Ac322ContentType.CONTENT_TYPE_ID, document)
