@@ -29,6 +29,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         /// <param name="membershipService">Service to use when working with ASP.NET membership.</param>
         /// <param name="profileService">Service to use when working with ASP.NET profiles.</param>
+        /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         public ImsHeaderLogoController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService, IImsHeaderLogoService imsHeaderLogoService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
