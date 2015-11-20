@@ -8,6 +8,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
@@ -30,7 +31,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Service to use when working with IMS header logos.
         /// </summary>
-        private ImsHeaderLogoService.ImsHeaderLogoService m_imsHeaderLogoService;
+        private IImsHeaderLogoService m_imsHeaderLogoService;
 
         public DocumentsService(UnitOfWork unitOfWork, INotificationService notificationService, ILogger logger)
         {
@@ -40,7 +41,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_notificationService = notificationService;
 
             //TODO: GET FOLDER FROM CONFIG!
-            m_imsHeaderLogoService = new ImsHeaderLogoService.ImsHeaderLogoService(m_unitOfWork.GetRepository<ImsHeaderLogo>(), "C:\\imsheaderfolder");
+            m_imsHeaderLogoService = new ImsHeaderLogoService.ImsHeaderLogoFileSystemService(m_unitOfWork.GetRepository<ImsHeaderLogo>(), "C:\\imsheaderfolder");
         }
 
         /// <summary>

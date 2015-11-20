@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service to use when working with IMS header logos.
         /// </summary>
-        private readonly ImsHeaderLogoService m_imsHeaderLogoService;
+        private readonly ImsHeaderLogoFileSystemService m_imsHeaderLogoService;
 
         /// <summary>
         /// Creates a new IMS header logo controller.
@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork, membershipService, profileService)
         {
             var imsHeaderLogoPath = HostingEnvironment.MapPath(WebConfigurationManager.AppSettings["ImsHeaderLogoRelativeFolder"]);
-            m_imsHeaderLogoService = new ImsHeaderLogoService(unitOfWork.GetRepository<ImsHeaderLogo>(), imsHeaderLogoPath);
+            m_imsHeaderLogoService = new ImsHeaderLogoFileSystemService(unitOfWork.GetRepository<ImsHeaderLogo>(), imsHeaderLogoPath);
         }
 
         /// <summary>

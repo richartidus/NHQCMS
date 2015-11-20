@@ -29,13 +29,20 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private NewAc322DocumentViewModel m_viewModelBeingBuilt;
 
         /// <summary>
+        /// Service for accessing IMS header logos.
+        /// </summary>
+        private IImsHeaderLogoService m_imsHeaderLogoService;
+
+        /// <summary>
         /// Factory that will build a view model for the generate AC/322 document view.
         /// </summary>
         /// <param name="unitOfWork">Unit of work factory will use</param>
         /// <param name="currentUser">The user attempting to view the generate document page</param>
-        public NewAc322DocumentViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser)
+        /// <param name="imsHeaderLogoService">Service to use when accessing IMS header logos.</param>
+        public NewAc322DocumentViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser, IImsHeaderLogoService imsHeaderLogoService)
             : base(unitOfWork, currentUser)
         {
+            m_imsHeaderLogoService = imsHeaderLogoService;
         }
 
         /// <summary>
@@ -84,7 +91,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322ImsDocumentType();
             var imsHeaderLogoPath = HostingEnvironment.MapPath(WebConfigurationManager.AppSettings["ImsHeaderLogoRelativeFolder"]);
 
-            var imsHeaderLogoService = new ImsHeaderLogoService(GetRepository<ImsHeaderLogo>(), imsHeaderLogoPath);
+            var imsHeaderLogoService = new ImsHeaderLogoFileSystemService(GetRepository<ImsHeaderLogo>(), imsHeaderLogoPath);
             var imsHeaderLogos = imsHeaderLogoService.GetImsHeaderLogosForDocumentType(ac322DocumentType);
 
             m_viewModelBeingBuilt.ImsHeaderLogos = new SelectList(imsHeaderLogos, "Id", "DisplayName");

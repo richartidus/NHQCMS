@@ -7,6 +7,7 @@ using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 using Document = Nato.Cms.Models.Domain.Document;
@@ -15,11 +16,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
 {
     class Ac322DocumentCreator : BaseDocumentCreator
     {
-        private ImsHeaderLogoService.ImsHeaderLogoService m_imsHeaderLogoService;
+        private IImsHeaderLogoService m_imsHeaderLogoService;
 
         private ImsHeaderLogo m_headerLogo;
 
-        public Ac322DocumentCreator(ClientContext sharePointContext, Document document, ImsHeaderLogoService.ImsHeaderLogoService imsHeaderLogoService, ImsHeaderLogo headerLogo)
+        public Ac322DocumentCreator(ClientContext sharePointContext, Document document, IImsHeaderLogoService imsHeaderLogoService, ImsHeaderLogo headerLogo)
             : base(sharePointContext, Ac322ContentType.CONTENT_TYPE_ID, document)
         {
             m_imsHeaderLogoService = imsHeaderLogoService;

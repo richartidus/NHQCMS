@@ -15,7 +15,7 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
     /// <summary>
     /// Service for working with IMS Header Logos.
     /// </summary>
-    public class ImsHeaderLogoService : IImsHeaderLogoService
+    public class ImsHeaderLogoFileSystemService : IImsHeaderLogoService
     {
         /// <summary>
         /// Maximum width of a header image in pixels.
@@ -38,7 +38,7 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
         /// </summary>
         /// <param name="imsHeaderLogoRepository">Repository to use when accessing IMS Header Logo data.</param>
         /// <param name="imsHeaderLogoPath">Path to the IMS header logo images on the file system.</param>
-        public ImsHeaderLogoService(GenericRepository<ImsHeaderLogo> imsHeaderLogoRepository, string imsHeaderLogoPath)
+        public ImsHeaderLogoFileSystemService(GenericRepository<ImsHeaderLogo> imsHeaderLogoRepository, string imsHeaderLogoPath)
         {
             m_imsHeaderLogoRepository = imsHeaderLogoRepository;
             m_imsHeaderLogoPath = imsHeaderLogoPath;
