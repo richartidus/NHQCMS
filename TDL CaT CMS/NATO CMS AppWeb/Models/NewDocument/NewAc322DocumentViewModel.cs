@@ -118,6 +118,18 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         [DisplayName("SSDL or Addressee")]
         public string Addressee { get; set; }
 
+        /// <summary>
+        /// The database ID of the IMS header logo to use on the document.
+        /// </summary>
+        [Required]
+        [DisplayName("Header Logo")]
+        public int ImsHeaderLogoId { get; set; }
+
+        /// <summary>
+        /// Select list of IMS header logos. Used during AC/322 generation.
+        /// </summary>
+        public SelectList ImsHeaderLogos { get; set; }
+
         public NewAc322DocumentViewModel()
         {
         }

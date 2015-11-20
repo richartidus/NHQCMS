@@ -1,7 +1,12 @@
 using System;
 using System.Linq;
+using System.Web;
+using System.Web.Configuration;
+using System.Web.Hosting;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 
@@ -68,6 +73,21 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             PopulateCommunities();
             PopulateTargetSubstructures();
             PopulateAvailableActionOfficers();
+            PopulateImsHeaderLogos();
+        }
+
+        /// <summary>
+        /// Adds the AC/322 header logos to the select list in the model.
+        /// </summary>
+        private void PopulateImsHeaderLogos()
+        {
+            var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322ImsDocumentType();
+            var imsHeaderLogoPath = HostingEnvironment.MapPath(WebConfigurationManager.AppSettings["ImsHeaderLogoRelativeFolder"]);
+
+            var imsHeaderLogoService = new ImsHeaderLogoService(GetRepository<ImsHeaderLogo>(), imsHeaderLogoPath);
+            var imsHeaderLogos = imsHeaderLogoService.GetImsHeaderLogosForDocumentType(ac322DocumentType);
+
+            m_viewModelBeingBuilt.ImsHeaderLogos = new SelectList(imsHeaderLogos, "Id", "DisplayName");
         }
 
         private void PopulateAvailableActionOfficers()
