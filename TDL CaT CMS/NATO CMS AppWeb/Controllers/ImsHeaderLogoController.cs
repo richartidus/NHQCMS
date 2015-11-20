@@ -1,6 +1,4 @@
 using System;
-using System.Web.Configuration;
-using System.Web.Hosting;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
