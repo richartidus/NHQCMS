@@ -15,7 +15,7 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
     /// <summary>
     /// Service for working with IMS Header Logos.
     /// </summary>
-    public class ImsHeaderLogoService
+    public class ImsHeaderLogoService : IImsHeaderLogoService
     {
         /// <summary>
         /// Maximum width of a header image in pixels.
