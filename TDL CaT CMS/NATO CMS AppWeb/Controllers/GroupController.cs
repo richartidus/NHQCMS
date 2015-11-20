@@ -201,7 +201,10 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        var group = ConvertToDomainModel(model);
+                        var groupRepository = GetRepository<Group>();
+                        var group = groupRepository.Get(model.Id);
+
+                        UpdateGroupWithNewProperties(group, model);
 
                         if (model.ExistingName != group.Name)
                         {
@@ -209,7 +212,7 @@ namespace Nato.Cms.App.Web.Controllers
                                 "Site for the {0} group within the NATO CMS application.", group.Name));
                         }
 
-                        GetRepository<Group>().Save(group);
+                        groupRepository.Save(group);
                         transaction.Commit();
 
                         view = RedirectToAction("Manage");
@@ -238,6 +241,32 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Updates the group properties with values from model
+        /// </summary>
+        /// <param name="group">Group to update</param>
+        /// <param name="model">Model containing updated values</param>
+        private void UpdateGroupWithNewProperties(Group group, GroupViewModel model)
+        {
+            group.GroupType = model.GroupType;
+            group.DocumentPrefix = model.DocumentPrefix ?? string.Empty;
+            group.Name = model.Name;
+            if (model.ParentId != null)
+            {
+                group.ChangeParent(GetRepository<CapabilityTeam>().Get(model.ParentId.Value));
+            }
+            else
+            {
+                group.ChangeParent(null);
+            }
+
+            var supportStaff = GetRepository<SupportStaff>().Get(model.SupportStaffId);
+
+            group.SupportStaff = supportStaff;
+            group.SupportStaffId = supportStaff.Id;
+
+        }
+
+        /// <summary>
         /// Validates the users choice of algorithm for document number generation. Adds error to the model state
         /// </summary>
         /// <param name="model"></param>
@@ -260,8 +289,8 @@ namespace Nato.Cms.App.Web.Controllers
             if (model.GroupType != currentModelType)
             {
                 if (model.GroupType == GroupType.CATLevel)
-                    AddErrorToModelState<GroupViewModel,GroupType>(m => m.GroupType, "System does not support conversion to Capability Team");
-                if(currentModelType ==GroupType.CATLevel)
+                    AddErrorToModelState<GroupViewModel, GroupType>(m => m.GroupType, "System does not support conversion to Capability Team");
+                if (currentModelType == GroupType.CATLevel)
                     AddErrorToModelState<GroupViewModel, GroupType>(m => m.GroupType, "System does not support conversion from Capability Team to another type");
             }
         }
