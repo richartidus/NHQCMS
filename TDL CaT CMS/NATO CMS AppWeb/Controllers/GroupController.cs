@@ -266,15 +266,10 @@ namespace Nato.Cms.App.Web.Controllers
                 DocumentPrefix = @group.DocumentPrefix ?? string.Empty,
                 GroupType = group.GroupType,
                 ExistingName = group.Name,
-                SupportStaffName = string.Empty
-            };
+                SupportStaffName = group.SupportStaff.Name,
+                SupportStaffId = group.SupportStaff.Id,
 
-            if (group is CapabilityTeam)
-            {
-                var cat = (CapabilityTeam) group;
-                viewGroup.SupportStaffId = cat.SupportStaff != null ? (int?)cat.SupportStaff.Id : null;
-                viewGroup.SupportStaffName = cat.SupportStaff != null ? cat.SupportStaff.Name : string.Empty;
-            }
+            };
 
             return viewGroup;
         }
@@ -292,27 +287,13 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 group.ChangeParent(GetRepository<CapabilityTeam>().Get(viewModel.ParentId.Value));
             }
-            if (group is CapabilityTeam)
-                AddCapabilityTeamSpecificProperties(viewModel, group as CapabilityTeam);
+
+            var supportStaff = GetRepository<SupportStaff>().Get(viewModel.SupportStaffId);
+
+            group.SupportStaff = supportStaff;
+            group.SupportStaffId = supportStaff.Id;
 
             return group;
-        }
-
-        /// <summary>
-        /// Adds properties specific to capability teams
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <param name="group"></param>
-        private void AddCapabilityTeamSpecificProperties(GroupViewModel viewModel, CapabilityTeam group)
-        {
-            if (viewModel.SupportStaffId != null)
-            {
-                @group.SupportStaffId = viewModel.SupportStaffId;
-            }
-            else
-            {
-                @group.SupportStaffId = null;
-            }
         }
 
         /// <summary>

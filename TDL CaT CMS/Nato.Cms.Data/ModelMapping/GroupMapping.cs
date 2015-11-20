@@ -17,15 +17,17 @@ namespace Nato.Cms.Data.ModelMapping
     {
         public GroupMapping()
         {
-            this.ToTable("Group");
-            this.HasKey(group => group.Id);
+            ToTable("Group");
+            HasKey(group => group.Id);
 
-            this.Property(group => group.Name)
+            Property(group => group.Name)
                 .IsRequired()
                 .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_name") { IsUnique = true }))
                 .HasMaxLength(200);
 
-            this.HasOptional(group => group.Parent)
+            HasRequired(group => group.SupportStaff);
+
+            HasOptional(group => group.Parent)
                 .WithMany(group=>group.Children);
         }
     }

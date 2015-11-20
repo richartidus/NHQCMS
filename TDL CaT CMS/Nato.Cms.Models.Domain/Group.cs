@@ -89,7 +89,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// ID of the groups support staff. Used by EF for navigation.
         /// </summary>
-        public int? SupportStaffId { get; set; }
+        public int SupportStaffId { get; set; }
 
         /// <summary>
         /// The support staff for the group.
