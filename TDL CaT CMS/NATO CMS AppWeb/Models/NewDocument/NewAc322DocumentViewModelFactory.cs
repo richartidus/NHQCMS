@@ -89,10 +89,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void PopulateImsHeaderLogos()
         {
             var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322ImsDocumentType();
-            var imsHeaderLogoPath = HostingEnvironment.MapPath(WebConfigurationManager.AppSettings["ImsHeaderLogoRelativeFolder"]);
-
-            var imsHeaderLogoService = new ImsHeaderLogoFileSystemService(GetRepository<ImsHeaderLogo>(), imsHeaderLogoPath);
-            var imsHeaderLogos = imsHeaderLogoService.GetImsHeaderLogosForDocumentType(ac322DocumentType);
+            var imsHeaderLogos = m_imsHeaderLogoService.GetImsHeaderLogosForDocumentType(ac322DocumentType);
 
             m_viewModelBeingBuilt.ImsHeaderLogos = new SelectList(imsHeaderLogos, "Id", "DisplayName");
         }

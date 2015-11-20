@@ -31,17 +31,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Service to use when working with IMS header logos.
         /// </summary>
-        private IImsHeaderLogoService m_imsHeaderLogoService;
+        private readonly IImsHeaderLogoService m_imsHeaderLogoService;
 
-        public DocumentsService(UnitOfWork unitOfWork, INotificationService notificationService, ILogger logger)
+        public DocumentsService(UnitOfWork unitOfWork, INotificationService notificationService, ILogger logger, IImsHeaderLogoService imsHeaderLogoService)
         {
             m_collaborationMailSender = new CollaborationMailSender(notificationService);
             m_unitOfWork = unitOfWork;
             m_logger = logger;
+            m_imsHeaderLogoService = imsHeaderLogoService;
             m_notificationService = notificationService;
-
-            //TODO: GET FOLDER FROM CONFIG!
-            m_imsHeaderLogoService = new ImsHeaderLogoService.ImsHeaderLogoFileSystemService(m_unitOfWork.GetRepository<ImsHeaderLogo>(), "C:\\imsheaderfolder");
         }
 
         /// <summary>

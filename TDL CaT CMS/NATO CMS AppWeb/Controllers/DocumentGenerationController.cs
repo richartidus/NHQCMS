@@ -51,7 +51,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork, membershipService, profileService)
         {
             m_imsHeaderLogoService = imsHeaderLogoService;
-            m_documentsService = new DocumentsService(unitOfWork, notificationService, logger);
+            m_documentsService = new DocumentsService(unitOfWork, notificationService, logger, m_imsHeaderLogoService);
         }
 
         /// <summary>
