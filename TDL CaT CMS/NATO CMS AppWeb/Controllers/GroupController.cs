@@ -193,6 +193,7 @@ namespace Nato.Cms.App.Web.Controllers
             ActionResult view = View(model);
 
             ValidateAlgorithmAndPrefixChoice(model);
+            ValidateGroupChoiceSelection(model);
 
             if (ModelState.IsValid)
             {
@@ -245,7 +246,23 @@ namespace Nato.Cms.App.Web.Controllers
         {
             if (model.GroupType != GroupType.None && string.IsNullOrEmpty(model.DocumentPrefix))
             {
-                ModelState.AddModelError("", "Only groups with no group type can have no document prefix");
+                AddErrorToModelState<GroupViewModel>(m => m.DocumentPrefix, "Only groups with no group type can have no document prefix");
+            }
+        }
+
+        /// <summary>
+        /// Checks that the group type selected by the user is valid
+        /// </summary>
+        /// <param name="model">Model to check</param>
+        private void ValidateGroupChoiceSelection(GroupViewModel model)
+        {
+            var currentModelType = GetRepository<Group>().Get(model.Id).GroupType;
+            if (model.GroupType != currentModelType)
+            {
+                if (model.GroupType == GroupType.CATLevel)
+                    AddErrorToModelState<GroupViewModel,GroupType>(m => m.GroupType, "System does not support conversion to Capability Team");
+                if(currentModelType ==GroupType.CATLevel)
+                    AddErrorToModelState<GroupViewModel, GroupType>(m => m.GroupType, "System does not support conversion from Capability Team to another type");
             }
         }
 
