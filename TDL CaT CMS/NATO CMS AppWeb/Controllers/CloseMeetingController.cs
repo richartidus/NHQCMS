@@ -428,10 +428,7 @@ namespace Nato.Cms.App.Web.Controllers
             var reportActions = GetRepository<ReportAction>()
                 .Get(r => r.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id == id)
                 .Select(a => a.IsDeleted);
-            var reportActionItems = GetRepository<MeetingActionItem>()
-                .Get(r => r.Meeting.Id == id)
-                .Where(r => r.Status == "Revisited");
-            if (reportActions.Contains(false) || reportActionItems.Count() > uint.MinValue)
+            if (reportActions.Contains(false))
             {
                 result = false;
             }
