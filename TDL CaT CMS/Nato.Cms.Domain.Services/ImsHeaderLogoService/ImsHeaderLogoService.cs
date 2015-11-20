@@ -1,9 +1,11 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.IO;
+using System.Linq;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 
@@ -41,6 +43,17 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
             m_imsHeaderLogoPath = imsHeaderLogoPath;
 
             EnsureLogoDirectory();
+        }
+
+        /// <summary>
+        /// Gets header logos for an IMS document type.
+        /// </summary>
+        /// <param name="documentType">The IMS document type to get the header logos for.</param>
+        /// <returns>All header logos for the provided type.</returns>
+        public IEnumerable<ImsHeaderLogo> GetImsHeaderLogosForDocumentType(ImsDocumentType documentType)
+        {
+            return m_imsHeaderLogoRepository.Get()
+                .Where(imsHeaderLogo => imsHeaderLogo.ImsDocumentType.Id == documentType.Id);
         }
 
         /// <summary>
