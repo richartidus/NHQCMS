@@ -244,8 +244,16 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private void ValidateNationalityFieldIsNato()
         {
-            var selectedNationality = m_unitOfWork.GetRepository<Nation>().Get(m_accessRequest.NationId);
-            if (!selectedNationality.Community.IsNatoCommunity)
+            if (m_accessRequest.NationId != 0)
+            {
+                var selectedNationality = m_unitOfWork.GetRepository<Nation>().Get(m_accessRequest.NationId);
+                if (!selectedNationality.Community.IsNatoCommunity)
+                {
+                    m_result.AddFieldError(GetFieldName<IAccessRequest, int>(field => field.NationId),
+                        ERROR_NON_NATO_NATIONALITY);
+                }
+            }
+            else
             {
                 m_result.AddFieldError(GetFieldName<IAccessRequest, int>(field => field.NationId), ERROR_NON_NATO_NATIONALITY);
             }
