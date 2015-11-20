@@ -352,17 +352,17 @@ input[type="checkbox"].input-validation-error {
 }
 
 .close {
-    font-size: 30px; 
+    font-size: 30px;
     color: darkred;
     opacity: 1;
     filter: none;
 }
 
-.close:hover, .close:focus {
-    color: red;
-    opacity: 1;
-    filter: none;
-}
+    .close:hover, .close:focus {
+        color: red;
+        opacity: 1;
+        filter: none;
+    }
 
 /* Class for divs that contain a check-box without a label; aligns checkbox with form-horizontal labels. */
 .checkbox-nolabel {
@@ -380,7 +380,7 @@ input[type="checkbox"].input-validation-error {
 }
 
 .top-margin {
-margin-top: 2.5%;
+    margin-top: 2.5%;
 }
 
 /* .modal-vcenter can be added to .modal to vertically center them */
@@ -407,6 +407,7 @@ margin-top: 2.5%;
 .row-margin {
     margin: 5px 0;
 }
+
 .releasability-members-editor {
     overflow: auto;
 }
@@ -415,13 +416,14 @@ margin-top: 2.5%;
 .modal-body-scroll > .modal-dialog {
     overflow-y: initial !important;
 }
-.modal-body-scroll > .modal-dialog > .modal-content > .modal-body {
-    overflow-y: auto;
-    max-height: 500px;
-}
 
-.theColourRed{
-    color:red;
+    .modal-body-scroll > .modal-dialog > .modal-content > .modal-body {
+        overflow-y: auto;
+        max-height: 500px;
+    }
+
+.theColourRed {
+    color: red;
 }
 
 .vertical-center > tbody > tr > td {
@@ -447,7 +449,20 @@ margin-top: 2.5%;
         -ms-user-select: none;
         user-select: none;
     }
+
         .table-matrix td.checkbox-cell input[type="checkbox"] {
             cursor: pointer;
         }
 /* End matrix table styles*/
+
+.commentInput {
+    width: 100%;
+    height: 100px;
+    max-width: 100%;
+}
+
+.commentBox {
+    width: 100%;
+    margin: 0 auto;
+    margin-bottom: 3px;
+}

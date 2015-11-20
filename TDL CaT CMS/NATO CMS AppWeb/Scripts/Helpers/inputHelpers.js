@@ -115,6 +115,7 @@ var inputHelpers = {
 
         form.find(":input").removeAttr("readonly");
         form.find("select").removeAttr("disabled");
+        form.find("select").removeAttr("readonly");
     },
 
     intValueIsInArray: function(element, array) {
