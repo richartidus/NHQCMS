@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using DocumentFormat.OpenXml;
@@ -13,12 +12,28 @@ using Document = Nato.Cms.Models.Domain.Document;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
+    /// <summary>
+    /// Creates template streams for new AC/322 documents.
+    /// </summary>
     class Ac322DocumentCreator : BaseDocumentCreator
     {
+        /// <summary>
+        /// Service to use when working with IMS header logos.
+        /// </summary>
         private readonly IImsHeaderLogoService m_imsHeaderLogoService;
 
+        /// <summary>
+        /// The header logo that will be used on the template.
+        /// </summary>
         private readonly ImsHeaderLogo m_headerLogo;
 
+        /// <summary>
+        /// Creates a new creator for AC/322 documents.
+        /// </summary>
+        /// <param name="sharePointContext">SharePoint context to use when working with SharePoint.</param>
+        /// <param name="document">Document to use for metadata.</param>
+        /// <param name="imsHeaderLogoService">Service to use for IMS header logos.</param>
+        /// <param name="headerLogo">The header logo to use on the template.</param>
         public Ac322DocumentCreator(ClientContext sharePointContext, Document document, IImsHeaderLogoService imsHeaderLogoService, ImsHeaderLogo headerLogo)
             : base(sharePointContext, Ac322ContentType.CONTENT_TYPE_ID, document)
         {
@@ -42,8 +57,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                 document.ChangeDocumentType(WordprocessingDocumentType.Document);
 
-                var logoStream = m_imsHeaderLogoService.GetImsHeaderLogoStream(m_headerLogo);
-                UpdatePictureContentControlByTag(document.MainDocumentPart.Parts, document.MainDocumentPart.HeaderParts.Single(), document.MainDocumentPart.HeaderParts.Single().Header, "Ac322HeaderLogo", logoStream);
+                SetHeaderLogo(document.MainDocumentPart.HeaderParts.Single());
 
                 document.MainDocumentPart.Document.Save();
                 document.Close();
@@ -53,20 +67,26 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return templateStream;
         }
 
-        private void UpdatePictureContentControlByTag(IEnumerable<IdPartPair> partPairs, HeaderPart part, OpenXmlPartRootElement documentPart, string tag, Stream newPictureStream)
+        /// <summary>
+        /// Sets the AC/322 logo in the document header.
+        /// </summary>
+        /// <param name="headerDocumentPart">Header document part to update.</param>
+        private void SetHeaderLogo(HeaderPart headerDocumentPart)
         {
+            //Tag of the content control in the Word template.
+            const string HEADER_LOGO_TAG = "Ac322HeaderLogo";
+
+            var logoStream = m_imsHeaderLogoService.GetImsHeaderLogoStream(m_headerLogo);
+
             var containingBlock =
-                documentPart.Descendants<SdtBlock>().Single(stdBlock => stdBlock.Descendants<SdtProperties>().SingleOrDefault(sdtProperties => sdtProperties.GetFirstChild<Tag>().Val == tag) != null);
+                headerDocumentPart.Header.Descendants<SdtBlock>().Single(stdBlock => stdBlock.Descendants<SdtProperties>().SingleOrDefault(sdtProperties => sdtProperties.GetFirstChild<Tag>().Val == HEADER_LOGO_TAG) != null);
 
             var drawing = containingBlock.Descendants<Drawing>().Single();
             var blip = drawing.Descendants<Blip>().Single();
-            var embed = blip.Embed;
 
-            var partPair = partPairs.Where(partPari => partPari.RelationshipId == embed).Single();
-
-            var imagepart = part.AddImagePart(ImagePartType.Png);
-            imagepart.FeedData(newPictureStream);
-            blip.Embed = part.GetIdOfPart(imagepart);
+            var imagepart = headerDocumentPart.AddImagePart(ImagePartType.Png);
+            imagepart.FeedData(logoStream);
+            blip.Embed = headerDocumentPart.GetIdOfPart(imagepart);
         }
     }
 }
