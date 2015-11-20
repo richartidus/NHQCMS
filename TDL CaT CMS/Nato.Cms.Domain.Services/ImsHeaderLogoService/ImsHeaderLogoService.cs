@@ -8,6 +8,7 @@ using System.IO;
 using System.Linq;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
+using File = System.IO.File;
 
 namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
 {
@@ -43,6 +44,27 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
             m_imsHeaderLogoPath = imsHeaderLogoPath;
 
             EnsureLogoDirectory();
+        }
+
+        /// <summary>
+        /// Gets the stream of an IMS header logo image.
+        /// </summary>
+        /// <param name="headerLogo">The IMS header logo to get stream of.</param>
+        /// <returns>Image stream of the passed IMS header logo.</returns>
+        public Stream GetImsHeaderLogoStream(ImsHeaderLogo headerLogo)
+        {
+            var imageFileLocation = GetLogoImageFilePath(headerLogo.ImageFileName);
+            return File.Open(imageFileLocation, FileMode.Open);
+        }
+
+        /// <summary>
+        /// Gets the full path to a logo image.
+        /// </summary>
+        /// <param name="logoImageFileName">The file name of the logo image.</param>
+        /// <returns>The full path for the logo image file name.</returns>
+        private string GetLogoImageFilePath(string logoImageFileName)
+        {
+            return Path.Combine(m_imsHeaderLogoPath, logoImageFileName);
         }
 
         /// <summary>
@@ -111,7 +133,7 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
         private string GenerateNewLogoPngImageFilePath()
         {
             var imageFileName = string.Format("{0}.png", Guid.NewGuid());
-            return Path.Combine(m_imsHeaderLogoPath, imageFileName);
+            return GetLogoImageFilePath(imageFileName);
         }
 
         /// <summary>

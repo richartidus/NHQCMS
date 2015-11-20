@@ -27,12 +27,20 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private ILogger m_logger;
         private INotificationService m_notificationService;
 
+        /// <summary>
+        /// Service to use when working with IMS header logos.
+        /// </summary>
+        private ImsHeaderLogoService.ImsHeaderLogoService m_imsHeaderLogoService;
+
         public DocumentsService(UnitOfWork unitOfWork, INotificationService notificationService, ILogger logger)
         {
             m_collaborationMailSender = new CollaborationMailSender(notificationService);
             m_unitOfWork = unitOfWork;
             m_logger = logger;
             m_notificationService = notificationService;
+
+            //TODO: GET FOLDER FROM CONFIG!
+            m_imsHeaderLogoService = new ImsHeaderLogoService.ImsHeaderLogoService(m_unitOfWork.GetRepository<ImsHeaderLogo>(), "C:\\imsheaderfolder");
         }
 
         /// <summary>
@@ -558,7 +566,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
             revision.AttachFile(file);
 
-            var paperCreator = new BaseDocumentCreator(sharePointContext, Ac322ContentType.CONTENT_TYPE_ID, ac322Document);
+            var paperCreator = new Ac322DocumentCreator(sharePointContext, ac322Document, m_imsHeaderLogoService, details.ImsHeaderLogo);
             var result = new GenerateDocumentResult(file, paperCreator.GenerateDocumentStream());
 
             GetRepository<Ac322Document>().Save(ac322Document);
