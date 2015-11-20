@@ -34,6 +34,26 @@ namespace Nato.Cms.App.Web.Controllers
             }
             var viewModel = HomeViewHelper.ConvertToViewModel(homeModel);
 
+            viewModel.CollaborationsViewModel = GetCollaborationViewModel();
+
+            return View(viewModel);
+        }
+
+        /// <summary>
+        /// The My Collaborations view.
+        /// </summary>
+        /// <returns>The documents a user is collaborating on and the documents a user has opened for collaboration</returns>
+        public ActionResult MyCollaborations()
+        {
+            return View(GetCollaborationViewModel());
+        }
+
+        /// <summary>
+        /// Generate the Collaborations View Model
+        /// </summary>
+        /// <returns>View Model containing the documents as an originator and a collaborator</returns>
+        private MyCollaborationViewModel GetCollaborationViewModel()
+        {
             var documentsAsCollaborator = GetRepository<DocumentCollaboration>().Get(c => c.EndDate == null)
                 .Where(dc => dc.Collaborators.Any(c => c.User.Email == GetCurrentUser().Email))
                 .ToList();
@@ -42,16 +62,12 @@ namespace Nato.Cms.App.Web.Controllers
                 .Where(c => c.OriginatorUser.Email == GetCurrentUser().Email)
                 .ToList();
 
-            var collaborationViewModel = new MyCollaborationViewModel
+            return new MyCollaborationViewModel
             {
                 DocumentsAsCollaborators = documentsAsCollaborator,
                 DocumentsAsOriginators = documentsAsOriginator,
                 UsersEmail = GetCurrentUser().Email
             };
-
-            viewModel.CollaborationsViewModel = collaborationViewModel;
-
-            return View(viewModel);
         }
 
         public ActionResult TravelersInfo()
@@ -127,7 +143,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 GetRepository<HomeGroupLinkModel>().Delete(linkID);
             }
-            catch(EntityNotFoundException ex)
+            catch (EntityNotFoundException ex)
             {
 
             }
