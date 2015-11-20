@@ -102,6 +102,11 @@ namespace Nato.Cms.Models.Domain
         public GroupType GroupType { get; set; }
 
         /// <summary>
+        /// Full name of the group
+        /// </summary>
+        public string FullName { get; set; }
+
+        /// <summary>
         /// Prefix that will be used in the generation of document numbers for the group
         /// </summary>
         public string DocumentPrefix { get; set; }

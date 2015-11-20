@@ -807,6 +807,10 @@
     <Compile Include="Migrations\201511201541298_MakeSupportStaffRequired.Designer.cs">
       <DependentUpon>201511201541298_MakeSupportStaffRequired.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511201733554_GroupFullName.cs" />
+    <Compile Include="Migrations\201511201733554_GroupFullName.Designer.cs">
+      <DependentUpon>201511201733554_GroupFullName.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1567,6 +1571,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511201541298_MakeSupportStaffRequired.resx">
       <DependentUpon>201511201541298_MakeSupportStaffRequired.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511201733554_GroupFullName.resx">
+      <DependentUpon>201511201733554_GroupFullName.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
