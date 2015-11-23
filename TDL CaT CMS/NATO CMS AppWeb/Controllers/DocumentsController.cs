@@ -108,6 +108,31 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Returns a view for creating an extension for a document
+        /// </summary>
+        /// <param name="id">Id of the document to create an extension for</param>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult Extension(int id)
+        {
+            var returnResult = default(ActionResult);
+            try
+            {
+                var document = GetRepository<Ac322Document>().Get(id);
+                var permissionService = m_documentPermissionServiceFactory.GetServiceForDocument(document);
+                permissionService.RequiresDocumentPermission(document, Permission.CreateDgwmDocument);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                ViewData["ErrorTitle"] = "AC322 Document Not Found";
+                ViewData["ErrorMessage"] = "The requested document could not be found.";
+                returnResult = View("ErrorAlert");
+            }
+            return returnResult;
+        }
+
+        /// <summary>
         /// Gets a view containing a table of draft documents.
         /// </summary>
         /// <param name="id">Database ID of the group to get the drafts for.</param>
