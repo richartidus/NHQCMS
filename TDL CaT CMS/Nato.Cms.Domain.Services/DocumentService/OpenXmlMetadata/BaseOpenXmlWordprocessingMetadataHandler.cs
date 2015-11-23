@@ -6,7 +6,10 @@ using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
 {
-    class BaseOpenXmlMetadataHandler
+    /// <summary>
+    /// Class for working with metadata in an OpenXmlWordprocessing object.
+    /// </summary>
+    class BaseOpenXmlWordprocessingMetadataHandler
     {
         /// <summary>
         /// The XML namespace that is used within the Office server properties XML document.
@@ -14,11 +17,43 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
         private const string WORD_SERVER_PROPERTIES_XML_NAMESPACE =
             "http://schemas.microsoft.com/office/2006/metadata/properties";
 
-        private readonly WordprocessingDocument m_wordprocessingDocument;
+        /// <summary>
+        /// The XmlPart of the document containing the server properties.
+        /// </summary>
+        private readonly CustomXmlPart m_serverPropertiesPart;
 
-        public BaseOpenXmlMetadataHandler(WordprocessingDocument wordprocessingDocument)
+        /// <summary>
+        /// The XML containing the server properties.
+        /// </summary>
+        private readonly XDocument m_serverPropertiesXDocument;
+
+        /// <summary>
+        /// The releasability property of the document.
+        /// </summary>
+        public string Releasability
         {
-            m_wordprocessingDocument = wordprocessingDocument;
+            get { return GetServerDocumentPropertyValue("Releasability"); }
+        }
+
+        /// <summary>
+        /// Creates a new handler to work with properties within an OpenXML word processing document.
+        /// </summary>
+        /// <param name="wordprocessingDocument">The document containing the properties to work with.</param>
+        public BaseOpenXmlWordprocessingMetadataHandler(WordprocessingDocument wordprocessingDocument)
+        {
+            m_serverPropertiesPart = GetCustomXmlPartByNamespace(wordprocessingDocument.MainDocumentPart.CustomXmlParts,
+                WORD_SERVER_PROPERTIES_XML_NAMESPACE);
+            m_serverPropertiesXDocument = XDocument.Load(m_serverPropertiesPart.GetStream());
+        }
+
+        /// <summary>
+        /// Gets the value of a server property.
+        /// </summary>
+        /// <param name="propertyName">The Id of the property to get the value of.</param>
+        /// <returns>Value of the requested property.</returns>
+        private string GetServerDocumentPropertyValue(string propertyName)
+        {
+            return m_serverPropertiesXDocument.GetElementValue(propertyName);
         }
 
         /// <summary>
@@ -28,16 +63,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
         /// <param name="properties">The properties to set in the document.</param>
         public void SetServerDocumentProperties(Dictionary<string, string> properties)
         {
-            var propertiesPart = GetCustomXmlPartByNamespace(m_wordprocessingDocument.MainDocumentPart.CustomXmlParts,
-                WORD_SERVER_PROPERTIES_XML_NAMESPACE);
-            var propertiesXDocument = XDocument.Load(propertiesPart.GetStream());
-
             foreach (var property in properties)
             {
-                propertiesXDocument.SetElementValue(property.Key, property.Value);
+                m_serverPropertiesXDocument.SetElementValue(property.Key, property.Value);
             }
 
-            propertiesXDocument.Save(propertiesPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
+            CommitChanges();
         }
 
         /// <summary>
@@ -64,6 +95,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
 
             throw new CustomXmlPartNotFoundException(string.Format(
                 "The root namespace {0} could not be found in any of the passed Custom XML Parts.", namespaceUri));
+        }
+
+        /// <summary>
+        /// Saves changes made to the server properties XDocument to the CustomXmlPart.
+        /// </summary>
+        private void CommitChanges()
+        {
+            m_serverPropertiesXDocument.Save(m_serverPropertiesPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
         }
     }
 }
