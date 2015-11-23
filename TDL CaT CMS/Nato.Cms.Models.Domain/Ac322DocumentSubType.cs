@@ -16,6 +16,7 @@ namespace Nato.Cms.Models.Domain
         [Display(Name="Working Paper")]
         WorkingPaper=6,
         Addendum = 7,
-        Corrigendum = 8
+        Corrigendum = 8,
+        Modification = 9
     }
 }
