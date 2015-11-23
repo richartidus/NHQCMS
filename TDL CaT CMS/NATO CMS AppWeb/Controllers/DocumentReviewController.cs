@@ -398,7 +398,7 @@ namespace Nato.Cms.App.Web.Controllers
                                 break;
 
                             case "Rejected":
-                                returnModel = Reject(reviewLineId, domainModel);
+                                returnModel = Reject(viewModel.SelectReviewerId, domainModel);
                                 break;
                             case "Published":
                                returnModel = Publish(domainModel.Workflow.Id, domainModel);
