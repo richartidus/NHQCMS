@@ -16,7 +16,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
         /// <summary>
         /// The XML namespace that is used within the Office server properties XML document.
         /// </summary>
-        private const string WORD_SERVER_PROPERTIES_XML_NAMESPACE =
+        private const string OFFICE_SERVER_PROPERTIES_XML_NAMESPACE =
             "http://schemas.microsoft.com/office/2006/metadata/properties";
 
         /// <summary>
@@ -63,7 +63,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
         public BaseOpenXmlWordprocessingMetadataHandler(WordprocessingDocument wordprocessingDocument)
         {
             m_serverPropertiesPart = wordprocessingDocument.MainDocumentPart.CustomXmlParts
-                .GetCustomXmlPartByNamespace(WORD_SERVER_PROPERTIES_XML_NAMESPACE);
+                .GetCustomXmlPartByNamespace(OFFICE_SERVER_PROPERTIES_XML_NAMESPACE);
             m_serverProperties = new XDocumentElementDictionary(XDocument.Load(m_serverPropertiesPart.GetStream()));
         }
 
