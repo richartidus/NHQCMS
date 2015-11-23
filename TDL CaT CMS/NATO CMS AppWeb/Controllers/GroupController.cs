@@ -314,7 +314,7 @@ namespace Nato.Cms.App.Web.Controllers
                 ExistingName = group.Name,
                 SupportStaffName = group.SupportStaff.Name,
                 SupportStaffId = group.SupportStaff.Id,
-
+                FullName = group.FullName ?? string.Empty
             };
 
             return viewGroup;
@@ -336,6 +336,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var supportStaff = GetRepository<SupportStaff>().Get(viewModel.SupportStaffId);
 
+            group.FullName = viewModel.FullName != string.Empty ? viewModel.FullName : null;
             group.SupportStaff = supportStaff;
             group.SupportStaffId = supportStaff.Id;
 
