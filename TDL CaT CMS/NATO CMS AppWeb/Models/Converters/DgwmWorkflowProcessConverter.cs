@@ -102,12 +102,12 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// </summary>
         /// <param name="viewModel">View model to convert to a domain model</param>
         /// <returns>Domain model, derived from the view model provided</returns>
-        public DgwmWorkflowProcess ToDomainModel(DgwmWorkflowProcessViewModel viewModel, INotificationService notificationService)
+        public DgwmWorkflowProcess ToDomainModel(DgwmWorkflowProcessViewModel viewModel)
         {
             var converter = new DgwmWorkflowReviewLineConverter(m_unitOfWork);
             var reviewLines = converter.ToDomainModels(viewModel.ReviewLines);
             var workflow = m_unitOfWork.GetRepository<DgwmWorkflow>().Get(viewModel.WorkFlowId);
-            var workflowProcess = new DgwmWorkflowProcess(workflow, notificationService);
+            var workflowProcess = new DgwmWorkflowProcess(workflow);
             workflowProcess.AmmendReviewerLines(reviewLines);
             return workflowProcess;
         }

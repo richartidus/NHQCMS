@@ -16,20 +16,12 @@ namespace Nato.Cms.Domain.Services.DGWM
     public class DgwmWorkflowProcess
     {
         /// <summary>
-        /// Used for sending out notifications to users within the system
-        /// </summary>
-        private INotificationService m_notificationService;
-
-        /// <summary>
         /// Creates a new workflow process and workflow object using the document provided
         /// </summary>
         /// <param name="document">Document to start the review process for</param>
         /// <param name="originatorUser">User to be the originator of the document</param>
-        /// <param name="mailHandler">From the controller, used to send mail to users within the system</param>
-        public DgwmWorkflowProcess(ImsDocument document, User originatorUser, INotificationService notificationService)
+        public DgwmWorkflowProcess(ImsDocument document, User originatorUser)
         {
-            m_notificationService = notificationService;
-
             if (document == null)
                 throw new ArgumentNullException("document", "Document cannot be null.");
 
@@ -44,13 +36,11 @@ namespace Nato.Cms.Domain.Services.DGWM
         /// Creates a new Workflow Process wrapper, providing it an existing workflow object
         /// </summary>
         /// <param name="workflow">Constructed workflow to build</param>
-        public DgwmWorkflowProcess(DgwmWorkflow workflow, INotificationService notificationService)
+        public DgwmWorkflowProcess(DgwmWorkflow workflow)
         {
             if (workflow == null)
                 throw new ArgumentNullException("workflow", "Workflow cannot be null.");
             Workflow = workflow;
-
-            m_notificationService = notificationService;
         }
 
 
