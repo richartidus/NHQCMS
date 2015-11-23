@@ -23,16 +23,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
         private readonly CustomXmlPart m_serverPropertiesPart;
 
         /// <summary>
-        /// The XML containing the server properties.
+        /// The server properties of the document.
         /// </summary>
-        private readonly XDocument m_serverPropertiesXDocument;
+        private readonly XDocumentElementDictionary m_serverProperties;
 
         /// <summary>
         /// The releasability property of the document.
         /// </summary>
         public string Releasability
         {
-            get { return GetServerDocumentPropertyValue("Releasability"); }
+            get { return m_serverProperties["Releasability"]; }
+            set { m_serverProperties["Releasability"] = value; }
         }
 
         /// <summary>
@@ -43,17 +44,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
         {
             m_serverPropertiesPart = GetCustomXmlPartByNamespace(wordprocessingDocument.MainDocumentPart.CustomXmlParts,
                 WORD_SERVER_PROPERTIES_XML_NAMESPACE);
-            m_serverPropertiesXDocument = XDocument.Load(m_serverPropertiesPart.GetStream());
-        }
-
-        /// <summary>
-        /// Gets the value of a server property.
-        /// </summary>
-        /// <param name="propertyName">The Id of the property to get the value of.</param>
-        /// <returns>Value of the requested property.</returns>
-        private string GetServerDocumentPropertyValue(string propertyName)
-        {
-            return m_serverPropertiesXDocument.GetElementValue(propertyName);
+            m_serverProperties = new XDocumentElementDictionary(XDocument.Load(m_serverPropertiesPart.GetStream()));
         }
 
         /// <summary>
@@ -65,7 +56,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
         {
             foreach (var property in properties)
             {
-                m_serverPropertiesXDocument.SetElementValue(property.Key, property.Value);
+                m_serverProperties[property.Key] = property.Value;
             }
 
             CommitChanges();
@@ -102,7 +93,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
         /// </summary>
         private void CommitChanges()
         {
-            m_serverPropertiesXDocument.Save(m_serverPropertiesPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
+            m_serverProperties.Save(m_serverPropertiesPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
         }
     }
 }
