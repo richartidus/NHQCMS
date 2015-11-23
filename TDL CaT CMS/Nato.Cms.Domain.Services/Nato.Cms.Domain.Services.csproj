@@ -69,6 +69,7 @@
     <Compile Include="DocumentService\Extensions\OpenXmlExtensions.cs" />
     <Compile Include="DocumentService\NewAc322Details.cs" />
     <Compile Include="DocumentService\OpenXmlMetadata\BaseOpenXmlWordprocessingMetadataHandler.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadata\OpenXmlWordprocessingMetadataHandlerFactory.cs" />
     <Compile Include="DocumentService\OpenXmlMetadata\XDocumentElementDictionary.cs" />
     <Compile Include="DocumentService\PaperNumberGenerator.cs" />
     <Compile Include="DocumentService\DocumentRevisioner.cs" />

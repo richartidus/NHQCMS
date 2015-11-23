@@ -56,7 +56,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                 document.PackageProperties.Title = m_changeProposalDocument.Title;
 
-                var openXmlMetadataHandler = new BaseOpenXmlWordprocessingMetadataHandler(document);
+                var openXmlMetadataHandler = OpenXmlWordprocessingMetadataHandlerFactory
+                    .GetHandlerForDocumentType(m_changeProposalDocument, document);
                 openXmlMetadataHandler.SetServerProperties(GetCpProperties());
 
                 //Associated CPs and Movements are not stored as properties and need to be set here.

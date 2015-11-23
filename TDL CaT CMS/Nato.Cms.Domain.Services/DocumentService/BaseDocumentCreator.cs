@@ -77,8 +77,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             using (var document = WordprocessingDocument.Open(templateStream, true))
             {
-                var openXmlMetadataHandler = new BaseOpenXmlWordprocessingMetadataHandler(document);
+                var openXmlMetadataHandler = OpenXmlWordprocessingMetadataHandlerFactory
+                    .GetHandlerForDocumentType(m_document, document);
                 openXmlMetadataHandler.SetServerProperties(GetBaseProperties());
+
                 document.PackageProperties.Title = m_document.Title;
 
                 document.ChangeDocumentType(WordprocessingDocumentType.Document);
