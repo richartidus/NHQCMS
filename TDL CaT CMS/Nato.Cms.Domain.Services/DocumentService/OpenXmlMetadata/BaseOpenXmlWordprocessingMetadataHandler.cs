@@ -69,12 +69,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
 
         /// <summary>
         /// Sets the SharePoint Server document properties on a document.
-        /// Document must be saved to commit changes made by this function.
+        /// The OpenXml document must be saved to commit changes made by this function.
         /// </summary>
-        /// <param name="properties">The properties to set in the document.</param>
-        public void SetServerDocumentProperties(Dictionary<string, string> properties)
+        /// <param name="serverProperties">The server properties to set in the document.</param>
+        public void SetServerProperties(Dictionary<string, string> serverProperties)
         {
-            foreach (var property in properties)
+            foreach (var property in serverProperties)
             {
                 m_serverProperties[property.Key] = property.Value;
             }
@@ -83,7 +83,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
         }
 
         /// <summary>
-        /// Saves changes made to the server properties XDocument to the CustomXmlPart.
+        /// Saves server property changes to the documents CustomXmlPart.
+        /// Must be called after changing any metadata properties.
         /// </summary>
         private void CommitChanges()
         {
