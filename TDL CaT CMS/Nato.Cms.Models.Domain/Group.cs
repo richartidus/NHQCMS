@@ -102,9 +102,27 @@ namespace Nato.Cms.Models.Domain
         public GroupType GroupType { get; set; }
 
         /// <summary>
-        /// Full name of the group
+        /// Member variable behind public property <see cref="FullName"/>
         /// </summary>
-        public string FullName { get; set; }
+        private string m_fullName;
+
+        /// <summary>
+        /// Full name of the group.
+        /// </summary>
+        public string FullName
+        {
+            get { return m_fullName; }
+            set
+            {
+                if (value != null)
+                {
+                    value = value.Trim();
+                }
+
+                m_fullName = value;
+
+            }
+        }
 
         /// <summary>
         /// Prefix that will be used in the generation of document numbers for the group
