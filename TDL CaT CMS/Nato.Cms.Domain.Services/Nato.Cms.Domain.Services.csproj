@@ -98,7 +98,7 @@
     <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\BaseCapabilityTeamDocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\SharePointMetadataMapperFactory.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\PaperMetadataMapper.cs" />
-    <Compile Include="DocumentService\XDocumentExtensions.cs" />
+    <Compile Include="DocumentService\Extensions\XDocumentExtensions.cs" />
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoImageException.cs" />
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoService.cs" />
     <Compile Include="PermissionService\Documents\BaseDocumentPermissionService.cs" />

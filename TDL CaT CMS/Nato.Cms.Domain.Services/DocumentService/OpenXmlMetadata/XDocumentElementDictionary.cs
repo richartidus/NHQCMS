@@ -1,5 +1,6 @@
 using System.IO;
 using System.Xml.Linq;
+using Nato.Cms.Domain.Services.DocumentService.Extensions;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
 {
