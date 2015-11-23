@@ -7,6 +7,10 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class Ac322Document : ImsDocument
     {
+        /// <summary>
+        /// The Related Document, for use by Extended Ac322 Documents.
+        /// </summary>
+        public Ac322Document RelatedDocument { get; private set; }
 
         /// <summary>
         /// Year of the document
@@ -68,13 +72,15 @@ namespace Nato.Cms.Models.Domain
         /// <param name="targetSubstructure">Group document is being submitted to</param>
         /// <param name="year">Year document was generated</param>
         /// <param name="number">Sequence number for the document</param>
+        /// <param name="relatedDocument">The related document, for use by extended ac322 documents</param>
         public Ac322Document(int year, int number, Ac322DocumentSubType subType, Community owner, Group targetSubstructure,
-            User originatingUser, string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
+            User originatingUser, string documentNumberBase, DocumentOwner originator, DocumentType type,int id = default(int), Ac322Document relatedDocument = null)
             : base(owner, targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
         {
             Year = year;
             Number = number;
             SubType = subType;
+            RelatedDocument = relatedDocument;
         }
 
     }
