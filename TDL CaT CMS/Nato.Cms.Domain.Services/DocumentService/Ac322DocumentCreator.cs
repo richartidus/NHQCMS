@@ -54,7 +54,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 SetServerDocumentProperties(document, GetBaseProperties());
 
-                document.PackageProperties.Title = m_document.Title;
+                document.PackageProperties.Title = Document.Title;
 
                 document.ChangeDocumentType(WordprocessingDocumentType.Document);
 
