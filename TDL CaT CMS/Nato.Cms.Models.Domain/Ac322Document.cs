@@ -9,11 +9,6 @@ namespace Nato.Cms.Models.Domain
     {
 
         /// <summary>
-        /// Year of the document
-        /// </summary>
-        public int Year { get; private set; }
-
-        /// <summary>
         /// The sequence number for the document
         /// </summary>
         public int Number { get; private set; }
@@ -70,9 +65,8 @@ namespace Nato.Cms.Models.Domain
         /// <param name="number">Sequence number for the document</param>
         public Ac322Document(int year, int number, Ac322DocumentSubType subType, Community owner, Group targetSubstructure,
             User originatingUser, string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
-            : base(owner, targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
+            : base(year, owner, targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
         {
-            Year = year;
             Number = number;
             SubType = subType;
         }

@@ -12,6 +12,11 @@ namespace Nato.Cms.Models.Domain
     {
 
         /// <summary>
+        /// Year of the document
+        /// </summary>
+        public int Year { get; private set; }
+
+        /// <summary>
         /// Whether French translation is required
         /// </summary>
         public bool FrenchTranslationRequired { get; set; }
@@ -58,9 +63,10 @@ namespace Nato.Cms.Models.Domain
         /// <param name="id">Id of the document</param>
         /// <param name="owner">Community that owns this document</param>
         /// <param name="targetSubstructure">Group document is being submitted to</param>
-        protected ImsDocument(Community owner, Group targetSubstructure, User originatingUser, string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
+        protected ImsDocument(int year,Community owner, Group targetSubstructure, User originatingUser, string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
             : base(documentNumberBase, originator, type, id)
         {
+            Year = year;
             Owner = owner;
             TargetSubstructure = targetSubstructure;
             OriginatingUser = originatingUser;
