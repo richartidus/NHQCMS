@@ -66,7 +66,6 @@ namespace Nato.Cms.Domain.Services.DGWM
         public void CloseWorkflow()
         {
             ChangeState(DgwmWorkflowState.Closed);
-            SendEmailAndNotification("The review workflow has finished and is now closed", Workflow.GetOriginatorUser());
         }
 
         /// <summary>
@@ -125,41 +124,10 @@ namespace Nato.Cms.Domain.Services.DGWM
             if (reviewLine != null)
             {
                 reviewLine.ReviewLineState = DgwmWorkflowReviewLineState.Reviewing;
-                NotifyReviewerAndOriginator();
             }
         }
 
-        /// <summary>
-        /// Notify appropriate users of the system that activity has occurred
-        /// </summary>
-        private void NotifyReviewerAndOriginator()
-        {
-            // Get the originator of the document
-            // Get the current reviewer of the document
-            // Send email to the originator stating that the workflow has new activity
-            // Send an email to the current reviewer that they are now reviewing the document
-
-            SendEmailAndNotification("New activity on document workflow", Workflow.GetOriginatorUser());
-            SendEmailAndNotification("A document is ready for your approval", Workflow.GetCurrentReviewer());
-        }
-
-
-        /// <summary>
-        /// Email a user with a message
-        /// </summary>
-        /// <param name="message">Body of the email and notification</param>
-        private void SendEmailAndNotification(string message, User user)
-        {
-            m_notificationService.SendNotification(
-                user,
-                Workflow.GetGroup(),
-                Notification.Categories.Action,
-                message,
-                "DocumentReview",
-                "Manage",
-                Workflow.Id
-                );
-        }
+ 
 
         /// <summary>
         /// Progress the workflow to the next available reviewer. If no reviewers exit, close the workflow

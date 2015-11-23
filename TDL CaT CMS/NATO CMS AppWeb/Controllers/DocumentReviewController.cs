@@ -291,6 +291,7 @@ namespace Nato.Cms.App.Web.Controllers
                     workflowProcess.AssignActiveReviewer(defaultActiveReviewerId.Value); ///Assigns next active reviewer
                     repo.Save(workflowProcess.Workflow);
                     transaction.Commit();
+                    NotifyReviewerAndOriginator(workflowProcess.Workflow);
                     returnResult = RedirectToAction("Manage", new { @id = viewModel.WorkFlowId });
                 }
                 catch (EntityException ex)
@@ -303,6 +304,43 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return returnResult;
+        }
+
+
+        /// <summary>
+        /// Notify appropriate users of the system that activity has occurred
+        /// </summary>
+        private void NotifyReviewerAndOriginator(DgwmWorkflow workflow)
+        {
+            // Get the originator of the document
+            // Get the current reviewer of the document
+            // Send email to the originator stating that the workflow has new activity
+            // Send an email to the current reviewer that they are now reviewing the document
+            var originatorUserID = workflow.GetOriginatorUser();
+            var originatorUser = GetRepository<User>().Get(originatorUserID.Value);
+            SendEmailAndNotification("New activity on document workflow", originatorUser, workflow);
+
+            var currentReviewerID = workflow.GetCurrentReviewer();
+            var currentReviewer = GetRepository<User>().Get(currentReviewerID.Value);
+            SendEmailAndNotification("A document is ready for your approval", currentReviewer,workflow);
+        }
+
+
+        /// <summary>
+        /// Email a user with a message
+        /// </summary>
+        /// <param name="message">Body of the email and notification</param>
+        private void SendEmailAndNotification(string message, User user, DgwmWorkflow workflow)
+        {
+            m_notificationService.SendNotification(
+                user,
+                workflow.GetGroup(),
+                Notification.Categories.Action,
+                message,
+                "DocumentReview",
+                "Manage",
+                workflow.Id
+                );
         }
 
         /// <summary>
@@ -338,6 +376,18 @@ namespace Nato.Cms.App.Web.Controllers
                             case "Approved":
                                 domainModel.ProgressWorkflow();
                                 GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
+                                if (domainModel.Workflow.State != DgwmWorkflowState.Closed)
+                                {
+                                    NotifyReviewerAndOriginator(domainModel.Workflow);
+                                }
+                                else
+                                {
+                                    var originatorUserId = domainModel.Workflow.GetOriginatorUser();
+                                    var originatoruser = GetRepository<User>().Get(originatorUserId.Value);
+                                    SendEmailAndNotification("The review workflow has finished and is now closed", 
+                                        originatoruser,domainModel.Workflow);
+
+                                }
                                 break;
 
                             case "Rejected":
@@ -345,6 +395,7 @@ namespace Nato.Cms.App.Web.Controllers
                                 {
                                     domainModel.RegressWorkflow(viewModel.SelectReviewerId.Value);
                                     GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
+                                    NotifyReviewerAndOriginator(domainModel.Workflow);
                                 }
                                 break;
                         }

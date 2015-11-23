@@ -150,23 +150,26 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// Get the user who started the workflow
         /// </summary>
         /// <returns>Returns the user who started the workflow</returns>
-        public User GetOriginatorUser()
+        public int? GetOriginatorUser()
         {
-            return ReviewerLines
-                .Where(line => line.ReviewerType == DgwmReviewerType.Originator)
-                .Select(originator => originator.Reviewer)
+            var userId = ReviewerLines.Where(line => line.ReviewerType == DgwmReviewerType.Originator)
+                .Select(originator => originator.ReviewerId)
                 .FirstOrDefault();
+            return userId;
         }
 
         /// <summary>
         /// Get the current reviewer
         /// </summary>
         /// <returns>User who is pending action on a document</returns>
-        public User GetCurrentReviewer()
+        public int? GetCurrentReviewer()
         {
-            return ReviewerLines
-                .FirstOrDefault(line => line.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
-                .Reviewer;
+            var reviewerId =  ReviewerLines
+                 .Where(line => line.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
+                .Select(reviewer => reviewer.ReviewerId)
+                .FirstOrDefault();
+
+            return reviewerId;
         }
 
         /// <summary>
