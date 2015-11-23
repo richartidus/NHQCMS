@@ -9,7 +9,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     /// <summary>
     /// View model to be used when generating a new AC322 document
     /// </summary>
-    public class NewAc322DocumentViewModel : NewDocumentViewModel
+    public class NewAc322DocumentViewModel : NewImsDocumentViewModel
     {
         /// <summary>
         /// Year of the document
