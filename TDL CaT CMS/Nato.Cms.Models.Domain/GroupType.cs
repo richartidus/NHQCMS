@@ -38,11 +38,5 @@ namespace Nato.Cms.Models.Domain
         [Display(Name = "NHQC3S")]
         NHQC3S = 4,
 
-        /// <summary>
-        /// For IMS group
-        /// </summary>
-        [Display(Name = "IMS")]
-        IMS = 5,
-
     }
 }
