@@ -1,0 +1,42 @@
+@model IEnumerable<Nato.Cms.App.Web.Models.ImsHeaderLogoViewModel>
+@{
+    ViewBag.Title = "Manage IMS Header Logos";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div class="row-fluid">
+    <p>@Html.ActionLink("New...", "New")</p>
+
+    <table class="table table-hover table-middle sortable-table">
+        <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.DisplayName)</th>
+            <th>@Html.DisplayNameFor(model => model.ImsDocumentTypeName)</th>
+            <th class="dt-no-sort">Preview</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.DisplayName</td>
+                <td>@item.ImsDocumentTypeName</td>
+                <td>
+                    <img src="@Url.Content("~/Content/img/ImsHeaderLogo/" + item.ImageFileName)"
+                         alt="The @item.DisplayName header logo."
+                         style="max-width: 800px; max-height: 400px;" />
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}

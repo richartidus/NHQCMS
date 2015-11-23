@@ -1,13 +1,16 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
 
-namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
+
+namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 {
     /// <summary>
     /// Responsible for writing the agenda document body
@@ -80,7 +83,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
         /// <summary>Writes to the body of the document the agenda.</summary>
         /// <param name="agenda"></param>
-        /// <param name="wordDocument">Word document to write the ai report to</param>
+        ///<param name="wordDocument">Word document to write the ai report to</param>
         public void WriteDocumentBody(Agenda agenda, IEnumerable<MeetingActionItem> meetingActionItem, WordprocessingDocumentFacade wordDocument)
         {
             m_wordDocument = wordDocument;
@@ -104,7 +107,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                 m_wordDocument.AppendParagraph(P);
 
             //sort agenda items into agenda order
-   
+
             foreach (var agendaItem in header.AgendaItems.OrderBy(ai => ai.Position))
             {
                 WriteAgendaItemWithSubContent(agendaItem);
@@ -154,7 +157,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             Paragraph actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Actions:");
             m_wordDocument.AppendParagraph(actionHeadingParagraph);
             //iterate meeting actions
-            foreach (var meetingAction in agendaitem.MeetingActions.OrderBy(a=>a.Position))
+            foreach (var meetingAction in agendaitem.MeetingActions.OrderBy(a => a.Position))
             {
                 List<Paragraph> meetingActionParagraph = m_meetingActionWriter.WriteParagraph(meetingAction);
                 foreach (Paragraph P in meetingActionParagraph)
@@ -171,7 +174,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             //add a heading for references  and then iterate the references
             Paragraph referenceHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Reference:");
             m_wordDocument.AppendParagraph(referenceHeadingParagraph);
-            foreach (var reference in agendaitem.References.OrderBy(r=>r.Position))
+            foreach (var reference in agendaitem.References.OrderBy(r => r.Position))
             {
                 List<Paragraph> referenceParagraph = m_referenceWriter.WriteParagraph(reference);
                 foreach (Paragraph P in referenceParagraph)
@@ -181,8 +184,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
         private void WriteMeetingActionItem(IEnumerable<MeetingActionItem> actionItems, AgendaItem agendaitem)
         {
-            Paragraph actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Action Items:");
-            m_wordDocument.AppendParagraph(actionHeadingParagraph);
             //iterate meeting actions
             foreach (var actionItem in actionItems)
             {

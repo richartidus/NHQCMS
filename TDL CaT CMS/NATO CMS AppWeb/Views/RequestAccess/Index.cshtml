@@ -420,7 +420,8 @@
             natoAgencyInput.empty();
 
             natoAgencyInput.append("<option/>");
-            newAgencies.forEach(function(agency) {
+
+            jQuery.each(newAgencies,function(index, agency) {
                 natoAgencyInput.append(
                     $("<option/>").val(agency.Id).text(agency.Name)
                 );

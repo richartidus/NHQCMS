@@ -1,3 +1,5 @@
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Enums;
 using System;
 using System.Collections.Generic;
@@ -27,11 +29,10 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public string ReviewerName { get; set; }
 
-
         /// <summary>
         /// The type of reviewer that is reviewing the line
         /// </summary>
-        public  DgwmReviewerType ReviewerType { get; set; }
+        public DgwmReviewerType ReviewerType { get; set; }
 
         /// <summary>
         /// The state of the line
@@ -42,7 +43,6 @@ namespace Nato.Cms.App.Web.Models
         /// A select list of the reviewers that are available
         /// </summary>
         public SelectList Reviewers { get; set; }
-
 
         /// <summary>
         /// A boolean value as to whether the view should allow editing of the line
@@ -64,5 +64,14 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public bool IsCurrentReviewLine { get; set; }
 
+        /// <summary>
+        /// Comments against a review line
+        /// </summary>
+        public List<DgwmWorkflowComment> Comments { get; set; }
+
+        /// <summary>
+        /// Stores the current logged in user
+        /// </summary>
+        public User CurrentUser { get; set; }
     }
 }
