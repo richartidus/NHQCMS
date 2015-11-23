@@ -85,11 +85,11 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Adds parents available for selection to the view bag 
+        /// Adds parents available for selection to the view bag
         /// </summary>
         private void AddAvailableParentsToViewBag()
         {
-            var availableParents = GetRepository<CapabilityTeam>().Get().Select(ConvertToViewModel);
+            var availableParents = GetRepository<Group>().Get().Select(ConvertToViewModel);
             ViewBag.ParentSelection = availableParents;
         }
 
@@ -252,7 +252,7 @@ namespace Nato.Cms.App.Web.Controllers
             group.Name = model.Name;
             if (model.ParentId != null)
             {
-                group.ChangeParent(GetRepository<CapabilityTeam>().Get(model.ParentId.Value));
+                group.ChangeParent(GetRepository<Group>().Get(model.ParentId.Value));
             }
             else
             {
@@ -333,7 +333,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (viewModel.ParentId != null)
             {
-                group.ChangeParent(GetRepository<CapabilityTeam>().Get(viewModel.ParentId.Value));
+                group.ChangeParent(GetRepository<Group>().Get(viewModel.ParentId.Value));
             }
 
             var supportStaff = GetRepository<SupportStaff>().Get(viewModel.SupportStaffId);
