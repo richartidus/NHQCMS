@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Xml.Linq;
@@ -8,6 +9,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
 {
     /// <summary>
     /// Class for working with metadata in an OpenXmlWordprocessing object.
+    /// Also contains base properties used by all documents.
     /// </summary>
     class BaseOpenXmlWordprocessingMetadataHandler
     {
@@ -28,12 +30,30 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
         private readonly XDocumentElementDictionary m_serverProperties;
 
         /// <summary>
-        /// The releasability property of the document.
+        /// The Releasability server property of the document.
         /// </summary>
         public string Releasability
         {
             get { return m_serverProperties["Releasability"]; }
             set { m_serverProperties["Releasability"] = value; }
+        }
+
+        /// <summary>
+        /// The Classification server property of the document.
+        /// </summary>
+        public string Classification
+        {
+            get { return m_serverProperties["Classification"]; }
+            set { m_serverProperties["Classification"] = value; }
+        }
+
+        /// <summary>
+        /// The DocumentDate server property of the document.
+        /// </summary>
+        public DateTime DocumentDate
+        {
+            get { return DateTime.Parse(m_serverProperties["DocumentDate"]); }
+            set { m_serverProperties["DocumentDate"] = value.ToString("u"); }
         }
 
         /// <summary>
