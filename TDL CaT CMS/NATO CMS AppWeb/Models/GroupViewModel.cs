@@ -51,6 +51,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Full name of the group.
         /// </summary>
+        [DisplayName("Full Name")]
         public string FullName { get; set; }
 
         /// <summary>
