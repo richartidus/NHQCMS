@@ -31,12 +31,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private const string WORD_DOCUMENT_EXTENSION = "docx";
 
         /// <summary>
-        /// Content type for a Word document.
-        /// </summary>
-        public const string WORD_DOCUMENT_CONTENT_TYPE =
-            "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
-
-        /// <summary>
         /// The SharePoint context to use for SharePoint operations.
         /// </summary>
         private readonly ClientContext m_sharePointContext;
