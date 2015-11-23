@@ -75,17 +75,17 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var templateStream = GetTemplate();
 
-            using (var document = WordprocessingDocument.Open(templateStream, true))
+            using (var wordprocessingDocument = WordprocessingDocument.Open(templateStream, true))
             {
                 var openXmlMetadataHandler = OpenXmlWordprocessingMetadataHandlerFactory
-                    .GetHandlerForDocumentType(m_document, document);
+                    .GetHandlerForDocumentType(m_document, wordprocessingDocument);
                 openXmlMetadataHandler.SetServerProperties(GetBaseProperties());
 
-                document.PackageProperties.Title = m_document.Title;
+                wordprocessingDocument.PackageProperties.Title = m_document.Title;
 
-                document.ChangeDocumentType(WordprocessingDocumentType.Document);
-                document.MainDocumentPart.Document.Save();
-                document.Close();
+                wordprocessingDocument.ChangeDocumentType(WordprocessingDocumentType.Document);
+                wordprocessingDocument.MainDocumentPart.Document.Save();
+                wordprocessingDocument.Close();
             }
 
             templateStream.Position = 0;
