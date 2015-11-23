@@ -76,15 +76,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
             //Tag of the content control in the Word template.
             const string HEADER_LOGO_TAG = "Ac322HeaderLogo";
 
-            var logoStream = m_imsHeaderLogoService.GetImsHeaderLogoStream(m_headerLogo);
-
-            var containingBlock =
-                headerDocumentPart.Header.Descendants<SdtBlock>().Single(stdBlock => stdBlock.Descendants<SdtProperties>().SingleOrDefault(sdtProperties => sdtProperties.GetFirstChild<Tag>().Val == HEADER_LOGO_TAG) != null);
+            var containingBlock = headerDocumentPart.Header.Descendants<SdtBlock>().Single(sdtBlock =>
+                sdtBlock.Descendants<SdtProperties>().Single(sdtProperties =>
+                    sdtProperties.GetFirstChild<Tag>().Val == HEADER_LOGO_TAG) != null);
 
             var drawing = containingBlock.Descendants<Drawing>().Single();
             var blip = drawing.Descendants<Blip>().Single();
 
             var imagepart = headerDocumentPart.AddImagePart(ImagePartType.Png);
+            var logoStream = m_imsHeaderLogoService.GetImsHeaderLogoStream(m_headerLogo);
             imagepart.FeedData(logoStream);
             blip.Embed = headerDocumentPart.GetIdOfPart(imagepart);
         }
