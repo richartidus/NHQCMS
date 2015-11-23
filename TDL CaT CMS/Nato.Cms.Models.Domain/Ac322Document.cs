@@ -22,22 +22,7 @@ namespace Nato.Cms.Models.Domain
         /// Subtype of the document
         /// </summary>
         public Ac322DocumentSubType SubType { get; private set; }
-
-        /// <summary>
-        /// The action officer
-        /// </summary>
-        public virtual User ActionOfficer { get; set; }
-
-        /// <summary>
-        /// Date and time when comment or silence is due
-        /// </summary>
-        public DateTime? EndOfCommentOrSilence { get; set; }
-
-        /// <summary>
-        /// Where an action sheet is required
-        /// </summary>
-        public bool ActionSheetRequired { get; set; }
-
+        
         /// <summary>
         /// The type of action to be taken with the document
         /// </summary>
