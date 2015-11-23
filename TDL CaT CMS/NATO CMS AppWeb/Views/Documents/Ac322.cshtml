@@ -1,4 +1,5 @@
 @using Nato.Cms.Models.Domain
+@using Nato.Cms.Models.Domain.Enums
 @model Nato.Cms.App.Web.Models.Ac322ViewModel
 
 <h2>AC/322 Document Details</h2>
@@ -17,43 +18,43 @@
                 </div>
             </div>
             <div class="form-group">
-                @Html.LabelFor(m => m.Title, new { @class = "col-sm-2 control-label" })
+                @Html.LabelFor(m => m.Title, new {@class = "col-sm-2 control-label"})
                 <div class="col-sm-10">
                     <p class="form-control-static">@Html.DisplayFor(m => m.Title)</p>
                 </div>
             </div>
             <div class="form-group">
-                @Html.LabelFor(m => m.SecurityClassification, new { @class = "col-sm-2 control-label" })
+                @Html.LabelFor(m => m.SecurityClassification, new {@class = "col-sm-2 control-label"})
                 <div class="col-sm-10">
                     <p class="form-control-static">@Html.DisplayFor(m => m.SecurityClassification)</p>
                 </div>
             </div>
             <div class="form-group">
-                @Html.LabelFor(m => m.Releasability, new { @class = "col-sm-2 control-label" })
+                @Html.LabelFor(m => m.Releasability, new {@class = "col-sm-2 control-label"})
                 <div class="col-sm-10">
                     <p class="form-control-static">@Html.DisplayFor(m => m.Releasability)</p>
                 </div>
             </div>
             <div class="form-group">
-                @Html.LabelFor(m => m.ActionOfficer, new { @class = "col-sm-2 control-label" })
+                @Html.LabelFor(m => m.ActionOfficer, new {@class = "col-sm-2 control-label"})
                 <div class="col-sm-10">
                     <p class="form-control-static">@Html.DisplayFor(m => m.ActionOfficer)</p>
                 </div>
             </div>
             <div class="form-group">
-                @Html.LabelFor(m => m.ActionSheetRequired, new { @class = "col-sm-2 control-label" })
+                @Html.LabelFor(m => m.ActionSheetRequired, new {@class = "col-sm-2 control-label"})
                 <div class="col-sm-10">
                     <p class="form-control-static">@(Model.ActionSheetRequired ? "Required" : "Not Required")</p>
                 </div>
             </div>
             <div class="form-group">
-                @Html.LabelFor(m => m.FrenchTranslationRequired, new { @class = "col-sm-2 control-label" })
+                @Html.LabelFor(m => m.FrenchTranslationRequired, new {@class = "col-sm-2 control-label"})
                 <div class="col-sm-10">
                     <p class="form-control-static">@(Model.FrenchTranslationRequired ? "Required" : "Not Required")</p>
                 </div>
             </div>
             <div class="form-group">
-                @Html.LabelFor(m => m.ActionType, new { @class = "col-sm-2 control-label" })
+                @Html.LabelFor(m => m.ActionType, new {@class = "col-sm-2 control-label"})
                 <div class="col-sm-10">
                     <p class="form-control-static">@Html.DisplayFor(m => m.ActionType)</p>
                 </div>
@@ -61,9 +62,9 @@
             @if (Model.ActionType != Ac322ActionType.None)
             {
                 <div class="form-group">
-                    @Html.LabelFor(m => m.EndOfCommentOrSilence, new { @class = "col-sm-2 control-label" })
+                    @Html.LabelFor(m => m.EndOfCommentOrSilence, new {@class = "col-sm-2 control-label"})
                     <div class="col-sm-10">
-                        <p class="form-control-static">@Html.DisplayFor(m=>m.EndOfCommentOrSilence)</p>
+                        <p class="form-control-static">@Html.DisplayFor(m => m.EndOfCommentOrSilence)</p>
                     </div>
                 </div>
             }
@@ -74,13 +75,32 @@
                 </div>
             </div>
             <div class="form-group">
-                @Html.LabelFor(m => m.Remarks, new { @class = "col-sm-2 control-label" })
+                @Html.LabelFor(m => m.Remarks, new {@class = "col-sm-2 control-label"})
                 <div class="col-sm-10">
                     <p class="form-control-static">@Html.DisplayFor(m => m.Remarks)</p>
                 </div>
             </div>
         </div>
     </div>
+
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">Related Documents</h3>
+        </div>
+        <div class="panel-body">
+            @if (!Model.RelatedDocuments.Any())
+            {
+                 <div class="alert alert-info" role="alert">
+                <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+                No related documents have been created for this document.
+            </div>
+            }
+        </div>
+        <div class="panel-footer">
+            @Html.ActionLink("Create Extension", "Extension", null, new { @class = "btn btn-default" })
+        </div>
+    </div>
+
 </div>
 
 <div class=" panel panel-primary">
@@ -123,3 +143,4 @@
 {
     Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
 }
+

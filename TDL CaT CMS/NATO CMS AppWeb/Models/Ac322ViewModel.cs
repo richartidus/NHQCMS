@@ -17,6 +17,11 @@ namespace Nato.Cms.App.Web.Models
         public string ActionOfficer { get; set; }
 
         /// <summary>
+        /// The extension doucuments of the current Ac322 Document
+        /// </summary>
+        public IEnumerable<Ac322Document> RelatedDocuments { get; set; }
+
+        /// <summary>
         /// The workflow currently open for the document
         /// </summary>
         public DgwmWorkflow Workflow { get; set; }
