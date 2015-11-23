@@ -88,6 +88,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             imagePart.FeedData(logoStream);
 
             blip.Embed = headerDocumentPart.GetIdOfPart(imagePart);
+
+            //Removes placeholder button to insert an image into the content control.
+            blockContainingLogo
+                .Descendants<SdtProperties>().Single()
+                .RemoveAllChildren<ShowingPlaceholder>();
         }
     }
 }
