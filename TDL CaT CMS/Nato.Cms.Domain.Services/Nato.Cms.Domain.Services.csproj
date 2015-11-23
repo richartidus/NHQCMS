@@ -46,6 +46,7 @@
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Drawing" />
     <Reference Include="System.Web" />
     <Reference Include="System.Web.ApplicationServices" />
     <Reference Include="System.Web.Mvc, Version=5.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
@@ -96,6 +97,8 @@
     <Compile Include="DocumentService\SharePointMetadataMappers\SharePointMetadataMapperFactory.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\PaperMetadataMapper.cs" />
     <Compile Include="DocumentService\XDocumentExtensions.cs" />
+    <Compile Include="ImsHeaderLogoService\ImsHeaderLogoImageException.cs" />
+    <Compile Include="ImsHeaderLogoService\ImsHeaderLogoService.cs" />
     <Compile Include="PermissionService\Documents\BaseDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\CapabilityTeamDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\DocumentPermissionServiceFactory.cs" />

@@ -49,6 +49,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                 FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
                 Id = u.Id
             });
+
             var viewModel = new DgwmWorkflowReviewLineViewModel()
             {
                 ReviewLineID = domainModel.Id,
@@ -60,6 +61,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                 Reviewers =  new SelectList(users.OrderBy(u => u.FullName), "Id", "Fullname"),
                 AllowIncreaseOrder = true,
                 AllowDecreaseOrder = true
+                Comments = domainModel.Comments == null ? new List<DgwmWorkflowComment>() : domainModel.Comments
             };
             return viewModel;
         }

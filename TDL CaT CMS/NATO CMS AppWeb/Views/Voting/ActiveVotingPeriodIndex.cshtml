@@ -30,17 +30,20 @@
         <div class="form-horizontal">
             @if (Model.Documents != null)
             {
-                <table class="table table-bordered">
-                    <tr>
-                        <th>CP Number</th>
-                        <th class="middle">@Html.DisplayNameFor(m => m.Documents.First().Value.Title)</th>
-                        <th class="middle">@Html.DisplayNameFor(m => m.Documents.First().Value.Section)</th>
-                        @for (int i = 0; i < Model.Movements.Count; i++)
-                        {
-                            <th class="middle">@Html.DisplayFor(m => m.Movements[i].Name)</th>
-                        }
-                    </tr>
-                    @{
+                <table class="table table-bordered sortable-table">
+                    <thead>
+                        <tr>
+                            <th>CP Number</th>
+                            <th class="middle">@Html.DisplayNameFor(m => m.Documents.First().Value.Title)</th>
+                            <th class="middle">@Html.DisplayNameFor(m => m.Documents.First().Value.Section)</th>
+                            @for (int i = 0; i < Model.Movements.Count; i++)
+                            {
+                                <th class="middle dt-no-sort">@Html.DisplayFor(m => m.Movements[i].Name)</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
                 if (Model.Documents != null)
                 {
                     for (int i = 0; i < Model.Documents.Count; i++)
@@ -78,7 +81,12 @@
                         </tr>
                     }
                 }
-                    }
+
+                        }
+                    </tbody>
+
+
+
                 </table>
 
                 <div class="form-group">
@@ -144,3 +152,5 @@
         };
     });
 </script>
+
+@Scripts.Render("~/bundles/DataTables-Generic")

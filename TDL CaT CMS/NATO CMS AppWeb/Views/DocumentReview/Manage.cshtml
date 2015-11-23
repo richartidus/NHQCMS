@@ -28,13 +28,12 @@
         {
             @Html.DisplayFor(m => m.ReviewLines)
         }
-
         </tbody>
     </table>
 
 }
     <div class="alert alert-info" role="alert">
-        Current State: <b>@Html.DisplayFor(m => Model.State)</b><br/>
+    Current State: <b>@Html.DisplayFor(m => Model.State)</b><br />
         @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
         {<p>
              You are
@@ -66,10 +65,10 @@
 
     }
 
-@Html.ActionLink("Document Details","Document","Documents", new{id = Model.DocumentId}, new {@class = "btn btn-primary"})
+@Html.ActionLink("Document Details", "Document", "Documents", new { id = Model.DocumentId }, new { @class = "btn btn-primary" })
 @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
 {
-    @Html.ActionLink("Change Order","EditReviewLines","DocumentReview",new{id = Model.WorkFlowId}, new{@class ="btn btn-primary"})
+    @Html.ActionLink("Change Order", "EditReviewLines", "DocumentReview", new { id = Model.WorkFlowId }, new { @class = "btn btn-primary" })
     <button type="button" class="btn btn-success" data-toggle="modal" data-target="#myModal">Review</button>
 }
 
@@ -86,6 +85,7 @@
             <div class="modal-body">
                 <div class="form-horizontal">
                     <div class="form-group">
+
                         <label for="reviewChoice" class="control-label col-sm-4">Review Decision:</label>
                         <div class="col-sm-8">
                             @{
@@ -110,12 +110,17 @@
                             @Html.DropDownList("ReviewChoice", new SelectList(dropDownListOptions), new { @class = "form-control", @id = "reviewChoice" })
                         </div>
                     </div>
+
                     <div class="form-group" id="rejectedPanel" hidden>
                         <label for="rejectReviewers" class="control-label col-sm-4">Select Reviewer:</label>
                         <div class="col-sm-8">
-                            @Html.DropDownListFor(m => Model.ReturnReviewers, Model.ReturnReviewers,null, new { @class = "form-control", @id = "rejectionReviewers" })
+                            @Html.DropDownListFor(m => Model.ReturnReviewers, Model.ReturnReviewers, null, new { @class = "form-control", @id = "rejectionReviewers" })
                         </div>
                     </div>
+                    <label for="comment" class="control-label">
+                        @Html.DisplayNameFor(model => model.Comment):
+                    </label>
+                    @Html.TextAreaFor(model => model.Comment, new { @class = "commentInput", autofocus = "" })
 
                 </div>
             </div>
@@ -129,32 +134,106 @@
 </div>
 
 </div>
+<div class="modal fade" id="addComment">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Add Comment</h4>
+            </div>
+            <div class="modal-body" id="addCommentBody">
+                <!-- populated via Ajax  -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" id="submitComment" class="btn btn-primary">Add</button>
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
 <script>
 
-    $("#reviewChoice").on('change', function() {
-        var selectedVal = $(this).val();
-        if (selectedVal && selectedVal === "Rejected") {
-            $("#rejectedPanel").show();
-        }
-        else if(selectedVal && selectedVal === "Approved") {
-            $("#rejectedPanel").hide();
-        }
-    });
-  
-    $("#SubmitReviewDecision").click(function () {
-        var decision = $("#reviewChoice").val();
-        var reviewer = $("#rejectionReviewers").val();
-        if (decision) {
-            var serialisedForm = $("#manageWorkflowForm").serialize() + '&' + 'decision=' + decision + '&' + 'reviewLineId=' + reviewer;
+    (function () {
+
+        $('#submitComment').on("click", function () {
+            $('#commentForm').submit();
+        });
+
+        $("#reviewChoice").on('change', function () {
+            var selectedVal = $(this).val();
+            if (selectedVal && selectedVal === "Rejected") {
+                $("#rejectedPanel").show();
+            }
+            else if (selectedVal && selectedVal === "Approved") {
+                $("#rejectedPanel").hide();
+            }
+        });
+
+        $("#SubmitReviewDecision").click(function () {
+            var form = $('#manageWorkflowForm');
+            var token = $('input[name="__RequestVerificationToken"]', form).val();
+
+            var data = {
+                __RequestVerificationToken: token,
+                Comment: $(".commentInput").val(),
+                Decision: $("#reviewChoice").val(),
+                SelectReviewerId: $("#rejectionReviewers").val(),
+                WorkFlowId: '@Model.WorkFlowId',
+                ReviewLines: '@Model.ReviewLines'
+            };
+
             $.ajax({
                 type: "POST",
                 url: '@Url.Action("Vote","DocumentReview")',
-                data: serialisedForm,
+                data: data,
                 success: function () {
                     window.location.reload();
                 }
             });
 
-        }
-    });
+        });
+
+        $('.AddComment').on("click", function (event) {
+            event.preventDefault();
+            var data = {
+                id: $(this).data("review-line-id")
+            };
+
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("AddComment", "DocumentReview")',
+                data: data,
+                success: function (response) {
+                    $('#addCommentBody').html(response);
+                    $('#addComment').modal('show');
+                }
+            })
+        });
+
+        $('#addComment').on('hidden.bs.modal', function () {
+            $('#addCommentBody').empty();
+        })
+
+        $('.RemoveComment').on("click", function (event) {
+            $(this).attr("disabled", true);
+            event.preventDefault();
+            var form = $('#manageWorkflowForm');
+            var token = $('input[name="__RequestVerificationToken"]', form).val();
+
+            var data = {
+                __RequestVerificationToken: token,
+                id: $(this).data("comment-id"),
+                userId: '@Model.CurrentUser.Id'
+            };
+
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("RemoveComment", "DocumentReview")',
+                data: data,
+                success: function () {
+                    location.reload();
+                }
+            });
+        });
+    }());
 </script>
