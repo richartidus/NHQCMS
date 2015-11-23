@@ -56,7 +56,14 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             if (DocumentUnderReview(documentWithDraft))
             {
                 var workflowProcess = GetActiveWorkflowProcessForDocument(documentWithDraft);
-                canViewDraft = workflowProcess.Workflow.ReviewerLines.Any(l => l.ReviewerId == User.CmsUser.Id);
+                if (workflowProcess.Workflow.State != DgwmWorkflowState.iHubPublishing)
+                {
+                    canViewDraft = workflowProcess.Workflow.ReviewerLines.Any(l => l.ReviewerId == User.CmsUser.Id);
+                }
+                else
+                {
+                    canViewDraft = UserIsIniHub();
+                }
 
             }
             else
@@ -108,8 +115,16 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             if (DocumentUnderReview(documentWithDraft))
             {
                 var workflowProcess = GetActiveWorkflowProcessForDocument(documentWithDraft);
-                var currentReviewer = workflowProcess.GetCurrentViewLine().Reviewer;
-                canEdit = currentReviewer.Equals(User.CmsUser);
+                if (workflowProcess.Workflow.State != DgwmWorkflowState.iHubPublishing)
+                {
+                    var currentReviewer = workflowProcess.GetCurrentViewLine().Reviewer;
+                    canEdit = currentReviewer.Equals(User.CmsUser);
+                }
+                else
+                {
+                    canEdit = UserIsIniHub();
+                }
+               
             }
             else
             {
@@ -118,5 +133,18 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             }
             return canEdit;
         }
+
+        /// <summary>
+        /// Return a boolean value as to whether the current user is within the iHubPublishing roles
+        /// </summary>
+        /// <returns>Boolean value as to whether the current user is within the iHubPublishing roles</returns>
+        private bool UserIsIniHub()
+        {
+            var users = m_unitOfWork.GetRepository<CmsGlobalRole>()
+                .Get(m => m.Role == GlobalRole.iHubPublishing)
+                .Select(r => m_unitOfWork.GetRepository<User>().Get(r.UserId.Value));
+            return users.Any(m => m.Id == User.CmsUser.Id);
+        }
+
     }
 }
