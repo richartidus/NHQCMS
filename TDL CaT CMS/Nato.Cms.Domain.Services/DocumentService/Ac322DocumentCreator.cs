@@ -79,13 +79,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var blockContainingLogo = headerDocumentPart.Header.GetBlockContainingContentControlTag(HEADER_LOGO_TAG);
 
-            var drawing = blockContainingLogo.Descendants<Drawing>().Single();
-            var blip = drawing.Descendants<Blip>().Single();
+            var blip = blockContainingLogo
+                .Descendants<Drawing>().Single()
+                .Descendants<Blip>().Single();
 
-            var imagepart = headerDocumentPart.AddImagePart(ImagePartType.Png);
+            var imagePart = headerDocumentPart.AddImagePart(ImagePartType.Png);
             var logoStream = m_imsHeaderLogoService.GetImsHeaderLogoStream(m_headerLogo);
-            imagepart.FeedData(logoStream);
-            blip.Embed = headerDocumentPart.GetIdOfPart(imagepart);
+            imagePart.FeedData(logoStream);
+
+            blip.Embed = headerDocumentPart.GetIdOfPart(imagePart);
         }
     }
 }
