@@ -5,6 +5,7 @@ using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 
@@ -55,7 +56,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                 document.PackageProperties.Title = m_changeProposalDocument.Title;
 
-                SetServerDocumentProperties(document, GetCpProperties());
+                var openXmlMetadataHandler = new BaseOpenXmlMetadataHandler(document);
+                openXmlMetadataHandler.SetServerDocumentProperties(GetCpProperties());
 
                 //Associated CPs and Movements are not stored as properties and need to be set here.
                 SetContentControlBlockValue(document, "AssociatedCPs", GetAssociatedCPsContentBlock(m_changeProposalDocument.ChangeProposalGroup));
