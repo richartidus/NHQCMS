@@ -15,5 +15,7 @@ namespace Nato.Cms.Models.Domain
         Record=5,
         [Display(Name="Working Paper")]
         WorkingPaper=6,
+        Addendum = 7,
+        Corrigendum = 8
     }
 }
