@@ -259,6 +259,8 @@ namespace Nato.Cms.App.Web.Controllers
                 group.ChangeParent(null);
             }
 
+            group.FullName = model.FullName != string.Empty ? model.FullName : null;
+
             var supportStaff = GetRepository<SupportStaff>().Get(model.SupportStaffId);
 
             group.SupportStaff = supportStaff;
