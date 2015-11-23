@@ -47,6 +47,12 @@ namespace Nato.Cms.App.Web.Models
         /// Holds the existing name of the Group (used for renaming SharePoint sites)
         /// </summary>
         public string ExistingName { get; set; }
+
+        /// <summary>
+        /// Full name of the group.
+        /// </summary>
+        public string FullName { get; set; }
+
         /// <summary>
         /// </summary>
         /// The identifier used for the group used within the document number
