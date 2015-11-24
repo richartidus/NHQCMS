@@ -12,6 +12,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
@@ -28,6 +29,7 @@ using Nato.Cms.Models.Domain.Exceptions;
 using Group = Nato.Cms.Models.Domain.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.App.Web.ViewConfigurationFactories;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 
@@ -111,7 +113,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns a view for creating an extension for a document
         /// </summary>
         /// <param name="id">Id of the document to create an extension for</param>
-        /// <returns></returns>
+        /// <returns>View for creating an extension for a document</returns>
         [HttpGet]
         public ActionResult Extension(int id)
         {
@@ -121,6 +123,9 @@ namespace Nato.Cms.App.Web.Controllers
                 var document = GetRepository<Ac322Document>().Get(id);
                 var permissionService = m_documentPermissionServiceFactory.GetServiceForDocument(document);
                 permissionService.RequiresDocumentPermission(document, Permission.CreateDgwmDocument);
+                var viewModelFactory = new NewAc322ExtensionViewModelFactory(UnitOfWork, GetCurrentUser(),document);
+                var viewModel = viewModelFactory.Build();
+                return View("Extension", viewModel);
             }
             catch (EntityNotFoundException ex)
             {
