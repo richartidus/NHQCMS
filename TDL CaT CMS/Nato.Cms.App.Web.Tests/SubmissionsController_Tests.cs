@@ -7,8 +7,9 @@ namespace Nato.Cms.App.Web.Tests
     public class SubmissionsController_Tests
     {
         [TestMethod]
-        public void TestMethod1()
+        public void DraftSubmissions_ReturnsDraftDocumentsForUser_ContainsCorrectDocuments()
         {
+
         }
     }
 }
