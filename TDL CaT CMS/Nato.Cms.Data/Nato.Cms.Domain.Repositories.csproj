@@ -807,6 +807,10 @@
     <Compile Include="Migrations\201511240846593_MoveBasicPropertiesFromAc322ToIms.Designer.cs">
       <DependentUpon>201511240846593_MoveBasicPropertiesFromAc322ToIms.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511240849087_RemoveActionOfficerFromAc322.cs" />
+    <Compile Include="Migrations\201511240849087_RemoveActionOfficerFromAc322.Designer.cs">
+      <DependentUpon>201511240849087_RemoveActionOfficerFromAc322.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1567,6 +1571,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511240846593_MoveBasicPropertiesFromAc322ToIms.resx">
       <DependentUpon>201511240846593_MoveBasicPropertiesFromAc322ToIms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511240849087_RemoveActionOfficerFromAc322.resx">
+      <DependentUpon>201511240849087_RemoveActionOfficerFromAc322.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

@@ -19,11 +19,6 @@ namespace Nato.Cms.Models.Domain
         public virtual Group SourceSubstructure { get; set; }
 
         /// <summary>
-        /// The action officer
-        /// </summary>
-        public virtual User ActionOfficer { get; set; }
-
-        /// <summary>
         /// Subtype of the document
         /// </summary>
         public Ac322DocumentSubType SubType { get; private set; }

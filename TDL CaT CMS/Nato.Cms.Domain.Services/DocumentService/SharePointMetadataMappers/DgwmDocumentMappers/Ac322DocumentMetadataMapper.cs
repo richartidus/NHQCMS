@@ -21,9 +21,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
                     "Document associated with the revision could not be cast to an Ac322Document type.");
             }
 
-            ContentTypeInstance.ActionOfficerName = string.Format("{0} {1}. {2}, {3}",
-                ac322Document.ActionOfficer.NatoRankTitle.Name, ac322Document.ActionOfficer.FirstName[0],
-                ac322Document.ActionOfficer.LastName, ac322Document.ActionOfficer.GetParticipatingEntity().Abbreviation);
+            //ContentTypeInstance.ActionOfficerName = string.Format("{0} {1}. {2}, {3}",
+             //   ac322Document.ActionOfficer.NatoRankTitle.Name, ac322Document.ActionOfficer.FirstName[0],
+              //  ac322Document.ActionOfficer.LastName, ac322Document.ActionOfficer.GetParticipatingEntity().Abbreviation);
             ContentTypeInstance.DocumentNumbers = ac322Document.DocumentNumber;
             ContentTypeInstance.DocumentSubject = ac322Document.Title;
             ContentTypeInstance.GroupIdentification = ac322Document.SubmittedTo().Name;

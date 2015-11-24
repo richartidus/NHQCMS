@@ -43,9 +43,9 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         public override void AddConcretePropertiesToViewModel()
         {
-            m_ac322ViewModel.ActionOfficer = m_ac322Document.ActionOfficer.ToString();
+            //m_ac322ViewModel.ActionOfficer = m_ac322Document.ActionOfficer.ToString();
             m_ac322ViewModel.ActionType = m_ac322Document.ActionType;
-            
+
             if (m_ac322Document.ActionType != Ac322ActionType.None)
             {
                 m_ac322ViewModel.EndOfCommentOrSilence = m_ac322Document.EndOfCommentOrSilence.Value.ToString("dd MMM yyyy hh:mm");

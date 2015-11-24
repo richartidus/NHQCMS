@@ -539,7 +539,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 Title = details.Title,
                 SourceSubstructure = details.SourceSubstructure,
-                ActionOfficer = details.ActionOfficer,
+                //ActionOfficer = details.ActionOfficer,
                 EndOfCommentOrSilence = details.EndOfCommentOrSilence,
                 FrenchTranslationRequired = details.FrenchTranslationRequired,
                 Remarks = details.Remarks,
@@ -590,7 +590,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 Title = details.Title,
                 SourceSubstructure = details.SourceSubstructure,
-                ActionOfficer = details.ActionOfficer,
+                //ActionOfficer = details.ActionOfficer,
                 EndOfCommentOrSilence = details.EndOfCommentOrSilence,
                 FrenchTranslationRequired = details.FrenchTranslationRequired,
                 Remarks = details.Remarks,
