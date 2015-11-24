@@ -379,7 +379,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 result = GetNewDocumentPartial(new NewDocumentPartialViewRequest()
                 {
-                    DocumentTypeId = GetRepository<ImsDocumentType>().GetAc322ImsDocumentType().Id,
+                    DocumentTypeId = GetRepository<ImsDocumentType>().GetAc322DocumentType().Id,
                     GroupId = model.SourceSubstructureId
 
                 });

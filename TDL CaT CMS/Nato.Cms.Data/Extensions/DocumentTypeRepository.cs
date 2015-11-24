@@ -109,7 +109,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// </summary>
         /// <param name="repository">Repository this extension method will extend</param>
         /// <returns>The document type</returns>
-        public static ImsDocumentType GetAc322ImsDocumentType(
+        public static ImsDocumentType GetAc322DocumentType(
             this GenericRepository<ImsDocumentType> repository)
         {
             return repository.Get(type => type.Name == AC322_DOCUMENT).FirstOrDefault();

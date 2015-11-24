@@ -582,7 +582,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 Year = details.Year
             };
 
-            var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322ImsDocumentType();
+            var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322DocumentType();
 
             var documentNumber = documentNumberGenerator.GetNumber();
             var sequenceNumber = documentNumberGenerator.GetNextSequenceNumber();
@@ -638,7 +638,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 Year = details.Year
             };
 
-            var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322ImsDocumentType();
+            var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322DocumentType();
 
             var documentNumber = documentNumberGenerator.GetNumber();
             var sequenceNumber = documentNumberGenerator.GetNextSequenceNumber();
