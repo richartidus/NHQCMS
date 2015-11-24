@@ -189,7 +189,7 @@
     <Compile Include="Models\NewDocument\NewDocumentViewModelFactoryBase.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
-    <Compile Include="Models\NewImsDocumentViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\LogoController.cs" />

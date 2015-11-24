@@ -1,13 +1,9 @@
 using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Models.NewDocument;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.NewDocument
 {
     /// <summary>
     /// Base class from which view models used to generate new IMS documents can be inherited from
