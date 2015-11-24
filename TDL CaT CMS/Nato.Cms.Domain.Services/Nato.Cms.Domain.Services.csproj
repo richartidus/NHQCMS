@@ -62,6 +62,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DocumentService\Ac322DocumentNumberGenerator.cs" />
+    <Compile Include="DocumentService\Ac322ExtensionNumberGenerator.cs" />
     <Compile Include="DocumentService\CapabilityTeamDocumentNumberGenerator.cs" />
     <Compile Include="CollaborationMailSender.cs" />
     <Compile Include="DocumentService\CapabilityTeamNumberGeneratorExtensions.cs" />

@@ -148,15 +148,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 case Ac322DocumentSubType.WorkingPaper:
                     abbreviation = "WP";
                     break;
-                case Ac322DocumentSubType.Addendum:
-                    abbreviation = "ADD";
-                    break;
-                case Ac322DocumentSubType.Corrigendum:
-                    abbreviation = "CORR";
-                    break;
-                case Ac322DocumentSubType.Modification:
-                    abbreviation = "MOD";
-                    break;
                 default:
                     throw new NotSupportedException("This AC322 document subtype is not supported.");
             }
