@@ -19,6 +19,11 @@ namespace Nato.Cms.Models.Domain
         public virtual Group SourceSubstructure { get; set; }
 
         /// <summary>
+        /// The Community that owns this document
+        /// </summary>
+        public virtual Community Owner { get; private set; }
+
+        /// <summary>
         /// Subtype of the document
         /// </summary>
         public Ac322DocumentSubType SubType { get; private set; }
@@ -45,8 +50,9 @@ namespace Nato.Cms.Models.Domain
         /// <param name="number">Sequence number for the document</param>
         public Ac322Document(int year, int number, Ac322DocumentSubType subType, Community owner, Group targetSubstructure,
             User originatingUser, string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
-            : base(year, owner, targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
+            : base(year, targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
         {
+            Owner = owner;
             Number = number;
             SubType = subType;
         }

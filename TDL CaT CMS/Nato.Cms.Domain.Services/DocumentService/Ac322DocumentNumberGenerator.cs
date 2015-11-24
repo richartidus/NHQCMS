@@ -114,7 +114,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var highestAc322Document = repository.Get(document => document.Year == Year
                                                             && document.SubType == DocumentType
                                                             && document.TargetSubstructure.Id == TargetSubStructure.Id
-                                                            //&& document.Owner.Id == Caveat.Id
+                                                            && document.Owner.Id == Caveat.Id
                 ).OrderByDescending(document => document.Number)
                 .FirstOrDefault();
             return highestAc322Document;

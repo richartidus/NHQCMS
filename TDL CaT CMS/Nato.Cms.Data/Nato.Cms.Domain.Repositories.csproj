@@ -823,6 +823,10 @@
     <Compile Include="Migrations\201511241330453_RemoveCommunityOwnerFromImsDocument.Designer.cs">
       <DependentUpon>201511241330453_RemoveCommunityOwnerFromImsDocument.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511241334358_AddCommunityOwnerToAc322Document.cs" />
+    <Compile Include="Migrations\201511241334358_AddCommunityOwnerToAc322Document.Designer.cs">
+      <DependentUpon>201511241334358_AddCommunityOwnerToAc322Document.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1595,6 +1599,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511241330453_RemoveCommunityOwnerFromImsDocument.resx">
       <DependentUpon>201511241330453_RemoveCommunityOwnerFromImsDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511241334358_AddCommunityOwnerToAc322Document.resx">
+      <DependentUpon>201511241334358_AddCommunityOwnerToAc322Document.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
