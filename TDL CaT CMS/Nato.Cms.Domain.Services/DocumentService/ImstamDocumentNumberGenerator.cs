@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -36,7 +37,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             const string numberFormat = "IMSTAM(NHQC3S){0:D4}-{1}";
 
-            return string.Format(numberFormat,GetNextSequenceNumber(),Year);
+            return string.Format(numberFormat, GetNextSequenceNumber(), Year);
         }
 
         /// <summary>
@@ -45,7 +46,29 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Next sequence number</returns>
         private int GetNextSequenceNumber()
         {
-            return 1;
+            var nextSequenceNumber = 1;
+
+            var documentWithHigestSequenceNumber = GetImstamDocumentWithHighestSequenceNumber();
+
+            if (documentWithHigestSequenceNumber != null)
+                nextSequenceNumber = documentWithHigestSequenceNumber.Number + 1;
+
+            return nextSequenceNumber;
+        }
+
+        /// <summary>
+        /// Retrieves the document with the highest sequence number for the select year
+        /// </summary>
+        /// <returns>Retrieved document</returns>
+        private ImstamDocument GetImstamDocumentWithHighestSequenceNumber()
+        {
+            var repository = m_unitOfWork.GetRepository<ImstamDocument>();
+
+            var higestDocument = repository.Get(document => document.Year == Year)
+                .OrderByDescending(document => document.Number)
+                .FirstOrDefault();
+
+            return higestDocument;
         }
     }
 }
