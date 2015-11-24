@@ -29,10 +29,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
         /// <summary>
         /// The NatoEffectiveDate server property of the document.
         /// </summary>
-        public DateTime NatoEffectiveDate
+        public DateTime? NatoEffectiveDate
         {
-            get { return DateTime.Parse(ServerProperties["NatoEffectiveDate"]); }
-            set { ServerProperties["NatoEffectiveDate"] = value.ToString("u"); }
+            get { return string.IsNullOrWhiteSpace(ServerProperties["NatoEffectiveDate"]) ? (DateTime?)null : DateTime.Parse(ServerProperties["NatoEffectiveDate"]); }
+            set { ServerProperties["NatoEffectiveDate"] = value != null ? ((DateTime)value).ToString("u") : string.Empty; }
         }
 
         /// <summary>
