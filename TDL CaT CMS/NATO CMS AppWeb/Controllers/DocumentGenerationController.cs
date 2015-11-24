@@ -462,6 +462,20 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Creates a new IMSTAM document with the supplied view model
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult NewImstamDocument(NewImsDocumentViewModel model)
+        {
+            throw new NotImplementedException();
+        }
+
+
+
+        /// <summary>
         /// Gets a information about an existing Multi Document group.
         /// </summary>
         /// <param name="id">The database ID of the multi document group.</param>
@@ -587,6 +601,23 @@ namespace Nato.Cms.App.Web.Controllers
 
             result.Success = true;
             result.Values = newDocumentNumber;
+
+            return Json(result);
+        }
+
+        /// <summary>
+        /// Returns document number for a new AC/322 document
+        /// </summary>
+        /// <param name="request">Request data</param>
+        /// <returns>New number</returns>
+        public JsonResult GetNewImstamNumber(int year)
+        {
+            var result = new JsonContainer();
+
+            //Number generator logic here
+
+            result.Success = true;
+            result.Values = "New document number here";
 
             return Json(result);
         }
