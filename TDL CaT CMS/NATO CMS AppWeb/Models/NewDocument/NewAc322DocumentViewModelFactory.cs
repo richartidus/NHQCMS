@@ -18,10 +18,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         public Group SourceGroup { get; set; }
 
-        /// <summary>
-        /// The view model the factory is currently building
-        /// </summary>
-        private NewAc322DocumentViewModel m_viewModelBeingBuilt;
 
         /// <summary>
         /// Factory that will build a view model for the generate AC/322 document view.

@@ -180,6 +180,7 @@
     <Compile Include="Models\Documents\Ac322DocumentViewModelBuilder.cs" />
     <Compile Include="Models\ImsHeaderLogoViewModel.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentBaseViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewAc322ExtensionViewModelFactory.cs" />
     <Compile Include="Models\NewDocument\NewAc322NumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentViewModelFactory.cs" />

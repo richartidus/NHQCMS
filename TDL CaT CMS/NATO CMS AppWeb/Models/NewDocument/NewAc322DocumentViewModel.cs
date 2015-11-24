@@ -18,6 +18,13 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public int Year { get; set; }
 
         /// <summary>
+        /// Id of the Community that owns this document
+        /// </summary>
+        [Required]
+        [DisplayName("Caveat")]
+        public int? CommunityId { get; set; }
+
+        /// <summary>
         /// Valid years the user can select from
         /// </summary>
         public SelectList ValidYears { get; set; }

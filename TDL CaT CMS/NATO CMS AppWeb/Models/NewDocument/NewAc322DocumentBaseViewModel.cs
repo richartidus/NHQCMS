@@ -23,13 +23,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
 
 
         /// <summary>
-        /// Id of the Community that owns this document
-        /// </summary>
-        [Required]
-        [DisplayName("Caveat")]
-        public int? CommunityId { get; set; }
-
-        /// <summary>
         /// List of communities
         /// </summary>
         public SelectList Communities { get; set; }
