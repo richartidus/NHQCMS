@@ -34,7 +34,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Document number</returns>
         public string GetNumber()
         {
-            return string.Format("New number year: {0}", Year);
+            const string numberFormat = "IMSTAM(NHQC3S){0:D4}-{1}";
+
+            return string.Format(numberFormat,0,Year);
         }
     }
 }
