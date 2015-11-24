@@ -47,11 +47,6 @@ namespace Nato.Cms.Models.Domain
         public ImsDocumentActionType ActionType { get; set; }
 
         /// <summary>
-        /// The Community that owns this document
-        /// </summary>
-        public virtual Community Owner { get; private set; }
-
-        /// <summary>
         /// Substructure element (e.g. C3 Board or Capability Panel) the document is has been submitted to
         /// </summary>
         public virtual Group TargetSubstructure { get; private set; }
@@ -81,13 +76,12 @@ namespace Nato.Cms.Models.Domain
         /// <param name="originator">Originator of the document</param>
         /// <param name="type">Type of document</param>
         /// <param name="id">Id of the document</param>
-        /// <param name="owner">Community that owns this document</param>
+        /// <param name="year">Year document was generated</param>
         /// <param name="targetSubstructure">Group document is being submitted to</param>
-        protected ImsDocument(int year,Community owner, Group targetSubstructure, User originatingUser, string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
+        protected ImsDocument(int year, Group targetSubstructure, User originatingUser, string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
             : base(documentNumberBase, originator, type, id)
         {
             Year = year;
-            Owner = owner;
             TargetSubstructure = targetSubstructure;
             OriginatingUser = originatingUser;
         }
