@@ -149,7 +149,7 @@
     </div>
     <div class="form-group">
         <div class="col-sm-offset-1 col-sm-7">
-            <button type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create AC/322 Document</button>
+            <button type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create AC/322 Extension Document</button>
         </div>
     </div>
 </form>
@@ -236,7 +236,6 @@
             RelatedDocumentId: '@Model.Ac322DocumentId'
         };
 
-        alert(jsonData.Type);
 
         $.ajax("@Url.Action("GetNewAc322ExtendedNumber", "DocumentGeneration")",
         {
