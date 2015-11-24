@@ -179,6 +179,7 @@
     <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Models\Documents\Ac322DocumentViewModelBuilder.cs" />
     <Compile Include="Models\ImsHeaderLogoViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewAc322DocumentBaseViewModel.cs" />
     <Compile Include="Models\NewDocument\NewAc322NumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentViewModelFactory.cs" />
@@ -612,6 +613,7 @@
     <Content Include="fonts\fontawesome-webfont.ttf" />
     <Content Include="fonts\fontawesome-webfont.eot" />
     <Content Include="fonts\FontAwesome.otf" />
+    <Compile Include="Models\NewDocument\NewAc322ExtensionViewModel.cs" />
     <None Include="NLog.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -950,6 +952,7 @@
     <Content Include="Views\Shared\DisplayTemplates\SuggestedVotingItemsViewModel.cshtml" />
     <Content Include="Views\Home\MyCollaborations.cshtml" />
     <Content Include="Views\DocumentReview\_AddComment.cshtml" />
+    <Content Include="Views\Documents\Extension.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
