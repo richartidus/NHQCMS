@@ -360,7 +360,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                var details = CreateNewDocumentDetailsFromModel(model);
+                var details = CreateNewAc322DocumentDetailsFromModel(model);
 
                 var newDocument = default(Ac322Document);
                 if (model.CreateTemplate)
@@ -392,18 +392,31 @@ namespace Nato.Cms.App.Web.Controllers
         /// Creates object with the details of the new AC322 document that needs to be generated.
         /// </summary>
         /// <param name="model">View model to generate details from</param>
-        private NewAc322Details CreateNewDocumentDetailsFromModel(NewAc322DocumentViewModel model)
+        private NewAc322Details CreateNewAc322DocumentDetailsFromModel(NewAc322DocumentViewModel model)
         {
-            var details = new NewAc322Details
+            var details = CreateNewImsDetailsFromModel<NewAc322Details>(model);
+
+            details.TargetSubstructure = GetRepository<Group>().Get(model.TargetSubstructureId.Value);
+            details.SourceSubstructure = GetRepository<Group>().Get(model.SourceSubstructureId);
+            details.SubType = model.SubType.Value;
+            details.Community = GetRepository<Community>().Get(model.CommunityId.Value);
+            return details;
+        }
+
+        /// <summary>
+        /// Creates a new Ims details object of the specified type using the supplied model. Most properties will be populated.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        private T CreateNewImsDetailsFromModel<T>(NewImsDocumentViewModel model) where T : NewImsDetails, new()
+        {
+            var details = new T()
             {
                 Year = model.Year,
                 Classification = GetRepository<Classification>().Get(model.ClassificationId),
                 Releasability = DetermineReleasabilityFromViewModel(model),
                 Title = model.Title,
-                TargetSubstructure = GetRepository<Group>().Get(model.TargetSubstructureId.Value),
-                SourceSubstructure = GetRepository<Group>().Get(model.SourceSubstructureId),
-                SubType = model.SubType.Value,
-                Community = GetRepository<Community>().Get(model.CommunityId.Value),
                 ActionOfficer = GetRepository<User>().Get(model.ActionOfficerId.Value),
                 EndOfCommentOrSilence = GetEndTimeForSilenceFromModel(model),
                 ActionSheetRequired = model.ActionSheetRequired,
@@ -422,7 +435,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model to retrieve time from</param>
         /// <returns>The end time</returns>
         /// <remarks>Returns null if an end time for the silence is not required</remarks>
-        private DateTime? GetEndTimeForSilenceFromModel(NewAc322DocumentViewModel model)
+        private DateTime? GetEndTimeForSilenceFromModel(NewImsDocumentViewModel model)
         {
             DateTime? endOfSilence = null;
 
