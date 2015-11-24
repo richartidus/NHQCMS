@@ -356,7 +356,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult NewAc322Document(NewAc322DocumentViewModel model)
         {
             var result = default(ActionResult);
-            AdditionalValidationChecks(model);
+            AdditionalImsValidationChecks(model);
 
             if (ModelState.IsValid)
             {
@@ -441,12 +441,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// Makes additional checks against the model to ensure it is valid
         /// </summary>
         /// <param name="model">Model to check</param>
-        private void AdditionalValidationChecks(NewAc322DocumentViewModel model)
+        private void AdditionalImsValidationChecks(NewImsDocumentViewModel model)
         {
             ValidateActionTypeProperties(model);
         }
 
-        private void ValidateActionTypeProperties(NewAc322DocumentViewModel model)
+        private void ValidateActionTypeProperties(NewImsDocumentViewModel model)
         {
             if (model.ActionType != ImsDocumentActionType.None)
             {
