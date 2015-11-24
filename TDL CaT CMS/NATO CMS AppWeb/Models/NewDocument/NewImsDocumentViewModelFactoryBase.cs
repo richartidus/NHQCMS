@@ -60,6 +60,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             PopulateAvailableActionOfficers();
         }
 
+        /// <summary>
+        /// Populates the available action offices into the select list
+        /// </summary>
         private void PopulateAvailableActionOfficers()
         {
             var actionOfficers = GetRepository<User>().Get(user => user.AssociatedBody is SupportStaff)
