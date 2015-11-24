@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
@@ -45,12 +47,22 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         }
 
         /// <summary>
+        /// Populate the document types within the view model
+        /// </summary>
+        private void PopulateDocumentTypes()
+        {
+            m_viewModelBeingBuilt.SubTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Ac322DocumentSubType>(
+                      typeof(ShowOnNewAc322ExtendedDocumentAttribute));
+        }
+
+        /// <summary>
         /// Populates the select lists of the view model
         /// </summary>
         private void PopulateViewModelSelectLists()
         {
             PopulateCommunities();
             PopulateAvailableActionOfficers();
+            PopulateDocumentTypes();
         }
 
         private void PopulateAvailableActionOfficers()

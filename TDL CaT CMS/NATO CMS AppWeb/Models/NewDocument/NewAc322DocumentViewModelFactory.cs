@@ -1,9 +1,11 @@
 using System;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
@@ -60,10 +62,20 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         private void PopulateViewModelSelectLists()
         {
+            PopulateDocumentTypes();
             PopulateValidYears();
             PopulateCommunities();
             PopulateTargetSubstructures();
             PopulateAvailableActionOfficers();
+        }
+
+        /// <summary>
+        /// Populate the document types within the view model
+        /// </summary>
+        private void PopulateDocumentTypes()
+        {
+          m_viewModelBeingBuilt.SubTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Ac322DocumentSubType>(
+                    typeof (ShowOnNewAc322DocumentAttribute));
         }
 
         private void PopulateAvailableActionOfficers()

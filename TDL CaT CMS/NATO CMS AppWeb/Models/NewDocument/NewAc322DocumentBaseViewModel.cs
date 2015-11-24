@@ -21,6 +21,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         [DisplayName("Document Type")]
         public Ac322DocumentSubType? SubType { get; set; }
 
+        /// <summary>
+        /// List of SubTypes
+        /// </summary>
+        public SelectList SubTypes { get; set; }
 
         /// <summary>
         /// List of communities
