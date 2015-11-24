@@ -17,14 +17,22 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
         public static BaseOpenXmlWordprocessingMetadataHandler GetHandlerForDocumentType(
             Document document, WordprocessingDocument wordprocessingDocument)
         {
-            if (document is CapabilityTeamDocument)
+            var handler = default(BaseOpenXmlWordprocessingMetadataHandler);
+
+            if (document is ChangeProposal)
             {
-                return new CapabilityTeamOpenXmlWordprocessingMetadataHandler(wordprocessingDocument);
+                handler = new ChangeProposalOpenXmlWordprocessingMetadataHandler(wordprocessingDocument);
+            }
+            else if (document is CapabilityTeamDocument)
+            {
+                handler = new CapabilityTeamOpenXmlWordprocessingMetadataHandler(wordprocessingDocument);
             }
             else
             {
-                return new BaseOpenXmlWordprocessingMetadataHandler(wordprocessingDocument);
+                handler = new BaseOpenXmlWordprocessingMetadataHandler(wordprocessingDocument);
             }
+
+            return handler;
         }
     }
 }
