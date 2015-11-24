@@ -530,7 +530,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 {
                     Id = revision.Id,
                     RevisionNumber = revision.RevisionNumber,
-                    MeetingNumber = revision.Meeting.Number,
+                    MeetingNumber = m_Document is ImsDocument ? default(int) : revision.Meeting.Number,
                     Date = revision.ApprovedDate,
                 };
 
