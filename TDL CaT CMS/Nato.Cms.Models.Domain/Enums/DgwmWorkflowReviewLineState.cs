@@ -32,6 +32,12 @@ namespace Nato.Cms.Models.Domain.Enums
         /// The Review Line is currently being reviewed
         /// </summary>
         Reviewing = 3,
+
+        /// <summary>
+        /// Depicts that the review line was considered as allowing the document
+        /// To be published
+        /// </summary>
+        Published = 4,
     }
 
  

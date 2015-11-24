@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -58,6 +59,12 @@ namespace Nato.Cms.App.Web.Models
         /// Boolean value as to whether the increase in order for the line should be allowed
         /// </summary>
         public bool AllowIncreaseOrder { get; set; }
+
+
+        /// <summary>
+        /// Boolean value as to whether the decrease in order for the line should be allowed
+        /// </summary>
+        public bool AllowDecreaseOrder { get; set; }
 
         /// <summary>
         /// Boolean value as to whether the review line is the current review line
