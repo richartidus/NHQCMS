@@ -24,11 +24,6 @@ namespace Nato.Cms.Models.Domain
         public Ac322DocumentSubType SubType { get; private set; }
 
         /// <summary>
-        /// The type of action to be taken with the document
-        /// </summary>
-        public ImsDocumentActionType ActionType { get; set; }
-
-        /// <summary>
         /// EF constructor
         /// </summary>
         protected Ac322Document()

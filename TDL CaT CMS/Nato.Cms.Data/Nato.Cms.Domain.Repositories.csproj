@@ -815,6 +815,10 @@
     <Compile Include="Migrations\201511240937572_AddActionOfficerToImsDocument.Designer.cs">
       <DependentUpon>201511240937572_AddActionOfficerToImsDocument.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511241316262_MoveActionTypeFromAc322ToIms.cs" />
+    <Compile Include="Migrations\201511241316262_MoveActionTypeFromAc322ToIms.Designer.cs">
+      <DependentUpon>201511241316262_MoveActionTypeFromAc322ToIms.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1581,6 +1585,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511240937572_AddActionOfficerToImsDocument.resx">
       <DependentUpon>201511240937572_AddActionOfficerToImsDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511241316262_MoveActionTypeFromAc322ToIms.resx">
+      <DependentUpon>201511241316262_MoveActionTypeFromAc322ToIms.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

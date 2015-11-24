@@ -42,6 +42,11 @@ namespace Nato.Cms.Models.Domain
         public string Remarks { get; set; }
 
         /// <summary>
+        /// The whether the document requires actioning
+        /// </summary>
+        public ImsDocumentActionType ActionType { get; set; }
+
+        /// <summary>
         /// The Community that owns this document
         /// </summary>
         public virtual Community Owner { get; private set; }
