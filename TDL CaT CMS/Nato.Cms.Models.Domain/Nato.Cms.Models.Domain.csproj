@@ -111,6 +111,8 @@
     <Compile Include="Enums\DgwmWorkflowState.cs" />
     <Compile Include="Enums\GlobalRole.cs" />
     <Compile Include="Enums\MeetingStatus.cs" />
+    <Compile Include="Enums\NewAc322DocumentAttribute.cs" />
+    <Compile Include="Enums\NewAc322ExtendedAttribute.cs" />
     <Compile Include="Enums\Permission.cs" />
     <Compile Include="Enums\Role.cs" />
     <Compile Include="Enums\SectionCode.cs" />
