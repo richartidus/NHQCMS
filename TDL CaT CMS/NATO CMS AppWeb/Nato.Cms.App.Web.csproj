@@ -174,9 +174,11 @@
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
+    <Compile Include="Controllers\ImsHeaderLogoController.cs" />
     <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Models\Documents\Ac322DocumentViewModelBuilder.cs" />
+    <Compile Include="Models\ImsHeaderLogoViewModel.cs" />
     <Compile Include="Models\NewDocument\NewAc322NumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentViewModelFactory.cs" />
@@ -942,6 +944,10 @@
     <Content Include="Views\Shared\DisplayTemplates\_EditReviewLines.cshtml" />
     <Content Include="Views\DocumentReview\EditReviewLines.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\DgwmWorkflowReviewLineViewModel.cshtml" />
+    <Content Include="Views\ImsHeaderLogo\Index.cshtml" />
+    <Content Include="Views\ImsHeaderLogo\New.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Upload.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\SuggestedVotingItemsViewModel.cshtml" />
     <Content Include="Views\Home\MyCollaborations.cshtml" />
     <Content Include="Views\DocumentReview\_AddComment.cshtml" />
     <None Include="Web.Staging.config">

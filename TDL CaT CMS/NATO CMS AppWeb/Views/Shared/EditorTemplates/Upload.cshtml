@@ -1,0 +1,9 @@
+@{
+    //EditorFor template for properties which have the [DataType(DataType.Upload)] attribute.
+    var tagBuilder = new TagBuilder("input");
+    tagBuilder.MergeAttribute("name", Html.IdForModel().ToString());
+    tagBuilder.MergeAttribute("type", "file");
+    tagBuilder.MergeAttributes(HtmlHelper.AnonymousObjectToHtmlAttributes(ViewData["htmlAttributes"]), true);
+}
+
+@Html.Raw(tagBuilder.ToString(TagRenderMode.SelfClosing))
