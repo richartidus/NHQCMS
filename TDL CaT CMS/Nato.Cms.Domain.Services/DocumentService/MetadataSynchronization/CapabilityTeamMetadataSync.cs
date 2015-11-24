@@ -43,12 +43,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
             UpdateMetadataProperty(Revision,
                 revision => revision.Document.Originator.Abbreviation,
                 openXml => openXml.Originator,
-                MetadataSourcePriority.PrioritiseCmsDataStoreProperty);
+                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
             UpdateMetadataProperty(Revision,
                 revision => revision.RevisionNumber,
                 openXml => openXml.Revision,
-                MetadataSourcePriority.PrioritiseCmsDataStoreProperty);
+                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
         }
     }
 }

@@ -40,6 +40,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         public void Sync()
         {
             UpdateMetadataProperty(Revision,
+                revision => revision.Document.Title,
+                openXml => openXml.Title,
+                MetadataSourcePriority.PrioritiseDocumentProperty);
+
+            UpdateMetadataProperty(Revision,
                 revision => revision.Classification.Name,
                 openXml => openXml.Classification,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
@@ -52,7 +57,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
             UpdateMetadataProperty(Revision,
                 changeProposal => changeProposal.Releasability.Name,
                 openXml => openXml.Releasability,
-                MetadataSourcePriority.PrioritiseCmsDataStoreProperty);
+                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
             SyncAdditionalMetadata();
 

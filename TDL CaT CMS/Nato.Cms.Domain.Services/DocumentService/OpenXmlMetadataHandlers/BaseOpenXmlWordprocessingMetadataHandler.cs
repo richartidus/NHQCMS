@@ -20,6 +20,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
             "http://schemas.microsoft.com/office/2006/metadata/properties";
 
         /// <summary>
+        /// The OpenXML document containing the metadata to update.
+        /// </summary>
+        private readonly WordprocessingDocument m_wordprocessingDocument;
+
+        /// <summary>
         /// The XmlPart of the document containing the server properties.
         /// </summary>
         private readonly CustomXmlPart m_serverPropertiesPart;
@@ -28,6 +33,19 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// The server properties of the document.
         /// </summary>
         protected readonly XDocumentElementDictionary ServerProperties;
+
+        /// <summary>
+        /// The title of the documents.
+        /// </summary>
+        /// <remarks>
+        /// Title is not a server property.
+        /// It is a core property of OpenXML and is accessed differently to server properties.
+        /// </remarks>
+        public string Title
+        {
+            get { return m_wordprocessingDocument.PackageProperties.Title; }
+            set { m_wordprocessingDocument.PackageProperties.Title = value; }
+        }
 
         /// <summary>
         /// The Releasability server property of the document.
@@ -62,8 +80,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// <param name="wordprocessingDocument">The document containing the properties to work with.</param>
         public BaseOpenXmlWordprocessingMetadataHandler(WordprocessingDocument wordprocessingDocument)
         {
-            m_serverPropertiesPart = wordprocessingDocument.MainDocumentPart.CustomXmlParts
+            m_wordprocessingDocument = wordprocessingDocument;
+            m_serverPropertiesPart = m_wordprocessingDocument.MainDocumentPart.CustomXmlParts
                 .GetCustomXmlPartByNamespace(OFFICE_SERVER_PROPERTIES_XML_NAMESPACE);
+
             ServerProperties = new XDocumentElementDictionary(XDocument.Load(m_serverPropertiesPart.GetStream()));
         }
 

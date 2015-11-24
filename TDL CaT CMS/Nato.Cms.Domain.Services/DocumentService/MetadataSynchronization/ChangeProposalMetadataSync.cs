@@ -45,7 +45,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
             UpdateMetadataProperty(ChangeProposal,
                 changeProposal => changeProposal.NatoEffectiveDate,
                 openXml => openXml.NatoEffectiveDate,
-                MetadataSourcePriority.PrioritiseCmsDataStoreProperty);
+                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
         }
     }
 }
