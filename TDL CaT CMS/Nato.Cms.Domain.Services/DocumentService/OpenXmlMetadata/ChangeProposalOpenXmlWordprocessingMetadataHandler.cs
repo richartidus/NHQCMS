@@ -1,0 +1,54 @@
+using System;
+using DocumentFormat.OpenXml.Packaging;
+
+namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
+{
+    /// <summary>
+    /// Class for working with metadata in an OpenXmlWordprocessing object for a Change Proposal.
+    /// </summary>
+    class ChangeProposalOpenXmlWordprocessingMetadataHandler : CapabilityTeamOpenXmlWordprocessingMetadataHandler
+    {
+        /// <summary>
+        /// The ConfigurationItemVersion server property of the document.
+        /// </summary>
+        public string ConfigurationItemVersion
+        {
+            get { return ServerProperties["ConfigurationItemVersion"]; }
+            set { ServerProperties["ConfigurationItemVersion"] = value; }
+        }
+
+        /// <summary>
+        /// The CoordinatedImplementation server property of the document.
+        /// </summary>
+        public bool CoordinatedImplementation
+        {
+            get { return ServerProperties["CoordinatedImplementation"] == "true"; }
+            set { ServerProperties["CoordinatedImplementation"] = value.ToString().ToLower(); }
+        }
+
+        /// <summary>
+        /// The NatoEffectiveDate server property of the document.
+        /// </summary>
+        public DateTime NatoEffectiveDate
+        {
+            get { return DateTime.Parse(ServerProperties["NatoEffectiveDate"]); }
+            set { ServerProperties["NatoEffectiveDate"] = value.ToString("u"); }
+        }
+
+        /// <summary>
+        /// The NationalCode server property of the document.
+        /// </summary>
+        public string NationalCode
+        {
+            get { return ServerProperties["NationalCode"]; }
+            set { ServerProperties["NationalCode"] = value; }
+        }
+
+        /// <summary>
+        /// Creates a new handler to work with properties within an OpenXML word processing document for a change proposal.
+        /// </summary>
+        /// <param name="wordprocessingDocument">The change proposal document containing the properties to work with.</param>
+        public ChangeProposalOpenXmlWordprocessingMetadataHandler(WordprocessingDocument wordprocessingDocument)
+            : base(wordprocessingDocument) { }
+    }
+}

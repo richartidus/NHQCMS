@@ -70,6 +70,7 @@
     <Compile Include="DocumentService\NewAc322Details.cs" />
     <Compile Include="DocumentService\OpenXmlMetadata\BaseOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\OpenXmlMetadata\CapabilityTeamOpenXmlWordprocessingMetadataHandler.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadata\ChangeProposalOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\OpenXmlMetadata\OpenXmlWordprocessingMetadataHandlerFactory.cs" />
     <Compile Include="DocumentService\OpenXmlMetadata\XDocumentElementDictionary.cs" />
     <Compile Include="DocumentService\PaperNumberGenerator.cs" />
