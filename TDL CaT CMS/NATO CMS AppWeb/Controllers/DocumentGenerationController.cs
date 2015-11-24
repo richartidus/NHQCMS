@@ -369,7 +369,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 else
                 {
-                    newDocument = m_documentsService.CreateNewAC322Document(details);
+                    newDocument = m_documentsService.CreateNewAc322Document(details);
                 }
 
                 //create the document and create redirect action
