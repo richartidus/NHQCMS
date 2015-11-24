@@ -102,9 +102,91 @@
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.Remarks, new { @class = "col-sm-5 control-label" })
+    @Html.LabelFor(model => model.Remarks, new {@class = "col-sm-5 control-label"})
     <div class="col-sm-7">
-        @Html.TextAreaFor(model => model.Remarks, new { @class = "form-control" })
+        @Html.TextAreaFor(model => model.Remarks, new {@class = "form-control"})
         @Html.ValidationMessageFor(model => model.Remarks)
     </div>
 </div>
+
+@Scripts.Render("~/bundles/jqueryval")
+
+<script type="text/javascript">
+
+    function DetermineDisplayActionControls() {
+        ///<summary>Determines the visibility of controls related to the action tyep select box</summary>
+
+        if ($("#@Html.IdFor(model => model.ActionType)").find('option:selected').val() === '0') {
+            inputHelpers.hideInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
+            inputHelpers.hideInput($("#@Html.IdFor(model => model.Time)"));
+        }
+        else {
+            inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
+            inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.Time)"));
+        }
+    }
+
+    function SetUpActionTypeSelectListEventHandler() {
+        ///<summary>Sets up the event handlers for the action type select list</summary>
+
+        $("#@Html.IdFor(model => model.ActionType)")
+        .change(function () {
+            DetermineDisplayActionControls();
+        }
+        );
+    }
+
+    function SetUpDateTimePicker() {
+        ///<summary>Sets up the date picker for the End of comment or silence check box</summary>
+
+        $("#@Html.IdFor(model=>model.EndOfCommentOrSilence)").datepicker({
+            dateFormat: 'dd/mm/yy',
+            minDate:0
+        })
+        .on('change', function () {
+            $("#@Html.IdFor(model=>model.EndOfCommentOrSilence)").valid();
+        });
+
+        $.validator.addMethod('date', function (value, element, params) {
+            if (this.optional(element)) {
+                return true;
+            }
+
+            var ok = true;
+            try {
+                $.datepicker.parseDate('dd/mm/yy', value);
+            }
+            catch (err) {
+                ok = false;
+            }
+            return ok;
+        });
+    }
+
+    function onReleasabilityChange() {
+        /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
+
+        var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
+
+        var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
+
+        var originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
+
+        if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
+            inputHelpers.showInput(originatorsChoiceInput, false);
+            $(originatorsChoiceInput).parent().find("#@Html.IdFor(model => model.OriginatorsChoice)-modal").modal("show");
+        } else {
+            inputHelpers.hideInput(originatorsChoiceInput);
+        }
+    }
+
+    $(document).ready(function() {
+        /// <summary>Initialise the page once the DOM is ready.</summary>
+
+        DetermineDisplayActionControls();
+        SetUpActionTypeSelectListEventHandler();
+        SetUpDateTimePicker();
+
+        $("#@Html.IdFor(model => model.ReleasabilityId)").change(onReleasabilityChange);
+    });
+    </script>
