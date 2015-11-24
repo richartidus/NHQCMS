@@ -45,7 +45,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             m_ac322ViewModel.ActionOfficer = m_ac322Document.ActionOfficer.ToString();
             m_ac322ViewModel.ActionType = m_ac322Document.ActionType;
-            
+
             if (m_ac322Document.ActionType != Ac322ActionType.None)
             {
                 m_ac322ViewModel.EndOfCommentOrSilence = m_ac322Document.EndOfCommentOrSilence.Value.ToString("dd MMM yyyy hh:mm");
@@ -60,8 +60,17 @@ namespace Nato.Cms.App.Web.Models.Documents
             if (m_ac322ViewModel.Workflow != null)
             {
                 var workflowProcess = new DgwmWorkflowProcess(m_ac322ViewModel.Workflow);
-                var currentReviewer = workflowProcess.GetCurrentViewLine().Reviewer;
-                m_ac322ViewModel.UserReviewing = UserHelper.GetFullUserName(currentReviewer);
+                var currentReviewer = workflowProcess.GetCurrentViewLine();
+                if (currentReviewer != null)
+                {
+                    m_ac322ViewModel.UserReviewing = currentReviewer.Reviewer != null
+                        ? UserHelper.GetFullUserName(currentReviewer.Reviewer)
+                        : null;
+                }
+                else
+                {
+                    m_ac322ViewModel.UserReviewing = null;
+                }
             }
         }
 
