@@ -2,6 +2,7 @@ using System;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
@@ -79,6 +80,13 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         [DisplayName("SSDL or Addressee")]
         public string Addressee { get; set; }
+
+        /// <summary>
+        /// The type of action to be taken with the document
+        /// </summary>
+        [Required]
+        [DisplayName("Action")]
+        public Ac322ActionType ActionType { get; set; }
 
     }
 }

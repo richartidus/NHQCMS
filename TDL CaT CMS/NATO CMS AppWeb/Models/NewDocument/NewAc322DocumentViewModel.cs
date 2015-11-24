@@ -42,12 +42,5 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         public SelectList Communities { get; set; }
 
-        /// <summary>
-        /// The type of action to be taken with the document
-        /// </summary>
-        [Required]
-        [DisplayName("Action")]
-        public Ac322ActionType ActionType { get; set; }
-
     }
 }
