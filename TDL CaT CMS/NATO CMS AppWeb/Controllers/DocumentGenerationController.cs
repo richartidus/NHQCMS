@@ -614,10 +614,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = new JsonContainer();
 
-            //Number generator logic here
+            var numberGenerator = new ImstamDocumentNumberGenerator(UnitOfWork) {Year = year};
 
             result.Success = true;
-            result.Values = "New document number here";
+            result.Values = numberGenerator.GetNumber();
 
             return Json(result);
         }
