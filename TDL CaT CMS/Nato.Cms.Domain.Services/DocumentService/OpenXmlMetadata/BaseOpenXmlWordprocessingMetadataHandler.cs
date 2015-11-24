@@ -86,7 +86,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
         /// Saves server property changes to the documents CustomXmlPart.
         /// Must be called after changing any metadata properties.
         /// </summary>
-        private void CommitChanges()
+        public void CommitChanges()
         {
             ServerProperties.Save(m_serverPropertiesPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
         }
