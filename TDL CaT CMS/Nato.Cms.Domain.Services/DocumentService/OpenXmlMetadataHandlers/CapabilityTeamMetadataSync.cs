@@ -1,7 +1,7 @@
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
+namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
 {
     /// <summary>
     /// Updates metadata between the CMS data store and an OpenXML document for a capability team.

@@ -5,7 +5,7 @@ using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 

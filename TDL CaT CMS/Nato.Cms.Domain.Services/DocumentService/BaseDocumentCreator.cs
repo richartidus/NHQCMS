@@ -8,7 +8,7 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
 using Nato.Cms.Models.Domain;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 

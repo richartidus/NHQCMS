@@ -5,7 +5,7 @@ using System.Xml.Linq;
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
 
-namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
+namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
 {
     /// <summary>
     /// Class for working with metadata in an OpenXmlWordprocessing object.

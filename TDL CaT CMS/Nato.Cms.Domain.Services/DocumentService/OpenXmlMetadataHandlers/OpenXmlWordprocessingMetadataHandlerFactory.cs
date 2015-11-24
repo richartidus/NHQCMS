@@ -1,7 +1,7 @@
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
+namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
 {
     /// <summary>
     /// Factory to get the relevant OpenXmlWordprocessingMetadataHandler for a document.
