@@ -68,6 +68,18 @@ namespace Nato.Cms.App.Web.Tests
                     It.IsAny<DocumentType>(),
                     456 // Id of the document
                     ),
+                new Ac322Document( // This document should not appear in any of the test!
+                    2015, 
+                    1234, 
+                    Ac322DocumentSubType.Notice, 
+                    new Community("test community", "tc", 456), 
+                    It.IsAny<Group>(), 
+                    GetMockedUser().FirstOrDefault(), // Make sure the user is the one used in the test 
+                    "test document number base", 
+                    It.IsAny<DocumentOwner>(),
+                    It.IsAny<DocumentType>(),
+                    789 // Id of the document
+                    )
             };
 
             // Set the revisions for each document
@@ -80,7 +92,9 @@ namespace Nato.Cms.App.Web.Tests
                 if (document.Id == 123)
                     revision.SetToDraft();
                 if (document.Id == 456)
-                    revision.SetToApprovalPending();
+                    revision.SetToUnderReview();
+                if (document.Id == 789)
+                    revision.SetToApproved(DateTime.UtcNow);
             }
 
             return Ac322Documents;
@@ -146,6 +160,22 @@ namespace Nato.Cms.App.Web.Tests
             var model                = result.Model as IEnumerable<ImsDocument>;
 
             Assert.IsTrue(model.Where(r => r.Id == 456).Any());
+        }
+
+        /// <summary>
+        /// Ensure that once a document has been accepted, that it no longer shows up in the list
+        /// </summary>
+        [TestMethod]
+        public void DraftSubmissions_DoesNotReturnApprovedDocuments_ListContainsCorrectDocuments()
+        {
+            var controller = GetController();
+            var documentsForTestUser = GetDocumentsForUser();
+
+            var result = controller.DraftSubmissions() as ViewResult;
+            var model = result.Model as IEnumerable<ImsDocument>;
+
+            // Check that document 789 DOES NOT exist in the returned list
+            Assert.IsFalse(model.Where(r => r.Id == 789).Any());
         }
     }
 }
