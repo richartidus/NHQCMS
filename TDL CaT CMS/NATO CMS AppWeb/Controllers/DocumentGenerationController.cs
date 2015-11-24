@@ -655,15 +655,12 @@ namespace Nato.Cms.App.Web.Controllers
             var result = new JsonContainer();
             try
             {
-                 var baseDocument = GetRepository<Ac322Document>().Get(request.RelatedDocumentId);
-                var numberGenerator = new Ac322DocumentNumberGenerator(UnitOfWork)
+                var baseDocument = GetRepository<Ac322Document>().Get(request.RelatedDocumentId);
+                var numberGenerator = new Ac322ExtensionNumberGenerator(UnitOfWork)
                 {
-                    Year = baseDocument.Year,
-                    DocumentType = request.Type,
-                    TargetSubStructure = baseDocument.TargetSubstructure,
-                    Caveat = baseDocument.Owner
+                    BaseDocument = baseDocument,
+                    DocumentType = request.Type
                 };
-
                 var newDocumentNumber = numberGenerator.GetNumber();
                 result.Success = true;
                 result.Values = newDocumentNumber;
