@@ -9,7 +9,7 @@
     </div>
     @if (Model.Any())
     {
-        <table class="table table-condensed">
+        <table class="table table-condensed sortable-table">
             <thead>
                 <tr>
                     <th>Document Number</th>
@@ -41,3 +41,10 @@
     }
 
 </div>
+
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}
