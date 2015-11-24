@@ -69,12 +69,12 @@
     <Compile Include="DocumentService\Enums\MetadataSourcePriority.cs" />
     <Compile Include="DocumentService\Extensions\OpenXmlExtensions.cs" />
     <Compile Include="DocumentService\NewAc322Details.cs" />
-    <Compile Include="DocumentService\OpenXmlMetadataHandlers\BaseMetadataSync.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\BaseMetadataSync.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\BaseOpenXmlWordprocessingMetadataHandler.cs" />
-    <Compile Include="DocumentService\OpenXmlMetadataHandlers\CapabilityTeamMetadataSync.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\CapabilityTeamMetadataSync.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\CapabilityTeamOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\ChangeProposalOpenXmlWordprocessingMetadataHandler.cs" />
-    <Compile Include="DocumentService\OpenXmlMetadataHandlers\ChangeProposalMetadataSync.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\ChangeProposalMetadataSync.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\OpenXmlWordprocessingMetadataHandlerFactory.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\XDocumentElementDictionary.cs" />
     <Compile Include="DocumentService\PaperNumberGenerator.cs" />

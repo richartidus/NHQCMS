@@ -2,9 +2,10 @@ using System;
 using System.Linq.Expressions;
 using System.Reflection;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
 {
     /// <summary>
     /// Updates metadata between the CMS data store and an OpenXML document.
