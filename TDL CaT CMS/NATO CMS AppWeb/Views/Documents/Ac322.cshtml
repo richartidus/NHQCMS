@@ -2,8 +2,14 @@
 @using Nato.Cms.Models.Domain.Enums
 @model Nato.Cms.App.Web.Models.Ac322ViewModel
 
-<h2>AC/322 Document Details</h2>
-@Html.ActionLink("Create Extension", "Extension", new { @id = Model.Id }, new { @class = "btn btn-primary" })
+<div class="row">
+    <div class="col-md-4">
+        <h2>AC/322 Document Details</h2>
+    </div>
+    <div class="col-md-offset-11">
+        @Html.ActionLink("Create Extension", "Extension", new { @id = Model.Id }, new { @class = "btn btn-primary" })
+    </div>
+</div>
     <div class=" panel panel-primary">
         <div class="panel-heading">
             <h3 class="panel-title">Summary</h3>
