@@ -12,7 +12,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     /// </summary>
     public class NewImsDocumentViewModelFactoryBase<T> : NewDocumentViewModelFactoryBase<T> where T : NewImsDocumentViewModel, new()
     {
-
+        /// <summary>
+        /// Ims document view model that is currently being built
+        /// </summary>
+        private T m_viewModelBeingBuilt;
+        
         /// <summary>
         /// Factory that builds a new Ims document view model
         /// </summary>
