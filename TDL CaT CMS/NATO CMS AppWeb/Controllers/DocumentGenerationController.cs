@@ -10,6 +10,7 @@ using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.App.Web.ViewConfigurationFactories;
 using Nato.Cms.Common.Logging;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
@@ -564,6 +565,35 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return GetRepository<Releasability>().Get(model.ReleasabilityId.Value);
+        }
+
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public JsonResult GetNewAc322ExtendedNumber(NewAc322ExtensionNumberJsonRequest request)
+        {
+            var result = new JsonContainer();
+            try
+            {
+                 var baseDocument = GetRepository<Ac322Document>().Get(request.RelatedDocumentId);
+                var numberGenerator = new Ac322DocumentNumberGenerator(UnitOfWork)
+                {
+                    Year = baseDocument.Year,
+                    DocumentType = request.Type,
+                    TargetSubStructure = baseDocument.TargetSubstructure,
+                    Caveat = baseDocument.Owner
+                };
+
+                var newDocumentNumber = numberGenerator.GetNumber();
+                result.Success = true;
+                result.Values = newDocumentNumber;
+            }
+            catch (EntityNotFoundException ex)
+            {
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                result.Success = false;
+            }
+
+            return Json(result);
         }
 
         /// <summary>
