@@ -36,7 +36,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             const string numberFormat = "IMSTAM(NHQC3S){0:D4}-{1}";
 
-            return string.Format(numberFormat,0,Year);
+            return string.Format(numberFormat,GetNextSequenceNumber(),Year);
+        }
+
+        /// <summary>
+        /// Returns the next available sequence number for the IMSTAM document
+        /// </summary>
+        /// <returns>Next sequence number</returns>
+        private int GetNextSequenceNumber()
+        {
+            return 1;
         }
     }
 }
