@@ -48,5 +48,14 @@ namespace Nato.Cms.App.Web.Controllers
            
             return view;
         }
+
+        /// <summary>
+        /// Shows all the documents that are under Draft for that particular user 
+        /// </summary>
+        /// <returns>View, with all the documents in a model</returns>
+        public ActionResult DraftSubmissions()
+        {
+
+        }
     }
 }
