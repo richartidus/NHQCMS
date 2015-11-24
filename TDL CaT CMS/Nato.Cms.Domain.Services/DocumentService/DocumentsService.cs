@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Mail;
+using DocumentFormat.OpenXml.Math;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
@@ -533,9 +534,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var documentNumber = documentNumberGenerator.GetNumber();
             var sequenceNumber = documentNumberGenerator.GetNextSequenceNumber();
 
+            var baseDocument = default(Ac322Document);
+            if (details is NewAc322ExtensionDetails)
+            {
+                var tempDetails = details as NewAc322ExtensionDetails;
+                baseDocument = GetRepository<Ac322Document>().Get(tempDetails.BaseDocumentId);
+            }
+
             var ac322Document = new Ac322Document(details.Year, sequenceNumber, details.SubType, details.Community,
                 details.TargetSubstructure, details.DocumentCreator,
-                documentNumber, details.DocumentCreator.GetParticipatingEntity(), ac322DocumentType)
+                documentNumber, details.DocumentCreator.GetParticipatingEntity(), ac322DocumentType,default(int),baseDocument)
             {
                 Title = details.Title,
                 SourceSubstructure = details.SourceSubstructure,
@@ -545,7 +553,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 Remarks = details.Remarks,
                 Addressee = details.Addressee,
                 ActionType = details.ActionType,
-                ActionSheetRequired = details.ActionSheetRequired
+                ActionSheetRequired = details.ActionSheetRequired,
             };
 
             ac322Document.NewRevision(details.Classification, details.Releasability);
@@ -583,10 +591,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var documentNumber = documentNumberGenerator.GetNumber();
             var sequenceNumber = documentNumberGenerator.GetNextSequenceNumber();
-
+            var baseDocument = default(Ac322Document);
+            if (details is NewAc322ExtensionDetails)
+            {
+                var tempDetails = details as NewAc322ExtensionDetails;
+                baseDocument = GetRepository<Ac322Document>().Get(tempDetails.BaseDocumentId);
+            }
             var ac322Document = new Ac322Document(details.Year, sequenceNumber, details.SubType, details.Community,
                 details.TargetSubstructure, details.DocumentCreator,
-                documentNumber, details.DocumentCreator.GetParticipatingEntity(), ac322DocumentType)
+                documentNumber, details.DocumentCreator.GetParticipatingEntity(), ac322DocumentType, default(int),baseDocument)
             {
                 Title = details.Title,
                 SourceSubstructure = details.SourceSubstructure,

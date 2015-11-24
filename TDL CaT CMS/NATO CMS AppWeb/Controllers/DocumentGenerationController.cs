@@ -348,6 +348,51 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Creats a new AC322 Extension document with the supplied view model
+        /// </summary>
+        /// <param name="model">Model to create the document with</param>
+        /// <returns>Document details view or create document view</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult NewAc322Extension(NewAc322ExtensionViewModel model)
+        {
+            var result = default(ActionResult);
+            AdditionalValidationChecks(model);
+            try
+            {
+                var document = GetRepository<Ac322Document>().Get(model.Ac322DocumentId);
+                if (ModelState.IsValid)
+                {
+                    var details = CreateNewExtendedDocumentDetailsFromModel(model, document);
+                    var newExtension = default(Ac322Document);
+                    if (model.CreateTemplate)
+                    {
+                        newExtension = m_documentsService.GenerateNewAC322Document(details, GetSharePointContext());
+                    }
+                    else
+                    {
+                        newExtension = m_documentsService.CreateNewAC322Document(details);
+                    }
+
+                    result = RedirectToAction("Document", "Documents", new { id = newExtension.Id });
+                }
+                else
+                {
+                    result = RedirectToAction("Extension", "Documents", new {@id = model.Ac322DocumentId});
+                }
+            }
+            catch (EntityNotFoundException ex)
+            {
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                ViewData["ErrorTitle"] = "AC/322 Document not found";
+                ViewData["ErrorMessage"] = "The requested AC/322 Document could not be found.";
+                result = View("ErrorAlert");
+            }
+
+            return result;
+        }
+
+        /// <summary>
         /// Creates a new AC322 document with the supplied view model
         /// </summary>
         /// <param name="model"></param>
@@ -418,12 +463,43 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Creates object with the details of the new Ac322 Extension Document that needs to be generated
+        /// </summary>
+        /// <param name="model">View model to generate details from</param>
+        /// <param name="document">Ac322 Document to add document details to</param>
+        /// <returns>New object with the details of the new Ac322 Extension Document</returns>
+        private NewAc322Details CreateNewExtendedDocumentDetailsFromModel(NewAc322ExtensionViewModel model, Ac322Document document)
+        {
+            var details = new NewAc322ExtensionDetails
+            {
+                BaseDocumentId = model.Ac322DocumentId,
+                Year = document.Year,
+                Classification = document.Classification,
+                Releasability = DetermineReleasabilityFromViewModel(model),
+                Title = model.Title,
+                TargetSubstructure = document.TargetSubstructure,
+                SourceSubstructure = document.SourceSubstructure,
+                SubType = model.SubType.Value,
+                Community = document.Owner,
+                ActionOfficer = GetRepository<User>().Get(model.ActionOfficerId.Value),
+                EndOfCommentOrSilence = GetEndTimeForSilenceFromModel(model),
+                ActionSheetRequired = model.ActionSheetRequired,
+                FrenchTranslationRequired = model.FrenchTranslationRequired,
+                Remarks = model.Remarks,
+                ActionType = model.ActionType,
+                Addressee = model.Addressee,
+                DocumentCreator = GetCurrentUser().CmsUser
+            };
+            return details;
+        }
+
+        /// <summary>
         /// Gets the time that silence is due to end.
         /// </summary>
         /// <param name="model">Model to retrieve time from</param>
         /// <returns>The end time</returns>
         /// <remarks>Returns null if an end time for the silence is not required</remarks>
-        private DateTime? GetEndTimeForSilenceFromModel(NewAc322DocumentViewModel model)
+        private DateTime? GetEndTimeForSilenceFromModel(NewAc322DocumentBaseViewModel model)
         {
             DateTime? endOfSilence = null;
 
@@ -442,12 +518,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// Makes additional checks against the model to ensure it is valid
         /// </summary>
         /// <param name="model">Model to check</param>
-        private void AdditionalValidationChecks(NewAc322DocumentViewModel model)
+        private void AdditionalValidationChecks(NewAc322DocumentBaseViewModel model)
         {
             ValidateActionTypeProperties(model);
         }
 
-        private void ValidateActionTypeProperties(NewAc322DocumentViewModel model)
+        private void ValidateActionTypeProperties(NewAc322DocumentBaseViewModel model)
         {
             if (model.ActionType != Ac322ActionType.None)
             {

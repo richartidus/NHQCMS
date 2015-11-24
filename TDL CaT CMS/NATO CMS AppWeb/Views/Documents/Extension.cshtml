@@ -8,13 +8,14 @@
 
 <h2>@ViewBag.Title</h2>
 
+
+
+@using (Html.BeginForm("NewAc322Extension", "DocumentGeneration", FormMethod.Post, new {@class="form-horizontal"}))
+{
 @Html.ValidationSummary(true, "New AC322 document could not be generated.", new { @class = "alert alert-danger" }, "strong")
-
-@Html.AntiForgeryToken()
-
 @Html.HiddenFor(model => model.Ac322DocumentId)
-<form class="form-horizontal">
-    <div class="form-group">
+@Html.AntiForgeryToken()
+<div class="form-group">
         @Html.LabelFor(model => model.SubType, new {@class = "col-sm-1 control-label"})
         <div class="col-sm-11">
             @Html.DropDownListFor(model => model.SubType, Model.SubTypes, new {@class = "form-control"})
@@ -152,7 +153,7 @@
             <button type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create AC/322 Extension Document</button>
         </div>
     </div>
-</form>
+}
 
 @Scripts.Render("~/bundles/jqueryval")
 <script type="text/javascript">
