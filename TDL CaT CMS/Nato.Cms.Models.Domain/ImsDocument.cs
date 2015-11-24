@@ -22,6 +22,11 @@ namespace Nato.Cms.Models.Domain
         public bool FrenchTranslationRequired { get; set; }
 
         /// <summary>
+        /// The action officer
+        /// </summary>
+        public virtual User ActionOfficer { get; set; }
+
+        /// <summary>
         /// Date and time when comment or silence is due
         /// </summary>
         public DateTime? EndOfCommentOrSilence { get; set; }
