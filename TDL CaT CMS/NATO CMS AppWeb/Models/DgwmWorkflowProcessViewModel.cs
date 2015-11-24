@@ -11,6 +11,41 @@ using System.ComponentModel.DataAnnotations;
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
+    /// Type of message being displayed
+    /// </summary>
+    public enum MessageType
+    {
+        Error = 1,
+        Success = 2
+    }
+
+    /// <summary>
+    /// Class for storing a message meant for the view
+    /// </summary>
+    public class ProcessViewModelMessage
+    {
+        /// <summary>
+        /// Type of message
+        /// </summary>
+        public MessageType MessageType { get; set; }
+
+        /// <summary>
+        /// Content of the message
+        /// </summary>
+        public string Content { get; set; }
+
+        /// <summary>
+        /// Constructor for the message
+        /// </summary>
+        /// <param name="type">Type of message, Error or Success</param>
+        /// <param name="message">Message content</param>
+        public ProcessViewModelMessage(MessageType type, string message)
+        {
+            Content = message;
+            MessageType = type;
+        }
+    }
+    /// <summary>
     /// View model representing a DgwmWorkflow process
     /// </summary>
     public class DgwmWorkflowProcessViewModel
@@ -21,6 +56,11 @@ namespace Nato.Cms.App.Web.Models
         /// Id of the workflow that the view model represents
         /// </summary>
         public int WorkFlowId { get; set; }
+
+        /// <summary>
+        /// A view model message depicting the success or failure of operations
+        /// </summary>
+       public ProcessViewModelMessage Message { get; set; }
 
         /// <summary>
         /// A list of review lines that are attached to the workflow
