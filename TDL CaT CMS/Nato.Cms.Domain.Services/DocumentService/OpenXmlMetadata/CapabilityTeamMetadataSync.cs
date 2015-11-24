@@ -1,0 +1,53 @@
+using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Models.Domain;
+
+namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
+{
+    /// <summary>
+    /// Updates metadata between the CMS data store and an OpenXML document for a capability team.
+    /// </summary>
+    /// <typeparam name="TMetadataHandler">The type of capability team metadata handler for the OpenXML document.</typeparam>
+    class CapabilityTeamMetadataSync<TMetadataHandler> : BaseMetadataSync<TMetadataHandler>
+        where TMetadataHandler : CapabilityTeamOpenXmlWordprocessingMetadataHandler
+    {
+        /// <summary>
+        /// Creates a metadata sync which updates the metadata shared by Capability Team documents.
+        /// </summary>
+        /// <param name="revision">The CMS revision model to be updated.</param>
+        /// <param name="openXmlWordprocessingMetadataHandler">The handler to use when updating the OpenXML document.</param>
+        protected CapabilityTeamMetadataSync(Revision revision, TMetadataHandler openXmlWordprocessingMetadataHandler)
+            : base(revision, openXmlWordprocessingMetadataHandler) { }
+
+        /// <summary>
+        /// Updates metadata related to all Capability Team documents.
+        /// If overridden by implementations to add more metadata ensure base.SyncAdditionalMetadata() is called.
+        /// </summary>
+        protected override void SyncAdditionalMetadata()
+        {
+            UpdateMetadataProperty(Revision,
+                revision => revision.DocumentNumberForRevision,
+                openXml => openXml.DocumentNumber,
+                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+
+            UpdateMetadataProperty(Revision,
+                revision => revision.Document.SubmittedTo().DocumentPrefix,
+                openXml => openXml.Group,
+                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+
+            UpdateMetadataProperty(Revision,
+                revision => revision.Meeting.Number,
+                openXml => openXml.Meeting,
+                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+
+            UpdateMetadataProperty(Revision,
+                revision => revision.Document.Originator.Abbreviation,
+                openXml => openXml.Originator,
+                MetadataSourcePriority.PrioritiseCmsDataStoreProperty);
+
+            UpdateMetadataProperty(Revision,
+                revision => revision.RevisionNumber,
+                openXml => openXml.Revision,
+                MetadataSourcePriority.PrioritiseCmsDataStoreProperty);
+        }
+    }
+}

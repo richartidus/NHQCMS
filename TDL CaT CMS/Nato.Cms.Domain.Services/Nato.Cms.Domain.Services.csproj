@@ -69,7 +69,9 @@
     <Compile Include="DocumentService\Enums\MetadataSourcePriority.cs" />
     <Compile Include="DocumentService\Extensions\OpenXmlExtensions.cs" />
     <Compile Include="DocumentService\NewAc322Details.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadata\BaseMetadataSync.cs" />
     <Compile Include="DocumentService\OpenXmlMetadata\BaseOpenXmlWordprocessingMetadataHandler.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadata\CapabilityTeamMetadataSync.cs" />
     <Compile Include="DocumentService\OpenXmlMetadata\CapabilityTeamOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\OpenXmlMetadata\ChangeProposalOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\OpenXmlMetadata\ChangeProposalMetadataSync.cs" />

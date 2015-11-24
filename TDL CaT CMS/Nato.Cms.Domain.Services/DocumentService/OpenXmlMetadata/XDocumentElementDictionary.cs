@@ -7,7 +7,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
     /// <summary>
     /// Class to allow manipulation of element values in an XDocument using key pairs.
     /// </summary>
-    class XDocumentElementDictionary
+    public class XDocumentElementDictionary
     {
         /// <summary>
         /// The XML document containing the elements.

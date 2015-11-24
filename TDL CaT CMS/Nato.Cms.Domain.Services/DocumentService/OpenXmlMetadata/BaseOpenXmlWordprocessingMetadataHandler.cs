@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
     /// Class for working with metadata in an OpenXmlWordprocessing object.
     /// Also contains base properties used by all documents.
     /// </summary>
-    class BaseOpenXmlWordprocessingMetadataHandler
+    public class BaseOpenXmlWordprocessingMetadataHandler
     {
         /// <summary>
         /// The XML namespace that is used within the Office server properties XML document.

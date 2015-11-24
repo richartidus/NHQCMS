@@ -3,11 +3,13 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Web;
+using DocumentFormat.OpenXml.Packaging;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata;
 using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
@@ -489,11 +491,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         private void CheckInExistingDraftFile(SharePointFile file, Revision draftRevision, Stream fileStream, string checkInComment)
         {
-            var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = fileStream };
+            var editableStream = new MemoryStream((int) fileStream.Length);
+            fileStream.CopyTo(editableStream);
+            var xmlHandler = new ChangeProposalOpenXmlWordprocessingMetadataHandler(WordprocessingDocument.Open(editableStream, true));
+            var cpMetadataSync = new ChangeProposalMetadataSync(draftRevision, xmlHandler);
+            cpMetadataSync.Sync();
+            m_unitOfWork.GetRepository<ChangeProposal>().Save((ChangeProposal)draftRevision.Document);
+
+            editableStream.Position = 0;
+            var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = editableStream };
             file.SaveBinary(fileSaveInformation);
 
-            var metadataMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(draftRevision.Document.Type, file);
-            metadataMapper.UpdateMetadata(draftRevision);
+            //var metadataMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(draftRevision.Document.Type, file);
+            //metadataMapper.UpdateMetadata(draftRevision);
 
             m_context.Load(file, f => f.CheckOutType);
             m_context.ExecuteQuery();
