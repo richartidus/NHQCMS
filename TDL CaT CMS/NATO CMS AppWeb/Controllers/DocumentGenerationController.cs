@@ -567,6 +567,11 @@ namespace Nato.Cms.App.Web.Controllers
             return GetRepository<Releasability>().Get(model.ReleasabilityId.Value);
         }
 
+        /// <summary>
+        /// Returns document number for an AC/322 Extension
+        /// </summary>
+        /// <param name="request">Request data</param>
+        /// <returns>New number, derived from the data provided</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
         public JsonResult GetNewAc322ExtendedNumber(NewAc322ExtensionNumberJsonRequest request)
