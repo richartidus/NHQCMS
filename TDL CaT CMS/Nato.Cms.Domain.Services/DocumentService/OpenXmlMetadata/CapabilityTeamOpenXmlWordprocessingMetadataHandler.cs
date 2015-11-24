@@ -49,8 +49,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadata
         /// </summary>
         public string Group
         {
-            get { return ServerProperties["Group"]; }
-            set { ServerProperties["Group"] = value; }
+            get { return ServerProperties["DocumentGroup"]; }
+            set { ServerProperties["DocumentGroup"] = value; }
         }
 
         /// <summary>
