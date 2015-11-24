@@ -827,6 +827,10 @@
     <Compile Include="Migrations\201511241334358_AddCommunityOwnerToAc322Document.Designer.cs">
       <DependentUpon>201511241334358_AddCommunityOwnerToAc322Document.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511241344484_AddImstamDocument.cs" />
+    <Compile Include="Migrations\201511241344484_AddImstamDocument.Designer.cs">
+      <DependentUpon>201511241344484_AddImstamDocument.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -914,6 +918,7 @@
     <Compile Include="ModelMapping\GlobalPermissionMap.cs" />
     <Compile Include="ModelMapping\ImsDocumentMap.cs" />
     <Compile Include="ModelMapping\ImsHeaderLogoMap.cs" />
+    <Compile Include="ModelMapping\ImstamDocumentMap.cs" />
     <Compile Include="ModelMapping\PaperMap.cs" />
     <Compile Include="ModelMapping\HomeGroupModelMap.cs" />
     <Compile Include="ModelMapping\HomePageLinkMap.cs" />
@@ -1602,6 +1607,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511241334358_AddCommunityOwnerToAc322Document.resx">
       <DependentUpon>201511241334358_AddCommunityOwnerToAc322Document.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511241344484_AddImstamDocument.resx">
+      <DependentUpon>201511241344484_AddImstamDocument.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
