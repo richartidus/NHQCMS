@@ -57,10 +57,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var currentUser =  GetCurrentUser().CmsUser;
             var draftSubmissions = GetRepository<ImsDocument>().Get()
-
-                // Return any IMS Document where any revision is in Draft
-                .Where(ims => ims.Revisions.Select(r => r.Status == RevisionStatus.Draft).Any())
-
+                // Return any IMS Document where any revision is in Draft or under review
+                .Where(ims => ims.Revisions.Select(r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending).Any())
                 // Filter where the ImsDocument was created by the user performing the query
                 .Where(ims => ims.OriginatingUser.Email == currentUser.Email);
 

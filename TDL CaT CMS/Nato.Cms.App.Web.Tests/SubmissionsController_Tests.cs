@@ -1,19 +1,18 @@
-using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.Models.Domain;
-using System.Collections.Generic;
-using System.Reflection;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.Common.Logging;
-using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using System.Web.Security;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
-using System.Linq.Expressions;
 using Nato.Cms.Data;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Models.Domain;
+using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Web.Mvc;
+using System.Web.Security;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -55,16 +54,33 @@ namespace Nato.Cms.App.Web.Tests
                     "test document number base", 
                     It.IsAny<DocumentOwner>(),
                     It.IsAny<DocumentType>(),
-                    789
-                    )
+                    123 // Id of the document
+                    ),
+                new Ac322Document(
+                    2015, 
+                    1234, 
+                    Ac322DocumentSubType.Notice, 
+                    new Community("test community", "tc", 456), 
+                    It.IsAny<Group>(), 
+                    GetMockedUser().FirstOrDefault(), // Make sure the user is the one used in the test 
+                    "test document number base", 
+                    It.IsAny<DocumentOwner>(),
+                    It.IsAny<DocumentType>(),
+                    456 // Id of the document
+                    ),
             };
 
+            // Set the revisions for each document
             foreach (var document in Ac322Documents)
             {
                 var revision = document.NewRevision(
                     new Classification("test classification", true),
                     new Releasability("Test Releasability"));
-                revision.SetToDraft();
+
+                if (document.Id == 123)
+                    revision.SetToDraft();
+                if (document.Id == 456)
+                    revision.SetToApprovalPending();
             }
 
             return Ac322Documents;
@@ -103,10 +119,10 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Ensure that the document <see cref="GetDocumentsForUser()"/> for user <see cref="GetMockedUser()"/> is returned 
+        /// Ensure that the draft revision in the <see cref="GetDocumentsForUser()"/> list for user <see cref="GetMockedUser()"/> is returned 
         /// </summary>
         [TestMethod]
-        public void DraftSubmissions_ReturnsDraftDocumentsForUser_ContainsCorrectDocuments()
+        public void DraftSubmissions_ReturnsDraftDocumentsForUser_ListContainsCorrectDocument()
         {
             var controller           = GetController();
             var documentsForTestUser = GetDocumentsForUser();
@@ -114,7 +130,22 @@ namespace Nato.Cms.App.Web.Tests
             var result               = controller.DraftSubmissions() as ViewResult;
             var model                = result.Model as IEnumerable<ImsDocument>;
 
-            Assert.AreEqual(789, model.FirstOrDefault().Id);
+            Assert.IsTrue(model.Where(r => r.Id == 123).Any());
+        }
+
+        /// <summary>
+        /// Ensure that the Approval Pending (under review) revision in the <see cref="GetDocumentsForUser()"/> list for user <see cref="GetMockedUser()"/> is returned 
+        /// </summary>
+        [TestMethod]
+        public void DraftSubmissions_ReturnsDocumentsUnderReview_ListContainsCorrectDocument()
+        {
+            var controller           = GetController();
+            var documentsForTestUser = GetDocumentsForUser();
+
+            var result               = controller.DraftSubmissions() as ViewResult;
+            var model                = result.Model as IEnumerable<ImsDocument>;
+
+            Assert.IsTrue(model.Where(r => r.Id == 456).Any());
         }
     }
 }
