@@ -66,6 +66,7 @@
     <Compile Include="CollaborationMailSender.cs" />
     <Compile Include="DocumentService\CapabilityTeamNumberGeneratorExtensions.cs" />
     <Compile Include="DocumentService\DocumentLoader.cs" />
+    <Compile Include="DocumentService\Enums\MetadataSourcePriority.cs" />
     <Compile Include="DocumentService\Extensions\OpenXmlExtensions.cs" />
     <Compile Include="DocumentService\NewAc322Details.cs" />
     <Compile Include="DocumentService\OpenXmlMetadata\BaseOpenXmlWordprocessingMetadataHandler.cs" />
