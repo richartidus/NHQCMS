@@ -27,7 +27,7 @@
                         @draft.Title
                     </td>
                     <td>
-                        @draft.GetUnpublishedRevision().Status
+                        @Html.DisplayFor(m => draft.GetUnpublishedRevision().Status)
                     </td>
                 </tr>
             }
