@@ -26,7 +26,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The type of action to be taken with the document
         /// </summary>
-        public Ac322ActionType ActionType { get; set; }
+        public ImsDocumentActionType ActionType { get; set; }
 
         /// <summary>
         /// EF constructor

@@ -426,7 +426,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             DateTime? endOfSilence = null;
 
-            if (model.ActionType != Ac322ActionType.None)
+            if (model.ActionType != ImsDocumentActionType.None)
             {
                 var endDate = model.EndOfCommentOrSilence.Value;
                 var endTime = TimeSpan.Parse(model.Time);
@@ -448,7 +448,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void ValidateActionTypeProperties(NewAc322DocumentViewModel model)
         {
-            if (model.ActionType != Ac322ActionType.None)
+            if (model.ActionType != ImsDocumentActionType.None)
             {
                 if (model.EndOfCommentOrSilence == DateTime.MinValue)
                     AddErrorToModelState<NewAc322DocumentViewModel>(m => m.EndOfCommentOrSilence,

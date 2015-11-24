@@ -58,7 +58,7 @@
                     <p class="form-control-static">@Html.DisplayFor(m => m.ActionType)</p>
                 </div>
             </div>
-            @if (Model.ActionType != Ac322ActionType.None)
+            @if (Model.ActionType != ImsDocumentActionType.None)
             {
                 <div class="form-group">
                     @Html.LabelFor(m => m.EndOfCommentOrSilence, new { @class = "col-sm-2 control-label" })

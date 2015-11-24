@@ -86,7 +86,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         [Required]
         [DisplayName("Action")]
-        public Ac322ActionType ActionType { get; set; }
+        public ImsDocumentActionType ActionType { get; set; }
 
     }
 }

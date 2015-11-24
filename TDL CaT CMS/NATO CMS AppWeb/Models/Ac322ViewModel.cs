@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.Models
         /// The type of action to be taken with the document
         /// </summary>
         [DisplayName("Action")]
-        public Ac322ActionType ActionType { get; set; }
+        public ImsDocumentActionType ActionType { get; set; }
 
         [DisplayName("End of Comment/Silence")]
         public string EndOfCommentOrSilence { get; set; }
