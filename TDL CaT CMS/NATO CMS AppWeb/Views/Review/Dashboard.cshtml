@@ -1,4 +1,6 @@
 @model IEnumerable<Nato.Cms.App.Web.Models.ReviewViewModel>
+@using Nato.Cms.Models.Domain.Enums
+
 <h2>Your Draft Submissions</h2>
 <hr />
 
@@ -31,31 +33,31 @@
                             @Html.DisplayFor(m => model.ReviewerType)
                         </td>
                         <td>
-                            @if (model.ReviewLineState == Nato.Cms.Models.Domain.Enums.DgwmWorkflowReviewLineState.Approved)
+                            @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Approved)
                             {
                                 <strong class="alert-success">
                                     @Html.DisplayFor(m => model.ReviewLineState)
                                 </strong>
                             }
-                            @if (model.ReviewLineState == Nato.Cms.Models.Domain.Enums.DgwmWorkflowReviewLineState.PendingAction)
+                            @if (model.ReviewLineState == DgwmWorkflowReviewLineState.PendingAction)
                             {
                                 <strong class="alert-info">
                                     @Html.DisplayFor(m => model.ReviewLineState)
                                 </strong>
                             }
-                            @if (model.ReviewLineState == Nato.Cms.Models.Domain.Enums.DgwmWorkflowReviewLineState.Published)
+                            @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Published)
                             {
                                 <strong class="alert-success">
                                     @Html.DisplayFor(m => model.ReviewLineState)
                                 </strong>
                             }
-                            @if (model.ReviewLineState == Nato.Cms.Models.Domain.Enums.DgwmWorkflowReviewLineState.Rejected)
+                            @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Rejected)
                             {
                                 <strong class="alert-danger">
                                     @Html.DisplayFor(m => model.ReviewLineState)
                                 </strong>
                             }
-                            @if (model.ReviewLineState == Nato.Cms.Models.Domain.Enums.DgwmWorkflowReviewLineState.Reviewing)
+                            @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
                             {
                                 <strong class="alert-warning">
                                     @Html.DisplayFor(m => model.ReviewLineState)
