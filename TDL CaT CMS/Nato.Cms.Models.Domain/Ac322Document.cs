@@ -13,11 +13,6 @@ namespace Nato.Cms.Models.Domain
         public Ac322Document RelatedDocument { get; private set; }
 
         /// <summary>
-        /// Year of the document
-        /// </summary>
-        public int Year { get; private set; }
-
-        /// <summary>
         /// The sequence number for the document
         /// </summary>
         public int Number { get; private set; }
@@ -28,29 +23,14 @@ namespace Nato.Cms.Models.Domain
         public virtual Group SourceSubstructure { get; set; }
 
         /// <summary>
+        /// The Community that owns this document
+        /// </summary>
+        public virtual Community Owner { get; private set; }
+
+        /// <summary>
         /// Subtype of the document
         /// </summary>
         public Ac322DocumentSubType SubType { get; private set; }
-
-        /// <summary>
-        /// The action officer
-        /// </summary>
-        public virtual User ActionOfficer { get; set; }
-
-        /// <summary>
-        /// Date and time when comment or silence is due
-        /// </summary>
-        public DateTime? EndOfCommentOrSilence { get; set; }
-
-        /// <summary>
-        /// Where an action sheet is required
-        /// </summary>
-        public bool ActionSheetRequired { get; set; }
-
-        /// <summary>
-        /// The type of action to be taken with the document
-        /// </summary>
-        public Ac322ActionType ActionType { get; set; }
 
         /// <summary>
         /// EF constructor
@@ -75,9 +55,9 @@ namespace Nato.Cms.Models.Domain
         /// <param name="relatedDocument">The related document, for use by extended ac322 documents</param>
         public Ac322Document(int year, int number, Ac322DocumentSubType subType, Community owner, Group targetSubstructure,
             User originatingUser, string documentNumberBase, DocumentOwner originator, DocumentType type,int id = default(int), Ac322Document relatedDocument = null)
-            : base(owner, targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
+            : base(year, targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
         {
-            Year = year;
+            Owner = owner;
             Number = number;
             SubType = subType;
             RelatedDocument = relatedDocument;

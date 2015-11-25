@@ -29,6 +29,10 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 return new Ac322DocumentViewModelBuilder();
             }
+            else if (document is ImsDocument)
+            {
+                return new StandardImsDocumentViewModelBuilder();
+            }
 
             throw new NotSupportedException("Supplied document type not supported");
         }

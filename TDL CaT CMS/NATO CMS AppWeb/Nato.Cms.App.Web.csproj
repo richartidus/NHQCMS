@@ -179,6 +179,9 @@
     <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Models\Documents\Ac322DocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\Exceptions\NoRevisionsException.cs" />
+    <Compile Include="Models\Documents\StandardImsDocumentViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\ImsDocumentViewModelBuilderBase.cs" />
+    <Compile Include="Models\ImsDocumentViewModelBase.cs" />
     <Compile Include="Models\ImsHeaderLogoViewModel.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentBaseViewModel.cs" />
     <Compile Include="Models\NewDocument\NewAc322ExtensionNumberJsonRequest.cs" />
@@ -191,8 +194,11 @@
     <Compile Include="Models\NewDocument\NewDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewDocumentViewModelFactory.cs" />
     <Compile Include="Models\NewDocument\NewDocumentViewModelFactoryBase.cs" />
+    <Compile Include="Models\NewDocument\NewImsDocumentViewModelFactoryBase.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
+    <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
+    <Compile Include="Models\StandardImsDocumentViewModel.cs" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\LogoController.cs" />
@@ -955,6 +961,9 @@
     <Content Include="Views\Home\MyCollaborations.cshtml" />
     <Content Include="Views\DocumentReview\_AddComment.cshtml" />
     <Content Include="Views\Documents\Extension.cshtml" />
+    <Content Include="Views\DocumentGeneration\_ImsCommonPropertiesMetadata.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewImstamPartial.cshtml" />
+    <Content Include="Views\Documents\StandardImsDocument.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

@@ -48,7 +48,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         private void SetupViewModel()
         {
-            var documentViewFactory = new NewDocumentViewModelFactory<NewAc322DocumentViewModel>(m_unitOfWork,
+            var documentViewFactory = new NewImsDocumentViewModelFactoryBase<NewAc322DocumentViewModel>(m_unitOfWork,
                 m_currentUser);
 
             var viewModel = documentViewFactory.Build();
@@ -63,10 +63,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void PopulateViewModelSelectLists()
         {
             PopulateDocumentTypes();
-            PopulateValidYears();
             PopulateCommunities();
             PopulateTargetSubstructures();
-            PopulateAvailableActionOfficers();
         }
 
         /// <summary>
@@ -76,14 +74,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
           m_viewModelBeingBuilt.SubTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Ac322DocumentSubType>(
                     typeof (ShowOnNewAc322DocumentAttribute));
-        }
-
-        private void PopulateAvailableActionOfficers()
-        {
-            var actionOfficers = GetRepository<User>().Get(user => user.AssociatedBody is SupportStaff)
-                .Select(user => new { Id = user.Id, DisplayName = string.Format("{0} {1} {2}, {3}", user.NatoRankTitle.Name, user.FirstName, user.LastName, user.Nationality.Abbreviation) });
-
-            m_viewModelBeingBuilt.ActionOfficers = new SelectList(actionOfficers, "Id", "DisplayName");
         }
 
         /// <summary>
@@ -110,14 +100,5 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             m_viewModelBeingBuilt.Communities = new SelectList(communities, "Id", "Abbreviation");
         }
 
-        /// <summary>
-        /// Populates the valid years select list
-        /// </summary>
-        private void PopulateValidYears()
-        {
-            var currentYear = DateTime.UtcNow.Year;
-            var validYears = new int[3] { currentYear, currentYear - 1, currentYear - 2 };
-            m_viewModelBeingBuilt.ValidYears = new SelectList(validYears, currentYear);
-        }
     }
 }
