@@ -23,13 +23,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public SelectList ValidYears { get; set; }
 
         /// <summary>
-        /// Id of Substructure element (e.g. C3 Board or Capability Panel) the document is being submitted to
-        /// </summary>
-        [Required]
-        [DisplayName("Panel")]
-        public int? TargetSubstructureId { get; set; }
-
-        /// <summary>
         /// Id of the action officer
         /// </summary>
         [Required]
