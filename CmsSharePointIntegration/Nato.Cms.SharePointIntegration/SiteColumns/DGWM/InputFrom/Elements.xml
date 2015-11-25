@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{ebba1ca4-ca60-41e1-bf75-efde02bce8d8}"
+       Name="InputFrom"
+       DisplayName="Input From"
+       Type="Note"
+       Required="FALSE"
+       Group="NATO CMS Columns - DGWM"
+       SourceID="http://schemas.microsoft.com/sharepoint/v3">
+  </Field>
+</Elements>
