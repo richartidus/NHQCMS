@@ -44,7 +44,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Returns the next available sequence number for the IMSTAM document
         /// </summary>
         /// <returns>Next sequence number</returns>
-        private int GetNextSequenceNumber()
+        public int GetNextSequenceNumber()
         {
             var nextSequenceNumber = 1;
 
