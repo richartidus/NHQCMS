@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         protected override void AddAdditionalConcretePropertiesToViewModel()
         {
-            //TODO: Add extension information to view model
+            //TODO: Add extension document information to view model
         }
     }
 }
