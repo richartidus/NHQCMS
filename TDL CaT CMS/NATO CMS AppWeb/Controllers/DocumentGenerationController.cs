@@ -516,6 +516,18 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Creates a new NHQC3S document with the supplied view model
+        /// </summary>
+        /// <param name="model">Model to generate document with</param>
+        /// <returns>Result of action</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult NewNhqc3sDocument(NewNhqc3sDocumentViewModel model)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// Gets a information about an existing Multi Document group.
         /// </summary>
         /// <param name="id">The database ID of the multi document group.</param>
