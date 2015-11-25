@@ -664,5 +664,20 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             return ac322Document;
         }
+
+        /// <summary>
+        /// Generates a new Imstam document
+        /// </summary>
+        /// <param name="documentDetails"></param>
+        /// <returns></returns>
+        public ImstamDocument GenerateNewImstamDocument(NewImsDetails documentDetails)
+        {
+            throw new NotImplementedException();
+        }
+
+        public ImstamDocument GenerateNewImstamDocument(NewImsDetails documentDetails, ClientContext sharePointContext)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

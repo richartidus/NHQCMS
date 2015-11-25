@@ -483,7 +483,36 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult NewImstamDocument(NewImsDocumentViewModel model)
         {
-            throw new NotImplementedException();
+            var result = default(ActionResult);
+            AdditionalImsValidationChecks(model);
+
+            if (ModelState.IsValid)
+            {
+                var details =  CreateNewImsDetailsFromModel<NewImsDetails>(model);
+
+                var newDocument = default(ImstamDocument);
+                if (model.CreateTemplate)
+                {
+                    newDocument = m_documentsService.GenerateNewImstamDocument(details, GetSharePointContext());
+                }
+                else
+                {
+                    newDocument = m_documentsService.GenerateNewImstamDocument(details);
+                }
+
+                //create the document and create redirect action
+                result = RedirectToAction("Document", "Documents", new { id = newDocument.Id });
+            }
+            else
+            {
+                result = GetNewDocumentPartial(new NewDocumentPartialViewRequest()
+                {
+                    DocumentTypeId = GetRepository<ImsDocumentType>().GetImstamDocumentType().Id,
+                });
+            }
+
+            return result;
+
         }
 
 
