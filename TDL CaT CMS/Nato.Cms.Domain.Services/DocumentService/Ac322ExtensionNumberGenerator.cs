@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DocumentFormat.OpenXml.Bibliography;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
@@ -68,8 +69,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 var extensionDocumentsOfType = _mUnitOfWork.GetRepository<Ac322Document>()
                     .Get(m => m.RelatedDocument.Id == BaseDocument.Id && m.SubType == DocumentType);
-
-                if (!extensionDocumentsOfType.Any())
+                var containsUnpublishedDocuments = extensionDocumentsOfType.Any(m => !m.GetPublishedRevisions().Any());
+                
+                if (!extensionDocumentsOfType.Any() || !containsUnpublishedDocuments)
                 {
                      _mAbbreviationCount = extensionDocumentsOfType.Count() + 1;
                     returnNumber = string.Format("{0}-{1}{2}", BaseDocument.DocumentNumber, _mAbbreviation,
@@ -77,20 +79,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 }
                 else
                 {
-                    if (!extensionDocumentsOfType.Any(m => m.GetPublishedRevisions().Any()))
+                    if (containsUnpublishedDocuments)
                     {
                         //Not good.
                     }
-                    else
-                    {
-                        _mAbbreviationCount = extensionDocumentsOfType.Count() + 1;
-                        returnNumber = string.Format("{0}-{1}{2}", BaseDocument.DocumentNumber, _mAbbreviation,
-                            _mAbbreviationCount);
-                    }
-                }
 
-               
-          
+                }
             }
             return returnNumber;
         }

@@ -367,11 +367,11 @@ namespace Nato.Cms.App.Web.Controllers
                     var newExtension = default(Ac322Document);
                     if (model.CreateTemplate)
                     {
-                        newExtension = m_documentsService.GenerateNewAC322Document(details, GetSharePointContext());
+                        newExtension = m_documentsService.GenerateNewAc322Extension(details, GetSharePointContext());
                     }
                     else
                     {
-                        newExtension = m_documentsService.CreateNewAC322Document(details);
+                        newExtension = m_documentsService.CreateNewAc322Extension(details);
                     }
 
                     result = RedirectToAction("Document", "Documents", new { id = newExtension.Id });
@@ -468,7 +468,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">View model to generate details from</param>
         /// <param name="document">Ac322 Document to add document details to</param>
         /// <returns>New object with the details of the new Ac322 Extension Document</returns>
-        private NewAc322Details CreateNewExtendedDocumentDetailsFromModel(NewAc322ExtensionViewModel model, Ac322Document document)
+        private NewAc322ExtensionDetails CreateNewExtendedDocumentDetailsFromModel(NewAc322ExtensionViewModel model, Ac322Document document)
         {
             var details = new NewAc322ExtensionDetails
             {
