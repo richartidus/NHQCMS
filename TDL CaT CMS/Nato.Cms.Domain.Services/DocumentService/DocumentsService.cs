@@ -572,39 +572,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Generates a new AC322 document from the details provided
         /// </summary>
         /// <param name="details">Details of the new document</param>
-        public Ac322Document GenerateNewAC322Document(NewAc322Details details, ClientContext sharePointContext)
+        public Ac322Document GenerateNewAc322Document(NewAc322Details details, ClientContext sharePointContext)
         {
-            var documentNumberGenerator = new Ac322DocumentNumberGenerator(m_unitOfWork)
-            {
-                Caveat = details.Community,
-                DocumentType = details.SubType,
-                TargetSubStructure = details.TargetSubstructure,
-                Year = details.Year
-            };
-
-            var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322DocumentType();
-
-            var documentNumber = documentNumberGenerator.GetNumber();
-            var sequenceNumber = documentNumberGenerator.GetNextSequenceNumber();
-
-            var ac322Document = new Ac322Document(details.Year, sequenceNumber, details.SubType, details.Community,
-                details.TargetSubstructure, details.DocumentCreator,
-                documentNumber, details.DocumentCreator.GetParticipatingEntity(), ac322DocumentType)
-            {
-                Title = details.Title,
-                SourceSubstructure = details.SourceSubstructure,
-                ActionOfficer = details.ActionOfficer,
-                EndOfCommentOrSilence = details.EndOfCommentOrSilence,
-                FrenchTranslationRequired = details.FrenchTranslationRequired,
-                Remarks = details.Remarks,
-                Addressee = details.Addressee,
-                ActionType = details.ActionType,
-                ActionSheetRequired = details.ActionSheetRequired
-            };
-
-            ac322Document.NewRevision(details.Classification, details.Releasability);
-            var repository = GetRepository<Ac322Document>();
-            repository.Save(ac322Document);
+            var ac322Document = GenerateNewAc322Document(details);
 
             var revision = ac322Document.GetUnpublishedRevision();
             var fileType = GetRepository<FileType>().GetDocx();
