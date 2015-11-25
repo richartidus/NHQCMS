@@ -1,1 +1,89 @@
+@model Nato.Cms.App.Web.Models.NewDocument.NewNhqc3sDocumentViewModel
 
+@using (Html.BeginForm("NewNhqc3sDocument", "DocumentGeneration", FormMethod.Post, new { @class = "form-horizontal", id = "new-nhqc3s-form" }))
+{
+    @Html.ValidationSummary(true, "New NHQC3S document could not be generated.", new { @class = "alert alert-danger" }, "strong")
+
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Year, new {@class = "col-sm-5 control-label"})
+        <div class="col-sm-7">
+            @Html.DropDownListFor(model => model.Year, Model.ValidYears, new {@class = "form-control"})
+            @Html.ValidationMessageFor(model => model.Year)
+        </div>
+    </div>
+    
+     <div class="form-group">
+        @Html.LabelFor(model => model.BranchId, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
+            @Html.DropDownListFor(model => model.Year, Model.Branches, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Branches)
+        </div>
+    </div>
+
+    Html.RenderPartial("_ImsCommonPropertiesMetadata", Model);
+
+    <div class="form-group">
+        <label class="col-sm-5 control-label">Document Number</label>
+        <div class="col-sm-7">
+            <p class="form-control-static">
+                <span id="DocumentNumber"></span>
+            </p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.CreateTemplate, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
+            <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, true) Use Template</label>
+            <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, false) Upload Document</label>
+            @Html.ValidationMessageFor(model => model.CreateTemplate)
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-sm-offset-5 col-sm-7">
+            <button type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create IMSTAM Document</button>
+        </div>
+    </div>
+
+}
+
+<script type="text/javascript">
+
+    function onDocumentDetailsChange() {
+        ///<summary>Sets the document number displayed if the populated fields allow it</summary>
+
+        var jsonData = {
+            year: $("#@Html.IdFor(model=>model.Year)").val(),
+            branchId: $("#@Html.IdFor(model=>model.BranchId)").val()
+        };
+
+        $.ajax("@Url.Action("GetNewNhqc3sNumber", "DocumentGeneration")",
+        {
+            data: JSON.stringify(jsonData),
+            contentType: "application/json",
+            method: "POST"
+        }
+            )
+            .done(function (response) {
+                if (response.Success === true) {
+                    $("#DocumentNumber").text(response.Values);
+                } else {
+                    $("#DocumentNumber").empty();
+                }
+
+            });
+
+    }
+
+    $(document).ready(function () {
+        /// <summary>Initialise the page once the DOM is ready.</summary>
+
+        $("#@Html.IdFor(model=>model.Year)").change(onDocumentDetailsChange);
+        $("#@Html.IdFor(model=>model.BranchId)").change(onDocumentDetailsChange);
+        onDocumentDetailsChange();
+    });
+
+</script>
