@@ -636,16 +636,61 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Generates a new Imstam document
+        /// Generates a new IMSTAM document in the database
         /// </summary>
-        /// <param name="documentDetails"></param>
-        /// <returns></returns>
-        public ImstamDocument GenerateNewImstamDocument(NewImsDetails documentDetails)
+        /// <param name="documentDetails">Details of the IMS document to be generated</param>
+        /// <returns>New IMSTAM document</returns>
+        public ImstamDocument GenerateNewImstamDocument(NewImsDetails details)
         {
-            throw new NotImplementedException();
+            var documentNumberGenerator = new ImstamDocumentNumberGenerator(m_unitOfWork)
+            {
+                Year = details.Year
+            };
+
+            var imstamDocumentType = GetRepository<ImsDocumentType>().GetImstamDocumentType();
+
+            var documentNumber = documentNumberGenerator.GetNumber();
+            var sequenceNumber = documentNumberGenerator.GetNextSequenceNumber();
+            var nhqc3sGroup = GetNhqc3sGroup();
+
+            var imstamDocument = new ImstamDocument(sequenceNumber, details.Year, nhqc3sGroup, details.DocumentCreator,
+                documentNumber, details.DocumentCreator.GetParticipatingEntity(), imstamDocumentType)
+            {
+                Title = details.Title,
+                ActionOfficer = details.ActionOfficer,
+                EndOfCommentOrSilence = details.EndOfCommentOrSilence,
+                FrenchTranslationRequired = details.FrenchTranslationRequired,
+                Remarks = details.Remarks,
+                Addressee = details.Addressee,
+                ActionType = details.ActionType,
+                ActionSheetRequired = details.ActionSheetRequired
+            };
+
+            imstamDocument.NewRevision(details.Classification, details.Releasability);
+            var repository = GetRepository<ImstamDocument>();
+            repository.Save(imstamDocument);
+
+            return imstamDocument;
         }
 
-        public ImstamDocument GenerateNewImstamDocument(NewImsDetails documentDetails, ClientContext sharePointContext)
+        /// <summary>
+        /// Retrieves the NHQC3S group
+        /// </summary>
+        /// <returns></returns>
+        private Models.Domain.Group GetNhqc3sGroup()
+        {
+            var groupRepository = GetRepository<Models.Domain.Group>();
+            var nhqc3sGroup = groupRepository.GetNhqc3s();
+            return nhqc3sGroup;
+        }
+
+        /// <summary>
+        /// Generates a new IMSTAM document in the database and SharePoint
+        /// </summary>
+        /// <param name="documentDetails"></param>
+        /// <param name="sharePointContext"></param>
+        /// <returns></returns>
+        public ImstamDocument GenerateNewImstamDocument(NewImsDetails details, ClientContext sharePointContext)
         {
             throw new NotImplementedException();
         }
