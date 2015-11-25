@@ -10,15 +10,23 @@ using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    /// <summary>
+    /// Responsible for displaying all draft documents for the current logged in user
+    /// </summary>
     public class ReviewController : CmsController
     {
         public ReviewController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
 
+        /// <summary>
+        /// Display documents under review by the current logged in user
+        /// </summary>
+        /// <returns>A dashboard displaying all the documents for each reviewer role</returns>
         public ActionResult Dashboard()
         {
-            var model = GetOpenWorkFlowsForCurrentLoggedInUser();
+            var model     = GetOpenWorkFlowsForCurrentLoggedInUser();
             var viewModel = new ReviewViewModel(model, GetCurrentUser().CmsUser).GetViewModel();
+
             return View(viewModel);
         }
 

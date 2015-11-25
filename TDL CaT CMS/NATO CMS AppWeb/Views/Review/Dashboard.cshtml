@@ -36,31 +36,25 @@
                             @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Approved)
                             {
                                 <strong class="alert-success">
-                                    @Html.DisplayFor(m => model.ReviewLineState)
+                                    Reviewed Accepted
                                 </strong>
                             }
                             @if (model.ReviewLineState == DgwmWorkflowReviewLineState.PendingAction)
                             {
                                 <strong class="alert-info">
-                                    @Html.DisplayFor(m => model.ReviewLineState)
-                                </strong>
-                            }
-                            @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Published)
-                            {
-                                <strong class="alert-success">
-                                    @Html.DisplayFor(m => model.ReviewLineState)
+                                    Review Pending
                                 </strong>
                             }
                             @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Rejected)
                             {
                                 <strong class="alert-danger">
-                                    @Html.DisplayFor(m => model.ReviewLineState)
+                                    Reviewed Declined
                                 </strong>
                             }
                             @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
                             {
                                 <strong class="alert-warning">
-                                    @Html.DisplayFor(m => model.ReviewLineState)
+                                    Reviewing
                                 </strong>
                             }
                         </td>
