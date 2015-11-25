@@ -36,10 +36,10 @@
     Current State: <b>@Html.DisplayFor(m => Model.State)</b><br />
         @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
         {<p>
-        You are
-        the current
-        reviewer.
-    </p>
+             You are
+             the current
+             reviewer.
+         </p>
         }
     </div>
 @{
@@ -133,6 +133,7 @@
     </div>
 </div>
 
+</div>
 <div class="modal fade" id="addComment">
     <div class="modal-dialog">
         <div class="modal-content">

@@ -49,7 +49,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             var result = default(ViewConfiguration);
 
             m_capabilityTeam = group;
-            CheckGroupHasMeeting();
+
+            if (DocumentTypeSubmittedToMeetings(documentType))
+                CheckGroupHasMeeting();
 
             switch (documentType.Name)
             {
@@ -68,6 +70,21 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Determines whether the document type is submitted to meetings
+        /// </summary>
+        /// <returns>Result of query</returns>
+        private bool DocumentTypeSubmittedToMeetings(DocumentType documentType)
+        {
+            bool submittedToMeetings = false;
+            if (documentType.GroupTypeSubmissibleTo != null)
+            {
+                submittedToMeetings = documentType.GroupTypeSubmissibleTo.Value == GroupType.CATLevel;
+            }
+
+            return submittedToMeetings;
         }
 
         /// <summary>
