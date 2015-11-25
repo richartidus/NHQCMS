@@ -661,6 +661,30 @@ namespace Nato.Cms.App.Web.Controllers
 
             return Json(result);
         }
+
+        /// <summary>
+        /// Returns document number for a new AC/322 document
+        /// </summary>
+        /// <param name="request">Request data</param>
+        /// <returns>New number</returns>
+        public JsonResult GetNewNhqc3sNumber(NewNhqc3sNumberJsonRequest data)
+        {
+            var result = new JsonContainer();
+
+            var branch = GetRepository<Branch>().Get(data.BranchId);
+
+            var numberGenerator = new Nhqc3sDocumentNumberGenerator(UnitOfWork)
+            {
+                Year = data.Year,
+                Branch = branch
+            };
+
+            result.Success = true;
+            result.Values = numberGenerator.GetNumber();
+
+            return Json(result);
+        }
+
     }
 
 

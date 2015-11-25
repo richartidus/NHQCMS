@@ -17,7 +17,7 @@
      <div class="form-group">
         @Html.LabelFor(model => model.BranchId, new { @class = "col-sm-5 control-label" })
         <div class="col-sm-7">
-            @Html.DropDownListFor(model => model.Year, Model.Branches, new { @class = "form-control" })
+            @Html.DropDownListFor(model => model.BranchId, Model.Branches, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.Branches)
         </div>
     </div>
@@ -56,8 +56,8 @@
         ///<summary>Sets the document number displayed if the populated fields allow it</summary>
 
         var jsonData = {
-            year: $("#@Html.IdFor(model=>model.Year)").val(),
-            branchId: $("#@Html.IdFor(model=>model.BranchId)").val()
+            Year: $("#@Html.IdFor(model=>model.Year)").val(),
+            BranchId: $("#@Html.IdFor(model=>model.BranchId)").val()
         };
 
         $.ajax("@Url.Action("GetNewNhqc3sNumber", "DocumentGeneration")",
