@@ -6,6 +6,8 @@ using System.Threading.Tasks;
 using DocumentFormat.OpenXml.Bibliography;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.App.Web;
+using Nato.Cms.App.Web.Models.Documents.Exceptions;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -81,7 +83,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 {
                     if (containsUnpublishedDocuments)
                     {
-                        //Not good.
+                        var unpublishedDocument =
+                            extensionDocumentsOfType
+                                .FirstOrDefault(m => m.GetUnpublishedRevision() != null);
+                        throw new UnPublishedRevisionException(
+                            String.Format(
+                                "An extension document of type '{0}' is currently unpublished for the document '{1}'." +
+                                " Please publish the document '{2}' to create another extension of this type. ",
+                                DocumentType,BaseDocument.DocumentNumber, unpublishedDocument.DocumentNumber));
                     }
 
                 }

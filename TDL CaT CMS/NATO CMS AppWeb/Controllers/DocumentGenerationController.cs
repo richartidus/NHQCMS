@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.App.Web.ViewConfigurationFactories;
@@ -669,6 +670,12 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Logger.Log(ex.Message, LogEntry.LogType.Error);
                 result.Success = false;
+            }
+            catch (UnPublishedRevisionException ex)
+            {
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                result.Success = false;
+                result.ErrorMessage = ex.Message;
             }
 
             return Json(result);
