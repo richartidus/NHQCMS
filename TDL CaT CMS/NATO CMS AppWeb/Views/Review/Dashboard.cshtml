@@ -11,6 +11,7 @@
             <thead>
                 <tr>
                     <th>Document Number</th>
+                    <th>Document Title</th>
                     <th>Review Role</th>
                     <th>Status</th>
                 </tr>
@@ -23,10 +24,42 @@
                             @Html.ActionLink(model.Document.DocumentNumber, "Document", "Documents", new { id = model.Document.Id }, null)
                         </td>
                         <td>
+                            @Html.DisplayFor(m => model.Document.Title)
+                        </td>
+                        <td>
                             @Html.DisplayFor(m => model.ReviewerType)
                         </td>
                         <td>
-                            @Html.DisplayFor(m => model.ReviewLineState)
+                            @if (model.ReviewLineState == Nato.Cms.Models.Domain.Enums.DgwmWorkflowReviewLineState.Approved)
+                            {
+                                <strong class="alert-success">
+                                    @Html.DisplayFor(m => model.ReviewLineState)
+                                </strong>
+                            }
+                            @if (model.ReviewLineState == Nato.Cms.Models.Domain.Enums.DgwmWorkflowReviewLineState.PendingAction)
+                            {
+                                <strong class="alert-info">
+                                    @Html.DisplayFor(m => model.ReviewLineState)
+                                </strong>
+                            }
+                            @if (model.ReviewLineState == Nato.Cms.Models.Domain.Enums.DgwmWorkflowReviewLineState.Published)
+                            {
+                                <strong class="alert-success">
+                                    @Html.DisplayFor(m => model.ReviewLineState)
+                                </strong>
+                            }
+                            @if (model.ReviewLineState == Nato.Cms.Models.Domain.Enums.DgwmWorkflowReviewLineState.Rejected)
+                            {
+                                <strong class="alert-danger">
+                                    @Html.DisplayFor(m => model.ReviewLineState)
+                                </strong>
+                            }
+                            @if (model.ReviewLineState == Nato.Cms.Models.Domain.Enums.DgwmWorkflowReviewLineState.Reviewing)
+                            {
+                                <strong class="alert-warning">
+                                    @Html.DisplayFor(m => model.ReviewLineState)
+                                </strong>
+                            }
                         </td>
                     </tr>
                 }
@@ -41,6 +74,7 @@
         </div>
     }
 </div>
+
 @section styles{
     @Styles.Render("~/Content/DataTables")
 }

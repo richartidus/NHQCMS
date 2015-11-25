@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Controllers
         private List<DgwmWorkflow> GetOpenWorkFlowsForCurrentLoggedInUser()
         {
             var returnValue = new List<DgwmWorkflow>();
-            
+
             // TODO: Re-factor this into something more readable.
             var dgwmWorkflows = GetRepository<DgwmWorkflow>()
                 .Get()
@@ -43,10 +43,9 @@ namespace Nato.Cms.App.Web.Controllers
                 // Thus if any of the review lines contains the current user, return the DgwmWorkflow and break.
                 foreach (var reviewLine in workFlow.ReviewerLines)
                 {
-                    if (reviewLine.Reviewer != null)
+                    if (reviewLine.Reviewer != null && reviewLine.Reviewer.Email == GetCurrentUser().CmsUser.Email)
                     {
-                        if (reviewLine.Reviewer.Email == GetCurrentUser().CmsUser.Email)
-                            returnValue.Add(workFlow);
+                        returnValue.Add(workFlow);
                         break;
                     }
                 }
@@ -54,5 +53,5 @@ namespace Nato.Cms.App.Web.Controllers
 
             return returnValue;
         }
-	}
+    }
 }
