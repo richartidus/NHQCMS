@@ -1,4 +1,4 @@
-@model IEnumerable<Nato.Cms.Models.Domain.DGWMWorkflow.DgwmWorkflow>
+@model IEnumerable<Nato.Cms.App.Web.Models.ReviewViewModel>
 <h2>Your Draft Submissions</h2>
 <hr />
 <div class="panel panel-primary">
@@ -15,28 +15,23 @@
                     <th>Status</th>
                 </tr>
             </thead>
-            @foreach (var Workflow in Model)
-            {
-                foreach (var reviewLine in Workflow.ReviewerLines)
+            <tbody>
+                @foreach (var model in Model)
                 {
-                    if (reviewLine.Reviewer != null)
-                    {
-                        <tr>
-                            <td>
-                                @Html.ActionLink(Workflow.Document.DocumentNumber, "Document", "Documents", new { id = Workflow.Document.Id }, null)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(m => reviewLine.ReviewerType)
-                            </td>
-                            <td>
-                                n/a
-                            </td>
-                        </tr>
-                    }
-
+                    <tr>
+                        <td>
+                            @Html.ActionLink(model.Document.DocumentNumber, "Document", "Documents", new { id = model.Document.Id }, null)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(m => model.ReviewerType)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(m => model.ReviewLineState)
+                        </td>
+                    </tr>
                 }
 
-            }
+            </tbody>
         </table>
     }
     else

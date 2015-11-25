@@ -6,6 +6,7 @@ using Nato.Cms.Models.Domain.DGWMWorkflow;
 using System.Web.Mvc;
 using System.Linq;
 using System.Collections.Generic;
+using Nato.Cms.App.Web.Models;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -17,7 +18,8 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Dashboard()
         {
             var model = GetOpenWorkFlowsForCurrentLoggedInUser();
-            return View(model);
+            var viewModel = new ReviewViewModel(model, GetCurrentUser().CmsUser).GetViewModel();
+            return View(viewModel);
         }
 
         /// <summary>
