@@ -141,6 +141,9 @@
     <None Include="SiteColumns\CoordinatedImplementation\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{2ef22829-20e8-4022-a056-a3b03034b3de}</SharePointProjectItemId>
     </None>
+    <None Include="SiteColumns\DGWM\ConcurrenceBy\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{74b2a481-c2db-4deb-b0f6-c19fabaa83b8}</SharePointProjectItemId>
+    </None>
     <None Include="SiteColumns\DGWM\CopyTo\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{bad631fd-02dc-4997-9c8b-3ab75a31d9b4}</SharePointProjectItemId>
     </None>
@@ -165,8 +168,14 @@
     <None Include="SiteColumns\DGWM\GroupIdentification\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{94493b12-0569-4eb5-8676-5535af9a88f9}</SharePointProjectItemId>
     </None>
+    <None Include="SiteColumns\DGWM\InputFrom\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{6bccbe23-2687-4586-9e41-9627700f4b20}</SharePointProjectItemId>
+    </None>
     <None Include="SiteColumns\DGWM\OriginalLanguage\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{32abb7af-e5ba-43c5-a75c-bcec2b12fcd5}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DGWM\SeenBy\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{9c420aa8-ee63-40e3-b815-1ff442b442a2}</SharePointProjectItemId>
     </None>
     <None Include="SiteColumns\DGWM\SignatureHeader\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{118856a7-41a9-4406-ac3e-ff07c1a3265e}</SharePointProjectItemId>
@@ -275,6 +284,7 @@
     <Content Include="SiteColumns\DGWM\Addressee\Elements.xml" />
     <Content Include="SiteColumns\ConfigurationItemVersion\Elements.xml" />
     <Content Include="SiteColumns\CoordinatedImplementation\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\ConcurrenceBy\Elements.xml" />
     <Content Include="SiteColumns\DGWM\CopyTo\Elements.xml" />
     <Content Include="SiteColumns\DGWM\DocumentAnnexes\Elements.xml" />
     <Content Include="SiteColumns\DGWM\DocumentAttachments\Elements.xml" />
@@ -283,7 +293,9 @@
     <Content Include="SiteColumns\DGWM\DowngradeInstructions\Elements.xml" />
     <Content Include="SiteColumns\DGWM\DocumentFrom\Elements.xml" />
     <Content Include="SiteColumns\DGWM\GroupIdentification\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\InputFrom\Elements.xml" />
     <Content Include="SiteColumns\DGWM\OriginalLanguage\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\SeenBy\Elements.xml" />
     <Content Include="SiteColumns\DGWM\SignatureHeader\Elements.xml" />
     <Content Include="SiteColumns\DGWM\SilenceProcedure\Elements.xml" />
     <Content Include="SiteColumns\DGWM\DocumentSubject\Elements.xml" />
