@@ -361,6 +361,7 @@ namespace Nato.Cms.App.Web.Controllers
             AdditionalValidationChecks(model);
             try
             {
+
                 var document = GetRepository<Ac322Document>().Get(model.Ac322DocumentId);
                 if (ModelState.IsValid)
                 {
@@ -375,7 +376,7 @@ namespace Nato.Cms.App.Web.Controllers
                         newExtension = m_documentsService.CreateNewAc322Extension(details);
                     }
 
-                    result = RedirectToAction("Document", "Documents", new { id = newExtension.Id });
+                    result = RedirectToAction("Document", "Documents", new {id = newExtension.Id});
                 }
                 else
                 {
@@ -387,6 +388,13 @@ namespace Nato.Cms.App.Web.Controllers
                 Logger.Log(ex.Message, LogEntry.LogType.Error);
                 ViewData["ErrorTitle"] = "AC/322 Document not found";
                 ViewData["ErrorMessage"] = "The requested AC/322 Document could not be found.";
+                result = View("ErrorAlert");
+            }
+            catch (UnPublishedRevisionException ex)
+            {
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                ViewData["ErrorTitle"] = "AC/322 Document Unpublished";
+                ViewData["ErrorMessage"] = ex.Message;
                 result = View("ErrorAlert");
             }
 
