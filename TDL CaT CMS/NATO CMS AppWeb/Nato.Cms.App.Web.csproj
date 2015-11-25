@@ -178,6 +178,7 @@
     <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Models\Documents\Ac322DocumentViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\Exceptions\NoRevisionsException.cs" />
     <Compile Include="Models\ImsHeaderLogoViewModel.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentBaseViewModel.cs" />
     <Compile Include="Models\NewDocument\NewAc322ExtensionNumberJsonRequest.cs" />
@@ -296,7 +297,6 @@
     <Compile Include="Models\Documents\ChangeProposalDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\DocumentViewModelBuilderBase.cs" />
     <Compile Include="Models\Documents\DocumentViewModelBuilderFactory.cs" />
-    <Compile Include="Models\Documents\Exceptions\NoRevisionsException.cs" />
     <Compile Include="Models\Documents\IDocumentViewModelBuilder.cs" />
     <Compile Include="Controllers\MeetingDocumentController.cs" />
     <Compile Include="Controllers\ProposalSearchController.cs" />
