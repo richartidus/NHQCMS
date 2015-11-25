@@ -7,7 +7,10 @@
         <h2>AC/322 Document Details</h2>
     </div>
     <div class="col-md-offset-11">
-        @Html.ActionLink("Create Extension", "Extension", new { @id = Model.Id }, new { @class = "btn btn-primary" })
+        @if (Model.Draft == null)
+        {
+            @Html.ActionLink("Create Extension", "Extension", new {@id = Model.Id}, new {@class = "btn btn-primary"})
+        }
     </div>
 </div>
     <div class=" panel panel-primary">
