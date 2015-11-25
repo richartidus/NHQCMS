@@ -3,7 +3,6 @@
   <!-- Parent ContentType: DGWM Revision (Nato.Cms.SharePointIntegration\DgwmRevision) (0x0101002CB337AF6B7D4E628A727A3A36DB9ABD) -->
   <ContentType ID="0x0101002CB337AF6B7D4E628A727A3A36DB9ABD00241C2A64FB3D4FEABDD18ABD20ADF342" Name="Action Sheet" Group="NATO CMS Types - DGWM" Description="Represents an action sheet of an AC/322 document within the NATO CMS application." Inherits="TRUE" Version="0" ReadOnly="TRUE">
     <FieldRefs>
-      <FieldRef ID="{db94e42c-73c7-4efe-acc7-8c0a6000fec9}" DisplayName="AC/322 Document Type" Required="TRUE" Name="Ac322DocumentType" />
       <FieldRef ID="{883f40f6-911a-432b-9ccc-d1dc3923b23d}" DisplayName="Signature Block" Required="TRUE" Name="SignatureBlock" />
       <FieldRef ID="{474bb98e-2a4e-4c9c-a6f8-d73c6d1f7499}" DisplayName="Action Officer Name" Required="TRUE" Name="ActionOfficerName" />
       <FieldRef ID="{7b56854f-3efd-4703-a39f-c3455880e604}" DisplayName="Originator" Required="TRUE" Name="Originator" />
