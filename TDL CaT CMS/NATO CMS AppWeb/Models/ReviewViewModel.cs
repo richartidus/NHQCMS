@@ -42,8 +42,8 @@ namespace Nato.Cms.App.Web.Models
         /// <param name="user">User making the request</param>
         public ReviewViewModel(List<DgwmWorkflow> workFlows, User user)
         {
-            WorkFlows = workFlows;
-            User = user;
+            WorkFlows         = workFlows;
+            User              = user;
             m_ReviewViewModel = new ReviewViewModel();
         }
 
@@ -88,7 +88,7 @@ namespace Nato.Cms.App.Web.Models
                     m_ReviewViewModel.ReviewerType    = item.ReviewerType;
                     m_ReviewViewModel.Document        = Document;
                     returnValue.Add(m_ReviewViewModel);
-                    m_ReviewViewModel = new ReviewViewModel();
+                    m_ReviewViewModel                 = new ReviewViewModel();
                 }
             }
         }
