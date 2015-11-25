@@ -1,0 +1,283 @@
+@using Nato.Cms.App.Web.Models
+@using Nato.Cms.Models.Domain
+@model  Nato.Cms.App.Web.Models.NewDocument.NewAc322ExtensionViewModel
+
+@{
+    ViewBag.Title = "Create AC/322 Extension";
+}
+
+<h2>@ViewBag.Title</h2>
+
+
+
+@using (Html.BeginForm("NewAc322Extension", "DocumentGeneration", FormMethod.Post, new { @class = "form-horizontal" }))
+{
+    @Html.HiddenFor(model => model.Ac322DocumentId)
+    @Html.AntiForgeryToken()
+    <div class="form-group">
+        @Html.LabelFor(model => model.SubType, new { @class = "col-sm-1 control-label" })
+        <div class="col-sm-11">
+            @Html.DropDownListFor(model => model.SubType, Model.SubTypes, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.SubType)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Title, new { @class = "col-sm-1 control-label" })
+        <div class="col-sm-7">
+            @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Title)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ClassificationId, new { @class = "col-sm-1 control-label" })
+        <div class="col-sm-7">
+            @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ClassificationId)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-1 control-label" })
+        <div class="col-sm-7">
+            @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ReleasabilityId)
+        </div>
+    </div>
+
+    <div class="form-group hide">
+        @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "col-sm-1 control-label" })
+        <div class="col-sm-7">
+            @Html.EditorFor(model => model.OriginatorsChoice)
+            @Html.ValidationMessageFor(model => model.OriginatorsChoice)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ActionSheetRequired, new { @class = "col-sm-1 control-label" })
+        <div class="col-sm-7">
+            @Html.DropDownListFor(model => model.FrenchTranslationRequired,
+                new SelectList(
+                    new[]
+                    {
+                        new {Value = "false", Text = "Not Required"},
+                        new {Value = "true", Text = "Required"}
+                    }, "Value", "Text"
+                    ), new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ActionSheetRequired)
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(model => model.FrenchTranslationRequired, new { @class = "col-sm-1 control-label" })
+        <div class="col-sm-7">
+            @Html.DropDownListFor(model => model.FrenchTranslationRequired,
+                new SelectList(
+                    new[]
+                    {
+                        new {Value = "false", Text = "Not Required"},
+                        new {Value = "true", Text = "Required"}
+                    }, "Value", "Text"
+                    ), new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.FrenchTranslationRequired)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ActionType, new { @class = "col-sm-1 control-label" })
+        <div class="col-sm-7">
+            @Html.EnumDropDownListFor(model => model.ActionType, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.EndOfCommentOrSilence, new { @class = "col-sm-1 control-label" })
+        <div class="col-sm-7">
+            @Html.TextBoxFor(model => model.EndOfCommentOrSilence, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.EndOfCommentOrSilence)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Time, new { @class = "col-sm-1 control-label" })
+        <div class="col-sm-7">
+            @Html.TextBoxFor(model => model.Time, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Time)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ActionOfficerId, new { @class = "col-sm-1 control-label" })
+        <div class="col-sm-7">
+            @Html.DropDownListFor(model => model.ActionOfficerId, Model.ActionOfficers, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ActionOfficerId)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Addressee, new { @class = "col-sm-1 control-label" })
+        <div class="col-sm-7">
+            @Html.TextBoxFor(model => model.Addressee, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Addressee)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Remarks, new { @class = "col-sm-1 control-label" })
+        <div class="col-sm-7">
+            @Html.TextAreaFor(model => model.Remarks, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Remarks)
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="col-sm-1 control-label">Document Number</label>
+        <div class="col-sm-7">
+            <p class="form-control-static">
+                <span id="DocumentNumber">&nbsp;</span>
+            </p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.CreateTemplate, new { @class = "col-sm-1 control-label" })
+        <div class="col-sm-7">
+            <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, true) Use Template</label>
+            <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, false) Upload Document</label>
+            @Html.ValidationMessageFor(model => model.CreateTemplate)
+        </div>
+    </div>
+    <div class="form-group">
+        <div class="col-sm-offset-1 col-sm-7">
+            <button type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create AC/322 Extension Document</button>
+        </div>
+    </div>
+    <div class="form-group">
+        <div class="col-sm-7">
+
+            <div class="alert alert-danger" role="alert" id="error"></div>
+        </div>
+    </div>
+
+    @Html.ValidationSummary(true, "New AC322 document could not be generated.", new { @class = "alert alert-danger" }, "strong")
+}
+
+@Scripts.Render("~/bundles/jqueryval")
+<script type="text/javascript">
+
+    function DetermineDisplayActionControls() {
+        ///<summary>Determines the visibility of controls related to the action tyep select box</summary>
+
+        if ($("#@Html.IdFor(model => model.ActionType)").find('option:selected').val() === '0') {
+            inputHelpers.hideInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
+            inputHelpers.hideInput($("#@Html.IdFor(model => model.Time)"));
+        }
+        else {
+            inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
+            inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.Time)"));
+        }
+    }
+
+    function SetUpActionTypeSelectListEventHandler() {
+        ///<summary>Sets up the event handlers for the action type select list</summary>
+
+        $("#@Html.IdFor(model => model.ActionType)")
+        .change(function () {
+            DetermineDisplayActionControls();
+        }
+        );
+    }
+
+    function SetUpDateTimePicker() {
+        ///<summary>Sets up the date picker for the End of comment or silence check box</summary>
+
+        $("#@Html.IdFor(model=>model.EndOfCommentOrSilence)").datepicker({
+            dateFormat: 'dd/mm/yy',
+            minDate:0
+        })
+        .on('change', function () {
+            $("#@Html.IdFor(model=>model.EndOfCommentOrSilence)").valid();
+        });
+
+        $.validator.addMethod('date', function (value, element, params) {
+            if (this.optional(element)) {
+                return true;
+            }
+
+            var ok = true;
+            try {
+                $.datepicker.parseDate('dd/mm/yy', value);
+            }
+            catch (err) {
+                ok = false;
+            }
+            return ok;
+        });
+    }
+
+    function onReleasabilityChange() {
+        /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
+
+        var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
+
+        var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
+
+        var originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
+
+        if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
+            inputHelpers.showInput(originatorsChoiceInput, false);
+            $(originatorsChoiceInput).parent().find("#@Html.IdFor(model => model.OriginatorsChoice)-modal").modal("show");
+        } else {
+            inputHelpers.hideInput(originatorsChoiceInput);
+        }
+    }
+
+    function onDocumentDetailsChange() {
+        ///<summary>Sets the document number displayed if the populated fields allow it</summary>
+        if ($("#@Html.IdFor(model=>model.SubType)").val() === "") {
+            $("#DocumentNumber").empty();
+            return;
+        }
+
+        var jsonData = {
+            Type:$("#@Html.IdFor(model=>model.SubType)").val(),
+            RelatedDocumentId: '@Model.Ac322DocumentId'
+        };
+
+
+        $.ajax("@Url.Action("GetNewAc322ExtendedNumber", "DocumentGeneration")",
+        {
+            data: JSON.stringify(jsonData),
+            contentType:"application/json",
+            method:"POST"
+        }
+            )
+            .done(function(response) {
+                if (response.Success === true) {
+                    $("#DocumentNumber").text(response.Values);
+                    $("#error").hide();
+                } else {
+                    $("#DocumentNumber").empty();
+                    $("#error").text(response.ErrorMessage);
+                    $("#error").show();
+                }
+
+            });
+
+    }
+
+    $(document).ready(function () {
+        /// <summary>Initialise the page once the DOM is ready.</summary>
+
+        DetermineDisplayActionControls();
+        SetUpActionTypeSelectListEventHandler();
+        SetUpDateTimePicker();
+
+        $("#@Html.IdFor(model=>model.ReleasabilityId)").change(onReleasabilityChange);
+        $("#@Html.IdFor(model=>model.SubType)").change(onDocumentDetailsChange);
+        onDocumentDetailsChange();
+        $("#error").hide();
+
+    });
+
+</script>

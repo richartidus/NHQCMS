@@ -803,6 +803,10 @@
     <Compile Include="Migrations\201511181517000_AddImsHeaderLogo.Designer.cs">
       <DependentUpon>201511181517000_AddImsHeaderLogo.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511231514482_AddRelatedDocumentToAc322.cs" />
+    <Compile Include="Migrations\201511231514482_AddRelatedDocumentToAc322.Designer.cs">
+      <DependentUpon>201511231514482_AddRelatedDocumentToAc322.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201511240846593_MoveBasicPropertiesFromAc322ToIms.cs" />
     <Compile Include="Migrations\201511240846593_MoveBasicPropertiesFromAc322ToIms.Designer.cs">
       <DependentUpon>201511240846593_MoveBasicPropertiesFromAc322ToIms.cs</DependentUpon>
@@ -1590,6 +1594,9 @@
     <EmbeddedResource Include="Migrations\201511181517000_AddImsHeaderLogo.resx">
       <DependentUpon>201511181517000_AddImsHeaderLogo.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511231514482_AddRelatedDocumentToAc322.resx">
+      <DependentUpon>201511231514482_AddRelatedDocumentToAc322.cs</DependentUpon>
+    </EmbeddedResource>  
     <EmbeddedResource Include="Migrations\201511240846593_MoveBasicPropertiesFromAc322ToIms.resx">
       <DependentUpon>201511240846593_MoveBasicPropertiesFromAc322ToIms.cs</DependentUpon>
     </EmbeddedResource>
