@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Models.Domain.Enums;
 
@@ -35,7 +36,11 @@ namespace Nato.Cms.Models.Domain
         Corrigendum = 8,
 
         [ShowOnNewAc322ExtendedDocument]
-        Modification = 9
+        Modification = 9,
+
+        [ShowOnNewAc322ExtendedDocument]
+        [Display(Name="Action Sheet")]
+        ActionSheet = 10
     }
 
 }
