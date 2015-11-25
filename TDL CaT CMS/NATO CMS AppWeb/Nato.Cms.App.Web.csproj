@@ -191,6 +191,8 @@
     <Compile Include="Models\NewDocument\NewDocumentViewModelFactory.cs" />
     <Compile Include="Models\NewDocument\NewDocumentViewModelFactoryBase.cs" />
     <Compile Include="Models\NewDocument\NewImsDocumentViewModelFactoryBase.cs" />
+    <Compile Include="Models\NewDocument\NewNhqc3sDocumentViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewNhqc3sDocumentViewModelFactory.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
     <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
