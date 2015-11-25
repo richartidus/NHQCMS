@@ -365,7 +365,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var newDocument = default(Ac322Document);
                 if (model.CreateTemplate)
                 {
-                    newDocument = m_documentsService.GenerateNewAC322Document(details, GetSharePointContext());
+                    newDocument = m_documentsService.GenerateNewAc322Document(details, GetSharePointContext());
                 }
                 else
                 {
