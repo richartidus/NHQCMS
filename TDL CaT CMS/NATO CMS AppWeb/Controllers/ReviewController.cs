@@ -17,7 +17,6 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Dashboard()
         {
             var model = GetOpenWorkFlowsForCurrentLoggedInUser();
-
             return View(model);
         }
 
@@ -25,7 +24,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Get all open work flows for the current logged in user
         /// </summary>
         /// <returns>Open work flows for the current logged in user.</returns>
-        private IEnumerable<DgwmWorkflow> GetOpenWorkFlowsForCurrentLoggedInUser()
+        private List<DgwmWorkflow> GetOpenWorkFlowsForCurrentLoggedInUser()
         {
             var returnValue = new List<DgwmWorkflow>();
             
