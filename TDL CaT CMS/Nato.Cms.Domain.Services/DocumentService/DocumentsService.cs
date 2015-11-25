@@ -628,7 +628,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="details">Details of the new document</param>
         /// <returns>New AC322 document</returns>
-        public Ac322Document CreateNewAc322Document(NewAc322Details details)
+        public Ac322Document GenerateNewAc322Document(NewAc322Details details)
         {
             var documentNumberGenerator = new Ac322DocumentNumberGenerator(m_unitOfWork)
             {
