@@ -546,6 +546,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
                 sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateDocumentStream(),
                     GetRepository<FileType>().GetDocx());
+               
+                transaction.Commit();
                 returnDocument = ac322Document;
             }
             catch (Exception ex)
