@@ -228,7 +228,11 @@ namespace Nato.Cms.Models.Domain
         /// <remarks>Returns null if no draft available</remarks>
         public Revision GetUnpublishedRevision()
         {
-            return Revisions.FirstOrDefault(r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending || r.Status == RevisionStatus.UnderCollaboration);
+            return Revisions
+                .FirstOrDefault(r => r.Status == RevisionStatus.Draft 
+                    || r.Status == RevisionStatus.ApprovalPending
+                    || r.Status == RevisionStatus.UnderCollaboration
+                    || r.Status == RevisionStatus.UnderReview);
         }
 
         /// <summary>
