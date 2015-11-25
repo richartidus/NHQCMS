@@ -7,7 +7,8 @@ BEGIN
     SET IDENTITY_INSERT [cms].[dbo].[DocumentType] ON
     
     INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","IsDeprecated","Discriminator","Archived","CanCreate","PaperTypeAbbreviaton","GroupTypeSubmissibleTo") VALUES
-        (9,'IMSTAM','0','ImsDocumentType',0,1,NULL,NULL);
+        (9,'IMSTAM','0','ImsDocumentType',0,1,NULL,NULL),
+        (10,'NHQC3S','0','ImsDocumentType',0,1,NULL,NULL);
 
     SET IDENTITY_INSERT [cms].[dbo].[DocumentType] OFF
 END
@@ -44,20 +45,20 @@ BEGIN
     SET IDENTITY_INSERT [cms].[dbo].[Branch] ON;
 
     INSERT INTO [cms].[dbo].[Branch]("Id","Name","Archived") VALUES
-        (1, "C3B", 0),
-        (2, "C3CAM", 0),
-        (3, "DIR", 0),
-        (4, "ECO", 0),
-        (5, "External", 0),
-        (6, "IACDB", 0),
-        (7, "ISB", 0),
-        (8, "NIMA", 0),
-        (9, "NISCO", 0),
-        (10, "NPMA", 0),
-        (11, "NSAB, 0),
-        (12, "ORPB, 0),
-        (13, "PPAB", 0),
-        (14, "SC3IB", 0);
+        (1, 'C3B', 0),
+        (2, 'C3CAM', 0),
+        (3, 'DIR', 0),
+        (4, 'ECO', 0),
+        (5, 'External', 0),
+        (6, 'IACDB', 0),
+        (7, 'ISB', 0),
+        (8, 'NIMA', 0),
+        (9, 'NISCO', 0),
+        (10, 'NPMA', 0),
+        (11, 'NSAB', 0),
+        (12, 'ORPB', 0),
+        (13, 'PPAB', 0),
+        (14, 'SC3IB', 0);
 
     SET IDENTITY_INSERT [cms].[dbo].[Branch] OFF;
 
