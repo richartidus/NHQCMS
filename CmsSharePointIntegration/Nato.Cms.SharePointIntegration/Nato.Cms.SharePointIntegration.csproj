@@ -119,6 +119,7 @@
     </None>
     <None Include="OfficeDocuments\Templates\CommentSheet.docx" />
     <None Include="OfficeDocuments\Templates\DGWM\AC322.docx" />
+    <None Include="OfficeDocuments\Templates\DGWM\ActionSheet.docx" />
     <None Include="OfficeDocuments\Templates\DGWM\IMSM.docx" />
     <None Include="OfficeDocuments\Templates\DGWM\IMSTAM.docx" />
     <None Include="OfficeDocuments\Templates\DGWM\IMSWM.docx" />
