@@ -19,6 +19,9 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         private Ac322Document m_ac322Document { get { return m_Document as Ac322Document; } }
 
+        /// <summary>
+        /// View model propert as an AC322 document view model
+        /// </summary>
         private Ac322ViewModel m_ac322ViewModel { get { return m_ViewModel as Ac322ViewModel; } }
 
         /// <summary>
