@@ -12,6 +12,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data;
@@ -122,8 +123,15 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var document = GetRepository<Ac322Document>().Get(id);
                 var permissionService = m_documentPermissionServiceFactory.GetServiceForDocument(document);
-                permissionService.RequiresDocumentPermission(document, Permission.CreateDgwmDocument);
-                var viewModelFactory = new NewAc322ExtensionViewModelFactory(UnitOfWork, GetCurrentUser(),document);
+                permissionService.RequiresDocumentPermission(document, Permission.NewDgwmDocumentRevision);
+
+                if (document.GetUnpublishedRevision() != null)
+                {
+                    throw new UnPublishedRevisionException(string.Format("Document revision is currently unpublished. Document Id - {0}",
+                        document.DocumentNumber));
+                }
+
+                var viewModelFactory = new NewAc322ExtensionViewModelFactory(UnitOfWork, GetCurrentUser(), document);
                 var viewModel = viewModelFactory.Build();
                 return View("Extension", viewModel);
             }
@@ -133,6 +141,13 @@ namespace Nato.Cms.App.Web.Controllers
                 ViewData["ErrorTitle"] = "AC322 Document Not Found";
                 ViewData["ErrorMessage"] = "The requested document could not be found.";
                 returnResult = View("ErrorAlert");
+            }
+            catch (UnPublishedRevisionException ex)
+            {
+             Logger.Log(ex.Message, LogEntry.LogType.Error);
+             ViewData["ErrorTitle"] = "Document Not Published";
+             ViewData["ErrorMessage"] = "The requested document to create an extension for has not been published. Please publish the document and try again.";
+             returnResult = View("ErrorAlert");
             }
             return returnResult;
         }
