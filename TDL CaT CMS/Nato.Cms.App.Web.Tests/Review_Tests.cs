@@ -14,6 +14,7 @@ using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -77,7 +78,7 @@ namespace Nato.Cms.App.Web.Tests
                 Ac322DocumentSubType.Notice,
                 new Community("test community", "tc", 789),
                 It.IsAny<Group>(),
-                GetUnrelatedUser().FirstOrDefault(), // Make sure the user is the one used in the test 
+                GetMockedUser().FirstOrDefault(), // Make sure the user is the one used in the test 
                 "test document number base",
                 It.IsAny<DocumentOwner>(),
                 It.IsAny<DocumentType>(),
@@ -139,7 +140,7 @@ namespace Nato.Cms.App.Web.Tests
             var controller = GetMockedController();
 
             var result = controller.Dashboard() as ViewResult;
-            var model = result.Model as IEnumerable<DgwmWorkflow>;
+            var model = result.Model as IEnumerable<ReviewViewModel>;
 
             Assert.IsTrue(model.Where(m => m.Document.Id == 456).Any());
         }
@@ -153,35 +154,9 @@ namespace Nato.Cms.App.Web.Tests
             var controller = GetMockedController();
 
             var result = controller.Dashboard() as ViewResult;
-            var model = result.Model as IEnumerable<DgwmWorkflow>;
+            var model = result.Model as IEnumerable<ReviewViewModel>;
 
-            try
-            {
-                // Model should only contain a single work-flow (as GetWorkflow() only has one work-flow assigned to the current user)
-                model.Single();
-            }
-            catch (InvalidOperationException)
-            {
-                Assert.Fail("Dashboard included review lines that should not have showed up (likely those not relating to the current logged in user or closed work-flows");
-            }
-        }
-
-        /// <summary>
-        /// The Dashboard should only return current workflows. Any closed workflows should not be included.
-        /// </summary>
-        [TestMethod]
-        public void Dashboard_OnlyOpenWorkFlows_DoesNotReturnClosedWorkflows()
-        {
-            var controller = GetMockedController();
-
-            var result = controller.Dashboard() as ViewResult;
-            var model = result.Model as IEnumerable<DgwmWorkflow>;
-
-            foreach (var item in model)
-            {
-                if (item.State == Cms.Models.Domain.Enums.DgwmWorkflowState.Closed)
-                    Assert.Fail("Model should not contain closed work-flows!");
-            }
+            Assert.IsFalse(model.Where(m => m.Document.Id == 123).Any());
         }
     }
 }
