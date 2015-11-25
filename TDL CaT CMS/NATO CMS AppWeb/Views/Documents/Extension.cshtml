@@ -275,6 +275,7 @@
 
         $("#@Html.IdFor(model=>model.ReleasabilityId)").change(onReleasabilityChange);
         $("#@Html.IdFor(model=>model.SubType)").change(onDocumentDetailsChange);
+        onDocumentDetailsChange();
         $("#error").hide();
 
     });
