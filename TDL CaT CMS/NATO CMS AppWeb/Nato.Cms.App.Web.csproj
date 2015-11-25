@@ -961,6 +961,7 @@
     <Content Include="Views\DocumentGeneration\_ImsCommonPropertiesMetadata.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewImstamPartial.cshtml" />
     <Content Include="Views\Documents\StandardImsDocument.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewNhqc3sDocumentPartial.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
