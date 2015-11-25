@@ -20,6 +20,10 @@ namespace Nato.Cms.App.Web.Tests
     [TestClass]
     public class Review_Tests
     {
+        /// <summary>
+        /// Used to denote the current logged in user
+        /// </summary>
+        /// <returns>The user been referenced as a reviewer</returns>
         private IEnumerable<User> GetMockedUser()
         {
             var returnValue = new List<User>();
@@ -31,6 +35,10 @@ namespace Nato.Cms.App.Web.Tests
             return returnValue;
         }
 
+        /// <summary>
+        /// Generic user that has been referenced as a reviewer but is not deemed to be the current logged in user (used for testing invalid data)
+        /// </summary>
+        /// <returns>Returns an unrelated user for testing invalid data</returns>
         private IEnumerable<User> GetUnrelatedUser()
         {
             var returnValue = new List<User>();
@@ -42,8 +50,13 @@ namespace Nato.Cms.App.Web.Tests
             return returnValue;
         }
 
+        /// <summary>
+        /// Gets a sample dataset for a workflow.
+        /// </summary>
+        /// <returns>Good and Bad data</returns>
         private IEnumerable<DgwmWorkflow> GetWorkflow()
         {
+            // valid document
             var imsDocument = new Ac322Document(
                 2015,
                 1234,
@@ -57,6 +70,7 @@ namespace Nato.Cms.App.Web.Tests
                 456 // Id of the document
             );
 
+            // invalid document
             var unrelatedImsDocument = new Ac322Document(
                 2015,
                 1234,
@@ -70,10 +84,19 @@ namespace Nato.Cms.App.Web.Tests
                 123 // Id of the document
             );
 
+            // Use the correct user as users are not being tested here
+            var dgwmClosedWorkFlow = new DgwmWorkflow(imsDocument, GetMockedUser().FirstOrDefault());
+            // Close this state
+            dgwmClosedWorkFlow.State = Cms.Models.Domain.Enums.DgwmWorkflowState.Closed;
+
             var dgwmWorkflows = new List<DgwmWorkflow>
             {
+                // Valid state (should always show up)
                 new DgwmWorkflow(imsDocument, GetMockedUser().FirstOrDefault()),
-                new DgwmWorkflow(unrelatedImsDocument, GetUnrelatedUser().FirstOrDefault())
+                // State for different user (should never show up)
+                new DgwmWorkflow(unrelatedImsDocument, GetUnrelatedUser().FirstOrDefault()),
+                // Closed state (should never show up)
+                dgwmClosedWorkFlow 
             };
 
             return dgwmWorkflows;
@@ -139,7 +162,25 @@ namespace Nato.Cms.App.Web.Tests
             }
             catch (InvalidOperationException)
             {
-                Assert.Fail("Dashboard included review lines that they were not referenced as a reviewer on!");
+                Assert.Fail("Dashboard included review lines that should not have showed up (likely those not relating to the current logged in user or closed work-flows");
+            }
+        }
+
+        /// <summary>
+        /// The Dashboard should only return current workflows. Any closed workflows should not be included.
+        /// </summary>
+        [TestMethod]
+        public void Dashboard_OnlyOpenWorkFlows_DoesNotReturnClosedWorkflows()
+        {
+            var controller = GetMockedController();
+
+            var result = controller.Dashboard() as ViewResult;
+            var model = result.Model as IEnumerable<DgwmWorkflow>;
+
+            foreach (var item in model)
+            {
+                if (item.State == Cms.Models.Domain.Enums.DgwmWorkflowState.Closed)
+                    Assert.Fail("Model should not contain closed work-flows!");
             }
         }
     }

@@ -16,24 +16,42 @@ namespace Nato.Cms.App.Web.Controllers
 
         public ActionResult Dashboard()
         {
-            var dgwmWorkflows = GetRepository<DgwmWorkflow>().Get();
+            var model = GetOpenWorkFlowsForCurrentLoggedInUser();
 
-            var model = new List<DgwmWorkflow>();
+            return View(model);
+        }
+
+        /// <summary>
+        /// Get all open work flows for the current logged in user
+        /// </summary>
+        /// <returns>Open work flows for the current logged in user.</returns>
+        private IEnumerable<DgwmWorkflow> GetOpenWorkFlowsForCurrentLoggedInUser()
+        {
+            var returnValue = new List<DgwmWorkflow>();
+            
+            // TODO: Re-factor this into something more readable.
+            var dgwmWorkflows = GetRepository<DgwmWorkflow>()
+                .Get()
+                // Filter all the closed ones out
+                .Where(workflow => workflow.State != Cms.Models.Domain.Enums.DgwmWorkflowState.Closed);
 
             foreach (var workFlow in dgwmWorkflows)
             {
-                foreach (var line in workFlow.ReviewerLines)
+                // We only care about the DgwmWorkflow object, but in order to check if the current user is included in a work-flow
+                // we need to check each of the review lines. 
+                // Thus if any of the review lines contains the current user, return the DgwmWorkflow and break.
+                foreach (var reviewLine in workFlow.ReviewerLines)
                 {
-                    if (line.Reviewer != null)
+                    if (reviewLine.Reviewer != null)
                     {
-                        if (line.Reviewer.Email == GetCurrentUser().CmsUser.Email)
-                            model.Add(workFlow);
+                        if (reviewLine.Reviewer.Email == GetCurrentUser().CmsUser.Email)
+                            returnValue.Add(workFlow);
                         break;
                     }
                 }
             }
 
-            return View(model);
+            return returnValue;
         }
 	}
 }
