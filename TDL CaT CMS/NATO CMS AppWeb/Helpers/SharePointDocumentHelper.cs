@@ -3,6 +3,7 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
@@ -49,20 +50,26 @@ namespace Nato.Cms.App.Web.Helpers
         {
             var returnValue = false;
             var documentLoader = new DocumentLoader(m_sharePointContext, m_unitOfWork, logger);
-            var draftSharePointFile = documentLoader.GetRevisionSharePointFile(m_document.GetUnpublishedRevision());
-            var checkedOutUser = draftSharePointFile.CheckedOutByUser;
-
+            var latestRevision = m_document.GetLatestRevision();
             try
             {
+                if(latestRevision != null)
+                {
+                var revisionSharePointFile = documentLoader.GetRevisionSharePointFile(latestRevision);
+                var checkedOutUser = revisionSharePointFile.CheckedOutByUser;
                 m_sharePointContext.Load(checkedOutUser);
                 m_sharePointContext.ExecuteQuery();
                 var userCheckedOutTo = SystemUser.GetUserBySharePointUser(
-                 checkedOutUser, membershipService, profileService, m_unitOfWork, logger);
+                    checkedOutUser, membershipService, profileService, m_unitOfWork, logger);
                 returnValue = (userCheckedOutTo != null && userCheckedOutTo.CmsUser.Id == user.Id);
+}
             }
+            catch(ServerException)
+            { }
             catch (ServerObjectNullReferenceException ex)
             {
             }
+    
 
             return returnValue;
 

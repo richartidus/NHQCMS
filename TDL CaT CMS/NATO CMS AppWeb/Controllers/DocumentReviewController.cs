@@ -112,30 +112,26 @@ namespace Nato.Cms.App.Web.Controllers
                     var transaction = repo.BeginTransaction();
                     try
                     {
-                        var documentHelper = new SharePointDocumentHelper(newWorkflow.Workflow.Document, UnitOfWork,GetSharePointContext());
-                        if (!documentHelper.DocumentIsCheckedOutToUser(MembershipService,ProfileService, Logger,GetCurrentUser().CmsUser))
+                        var documentHelper = new SharePointDocumentHelper(newWorkflow.Workflow.Document, UnitOfWork,
+                            GetSharePointContext());
+                        if (
+                            !documentHelper.DocumentIsCheckedOutToUser(MembershipService, ProfileService, Logger,
+                                GetCurrentUser().CmsUser))
                         {
-                        newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
-                        repo.Save(newWorkflow.Workflow);
-                        document.GetUnpublishedRevision().SetToUnderReview();
-                        GetRepository<Revision>().Save(document.GetUnpublishedRevision());
-                        transaction.Commit();
-                        returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
-                    }
-                    catch (Exception ex)
-                    {
-                        Logger.Log(ex.Message, LogEntry.LogType.Error);
-                        transaction.Rollback();
-                        ViewData["ErrorTitle"] = "Error Starting Review";
-                        ViewData["ErrorMessage"] = "An Error occured starting the workflow process. Please contact your system administrator.";
-                        returnResult = View("ErrorAlert");
-                    }
-                }
+                            newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
+                            repo.Save(newWorkflow.Workflow);
+                            document.GetUnpublishedRevision().SetToUnderReview();
+                            GetRepository<Revision>().Save(document.GetUnpublishedRevision());
+                            transaction.Commit();
+                            returnResult = RedirectToAction("ConfirmReviewLines", new {id = newWorkflow.Workflow.Id});
+
+                        }
                         else
                         {
                             transaction.Rollback();
                             ViewData["ErrorTitle"] = "Error Starting Review";
-                            ViewData["ErrorMessage"] = "An Error occured starting the workflow process. The document is currently checked out to you. Please discard or check in the document.";
+                            ViewData["ErrorMessage"] =
+                                "An Error occured starting the workflow process. The document is currently checked out to you. Please discard or check in the document.";
                             returnResult = View("ErrorAlert");
                         }
                     }
@@ -144,7 +140,8 @@ namespace Nato.Cms.App.Web.Controllers
                         Logger.Log(ex.Message, LogEntry.LogType.Error);
                         transaction.Rollback();
                         ViewData["ErrorTitle"] = "Error Starting Review";
-                        ViewData["ErrorMessage"] = "An Error occured starting the workflow process. Please contact your system administrator.";
+                        ViewData["ErrorMessage"] =
+                            "An Error occured starting the workflow process. Please contact your system administrator.";
                         returnResult = View("ErrorAlert");
                     }
                 }
@@ -519,9 +516,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
             return returnModel;
                     }
-                }
-                return returnModel;
-            }
 
         /// <summary>
         /// Return a WorkflowProcess object from a workflow Id
