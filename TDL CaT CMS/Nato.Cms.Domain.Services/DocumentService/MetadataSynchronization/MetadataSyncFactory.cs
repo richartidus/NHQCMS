@@ -1,0 +1,81 @@
+using System;
+using DocumentFormat.OpenXml.Packaging;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
+using Nato.Cms.Models.Domain;
+
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
+{
+    /// <summary>
+    /// Gets the correct metadata sync class for given objects.
+    /// </summary>
+    class MetadataSyncFactory
+    {
+        /// <summary>
+        /// The revision containing metadata to update.
+        /// </summary>
+        private readonly Revision m_revision;
+
+        /// <summary>
+        /// The OpenXML document containing metadata to update.
+        /// </summary>
+        private readonly WordprocessingDocument m_openXmlDocument;
+
+        /// <summary>
+        /// Creates a new MetadataSync factory using the passed objects.
+        /// </summary>
+        /// <param name="revision">The revision containing metadata to update.</param>
+        /// <param name="openXmlDocument">The OpenXML document containing metadata to update.</param>
+        public MetadataSyncFactory(Revision revision, WordprocessingDocument openXmlDocument)
+        {
+            m_revision = revision;
+            m_openXmlDocument = openXmlDocument;
+        }
+
+        /// <summary>
+        /// Gets the metadata sync class for the passed revision.
+        /// </summary>
+        /// <returns>Correct MetadataSync class for the passed revisions document type.</returns>
+        public IMetadataSync GetMetadataSyncForDocumentType()
+        {
+            var metadataSync = default(IMetadataSync);
+
+            if (m_revision.Document is CapabilityTeamDocument)
+            {
+                metadataSync = GetCapabilityTeamMetadataSync();
+            }
+            else if (m_revision.Document is Ac322Document)
+            {
+                metadataSync = new Ac322MetadataSync(
+                    m_revision, new Ac322OpenXmlWordprocessingMetadataHandler(m_openXmlDocument));
+            }
+            else
+            {
+                throw new NotImplementedException("Document type does not have a MetadataSync class implemented.");
+            }
+
+            return metadataSync;
+        }
+
+        /// <summary>
+        /// Gets the metadata sync for a CapabilityTeam document.
+        /// </summary>
+        /// <returns>The correct metadata sync for a </returns>
+        private IMetadataSync GetCapabilityTeamMetadataSync()
+        {
+            var capabilityTeamMetadataSync = default(IMetadataSync);
+
+            if (m_revision.Document is ChangeProposal)
+            {
+                capabilityTeamMetadataSync = new ChangeProposalMetadataSync(
+                    m_revision, new ChangeProposalOpenXmlWordprocessingMetadataHandler(m_openXmlDocument));
+            }
+            else
+            {
+                capabilityTeamMetadataSync = new CapabilityTeamMetadataSync<CapabilityTeamOpenXmlWordprocessingMetadataHandler>(
+                    m_revision, new CapabilityTeamOpenXmlWordprocessingMetadataHandler(m_openXmlDocument));
+            }
+
+            return capabilityTeamMetadataSync;
+        }
+    }
+}

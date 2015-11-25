@@ -11,7 +11,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
     /// Updates metadata between the CMS data store and an OpenXML document.
     /// </summary>
     /// <typeparam name="TMetadataHandler">The type of metadata handler for the OpenXML document.</typeparam>
-    public abstract class BaseMetadataSync<TMetadataHandler> where TMetadataHandler : BaseOpenXmlWordprocessingMetadataHandler
+    public abstract class BaseMetadataSync<TMetadataHandler> : IMetadataSync
+        where TMetadataHandler : BaseOpenXmlWordprocessingMetadataHandler
     {
         /// <summary>
         /// The CMS revision model for the document.

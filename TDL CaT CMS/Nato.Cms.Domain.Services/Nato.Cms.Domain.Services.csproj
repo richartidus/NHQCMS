@@ -69,6 +69,8 @@
     <Compile Include="DocumentService\Enums\MetadataSourcePriority.cs" />
     <Compile Include="DocumentService\Extensions\OpenXmlExtensions.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\Ac322MetadataSync.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\IMetadataSync.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\MetadataSyncFactory.cs" />
     <Compile Include="DocumentService\NewAc322Details.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\BaseMetadataSync.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\Ac322OpenXmlWordprocessingMetadataHandler.cs" />

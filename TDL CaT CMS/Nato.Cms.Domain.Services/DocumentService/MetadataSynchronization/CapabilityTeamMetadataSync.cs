@@ -16,7 +16,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// </summary>
         /// <param name="revision">The CMS revision model to be updated.</param>
         /// <param name="openXmlWordprocessingMetadataHandler">The handler to use when updating the OpenXML document.</param>
-        protected CapabilityTeamMetadataSync(Revision revision, TMetadataHandler openXmlWordprocessingMetadataHandler)
+        public CapabilityTeamMetadataSync(Revision revision, TMetadataHandler openXmlWordprocessingMetadataHandler)
             : base(revision, openXmlWordprocessingMetadataHandler) { }
 
         /// <summary>
