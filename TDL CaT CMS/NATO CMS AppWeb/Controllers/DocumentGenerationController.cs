@@ -627,7 +627,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = new JsonContainer();
 
-            var numberGenerator = new ImstamDocumentNumberGenerator(UnitOfWork) {Year = year};
+            var numberGenerator = new ImstamDocumentNumberGenerator(UnitOfWork) { Year = year };
 
             result.Success = true;
             result.Values = numberGenerator.GetNumber();
