@@ -117,6 +117,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 case Ac322DocumentSubType.Corrigendum:
                     abbreviation = "COR";
                     break;
+                case Ac322DocumentSubType.ActionSheet:
+                    abbreviation = "AS";
+                    break;
                 default:
                     throw new NotSupportedException("This AC322 Extended Document subtype is not supported.");
 
