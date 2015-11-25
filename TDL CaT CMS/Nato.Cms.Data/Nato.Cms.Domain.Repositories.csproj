@@ -835,6 +835,10 @@
     <Compile Include="Migrations\201511251411415_AddBranch.Designer.cs">
       <DependentUpon>201511251411415_AddBranch.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511251640001_AddNhqc3sDocument.cs" />
+    <Compile Include="Migrations\201511251640001_AddNhqc3sDocument.Designer.cs">
+      <DependentUpon>201511251640001_AddNhqc3sDocument.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -924,6 +928,7 @@
     <Compile Include="ModelMapping\ImsDocumentMap.cs" />
     <Compile Include="ModelMapping\ImsHeaderLogoMap.cs" />
     <Compile Include="ModelMapping\ImstamDocumentMap.cs" />
+    <Compile Include="ModelMapping\Nhqc3sDocumentModelMap.cs" />
     <Compile Include="ModelMapping\PaperMap.cs" />
     <Compile Include="ModelMapping\HomeGroupModelMap.cs" />
     <Compile Include="ModelMapping\HomePageLinkMap.cs" />
@@ -1618,6 +1623,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511251411415_AddBranch.resx">
       <DependentUpon>201511251411415_AddBranch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511251640001_AddNhqc3sDocument.resx">
+      <DependentUpon>201511251640001_AddNhqc3sDocument.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
