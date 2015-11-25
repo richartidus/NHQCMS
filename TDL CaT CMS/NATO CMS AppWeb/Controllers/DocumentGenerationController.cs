@@ -488,7 +488,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                var details =  CreateNewImsDetailsFromModel<NewImsDetails>(model);
+                var details = CreateNewImsDetailsFromModel<NewImsDetails>(model);
 
                 var newDocument = default(ImstamDocument);
                 if (model.CreateTemplate)
@@ -514,8 +514,6 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
 
         }
-
-
 
         /// <summary>
         /// Gets a information about an existing Multi Document group.
