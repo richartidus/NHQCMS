@@ -1,0 +1,89 @@
+using DocumentFormat.OpenXml.Packaging;
+
+namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
+{
+    /// <summary>
+    /// Class for working with metadata in an OpenXmlWordprocessing object for an AC/322 document.
+    /// </summary>
+    class Ac322OpenXmlWordprocessingMetadataHandler : ImsOpenXmlWordprocessingMetadataHandler
+    {
+        /// <summary>
+        /// The Ac322DocumentType server property of the document.
+        /// </summary>
+        public string Ac322DocumentType
+        {
+            get { return ServerProperties["Ac322DocumentType"]; }
+            set { ServerProperties["Ac322DocumentType"] = value; }
+        }
+
+        /// <summary>
+        /// The DocumentNumbers server property of the document.
+        /// </summary>
+        public string DocumentNumbers
+        {
+            get { return ServerProperties["DocumentNumbers"]; }
+            set { ServerProperties["DocumentNumbers"] = value; }
+        }
+
+        /// <summary>
+        /// The GroupIdentification server property of the document.
+        /// </summary>
+        public string GroupIdentification
+        {
+            get { return ServerProperties["GroupIdentification"]; }
+            set { ServerProperties["GroupIdentification"] = value; }
+        }
+
+        /// <summary>
+        /// The DocumentSubject server property of the document.
+        /// </summary>
+        public string DocumentSubject
+        {
+            get { return ServerProperties["DocumentSubject"]; }
+            set { ServerProperties["DocumentSubject"] = value; }
+        }
+
+        /// <summary>
+        /// The SignatureHeader server property of the document.
+        /// </summary>
+        public string SignatureHeader
+        {
+            get { return ServerProperties["SignatureHeader"]; }
+            set { ServerProperties["SignatureHeader"] = value; }
+        }
+
+        /// <summary>
+        /// The SignatureBlock server property of the document.
+        /// </summary>
+        public string SignatureBlock
+        {
+            get { return ServerProperties["SignatureBlock"]; }
+            set { ServerProperties["SignatureBlock"] = value; }
+        }
+
+        /// <summary>
+        /// The ActionOfficerName server property of the document.
+        /// </summary>
+        public string ActionOfficerName
+        {
+            get { return ServerProperties["ActionOfficerName"]; }
+            set { ServerProperties["ActionOfficerName"] = value; }
+        }
+
+        /// <summary>
+        /// The OriginalLanguage server property of the document.
+        /// </summary>
+        public string OriginalLanguage
+        {
+            get { return ServerProperties["OriginalLanguage"]; }
+            set { ServerProperties["OriginalLanguage"] = value; }
+        }
+
+        /// <summary>
+        /// Creates a new handler to work with properties within an OpenXML word processing document for an AC/322 document.
+        /// </summary>
+        /// <param name="wordprocessingDocument">The AC/322 document containing the properties to work with.</param>
+        public Ac322OpenXmlWordprocessingMetadataHandler(WordprocessingDocument wordprocessingDocument)
+            : base(wordprocessingDocument) { }
+    }
+}

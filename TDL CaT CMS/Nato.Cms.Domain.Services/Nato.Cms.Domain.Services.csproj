@@ -70,11 +70,13 @@
     <Compile Include="DocumentService\Extensions\OpenXmlExtensions.cs" />
     <Compile Include="DocumentService\NewAc322Details.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\BaseMetadataSync.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\Ac322OpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\BaseOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\CapabilityTeamMetadataSync.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\CapabilityTeamOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\ChangeProposalOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\ChangeProposalMetadataSync.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\ImsOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\OpenXmlWordprocessingMetadataHandlerFactory.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\XDocumentElementDictionary.cs" />
     <Compile Include="DocumentService\PaperNumberGenerator.cs" />
