@@ -22,6 +22,13 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public SelectList Communities { get; set; }
 
         /// <summary>
+        /// Id of the substructure document is being submitted to
+        /// </summary>
+        [Required]
+        [DisplayName("Panel")]
+        public int? TargetSubstructureId { get; set; }
+
+        /// <summary>
         /// Substructure element (e.g. C3 Board or Capability Panel) the document is being submitted to
         /// </summary>
         public SelectList TargetSubstructures { get; set; }

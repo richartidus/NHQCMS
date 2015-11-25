@@ -60,7 +60,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         private void PopulateViewModelSelectLists()
         {
-            PopulateCommunities();
             PopulateAvailableActionOfficers();
             PopulateDocumentTypes();
         }
@@ -71,18 +70,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                 .Select(user => new { Id = user.Id, DisplayName = string.Format("{0} {1} {2}, {3}", user.NatoRankTitle.Name, user.FirstName, user.LastName, user.Nationality.Abbreviation) });
 
             m_viewModelBeingBuilt.ActionOfficers = new SelectList(actionOfficers, "Id", "DisplayName");
-        }
-
-        /// <summary>
-        /// Populates the communities select list
-        /// </summary>
-        private void PopulateCommunities()
-        {
-            var communities =
-                GetRepository<Community>()
-                    .Get(community => community.IsNatoCommunity || community.Abbreviation == "EAPC");
-
-            m_viewModelBeingBuilt.Communities = new SelectList(communities, "Id", "Abbreviation");
         }
     }
 }

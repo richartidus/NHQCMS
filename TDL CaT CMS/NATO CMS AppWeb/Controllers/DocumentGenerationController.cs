@@ -358,7 +358,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult NewAc322Extension(NewAc322ExtensionViewModel model)
         {
             var result = default(ActionResult);
-            AdditionalValidationChecks(model);
+            AdditionalImsValidationChecks(model);
             try
             {
 
@@ -373,7 +373,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                     else
                     {
-                        newExtension = m_documentsService.CreateNewAc322Extension(details);
+                        newExtension = m_documentsService.GenerateNewAc322Extension(details);
                     }
 
                     result = RedirectToAction("Document", "Documents", new {id = newExtension.Id});
