@@ -12,9 +12,29 @@ namespace Nato.Cms.Models.Domain
     {
 
         /// <summary>
+        /// Year of the document
+        /// </summary>
+        public int Year { get; private set; }
+
+        /// <summary>
         /// Whether French translation is required
         /// </summary>
         public bool FrenchTranslationRequired { get; set; }
+
+        /// <summary>
+        /// The action officer
+        /// </summary>
+        public virtual User ActionOfficer { get; set; }
+
+        /// <summary>
+        /// Date and time when comment or silence is due
+        /// </summary>
+        public DateTime? EndOfCommentOrSilence { get; set; }
+
+        /// <summary>
+        /// Where an action sheet is required
+        /// </summary>
+        public bool ActionSheetRequired { get; set; }
 
         /// <summary>
         /// Remarks made by the originator
@@ -22,9 +42,9 @@ namespace Nato.Cms.Models.Domain
         public string Remarks { get; set; }
 
         /// <summary>
-        /// The Community that owns this document
+        /// The whether the document requires actioning
         /// </summary>
-        public virtual Community Owner { get; private set; }
+        public ImsDocumentActionType ActionType { get; set; }
 
         /// <summary>
         /// Substructure element (e.g. C3 Board or Capability Panel) the document is has been submitted to
@@ -56,12 +76,12 @@ namespace Nato.Cms.Models.Domain
         /// <param name="originator">Originator of the document</param>
         /// <param name="type">Type of document</param>
         /// <param name="id">Id of the document</param>
-        /// <param name="owner">Community that owns this document</param>
+        /// <param name="year">Year document was generated</param>
         /// <param name="targetSubstructure">Group document is being submitted to</param>
-        protected ImsDocument(Community owner, Group targetSubstructure, User originatingUser, string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
+        protected ImsDocument(int year, Group targetSubstructure, User originatingUser, string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
             : base(documentNumberBase, originator, type, id)
         {
-            Owner = owner;
+            Year = year;
             TargetSubstructure = targetSubstructure;
             OriginatingUser = originatingUser;
         }

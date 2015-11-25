@@ -1,0 +1,80 @@
+@model Nato.Cms.App.Web.Models.NewDocument.NewImsDocumentViewModel
+
+@using (Html.BeginForm("NewImstamDocument", "DocumentGeneration", FormMethod.Post, new { @class = "form-horizontal", id = "new-imstam-form" }))
+{
+    @Html.ValidationSummary(true, "New IMSTAM document could not be generated.", new { @class = "alert alert-danger" }, "strong")
+
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Year, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
+            @Html.DropDownListFor(model => model.Year, Model.ValidYears, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Year)
+        </div>
+    </div>
+
+    Html.RenderPartial("_ImsCommonPropertiesMetadata", Model);
+
+    <div class="form-group">
+        <label class="col-sm-5 control-label">Document Number</label>
+        <div class="col-sm-7">
+            <p class="form-control-static">
+                <span id="DocumentNumber"></span>
+            </p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.CreateTemplate, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
+            <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, true) Use Template</label>
+            <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, false) Upload Document</label>
+            @Html.ValidationMessageFor(model => model.CreateTemplate)
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-sm-offset-5 col-sm-7">
+            <button type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create IMSTAM Document</button>
+        </div>
+    </div>
+
+}
+
+<script type="text/javascript">
+
+    function onDocumentDetailsChange() {
+        ///<summary>Sets the document number displayed if the populated fields allow it</summary>
+       
+        var jsonData = {
+            year: $("#@Html.IdFor(model=>model.Year)").val()
+        };
+
+        $.ajax("@Url.Action("GetNewImstamNumber", "DocumentGeneration")",
+        {
+            data: JSON.stringify(jsonData),
+            contentType: "application/json",
+            method: "POST"
+        }
+            )
+            .done(function (response) {
+                if (response.Success === true) {
+                    $("#DocumentNumber").text(response.Values);
+                } else {
+                    $("#DocumentNumber").empty();
+                }
+
+            });
+
+    }
+
+    $(document).ready(function () {
+        /// <summary>Initialise the page once the DOM is ready.</summary>
+
+        $("#@Html.IdFor(model=>model.Year)").change(onDocumentDetailsChange);
+        onDocumentDetailsChange();
+
+    });
+
+</script>
