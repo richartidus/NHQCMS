@@ -98,6 +98,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new Ac322DocumentMap());
             modelBuilder.Configurations.Add(new DgwmWorfklowMap());
             modelBuilder.Configurations.Add(new ImsHeaderLogoMap());
+            modelBuilder.Configurations.Add(new ImstamDocumentMap());
         }
 
         /// <summary>
