@@ -53,30 +53,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                 openXml => openXml.DocumentSubject,
                 MetadataSourcePriority.PrioritiseDocumentProperty);
 
-            //TODO: Implement this
-            //UpdateMetadataProperty(Ac322Document,
-            //    ac322Document => "SIGNATURE HEADER",
-            //    openXml => openXml.SignatureHeader,
-            //    MetadataSourcePriority.PrioritiseDocumentProperty);
-
-            //TODO: Implement this
-            //UpdateMetadataProperty(Ac322Document,
-            //    ac322Document => "SIGNATURE BLOCK",
-            //    openXml => openXml.SignatureBlock,
-            //    MetadataSourcePriority.PrioritiseDocumentProperty);
-
             UpdateMetadataProperty(Ac322Document,
                 ac322Document => string.Format("{0} {1}. {2}, {3}",
                     ac322Document.ActionOfficer.NatoRankTitle.Name, ac322Document.ActionOfficer.FirstName[0],
                     ac322Document.ActionOfficer.LastName, ac322Document.ActionOfficer.GetParticipatingEntity().Abbreviation),
                 openXml => openXml.ActionOfficerName,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
-
-            //TODO: Implement this
-            //UpdateMetadataProperty(Ac322Document,
-            //    ac322Document => "English",
-            //    openXml => openXml.OriginalLanguage,
-            //    MetadataSourcePriority.AlwaysCmsDataStoreProperty);
         }
     }
 }
