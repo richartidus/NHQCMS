@@ -163,6 +163,7 @@ namespace Nato.Cms.Models.Domain.Tests
             return new ChangeProposal("TDL-SD-1428-P516-GBR-M13", null, null, 1428, null);
         }
 
+ 
         /// <summary>
         /// Helper method that adds a revision to the supplied document
         /// </summary>
@@ -184,6 +185,35 @@ namespace Nato.Cms.Models.Domain.Tests
             ValidateDocumentsUnderTest();
         }
 
+        /// <summary>
+        /// Test that assigning a related Ac322Document in the constructor associates the document correctly
+        /// to the property
+        /// </summary>
+        [TestMethod]
+        public void TestRelatedDocumentAc322()
+        {
+            var baseAc322Document = new Ac322Document(DateTime.UtcNow.Year, 1,
+               Ac322DocumentSubType.Document, new Community("Test Community", "TCOM", 0), new NhqGroup(), new User(44),
+               "FF", new Nation("Test Nation", 2), new ImsDocumentType("Type"));
+
+            var ac322Document = new Ac322Document(DateTime.UtcNow.Year,2,
+                Ac322DocumentSubType.Document, new Community("Test Community","TCOM", 0), new NhqGroup(), new User(44),
+                "FF", new Nation("Test Nation",2),new ImsDocumentType("Type"), 0, baseAc322Document);
+            Assert.AreEqual(baseAc322Document, ac322Document.RelatedDocument);
+        }
+
+        /// <summary>
+        /// Test that not providing an extended Ac322 Documentassociates null with the property
+        /// </summary>
+        [TestMethod]
+        public void TestBaseDocumentAc322()
+        {
+            var baseAc322Document = new Ac322Document(DateTime.UtcNow.Year, 1,
+               Ac322DocumentSubType.Document, new Community("Test Community", "TCOM", 0), new NhqGroup(), new User(44),
+               "FF", new Nation("Test Nation", 2), new ImsDocumentType("Type"));
+
+            Assert.IsNull(baseAc322Document.RelatedDocument);
+        }
         /// <summary>
         /// Initializes the draft zero documents list for the tests
         /// </summary>
