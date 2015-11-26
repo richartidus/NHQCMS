@@ -131,6 +131,7 @@
     <Compile Include="AgendaReleasability.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="McmDocument.cs" />
     <Compile Include="MeetingManagement\BoldItem.cs" />
     <Compile Include="NhqGroup.cs" />
     <Compile Include="Paper.cs" />
