@@ -33,10 +33,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         {
             var targetSubstructure = Ac322Document.TargetSubstructure;
 
-            UpdateMetadataProperty(Ac322Document,
-                ac322Document => EnumHelper.GetValueDisplayName<Ac322DocumentSubType>(ac322Document.SubType),
-                openXml => openXml.Ac322DocumentType,
-                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+            UpdateStaticMetadata(EnumHelper.GetValueDisplayName<Ac322DocumentSubType>(Ac322Document.SubType),
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.Ac322DocumentType);
 
             UpdateMetadataProperty(Revision,
                 revision => revision.DocumentNumberForRevision,

@@ -22,7 +22,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// <summary>
         /// The OpenXML metadata handler to use when updating the OpenXML document.
         /// </summary>
-        private readonly TMetadataHandler m_openXmlWordprocessingMetadataHandler;
+        protected readonly TMetadataHandler OpenXmlWordprocessingMetadataHandler;
 
         /// <summary>
         /// Creates a base metadata sync which updates the metadata shared by all documents.
@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         protected BaseMetadataSync(Revision revision, TMetadataHandler openXmlWordprocessingMetadataHandler)
         {
             Revision = revision;
-            m_openXmlWordprocessingMetadataHandler = openXmlWordprocessingMetadataHandler;
+            OpenXmlWordprocessingMetadataHandler = openXmlWordprocessingMetadataHandler;
         }
 
         /// <summary>
@@ -66,13 +66,30 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
 
             SyncAdditionalMetadata();
 
-            m_openXmlWordprocessingMetadataHandler.CommitChanges();
+            OpenXmlWordprocessingMetadataHandler.CommitChanges();
         }
 
         /// <summary>
         /// Updates additional metadata on top of the base classes metadata.
         /// </summary>
         protected abstract void SyncAdditionalMetadata();
+
+        /// <summary>
+        /// Updates a metadata property with the passed value.
+        /// </summary>
+        /// <typeparam name="TTarget">The type of the object being updated with the passed value.</typeparam>
+        /// <typeparam name="TProperty">The type of the value being updated.</typeparam>
+        /// <param name="value">The value that the metadata property will be set to.</param>
+        /// <param name="targetObject">The object to set the metadata property on.</param>
+        /// <param name="targetProperty">The property of the target object to update with the value.</param>
+        protected void UpdateStaticMetadata<TTarget, TProperty>
+            (TProperty value, TTarget targetObject, Expression<Func<TTarget, TProperty>> targetProperty)
+        {
+            var targetPropertyExpression = (MemberExpression)targetProperty.Body;
+            var targetPropertyInfo = (PropertyInfo)targetPropertyExpression.Member;
+
+            targetPropertyInfo.SetValue(targetObject, value);
+        }
 
         /// <summary>
         /// Updates metadata properties with values from each other.
@@ -91,7 +108,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
             var cmsPropertyInfo = (PropertyInfo)cmsPropertyExpression.Member;
 
             var cmsPropertyValue = (TProperty)cmsPropertyInfo.GetValue(cmsModel, null);
-            var openXmlValue = openXmlProperty(m_openXmlWordprocessingMetadataHandler);
+            var openXmlValue = openXmlProperty(OpenXmlWordprocessingMetadataHandler);
 
             switch (sourcePriority)
             {
