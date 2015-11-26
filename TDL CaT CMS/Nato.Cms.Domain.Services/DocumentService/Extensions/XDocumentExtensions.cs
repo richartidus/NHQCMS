@@ -38,6 +38,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         }
 
         /// <summary>
+        /// Finds the element with the passed name and returns its value.
+        /// </summary>
+        /// <param name="xElement">The document the method is running on.</param>
+        /// <param name="attributeName">The XML local name of the attribute to get.</param>
+        /// <param name="value">The new value for the attribute (or null to delete the attribute).</param>
+        /// <exception cref="InvalidOperationException">
+        /// Thrown if the XML attribute cannot be found or if there is more than one instance of the element.
+        /// </exception>
+        public static void SetElementAttribute(this XElement xElement, string attributeName, object value)
+        {
+            var attribute = xElement.Attributes().Single(xAttribute => xAttribute.Name.LocalName == attributeName);
+            xElement.SetAttributeValue(attribute.Name, value);
+        }
+
+        /// <summary>
         /// Searches for an XElement by the LocalName property.
         /// </summary>
         /// <param name="xContainer">The XML container to look for the element within.</param>
@@ -46,7 +61,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <exception cref="InvalidOperationException">
         /// Thrown if the XML element cannot be found or if there is more than one instance of the element.
         /// </exception>
-        private static XElement GetElementByLocalName(this XContainer xContainer, string elementLocalName)
+        public static XElement GetElementByLocalName(this XContainer xContainer, string elementLocalName)
         {
             return xContainer.Descendants().Single(element => element.Name.LocalName == elementLocalName);
         }

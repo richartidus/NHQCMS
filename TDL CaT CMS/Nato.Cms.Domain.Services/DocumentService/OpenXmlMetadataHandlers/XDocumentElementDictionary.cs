@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using System.Xml.Linq;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
@@ -31,7 +32,29 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         public string this[string elementName]
         {
             get { return m_serverPropertiesXDocument.GetElementValue(elementName); }
-            set { m_serverPropertiesXDocument.SetElementValue(elementName, value); }
+            set
+            {
+                m_serverPropertiesXDocument.SetElementValue(elementName, value);
+                RemoveNilAttributeIfValueNotNull(elementName, value);
+            }
+        }
+
+        /// <summary>
+        /// Removes the xsi:nil attribute from an element if the value is not set to null/whitespace.
+        /// </summary>
+        /// <param name="elementName">The element being set.</param>
+        /// <param name="value">The new value being set.</param>
+        private void RemoveNilAttributeIfValueNotNull(string elementName, string value)
+        {
+            if (!string.IsNullOrWhiteSpace(value))
+            {
+                var element = m_serverPropertiesXDocument.GetElementByLocalName(elementName);
+                try
+                {
+                    element.SetElementAttribute("nil", null);
+                }
+                catch (InvalidOperationException) { } //Not all will have nil attribute. This is expected.
+            }
         }
 
         /// <summary>
