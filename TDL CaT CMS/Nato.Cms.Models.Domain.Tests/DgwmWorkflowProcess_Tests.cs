@@ -75,7 +75,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <returns>A new document object, containing the id provided</returns>
         private ImsDocument GetDocument(int id)
         {
-            var newDocument = new Ac322Document(2015, 0, Ac322DocumentSubType.Notice, new Community("a", "a"), new NhqGroup(), new User(), "d", new Nation("Test nation", 3), new PaperDocumentType("Test document", true), id);
+            var newDocument = new Ac322Document(2015, 0, Ac322DocumentSubType.Notice, new Community("a", "a"), new NhqGroup(1,"Cap One"), new User(), "d", new Nation("Test nation", 3), new PaperDocumentType("Test document", true), id);
             return newDocument;
         }
     }

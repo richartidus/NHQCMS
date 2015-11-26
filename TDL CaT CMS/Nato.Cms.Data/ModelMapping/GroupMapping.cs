@@ -1,12 +1,8 @@
-using Nato.Cms.Models.Domain;
 using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity.Infrastructure.Annotations;
 using System.Data.Entity.ModelConfiguration;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
@@ -17,15 +13,21 @@ namespace Nato.Cms.Data.ModelMapping
     {
         public GroupMapping()
         {
-            this.ToTable("Group");
-            this.HasKey(group => group.Id);
+            ToTable("Group");
+            HasKey(group => group.Id);
 
-            this.Property(group => group.Name)
+            Property(group => group.Name)
                 .IsRequired()
                 .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_name") { IsUnique = true }))
                 .HasMaxLength(200);
 
-            this.HasOptional(group => group.Parent)
+            Property(group => group.FullName)
+                .IsOptional()
+                .HasMaxLength(200);
+
+            HasRequired(group => group.SupportStaff);
+
+            HasOptional(group => group.Parent)
                 .WithMany(group=>group.Children);
         }
     }
