@@ -807,9 +807,17 @@
     <Compile Include="Migrations\201511240846593_MoveBasicPropertiesFromAc322ToIms.Designer.cs">
       <DependentUpon>201511240846593_MoveBasicPropertiesFromAc322ToIms.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511201541298_MakeSupportStaffRequired.cs" />
+    <Compile Include="Migrations\201511201541298_MakeSupportStaffRequired.Designer.cs">
+      <DependentUpon>201511201541298_MakeSupportStaffRequired.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201511240849087_RemoveActionOfficerFromAc322.cs" />
     <Compile Include="Migrations\201511240849087_RemoveActionOfficerFromAc322.Designer.cs">
       <DependentUpon>201511240849087_RemoveActionOfficerFromAc322.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511201733554_GroupFullName.cs" />
+    <Compile Include="Migrations\201511201733554_GroupFullName.Designer.cs">
+      <DependentUpon>201511201733554_GroupFullName.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\201511240937572_AddActionOfficerToImsDocument.cs" />
     <Compile Include="Migrations\201511240937572_AddActionOfficerToImsDocument.Designer.cs">
@@ -1593,8 +1601,14 @@
     <EmbeddedResource Include="Migrations\201511240846593_MoveBasicPropertiesFromAc322ToIms.resx">
       <DependentUpon>201511240846593_MoveBasicPropertiesFromAc322ToIms.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511201541298_MakeSupportStaffRequired.resx">
+      <DependentUpon>201511201541298_MakeSupportStaffRequired.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511240849087_RemoveActionOfficerFromAc322.resx">
       <DependentUpon>201511240849087_RemoveActionOfficerFromAc322.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511201733554_GroupFullName.resx">
+      <DependentUpon>201511201733554_GroupFullName.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511240937572_AddActionOfficerToImsDocument.resx">
       <DependentUpon>201511240937572_AddActionOfficerToImsDocument.cs</DependentUpon>
