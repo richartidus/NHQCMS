@@ -807,9 +807,37 @@
     <Compile Include="Migrations\201511201541298_MakeSupportStaffRequired.Designer.cs">
       <DependentUpon>201511201541298_MakeSupportStaffRequired.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511240846593_MoveBasicPropertiesFromAc322ToIms.cs" />
+    <Compile Include="Migrations\201511240846593_MoveBasicPropertiesFromAc322ToIms.Designer.cs">
+      <DependentUpon>201511240846593_MoveBasicPropertiesFromAc322ToIms.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201511201733554_GroupFullName.cs" />
     <Compile Include="Migrations\201511201733554_GroupFullName.Designer.cs">
       <DependentUpon>201511201733554_GroupFullName.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511240849087_RemoveActionOfficerFromAc322.cs" />
+    <Compile Include="Migrations\201511240849087_RemoveActionOfficerFromAc322.Designer.cs">
+      <DependentUpon>201511240849087_RemoveActionOfficerFromAc322.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511240937572_AddActionOfficerToImsDocument.cs" />
+    <Compile Include="Migrations\201511240937572_AddActionOfficerToImsDocument.Designer.cs">
+      <DependentUpon>201511240937572_AddActionOfficerToImsDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511241316262_MoveActionTypeFromAc322ToIms.cs" />
+    <Compile Include="Migrations\201511241316262_MoveActionTypeFromAc322ToIms.Designer.cs">
+      <DependentUpon>201511241316262_MoveActionTypeFromAc322ToIms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511241330453_RemoveCommunityOwnerFromImsDocument.cs" />
+    <Compile Include="Migrations\201511241330453_RemoveCommunityOwnerFromImsDocument.Designer.cs">
+      <DependentUpon>201511241330453_RemoveCommunityOwnerFromImsDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511241334358_AddCommunityOwnerToAc322Document.cs" />
+    <Compile Include="Migrations\201511241334358_AddCommunityOwnerToAc322Document.Designer.cs">
+      <DependentUpon>201511241334358_AddCommunityOwnerToAc322Document.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511241344484_AddImstamDocument.cs" />
+    <Compile Include="Migrations\201511241344484_AddImstamDocument.Designer.cs">
+      <DependentUpon>201511241344484_AddImstamDocument.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -898,6 +926,7 @@
     <Compile Include="ModelMapping\GlobalPermissionMap.cs" />
     <Compile Include="ModelMapping\ImsDocumentMap.cs" />
     <Compile Include="ModelMapping\ImsHeaderLogoMap.cs" />
+    <Compile Include="ModelMapping\ImstamDocumentMap.cs" />
     <Compile Include="ModelMapping\PaperMap.cs" />
     <Compile Include="ModelMapping\HomeGroupModelMap.cs" />
     <Compile Include="ModelMapping\HomePageLinkMap.cs" />
@@ -1572,8 +1601,29 @@
     <EmbeddedResource Include="Migrations\201511201541298_MakeSupportStaffRequired.resx">
       <DependentUpon>201511201541298_MakeSupportStaffRequired.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511240846593_MoveBasicPropertiesFromAc322ToIms.resx">
+      <DependentUpon>201511240846593_MoveBasicPropertiesFromAc322ToIms.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511201733554_GroupFullName.resx">
       <DependentUpon>201511201733554_GroupFullName.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511240849087_RemoveActionOfficerFromAc322.resx">
+      <DependentUpon>201511240849087_RemoveActionOfficerFromAc322.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511240937572_AddActionOfficerToImsDocument.resx">
+      <DependentUpon>201511240937572_AddActionOfficerToImsDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511241316262_MoveActionTypeFromAc322ToIms.resx">
+      <DependentUpon>201511241316262_MoveActionTypeFromAc322ToIms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511241330453_RemoveCommunityOwnerFromImsDocument.resx">
+      <DependentUpon>201511241330453_RemoveCommunityOwnerFromImsDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511241334358_AddCommunityOwnerToAc322Document.resx">
+      <DependentUpon>201511241334358_AddCommunityOwnerToAc322Document.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511241344484_AddImstamDocument.resx">
+      <DependentUpon>201511241344484_AddImstamDocument.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
