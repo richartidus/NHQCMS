@@ -35,7 +35,10 @@ namespace Nato.Cms.Models.Domain
         Corrigendum = 8,
 
         [ShowOnNewAc322ExtendedDocument]
-        Modification = 9
+        Modification = 9,
+
+        [ShowOnNewAc322ExtendedDocument]
+        Revision = 10
     }
 
 }
