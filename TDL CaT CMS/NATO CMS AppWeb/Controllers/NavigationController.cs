@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (TempData["SideBar_GroupId"] == null)
             {
-                view = PartialView("_SideBar");
+                view = PartialView("_CapabilityTeamSideBar");
             }
             else
             {
@@ -169,7 +169,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (model.GroupId == null)
             {
-                result = PartialView("_SideBar");
+                result = PartialView("_CapabilityTeamSideBar");
             }
             else
             {
