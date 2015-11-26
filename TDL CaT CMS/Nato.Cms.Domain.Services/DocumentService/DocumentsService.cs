@@ -719,7 +719,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
                 revision.AttachFile(file);
 
-                var paperCreator = new BaseDocumentCreator(sharePointContext, Ac322ContentType.CONTENT_TYPE_ID, ac322Document);
+                var paperCreator = new BaseDocumentCreator(sharePointContext, GetContentTypeIDForAc322(ac322Document), ac322Document);
                 var result = new GenerateDocumentResult(file, paperCreator.GenerateDocumentStream());
                 repo.Save(ac322Document);
 
@@ -739,6 +739,31 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return returnDocument;
         }
 
+        /// <summary>
+        /// Retrieve the correct content type id for an Ac322 Document and its subytpes.
+        /// </summary>
+        /// <param name="document">Document to determine content type for</param>
+        /// <returns>Sharepoint Content Id for an AC322 Document</returns>
+        private string GetContentTypeIDForAc322(Ac322Document document)
+        {
+            var id = "";
+            if (document == null)
+            {
+                throw new ArgumentNullException("document","Ac322 Document cannot be null.");
+            }
+
+            switch (document.SubType)
+            {
+                case Ac322DocumentSubType.ActionSheet:
+                    id = ActionSheetContentType.CONTENT_TYPE_ID;
+                    break;
+                default:
+                    id = Ac322ContentType.CONTENT_TYPE_ID;
+                    break;
+            }
+
+            return id;
+        }
 
         /// <summary>
         /// Create a new AC322 Extension revision
