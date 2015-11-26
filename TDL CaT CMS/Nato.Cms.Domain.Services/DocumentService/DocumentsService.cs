@@ -694,5 +694,27 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             throw new NotImplementedException();
         }
+
+        /// <summary>
+        /// Generates a new NHQC3S document in the database
+        /// </summary>
+        /// <param name="details">Details of the new document to be generated</param>
+        /// <returns>New NHQC3S document</returns>
+        public Nhqc3sDocument GenerateNewNhqc3sDocument(NewNhqc3sDetails details)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Generates a new NHQC3S document in the database and SharePoint
+        /// </summary>
+        /// <param name="details">Details of the document to be generated</param>
+        /// <param name="sharePointContext">Context with SharePoint to upload file to</param>
+        /// <returns>Newly generated document</returns>
+        public Nhqc3sDocument GenerateNewNhqc3sDocument(NewNhqc3sDetails details, ClientContext sharePointContext)
+        {
+            throw new NotImplementedException();
+        }
+
     }
 }

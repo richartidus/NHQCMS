@@ -524,7 +524,47 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult NewNhqc3sDocument(NewNhqc3sDocumentViewModel model)
         {
-            throw new NotImplementedException();
+            var result = default(ActionResult);
+            AdditionalImsValidationChecks(model);
+
+            if (ModelState.IsValid)
+            {
+                var details = CreateNewNhqc3sDetailsFromModel(model);
+
+                var newDocument = default(Nhqc3sDocument);
+                if (model.CreateTemplate)
+                {
+                    newDocument = m_documentsService.GenerateNewNhqc3sDocument(details, GetSharePointContext());
+                }
+                else
+                {
+                    newDocument = m_documentsService.GenerateNewNhqc3sDocument(details);
+                }
+
+                //create the document and create redirect action
+                result = RedirectToAction("Document", "Documents", new { id = newDocument.Id });
+            }
+            else
+            {
+                result = GetNewDocumentPartial(new NewDocumentPartialViewRequest()
+                {
+                    DocumentTypeId = GetRepository<ImsDocumentType>().GetNhqc3sDocumentType().Id,
+                });
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creates a NewNhqcs3Details object from the view model
+        /// </summary>
+        /// <param name="model">Model to generate details from</param>
+        /// <returns>New document details</returns>
+        private NewNhqc3sDetails CreateNewNhqc3sDetailsFromModel(NewNhqc3sDocumentViewModel model)
+        {
+            var details = CreateNewImsDetailsFromModel<NewNhqc3sDetails>(model);
+            details.Branch = GetRepository<Branch>().Get(model.BranchId.Value);
+            return details;
         }
 
         /// <summary>
