@@ -18,11 +18,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers
         /// <param name="type">The type of document that is stored in SharePoint.</param>
         /// <param name="sharePointFile">The file to update the metadata of in SharePoint.</param>
         /// <returns>Relevant mapper to update metadata of the document type.</returns>
-        public static ISharePointMetadataMapper GetMapperForDocumentType(DocumentType type, File sharePointFile)
+        public static ISharePointMetadataMapper GetMapperForDocumentType(Document document, File sharePointFile)
         {
+            if (document == null)
+            {
+                throw new NullReferenceException(
+                    "Document associated with the revision could not be cast to an Ac322Document type.");
+            }
+
             var mapper = default(ISharePointMetadataMapper);
 
-            switch (type.Name)
+            switch (document.Type.Name)
             {
                 case "Working Paper":
                     mapper = new PaperMetadataMapper<WorkingPaperContentType>(
@@ -52,11 +58,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers
                     mapper = new ChangeProposalMetadataMapper(sharePointFile);
                     break;
                 case "AC/322":
-                    mapper = new Ac322DocumentMetadataMapper(sharePointFile);
+                    mapper = Ac322SharePointMetadataMapperFactory.GetMapperforAc322Document(document,sharePointFile);
+                    break;
+                case "Action Sheet":
+                    mapper = new ActionSheetMetadataMapper(sharePointFile);
                     break;
                 default:
                     throw new NotImplementedException(string.Format(
-                        "A SharePoint metadata mapper for document type '{0}' is not implemented.", type.Name));
+                        "A SharePoint metadata mapper for document type '{0}' is not implemented.", document.Type.Name));
             }
 
             return mapper;
