@@ -696,12 +696,39 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Generate a new AC322 Extension document, from either a template or a duplicate file.
+        /// </summary>
+        /// <param name="details">Details of the new document</param>
+        /// <param name="sharePointContext">The sharepoint context to access the sharepoint system</param>
+        /// <returns>New AC322 Extension document, from either a template or a duplicate file</returns>
+        public Ac322Document GenerateNewAc322Extension(NewAc322ExtensionDetails details, ClientContext sharePointContext)
+        {
+            var document = default(Ac322Document);
+            if (details.SubType == Ac322DocumentSubType.Revision)
+            {
+                document = GenerateDuplicateAc322Extension(details, sharePointContext);
+            }
+            else
+            {
+                document = GenerateNewAc322FromTemplate(details, sharePointContext);
+            }
+
+            return document;
+        }
+
+        private Ac322Document GenerateDuplicateAc322Extension(NewAc322ExtensionDetails details, ClientContext sharePointContext)
+        {
+            throw new NotImplementedException();
+        }
+
+
+        /// <summary>
         /// Generates a new AC322 Extension from the details provided
         /// </summary>
         /// <param name="details">Details of the new document</param>
         /// <param name="sharePointContext">The sharepoint context to access the sharepoint system</param>
         /// <returns>New Ac322 Extension document from the details provided</returns>
-        public Ac322Document GenerateNewAc322Extension(NewAc322ExtensionDetails details, ClientContext sharePointContext)
+        private Ac322Document GenerateNewAc322FromTemplate(NewAc322ExtensionDetails details, ClientContext sharePointContext)
         {
             var returnDocument = default(Ac322Document);
             var repo = GetRepository<Ac322Document>();
