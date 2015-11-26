@@ -53,7 +53,25 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// </summary>
         private const string AC322_DOCUMENT = "AC/322";
 
+        /// <summary>
+        /// Name of the IMSTAM document type in the database
+        /// </summary>
         private const string IMSTAM_DOCUMENT = "IMSTAM";
+
+        /// <summary>
+        /// Name of the IMSWM document type in the database
+        /// </summary>
+        private const string IMSWM_DOCUMENT = "IMSWM";
+
+        /// <summary>
+        /// Name of the IMSM document type in the database
+        /// </summary>
+        private const string IMSM_DOCUMENT = "IMSM";
+
+        /// <summary>
+        /// Name of the MCM document type in the database
+        /// </summary>
+        private const string MCM_DOCUMENT = "MCM";
 
         /// <summary>
         /// Returns the document type for information paper documents
@@ -126,6 +144,39 @@ namespace Nato.Cms.Domain.Repositories.Extensions
             this GenericRepository<ImsDocumentType> repository)
         {
             return repository.Get(type => type.Name == IMSTAM_DOCUMENT).FirstOrDefault();
+        }
+
+        /// <summary>
+        /// Returns the document type for IMSWM documents
+        /// </summary>
+        /// <param name="repository">Repository this extension method will extend</param>
+        /// <returns>The document type</returns>
+        public static ImsDocumentType GetImswmDocumentType(
+            this GenericRepository<ImsDocumentType> repository)
+        {
+            return repository.Get(type => type.Name == IMSWM_DOCUMENT).FirstOrDefault();
+        }
+
+        /// <summary>
+        /// Returns the document type for IMSM documents
+        /// </summary>
+        /// <param name="repository">Repository this extension method will extend</param>
+        /// <returns>The document type</returns>
+        public static ImsDocumentType GetImsmDocumentType(
+            this GenericRepository<ImsDocumentType> repository)
+        {
+            return repository.Get(type => type.Name == IMSM_DOCUMENT).FirstOrDefault();
+        }
+
+        /// <summary>
+        /// Returns the document type for MCM documents
+        /// </summary>
+        /// <param name="repository">Repository this extension method will extend</param>
+        /// <returns>The document type</returns>
+        public static ImsDocumentType GetMcmDocumentType(
+            this GenericRepository<ImsDocumentType> repository)
+        {
+            return repository.Get(type => type.Name == MCM_DOCUMENT).FirstOrDefault();
         }
 
     }
