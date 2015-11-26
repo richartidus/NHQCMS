@@ -1,8 +1,4 @@
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 
@@ -144,7 +140,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         public static ImsDocumentType GetNhqc3sDocumentType(
             this GenericRepository<ImsDocumentType> repository)
         {
-            return repository.Get(type => type.Name == IMSTAM_DOCUMENT).FirstOrDefault();
+            return repository.Get(type => type.Name == NHQC3S_DOCUMENT).FirstOrDefault();
         }
 
     }
