@@ -101,29 +101,40 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// <param name="openXmlProperty">The metadata property within the OpenXML document.</param>
         /// <param name="sourcePriority">Whether to prioritise the CMS or OpenXML metadata.</param>
         protected void SyncMetadataProperty<TCmsModel, TProperty>(TCmsModel cmsModel, Expression<Func<TCmsModel, TProperty>> cmsProperty,
-            Func<TMetadataHandler, TProperty> openXmlProperty, MetadataSourcePriority sourcePriority)
+            Expression<Func<TMetadataHandler, TProperty>> openXmlProperty, MetadataSourcePriority sourcePriority)
             where TCmsModel : DataStoreEntityBase
         {
             var cmsPropertyExpression = (MemberExpression)cmsProperty.Body;
             var cmsPropertyInfo = (PropertyInfo)cmsPropertyExpression.Member;
+            var cmsPropertyValue = (TProperty)cmsPropertyInfo.GetValue(cmsModel);
 
-            var cmsPropertyValue = (TProperty)cmsPropertyInfo.GetValue(cmsModel, null);
-            var openXmlValue = openXmlProperty(OpenXmlWordprocessingMetadataHandler);
+            var openXmlPropertyExpression = default(MemberExpression);
+            if (openXmlProperty.Body is UnaryExpression)
+            {
+                openXmlPropertyExpression = (MemberExpression)((UnaryExpression) openXmlProperty.Body).Operand;
+            }
+            else
+            {
+                openXmlPropertyExpression = (MemberExpression)openXmlProperty.Body;
+            }
+
+            var openXmlPropertyInfo = (PropertyInfo)openXmlPropertyExpression.Member;
+            var openXmlValue = (TProperty)openXmlPropertyInfo.GetValue(OpenXmlWordprocessingMetadataHandler);
 
             switch (sourcePriority)
             {
                 case MetadataSourcePriority.AlwaysCmsDataStoreProperty:
-                    openXmlValue = cmsPropertyValue;
+                    openXmlPropertyInfo.SetValue(OpenXmlWordprocessingMetadataHandler, cmsPropertyValue);
                     break;
 
                 case MetadataSourcePriority.PrioritiseCmsDataStoreProperty:
-                    if (cmsPropertyValue != null) openXmlValue = cmsPropertyValue;
+                    if (cmsPropertyValue != null) openXmlPropertyInfo.SetValue(OpenXmlWordprocessingMetadataHandler, cmsPropertyValue);
                     else cmsPropertyInfo.SetValue(cmsModel, openXmlValue);
                     break;
 
                 case MetadataSourcePriority.PrioritiseDocumentProperty:
                     if (openXmlValue != null) cmsPropertyInfo.SetValue(cmsModel, openXmlValue);
-                    else openXmlValue = cmsPropertyValue;
+                    else openXmlPropertyInfo.SetValue(OpenXmlWordprocessingMetadataHandler, cmsPropertyValue);
                     break;
 
                 default:
