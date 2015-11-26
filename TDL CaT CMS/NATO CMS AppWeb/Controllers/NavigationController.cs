@@ -91,10 +91,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private PartialViewResult BuildSideBarView(int groupId)
         {
+            var returnValue = default(PartialViewResult);
             var group = GetRepository<Group>().Get(groupId);
-            var viewModel = BuildViewModelForGroup(group);
-            var view = PartialView("_SideBar", viewModel);
-            return view;
+
+            if (group is CapabilityTeam)
+            {
+                var viewModel = BuildViewModelForGroup(group);
+                returnValue = PartialView("_SideBar", viewModel);
+            }
+            else
+            {
+
+            }
+
+            return returnValue;
         }
 
         /// <summary>
