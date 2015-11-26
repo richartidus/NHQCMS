@@ -10,7 +10,6 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
-using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
@@ -578,25 +577,35 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public SharePointFile PublishDraft(Revision draftRevision)
         {
             var draftFile = GetDraftRevisionFile(draftRevision);
-            var stream = draftFile.OpenBinaryStream();
+            var sharePointStream = draftFile.OpenBinaryStream();
 
             var targetList = GetPublishedRevisionsList(draftRevision);
 
             m_context.Load(draftFile, file => file.Name);
             m_context.ExecuteQuery();
 
+            var stream = new MemoryStream();
+            sharePointStream.Value.CopyTo(stream);
+
             var spFileHandler = new SharePointFileHandler(m_context);
 
-            var publishedFile = spFileHandler.StoreFileInList(targetList, draftFile.Name, stream.Value);
+            using (var wordprocessingDocument = WordprocessingDocument.Open(stream, true))
+            {
+                var metadataSyncFactory = new MetadataSyncFactory(draftRevision, wordprocessingDocument);
+                var metadataMapper = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                metadataMapper.Sync();
+
+                wordprocessingDocument.Close();
+                stream.Position = 0;
+            }
+
+            var publishedFile = spFileHandler.StoreFileInList(targetList, draftFile.Name, stream);
             m_context.ExecuteQuery();
 
             if (publishedFile.ConvertsToPdf())
             {
                 publishedFile = VerifyPdfConversion(draftRevision, publishedFile);
             }
-
-            var metadataMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(draftRevision.Document.Type, publishedFile);
-            metadataMapper.UpdateMetadata(draftRevision);
 
             return publishedFile;
         }

@@ -1,8 +1,9 @@
 using System;
 using System.IO;
 using System.Linq;
+using DocumentFormat.OpenXml.Packaging;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using CmsGroup = Nato.Cms.Models.Domain.Group;
@@ -66,11 +67,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 fileName = string.Format("{0}.{1}", revision.DocumentNumberForRevision, fileType.Extension);
             }
 
+            using (var wordprocessingDocument = WordprocessingDocument.Open(stream, true))
+            {
+                var metadataSyncFactory = new MetadataSyncFactory(revision, wordprocessingDocument);
+                var metadataMapper = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                metadataMapper.Sync();
+
+                wordprocessingDocument.Close();
+                stream.Position = 0;
+            }
+
             var sharePointFileHandler = new SharePointFileHandler(m_context);
             var sharePointFile = sharePointFileHandler.StoreFileInList(draftsList, fileName, stream);
-
-            var metadataMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(revision.Document.Type, sharePointFile);
-            metadataMapper.UpdateMetadata(revision);
 
             sharePointFile.CheckOut();
             m_context.ExecuteQuery();
