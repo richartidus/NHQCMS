@@ -31,7 +31,7 @@ namespace Nato.Cms.Models.Domain
         /// Member variable for <see cref="Abbreviation"/> property
         /// </summary>
         private string m_Abbreviation = string.Empty;
-       
+
         /// <summary>
         /// Abbreviation of the nation
         /// </summary>
@@ -92,7 +92,7 @@ namespace Nato.Cms.Models.Domain
             var regEx = new Regex(abbreviationRegex);
             return regEx.IsMatch(abbreviation);
         }
-  
+
         /// <summary>
         /// Constructor
         /// </summary>
@@ -102,12 +102,12 @@ namespace Nato.Cms.Models.Domain
         /// <param name="abbreviationValidRegex">Regex for validating abbreviation of document owner</param>
         /// <param name="nameValidRegex">Regex for validating name of document owner</param>
         /// <param name="id">Database id of the document owner</param>
-        protected DocumentOwner(string name, ushort abbreviationLength, AbbreviationLengthType abbreviationLengthType, string abbreviationValidRegex, string nameValidRegex,int id)
-            :base(name,nameValidRegex,id)
+        protected DocumentOwner(string name, ushort abbreviationLength, AbbreviationLengthType abbreviationLengthType, string abbreviationValidRegex, string nameValidRegex, int id)
+            : base(name, nameValidRegex, id)
         {
             m_Abbreviation_Max_Length = abbreviationLength;
             m_AbbreviationLengthType = abbreviationLengthType;
-            m_AbbreviationValidRegex = abbreviationValidRegex;         
+            m_AbbreviationValidRegex = abbreviationValidRegex;
         }
     }
 
