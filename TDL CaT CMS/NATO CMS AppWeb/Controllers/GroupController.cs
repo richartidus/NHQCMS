@@ -136,10 +136,10 @@ namespace Nato.Cms.App.Web.Controllers
                         transaction.Rollback();
 
                         var errorReference = Logger.LogUnhandledException(ex);
-                        //TODO: Add handling of exceptions instead of catching all. On uncaught exceptions don't show user exception message.
+                        //TODO: Add handling of exceptions instead of catching all.
                         ModelState.AddModelError(string.Empty,
                             "An unknown error occurred. If problems persist contact system support. Error reference: "
-                            + errorReference + " | " + ex.Message);
+                            + errorReference);
 
                         AddAvailableParentsToViewBag();
                         AddSupportGroupsToViewBag();
@@ -225,7 +225,7 @@ namespace Nato.Cms.App.Web.Controllers
                         //TODO: Add handling of exceptions instead of catching all. On uncaught exceptions don't show user exception message.
                         ModelState.AddModelError(string.Empty,
                             "An unknown error occurred. If problems persist contact system support. Error reference: "
-                            + errorReference + " | " + ex.Message);
+                            + errorReference);
 
                         AddAvailableParentsToViewBag();
                         AddSupportGroupsToViewBag();
@@ -741,11 +741,11 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException ex)
             {
-                result = GetErrorAlertView("Group Not Found", "The requested group could not be found.", ex.Message);
+                result = GetErrorAlertView("Group Not Found", "The requested group could not be found.", string.Empty);
             }
             catch (GroupAccountExistsException ex)
             {
-                result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", ex.Message);
+                result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", string.Empty);
             }
 
             return result;
@@ -786,11 +786,11 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 catch (EntityNotFoundException ex)
                 {
-                    result = GetErrorAlertView("Group Not Found", "The requested group could not be found.", ex.Message);
+                    result = GetErrorAlertView("Group Not Found", "The requested group could not be found.", string.Empty);
                 }
                 catch (GroupAccountExistsException ex)
                 {
-                    result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", ex.Message);
+                    result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", string.Empty);
                 }
             }
 
