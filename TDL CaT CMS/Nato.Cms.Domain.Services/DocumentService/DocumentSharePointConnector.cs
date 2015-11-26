@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Threading;
 using System.Web;
 using DocumentFormat.OpenXml.Packaging;
@@ -496,27 +497,41 @@ namespace Nato.Cms.Domain.Services.DocumentService
             fileStream.CopyTo(editableStream);
             fileStream.Dispose();
 
-            using (var wordDocument = WordprocessingDocument.Open(editableStream, true))
+            using (var transaction = m_unitOfWork.GetRepository<Revision>().BeginTransaction())
             {
-                var metadataSyncFactory = new MetadataSyncFactory(draftRevision, wordDocument);
-                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
-                metadataSync.Sync();
+                try
+                {
+                    using (var wordDocument = WordprocessingDocument.Open(editableStream, true))
+                    {
+                        var metadataSyncFactory = new MetadataSyncFactory(draftRevision, wordDocument);
+                        var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                        metadataSync.Sync();
+                        wordDocument.Close();
+                    }
+
+                    m_unitOfWork.GetRepository<Revision>().Save(draftRevision);
+
+                    editableStream.Position = 0;
+                    var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = editableStream };
+                    file.SaveBinary(fileSaveInformation);
+
+                    m_context.Load(file, f => f.CheckOutType);
+                    m_context.ExecuteQuery();
+                    if (file.CheckOutType != CheckOutType.None)
+                    {
+                        file.CheckIn(checkInComment, CheckinType.MinorCheckIn);
+                    }
+
+                    m_context.ExecuteQuery();
+
+                    transaction.Commit();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
             }
-
-            m_unitOfWork.GetRepository<Revision>().Save(draftRevision);
-
-            editableStream.Position = 0;
-            var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = editableStream };
-            file.SaveBinary(fileSaveInformation);
-
-            m_context.Load(file, f => f.CheckOutType);
-            m_context.ExecuteQuery();
-            if (file.CheckOutType != CheckOutType.None)
-            {
-                file.CheckIn(checkInComment, CheckinType.MinorCheckIn);
-            }
-
-            m_context.ExecuteQuery();
         }
 
         public Stream GetDraftStream(Revision draftRevision, SystemUser userRequesting)
