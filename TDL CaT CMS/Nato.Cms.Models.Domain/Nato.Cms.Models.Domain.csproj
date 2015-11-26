@@ -125,6 +125,7 @@
     <Compile Include="ImsDocument.cs" />
     <Compile Include="ImsDocumentType.cs" />
     <Compile Include="ImsHeaderLogo.cs" />
+    <Compile Include="ImsmDocument.cs" />
     <Compile Include="ImstamDocument.cs" />
     <Compile Include="Interfaces\IMovementRecordDLCPWriter.cs" />
     <Compile Include="Interfaces\IMovementRecordSubmissionWriter.cs" />

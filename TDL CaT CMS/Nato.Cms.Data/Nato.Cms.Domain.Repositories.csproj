@@ -835,6 +835,10 @@
     <Compile Include="Migrations\201511261701446_AddMcmDocument.Designer.cs">
       <DependentUpon>201511261701446_AddMcmDocument.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511261710154_AddImsmDocument.cs" />
+    <Compile Include="Migrations\201511261710154_AddImsmDocument.Designer.cs">
+      <DependentUpon>201511261710154_AddImsmDocument.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -922,6 +926,7 @@
     <Compile Include="ModelMapping\GlobalPermissionMap.cs" />
     <Compile Include="ModelMapping\ImsDocumentMap.cs" />
     <Compile Include="ModelMapping\ImsHeaderLogoMap.cs" />
+    <Compile Include="ModelMapping\ImsmDocumentMap.cs" />
     <Compile Include="ModelMapping\ImstamDocumentMap.cs" />
     <Compile Include="ModelMapping\McmDocumentMap.cs" />
     <Compile Include="ModelMapping\PaperMap.cs" />
@@ -1618,6 +1623,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511261701446_AddMcmDocument.resx">
       <DependentUpon>201511261701446_AddMcmDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511261710154_AddImsmDocument.resx">
+      <DependentUpon>201511261710154_AddImsmDocument.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
