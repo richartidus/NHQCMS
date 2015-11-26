@@ -20,7 +20,7 @@
         Documents
         @if (model.VotingPeriod.Status == "Active")
         {
-            @Html.ActionLink("Add Document to Voting Period", "SuggestedVotingItems", "Voting", new { groupId = model.VotingPeriod.GroupId }, new { @class = "btn btn-primary" })
+            @Html.ActionLink("Add Document to Voting Period", "SuggestedVotingItems", "Voting", new { groupId = model.VotingPeriod.Group.Id }, new { @class = "btn btn-primary" })
         }
     </h3>
 
@@ -45,7 +45,7 @@
                             @Html.DisplayFor(m => revisionVotingPeriod.VotingEnded) &nbsp;
                             @if (revisionVotingPeriod.VotingEnded >= DateTime.UtcNow)
                             {
-                                @Html.ActionLink("edit", "EditDocumentVotingEndDate", "Voting", new { revisionId = revisionVotingPeriod.Id, groupId = model.VotingPeriod.GroupId }, new { @class = "btn btn-default btn-xs" })
+                                @Html.ActionLink("edit", "EditDocumentVotingEndDate", "Voting", new { revisionId = revisionVotingPeriod.Id, groupId = model.VotingPeriod.Group.Id }, new { @class = "btn btn-default btn-xs" })
 
                             }
                         </td>

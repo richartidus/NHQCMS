@@ -301,30 +301,31 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View for editing that meetings Voting Period.</returns>
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
-        public ViewResult CreateVotingPeriodForMeeting(int id, bool error = false)
+        public RedirectToRouteResult CreateVotingPeriodForMeeting(int id, bool error = false)
         {
-            var returnValue = default(ViewResult);
+            var returnValue = default(RedirectToRouteResult);
             var meeting = GetRepository<Meeting>().Get(id);
             if (ShouldMeetingBeOpened(id))
             {
-                var votingDateHelper = new MeetingDatesHelper();
+                if (meeting.Group is CapabilityTeam)
+                {
+                    var votingDateHelper = new MeetingDatesHelper();
 
-                votingDateHelper.SetMeeting(meeting);
-                var meetingDates = votingDateHelper.GetDates();
+                    votingDateHelper.SetMeeting(meeting);
+                    var meetingDates = votingDateHelper.GetDates();
 
-                var model = new VotingPeriodViewModel();
-                model.StartDate = DateTime.UtcNow.Date;
-                model.EndDate = meetingDates.EndVoting;
-                model.VotingAssociationEndDate = meetingDates.EndAssociation;
-                model.MeetingId = id;
-                returnValue = View("CreateVotingPeriodForMeeting", model);
-            }
-
-            if (error)
-            {
-                ViewBag.Error = "Meeting Dates Invalid!";
-                ViewBag.VotingError = string.Format("The Voting Period cannot end after the Meeting start date: {0}", meeting.Start.ToShortDateString());
-                ViewBag.PeriodError = "Document Association must end before the Voting Period end date";
+                    var model = new VotingPeriodViewModel();
+                    model.StartDate = DateTime.UtcNow.Date;
+                    model.EndDate = meetingDates.EndVoting;
+                    model.VotingAssociationEndDate = meetingDates.EndAssociation;
+                    model.MeetingId = id;
+                    returnValue = RedirectToAction("OpenMeeting", "Meeting", model);
+                }
+                else
+                {
+                    OpenMeeting(id);
+                    returnValue = RedirectToAction("Manage", "Agenda", new { id = id });
+                }
             }
 
             return returnValue;
@@ -399,7 +400,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingId">The Meeting to change status of.</param>
         private void OpenMeeting(int meetingId)
         {
-
             var meetingToOpen = GetRepository<Meeting>().Get(meetingId);
             meetingToOpen.Status = MeetingStatus.Open;
             GetRepository<Meeting>().Save(meetingToOpen);
@@ -480,9 +480,9 @@ namespace Nato.Cms.App.Web.Controllers
                 VotingAssociationEndDate = votingPeriod.VotingAssociationDate,
                 EndDate = votingPeriod.PeriodEnd,
                 StartDate = votingPeriod.PeriodStart,
-                GroupId = viewModel.GroupId,
                 MeetingId = viewModel.Id,
-                MeetingNumber = votingPeriod.Meeting.Number
+                MeetingNumber = votingPeriod.Meeting.Number,
+                Group = GetRepository<Group>().Get(viewModel.GroupId)
             };
 
             return View("ChangeVotingDates", model);
@@ -525,7 +525,7 @@ namespace Nato.Cms.App.Web.Controllers
                 votingPeriod.ChangePeriodEnd(viewModel.EndDate);
                 votingPeriod.ChangeVotingAssociationEnd(viewModel.VotingAssociationEndDate);
                 GetRepository<VotingPeriod>().Save(votingPeriod);
-                view = RedirectToAction("Index", new { id = viewModel.GroupId });
+                view = RedirectToAction("Index", new { id = viewModel.Group.Id });
             }
             else
             {

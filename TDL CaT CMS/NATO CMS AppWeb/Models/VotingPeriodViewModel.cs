@@ -10,13 +10,6 @@ namespace Nato.Cms.App.Web.Models
     {
         public int Id { get; set; }
 
-        public int GroupId { get; set; }
-        
-        /// <summary>
-        /// Name of the group
-        /// </summary>
-        public string GroupName { get; set; }
-
         /// <summary>
         /// Determine if the Group of the meeting is for a <see cref="CapabilityTeam"/>
         /// </summary>

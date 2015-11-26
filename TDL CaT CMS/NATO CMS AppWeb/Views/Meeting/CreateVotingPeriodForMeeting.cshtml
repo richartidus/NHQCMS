@@ -21,6 +21,7 @@
     @Html.AntiForgeryToken()
     @Html.HiddenFor(model => model.MeetingId)
     @Html.HiddenFor(model => model.StartDate)
+    @Html.HiddenFor(model => model.Group)
 
     <div class="form-group">
         @Html.LabelFor(model => model.StartDate) <br />
