@@ -700,9 +700,56 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="documentDetails"></param>
         /// <returns></returns>
-        public ImstamDocument GenerateNewExternalImsDocument(NewImsDetails details)
+        public ImsDocument GenerateNewExternalImsDocument(NewExternalImsDocumentDetails details)
         {
-            throw new NotImplementedException();
+
+            var imsDocument = CreateExternalDocumentFromDetails(details);
+
+            imsDocument.Title = details.Title;
+            imsDocument.ActionOfficer = details.ActionOfficer;
+            imsDocument.EndOfCommentOrSilence = details.EndOfCommentOrSilence;
+            imsDocument.FrenchTranslationRequired = details.FrenchTranslationRequired;
+            imsDocument.Remarks = details.Remarks;
+            imsDocument.Addressee = details.Addressee;
+            imsDocument.ActionType = details.ActionType;
+            imsDocument.ActionSheetRequired = details.ActionSheetRequired;
+
+            imsDocument.NewRevision(details.Classification, details.Releasability);
+            var repository = GetRepository<ImsDocument>();
+            repository.Save(imsDocument);
+
+            return imsDocument;
+        }
+
+        /// <summary>
+        /// Creates the correct IMS document from the details provided
+        /// </summary>
+        /// <param name="details"></param>
+        /// <returns></returns>
+        private ImsDocument CreateExternalDocumentFromDetails(NewExternalImsDocumentDetails details)
+        {
+            var imsDocument = default(ImsDocument);
+            var nhqc3sGroup = GetNhqc3sGroup();
+
+            var documentTypeRepository = GetRepository<ImsDocumentType>();
+
+            switch (details.NewDocumentType)
+            {
+                case NewExternalImsDocumentType.IMSM:
+                    imsDocument = new ImsmDocument(details.Year, nhqc3sGroup, details.DocumentCreator,
+                        details.DocumentNumber, details.DocumentCreator.GetParticipatingEntity(), documentTypeRepository.GetImsmDocumentType());
+                    break;
+                case NewExternalImsDocumentType.IMSWM:
+                    imsDocument = new ImswmDocument(details.Year, nhqc3sGroup, details.DocumentCreator,
+                        details.DocumentNumber, details.DocumentCreator.GetParticipatingEntity(), documentTypeRepository.GetImswmDocumentType());
+                    break;
+                case NewExternalImsDocumentType.MCM:
+                    imsDocument = new McmDocument(details.Year, nhqc3sGroup, details.DocumentCreator,
+                        details.DocumentNumber, details.DocumentCreator.GetParticipatingEntity(), documentTypeRepository.GetMcmDocumentType());
+                    break;
+            }
+
+            return imsDocument;
         }
 
         /// <summary>
@@ -711,7 +758,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="documentDetails"></param>
         /// <param name="sharePointContext"></param>
         /// <returns></returns>
-        public ImstamDocument GenerateNewExternalImsDocument(NewImsDetails details, ClientContext sharePointContext)
+        public ImstamDocument GenerateNewExternalImsDocument(NewExternalImsDocumentDetails details, ClientContext sharePointContext)
         {
             throw new NotImplementedException();
         }
