@@ -492,19 +492,24 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         private void CheckInExistingDraftFile(SharePointFile file, Revision draftRevision, Stream fileStream, string checkInComment)
         {
+            //Need to take Stream to a type of stream that can be edited so OpenXML can be changed.
             var editableStream = new MemoryStream((int) fileStream.Length);
+
             fileStream.CopyTo(editableStream);
-            var xmlHandler = new ChangeProposalOpenXmlWordprocessingMetadataHandler(WordprocessingDocument.Open(editableStream, true));
-            var cpMetadataSync = new ChangeProposalMetadataSync(draftRevision, xmlHandler);
-            cpMetadataSync.Sync();
+            fileStream.Dispose();
+
+            using (var wordDocument = WordprocessingDocument.Open(editableStream, true))
+            {
+                var metadataSyncFactory = new MetadataSyncFactory(draftRevision, wordDocument);
+                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                metadataSync.Sync();
+            }
+
             m_unitOfWork.GetRepository<ChangeProposal>().Save((ChangeProposal)draftRevision.Document);
 
             editableStream.Position = 0;
             var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = editableStream };
             file.SaveBinary(fileSaveInformation);
-
-            //var metadataMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(draftRevision.Document.Type, file);
-            //metadataMapper.UpdateMetadata(draftRevision);
 
             m_context.Load(file, f => f.CheckOutType);
             m_context.ExecuteQuery();
