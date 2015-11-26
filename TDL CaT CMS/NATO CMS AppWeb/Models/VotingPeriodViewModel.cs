@@ -1,3 +1,4 @@
+using Nato.Cms.Models.Domain;
 using System;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
@@ -15,7 +16,22 @@ namespace Nato.Cms.App.Web.Models
         /// Name of the group
         /// </summary>
         public string GroupName { get; set; }
-    
+
+        /// <summary>
+        /// Determine if the Group of the meeting is for a <see cref="CapabilityTeam"/>
+        /// </summary>
+        public bool MeetingForCapabilityTeam 
+        {
+            get
+            {
+                return Group is CapabilityTeam;
+            }
+        }
+
+        /// <summary>
+        /// Group that the meeting is for
+        /// </summary>
+        public Group Group { get; set; }
 
         [DisplayName("Period Start")]
         [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
