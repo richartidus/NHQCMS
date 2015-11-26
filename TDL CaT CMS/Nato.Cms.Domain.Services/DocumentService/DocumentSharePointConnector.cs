@@ -504,7 +504,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 metadataSync.Sync();
             }
 
-            m_unitOfWork.GetRepository<ChangeProposal>().Save((ChangeProposal)draftRevision.Document);
+            m_unitOfWork.GetRepository<Revision>().Save(draftRevision);
 
             editableStream.Position = 0;
             var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = editableStream };
