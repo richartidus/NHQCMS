@@ -25,23 +25,27 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// </summary>
         protected override void SyncAdditionalMetadata()
         {
+            var groupSubmittedTo = Revision.Document.SubmittedTo();
+            var documentOriginator = Revision.Document.Originator;
+            var meetingSubmittedTo = Revision.Meeting;
+
             UpdateMetadataProperty(Revision,
                 revision => revision.DocumentNumberForRevision,
                 openXml => openXml.DocumentNumber,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            UpdateMetadataProperty(Revision,
-                revision => revision.Document.SubmittedTo().DocumentPrefix,
+            UpdateMetadataProperty(groupSubmittedTo,
+                group => group.DocumentPrefix,
                 openXml => openXml.Group,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            UpdateMetadataProperty(Revision,
-                revision => revision.Meeting.Number,
+            UpdateMetadataProperty(meetingSubmittedTo,
+                meeting => meeting.Number,
                 openXml => openXml.Meeting,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            UpdateMetadataProperty(Revision,
-                revision => revision.Document.Originator.Abbreviation,
+            UpdateMetadataProperty(documentOriginator,
+                originator => originator.Abbreviation,
                 openXml => openXml.Originator,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 

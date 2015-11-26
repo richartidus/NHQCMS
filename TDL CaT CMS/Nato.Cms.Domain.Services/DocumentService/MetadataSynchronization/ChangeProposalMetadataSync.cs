@@ -32,8 +32,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         {
             base.SyncAdditionalMetadata();
 
-            UpdateMetadataProperty(ChangeProposal,
-                changeProposal => changeProposal.ConfigurationItem.Name,
+            var associatedConfigurationItem = ChangeProposal.ConfigurationItem;
+
+            UpdateMetadataProperty(associatedConfigurationItem,
+                configurationItem => configurationItem.Name,
                 openXml => openXml.ConfigurationItemVersion,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 

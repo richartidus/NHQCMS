@@ -40,13 +40,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// </summary>
         public void Sync()
         {
-            UpdateMetadataProperty(Revision,
-                revision => revision.Document.Title,
+            var associatedDocument = Revision.Document;
+            var assignedClassification = Revision.Classification;
+            var assignedReleasability = Revision.Releasability;
+
+            UpdateMetadataProperty(associatedDocument,
+                document => document.Title,
                 openXml => openXml.Title,
                 MetadataSourcePriority.PrioritiseDocumentProperty);
 
-            UpdateMetadataProperty(Revision,
-                revision => revision.Classification.Name,
+            UpdateMetadataProperty(assignedClassification,
+                classification => classification.Name,
                 openXml => openXml.Classification,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
@@ -55,8 +59,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                 openXml => openXml.DocumentDate,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            UpdateMetadataProperty(Revision,
-                changeProposal => changeProposal.Releasability.Name,
+            UpdateMetadataProperty(assignedReleasability,
+                releasability => releasability.Name,
                 openXml => openXml.Releasability,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
@@ -86,7 +90,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
             var cmsPropertyExpression = (MemberExpression)cmsProperty.Body;
             var cmsPropertyInfo = (PropertyInfo)cmsPropertyExpression.Member;
 
-            var cmsPropertyValue = (TProperty)cmsPropertyInfo.GetValue(cmsModel);
+            var cmsPropertyValue = (TProperty)cmsPropertyInfo.GetValue(cmsModel, null);
             var openXmlValue = openXmlProperty(m_openXmlWordprocessingMetadataHandler);
 
             switch (sourcePriority)
