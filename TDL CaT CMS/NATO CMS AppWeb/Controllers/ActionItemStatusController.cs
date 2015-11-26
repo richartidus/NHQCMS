@@ -118,7 +118,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult ActionItemStatusList(int groupId)
         {
             var result = default(ActionResult);
-            var group = GetRepository<CapabilityTeam>().Get(groupId);
+            var group = GetRepository<Group>().Get(groupId);
             if (group != null)
             {
                 var meetingId = 0;

@@ -559,7 +559,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public JsonResult GetListOfGroups()
         {
-            var groups = GetRepository<CapabilityTeam>().Get();
+            var groups = GetRepository<Group>().Get();
             var groupViewModel = new List<GroupViewModel>();
             foreach (var item in groups)
             {

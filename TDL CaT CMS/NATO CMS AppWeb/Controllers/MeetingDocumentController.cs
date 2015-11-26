@@ -40,16 +40,22 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult ActionByGroup(int groupId)
         {
             var view = default(ActionResult);
+            try
+            {
+                var newestMeetingForGroup = GetRepository<Meeting>()
+                    .Get(m => m.Group.Id == groupId).Select(m => m.Start).Max();
 
-            var newestMeetingForGroup = GetRepository<Meeting>()
-                .Get(m => m.Group.Id == groupId).Select(m => m.Start).Max();
+                var meetingId = GetRepository<Meeting>()
+                    .Get(m => m.Group.Id == groupId)
+                    .Where(m => m.Start == newestMeetingForGroup)
+                    .FirstOrDefault().Id;
+                view = RedirectToAction("Action", "MeetingDocument", new { id = meetingId });
+            }
+            catch (Exception)
+            {
+                view = RedirectToAction("Index", "Meeting", new { id = groupId });
+            }
 
-            var meetingId = GetRepository<Meeting>()
-                .Get(m => m.Group.Id == groupId)
-                .Where(m => m.Start == newestMeetingForGroup)
-                .FirstOrDefault().Id;
-
-            view = RedirectToAction("Action", "MeetingDocument", new { id = meetingId });
             return view;
         }
 
@@ -84,7 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroup("id", GroupIdSource.GroupId)]
         public ActionResult RecordOfMeetingByGroup(int id)
         {
-            var group = GetRepository<CapabilityTeam>().Get(id);
+            var group = GetRepository<Group>().Get(id);
             if (group.Meetings.Any())
             {
                 var defaultMeeting = group.Meetings

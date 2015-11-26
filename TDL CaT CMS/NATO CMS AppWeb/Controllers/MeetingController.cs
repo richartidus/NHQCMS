@@ -48,7 +48,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var group = GetRepository<CapabilityTeam>().Get(id);
+                var group = GetRepository<Group>().Get(id);
                 var currentMeeting = GetGroupCurrentMeetingIfExists(group);
                 var viewModel = new MeetingIndexViewModel { GroupId = @group.Id, GroupName = @group.Name };
                 view = View("Index", viewModel);
@@ -68,7 +68,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="group">The group to get the current meeting of.</param>
         /// <returns>The current meeting, or null if one doesn't exist.</returns>
-        private Meeting GetGroupCurrentMeetingIfExists(CapabilityTeam group)
+        private Meeting GetGroupCurrentMeetingIfExists(Group group)
         {
             var currentMeeting = default(Meeting);
 
@@ -164,7 +164,7 @@ namespace Nato.Cms.App.Web.Controllers
         private int GetSuggestedNextMeetingNumber(int groupId)
         {
             int suggestedNumber = 1;
-            var group = GetRepository<CapabilityTeam>().Get(groupId);
+            var group = GetRepository<Group>().Get(groupId);
             var meetingsForGroup = GetRepository<Meeting>().Get(group);
             var latestScheduledMeeting = meetingsForGroup.OrderByDescending(m => m.End).FirstOrDefault();
 
@@ -184,7 +184,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             model.Start = model.Start.ChangeKindToUTC();
             model.End = model.End.ChangeKindToUTC();
-            var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
+            var group = GetRepository<Group>().Get(model.GroupId);
             var newMeeting = new Meeting(model.Number, model.Start, model.End, group, model.Id)
             {
                 Host = model.HostId != null ? GetRepository<DocumentOwner>().Get(model.HostId.Value) : null,
