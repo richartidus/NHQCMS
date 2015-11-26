@@ -134,7 +134,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// </summary>
         /// <param name="group">The group the support staff belongs to.</param>
         /// <returns>SystemUser containing the Support Staff accounts or null if Support Staff accounts are not found.</returns>
-        private static List<SystemUser> GetGroupSupportStaffs(CapabilityTeam group, IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork)
+        private static List<SystemUser> GetGroupSupportStaffs(Group group, IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork)
         {
             if (group.SupportStaffId == null)
             {
