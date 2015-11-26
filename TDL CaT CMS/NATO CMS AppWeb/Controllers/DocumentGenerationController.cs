@@ -369,7 +369,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var newExtension = default(Ac322Document);
                     if (model.CreateTemplate)
                     {
-                        newExtension = m_documentsService.GenerateNewAc322Extension(details, GetSharePointContext());
+                        newExtension = m_documentsService.GenerateNewAc322Extension(details, GetSharePointContext(), GetCurrentUser());
                     }
                     else
                     {
