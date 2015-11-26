@@ -742,7 +742,7 @@
     <Content Include="Scripts\_references.js" />
     <Content Include="Views\Home\TravelersInfo.cshtml" />
     <Content Include="Views\Home\Disclaimer.cshtml" />
-    <Content Include="Views\Navigation\_SideBar.cshtml" />
+    <Content Include="Views\Navigation\_CapabilityTeamSideBar.cshtml" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
