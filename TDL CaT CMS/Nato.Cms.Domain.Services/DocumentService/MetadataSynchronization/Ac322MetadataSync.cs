@@ -52,12 +52,22 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                 openXml => openXml.DocumentSubject,
                 MetadataSourcePriority.PrioritiseDocumentProperty);
 
-            SyncMetadataProperty(Ac322Document,
-                ac322Document => string.Format("{0} {1}. {2}, {3}",
-                    ac322Document.ActionOfficer.NatoRankTitle.Name, ac322Document.ActionOfficer.FirstName[0],
-                    ac322Document.ActionOfficer.LastName, ac322Document.ActionOfficer.GetParticipatingEntity().Abbreviation),
-                openXml => openXml.ActionOfficerName,
-                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+            SetActionOfficerMetadata();
+        }
+
+        /// <summary>
+        /// Formats the name of the action officer and updates the metadata.
+        /// </summary>
+        private void SetActionOfficerMetadata()
+        {
+            var actionOfficer = Ac322Document.ActionOfficer;
+            var formattedActionOfficerName = string.Format("{0} {1}. {2}, {3}",
+                actionOfficer.NatoRankTitle.Name, actionOfficer.FirstName[0],
+                actionOfficer.LastName, actionOfficer.GetParticipatingEntity().Abbreviation);
+
+            SetMetadataProperty(formattedActionOfficerName,
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.ActionOfficerName);
         }
     }
 }
