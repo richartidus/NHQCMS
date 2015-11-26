@@ -53,7 +53,15 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// </summary>
         private const string AC322_DOCUMENT = "AC/322";
 
+        /// <summary>
+        /// Name of the IMSTAM document type in the database
+        /// </summary>
         private const string IMSTAM_DOCUMENT = "IMSTAM";
+
+        /// <summary>
+        /// Name of the NHQC3S document type in the database
+        /// </summary>
+        private const string NHQC3S_DOCUMENT = "NHQC3S";
 
         /// <summary>
         /// Returns the document type for information paper documents
@@ -123,6 +131,17 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <param name="repository">Repository this extension method will extend</param>
         /// <returns>The document type</returns>
         public static ImsDocumentType GetImstamDocumentType(
+            this GenericRepository<ImsDocumentType> repository)
+        {
+            return repository.Get(type => type.Name == IMSTAM_DOCUMENT).FirstOrDefault();
+        }
+
+        /// <summary>
+        /// Returns the document type for NHQC3S documents
+        /// </summary>
+        /// <param name="repository">Repository this extension method will extend</param>
+        /// <returns>The document type</returns>
+        public static ImsDocumentType GetNhqc3sDocumentType(
             this GenericRepository<ImsDocumentType> repository)
         {
             return repository.Get(type => type.Name == IMSTAM_DOCUMENT).FirstOrDefault();
