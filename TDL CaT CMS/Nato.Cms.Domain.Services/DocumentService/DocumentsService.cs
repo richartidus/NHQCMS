@@ -694,5 +694,27 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             throw new NotImplementedException();
         }
+
+        /// <summary>
+        /// Generates a new MCM,IMSWM or IMSM document in the database
+        /// </summary>
+        /// <param name="documentDetails"></param>
+        /// <returns></returns>
+        public ImstamDocument GenerateNewExternalImsDocument(NewImsDetails details)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Generates a new MCM,IMSWM or IMSM document in the database and SharePoint
+        /// </summary>
+        /// <param name="documentDetails"></param>
+        /// <param name="sharePointContext"></param>
+        /// <returns></returns>
+        public ImstamDocument GenerateNewExternalImsDocument(NewImsDetails details, ClientContext sharePointContext)
+        {
+            throw new NotImplementedException();
+        }
+
     }
 }
