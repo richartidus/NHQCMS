@@ -33,26 +33,26 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         {
             var targetSubstructure = Ac322Document.TargetSubstructure;
 
-            UpdateStaticMetadata(EnumHelper.GetValueDisplayName<Ac322DocumentSubType>(Ac322Document.SubType),
+            SetMetadataProperty(EnumHelper.GetValueDisplayName<Ac322DocumentSubType>(Ac322Document.SubType),
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.Ac322DocumentType);
 
-            UpdateMetadataProperty(Revision,
+            SyncMetadataProperty(Revision,
                 revision => revision.DocumentNumberForRevision,
                 openXml => openXml.DocumentNumbers,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            UpdateMetadataProperty(targetSubstructure,
+            SyncMetadataProperty(targetSubstructure,
                 substructure => substructure.Name,
                 openXml => openXml.GroupIdentification,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            UpdateMetadataProperty(Ac322Document,
+            SyncMetadataProperty(Ac322Document,
                 ac322Document => ac322Document.Title,
                 openXml => openXml.DocumentSubject,
                 MetadataSourcePriority.PrioritiseDocumentProperty);
 
-            UpdateMetadataProperty(Ac322Document,
+            SyncMetadataProperty(Ac322Document,
                 ac322Document => string.Format("{0} {1}. {2}, {3}",
                     ac322Document.ActionOfficer.NatoRankTitle.Name, ac322Document.ActionOfficer.FirstName[0],
                     ac322Document.ActionOfficer.LastName, ac322Document.ActionOfficer.GetParticipatingEntity().Abbreviation),

@@ -44,22 +44,22 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
             var assignedClassification = Revision.Classification;
             var assignedReleasability = Revision.Releasability;
 
-            UpdateMetadataProperty(associatedDocument,
+            SyncMetadataProperty(associatedDocument,
                 document => document.Title,
                 openXml => openXml.Title,
                 MetadataSourcePriority.PrioritiseDocumentProperty);
 
-            UpdateMetadataProperty(assignedClassification,
+            SyncMetadataProperty(assignedClassification,
                 classification => classification.Name,
                 openXml => openXml.Classification,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            UpdateMetadataProperty(Revision,
+            SyncMetadataProperty(Revision,
                 revision => revision.ApprovedDate,
                 openXml => openXml.DocumentDate,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            UpdateMetadataProperty(assignedReleasability,
+            SyncMetadataProperty(assignedReleasability,
                 releasability => releasability.Name,
                 openXml => openXml.Releasability,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
@@ -82,7 +82,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// <param name="value">The value that the metadata property will be set to.</param>
         /// <param name="targetObject">The object to set the metadata property on.</param>
         /// <param name="targetProperty">The property of the target object to update with the value.</param>
-        protected void UpdateStaticMetadata<TTarget, TProperty>
+        protected void SetMetadataProperty<TTarget, TProperty>
             (TProperty value, TTarget targetObject, Expression<Func<TTarget, TProperty>> targetProperty)
         {
             var targetPropertyExpression = (MemberExpression)targetProperty.Body;
@@ -100,7 +100,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// <param name="cmsProperty">The CMS metadata property.</param>
         /// <param name="openXmlProperty">The metadata property within the OpenXML document.</param>
         /// <param name="sourcePriority">Whether to prioritise the CMS or OpenXML metadata.</param>
-        protected void UpdateMetadataProperty<TCmsModel, TProperty>(TCmsModel cmsModel, Expression<Func<TCmsModel, TProperty>> cmsProperty,
+        protected void SyncMetadataProperty<TCmsModel, TProperty>(TCmsModel cmsModel, Expression<Func<TCmsModel, TProperty>> cmsProperty,
             Func<TMetadataHandler, TProperty> openXmlProperty, MetadataSourcePriority sourcePriority)
             where TCmsModel : DataStoreEntityBase
         {

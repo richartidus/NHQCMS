@@ -29,27 +29,27 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
             var documentOriginator = Revision.Document.Originator;
             var meetingSubmittedTo = Revision.Meeting;
 
-            UpdateMetadataProperty(Revision,
+            SyncMetadataProperty(Revision,
                 revision => revision.DocumentNumberForRevision,
                 openXml => openXml.DocumentNumber,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            UpdateMetadataProperty(groupSubmittedTo,
+            SyncMetadataProperty(groupSubmittedTo,
                 group => group.DocumentPrefix,
                 openXml => openXml.Group,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            UpdateMetadataProperty(meetingSubmittedTo,
+            SyncMetadataProperty(meetingSubmittedTo,
                 meeting => meeting.Number,
                 openXml => openXml.Meeting,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            UpdateMetadataProperty(documentOriginator,
+            SyncMetadataProperty(documentOriginator,
                 originator => originator.Abbreviation,
                 openXml => openXml.Originator,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            UpdateMetadataProperty(Revision,
+            SyncMetadataProperty(Revision,
                 revision => revision.RevisionNumber,
                 openXml => openXml.Revision,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
