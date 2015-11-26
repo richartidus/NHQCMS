@@ -356,20 +356,20 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult NewAc322Document(NewAc322DocumentViewModel model)
         {
             var result = default(ActionResult);
-            AdditionalValidationChecks(model);
+            AdditionalImsValidationChecks(model);
 
             if (ModelState.IsValid)
             {
-                var details = CreateNewDocumentDetailsFromModel(model);
+                var details = CreateNewAc322DocumentDetailsFromModel(model);
 
                 var newDocument = default(Ac322Document);
                 if (model.CreateTemplate)
                 {
-                    newDocument = m_documentsService.GenerateNewAC322Document(details, GetSharePointContext());
+                    newDocument = m_documentsService.GenerateNewAc322Document(details, GetSharePointContext());
                 }
                 else
                 {
-                    newDocument = m_documentsService.CreateNewAC322Document(details);
+                    newDocument = m_documentsService.GenerateNewAc322Document(details);
                 }
 
                 //create the document and create redirect action
@@ -379,7 +379,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 result = GetNewDocumentPartial(new NewDocumentPartialViewRequest()
                 {
-                    DocumentTypeId = GetRepository<ImsDocumentType>().GetAc322ImsDocumentType().Id,
+                    DocumentTypeId = GetRepository<ImsDocumentType>().GetAc322DocumentType().Id,
                     GroupId = model.SourceSubstructureId
 
                 });
@@ -392,18 +392,31 @@ namespace Nato.Cms.App.Web.Controllers
         /// Creates object with the details of the new AC322 document that needs to be generated.
         /// </summary>
         /// <param name="model">View model to generate details from</param>
-        private NewAc322Details CreateNewDocumentDetailsFromModel(NewAc322DocumentViewModel model)
+        private NewAc322Details CreateNewAc322DocumentDetailsFromModel(NewAc322DocumentViewModel model)
         {
-            var details = new NewAc322Details
+            var details = CreateNewImsDetailsFromModel<NewAc322Details>(model);
+
+            details.TargetSubstructure = GetRepository<Group>().Get(model.TargetSubstructureId.Value);
+            details.SourceSubstructure = GetRepository<Group>().Get(model.SourceSubstructureId);
+            details.SubType = model.SubType.Value;
+            details.Community = GetRepository<Community>().Get(model.CommunityId.Value);
+            return details;
+        }
+
+        /// <summary>
+        /// Creates a new Ims details object of the specified type using the supplied model. Most properties will be populated.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        private T CreateNewImsDetailsFromModel<T>(NewImsDocumentViewModel model) where T : NewImsDetails, new()
+        {
+            var details = new T()
             {
                 Year = model.Year,
                 Classification = GetRepository<Classification>().Get(model.ClassificationId),
                 Releasability = DetermineReleasabilityFromViewModel(model),
                 Title = model.Title,
-                TargetSubstructure = GetRepository<Group>().Get(model.TargetSubstructureId.Value),
-                SourceSubstructure = GetRepository<Group>().Get(model.SourceSubstructureId),
-                SubType = model.SubType.Value,
-                Community = GetRepository<Community>().Get(model.CommunityId.Value),
                 ActionOfficer = GetRepository<User>().Get(model.ActionOfficerId.Value),
                 EndOfCommentOrSilence = GetEndTimeForSilenceFromModel(model),
                 ActionSheetRequired = model.ActionSheetRequired,
@@ -422,11 +435,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model to retrieve time from</param>
         /// <returns>The end time</returns>
         /// <remarks>Returns null if an end time for the silence is not required</remarks>
-        private DateTime? GetEndTimeForSilenceFromModel(NewAc322DocumentViewModel model)
+        private DateTime? GetEndTimeForSilenceFromModel(NewImsDocumentViewModel model)
         {
             DateTime? endOfSilence = null;
 
-            if (model.ActionType != Ac322ActionType.None)
+            if (model.ActionType != ImsDocumentActionType.None)
             {
                 var endDate = model.EndOfCommentOrSilence.Value;
                 var endTime = TimeSpan.Parse(model.Time);
@@ -441,14 +454,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// Makes additional checks against the model to ensure it is valid
         /// </summary>
         /// <param name="model">Model to check</param>
-        private void AdditionalValidationChecks(NewAc322DocumentViewModel model)
+        private void AdditionalImsValidationChecks(NewImsDocumentViewModel model)
         {
             ValidateActionTypeProperties(model);
         }
 
-        private void ValidateActionTypeProperties(NewAc322DocumentViewModel model)
+        private void ValidateActionTypeProperties(NewImsDocumentViewModel model)
         {
-            if (model.ActionType != Ac322ActionType.None)
+            if (model.ActionType != ImsDocumentActionType.None)
             {
                 if (model.EndOfCommentOrSilence == DateTime.MinValue)
                     AddErrorToModelState<NewAc322DocumentViewModel>(m => m.EndOfCommentOrSilence,
@@ -459,6 +472,47 @@ namespace Nato.Cms.App.Web.Controllers
                     AddErrorToModelState<NewAc322DocumentViewModel>(m => m.Time,
                         "End time for comment/Silence must be specified");
             }
+        }
+
+        /// <summary>
+        /// Creates a new IMSTAM document with the supplied view model
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult NewImstamDocument(NewImsDocumentViewModel model)
+        {
+            var result = default(ActionResult);
+            AdditionalImsValidationChecks(model);
+
+            if (ModelState.IsValid)
+            {
+                var details = CreateNewImsDetailsFromModel<NewImsDetails>(model);
+
+                var newDocument = default(ImstamDocument);
+                if (model.CreateTemplate)
+                {
+                    newDocument = m_documentsService.GenerateNewImstamDocument(details, GetSharePointContext());
+                }
+                else
+                {
+                    newDocument = m_documentsService.GenerateNewImstamDocument(details);
+                }
+
+                //create the document and create redirect action
+                result = RedirectToAction("Document", "Documents", new { id = newDocument.Id });
+            }
+            else
+            {
+                result = GetNewDocumentPartial(new NewDocumentPartialViewRequest()
+                {
+                    DocumentTypeId = GetRepository<ImsDocumentType>().GetImstamDocumentType().Id,
+                });
+            }
+
+            return result;
+
         }
 
         /// <summary>
@@ -587,6 +641,23 @@ namespace Nato.Cms.App.Web.Controllers
 
             result.Success = true;
             result.Values = newDocumentNumber;
+
+            return Json(result);
+        }
+
+        /// <summary>
+        /// Returns document number for a new AC/322 document
+        /// </summary>
+        /// <param name="request">Request data</param>
+        /// <returns>New number</returns>
+        public JsonResult GetNewImstamNumber(int year)
+        {
+            var result = new JsonContainer();
+
+            var numberGenerator = new ImstamDocumentNumberGenerator(UnitOfWork) { Year = year };
+
+            result.Success = true;
+            result.Values = numberGenerator.GetNumber();
 
             return Json(result);
         }
