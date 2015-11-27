@@ -54,6 +54,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers
                 case "AC/322":
                     mapper = new Ac322DocumentMetadataMapper(sharePointFile);
                     break;
+                case "NHQC3S":
+                    mapper = new Nhqc3sDocumentMetadataMapper(sharePointFile);
+                    break;
                 default:
                     throw new NotImplementedException(string.Format(
                         "A SharePoint metadata mapper for document type '{0}' is not implemented.", type.Name));
