@@ -193,12 +193,12 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TestRelatedDocumentAc322()
         {
             var baseAc322Document = new Ac322Document(DateTime.UtcNow.Year, 1,
-               Ac322DocumentSubType.Document, new Community("Test Community", "TCOM", 0), new NhqGroup(), new User(44),
+               Ac322DocumentSubType.Document, new Community("Test Community", "TCOM", 0), new NhqGroup(1, "Test Group"), new User(44),
                "FF", new Nation("Test Nation", 2), new ImsDocumentType("Type"));
 
-            var ac322Document = new Ac322Document(DateTime.UtcNow.Year,2,
-                Ac322DocumentSubType.Document, new Community("Test Community","TCOM", 0), new NhqGroup(), new User(44),
-                "FF", new Nation("Test Nation",2),new ImsDocumentType("Type"), 0, baseAc322Document);
+            var ac322Document = new Ac322Document(DateTime.UtcNow.Year, 2,
+                Ac322DocumentSubType.Document, new Community("Test Community", "TCOM", 0), new NhqGroup(1, "Test Group"), new User(44),
+                "FF", new Nation("Test Nation", 2), new ImsDocumentType("Type"), 0, baseAc322Document);
             Assert.AreEqual(baseAc322Document, ac322Document.RelatedDocument);
         }
 
@@ -209,7 +209,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TestBaseDocumentAc322()
         {
             var baseAc322Document = new Ac322Document(DateTime.UtcNow.Year, 1,
-               Ac322DocumentSubType.Document, new Community("Test Community", "TCOM", 0), new NhqGroup(), new User(44),
+               Ac322DocumentSubType.Document, new Community("Test Community", "TCOM", 0), new NhqGroup(1, "Test Group"), new User(44),
                "FF", new Nation("Test Nation", 2), new ImsDocumentType("Type"));
 
             Assert.IsNull(baseAc322Document.RelatedDocument);
@@ -276,18 +276,18 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             //TDL-SD-1428-P516-GBR-M13-R0
             var publishedChangeProposal = SetUpNewChangeProposalToBeUnderTest("TDL-SD-1428-P516-GBR-M13-R1");
-            AddPublishedRevisionToDocument(publishedChangeProposal,0);
+            AddPublishedRevisionToDocument(publishedChangeProposal, 0);
             AddPublishedRevisionToDocument(publishedChangeProposal, DateTime.Now.AddMinutes(5));
 
             //TDL-GBR-M13-IP01-Test Document
             var publishedInformationPaper = SetUpNewInformationPaperToBeUnderTest("TDL-GBR-M13-IP01-R1-Test Document");
-            AddPublishedRevisionToDocument(publishedInformationPaper,0);
-            AddPublishedRevisionToDocument(publishedInformationPaper,DateTime.Now.AddMinutes(5));
+            AddPublishedRevisionToDocument(publishedInformationPaper, 0);
+            AddPublishedRevisionToDocument(publishedInformationPaper, DateTime.Now.AddMinutes(5));
 
             //TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13
-            var publishedCommentSheet = SetUpNewCommentSheetToBeUnderTest("TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13-R1"); 
-            AddPublishedRevisionToDocument(publishedCommentSheet,0);
-            AddPublishedRevisionToDocument(publishedCommentSheet,DateTime.Now.AddMinutes(5));           
+            var publishedCommentSheet = SetUpNewCommentSheetToBeUnderTest("TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13-R1");
+            AddPublishedRevisionToDocument(publishedCommentSheet, 0);
+            AddPublishedRevisionToDocument(publishedCommentSheet, DateTime.Now.AddMinutes(5));
         }
 
     }
