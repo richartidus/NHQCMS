@@ -638,7 +638,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var repository = GetRepository<Ac322Document>();
             repository.Save(ac322Document);
 
-            var paperCreator = new Ac322DocumentCreator(sharePointContext, ac322Document, m_imsHeaderLogoService, details.ImsHeaderLogo);
             return ac322Document;
         }
 

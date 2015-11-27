@@ -86,7 +86,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         private void PopulateImsHeaderLogos()
         {
-            var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322ImsDocumentType();
+            var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322DocumentType();
             var imsHeaderLogos = m_imsHeaderLogoService.GetImsHeaderLogosForDocumentType(ac322DocumentType);
 
             m_viewModelBeingBuilt.ImsHeaderLogos = new SelectList(imsHeaderLogos, "Id", "DisplayName");

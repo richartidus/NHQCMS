@@ -48,18 +48,5 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         [Required]
         [DisplayName("Panel")]
         public int? TargetSubstructureId { get; set; }
-
-        /// <summary>
-        /// The database ID of the IMS header logo to use on the document.
-        /// </summary>
-        [Required]
-        [DisplayName("Header Logo")]
-        public int ImsHeaderLogoId { get; set; }
-
-        /// <summary>
-        /// Select list of IMS header logos. Used during AC/322 generation.
-        /// </summary>
-        public SelectList ImsHeaderLogos { get; set; }
-
     }
 }

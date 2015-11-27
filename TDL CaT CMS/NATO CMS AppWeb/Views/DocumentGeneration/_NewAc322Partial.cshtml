@@ -41,15 +41,14 @@
     </div>
 
     Html.RenderPartial("_ImsCommonPropertiesMetadata", Model);
-        </div>
-    </div>
     
     <div class="form-group">
         @Html.LabelFor(model => model.ImsHeaderLogoId, new { @class = "col-sm-5 control-label" })
         <div class="col-sm-7">
             @Html.DropDownListFor(model => model.ImsHeaderLogoId, Model.ImsHeaderLogos, string.Empty, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.ImsHeaderLogoId)
-
+        </div>
+    </div>
     <div class="form-group">
         <label class="col-sm-5 control-label">Document Number</label>
         <div class="col-sm-7">
@@ -73,7 +72,6 @@
             <button type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create AC/322 Document</button>
         </div>
     </div>
-
 }
 
 <script type="text/javascript">

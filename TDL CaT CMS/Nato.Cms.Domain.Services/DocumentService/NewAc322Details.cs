@@ -27,9 +27,5 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// The Community that owns this document
         /// </summary>
         public Community Community { get; set; }
-        /// <summary>
-        /// The IMS header logo to use in a generated AC/322 document.
-        /// </summary>
-        public ImsHeaderLogo ImsHeaderLogo { get; set; }
     }
 }
