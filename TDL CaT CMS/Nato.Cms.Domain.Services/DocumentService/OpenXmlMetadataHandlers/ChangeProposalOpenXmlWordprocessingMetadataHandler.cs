@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         public DateTime? NatoEffectiveDate
         {
             get { return string.IsNullOrWhiteSpace(ServerProperties["NatoEffectiveDate"]) ? (DateTime?)null : DateTime.Parse(ServerProperties["NatoEffectiveDate"]); }
-            set { ServerProperties["NatoEffectiveDate"] = value != null ? ((DateTime)value).ToString("u") : string.Empty; }
+            set { ServerProperties["NatoEffectiveDate"] = value != null ? ((DateTime)value).ToString("s") + "Z" : string.Empty; }
         }
 
         /// <summary>
