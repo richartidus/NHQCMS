@@ -70,9 +70,38 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
                 case "IMSTAM":
                     result = NewImstamDocument();
                     break;
+                case "NHQC3S":
+                    result = NewNhqc3sDocumentViewModel();
+                    break;
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Creates a new view configuration for creating a new NHQC3S document
+        /// </summary>
+        /// <returns></returns>
+        private ViewConfiguration NewNhqc3sDocumentViewModel()
+        {
+            return new ViewConfiguration()
+            {
+                ViewName = "_NewNhqc3sDocumentPartial",
+                Model = GetNewNhqc3sDocumentViewModel(),
+                Permission = Permission.CreateDgwmDocument
+            };
+        }
+
+        /// <summary>
+        /// Gets the model for the new NHQC3S document view
+        /// </summary>
+        /// <returns></returns>
+        private NewNhqc3sDocumentViewModel GetNewNhqc3sDocumentViewModel()
+        {
+            var viewModelFactory = new NewNhqc3sDocumentViewModelFactory(m_unitOfWork,
+               m_currentUser);
+
+            return viewModelFactory.Build();
         }
 
         /// <summary>
