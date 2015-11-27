@@ -391,7 +391,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnModel = default(DgwmWorkflowProcessViewModel);
             var workflowProcess = GetWorkflowProcess(id);
-            workflowProcess.ProgressWorkflow();
             var documentWorkflowFactory = DocumentWorkflowFactory.GetDocumentWorkflow(GetSharePointContext(), UnitOfWork,
                 Logger, workflowProcess.Workflow.Document);
             var transaction = GetRepository<DgwmWorkflow>().BeginTransaction();
@@ -400,7 +399,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 documentWorkflowFactory.Publish();
                 GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
-                transaction.Commit();
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);
                 returnModel.Message = new ProcessViewModelMessage(MessageType.Success,"Successfully published document.");
                 NotifyReviewerAndOriginator(workflowProcess.Workflow);
@@ -408,7 +406,6 @@ namespace Nato.Cms.App.Web.Controllers
             catch (Exception ex)
             {
                 var errorReference = Logger.LogUnhandledException(ex);
-                transaction.Rollback();
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);
                 returnModel.Message = new ProcessViewModelMessage(MessageType.Error, string.Format(
                     "Error publishing document. Please contact your system administrator. Error Reference - {0}"
