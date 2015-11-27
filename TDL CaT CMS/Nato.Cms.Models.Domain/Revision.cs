@@ -151,6 +151,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Set to Under Review
+        /// </summary>
+        public void SetToUnderReview()
+        {
+            Status = RevisionStatus.UnderReview;
+        }
+
+        /// <summary>
         /// Attaches a file to the revision
         /// </summary>
         /// <param name="file">File to be attached</param>

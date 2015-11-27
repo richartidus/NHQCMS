@@ -125,7 +125,15 @@ namespace Nato.Cms.App.Web.Models.Converters
             var currentViewLine = process.GetCurrentViewLine();
             if (currentViewLine != null)
             {
-             isActive = currentViewLine.ReviewerId == user.Id;   
+             isActive = currentViewLine.ReviewerId == user.Id;
+                if (process.Workflow.State == DgwmWorkflowState.iHubPublishing && isActive == false)
+                {
+                    var iHubUsers = m_unitOfWork.GetRepository<CmsGlobalRole>()
+                        .Get(m => m.Role == GlobalRole.iHubPublishing)
+                        .Select(m => m_unitOfWork.GetRepository<User>().Get(m.UserId.Value));
+                    isActive = iHubUsers.Any(m => m.Id == user.Id);
+                }
+        
             }
             return isActive;
         }

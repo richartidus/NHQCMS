@@ -1,48 +1,69 @@
+@using Nato.Cms.App.Web.Models
 @using Nato.Cms.Models.Domain.Enums
 @model Nato.Cms.App.Web.Models.DgwmWorkflowProcessViewModel
 @{
     ViewBag.Title = "Document Review Workflow";
 }
-
-
+<div id="Manage">
 <h2>@ViewBag.Title</h2>
-@using (Html.BeginForm("Start", "DocumentReview", FormMethod.Post, new { @id = "manageWorkflowForm" }))
+@using (Html.BeginForm("Start", "DocumentReview", FormMethod.Post, new {@id = "manageWorkflowForm"}))
 {
     @Html.AntiForgeryToken()
     @Html.HiddenFor(m => m.WorkFlowId)
     <table class="table table-responsive table-bordered sortable-table">
         <thead>
-            <tr>
-                <td><b>Review Position</b></td>
-                <td><b>Reviewer</b></td>
-                <td><b>Current Status</b></td>
-                <td><b>Comment</b></td>
-            </tr>
+        <tr>
+            <td><b>Review Position</b></td>
+            <td><b>Reviewer</b></td>
+            <td><b>Current Status</b></td>
+            <td><b>Comment</b></td>
+        </tr>
         </thead>
         <tbody>
-            @if (Model.IsEditing)
-            {
-                @Html.EditorFor(m => m.ReviewLines)
-            }
-            else
-            {
-                @Html.DisplayFor(m => m.ReviewLines)
-            }
+        @if (Model.IsEditing)
+        {
+            @Html.EditorFor(m => m.ReviewLines)
+        }
+        else
+        {
+            @Html.DisplayFor(m => m.ReviewLines)
+        }
         </tbody>
     </table>
+
 }
-
-
-<div class="alert alert-info" role="alert">
+    <div class="alert alert-info" role="alert">
     Current State: <b>@Html.DisplayFor(m => Model.State)</b><br />
-    @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
-    {<p>
-        You are
-        the current
-        reviewer.
-    </p>
+        @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
+        {<p>
+             You are
+             the current
+             reviewer.
+         </p>
+        }
+    </div>
+@{
+    var message = TempData["Message"] as ProcessViewModelMessage;  
+}
+    @if (message != null)
+    {
+        switch (message.MessageType)
+        {
+            case MessageType.Error:
+                <div class="alert alert-danger" role="alert">
+                    <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+                    @message.Content
+                </div>
+                break;
+            case MessageType.Success:
+                <div class="alert alert-success" role="alert">
+                    <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+                    @message.Content
+                </div>
+                break;
+        }
+
     }
-</div>
 
 @Html.ActionLink("Document Details", "Document", "Documents", new { id = Model.DocumentId }, new { @class = "btn btn-primary" })
 @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
@@ -68,10 +89,17 @@
                         <label for="reviewChoice" class="control-label col-sm-4">Review Decision:</label>
                         <div class="col-sm-8">
                             @{
-                                var dropDownListOptions = new List<DgwmWorkflowReviewLineState>()
-                                        {
-                                            DgwmWorkflowReviewLineState.Approved,
-                                        };
+                                var dropDownListOptions = new List<DgwmWorkflowReviewLineState>();
+                                  
+                                if (Model.State != DgwmWorkflowState.iHubPublishing)
+                                {
+                                    dropDownListOptions.Add(DgwmWorkflowReviewLineState.Approved);
+                                }
+                            
+                                if (Model.State == DgwmWorkflowState.iHubPublishing)
+                                {
+                                    dropDownListOptions.Add(DgwmWorkflowReviewLineState.Published);
+                                }
 
                                 if (Model.ReturnReviewers.Any())
                                 {
@@ -105,6 +133,7 @@
     </div>
 </div>
 
+</div>
 <div class="modal fade" id="addComment">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -122,7 +151,6 @@
         </div><!-- /.modal-content -->
     </div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
-
 <script>
 
     (function () {
@@ -159,7 +187,7 @@
                 url: '@Url.Action("Vote","DocumentReview")',
                 data: data,
                 success: function () {
-                    location.reload();
+                    window.location.reload();
                 }
             });
 
