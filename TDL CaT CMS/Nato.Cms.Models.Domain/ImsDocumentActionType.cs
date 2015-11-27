@@ -5,7 +5,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Action type required for the AC/322 document
     /// </summary>
-    public enum Ac322ActionType
+    public enum ImsDocumentActionType
     {
         None=0,
         [Display(Name = "Under Silence")]

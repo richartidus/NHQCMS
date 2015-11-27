@@ -24,6 +24,14 @@
             </div>
 
             <div class="form-group">
+                @Html.LabelFor(model => model.FullName, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.TextBoxFor(model => model.FullName, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.FullName)
+                </div>
+            </div>
+
+            <div class="form-group">
                 @Html.LabelFor(model => model.ParentId, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
                     @Html.DropDownListFor(model => model.ParentId, new SelectList(ViewBag.ParentSelection, "Id", "Name"), string.Empty, new { @class = "form-control" })

@@ -74,9 +74,38 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
                 case "AC/322":
                     result = NewAc322Document();
                     break;
+                case "IMSTAM":
+                    result = NewImstamDocument();
+                    break;
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Creates view configuration for an IMSTAM document
+        /// </summary>
+        /// <returns></returns>
+        private ViewConfiguration NewImstamDocument()
+        {
+            return new ViewConfiguration()
+            {
+                ViewName = "_NewImstamPartial",
+                Model = GetNewImsDocumentViewModel(),
+                Permission = Permission.CreateDgwmDocument
+            };
+        }
+
+        /// <summary>
+        /// Gets view model for use in new Ims document views
+        /// </summary>
+        /// <returns></returns>
+        private NewImsDocumentViewModel GetNewImsDocumentViewModel()
+        {
+            var viewModelFactory = new NewImsDocumentViewModelFactoryBase<NewImsDocumentViewModel>(m_unitOfWork,
+                m_currentUser);
+
+            return viewModelFactory.Build();
         }
 
         /// <summary>

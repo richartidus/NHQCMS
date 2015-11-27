@@ -89,21 +89,33 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// </summary>
         public void ProgressWorkflow()
         {
+
             var currentLine = GetCurrentViewLine();
-            if (currentLine != null)
+            if (currentLine.ReviewerType != DgwmReviewerType.IHubPublishing)
             {
                 var nextLine = Workflow.ReviewerLines.FirstOrDefault(rl => rl.Order > currentLine.Order
-                                 && rl.ReviewerId != null);
+                                                                           && rl.ReviewerId != null);
                 if (nextLine != null)
                 {
                     ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
                     AssignActiveReviewer(nextLine.Id);
                 }
-                else  // No more approvers exist
+                else
                 {
-                    ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
-                   CloseWorkflow();
+                    var iHubPublishing =
+                        Workflow.ReviewerLines.FirstOrDefault(rl => rl.ReviewerType == DgwmReviewerType.IHubPublishing);
+                    if (iHubPublishing != null)
+                    {
+                        ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
+                        AssignActiveReviewer(iHubPublishing.Id);
+                        ChangeState(DgwmWorkflowState.iHubPublishing);
+                    }
                 }
+            }
+            else
+            {
+                ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
+                ChangeState(DgwmWorkflowState.Closed);
             }
         }
 
@@ -121,6 +133,10 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
                 {
                     ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Rejected);
                     AssignActiveReviewer(lineToReturnTo.Id);
+                    if (Workflow.State == DgwmWorkflowState.iHubPublishing)
+                    {
+                        Workflow.State = DgwmWorkflowState.UnderReview;
+                    }
                 }
                 else
                 {
