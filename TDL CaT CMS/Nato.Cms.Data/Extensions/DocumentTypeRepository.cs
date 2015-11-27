@@ -1,8 +1,4 @@
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 
@@ -57,6 +53,11 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// Name of the IMSTAM document type in the database
         /// </summary>
         private const string IMSTAM_DOCUMENT = "IMSTAM";
+
+        /// <summary>
+        /// Name of the NHQC3S document type in the database
+        /// </summary>
+        private const string NHQC3S_DOCUMENT = "NHQC3S";
 
         /// <summary>
         /// Name of the IMSWM document type in the database
@@ -158,6 +159,17 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         }
 
         /// <summary>
+        /// Returns the document type for NHQC3S documents
+        /// </summary>
+        /// <param name="repository">Repository this extension method will extend</param>
+        /// <returns>The document type</returns>
+        public static ImsDocumentType GetNhqc3sDocumentType(
+            this GenericRepository<ImsDocumentType> repository)
+        {
+            return repository.Get(type => type.Name == NHQC3S_DOCUMENT).FirstOrDefault();
+        }
+
+        /// <summary>
         /// Returns the document type for IMSM documents
         /// </summary>
         /// <param name="repository">Repository this extension method will extend</param>
@@ -178,6 +190,5 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         {
             return repository.Get(type => type.Name == MCM_DOCUMENT).FirstOrDefault();
         }
-
     }
 }

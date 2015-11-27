@@ -807,6 +807,55 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             return contentTypeId;
         }
+        
+        /// <summary>
+        /// Generates a new NHQC3S document in the database
+        /// </summary>
+        /// <param name="details">Details of the new document to be generated</param>
+        /// <returns>New NHQC3S document</returns>
+        public Nhqc3sDocument GenerateNewNhqc3sDocument(NewNhqc3sDetails details)
+        {
+            var documentNumberGenerator = new Nhqc3sDocumentNumberGenerator(m_unitOfWork)
+            {
+                Year = details.Year,
+                Branch = details.Branch
+            };
 
+            var nhqc3SDocumentType = GetRepository<ImsDocumentType>().GetNhqc3sDocumentType();
+
+            var documentNumber = documentNumberGenerator.GetNumber();
+            var sequenceNumber = documentNumberGenerator.GetNextSequenceNumber();
+            var nhqc3sGroup = GetNhqc3sGroup();
+
+            var nhqc3sDocument = new Nhqc3sDocument(details.Branch,sequenceNumber, details.Year, nhqc3sGroup, details.DocumentCreator,
+                documentNumber, details.DocumentCreator.GetParticipatingEntity(), nhqc3SDocumentType)
+            {
+                Title = details.Title,
+                ActionOfficer = details.ActionOfficer,
+                EndOfCommentOrSilence = details.EndOfCommentOrSilence,
+                FrenchTranslationRequired = details.FrenchTranslationRequired,
+                Remarks = details.Remarks,
+                Addressee = details.Addressee,
+                ActionType = details.ActionType,
+                ActionSheetRequired = details.ActionSheetRequired
+            };
+
+            nhqc3sDocument.NewRevision(details.Classification, details.Releasability);
+            var repository = GetRepository<Nhqc3sDocument>();
+            repository.Save(nhqc3sDocument);
+
+            return nhqc3sDocument;
+        }
+
+        /// <summary>
+        /// Generates a new NHQC3S document in the database and SharePoint
+        /// </summary>
+        /// <param name="details">Details of the document to be generated</param>
+        /// <param name="sharePointContext">Context with SharePoint to upload file to</param>
+        /// <returns>Newly generated document</returns>
+        public Nhqc3sDocument GenerateNewNhqc3sDocument(NewNhqc3sDetails details, ClientContext sharePointContext)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

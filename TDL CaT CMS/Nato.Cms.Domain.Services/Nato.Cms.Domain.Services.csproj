@@ -72,6 +72,8 @@
     <Compile Include="DocumentService\NewExternalImsDocumentType.cs" />
     <Compile Include="DocumentService\NewImsDetails.cs" />
     <Compile Include="DocumentService\NewImstamDetails.cs" />
+    <Compile Include="DocumentService\NewNhqc3sDetails.cs" />
+    <Compile Include="DocumentService\Nhqc3sDocumentNumberGenerator.cs" />
     <Compile Include="DocumentService\PaperNumberGenerator.cs" />
     <Compile Include="DocumentService\DocumentRevisioner.cs" />
     <Compile Include="DocumentService\DocumentSharePointConnector.cs" />
