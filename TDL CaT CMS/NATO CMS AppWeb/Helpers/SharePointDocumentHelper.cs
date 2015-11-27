@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Helpers
         {
             var returnValue = false;
             var documentLoader = new DocumentLoader(m_sharePointContext, m_unitOfWork, logger);
-            var latestRevision = m_document.GetLatestRevision();
+            var latestRevision = m_document.GetLatestCreatedRevision();
             try
             {
                 if(latestRevision != null)
