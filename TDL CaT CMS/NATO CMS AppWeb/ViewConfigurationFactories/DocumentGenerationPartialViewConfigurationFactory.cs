@@ -1,11 +1,14 @@
+using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
+using DocumentType = Nato.Cms.Models.Domain.DocumentType;
 
 namespace Nato.Cms.App.Web.ViewConfigurationFactories
 {
@@ -72,6 +75,14 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
                     break;
                 case "NHQC3S":
                     result = NewNhqc3sDocumentViewModel();
+                case "IMSWM":
+                    result = NewExternalImsDocument(NewExternalImsDocumentType.IMSWM);
+                    break;
+                case "IMSM":
+                    result = NewExternalImsDocument(NewExternalImsDocumentType.IMSM);
+                    break;
+                case "MCM":
+                    result = NewExternalImsDocument(NewExternalImsDocumentType.MCM);
                     break;
             }
 
@@ -103,6 +114,38 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
 
             return viewModelFactory.Build();
         }
+
+        
+        /// <summary>
+        /// Creates a view configuration for creating a new IMS document of one of the following types: IMSWM,IMSM or MCM
+        /// </summary>
+        /// <param name="newDocumentType"></param>
+        /// <returns></returns>
+        private ViewConfiguration NewExternalImsDocument(NewExternalImsDocumentType newDocumentType)
+        {
+            return new ViewConfiguration()
+            {
+                ViewName = "_NewExternalImsDocumentPartial",
+                Model = GetExternalImsDocumentViewModel(newDocumentType),
+                Permission = Permission.CreateDgwmDocument
+            };
+        }
+
+        /// <summary>
+        /// Gets a populated external Ims document view model
+        /// </summary>
+        /// <returns>View model</returns>
+        private NewExternalImsDocumentViewModel GetExternalImsDocumentViewModel(NewExternalImsDocumentType newDocumentType)
+        {
+            var viewModelFactory = new NewImsDocumentViewModelFactoryBase<NewExternalImsDocumentViewModel>(m_unitOfWork,
+                m_currentUser);
+
+            var viewModel = viewModelFactory.Build();
+            viewModel.NewDocumentType = newDocumentType;
+
+            return viewModel;
+        }
+
 
         /// <summary>
         /// Creates view configuration for an IMSTAM document
