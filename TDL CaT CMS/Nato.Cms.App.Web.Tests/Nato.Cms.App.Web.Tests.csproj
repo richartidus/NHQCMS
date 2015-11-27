@@ -144,6 +144,7 @@
     <Compile Include="MeetingDates_Tests.cs" />
     <Compile Include="CollaborationController_Tests.cs" />
     <Compile Include="LogoController_Tests.cs" />
+    <Compile Include="SubmissionsController_Tests.cs" />
     <Compile Include="UserController_Tests.cs" />
     <Compile Include="VotingControllerTests.cs" />
     <Compile Include="NatoBodyController_Tests.cs" />
