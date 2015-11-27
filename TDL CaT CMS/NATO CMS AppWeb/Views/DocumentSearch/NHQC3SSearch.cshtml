@@ -24,7 +24,7 @@
             {
                 <tr>
                     <td>
-                        @document.DocumentNumber
+                        @Html.ActionLink(document.DocumentNumber, "Document", "Documents", new { id = document.Id }, null)
                     </td>
                     <td>
                         @document.Title
