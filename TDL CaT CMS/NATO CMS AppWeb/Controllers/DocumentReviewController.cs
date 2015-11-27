@@ -311,7 +311,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (!defaultActiveReviewerId.HasValue)
             {
                 //Validation to guarantee at least two users are selected
-                viewModel = ConvertToProcessViewModel(domainModel, true, true);
+                viewModel = ConvertToProcessViewModel(domainModel, true, false);
                 ModelState.AddModelError("No Reviewers", "Please select an additional reviewer to allow review process.");
                 returnResult = View("ConfirmReviewLines", viewModel);
             }
@@ -329,7 +329,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     transaction.Rollback();
                     Logger.Log(ex.Message, LogEntry.LogType.Error);
-                    viewModel = ConvertToProcessViewModel(domainModel, true, true);
+                    viewModel = ConvertToProcessViewModel(domainModel, true, false);
                     returnResult = View("ConfirmReviewLines", viewModel);
                 }
             }
