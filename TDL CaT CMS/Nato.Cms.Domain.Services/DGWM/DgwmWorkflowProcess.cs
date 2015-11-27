@@ -125,10 +125,10 @@ namespace Nato.Cms.Domain.Services.DGWM
         public void ProgressWorkflow()
         {
             var currentLine = GetCurrentViewLine();
-            if (currentLine != null)
+            if (currentLine.ReviewerType != DgwmReviewerType.IHubPublishing)
             {
                 var nextLine = Workflow.ReviewerLines.FirstOrDefault(rl => rl.Order > currentLine.Order
-                                 && rl.ReviewerId != null);
+                                                                           && rl.ReviewerId != null);
                 if (nextLine != null)
                 {
                     ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
@@ -136,9 +136,20 @@ namespace Nato.Cms.Domain.Services.DGWM
                 }
                 else
                 {
-                    ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
-                    CloseWorkflow();
+                    var iHubPublishing =
+                        Workflow.ReviewerLines.FirstOrDefault(rl => rl.ReviewerType == DgwmReviewerType.IHubPublishing);
+                    if (iHubPublishing != null)
+                    {
+                        ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
+                        AssignActiveReviewer(iHubPublishing.Id);
+                        ChangeState(DgwmWorkflowState.iHubPublishing);
+                    }
                 }
+            }
+            else
+            {
+                ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
+                ChangeState(DgwmWorkflowState.Closed);
             }
         }
 
