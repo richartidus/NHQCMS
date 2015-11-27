@@ -48,5 +48,21 @@ namespace Nato.Cms.App.Web.Controllers
            
             return view;
         }
+
+        /// <summary>
+        /// Shows all the documents that are under Draft for that particular user 
+        /// </summary>
+        /// <returns>View, with all the documents in a model</returns>
+        public ActionResult DraftSubmissions()
+        {
+            var currentUser =  GetCurrentUser().CmsUser;
+            var draftSubmissions = GetRepository<ImsDocument>().Get()
+                // Return any IMS Document where any revision is in Draft or under review
+                .Where(ims => ims.Revisions.Where(r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.UnderReview).Any())
+                // Filter where the ImsDocument was created by the user performing the query
+                .Where(ims => ims.OriginatingUser.Email == currentUser.Email);
+
+            return View(draftSubmissions);
+        }
     }
 }
