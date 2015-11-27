@@ -61,6 +61,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers
                 case "IMSWM":
                     mapper = new ImswmDocumentMetadataMapper(sharePointFile);
                     break;
+                case "IMSM":
+                    mapper = new ImsmDocumentMetadataMapper(sharePointFile);
+                    break;
                 default:
                     throw new NotImplementedException(string.Format(
                         "A SharePoint metadata mapper for document type '{0}' is not implemented.", type.Name));
