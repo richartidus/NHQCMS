@@ -71,7 +71,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         public DateTime DocumentDate
         {
             get { return DateTime.Parse(ServerProperties["DocumentDate"]); }
-            set { ServerProperties["DocumentDate"] = value.ToString("u"); }
+            set { ServerProperties["DocumentDate"] = value.ToString("s") + "Z"; }
         }
 
         /// <summary>
