@@ -105,6 +105,7 @@
     <Compile Include="ImsHeaderLogoService\IImsHeaderLogoService.cs" />
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoImageException.cs" />
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoFileSystemService.cs" />
+    <Compile Include="ImsHeaderLogoService\NotUniqueException.cs" />
     <Compile Include="PermissionService\Documents\BaseDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\CapabilityTeamDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\DocumentPermissionServiceFactory.cs" />

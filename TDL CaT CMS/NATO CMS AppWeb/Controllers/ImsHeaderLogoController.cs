@@ -103,6 +103,11 @@ namespace Nato.Cms.App.Web.Controllers
                 AddErrorToModelState<ImsHeaderLogoViewModel>(
                     viewModel => viewModel.HeaderLogoFile, exceptionThrown.Message);
             }
+            else if (exceptionThrown is NotUniqueException)
+            {
+                AddErrorToModelState<ImsHeaderLogoViewModel>(
+                    viewModel => viewModel.DisplayName, "The display name is not unique.");
+            }
             //Don't handle ModelStateException. Errors are already added for ModelState by MVC.
             else if(!(exceptionThrown is ModelStateException))
             {

@@ -89,6 +89,8 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
             {
                 try
                 {
+                    EnsureUniqueDisplayName(headerLogo.DisplayName);
+
                     var processedLogoImage = ProcessImageStream(imageFile);
                     var logoPath = StoreLogoImageFile(processedLogoImage);
 
@@ -102,6 +104,19 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
                     transaction.Rollback();
                     throw;
                 }
+            }
+        }
+
+        /// <summary>
+        /// Ensures that the display name of a new IMS header logo is unique.
+        /// </summary>
+        /// <param name="newDisplayName">The name to ensure is unique.</param>
+        /// <exception cref="NotUniqueException">Thrown if the display name is already in use.</exception>
+        private void EnsureUniqueDisplayName(string newDisplayName)
+        {
+            if (m_imsHeaderLogoRepository.Get().Any(logo => logo.DisplayName == newDisplayName))
+            {
+                throw new NotUniqueException("DisplayName", newDisplayName);
             }
         }
 
