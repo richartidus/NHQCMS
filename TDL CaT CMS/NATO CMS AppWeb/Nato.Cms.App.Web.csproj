@@ -957,6 +957,7 @@
     <Content Include="Views\Shared\DisplayTemplates\SuggestedVotingItemsViewModel.cshtml" />
     <Content Include="Views\Home\MyCollaborations.cshtml" />
     <Content Include="Views\DocumentReview\_AddComment.cshtml" />
+    <Content Include="Views\Submissions\DraftSubmissions.cshtml" />
     <Content Include="Views\DocumentGeneration\_ImsCommonPropertiesMetadata.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewImstamPartial.cshtml" />
     <Content Include="Views\Documents\StandardImsDocument.cshtml" />
