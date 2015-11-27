@@ -52,6 +52,18 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                 openXml => openXml.DocumentSubject,
                 MetadataSourcePriority.PrioritiseDocumentProperty);
 
+            SetMetadataPropertyIfNull("Note by the Secretary",
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.SignatureHeader);
+
+            SetMetadataPropertyIfNull("English",
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.OriginalLanguage);
+
+            SetMetadataPropertyIfNull("Insert signature here...",
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.SignatureBlock);
+
             SetActionOfficerMetadata();
         }
 

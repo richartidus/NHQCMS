@@ -91,6 +91,27 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         }
 
         /// <summary>
+        /// Updates a metadata property with the passed value only if it is currently null.
+        /// </summary>
+        /// <typeparam name="TTarget">The type of the object being updated with the passed value.</typeparam>
+        /// <typeparam name="TProperty">The type of the value being updated.</typeparam>
+        /// <param name="value">The value that the metadata property will be set to.</param>
+        /// <param name="targetObject">The object to set the metadata property on.</param>
+        /// <param name="targetProperty">The property of the target object to update with the value.</param>
+        protected void SetMetadataPropertyIfNull<TTarget, TProperty>
+            (TProperty value, TTarget targetObject, Expression<Func<TTarget, TProperty>> targetProperty)
+        {
+            var targetPropertyExpression = (MemberExpression)targetProperty.Body;
+            var targetPropertyInfo = (PropertyInfo)targetPropertyExpression.Member;
+            var targetPropertyValue = (TProperty)targetPropertyInfo.GetValue(targetObject);
+
+            if (targetPropertyValue == null)
+            {
+                targetPropertyInfo.SetValue(targetObject, value);
+            }
+        }
+
+        /// <summary>
         /// Updates metadata properties with values from each other.
         /// </summary>
         /// <typeparam name="TCmsModel">The type of model containing the CMS metadata property.</typeparam>
