@@ -21,22 +21,42 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// </summary>
     public class DocumentsService
     {
+        /// <summary>
+        /// Data store this service will use
+        /// </summary>
         private readonly UnitOfWork m_unitOfWork;
-        private DocumentModel m_documentModel;
-        private readonly CollaborationMailSender m_collaborationMailSender;
-        private ILogger m_logger;
-        private INotificationService m_notificationService;
 
+        /// <summary>
+        /// Document model service is currently working on
+        /// </summary>
+        private DocumentModel m_documentModel;
+
+        /// <summary>
+        /// Collaboration mail sender to be used to communicate with users about a collaboration
+        /// </summary>
+        private readonly CollaborationMailSender m_collaborationMailSender;
+
+        /// <summary>
+        /// Logger used by the service
+        /// </summary>
+        private readonly ILogger m_logger;
+
+        /// <summary>
+        /// Service for documents
+        /// </summary>
+        /// <param name="unitOfWork">Data store this service will use</param>
+        /// <param name="notificationService">Notification service this service will use</param>
+        /// <param name="logger">Logger this service will use</param>
         public DocumentsService(UnitOfWork unitOfWork, INotificationService notificationService, ILogger logger)
         {
             m_collaborationMailSender = new CollaborationMailSender(notificationService);
             m_unitOfWork = unitOfWork;
             m_logger = logger;
-            m_notificationService = notificationService;
+
         }
 
         /// <summary>
-        /// Generates a new document model
+        /// Generates a new information paper
         /// </summary>
         /// <param name="document">Details of the document to create</param>
         public int GenerateNewInformationPaper(DocumentModel newDocumentDetails, ClientContext sharePointContext)
@@ -47,6 +67,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return GenerateNewPaper(informationPaperType, newDocumentDetails, sharePointContext, InformationPaperContentType.CONTENT_TYPE_ID);
         }
 
+        /// <summary>
+        /// Builds domain model for paper
+        /// </summary>
+        /// <param name="paperType">Type of paper to build</param>
+        /// <returns>New paper</returns>
         private Paper BuildDomainModel(PaperDocumentType paperType)
         {
 
@@ -75,7 +100,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return paperNumberGenerator.GetNumber();
         }
 
-
+        /// <summary>
+        /// Creates a new working paper and document in SharePoint
+        /// </summary>
+        /// <param name="newDocumentDetails">Details of the new paper</param>
+        /// <param name="sharePointContext">SharePoint context to use when generating document in SharePoint</param>
+        /// <returns>Id of the new Paper</returns>
         public int GenerateNewWorkingPaper(DocumentModel newDocumentDetails, ClientContext sharePointContext)
         {
             var workingPaperType =
@@ -83,6 +113,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return GenerateNewPaper(workingPaperType, newDocumentDetails, sharePointContext, WorkingPaperContentType.CONTENT_TYPE_ID);
         }
 
+        /// <summary>
+        /// Creates a new working paper
+        /// </summary>
+        /// <param name="newDocumentDetails">Details of the document</param>
+        /// <returns>Id of the new paper created</returns>
+        /// <remarks>No SharePoint document is created</remarks>
         public int CreateNewWorkingPaper(DocumentModel newDocumentDetails)
         {
             m_documentModel = newDocumentDetails;
@@ -94,6 +130,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return paper.Id;
         }
 
+        /// <summary>
+        /// Create a new information paper
+        /// </summary>
+        /// <param name="newDocumentDetails">Details of the new information paper</param>
+        /// <returns>Id of the new document</returns>
+        /// <remarks>No document is produce in SharePoint</remarks>
         public int CreateNewInformationPaper(DocumentModel newDocumentDetails)
         {
             m_documentModel = newDocumentDetails;
@@ -105,6 +147,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return paper.Id;
         }
 
+        /// <summary>
+        /// Generates a new Paper document of the specified type using the details supplied. Will also generate a document in SharePoint
+        /// </summary>
+        /// <param name="type">Type of paper to generate</param>
+        /// <param name="newDocumentDetails">Details of new document</param>
+        /// <param name="sharePointContext">SharePoint context to use when generating a document</param>
+        /// <param name="contentTypeId">SharePoint Content type</param>
+        /// <returns></returns>
         private int GenerateNewPaper(PaperDocumentType type, DocumentModel newDocumentDetails,
             ClientContext sharePointContext, string contentTypeId)
         {
@@ -206,7 +256,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return changeProposal;
         }
 
-
+        /// <summary>
+        /// Get a repository of the specified type
+        /// </summary>
+        /// <typeparam name="TEntity">Type of entity</typeparam>
+        /// <returns></returns>
         private GenericRepository<TEntity> GetRepository<TEntity>() where TEntity : DataStoreEntityBase
         {
             return m_unitOfWork.GetRepository<TEntity>();
@@ -518,39 +572,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Generates a new AC322 document from the details provided
         /// </summary>
         /// <param name="details">Details of the new document</param>
-        public Ac322Document GenerateNewAC322Document(NewAc322Details details, ClientContext sharePointContext)
+        public Ac322Document GenerateNewAc322Document(NewAc322Details details, ClientContext sharePointContext)
         {
-            var documentNumberGenerator = new Ac322DocumentNumberGenerator(m_unitOfWork)
-            {
-                Caveat = details.Community,
-                DocumentType = details.SubType,
-                TargetSubStructure = details.TargetSubstructure,
-                Year = details.Year
-            };
-
-            var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322ImsDocumentType();
-
-            var documentNumber = documentNumberGenerator.GetNumber();
-            var sequenceNumber = documentNumberGenerator.GetNextSequenceNumber();
-
-            var ac322Document = new Ac322Document(details.Year, sequenceNumber, details.SubType, details.Community,
-                details.TargetSubstructure, details.DocumentCreator,
-                documentNumber, details.DocumentCreator.GetParticipatingEntity(), ac322DocumentType)
-            {
-                Title = details.Title,
-                SourceSubstructure = details.SourceSubstructure,
-                ActionOfficer = details.ActionOfficer,
-                EndOfCommentOrSilence = details.EndOfCommentOrSilence,
-                FrenchTranslationRequired = details.FrenchTranslationRequired,
-                Remarks = details.Remarks,
-                Addressee = details.Addressee,
-                ActionType = details.ActionType,
-                ActionSheetRequired = details.ActionSheetRequired
-            };
-
-            ac322Document.NewRevision(details.Classification, details.Releasability);
-            var repository = GetRepository<Ac322Document>();
-            repository.Save(ac322Document);
+            var ac322Document = GenerateNewAc322Document(details);
 
             var revision = ac322Document.GetUnpublishedRevision();
             var fileType = GetRepository<FileType>().GetDocx();
@@ -569,7 +593,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return ac322Document;
         }
 
-        public Ac322Document CreateNewAC322Document(NewAc322Details details)
+        /// <summary>
+        /// Creates a new AC322 document using the details provided
+        /// </summary>
+        /// <param name="details">Details of the new document</param>
+        /// <returns>New AC322 document</returns>
+        public Ac322Document GenerateNewAc322Document(NewAc322Details details)
         {
             var documentNumberGenerator = new Ac322DocumentNumberGenerator(m_unitOfWork)
             {
@@ -579,7 +608,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 Year = details.Year
             };
 
-            var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322ImsDocumentType();
+            var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322DocumentType();
 
             var documentNumber = documentNumberGenerator.GetNumber();
             var sequenceNumber = documentNumberGenerator.GetNextSequenceNumber();
@@ -604,6 +633,66 @@ namespace Nato.Cms.Domain.Services.DocumentService
             repository.Save(ac322Document);
 
             return ac322Document;
+        }
+
+        /// <summary>
+        /// Generates a new IMSTAM document in the database
+        /// </summary>
+        /// <param name="documentDetails">Details of the IMS document to be generated</param>
+        /// <returns>New IMSTAM document</returns>
+        public ImstamDocument GenerateNewImstamDocument(NewImsDetails details)
+        {
+            var documentNumberGenerator = new ImstamDocumentNumberGenerator(m_unitOfWork)
+            {
+                Year = details.Year
+            };
+
+            var imstamDocumentType = GetRepository<ImsDocumentType>().GetImstamDocumentType();
+
+            var documentNumber = documentNumberGenerator.GetNumber();
+            var sequenceNumber = documentNumberGenerator.GetNextSequenceNumber();
+            var nhqc3sGroup = GetNhqc3sGroup();
+
+            var imstamDocument = new ImstamDocument(sequenceNumber, details.Year, nhqc3sGroup, details.DocumentCreator,
+                documentNumber, details.DocumentCreator.GetParticipatingEntity(), imstamDocumentType)
+            {
+                Title = details.Title,
+                ActionOfficer = details.ActionOfficer,
+                EndOfCommentOrSilence = details.EndOfCommentOrSilence,
+                FrenchTranslationRequired = details.FrenchTranslationRequired,
+                Remarks = details.Remarks,
+                Addressee = details.Addressee,
+                ActionType = details.ActionType,
+                ActionSheetRequired = details.ActionSheetRequired
+            };
+
+            imstamDocument.NewRevision(details.Classification, details.Releasability);
+            var repository = GetRepository<ImstamDocument>();
+            repository.Save(imstamDocument);
+
+            return imstamDocument;
+        }
+
+        /// <summary>
+        /// Retrieves the NHQC3S group
+        /// </summary>
+        /// <returns></returns>
+        private Models.Domain.Group GetNhqc3sGroup()
+        {
+            var groupRepository = GetRepository<Models.Domain.Group>();
+            var nhqc3sGroup = groupRepository.GetNhqc3s();
+            return nhqc3sGroup;
+        }
+
+        /// <summary>
+        /// Generates a new IMSTAM document in the database and SharePoint
+        /// </summary>
+        /// <param name="documentDetails"></param>
+        /// <param name="sharePointContext"></param>
+        /// <returns></returns>
+        public ImstamDocument GenerateNewImstamDocument(NewImsDetails details, ClientContext sharePointContext)
+        {
+            throw new NotImplementedException();
         }
     }
 }
