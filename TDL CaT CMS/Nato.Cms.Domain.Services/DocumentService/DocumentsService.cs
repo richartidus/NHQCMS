@@ -12,7 +12,6 @@ using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
-using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 using User = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
@@ -41,7 +40,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Service to use when working with IMS header logos.
         /// </summary>
         private readonly IImsHeaderLogoService m_imsHeaderLogoService;
-        
+
         /// <summary>
         /// Logger used by the service
         /// </summary>
@@ -588,7 +587,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
             revision.AttachFile(file);
 
-            var paperCreator = new BaseDocumentCreator(sharePointContext, Ac322ContentType.CONTENT_TYPE_ID, ac322Document);
+            var paperCreator = new Ac322DocumentCreator(sharePointContext, ac322Document, m_imsHeaderLogoService, details.ImsHeaderLogo);
             var result = new GenerateDocumentResult(file, paperCreator.GenerateDocumentStream());
 
             GetRepository<Ac322Document>().Save(ac322Document);
