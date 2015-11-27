@@ -724,8 +724,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Creates the correct IMS document from the details provided
         /// </summary>
-        /// <param name="details"></param>
-        /// <returns></returns>
+        /// <param name="details">Details of the document</param>
+        /// <returns>New IMS document</returns>
         private ImsDocument CreateExternalDocumentFromDetails(NewExternalImsDocumentDetails details)
         {
             var imsDocument = default(ImsDocument);
@@ -755,10 +755,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Generates a new MCM,IMSWM or IMSM document in the database and SharePoint
         /// </summary>
-        /// <param name="documentDetails"></param>
-        /// <param name="sharePointContext"></param>
-        /// <returns></returns>
-        public ImstamDocument GenerateNewExternalImsDocument(NewExternalImsDocumentDetails details, ClientContext sharePointContext)
+        /// <param name="documentDetails">Details of the document</param>
+        /// <param name="sharePointContext">SharePoint context to use in store document to SharePoint</param>
+        /// <returns>New Ims document</returns>
+        public ImsDocument GenerateNewExternalImsDocument(NewExternalImsDocumentDetails details, ClientContext sharePointContext)
         {
             throw new NotImplementedException();
         }
