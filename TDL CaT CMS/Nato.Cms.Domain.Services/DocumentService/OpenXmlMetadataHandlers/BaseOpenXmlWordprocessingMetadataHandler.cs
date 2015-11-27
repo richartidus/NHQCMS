@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// </remarks>
         public string Title
         {
-            get { return m_wordprocessingDocument.PackageProperties.Title; }
+            get { return m_wordprocessingDocument.PackageProperties.Title.GetWhitespaceAsNull(); }
             set { m_wordprocessingDocument.PackageProperties.Title = value; }
         }
 

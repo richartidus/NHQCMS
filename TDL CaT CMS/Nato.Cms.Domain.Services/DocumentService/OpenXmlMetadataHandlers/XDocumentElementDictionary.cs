@@ -31,7 +31,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// <returns>Value of the requested element.</returns>
         public string this[string elementName]
         {
-            get { return m_serverPropertiesXDocument.GetElementValue(elementName); }
+            get { return m_serverPropertiesXDocument.GetElementValue(elementName).GetWhitespaceAsNull(); }
             set
             {
                 m_serverPropertiesXDocument.SetElementValue(elementName, value);
