@@ -8,6 +8,7 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
 using Nato.Cms.Models.Domain;
 using SharePointFile = Microsoft.SharePoint.Client.File;
@@ -77,10 +78,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             using (var wordprocessingDocument = WordprocessingDocument.Open(templateStream, true))
             {
-                var openXmlMetadataHandler = OpenXmlWordprocessingMetadataHandlerFactory
-                    .GetHandlerForDocumentType(m_document, wordprocessingDocument);
-                openXmlMetadataHandler.Title = m_document.Title;
-                openXmlMetadataHandler.SetServerProperties(GetBaseProperties());
+                var metadataSyncFactory = new MetadataSyncFactory(m_document.GetUnpublishedRevision(),
+                    wordprocessingDocument);
+                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                metadataSync.Sync();
 
                 wordprocessingDocument.ChangeDocumentType(WordprocessingDocumentType.Document);
                 wordprocessingDocument.MainDocumentPart.Document.Save();
