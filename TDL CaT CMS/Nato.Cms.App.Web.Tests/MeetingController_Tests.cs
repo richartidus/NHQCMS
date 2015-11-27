@@ -75,6 +75,11 @@ namespace Nato.Cms.App.Web.Tests
             mockCommunityRepository.Setup(c => c.Get(It.IsAny<bool>()))
                 .Returns(communities);
 
+            var mockGroup = new Mock<GenericRepository<Group>>();
+            mockGroup.Setup(s => s.Get(It.IsAny<int>()))
+                .Returns(new CapabilityTeam("some cap team group"));
+
+            MockRepositoryFacade.RegisterMockRepository(mockGroup.Object);
             MockRepositoryFacade.RegisterMockRepository(mockMeetingRepo.Object);
             MockRepositoryFacade.RegisterMockRepository(mockReleasability.Object);
             MockRepositoryFacade.RegisterMockRepository(mockVotingPeriod.Object);
@@ -202,7 +207,7 @@ namespace Nato.Cms.App.Web.Tests
         public void IndexAction_Test()
         {
             var controller = new MeetingController(MockObject.Get<ILogger>(), MockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
-            var view = controller.Index(1) as ViewResult;
+            var view = controller.Index(0) as ViewResult;
 
             Assert.IsNotNull(view);
             var model = view.Model as MeetingIndexViewModel;
