@@ -126,12 +126,15 @@
     <Compile Include="ImsDocument.cs" />
     <Compile Include="ImsDocumentType.cs" />
     <Compile Include="ImsHeaderLogo.cs" />
+    <Compile Include="ImsmDocument.cs" />
     <Compile Include="ImstamDocument.cs" />
+    <Compile Include="ImswmDocument.cs" />
     <Compile Include="Interfaces\IMovementRecordDLCPWriter.cs" />
     <Compile Include="Interfaces\IMovementRecordSubmissionWriter.cs" />
     <Compile Include="AgendaReleasability.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="McmDocument.cs" />
     <Compile Include="MeetingManagement\BoldItem.cs" />
     <Compile Include="Nhqc3sDocument.cs" />
     <Compile Include="NhqGroup.cs" />
