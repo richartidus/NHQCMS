@@ -157,7 +157,7 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.IsTrue(isModelEmpty);
             Assert.AreEqual(viewModel.GroupId, m_SampleGroup.Id);
-            Assert.AreEqual(8, viewModel.Number);
+            Assert.AreEqual(1, viewModel.Number);
         }
 
         /// <summary>
@@ -207,7 +207,7 @@ namespace Nato.Cms.App.Web.Tests
         public void IndexAction_Test()
         {
             var controller = new MeetingController(MockObject.Get<ILogger>(), MockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
-            var view = controller.Index(0) as ViewResult;
+            var view = controller.Index(1) as ViewResult;
 
             Assert.IsNotNull(view);
             var model = view.Model as MeetingIndexViewModel;

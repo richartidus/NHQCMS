@@ -90,6 +90,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             var groupRepo = new Mock<GenericRepository<CapabilityTeam>>();
 
             groupRepo.Setup(r => r.Get(sampleGroup.Id)).Returns(sampleGroup);
+            groupRepo.Setup(r => r.Get(false)).Returns(new List<CapabilityTeam> { sampleGroup });
+
 
             return groupRepo;
         }
