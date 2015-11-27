@@ -56,15 +56,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             if (DocumentUnderReview(documentWithDraft))
             {
                 var workflowProcess = GetActiveWorkflowProcessForDocument(documentWithDraft);
-                if (workflowProcess.Workflow.State != DgwmWorkflowState.iHubPublishing)
-                {
-                    canViewDraft = workflowProcess.Workflow.ReviewerLines.Any(l => l.ReviewerId == User.CmsUser.Id);
-                }
-                else
-                {
-                    canViewDraft = UserIsIniHub();
-                }
-
+                canViewDraft = workflowProcess.Workflow.ReviewerLines.Any(l => l.ReviewerId == User.CmsUser.Id) || UserIsIniHub();
             }
             else
             {
@@ -117,8 +109,12 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                 var workflowProcess = GetActiveWorkflowProcessForDocument(documentWithDraft);
                 if (workflowProcess.Workflow.State != DgwmWorkflowState.iHubPublishing)
                 {
-                    var currentReviewer = workflowProcess.GetCurrentViewLine().Reviewer;
-                    canEdit = currentReviewer.Equals(User.CmsUser);
+                    var currentReviewLine = workflowProcess.GetCurrentViewLine();
+                    if (currentReviewLine != null)
+                    {
+                        var currentReviewer = currentReviewLine.Reviewer;
+                        canEdit = currentReviewer.Equals(User.CmsUser);
+                    }
                 }
                 else
                 {
