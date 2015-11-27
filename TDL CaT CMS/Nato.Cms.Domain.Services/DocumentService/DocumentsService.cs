@@ -742,7 +742,22 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Newly generated document</returns>
         public Nhqc3sDocument GenerateNewNhqc3sDocument(NewNhqc3sDetails details, ClientContext sharePointContext)
         {
-            throw new NotImplementedException();
+            var nhqc3sDocument = GenerateNewNhqc3sDocument(details);
+
+            var revision = nhqc3sDocument.GetUnpublishedRevision();
+            var fileType = GetRepository<FileType>().GetDocx();
+
+            var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
+            revision.AttachFile(file);
+
+            var paperCreator = new BaseDocumentCreator(sharePointContext, Nhqc3sDocumentContentType.CONTENT_TYPE_ID, nhqc3sDocument);
+
+            GetRepository<Nhqc3sDocument>().Save(nhqc3sDocument);
+
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+            sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateDocumentStream(), GetRepository<FileType>().GetDocx());
+
+            return nhqc3sDocument;
         }
 
     }
