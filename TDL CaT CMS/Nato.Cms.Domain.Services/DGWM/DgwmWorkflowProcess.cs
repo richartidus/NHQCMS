@@ -167,6 +167,7 @@ namespace Nato.Cms.Domain.Services.DGWM
                 {
                     ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Rejected);
                     AssignActiveReviewer(lineToReturnTo.Id);
+                    ChangeState(DgwmWorkflowState.UnderReview);
                 }
                 else
                 {

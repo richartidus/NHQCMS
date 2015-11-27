@@ -331,21 +331,37 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void NotifyReviewerAndOriginator(DgwmWorkflow workflow)
         {
-            var originatorUserID = workflow.GetOriginatorUser();
+            var workflowFromDb = GetRepository<DgwmWorkflow>().Get(workflow.Id);
+            var originatorUserID = workflowFromDb.GetOriginatorUser();
             var originatorUser = GetRepository<User>().Get(originatorUserID.Value);
+            var document = GetRepository<Document>().Get(workflowFromDb.Document.Id);
             if (workflow.State != DgwmWorkflowState.Closed)
             {
-                SendEmailAndNotification(string.Format("New activity on the workflow review for document {0}", workflow.Document.DocumentNumber), originatorUser, workflow);
+                SendEmailAndNotification(string.Format("New activity on the workflow review for document {0}", document.DocumentNumber), originatorUser, workflowFromDb);
 
-                var currentReviewerID = workflow.GetCurrentReviewer();
-                var currentReviewer = GetRepository<User>().Get(currentReviewerID.Value);
-                SendEmailAndNotification(String.Format("Document {0} is ready for your approval", workflow.Document.DocumentNumber), currentReviewer, workflow);
+                var currentReviewer = workflowFromDb.GetCurrentReviewer();
+                if (currentReviewer != null)
+                {
+                    var currentReviewerFromRepo = GetRepository<User>().Get(currentReviewer.Value);
+                    SendEmailAndNotification(
+                        String.Format("Document {0} is ready for your approval", document.DocumentNumber),
+                        currentReviewerFromRepo, workflowFromDb);
+                }
+                else
+                {
+                    var iHubUsers = GetRepository<CmsGlobalRole>()
+                .Get(m => m.Role == GlobalRole.iHubPublishing)
+                .Select(r => GetRepository<User>().Get(r.UserId.Value));
+                    foreach (var user in iHubUsers)
+                    {
+                        SendEmailAndNotification(string.Format("Document {0} is ready for your approval.", document.DocumentNumber), originatorUser, workflowFromDb);
+                    }
+                }
             }
             else
             {
-                var document = workflow.Document;
                 SendEmailAndNotification(string.Format("The review workflow has finished and is now closed for document {0}", document.DocumentNumber),
-                    originatorUser, workflow);
+                    originatorUser, workflowFromDb);
             }
         }
 
