@@ -800,20 +800,4 @@ namespace Nato.Cms.App.Web.Controllers
             return details;
         }
     }
-
-
-        /// <summary>
-        /// Creates object containing details of the new external ims document
-        /// </summary>
-        /// <param name="model">Model to generate</param>
-        /// <returns>New document details</returns>
-        private NewExternalImsDocumentDetails CreateNewExternalImsDocumentDetails(NewExternalImsDocumentViewModel model)
-        {
-            var details = CreateNewImsDetailsFromModel<NewExternalImsDocumentDetails>(model);
-            details.NewDocumentType = model.NewDocumentType;
-            details.DocumentNumber = model.DocumentNumber;
-
-            return details;
-        }
-    }
 }

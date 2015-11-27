@@ -75,6 +75,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
                     break;
                 case "NHQC3S":
                     result = NewNhqc3sDocumentViewModel();
+                    break;
                 case "IMSWM":
                     result = NewExternalImsDocument(NewExternalImsDocumentType.IMSWM);
                     break;
