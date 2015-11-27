@@ -417,7 +417,7 @@ namespace Nato.Cms.App.Web.Controllers
         public void Vote(DgwmWorkflowProcessViewModel viewModel)
         {
             var returnModel = default(DgwmWorkflowProcessViewModel);
-            var domainModel = ConvertToDomainProcessModel(viewModel);
+            var domainModel = ConvertToDgwmWorkflowProcess(viewModel);
 
             if (domainModel.Workflow.State == DgwmWorkflowState.UnderReview || domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing)
             {
