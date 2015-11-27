@@ -140,6 +140,17 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Add an error to the model state against the specified property
+        /// </summary>
+        /// <param name="property">Property with error</param>
+        /// <param name="message">Validation message for property</param>
+        protected void AddErrorToModelState<T,TDataType>(Expression<Func<T,TDataType>> property, string message)
+        {
+            var fieldName = GetFieldName(property);
+            ModelState.AddModelError(fieldName, message);
+        }
+
+        /// <summary>
         /// Gets the field name of a property.
         /// Taken from: http://stackoverflow.com/questions/14159200/how-to-get-a-string-representation-of-a-property-name-of-a-model-in-mvc3
         /// </summary>
