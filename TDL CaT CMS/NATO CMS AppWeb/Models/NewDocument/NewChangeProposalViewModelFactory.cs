@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// Capability team the change proposal is for
         /// </summary>
-        public CapabilityTeam CapabilityTeam { get; set; }
+        public Group Group { get; set; }
 
         /// <summary>
         /// Factory that builds a new change proposal view model
@@ -36,7 +36,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             var capabilityTeamViewModelFactory =
                 new NewCapabilityTeamDocumentViewModelFactory<NewChangeProposalViewModel>(m_unitOfWork, m_currentUser)
                 {
-                    CapabilityTeam = CapabilityTeam
+                    CapabilityTeam = Group
                 };
 
             var viewModel = capabilityTeamViewModelFactory.Build();
@@ -55,7 +55,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private SelectList GetConfigurationItemsSelectList()
         {
             var configurationItems = GetRepository<ConfigurationItem>()
-                .Get(configurationItem => configurationItem.Group.Id == CapabilityTeam.Id);
+                .Get(configurationItem => configurationItem.Group.Id == Group.Id);
 
             var configurationItemsList = new SelectList(
                 configurationItems.OrderBy(configurationItem => configurationItem.Name),

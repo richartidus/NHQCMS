@@ -24,7 +24,7 @@ else
         <ul>
             <li><a href="@Url.Action("Participants", "Group", new {id = Model.GroupId})">Authorised Users</a></li>
             <li><a href="@Url.Action("Index", "DocumentGeneration")#group=@Model.GroupId">Create Document</a></li>
-            <li><a href="@Url.Action("Search", "DocumentSearch", new { groupId = Model.GroupId })">Documents</a></li>
+            <li><a href="@Url.Action("NHQC3SSearch", "DocumentSearch", new { id = Model.GroupId })">Documents</a></li>
             <li><a href="@Url.Action("MeetingList", "Submissions", new { id = Model.GroupId })">Meetings</a></li>
         </ul>
 

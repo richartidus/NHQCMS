@@ -449,7 +449,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     GetRepository<Meeting>().Save(meetingToUpdate);
                     SaveReleasability(model);
-                    if (meetingToUpdate.Status == MeetingStatus.Planned)
+                    if (meetingToUpdate.Status == MeetingStatus.Planned || !(meetingToUpdate.Group is CapabilityTeam))
                         view = PrepareUpdateActionSuccessRedirect(model);
                     else
                         view = ChangeVotingDates(model);

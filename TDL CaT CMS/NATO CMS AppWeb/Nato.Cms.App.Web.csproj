@@ -960,6 +960,7 @@
     <Content Include="Views\DocumentGeneration\_NewImstamPartial.cshtml" />
     <Content Include="Views\Documents\StandardImsDocument.cshtml" />
     <Content Include="Views\Navigation\_NHQC3SSideBar.cshtml" />
+    <Content Include="Views\DocumentSearch\NHQC3SSearch.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

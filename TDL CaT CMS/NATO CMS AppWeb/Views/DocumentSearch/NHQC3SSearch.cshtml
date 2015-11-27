@@ -1,0 +1,70 @@
+@model IEnumerable<Nato.Cms.Models.Domain.ImsDocument>
+
+@{
+    ViewBag.Title = "Document Search";
+}
+
+<h2>@ViewBag.Title</h2>
+<hr />
+
+
+        @if (Model.Any())
+        {
+            <table id="documents" class="table table-condensed dataTables_filter">
+                <thead>
+                    <tr>
+                        <th>Document Number</th>
+                        <th>Title</th>
+                        <th>Date</th>
+                        <th>Silence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var document in Model)
+                    {
+                        <tr>
+                            <td>
+                                @document.DocumentNumber
+                            </td>
+                            <td>
+                                @document.Title
+                            </td>
+                            <td>
+                                @document.GetLatestRevision().ApprovedDate.Value.ToShortDateString()
+                            </td>
+                            <td>
+                                @if (document.EndOfCommentOrSilence != null)
+                                {
+                                    @document.EndOfCommentOrSilence.Value.ToShortDateString()
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <i>No Documents exist.</i>
+        }
+
+
+
+<script>
+    $(document).ready(function () {
+        $('#documents').DataTable({
+            "paging": false,
+            "ordering": true,
+            "info": false,
+            "search": true
+        });
+    });
+</script>
+
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}

@@ -591,7 +591,7 @@ namespace Nato.Cms.App.Web.Controllers
         private ActionResult GetNewDocumentPartial(NewDocumentPartialViewRequest request)
         {
             var documentType = GetRepository<DocumentType>().Get(request.DocumentTypeId);
-            var capabilityTeam = GetRepository<CapabilityTeam>().Get(request.GroupId);
+            var capabilityTeam = GetRepository<Group>().Get(request.GroupId);
             var viewConfigurator = new DocumentGenerationPartialViewConfigurationFactory(UnitOfWork,
                 GetCurrentUser());
             var viewConfigutation = viewConfigurator.GetDocumentGenerationPartialViewConfiguration(documentType,
