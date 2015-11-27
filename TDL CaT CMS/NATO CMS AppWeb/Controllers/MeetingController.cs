@@ -438,7 +438,7 @@ namespace Nato.Cms.App.Web.Controllers
                     if (model.Start.Date != meetingToUpdate.Start.Date)
                     {
                         ResetVotableDocumentsEndDates(model, meetingDates);
-                        if (meetingToUpdate.Status == MeetingStatus.Open)
+                        if (meetingToUpdate.Group is CapabilityTeam && meetingToUpdate.Status == MeetingStatus.Open)
                             ResetVotingPeriod(model, meetingDates);
                     }
 
