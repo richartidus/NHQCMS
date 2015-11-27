@@ -331,17 +331,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void NotifyReviewerAndOriginator(DgwmWorkflow workflow)
         {
-            // Get the originator of the document
-            // Get the current reviewer of the document
-            // Send email to the originator stating that the workflow has new activity
-            // Send an email to the current reviewer that they are now reviewing the document
             var originatorUserID = workflow.GetOriginatorUser();
             var originatorUser = GetRepository<User>().Get(originatorUserID.Value);
-            SendEmailAndNotification("New activity on document workflow", originatorUser, workflow);
+            if (workflow.State != DgwmWorkflowState.Closed)
+            {
+                SendEmailAndNotification(string.Format("New activity on the workflow review for document {0}", workflow.Document.DocumentNumber), originatorUser, workflow);
 
-            var currentReviewerID = workflow.GetCurrentReviewer();
-            var currentReviewer = GetRepository<User>().Get(currentReviewerID.Value);
-            SendEmailAndNotification("A document is ready for your approval", currentReviewer,workflow);
+                var currentReviewerID = workflow.GetCurrentReviewer();
+                var currentReviewer = GetRepository<User>().Get(currentReviewerID.Value);
+                SendEmailAndNotification(String.Format("Document {0} is ready for your approval", workflow.Document.DocumentNumber), currentReviewer, workflow);
+            }
+            else
+            {
+                var document = workflow.Document;
+                SendEmailAndNotification(string.Format("The review workflow has finished and is now closed for document {0}", document.DocumentNumber),
+                    originatorUser, workflow);
+            }
         }
 
 
@@ -382,6 +387,7 @@ namespace Nato.Cms.App.Web.Controllers
                 transaction.Commit();
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);
                 returnModel.Message = new ProcessViewModelMessage(MessageType.Success,"Successfully published document.");
+                NotifyReviewerAndOriginator(workflowProcess.Workflow);
             }
             catch (Exception ex)
             {
@@ -439,18 +445,6 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             case "Approved":
                                 returnModel = Approve(domainModel);
-                                if (domainModel.Workflow.State != DgwmWorkflowState.Closed)
-                                {
-                                    NotifyReviewerAndOriginator(domainModel.Workflow);
-                                }
-                                else
-                                {
-                                    var originatorUserId = domainModel.Workflow.GetOriginatorUser();
-                                    var originatoruser = GetRepository<User>().Get(originatorUserId.Value);
-                                    SendEmailAndNotification("The review workflow has finished and is now closed", 
-                                        originatoruser,domainModel.Workflow);
-
-                                }
                                 break;
 
                             case "Rejected":
@@ -480,21 +474,21 @@ namespace Nato.Cms.App.Web.Controllers
         private DgwmWorkflowProcessViewModel Approve(DgwmWorkflowProcess domainModel)
         {
             var repo = GetRepository<DgwmWorkflow>();
-            var transaction = repo.BeginTransaction();
+
             var returnModel = default(DgwmWorkflowProcessViewModel);
             try
-            {
+            {         
                 domainModel.ProgressWorkflow();
                 repo.Save(domainModel.Workflow);
-                transaction.Commit();
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);
                 returnModel.Message = new ProcessViewModelMessage(MessageType.Success,
                     "Successfully approved.");
+                NotifyReviewerAndOriginator(domainModel.Workflow);
+           
             }
             catch (Exception ex)
             {
                 var errorReference = Logger.LogUnhandledException(ex);
-                transaction.Rollback();
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);
                 returnModel.Message = new ProcessViewModelMessage(MessageType.Error, string.Format(
                     "Error publishing document. Please contact your system administrator. Error Reference - {0}"
@@ -513,7 +507,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var repo = GetRepository<DgwmWorkflow>();
             var returnModel = default(DgwmWorkflowProcessViewModel);
-            var transaction = repo.BeginTransaction();
             if (reviewLineId.HasValue)
             {
                 var reviewLine = domainModel.Workflow.ReviewerLines.FirstOrDefault(rl => rl.Id == reviewLineId.Value);
@@ -523,14 +516,13 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         domainModel.RegressWorkflow(reviewLineId.Value);
                         GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
-                        transaction.Commit();
                         returnModel = ConvertToProcessViewModel(domainModel, false, false);
                         returnModel.Message = new ProcessViewModelMessage(MessageType.Success, "Successfully rejected.");
+                        NotifyReviewerAndOriginator(domainModel.Workflow);
                     }
                     catch (Exception ex)
                     {
                         var errorReference = Logger.LogUnhandledException(ex);
-                        transaction.Rollback();
                         returnModel = ConvertToProcessViewModel(domainModel, false, false);
                         returnModel.Message = new ProcessViewModelMessage(MessageType.Error, string.Format(
                      "Error publishing document. Please contact your system administrator. Error Reference - {0}", 
