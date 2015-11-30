@@ -27,7 +27,7 @@
     </td>
     <td>
 
-        @if (Model.ReviewerType == DgwmReviewerType.Originator)
+        @if (Model.ReviewerType == DgwmReviewerType.Originator || !Model.EditReviewer)
         {
             @Html.HiddenFor(m => m.ReviewerID)
             @Html.DisplayFor(m => m.ReviewerName)
