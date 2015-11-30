@@ -123,10 +123,18 @@
     </div>
 
     <div class="form-group">
-        @Html.LabelFor(model => model.Remarks, new { @class = "col-sm-1 control-label" })
+        @Html.LabelFor(model => model.Remarks, new {@class = "col-sm-1 control-label"})
         <div class="col-sm-7">
-            @Html.TextAreaFor(model => model.Remarks, new { @class = "form-control" })
+            @Html.TextAreaFor(model => model.Remarks, new {@class = "form-control"})
             @Html.ValidationMessageFor(model => model.Remarks)
+        </div>
+    </div>
+    
+     <div class="form-group">
+        @Html.LabelFor(model => model.ImsHeaderLogoId, new { @class = "col-sm-1 control-label" })
+        <div class="col-sm-7">
+            @Html.DropDownListFor(model => model.ImsHeaderLogoId, Model.ImsHeaderLogos, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ImsHeaderLogoId)
         </div>
     </div>
 
