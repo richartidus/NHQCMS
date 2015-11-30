@@ -3,6 +3,7 @@ using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
@@ -33,12 +34,18 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         private readonly SystemUser m_currentUser;
 
         /// <summary>
+        /// Service for accessing IMS header logos.
+        /// </summary>
+        private readonly IImsHeaderLogoService m_imsHeaderLogoService;
+
+        /// <summary>
         /// Responsible for building the view that will be returned to generate a document
         /// </summary>
-        public DocumentGenerationPartialViewConfigurationFactory(UnitOfWork unitOfWork, SystemUser currentUser)
+        public DocumentGenerationPartialViewConfigurationFactory(UnitOfWork unitOfWork, SystemUser currentUser, IImsHeaderLogoService imsHeaderLogoService)
         {
             m_unitOfWork = unitOfWork;
             m_currentUser = currentUser;
+            m_imsHeaderLogoService = imsHeaderLogoService;
         }
 
         /// <summary>
@@ -209,7 +216,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <returns>New view model</returns>
         private NewAc322DocumentViewModel GetNewAc322DocumentviewModel()
         {
-            var viewModelFactory = new NewAc322DocumentViewModelFactory(m_unitOfWork, m_currentUser)
+            var viewModelFactory = new NewAc322DocumentViewModelFactory(m_unitOfWork, m_currentUser, m_imsHeaderLogoService)
             {
                 SourceGroup = m_Group
             };

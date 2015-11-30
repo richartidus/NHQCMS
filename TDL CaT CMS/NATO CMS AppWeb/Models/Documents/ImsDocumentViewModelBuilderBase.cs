@@ -1,5 +1,6 @@
 using System.Linq;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.Domain.Services.DGWM;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Enums;

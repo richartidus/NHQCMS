@@ -1,3 +1,4 @@
+using Nato.Cms.Domain.Services.DGWM;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -24,6 +25,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         protected override void AddAdditionalConcretePropertiesToViewModel()
+
         {
             //TODO: Add extension document information to view model
         }
