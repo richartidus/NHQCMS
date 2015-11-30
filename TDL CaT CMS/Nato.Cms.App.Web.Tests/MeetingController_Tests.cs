@@ -206,6 +206,9 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void IndexAction_Test()
         {
+            var groupRepo = new Mock<GenericRepository<Group>>();
+            groupRepo.Setup(gr => gr.Get(It.IsAny<int>())).Returns(new NhqGroup(1, "Test"));
+            MockRepositoryFacade.RegisterMockRepository(groupRepo.Object);
             var controller = new MeetingController(MockObject.Get<ILogger>(), MockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
             var view = controller.Index(1) as ViewResult;
 
