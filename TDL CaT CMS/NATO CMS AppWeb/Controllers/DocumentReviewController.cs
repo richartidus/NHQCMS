@@ -393,11 +393,10 @@ namespace Nato.Cms.App.Web.Controllers
             var workflowProcess = GetWorkflowProcess(id);
             var documentWorkflowFactory = DocumentWorkflowFactory.GetDocumentWorkflow(GetSharePointContext(), UnitOfWork,
                 Logger, workflowProcess.Workflow.Document);
-            var transaction = GetRepository<DgwmWorkflow>().BeginTransaction();
-
             try
             {
                 documentWorkflowFactory.Publish();
+                workflowProcess.ProgressWorkflow();
                 GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);
                 returnModel.Message = new ProcessViewModelMessage(MessageType.Success,"Successfully published document.");
