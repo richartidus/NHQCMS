@@ -160,7 +160,6 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Content\img\GroupLogos\" />
-    <Folder Include="Views\AgreeAgenda\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
@@ -257,8 +256,8 @@
     <Compile Include="Helpers\AntiForgeryHelper.cs" />
     <Compile Include="Helpers\CheckableListTableHelpers.cs" />
     <Compile Include="Helpers\BundleExtensions.cs" />
-    <Compile Include="Models\DgwmCommentViewModel.cs" />
     <Compile Include="Models\GroupsLogo\Logo.cs" />
+    <Compile Include="Models\DgwmCommentViewModel.cs" />
     <Compile Include="Helpers\CmsGlobalRoleHelper.cs" />
     <Compile Include="Helpers\UserHelper.cs" />
     <Compile Include="Helpers\MeetingDatesHelper.cs" />

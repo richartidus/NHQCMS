@@ -799,6 +799,10 @@
     <Compile Include="Migrations\201511111203457_addRevierIdNull.Designer.cs">
       <DependentUpon>201511111203457_addRevierIdNull.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511161111596_AddReadonlyToDGWMReviewLine.cs" />
+    <Compile Include="Migrations\201511161111596_AddReadonlyToDGWMReviewLine.Designer.cs">
+      <DependentUpon>201511161111596_AddReadonlyToDGWMReviewLine.cs</DependentUpon>
+    </Compile>  
     <Compile Include="Migrations\201511181517000_AddImsHeaderLogo.cs" />
     <Compile Include="Migrations\201511181517000_AddImsHeaderLogo.Designer.cs">
       <DependentUpon>201511181517000_AddImsHeaderLogo.cs</DependentUpon>
@@ -1624,6 +1628,9 @@
     <EmbeddedResource Include="Migrations\201511111203457_addRevierIdNull.resx">
       <DependentUpon>201511111203457_addRevierIdNull.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511161111596_AddReadonlyToDGWMReviewLine.resx">
+      <DependentUpon>201511161111596_AddReadonlyToDGWMReviewLine.cs</DependentUpon>
+    </EmbeddedResource>  
     <EmbeddedResource Include="Migrations\201511181517000_AddImsHeaderLogo.resx">
       <DependentUpon>201511181517000_AddImsHeaderLogo.cs</DependentUpon>
     </EmbeddedResource>

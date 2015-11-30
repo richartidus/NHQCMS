@@ -26,6 +26,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Data store this service will use
         /// </summary>
         private readonly UnitOfWork m_unitOfWork;
+        private INotificationService m_notificationService;
+
+        public DocumentsService(INotificationService notificationService)
+        {
+            m_notificationService = notificationService;
+        }
 
         /// <summary>
         /// Document model service is currently working on

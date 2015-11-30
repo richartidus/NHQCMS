@@ -107,13 +107,13 @@
     <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ImstamDocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ImswmDocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\McmDocumentMetadataMapper.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\Ac322DocumentMetadataMapper.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\BaseDgwmDocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\ChangeProposalMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\ISharePointMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\BaseCapabilityTeamDocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\SharePointMetadataMapperFactory.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\PaperMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\Ac322DocumentMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\BaseDgwmDocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\Extensions\XDocumentExtensions.cs" />
     <Compile Include="ImsHeaderLogoService\IImsHeaderLogoService.cs" />
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoImageException.cs" />
