@@ -5,6 +5,7 @@ using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Services.DGWM;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
 {
@@ -83,17 +84,16 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <returns></returns>
         private DgwmWorkflowProcess GetActiveWorkflowProcessForDocument(Document documentWithDocument)
         {
-            var workflowProcess = default(DgwmWorkflowProcess);
+            var process = default(DgwmWorkflowProcess);
             var workflow = m_unitOfWork.GetRepository<DgwmWorkflow>()
                 .Get(w => w.Document.Id == documentWithDocument.Id && w.State != DgwmWorkflowState.Closed)
                 .FirstOrDefault();
 
-            if (workflow != null)
+            if(workflow != null)
             {
-                workflowProcess = new DgwmWorkflowProcess(workflow);
+                process = new DgwmWorkflowProcess(workflow);
             }
-
-            return workflowProcess;
+            return process;
         }
 
         /// <summary>
