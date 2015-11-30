@@ -21,6 +21,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         protected readonly UnitOfWork m_unitOfWork;
 
         /// <summary>
+        /// The view model the factory is currently building
+        /// </summary>
+        protected T m_viewModelBeingBuilt;
+
+        /// <summary>
         /// Factory that builds a new document view model
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
