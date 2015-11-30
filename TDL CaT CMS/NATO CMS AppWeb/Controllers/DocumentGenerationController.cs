@@ -6,10 +6,12 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.App.Web.ViewConfigurationFactories;
 using Nato.Cms.Common.Logging;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
@@ -365,6 +367,59 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Creats a new AC322 Extension document with the supplied view model
+        /// </summary>
+        /// <param name="model">Model to create the document with</param>
+        /// <returns>Document details view or create document view</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult NewAc322Extension(NewAc322ExtensionViewModel model)
+        {
+            var result = default(ActionResult);
+            AdditionalImsValidationChecks(model);
+            try
+            {
+
+                var document = GetRepository<Ac322Document>().Get(model.Ac322DocumentId);
+                if (ModelState.IsValid)
+                {
+                    var details = CreateNewExtendedDocumentDetailsFromModel(model, document);
+                    var newExtension = default(Ac322Document);
+                    if (model.CreateTemplate)
+                    {
+                        newExtension = m_documentsService.GenerateNewAc322Extension(details, GetSharePointContext());
+                    }
+                    else
+                    {
+                        newExtension = m_documentsService.GenerateNewAc322Extension(details);
+                    }
+
+                    result = RedirectToAction("Document", "Documents", new {id = newExtension.Id});
+                }
+                else
+                {
+                    result = RedirectToAction("Extension", "Documents", new {@id = model.Ac322DocumentId});
+                }
+            }
+            catch (EntityNotFoundException ex)
+            {
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                ViewData["ErrorTitle"] = "AC/322 Document not found";
+                ViewData["ErrorMessage"] = "The requested AC/322 Document could not be found.";
+                result = View("ErrorAlert");
+            }
+            catch (UnPublishedRevisionException ex)
+            {
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                ViewData["ErrorTitle"] = "AC/322 Document Unpublished";
+                ViewData["ErrorMessage"] = ex.Message;
+                result = View("ErrorAlert");
+            }
+
+            return result;
+        }
+
+        /// <summary>
         /// Creates a new AC322 document with the supplied view model
         /// </summary>
         /// <param name="model"></param>
@@ -444,6 +499,37 @@ namespace Nato.Cms.App.Web.Controllers
                 Addressee = model.Addressee,
                 DocumentCreator = GetCurrentUser().CmsUser,
                 ImsHeaderLogo = GetRepository<ImsHeaderLogo>().Get().FirstOrDefault(logo => logo.Id == model.ImsHeaderLogoId)
+            };
+            return details;
+        }
+
+        /// <summary>
+        /// Creates object with the details of the new Ac322 Extension Document that needs to be generated
+        /// </summary>
+        /// <param name="model">View model to generate details from</param>
+        /// <param name="document">Ac322 Document to add document details to</param>
+        /// <returns>New object with the details of the new Ac322 Extension Document</returns>
+        private NewAc322ExtensionDetails CreateNewExtendedDocumentDetailsFromModel(NewAc322ExtensionViewModel model, Ac322Document document)
+        {
+            var details = new NewAc322ExtensionDetails
+            {
+                BaseDocumentId = model.Ac322DocumentId,
+                Year = document.Year,
+                Classification = document.Classification,
+                Releasability = DetermineReleasabilityFromViewModel(model),
+                Title = model.Title,
+                TargetSubstructure = document.TargetSubstructure,
+                SourceSubstructure = document.SourceSubstructure,
+                SubType = model.SubType.Value,
+                Community = document.Owner,
+                ActionOfficer = GetRepository<User>().Get(model.ActionOfficerId.Value),
+                EndOfCommentOrSilence = GetEndTimeForSilenceFromModel(model),
+                ActionSheetRequired = model.ActionSheetRequired,
+                FrenchTranslationRequired = model.FrenchTranslationRequired,
+                Remarks = model.Remarks,
+                ActionType = model.ActionType,
+                Addressee = model.Addressee,
+                DocumentCreator = GetCurrentUser().CmsUser
             };
             return details;
         }
@@ -691,6 +777,43 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return GetRepository<Releasability>().Get(model.ReleasabilityId.Value);
+        }
+
+        /// <summary>
+        /// Returns document number for an AC/322 Extension
+        /// </summary>
+        /// <param name="request">Request data</param>
+        /// <returns>New number, derived from the data provided</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public JsonResult GetNewAc322ExtendedNumber(NewAc322ExtensionNumberJsonRequest request)
+        {
+            var result = new JsonContainer();
+            try
+            {
+                var baseDocument = GetRepository<Ac322Document>().Get(request.RelatedDocumentId);
+                var numberGenerator = new Ac322ExtensionNumberGenerator(UnitOfWork)
+                {
+                    BaseDocument = baseDocument,
+                    DocumentType = request.Type
+                };
+                var newDocumentNumber = numberGenerator.GetNumber();
+                result.Success = true;
+                result.Values = newDocumentNumber;
+            }
+            catch (EntityNotFoundException ex)
+            {
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                result.Success = false;
+            }
+            catch (UnPublishedRevisionException ex)
+            {
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                result.Success = false;
+                result.ErrorMessage = ex.Message;
+            }
+
+            return Json(result);
         }
 
         /// <summary>
