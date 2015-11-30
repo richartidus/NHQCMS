@@ -1,13 +1,53 @@
-/* **************************************************************************************
+/* ***********************************************************************************************************************************
 This SQL script updates the CMS database to be usable with the DGWM extensions work
-**************************************************************************************** */
+*********************************************************************************************************************************** */
+-- Update GroupTypes from  CaT--------------------------------------------------------------------------------------------------------
+BEGIN
+    UPDATE [cms].[dbo].[Group]
+        SET Discriminator = 'NhqGroup'
+    WHERE GroupType != 3;
+END
+---------------------------------------------------------------------------------------------------------------------------------------
+
+-- Updates the full name---------------------------------------------------------------------------------------------------------------
+BEGIN
+	--The C3Board
+	UPDATE [cms].[dbo].[Group]
+        SET FullName = 'CONSULTATION, COMMAND AND CONTROL BOARD(C3B)'
+    WHERE Id = 4;
+	
+	-- CAP/1
+	UPDATE [cms].[dbo].[Group]
+        SET FullName = 'COMMUNICATION AND INFORMATION SERVICES CAPABILITY PANEL(CIS CaP)'
+    WHERE Id = 11;
+	
+	-- CaP/2
+	UPDATE [cms].[dbo].[Group]
+        SET FullName = 'NAVIGATION AND IDENTIFICATION CAPABILITY PANEL(NAV/IDENT CaP)'
+    WHERE Id = 26;
+	
+	--CAP/3
+	UPDATE [cms].[dbo].[Group]
+        SET FullName = 'CIVIL/MILITARY SPECTRUM CAPABILITY PANEL'
+    WHERE Id = 32;
+	
+	--CAP/4
+	UPDATE [cms].[dbo].[Group]
+        SET FullName = 'INFORMATION ASSURANCE AND CYBER DEFENCE CAPABILITY PANEL(IACD CaP)'
+    WHERE Id = 37;
+END
+------------------------------------------------------------------------------------------------------------------------------------------
 
 --Add IMSTAM to the document types-------------------------------------------------------
 BEGIN
     SET IDENTITY_INSERT [cms].[dbo].[DocumentType] ON
     
     INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","IsDeprecated","Discriminator","Archived","CanCreate","PaperTypeAbbreviaton","GroupTypeSubmissibleTo") VALUES
-        (9,'IMSTAM','0','ImsDocumentType',0,1,NULL,NULL);
+        (9,'IMSTAM','0','ImsDocumentType',0,1,NULL,NULL),
+        (10,'NHQC3S','0','ImsDocumentType',0,1,NULL,NULL),
+        (11,'IMSWM','0','ImsDocumentType',0,1,NULL,NULL),
+        (12,'IMSM','0','ImsDocumentType',0,1,NULL,NULL),
+        (13,'MCM','0','ImsDocumentType',0,1,NULL,NULL);
 
     SET IDENTITY_INSERT [cms].[dbo].[DocumentType] OFF
 END
@@ -34,5 +74,32 @@ BEGIN
             (49, 'NHQC3S', NULL, NULL, 4,0,'NhqGroup',344);
 
     SET IDENTITY_INSERT [cms].[dbo].[Group] OFF
+END
+-----------------------------------------------------------------------------------------
+
+--Add Branches used in the creation of NHQC3S document-----------------------------------
+
+BEGIN
+    
+    SET IDENTITY_INSERT [cms].[dbo].[Branch] ON;
+
+    INSERT INTO [cms].[dbo].[Branch]("Id","Name","Archived") VALUES
+        (1, 'C3B', 0),
+        (2, 'C3CAM', 0),
+        (3, 'DIR', 0),
+        (4, 'ECO', 0),
+        (5, 'External', 0),
+        (6, 'IACDB', 0),
+        (7, 'ISB', 0),
+        (8, 'NIMA', 0),
+        (9, 'NISCO', 0),
+        (10, 'NPMA', 0),
+        (11, 'NSAB', 0),
+        (12, 'ORPB', 0),
+        (13, 'PPAB', 0),
+        (14, 'SC3IB', 0);
+
+    SET IDENTITY_INSERT [cms].[dbo].[Branch] OFF;
+
 END
 -----------------------------------------------------------------------------------------

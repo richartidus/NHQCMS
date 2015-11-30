@@ -21,6 +21,11 @@ namespace Nato.Cms.Models.Domain
         public const string ALPHA_NUMERIC_HYPHEN_SPACE_REGULAR_EXPRESSION = @"^[A-Za-z0-9\s\-]+$";
 
         /// <summary>
+        /// Regular expression to validate for upper case characters, numerical and hyphens
+        /// </summary>
+        public const string UPPERCASE_ALPHA_NUMERIC_HYPHEN_REGULAR_EXPRESSION = @"^[A-Z0-9\-]+$";
+
+        /// <summary>
         /// Regular expression to validate for alphabetical, spaces and hyphens.
         /// </summary>
         public const string ALPHA_SPACE_HYPHEN_REGULAR_EXPRESSION = @"^[A-Za-z\s\-]+$";

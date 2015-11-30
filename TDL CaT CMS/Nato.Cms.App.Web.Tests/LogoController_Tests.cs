@@ -60,7 +60,7 @@ namespace Nato.Cms.App.Web.Tests
         /// <returns>Returns a mocked group where the user is apart of group (id = 0 by default)</returns>
         private Mock<GenericRepository<Account>> GetMockedAccount()
         {
-            return MockAccount(new CapabilityTeam("Test Group"));
+            return MockAccount(new CapabilityTeam(1,"Test Group"));
         }
 
         /// <summary>
@@ -107,7 +107,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockTransaction = new Mock<ITransaction>();
             var mockGroup = new Mock<GenericRepository<Group>>();
-            mockGroup.Setup(g => g.Get(It.IsAny<int>())).Returns(new NhqGroup());
+            mockGroup.Setup(g => g.Get(It.IsAny<int>())).Returns(new NhqGroup(1,"CaP One"));
             mockGroup.Setup(mg => mg.BeginTransaction()).Returns(mockTransaction.Object);
             unitOfWorkMock.RegisterMockRepository(mockGroup.Object);
 

@@ -48,16 +48,6 @@ namespace Nato.Cms.Models.Domain
         private ICollection<ConfigurationItem> m_ConfigurationItems = new Collection<ConfigurationItem>();
 
         /// <summary>
-        /// ID of the groups support staff. Used by EF for navigation.
-        /// </summary>
-        public int? SupportStaffId { get; set; }
-
-        /// <summary>
-        /// The support staff for the group.
-        /// </summary>
-        public virtual SupportStaff SupportStaff { get; set; }
-
-        /// <summary>
         /// Meetings that are run by the group.
         /// </summary>
         public virtual ICollection<Meeting> Meetings
