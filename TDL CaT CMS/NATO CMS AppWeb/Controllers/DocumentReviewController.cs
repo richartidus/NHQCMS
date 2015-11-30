@@ -7,6 +7,7 @@ using System.Web.Helpers;
 using System.Web.Mvc;
 using Microsoft.IdentityModel.Protocols.WSTrust;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Common.Logging;
@@ -17,6 +18,7 @@ using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Documents;
@@ -117,19 +119,36 @@ namespace Nato.Cms.App.Web.Controllers
                     var transaction = repo.BeginTransaction();
                     try
                     {
-                        newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
-                        repo.Save(newWorkflow.Workflow);
-                        document.GetUnpublishedRevision().SetToUnderReview();
-                        GetRepository<Revision>().Save(document.GetUnpublishedRevision());
-                        transaction.Commit();
-                        returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
+                        var documentHelper = new SharePointDocumentHelper(newWorkflow.Workflow.Document, UnitOfWork,
+                            GetSharePointContext());
+                        if (
+                            !documentHelper.DocumentIsCheckedOutToUser(MembershipService, ProfileService, Logger,
+                                GetCurrentUser().CmsUser))
+                        {
+                            newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
+                            repo.Save(newWorkflow.Workflow);
+                            document.GetUnpublishedRevision().SetToUnderReview();
+                            GetRepository<Revision>().Save(document.GetUnpublishedRevision());
+                            transaction.Commit();
+                            returnResult = RedirectToAction("ConfirmReviewLines", new {id = newWorkflow.Workflow.Id});
+
+                        }
+                        else
+                        {
+                            transaction.Rollback();
+                            ViewData["ErrorTitle"] = "Error Starting Review";
+                            ViewData["ErrorMessage"] =
+                                "An Error occured starting the workflow process. The document is currently checked out to you. Please discard or check in the document.";
+                            returnResult = View("ErrorAlert");
+                        }
                     }
                     catch (Exception ex)
                     {
                         Logger.Log(ex.Message, LogEntry.LogType.Error);
                         transaction.Rollback();
                         ViewData["ErrorTitle"] = "Error Starting Review";
-                        ViewData["ErrorMessage"] = "An Error occured starting the workflow process. Please contact your system administrator.";
+                        ViewData["ErrorMessage"] =
+                            "An Error occured starting the workflow process. Please contact your system administrator.";
                         returnResult = View("ErrorAlert");
                     }
                 }
@@ -461,19 +480,29 @@ namespace Nato.Cms.App.Web.Controllers
                     var currentUser = GetCurrentUser().CmsUser;
                     if (currentLine.ReviewerId == currentUser.Id || UserIsIniHub() && domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing)
                     {
-                        switch (viewModel.Decision)
+                        var helper = new SharePointDocumentHelper(domainModel.Workflow.Document, UnitOfWork,
+                            GetSharePointContext());
+                        if (!helper.DocumentIsCheckedOutToUser(MembershipService,ProfileService, Logger,GetCurrentUser().CmsUser))
                         {
-                            case "Approved":
-                                returnModel = Approve(domainModel);
-                                break;
+                        switch (viewModel.Decision)
+                            {
+                                case "Approved":
+                                    returnModel = Approve(domainModel);
+                                    break;
 
-                            case "Rejected":
-                                returnModel = Reject(viewModel.SelectReviewerId, domainModel);
-                                break;
-                            case "Published":
+                                case "Rejected":
+                                    returnModel = Reject(viewModel.SelectReviewerId, domainModel);
+                                    break;
+                                case "Published":
                                 returnModel = Publish(domainModel.Workflow.Id, domainModel);
                                 NotifyReviewerAndOriginator(domainModel.Workflow);
-                                break;
+                                    break;
+                            }
+                        }
+                        else
+                        {
+                            returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                            returnModel.Message = new ProcessViewModelMessage(MessageType.Error, "Cannot progress workflow - Please discard or check in the document.");
                         }
                     }
                     else
@@ -570,7 +599,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
             return returnModel;
-        }
+                    }
 
         /// <summary>
         /// Return a WorkflowProcess object from a workflow Id
