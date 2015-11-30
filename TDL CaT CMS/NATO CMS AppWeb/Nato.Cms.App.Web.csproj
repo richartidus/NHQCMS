@@ -178,10 +178,14 @@
     <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Models\Documents\Ac322DocumentViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\Exceptions\NoRevisionsException.cs" />
     <Compile Include="Models\Documents\StandardImsDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\ImsDocumentViewModelBuilderBase.cs" />
     <Compile Include="Models\ImsDocumentViewModelBase.cs" />
     <Compile Include="Models\ImsHeaderLogoViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewAc322DocumentBaseViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewAc322ExtensionNumberJsonRequest.cs" />
+    <Compile Include="Models\NewDocument\NewAc322ExtensionViewModelFactory.cs" />
     <Compile Include="Models\NewDocument\NewAc322NumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentViewModelFactory.cs" />
@@ -303,7 +307,6 @@
     <Compile Include="Models\Documents\ChangeProposalDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\DocumentViewModelBuilderBase.cs" />
     <Compile Include="Models\Documents\DocumentViewModelBuilderFactory.cs" />
-    <Compile Include="Models\Documents\Exceptions\NoRevisionsException.cs" />
     <Compile Include="Models\Documents\IDocumentViewModelBuilder.cs" />
     <Compile Include="Controllers\MeetingDocumentController.cs" />
     <Compile Include="Controllers\ProposalSearchController.cs" />
@@ -622,6 +625,7 @@
     <Content Include="fonts\fontawesome-webfont.ttf" />
     <Content Include="fonts\fontawesome-webfont.eot" />
     <Content Include="fonts\FontAwesome.otf" />
+    <Compile Include="Models\NewDocument\NewAc322ExtensionViewModel.cs" />
     <None Include="NLog.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -960,6 +964,7 @@
     <Content Include="Views\Shared\DisplayTemplates\SuggestedVotingItemsViewModel.cshtml" />
     <Content Include="Views\Home\MyCollaborations.cshtml" />
     <Content Include="Views\DocumentReview\_AddComment.cshtml" />
+    <Content Include="Views\Documents\Extension.cshtml" />
     <Content Include="Views\Submissions\DraftSubmissions.cshtml" />
     <Content Include="Views\DocumentGeneration\_ImsCommonPropertiesMetadata.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewImstamPartial.cshtml" />
