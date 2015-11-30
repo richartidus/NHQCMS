@@ -105,6 +105,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult Document(int id)
         {
+            var result = default(ActionResult);
             var requestedDocument = GetRepository<Document>().Get(id);
 
             var documentPermissionService = m_documentPermissionServiceFactory.GetServiceForDocument(requestedDocument);
@@ -114,8 +115,19 @@ namespace Nato.Cms.App.Web.Controllers
             var builder = builderFactory.GetBuilder(requestedDocument);
             var viewModel = builder.Build(requestedDocument, GetCurrentUser(),
                 GetSharePointContext(), MembershipService, ProfileService, UnitOfWork, Logger);
-
-            return View(builder.ViewName, viewModel);
+            if (requestedDocument is ImsDocument)
+            {
+                var documentHelper = new SharePointDocumentHelper(requestedDocument,UnitOfWork,GetSharePointContext());
+                var model = (Ac322ViewModel)viewModel;
+                model.IsCheckedOutToUser = documentHelper.DocumentIsCheckedOutToUser(MembershipService, ProfileService,
+                    Logger, GetCurrentUser().CmsUser);
+                result = View(builder.ViewName, model);
+            }
+            else
+            {
+                result = View(builder.ViewName, viewModel);
+            }
+            return result;
         }
 
         /// <summary>

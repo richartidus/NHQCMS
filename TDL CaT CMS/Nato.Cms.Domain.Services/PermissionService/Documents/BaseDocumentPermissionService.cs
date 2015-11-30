@@ -216,12 +216,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
 
             try
             {
-                if (documentWithDraft.UserCanWorkWithDrafts(User.CmsUser)
-                    &&
-                    HasDocumentPermissionFromProperty(documentWithDraft, document => document.CheckOutInDraftPermission))
-                {
-                    userCanEditDraft = true;
-                }
+                userCanEditDraft = CanEditDraftOfDocument(documentWithDraft);
             }
             catch (GroupAccountNotFoundException)
             {
@@ -237,5 +232,12 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
 
             return userCanEditDraft;
         }
+
+        /// <summary>
+        /// Hands responsability of checking if document can be edited to the child
+        /// </summary>
+        /// <param name="documentWithDraft">Document to check</param>
+        /// <returns>Result of query</returns>
+        protected abstract bool CanEditDraftOfDocument(Document documentWithDraft);
     }
 }
