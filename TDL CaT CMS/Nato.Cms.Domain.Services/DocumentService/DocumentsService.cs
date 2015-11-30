@@ -808,8 +808,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                 var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
                 revision.AttachFile(file);
-
-                var paperCreator = new Ac322DocumentCreator(sharePointContext, ac322Document,m_imsHeaderLogoService,details.ImsHeaderLogo);
+                var paperCreator = default(BaseDocumentCreator);
+                if (ac322Document.SubType == Ac322DocumentSubType.ActionSheet)
+                {
+                    paperCreator = new BaseDocumentCreator(sharePointContext, ActionSheetContentType.CONTENT_TYPE_ID, ac322Document);
+                }
+                else
+                {
+                    paperCreator = new Ac322DocumentCreator(sharePointContext, ac322Document,m_imsHeaderLogoService, details.ImsHeaderLogo);
+                }
                 var result = new GenerateDocumentResult(file, paperCreator.GenerateDocumentStream());
                 repo.Save(ac322Document);
 
