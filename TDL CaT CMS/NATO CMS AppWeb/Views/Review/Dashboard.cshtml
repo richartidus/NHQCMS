@@ -36,19 +36,19 @@
                             @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Approved)
                             {
                                 <strong class="alert-success">
-                                    Reviewed Accepted
+                                    Reviewed &amp; Accepted
                                 </strong>
                             }
                             @if (model.ReviewLineState == DgwmWorkflowReviewLineState.PendingAction)
                             {
                                 <strong class="alert-info">
-                                    Review Pending
+                                    Reviewed &amp; Pending
                                 </strong>
                             }
                             @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Rejected)
                             {
                                 <strong class="alert-danger">
-                                    Reviewed Declined
+                                    Reviewed &amp; Declined
                                 </strong>
                             }
                             @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
@@ -66,7 +66,7 @@
     else
     {
         <div class="panel-body">
-            <i>You have no draft submissions</i>
+            <i>You have not been nominated to review any Documents</i>
         </div>
     }
 </div>

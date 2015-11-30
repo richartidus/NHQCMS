@@ -11,7 +11,7 @@ using System.Web.Mvc;
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
-    /// Responsible for displaying all draft documents for the current logged in user
+    /// Responsible for showing draft documents that are in review
     /// </summary>
     public class ReviewController : CmsController
     {
