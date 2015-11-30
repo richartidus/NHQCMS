@@ -25,7 +25,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         public Group SourceGroup { get; set; }
 
-
         /// <summary>
         /// Service for accessing IMS header logos.
         /// </summary>
@@ -90,14 +89,14 @@ namespace Nato.Cms.App.Web.Models.NewDocument
 
             m_viewModelBeingBuilt.ImsHeaderLogos = new SelectList(imsHeaderLogos, "Id", "DisplayName");
         }
-        
+
         /// <summary>
         /// Populate the document types within the view model
         /// </summary>
         private void PopulateDocumentTypes()
         {
-          m_viewModelBeingBuilt.SubTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Ac322DocumentSubType>(
-                    typeof (ShowOnNewAc322DocumentAttribute));
+            m_viewModelBeingBuilt.SubTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Ac322DocumentSubType>(
+                      typeof(ShowOnNewAc322DocumentAttribute));
         }
 
         /// <summary>

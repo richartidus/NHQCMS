@@ -68,6 +68,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly CollaborationMailSender m_collaborationMailBuilder;
 
         /// <summary>
+        /// Service for accessing IMS header logos.
+        /// </summary>
+        private IImsHeaderLogoService m_imsHeaderLogoService;
+
+        /// <summary>
         /// Creates a new instance of the Documents controller.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -89,6 +94,7 @@ namespace Nato.Cms.App.Web.Controllers
             m_documentsService = new DocumentsService(UnitOfWork, notificationService, Logger, imsHeaderLogoService);
             m_documentPermissionServiceFactory = new DocumentPermissionServiceFactory(unitOfWork,PermissionChecker, GetCurrentUser());
             m_collaborationMailBuilder = new CollaborationMailSender(notificationService);
+            m_imsHeaderLogoService = imsHeaderLogoService;
         }
 
         /// <summary>
@@ -133,7 +139,7 @@ namespace Nato.Cms.App.Web.Controllers
                         document.DocumentNumber));
                 }
 
-                var viewModelFactory = new NewAc322ExtensionViewModelFactory(UnitOfWork, GetCurrentUser(), document);
+                var viewModelFactory = new NewAc322ExtensionViewModelFactory(UnitOfWork, GetCurrentUser(), document,m_imsHeaderLogoService);
                 var viewModel = viewModelFactory.Build();
                 return View("Extension", viewModel);
             }
