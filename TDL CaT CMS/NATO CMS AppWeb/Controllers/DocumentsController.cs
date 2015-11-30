@@ -110,7 +110,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (requestedDocument is ImsDocument)
             {
                 var documentHelper = new SharePointDocumentHelper(requestedDocument,UnitOfWork,GetSharePointContext());
-                var model = (Ac322ViewModel)viewModel;
+                var model = (ImsDocumentViewModelBase)viewModel;
                 model.IsCheckedOutToUser = documentHelper.DocumentIsCheckedOutToUser(MembershipService, ProfileService,
                     Logger, GetCurrentUser().CmsUser);
                 result = View(builder.ViewName, model);
