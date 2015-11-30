@@ -120,6 +120,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 case Ac322DocumentSubType.ActionSheet:
                     abbreviation = "AS";
                     break;
+                    case Ac322DocumentSubType.Revision:
+                    abbreviation = "REV";
+                    break;
                 default:
                     throw new NotSupportedException("This AC322 Extended Document subtype is not supported.");
 

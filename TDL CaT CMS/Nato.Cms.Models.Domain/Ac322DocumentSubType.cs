@@ -41,6 +41,9 @@ namespace Nato.Cms.Models.Domain
         [ShowOnNewAc322ExtendedDocument]
         [Display(Name="Action Sheet")]
         ActionSheet = 10
+        
+        [ShowOnNewAc322ExtendedDocument]
+        Revision = 11
     }
 
 }

@@ -63,6 +63,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers
                 case "Action Sheet":
                     mapper = new ActionSheetMetadataMapper(sharePointFile);
                     break;
+                case "IMSTAM":
+                    mapper = new ImstamDocumentMetadataMapper(sharePointFile);
+                    break;
                 default:
                     throw new NotImplementedException(string.Format(
                         "A SharePoint metadata mapper for document type '{0}' is not implemented.", document.Type.Name));
