@@ -3,6 +3,7 @@ using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Capabil
 using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.DgwmDocumentMappers;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
+using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers
@@ -53,6 +54,18 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers
                     break;
                 case "AC/322":
                     mapper = new Ac322DocumentMetadataMapper(sharePointFile);
+                    break;
+                case "MCM":
+                    mapper = new McmDocumentMetadataMapper(sharePointFile);
+                    break;
+                case "IMSWM":
+                    mapper = new ImswmDocumentMetadataMapper(sharePointFile);
+                    break;
+                case "IMSM":
+                    mapper = new ImsmDocumentMetadataMapper(sharePointFile);
+                    break;
+                case "NHQC3S":
+                    mapper = new Nhqc3sDocumentMetadataMapper(sharePointFile);
                     break;
                 case "IMSTAM":
                     mapper = new ImstamDocumentMetadataMapper(sharePointFile);
