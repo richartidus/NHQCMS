@@ -70,8 +70,12 @@
     <Compile Include="DocumentService\Extensions\OpenXmlExtensions.cs" />
     <Compile Include="DocumentService\ImstamDocumentNumberGenerator.cs" />
     <Compile Include="DocumentService\NewAc322Details.cs" />
+    <Compile Include="DocumentService\NewExternalImsDocumentDetails.cs" />
+    <Compile Include="DocumentService\NewExternalImsDocumentType.cs" />
     <Compile Include="DocumentService\NewImsDetails.cs" />
     <Compile Include="DocumentService\NewImstamDetails.cs" />
+    <Compile Include="DocumentService\NewNhqc3sDetails.cs" />
+    <Compile Include="DocumentService\Nhqc3sDocumentNumberGenerator.cs" />
     <Compile Include="DocumentService\PaperNumberGenerator.cs" />
     <Compile Include="DocumentService\DocumentRevisioner.cs" />
     <Compile Include="DocumentService\DocumentSharePointConnector.cs" />

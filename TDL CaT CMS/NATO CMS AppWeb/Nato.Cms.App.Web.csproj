@@ -190,7 +190,11 @@
     <Compile Include="Models\NewDocument\NewDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewDocumentViewModelFactory.cs" />
     <Compile Include="Models\NewDocument\NewDocumentViewModelFactoryBase.cs" />
+    <Compile Include="Models\NewDocument\NewExternalImsDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewImsDocumentViewModelFactoryBase.cs" />
+    <Compile Include="Models\NewDocument\NewNhqc3sDocumentViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewNhqc3sDocumentViewModelFactory.cs" />
+    <Compile Include="Models\NewDocument\NewNhqc3sNumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
     <Compile Include="Ninject\ImsHeaderLogoServiceDependancyResolver.cs" />
@@ -961,6 +965,8 @@
     <Content Include="Views\DocumentGeneration\_ImsCommonPropertiesMetadata.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewImstamPartial.cshtml" />
     <Content Include="Views\Documents\StandardImsDocument.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewNhqc3sDocumentPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewExternalImsDocumentPartial.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
