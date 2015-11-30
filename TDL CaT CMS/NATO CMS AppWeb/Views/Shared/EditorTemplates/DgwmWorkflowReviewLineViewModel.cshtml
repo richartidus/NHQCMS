@@ -26,35 +26,38 @@
         }
     </td>
     <td>
-        @if (!Model.EditReviewer )
+
+        @if (Model.ReviewerType == DgwmReviewerType.Originator)
         {
-            if (Model.ReviewerType != DgwmReviewerType.Originator && Model.ReviewerType != DgwmReviewerType.IHubPublishing)
-            {
-                @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, new { @class = "form-control reviewer" })
-            }
-            else if(Model.ReviewerType == DgwmReviewerType.IHubPublishing)
-            {
-                
-            }
-            else
-            {
-                @Html.HiddenFor(m => m.ReviewerID)
-                @Html.DisplayFor(m => m.ReviewerName)
-            }
+            @Html.HiddenFor(m => m.ReviewerID)
+            @Html.DisplayFor(m => m.ReviewerName)
+        }
+        else if (Model.ReviewerType == DgwmReviewerType.IHubPublishing)
+        {
+
         }
         else
         {
-            
-                if (Model.ReadOnly)
-                {
-                    @Html.HiddenFor(m => m.ReviewerID)
-                    @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, string.Empty, new {@disabled = "disabled", @class = "form-control reviewer"})
-                }
-                else
-                {
-                    @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, string.Empty, new {@class = "form-control reviewer"})
-                }
+            switch (Model.ReviewerType)
+            {
+                case DgwmReviewerType.Director:
+                    @Html.DropDownListFor(m => m.ReviewerID, Model.Director, string.Empty, new { @class = "form-control reviewer" })
+                    break;
+
+                case DgwmReviewerType.DeputyDirector:
+                @Html.DropDownListFor(m => m.ReviewerID, Model.DeputyDirector, string.Empty, new { @class = "form-control reviewer" })
+                    break;
+
+                case DgwmReviewerType.NationalCoViceChairman:
+                @Html.DropDownListFor(m => m.ReviewerID, Model.NationalCoViceChairman, string.Empty, new { @class = "form-control reviewer" })
+                    break;
+
+                default:
+                @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, string.Empty, new { @class = "form-control reviewer" })
+                    break;
+            }
         }
+
     </td>
 
 </tr>

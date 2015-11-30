@@ -167,7 +167,7 @@ namespace Nato.Cms.Domain.Services.DGWM
             var currentLine = GetCurrentViewLine();
             if (currentLine.ReviewerType != DgwmReviewerType.IHubPublishing)
             {
-                var nextLine = Workflow.ReviewerLines.FirstOrDefault(rl => rl.Order > currentLine.Order
+                var nextLine = Workflow.ReviewerLines.OrderBy(m => m.Order).FirstOrDefault(rl => rl.Order > currentLine.Order
                                                                            && rl.ReviewerId != null);
                 if (nextLine != null)
                 {
