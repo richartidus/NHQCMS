@@ -696,7 +696,70 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Generates a new MCM,IMSWM or IMSM document in the database
+        /// Generates a new AC322 Extension from the details provided
+        /// </summary>
+        /// <param name="details">Details of the new document</param>
+        /// <param name="sharePointContext">The sharepoint context to access the sharepoint system</param>
+        /// <returns>New Ac322 Extension document from the details provided</returns>
+        public Ac322Document GenerateNewAc322Extension(NewAc322ExtensionDetails details, ClientContext sharePointContext)
+        {
+            var returnDocument = default(Ac322Document);
+            var repo = GetRepository<Ac322Document>();
+            var baseDocument = repo.Get(details.BaseDocumentId);
+            var ac322Document = ConstructAc322Extension(details, baseDocument);
+
+            var transaction = repo.BeginTransaction();
+            try
+            {
+                ac322Document.NewRevision(details.Classification, details.Releasability);
+                repo.Save(ac322Document);
+                var revision = ac322Document.GetUnpublishedRevision();
+                var fileType = GetRepository<FileType>().GetDocx();
+
+                var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
+                revision.AttachFile(file);
+
+                var paperCreator = new BaseDocumentCreator(sharePointContext, Ac322ContentType.CONTENT_TYPE_ID, ac322Document);
+                var result = new GenerateDocumentResult(file, paperCreator.GenerateDocumentStream());
+                repo.Save(ac322Document);
+
+                var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+                sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateDocumentStream(),
+                    GetRepository<FileType>().GetDocx());
+
+                transaction.Commit();
+                returnDocument = ac322Document;
+            }
+            catch (Exception ex)
+            {
+                transaction.Rollback();
+                throw;
+            }
+
+            return returnDocument;
+        }
+
+
+        /// <summary>
+        /// Create a new AC322 Extension revision
+        /// </summary>
+        /// <param name="details">Details of the extension document</param>
+        /// <returns>New AC322 Extension revision</returns>
+        public Ac322Document GenerateNewAc322Extension(NewAc322ExtensionDetails details)
+        {
+            var repo = GetRepository<Ac322Document>();
+            var baseDocument = repo.Get(details.BaseDocumentId);
+            var ac322Document = ConstructAc322Extension(details, baseDocument);
+
+            ac322Document.NewRevision(details.Classification, details.Releasability);
+            repo.Save(ac322Document);
+
+            return ac322Document;
+        }
+
+
+        /// <summary>
+        /// 
         /// </summary>
         /// <param name="documentDetails"></param>
         /// <returns></returns>
@@ -827,5 +890,35 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             return nhqc3sDocument;
         }
+        
+        public Ac322Document ConstructAc322Extension(NewAc322ExtensionDetails details, Ac322Document baseDocument)
+        {
+            var documentNumberGenerator = new Ac322ExtensionNumberGenerator(m_unitOfWork)
+            {
+                BaseDocument = baseDocument,
+                DocumentType = details.SubType,
+            };
+
+            var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322DocumentType();
+            var documentNumber = documentNumberGenerator.GetNumber();
+
+            var ac322Document = new Ac322Document(details.Year, 0, details.SubType, details.Community,
+                details.TargetSubstructure, details.DocumentCreator,
+                documentNumber, details.DocumentCreator.GetParticipatingEntity(), ac322DocumentType, default(int), baseDocument)
+            {
+                Title = details.Title,
+                SourceSubstructure = details.SourceSubstructure,
+                ActionOfficer = details.ActionOfficer,
+                EndOfCommentOrSilence = details.EndOfCommentOrSilence,
+                FrenchTranslationRequired = details.FrenchTranslationRequired,
+                Remarks = details.Remarks,
+                Addressee = details.Addressee,
+                ActionType = details.ActionType,
+                ActionSheetRequired = details.ActionSheetRequired
+            };
+
+            return ac322Document;
+        }
+
     }
 }

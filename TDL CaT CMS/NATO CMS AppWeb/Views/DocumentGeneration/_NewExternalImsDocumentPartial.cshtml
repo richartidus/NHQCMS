@@ -56,9 +56,8 @@
 
     function onDocumentDetailsChange() {
         ///<summary>Sets the document number displayed if the populated fields allow it</summary>
-        console.log($("#DocumentNumber"));
+
         var documentNumber = $("#@Html.IdFor(model=>model.DocumentNumber)").val();
-        console.log(documentNumber);
         $("#DocumentNumberValue").text(documentNumber);
     }
 
