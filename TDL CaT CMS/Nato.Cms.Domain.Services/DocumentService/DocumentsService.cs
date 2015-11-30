@@ -694,5 +694,216 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             throw new NotImplementedException();
         }
+
+        /// <summary>
+        /// Generates a new AC322 Extension from the details provided
+        /// </summary>
+        /// <param name="details">Details of the new document</param>
+        /// <param name="sharePointContext">The sharepoint context to access the sharepoint system</param>
+        /// <returns>New Ac322 Extension document from the details provided</returns>
+        public Ac322Document GenerateNewAc322Extension(NewAc322ExtensionDetails details, ClientContext sharePointContext)
+        {
+            var returnDocument = default(Ac322Document);
+            var repo = GetRepository<Ac322Document>();
+            var baseDocument = repo.Get(details.BaseDocumentId);
+            var ac322Document = ConstructAc322Extension(details, baseDocument);
+
+            var transaction = repo.BeginTransaction();
+            try
+            {
+                ac322Document.NewRevision(details.Classification, details.Releasability);
+                repo.Save(ac322Document);
+                var revision = ac322Document.GetUnpublishedRevision();
+                var fileType = GetRepository<FileType>().GetDocx();
+
+                var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
+                revision.AttachFile(file);
+
+                var paperCreator = new BaseDocumentCreator(sharePointContext, Ac322ContentType.CONTENT_TYPE_ID, ac322Document);
+                var result = new GenerateDocumentResult(file, paperCreator.GenerateDocumentStream());
+                repo.Save(ac322Document);
+
+                var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+                sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateDocumentStream(),
+                    GetRepository<FileType>().GetDocx());
+
+                transaction.Commit();
+                returnDocument = ac322Document;
+            }
+            catch (Exception ex)
+            {
+                transaction.Rollback();
+                throw;
+            }
+
+            return returnDocument;
+        }
+
+
+        /// <summary>
+        /// Create a new AC322 Extension revision
+        /// </summary>
+        /// <param name="details">Details of the extension document</param>
+        /// <returns>New AC322 Extension revision</returns>
+        public Ac322Document GenerateNewAc322Extension(NewAc322ExtensionDetails details)
+        {
+            var repo = GetRepository<Ac322Document>();
+            var baseDocument = repo.Get(details.BaseDocumentId);
+            var ac322Document = ConstructAc322Extension(details, baseDocument);
+
+            ac322Document.NewRevision(details.Classification, details.Releasability);
+            repo.Save(ac322Document);
+
+            return ac322Document;
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="documentDetails"></param>
+        /// <returns></returns>
+        public ImsDocument GenerateNewExternalImsDocument(NewExternalImsDocumentDetails details)
+        {
+
+            var imsDocument = CreateExternalDocumentFromDetails(details);
+
+            imsDocument.Title = details.Title;
+            imsDocument.ActionOfficer = details.ActionOfficer;
+            imsDocument.EndOfCommentOrSilence = details.EndOfCommentOrSilence;
+            imsDocument.FrenchTranslationRequired = details.FrenchTranslationRequired;
+            imsDocument.Remarks = details.Remarks;
+            imsDocument.Addressee = details.Addressee;
+            imsDocument.ActionType = details.ActionType;
+            imsDocument.ActionSheetRequired = details.ActionSheetRequired;
+
+            imsDocument.NewRevision(details.Classification, details.Releasability);
+            var repository = GetRepository<ImsDocument>();
+            repository.Save(imsDocument);
+
+            return imsDocument;
+        }
+
+        /// <summary>
+        /// Creates the correct IMS document from the details provided
+        /// </summary>
+        /// <param name="details">Details of the document</param>
+        /// <returns>New IMS document</returns>
+        private ImsDocument CreateExternalDocumentFromDetails(NewExternalImsDocumentDetails details)
+        {
+            var imsDocument = default(ImsDocument);
+            var nhqc3sGroup = GetNhqc3sGroup();
+
+            var documentTypeRepository = GetRepository<ImsDocumentType>();
+
+            switch (details.NewDocumentType)
+            {
+                case NewExternalImsDocumentType.IMSM:
+                    imsDocument = new ImsmDocument(details.Year, nhqc3sGroup, details.DocumentCreator,
+                        details.DocumentNumber, details.DocumentCreator.GetParticipatingEntity(), documentTypeRepository.GetImsmDocumentType());
+                    break;
+                case NewExternalImsDocumentType.IMSWM:
+                    imsDocument = new ImswmDocument(details.Year, nhqc3sGroup, details.DocumentCreator,
+                        details.DocumentNumber, details.DocumentCreator.GetParticipatingEntity(), documentTypeRepository.GetImswmDocumentType());
+                    break;
+                case NewExternalImsDocumentType.MCM:
+                    imsDocument = new McmDocument(details.Year, nhqc3sGroup, details.DocumentCreator,
+                        details.DocumentNumber, details.DocumentCreator.GetParticipatingEntity(), documentTypeRepository.GetMcmDocumentType());
+                    break;
+            }
+
+            return imsDocument;
+        }
+
+        /// <summary>
+        /// Generates a new MCM,IMSWM or IMSM document in the database and SharePoint
+        /// </summary>
+        /// <param name="documentDetails">Details of the document</param>
+        /// <param name="sharePointContext">SharePoint context to use in store document to SharePoint</param>
+        /// <returns>New Ims document</returns>
+        public ImsDocument GenerateNewExternalImsDocument(NewExternalImsDocumentDetails details, ClientContext sharePointContext)
+        {
+            throw new NotImplementedException();
+        }
+        
+        /// <summary>
+        /// Generates a new NHQC3S document in the database
+        /// </summary>
+        /// <param name="details">Details of the new document to be generated</param>
+        /// <returns>New NHQC3S document</returns>
+        public Nhqc3sDocument GenerateNewNhqc3sDocument(NewNhqc3sDetails details)
+        {
+            var documentNumberGenerator = new Nhqc3sDocumentNumberGenerator(m_unitOfWork)
+            {
+                Year = details.Year,
+                Branch = details.Branch
+            };
+
+            var nhqc3SDocumentType = GetRepository<ImsDocumentType>().GetNhqc3sDocumentType();
+
+            var documentNumber = documentNumberGenerator.GetNumber();
+            var sequenceNumber = documentNumberGenerator.GetNextSequenceNumber();
+            var nhqc3sGroup = GetNhqc3sGroup();
+
+            var nhqc3sDocument = new Nhqc3sDocument(details.Branch,sequenceNumber, details.Year, nhqc3sGroup, details.DocumentCreator,
+                documentNumber, details.DocumentCreator.GetParticipatingEntity(), nhqc3SDocumentType)
+            {
+                Title = details.Title,
+                ActionOfficer = details.ActionOfficer,
+                EndOfCommentOrSilence = details.EndOfCommentOrSilence,
+                FrenchTranslationRequired = details.FrenchTranslationRequired,
+                Remarks = details.Remarks,
+                Addressee = details.Addressee,
+                ActionType = details.ActionType,
+                ActionSheetRequired = details.ActionSheetRequired
+            };
+
+            nhqc3sDocument.NewRevision(details.Classification, details.Releasability);
+            var repository = GetRepository<Nhqc3sDocument>();
+            repository.Save(nhqc3sDocument);
+
+            return nhqc3sDocument;
+        }
+
+        /// <summary>
+        /// Generates a new NHQC3S document in the database and SharePoint
+        /// </summary>
+        /// <param name="details">Details of the document to be generated</param>
+        /// <param name="sharePointContext">Context with SharePoint to upload file to</param>
+        /// <returns>Newly generated document</returns>
+        public Nhqc3sDocument GenerateNewNhqc3sDocument(NewNhqc3sDetails details, ClientContext sharePointContext)
+        {
+            throw new NotImplementedException();
+        }
+        
+        public Ac322Document ConstructAc322Extension(NewAc322ExtensionDetails details, Ac322Document baseDocument)
+        {
+            var documentNumberGenerator = new Ac322ExtensionNumberGenerator(m_unitOfWork)
+            {
+                BaseDocument = baseDocument,
+                DocumentType = details.SubType,
+            };
+
+            var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322DocumentType();
+            var documentNumber = documentNumberGenerator.GetNumber();
+
+            var ac322Document = new Ac322Document(details.Year, 0, details.SubType, details.Community,
+                details.TargetSubstructure, details.DocumentCreator,
+                documentNumber, details.DocumentCreator.GetParticipatingEntity(), ac322DocumentType, default(int), baseDocument)
+            {
+                Title = details.Title,
+                SourceSubstructure = details.SourceSubstructure,
+                ActionOfficer = details.ActionOfficer,
+                EndOfCommentOrSilence = details.EndOfCommentOrSilence,
+                FrenchTranslationRequired = details.FrenchTranslationRequired,
+                Remarks = details.Remarks,
+                Addressee = details.Addressee,
+                ActionType = details.ActionType,
+                ActionSheetRequired = details.ActionSheetRequired
+            };
+
+            return ac322Document;
+        }
+
     }
 }

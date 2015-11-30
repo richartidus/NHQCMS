@@ -14,7 +14,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Sequential number of the IMSTAM document
         /// </summary>
-        public int Number { get; set; }
+        public int Number { get; private set; }
 
         /// <summary>
         /// EF constructor

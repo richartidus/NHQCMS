@@ -15,8 +15,10 @@ namespace Nato.Cms.App.Web.Models
     {
         //TODO: Currently empty but expect view data for related extension documents to appear in here
         /// Returns a boolean value as to whether the document is currently checked out to the current user
+        /// The extension doucuments of the current Ac322 Document
         /// </summary>
         public bool IsCheckedOutToUser { get; set; }
+        public IEnumerable<Ac322Document> RelatedDocuments { get; set; }
 
         /// <summary>
     }
