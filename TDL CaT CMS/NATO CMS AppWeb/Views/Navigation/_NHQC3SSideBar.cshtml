@@ -42,11 +42,7 @@ else
             case Nato.Cms.Models.Domain.Enums.Role.LimitedHeadOfDelegation:
             <span class="header">@Model.GroupName HoD</span>
             <ul>
-                <li><a href="@Url.Action("Pending", "User", new { id = Model.GroupId })">Pending Access Requests</a></li>
-                @if (Model.CanCastVotes)
-                {
-                    <li><a href="@Url.Action("ActiveVotingPeriodIndex", "Voting", new { groupId = Model.GroupId })">Cast Votes</a></li>
-                }
+                <li><a href="@Url.Action("Pending", "User", new { id = Model.GroupId })">Pending Access Requests</a></li>          
             </ul>
                 break;
         }
