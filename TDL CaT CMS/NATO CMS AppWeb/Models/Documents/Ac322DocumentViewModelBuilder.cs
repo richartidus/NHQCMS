@@ -1,3 +1,4 @@
+using Nato.Cms.Domain.Services.DGWM;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
