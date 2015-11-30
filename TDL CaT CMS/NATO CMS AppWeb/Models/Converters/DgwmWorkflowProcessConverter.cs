@@ -9,6 +9,8 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.DGWM;
 
 namespace Nato.Cms.App.Web.Models.Converters
 {

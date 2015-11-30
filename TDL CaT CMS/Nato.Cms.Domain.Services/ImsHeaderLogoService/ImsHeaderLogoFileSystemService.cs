@@ -1,18 +1,21 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.IO;
+using System.Linq;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
+using File = System.IO.File;
 
 namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
 {
     /// <summary>
     /// Service for working with IMS Header Logos.
     /// </summary>
-    public class ImsHeaderLogoService
+    public class ImsHeaderLogoFileSystemService : IImsHeaderLogoService
     {
         /// <summary>
         /// Maximum width of a header image in pixels.
@@ -35,12 +38,44 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
         /// </summary>
         /// <param name="imsHeaderLogoRepository">Repository to use when accessing IMS Header Logo data.</param>
         /// <param name="imsHeaderLogoPath">Path to the IMS header logo images on the file system.</param>
-        public ImsHeaderLogoService(GenericRepository<ImsHeaderLogo> imsHeaderLogoRepository, string imsHeaderLogoPath)
+        public ImsHeaderLogoFileSystemService(GenericRepository<ImsHeaderLogo> imsHeaderLogoRepository, string imsHeaderLogoPath)
         {
             m_imsHeaderLogoRepository = imsHeaderLogoRepository;
             m_imsHeaderLogoPath = imsHeaderLogoPath;
 
             EnsureLogoDirectory();
+        }
+
+        /// <summary>
+        /// Gets the stream of an IMS header logo image.
+        /// </summary>
+        /// <param name="headerLogo">The IMS header logo to get stream of.</param>
+        /// <returns>Image stream of the passed IMS header logo.</returns>
+        public Stream GetImsHeaderLogoStream(ImsHeaderLogo headerLogo)
+        {
+            var imageFileLocation = GetLogoImageFilePath(headerLogo.ImageFileName);
+            return File.Open(imageFileLocation, FileMode.Open);
+        }
+
+        /// <summary>
+        /// Gets the full path to a logo image.
+        /// </summary>
+        /// <param name="logoImageFileName">The file name of the logo image.</param>
+        /// <returns>The full path for the logo image file name.</returns>
+        private string GetLogoImageFilePath(string logoImageFileName)
+        {
+            return Path.Combine(m_imsHeaderLogoPath, logoImageFileName);
+        }
+
+        /// <summary>
+        /// Gets header logos for an IMS document type.
+        /// </summary>
+        /// <param name="documentType">The IMS document type to get the header logos for.</param>
+        /// <returns>All header logos for the provided type.</returns>
+        public IEnumerable<ImsHeaderLogo> GetImsHeaderLogosForDocumentType(ImsDocumentType documentType)
+        {
+            return m_imsHeaderLogoRepository.Get()
+                .Where(imsHeaderLogo => imsHeaderLogo.ImsDocumentType.Id == documentType.Id);
         }
 
         /// <summary>
@@ -54,6 +89,8 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
             {
                 try
                 {
+                    EnsureUniqueDisplayName(headerLogo.DisplayName);
+
                     var processedLogoImage = ProcessImageStream(imageFile);
                     var logoPath = StoreLogoImageFile(processedLogoImage);
 
@@ -67,6 +104,19 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
                     transaction.Rollback();
                     throw;
                 }
+            }
+        }
+
+        /// <summary>
+        /// Ensures that the display name of a new IMS header logo is unique.
+        /// </summary>
+        /// <param name="newDisplayName">The name to ensure is unique.</param>
+        /// <exception cref="NotUniqueException">Thrown if the display name is already in use.</exception>
+        private void EnsureUniqueDisplayName(string newDisplayName)
+        {
+            if (m_imsHeaderLogoRepository.Get().Any(logo => logo.DisplayName == newDisplayName))
+            {
+                throw new NotUniqueException("DisplayName", newDisplayName);
             }
         }
 
@@ -98,7 +148,7 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
         private string GenerateNewLogoPngImageFilePath()
         {
             var imageFileName = string.Format("{0}.png", Guid.NewGuid());
-            return Path.Combine(m_imsHeaderLogoPath, imageFileName);
+            return GetLogoImageFilePath(imageFileName);
         }
 
         /// <summary>

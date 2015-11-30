@@ -14,5 +14,7 @@ namespace Nato.Cms.App.Web.Models
     public class Ac322ViewModel : ImsDocumentViewModelBase
     {
         //TODO: Currently empty but expect view data for related extension documents to appear in here
+
+        public IEnumerable<Ac322Document> RelatedDocuments { get; set; }
     }
 }

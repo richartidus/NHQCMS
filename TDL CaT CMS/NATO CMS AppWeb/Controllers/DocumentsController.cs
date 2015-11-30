@@ -12,6 +12,8 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.App.Web.Models.Documents.Exceptions;
+using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
@@ -28,6 +30,8 @@ using Nato.Cms.Models.Domain.Exceptions;
 using Group = Nato.Cms.Models.Domain.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
+using Nato.Cms.App.Web.ViewConfigurationFactories;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 
@@ -64,6 +68,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly CollaborationMailSender m_collaborationMailBuilder;
 
         /// <summary>
+        /// Service for accessing IMS header logos.
+        /// </summary>
+        private IImsHeaderLogoService m_imsHeaderLogoService;
+
+        /// <summary>
         /// Creates a new instance of the Documents controller.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -73,17 +82,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="mailHandler">Service to use for sending emails.</param>
         /// <param name="urlService">Service to use for creating URLs to the system.</param>
         /// <param name="notificationService">Service to use for creating notifications.</param>
+        /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         public DocumentsController(ILogger logger, UnitOfWork unitOfWork,
             IMembershipService membershipService, IProfileService profileService,
             IMailHandler mailHandler, IUrlService urlService,
-            INotificationService notificationService)
+            INotificationService notificationService, IImsHeaderLogoService imsHeaderLogoService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
             m_mailHandler = mailHandler;
             m_urlService = urlService;
-            m_documentsService = new DocumentsService(UnitOfWork, notificationService, Logger);
+            m_documentsService = new DocumentsService(UnitOfWork, notificationService, Logger, imsHeaderLogoService);
             m_documentPermissionServiceFactory = new DocumentPermissionServiceFactory(unitOfWork,PermissionChecker, GetCurrentUser());
             m_collaborationMailBuilder = new CollaborationMailSender(notificationService);
+            m_imsHeaderLogoService = imsHeaderLogoService;
         }
 
         /// <summary>
@@ -94,6 +105,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult Document(int id)
         {
+            var result = default(ActionResult);
             var requestedDocument = GetRepository<Document>().Get(id);
 
             var documentPermissionService = m_documentPermissionServiceFactory.GetServiceForDocument(requestedDocument);
@@ -103,8 +115,63 @@ namespace Nato.Cms.App.Web.Controllers
             var builder = builderFactory.GetBuilder(requestedDocument);
             var viewModel = builder.Build(requestedDocument, GetCurrentUser(),
                 GetSharePointContext(), MembershipService, ProfileService, UnitOfWork, Logger);
+            if (requestedDocument is ImsDocument
+                && requestedDocument.GetUnpublishedRevision() != null
+                && requestedDocument.GetUnpublishedRevision().File != null)
+            {
+                var documentHelper = new SharePointDocumentHelper(requestedDocument,UnitOfWork,GetSharePointContext());
+                var model = (ImsDocumentViewModelBase)viewModel;
+                model.IsCheckedOutToUser = documentHelper.DocumentIsCheckedOutToUser(MembershipService, ProfileService,
+                    Logger, GetCurrentUser().CmsUser);
+                result = View(builder.ViewName, model);
+            }
+            else
+            {
+                result = View(builder.ViewName, viewModel);
+            }
+            return result;
+        }
 
-            return View(builder.ViewName, viewModel);
+        /// <summary>
+        /// Returns a view for creating an extension for a document
+        /// </summary>
+        /// <param name="id">Id of the document to create an extension for</param>
+        /// <returns>View for creating an extension for a document</returns>
+        [HttpGet]
+        public ActionResult Extension(int id)
+        {
+            var returnResult = default(ActionResult);
+            try
+            {
+                var document = GetRepository<Ac322Document>().Get(id);
+                var permissionService = m_documentPermissionServiceFactory.GetServiceForDocument(document);
+                permissionService.RequiresDocumentPermission(document, Permission.NewDgwmDocumentRevision);
+
+                if (document.GetUnpublishedRevision() != null)
+                {
+                    throw new UnPublishedRevisionException(string.Format("Document revision is currently unpublished. Document Id - {0}",
+                        document.DocumentNumber));
+                }
+
+                var viewModelFactory = new NewAc322ExtensionViewModelFactory(UnitOfWork, GetCurrentUser(), document,m_imsHeaderLogoService);
+                var viewModel = viewModelFactory.Build();
+                return View("Extension", viewModel);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                ViewData["ErrorTitle"] = "AC322 Document Not Found";
+                ViewData["ErrorMessage"] = "The requested document could not be found.";
+                returnResult = View("ErrorAlert");
+            }
+            catch (UnPublishedRevisionException ex)
+            {
+             Logger.Log(ex.Message, LogEntry.LogType.Error);
+             ViewData["ErrorTitle"] = "Document Not Published";
+             ViewData["ErrorMessage"] = "The requested document to create an extension for has not been published. Please publish the document and try again.";
+             returnResult = View("ErrorAlert");
+            }
+            return returnResult;
         }
 
         /// <summary>

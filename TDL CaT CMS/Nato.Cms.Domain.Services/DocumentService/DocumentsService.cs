@@ -8,6 +8,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
@@ -37,6 +38,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly CollaborationMailSender m_collaborationMailSender;
 
         /// <summary>
+        /// Service to use when working with IMS header logos.
+        /// </summary>
+        private readonly IImsHeaderLogoService m_imsHeaderLogoService;
+
+        /// <summary>
         /// Logger used by the service
         /// </summary>
         private readonly ILogger m_logger;
@@ -47,12 +53,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="unitOfWork">Data store this service will use</param>
         /// <param name="notificationService">Notification service this service will use</param>
         /// <param name="logger">Logger this service will use</param>
-        public DocumentsService(UnitOfWork unitOfWork, INotificationService notificationService, ILogger logger)
+        public DocumentsService(UnitOfWork unitOfWork, INotificationService notificationService, ILogger logger, IImsHeaderLogoService imsHeaderLogoService)
         {
             m_collaborationMailSender = new CollaborationMailSender(notificationService);
             m_unitOfWork = unitOfWork;
             m_logger = logger;
-
+            m_imsHeaderLogoService = imsHeaderLogoService;
         }
 
         /// <summary>
@@ -582,7 +588,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
             revision.AttachFile(file);
 
-            var paperCreator = new BaseDocumentCreator(sharePointContext, Ac322ContentType.CONTENT_TYPE_ID, ac322Document);
+            var paperCreator = new Ac322DocumentCreator(sharePointContext, ac322Document, m_imsHeaderLogoService, details.ImsHeaderLogo);
             var result = new GenerateDocumentResult(file, paperCreator.GenerateDocumentStream());
 
             GetRepository<Ac322Document>().Save(ac322Document);
@@ -692,11 +698,158 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns></returns>
         public ImstamDocument GenerateNewImstamDocument(NewImsDetails details, ClientContext sharePointContext)
         {
-            throw new NotImplementedException();
+            var imstamDocument = GenerateNewImstamDocument(details);
+
+            var revision = imstamDocument.GetUnpublishedRevision();
+            var fileType = GetRepository<FileType>().GetDocx();
+
+            var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
+            revision.AttachFile(file);
+
+            var paperCreator = new BaseDocumentCreator(sharePointContext, ImstamDocumentContentType.CONTENT_TYPE_ID, imstamDocument);
+
+            GetRepository<ImstamDocument>().Save(imstamDocument);
+
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+            sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateDocumentStream(), GetRepository<FileType>().GetDocx());
+
+            return imstamDocument;
         }
 
         /// <summary>
-        /// Generates a new MCM,IMSWM or IMSM document in the database
+        /// Generate a new AC322 Extension document, from either a template or a duplicate file.
+        /// </summary>
+        /// <param name="details">Details of the new document</param>
+        /// <param name="sharePointContext">The sharepoint context to access the sharepoint system</param>
+        /// <returns>New AC322 Extension document, from either a template or a duplicate file</returns>
+        public Ac322Document GenerateNewAc322Extension(NewAc322ExtensionDetails details, ClientContext sharePointContext, SystemUser currentUser)
+        {
+            var document = default(Ac322Document);
+            if (details.SubType == Ac322DocumentSubType.Revision)
+            {
+                document = GenerateDuplicateAc322Extension(details, sharePointContext, currentUser);
+            }
+            else
+            {
+                document = GenerateNewAc322ExtensionFromTemplate(details, sharePointContext);
+            }
+
+            return document;
+        }
+
+        private Ac322Document GenerateDuplicateAc322Extension(NewAc322ExtensionDetails details, ClientContext sharePointContext, SystemUser currentUser)
+        {
+            var returnDocument = default(Ac322Document);
+            var repo = GetRepository<Ac322Document>();
+            var baseDocument = repo.Get(details.BaseDocumentId);
+
+            var ac322Document = ConstructAc322Extension(details, baseDocument);
+            var connector = new DocumentSharePointConnector(sharePointContext, m_unitOfWork, m_logger);
+            var sharePointFile = connector.GetDraftRevisionFile(baseDocument.GetLatestRevision());
+            var sharePointStream = sharePointFile.OpenBinaryStream();
+            sharePointContext.Load(sharePointFile);
+            sharePointContext.ExecuteQuery();
+            var stream = sharePointStream.Value;
+
+            using (var transaction = repo.BeginTransaction())
+            {
+                try
+                {
+                    ac322Document.NewRevision(details.Classification, details.Releasability);
+                    repo.Save(ac322Document);
+
+                    var revision = ac322Document.GetUnpublishedRevision();
+                    var fileType = GetRepository<FileType>().GetDocx();
+
+                    var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType,
+                        details.DocumentCreator);
+                    revision.AttachFile(file);
+
+                    var result = new GenerateDocumentResult(file, stream);
+                    repo.Save(ac322Document);
+
+                    var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+                    sharePointDraftCreator.SaveDraft(revision, stream,
+                        GetRepository<FileType>().GetDocx());
+
+                    transaction.Commit();
+                    returnDocument = ac322Document;
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
+            return returnDocument;
+        }
+
+
+        /// <summary>
+        /// Generates a new AC322 Extension from the details provided
+        /// </summary>
+        /// <param name="details">Details of the new document</param>
+        /// <param name="sharePointContext">The sharepoint context to access the sharepoint system</param>
+        /// <returns>New Ac322 Extension document from the details provided</returns>
+        private Ac322Document GenerateNewAc322ExtensionFromTemplate(NewAc322ExtensionDetails details, ClientContext sharePointContext)
+        {
+            var returnDocument = default(Ac322Document);
+            var repo = GetRepository<Ac322Document>();
+            var baseDocument = repo.Get(details.BaseDocumentId);
+            var ac322Document = ConstructAc322Extension(details, baseDocument);
+
+            var transaction = repo.BeginTransaction();
+            try
+            {
+                ac322Document.NewRevision(details.Classification, details.Releasability);
+                repo.Save(ac322Document);
+                var revision = ac322Document.GetUnpublishedRevision();
+                var fileType = GetRepository<FileType>().GetDocx();
+
+                var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
+                revision.AttachFile(file);
+
+                var paperCreator = new Ac322DocumentCreator(sharePointContext,  ac322Document,m_imsHeaderLogoService,details.ImsHeaderLogo);
+                var result = new GenerateDocumentResult(file, paperCreator.GenerateDocumentStream());
+                repo.Save(ac322Document);
+
+                var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+                sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateDocumentStream(),
+                    GetRepository<FileType>().GetDocx());
+
+                transaction.Commit();
+                returnDocument = ac322Document;
+            }
+            catch (Exception ex)
+            {
+                transaction.Rollback();
+                throw;
+            }
+
+            return returnDocument;
+        }
+
+
+        /// <summary>
+        /// Create a new AC322 Extension revision
+        /// </summary>
+        /// <param name="details">Details of the extension document</param>
+        /// <returns>New AC322 Extension revision</returns>
+        public Ac322Document GenerateNewAc322Extension(NewAc322ExtensionDetails details)
+        {
+            var repo = GetRepository<Ac322Document>();
+            var baseDocument = repo.Get(details.BaseDocumentId);
+            var ac322Document = ConstructAc322Extension(details, baseDocument);
+
+            ac322Document.NewRevision(details.Classification, details.Releasability);
+            repo.Save(ac322Document);
+
+            return ac322Document;
+        }
+
+
+        /// <summary>
+        /// 
         /// </summary>
         /// <param name="documentDetails"></param>
         /// <returns></returns>
@@ -857,5 +1010,35 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             throw new NotImplementedException();
         }
+        
+        public Ac322Document ConstructAc322Extension(NewAc322ExtensionDetails details, Ac322Document baseDocument)
+        {
+            var documentNumberGenerator = new Ac322ExtensionNumberGenerator(m_unitOfWork)
+            {
+                BaseDocument = baseDocument,
+                DocumentType = details.SubType,
+            };
+
+            var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322DocumentType();
+            var documentNumber = documentNumberGenerator.GetNumber();
+
+            var ac322Document = new Ac322Document(details.Year, 0, details.SubType, details.Community,
+                details.TargetSubstructure, details.DocumentCreator,
+                documentNumber, details.DocumentCreator.GetParticipatingEntity(), ac322DocumentType, default(int), baseDocument)
+            {
+                Title = details.Title,
+                SourceSubstructure = details.SourceSubstructure,
+                ActionOfficer = details.ActionOfficer,
+                EndOfCommentOrSilence = details.EndOfCommentOrSilence,
+                FrenchTranslationRequired = details.FrenchTranslationRequired,
+                Remarks = details.Remarks,
+                Addressee = details.Addressee,
+                ActionType = details.ActionType,
+                ActionSheetRequired = details.ActionSheetRequired,
+            };
+
+            return ac322Document;
+        }
+
     }
 }
