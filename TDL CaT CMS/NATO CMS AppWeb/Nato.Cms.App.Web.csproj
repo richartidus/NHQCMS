@@ -256,7 +256,6 @@
     <Compile Include="Helpers\BundleExtensions.cs" />
     <Compile Include="Models\GroupsLogo\Logo.cs" />
     <Compile Include="Models\DgwmCommentViewModel.cs" />
-    <Compile Include="Models\GroupsLogo\Logo.cs" />
     <Compile Include="Helpers\CmsGlobalRoleHelper.cs" />
     <Compile Include="Helpers\UserHelper.cs" />
     <Compile Include="Helpers\MeetingDatesHelper.cs" />

@@ -119,13 +119,11 @@ namespace Nato.Cms.App.Web.Controllers
                     var transaction = repo.BeginTransaction();
                     var globalRoles = GetRepository<CmsGlobalRole>().Get(m => m.Role != GlobalRole.iHubPublishing);
                     try
-                    {                    
+                    {
                         newWorkflow.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
                         var documentHelper = new SharePointDocumentHelper(newWorkflow.Workflow.Document, UnitOfWork,
                             GetSharePointContext());
-                        if (
-                            !documentHelper.DocumentIsCheckedOutToUser(MembershipService, ProfileService, Logger,
-                                GetCurrentUser().CmsUser))
+                        if ( !documentHelper.DocumentIsCheckedOutToUser(MembershipService, ProfileService, Logger, GetCurrentUser().CmsUser))
                         {
                             newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
                             repo.Save(newWorkflow.Workflow);
@@ -135,30 +133,19 @@ namespace Nato.Cms.App.Web.Controllers
                         returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
 
                         }
-                    catch (ArgumentException)
-                    {
-                        ViewData["ErrorTitle"] = "Global Roles Not Configured";
-                        ViewData["ErrorMessage"] = "Global CMS Roles have not been configured. Please make sure that the Director, Deputy Director and National Co Vice Chairman roles have users associated.";
-                        returnResult = View("ErrorAlert");
-                    }
-                 
-                }
-                else
-                {
-                            transaction.Rollback();
+                        else
+                        {
+                              transaction.Rollback();
                             ViewData["ErrorTitle"] = "Error Starting Review";
                             ViewData["ErrorMessage"] =
                                 "An Error occured starting the workflow process. The document is currently checked out to you. Please discard or check in the document.";
                             returnResult = View("ErrorAlert");
                         }
                     }
-                    catch (Exception ex)
+                    catch (ArgumentException)
                     {
-                        Logger.Log(ex.Message, LogEntry.LogType.Error);
-                        transaction.Rollback();
-                        ViewData["ErrorTitle"] = "Error Starting Review";
-                        ViewData["ErrorMessage"] =
-                            "An Error occured starting the workflow process. Please contact your system administrator.";
+                        ViewData["ErrorTitle"] = "Global Roles Not Configured";
+                        ViewData["ErrorMessage"] = "Global CMS Roles have not been configured. Please make sure that the Director, Deputy Director and National Co Vice Chairman roles have users associated.";
                         returnResult = View("ErrorAlert");
                     }
                 }
@@ -601,16 +588,15 @@ namespace Nato.Cms.App.Web.Controllers
                         returnModel.Message = new ProcessViewModelMessage(MessageType.Error, string.Format(
                      "Error publishing document. Please contact your system administrator. Error Reference - {0}",
                      errorReference));
-                        }
                     }
-                    else
-                    {
+                }
+                else
+                {
                     throw new AccessViolationException("Review Line is not part of the workflow in review.");
-                    }
                 }
             }
             return returnModel;
-                    }
+        }
 
         /// <summary>
         /// Return a WorkflowProcess object from a workflow Id

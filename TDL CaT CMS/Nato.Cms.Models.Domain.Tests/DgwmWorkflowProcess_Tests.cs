@@ -110,7 +110,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TestNullGlobalRolesList()
         {
             var mockNotificationSerivce = GetMockNotificationService();
-            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser(), mockNotificationSerivce.Object);
+            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser());
             try
             {
                 documentWorkflowProcess.ConstructDefaultReviewersFromGlobalRoles(null);
@@ -130,7 +130,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TestNullGlobalRolesElement()
         {
             var mockNotificationService = GetMockNotificationService();
-            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser(), mockNotificationService.Object);
+            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser());
             var globalRoles = new List<CmsGlobalRole>();
             globalRoles.Add(new CmsGlobalRole(23));
             globalRoles.Add(new CmsGlobalRole(33));
@@ -153,7 +153,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TestNullDeputyDirector()
         {
             var mockNotificationService = GetMockNotificationService();
-            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser(), mockNotificationService.Object);
+            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser());
             var globalRoles = new List<CmsGlobalRole>()
             {
                 (new CmsGlobalRole(99999) {Role = GlobalRole.Director}),
@@ -177,7 +177,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TestNullDirector()
         {
             var mockNotificationService = GetMockNotificationService();
-            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser(), mockNotificationService.Object);
+            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser());
             var globalRoles = new List<CmsGlobalRole>()
             {
                 (new CmsGlobalRole(99999) {Role = GlobalRole.DeputyDirector}),
@@ -201,7 +201,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TestNullNationalCoViceChairman()
         {
             var mockNotificationService = GetMockNotificationService();
-            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser(), mockNotificationService.Object);
+            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser());
             var globalRoles = new List<CmsGlobalRole>()
             {
                 (new CmsGlobalRole(99999) {Role = GlobalRole.DeputyDirector}),
@@ -225,7 +225,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TestDefaultRolesAssociation()
         {
             var mockNotificationService = GetMockNotificationService();
-            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser(), mockNotificationService.Object);
+            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser());
             var globalRoles = new List<CmsGlobalRole>()
             {
                 (new CmsGlobalRole(99999) {Role = GlobalRole.DeputyDirector,UserId = UserModels.GetValidUser().Id}),

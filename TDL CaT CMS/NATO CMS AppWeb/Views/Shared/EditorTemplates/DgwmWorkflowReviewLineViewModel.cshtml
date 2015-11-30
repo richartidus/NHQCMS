@@ -12,7 +12,6 @@
         {
             { /*Guarantee that the Originator will never be moved*/}
             if (Model.AllowIncreaseOrder)
-            }
             {
                 <a class="btn btn-primary pull-right" style="margin-left: 5px;" onclick="IncreaseActionLine('@Model.ReviewLineID', '@Url.Action("IncreaseReviewLineOrder", "DocumentReview")')">
                     <i class="fa fa-arrow-up"></i>
@@ -27,35 +26,25 @@
         }
     </td>
     <td>
-        @if (Model.EditReviewer )
+        @if (!Model.EditReviewer )
         {
-            if (Model.ReviewerType == DgwmReviewerType.Originator)
+            if (Model.ReviewerType != DgwmReviewerType.Originator && Model.ReviewerType != DgwmReviewerType.IHubPublishing)
             {
-            @Html.HiddenFor(m => m.ReviewerID)
-            @Html.DisplayFor(m => m.ReviewerName)
                 @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, new { @class = "form-control reviewer" })
+            }
+            else if(Model.ReviewerType == DgwmReviewerType.IHubPublishing)
+            {
+                
             }
             else
             {
-                @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, string.Empty, new { @class = "form-control reviewer" })
+                @Html.HiddenFor(m => m.ReviewerID)
+                @Html.DisplayFor(m => m.ReviewerName)
             }
         }
         else
         {
-            if (Model.ReviewerType == DgwmReviewerType.Originator)
-            {
-                if (Model.ReadOnly)
-                {
-            @Html.HiddenFor(m => m.ReviewerID)
-                    @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, new {@disabled = "disabled", @class = "form-control reviewer"})
-                }
-                else
-                {
-                    @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, new {@class = "form-control reviewer"})
-                }
-            }
-            else
-            {
+            
                 if (Model.ReadOnly)
                 {
                     @Html.HiddenFor(m => m.ReviewerID)
@@ -65,7 +54,6 @@
                 {
                     @Html.DropDownListFor(m => m.ReviewerID, Model.Reviewers, string.Empty, new {@class = "form-control reviewer"})
                 }
-            }
         }
     </td>
 
