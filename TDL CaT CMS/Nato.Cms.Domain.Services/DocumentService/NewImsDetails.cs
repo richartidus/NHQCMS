@@ -82,5 +82,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// User creating the document
         /// </summary>
         public User DocumentCreator { get; set; }
+
+        /// <summary>
+        /// The IMS header logo to use in a generated AC/322 document.
+        /// </summary>
+        public ImsHeaderLogo ImsHeaderLogo { get; set; }
     }
 }
