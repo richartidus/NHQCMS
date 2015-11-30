@@ -758,7 +758,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
 
-        public Ac322Document ConstructAc322Extension(NewAc322ExtensionDetails details, Ac322Document baseDocument)
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="documentDetails"></param>
         /// <returns></returns>
         public ImsDocument GenerateNewExternalImsDocument(NewExternalImsDocumentDetails details)
