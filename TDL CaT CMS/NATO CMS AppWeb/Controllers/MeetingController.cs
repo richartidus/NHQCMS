@@ -301,9 +301,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View for editing that meetings Voting Period.</returns>
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
-        public RedirectToRouteResult CreateVotingPeriodForMeeting(int id, bool error = false)
+        public ActionResult CreateVotingPeriodForMeeting(int id, bool error = false)
         {
-            var returnValue = default(RedirectToRouteResult);
+            var returnValue = default(ActionResult);
             var meeting = GetRepository<Meeting>().Get(id);
             if (ShouldMeetingBeOpened(id))
             {
@@ -319,7 +319,7 @@ namespace Nato.Cms.App.Web.Controllers
                     model.EndDate = meetingDates.EndVoting;
                     model.VotingAssociationEndDate = meetingDates.EndAssociation;
                     model.MeetingId = id;
-                    returnValue = RedirectToAction("OpenMeeting", "Meeting", model);
+                    returnValue = View("CreateVotingPeriodForMeeting", model);
                 }
                 else
                 {
