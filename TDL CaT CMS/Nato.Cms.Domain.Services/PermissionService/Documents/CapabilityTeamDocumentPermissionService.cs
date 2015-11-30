@@ -29,5 +29,19 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             return documentWithDraft.UserCanWorkWithDrafts(User.CmsUser)
                     && HasDocumentPermissionFromProperty(documentWithDraft, document => document.ViewDraftPermission);
         }
+
+        /// <summary>
+        /// Returns a boolean value as to whether the user can edit a draft document
+        /// </summary>
+        /// <param name="documentWithDraft">Document to determine permissions for</param>
+        /// <returns></returns>
+        protected override bool CanEditDraftOfDocument(Document documentWithDraft)
+        {
+            bool canEdit = documentWithDraft.UserCanWorkWithDrafts(User.CmsUser)
+                      &&
+                      HasDocumentPermissionFromProperty(documentWithDraft,
+                          document => document.CheckOutInDraftPermission);
+            return canEdit;
+        }
     }
 }
