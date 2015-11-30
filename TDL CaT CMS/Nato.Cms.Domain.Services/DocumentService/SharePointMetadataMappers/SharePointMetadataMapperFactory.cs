@@ -64,6 +64,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers
                 case "IMSM":
                     mapper = new ImsmDocumentMetadataMapper(sharePointFile);
                     break;
+                case "NHQC3S":
+                    mapper = new Nhqc3sDocumentMetadataMapper(sharePointFile);
+                    break;
                 case "IMSTAM":
                     mapper = new ImstamDocumentMetadataMapper(sharePointFile);
                     break;
