@@ -16,20 +16,12 @@ namespace Nato.Cms.Domain.Services.DGWM
     public class DgwmWorkflowProcess
     {
         /// <summary>
-        /// Used for sending out notifications to users within the system
-        /// </summary>
-        private INotificationService m_notificationService;
-
-        /// <summary>
         /// Creates a new workflow process and workflow object using the document provided
         /// </summary>
         /// <param name="document">Document to start the review process for</param>
         /// <param name="originatorUser">User to be the originator of the document</param>
-        /// <param name="mailHandler">From the controller, used to send mail to users within the system</param>
-        public DgwmWorkflowProcess(ImsDocument document, User originatorUser, INotificationService notificationService)
+        public DgwmWorkflowProcess(ImsDocument document, User originatorUser)
         {
-            m_notificationService = notificationService;
-
             if (document == null)
                 throw new ArgumentNullException("document", "Document cannot be null.");
 
@@ -84,13 +76,11 @@ namespace Nato.Cms.Domain.Services.DGWM
         /// Creates a new Workflow Process wrapper, providing it an existing workflow object
         /// </summary>
         /// <param name="workflow">Constructed workflow to build</param>
-        public DgwmWorkflowProcess(DgwmWorkflow workflow, INotificationService notificationService)
+        public DgwmWorkflowProcess(DgwmWorkflow workflow)
         {
             if (workflow == null)
                 throw new ArgumentNullException("workflow", "Workflow cannot be null.");
             Workflow = workflow;
-
-            m_notificationService = notificationService;
         }
 
 
@@ -106,7 +96,6 @@ namespace Nato.Cms.Domain.Services.DGWM
         public void CloseWorkflow()
         {
             ChangeState(DgwmWorkflowState.Closed);
-            SendEmailAndNotification("The review workflow has finished and is now closed", Workflow.GetOriginatorUser());
         }
 
         /// <summary>
@@ -165,41 +154,10 @@ namespace Nato.Cms.Domain.Services.DGWM
             if (reviewLine != null)
             {
                 reviewLine.ReviewLineState = DgwmWorkflowReviewLineState.Reviewing;
-                NotifyReviewerAndOriginator();
             }
         }
 
-        /// <summary>
-        /// Notify appropriate users of the system that activity has occurred
-        /// </summary>
-        private void NotifyReviewerAndOriginator()
-        {
-            // Get the originator of the document
-            // Get the current reviewer of the document
-            // Send email to the originator stating that the workflow has new activity
-            // Send an email to the current reviewer that they are now reviewing the document
-
-            SendEmailAndNotification("New activity on document workflow", Workflow.GetOriginatorUser());
-            SendEmailAndNotification("A document is ready for your approval", Workflow.GetCurrentReviewer());
-        }
-
-
-        /// <summary>
-        /// Email a user with a message
-        /// </summary>
-        /// <param name="message">Body of the email and notification</param>
-        private void SendEmailAndNotification(string message, User user)
-        {
-            m_notificationService.SendNotification(
-                user,
-                Workflow.GetGroup(),
-                Notification.Categories.Action,
-                message,
-                "DocumentReview",
-                "Manage",
-                Workflow.Id
-                );
-        }
+ 
 
         /// <summary>
         /// Progress the workflow to the next available reviewer. If no reviewers exit, close the workflow
@@ -207,10 +165,10 @@ namespace Nato.Cms.Domain.Services.DGWM
         public void ProgressWorkflow()
         {
             var currentLine = GetCurrentViewLine();
-            if (currentLine != null)
+            if (currentLine.ReviewerType != DgwmReviewerType.IHubPublishing)
             {
                 var nextLine = Workflow.ReviewerLines.FirstOrDefault(rl => rl.Order > currentLine.Order
-                                 && rl.ReviewerId != null);
+                                                                           && rl.ReviewerId != null);
                 if (nextLine != null)
                 {
                     ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
@@ -218,9 +176,20 @@ namespace Nato.Cms.Domain.Services.DGWM
                 }
                 else
                 {
-                    ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
-                    CloseWorkflow();
+                    var iHubPublishing =
+                        Workflow.ReviewerLines.FirstOrDefault(rl => rl.ReviewerType == DgwmReviewerType.IHubPublishing);
+                    if (iHubPublishing != null)
+                    {
+                        ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
+                        AssignActiveReviewer(iHubPublishing.Id);
+                        ChangeState(DgwmWorkflowState.iHubPublishing);
+                    }
                 }
+            }
+            else
+            {
+                ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
+                ChangeState(DgwmWorkflowState.Closed);
             }
         }
 
@@ -238,6 +207,7 @@ namespace Nato.Cms.Domain.Services.DGWM
                 {
                     ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Rejected);
                     AssignActiveReviewer(lineToReturnTo.Id);
+                    ChangeState(DgwmWorkflowState.UnderReview);
                 }
                 else
                 {

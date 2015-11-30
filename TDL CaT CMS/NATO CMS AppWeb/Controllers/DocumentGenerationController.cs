@@ -1,16 +1,22 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Documents.Exceptions;
+using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.App.Web.ViewConfigurationFactories;
 using Nato.Cms.Common.Logging;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
@@ -25,8 +31,13 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class DocumentGenerationController : CmsController
     {
-        
+
         private readonly DocumentsService m_documentsService;
+
+        /// <summary>
+        /// Service for accessing IMS header logos.
+        /// </summary>
+        private readonly IImsHeaderLogoService m_imsHeaderLogoService;
 
         /// <summary>
         /// Creates a new DocumentGenerationController.
@@ -36,11 +47,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService">Service to use for accessing ASP.NET Membership information.</param>
         /// <param name="profileService">Service to use for accessing ASP.NET Profile information.</param>
         /// <param name="logger">Logger to write event messages to.</param>
-        public DocumentGenerationController(ILogger logger, UnitOfWork unitOfWork,INotificationService notificationService, IMembershipService membershipService,
-            IProfileService profileService)
+        /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
+        public DocumentGenerationController(ILogger logger, UnitOfWork unitOfWork,
+            INotificationService notificationService, IMembershipService membershipService,
+            IProfileService profileService, IImsHeaderLogoService imsHeaderLogoService)
             : base(logger, unitOfWork, membershipService, profileService)
-        {           
-            m_documentsService= new DocumentsService(unitOfWork,notificationService,logger);
+        {
+            m_imsHeaderLogoService = imsHeaderLogoService;
+            m_documentsService = new DocumentsService(unitOfWork, notificationService, logger, m_imsHeaderLogoService);
         }
 
         /// <summary>
@@ -52,11 +66,14 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUser = GetCurrentUser();
             var activeGroups = currentUser.GetActiveGroups().OrderBy(group => group.Name);
 
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
+                GetRepository<Nation>());
             var model = new DocumentGenerationIndexViewModel()
             {
                 AvailableGroups = activeGroups,
-                ReleasabilityMembersViewModel = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
+                ReleasabilityMembersViewModel =
+                    releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(),
+                        GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
             };
 
             return View("Index", model);
@@ -71,46 +88,52 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult GetSupportedDocumentTypesForGroup(int id)
         {
             var group = GetRepository<Group>().Get(id);
+            var supportedTypes = new List<DocumentType>();
 
-            var documentTypes = GetRepository<DocumentType>().Get(type =>
-                type.IsDeprecated == false
-                && type.CanCreate
-                && type.GroupTypeSubmissibleTo == group.GroupType)
-                .OrderBy(type=>type.Name)
-                .Select(type =>new {typeName = type.Name,id=type.Id});
-                                       
-            return Json(documentTypes);
+            if (CurrentUserNatoHqStaff())
+            {
+                supportedTypes.AddRange(GetImsDocumentTypes());
+            }
+
+            supportedTypes.AddRange(GetDocumentTypesSupportedByGroup(group));
+
+            var supportedTypesPropertiesToReturn = supportedTypes
+                .Select(type => new { typeName = type.Name, id = type.Id });
+
+            return Json(supportedTypesPropertiesToReturn);
         }
 
         /// <summary>
-        /// Gets a view to create a new working paper document.
+        /// Determines whether the current user is from NATO HQ Staff
         /// </summary>
-        /// <param name="id">The database ID of the group the working paper is for.</param>
-        /// <returns>View containing a form to generate a new working paper.</returns>
-        [HttpGet]
-        public PartialViewResult NewWorkingPaper(int id)
+        /// <returns></returns>
+        private bool CurrentUserNatoHqStaff()
         {
-            var targetGroup = GetRepository<Group>().Get(id);
-            RequireCurrentUserHasGroupPermission(targetGroup, Permission.DocumentsCreateDraftDocuments);
+            return GetCurrentUser().ParticipatingEntity is SupportStaff;
+        }
 
-            var result = default(PartialViewResult);
+        /// <summary>
+        /// Gets the Ims document types from the database
+        /// </summary>
+        /// <returns></returns>
+        private IEnumerable<DocumentType> GetImsDocumentTypes()
+        {
+            var repository = GetRepository<ImsDocumentType>();
+            return repository.Get(type => type.CanCreate && !type.Archived && !type.IsDeprecated);
+        }
 
-            try
-            {
-                var model = PopulateNewWorkingInformationPaperViewModel(id, GetRepository<PaperDocumentType>().GetWorkingPaperType());
-                result = PartialView("_NewWorkingPaperPartial", model);
-            }
-            catch (NoCurrentMeetingException)
-            {
-                var error = new ErrorAlertView
-                {
-                    Title = "No Current Meeting",
-                    Message = "There is no active meeting for the selected group."
-                };
-                result = error.ErrorPartialViewResult;
-            }
-
-            return result;
+        /// <summary>
+        /// Gets the document types supported by the supplied group
+        /// </summary>
+        /// <param name="group"></param>
+        /// <returns></returns>
+        private IOrderedEnumerable<DocumentType> GetDocumentTypesSupportedByGroup(Group group)
+        {
+            return GetRepository<DocumentType>().Get(type =>
+                type.IsDeprecated == false
+                && type.CanCreate
+                && type.GroupTypeSubmissibleTo == @group.GroupType)
+                .OrderBy(type => type.Name);
         }
 
         /// <summary>
@@ -120,7 +143,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>FileStream containing the generated document or a view on error.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult NewWorkingPaper(NewWorkingInformationPaperViewModel model)
+        public ActionResult NewWorkingPaper(NewCapabilityTeamDocumentViewModel model)
         {
             var targetGroup = GetRepository<Group>().Get(model.GroupId);
             RequireCurrentUserHasGroupPermission(targetGroup, Permission.DocumentsCreateDraftDocuments);
@@ -135,29 +158,20 @@ namespace Nato.Cms.App.Web.Controllers
                 var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
 
-                if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
-                {
-                    var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
-                        GetRepository<Nation>());
-                    var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
-                        .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(model.OriginatorsChoice.Members);
-                    GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
-                    model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
-                }
-
                 var workingPaperModel = new DocumentModel
                 {
                     Classification = GetRepository<Classification>().Get(model.ClassificationId),
-                    Releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId),
+                    Releasability = DetermineReleasabilityFromViewModel(model),
                     Author = currentUser,
-                    Meeting = currentMeeting,                  
+                    Meeting = currentMeeting,
                     Title = model.Title
                 };
 
                 var newDocumentId = default(int);
                 if (model.CreateTemplate)
                 {
-                    newDocumentId = m_documentsService.GenerateNewWorkingPaper(workingPaperModel, sharePointFactory.GetSharePointContext());
+                    newDocumentId = m_documentsService.GenerateNewWorkingPaper(workingPaperModel,
+                        sharePointFactory.GetSharePointContext());
                 }
                 else
                 {
@@ -168,15 +182,21 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model, GetRepository<PaperDocumentType>().GetWorkingPaperType()));
+                result =
+                    GetNewDocumentPartial(new NewDocumentPartialViewRequest()
+                    {
+                        DocumentTypeId = GetRepository<PaperDocumentType>().GetWorkingPaperType().Id,
+                        GroupId = model.GroupId
+                    });
             }
 
-            return result;          
+            return result;
         }
 
-        [RequireGroupPermission(Permission.ChangeProposalCreate, "ConfigurationItemId", GroupIdSource.ConfigurationItemId)]
+        [RequireGroupPermission(Permission.ChangeProposalCreate, "ConfigurationItemId",
+            GroupIdSource.ConfigurationItemId)]
         public JsonResult GetNewChangeProposalNumber(ChangeProposalJsonDocumentNumberRequest request)
-        {           
+        {
             var result = new JsonContainer();
 
             var currentUser = GetCurrentUser().CmsUser;
@@ -188,51 +208,26 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 existingMultiDocumentGroup = GetRepository<MultiDocumentGroup>().Get((int)request.MultiLinkId);
             }
-            
-            var newCpNumber =  m_documentsService.NewChangeProposalNumber(
-                request.Type, configurationItem, currentMeeting, currentUser.GetParticipatingEntity(), existingMultiDocumentGroup);
 
-            newCpNumber = string.Format("{0}-R0",newCpNumber);
+            var documentNumberGenerator = new ChangeProposalNumberGenerator(UnitOfWork)
+                .SetChangeProposalType(request.Type)
+                .SetConfigurationItem(configurationItem)
+                .SetMeeting(currentMeeting)
+                .SetOriginator(currentUser.GetParticipatingEntity())
+                .SetMultiDocumentGroup(existingMultiDocumentGroup);
+
+            var newCpNumber = documentNumberGenerator.GetNumber();
+
+            newCpNumber = string.Format("{0}-R0", newCpNumber);
             result.Success = true;
             result.Values = newCpNumber;
 
             return Json(result);
         }
 
-        /// <summary>
-        /// Gets a view to create a new information paper document.
-        /// </summary>
-        /// <param name="id">The database ID of the group the information paper is for.</param>
-        /// <returns>View containing a form to generate a new information paper.</returns>
-        [HttpGet]
-        public PartialViewResult NewInformationPaper(int id)
-        {
-            var targetGroup = GetRepository<Group>().Get(id);
-            RequireCurrentUserHasGroupPermission(targetGroup, Permission.DocumentsCreateDraftDocuments);
-
-            var result = default(PartialViewResult);
-
-            try
-            {
-                var model = PopulateNewWorkingInformationPaperViewModel(id, GetRepository<PaperDocumentType>().GetInformationPaperType());
-                result = PartialView("_NewInformationPaperPartial", model);
-            }
-            catch (NoCurrentMeetingException)
-            {
-                var error = new ErrorAlertView
-                {
-                    Title = "No Current Meeting",
-                    Message = "There is no active meeting for the selected group."
-                };
-                result = error.ErrorPartialViewResult;
-            }
-
-            return result;
-        }
-
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult NewInformationPaper(NewWorkingInformationPaperViewModel model)
+        public ActionResult NewInformationPaper(NewCapabilityTeamDocumentViewModel model)
         {
             var targetGroup = GetRepository<Group>().Get(model.GroupId);
             RequireCurrentUserHasGroupPermission(targetGroup, Permission.DocumentsCreateDraftDocuments);
@@ -247,20 +242,10 @@ namespace Nato.Cms.App.Web.Controllers
                 var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
 
-                if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
-                {
-                    var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
-                        GetRepository<Nation>());
-                    var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
-                        .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(model.OriginatorsChoice.Members);
-                    GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
-                    model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
-                }
-
                 var informationPaperModel = new DocumentModel
                 {
                     Classification = GetRepository<Classification>().Get(model.ClassificationId),
-                    Releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId),
+                    Releasability = DetermineReleasabilityFromViewModel(model),
                     Author = currentUser,
                     Meeting = currentMeeting,
                     Title = model.Title
@@ -269,7 +254,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var newDocumentId = default(int);
                 if (model.CreateTemplate)
                 {
-                    newDocumentId = m_documentsService.GenerateNewInformationPaper(informationPaperModel, sharePointFactory.GetSharePointContext());
+                    newDocumentId = m_documentsService.GenerateNewInformationPaper(informationPaperModel,
+                        sharePointFactory.GetSharePointContext());
                 }
                 else
                 {
@@ -280,38 +266,12 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model, GetRepository<PaperDocumentType>().GetInformationPaperType()));
-            }
-
-            return result;          
-        }
-
-        /// <summary>
-        /// Gets a view to create a new change proposal document.
-        /// </summary>
-        /// <param name="id">The database ID of the group the change proposal is for.</param>
-        /// <returns>View containing a form to generate a new change proposal.</returns>
-        [HttpGet]
-        public PartialViewResult NewChangeProposal(int id)
-        {
-            var targetGroup = GetRepository<Group>().Get(id);
-            RequireCurrentUserHasGroupPermission(targetGroup, Permission.ChangeProposalCreate);
-
-            var result = default(PartialViewResult);
-
-            try
-            {
-                var model = PopulateNewChangeProposalViewModel(id);
-                result = PartialView("_NewChangeProposalPartial", model);
-            }
-            catch (NoCurrentMeetingException)
-            {
-                var error = new ErrorAlertView
-                {
-                    Title = "No Current Meeting",
-                    Message = "There is no active meeting for the selected group."
-                };
-                result = error.ErrorPartialViewResult;
+                result =
+                    GetNewDocumentPartial(new NewDocumentPartialViewRequest()
+                    {
+                        DocumentTypeId = GetRepository<PaperDocumentType>().GetInformationPaperType().Id,
+                        GroupId = model.GroupId
+                    });
             }
 
             return result;
@@ -322,7 +282,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing a form to generate a new change proposal.</returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.ChangeProposalCreate, "ConfigurationItemId", GroupIdSource.ConfigurationItemId)]
+        [RequireGroupPermission(Permission.ChangeProposalCreate, "ConfigurationItemId",
+            GroupIdSource.ConfigurationItemId)]
         [ValidateAntiForgeryToken]
         public ActionResult NewChangeProposal(NewChangeProposalViewModel model)
         {
@@ -358,24 +319,16 @@ namespace Nato.Cms.App.Web.Controllers
                     existingMultiLink = GetRepository<MultiDocumentGroup>().Get((int)model.ExistingMultilinkId);
                 }
 
-                if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
-                {
-                    var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
-                        GetRepository<Nation>());
-                    var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
-                        .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(model.OriginatorsChoice.Members);
-                    GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
-                    model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
-                }
+
 
                 var changeProposalModel = new ChangeProposalModel
                 {
                     Classification = GetRepository<Classification>().Get(model.ClassificationId),
-                    Releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId),
+                    Releasability = DetermineReleasabilityFromViewModel(model),
                     Meeting = currentMeeting,
                     Author = currentUser,
                     Title = model.Title,
-                    ConfigurationItem = configurationItem,                    
+                    ConfigurationItem = configurationItem,
                     CoordinatedImplementation = model.Cir,
                     Ned = model.Ned,
                     MultiDocumentGroup = existingMultiLink,
@@ -387,69 +340,338 @@ namespace Nato.Cms.App.Web.Controllers
                 var newDocumentId = default(int);
                 if (model.CreateTemplate)
                 {
-                    newDocumentId = m_documentsService.GenerateNewChangeProposal(changeProposalModel, sharePointFactory.GetSharePointContext());
+                    newDocumentId =
+                        m_documentsService.GenerateNewChangeProposal(changeProposalModel,
+                            sharePointFactory.GetSharePointContext()).Id;
                 }
                 else
                 {
-                    newDocumentId = m_documentsService.CreateNewChangeProposal(changeProposalModel);
+                    newDocumentId = m_documentsService.GenerateChangeProposal(changeProposalModel).Id;
                 }
 
                 result = RedirectToAction("Document", "Documents", new { id = newDocumentId });
             }
             else
             {
-                result = View("_NewChangeProposalPartial", PopulateNewChangeProposalViewModel(model));
+                result = GetNewDocumentPartial(new NewDocumentPartialViewRequest()
+                {
+                    DocumentTypeId = GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType().Id,
+                    GroupId = model.GroupId
+
+                });
+
             }
 
-            return result;         
-          
+            return result;
+
         }
 
         /// <summary>
-        /// Populates the NewChangeProposalViewModel with data needed by the view.
+        /// Creats a new AC322 Extension document with the supplied view model
         /// </summary>
-        /// <param name="groupId">The ID of the group the view is for.</param>
-        /// <returns>View model with data populated.</returns>
-        private NewChangeProposalViewModel PopulateNewChangeProposalViewModel(int groupId)
+        /// <param name="model">Model to create the document with</param>
+        /// <returns>Document details view or create document view</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult NewAc322Extension(NewAc322ExtensionViewModel model)
         {
-            var model = new NewChangeProposalViewModel
+            var result = default(ActionResult);
+            AdditionalImsValidationChecks(model);
+            try
             {
-                GroupId = groupId
-            };
 
-            return PopulateNewChangeProposalViewModel(model);
-        }
+                var document = GetRepository<Ac322Document>().Get(model.Ac322DocumentId);
+                if (ModelState.IsValid)
+                {
+                    var details = CreateNewExtendedDocumentDetailsFromModel(model, document);
+                    var newExtension = default(Ac322Document);
+                    if (model.CreateTemplate)
+                    {
+                        newExtension = m_documentsService.GenerateNewAc322Extension(details, GetSharePointContext());
+                    }
+                    else
+                    {
+                        newExtension = m_documentsService.GenerateNewAc322Extension(details);
+                    }
 
-        private NewChangeProposalViewModel PopulateNewChangeProposalViewModel(NewChangeProposalViewModel model)
-        {
-            var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
-
-            var currentMeeting = group.CurrentMeeting;
-
-            if (currentMeeting == null)
+                    result = RedirectToAction("Document", "Documents", new {id = newExtension.Id});
+                }
+                else
+                {
+                    result = RedirectToAction("Extension", "Documents", new {@id = model.Ac322DocumentId});
+                }
+            }
+            catch (EntityNotFoundException ex)
             {
-                throw new NoCurrentMeetingException("There is no current meeting for the group.");
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                ViewData["ErrorTitle"] = "AC/322 Document not found";
+                ViewData["ErrorMessage"] = "The requested AC/322 Document could not be found.";
+                result = View("ErrorAlert");
+            }
+            catch (UnPublishedRevisionException ex)
+            {
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                ViewData["ErrorTitle"] = "AC/322 Document Unpublished";
+                ViewData["ErrorMessage"] = ex.Message;
+                result = View("ErrorAlert");
             }
 
-            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
-            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
-            {
-                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
-            };
-            var populatedModel = new NewChangeProposalViewModel
-            {
-                Classifications = GetClassificationsSelectList(),
-                Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
-                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
-                OriginatorsChoice = originatorsChoiceViewModelModal,
-                GroupId = group.Id,
-                GroupName = group.Name,
-                ExistingMultiLinkNumbers = GetExistingMultiLinkNumbersSelectList(),
-                ConfigurationItems = GetConfigurationItemsSelectList(group.Id)
-            };
+            return result;
+        }
 
-            return populatedModel;
+        /// <summary>
+        /// Creates a new AC322 document with the supplied view model
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult NewAc322Document(NewAc322DocumentViewModel model)
+        {
+            var result = default(ActionResult);
+            AdditionalImsValidationChecks(model);
+
+            if (ModelState.IsValid)
+            {
+                var details = CreateNewAc322DocumentDetailsFromModel(model);
+
+                var newDocument = default(Ac322Document);
+                if (model.CreateTemplate)
+                {
+                    newDocument = m_documentsService.GenerateNewAc322Document(details, GetSharePointContext());
+                }
+                else
+                {
+                    newDocument = m_documentsService.GenerateNewAc322Document(details);
+                }
+
+                //create the document and create redirect action
+                result = RedirectToAction("Document", "Documents", new { id = newDocument.Id });
+            }
+            else
+            {
+                result = GetNewDocumentPartial(new NewDocumentPartialViewRequest()
+                {
+                    DocumentTypeId = GetRepository<ImsDocumentType>().GetAc322DocumentType().Id,
+                    GroupId = model.SourceSubstructureId
+
+                });
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creates object with the details of the new AC322 document that needs to be generated.
+        /// </summary>
+        /// <param name="model">View model to generate details from</param>
+        private NewAc322Details CreateNewAc322DocumentDetailsFromModel(NewAc322DocumentViewModel model)
+        {
+            var details = CreateNewImsDetailsFromModel<NewAc322Details>(model);
+
+            details.TargetSubstructure = GetRepository<Group>().Get(model.TargetSubstructureId.Value);
+            details.SourceSubstructure = GetRepository<Group>().Get(model.SourceSubstructureId);
+            details.SubType = model.SubType.Value;
+            details.Community = GetRepository<Community>().Get(model.CommunityId.Value);
+            return details;
+        }
+
+        /// <summary>
+        /// Creates a new Ims details object of the specified type using the supplied model. Most properties will be populated.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        private T CreateNewImsDetailsFromModel<T>(NewImsDocumentViewModel model) where T : NewImsDetails, new()
+        {
+            var details = new T()
+            {
+                Year = model.Year,
+                Classification = GetRepository<Classification>().Get(model.ClassificationId),
+                Releasability = DetermineReleasabilityFromViewModel(model),
+                Title = model.Title,
+                ActionOfficer = GetRepository<User>().Get(model.ActionOfficerId.Value),
+                EndOfCommentOrSilence = GetEndTimeForSilenceFromModel(model),
+                ActionSheetRequired = model.ActionSheetRequired,
+                FrenchTranslationRequired = model.FrenchTranslationRequired,
+                Remarks = model.Remarks,
+                ActionType = model.ActionType,
+                Addressee = model.Addressee,
+                DocumentCreator = GetCurrentUser().CmsUser,
+                ImsHeaderLogo = GetRepository<ImsHeaderLogo>().Get().FirstOrDefault(logo => logo.Id == model.ImsHeaderLogoId)
+            };
+            return details;
+        }
+
+        /// <summary>
+        /// Creates object with the details of the new Ac322 Extension Document that needs to be generated
+        /// </summary>
+        /// <param name="model">View model to generate details from</param>
+        /// <param name="document">Ac322 Document to add document details to</param>
+        /// <returns>New object with the details of the new Ac322 Extension Document</returns>
+        private NewAc322ExtensionDetails CreateNewExtendedDocumentDetailsFromModel(NewAc322ExtensionViewModel model, Ac322Document document)
+        {
+            var details = new NewAc322ExtensionDetails
+            {
+                BaseDocumentId = model.Ac322DocumentId,
+                Year = document.Year,
+                Classification = document.Classification,
+                Releasability = DetermineReleasabilityFromViewModel(model),
+                Title = model.Title,
+                TargetSubstructure = document.TargetSubstructure,
+                SourceSubstructure = document.SourceSubstructure,
+                SubType = model.SubType.Value,
+                Community = document.Owner,
+                ActionOfficer = GetRepository<User>().Get(model.ActionOfficerId.Value),
+                EndOfCommentOrSilence = GetEndTimeForSilenceFromModel(model),
+                ActionSheetRequired = model.ActionSheetRequired,
+                FrenchTranslationRequired = model.FrenchTranslationRequired,
+                Remarks = model.Remarks,
+                ActionType = model.ActionType,
+                Addressee = model.Addressee,
+                DocumentCreator = GetCurrentUser().CmsUser,
+                ImsHeaderLogo = GetRepository<ImsHeaderLogo>().Get().FirstOrDefault(logo => logo.Id == model.ImsHeaderLogoId)
+            };
+            return details;
+        }
+
+        /// <summary>
+        /// Gets the time that silence is due to end.
+        /// </summary>
+        /// <param name="model">Model to retrieve time from</param>
+        /// <returns>The end time</returns>
+        /// <remarks>Returns null if an end time for the silence is not required</remarks>
+        private DateTime? GetEndTimeForSilenceFromModel(NewImsDocumentViewModel model)
+        {
+            DateTime? endOfSilence = null;
+
+            if (model.ActionType != ImsDocumentActionType.None)
+            {
+                var endDate = model.EndOfCommentOrSilence.Value;
+                var endTime = TimeSpan.Parse(model.Time);
+                endDate = endDate.Add(endTime);
+                endOfSilence = endDate;
+            }
+
+            return endOfSilence;
+        }
+
+        /// <summary>
+        /// Makes additional checks against the model to ensure it is valid
+        /// </summary>
+        /// <param name="model">Model to check</param>
+        private void AdditionalImsValidationChecks(NewImsDocumentViewModel model)
+        {
+            ValidateActionTypeProperties(model);
+        }
+
+        private void ValidateActionTypeProperties(NewImsDocumentViewModel model)
+        {
+            if (model.ActionType != ImsDocumentActionType.None)
+            {
+                if (model.EndOfCommentOrSilence == DateTime.MinValue)
+                    AddErrorToModelState<NewAc322DocumentViewModel>(m => m.EndOfCommentOrSilence,
+                        "End of comment/silence must be specified");
+                else if (model.EndOfCommentOrSilence < DateTime.UtcNow.Date)
+                    AddErrorToModelState<NewAc322DocumentViewModel>(m => m.EndOfCommentOrSilence,
+                        "End of comment/silence cannot be before todays date");
+                if (string.IsNullOrWhiteSpace(model.Time))
+                    AddErrorToModelState<NewAc322DocumentViewModel>(m => m.Time,
+                        "End time for comment/Silence must be specified");
+            }
+        }
+
+        /// <summary>
+        /// Creates a new IMSTAM document with the supplied view model
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult NewImstamDocument(NewImsDocumentViewModel model)
+        {
+            var result = default(ActionResult);
+            AdditionalImsValidationChecks(model);
+
+            if (ModelState.IsValid)
+            {
+                var details = CreateNewImsDetailsFromModel<NewImsDetails>(model);
+
+                var newDocument = default(ImstamDocument);
+                if (model.CreateTemplate)
+                {
+                    newDocument = m_documentsService.GenerateNewImstamDocument(details, GetSharePointContext());
+                }
+                else
+                {
+                    newDocument = m_documentsService.GenerateNewImstamDocument(details);
+                }
+
+                //create the document and create redirect action
+                result = RedirectToAction("Document", "Documents", new { id = newDocument.Id });
+            }
+            else
+            {
+                result = GetNewDocumentPartial(new NewDocumentPartialViewRequest()
+                {
+                    DocumentTypeId = GetRepository<ImsDocumentType>().GetImstamDocumentType().Id,
+                });
+            }
+
+            return result;
+
+        }
+
+        /// <summary>
+        /// Creates a new NHQC3S document with the supplied view model
+        /// </summary>
+        /// <param name="model">Model to generate document with</param>
+        /// <returns>Result of action</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult NewNhqc3sDocument(NewNhqc3sDocumentViewModel model)
+        {
+            var result = default(ActionResult);
+            AdditionalImsValidationChecks(model);
+
+            if (ModelState.IsValid)
+            {
+                var details = CreateNewNhqc3sDetailsFromModel(model);
+
+                var newDocument = default(Nhqc3sDocument);
+                if (model.CreateTemplate)
+                {
+                    newDocument = m_documentsService.GenerateNewNhqc3sDocument(details, GetSharePointContext());
+                }
+                else
+                {
+                    newDocument = m_documentsService.GenerateNewNhqc3sDocument(details);
+                }
+
+                //create the document and create redirect action
+                result = RedirectToAction("Document", "Documents", new { id = newDocument.Id });
+            }
+            else
+            {
+                result = GetNewDocumentPartial(new NewDocumentPartialViewRequest()
+                {
+                    DocumentTypeId = GetRepository<ImsDocumentType>().GetNhqc3sDocumentType().Id,
+                });
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creates a NewNhqcs3Details object from the view model
+        /// </summary>
+        /// <param name="model">Model to generate details from</param>
+        /// <returns>New document details</returns>
+        private NewNhqc3sDetails CreateNewNhqc3sDetailsFromModel(NewNhqc3sDocumentViewModel model)
+        {
+            var details = CreateNewImsDetailsFromModel<NewNhqc3sDetails>(model);
+            details.Branch = GetRepository<Branch>().Get(model.BranchId.Value);
+            return details;
         }
 
         /// <summary>
@@ -478,110 +700,14 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets a SelectList of configuration items ordered by name.
-        /// </summary>
-        /// <param name="groupId">The ID of the group the configuration items belong to.</param>
-        /// <returns>SelectList of configuration items ordered by name.</returns>
-        private SelectList GetConfigurationItemsSelectList(int groupId, MultiDocumentGroup multiDocumentGroup = null)
-        {
-            var configurationItems = GetRepository<ConfigurationItem>()
-                .Get(configurationItem => configurationItem.Group.Id == groupId);
-
-            if (multiDocumentGroup != null)
-            {
-                var existingConfigurationItems = multiDocumentGroup.ChangeProposals.Select(cp => cp.ConfigurationItem).ToList();
-                configurationItems = configurationItems.Except(existingConfigurationItems);
-            }
-
-            var configurationItemsList = new SelectList(
-                configurationItems.OrderBy(configurationItem => configurationItem.Name),
-                "Id", "Name");
-            return configurationItemsList;
-        }
-
-        /// <summary>
-        /// Gets a SelectList of existing multi link numbers ordered by number.
-        /// </summary>
-        /// <returns>SelectList of existing ML numbers ordered by number.</returns>
-        private SelectList GetExistingMultiLinkNumbersSelectList()
-        {
-            var existingMlList = new SelectList(GetRepository<MultiDocumentGroup>().Get()
-                .OrderByDescending(multiDocumentGroup => multiDocumentGroup.Number), "Id", "Number");
-            return existingMlList;
-        }
-
-        /// <summary>
-        /// Populates the NewWorkingInformationPaperViewModel with data needed by the view.
-        /// </summary>
-        /// <param name="groupId">The ID of the group the view is for.</param>
-        /// <param name="documentType">The type of document the model is for.</param>
-        /// <returns>View model with data populated.</returns>
-        private NewWorkingInformationPaperViewModel PopulateNewWorkingInformationPaperViewModel(int groupId, PaperDocumentType documentType)
-        {
-            var model = new NewWorkingInformationPaperViewModel
-            {
-                GroupId = groupId
-            };
-
-            return PopulateNewWorkingInformationPaperViewModel(model, documentType);
-        }
-
-        /// <summary>
-        /// Populates the NewWorkingPaperViewModel with data needed by the view.
-        /// </summary>
-        /// <param name="model">Existing view model to populate.</param>
-        /// <param name="documentType">The type of document the model is for.</param>
-        /// <returns>View model with data populated.</returns>
-        private NewWorkingInformationPaperViewModel PopulateNewWorkingInformationPaperViewModel
-            (NewWorkingInformationPaperViewModel model, PaperDocumentType documentType)
-        {
-            var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
-
-            var currentUser = GetCurrentUser().CmsUser;
-
-            var currentMeeting = group.CurrentMeeting;
-
-            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
-            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
-            {
-                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(), GetRepository<Community>().GetNatoCommunity(), GetCurrentUser().Nationality)
-            };
-            var populatedModel = new NewWorkingInformationPaperViewModel
-            {
-                Classifications = GetClassificationsSelectList(),
-                Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
-                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
-                OriginatorsChoice = originatorsChoiceViewModelModal,
-                GroupId = group.Id,
-                GroupName = group.Name,
-                DocumentNumberPrefix = string.Format("{0}-", m_documentsService.NextWorkingInformationPaperNumber(documentType, currentMeeting,currentUser.GetParticipatingEntity()))
-            };
-
-            return populatedModel;
-        }
-
-        /// <summary>
-        /// Gets a SelectList of classifications ordered by name.
-        /// </summary>
-        /// <returns>SelectList of classifications ordered by name.</returns>
-        private SelectList GetClassificationsSelectList()
-        {
-            var classificationsList = new SelectList(GetRepository<Classification>().Get()
-                .OrderBy(classification => classification.Name), "Id", "Name");
-            return classificationsList;
-        }
-
-
-      
-        /// <summary>
         /// Gets a JSON object of configuration item editions for the passed configuration item.
         /// </summary>
         /// <param name="configurationItemId">The database ID of the configuration item the editions belong to.</param>
         /// <returns>JSON object with results stored in the Values parameter.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireGroupPermission(Permission.ChangeProposalCreate, "configurationItemId", GroupIdSource.ConfigurationItemId)]
+        [RequireGroupPermission(Permission.ChangeProposalCreate, "configurationItemId",
+            GroupIdSource.ConfigurationItemId)]
         public JsonResult GetConfigurationItemEditions(int configurationItemId)
         {
             var jsonContainer = new JsonContainer
@@ -596,26 +722,215 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [RequireUserInGroup("GroupId")]
-        public ActionResult NewDocumentPartial(NewDocumentPartialViewModel model)
+        public ActionResult NewDocumentPartial(NewDocumentPartialViewRequest request)
         {
             var result = default(ActionResult);
 
-            var documentType = GetRepository<DocumentType>().Get(model.DocumentTypeId);
-
-            switch (documentType.Name)
+            try
             {
-                case "Working Paper":
-                    result = NewWorkingPaper(model.GroupId);
-                    break;
-                case "Information Paper":
-                    result = NewInformationPaper(model.GroupId);
-                    break;
-                case "Change Proposal":
-                    result = NewChangeProposal(model.GroupId);
-                    break;
+                result = GetNewDocumentPartial(request);
+            }
+            catch (NoCurrentMeetingException)
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "No Current Meeting",
+                    Message = "There is no active meeting for the selected group."
+                };
+                result = error.ErrorPartialViewResult;
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Gets appropriate partial view for request
+        /// </summary>
+        /// <param name="request">View request data</param>
+        /// <returns></returns>
+        private ActionResult GetNewDocumentPartial(NewDocumentPartialViewRequest request)
+        {
+            var documentType = GetRepository<DocumentType>().Get(request.DocumentTypeId);
+            var capabilityTeam = GetRepository<CapabilityTeam>().Get(request.GroupId);
+            var viewConfigurator = new DocumentGenerationPartialViewConfigurationFactory(UnitOfWork,
+                GetCurrentUser(), m_imsHeaderLogoService);
+            var viewConfigutation = viewConfigurator.GetDocumentGenerationPartialViewConfiguration(documentType,
+                capabilityTeam);
+            RequireCurrentUserHasGroupPermission(capabilityTeam, viewConfigutation.Permission);
+
+            return PartialView(viewConfigutation.ViewName, viewConfigutation.Model);
+        }
+
+        /// <summary>
+        /// Determines and sets the models releasability if required
+        /// </summary>
+        /// <param name="model"></param>
+        private Releasability DetermineReleasabilityFromViewModel(NewDocumentViewModel model)
+        {
+            if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
+            {
+                var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
+                    GetRepository<Nation>());
+                var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
+                    .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(model.OriginatorsChoice.Members);
+                GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
+                model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
+            }
+
+            return GetRepository<Releasability>().Get(model.ReleasabilityId.Value);
+        }
+
+        /// <summary>
+        /// Returns document number for an AC/322 Extension
+        /// </summary>
+        /// <param name="request">Request data</param>
+        /// <returns>New number, derived from the data provided</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public JsonResult GetNewAc322ExtendedNumber(NewAc322ExtensionNumberJsonRequest request)
+        {
+            var result = new JsonContainer();
+            try
+            {
+                var baseDocument = GetRepository<Ac322Document>().Get(request.RelatedDocumentId);
+                var numberGenerator = new Ac322ExtensionNumberGenerator(UnitOfWork)
+                {
+                    BaseDocument = baseDocument,
+                    DocumentType = request.Type
+                };
+                var newDocumentNumber = numberGenerator.GetNumber();
+                result.Success = true;
+                result.Values = newDocumentNumber;
+            }
+            catch (EntityNotFoundException ex)
+            {
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                result.Success = false;
+            }
+            catch (UnPublishedRevisionException ex)
+            {
+                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                result.Success = false;
+                result.ErrorMessage = ex.Message;
+            }
+
+            return Json(result);
+        }
+
+        /// <summary>
+        /// Returns document number for a new AC/322 document
+        /// </summary>
+        /// <param name="request">Request data</param>
+        /// <returns>New number</returns>
+        public JsonResult GetNewAc322Number(NewAc322NumberJsonRequest request)
+        {
+            var result = new JsonContainer();
+
+            var numberGenerator = new Ac322DocumentNumberGenerator(UnitOfWork)
+            {
+                Year = request.Year,
+                DocumentType = request.Type,
+                TargetSubStructure = GetRepository<Group>().Get(request.TargetSubStructureId),
+                Caveat = GetRepository<Community>().Get(request.CaveatId)
+            };
+
+            var newDocumentNumber = numberGenerator.GetNumber();
+
+            result.Success = true;
+            result.Values = newDocumentNumber;
+
+            return Json(result);
+        }
+
+        /// <summary>
+        /// Returns document number for a new AC/322 document
+        /// </summary>
+        /// <param name="request">Request data</param>
+        /// <returns>New number</returns>
+        public JsonResult GetNewImstamNumber(int year)
+        {
+            var result = new JsonContainer();
+
+            var numberGenerator = new ImstamDocumentNumberGenerator(UnitOfWork) { Year = year };
+
+            result.Success = true;
+            result.Values = numberGenerator.GetNumber();
+
+            return Json(result);
+        }
+
+        /// <summary>
+        /// Returns document number for a new AC/322 document
+        /// </summary>
+        /// <param name="request">Request data</param>
+        /// <returns>New number</returns>
+        public JsonResult GetNewNhqc3sNumber(NewNhqc3sNumberJsonRequest data)
+        {
+            var result = new JsonContainer();
+
+            var branch = GetRepository<Branch>().Get(data.BranchId);
+
+            var numberGenerator = new Nhqc3sDocumentNumberGenerator(UnitOfWork)
+            {
+                Year = data.Year,
+                Branch = branch
+            };
+
+            result.Success = true;
+            result.Values = numberGenerator.GetNumber();
+
+            return Json(result);
+        }
+        
+        /// <summary>
+        /// Action used to generated either an IMSWM, IMSM or MCM document with the supplied view model
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult NewExternalImsDocument(NewExternalImsDocumentViewModel model)
+        {
+            var result = default(ActionResult);
+            AdditionalImsValidationChecks(model);
+
+            if (ModelState.IsValid)
+            {
+                var details = CreateNewExternalImsDocumentDetails(model);
+
+                var newDocument = default(ImsDocument);
+                if (model.CreateTemplate)
+                {
+                    newDocument = m_documentsService.GenerateNewExternalImsDocument(details, GetSharePointContext());
+                }
+                else
+                {
+                    newDocument = m_documentsService.GenerateNewExternalImsDocument(details);
+                }
+
+                //create the document and create redirect action
+                result = RedirectToAction("Document", "Documents", new { id = newDocument.Id });
+            }
+            else
+            {
+                result = RedirectToAction("Index");
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creates object containing details of the new external ims document
+        /// </summary>
+        /// <param name="model">Model to generate</param>
+        /// <returns>New document details</returns>
+        private NewExternalImsDocumentDetails CreateNewExternalImsDocumentDetails(NewExternalImsDocumentViewModel model)
+        {
+            var details = CreateNewImsDetailsFromModel<NewExternalImsDocumentDetails>(model);
+            details.NewDocumentType = model.NewDocumentType;
+            details.DocumentNumber = model.DocumentNumber;
+
+            return details;
         }
     }
 }

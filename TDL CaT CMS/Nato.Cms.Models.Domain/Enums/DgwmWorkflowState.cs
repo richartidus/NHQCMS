@@ -20,15 +20,20 @@ namespace Nato.Cms.Models.Domain.Enums
             /// <summary>
             /// The workflow is currently in the confirming review lines stage
             /// </summary>
-            [Display(Name="Confirming Review Lines")]
+            [Display(Name="Confirming Reviewers")]
             ConfirmingLines,
-
 
             /// <summary>
             /// The workflow when it is under review
             /// </summary>
             [Display(Name="Under Review")]
             UnderReview,
+
+            /// <summary>
+            /// The workflow has been sent to users of the iHubPublishing for publishing
+            /// </summary>
+            [Display(Name = "Sent to iHub for Publishing")]
+            iHubPublishing,
 
             /// <summary>
             /// The workflow when it has been closed

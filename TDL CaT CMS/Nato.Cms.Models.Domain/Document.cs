@@ -83,6 +83,12 @@ namespace Nato.Cms.Models.Domain
         public virtual DocumentType Type { get; private set; }
 
         /// <summary>
+        /// Group the document was submitted to
+        /// </summary>
+        /// <returns></returns>
+        public abstract Group SubmittedTo();
+
+        /// <summary>
         /// The permission required to view metadata of the document.
         /// </summary>
         public abstract Permission ViewPublishedMetadataPermission { get; }
@@ -175,26 +181,7 @@ namespace Nato.Cms.Models.Domain
         {
             return Revisions.Any(r => r.RevisionNumber == revisionNumber);
         }
-
-        /// <summary>
-        /// Returns the revisions of this document that are publicly available for a given meeting.
-        /// </summary>
-        /// <param name="meeting">The Meeting object to return Documents for.</param>
-        /// <returns></returns>
-        public IEnumerable<Revision> GetPublishedRevisions(Meeting meeting)
-        {
-            return GetPublishedRevisions().Where(revision => revision.Meeting.Id == meeting.Id);
-        }
-
-        /// <summary>
-        /// The capability the document was submitted to
-        /// </summary>
-        /// <returns></returns>
-        public CapabilityTeam SubmittedTo()
-        {
-            return Revisions.FirstOrDefault().Meeting.Group;
-        }
-
+  
         /// <summary>
         /// Returns version of document
         /// </summary>
@@ -234,6 +221,29 @@ namespace Nato.Cms.Models.Domain
             return latestRevision;
         }
 
+
+        /// <summary>
+        /// Return the latest created revision, either draft or published.
+        /// </summary>
+        /// <returns>The latest created revision, either draft or published</returns>
+        public Revision GetLatestCreatedRevision()
+        {
+            Revision latestRevision = default(Revision);
+            var revisions = new List<Revision>(GetPublishedRevisions());
+            var unpublishedRevision = GetUnpublishedRevision();
+            if (unpublishedRevision != null)
+            {
+                revisions.Add(unpublishedRevision);
+            }
+            if (revisions.Any())
+            {
+                var latestRevisionNumber = revisions.Max(r => r.RevisionNumber);
+                latestRevision = revisions.FirstOrDefault(r => r.RevisionNumber == latestRevisionNumber);
+            }
+
+            return latestRevision;
+        }
+
         /// <summary>
         /// Returns the unpublished revision for a document
         /// </summary>
@@ -241,18 +251,11 @@ namespace Nato.Cms.Models.Domain
         /// <remarks>Returns null if no draft available</remarks>
         public Revision GetUnpublishedRevision()
         {
-            return Revisions.FirstOrDefault(r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending || r.Status == RevisionStatus.UnderCollaboration);
-        }
-
-        /// <summary>
-        /// Latest revision that was available at the time of the supplied meeting
-        /// </summary>
-        /// <param name="meeting">Meeting to check for</param>
-        /// <returns>Result of query</returns>
-        public Revision GetLatestRevisionAvailableAtMeeting(Meeting meeting)
-        {
-            var publishedRevisions = GetPublishedRevisions();
-            return publishedRevisions.Where(r => r.ApprovedDate <= meeting.End).OrderByDescending(r => r.RevisionNumber).FirstOrDefault();
+            return Revisions
+                .FirstOrDefault(r => r.Status == RevisionStatus.Draft 
+                    || r.Status == RevisionStatus.ApprovalPending
+                    || r.Status == RevisionStatus.UnderCollaboration
+                    || r.Status == RevisionStatus.UnderReview);
         }
 
         /// <summary>
@@ -267,51 +270,11 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Factory method that creates a new revision of the document
-        /// </summary>
-        /// <param name="meetingRaisedAt">Meeting the revision is being raised at</param>
-        /// <param name="classification">Classification of the revision</param>
-        /// <param name="releasability">Releasability of the revision</param>
-        /// <returns>New revision</returns>
-        public Revision NewRevision(Meeting meetingRaisedAt, Classification classification, Releasability releasability)
-        {
-            CheckIsRevisable(meetingRaisedAt);
-            var newRevisionNumber = Revisions.Any() ? Revisions.Count() : 0;
-            var newRevision = new Revision(newRevisionNumber, meetingRaisedAt, classification, releasability, this);
-            Revisions.Add(newRevision);
-
-            return newRevision;
-        }
-
-        /// <summary>
-        /// Check if the document can be revised
-        /// </summary>
-        /// <param name="meetingToBeRaisedAt">Meeting revision is to be raised at</param>
-        public void CheckIsRevisable(Meeting meetingToBeRaisedAt)
-        {
-            if (HasDraft())
-            {
-                throw new CannotReviseDocumentException("The document already has a document in the draft/pending process");
-            }
-
-            AdditionalNewRevisionChecks(meetingToBeRaisedAt);
-        }
-
-        /// <summary>
-        /// Additional checks that a derived class would need to make
-        /// </summary>
-        /// <param name="meetingToBeRaisedAt">Meeting revision is being raised at</param>
-        protected abstract void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt);
-
-        /// <summary>
         /// Checks if a user can work with draft documents.
         /// </summary>
         /// <param name="user">The user to check if they can work with drafts of this document.</param>
         /// <returns>True if the user can work with drafts of the document, false otherwise.</returns>
-        public bool UserCanWorkWithDrafts(User user)
-        {
-            return user.GetParticipatingEntity().Id == Originator.Id;
-        }
+        public abstract bool UserCanWorkWithDrafts(User user);
 
         /// <summary>
         /// Checks if the document only contains drafts (no published revisions).

@@ -1,0 +1,69 @@
+using System;
+using System.Linq.Expressions;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
+
+namespace Nato.Cms.Domain.Services.PermissionService.Documents
+{
+    public interface IDocumentPermissionService
+    {
+        /// <summary>
+        /// Checks if the user the service is for has the passed permission on a document.
+        /// </summary>
+        /// <param name="document">The document to check the permission for.</param>
+        /// <param name="permissionToCheck">The document property containing the required permission.</param>
+        /// <returns>True if the user has the permission, false otherwise.</returns>
+        bool HasDocumentPermissionFromProperty(Document document,
+            Expression<Func<Document, Permission>> permissionToCheck);
+
+        /// <summary>
+        /// Checks if the user the service is for has the passed permission on a document.
+        /// </summary>
+        /// <param name="document">The document to check the permission for.</param>
+        /// <param name="requiredPermission">The permission the user required on the document.</param>
+        /// <returns>True if the user has the permission, false otherwise.</returns>
+        bool HasDocumentPermission(Document document, Permission requiredPermission);
+
+        /// <summary>
+        /// Checks that the current user has the correct document permission from a document property. Throws if they do not.
+        /// </summary>
+        /// <param name="document">The document the user is attempting to view.</param>
+        /// <param name="permissionToCheck">The document property containing the required permission.</param>
+        void RequiresDocumentPermissionFromProperty(Document document,
+            Expression<Func<Document, Permission>> permissionToCheck);
+
+        /// <summary>
+        /// Checks that the current user has the correct document permission. Throws if they do not.
+        /// </summary>
+        /// <param name="document">The document the user is attempting to view.</param>
+        /// <param name="requiredPermission">The permission the current user must have for the document.</param>
+        void RequiresDocumentPermission(Document document, Permission requiredPermission);
+
+        /// <summary>
+        /// Checks if a user has the correct permissions and/or participating entity to view a documents metadata.
+        /// Throws if the user does not have permission.
+        /// </summary>
+        /// <param name="documentBeingViewed">The document that the user is attempting to view.</param>
+        /// <exception cref="MissingPermissionException">
+        /// Thrown if the user does not have permission to view the document metadata.
+        /// This could be due to the user having an incorrect role, missing permissions or not being part of the participating
+        /// entity the document is for.
+        /// </exception>
+        void RequireViewDocumentPermission(Document documentBeingViewed);
+
+        /// <summary>
+        /// Checks if the user has the correct participating entity and permission to view draft documents.
+        /// </summary>
+        /// <param name="documentWithDraft">The document containing the draft being viewed.</param>
+        /// <returns>True if user the service is for can view drafts, false otherwise.</returns>
+        bool CanViewDraft(Document documentWithDraft);
+
+        /// <summary>
+        /// Checks if the user has permission to edit a draft document.
+        /// </summary>
+        /// <param name="documentWithDraft">The document containing the draft.</param>
+        /// <returns>True if the user has permission to edit draft documents, false otherwise.</returns>
+        bool CanEditDraft(Document documentWithDraft);
+    }
+}

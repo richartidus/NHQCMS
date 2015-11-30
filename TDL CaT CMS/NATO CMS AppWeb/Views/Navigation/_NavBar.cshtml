@@ -16,8 +16,24 @@
         </div>
         <div id="navbar" class="navbar-collapse collapse">
             <ul class="nav navbar-nav">
+
+                @if (Model.CurrentUserIsNatoHqStaff)
+                {
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">My Documents <span class="caret"></span></a>
+
+                        <ul class="dropdown-menu scrollable-menu" role="menu">
+                            <li>@Html.ActionLink("Collaborations", "MyCollaborations", "Home", null, null)</li>
+                            <li>@Html.ActionLink("Draft Submissions", "DraftSubmissions", "Submissions", null, null)</li>
+                            <li class="divider"></li>
+                            <li>@Html.ActionLink("Create Document", "Index", "DocumentGeneration")</li>
+                        </ul>
+                    </li>
+                }
+
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">My Groups <span class="caret"></span></a>
+
                     <ul class="dropdown-menu scrollable-menu" role="menu">
                         @foreach (var group in Model.Groups)
                         {
@@ -28,6 +44,8 @@
                     </ul>
                 </li>
 
+
+
                 @if (Model.CurrentUserIsSuperUser)
                 {
                     <li class="dropdown">
@@ -37,8 +55,9 @@
                             <li>@Html.ActionLink("Communities", "Index", "Community")</li>
                             <li>@Html.ActionLink("Global CMS Roles", "Manage", "CmsGlobalRole")</li>
                             <li>@Html.ActionLink("Groups", "Manage", "Group")</li>
+                            <li>@Html.ActionLink("IMS Header Logos", "Index", "ImsHeaderLogo")</li>
                             <li>@Html.ActionLink("Nations", "Index", "Nation")</li>
-                            <li>@Html.ActionLink("NATO Agencies","Index","NatoAgency")</li>
+                            <li>@Html.ActionLink("NATO Agencies", "Index", "NatoAgency")</li>
                             <li>@Html.ActionLink("NATO Bodies", "Index", "NatoBody")</li>
                             <li>@Html.ActionLink("NATO Ranks & Titles", "Index", "NatoRankTitle")</li>
                             <li>@Html.ActionLink("Permissions Matrix", "GlobalMatrix", "Permission")</li>

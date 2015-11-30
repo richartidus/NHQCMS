@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
@@ -41,7 +42,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         protected IMembershipService m_membershipService;
         protected IProfileService m_profileService;
         protected ILogger m_logger;
-        protected PermissionChecker m_permissionChecker;
 
         /// <summary>
         /// The SharePoint file of the draft revision of the document.
@@ -56,7 +56,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Service to use when checking if a user has permissions on a document.
         /// </summary>
-        private DocumentPermissionService m_documentPermissionService;
+        private IDocumentPermissionService m_documentPermissionService;
 
         /// <summary>
         /// 
@@ -76,8 +76,10 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_logger = logger;
             m_ViewModel = ConstructViewModel();
 
-            m_permissionChecker = new PermissionChecker(unitOfWork.GetRepository<GlobalPermission>(), unitOfWork.GetRepository<AccountPermission>());
-            m_documentPermissionService = new DocumentPermissionService(m_permissionChecker, m_User);
+            var permissionChecker = new PermissionChecker(unitOfWork.GetRepository<GlobalPermission>(), unitOfWork.GetRepository<AccountPermission>());
+
+            var documentPermissionFactory = new DocumentPermissionServiceFactory(m_unitOfWork,permissionChecker, m_User);
+            m_documentPermissionService = documentPermissionFactory.GetServiceForDocument(m_Document);
 
             LoadDraftSharePointFileIfExists();
 
@@ -136,30 +138,30 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 DocumentId = m_Document.Id,
                 RevisionStatus = draftRevision.Status,
-                UserCanStartCollaborationOnDocument = m_User.CanCollaborateOnDocument(m_Document),
-                UserHasPermissionToStartOrCancelCollaborationOnDocument = m_User.CanCollaborateOnDocument(m_Document),
+                UserCanStartCollaborationOnDocument = m_User.CanStartCollaborationOnDocument(m_Document),
+                UserHasPermissionToStartOrCancelCollaborationOnDocument = m_User.CanStartCollaborationOnDocument(m_Document),
                 DraftButtons = GetDraftButtons(),
                 SharePointFileExists = SharePointDraftExists()
             };
 
             if (draftRevision.Status == RevisionStatus.UnderCollaboration)
             {
-                AddCollaboratorDataToViewModel(draftRevision, draftViewModel);          
+                AddCollaboratorDataToViewModel(draftRevision, draftViewModel);
             }
 
             if (SharePointDraftExists())
             {
                 draftViewModel.CheckOutType = m_draftSharePointFile.CheckOutType;
             }
-            
+
             if (SharePointDraftExists() && SharePointDraftIsCheckedOut())
             {
                 var checkedOutSystemUser = GetUserDraftCheckedOutTo();
                 draftViewModel.CheckedOutToCmsId = checkedOutSystemUser.CmsUser.Id;
                 draftViewModel.CheckedOutTo = checkedOutSystemUser.FullName;
             }
-
-            draftViewModel.UserCanPublishDocument = UserCanPublishDocument(draftRevision, draftViewModel.CheckOutType);
+            if (!(m_Document is ImsDocument))
+                draftViewModel.UserCanPublishDocument = UserCanPublishDocument(draftRevision, draftViewModel.CheckOutType);
 
             m_ViewModel.Draft = draftViewModel;
         }
@@ -210,7 +212,8 @@ namespace Nato.Cms.App.Web.Models.Documents
                 RoleIsNatoOrLimitedHod(m_User.GetRoleInGroup(m_latestRevision.Meeting.Group)))
             {
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Publish);
-                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Reject);
+                if (!(m_Document is ImsDocument))
+                    buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Reject);
             }
 
             return buttonsToShow;
@@ -239,7 +242,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 buttonsToShow |= GetDraftNotCollaboratingButtons(draftRevision);
             }
-            if (draftRevision.Status == RevisionStatus.Draft && m_User.CanCollaborateOnDocument(m_Document))
+            if (draftRevision.Status == RevisionStatus.Draft && m_User.CanStartCollaborationOnDocument(m_Document))
             {
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.StartCollaboration);
             }
@@ -356,25 +359,27 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             try
             {
-                var userAccountForDocument = m_User.GetAccountForGroup(m_Document.SubmittedTo());
-
-                if (m_permissionChecker.HasPermission(userAccountForDocument, GetPermissionForButton(button)))
+                if (m_documentPermissionService.HasDocumentPermission(m_Document, GetPermissionForButton(button)))
                 {
                     buttonBeingChecked = button;
                 }
             }
             catch (GroupAccountNotFoundException)
             {
-                var usersCollaborationRight = m_Document.GetUnpublishedRevision().ActiveCollaboration.Collaborators
-                    .First(collaborator => collaborator.User.Id == m_User.CmsUser.Id).CollaborationRight;
-                var requiredCollaborationPermission = GetCollaboratorRightForButton(button);
-
-                if (usersCollaborationRight == requiredCollaborationPermission ||
-                    (usersCollaborationRight == CollaborationRight.ReadWrite && requiredCollaborationPermission == CollaborationRight.Read))
+                if (m_Document.GetUnpublishedRevision().ActiveCollaboration != null)
                 {
-                    buttonBeingChecked = button;
+                    var usersCollaborationRight = m_Document.GetUnpublishedRevision().ActiveCollaboration.Collaborators
+                    .First(collaborator => collaborator.User.Id == m_User.CmsUser.Id).CollaborationRight;
+                    var requiredCollaborationPermission = GetCollaboratorRightForButton(button);
+
+                    if (usersCollaborationRight == requiredCollaborationPermission ||
+                        (usersCollaborationRight == CollaborationRight.ReadWrite && requiredCollaborationPermission == CollaborationRight.Read))
+                    {
+                        buttonBeingChecked = button;
+                    }
                 }
             }
+            catch (NotSupportedException) { }
 
             return buttonBeingChecked;
         }
@@ -459,15 +464,15 @@ namespace Nato.Cms.App.Web.Models.Documents
             var userValid = false;
             try
             {
-                var userAccount = m_User.GetAccountForGroup(draftRevision.Meeting.Group);
                 userValid = m_User.ParticipatingEntity.Id == draftRevision.Document.Originator.Id
-                    && m_permissionChecker.HasPermission(userAccount, draftRevision.Document.PublishRejectPermission);
+                    && m_documentPermissionService.HasDocumentPermission(m_Document, draftRevision.Document.PublishRejectPermission);
             }
             catch (GroupAccountNotFoundException)
             {
                 userValid = m_Document.GetUnpublishedRevision().ActiveCollaboration.Collaborators
                     .Any(collaborator => collaborator.User.Id == m_User.CmsUser.Id);
             }
+            catch (NotSupportedException) { }
 
             return documentStatusValid && userValid;
         }
@@ -477,7 +482,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             var collaboration = draftRevision.ActiveCollaboration;
 
             draftViewModel.CollaborationTargetEndDate = collaboration.TargetEndDate;
-       
+
             foreach (var collaborator in collaboration.Collaborators)
             {
                 draftViewModel.Collaborators.Add(new CollaboratorViewModel()
@@ -496,7 +501,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             m_ViewModel.IsCollaborator = UserIsCollaborator();
             m_ViewModel.IsFromOriginator = m_User.CmsUser.GetParticipatingEntity().Id == m_Document.Originator.Id;
-            m_ViewModel.IsGroupManager = m_User.GetGroupsWithRole(Role.GroupManager).Contains(m_latestRevision.Meeting.Group);
+            m_ViewModel.IsGroupManager = m_User.GetGroupsWithRole(Role.GroupManager).Contains(m_latestRevision.Document.SubmittedTo());
         }
 
         /// <summary>
@@ -525,7 +530,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 {
                     Id = revision.Id,
                     RevisionNumber = revision.RevisionNumber,
-                    MeetingNumber = revision.Meeting.Number,
+                    MeetingNumber = m_Document is ImsDocument ? default(int) : revision.Meeting.Number,
                     Date = revision.ApprovedDate,
                 };
 

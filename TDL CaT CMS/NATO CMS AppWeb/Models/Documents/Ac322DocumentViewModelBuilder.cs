@@ -1,0 +1,33 @@
+using Nato.Cms.Domain.Services.DGWM;
+
+namespace Nato.Cms.App.Web.Models.Documents
+{
+    /// <summary>
+    /// Builds the view model for viewing the details on an AC322 document
+    /// </summary>
+    public class Ac322DocumentViewModelBuilder : ImsDocumentViewModelBuilderBase
+    {
+        /// <summary>
+        /// Name of the view to use when building displaying the document
+        /// </summary>
+        public override string ViewName
+        {
+            get { return "Ac322"; }
+        }
+
+        /// <summary>
+        /// Builds the view model class
+        /// </summary>
+        /// <returns></returns>
+        public override DocumentViewModel ConstructViewModel()
+        {
+            return new Ac322ViewModel();
+        }
+
+        protected override void AddAdditionalConcretePropertiesToViewModel()
+
+        {
+            //TODO: Add extension document information to view model
+        }
+    }
+}

@@ -8,6 +8,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Models.Domain.Tests
@@ -63,8 +64,12 @@ namespace Nato.Cms.Models.Domain.Tests
         protected void SetUpRevision()
         {
             var revisionMock = RevisionModels.GetValidRevisionMock();
+
+            var paper = new Paper("TDL-GBR-M13-IP03", null, null, 1) { Title = "Wind and the Willows" };
+            paper.Revisions.Add(revisionMock.Object);
+
             revisionMock.Setup(r => r.Document)
-                .Returns(new Paper("TDL-GBR-M13-IP03", null, null, 1) { Title = "Wind and the Willows" });
+                .Returns(paper);
             Revision = revisionMock.Object;
             Revision.SetToDraft();
         }
@@ -123,7 +128,7 @@ namespace Nato.Cms.Models.Domain.Tests
             var mockLogger = new Mock<ILogger>();
 
             DocumentsService = new DocumentsService(unitOfWorkMock.Object, MockNotificationService.Object,
-                mockLogger.Object);
+                mockLogger.Object, new Mock<IImsHeaderLogoService>().Object);
         }
 
         /// <summary>
@@ -138,7 +143,9 @@ namespace Nato.Cms.Models.Domain.Tests
             return new Collaborator(new User(id)
             {
                 FirstName = firstName,
-                LastName = surname
+                LastName = surname,
+                NatoRankTitle = new NatoRankTitle("Mr"),
+                Nationality = new Nation("United Kingdom")
             }, right);
         }
 
@@ -156,6 +163,7 @@ namespace Nato.Cms.Models.Domain.Tests
                                  new Meeting(It.IsAny<int>(),
                                  new DateTime(2015, 1, 2),
                                  new DateTime(2015, 3, 4), group), classification, releasability, document);
+            document.Revisions.Add(revision);
 
             revision.SetToUnderCollaboration();
 

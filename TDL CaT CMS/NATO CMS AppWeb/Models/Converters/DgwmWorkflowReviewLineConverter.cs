@@ -7,6 +7,7 @@ using Nato.Cms.Models.Domain.DGWMWorkflow;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models.Converters
 {
@@ -42,12 +43,13 @@ namespace Nato.Cms.App.Web.Models.Converters
         public DgwmWorkflowReviewLineViewModel ToViewModel(DgwmWorkflowReviewLine domainModel)
         {
             var users = m_unitOfWork.GetRepository<User>().Get()
-                   .Where(m => m.HasSupportStaff())
+                   .Where(m => m.IsNatoHqStaff())
                   .Select(u => new
             {
                 FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
                 Id = u.Id
             });
+
             var viewModel = new DgwmWorkflowReviewLineViewModel()
             {
                 ReviewLineID = domainModel.Id,
@@ -58,10 +60,13 @@ namespace Nato.Cms.App.Web.Models.Converters
                 ReviewerName = domainModel.Reviewer == null ? "" : UserHelper.GetFullUserName(domainModel.Reviewer),
                 ReviewerID = (domainModel.ReviewerId != null) ? domainModel.ReviewerId : null,
                 Reviewers =  new SelectList(users.OrderBy(u => u.FullName), "Id", "Fullname"),
-                AllowIncreaseOrder = true
+                AllowIncreaseOrder = true,
+                AllowDecreaseOrder = true,
+                Comments = domainModel.Comments == null ? new List<DgwmWorkflowComment>() : domainModel.Comments
             };
             return viewModel;
         }
+
 
         /// <summary>
         /// Convert a list of domain models to a view model

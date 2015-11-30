@@ -767,17 +767,33 @@
     <Compile Include="Migrations\201510291524060_AddDiscriminatorColumnToGroup.Designer.cs">
       <DependentUpon>201510291524060_AddDiscriminatorColumnToGroup.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.cs" />
+    <Compile Include="Migrations\201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.Designer.cs">
+      <DependentUpon>201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201511031614389_addDgwmWorkflow.cs" />
     <Compile Include="Migrations\201511031614389_addDgwmWorkflow.Designer.cs">
       <DependentUpon>201511031614389_addDgwmWorkflow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511111341161_AddAc322Table.cs" />
+    <Compile Include="Migrations\201511111341161_AddAc322Table.Designer.cs">
+      <DependentUpon>201511111341161_AddAc322Table.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\201511051413294_addStateToDgwmWorkflow.cs" />
     <Compile Include="Migrations\201511051413294_addStateToDgwmWorkflow.Designer.cs">
       <DependentUpon>201511051413294_addStateToDgwmWorkflow.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201511120908416_MakeEndDateOfSilenceOrCommentNullable.cs" />
+    <Compile Include="Migrations\201511120908416_MakeEndDateOfSilenceOrCommentNullable.Designer.cs">
+      <DependentUpon>201511120908416_MakeEndDateOfSilenceOrCommentNullable.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201511111158133_AddReviewerIdToReviewLine.cs" />
     <Compile Include="Migrations\201511111158133_AddReviewerIdToReviewLine.Designer.cs">
       <DependentUpon>201511111158133_AddReviewerIdToReviewLine.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511121423328_RemoveRequiredMeetingContraintInRevision.cs" />
+    <Compile Include="Migrations\201511121423328_RemoveRequiredMeetingContraintInRevision.Designer.cs">
+      <DependentUpon>201511121423328_RemoveRequiredMeetingContraintInRevision.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\201511111203457_addRevierIdNull.cs" />
     <Compile Include="Migrations\201511111203457_addRevierIdNull.Designer.cs">
@@ -786,6 +802,70 @@
     <Compile Include="Migrations\201511161111596_AddReadonlyToDGWMReviewLine.cs" />
     <Compile Include="Migrations\201511161111596_AddReadonlyToDGWMReviewLine.Designer.cs">
       <DependentUpon>201511161111596_AddReadonlyToDGWMReviewLine.cs</DependentUpon>
+    </Compile>  
+    <Compile Include="Migrations\201511181517000_AddImsHeaderLogo.cs" />
+    <Compile Include="Migrations\201511181517000_AddImsHeaderLogo.Designer.cs">
+      <DependentUpon>201511181517000_AddImsHeaderLogo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511231514482_AddRelatedDocumentToAc322.cs" />
+    <Compile Include="Migrations\201511231514482_AddRelatedDocumentToAc322.Designer.cs">
+      <DependentUpon>201511231514482_AddRelatedDocumentToAc322.cs</DependentUpon>
+    </Compile>  
+    <Compile Include="Migrations\201511201541298_MakeSupportStaffRequired.cs" />
+    <Compile Include="Migrations\201511201541298_MakeSupportStaffRequired.Designer.cs">
+      <DependentUpon>201511201541298_MakeSupportStaffRequired.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511240846593_MoveBasicPropertiesFromAc322ToIms.cs" />
+    <Compile Include="Migrations\201511240846593_MoveBasicPropertiesFromAc322ToIms.Designer.cs">
+      <DependentUpon>201511240846593_MoveBasicPropertiesFromAc322ToIms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511201733554_GroupFullName.cs" />
+    <Compile Include="Migrations\201511201733554_GroupFullName.Designer.cs">
+      <DependentUpon>201511201733554_GroupFullName.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511240849087_RemoveActionOfficerFromAc322.cs" />
+    <Compile Include="Migrations\201511240849087_RemoveActionOfficerFromAc322.Designer.cs">
+      <DependentUpon>201511240849087_RemoveActionOfficerFromAc322.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511240937572_AddActionOfficerToImsDocument.cs" />
+    <Compile Include="Migrations\201511240937572_AddActionOfficerToImsDocument.Designer.cs">
+      <DependentUpon>201511240937572_AddActionOfficerToImsDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511241316262_MoveActionTypeFromAc322ToIms.cs" />
+    <Compile Include="Migrations\201511241316262_MoveActionTypeFromAc322ToIms.Designer.cs">
+      <DependentUpon>201511241316262_MoveActionTypeFromAc322ToIms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511241330453_RemoveCommunityOwnerFromImsDocument.cs" />
+    <Compile Include="Migrations\201511241330453_RemoveCommunityOwnerFromImsDocument.Designer.cs">
+      <DependentUpon>201511241330453_RemoveCommunityOwnerFromImsDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511241334358_AddCommunityOwnerToAc322Document.cs" />
+    <Compile Include="Migrations\201511241334358_AddCommunityOwnerToAc322Document.Designer.cs">
+      <DependentUpon>201511241334358_AddCommunityOwnerToAc322Document.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511241344484_AddImstamDocument.cs" />
+    <Compile Include="Migrations\201511241344484_AddImstamDocument.Designer.cs">
+      <DependentUpon>201511241344484_AddImstamDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511251411415_AddBranch.cs" />
+    <Compile Include="Migrations\201511251411415_AddBranch.Designer.cs">
+      <DependentUpon>201511251411415_AddBranch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511261701446_AddMcmDocument.cs" />
+    <Compile Include="Migrations\201511261701446_AddMcmDocument.Designer.cs">
+      <DependentUpon>201511261701446_AddMcmDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511251640001_AddNhqc3sDocument.cs" />
+    <Compile Include="Migrations\201511251640001_AddNhqc3sDocument.Designer.cs">
+      <DependentUpon>201511251640001_AddNhqc3sDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511261710154_AddImsmDocument.cs" />
+    <Compile Include="Migrations\201511261710154_AddImsmDocument.Designer.cs">
+      <DependentUpon>201511261710154_AddImsmDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511261716321_AddImswmDocument.cs" />
+    <Compile Include="Migrations\201511261716321_AddImswmDocument.Designer.cs">
+      <DependentUpon>201511261716321_AddImswmDocument.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -856,6 +936,7 @@
     <Compile Include="Migrations\201501061301431_AddLogEntry.Designer.cs">
       <DependentUpon>201501061301431_AddLogEntry.cs</DependentUpon>
     </Compile>
+    <Compile Include="ModelMapping\Ac322DocumentMap.cs" />
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
     <Compile Include="ModelMapping\ActionItemMap.cs" />
     <Compile Include="ModelMapping\ActionItemNationsMap.cs" />
@@ -864,6 +945,7 @@
     <Compile Include="ModelMapping\AgendaMap.cs" />
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
     <Compile Include="ModelMapping\AgendaReleasabilityMap.cs" />
+    <Compile Include="ModelMapping\BranchModelMap.cs" />
     <Compile Include="ModelMapping\CmsGlobalRoleMap.cs" />
     <Compile Include="ModelMapping\DgwmWorfklowMap.cs" />
     <Compile Include="ModelMapping\DocumentCollaborationMap.cs" />
@@ -872,6 +954,12 @@
     <Compile Include="ModelMapping\ChangeProposalGroupMapping.cs" />
     <Compile Include="ModelMapping\GlobalPermissionMap.cs" />
     <Compile Include="ModelMapping\ImsDocumentMap.cs" />
+    <Compile Include="ModelMapping\ImsHeaderLogoMap.cs" />
+    <Compile Include="ModelMapping\ImsmDocumentMap.cs" />
+    <Compile Include="ModelMapping\ImstamDocumentMap.cs" />
+    <Compile Include="ModelMapping\Nhqc3sDocumentModelMap.cs" />
+    <Compile Include="ModelMapping\ImswmDocumentMap.cs" />
+    <Compile Include="ModelMapping\McmDocumentMap.cs" />
     <Compile Include="ModelMapping\PaperMap.cs" />
     <Compile Include="ModelMapping\HomeGroupModelMap.cs" />
     <Compile Include="ModelMapping\HomePageLinkMap.cs" />
@@ -1516,20 +1604,80 @@
     <EmbeddedResource Include="Migrations\201510291524060_AddDiscriminatorColumnToGroup.resx">
       <DependentUpon>201510291524060_AddDiscriminatorColumnToGroup.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.resx">
+      <DependentUpon>201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511031614389_addDgwmWorkflow.resx">
       <DependentUpon>201511031614389_addDgwmWorkflow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511111341161_AddAc322Table.resx">
+      <DependentUpon>201511111341161_AddAc322Table.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511051413294_addStateToDgwmWorkflow.resx">
       <DependentUpon>201511051413294_addStateToDgwmWorkflow.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511120908416_MakeEndDateOfSilenceOrCommentNullable.resx">
+      <DependentUpon>201511120908416_MakeEndDateOfSilenceOrCommentNullable.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511111158133_AddReviewerIdToReviewLine.resx">
       <DependentUpon>201511111158133_AddReviewerIdToReviewLine.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511121423328_RemoveRequiredMeetingContraintInRevision.resx">
+      <DependentUpon>201511121423328_RemoveRequiredMeetingContraintInRevision.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511111203457_addRevierIdNull.resx">
       <DependentUpon>201511111203457_addRevierIdNull.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511161111596_AddReadonlyToDGWMReviewLine.resx">
       <DependentUpon>201511161111596_AddReadonlyToDGWMReviewLine.cs</DependentUpon>
+    </EmbeddedResource>  
+    <EmbeddedResource Include="Migrations\201511181517000_AddImsHeaderLogo.resx">
+      <DependentUpon>201511181517000_AddImsHeaderLogo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511231514482_AddRelatedDocumentToAc322.resx">
+      <DependentUpon>201511231514482_AddRelatedDocumentToAc322.cs</DependentUpon>
+    </EmbeddedResource>  
+    <EmbeddedResource Include="Migrations\201511201541298_MakeSupportStaffRequired.resx">
+      <DependentUpon>201511201541298_MakeSupportStaffRequired.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511240846593_MoveBasicPropertiesFromAc322ToIms.resx">
+      <DependentUpon>201511240846593_MoveBasicPropertiesFromAc322ToIms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511201733554_GroupFullName.resx">
+      <DependentUpon>201511201733554_GroupFullName.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511240849087_RemoveActionOfficerFromAc322.resx">
+      <DependentUpon>201511240849087_RemoveActionOfficerFromAc322.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511240937572_AddActionOfficerToImsDocument.resx">
+      <DependentUpon>201511240937572_AddActionOfficerToImsDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511241316262_MoveActionTypeFromAc322ToIms.resx">
+      <DependentUpon>201511241316262_MoveActionTypeFromAc322ToIms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511241330453_RemoveCommunityOwnerFromImsDocument.resx">
+      <DependentUpon>201511241330453_RemoveCommunityOwnerFromImsDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511241334358_AddCommunityOwnerToAc322Document.resx">
+      <DependentUpon>201511241334358_AddCommunityOwnerToAc322Document.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511241344484_AddImstamDocument.resx">
+      <DependentUpon>201511241344484_AddImstamDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511251411415_AddBranch.resx">
+      <DependentUpon>201511251411415_AddBranch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511261701446_AddMcmDocument.resx">
+      <DependentUpon>201511261701446_AddMcmDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511251640001_AddNhqc3sDocument.resx">
+      <DependentUpon>201511251640001_AddNhqc3sDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511261710154_AddImsmDocument.resx">
+      <DependentUpon>201511261710154_AddImsmDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511261716321_AddImswmDocument.resx">
+      <DependentUpon>201511261716321_AddImswmDocument.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

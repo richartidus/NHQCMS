@@ -12,7 +12,6 @@ namespace Nato.Cms.Data.ModelMapping
             HasRequired(fr => fr.Classification);
             HasRequired(fr => fr.Releasability);
             Property(fr => fr.RevisionNumber).IsRequired();
-            HasRequired(fr => fr.Meeting);
             Property(f => f.Status).IsRequired();
         }
     }

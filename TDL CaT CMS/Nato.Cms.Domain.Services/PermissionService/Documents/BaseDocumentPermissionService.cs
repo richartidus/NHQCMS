@@ -1,0 +1,243 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
+using Nato.Cms.Common.Helpers;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
+using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
+
+namespace Nato.Cms.Domain.Services.PermissionService.Documents
+{
+    /// <summary>
+    /// A base document permission service for the passed user.
+    /// </summary>
+    public abstract class BaseDocumentPermissionService : IDocumentPermissionService
+    {
+        /// <summary>
+        /// Permission Checker to use for account permission checks.
+        /// </summary>
+        private readonly IPermissionChecker m_permissionChecker;
+
+        /// <summary>
+        /// The user the permission checks are for.
+        /// </summary>
+        protected SystemUser User { get; private set; }
+
+        /// <summary>
+        /// Creates a new base document permission service for the passed user.
+        /// </summary>
+        /// <param name="permissionChecker">The permission checker service to use for checking permissions.</param>
+        /// <param name="user">The user the document permission service is for.</param>
+        protected BaseDocumentPermissionService(IPermissionChecker permissionChecker, SystemUser user)
+        {
+            m_permissionChecker = permissionChecker;
+            User = user;
+        }
+
+        /// <summary>
+        /// Gets the users account for the document.
+        /// </summary>
+        /// <param name="document">The document to get the group account of.</param>
+        /// <returns>Group account for the user this service is for and for the group the document is for.</returns>
+        protected abstract Account GetUserGroupAccountForDocument(Document document);
+
+        /// <summary>
+        /// Checks if the user the service is for has the passed permission on a document.
+        /// </summary>
+        /// <param name="document">The document to check the permission for.</param>
+        /// <param name="permissionToCheck">The document property containing the required permission.</param>
+        /// <returns>True if the user has the permission, false otherwise.</returns>
+        public bool HasDocumentPermissionFromProperty(Document document, Expression<Func<Document, Permission>> permissionToCheck)
+        {
+            var requiredPermission = permissionToCheck.Compile()(document);
+            return HasDocumentPermission(document, requiredPermission);
+        }
+
+        /// <summary>
+        /// Checks if the user the service is for has the passed permission on a document.
+        /// </summary>
+        /// <param name="document">The document to check the permission for.</param>
+        /// <param name="requiredPermission">The permission the user required on the document.</param>
+        /// <returns>True if the user has the permission, false otherwise.</returns>
+        public bool HasDocumentPermission(Document document, Permission requiredPermission)
+        {
+            return m_permissionChecker.HasPermission(
+                GetUserGroupAccountForDocument(document), requiredPermission);
+        }
+
+        /// <summary>
+        /// Checks that the current user has the correct document permission from a document property. Throws if they do not.
+        /// </summary>
+        /// <param name="document">The document the user is attempting to view.</param>
+        /// <param name="permissionToCheck">The document property containing the required permission.</param>
+        public void RequiresDocumentPermissionFromProperty(Document document, Expression<Func<Document, Permission>> permissionToCheck)
+        {
+            var requiredPermission = permissionToCheck.Compile()(document);
+            if (!HasDocumentPermission(document, requiredPermission))
+            {
+                throw new MissingPermissionException(string.Format(
+                    "User ID '{0}' does not have the permission '{1}' for document '{2}' ({3}).",
+                    User.CmsUser.Id, EnumHelper.GetValueDisplayName<Permission>(requiredPermission), document.Id, document.Type.Name));
+            }
+        }
+
+        /// <summary>
+        /// Checks that the current user has the correct document permission. Throws if they do not.
+        /// </summary>
+        /// <param name="document">The document the user is attempting to view.</param>
+        /// <param name="requiredPermission">The permission the current user must have for the document.</param>
+        public void RequiresDocumentPermission(Document document, Permission requiredPermission)
+        {
+            if (!HasDocumentPermission(document, requiredPermission))
+            {
+                throw new MissingPermissionException(string.Format(
+                    "User ID '{0}' does not have the permission '{1}' for document '{2}' ({3}).",
+                    User.CmsUser.Id, EnumHelper.GetValueDisplayName<Permission>(requiredPermission), document.Id, document.Type.Name));
+            }
+        }
+
+        /// <summary>
+        /// Same as the <see cref="CanViewDocumentMetadata"/> method, but throws if the user does not have permission. />
+        /// </summary>
+        /// <param name="documentBeingViewed">The document that the user is attempting to view.</param>
+        /// <exception cref="MissingPermissionException">
+        /// Thrown if the user does not have permission to view the document metadata.
+        /// This could be due to the user having an incorrect role, missing permissions or not being part of the participating
+        /// entity the document is for.
+        /// </exception>
+        public void RequireViewDocumentPermission(Document documentBeingViewed)
+        {
+            if (!CanViewDocumentMetadata(documentBeingViewed))
+            {
+                throw new MissingPermissionException(string.Format(
+                    "User ID '{0}' does not have the correct permission or participating entity to view metadata for document '{1}' ({2}).",
+                    User.CmsUser.Id, documentBeingViewed.Id, documentBeingViewed.Type.Name));
+            }
+        }
+
+        /// <summary>
+        /// Checks if a user has the correct permissions and/or participating entity to view a documents metadata.
+        /// </summary>
+        /// <param name="documentBeingViewed">The document that is attempting to be viewed by the user.</param>
+        /// <returns>True if the user the service is for can view document metadata, false otherwise.</returns>
+        private bool CanViewDocumentMetadata(Document documentBeingViewed)
+        {
+            var canViewDocumentData = false;
+
+            if (documentBeingViewed.OnlyContainsDrafts && CanViewDraft(documentBeingViewed))
+            {
+                canViewDocumentData = true;
+            }
+            else if (!documentBeingViewed.OnlyContainsDrafts && HasDocumentPermission(documentBeingViewed, documentBeingViewed.ViewPublishedMetadataPermission))
+            {
+                canViewDocumentData = true;
+            }
+
+            return canViewDocumentData;
+        }
+
+        /// <summary>
+        /// Checks if the user has the correct participating entity and permission to view draft documents.
+        /// </summary>
+        /// <param name="documentWithDraft">The document containing the draft being viewed.</param>
+        /// <returns>True if user the service is for can view drafts, false otherwise.</returns>
+        public bool CanViewDraft(Document documentWithDraft)
+        {
+            var userCanViewDraft = false;
+
+            try
+            {
+
+                userCanViewDraft = CanViewDraftOfDocument(documentWithDraft);
+
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                // User doesn't have group account, so permission check failed on group permissions
+            }
+
+            if (UserIsDraftCollaborator(documentWithDraft))
+            {
+                userCanViewDraft = true;
+            }
+
+            return userCanViewDraft;
+        }
+
+        /// <summary>
+        /// Child classes are expected to implement the check on whether a user can edit a document
+        /// </summary>
+        /// <param name="documentWithDraft">Document permission check is required on</param>
+        /// <returns>Result of query</returns>
+        protected abstract bool CanViewDraftOfDocument(Document documentWithDraft);
+
+        /// <summary>
+        /// Checks if the user the service is for has collaboration rights on a draft document.
+        /// </summary>
+        /// <param name="documentWithDraft">Document containing a draft revision.</param>
+        /// <returns>True if user is a collaborator within an active collaboration on the draft for the document, false otherwise.</returns>
+        /// <exception cref="NullReferenceException">Thrown if the passed document does not contain a draft revision.</exception>
+        private bool UserIsDraftCollaborator(Document documentWithDraft)
+        {
+            return GetActiveCollaboratorsForDocument(documentWithDraft)
+                .Any(collaborator => collaborator.User.Id == User.CmsUser.Id);
+        }
+
+        /// <summary>
+        /// Gets any collaborators associated with the active collaboration of a draft document.
+        /// </summary>
+        /// <param name="documentWithDraft">Document containing the draft revision.</param>
+        /// <returns>Enumerable of collaborators that are associated with the active collaborators of the draft.</returns>
+        private IEnumerable<Collaborator> GetActiveCollaboratorsForDocument(Document documentWithDraft)
+        {
+            var activeCollaborators = new List<Collaborator>();
+
+            var activeCollaboration = documentWithDraft.GetUnpublishedRevision().ActiveCollaboration;
+            if (activeCollaboration != null)
+            {
+                activeCollaborators = activeCollaboration.Collaborators.ToList();
+            }
+
+            return activeCollaborators;
+        }
+
+        /// <summary>
+        /// Checks if the user has permission to edit a draft document.
+        /// </summary>
+        /// <param name="documentWithDraft">The document containing the draft.</param>
+        /// <returns>True if the user has permission to edit draft documents, false otherwise.</returns>
+        public bool CanEditDraft(Document documentWithDraft)
+        {
+            var userCanEditDraft = false;
+
+            try
+            {
+                userCanEditDraft = CanEditDraftOfDocument(documentWithDraft);
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                // User doesn't have group account, so permission check failed on group permissions
+            }
+
+            if (UserIsDraftCollaborator(documentWithDraft))
+            {
+                userCanEditDraft = GetActiveCollaboratorsForDocument(documentWithDraft).Any(collaborator =>
+                    collaborator.User.Id == User.CmsUser.Id
+                    && collaborator.CollaborationRight == CollaborationRight.ReadWrite);
+            }
+
+            return userCanEditDraft;
+        }
+
+        /// <summary>
+        /// Hands responsability of checking if document can be edited to the child
+        /// </summary>
+        /// <param name="documentWithDraft">Document to check</param>
+        /// <returns>Result of query</returns>
+        protected abstract bool CanEditDraftOfDocument(Document documentWithDraft);
+    }
+}

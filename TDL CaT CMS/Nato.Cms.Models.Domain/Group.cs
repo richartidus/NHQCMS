@@ -8,7 +8,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a group within the C3 board structure
     /// </summary>
-    public class Group : DataStoreEntityBase
+    public abstract class Group : DataStoreEntityBase
     {
 
         /// <summary>
@@ -87,9 +87,42 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// ID of the groups support staff. Used by EF for navigation.
+        /// </summary>
+        public int SupportStaffId { get; set; }
+
+        /// <summary>
+        /// The support staff for the group.
+        /// </summary>
+        public virtual SupportStaff SupportStaff { get; set; }
+
+        /// <summary>
         /// The type of this group
         /// </summary>
         public GroupType GroupType { get; set; }
+
+        /// <summary>
+        /// Member variable behind public property <see cref="FullName"/>
+        /// </summary>
+        private string m_fullName;
+
+        /// <summary>
+        /// Full name of the group.
+        /// </summary>
+        public string FullName
+        {
+            get { return m_fullName; }
+            set
+            {
+                if (value != null)
+                {
+                    value = value.Trim();
+                }
+
+                m_fullName = value;
+
+            }
+        }
 
         /// <summary>
         /// Prefix that will be used in the generation of document numbers for the group
@@ -108,14 +141,14 @@ namespace Nato.Cms.Models.Domain
         /// Constructor
         /// </summary>
         /// <param name="name">Name of the group</param>
-        public Group(string name) : this(default(int), name) { }
+        protected Group(string name) : this(default(int), name) { }
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="id">Id of the object</param>
         /// <param name="name">Name of the group</param>
-        public Group(int id, string name)
+        protected Group(int id, string name)
             : base(id)
         {
             this.Name = name;
@@ -231,5 +264,10 @@ namespace Nato.Cms.Models.Domain
         {
             return Name;
         }
+
+        /// <summary>
+        /// Whether the group is currently accepting new submissions
+        /// </summary>
+        public abstract bool AcceptingNewSubmissions();
     }
 }

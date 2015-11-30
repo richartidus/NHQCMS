@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
 using System.Web;
+using System.Web.Helpers;
 using System.Web.Mvc;
 using Microsoft.IdentityModel.Protocols.WSTrust;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Common.Logging;
@@ -13,9 +15,13 @@ using Nato.Cms.Common.Mail;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Enums;
@@ -66,12 +72,21 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Manage(int id)
         {
             ActionResult returnResult;
-            var workflowRepo = GetRepository<DgwmWorkflow>();
             try
             {
                 var workflowProcess = GetWorkflowProcess(id);
-                var viewModel = ConvertToProcessViewModel(workflowProcess, false, false);
-                returnResult = View(viewModel);
+                if (workflowProcess.Workflow.State != DgwmWorkflowState.UnderReview
+                    && workflowProcess.Workflow.State != DgwmWorkflowState.Closed
+                    && workflowProcess.Workflow.State != DgwmWorkflowState.iHubPublishing)
+                {
+                    returnResult = GetWorkflowAction(workflowProcess);
+                }
+                else
+                {
+                    var viewModel = ConvertToProcessViewModel(workflowProcess, false, false);
+                    returnResult = View(viewModel);
+                }
+
             }
             catch (EntityNotFoundException)
             {
@@ -97,19 +112,29 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var document = GetRepository<ImsDocument>().Get(id);
                 var workflow = GetWorkflowFromDocument(document.Id);
+                var repo = GetRepository<DgwmWorkflow>();
                 if (workflow == null)
                 {
+                    var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser);
+                    var transaction = repo.BeginTransaction();
                     var globalRoles = GetRepository<CmsGlobalRole>().Get(m => m.Role != GlobalRole.iHubPublishing);
                     try
-                    {
-                        var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser, m_notificationService);
+                    {                    
                         newWorkflow.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
-                        GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
-                        newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
-                        GetRepository<DgwmWorkflow>().Save(newWorkflow.Workflow);
-
+                        var documentHelper = new SharePointDocumentHelper(newWorkflow.Workflow.Document, UnitOfWork,
+                            GetSharePointContext());
+                        if (
+                            !documentHelper.DocumentIsCheckedOutToUser(MembershipService, ProfileService, Logger,
+                                GetCurrentUser().CmsUser))
+                        {
+                            newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
+                            repo.Save(newWorkflow.Workflow);
+                            document.GetUnpublishedRevision().SetToUnderReview();
+                            GetRepository<Revision>().Save(document.GetUnpublishedRevision());
+                            transaction.Commit();
                         returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
-                    }
+
+                        }
                     catch (ArgumentException)
                     {
                         ViewData["ErrorTitle"] = "Global Roles Not Configured";
@@ -120,7 +145,26 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 else
                 {
-                    var workflowProcess = new DgwmWorkflowProcess(workflow, m_notificationService);
+                            transaction.Rollback();
+                            ViewData["ErrorTitle"] = "Error Starting Review";
+                            ViewData["ErrorMessage"] =
+                                "An Error occured starting the workflow process. The document is currently checked out to you. Please discard or check in the document.";
+                            returnResult = View("ErrorAlert");
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.Log(ex.Message, LogEntry.LogType.Error);
+                        transaction.Rollback();
+                        ViewData["ErrorTitle"] = "Error Starting Review";
+                        ViewData["ErrorMessage"] =
+                            "An Error occured starting the workflow process. Please contact your system administrator.";
+                        returnResult = View("ErrorAlert");
+                    }
+                }
+                else
+                {
+                    var workflowProcess = new DgwmWorkflowProcess(workflow);
                     var returnAction = GetWorkflowAction(workflowProcess);
                     returnResult = returnAction;
                 }
@@ -152,7 +196,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 if (documentIsInState)
                 {
-                    var viewModel = ConvertToProcessViewModel(workflowProcess, true, true);
+                    var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
                     returnResult = View(viewModel);
                 }
                 else
@@ -184,6 +228,8 @@ namespace Nato.Cms.App.Web.Controllers
                     actionResult = RedirectToAction("ConfirmReviewLines", new { @id = workflowprocess.Workflow.Id });
                     break;
                 case DgwmWorkflowState.UnderReview:
+                case DgwmWorkflowState.iHubPublishing:
+                case DgwmWorkflowState.Closed:
                     actionResult = RedirectToAction("Manage", new { @id = workflowprocess.Workflow.Id });
                     break;
             }
@@ -247,7 +293,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult EditReviewLines(DgwmWorkflowProcessViewModel viewModel)
         {
             var returnResult = default(ActionResult);
-            var workflowProcess = ConvertToDGWMWorkflowProcess(viewModel);
+            var workflowProcess = ConvertToDgwmWorkflowProcess(viewModel);
             try
             {
                 GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
@@ -273,7 +319,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult ConfirmReviewLines(DgwmWorkflowProcessViewModel viewModel)
         {
             var returnResult = default(ActionResult);
-            var workflowProcess = ConvertToDGWMWorkflowProcess(viewModel);
+            var workflowProcess = ConvertToDgwmWorkflowProcess(viewModel);
             var repo = GetRepository<DgwmWorkflow>();
             var transaction = repo.BeginTransaction();
             var defaultActiveReviewerId = GetDefaultActiveReviewer(viewModel);
@@ -293,6 +339,7 @@ namespace Nato.Cms.App.Web.Controllers
                     workflowProcess.AssignActiveReviewer(defaultActiveReviewerId.Value); ///Assigns next active reviewer
                     repo.Save(workflowProcess.Workflow);
                     transaction.Commit();
+                    NotifyReviewerAndOriginator(workflowProcess.Workflow);
                     returnResult = RedirectToAction("Manage", new { @id = viewModel.WorkFlowId });
                 }
                 catch (EntityException ex)
@@ -307,6 +354,114 @@ namespace Nato.Cms.App.Web.Controllers
             return returnResult;
         }
 
+
+        /// <summary>
+        /// Notify appropriate users of the system that activity has occurred
+        /// </summary>
+        private void NotifyReviewerAndOriginator(DgwmWorkflow workflow)
+        {
+            var workflowFromDb = GetRepository<DgwmWorkflow>().Get(workflow.Id);
+            var originatorUserID = workflowFromDb.GetOriginatorUser();
+            var originatorUser = GetRepository<User>().Get(originatorUserID.Value);
+            var document = GetRepository<Document>().Get(workflowFromDb.Document.Id);
+            if (workflow.State != DgwmWorkflowState.Closed)
+            {
+                SendEmailAndNotification(string.Format("New activity on the workflow review for document {0}", document.DocumentNumber), originatorUser, workflowFromDb);
+
+                var currentReviewer = workflowFromDb.GetCurrentReviewer();
+                if (currentReviewer != null)
+                {
+                    var currentReviewerFromRepo = GetRepository<User>().Get(currentReviewer.Value);
+                    SendEmailAndNotification(
+                        String.Format("Document {0} is ready for your approval", document.DocumentNumber),
+                        currentReviewerFromRepo, workflowFromDb);
+                }
+                else
+                {
+                    var iHubUsers = GetRepository<CmsGlobalRole>()
+                .Get(m => m.Role == GlobalRole.iHubPublishing)
+                .Select(r => GetRepository<User>().Get(r.UserId.Value));
+                    foreach (var user in iHubUsers)
+                    {
+                        SendEmailAndNotification(string.Format("Document {0} is ready for your approval.", document.DocumentNumber), originatorUser, workflowFromDb);
+                    }
+                }
+            }
+            else
+            {
+                SendEmailAndNotification(string.Format("The review workflow has finished and is now closed for document {0}", document.DocumentNumber),
+                    originatorUser, workflowFromDb);
+            }
+        }
+
+
+        /// <summary>
+        /// Email a user with a message
+        /// </summary>
+        /// <param name="message">Body of the email and notification</param>
+        private void SendEmailAndNotification(string message, User user, DgwmWorkflow workflow)
+        {
+            m_notificationService.SendNotification(
+                user,
+                workflow.GetGroup(),
+                Notification.Categories.Action,
+                message,
+                "DocumentReview",
+                "Manage",
+                workflow.Id
+                );
+        }
+
+        /// <summary>
+        /// Publish a document that is attached to a workflow
+        /// </summary>
+        /// <param name="id">Id of the workflow to publish the document for</param>
+        private DgwmWorkflowProcessViewModel Publish(int id, DgwmWorkflowProcess domainModel)
+        {
+            var returnModel = default(DgwmWorkflowProcessViewModel);
+            var workflowProcess = GetWorkflowProcess(id);
+            var documentWorkflowFactory = DocumentWorkflowFactory.GetDocumentWorkflow(GetSharePointContext(), UnitOfWork,
+                Logger, workflowProcess.Workflow.Document);
+            try
+            {
+                documentWorkflowFactory.Publish();
+                workflowProcess.ProgressWorkflow();
+                GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
+                returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                returnModel.Message = new ProcessViewModelMessage(MessageType.Success, "Successfully published document.");
+                try
+                {
+                    NotifyReviewerAndOriginator(workflowProcess.Workflow);
+                }
+                catch (Exception ex)
+                {
+                    returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                    returnModel.Message = new ProcessViewModelMessage(MessageType.Error, "Error sending mail. Document has been successfully published.");
+                }
+            }
+            catch (Exception ex)
+            {
+                var errorReference = Logger.LogUnhandledException(ex);
+                returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                returnModel.Message = new ProcessViewModelMessage(MessageType.Error, string.Format(
+                    "Error publishing document. Please contact your system administrator. Error Reference - {0}"
+                    , errorReference));
+            }
+            return returnModel;
+        }
+
+        /// <summary>
+        /// Return a boolean value as to whether the current user is within the iHubPublishing roles
+        /// </summary>
+        /// <returns>Boolean value as to whether the current user is within the iHubPublishing roles</returns>
+        private bool UserIsIniHub()
+        {
+            var users = GetRepository<CmsGlobalRole>()
+                .Get(m => m.Role == GlobalRole.iHubPublishing)
+                .Select(r => GetRepository<User>().Get(r.UserId.Value));
+            return users.Any(m => m.Id == GetCurrentUser().CmsUser.Id);
+        }
+
         /// <summary>
         /// Provides a vote on a specific review line
         /// </summary>
@@ -314,43 +469,50 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="vote">A string representation of the vote casted</param>
         /// <returns>The Manage view with an updated list of review lines</returns>
         [ValidateAntiForgeryToken]
-        [HttpPost]
-        public void Vote(DgwmWorkflowProcessViewModel viewModel, string decision, int? reviewLineId)
+        public void Vote(DgwmWorkflowProcessViewModel viewModel)
         {
-            var DGWMWorkFlow = GetRepository<DgwmWorkflow>().Get().FirstOrDefault(d => d.Id == viewModel.WorkFlowId);
+            var returnModel = default(DgwmWorkflowProcessViewModel);
+            var domainModel = ConvertToDgwmWorkflowProcess(viewModel);
 
-            if (DGWMWorkFlow.State == DgwmWorkflowState.UnderReview)
+            if (domainModel.Workflow.State == DgwmWorkflowState.UnderReview || domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing)
             {
-                var domainModel = ConvertToDGWMWorkflowProcess(viewModel);
                 var currentLine = domainModel.GetCurrentViewLine();
+
+                if (!string.IsNullOrEmpty(viewModel.Comment))
+                {
+                    viewModel.Comment = viewModel.Comment + " [" + viewModel.Decision + "]";
+                    var comment = new DgwmWorkflowComment(viewModel.Comment, GetCurrentUser().CmsUser);
+                    currentLine.Comments.Add(comment);
+                }
+
                 if (currentLine != null)
                 {
                     var currentUser = GetCurrentUser().CmsUser;
-                    if (currentLine.ReviewerId == currentUser.Id)
+                    if (currentLine.ReviewerId == currentUser.Id || UserIsIniHub() && domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing)
                     {
-                        switch (decision)
+                        var helper = new SharePointDocumentHelper(domainModel.Workflow.Document, UnitOfWork,
+                            GetSharePointContext());
+                        if (!helper.DocumentIsCheckedOutToUser(MembershipService,ProfileService, Logger,GetCurrentUser().CmsUser))
                         {
-                            case "Approved":
-                                domainModel.ProgressWorkflow();
-                                GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
-                                break;
+                        switch (viewModel.Decision)
+                            {
+                                case "Approved":
+                                    returnModel = Approve(domainModel);
+                                    break;
 
-                            case "Rejected":
-                                if (reviewLineId.HasValue)
-                                {
-                                    var reviewLine = viewModel.ReviewLines.FirstOrDefault(rl => rl.ReviewLineID == reviewLineId.Value);
-                                    if (reviewLine != null)
-                                    {
-                                        domainModel.RegressWorkflow(reviewLineId.Value);
-                                        GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
-                                    }
-                                    else
-                                    {
-                                        throw new AccessViolationException("Review Line is not part of the workflow in review.");
-
-                                    }
-                                }
-                                break;
+                                case "Rejected":
+                                    returnModel = Reject(viewModel.SelectReviewerId, domainModel);
+                                    break;
+                                case "Published":
+                                returnModel = Publish(domainModel.Workflow.Id, domainModel);
+                                NotifyReviewerAndOriginator(domainModel.Workflow);
+                                    break;
+                            }
+                        }
+                        else
+                        {
+                            returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                            returnModel.Message = new ProcessViewModelMessage(MessageType.Error, "Cannot progress workflow - Please discard or check in the document.");
                         }
                     }
                     else
@@ -359,7 +521,96 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                 }
             }
+
+            TempData["Message"] = returnModel.Message;
         }
+
+        /// <summary>
+        /// Approve a review line
+        /// </summary>
+        /// <param name="domainModel">Domain model to approve review line for</param>
+        /// <returns>A view model with success or fail message</returns>
+        private DgwmWorkflowProcessViewModel Approve(DgwmWorkflowProcess domainModel)
+        {
+            var repo = GetRepository<DgwmWorkflow>();
+
+            var returnModel = default(DgwmWorkflowProcessViewModel);
+            try
+            {
+                domainModel.ProgressWorkflow();
+                repo.Save(domainModel.Workflow);
+                returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                returnModel.Message = new ProcessViewModelMessage(MessageType.Success,
+                    "Successfully approved.");
+                try
+                {
+                    NotifyReviewerAndOriginator(domainModel.Workflow);
+                }
+                catch (Exception ex)
+                {
+                    returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                    returnModel.Message = new ProcessViewModelMessage(MessageType.Error, "Error sending mail. Document has been successfully approved.");
+                }
+            }
+            catch (Exception ex)
+            {
+                var errorReference = Logger.LogUnhandledException(ex);
+                returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                returnModel.Message = new ProcessViewModelMessage(MessageType.Error, string.Format(
+                    "Error publishing document. Please contact your system administrator. Error Reference - {0}"
+                    , errorReference));
+            }
+            return returnModel;
+        }
+
+        /// <summary>
+        /// Reject a review line
+        /// </summary>
+        /// <param name="reviewLineId">Review line to reject</param>
+        /// <param name="domainModel">Domain model to retrieve information from</param>
+        /// <returns>view model to return with message stating wether the rejectiong was successful</returns>
+        private DgwmWorkflowProcessViewModel Reject(int? reviewLineId, DgwmWorkflowProcess domainModel)
+        {
+            var repo = GetRepository<DgwmWorkflow>();
+            var returnModel = default(DgwmWorkflowProcessViewModel);
+            if (reviewLineId.HasValue)
+            {
+                var reviewLine = domainModel.Workflow.ReviewerLines.FirstOrDefault(rl => rl.Id == reviewLineId.Value);
+                if (reviewLine != null)
+                {
+                    try
+                    {
+                        domainModel.RegressWorkflow(reviewLineId.Value);
+                        GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
+                        returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                        returnModel.Message = new ProcessViewModelMessage(MessageType.Success, "Successfully rejected.");
+                        try
+                        {
+                            NotifyReviewerAndOriginator(domainModel.Workflow);
+                        }
+                        catch (Exception ex)
+                        {
+                            returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                            returnModel.Message = new ProcessViewModelMessage(MessageType.Error, "Error sending mail. Document has been successfully rejected.");
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        var errorReference = Logger.LogUnhandledException(ex);
+                        returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                        returnModel.Message = new ProcessViewModelMessage(MessageType.Error, string.Format(
+                     "Error publishing document. Please contact your system administrator. Error Reference - {0}",
+                     errorReference));
+                        }
+                    }
+                    else
+                    {
+                    throw new AccessViolationException("Review Line is not part of the workflow in review.");
+                    }
+                }
+            }
+            return returnModel;
+                    }
 
         /// <summary>
         /// Return a WorkflowProcess object from a workflow Id
@@ -369,7 +620,7 @@ namespace Nato.Cms.App.Web.Controllers
         private DgwmWorkflowProcess GetWorkflowProcess(int workflowId)
         {
             var workflow = GetRepository<DgwmWorkflow>().Get(workflowId);
-            var workflowProcess = new DgwmWorkflowProcess(workflow, m_notificationService);
+            var workflowProcess = new DgwmWorkflowProcess(workflow);
             return workflowProcess;
         }
 
@@ -402,6 +653,12 @@ namespace Nato.Cms.App.Web.Controllers
                 firstEditableReviewLine.AllowIncreaseOrder = false;
             }
 
+            var lastEditableReviewLine = viewModel.ReviewLines.LastOrDefault(l => l.EditReviewer);
+            if (lastEditableReviewLine != null)
+            {
+                lastEditableReviewLine.AllowDecreaseOrder = false;
+            }
+
             return viewModel;
         }
 
@@ -416,25 +673,42 @@ namespace Nato.Cms.App.Web.Controllers
 
             var reviewLines = new List<int>();
             if (model.State == DgwmWorkflowState.ConfirmingLines)
+            {
                 foreach (var line in model.ReviewLines)
-                    reviewLines.Add(line.ReviewLineID);
+                {
+                    if (line.ReviewerType != DgwmReviewerType.Originator &&
+                        line.ReviewerType != DgwmReviewerType.IHubPublishing)
+                    {
+                        reviewLines.Add(line.ReviewLineID);
+                    }
+                }
+            }
             else
+            {
                 if (model.IsActiveReviewer)
                 {
-                    var currentReviewLine =
-                        model.ReviewLines
-                            .FirstOrDefault(l => l.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing);
+                    var currentReviewLine = model.ReviewLines.FirstOrDefault(l => l.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing);
                     if (currentReviewLine != null)
                     {
                         foreach (var line in model.ReviewLines)
                         {
                             if (line.Order > currentReviewLine.Order)
                             {
-                                reviewLines.Add(line.ReviewLineID);
+                                if (line.ReviewerType != DgwmReviewerType.IHubPublishing)
+                                {
+                                    reviewLines.Add(line.ReviewLineID);
+                                }
                             }
                         }
                     }
                 }
+            }
+            foreach (var line in model.ReviewLines)
+            {
+                line.CurrentUser = GetCurrentUser().CmsUser;
+            }
+
+            model.CurrentUser = GetCurrentUser().CmsUser;
 
             return reviewLines;
         }
@@ -449,7 +723,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public PartialViewResult IncreaseReviewLineOrder(int reviewLineId, DgwmWorkflowProcessViewModel process)
         {
-            var workflowProcess = ConvertToDGWMWorkflowProcess(process);
+            var workflowProcess = ConvertToDgwmWorkflowProcess(process);
             workflowProcess.IncreaseReviewLineOrder(reviewLineId);
             var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
             ModelState.Clear();
@@ -466,7 +740,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public PartialViewResult DecreaseReviewLineOrder(int reviewLineId, DgwmWorkflowProcessViewModel process)
         {
-            var workflowProcess = ConvertToDGWMWorkflowProcess(process);
+            var workflowProcess = ConvertToDgwmWorkflowProcess(process);
             workflowProcess.DecreaseReviewerOrder(reviewLineId);
             var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
             ModelState.Clear();
@@ -478,10 +752,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">View model to convert to a domain model</param>
         /// <returns>Domain model, derived from the view model provided</returns>
-        private DgwmWorkflowProcess ConvertToDGWMWorkflowProcess(DgwmWorkflowProcessViewModel viewModel)
+        private DgwmWorkflowProcess ConvertToDgwmWorkflowProcess(DgwmWorkflowProcessViewModel viewModel)
         {
             var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
-            var domainModel = converter.ToDomainModel(viewModel, m_notificationService);
+            var domainModel = converter.ToDomainModel(viewModel);
             return domainModel;
         }
 
@@ -527,6 +801,60 @@ namespace Nato.Cms.App.Web.Controllers
                 returnId = activeReviewer.ReviewLineID;
             }
             return returnId;
+        }
+
+        public PartialViewResult AddComment(int id)
+        {
+            var viewModel = new DgwmCommentViewModel
+            {
+                ReviewLineId = id
+            };
+
+            return PartialView("_AddComment", viewModel);
+        }
+
+        /// <summary>
+        /// Save a comment against a workflow line. Does not save the comment is the comment is empty
+        /// </summary>
+        /// <param name="viewModel">Containing the review line id and the comment content</param>
+        /// <returns>Back to the manage screen that the user was on</returns>
+        [ValidateAntiForgeryToken]
+        public RedirectToRouteResult SaveComment(DgwmCommentViewModel viewModel)
+        {
+            var comment = new DgwmWorkflowComment(viewModel.Comment, GetCurrentUser().CmsUser);
+            var reviewLine = GetRepository<DgwmWorkflowReviewLine>().Get(viewModel.ReviewLineId);
+            reviewLine.Comments.Add(comment);
+            var workFlow = GetRepository<DgwmWorkflow>().Get(w => w.ReviewerLines.Any(r => r.Id == reviewLine.Id)).FirstOrDefault();
+
+            if (!string.IsNullOrEmpty(viewModel.Comment)
+                && reviewLine.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing
+                && reviewLine.Reviewer.Id == GetCurrentUser().CmsUser.Id)
+            {
+                GetRepository<DgwmWorkflowReviewLine>().Save(reviewLine);
+            }
+
+            return RedirectToAction("Manage", "DocumentReview", new { Id = workFlow.Id });
+        }
+
+        /// <summary>
+        /// Remove a comment from the review line.
+        /// </summary>
+        /// <param name="id">Id of the comment to remove</param>
+        /// <param name="userId">Id of the user making the request to delete the comment (users can only delete their own comments)</param>
+        /// <returns>back to the manage screen that the user was on</returns>
+        [ValidateAntiForgeryToken]
+        public void RemoveComment(int id, int userId)
+        {
+            var reviewLine = GetRepository<DgwmWorkflowReviewLine>().Get(r => r.Comments.Where(c => c.Id == id).Any()).FirstOrDefault();
+            if (GetCurrentUser().CmsUser.Id == userId)
+            {
+                var comment = reviewLine.Comments.Where(c => c.Id == id).FirstOrDefault();
+                if (comment != null)
+                {
+                    reviewLine.Comments.Remove(comment);
+                    GetRepository<DgwmWorkflowReviewLine>().Save(reviewLine);
+                }
+            }
         }
     }
 }

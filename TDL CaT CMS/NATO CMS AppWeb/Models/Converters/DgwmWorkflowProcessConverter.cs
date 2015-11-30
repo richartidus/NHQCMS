@@ -48,6 +48,7 @@ namespace Nato.Cms.App.Web.Models.Converters
 
             var viewModel = new DgwmWorkflowProcessViewModel()
             {
+                DocumentId = domainModel.Workflow.Document.Id,
                 WorkFlowId = domainModel.Workflow.Id,
                 ReviewLines = converter.ToViewModels(domainModel.Workflow.ReviewerLines).ToList(),
                 IsEditing = isEditing,
@@ -101,12 +102,12 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// </summary>
         /// <param name="viewModel">View model to convert to a domain model</param>
         /// <returns>Domain model, derived from the view model provided</returns>
-        public DgwmWorkflowProcess ToDomainModel(DgwmWorkflowProcessViewModel viewModel, INotificationService notificationService)
+        public DgwmWorkflowProcess ToDomainModel(DgwmWorkflowProcessViewModel viewModel)
         {
             var converter = new DgwmWorkflowReviewLineConverter(m_unitOfWork);
             var reviewLines = converter.ToDomainModels(viewModel.ReviewLines);
             var workflow = m_unitOfWork.GetRepository<DgwmWorkflow>().Get(viewModel.WorkFlowId);
-            var workflowProcess = new DgwmWorkflowProcess(workflow, notificationService);
+            var workflowProcess = new DgwmWorkflowProcess(workflow);
             workflowProcess.AmmendReviewerLines(reviewLines);
             return workflowProcess;
         }
@@ -124,7 +125,15 @@ namespace Nato.Cms.App.Web.Models.Converters
             var currentViewLine = process.GetCurrentViewLine();
             if (currentViewLine != null)
             {
-             isActive = currentViewLine.ReviewerId == user.Id;   
+             isActive = currentViewLine.ReviewerId == user.Id;
+                if (process.Workflow.State == DgwmWorkflowState.iHubPublishing && isActive == false)
+                {
+                    var iHubUsers = m_unitOfWork.GetRepository<CmsGlobalRole>()
+                        .Get(m => m.Role == GlobalRole.iHubPublishing)
+                        .Select(m => m_unitOfWork.GetRepository<User>().Get(m.UserId.Value));
+                    isActive = iHubUsers.Any(m => m.Id == user.Id);
+                }
+        
             }
             return isActive;
         }

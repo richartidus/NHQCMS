@@ -40,7 +40,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <summary>
         /// A list of comments against the Review Line
         /// </summary>
-        public List<DgwmWorkflowComment> Comments { get; private set; }
+        public virtual List<DgwmWorkflowComment> Comments { get; set; }
 
         /// <summary>
         /// Order of the Review Line in the current workflow process

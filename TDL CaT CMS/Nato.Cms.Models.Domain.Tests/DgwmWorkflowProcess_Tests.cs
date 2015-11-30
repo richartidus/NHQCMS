@@ -22,14 +22,26 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <returns>A new document object, containing the id provided</returns>
         private ImsDocument GetDocument(int id)
         {
-            var newDocument = new ImsDocument("FFFF", new Nation("Test nation", 3), new PaperDocumentType("Test document", true), id);
+            var newDocument = new Ac322Document(
+                It.IsAny<int>(),
+                It.IsAny<int>(),
+                It.IsAny<Ac322DocumentSubType>(),
+                It.IsAny<Community>(),
+                It.IsAny<Group>(),
+                It.IsAny<User>(),
+                It.IsAny<string>(),
+                It.IsAny<DocumentOwner>(),
+                It.IsAny<DocumentType>(),
+                1234
+                );
+            
             var meeting = new Meeting(It.IsAny<int>(), DateTime.UtcNow, DateTime.UtcNow.AddDays(1), new CapabilityTeam("test"));
 
-            var revision = new Revision(It.IsAny<int>(), meeting, new Classification("test", true), new Releasability("Test Releasability"), It.IsAny<Document>(), It.IsAny<int>());
+            var revision = newDocument.NewRevision(new Classification("Test Classification", true), new Releasability("Test Releasability"));
+
+            revision = new Revision(It.IsAny<int>(), meeting, new Classification("test", true), new Releasability("Test Releasability"), It.IsAny<Document>(), It.IsAny<int>());
 
             revision.SetToApproved(DateTime.UtcNow);
-
-            newDocument.Revisions.Add(revision);
 
             return newDocument;
         }
@@ -43,7 +55,7 @@ namespace Nato.Cms.Models.Domain.Tests
             try
             {
                 var doc = default(ImsDocument);
-                var workflow = new DgwmWorkflowProcess(doc, UserModels.GetValidUser(), It.IsAny<INotificationService>());
+                var workflow = new DgwmWorkflowProcess(doc, UserModels.GetValidUser());
                 Assert.Fail(); //If the test has got this far, the argument null exception was not thrown. Fail.
             }
             catch (ArgumentNullException ex)
@@ -62,7 +74,7 @@ namespace Nato.Cms.Models.Domain.Tests
             var document = GetDocument(666);
             try
             {
-                var workflowProcess = new DgwmWorkflowProcess(document, UserModels.GetValidUser(), It.IsAny<INotificationService>());
+                var workflowProcess = new DgwmWorkflowProcess(document, UserModels.GetValidUser());
                 var reviewLines = new List<DgwmWorkflowReviewLine>();
                 reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.DeputyDirector));
                 reviewLines.Add(null);
@@ -82,30 +94,13 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TestAmmendReviewLines()
         {
             var document = GetDocument(666);
-            var workflowProcess = new DgwmWorkflowProcess(document, UserModels.GetValidUser(), It.IsAny<INotificationService>());
+            var workflowProcess = new DgwmWorkflowProcess(document, UserModels.GetValidUser());
             var reviewLines = new List<DgwmWorkflowReviewLine>();
             reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.DeputyDirector));
             workflowProcess.AmmendReviewerLines(reviewLines);
             CollectionAssert.AreEqual(reviewLines, workflowProcess.Workflow.ReviewerLines.ToList());
         }
 
-        /// <summary>
-        /// Ensure that the user gets a notification within the system
-        /// </summary>
-        [TestMethod]
-        public void AssignActiveReviewer_SendsNotification_CheckSendNotificationIsCalled()
-        {
-            var methodWasCalled = false;
-            var mockNotificationSerivce = new Mock<INotificationService>();
-            mockNotificationSerivce.Setup(notificationService => notificationService
-                .SendNotification(It.IsAny<User>(), It.IsAny<Group>(), Notification.Categories.Action, It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()))
-                .Callback(() => methodWasCalled = true);
-            var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser(), mockNotificationSerivce.Object);
-
-            documentWorkflowProcess.AssignActiveReviewer(It.IsAny<int>());
-
-            Assert.IsTrue(methodWasCalled);
-        }
 
         /// <summary>
         /// Test that providing a null object to the ConstrucTDefaultReviewersFromGlobalRoles method throws

@@ -10,7 +10,7 @@ namespace Nato.Cms.SharePoint.ContentTypes.DgwmTypes
         /// <summary>
         /// The ID of the content type within SharePoint.
         /// </summary>
-        private const string CONTENT_TYPE_ID =
+        public const string CONTENT_TYPE_ID =
             "0x0101002CB337AF6B7D4E628A727A3A36DB9ABD00809CAAD1C4E947A88A59371081FE1876";
 
         /// <summary>
@@ -67,6 +67,14 @@ namespace Nato.Cms.SharePoint.ContentTypes.DgwmTypes
         public string OriginalLanguage
         {
             set { ListItemAllFields["OriginalLanguage"] = value; }
+        }
+
+        /// <summary>
+        /// The type of AC/322 document.
+        /// </summary>
+        public string Ac322DocumentType
+        {
+            set { ListItemAllFields["Ac322DocumentType"] = value; }
         }
 
         /// <summary>

@@ -9,12 +9,12 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class Revision : DataStoreEntityBase
     {
+
         /// <summary>
         /// The number of the first revision of a document.
         /// </summary>
         private const int INITIAL_REVISION_NUMBER = 0;
 
-        private Meeting m_meeting;
         private File m_file;
         private Classification m_classification;
         private Releasability m_releasability;
@@ -41,21 +41,6 @@ namespace Nato.Cms.Models.Domain
         /// Status of the revision
         /// </summary>
         public RevisionStatus Status { get; private set; }
-
-        /// <summary>
-        /// Meeting Revision was raised
-        /// </summary>
-        public virtual Meeting Meeting
-        {
-            get { return m_meeting; }
-            set
-            {
-                if (value == null)
-                    throw new ArgumentNullException("Meeting", "A revision must be submitted to a meeting");
-
-                m_meeting = value;
-            }
-        }
 
         /// <summary>
         /// File for the revision
@@ -98,7 +83,7 @@ namespace Nato.Cms.Models.Domain
                 m_releasability = value;
             }
         }
-        
+
         /// <summary>
         /// Document this revision belongs to
         /// </summary>
@@ -127,32 +112,6 @@ namespace Nato.Cms.Models.Domain
 
                 return activeCollaboration;
             }
-        }
-
-        /// <summary>
-        /// Constructor for EF
-        /// </summary>
-        protected Revision() { }
-
-        /// <summary>
-        /// Called when a new document revision is created (that is not a working paper).
-        /// The Revision is set up with the current date as the approved date, the meeting 
-        /// that the revision belongs to, the Classification, Releasability and the Id which
-        /// is passed to the base constructor <see cref="DataStoreEntityBase"/>.
-        /// </summary>
-        /// <param name="revsionNumber">Containing the new revision of the <see cref="Document"/>.</param>
-        /// <param name="meeting">The Meeting object that this Revision of the Document belongs to.</param>
-        /// <param name="classification">The Classification for this Document's revision.</param>
-        /// <param name="releasability">The Releasability of the Document.</param>
-        /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
-        public Revision(int revsionNumber, Meeting meeting, Classification classification, Releasability releasability,Document document,int id = default (int))
-            : base(id)
-        {          
-            Meeting = meeting;
-            RevisionNumber = revsionNumber;
-            Classification = classification;
-            Releasability = releasability;
-            Document = document;
         }
 
         /// <summary>
@@ -192,6 +151,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Set to Under Review
+        /// </summary>
+        public void SetToUnderReview()
+        {
+            Status = RevisionStatus.UnderReview;
+        }
+
+        /// <summary>
         /// Attaches a file to the revision
         /// </summary>
         /// <param name="file">File to be attached</param>
@@ -209,6 +176,77 @@ namespace Nato.Cms.Models.Domain
         public bool IsInitialRevision
         {
             get { return RevisionNumber == INITIAL_REVISION_NUMBER; }
+        }
+
+        /// <summary>
+        /// Member variable behind property <see cref="Meeting"/>
+        /// </summary>
+        private Meeting m_meeting;
+
+        /// <summary>
+        /// Meeting Revision was raised
+        /// </summary>
+        public virtual Meeting Meeting
+        {
+            get { return m_meeting; }
+            set
+            {
+                if (value == null && this.Document is CapabilityTeamDocument)
+                    throw new ArgumentNullException("Meeting", "A revision must be submitted to a meeting");
+
+                m_meeting = value;
+            }
+        }
+
+        /// <summary>
+        /// Constructor for EF
+        /// </summary>
+        protected Revision() { }
+
+        /// <summary>
+        /// Called when a new document revision is created (that is not a working paper).
+        /// The Revision is set up with the current date as the approved date, the meeting
+        /// that the revision belongs to, the Classification, Releasability and the Id which
+        /// is passed to the base constructor <see cref="DataStoreEntityBase"/>.
+        /// </summary>
+        /// <param name="revisionNumber">Containing the new revision of the <see cref="Document"/>.</param>
+        /// <param name="meeting">The Meeting object that this Revision of the Document belongs to.</param>
+        /// <param name="classification">The Classification for this Document's revision.</param>
+        /// <param name="releasability">The Releasability of the Document.</param>
+        /// <param name="document">Document </param>
+        /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
+        public Revision(int revisionNumber, Meeting meeting, Classification classification, Releasability releasability, Document document, int id = default (int))
+            : base(id)
+        {
+            if(document is ImsDocument)
+                throw new ArgumentException("Non capability team document revisions must not be submitted against a meeting");
+            RevisionNumber = revisionNumber;
+            Classification = classification;
+            Releasability = releasability;
+            Document = document;
+            Meeting = meeting;
+        }
+
+        /// <summary>
+        /// Called when a new document revision is created (that is not a working paper).
+        /// The Revision is set up with the current date as the approved date, the meeting
+        /// that the revision belongs to, the Classification, Releasability and the Id which
+        /// is passed to the base constructor <see cref="DataStoreEntityBase"/>.
+        /// </summary>
+        /// <param name="revisionNumber">Containing the new revision of the <see cref="Document"/>.</param>
+        /// <param name="classification">The Classification for this Document's revision.</param>
+        /// <param name="releasability">The Releasability of the Document.</param>
+        /// <param name="document">Document this revision is for</param>
+        /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
+        public Revision(int revisionNumber, Classification classification, Releasability releasability, Document document, int id = default (int))
+            : base(id)
+        {
+            if(document is CapabilityTeamDocument)
+                throw new ArgumentException("Capability team document revisions must be submitted at a meeting","document");
+            RevisionNumber = revisionNumber;
+            Classification = classification;
+            Releasability = releasability;
+            Document = document;
         }
     }
 }
