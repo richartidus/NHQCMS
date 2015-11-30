@@ -482,7 +482,7 @@ namespace Nato.Cms.App.Web.Controllers
                 StartDate = votingPeriod.PeriodStart,
                 MeetingId = viewModel.Id,
                 MeetingNumber = votingPeriod.Meeting.Number,
-                Group = GetRepository<Group>().Get(viewModel.GroupId)
+                GroupId = viewModel.GroupId
             };
 
             return View("ChangeVotingDates", model);
@@ -525,7 +525,7 @@ namespace Nato.Cms.App.Web.Controllers
                 votingPeriod.ChangePeriodEnd(viewModel.EndDate);
                 votingPeriod.ChangeVotingAssociationEnd(viewModel.VotingAssociationEndDate);
                 GetRepository<VotingPeriod>().Save(votingPeriod);
-                view = RedirectToAction("Index", new { id = viewModel.Group.Id });
+                view = RedirectToAction("Index", new { id = viewModel.GroupId });
             }
             else
             {

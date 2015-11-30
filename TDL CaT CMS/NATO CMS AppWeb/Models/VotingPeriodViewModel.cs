@@ -11,20 +11,9 @@ namespace Nato.Cms.App.Web.Models
         public int Id { get; set; }
 
         /// <summary>
-        /// Determine if the Group of the meeting is for a <see cref="CapabilityTeam"/>
-        /// </summary>
-        public bool MeetingForCapabilityTeam 
-        {
-            get
-            {
-                return Group is CapabilityTeam;
-            }
-        }
-
-        /// <summary>
         /// Group that the meeting is for
         /// </summary>
-        public Group Group { get; set; }
+        public int GroupId { get; set; }
 
         [DisplayName("Period Start")]
         [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]

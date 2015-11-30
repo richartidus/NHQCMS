@@ -492,7 +492,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Id = votePeriod.Id,
                 MeetingId = votePeriod.MeetingId,
                 MeetingNumber = votePeriod.Meeting.Number,
-                Group = GetRepository<Group>().Get(votePeriod.Meeting.Group.Id),
+                GroupId = votePeriod.Meeting.Group.Id,
                 VotingAssociationEndDate = votePeriod.VotingAssociationDate
             };
 
