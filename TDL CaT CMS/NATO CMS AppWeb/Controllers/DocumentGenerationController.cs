@@ -529,7 +529,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Remarks = model.Remarks,
                 ActionType = model.ActionType,
                 Addressee = model.Addressee,
-                DocumentCreator = GetCurrentUser().CmsUser
+                DocumentCreator = GetCurrentUser().CmsUser,
+                ImsHeaderLogo = GetRepository<ImsHeaderLogo>().Get().FirstOrDefault(logo => logo.Id == model.ImsHeaderLogoId)
             };
             return details;
         }
