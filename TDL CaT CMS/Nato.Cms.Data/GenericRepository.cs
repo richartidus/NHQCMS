@@ -29,7 +29,7 @@ namespace Nato.Cms.Data
         /// <summary>
         /// For unit testing
         /// </summary>
-        protected GenericRepository() { } 
+        protected GenericRepository() { }
 
         /// <summary>
         /// Context to be used by the repository
@@ -69,7 +69,7 @@ namespace Nato.Cms.Data
                 throw new EntityNotFoundException(errorMessage);
             }
         }
-     
+
         /// <summary>
         /// Returns all entities of type from the database.
         /// </summary>
@@ -175,7 +175,7 @@ namespace Nato.Cms.Data
             entity.Archived = true;
             Save(entity);
         }
-    
+
         /// <summary>
         /// Begins a new transaction on the database and returns the transactions context.
         /// </summary>

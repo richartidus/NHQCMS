@@ -72,6 +72,7 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Branch.cs" />
     <Compile Include="ImsDocumentActionType.cs" />
     <Compile Include="Ac322Document.cs" />
     <Compile Include="Ac322DocumentSubType.cs" />
@@ -111,6 +112,8 @@
     <Compile Include="Enums\DgwmWorkflowState.cs" />
     <Compile Include="Enums\GlobalRole.cs" />
     <Compile Include="Enums\MeetingStatus.cs" />
+    <Compile Include="Enums\NewAc322DocumentAttribute.cs" />
+    <Compile Include="Enums\NewAc322ExtendedAttribute.cs" />
     <Compile Include="Enums\Permission.cs" />
     <Compile Include="Enums\Role.cs" />
     <Compile Include="Enums\SectionCode.cs" />
@@ -125,13 +128,17 @@
     <Compile Include="ImsDocument.cs" />
     <Compile Include="ImsDocumentType.cs" />
     <Compile Include="ImsHeaderLogo.cs" />
+    <Compile Include="ImsmDocument.cs" />
     <Compile Include="ImstamDocument.cs" />
+    <Compile Include="ImswmDocument.cs" />
     <Compile Include="Interfaces\IMovementRecordDLCPWriter.cs" />
     <Compile Include="Interfaces\IMovementRecordSubmissionWriter.cs" />
     <Compile Include="AgendaReleasability.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="McmDocument.cs" />
     <Compile Include="MeetingManagement\BoldItem.cs" />
+    <Compile Include="Nhqc3sDocument.cs" />
     <Compile Include="NhqGroup.cs" />
     <Compile Include="Paper.cs" />
     <Compile Include="AgendaMeetingDocument.cs" />
