@@ -913,7 +913,52 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>New Ims document</returns>
         public ImsDocument GenerateNewExternalImsDocument(NewExternalImsDocumentDetails details, ClientContext sharePointContext)
         {
-            throw new NotImplementedException();
+            var imsDocument = GenerateNewExternalImsDocument(details);
+
+            var revision = imsDocument.GetUnpublishedRevision();
+            var fileType = GetRepository<FileType>().GetDocx();
+
+            var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
+            revision.AttachFile(file);
+
+            var contentTypeId = GetImsContentTypeId(imsDocument.Type);
+            var paperCreator = new BaseDocumentCreator(sharePointContext, contentTypeId, imsDocument);
+
+            GetRepository<ImsDocument>().Save(imsDocument);
+
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+            sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateDocumentStream(), GetRepository<FileType>().GetDocx());
+
+            return imsDocument;
+        }
+
+        /// <summary>
+        /// Gets the content type ID for an external IMS document.
+        /// </summary>
+        /// <param name="documentType">The type of the external IMS document.</param>
+        /// <returns>The content type ID for the document.</returns>
+        private string GetImsContentTypeId(DocumentType documentType)
+        {
+            var contentTypeId = default(string);
+
+            if (documentType.Id == GetRepository<ImsDocumentType>().GetMcmDocumentType().Id)
+            {
+                contentTypeId = McmDocumentContentType.CONTENT_TYPE_ID;
+            }
+            else if (documentType.Id == GetRepository<ImsDocumentType>().GetImswmDocumentType().Id)
+            {
+                contentTypeId = ImswmDocumentContentType.CONTENT_TYPE_ID;
+            }
+            else if (documentType.Id == GetRepository<ImsDocumentType>().GetImsmDocumentType().Id)
+            {
+                contentTypeId = ImsmDocumentContentType.CONTENT_TYPE_ID;
+            }
+            else
+            {
+                throw new NotImplementedException("IMS Document type is not implemented.");
+            }
+
+            return contentTypeId;
         }
         
         /// <summary>
