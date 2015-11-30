@@ -1,3 +1,4 @@
+using Nato.Cms.Models.Domain;
 using System;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
@@ -9,13 +10,10 @@ namespace Nato.Cms.App.Web.Models
     {
         public int Id { get; set; }
 
-        public int GroupId { get; set; }
-        
         /// <summary>
-        /// Name of the group
+        /// Group that the meeting is for
         /// </summary>
-        public string GroupName { get; set; }
-    
+        public int GroupId { get; set; }
 
         [DisplayName("Period Start")]
         [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]

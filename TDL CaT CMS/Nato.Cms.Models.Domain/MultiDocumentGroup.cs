@@ -16,6 +16,6 @@ namespace Nato.Cms.Models.Domain
         /// Constructor
         /// </summary>
         /// <param name="number"></param>
-        public MultiDocumentGroup(CapabilityTeam group, int number) : base(group,number) { }
+        public MultiDocumentGroup(Group group, int number) : base(group,number) { }
     }
 }

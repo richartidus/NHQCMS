@@ -9,6 +9,11 @@
 @{ Html.RenderPartial("DisplayTemplates/HomeGroupPartialView", Model); }
 
 
-@{Html.RenderAction("ActionItemsPartial", "ActionItemStatus", new { Model.GroupId });}
+@{
+    if (Model.IsCapabilityTeam)
+    {
+        Html.RenderAction("ActionItemsPartial", "ActionItemStatus", new { Model.GroupId });
+    }
+}
 
 
