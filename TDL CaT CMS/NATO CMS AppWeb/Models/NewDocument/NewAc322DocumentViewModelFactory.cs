@@ -1,8 +1,13 @@
 using System;
 using System.Linq;
+using System.Web;
+using System.Web.Configuration;
+using System.Web.Hosting;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
@@ -20,15 +25,21 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         public Group SourceGroup { get; set; }
 
+        /// <summary>
+        /// Service for accessing IMS header logos.
+        /// </summary>
+        private IImsHeaderLogoService m_imsHeaderLogoService;
 
         /// <summary>
         /// Factory that will build a view model for the generate AC/322 document view.
         /// </summary>
         /// <param name="unitOfWork">Unit of work factory will use</param>
         /// <param name="currentUser">The user attempting to view the generate document page</param>
-        public NewAc322DocumentViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser)
+        /// <param name="imsHeaderLogoService">Service to use when accessing IMS header logos.</param>
+        public NewAc322DocumentViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser, IImsHeaderLogoService imsHeaderLogoService)
             : base(unitOfWork, currentUser)
         {
+            m_imsHeaderLogoService = imsHeaderLogoService;
         }
 
         /// <summary>
@@ -65,6 +76,18 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             PopulateDocumentTypes();
             PopulateCommunities();
             PopulateTargetSubstructures();
+            PopulateImsHeaderLogos();
+        }
+
+        /// <summary>
+        /// Adds the AC/322 header logos to the select list in the model.
+        /// </summary>
+        private void PopulateImsHeaderLogos()
+        {
+            var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322DocumentType();
+            var imsHeaderLogos = m_imsHeaderLogoService.GetImsHeaderLogosForDocumentType(ac322DocumentType);
+
+            m_viewModelBeingBuilt.ImsHeaderLogos = new SelectList(imsHeaderLogos, "Id", "DisplayName");
         }
 
         /// <summary>
@@ -72,8 +95,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         private void PopulateDocumentTypes()
         {
-          m_viewModelBeingBuilt.SubTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Ac322DocumentSubType>(
-                    typeof (ShowOnNewAc322DocumentAttribute));
+            m_viewModelBeingBuilt.SubTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Ac322DocumentSubType>(
+                      typeof(ShowOnNewAc322DocumentAttribute));
         }
 
         /// <summary>
