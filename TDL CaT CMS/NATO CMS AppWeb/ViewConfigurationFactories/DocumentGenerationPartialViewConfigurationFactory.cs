@@ -1,11 +1,14 @@
+using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
+using DocumentType = Nato.Cms.Models.Domain.DocumentType;
 
 namespace Nato.Cms.App.Web.ViewConfigurationFactories
 {
@@ -70,10 +73,80 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
                 case "IMSTAM":
                     result = NewImstamDocument();
                     break;
+                case "NHQC3S":
+                    result = NewNhqc3sDocumentViewModel();
+                    break;
+                case "IMSWM":
+                    result = NewExternalImsDocument(NewExternalImsDocumentType.IMSWM);
+                    break;
+                case "IMSM":
+                    result = NewExternalImsDocument(NewExternalImsDocumentType.IMSM);
+                    break;
+                case "MCM":
+                    result = NewExternalImsDocument(NewExternalImsDocumentType.MCM);
+                    break;
             }
 
             return result;
         }
+
+        /// <summary>
+        /// Creates a new view configuration for creating a new NHQC3S document
+        /// </summary>
+        /// <returns></returns>
+        private ViewConfiguration NewNhqc3sDocumentViewModel()
+        {
+            return new ViewConfiguration()
+            {
+                ViewName = "_NewNhqc3sDocumentPartial",
+                Model = GetNewNhqc3sDocumentViewModel(),
+                Permission = Permission.CreateDgwmDocument
+            };
+        }
+
+        /// <summary>
+        /// Gets the model for the new NHQC3S document view
+        /// </summary>
+        /// <returns></returns>
+        private NewNhqc3sDocumentViewModel GetNewNhqc3sDocumentViewModel()
+        {
+            var viewModelFactory = new NewNhqc3sDocumentViewModelFactory(m_unitOfWork,
+               m_currentUser);
+
+            return viewModelFactory.Build();
+        }
+
+        
+        /// <summary>
+        /// Creates a view configuration for creating a new IMS document of one of the following types: IMSWM,IMSM or MCM
+        /// </summary>
+        /// <param name="newDocumentType"></param>
+        /// <returns></returns>
+        private ViewConfiguration NewExternalImsDocument(NewExternalImsDocumentType newDocumentType)
+        {
+            return new ViewConfiguration()
+            {
+                ViewName = "_NewExternalImsDocumentPartial",
+                Model = GetExternalImsDocumentViewModel(newDocumentType),
+                Permission = Permission.CreateDgwmDocument
+            };
+        }
+
+        /// <summary>
+        /// Gets a populated external Ims document view model
+        /// </summary>
+        /// <returns>View model</returns>
+        private NewExternalImsDocumentViewModel GetExternalImsDocumentViewModel(NewExternalImsDocumentType newDocumentType)
+        {
+            var viewModelFactory = new NewImsDocumentViewModelFactoryBase<NewExternalImsDocumentViewModel>(m_unitOfWork,
+                m_currentUser);
+
+            var viewModel = viewModelFactory.Build();
+            viewModel.NewDocumentType = newDocumentType;
+
+            return viewModel;
+        }
+
 
         /// <summary>
         /// Creates view configuration for an IMSTAM document
