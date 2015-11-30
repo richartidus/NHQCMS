@@ -53,13 +53,10 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         {
             var canViewDraft = false;
 
-            var workflowProcess = GetWorkflowProcessForDocument(documentWithDraft);
-
-
-            if (workflowProcess != null)
+            if (DocumentUnderReview(documentWithDraft))
             {
-                canViewDraft = workflowProcess.Workflow.ReviewerLines.Any(l => l.ReviewerId == User.CmsUser.Id);
-
+                var workflowProcess = GetActiveWorkflowProcessForDocument(documentWithDraft);
+                canViewDraft = workflowProcess.Workflow.ReviewerLines.Any(l => l.ReviewerId == User.CmsUser.Id) || UserIsIniHub();
             }
             else
             {
@@ -73,12 +70,18 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             return canViewDraft;
         }
 
+        private bool DocumentUnderReview(Document document)
+        {
+            var workflowProcess = GetActiveWorkflowProcessForDocument(document);
+            return workflowProcess != null;
+        }
+
         /// <summary>
         /// Returns a workflow process for a document, if it exists
         /// </summary>
         /// <param name="documentWithDocument">Document to retrieve workfow process for</param>
         /// <returns></returns>
-        private DgwmWorkflowProcess GetWorkflowProcessForDocument(Document documentWithDocument)
+        private DgwmWorkflowProcess GetActiveWorkflowProcessForDocument(Document documentWithDocument)
         {
             var workflowProcess = default(DgwmWorkflowProcess);
             var workflow = m_unitOfWork.GetRepository<DgwmWorkflow>()
@@ -92,5 +95,52 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
 
             return workflowProcess;
         }
+
+        /// <summary>
+        /// Boolean value as to whether a user can edit a draft Ims Document
+        /// </summary>
+        /// <param name="documentWithDraft">Document to determine permission for</param>
+        /// <returns>Boolean value as to whether a user can edit the draft Ims Document provided</returns>
+        protected override bool CanEditDraftOfDocument(Document documentWithDraft)
+        {
+            var canEdit = false;
+            if (DocumentUnderReview(documentWithDraft))
+            {
+                var workflowProcess = GetActiveWorkflowProcessForDocument(documentWithDraft);
+                if (workflowProcess.Workflow.State != DgwmWorkflowState.iHubPublishing)
+                {
+                    var currentReviewLine = workflowProcess.GetCurrentViewLine();
+                    if (currentReviewLine != null)
+                    {
+                        var currentReviewer = currentReviewLine.Reviewer;
+                        canEdit = currentReviewer.Equals(User.CmsUser);
+                    }
+                }
+                else
+                {
+                    canEdit = UserIsIniHub();
+                }
+               
+            }
+            else
+            {
+                var document = documentWithDraft as ImsDocument;
+                canEdit = document.OriginatingUser.Equals(User.CmsUser);
+            }
+            return canEdit;
+        }
+
+        /// <summary>
+        /// Return a boolean value as to whether the current user is within the iHubPublishing roles
+        /// </summary>
+        /// <returns>Boolean value as to whether the current user is within the iHubPublishing roles</returns>
+        private bool UserIsIniHub()
+        {
+            var users = m_unitOfWork.GetRepository<CmsGlobalRole>()
+                .Get(m => m.Role == GlobalRole.iHubPublishing)
+                .Select(r => m_unitOfWork.GetRepository<User>().Get(r.UserId.Value));
+            return users.Any(m => m.Id == User.CmsUser.Id);
+        }
+
     }
 }
