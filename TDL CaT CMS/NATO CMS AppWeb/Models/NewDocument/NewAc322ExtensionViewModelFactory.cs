@@ -6,6 +6,8 @@ using System.Web.Mvc;
 using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
@@ -23,18 +25,27 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private Ac322Document m_BaseAc322Document;
 
         /// <summary>
+        /// Service for accessing IMS header logos.
+        /// </summary>
+        private IImsHeaderLogoService m_imsHeaderLogoService;
+
+        /// <summary>
         /// Factory that will build a view model for the Create AC/322 extension view.
         /// </summary>
         /// <param name="unitOfWork">The unit of work the factory will use</param>
         /// <param name="currentUser">The user attempting to view the create extension view page</param>
         /// <param name="document">The base document that the ac322 document extension derives from</param>
-        public  NewAc322ExtensionViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser, Ac322Document document)
+        /// <param name="imsHeaderLogoService">Service to use when accessing IMS header logos.</param>
+        public NewAc322ExtensionViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser, Ac322Document document, IImsHeaderLogoService imsHeaderLogoService)
             :base(unitOfWork, currentUser)
         {
             if (document == null)
             {
                 throw new ArgumentNullException("document", "Document cannot be null.");
             }
+
+            m_imsHeaderLogoService = imsHeaderLogoService;
+
             m_BaseAc322Document = document;
         }
 
@@ -77,6 +88,18 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
             PopulateAvailableActionOfficers();
             PopulateDocumentTypes();
+            PopulateImsHeaderLogos();
+        }
+
+        /// <summary>
+        /// Adds the AC/322 header logos to the select list in the model.
+        /// </summary>
+        private void PopulateImsHeaderLogos()
+        {
+            var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322DocumentType();
+            var imsHeaderLogos = m_imsHeaderLogoService.GetImsHeaderLogosForDocumentType(ac322DocumentType);
+
+            m_viewModelBeingBuilt.ImsHeaderLogos = new SelectList(imsHeaderLogos, "Id", "DisplayName");
         }
 
         private void PopulateAvailableActionOfficers()

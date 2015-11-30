@@ -61,12 +61,15 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DocumentService\Ac322DocumentCreator.cs" />
     <Compile Include="DocumentService\Ac322DocumentNumberGenerator.cs" />
     <Compile Include="DocumentService\Ac322ExtensionNumberGenerator.cs" />
     <Compile Include="DocumentService\CapabilityTeamDocumentNumberGenerator.cs" />
     <Compile Include="CollaborationMailSender.cs" />
+    <Compile Include="DGWM\DgwmWorkflowProcess.cs" />
     <Compile Include="DocumentService\CapabilityTeamNumberGeneratorExtensions.cs" />
     <Compile Include="DocumentService\DocumentLoader.cs" />
+    <Compile Include="DocumentService\Extensions\OpenXmlExtensions.cs" />
     <Compile Include="DocumentService\Exceptions\UnPublishedRevisionException.cs" />
     <Compile Include="DocumentService\ImstamDocumentNumberGenerator.cs" />
     <Compile Include="DocumentService\NewAc322Details.cs" />
@@ -100,6 +103,7 @@
     <Compile Include="DocumentService\Enums\ChangeProposalType.cs" />
     <Compile Include="DocumentService\IDocumentCreator.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\Nhqc3sDocumentMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ImstamDocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\Ac322DocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\BaseDgwmDocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\ChangeProposalMetadataMapper.cs" />
@@ -107,9 +111,11 @@
     <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\BaseCapabilityTeamDocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\SharePointMetadataMapperFactory.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\PaperMetadataMapper.cs" />
-    <Compile Include="DocumentService\XDocumentExtensions.cs" />
+    <Compile Include="DocumentService\Extensions\XDocumentExtensions.cs" />
+    <Compile Include="ImsHeaderLogoService\IImsHeaderLogoService.cs" />
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoImageException.cs" />
-    <Compile Include="ImsHeaderLogoService\ImsHeaderLogoService.cs" />
+    <Compile Include="ImsHeaderLogoService\ImsHeaderLogoFileSystemService.cs" />
+    <Compile Include="ImsHeaderLogoService\NotUniqueException.cs" />
     <Compile Include="PermissionService\Documents\BaseDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\CapabilityTeamDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\DocumentPermissionServiceFactory.cs" />
