@@ -385,7 +385,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             HomeGroupModel homeModel;
             var homeGroupRepo = GetRepository<HomeGroupModel>();
-            var group = GetRepository<CapabilityTeam>().Get(id);
+            var group = GetRepository<Group>().Get(id);
             var groupView = ConvertToViewModel(group);
             //groupView.DocumentTypes= _repositoryFacade.DocumentTypeRepository.Get().Select(dt => dt).ToList();
 

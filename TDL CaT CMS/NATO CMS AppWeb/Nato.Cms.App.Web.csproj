@@ -754,7 +754,7 @@
     <Content Include="Scripts\_references.js" />
     <Content Include="Views\Home\TravelersInfo.cshtml" />
     <Content Include="Views\Home\Disclaimer.cshtml" />
-    <Content Include="Views\Navigation\_SideBar.cshtml" />
+    <Content Include="Views\Navigation\_CapabilityTeamSideBar.cshtml" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -974,6 +974,8 @@
     <Content Include="Views\DocumentGeneration\_ImsCommonPropertiesMetadata.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewImstamPartial.cshtml" />
     <Content Include="Views\Documents\StandardImsDocument.cshtml" />
+    <Content Include="Views\Navigation\_NHQC3SSideBar.cshtml" />
+    <Content Include="Views\DocumentSearch\NHQC3SSearch.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewNhqc3sDocumentPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewExternalImsDocumentPartial.cshtml" />
     <None Include="Web.Staging.config">

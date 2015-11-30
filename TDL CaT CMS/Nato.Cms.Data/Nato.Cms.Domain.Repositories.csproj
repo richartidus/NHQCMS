@@ -815,13 +815,13 @@
     <Compile Include="Migrations\201511240846593_MoveBasicPropertiesFromAc322ToIms.Designer.cs">
       <DependentUpon>201511240846593_MoveBasicPropertiesFromAc322ToIms.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201511201733554_GroupFullName.cs" />
-    <Compile Include="Migrations\201511201733554_GroupFullName.Designer.cs">
-      <DependentUpon>201511201733554_GroupFullName.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\201511240849087_RemoveActionOfficerFromAc322.cs" />
     <Compile Include="Migrations\201511240849087_RemoveActionOfficerFromAc322.Designer.cs">
       <DependentUpon>201511240849087_RemoveActionOfficerFromAc322.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511201733554_GroupFullName.cs" />
+    <Compile Include="Migrations\201511201733554_GroupFullName.Designer.cs">
+      <DependentUpon>201511201733554_GroupFullName.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\201511240937572_AddActionOfficerToImsDocument.cs" />
     <Compile Include="Migrations\201511240937572_AddActionOfficerToImsDocument.Designer.cs">
