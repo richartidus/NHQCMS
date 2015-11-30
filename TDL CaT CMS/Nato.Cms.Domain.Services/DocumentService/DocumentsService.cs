@@ -702,12 +702,81 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Generate a new AC322 Extension document, from either a template or a duplicate file.
+        /// </summary>
+        /// <param name="details">Details of the new document</param>
+        /// <param name="sharePointContext">The sharepoint context to access the sharepoint system</param>
+        /// <returns>New AC322 Extension document, from either a template or a duplicate file</returns>
+        public Ac322Document GenerateNewAc322Extension(NewAc322ExtensionDetails details, ClientContext sharePointContext, SystemUser currentUser)
+        {
+            var document = default(Ac322Document);
+            if (details.SubType == Ac322DocumentSubType.Revision)
+            {
+                document = GenerateDuplicateAc322Extension(details, sharePointContext, currentUser);
+            }
+            else
+            {
+                document = GenerateNewAc322ExtensionFromTemplate(details, sharePointContext);
+            }
+
+            return document;
+        }
+
+        private Ac322Document GenerateDuplicateAc322Extension(NewAc322ExtensionDetails details, ClientContext sharePointContext, SystemUser currentUser)
+        {
+            var returnDocument = default(Ac322Document);
+            var repo = GetRepository<Ac322Document>();
+            var baseDocument = repo.Get(details.BaseDocumentId);
+
+            var ac322Document = ConstructAc322Extension(details, baseDocument);
+            var connector = new DocumentSharePointConnector(sharePointContext, m_unitOfWork, m_logger);
+            var sharePointFile = connector.GetDraftRevisionFile(baseDocument.GetLatestRevision());
+            var sharePointStream = sharePointFile.OpenBinaryStream();
+            sharePointContext.Load(sharePointFile);
+            sharePointContext.ExecuteQuery();
+            var stream = sharePointStream.Value;
+
+            using (var transaction = repo.BeginTransaction())
+            {
+                try
+                {
+                    ac322Document.NewRevision(details.Classification, details.Releasability);
+                    repo.Save(ac322Document);
+
+                    var revision = ac322Document.GetUnpublishedRevision();
+                    var fileType = GetRepository<FileType>().GetDocx();
+
+                    var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType,
+                        details.DocumentCreator);
+                    revision.AttachFile(file);
+
+                    var result = new GenerateDocumentResult(file, stream);
+                    repo.Save(ac322Document);
+
+                    var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+                    sharePointDraftCreator.SaveDraft(revision, stream,
+                        GetRepository<FileType>().GetDocx());
+
+                    transaction.Commit();
+                    returnDocument = ac322Document;
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
+            return returnDocument;
+        }
+
+
+        /// <summary>
         /// Generates a new AC322 Extension from the details provided
         /// </summary>
         /// <param name="details">Details of the new document</param>
         /// <param name="sharePointContext">The sharepoint context to access the sharepoint system</param>
         /// <returns>New Ac322 Extension document from the details provided</returns>
-        public Ac322Document GenerateNewAc322Extension(NewAc322ExtensionDetails details, ClientContext sharePointContext)
+        private Ac322Document GenerateNewAc322ExtensionFromTemplate(NewAc322ExtensionDetails details, ClientContext sharePointContext)
         {
             var returnDocument = default(Ac322Document);
             var repo = GetRepository<Ac322Document>();
@@ -905,7 +974,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 Remarks = details.Remarks,
                 Addressee = details.Addressee,
                 ActionType = details.ActionType,
-                ActionSheetRequired = details.ActionSheetRequired
+                ActionSheetRequired = details.ActionSheetRequired,
             };
 
             return ac322Document;
