@@ -698,7 +698,22 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns></returns>
         public ImstamDocument GenerateNewImstamDocument(NewImsDetails details, ClientContext sharePointContext)
         {
-            throw new NotImplementedException();
+            var imstamDocument = GenerateNewImstamDocument(details);
+
+            var revision = imstamDocument.GetUnpublishedRevision();
+            var fileType = GetRepository<FileType>().GetDocx();
+
+            var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
+            revision.AttachFile(file);
+
+            var paperCreator = new BaseDocumentCreator(sharePointContext, ImstamDocumentContentType.CONTENT_TYPE_ID, imstamDocument);
+
+            GetRepository<ImstamDocument>().Save(imstamDocument);
+
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+            sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateDocumentStream(), GetRepository<FileType>().GetDocx());
+
+            return imstamDocument;
         }
 
         /// <summary>
