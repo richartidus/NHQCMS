@@ -175,6 +175,7 @@
     <Compile Include="Controllers\CollaborationController.cs" />
     <Compile Include="Helpers\SharePointDocumentHelper.cs" />
     <Compile Include="Controllers\ImsHeaderLogoController.cs" />
+    <Compile Include="Controllers\ReviewController.cs" />
     <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Models\Documents\Ac322DocumentViewModelBuilder.cs" />
@@ -203,6 +204,7 @@
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
     <Compile Include="Ninject\ImsHeaderLogoServiceDependancyResolver.cs" />
     <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
+    <Compile Include="Models\ReviewViewModel.cs" />
     <Compile Include="Models\StandardImsDocumentViewModel.cs" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
@@ -965,6 +967,7 @@
     <Content Include="Views\Shared\DisplayTemplates\SuggestedVotingItemsViewModel.cshtml" />
     <Content Include="Views\Home\MyCollaborations.cshtml" />
     <Content Include="Views\DocumentReview\_AddComment.cshtml" />
+    <Content Include="Views\Review\Dashboard.cshtml" />
     <Content Include="Views\Documents\Extension.cshtml" />
     <Content Include="Views\Submissions\DraftSubmissions.cshtml" />
     <Content Include="Views\DocumentGeneration\_ImsCommonPropertiesMetadata.cshtml" />
