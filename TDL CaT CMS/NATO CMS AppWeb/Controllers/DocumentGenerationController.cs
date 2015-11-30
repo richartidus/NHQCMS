@@ -16,6 +16,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
@@ -34,6 +35,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly DocumentsService m_documentsService;
 
         /// <summary>
+        /// Service for accessing IMS header logos.
+        /// </summary>
+        private readonly IImsHeaderLogoService m_imsHeaderLogoService;
+
+        /// <summary>
         /// Creates a new DocumentGenerationController.
         /// </summary>
         /// <param name="unitOfWork">UnitOfWork to use for accessing database data.</param>
@@ -41,12 +47,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService">Service to use for accessing ASP.NET Membership information.</param>
         /// <param name="profileService">Service to use for accessing ASP.NET Profile information.</param>
         /// <param name="logger">Logger to write event messages to.</param>
+        /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         public DocumentGenerationController(ILogger logger, UnitOfWork unitOfWork,
             INotificationService notificationService, IMembershipService membershipService,
-            IProfileService profileService)
+            IProfileService profileService, IImsHeaderLogoService imsHeaderLogoService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
-            m_documentsService = new DocumentsService(unitOfWork, notificationService, logger);
+            m_imsHeaderLogoService = imsHeaderLogoService;
+            m_documentsService = new DocumentsService(unitOfWork, notificationService, logger, m_imsHeaderLogoService);
         }
 
         /// <summary>
@@ -489,7 +497,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Remarks = model.Remarks,
                 ActionType = model.ActionType,
                 Addressee = model.Addressee,
-                DocumentCreator = GetCurrentUser().CmsUser
+                DocumentCreator = GetCurrentUser().CmsUser,
+                ImsHeaderLogo = GetRepository<ImsHeaderLogo>().Get().FirstOrDefault(logo => logo.Id == model.ImsHeaderLogoId)
             };
             return details;
         }
@@ -520,7 +529,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Remarks = model.Remarks,
                 ActionType = model.ActionType,
                 Addressee = model.Addressee,
-                DocumentCreator = GetCurrentUser().CmsUser
+                DocumentCreator = GetCurrentUser().CmsUser,
+                ImsHeaderLogo = GetRepository<ImsHeaderLogo>().Get().FirstOrDefault(logo => logo.Id == model.ImsHeaderLogoId)
             };
             return details;
         }
@@ -743,7 +753,7 @@ namespace Nato.Cms.App.Web.Controllers
             var documentType = GetRepository<DocumentType>().Get(request.DocumentTypeId);
             var capabilityTeam = GetRepository<CapabilityTeam>().Get(request.GroupId);
             var viewConfigurator = new DocumentGenerationPartialViewConfigurationFactory(UnitOfWork,
-                GetCurrentUser());
+                GetCurrentUser(), m_imsHeaderLogoService);
             var viewConfigutation = viewConfigurator.GetDocumentGenerationPartialViewConfiguration(documentType,
                 capabilityTeam);
             RequireCurrentUserHasGroupPermission(capabilityTeam, viewConfigutation.Permission);

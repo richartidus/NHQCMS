@@ -39,6 +39,5 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         [Required]
         public int SourceSubstructureId { get; set; }
 
-
     }
 }

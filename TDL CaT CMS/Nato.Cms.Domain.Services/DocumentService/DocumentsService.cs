@@ -8,6 +8,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
@@ -37,6 +38,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly CollaborationMailSender m_collaborationMailSender;
 
         /// <summary>
+        /// Service to use when working with IMS header logos.
+        /// </summary>
+        private readonly IImsHeaderLogoService m_imsHeaderLogoService;
+
+        /// <summary>
         /// Logger used by the service
         /// </summary>
         private readonly ILogger m_logger;
@@ -47,12 +53,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="unitOfWork">Data store this service will use</param>
         /// <param name="notificationService">Notification service this service will use</param>
         /// <param name="logger">Logger this service will use</param>
-        public DocumentsService(UnitOfWork unitOfWork, INotificationService notificationService, ILogger logger)
+        public DocumentsService(UnitOfWork unitOfWork, INotificationService notificationService, ILogger logger, IImsHeaderLogoService imsHeaderLogoService)
         {
             m_collaborationMailSender = new CollaborationMailSender(notificationService);
             m_unitOfWork = unitOfWork;
             m_logger = logger;
-
+            m_imsHeaderLogoService = imsHeaderLogoService;
         }
 
         /// <summary>
@@ -582,7 +588,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
             revision.AttachFile(file);
 
-            var paperCreator = new BaseDocumentCreator(sharePointContext, Ac322ContentType.CONTENT_TYPE_ID, ac322Document);
+            var paperCreator = new Ac322DocumentCreator(sharePointContext, ac322Document, m_imsHeaderLogoService, details.ImsHeaderLogo);
             var result = new GenerateDocumentResult(file, paperCreator.GenerateDocumentStream());
 
             GetRepository<Ac322Document>().Save(ac322Document);
@@ -788,7 +794,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 var file = new Models.Domain.File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
                 revision.AttachFile(file);
 
-                var paperCreator = new BaseDocumentCreator(sharePointContext, Ac322ContentType.CONTENT_TYPE_ID, ac322Document);
+                var paperCreator = new Ac322DocumentCreator(sharePointContext,  ac322Document,m_imsHeaderLogoService,details.ImsHeaderLogo);
                 var result = new GenerateDocumentResult(file, paperCreator.GenerateDocumentStream());
                 repo.Save(ac322Document);
 
