@@ -115,7 +115,9 @@ namespace Nato.Cms.App.Web.Controllers
             var builder = builderFactory.GetBuilder(requestedDocument);
             var viewModel = builder.Build(requestedDocument, GetCurrentUser(),
                 GetSharePointContext(), MembershipService, ProfileService, UnitOfWork, Logger);
-            if (requestedDocument is ImsDocument)
+            if (requestedDocument is ImsDocument
+                && requestedDocument.GetUnpublishedRevision() != null
+                && requestedDocument.GetUnpublishedRevision().File != null)
             {
                 var documentHelper = new SharePointDocumentHelper(requestedDocument,UnitOfWork,GetSharePointContext());
                 var model = (ImsDocumentViewModelBase)viewModel;
