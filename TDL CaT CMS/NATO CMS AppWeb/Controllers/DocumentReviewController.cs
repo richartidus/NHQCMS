@@ -112,7 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var workflow = GetWorkflowFromDocument(document.Id);
                 var repo = GetRepository<DgwmWorkflow>();
                 if (workflow == null)
-                    {
+                {
                     var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser);
                     var transaction = repo.BeginTransaction();
                     try
@@ -133,18 +133,18 @@ namespace Nato.Cms.App.Web.Controllers
                         returnResult = View("ErrorAlert");
                     }
                 }
-                    else
-                    {
+                else
+                {
                     var workflowProcess = new DgwmWorkflowProcess(workflow);
                     var returnAction = GetWorkflowAction(workflowProcess);
                     returnResult = returnAction;
-                    }
+                }
             }
             catch (EntityNotFoundException ex)
             {
-                    ViewData["ErrorTitle"] = "Document Not Found";
-                    ViewData["ErrorMessage"] = "The requested document could not be found or does not exist.";
-                    returnResult = View("ErrorAlert");
+                ViewData["ErrorTitle"] = "Document Not Found";
+                ViewData["ErrorMessage"] = "The requested document could not be found or does not exist.";
+                returnResult = View("ErrorAlert");
             }
 
             return returnResult;
@@ -399,8 +399,16 @@ namespace Nato.Cms.App.Web.Controllers
                 workflowProcess.ProgressWorkflow();
                 GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);
-                returnModel.Message = new ProcessViewModelMessage(MessageType.Success,"Successfully published document.");
-                NotifyReviewerAndOriginator(workflowProcess.Workflow);
+                returnModel.Message = new ProcessViewModelMessage(MessageType.Success, "Successfully published document.");
+                try
+                {
+                    NotifyReviewerAndOriginator(workflowProcess.Workflow);
+                }
+                catch (Exception ex)
+                {
+                    returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                    returnModel.Message = new ProcessViewModelMessage(MessageType.Error, "Error sending mail. Document has been successfully published.");
+                }
             }
             catch (Exception ex)
             {
@@ -408,7 +416,7 @@ namespace Nato.Cms.App.Web.Controllers
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);
                 returnModel.Message = new ProcessViewModelMessage(MessageType.Error, string.Format(
                     "Error publishing document. Please contact your system administrator. Error Reference - {0}"
-                    ,errorReference));
+                    , errorReference));
             }
             return returnModel;
         }
@@ -463,8 +471,8 @@ namespace Nato.Cms.App.Web.Controllers
                                 returnModel = Reject(viewModel.SelectReviewerId, domainModel);
                                 break;
                             case "Published":
-                               returnModel = Publish(domainModel.Workflow.Id, domainModel);
-                                    NotifyReviewerAndOriginator(domainModel.Workflow);
+                                returnModel = Publish(domainModel.Workflow.Id, domainModel);
+                                NotifyReviewerAndOriginator(domainModel.Workflow);
                                 break;
                         }
                     }
@@ -489,14 +497,21 @@ namespace Nato.Cms.App.Web.Controllers
 
             var returnModel = default(DgwmWorkflowProcessViewModel);
             try
-            {         
+            {
                 domainModel.ProgressWorkflow();
                 repo.Save(domainModel.Workflow);
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);
                 returnModel.Message = new ProcessViewModelMessage(MessageType.Success,
                     "Successfully approved.");
-                NotifyReviewerAndOriginator(domainModel.Workflow);
-           
+                try
+                {
+                    NotifyReviewerAndOriginator(domainModel.Workflow);
+                }
+                catch (Exception ex)
+                {
+                    returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                    returnModel.Message = new ProcessViewModelMessage(MessageType.Error, "Error sending mail. Document has been successfully approved.");
+                }
             }
             catch (Exception ex)
             {
@@ -515,7 +530,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="reviewLineId">Review line to reject</param>
         /// <param name="domainModel">Domain model to retrieve information from</param>
         /// <returns>view model to return with message stating wether the rejectiong was successful</returns>
-        private DgwmWorkflowProcessViewModel Reject(int? reviewLineId,DgwmWorkflowProcess domainModel)
+        private DgwmWorkflowProcessViewModel Reject(int? reviewLineId, DgwmWorkflowProcess domainModel)
         {
             var repo = GetRepository<DgwmWorkflow>();
             var returnModel = default(DgwmWorkflowProcessViewModel);
@@ -530,14 +545,22 @@ namespace Nato.Cms.App.Web.Controllers
                         GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
                         returnModel = ConvertToProcessViewModel(domainModel, false, false);
                         returnModel.Message = new ProcessViewModelMessage(MessageType.Success, "Successfully rejected.");
-                        NotifyReviewerAndOriginator(domainModel.Workflow);
+                        try
+                        {
+                            NotifyReviewerAndOriginator(domainModel.Workflow);
+                        }
+                        catch (Exception ex)
+                        {
+                            returnModel = ConvertToProcessViewModel(domainModel, false, false);
+                            returnModel.Message = new ProcessViewModelMessage(MessageType.Error, "Error sending mail. Document has been successfully rejected.");
+                        }
                     }
                     catch (Exception ex)
                     {
                         var errorReference = Logger.LogUnhandledException(ex);
                         returnModel = ConvertToProcessViewModel(domainModel, false, false);
                         returnModel.Message = new ProcessViewModelMessage(MessageType.Error, string.Format(
-                     "Error publishing document. Please contact your system administrator. Error Reference - {0}", 
+                     "Error publishing document. Please contact your system administrator. Error Reference - {0}",
                      errorReference));
                     }
                 }
