@@ -84,11 +84,16 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <returns></returns>
         private DgwmWorkflowProcess GetActiveWorkflowProcessForDocument(Document documentWithDocument)
         {
+            var process = default(DgwmWorkflowProcess);
             var workflow = m_unitOfWork.GetRepository<DgwmWorkflow>()
                 .Get(w => w.Document.Id == documentWithDocument.Id && w.State != DgwmWorkflowState.Closed)
                 .FirstOrDefault();
 
-            return workflow;
+            if(workflow != null)
+            {
+                process = new DgwmWorkflowProcess(workflow);
+            }
+            return process;
         }
 
         /// <summary>
