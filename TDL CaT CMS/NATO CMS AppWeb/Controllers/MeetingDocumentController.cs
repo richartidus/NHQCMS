@@ -14,6 +14,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using WebGrease.Css.Extensions;
@@ -32,28 +33,37 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns a Meeting Action as a HTML document.
+        /// Redirects to the Meeting Action method.
         /// </summary>
-        /// <param name="id">The Meeting.</param>
-        /// <returns>Whole view, e.g. for linking to from the navigation.</returns>
-        [RequireGroupPermission(Permission.DocumentsViewAgenda, "groupId")]
-        public ActionResult ActionByGroup(int groupId)
+        /// <param name="id">The database ID of the group to get the meeting action of.</param>
+        /// <returns>Redirect to meeting action if group has meetings, otherwise an error message.</returns>
+        [RequireGroupPermission(Permission.DocumentsViewAgenda, "id")]
+        public ActionResult ActionByGroup(int id)
         {
             var view = default(ActionResult);
+            var group = GetRepository<Group>().Get(id);
+
             try
             {
-                var newestMeetingForGroup = GetRepository<Meeting>()
-                    .Get(m => m.Group.Id == groupId).Select(m => m.Start).Max();
+                var latestMeeting = group.Meetings
+                    .OrderByDescending(meeting => meeting.Start).FirstOrDefault();
 
-                var meetingId = GetRepository<Meeting>()
-                    .Get(m => m.Group.Id == groupId)
-                    .Where(m => m.Start == newestMeetingForGroup)
-                    .FirstOrDefault().Id;
-                view = RedirectToAction("Action", "MeetingDocument", new { id = meetingId });
+                if (latestMeeting == null)
+                {
+                    throw new EntityNotFoundException(
+                        string.Format("Group {0} has no meetings.", group.Name));
+                }
+
+                view = RedirectToAction("Action", "MeetingDocument", new { id = latestMeeting.Id });
             }
-            catch (Exception)
+            catch (EntityNotFoundException)
             {
-                view = RedirectToAction("Index", "Meeting", new { id = groupId });
+                var errorView = new ErrorAlertView
+                {
+                    Title = string.Format("No meetings for {0}", group.Name),
+                    Message = "There are no meetings associated with this group."
+                };
+                view = errorView.ErrorViewResult;
             }
 
             return view;

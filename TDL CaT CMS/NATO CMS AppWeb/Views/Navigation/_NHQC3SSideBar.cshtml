@@ -53,7 +53,7 @@ else
 
         <span class="header">Current Meeting Items</span>
         <ul>
-            <li><a href="@Url.Action("ActionByGroup", "MeetingDocument", new { groupId = Model.GroupId })">Meeting Agenda</a></li>
+            <li><a href="@Url.Action("ActionByGroup", "MeetingDocument", new { id = Model.GroupId })">Meeting Agenda</a></li>
             <li><a href="@Url.Action("RecordOfMeetingByGroup", "MeetingDocument", new { id = Model.GroupId })">Record of Meeting</a></li>
             <li>@Html.ActionLink("Action Item Status List", "ActionItemStatusList", "ActionItemStatus", new { groupId = Model.GroupId }, null)</li>
         </ul>
