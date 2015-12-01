@@ -14,9 +14,12 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
     public class PlatformDetailsViewModel
     {
         public int ID { get; set; }
+
         [Required(ErrorMessage = "Name of the platform is required")]
         public string Name { get; set; }
+
         public int NationID { get; set; }
+
         public string Nation { get; set; }
 
          [DisplayName("Role Name")]
@@ -27,6 +30,42 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string RoleName { get; set; }
 
         public SelectList Roles { get; set; }
+
+        /// <summary>
+        /// List of available data links for the user to add to the platform
+        /// </summary>
+         [DisplayName("Data Link")]
+        public SelectList AvailableDataLinks { get; set; }
+
+        /// <summary>
+        /// Id of the avaiable data link id
+        /// </summary>
+        [DisplayName("Data Link")]
+        public int AvailableDataLinkID { get; set; }
+
+
+        /// <summary>
+        /// The submitted priority of the a data link
+        /// </summary>
+        public int PriorityId { get; set; }
+
+        /// <summary>
+        /// A select list of priorities
+        /// </summary>
+        [DisplayName("Priority")]
+        public SelectList Priorities { get; set; }
+
+        /// <summary>
+        /// The start year for a data link implementation
+        /// </summary>
+        [DisplayName("Start Year")]
+        public int StartYear { get; set; }
+
+        /// <summary>
+        /// The end year for a data link implementation
+        /// </summary>
+        [DisplayName("End Year")]
+        public int EndYear { get; set; }
 
         public string Comment { get; set; }
 

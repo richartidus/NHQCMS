@@ -645,6 +645,7 @@
     <Content Include="NTDLIP\Views\Platform\Add.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\Delete.cshtml" />
     <Content Include="NTDLIP\Views\Platform\DeleteDataLink.cshtml" />
+    <Content Include="NTDLIP\Views\Platform\_DataLinks.cshtml" />
     <None Include="Properties\PublishProfiles\NCMS-STAGE-IIS.pubxml" />
     <Content Include="Scripts\bootstrap-toggle.js" />
     <Content Include="Scripts\Dgwm\review-action-sorter.js" />
@@ -1044,7 +1045,7 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>True</UseIIS>
+          <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>50869</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>

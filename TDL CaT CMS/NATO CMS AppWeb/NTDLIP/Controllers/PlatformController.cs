@@ -305,8 +305,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             var services = GetRepository<Service>().Get();
             var roles = GetRepository<PlatformRole>().Get();
+            var dataLinks = GetRepository<DataLink>().Get();
+            var priorities = GetRepository<DataLinkImplementationPriority>().Get();
             model.Services = new SelectList(services, "Id", "Name");
             model.Roles = new SelectList(roles, "Id", "Name");
+            model.DataLinks = new List<DataLinkViewModel>();
+            model.AvailableDataLinks = new SelectList(dataLinks, "Id", "Name");
+            model.Priorities = new SelectList(priorities, "Id", "Name");
+
             return model;
         }
 

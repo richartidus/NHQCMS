@@ -3,6 +3,10 @@
 <h1>Add New Platform</h1>
 @using (Html.BeginForm("New", "Platform", FormMethod.Post, new { @class = "form-horizontal"}))
 {
+    
+        <div class="modal-header" style="margin-bottom: 15px;">
+        <h4>Platform Details</h4>
+    </div>
     @Html.AntiForgeryToken()
     <div class="row">
         <div class="col-md-6">
@@ -23,10 +27,10 @@
                 </div>
             </div>
         </div>
+        </div>
+    <div class="row">
         <div class="col-md-6">
             <div class="form-group">
-
-
                 @Html.LabelFor(m => m.ServiceID, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
                     @Html.DropDownListFor(model => model.ServiceID, Model.Services, new { @class = "form-control" })
@@ -41,15 +45,18 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-9">
+    </div>
+    <div class="row">
+        <div class="col-md-6">
             <div class="form-group">
-
-                @Html.LabelFor(m => m.RoleID, new { @class = "col-sm-2 control-label" })
+                @Html.LabelFor(m => m.RoleID, new { @class = "col-md-3 control-label" })
                 <div class="col-sm-9">
                     @Html.DropDownListFor(model => model.RoleID, Model.Roles, new { @class = "form-control" })
                 </div>
             </div>
         </div>
+        </div>
+    <div class="row">
         <div class="col-md-6">
             <div class="form-group">
                 @Html.LabelFor(m => m.Comment, new { @class = "col-sm-3 control-label" })
@@ -76,11 +83,63 @@
             </div>
         </div>
     </div>
+
+    <div class="modal-header" style="margin-bottom: 15px;">
+        <h4>Link Details</h4>
+    </div>
     <div class="row">
-        <div class="col-md-1">
-            <input type="submit" class="btn btn-primary" value="Save" />
+        <div class="col-md-5">
+            <div class="form-group">
+                @Html.LabelFor(m => m.DataLinks, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-6">
+                    @Html.ListBoxFor(m => m.DataLinks, Model.DataLinks.Select(m => new SelectListItem()
+           {
+               Text = m.DataLinkName,
+               Value = m.DataLinkID == null ? "" : m.DataLinkID.ToString()
+           }), new { @class = "form-control input-lg", id = "DataLinks" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.AvailableDataLinks, new { @class = "col-sm-3 control-label" })
+                    <div class="col-sm-9">
+                        @Html.DropDownListFor(m => m.AvailableDataLinkID, Model.AvailableDataLinks, "<Select Data Link>", new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Priorities, new { @class = "col-sm-3 control-label" })
+                    <div class="col-sm-9">
+                        @Html.DropDownListFor(m => m.PriorityId, Model.Priorities, "<Select Priority>", new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.StartYear, new { @class = "col-sm-3 control-label" })
+                    <div class="col-sm-9">
+                        @Html.TextBoxFor(m => m.StartYear, new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.EndYear, new { @class = "col-sm-3 control-label" })
+                    <div class="col-sm-9">
+                        @Html.TextBoxFor(m => m.EndYear, new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-md-offset-6">
+                @Html.ActionLink("Add", "AddLink", "Platform", new {@class="btn btn-primary"})
+                @Html.ActionLink("Remove", "AddLink", "Platform", new { @class = "btn btn-primary" })
+            </div>
         </div>
     </div>
+
     <div class="row">
         <div class="col-md-7 col-sm-7">
             @Html.ValidationSummary()

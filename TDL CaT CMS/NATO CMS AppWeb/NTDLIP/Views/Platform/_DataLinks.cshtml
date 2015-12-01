@@ -1,0 +1,26 @@
+@model IEnumerable<Nato.Cms.App.Web.NTDLIP.Models.DataLinkViewModel>
+
+<div class="col-md-6">
+    <div class="form-group">
+        @Html.LabelFor(m => m.FirstOrDefault().ImplementationDetail.Priority, new { @class = "col-sm-3 control-label" })
+        <div class="col-sm-9">
+            <input id="Priority" class="form-control" type="text" readonly="readonly" />
+        </div>
+    </div>
+</div>
+<div class="col-md-6">
+    <div class="form-group">
+        @Html.LabelFor(m => m.FirstOrDefault().ImplementationDetail.StartDate, new { @class = "col-sm-3 control-label" })
+        <div class="col-sm-9">
+            <input id="StartYear" class="form-control" type="text" readonly="readonly" />
+        </div>
+    </div>
+</div>
+<div class="col-md-6">
+    <div class="form-group">
+        @Html.LabelFor(m => m.FirstOrDefault().ImplementationDetail.EndDate, new { @class = "col-sm-3 control-label" })
+        <div class="col-sm-9">
+            <input id="EndYear" class="form-control" type="text" readonly="readonly" />
+        </div>
+    </div>
+</div>
