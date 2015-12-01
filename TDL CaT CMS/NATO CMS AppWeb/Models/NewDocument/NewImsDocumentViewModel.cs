@@ -85,9 +85,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// The database ID of the IMS header logo to use on the document.
         /// </summary>
-        [Required]
         [DisplayName("Header Logo")]
-        public int ImsHeaderLogoId { get; set; }
+        public int? ImsHeaderLogoId { get; set; }
 
         /// <summary>
         /// Select list of IMS header logos. Used during AC/322 generation.
