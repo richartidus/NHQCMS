@@ -12,6 +12,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Models.Domain;
 using User = Nato.Cms.Models.Domain.User;
@@ -149,11 +150,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork">Primary controller repository</param>
         /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
         /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
+        /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         public CollaborationController(ILogger logger, UnitOfWork unitOfWork, INotificationService notificationService, IMembershipService membershipService,
-            IProfileService profileService)
+            IProfileService profileService, IImsHeaderLogoService imsHeaderLogoService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
-            DocumentsService = new DocumentsService(unitOfWork, notificationService, logger);
+            DocumentsService = new DocumentsService(unitOfWork, notificationService, logger, imsHeaderLogoService);
         }
 
         /// <summary>

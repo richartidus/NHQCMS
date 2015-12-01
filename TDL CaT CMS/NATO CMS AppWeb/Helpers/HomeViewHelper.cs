@@ -54,7 +54,8 @@ namespace Nato.Cms.App.Web.Helpers
                 GroupId = homeModel.GroupId,
                 GroupName = (homeModel.Group == null) ? "" : homeModel.Group.Name,   
                 WelcomeMessage = homeModel.WelcomeMessage,
-                WelcomeMessageHeader = homeModel.WelcomeMessageHeader
+                WelcomeMessageHeader = homeModel.WelcomeMessageHeader,
+                IsCapabilityTeam = homeModel.Group is CapabilityTeam
             };
 
 

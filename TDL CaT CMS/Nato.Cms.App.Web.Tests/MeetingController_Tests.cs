@@ -75,6 +75,11 @@ namespace Nato.Cms.App.Web.Tests
             mockCommunityRepository.Setup(c => c.Get(It.IsAny<bool>()))
                 .Returns(communities);
 
+            var mockGroup = new Mock<GenericRepository<Group>>();
+            mockGroup.Setup(s => s.Get(It.IsAny<int>()))
+                .Returns(new CapabilityTeam("some cap team group"));
+
+            MockRepositoryFacade.RegisterMockRepository(mockGroup.Object);
             MockRepositoryFacade.RegisterMockRepository(mockMeetingRepo.Object);
             MockRepositoryFacade.RegisterMockRepository(mockReleasability.Object);
             MockRepositoryFacade.RegisterMockRepository(mockVotingPeriod.Object);
@@ -152,7 +157,7 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.IsTrue(isModelEmpty);
             Assert.AreEqual(viewModel.GroupId, m_SampleGroup.Id);
-            Assert.AreEqual(8, viewModel.Number);
+            Assert.AreEqual(1, viewModel.Number);
         }
 
         /// <summary>
@@ -201,6 +206,9 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void IndexAction_Test()
         {
+            var groupRepo = new Mock<GenericRepository<Group>>();
+            groupRepo.Setup(gr => gr.Get(It.IsAny<int>())).Returns(new NhqGroup(1, "Test"));
+            MockRepositoryFacade.RegisterMockRepository(groupRepo.Object);
             var controller = new MeetingController(MockObject.Get<ILogger>(), MockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
             var view = controller.Index(1) as ViewResult;
 

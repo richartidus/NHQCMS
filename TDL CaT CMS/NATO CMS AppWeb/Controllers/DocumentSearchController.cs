@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.App.Web.Filters;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -27,7 +28,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="profileService">Profile service the controller will use.</param>
         public DocumentSearchController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
-        
+
+        [GroupSideBar("id", GroupIdSource.GroupId)]
+        public ViewResult NHQC3SSearch(int id)
+        {
+            var imsDocuments = GetRepository<ImsDocument>().Get().Where(ims => ims.GetPublishedRevisions().Any());
+
+            return View(imsDocuments);
+        }
+
         protected override string MainSearchViewName
         {
             get { return "Papers"; }

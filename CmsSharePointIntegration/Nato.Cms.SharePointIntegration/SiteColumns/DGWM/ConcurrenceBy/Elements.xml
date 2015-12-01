@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{1e7c4e9c-c348-4fe1-b1cd-2457aa8d5ed3}"
+       Name="ConcurrenceBy"
+       DisplayName="Concurrence By"
+       Type="Note"
+       Required="FALSE"
+       Group="NATO CMS Columns - DGWM"
+       SourceID="http://schemas.microsoft.com/sharepoint/v3">
+  </Field>
+</Elements>

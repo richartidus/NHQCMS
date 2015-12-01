@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -46,9 +45,25 @@ namespace Nato.Cms.App.Web.Models
         public SelectList Reviewers { get; set; }
 
         /// <summary>
+        /// A select list of the director user
+        /// </summary>
+        public SelectList Director { get; set; }
+
+        /// <summary>
+        /// A select list of the deputy director user
+        /// </summary>
+        public SelectList DeputyDirector { get; set; }
+
+        /// <summary>
+        /// A select list of the national co vice chairman
+        /// </summary>
+        public SelectList NationalCoViceChairman { get; set; }
+
+        /// <summary>
         /// A boolean value as to whether the view should allow editing of the line
         /// </summary>
         public bool EditReviewer { get; set; }
+
 
         /// <summary>
         /// The order in the list of review lines

@@ -160,7 +160,6 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Content\img\GroupLogos\" />
-    <Folder Include="Views\AgreeAgenda\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
@@ -174,14 +173,20 @@
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
+    <Compile Include="Helpers\SharePointDocumentHelper.cs" />
     <Compile Include="Controllers\ImsHeaderLogoController.cs" />
+    <Compile Include="Controllers\ReviewController.cs" />
     <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Models\Documents\Ac322DocumentViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\Exceptions\NoRevisionsException.cs" />
     <Compile Include="Models\Documents\StandardImsDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\ImsDocumentViewModelBuilderBase.cs" />
     <Compile Include="Models\ImsDocumentViewModelBase.cs" />
     <Compile Include="Models\ImsHeaderLogoViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewAc322DocumentBaseViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewAc322ExtensionNumberJsonRequest.cs" />
+    <Compile Include="Models\NewDocument\NewAc322ExtensionViewModelFactory.cs" />
     <Compile Include="Models\NewDocument\NewAc322NumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentViewModelFactory.cs" />
@@ -190,10 +195,16 @@
     <Compile Include="Models\NewDocument\NewDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewDocumentViewModelFactory.cs" />
     <Compile Include="Models\NewDocument\NewDocumentViewModelFactoryBase.cs" />
+    <Compile Include="Models\NewDocument\NewExternalImsDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewImsDocumentViewModelFactoryBase.cs" />
+    <Compile Include="Models\NewDocument\NewNhqc3sDocumentViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewNhqc3sDocumentViewModelFactory.cs" />
+    <Compile Include="Models\NewDocument\NewNhqc3sNumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
+    <Compile Include="Ninject\ImsHeaderLogoServiceDependancyResolver.cs" />
     <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
+    <Compile Include="Models\ReviewViewModel.cs" />
     <Compile Include="Models\StandardImsDocumentViewModel.cs" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
@@ -245,8 +256,8 @@
     <Compile Include="Helpers\AntiForgeryHelper.cs" />
     <Compile Include="Helpers\CheckableListTableHelpers.cs" />
     <Compile Include="Helpers\BundleExtensions.cs" />
-    <Compile Include="Models\DgwmCommentViewModel.cs" />
     <Compile Include="Models\GroupsLogo\Logo.cs" />
+    <Compile Include="Models\DgwmCommentViewModel.cs" />
     <Compile Include="Helpers\CmsGlobalRoleHelper.cs" />
     <Compile Include="Helpers\UserHelper.cs" />
     <Compile Include="Helpers\MeetingDatesHelper.cs" />
@@ -299,7 +310,6 @@
     <Compile Include="Models\Documents\ChangeProposalDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\DocumentViewModelBuilderBase.cs" />
     <Compile Include="Models\Documents\DocumentViewModelBuilderFactory.cs" />
-    <Compile Include="Models\Documents\Exceptions\NoRevisionsException.cs" />
     <Compile Include="Models\Documents\IDocumentViewModelBuilder.cs" />
     <Compile Include="Controllers\MeetingDocumentController.cs" />
     <Compile Include="Controllers\ProposalSearchController.cs" />
@@ -618,6 +628,7 @@
     <Content Include="fonts\fontawesome-webfont.ttf" />
     <Content Include="fonts\fontawesome-webfont.eot" />
     <Content Include="fonts\FontAwesome.otf" />
+    <Compile Include="Models\NewDocument\NewAc322ExtensionViewModel.cs" />
     <None Include="NLog.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -742,7 +753,7 @@
     <Content Include="Scripts\_references.js" />
     <Content Include="Views\Home\TravelersInfo.cshtml" />
     <Content Include="Views\Home\Disclaimer.cshtml" />
-    <Content Include="Views\Navigation\_SideBar.cshtml" />
+    <Content Include="Views\Navigation\_CapabilityTeamSideBar.cshtml" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -956,10 +967,16 @@
     <Content Include="Views\Shared\DisplayTemplates\SuggestedVotingItemsViewModel.cshtml" />
     <Content Include="Views\Home\MyCollaborations.cshtml" />
     <Content Include="Views\DocumentReview\_AddComment.cshtml" />
+    <Content Include="Views\Review\Dashboard.cshtml" />
+    <Content Include="Views\Documents\Extension.cshtml" />
     <Content Include="Views\Submissions\DraftSubmissions.cshtml" />
     <Content Include="Views\DocumentGeneration\_ImsCommonPropertiesMetadata.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewImstamPartial.cshtml" />
     <Content Include="Views\Documents\StandardImsDocument.cshtml" />
+    <Content Include="Views\Navigation\_NHQC3SSideBar.cshtml" />
+    <Content Include="Views\DocumentSearch\NHQC3SSearch.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewNhqc3sDocumentPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewExternalImsDocumentPartial.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

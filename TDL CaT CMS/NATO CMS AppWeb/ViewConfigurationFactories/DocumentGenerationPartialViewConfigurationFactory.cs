@@ -1,11 +1,15 @@
+using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
+using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
+using DocumentType = Nato.Cms.Models.Domain.DocumentType;
 
 namespace Nato.Cms.App.Web.ViewConfigurationFactories
 {
@@ -17,7 +21,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <summary>
         /// Group document is being generated for.
         /// </summary>
-        private CapabilityTeam m_capabilityTeam;
+        private Group m_Group;
 
         /// <summary>
         /// Unit of work to be used by the factory.
@@ -30,12 +34,18 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         private readonly SystemUser m_currentUser;
 
         /// <summary>
+        /// Service for accessing IMS header logos.
+        /// </summary>
+        private readonly IImsHeaderLogoService m_imsHeaderLogoService;
+
+        /// <summary>
         /// Responsible for building the view that will be returned to generate a document
         /// </summary>
-        public DocumentGenerationPartialViewConfigurationFactory(UnitOfWork unitOfWork, SystemUser currentUser)
+        public DocumentGenerationPartialViewConfigurationFactory(UnitOfWork unitOfWork, SystemUser currentUser, IImsHeaderLogoService imsHeaderLogoService)
         {
             m_unitOfWork = unitOfWork;
             m_currentUser = currentUser;
+            m_imsHeaderLogoService = imsHeaderLogoService;
         }
 
         /// <summary>
@@ -44,11 +54,11 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <param name="documentType">Document Type being generated</param>
         /// <param name="group">Group document is being generated from</param>
         /// <returns>Appropriate Partial View</returns>
-        public ViewConfiguration GetDocumentGenerationPartialViewConfiguration(DocumentType documentType, CapabilityTeam group)
+        public ViewConfiguration GetDocumentGenerationPartialViewConfiguration(DocumentType documentType, Group group)
         {
             var result = default(ViewConfiguration);
 
-            m_capabilityTeam = group;
+            m_Group = group;
 
             if (DocumentTypeSubmittedToMeetings(documentType))
                 CheckGroupHasMeeting();
@@ -70,10 +80,80 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
                 case "IMSTAM":
                     result = NewImstamDocument();
                     break;
+                case "NHQC3S":
+                    result = NewNhqc3sDocumentViewModel();
+                    break;
+                case "IMSWM":
+                    result = NewExternalImsDocument(NewExternalImsDocumentType.IMSWM);
+                    break;
+                case "IMSM":
+                    result = NewExternalImsDocument(NewExternalImsDocumentType.IMSM);
+                    break;
+                case "MCM":
+                    result = NewExternalImsDocument(NewExternalImsDocumentType.MCM);
+                    break;
             }
 
             return result;
         }
+
+        /// <summary>
+        /// Creates a new view configuration for creating a new NHQC3S document
+        /// </summary>
+        /// <returns></returns>
+        private ViewConfiguration NewNhqc3sDocumentViewModel()
+        {
+            return new ViewConfiguration()
+            {
+                ViewName = "_NewNhqc3sDocumentPartial",
+                Model = GetNewNhqc3sDocumentViewModel(),
+                Permission = Permission.CreateDgwmDocument
+            };
+        }
+
+        /// <summary>
+        /// Gets the model for the new NHQC3S document view
+        /// </summary>
+        /// <returns></returns>
+        private NewNhqc3sDocumentViewModel GetNewNhqc3sDocumentViewModel()
+        {
+            var viewModelFactory = new NewNhqc3sDocumentViewModelFactory(m_unitOfWork,
+               m_currentUser);
+
+            return viewModelFactory.Build();
+        }
+
+        
+        /// <summary>
+        /// Creates a view configuration for creating a new IMS document of one of the following types: IMSWM,IMSM or MCM
+        /// </summary>
+        /// <param name="newDocumentType"></param>
+        /// <returns></returns>
+        private ViewConfiguration NewExternalImsDocument(NewExternalImsDocumentType newDocumentType)
+        {
+            return new ViewConfiguration()
+            {
+                ViewName = "_NewExternalImsDocumentPartial",
+                Model = GetExternalImsDocumentViewModel(newDocumentType),
+                Permission = Permission.CreateDgwmDocument
+            };
+        }
+
+        /// <summary>
+        /// Gets a populated external Ims document view model
+        /// </summary>
+        /// <returns>View model</returns>
+        private NewExternalImsDocumentViewModel GetExternalImsDocumentViewModel(NewExternalImsDocumentType newDocumentType)
+        {
+            var viewModelFactory = new NewImsDocumentViewModelFactoryBase<NewExternalImsDocumentViewModel>(m_unitOfWork,
+                m_currentUser);
+
+            var viewModel = viewModelFactory.Build();
+            viewModel.NewDocumentType = newDocumentType;
+
+            return viewModel;
+        }
+
 
         /// <summary>
         /// Creates view configuration for an IMSTAM document
@@ -136,9 +216,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <returns>New view model</returns>
         private NewAc322DocumentViewModel GetNewAc322DocumentviewModel()
         {
-            var viewModelFactory = new NewAc322DocumentViewModelFactory(m_unitOfWork, m_currentUser)
+            var viewModelFactory = new NewAc322DocumentViewModelFactory(m_unitOfWork, m_currentUser, m_imsHeaderLogoService)
             {
-                SourceGroup = m_capabilityTeam
+                SourceGroup = m_Group
             };
 
             return viewModelFactory.Build();
@@ -150,7 +230,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <exception cref="NoCurrentMeetingException">Thrown if there is no current meeting</exception>
         private void CheckGroupHasMeeting()
         {
-            var currentMeeting = m_capabilityTeam.CurrentMeeting;
+            var currentMeeting = m_Group.CurrentMeeting;
 
             if (currentMeeting == null)
             {
@@ -185,7 +265,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             var viewModelFactory = new NewPaperViewModelFactory(m_unitOfWork, m_currentUser)
             {
-                CapabilityTeam = m_capabilityTeam,
+                CapabilityTeam = m_Group,
                 PaperType = paperType
             };
 
@@ -218,7 +298,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             var changeProposalViewModelBuilder = new NewChangeProposalViewModelFactory(m_unitOfWork, m_currentUser)
             {
-                CapabilityTeam = m_capabilityTeam
+                Group = m_Group
             };
             var viewModel = changeProposalViewModelBuilder.Build();
             return viewModel;

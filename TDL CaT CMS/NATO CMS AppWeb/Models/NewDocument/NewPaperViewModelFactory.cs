@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// Capability team the paper is for
         /// </summary>
-        public CapabilityTeam CapabilityTeam { get; set; }
+        public Group CapabilityTeam { get; set; }
 
         /// <summary>
         /// Type of paper being generated

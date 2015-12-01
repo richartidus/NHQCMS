@@ -25,6 +25,7 @@ namespace Nato.Cms.App.Web.Models
         [ForeignKey("id")]
         public virtual ICollection<HomeGroupLinkViewModel> QuickLinks { get; set; }
 
+        public bool IsCapabilityTeam { get; set; }
 
         public HomeGroupViewModel()
         {

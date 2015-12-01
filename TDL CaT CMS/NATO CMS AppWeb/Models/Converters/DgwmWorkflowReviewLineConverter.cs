@@ -42,13 +42,38 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <returns>Domain model, derived from a view model</returns>
         public DgwmWorkflowReviewLineViewModel ToViewModel(DgwmWorkflowReviewLine domainModel)
         {
-            var users = m_unitOfWork.GetRepository<User>().Get()
+            var reviewerUsers = m_unitOfWork.GetRepository<User>().Get()
                    .Where(m => m.IsNatoHqStaff())
                   .Select(u => new
             {
                 FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
                 Id = u.Id
             });
+
+            var directorUser =  m_unitOfWork.GetRepository<CmsGlobalRole>()
+                .Get(m => m.Role == GlobalRole.Director)
+                .Select(r => new
+                {
+                    FullName = string.Format("{0} {1}, {2}", r.User.FirstName, r.User.LastName, r.User.Nationality.Abbreviation),
+                    Id = r.UserId
+                });
+
+            var deputyDirectorUser =  m_unitOfWork.GetRepository<CmsGlobalRole>()
+                .Get(m => m.Role == GlobalRole.DeputyDirector)
+                .Select(r => new
+                {
+                    FullName = string.Format("{0} {1}, {2}", r.User.FirstName, r.User.LastName, r.User.Nationality.Abbreviation),
+                    Id = r.UserId
+                });
+
+            var nationalViceChairmanUser =  m_unitOfWork.GetRepository<CmsGlobalRole>()
+                .Get(m => m.Role == GlobalRole.NationalCoViceChairman)
+                .Select(r => new
+                {
+                    FullName = string.Format("{0} {1}, {2}", r.User.FirstName, r.User.LastName, r.User.Nationality.Abbreviation),
+                    Id = r.UserId
+
+                });
 
             var viewModel = new DgwmWorkflowReviewLineViewModel()
             {
@@ -58,7 +83,10 @@ namespace Nato.Cms.App.Web.Models.Converters
                 ReviewerType = domainModel.ReviewerType,
                 ReviewerName = domainModel.Reviewer == null ? "" : UserHelper.GetFullUserName(domainModel.Reviewer),
                 ReviewerID = (domainModel.ReviewerId != null) ? domainModel.ReviewerId : null,
-                Reviewers =  new SelectList(users.OrderBy(u => u.FullName), "Id", "Fullname"),
+                Reviewers =  new SelectList(reviewerUsers.OrderBy(u => u.FullName), "Id", "Fullname"),
+                Director = new SelectList(directorUser, "Id", "Fullname"),
+                DeputyDirector = new SelectList(deputyDirectorUser, "Id", "Fullname"),
+                NationalCoViceChairman = new SelectList(nationalViceChairmanUser,"Id", "Fullname"),
                 AllowIncreaseOrder = true,
                 AllowDecreaseOrder = true,
                 Comments = domainModel.Comments == null ? new List<DgwmWorkflowComment>() : domainModel.Comments
