@@ -107,6 +107,8 @@
     <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ImstamDocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ImswmDocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\McmDocumentMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\Ac322SharePointMetadataMapperFactory.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ActionSheetMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\ChangeProposalMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\ISharePointMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\BaseCapabilityTeamDocumentMetadataMapper.cs" />
