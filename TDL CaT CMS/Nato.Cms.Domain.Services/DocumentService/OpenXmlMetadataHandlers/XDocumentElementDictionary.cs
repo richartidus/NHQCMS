@@ -64,6 +64,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         public void Save(Stream targetStream)
         {
             m_serverPropertiesXDocument.Save(targetStream);
+            targetStream.SetLength(targetStream.Position);
         }
     }
 }
