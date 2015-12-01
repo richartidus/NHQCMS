@@ -123,14 +123,14 @@
     </div>
 
     <div class="form-group">
-        @Html.LabelFor(model => model.Remarks, new {@class = "col-sm-1 control-label"})
+        @Html.LabelFor(model => model.Remarks, new { @class = "col-sm-1 control-label" })
         <div class="col-sm-7">
-            @Html.TextAreaFor(model => model.Remarks, new {@class = "form-control"})
+            @Html.TextAreaFor(model => model.Remarks, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.Remarks)
         </div>
     </div>
-    
-     <div class="form-group">
+
+    <div class="form-group">
         @Html.LabelFor(model => model.ImsHeaderLogoId, new { @class = "col-sm-1 control-label" })
         <div class="col-sm-7">
             @Html.DropDownListFor(model => model.ImsHeaderLogoId, Model.ImsHeaderLogos, string.Empty, new { @class = "form-control" })
@@ -175,25 +175,32 @@
 
     function DetermineDisplayActionControls() {
         ///<summary>Determines the visibility of controls related to the action tyep select box</summary>
+        var isActionSheet = $("#@Html.IdFor(model => model.SubType)").find('option:selected').val() === '@Ac322DocumentSubType.ActionSheet.GetHashCode()';
 
-        if ($("#@Html.IdFor(model => model.ActionType)").find('option:selected').val() === '0') {
+        if (isActionSheet) {
+            inputHelpers.hideInput($("#@Html.IdFor(model => model.ActionType)"));
             inputHelpers.hideInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
             inputHelpers.hideInput($("#@Html.IdFor(model => model.Time)"));
+            inputHelpers.hideInput($("#@Html.IdFor(model => model.ImsHeaderLogoId)"));
         }
         else {
-            inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
-            inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.Time)"));
+            inputHelpers.showInput($("#@Html.IdFor(model => model.ActionType)"));
+            inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.ImsHeaderLogoId)"));
+            //set action type to none?
+            $("#@Html.IdFor(model => model.ActionType)").val('0');
+
         }
     }
 
-    function SetUpActionTypeSelectListEventHandler() {
-        ///<summary>Sets up the event handlers for the action type select list</summary>
+    function onActionTypeChange() {
+        if ($("#@Html.IdFor(model => model.ActionType)").find('option:selected').val() === '0') {
+            inputHelpers.hideInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
+            inputHelpers.hideInput($("#@Html.IdFor(model => model.Time)"));
+        } else {
 
-        $("#@Html.IdFor(model => model.ActionType)")
-        .change(function () {
-            DetermineDisplayActionControls();
+            inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
+            inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.Time)"));
         }
-        );
     }
 
     function SetUpDateTimePicker() {
@@ -246,6 +253,7 @@
             $("#DocumentNumber").empty();
             return;
         }
+        DetermineDisplayActionControls();
 
         var jsonData = {
             Type:$("#@Html.IdFor(model=>model.SubType)").val(),
@@ -278,11 +286,14 @@
         /// <summary>Initialise the page once the DOM is ready.</summary>
 
         DetermineDisplayActionControls();
-        SetUpActionTypeSelectListEventHandler();
         SetUpDateTimePicker();
 
         $("#@Html.IdFor(model=>model.ReleasabilityId)").change(onReleasabilityChange);
         $("#@Html.IdFor(model=>model.SubType)").change(onDocumentDetailsChange);
+
+        $("#@Html.IdFor(model => model.ActionType)").change(onActionTypeChange);
+
+        onActionTypeChange();
         onDocumentDetailsChange();
         $("#error").hide();
 
