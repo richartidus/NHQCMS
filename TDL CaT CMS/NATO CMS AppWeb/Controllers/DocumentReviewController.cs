@@ -117,38 +117,35 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser);
                     var transaction = repo.BeginTransaction();
+                    var globalRoles = GetRepository<CmsGlobalRole>().Get(m => m.Role != GlobalRole.iHubPublishing);
                     try
                     {
+                        newWorkflow.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
                         var documentHelper = new SharePointDocumentHelper(newWorkflow.Workflow.Document, UnitOfWork,
                             GetSharePointContext());
-                        if (
-                            !documentHelper.DocumentIsCheckedOutToUser(MembershipService, ProfileService, Logger,
-                                GetCurrentUser().CmsUser))
+                        if ( !documentHelper.DocumentIsCheckedOutToUser(MembershipService, ProfileService, Logger, GetCurrentUser().CmsUser))
                         {
                             newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
                             repo.Save(newWorkflow.Workflow);
                             document.GetUnpublishedRevision().SetToUnderReview();
                             GetRepository<Revision>().Save(document.GetUnpublishedRevision());
                             transaction.Commit();
-                            returnResult = RedirectToAction("ConfirmReviewLines", new {id = newWorkflow.Workflow.Id});
+                        returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
 
                         }
                         else
                         {
-                            transaction.Rollback();
+                              transaction.Rollback();
                             ViewData["ErrorTitle"] = "Error Starting Review";
                             ViewData["ErrorMessage"] =
                                 "An Error occured starting the workflow process. The document is currently checked out to you. Please discard or check in the document.";
                             returnResult = View("ErrorAlert");
                         }
                     }
-                    catch (Exception ex)
+                    catch (ArgumentException)
                     {
-                        Logger.Log(ex.Message, LogEntry.LogType.Error);
-                        transaction.Rollback();
-                        ViewData["ErrorTitle"] = "Error Starting Review";
-                        ViewData["ErrorMessage"] =
-                            "An Error occured starting the workflow process. Please contact your system administrator.";
+                        ViewData["ErrorTitle"] = "Global Roles Not Configured";
+                        ViewData["ErrorMessage"] = "Global CMS Roles have not been configured. Please make sure that the Director, Deputy Director and National Co Vice Chairman roles have users associated.";
                         returnResult = View("ErrorAlert");
                     }
                 }
@@ -599,7 +596,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
             return returnModel;
-                    }
+        }
 
         /// <summary>
         /// Return a WorkflowProcess object from a workflow Id

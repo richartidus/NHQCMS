@@ -173,6 +173,17 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         }
 
         /// <summary>
+        /// Retrieve a review line of a certain reviewer type
+        /// </summary>
+        /// <param name="reviewerType">Reviewer type to retrieve workflow review line for</param>
+        /// <returns>Review Line, retrieved by a provided reviewer type</returns>
+        public DgwmWorkflowReviewLine GetReviewLineOfReviewType(DgwmReviewerType reviewerType)
+        {
+            return ReviewerLines
+                .FirstOrDefault(line => line.ReviewerType == reviewerType);
+        }
+
+        /// <summary>
         /// Get the <see cref="Group"/> that the latest revision was submitted to
         /// </summary>
         /// <returns>Group of the latest revision</returns>

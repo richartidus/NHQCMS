@@ -559,7 +559,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public JsonResult GetListOfGroups()
         {
-            var groups = GetRepository<CapabilityTeam>().Get();
+            var groups = GetRepository<Group>().Get();
             var groupViewModel = new List<GroupViewModel>();
             foreach (var item in groups)
             {
@@ -594,7 +594,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>Based on Group and Type, a JSON representation of Documents.</returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.MeetingsManage, "GroupId")]
         public JsonResult GetListOfDocuments(AgendaReferenceDocumentQueryViewModel viewModel)
         {
             var publishedGroupDocuments = GetRepository<Document>()
@@ -619,7 +618,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="newReference">The Reference pertaining to the Agenda Item.</param>
         [HttpPost]
-        [RequireGroupPermission(Permission.MeetingsManage, "AgendaId", GroupIdSource.AgendaItemId)]
         public JsonResult SaveAgendaReference(AgendaReferenceViewModel newReference)
         {
             var elementAlreadyExists = GetRepository<AgendaReferences>().Get(r => r.RevisionId == newReference.RevisionId && r.AgendaItem.Id == newReference.AgendaId);
@@ -645,7 +643,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"></param>
         /// <returns></returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.MeetingsManage, "GroupId")]
         public JsonResult GetExistingReferences(AgendaReferenceViewModel viewModel)
         {
             var referencesBasedOnAgendaId = ReferencesBasedOnAgendaId(viewModel.AgendaId);

@@ -31,7 +31,47 @@ namespace Nato.Cms.Domain.Services.DGWM
             Workflow = new DgwmWorkflow(document, originatorUser);
         }
 
- 
+        /// <summary>
+        /// Modify the list of reviewers to associate roles from the Global CMS Roles 
+        /// </summary>
+        /// <param name="globalRoles">List of global roles to append to list of reviewers</param>
+        public void ConstructDefaultReviewersFromGlobalRoles(IEnumerable<CmsGlobalRole> globalRoles)
+        {
+            if (globalRoles == null || globalRoles.Any(m => m == null))
+            {
+                throw new ArgumentNullException("globalRoles", "Global Roles cannot be null.");
+            }
+
+            var deputyDirector = globalRoles.FirstOrDefault(r => r.Role == GlobalRole.DeputyDirector);
+            var director = globalRoles.FirstOrDefault(r => r.Role == GlobalRole.Director);
+            var nationalViceChair = globalRoles.FirstOrDefault(r => r.Role == GlobalRole.NationalCoViceChairman);
+
+            if (deputyDirector == null)
+            {
+                throw new ArgumentException("No Deputy Director Global Role associated.");
+            }
+
+            if (director == null)
+            {
+                throw new ArgumentException("No Director Global Role associated.");
+            }
+
+            if (nationalViceChair == null)
+            {
+                throw new ArgumentException("No National Co Vice Chairman Global Role associated.");
+            }
+
+            Workflow.GetReviewLineOfReviewType(DgwmReviewerType.DeputyDirector).ReviewerId = deputyDirector.UserId;
+            Workflow.GetReviewLineOfReviewType(DgwmReviewerType.DeputyDirector).Readonly = true;
+
+            Workflow.GetReviewLineOfReviewType(DgwmReviewerType.Director).ReviewerId = director.UserId;
+            Workflow.GetReviewLineOfReviewType(DgwmReviewerType.Director).Readonly = true;
+
+            Workflow.GetReviewLineOfReviewType(DgwmReviewerType.NationalCoViceChairman).ReviewerId = nationalViceChair.UserId;
+            Workflow.GetReviewLineOfReviewType(DgwmReviewerType.NationalCoViceChairman).Readonly = true;
+
+        }
+
         /// <summary>
         /// Creates a new Workflow Process wrapper, providing it an existing workflow object
         /// </summary>
@@ -127,7 +167,7 @@ namespace Nato.Cms.Domain.Services.DGWM
             var currentLine = GetCurrentViewLine();
             if (currentLine.ReviewerType != DgwmReviewerType.IHubPublishing)
             {
-                var nextLine = Workflow.ReviewerLines.FirstOrDefault(rl => rl.Order > currentLine.Order
+                var nextLine = Workflow.ReviewerLines.OrderBy(m => m.Order).FirstOrDefault(rl => rl.Order > currentLine.Order
                                                                            && rl.ReviewerId != null);
                 if (nextLine != null)
                 {

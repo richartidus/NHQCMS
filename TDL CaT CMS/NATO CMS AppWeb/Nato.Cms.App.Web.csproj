@@ -160,7 +160,6 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Content\img\GroupLogos\" />
-    <Folder Include="Views\AgreeAgenda\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
@@ -257,8 +256,8 @@
     <Compile Include="Helpers\AntiForgeryHelper.cs" />
     <Compile Include="Helpers\CheckableListTableHelpers.cs" />
     <Compile Include="Helpers\BundleExtensions.cs" />
-    <Compile Include="Models\DgwmCommentViewModel.cs" />
     <Compile Include="Models\GroupsLogo\Logo.cs" />
+    <Compile Include="Models\DgwmCommentViewModel.cs" />
     <Compile Include="Helpers\CmsGlobalRoleHelper.cs" />
     <Compile Include="Helpers\UserHelper.cs" />
     <Compile Include="Helpers\MeetingDatesHelper.cs" />
@@ -754,7 +753,7 @@
     <Content Include="Scripts\_references.js" />
     <Content Include="Views\Home\TravelersInfo.cshtml" />
     <Content Include="Views\Home\Disclaimer.cshtml" />
-    <Content Include="Views\Navigation\_SideBar.cshtml" />
+    <Content Include="Views\Navigation\_CapabilityTeamSideBar.cshtml" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -974,6 +973,8 @@
     <Content Include="Views\DocumentGeneration\_ImsCommonPropertiesMetadata.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewImstamPartial.cshtml" />
     <Content Include="Views\Documents\StandardImsDocument.cshtml" />
+    <Content Include="Views\Navigation\_NHQC3SSideBar.cshtml" />
+    <Content Include="Views\DocumentSearch\NHQC3SSearch.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewNhqc3sDocumentPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewExternalImsDocumentPartial.cshtml" />
     <None Include="Web.Staging.config">

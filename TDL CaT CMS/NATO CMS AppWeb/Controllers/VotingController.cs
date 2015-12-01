@@ -484,7 +484,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private VotingPeriodViewModel ConvertToVotingPeriodViewModel(VotingPeriod votePeriod)
         {
-
             VotingPeriodViewModel model = new VotingPeriodViewModel
             {
                 StartDate = votePeriod.PeriodStart,
@@ -494,9 +493,9 @@ namespace Nato.Cms.App.Web.Controllers
                 MeetingId = votePeriod.MeetingId,
                 MeetingNumber = votePeriod.Meeting.Number,
                 GroupId = votePeriod.Meeting.Group.Id,
-                GroupName = votePeriod.Meeting.Group.Name,
                 VotingAssociationEndDate = votePeriod.VotingAssociationDate
             };
+
             return model;
         }
 

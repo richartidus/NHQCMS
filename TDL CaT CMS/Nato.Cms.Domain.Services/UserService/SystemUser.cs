@@ -880,9 +880,11 @@ namespace Nato.Cms.Domain.Services.UserService
         {
             var groupResults = m_unitOfWork.GetRepository<Account>().Get().Where(account =>
                 Equals(account.User, m_cmsUser)
-                && account.Status == Account.AccountStatus.Activated).Select(account => account.Group);
+                && account.Status == Account.AccountStatus.Activated);
+                
+                var bleh = groupResults.Select(account => account.Group);
 
-            return groupResults;
+            return bleh;
         }
 
         /// <summary>

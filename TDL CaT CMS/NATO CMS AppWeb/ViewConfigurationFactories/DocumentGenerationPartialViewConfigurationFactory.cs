@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <summary>
         /// Group document is being generated for.
         /// </summary>
-        private CapabilityTeam m_capabilityTeam;
+        private Group m_Group;
 
         /// <summary>
         /// Unit of work to be used by the factory.
@@ -54,11 +54,11 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <param name="documentType">Document Type being generated</param>
         /// <param name="group">Group document is being generated from</param>
         /// <returns>Appropriate Partial View</returns>
-        public ViewConfiguration GetDocumentGenerationPartialViewConfiguration(DocumentType documentType, CapabilityTeam group)
+        public ViewConfiguration GetDocumentGenerationPartialViewConfiguration(DocumentType documentType, Group group)
         {
             var result = default(ViewConfiguration);
 
-            m_capabilityTeam = group;
+            m_Group = group;
 
             if (DocumentTypeSubmittedToMeetings(documentType))
                 CheckGroupHasMeeting();
@@ -218,7 +218,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             var viewModelFactory = new NewAc322DocumentViewModelFactory(m_unitOfWork, m_currentUser, m_imsHeaderLogoService)
             {
-                SourceGroup = m_capabilityTeam
+                SourceGroup = m_Group
             };
 
             return viewModelFactory.Build();
@@ -230,7 +230,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <exception cref="NoCurrentMeetingException">Thrown if there is no current meeting</exception>
         private void CheckGroupHasMeeting()
         {
-            var currentMeeting = m_capabilityTeam.CurrentMeeting;
+            var currentMeeting = m_Group.CurrentMeeting;
 
             if (currentMeeting == null)
             {
@@ -265,7 +265,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             var viewModelFactory = new NewPaperViewModelFactory(m_unitOfWork, m_currentUser)
             {
-                CapabilityTeam = m_capabilityTeam,
+                CapabilityTeam = m_Group,
                 PaperType = paperType
             };
 
@@ -298,7 +298,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             var changeProposalViewModelBuilder = new NewChangeProposalViewModelFactory(m_unitOfWork, m_currentUser)
             {
-                CapabilityTeam = m_capabilityTeam
+                Group = m_Group
             };
             var viewModel = changeProposalViewModelBuilder.Build();
             return viewModel;

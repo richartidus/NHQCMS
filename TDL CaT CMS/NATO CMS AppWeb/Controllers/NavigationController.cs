@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (TempData["SideBar_GroupId"] == null)
             {
-                view = PartialView("_SideBar");
+                view = PartialView("_CapabilityTeamSideBar");
             }
             else
             {
@@ -88,17 +88,23 @@ namespace Nato.Cms.App.Web.Controllers
         /// Produces the partial view model that is to be returned
         /// </summary>
         /// <param name="groupId">Id of the group the side bar is for</param>
-        /// <returns></returns>
+        /// <returns>The correct side bar for either a Capability Team or NHQC3S</returns>
         private PartialViewResult BuildSideBarView(int groupId)
         {
-            var group = GetRepository<Group>().Get(groupId);
-            var viewModel = BuildViewModelForGroup(group);
-            var view = PartialView("_SideBar", viewModel);
-            return view;
+            var returnValue = default(PartialViewResult);
+            var group       = GetRepository<Group>().Get(groupId);
+            var viewModel   = BuildViewModelForGroup(group);
+
+            if (group is CapabilityTeam)
+                returnValue = PartialView("_CapabilityTeamSideBar", viewModel);
+            else
+                returnValue = PartialView("_NHQC3SSideBar", viewModel);
+
+            return returnValue;
         }
 
         /// <summary>
-        /// Builds  the side bar view model for the supplied group
+        /// Builds the side bar view model for the supplied group
         /// </summary>
         /// <param name="group"></param>
         /// <returns></returns>
@@ -163,7 +169,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (model.GroupId == null)
             {
-                result = PartialView("_SideBar");
+                result = PartialView("_CapabilityTeamSideBar");
             }
             else
             {

@@ -29,7 +29,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Group that owns the group
         /// </summary>
-        public virtual CapabilityTeam Group { get; private set; }
+        public virtual Group Group { get; private set; }
 
         /// <summary>
         /// Change proposals in group
@@ -84,7 +84,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="group">Group the number belongs to</param>
         /// <param name="number">Number of group</param>
-        protected ChangeProposalGroupBase(CapabilityTeam group,int number)
+        protected ChangeProposalGroupBase(Group group,int number)
         {
             Number = number;
             Group = group;
