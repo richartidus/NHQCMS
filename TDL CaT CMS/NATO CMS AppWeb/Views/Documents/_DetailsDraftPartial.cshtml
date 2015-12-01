@@ -87,8 +87,11 @@
                             <p class="form-control-static">Awaiting Head of Delegation Approval</p>
                                 break;
                             case RevisionStatus.UnderCollaboration:
-                            <p class="form-control-static">Under collaboration</p>
-                                break;
+                            <p class="form-control-static">Under Collaboration</p>
+                                break;  
+                            case RevisionStatus.UnderReview:
+                            <p class="form-control-static">Under Workflow Review</p>
+                            break;
                         }
                     </div>
                 </div>
@@ -163,7 +166,7 @@
         {
             @Html.ActionLink("Discard Check Out", "DraftDiscardCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
         }
-        @if (Model.RevisionStatus.HasFlag(RevisionStatus.UnderCollaboration) && Model.UserHasPermissionToStartOrCancelCollaborationOnDocument)
+        @if (Model.RevisionStatus == RevisionStatus.UnderCollaboration && Model.UserHasPermissionToStartOrCancelCollaborationOnDocument)
         {
             <button id="stopCollaboration-button" class="btn btn-default">Stop Collaboration</button>
         }

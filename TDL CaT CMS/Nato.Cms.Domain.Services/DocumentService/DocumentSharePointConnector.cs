@@ -492,7 +492,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = fileStream };
             file.SaveBinary(fileSaveInformation);
 
-            var metadataMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(draftRevision.Document.Type, file);
+            var metadataMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(draftRevision.Document, file);
             metadataMapper.UpdateMetadata(draftRevision);
 
             m_context.Load(file, f => f.CheckOutType);
@@ -580,7 +580,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 publishedFile = VerifyPdfConversion(draftRevision, publishedFile);
             }
 
-            var metadataMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(draftRevision.Document.Type, publishedFile);
+            var metadataMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(draftRevision.Document, publishedFile);
             metadataMapper.UpdateMetadata(draftRevision);
 
             return publishedFile;
@@ -601,7 +601,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.Load(containerWeb, web => web.Webs);
             m_context.ExecuteQuery();
 
-            var ownerWeb = containerWeb.Webs.First(web => web.Title == draftRevision.Meeting.Group.Name);
+            var ownerWeb = containerWeb.Webs.First(web => web.Title == draftRevision.Document.SubmittedTo().Name);
             m_context.Load(ownerWeb, web => web.Lists);
             m_context.ExecuteQuery();
 

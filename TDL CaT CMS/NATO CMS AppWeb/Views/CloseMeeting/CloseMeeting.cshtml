@@ -1,4 +1,5 @@
 @model Nato.Cms.App.Web.Models.CloseMeetingViewModel
+@using Nato.Cms.Models.Domain
 
 <h2>Close @Model.Meeting.Group.Name Meeting @Model.Meeting.Number</h2>
 <hr />
@@ -46,22 +47,26 @@
                                 </td>
                             }
                         </tr>
-                        <tr>
-                            @if (Model.ChangeProposalsWithNoMovementsThisMeeting.Count() == 0)
-                            {
-                                <td class="alert-success">
-                                    <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
-                                    All Change Proposals have been assigned movements.
-                                </td>
-                            }
-                            else
-                            {
-                                <td class="alert alert-warning">
-                                    <span class="glyphicon glyphicon-warning-sign" aria-hidden="true"></span>
-                                    Not all change proposals have a movement for this meeting
-                                </td>
-                            }
-                        </tr>
+                        @if (Model.Meeting.Group is CapabilityTeam)
+                        {
+                            <tr>
+                                @if (Model.ChangeProposalsWithNoMovementsThisMeeting.Count() == 0)
+                                {
+                                    <td class="alert-success">
+                                        <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
+                                        All Change Proposals have been assigned movements.
+                                    </td>
+                                }
+                                else
+                                {
+                                    <td class="alert alert-warning">
+                                        <span class="glyphicon glyphicon-warning-sign" aria-hidden="true"></span>
+                                        Not all change proposals have a movement for this meeting
+                                    </td>
+                                }
+                            </tr>
+                        }
+
                     </table>
                 </div>
             </div>
@@ -69,54 +74,84 @@
     }
 </div>
 
-@if (Model.AllReportActionsClosed && Model.ANewMeetingHasBeenOpened && Model.ChangeProposalsWithNoMovementsThisMeeting.Count() == 0)
-{
-    <div class="panel panel-primary">
-        <div class="panel-heading">
-            <h3 class="panel-title">Confirm Voting End Dates</h3>
-        </div>
-        <div class="panel-body">
-            <p>Please confirm the Voting Period for this meeting:</p>
-            @using (Html.BeginForm("Close", "CloseMeeting", FormMethod.Post, new { @id = "closeMeetingForm" }))
-            {
-                @Html.AntiForgeryToken()
-                @Html.HiddenFor(m => m.MeetingId)
-                <div class="form-group">
-                    @Html.LabelFor(m => m.VotingPeriodStartDate) <br />
-                    @Html.DisplayFor(m => m.VotingPeriodStartDate)
-                </div>
-                <div class="form-group">
-                    @Html.LabelFor(m => m.VotingPeriodEndDate) <br />
-                    @Html.TextBoxFor(m => m.VotingPeriodEndDate)
-                    @Html.ValidationMessageFor(m => m.VotingPeriodEndDate)
-                </div>
-                <div class="form-group">
-                    @Html.LabelFor(m => m.DocumentVotingAssociationStopDate) <br />
-                    @Html.TextBoxFor(m => m.DocumentVotingAssociationStopDate)
-                    @Html.ValidationMessageFor(m => m.DocumentVotingAssociationStopDate)
-                </div>
-            }
 
+@if (Model.Meeting.Group is CapabilityTeam)
+{
+    if (Model.AllReportActionsClosed && Model.ANewMeetingHasBeenOpened && Model.ChangeProposalsWithNoMovementsThisMeeting.Count() == 0)
+    {
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">Confirm Voting End Dates</h3>
+            </div>
+            <div class="panel-body">
+                <p>Please confirm the Voting Period for this meeting:</p>
+                @using (Html.BeginForm("Close", "CloseMeeting", FormMethod.Post, new { @id = "closeMeetingForm" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.MeetingId)
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.VotingPeriodStartDate) <br />
+                        @Html.DisplayFor(m => m.VotingPeriodStartDate)
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.VotingPeriodEndDate) <br />
+                        @Html.TextBoxFor(m => m.VotingPeriodEndDate)
+                        @Html.ValidationMessageFor(m => m.VotingPeriodEndDate)
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.DocumentVotingAssociationStopDate) <br />
+                        @Html.TextBoxFor(m => m.DocumentVotingAssociationStopDate)
+                        @Html.ValidationMessageFor(m => m.DocumentVotingAssociationStopDate)
+                    </div>
+                }
+
+            </div>
         </div>
-    </div>
+    }
 }
+else
+{
+    if (Model.AllReportActionsClosed && Model.ANewMeetingHasBeenOpened)
+    {
+        using (Html.BeginForm("Close", "CloseMeeting", FormMethod.Post, new { @id = "closeMeetingForm" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.MeetingId)
+        }
+    }
+}
+
 
 <center>
 
     @Html.ValidationSummary(String.Empty)
 
-
-    @if (Model.AllReportActionsClosed && Model.ANewMeetingHasBeenOpened && !Model.ChangeProposalsWithNoMovementsThisMeeting.Any())
+    @if (Model.Meeting.Group is CapabilityTeam)
     {
-        <button id="closeMeeting" class="btn btn-danger btn-lg">Close Meeting</button>
+        if (Model.AllReportActionsClosed && Model.ANewMeetingHasBeenOpened && !Model.ChangeProposalsWithNoMovementsThisMeeting.Any())
+        {
+            <button id="closeMeeting" class="btn btn-danger btn-lg">Close Meeting</button>
+        }
+        else
+        {
+            <h3 class="alert alert-warning">The meeting cannot be closed at this time.</h3>
+        }
     }
     else
     {
-        <h3 class="alert alert-warning">The meeting cannot be closed at this time.</h3>
+        if (Model.AllReportActionsClosed && Model.ANewMeetingHasBeenOpened)
+        {
+            <button id="closeMeeting" class="btn btn-danger btn-lg">Close Meeting</button>
+        }
+        else
+        {
+            <h3 class="alert alert-warning">The meeting cannot be closed at this time.</h3>
+        }
     }
+
 </center>
 
-@if (Model.ChangeProposalsWithNoMovementsThisMeeting.Any())
+@if (Model.Meeting.Group is CapabilityTeam && Model.ChangeProposalsWithNoMovementsThisMeeting.Any())
 {
     <div class="panel panel-primary">
         <!-- Default panel contents -->

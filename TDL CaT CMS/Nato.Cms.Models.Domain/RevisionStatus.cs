@@ -41,6 +41,12 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         [Display(Name="Under Collaboration")]
         UnderCollaboration = 4,
+
+        /// <summary>
+        /// The document is under review by the DGWM Workflow
+        /// </summary>
+        [Display(Name="Under Review")]
+        UnderReview = 5
       
     }
 }

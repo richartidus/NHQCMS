@@ -8,6 +8,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Models.Domain.Tests
@@ -127,7 +128,7 @@ namespace Nato.Cms.Models.Domain.Tests
             var mockLogger = new Mock<ILogger>();
 
             DocumentsService = new DocumentsService(unitOfWorkMock.Object, MockNotificationService.Object,
-                mockLogger.Object);
+                mockLogger.Object, new Mock<IImsHeaderLogoService>().Object);
         }
 
         /// <summary>

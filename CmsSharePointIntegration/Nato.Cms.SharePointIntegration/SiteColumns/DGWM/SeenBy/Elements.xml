@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{650ea749-fd01-4c47-862c-3a04f3007dd2}"
+       Name="SeenBy"
+       DisplayName="Seen By"
+       Type="Note"
+       Required="FALSE"
+       Group="NATO CMS Columns - DGWM"
+       SourceID="http://schemas.microsoft.com/sharepoint/v3">
+  </Field>
+</Elements>

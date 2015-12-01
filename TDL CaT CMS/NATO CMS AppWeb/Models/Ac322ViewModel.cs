@@ -1,55 +1,24 @@
-using System;
+using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
-using System.Web;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.DGWMWorkflow;
 
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
-    /// View  model for Ac322 document
+    /// View model for AC322 Document
     /// </summary>
-    public class Ac322ViewModel :DocumentViewModel
+    public class Ac322ViewModel : ImsDocumentViewModelBase
     {
-        [DisplayName("Action Officer")]
-        public string ActionOfficer { get; set; }
+        /// <summary>
+        /// Contains a list of all the related Documents for <see cref="this"/> AC322 Document
+        /// </summary>
+        [DisplayName("Related Documents")]
+        public IEnumerable<Ac322Document> RelatedDocuments { get; internal set; }
 
         /// <summary>
-        /// The workflow currently open for the document
+        /// Contains the patent document for <see cref="this"/> Document
         /// </summary>
-        public DgwmWorkflow Workflow { get; set; }
-
-        /// <summary>
-        /// Indicates who is currently reviewing the workflow
-        /// </summary>
-        public string UserReviewing { get; set; }
-
-        /// <summary>
-        /// The type of action to be taken with the document
-        /// </summary>
-        [DisplayName("Action")]
-        public Ac322ActionType ActionType { get; set; }
-
-        [DisplayName("End of Comment/Silence")]
-        public string EndOfCommentOrSilence { get; set; }
-
-        [DisplayName("Action Sheet")]
-        public bool ActionSheetRequired { get; set; }
-
-        [DisplayName("French")]
-        public bool FrenchTranslationRequired { get; set; }
-
-        /// <summary>
-        /// Remarks made by the originator
-        /// </summary>
-        public string Remarks { get; set; }
-
-        /// <summary>
-        /// Addressee of the document
-        /// </summary>
-        [DisplayName("SSDL or Addressee")]
-        public string Addressee { get; set; }
+        [DisplayName("Parent Document")]
+        public Ac322Document ParentDocument {get; internal set; }
     }
 }

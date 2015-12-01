@@ -221,6 +221,29 @@ namespace Nato.Cms.Models.Domain
             return latestRevision;
         }
 
+
+        /// <summary>
+        /// Return the latest created revision, either draft or published.
+        /// </summary>
+        /// <returns>The latest created revision, either draft or published</returns>
+        public Revision GetLatestCreatedRevision()
+        {
+            Revision latestRevision = default(Revision);
+            var revisions = new List<Revision>(GetPublishedRevisions());
+            var unpublishedRevision = GetUnpublishedRevision();
+            if (unpublishedRevision != null)
+            {
+                revisions.Add(unpublishedRevision);
+            }
+            if (revisions.Any())
+            {
+                var latestRevisionNumber = revisions.Max(r => r.RevisionNumber);
+                latestRevision = revisions.FirstOrDefault(r => r.RevisionNumber == latestRevisionNumber);
+            }
+
+            return latestRevision;
+        }
+
         /// <summary>
         /// Returns the unpublished revision for a document
         /// </summary>
@@ -228,7 +251,11 @@ namespace Nato.Cms.Models.Domain
         /// <remarks>Returns null if no draft available</remarks>
         public Revision GetUnpublishedRevision()
         {
-            return Revisions.FirstOrDefault(r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending || r.Status == RevisionStatus.UnderCollaboration);
+            return Revisions
+                .FirstOrDefault(r => r.Status == RevisionStatus.Draft 
+                    || r.Status == RevisionStatus.ApprovalPending
+                    || r.Status == RevisionStatus.UnderCollaboration
+                    || r.Status == RevisionStatus.UnderReview);
         }
 
         /// <summary>

@@ -74,5 +74,22 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
             return string.Equals(revision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME,
                 StringComparison.OrdinalIgnoreCase);
         }
+
+        /// <summary>
+        /// Gets the text to display for the Silence Procedure in the document.
+        /// </summary>
+        /// <param name="imsDocument">Document to get the silence procedure of.</param>
+        /// <returns>Text to display in document.</returns>
+        protected string GetSilenceProcedure(ImsDocument imsDocument)
+        {
+            var silenceProcedureText = "Insert silence procedure here...";
+
+            if (imsDocument.EndOfCommentOrSilence != null)
+            {
+                silenceProcedureText = imsDocument.EndOfCommentOrSilence.ToString();
+            }
+
+            return silenceProcedureText;
+        }
     }
 }

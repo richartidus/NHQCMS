@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.MeetingId);
             var result = default(ActionResult);
             viewModel.VotingPeriodStartDate = viewModel.Meeting.End.AddDays(1).ToShortDateString();
-            if (GetListOfChangeProposalsWithNoMovements(viewModel.Meeting).Any())
+            if (viewModel.Meeting.Group is CapabilityTeam && GetListOfChangeProposalsWithNoMovements(viewModel.Meeting).Any())
             {
                 result = View("CloseMeeting", viewModel);
             }
@@ -92,15 +92,19 @@ namespace Nato.Cms.App.Web.Controllers
                         newMeeting.Status = MeetingStatus.Open;
                         GetRepository<Meeting>().Save(newMeeting);
 
-                        var votingPeriodViewModel = new VotingPeriodViewModel
+                        var votingPeriodViewModel = new VotingPeriodViewModel();
+                        if (viewModel.Meeting.Group is CapabilityTeam)
                         {
-                            MeetingId = newMeeting.Id,
-                            EndDate = DateTime.Parse(viewModel.VotingPeriodEndDate),
-                            StartDate = DateTime.Parse(viewModel.VotingPeriodStartDate),
-                            VotingAssociationEndDate = DateTime.Parse(viewModel.DocumentVotingAssociationStopDate)
-                        };
+                            votingPeriodViewModel = new VotingPeriodViewModel
+                            {
+                                MeetingId = newMeeting.Id,
+                                EndDate = DateTime.Parse(viewModel.VotingPeriodEndDate),
+                                StartDate = DateTime.Parse(viewModel.VotingPeriodStartDate),
+                                VotingAssociationEndDate = DateTime.Parse(viewModel.DocumentVotingAssociationStopDate)
+                            };
+                            viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(votingPeriodViewModel);
+                        }
 
-                        viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(votingPeriodViewModel);
                         result = View("Success", viewModel);
                         transaction.Commit();
                     }
@@ -195,7 +199,7 @@ namespace Nato.Cms.App.Web.Controllers
                     //action items.
                     var recordOfMeetingActionItems = GetRepository<MeetingActionItem>()
                         .Get(ai => ai.ReportAgendaItem.Id == reportAgendaItem.Id && ai.OpenClosed);
-        
+
 
                     foreach (var recordOfMeetingActionItem in recordOfMeetingActionItems)
                     {
@@ -223,7 +227,7 @@ namespace Nato.Cms.App.Web.Controllers
 
 
 
-      
+
 
         /// <summary>
         /// Creates the new agenda for the meeting.
@@ -316,7 +320,9 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.AllReportActionsClosed = AreAllMeetingActionsClosed(id);
             viewModel.ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
             viewModel.VotingPeriodStartDate = meeting.End.AddDays(1).ToShortDateString();
-            viewModel.ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(meeting);
+
+            if (meeting.Group is CapabilityTeam)
+                viewModel.ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(meeting);
 
             if (viewModel.ANewMeetingHasBeenOpened)
             {
@@ -339,21 +345,24 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var changeProposalsWithNoMovementsThisMeeting = new List<ChangeProposal>();
 
-            // get the voting period for the meeting
-            var votingPeriodForTheMeeting = GetRepository<VotingPeriod>()
-                .Get(vp => vp.Meeting.Id == meeting.Id)
-                .FirstOrDefault();
-
-            // get all votable change proposals for a meeting
-            var votableChangeProposalsForAMeeting = GetVoteableChangeProposals(votingPeriodForTheMeeting);
-
-            // check all change proposals for a movement record.
-            foreach (var changeProposal in votableChangeProposalsForAMeeting)
+            if (meeting.Group is CapabilityTeam)
             {
-                var movementsThisMeeting = changeProposal.Movements
-                    .Where(m => m.Meeting.Id == meeting.Id);
-                if (movementsThisMeeting.Count() == 0)
-                    changeProposalsWithNoMovementsThisMeeting.Add(changeProposal);
+                // get the voting period for the meeting
+                var votingPeriodForTheMeeting = GetRepository<VotingPeriod>()
+                    .Get(vp => vp.Meeting.Id == meeting.Id)
+                    .FirstOrDefault();
+
+                // get all vote-able change proposals for a meeting
+                var votableChangeProposalsForAMeeting = GetVoteableChangeProposals(votingPeriodForTheMeeting);
+
+                // check all change proposals for a movement record.
+                foreach (var changeProposal in votableChangeProposalsForAMeeting)
+                {
+                    var movementsThisMeeting = changeProposal.Movements
+                        .Where(m => m.Meeting.Id == meeting.Id);
+                    if (movementsThisMeeting.Count() == 0)
+                        changeProposalsWithNoMovementsThisMeeting.Add(changeProposal);
+                }
             }
 
             return changeProposalsWithNoMovementsThisMeeting;

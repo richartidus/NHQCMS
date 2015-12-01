@@ -1,5 +1,4 @@
 using System;
-using System.Web.Hosting;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
@@ -19,14 +18,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class ImsHeaderLogoController : CmsController
     {
         /// <summary>
-        /// The relative path to the IMS Header Logo folder.
-        /// </summary>
-        private const string HEADER_LOGO_IMAGE_PATH = "~/Content/img/ImsHeaderLogo";
-
-        /// <summary>
         /// Service to use when working with IMS header logos.
         /// </summary>
-        private readonly ImsHeaderLogoService m_imsHeaderLogoService;
+        private readonly IImsHeaderLogoService m_imsHeaderLogoService;
 
         /// <summary>
         /// Creates a new IMS header logo controller.
@@ -35,11 +29,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         /// <param name="membershipService">Service to use when working with ASP.NET membership.</param>
         /// <param name="profileService">Service to use when working with ASP.NET profiles.</param>
-        public ImsHeaderLogoController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+        /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
+        public ImsHeaderLogoController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService, IImsHeaderLogoService imsHeaderLogoService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
-            m_imsHeaderLogoService = new ImsHeaderLogoService(
-                unitOfWork.GetRepository<ImsHeaderLogo>(), HostingEnvironment.MapPath(HEADER_LOGO_IMAGE_PATH));
+            m_imsHeaderLogoService = imsHeaderLogoService;
         }
 
         /// <summary>
@@ -108,6 +102,11 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 AddErrorToModelState<ImsHeaderLogoViewModel>(
                     viewModel => viewModel.HeaderLogoFile, exceptionThrown.Message);
+            }
+            else if (exceptionThrown is NotUniqueException)
+            {
+                AddErrorToModelState<ImsHeaderLogoViewModel>(
+                    viewModel => viewModel.DisplayName, "The display name is not unique.");
             }
             //Don't handle ModelStateException. Errors are already added for ModelState by MVC.
             else if(!(exceptionThrown is ModelStateException))

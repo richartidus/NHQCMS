@@ -41,6 +41,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly IMailHandler m_mailHandler;
 
+        /// <summary>
+        /// Notification service to be used by the controller
+        /// </summary>
         private readonly INotificationService m_notificationService;
 
         /// <summary>
@@ -48,7 +51,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         public GroupController(ILogger logger, UnitOfWork unitOfWork,
             IMembershipService membershipService, IProfileService profileService,
-            IUrlService urlService, IMailHandler mailHandler,INotificationService notificationService)
+            IUrlService urlService, IMailHandler mailHandler, INotificationService notificationService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
             m_urlService = urlService;
@@ -64,7 +67,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireSuperUser]
         public ActionResult Manage()
         {
-            var groups = GetRepository<CapabilityTeam>().Get().Select(ConvertToViewModel);
+            var groups = GetRepository<Group>().Get().Select(ConvertToViewModel);
             return View("Manage", groups);
         }
 
@@ -82,11 +85,11 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Adds parents available for selection to the view bag 
+        /// Adds parents available for selection to the view bag
         /// </summary>
         private void AddAvailableParentsToViewBag()
         {
-            var availableParents = GetRepository<CapabilityTeam>().Get().Select(ConvertToViewModel);
+            var availableParents = GetRepository<Group>().Get().Select(ConvertToViewModel);
             ViewBag.ParentSelection = availableParents;
         }
 
@@ -133,10 +136,10 @@ namespace Nato.Cms.App.Web.Controllers
                         transaction.Rollback();
 
                         var errorReference = Logger.LogUnhandledException(ex);
-                        //TODO: Add handling of exceptions instead of catching all. On uncaught exceptions don't show user exception message.
+                        //TODO: Add handling of exceptions instead of catching all.
                         ModelState.AddModelError(string.Empty,
                             "An unknown error occurred. If problems persist contact system support. Error reference: "
-                            + errorReference + " | " + ex.Message);
+                            + errorReference);
 
                         AddAvailableParentsToViewBag();
                         AddSupportGroupsToViewBag();
@@ -164,7 +167,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var group = GetRepository<CapabilityTeam>().Get(id);
+                var group = GetRepository<Group>().Get(id);
                 var viewModel = ConvertToViewModel(group);
                 AddAvailableParentsToViewBag();
                 AddSupportGroupsToViewBag();
@@ -190,6 +193,7 @@ namespace Nato.Cms.App.Web.Controllers
             ActionResult view = View(model);
 
             ValidateAlgorithmAndPrefixChoice(model);
+            ValidateGroupChoiceSelection(model);
 
             if (ModelState.IsValid)
             {
@@ -197,7 +201,10 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        var group = ConvertToDomainModel(model);
+                        var groupRepository = GetRepository<Group>();
+                        var group = groupRepository.Get(model.Id);
+
+                        UpdateGroupWithNewProperties(group, model);
 
                         if (model.ExistingName != group.Name)
                         {
@@ -205,7 +212,7 @@ namespace Nato.Cms.App.Web.Controllers
                                 "Site for the {0} group within the NATO CMS application.", group.Name));
                         }
 
-                        GetRepository<Group>().Save(group);
+                        groupRepository.Save(group);
                         transaction.Commit();
 
                         view = RedirectToAction("Manage");
@@ -218,7 +225,7 @@ namespace Nato.Cms.App.Web.Controllers
                         //TODO: Add handling of exceptions instead of catching all. On uncaught exceptions don't show user exception message.
                         ModelState.AddModelError(string.Empty,
                             "An unknown error occurred. If problems persist contact system support. Error reference: "
-                            + errorReference + " | " + ex.Message);
+                            + errorReference);
 
                         AddAvailableParentsToViewBag();
                         AddSupportGroupsToViewBag();
@@ -234,6 +241,34 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Updates the group properties with values from model
+        /// </summary>
+        /// <param name="group">Group to update</param>
+        /// <param name="model">Model containing updated values</param>
+        private void UpdateGroupWithNewProperties(Group group, GroupViewModel model)
+        {
+            group.GroupType = model.GroupType;
+            group.DocumentPrefix = model.DocumentPrefix ?? string.Empty;
+            group.Name = model.Name;
+            if (model.ParentId != null)
+            {
+                group.ChangeParent(GetRepository<Group>().Get(model.ParentId.Value));
+            }
+            else
+            {
+                group.ChangeParent(null);
+            }
+
+            group.FullName = model.FullName != string.Empty ? model.FullName : null;
+
+            var supportStaff = GetRepository<SupportStaff>().Get(model.SupportStaffId);
+
+            group.SupportStaff = supportStaff;
+            group.SupportStaffId = supportStaff.Id;
+
+        }
+
+        /// <summary>
         /// Validates the users choice of algorithm for document number generation. Adds error to the model state
         /// </summary>
         /// <param name="model"></param>
@@ -242,7 +277,23 @@ namespace Nato.Cms.App.Web.Controllers
         {
             if (model.GroupType != GroupType.None && string.IsNullOrEmpty(model.DocumentPrefix))
             {
-                ModelState.AddModelError("", "Only groups with no group type can have no document prefix");
+                AddErrorToModelState<GroupViewModel>(m => m.DocumentPrefix, "Only groups with no group type can have no document prefix");
+            }
+        }
+
+        /// <summary>
+        /// Checks that the group type selected by the user is valid
+        /// </summary>
+        /// <param name="model">Model to check</param>
+        private void ValidateGroupChoiceSelection(GroupViewModel model)
+        {
+            var currentModelType = GetRepository<Group>().Get(model.Id).GroupType;
+            if (model.GroupType != currentModelType)
+            {
+                if (model.GroupType == GroupType.CATLevel)
+                    AddErrorToModelState<GroupViewModel, GroupType>(m => m.GroupType, "System does not support conversion to Capability Team");
+                if (currentModelType == GroupType.CATLevel)
+                    AddErrorToModelState<GroupViewModel, GroupType>(m => m.GroupType, "System does not support conversion from Capability Team to another type");
             }
         }
 
@@ -251,7 +302,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="group">Group to change</param>
         /// <returns></returns>
-        private static GroupViewModel ConvertToViewModel(CapabilityTeam group)
+        private static GroupViewModel ConvertToViewModel(Group group)
         {
 
             var viewGroup = new GroupViewModel
@@ -263,9 +314,11 @@ namespace Nato.Cms.App.Web.Controllers
                 DocumentPrefix = @group.DocumentPrefix ?? string.Empty,
                 GroupType = group.GroupType,
                 ExistingName = group.Name,
-                SupportStaffId = group.SupportStaff != null ? (int?)group.SupportStaff.Id : null,
-                SupportStaffName = group.SupportStaff != null ? group.SupportStaff.Name : string.Empty
+                SupportStaffName = group.SupportStaff.Name,
+                SupportStaffId = group.SupportStaff.Id,
+                FullName = group.FullName ?? string.Empty
             };
+
             return viewGroup;
         }
 
@@ -276,26 +329,47 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Convert domain object</returns>
         private Group ConvertToDomainModel(GroupViewModel viewModel)
         {
-            var group = new CapabilityTeam(viewModel.Id, viewModel.Name)
-                        {
-                            GroupType = viewModel.GroupType,
-                            DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
-                        };
+            var group = ConstructGroupObject(viewModel);
 
             if (viewModel.ParentId != null)
             {
-                group.ChangeParent(GetRepository<CapabilityTeam>().Get(viewModel.ParentId.Value));
+                group.ChangeParent(GetRepository<Group>().Get(viewModel.ParentId.Value));
             }
 
-            if (viewModel.SupportStaffId != null)
+            var supportStaff = GetRepository<SupportStaff>().Get(viewModel.SupportStaffId);
+
+            group.FullName = viewModel.FullName != string.Empty ? viewModel.FullName : null;
+            group.SupportStaff = supportStaff;
+            group.SupportStaffId = supportStaff.Id;
+
+            return group;
+        }
+
+        /// <summary>
+        /// Creates the group object from the view model data
+        /// </summary>
+        /// <param name="viewModel">View model with data</param>
+        /// <returns>Constructed group</returns>
+        private Group ConstructGroupObject(GroupViewModel viewModel)
+        {
+            var group = default(Group);
+
+            if (viewModel.GroupType == GroupType.CATLevel)
             {
-                group.SupportStaffId = viewModel.SupportStaffId;
+                group = new CapabilityTeam(viewModel.Id, viewModel.Name)
+                {
+                    GroupType = viewModel.GroupType,
+                    DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
+                };
             }
             else
             {
-                group.SupportStaffId = null;
+                group = new NhqGroup(viewModel.Id, viewModel.Name)
+                {
+                    GroupType = viewModel.GroupType,
+                    DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
+                };
             }
-
             return group;
         }
 
@@ -308,10 +382,10 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
-            
+
             HomeGroupModel homeModel;
             var homeGroupRepo = GetRepository<HomeGroupModel>();
-            var group = GetRepository<CapabilityTeam>().Get(id);
+            var group = GetRepository<Group>().Get(id);
             var groupView = ConvertToViewModel(group);
             //groupView.DocumentTypes= _repositoryFacade.DocumentTypeRepository.Get().Select(dt => dt).ToList();
 
@@ -330,11 +404,11 @@ namespace Nato.Cms.App.Web.Controllers
                 homeGroupRepo.Save(homeModel);
             }
             var viewModel = HomeViewHelper.ConvertToViewModel(homeModel);
-  
+
             return View("Index", viewModel);
         }
 
-     
+
         /// <summary>
         /// Returns a view for editing the landing page of a specific group
         /// </summary>
@@ -541,13 +615,13 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException entityNotFoundException)
             {
-                HandleRemoveParticipantExceptionHelper(entityNotFoundException,"Participant not found. They may have already been removed.  Refresh the list and try again.");
+                HandleRemoveParticipantExceptionHelper(entityNotFoundException, "Participant not found. They may have already been removed.  Refresh the list and try again.");
             }
             catch (Exception exception)
             {
 
                 HandleRemoveParticipantExceptionHelper(exception, "Error preparing the remove user from group modal. Please try again");
-            }                      
+            }
             return PartialView("_RemoveParticipantModal", viewModel);
         }
 
@@ -560,8 +634,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireGroupPermission(Permission.GroupsManage, "AccountId", GroupIdSource.AccountId)]
         [ValidateAntiForgeryToken]
         public ActionResult RemoveParticipant(RemoveParticipantViewModel model)
-        {            
-            ActionResult actionResult = PartialView("_RemoveParticipantModalBody",model);
+        {
+            ActionResult actionResult = PartialView("_RemoveParticipantModalBody", model);
 
             try
             {
@@ -583,7 +657,7 @@ namespace Nato.Cms.App.Web.Controllers
                     m_notificationService.SendNotification(user, group, Notification.Categories.Information,
                         notificationMessage);
                     transaction.Commit();
-                    actionResult = Json(new {success = true});
+                    actionResult = Json(new { success = true });
                 }
             }
             catch (SmtpException smtpException)
@@ -593,11 +667,11 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException entityNotFoundException)
             {
-                HandleRemoveParticipantExceptionHelper(entityNotFoundException,"Participant not found. They may already have been removed.  Refresh the page and try again.  If the problem persists please contact system support with the error reference:");
+                HandleRemoveParticipantExceptionHelper(entityNotFoundException, "Participant not found. They may already have been removed.  Refresh the page and try again.  If the problem persists please contact system support with the error reference:");
             }
             catch (Exception exception)
             {
-                HandleRemoveParticipantExceptionHelper(exception,"Error when moving participant. Please contact system support with error reference:");
+                HandleRemoveParticipantExceptionHelper(exception, "Error when moving participant. Please contact system support with error reference:");
             }
             return actionResult;
         }
@@ -611,7 +685,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var errorId = Logger.LogUnhandledException(exception);
             var modelErrorMessage = string.Format("{0} {1}", userMessage, errorId);
-            ModelState.AddModelError("",modelErrorMessage);
+            ModelState.AddModelError("", modelErrorMessage);
         }
 
         /// <summary>
@@ -667,11 +741,11 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException ex)
             {
-                result = GetErrorAlertView("Group Not Found", "The requested group could not be found.", ex.Message);
+                result = GetErrorAlertView("Group Not Found", "The requested group could not be found.", string.Empty);
             }
             catch (GroupAccountExistsException ex)
             {
-                result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", ex.Message);
+                result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", string.Empty);
             }
 
             return result;
@@ -712,11 +786,11 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 catch (EntityNotFoundException ex)
                 {
-                    result = GetErrorAlertView("Group Not Found", "The requested group could not be found.", ex.Message);
+                    result = GetErrorAlertView("Group Not Found", "The requested group could not be found.", string.Empty);
                 }
                 catch (GroupAccountExistsException ex)
                 {
-                    result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", ex.Message);
+                    result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", string.Empty);
                 }
             }
 

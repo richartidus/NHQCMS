@@ -2,20 +2,20 @@ SET NOCOUNT ON
 Print 'CMDB Migration beginning...'
 Print 'Adding temporary migration columns...'
 ALTER TABLE [cms].[dbo].[File]
-	ADD cmdbId INT
+    ADD cmdbId INT
 
 ALTER TABLE [cms].[dbo].[Document]
-	ADD cmdbId INT
+    ADD cmdbId INT
 
 
 ALTER TABLE [cms].[dbo].[ChangeProposalGroup]
-	ADD cmdbid INT
+    ADD cmdbid INT
 
 ALTER TABLE [cms].[dbo].[ChangeProposal]
-	ADD cmdbid INT
+    ADD cmdbid INT
 
 ALTER TABLE [cms].[dbo].[Revision]
-	ADD cmdbid INT
+    ADD cmdbid INT
 
 GO
 BEGIN TRY
@@ -24,25 +24,25 @@ BEGIN TRY
 ---- INSERT standard data INTO the new DB  --------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Classification])
 BEGIN
-	Print 'Importing Refernce List Data from CMDB...'
-	SET IDENTITY_INSERT [cms].[dbo].[Classification] ON;
-	INSERT INTO [cms].[dbo].[Classification] ("Id", "Name", "InternetTransmissible",Archived) VALUES
-	(1, 'NATO Unclassified', 1,0),
-	(2, 'NATO/EAPC Unclassified',1,0),
-	(3,'NATO RESTRICTED',0,1);
-	SET IDENTITY_INSERT [cms].[dbo].[Classification] OFF;
+    Print 'Importing Refernce List Data from CMDB...'
+    SET IDENTITY_INSERT [cms].[dbo].[Classification] ON;
+    INSERT INTO [cms].[dbo].[Classification] ("Id", "Name", "InternetTransmissible",Archived) VALUES
+    (1, 'NATO Unclassified', 1,0),
+    (2, 'NATO/EAPC Unclassified',1,0),
+    (3,'NATO RESTRICTED',0,1);
+    SET IDENTITY_INSERT [cms].[dbo].[Classification] OFF;
 
-	SET IDENTITY_INSERT [cms].[dbo].[Community] ON;
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (1, N'North Atlantic Treaty Organisation', N'NATO', 0, 1);
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (3, N'European Atlantic Partnership Council', N'EAPC', 0);
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (4, N'Partnership for Peace', N'PfP', 0);
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (5, N'Partners Across the Globe', N'PatG', 0);
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (6, N'Mediterranean Dialouge', N'Med D', 0);
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (7, N'Contact Countries', N'CC', 0);
-	INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (8, N'Istanbul Cooperation Initiative', N'ICI', 0);
-	SET IDENTITY_INSERT [cms].[dbo].[Community] OFF;
+    SET IDENTITY_INSERT [cms].[dbo].[Community] ON;
+    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (1, N'North Atlantic Treaty Organisation', N'NATO', 0, 1);
+    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (3, N'European Atlantic Partnership Council', N'EAPC', 0);
+    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (4, N'Partnership for Peace', N'PfP', 0);
+    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (5, N'Partners Across the Globe', N'PatG', 0);
+    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (6, N'Mediterranean Dialouge', N'Med D', 0);
+    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (7, N'Contact Countries', N'CC', 0);
+    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (8, N'Istanbul Cooperation Initiative', N'ICI', 0);
+    SET IDENTITY_INSERT [cms].[dbo].[Community] OFF;
 
-	SET IDENTITY_INSERT [cms].[dbo].[DocumentOwner] ON;
+    SET IDENTITY_INSERT [cms].[dbo].[DocumentOwner] ON;
 
     INSERT INTO [cms].[dbo].[DocumentOwner] ("Id", "Name", "Abbreviation","Archived") VALUES
     (2, N'Albania', N'ALB',0),
@@ -212,49 +212,49 @@ BEGIN
     (343);
 
     SET IDENTITY_INSERT [cms].[dbo].[Group] ON;
-	INSERT INTO [cms].[dbo].[Group] ("Id", "Name", "ParentId","DocumentPrefix","GroupType","Archived","Discriminator", "SupportStaffId") VALUES
-	(3, 'TDL CaT', 11,'TDL',3, 0,'CapabilityTeam', 308),
-	(4, 'C3 Board', NULL,'AC/322',1, 0,'CapabilityTeam', 300),
-	(5, 'MC3 CaT', 4,'MC3',3, 0,'CapabilityTeam', 301),
-	(6, 'NIMA', 4,'NIMA',0, 0,'CapabilityTeam', 302),
-	(7, 'Architecture CaT', 4,'Architecture',3, 0,'CapabilityTeam', 303),
-	(8, 'Interop Profiles CaT', 4,'Interop Profiles',3, 0,'CapabilityTeam', 304),
-	(10, 'NPMA-NPAG', 4,'NPMA-NPAG',0, 0,'CapabilityTeam', 306),
-	(11, 'CaP/1 CIS', 4,'AC/322(CP1)',2, 0,'CapabilityTeam', 307),
-	(13, 'TDL CaT NMS', 3,'TDL NMS',3, 0,'CapabilityTeam', 310),
-	(14, 'TDL CaT XMLS', 3,'TDL XMLS',3, 0,'CapabilityTeam', 311),
-	(15, 'ALTBMD Workshop',3, 'TDL ALTBMDWS',3, 0,'CapabilityTeam', 312),
-	(16, 'Link 22 Transition Workshop', 3,'TDL L22TWS',3, 0,'CapabilityTeam', 313),
-	(18, 'LOS Comms CaT', 11,'LOS Comms',3, 0,'CapabilityTeam', 315),
-	(19, 'NACPWS', 18,'NACPWS',3, 0,'CapabilityTeam', 316),
-	(20, 'BLOS Comms', 18,'BLOS Comms',3, 0,'CapabilityTeam', 317),
-	(21, 'MTF CaT', 11,'MTF',3, 0,'CapabilityTeam', 318),
-	(22, 'SATCOM CaT', 11,'SATCOM',3, 0,'CapabilityTeam', 319),
-	(23, 'Network AND Security', 11,'Network AND Security',3, 0,'CapabilityTeam', 320),
-	(24, 'IIS CaT', 11,'IIS',3, 0,'CapabilityTeam', 321),
-	(25, 'NSG', 24,'NSG',3, 0,'CapabilityTeam', 322),
-	(26, 'CaP/2 Nav/Ident', 4,'AC/322(CP2)',2, 0,'CapabilityTeam', 323),
-	(27, 'FFT CaT', 26,'FFT',3, 0,'CapabilityTeam', 324),
-	(28, 'BCID CaT', 26,'BCID',3, 0,'CapabilityTeam', 325),
-	(29, 'IFF CaT', 26,'IFF',3, 0,'CapabilityTeam', 326),
-	(30, 'NAVWAR CaT',26, 'NAVWAR',3, 0,'CapabilityTeam', 327),
-	(32, 'CaP/3 Civ/Mil Spectrum', 4,'AC/322(CP3)',2, 0,'CapabilityTeam', 329),
-	(33, 'SpA CaT',32,'SpA',3, 0,'CapabilityTeam', 330),
-	(34, 'WRC15 CaT', 32,'WRC15',3, 0,'CapabilityTeam', 331),
-	(35, 'ISTCCT', 32,'ISTCCT',3, 0,'CapabilityTeam', 332),
-	(36, 'UHF REORG CaT', 32,'UHF REORG',3, 0,'CapabilityTeam', 333),
-	(37, 'CaP/4 IA & Cyber Defence', 4,'AC/322(CP4)',2, 0,'CapabilityTeam', 334),
-	(38, 'IA CD Workshops', NULL,NULL,3, 0,'CapabilityTeam', 335),
-	(39, 'Crypto CaT', 37,'Crypto',3, 0,'CapabilityTeam', 336),
-	(40, 'Common Criteria CaT',37,'Common Criteria',3, 0,'CapabilityTeam', 337),
-	(41, 'Cyber Defence CaT', 37,'Cyber Defence',3, 0,'CapabilityTeam', 338),
-	(42, 'Interop Assessment', NULL,NULL,3, 0,'CapabilityTeam', 340),
-	(43, 'C3B CFI', 37,'C3B CFI',3, 0,'CapabilityTeam', 339),
-	(44, 'NCPAC Workshop', 37,'NCPACWS',3, 0,'CapabilityTeam', 342),
-	(45, 'SC (CISS)', 37,'SC (CISS)',3, 0,'CapabilityTeam', 343),
-	(47, 'Meta Data Harmonisation', 37,'Meta Data Harmonisation',3, 0,'CapabilityTeam', 341),
-	(48, 'WECDIS CaT', 37,'WECDIS',3, 0,'CapabilityTeam', 328); 
-	SET IDENTITY_INSERT [cms].[dbo].[Group] OFF;
+    INSERT INTO [cms].[dbo].[Group] ("Id", "Name", "ParentId","DocumentPrefix","GroupType","Archived","Discriminator", "SupportStaffId") VALUES
+    (3, 'TDL CaT', 11,'TDL',3, 0,'CapabilityTeam', 308),
+    (4, 'C3 Board', NULL,'AC/322',1, 0,'CapabilityTeam', 300),
+    (5, 'MC3 CaT', 4,'MC3',3, 0,'CapabilityTeam', 301),
+    (6, 'NIMA', 4,'NIMA',0, 0,'CapabilityTeam', 302),
+    (7, 'Architecture CaT', 4,'Architecture',3, 0,'CapabilityTeam', 303),
+    (8, 'Interop Profiles CaT', 4,'Interop Profiles',3, 0,'CapabilityTeam', 304),
+    (10, 'NPMA-NPAG', 4,'NPMA-NPAG',0, 0,'CapabilityTeam', 306),
+    (11, 'CaP/1 CIS', 4,'AC/322(CP1)',2, 0,'CapabilityTeam', 307),
+    (13, 'TDL CaT NMS', 3,'TDL NMS',3, 0,'CapabilityTeam', 310),
+    (14, 'TDL CaT XMLS', 3,'TDL XMLS',3, 0,'CapabilityTeam', 311),
+    (15, 'ALTBMD Workshop',3, 'TDL ALTBMDWS',3, 0,'CapabilityTeam', 312),
+    (16, 'Link 22 Transition Workshop', 3,'TDL L22TWS',3, 0,'CapabilityTeam', 313),
+    (18, 'LOS Comms CaT', 11,'LOS Comms',3, 0,'CapabilityTeam', 315),
+    (19, 'NACPWS', 18,'NACPWS',3, 0,'CapabilityTeam', 316),
+    (20, 'BLOS Comms', 18,'BLOS Comms',3, 0,'CapabilityTeam', 317),
+    (21, 'MTF CaT', 11,'MTF',3, 0,'CapabilityTeam', 318),
+    (22, 'SATCOM CaT', 11,'SATCOM',3, 0,'CapabilityTeam', 319),
+    (23, 'Network AND Security', 11,'Network AND Security',3, 0,'CapabilityTeam', 320),
+    (24, 'IIS CaT', 11,'IIS',3, 0,'CapabilityTeam', 321),
+    (25, 'NSG', 24,'NSG',3, 0,'CapabilityTeam', 322),
+    (26, 'CaP/2 Nav/Ident', 4,'AC/322(CP2)',2, 0,'CapabilityTeam', 323),
+    (27, 'FFT CaT', 26,'FFT',3, 0,'CapabilityTeam', 324),
+    (28, 'BCID CaT', 26,'BCID',3, 0,'CapabilityTeam', 325),
+    (29, 'IFF CaT', 26,'IFF',3, 0,'CapabilityTeam', 326),
+    (30, 'NAVWAR CaT',26, 'NAVWAR',3, 0,'CapabilityTeam', 327),
+    (32, 'CaP/3 Civ/Mil Spectrum', 4,'AC/322(CP3)',2, 0,'CapabilityTeam', 329),
+    (33, 'SpA CaT',32,'SpA',3, 0,'CapabilityTeam', 330),
+    (34, 'WRC15 CaT', 32,'WRC15',3, 0,'CapabilityTeam', 331),
+    (35, 'ISTCCT', 32,'ISTCCT',3, 0,'CapabilityTeam', 332),
+    (36, 'UHF REORG CaT', 32,'UHF REORG',3, 0,'CapabilityTeam', 333),
+    (37, 'CaP/4 IA & Cyber Defence', 4,'AC/322(CP4)',2, 0,'CapabilityTeam', 334),
+    (38, 'IA CD Workshops', NULL,NULL,3, 0,'CapabilityTeam', 335),
+    (39, 'Crypto CaT', 37,'Crypto',3, 0,'CapabilityTeam', 336),
+    (40, 'Common Criteria CaT',37,'Common Criteria',3, 0,'CapabilityTeam', 337),
+    (41, 'Cyber Defence CaT', 37,'Cyber Defence',3, 0,'CapabilityTeam', 338),
+    (42, 'Interop Assessment', NULL,NULL,3, 0,'CapabilityTeam', 340),
+    (43, 'C3B CFI', 37,'C3B CFI',3, 0,'CapabilityTeam', 339),
+    (44, 'NCPAC Workshop', 37,'NCPACWS',3, 0,'CapabilityTeam', 342),
+    (45, 'SC (CISS)', 37,'SC (CISS)',3, 0,'CapabilityTeam', 343),
+    (47, 'Meta Data Harmonisation', 37,'Meta Data Harmonisation',3, 0,'CapabilityTeam', 341),
+    (48, 'WECDIS CaT', 37,'WECDIS',3, 0,'CapabilityTeam', 328);
+    SET IDENTITY_INSERT [cms].[dbo].[Group] OFF;
 
 
 
@@ -265,82 +265,82 @@ INSERT INTO [cms].[dbo].[NatoBody]("Id") VALUES
 
 
 INSERT INTO [cms].[dbo].[Nation] ("Id","ShortAbbreviation","CommunityId") VALUES
-	(2, N'AL', 1),
-	(3, N'BE', 1),
-	(4, N'BG', 1),
-	(5, N'CA', 1),
-	(6, N'CZ', 1),
-	(7, N'DA', 1),
-	(8, N'EN', 1),
-	(9, N'FR', 1),
-	(10,N'GE', 1),
-	(11,N'GR', 1),
-	(12,N'HR', 1),
-	(13,N'HU', 1),
-	(14,N'IC', 1),
-	(15,N'IT', 1),
-	(16,N'LG', 1),
-	(17,N'LH', 1),
-	(18,N'LU', 1),
-	(19,N'NL', 1),
-	(20,N'NO', 1),
-	(21,N'PL', 1),
-	(22,N'PO', 1),
-	(23,N'RO', 1),
-	(24,N'LO', 1),
-	(25,N'SI', 1),
-	(26,N'SP', 1),
-	(27,N'TU', 1),
-	(28,N'UK', 1),
-	(29,N'US', 1),
-	(30,N'AS', 5),
-	(31,N'EI', 4),
-	(32,N'AM', 4),
-	(33,N'AU', 4),
-	(34,N'AJ', 4),
-	(38,N'BY', 4),
-	(40,N'FY', 4),
-	(41,N'FI', 4),
-	(43,N'GO', 4),
-	(44,N'KZ', 4),
-	(45,N'KG', 4),
-	(46,N'MT', 4),
-	(47,N'MD', 4),
-	(49,N'ME', 4),
-	(50,N'RS', 4),
-	(51,N'SW', 4),
-	(53,N'SZ', 4),
-	(54,N'TI', 4),
-	(57,N'TX', 4),
-	(58,N'UP', 4),
-	(60,N'UZ', 4),
-	(62,N'AG', 6),
-	(63,N'EG', 6),
-	(66,N'IS', 6),
-	(67,N'JO', 6),
-	(69,N'MR', 6),
-	(72,N'MO', 6),
-	(74,N'TS', 6),
-	(76,N'BA', 8),
-	(77,N'KU', 8),
-	(82,N'QA', 8),
-	(83,N'TC', 8),
-	(84,N'AF', 5),
-	(85,N'JA', 5),
-	(86,N'NZ', 5),
-	(87,N'KS', 5),
-	(90,N'IZ', 5),
-	(91,N'PK', 5),
-	(94,N'MG', 5),
-	(95,N'SF', 7),
-	(96,N'TN', 7),
-	(97,N'ES', 7),
-	(98,N'IN', 7),
-	(99,N'BR', 7),
-	(101,N'TW', 7),
-	(104,N'SN', 7),
-	(105,N'CH', 7),
-	(106,N'BK', 4);
+    (2, N'AL', 1),
+    (3, N'BE', 1),
+    (4, N'BG', 1),
+    (5, N'CA', 1),
+    (6, N'CZ', 1),
+    (7, N'DA', 1),
+    (8, N'EN', 1),
+    (9, N'FR', 1),
+    (10,N'GE', 1),
+    (11,N'GR', 1),
+    (12,N'HR', 1),
+    (13,N'HU', 1),
+    (14,N'IC', 1),
+    (15,N'IT', 1),
+    (16,N'LG', 1),
+    (17,N'LH', 1),
+    (18,N'LU', 1),
+    (19,N'NL', 1),
+    (20,N'NO', 1),
+    (21,N'PL', 1),
+    (22,N'PO', 1),
+    (23,N'RO', 1),
+    (24,N'LO', 1),
+    (25,N'SI', 1),
+    (26,N'SP', 1),
+    (27,N'TU', 1),
+    (28,N'UK', 1),
+    (29,N'US', 1),
+    (30,N'AS', 5),
+    (31,N'EI', 4),
+    (32,N'AM', 4),
+    (33,N'AU', 4),
+    (34,N'AJ', 4),
+    (38,N'BY', 4),
+    (40,N'FY', 4),
+    (41,N'FI', 4),
+    (43,N'GO', 4),
+    (44,N'KZ', 4),
+    (45,N'KG', 4),
+    (46,N'MT', 4),
+    (47,N'MD', 4),
+    (49,N'ME', 4),
+    (50,N'RS', 4),
+    (51,N'SW', 4),
+    (53,N'SZ', 4),
+    (54,N'TI', 4),
+    (57,N'TX', 4),
+    (58,N'UP', 4),
+    (60,N'UZ', 4),
+    (62,N'AG', 6),
+    (63,N'EG', 6),
+    (66,N'IS', 6),
+    (67,N'JO', 6),
+    (69,N'MR', 6),
+    (72,N'MO', 6),
+    (74,N'TS', 6),
+    (76,N'BA', 8),
+    (77,N'KU', 8),
+    (82,N'QA', 8),
+    (83,N'TC', 8),
+    (84,N'AF', 5),
+    (85,N'JA', 5),
+    (86,N'NZ', 5),
+    (87,N'KS', 5),
+    (90,N'IZ', 5),
+    (91,N'PK', 5),
+    (94,N'MG', 5),
+    (95,N'SF', 7),
+    (96,N'TN', 7),
+    (97,N'ES', 7),
+    (98,N'IN', 7),
+    (99,N'BR', 7),
+    (101,N'TW', 7),
+    (104,N'SN', 7),
+    (105,N'CH', 7),
+    (106,N'BK', 4);
 
 INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUES
   ('NATO HQ',107,0),
@@ -376,131 +376,131 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
   ('NATO Standardisation Office',108,0),
   ('NATO Communications and Information Agency',108,0);
 
-	SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] ON;
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (1, N'Mr', 1, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (2, N'Mrs', 1, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (3, N'OR-1', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (4, N'OR-2', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (5, N'OR-3', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (6, N'OR-4', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (7, N'OR-5', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (8, N'OR-6', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (9, N'OR-7', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (10, N'OR-8', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (11, N'OR-9', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (12, N'WO', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (13, N'OF-1', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (14, N'OF-2', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (15, N'OF-3', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (16, N'OF-4', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (17, N'OF-5', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (18, N'OF-6', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (19, N'OF-7', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (20, N'OF-8', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (21, N'OF-9', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (24, N'Dr', 1, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (25, N'Prof', 1, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (26, N'B1', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (27, N'B2', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (28, N'B3', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (29, N'B4', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (30, N'B5', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (31, N'B6', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (32, N'A1', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (33, N'A2', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (34, N'A3', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (35, N'A4', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (36, N'A5', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (37, N'A6', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (38, N'A7', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (39, N'Sgt', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (40, N'MSgt', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (41, N'Cdr', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (42, N'LtCdr', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (43, N'Lt', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (44, N'Ens', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (45, N'Capt', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (46, N'SSgt', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (47, N'Flt Lt', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (48, N'WgCdr', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (49, N'Miss', 1, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (50, N'1st Lt', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (51, N'2nd Lt', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (52, N'Adm', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (53, N'Air Cdre', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (54, N'Air Mshl', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (55, N'Air Chf Mshl', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (56, N'AVM', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (57, N'BrigGen', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (58, N'Cdre', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (59, N'Cdte', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (60, N'Col', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (61, N'CPO', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (62, N'Gen', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (63, N'LtCol', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (64, N'LtGen', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (65, N'Maj', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (66, N'MajGen', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (67, N'MCPO', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (68, N'PO', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (69, N'RAdm', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (70, N'SCPO', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (71, N'SFC', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (72, N'SGM', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (73, N'SMSgt', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (74, N'Sqn Ldr', 0, 0);
-	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (75, N'VAdm', 0, 0);
-	SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] OFF;
+    SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] ON;
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (1, N'Mr', 1, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (2, N'Mrs', 1, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (3, N'OR-1', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (4, N'OR-2', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (5, N'OR-3', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (6, N'OR-4', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (7, N'OR-5', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (8, N'OR-6', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (9, N'OR-7', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (10, N'OR-8', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (11, N'OR-9', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (12, N'WO', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (13, N'OF-1', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (14, N'OF-2', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (15, N'OF-3', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (16, N'OF-4', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (17, N'OF-5', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (18, N'OF-6', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (19, N'OF-7', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (20, N'OF-8', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (21, N'OF-9', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (24, N'Dr', 1, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (25, N'Prof', 1, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (26, N'B1', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (27, N'B2', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (28, N'B3', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (29, N'B4', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (30, N'B5', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (31, N'B6', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (32, N'A1', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (33, N'A2', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (34, N'A3', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (35, N'A4', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (36, N'A5', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (37, N'A6', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (38, N'A7', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (39, N'Sgt', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (40, N'MSgt', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (41, N'Cdr', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (42, N'LtCdr', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (43, N'Lt', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (44, N'Ens', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (45, N'Capt', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (46, N'SSgt', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (47, N'Flt Lt', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (48, N'WgCdr', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (49, N'Miss', 1, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (50, N'1st Lt', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (51, N'2nd Lt', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (52, N'Adm', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (53, N'Air Cdre', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (54, N'Air Mshl', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (55, N'Air Chf Mshl', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (56, N'AVM', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (57, N'BrigGen', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (58, N'Cdre', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (59, N'Cdte', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (60, N'Col', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (61, N'CPO', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (62, N'Gen', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (63, N'LtCol', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (64, N'LtGen', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (65, N'Maj', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (66, N'MajGen', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (67, N'MCPO', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (68, N'PO', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (69, N'RAdm', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (70, N'SCPO', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (71, N'SFC', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (72, N'SGM', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (73, N'SMSgt', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (74, N'Sqn Ldr', 0, 0);
+    INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (75, N'VAdm', 0, 0);
+    SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] OFF;
 
-	SET IDENTITY_INSERT [cms].[dbo].[Releasability] ON;
-	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (1, N'EAPC and Australia', 0);
-	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (2, N'EAPC', 0);
-	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (3, N'PfP', 0);
-	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (4, N'Australia', 0);
-	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (5, N'NATO Only', 0);
-	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (6, N'Contact Countries', 0);
-	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (7, N'ICI', 0);
-	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (8, N'MD', 0);
-	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (9, N'Partners Around the Globe', 0);
-	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (10, N'Originators Choice', 0);
-	INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (11, N'None', 0);
-	SET IDENTITY_INSERT [cms].[dbo].[Releasability] OFF;
-	INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (1, 30);
-	INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (4, 30);
-	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (1, 1);
-	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (2, 1);
-	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (3, 1);
-	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (4, 1);
-	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (5, 1);
-	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (6, 1);
-	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (7, 1);
-	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (8, 1);
-	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (9, 1);
-	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (1, 3);
-	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (2, 3);
-	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (3, 4);
-	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (9, 5);
-	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (8, 6);
-	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (6, 7);
-	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (7, 8);
-	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (11, 1);
+    SET IDENTITY_INSERT [cms].[dbo].[Releasability] ON;
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (1, N'EAPC and Australia', 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (2, N'EAPC', 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (3, N'PfP', 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (4, N'Australia', 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (5, N'NATO Only', 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (6, N'Contact Countries', 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (7, N'ICI', 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (8, N'MD', 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (9, N'Partners Around the Globe', 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (10, N'Originators Choice', 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (11, N'None', 0);
+    SET IDENTITY_INSERT [cms].[dbo].[Releasability] OFF;
+    INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (1, 30);
+    INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (4, 30);
+    INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (1, 1);
+    INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (2, 1);
+    INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (3, 1);
+    INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (4, 1);
+    INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (5, 1);
+    INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (6, 1);
+    INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (7, 1);
+    INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (8, 1);
+    INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (9, 1);
+    INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (1, 3);
+    INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (2, 3);
+    INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (3, 4);
+    INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (9, 5);
+    INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (8, 6);
+    INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (6, 7);
+    INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (7, 8);
+    INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (11, 1);
 
-	SET IDENTITY_INSERT [cms].[dbo].[FileType] ON
-	INSERT INTO [cms].[dbo].[FileType] ("Id","Extension","Description","ContentType") VALUES
-	(1,'docx','Modern Word Document','application/vnd.openxmlformats-officedocument.wordprocessingml.document'),
-	(2,'pdf','PDF','application/pdf'),
-	(3,'dotx','Modern Word Document Template','application/vnd.openxmlformats-officedocument.wordprocessingml.template'),
-	(4,'doc','Legacy Word Document','application/msword'),
-	(5,'ppt','Legacy PowerPoint Presentation','application/vnd.ms-powerpoint'),
-	(6,'pptx','Modern PowerPoint Presentation','application/vnd.openxmlformats-officedocument.presentationml.presentation'),
-	(7,'jpg','Image File','image/jpeg'),
-	(8,'rtf','Rich Text File','application/rtf'),
-	(9,'sqm','Unknown','application/octet-stream'),
-	(10,'txt','Text File','text/plain'),
-	(11,'xls','Legacy Excel SpreadSheet','application/vnd.ms-excel'),
-	(12,'xlsx','Modern Excel SpreadSheet','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),
-	(13,'zip','Compressed Archive','application/zip');
-	SET IDENTITY_INSERT [cms].[dbo].[FileType] OFF
+    SET IDENTITY_INSERT [cms].[dbo].[FileType] ON
+    INSERT INTO [cms].[dbo].[FileType] ("Id","Extension","Description","ContentType") VALUES
+    (1,'docx','Modern Word Document','application/vnd.openxmlformats-officedocument.wordprocessingml.document'),
+    (2,'pdf','PDF','application/pdf'),
+    (3,'dotx','Modern Word Document Template','application/vnd.openxmlformats-officedocument.wordprocessingml.template'),
+    (4,'doc','Legacy Word Document','application/msword'),
+    (5,'ppt','Legacy PowerPoint Presentation','application/vnd.ms-powerpoint'),
+    (6,'pptx','Modern PowerPoint Presentation','application/vnd.openxmlformats-officedocument.presentationml.presentation'),
+    (7,'jpg','Image File','image/jpeg'),
+    (8,'rtf','Rich Text File','application/rtf'),
+    (9,'sqm','Unknown','application/octet-stream'),
+    (10,'txt','Text File','text/plain'),
+    (11,'xls','Legacy Excel SpreadSheet','application/vnd.ms-excel'),
+    (12,'xlsx','Modern Excel SpreadSheet','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),
+    (13,'zip','Compressed Archive','application/zip');
+    SET IDENTITY_INSERT [cms].[dbo].[FileType] OFF
 
     SET IDENTITY_INSERT [cms].[dbo].[DocumentType] ON
     INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","IsDeprecated","Discriminator","Archived","CanCreate","PaperTypeAbbreviaton","GroupTypeSubmissibleTo") VALUES
@@ -515,12 +515,12 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
     SET IDENTITY_INSERT [cms].[dbo].[DocumentType] OFF
 
 
-	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] ON;
-	INSERT INTO [cms].[dbo].[DocumentNumberComponentOrdering] ("Id","Order")
-	VALUES (1,'Group|-|Nation|-|Meeting|-|DocType|-|Number|-|Title'),
-	(2,'Group|-|Relevancy|-|Number|-|ConfigurationItem|-|Nation|-|Meeting|-|Revision'),
-	(3,'CPNumber|-|Nation|-|DocType|-|Meeting')
-	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] OFF;
+    SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] ON;
+    INSERT INTO [cms].[dbo].[DocumentNumberComponentOrdering] ("Id","Order")
+    VALUES (1,'Group|-|Nation|-|Meeting|-|DocType|-|Number|-|Title'),
+    (2,'Group|-|Relevancy|-|Number|-|ConfigurationItem|-|Nation|-|Meeting|-|Revision'),
+    (3,'CPNumber|-|Nation|-|DocType|-|Meeting')
+    SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] OFF;
 
     SET IDENTITY_INSERT [cms].[dbo].[GlobalPermission] ON
     INSERT [cms].[dbo].[GlobalPermission] ([Id], [Role], [Permission], [Archived]) VALUES
@@ -695,7 +695,7 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
         (169, 1, 1105, 0);
     SET IDENTITY_INSERT [cms].[dbo].[GlobalPermission] OFF
 
-	Print 'Reference list migration completed'
+    Print 'Reference list migration completed'
 END
 --------------------------------------------------------------------------------------------------------------------------
 
@@ -762,17 +762,17 @@ INSERT INTO @ClassificationMatcher VALUES (null,1)
 ---- populate configuration item transfer table AND pass the data INTO the new DB ----------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[ConfigurationItem])
 BEGIN
-	INSERT INTO @TempConfigurationItem
-	SELECT oci.ConfigurationItemID,oci.Title,oci.AbbreviatedForm,oci.Active,oci.CIOrder,oci.Dormant,tnm.newNationId,@TDLCatId
-	FROM [DLWGCMDB].dbo.ConfigurationItem oci
-	INNER JOIN @TempNationMatching tnm
-	ON tnm.oldNationId = oci.CustodianNation
+    INSERT INTO @TempConfigurationItem
+    SELECT oci.ConfigurationItemID,oci.Title,oci.AbbreviatedForm,oci.Active,oci.CIOrder,oci.Dormant,tnm.newNationId,@TDLCatId
+    FROM [DLWGCMDB].dbo.ConfigurationItem oci
+    INNER JOIN @TempNationMatching tnm
+    ON tnm.oldNationId = oci.CustodianNation
 
-	SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItem] ON;
-	INSERT INTO [cms].[dbo].ConfigurationItem ("Id","Name","Abbreviation","Active","CiOrder","Dormant","CustodianId","GroupId")
-	SELECT c.Id,c.Name,c.Abbreviation,c.active,c.CiOrder,c.dormant,c.custodian,c.groupId
-	FROM @TempConfigurationItem c
-	SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItem] OFF;
+    SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItem] ON;
+    INSERT INTO [cms].[dbo].ConfigurationItem ("Id","Name","Abbreviation","Active","CiOrder","Dormant","CustodianId","GroupId")
+    SELECT c.Id,c.Name,c.Abbreviation,c.active,c.CiOrder,c.dormant,c.custodian,c.groupId
+    FROM @TempConfigurationItem c
+    SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItem] OFF;
 END
 --------------------------------------------------------------------------------------------------------------------------
 
@@ -780,92 +780,92 @@ END
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[ConfigurationItemEdition])
 BEGIN
 
-	Print 'Inserting configration item and editions'
+    Print 'Inserting configration item and editions'
 
-	INSERT INTO @TempConfigurationItemEdition
-	SELECT cie.ConfigurationItemEditionID,cie.CIID,cie.Title,cie.Active,cie.CurrentBaseline,cie.StatusOrder
-	FROM [DLWGCMDB].[dbo].ConfigurationItemEdition cie
-	JOIN @TempConfigurationItem ci
-	ON cie.CIID = ci.Id
+    INSERT INTO @TempConfigurationItemEdition
+    SELECT cie.ConfigurationItemEditionID,cie.CIID,cie.Title,cie.Active,cie.CurrentBaseline,cie.StatusOrder
+    FROM [DLWGCMDB].[dbo].ConfigurationItemEdition cie
+    JOIN @TempConfigurationItem ci
+    ON cie.CIID = ci.Id
 
-	SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItemEdition] ON;
-	INSERT INTO [cms].[dbo].[ConfigurationItemEdition] ("Id","ConfigurationItemId","Name","Active","CurrentBaseline","StatusOrder")
-	SELECT *
-	FROM @TempConfigurationItemEdition
-	SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItemEdition] OFF;
+    SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItemEdition] ON;
+    INSERT INTO [cms].[dbo].[ConfigurationItemEdition] ("Id","ConfigurationItemId","Name","Active","CurrentBaseline","StatusOrder")
+    SELECT *
+    FROM @TempConfigurationItemEdition
+    SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItemEdition] OFF;
 
-	Print 'Configration item and editions inserted'
+    Print 'Configration item and editions inserted'
 END
 --------------------------------------------------------------------------------------------------------------------------
 
 ------ populate movement transfer table AND pass INTO the new DB----------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Section])
 BEGIN
-	SET IDENTITY_INSERT [cms].[dbo].[Section] ON;
-	INSERT INTO [cms].[dbo].[Section] ("Id","Name","MovementOrder","Archived","Active","AllowVote","AllowRevisions","VoteFrom")
-	VALUES (2,'B',1,0,1,1,1,1),(3,'C',2,0,1,1,1,1),(4,'D',3,0,1,1,1,1),(5,'E',4,0,1,1,1,1),(6,'F',6,0,1,1,0,0),
-		   (7,'G',8,0,1,0,0,0),(8,'H',5,0,1,1,1,0),(9,'I',7,0,1,0,0,0),(10,'U',0,1,1,0,0,0),(11,'W',9,0,1,1,0,0)
-	SET IDENTITY_INSERT [cms].[dbo].[Section] OFF;
+    SET IDENTITY_INSERT [cms].[dbo].[Section] ON;
+    INSERT INTO [cms].[dbo].[Section] ("Id","Name","MovementOrder","Archived","Active","AllowVote","AllowRevisions","VoteFrom")
+    VALUES (2,'B',1,0,1,1,1,1),(3,'C',2,0,1,1,1,1),(4,'D',3,0,1,1,1,1),(5,'E',4,0,1,1,1,1),(6,'F',6,0,1,1,0,0),
+           (7,'G',8,0,1,0,0,0),(8,'H',5,0,1,1,1,0),(9,'I',7,0,1,0,0,0),(10,'U',0,1,1,0,0,0),(11,'W',9,0,1,1,0,0)
+    SET IDENTITY_INSERT [cms].[dbo].[Section] OFF;
 END
 --------------------------------------------------------------------------------------------------------------------------
 
 ------ populate the Meeting transfer table, manage the null data in dates or host nations, then pass to new DB------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Meeting])
 BEGIN
-	INSERT INTO @TempMeeting
-	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,tnm.newNationId,@TDLCatId
-	FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
-	JOIN @TempNationMatching tnm
-	ON m.HostNationID = tnm.oldNationId
-	WHERE m.HostNationID IS NOT NULL
-	AND m.EndDate IS NOT NULL
-	AND m.StartDate IS NOT NULL
-	AND M.HostNationID != 8
-	AND m.Active=1
+    INSERT INTO @TempMeeting
+    SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,tnm.newNationId,@TDLCatId
+    FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
+    JOIN @TempNationMatching tnm
+    ON m.HostNationID = tnm.oldNationId
+    WHERE m.HostNationID IS NOT NULL
+    AND m.EndDate IS NOT NULL
+    AND m.StartDate IS NOT NULL
+    AND M.HostNationID != 8
+    AND m.Active=1
 
-	INSERT INTO @TempMeeting
-	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,308,@TDLCatId
-	FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
-	WHERE m.HostNationID IS NULL
-	AND m.StartDate IS NOT NULL
-	AND m.StartDate IS NOT NULL
-	AND m.Active=1
+    INSERT INTO @TempMeeting
+    SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,308,@TDLCatId
+    FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
+    WHERE m.HostNationID IS NULL
+    AND m.StartDate IS NOT NULL
+    AND m.StartDate IS NOT NULL
+    AND m.Active=1
 
-	INSERT INTO @TempMeeting
-	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,308,@TDLCatId
-	FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
-	WHERE m.HostNationID =8
-	AND m.StartDate IS NOT NULL
-	AND m.StartDate IS NOT NULL
-	AND M.Active=1
+    INSERT INTO @TempMeeting
+    SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,308,@TDLCatId
+    FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
+    WHERE m.HostNationID =8
+    AND m.StartDate IS NOT NULL
+    AND m.StartDate IS NOT NULL
+    AND M.Active=1
 
-	INSERT INTO @TempMeeting
-	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,107,@TDLCatId
-	FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
-	WHERE m.HostNationID =57
-	AND m.StartDate IS NOT NULL
-	AND m.StartDate IS NOT NULL
-	AND M.Active=1
+    INSERT INTO @TempMeeting
+    SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,107,@TDLCatId
+    FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
+    WHERE m.HostNationID =57
+    AND m.StartDate IS NOT NULL
+    AND m.StartDate IS NOT NULL
+    AND M.Active=1
 
-	INSERT INTO @TempMeeting
-	SELECT m.MeetingID,m.MeetingNumber,@DefaultDate,@DefaultDate,'',308,@TDLCatId
-	FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
-	WHERE m.HostNationID IS NULL
-	AND m.StartDate IS NULL
-	AND m.StartDate IS NULL
-	AND m.Active=1
+    INSERT INTO @TempMeeting
+    SELECT m.MeetingID,m.MeetingNumber,@DefaultDate,@DefaultDate,'',308,@TDLCatId
+    FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
+    WHERE m.HostNationID IS NULL
+    AND m.StartDate IS NULL
+    AND m.StartDate IS NULL
+    AND m.Active=1
 
-	SET IDENTITY_INSERT [cms].[dbo].[Meeting] ON;
-	INSERT INTO [cms].[dbo].[Meeting] ("Id","Number","Start","End","Location","HostId","GroupId","Status")
-	SELECT *,0 FROM @TempMeeting
-	SET IDENTITY_INSERT [cms].[dbo].[Meeting] OFF;
+    SET IDENTITY_INSERT [cms].[dbo].[Meeting] ON;
+    INSERT INTO [cms].[dbo].[Meeting] ("Id","Number","Start","End","Location","HostId","GroupId","Status")
+    SELECT *,0 FROM @TempMeeting
+    SET IDENTITY_INSERT [cms].[dbo].[Meeting] OFF;
 
-	UPDATE [cms].[dbo].[Meeting]
-	SET [Status] = 1
-	WHERE [Start] > GETDATE();
+    UPDATE [cms].[dbo].[Meeting]
+    SET [Status] = 1
+    WHERE [Start] > GETDATE();
 
-	INSERT INTO [cms].[dbo].[AgendaReleasabilities] (Archived, Meeting_Id, Releasability_Id)
-	SELECT 0, [Id], 1 FROM [cms].[dbo].[Meeting] WHERE [Status] = 1;
+    INSERT INTO [cms].[dbo].[AgendaReleasabilities] (Archived, Meeting_Id, Releasability_Id)
+    SELECT 0, [Id], 1 FROM [cms].[dbo].[Meeting] WHERE [Status] = 1;
 END
 --------------------------------------------------------------------------------------------------------------------------
 INSERT INTO @badMeetings
@@ -878,18 +878,18 @@ INSERT INTO @badMeetings VALUES (-1)
 DECLARE @CPGroups TABLE(CMDBId int, discriminator nvarchar(128),number int, active bit)
 
 INSERT INTO @CPGroups (CMDBId,discriminator,number,active)
-	SELECT ml.MultilinkID,'MultiDocumentGroup',ml.MultilinkNumber,ml.Active
-		FROM [DLWGCMDB].[dbo].[Multilink] ml
+    SELECT ml.MultilinkID,'MultiDocumentGroup',ml.MultilinkNumber,ml.Active
+        FROM [DLWGCMDB].[dbo].[Multilink] ml
 
 INSERT INTO @CPGroups(CMDBId,discriminator,number,active)
-	SELECT co.CompanionSetID,'CompanionSetChangeProposalGroup',co.CompanionSetNumber,co.Active
-		FROM [DLWGCMDB].[dbo].[CompanionSet] co
+    SELECT co.CompanionSetID,'CompanionSetChangeProposalGroup',co.CompanionSetNumber,co.Active
+        FROM [DLWGCMDB].[dbo].[CompanionSet] co
 
 Print 'Migrating ML and CO groups...'
 
 INSERT [cms].[dbo].[ChangeProposalGroup](Number,Group_Id,Discriminator,cmdbid,Archived)
 SELECT number,@TDLCatId,discriminator,CMDBId,~active
-	FROM @CPGroups
+    FROM @CPGroups
 
 DECLARE @CPGroupCount INT
  SELECT @CPGroupCount = count(*) from [cms].[dbo].[ChangeProposalGroup]
@@ -905,20 +905,20 @@ IF NOT EXISTS (SELECT * FROM [cms].[dbo].[ChangeProposal])
 BEGIN
 
 --Gather change proposals from CMDB
-	DECLARE @CMDBChangeProposals TABLE (FileName nvarchar(300),UploadedDate datetime,extension nvarchar(100),originator int, title nvarchar(500),classification int,releasbility int,meeting int,status int,
-		dlcpId int,revisionId int,longNumber nvarchar(100),revisionNumber int, acceptedDate datetime,dlcpNumber int,CoordinatedImplementationRequired bit,NatoEffectiveDate datetime,TargetEdition int,ConfigurationItem int,EditionIncorporatedIn int, multilinkgroup int,companionSet int)
-	INSERT INTO @CMDBChangeProposals (FileName,UploadedDate,extension,originator,title,classification,releasbility,meeting,status,dlcpId,revisionId,longNumber,revisionNumber,acceptedDate,dlcpNumber,CoordinatedImplementationRequired,NatoEffectiveDate,TargetEdition,ConfigurationItem,EditionIncorporatedIn,multilinkgroup,companionSet)
-	SELECT REVERSE(SUBSTRING(REVERSE(r.ElectronicDocument),
-						   CHARINDEX('.', REVERSE(r.ElectronicDocument)) + 1, 999)) as FileName,
-				r.SubmissionDate,
-				replace(reverse(left(reverse(r.ElectronicDocument),charindex('.',reverse(r.ElectronicDocument),-1))),'.','') as extension,
-				d.SponsoringNation,d.Title,r.SecurityClassificationID,r.DistributionCaveatID,r.SubmissionMeetingID,r.SubmissionStatusID,d.DLCPID,r.DLCPRevisionID,d.DLCPLongNumber,r.RevisionNumber,r.AcceptedDate,d.DLCPNumber,d.CoordinatedImplementationFlag,d.NatoEffectiveDate,d.TargetCIEdition,d.ConfigurationItemID,d.IncorporatedInCIEdition,ml.MultilinkID,co.CompanionSetID
-		FROM [DLWGCMDB].[dbo].[DLCP] d
-		LEFT JOIN [DLWGCMDB].[dbo].[DLCPRevision] r on d.DLCPID = r.DLCPID
-		LEFT JOIN [DLWGCMDB].[dbo].[MultilinkMembership] ml on d.DLCPID = ml.DLCPID
-		LEFT JOIN [DLWGCMDB].[dbo].[CompanionSetMembership] co on d.DLCPID = co.DLCPID
-		WHERE d.active = 1
-		AND r.Active = 1
+    DECLARE @CMDBChangeProposals TABLE (FileName nvarchar(300),UploadedDate datetime,extension nvarchar(100),originator int, title nvarchar(500),classification int,releasbility int,meeting int,status int,
+        dlcpId int,revisionId int,longNumber nvarchar(100),revisionNumber int, acceptedDate datetime,dlcpNumber int,CoordinatedImplementationRequired bit,NatoEffectiveDate datetime,TargetEdition int,ConfigurationItem int,EditionIncorporatedIn int, multilinkgroup int,companionSet int)
+    INSERT INTO @CMDBChangeProposals (FileName,UploadedDate,extension,originator,title,classification,releasbility,meeting,status,dlcpId,revisionId,longNumber,revisionNumber,acceptedDate,dlcpNumber,CoordinatedImplementationRequired,NatoEffectiveDate,TargetEdition,ConfigurationItem,EditionIncorporatedIn,multilinkgroup,companionSet)
+    SELECT REVERSE(SUBSTRING(REVERSE(r.ElectronicDocument),
+                           CHARINDEX('.', REVERSE(r.ElectronicDocument)) + 1, 999)) as FileName,
+                r.SubmissionDate,
+                replace(reverse(left(reverse(r.ElectronicDocument),charindex('.',reverse(r.ElectronicDocument),-1))),'.','') as extension,
+                d.SponsoringNation,d.Title,r.SecurityClassificationID,r.DistributionCaveatID,r.SubmissionMeetingID,r.SubmissionStatusID,d.DLCPID,r.DLCPRevisionID,d.DLCPLongNumber,r.RevisionNumber,r.AcceptedDate,d.DLCPNumber,d.CoordinatedImplementationFlag,d.NatoEffectiveDate,d.TargetCIEdition,d.ConfigurationItemID,d.IncorporatedInCIEdition,ml.MultilinkID,co.CompanionSetID
+        FROM [DLWGCMDB].[dbo].[DLCP] d
+        LEFT JOIN [DLWGCMDB].[dbo].[DLCPRevision] r on d.DLCPID = r.DLCPID
+        LEFT JOIN [DLWGCMDB].[dbo].[MultilinkMembership] ml on d.DLCPID = ml.DLCPID
+        LEFT JOIN [DLWGCMDB].[dbo].[CompanionSetMembership] co on d.DLCPID = co.DLCPID
+        WHERE d.active = 1
+        AND r.Active = 1
 
 DECLARE @CMDBCPCount int
 SELECT @CMDBCPCount= count(*)
@@ -934,47 +934,47 @@ Print cast(@CMDBCPCount as nvarchar(max)) + ' change proposals from CMDB to migr
 DELETE FROM @CMDBChangeProposals WHERE originator not in (SELECT oldNationId FROM @TempNationMatching)
 
 --clear up filenames to remove stringed nulls
-	UPDATE @CMDBChangeProposals
-		SET FileName =null,
-		extension = null
-		Where FileName = 'null'
+    UPDATE @CMDBChangeProposals
+        SET FileName =null,
+        extension = null
+        Where FileName = 'null'
 
 --Add to file
 
-	INSERT INTO [cms].[dbo].[File](Name,UploadedDate,[Type_Id],cmdbid,Archived)
-		SELECT cp.[FileName],cp.UploadedDate,t.id,cp.revisionId,0
-			FROM @CMDBChangeProposals cp
-			LEFT JOIN [cms].[dbo].[FileType] t on cp.extension = t.extension
-			WHERE cp.FileName is not null
-			AND t.id is not null
+    INSERT INTO [cms].[dbo].[File](Name,UploadedDate,[Type_Id],cmdbid,Archived)
+        SELECT cp.[FileName],cp.UploadedDate,t.id,cp.revisionId,0
+            FROM @CMDBChangeProposals cp
+            LEFT JOIN [cms].[dbo].[FileType] t on cp.extension = t.extension
+            WHERE cp.FileName is not null
+            AND t.id is not null
 
 
 
 --Add to Document
-	 INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived,DocumentNumberBase)
-		SELECT n.newNationId,
-			LTRIM(RTRIM(d.title)),
-			6,d.dlcpId,0,d.longNumber
-			FROM @CMDBChangeProposals d
-			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
-			LEFT JOIN [cms].[dbo].[ConfigurationItem] ci on d.ConfigurationItem = ci.Id
-			WHERE d.revisionNumber = 0
-			AND ci.id is not null
+     INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived,DocumentNumberBase)
+        SELECT n.newNationId,
+            LTRIM(RTRIM(d.title)),
+            6,d.dlcpId,0,d.longNumber
+            FROM @CMDBChangeProposals d
+            LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
+            LEFT JOIN [cms].[dbo].[ConfigurationItem] ci on d.ConfigurationItem = ci.Id
+            WHERE d.revisionNumber = 0
+            AND ci.id is not null
 
 --Add to Change Proposal
 
-		INSERT INTO [cms].[dbo].[ChangeProposal](id,Number,CoordinatedImplementationRequired,NatoEffectiveDate,TargetEdition_Id,ConfigurationItem_Id,EditionIncorporatedIn_Id,cmdbid,ChangeProposalGroup_Id)
-		SELECT db.Id, d.dlcpNumber,d.CoordinatedImplementationRequired,d.NatoEffectiveDate,d.TargetEdition,d.ConfigurationItem,d.EditionIncorporatedIn,db.cmdbid,
-			CASE WHEN ml.Id IS NOT NULL THEN ml.Id ELSE
-			CASE WHEN co.id	IS NOT NULL THEN co.Id ELSE NULL END END
-			FROM @CMDBChangeProposals d
-			LEFT JOIN [cms].[dbo].[Document] db on d.dlcpId = db.cmdbid
-			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
-			LEFT JOIN [cms].[dbo].[ConfigurationItem] ci on d.ConfigurationItem = ci.Id
-			LEFT JOIN [cms].[dbo].[ChangeProposalGroup] ml on d.multilinkgroup = ml.cmdbId
-			LEFT JOIN [cms].[dbo].[ChangeProposalGroup] co on d.companionSet = co.cmdbid
-			WHERE d.revisionNumber = 0
-			AND ci.id is not null
+        INSERT INTO [cms].[dbo].[ChangeProposal](id,Number,CoordinatedImplementationRequired,NatoEffectiveDate,TargetEdition_Id,ConfigurationItem_Id,EditionIncorporatedIn_Id,cmdbid,ChangeProposalGroup_Id)
+        SELECT db.Id, d.dlcpNumber,d.CoordinatedImplementationRequired,d.NatoEffectiveDate,d.TargetEdition,d.ConfigurationItem,d.EditionIncorporatedIn,db.cmdbid,
+            CASE WHEN ml.Id IS NOT NULL THEN ml.Id ELSE
+            CASE WHEN co.id    IS NOT NULL THEN co.Id ELSE NULL END END
+            FROM @CMDBChangeProposals d
+            LEFT JOIN [cms].[dbo].[Document] db on d.dlcpId = db.cmdbid
+            LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
+            LEFT JOIN [cms].[dbo].[ConfigurationItem] ci on d.ConfigurationItem = ci.Id
+            LEFT JOIN [cms].[dbo].[ChangeProposalGroup] ml on d.multilinkgroup = ml.cmdbId
+            LEFT JOIN [cms].[dbo].[ChangeProposalGroup] co on d.companionSet = co.cmdbid
+            WHERE d.revisionNumber = 0
+            AND ci.id is not null
 
 DECLARE @CMSCPCount INT
 
@@ -986,29 +986,29 @@ Print cast(@CMSCPCount as nvarchar(max)) + ' change proposals migrated'
 --Add to Revision
 
    INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],ApprovedDate)
-		SELECT
-			CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
-			CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
-			d.revisionNumber,d.meeting
-			,nd.id
-			,f.Id,s.NewStatusId
-			,CASE WHEN d.acceptedDate is null THEN d.UploadedDate ELSE d.acceptedDate END
-			FROM @CMDBChangeProposals d
-			LEFT JOIN @ReleasabilityMatcher rm on d.releasbility = rm.OldReleasabilityId
-			LEFT JOIN @ClassificationMatcher cm on d.classification = cm.OldClassificationId
-			LEFT JOIN [cms].[dbo].[Document] nd on d.dlcpId = nd.cmdbid
-			LEFT JOIN [cms].[dbo].[File] f on d.revisionId= f.cmdbid
-			LEFT JOIN [cms].[dbo].[ConfigurationItem] ci on d.ConfigurationItem = ci.Id
-			LEFT JOIN [cms].[dbo].[Meeting] m on d.meeting = m.Id
-			LEFT JOIN @FileStatusMatcher s on d.status = s.OldStatusId
-			WHERE ci.id is not null
-			AND m.Id is not null
+        SELECT
+            CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
+            CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
+            d.revisionNumber,d.meeting
+            ,nd.id
+            ,f.Id,s.NewStatusId
+            ,CASE WHEN d.acceptedDate is null THEN d.UploadedDate ELSE d.acceptedDate END
+            FROM @CMDBChangeProposals d
+            LEFT JOIN @ReleasabilityMatcher rm on d.releasbility = rm.OldReleasabilityId
+            LEFT JOIN @ClassificationMatcher cm on d.classification = cm.OldClassificationId
+            LEFT JOIN [cms].[dbo].[Document] nd on d.dlcpId = nd.cmdbid
+            LEFT JOIN [cms].[dbo].[File] f on d.revisionId= f.cmdbid
+            LEFT JOIN [cms].[dbo].[ConfigurationItem] ci on d.ConfigurationItem = ci.Id
+            LEFT JOIN [cms].[dbo].[Meeting] m on d.meeting = m.Id
+            LEFT JOIN @FileStatusMatcher s on d.status = s.OldStatusId
+            WHERE ci.id is not null
+            AND m.Id is not null
 
-	--Clean migration columns to prevent id collisions corrupting data
-	UPDATE [cms].[dbo].[File]
-		SET cmdbid = null
-	UPDATE [cms].[dbo].[Document]
-		SET cmdbid = null
+    --Clean migration columns to prevent id collisions corrupting data
+    UPDATE [cms].[dbo].[File]
+        SET cmdbid = null
+    UPDATE [cms].[dbo].[Document]
+        SET cmdbid = null
 
 
 END
@@ -1016,86 +1016,86 @@ END
 ---- migrate the movement history data -------------------------------------------------------------------------------------
 IF NOT EXISTS (SELECT Id FROM [cms].[dbo].[Movement])
 BEGIN
-	INSERT INTO [cms].[dbo].[Movement](ChangeProposal_Id,Section_Id,MovedTime,Meeting_Id,Archived)
-		SELECT cp.Id,m.SectionID,m.MovementDate,m.MeetingID,0
-		FROM [DLWGCMDB].[dbo].[DLCPMovement] m
-			LEFT JOIN [CMS].[dbo].[ChangeProposal] cp on m.DLCPID = cp.cmdbid
-			WHERE m.Active = 1
-			AND m.MeetingID IN (SELECT Id FROM [cms].[dbo].[Meeting])
-			AND m.DLCPID IN (SELECT cmdbid FROM [cms].[dbo].[ChangeProposal])
+    INSERT INTO [cms].[dbo].[Movement](ChangeProposal_Id,Section_Id,MovedTime,Meeting_Id,Archived)
+        SELECT cp.Id,m.SectionID,m.MovementDate,m.MeetingID,0
+        FROM [DLWGCMDB].[dbo].[DLCPMovement] m
+            LEFT JOIN [CMS].[dbo].[ChangeProposal] cp on m.DLCPID = cp.cmdbid
+            WHERE m.Active = 1
+            AND m.MeetingID IN (SELECT Id FROM [cms].[dbo].[Meeting])
+            AND m.DLCPID IN (SELECT cmdbid FROM [cms].[dbo].[ChangeProposal])
 END
 ----------------------------------------------------------------------------------------------------------------------------
 ---- migrate Voting Periods for meetings------------------------------------------------------------------------------------
 --IF NOT EXISTS (SELECT * FROM [cms].[dbo].[VotingPeriod])
 --BEGIN
---	SET @MeetingId = 7119
---	DECLARE @BeginDate datetime
---	DECLARE @EndDate datetime
---	DECLARE @MaxMeeting int
---	DECLARE @PeriodID int
---	SET @MaxMeeting = (SELECT TOP 1 MeetingID FROM [DLWGCMDB].[dbo].[DLWGMeeting] ORDER BY MeetingID DESC)
---	SET	@PeriodID = 1
---	WHILE (@MeetingId < @MaxMeeting)
---	BEGIN
---		SET @BeginDate=(SELECT m.EndDate FROM [DLWGCMDB].[dbo].[DLWGMeeting] m WHERE m.MeetingID = (@MeetingId))
---		SET @EndDate=(SELECT m.StartDate FROM [DLWGCMDB].[dbo].[DLWGMeeting] m WHERE m.MeetingID = @MeetingId+1)
+--    SET @MeetingId = 7119
+--    DECLARE @BeginDate datetime
+--    DECLARE @EndDate datetime
+--    DECLARE @MaxMeeting int
+--    DECLARE @PeriodID int
+--    SET @MaxMeeting = (SELECT TOP 1 MeetingID FROM [DLWGCMDB].[dbo].[DLWGMeeting] ORDER BY MeetingID DESC)
+--    SET    @PeriodID = 1
+--    WHILE (@MeetingId < @MaxMeeting)
+--    BEGIN
+--        SET @BeginDate=(SELECT m.EndDate FROM [DLWGCMDB].[dbo].[DLWGMeeting] m WHERE m.MeetingID = (@MeetingId))
+--        SET @EndDate=(SELECT m.StartDate FROM [DLWGCMDB].[dbo].[DLWGMeeting] m WHERE m.MeetingID = @MeetingId+1)
 
---		INSERT INTO @TempVotingPeriod ("StartDate","EndDate","MeetingId","docId","periodId","DLCPVotingPeriodID")
---		SELECT vp.StartDate, vp.EndDate, (@MeetingId+1),rh.Id,@PeriodID,vp.DLCPVotingPeriodID
---		FROM [DLWGCMDB].[dbo].[VotingPeriod] vp
---		JOIN [DLWGCMDB].[dbo].[DLCPRevision] r
---		ON vp.DLCPRevisionID = r.DLCPRevisionID
---		join [cms].[dbo].[Revision] rh on (rh.RevisionNumber=r.RevisionNumber AND rh.DocumentId=r.DLCPID)
---		WHERE vp.StartDate >= @BeginDate
---		AND vp.EndDate <= @EndDate
---		AND vp.DLCPVotingPeriodID IN (SELECT ov.VotingPeriodID FROM [DLWGVoting].[dbo].[OnlineVoting] ov)
+--        INSERT INTO @TempVotingPeriod ("StartDate","EndDate","MeetingId","docId","periodId","DLCPVotingPeriodID")
+--        SELECT vp.StartDate, vp.EndDate, (@MeetingId+1),rh.Id,@PeriodID,vp.DLCPVotingPeriodID
+--        FROM [DLWGCMDB].[dbo].[VotingPeriod] vp
+--        JOIN [DLWGCMDB].[dbo].[DLCPRevision] r
+--        ON vp.DLCPRevisionID = r.DLCPRevisionID
+--        join [cms].[dbo].[Revision] rh on (rh.RevisionNumber=r.RevisionNumber AND rh.DocumentId=r.DLCPID)
+--        WHERE vp.StartDate >= @BeginDate
+--        AND vp.EndDate <= @EndDate
+--        AND vp.DLCPVotingPeriodID IN (SELECT ov.VotingPeriodID FROM [DLWGVoting].[dbo].[OnlineVoting] ov)
 
---		IF EXISTS (SELECT * FROM @TempVotingPeriod)
---		BEGIN
---			SET IDENTITY_INSERT [cms].[dbo].[VotingPeriod] ON
---			ALTER TABLE [cms].[dbo].[VotingPeriod] NOCHECK CONSTRAINT [FK_dbo.VotingPeriod_dbo.Meeting_MeetingId]
---			INSERT INTO [cms].[dbo].[VotingPeriod] ("Id","PeriodStart","PeriodEnd","MeetingId","Active","Archived")
---			SELECT @PeriodID, @BeginDate,@EndDate,@MeetingId+1,0,0
---			ALTER TABLE [cms].[dbo].[VotingPeriod] CHECK CONSTRAINT [FK_dbo.VotingPeriod_dbo.Meeting_MeetingId]
---			SET IDENTITY_INSERT [cms].[dbo].[VotingPeriod] OFF
+--        IF EXISTS (SELECT * FROM @TempVotingPeriod)
+--        BEGIN
+--            SET IDENTITY_INSERT [cms].[dbo].[VotingPeriod] ON
+--            ALTER TABLE [cms].[dbo].[VotingPeriod] NOCHECK CONSTRAINT [FK_dbo.VotingPeriod_dbo.Meeting_MeetingId]
+--            INSERT INTO [cms].[dbo].[VotingPeriod] ("Id","PeriodStart","PeriodEnd","MeetingId","Active","Archived")
+--            SELECT @PeriodID, @BeginDate,@EndDate,@MeetingId+1,0,0
+--            ALTER TABLE [cms].[dbo].[VotingPeriod] CHECK CONSTRAINT [FK_dbo.VotingPeriod_dbo.Meeting_MeetingId]
+--            SET IDENTITY_INSERT [cms].[dbo].[VotingPeriod] OFF
 
---			INSERT INTO [cms].[dbo].[DocumentVotingLink] ("RevisionId","VotingPeriodId","VotingStarted","VotingEnded","Archived")
---			SELECT tvp.docId,tvp.periodId,tvp.StartDate,tvp.EndDate,0
---			FROM @TempVotingPeriod tvp
---			WHERE tvp.docId IS NOT NULL
+--            INSERT INTO [cms].[dbo].[DocumentVotingLink] ("RevisionId","VotingPeriodId","VotingStarted","VotingEnded","Archived")
+--            SELECT tvp.docId,tvp.periodId,tvp.StartDate,tvp.EndDate,0
+--            FROM @TempVotingPeriod tvp
+--            WHERE tvp.docId IS NOT NULL
 
---			INSERT INTO @VotingHistoryLink ("DLCPVotingPeriodID","PeriodId")
---			SELECT tvp.DLCPVotingPeriodID,@PeriodID
---			FROM @TempVotingPeriod tvp
---		END
+--            INSERT INTO @VotingHistoryLink ("DLCPVotingPeriodID","PeriodId")
+--            SELECT tvp.DLCPVotingPeriodID,@PeriodID
+--            FROM @TempVotingPeriod tvp
+--        END
 
---		SET @MeetingId = @MeetingId + 1
---		SET @PeriodID = @PeriodID + 1
---		DELETE FROM @TempVotingPeriod
---	END
+--        SET @MeetingId = @MeetingId + 1
+--        SET @PeriodID = @PeriodID + 1
+--        DELETE FROM @TempVotingPeriod
+--    END
 
---	INSERT INTO @TempVotingHistory ("movementId","nationId","voteDate","DocVotingId","archived")
---	SELECT ov.SectionID, tnm.newNationId,ov.VoteTime, dl.Id,0
---	FROM [DLWGVoting].[dbo].[OnlineVoting] ov
---	JOIN @TempNationMatching tnm
---	ON ov.NationID = tnm.oldNationId
---	JOIN [DLWGCMDB].[dbo].[VotingPeriod] vp
---	ON ov.VotingPeriodID = vp.DLCPVotingPeriodID
---	JOIN [DLWGCMDB].[dbo].[DLCPRevision] r
---	ON vp.DLCPRevisionID = r.DLCPRevisionID
---	JOIN @VotingHistoryLink vhl
---	ON vhl.DLCPVotingPeriodID=ov.DLCPVotingID
---	JOIN [cms].[dbo].[Revision] rh ON r.DLCPID = rh.DocumentId
---	JOIN [cms].[dbo].[DocumentVotingLink] dl
---	ON rh.Id=dl.RevisionId
---	JOIN [cms].[dbo].[VotingPeriod] nvp ON dl.VotingPeriodId=nvp.Id
---	WHERE rh.RevisionNumber=r.RevisionNumber  AND rh.DocumentId=r.DLCPID AND nvp.Id =vhl.PeriodId
+--    INSERT INTO @TempVotingHistory ("movementId","nationId","voteDate","DocVotingId","archived")
+--    SELECT ov.SectionID, tnm.newNationId,ov.VoteTime, dl.Id,0
+--    FROM [DLWGVoting].[dbo].[OnlineVoting] ov
+--    JOIN @TempNationMatching tnm
+--    ON ov.NationID = tnm.oldNationId
+--    JOIN [DLWGCMDB].[dbo].[VotingPeriod] vp
+--    ON ov.VotingPeriodID = vp.DLCPVotingPeriodID
+--    JOIN [DLWGCMDB].[dbo].[DLCPRevision] r
+--    ON vp.DLCPRevisionID = r.DLCPRevisionID
+--    JOIN @VotingHistoryLink vhl
+--    ON vhl.DLCPVotingPeriodID=ov.DLCPVotingID
+--    JOIN [cms].[dbo].[Revision] rh ON r.DLCPID = rh.DocumentId
+--    JOIN [cms].[dbo].[DocumentVotingLink] dl
+--    ON rh.Id=dl.RevisionId
+--    JOIN [cms].[dbo].[VotingPeriod] nvp ON dl.VotingPeriodId=nvp.Id
+--    WHERE rh.RevisionNumber=r.RevisionNumber  AND rh.DocumentId=r.DLCPID AND nvp.Id =vhl.PeriodId
 
 
---	INSERT INTO [cms].[dbo].[VotingHistory] ("DocumentVotingId","NationId","MovementId","VoteDate","Archived")
---	SELECT * FROM @TempVotingHistory
+--    INSERT INTO [cms].[dbo].[VotingHistory] ("DocumentVotingId","NationId","MovementId","VoteDate","Archived")
+--    SELECT * FROM @TempVotingHistory
 
---	UPDATE [cms].[dbo].[VotingPeriod] SET MeetingId=7126 WHERE MeetingId=7123
+--    UPDATE [cms].[dbo].[VotingPeriod] SET MeetingId=7126 WHERE MeetingId=7123
 
 --END
 
@@ -1104,89 +1104,89 @@ END
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[CommentSheet]) AND EXISTS  (SELECT * FROM [cms].[dbo].[ChangeProposal])
 BEGIN
 
-	DECLARE @CommentSheets TABLE (FileName nvarchar(300),UploadedDate datetime,extension nvarchar(100),originator int, title nvarchar(500),type nvarchar(50),classification int,releasbility int,meeting int,status int,id int,cpId int,mlId int,acceptedDate datetime)
-		INSERT INTO @CommentSheets (FileName,UploadedDate,extension,originator,classification,releasbility,meeting,status,id,cpId,mlId,acceptedDate)
-	SELECT DISTINCT REVERSE(SUBSTRING(REVERSE(cs.ElectronicDocument),
-						   CHARINDEX('.', REVERSE(cs.ElectronicDocument)) + 1, 999)) as FileName,
-				cs.DateCreated,
-				replace(reverse(left(reverse(cs.ElectronicDocument),charindex('.',reverse(cs.ElectronicDocument),-1))),'.','') as extension,
-				cs.OriginatingNationID,cs.SecurityClassification,cs.DistributionCaveat,cs.MeetingID,cs.SubmissionStatusID,cs.DLCPCommentSheetID,cs.DLCPID,ml.MultilinkID,cs.AcceptedDate
-		FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
-		LEFT JOIN [DLWGCMDB].[dbo].[DLCP] d on cs.DLCPID = d.DLCPID
-		LEFT JOIN [DLWGCMDB].[dbo].[MLCommentSheet] ml on cs.DLCPCommentSheetID = ml.DLCPCommentSheetID
-		WHERE cs.Active = 1
-		AND d.Active = 1
+    DECLARE @CommentSheets TABLE (FileName nvarchar(300),UploadedDate datetime,extension nvarchar(100),originator int, title nvarchar(500),type nvarchar(50),classification int,releasbility int,meeting int,status int,id int,cpId int,mlId int,acceptedDate datetime)
+        INSERT INTO @CommentSheets (FileName,UploadedDate,extension,originator,classification,releasbility,meeting,status,id,cpId,mlId,acceptedDate)
+    SELECT DISTINCT REVERSE(SUBSTRING(REVERSE(cs.ElectronicDocument),
+                           CHARINDEX('.', REVERSE(cs.ElectronicDocument)) + 1, 999)) as FileName,
+                cs.DateCreated,
+                replace(reverse(left(reverse(cs.ElectronicDocument),charindex('.',reverse(cs.ElectronicDocument),-1))),'.','') as extension,
+                cs.OriginatingNationID,cs.SecurityClassification,cs.DistributionCaveat,cs.MeetingID,cs.SubmissionStatusID,cs.DLCPCommentSheetID,cs.DLCPID,ml.MultilinkID,cs.AcceptedDate
+        FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
+        LEFT JOIN [DLWGCMDB].[dbo].[DLCP] d on cs.DLCPID = d.DLCPID
+        LEFT JOIN [DLWGCMDB].[dbo].[MLCommentSheet] ml on cs.DLCPCommentSheetID = ml.DLCPCommentSheetID
+        WHERE cs.Active = 1
+        AND d.Active = 1
 
-		update @CommentSheets set
-		filename = CASE WHEN charindex('\',filename) >0 THEN
-					REVERSE(SUBSTRING(REVERSE(Filename),0,CHARINDEX('\',REVERSE(filename))))
-					ELSE Filename
-					END,
-		acceptedDate = CASE WHEN acceptedDate is null THEN CAST('1901-01-01 00:00:00.000' as datetime) ELSE acceptedDate END,
-		UploadedDate = CASE WHEN UploadedDate is null THEN CAST('1901-01-01 00:00:00.000' as datetime) ELSE UploadedDate END
+        update @CommentSheets set
+        filename = CASE WHEN charindex('\',filename) >0 THEN
+                    REVERSE(SUBSTRING(REVERSE(Filename),0,CHARINDEX('\',REVERSE(filename))))
+                    ELSE Filename
+                    END,
+        acceptedDate = CASE WHEN acceptedDate is null THEN CAST('1901-01-01 00:00:00.000' as datetime) ELSE acceptedDate END,
+        UploadedDate = CASE WHEN UploadedDate is null THEN CAST('1901-01-01 00:00:00.000' as datetime) ELSE UploadedDate END
 
-		DECLARE @cmdbcsCount int
-		SELECT @cmdbcsCount = count(*) from @CommentSheets
-		Print cast(@cmdbcsCount as nvarchar(max))+ ' comment sheets to migrate from CMDB...'
+        DECLARE @cmdbcsCount int
+        SELECT @cmdbcsCount = count(*) from @CommentSheets
+        Print cast(@cmdbcsCount as nvarchar(max))+ ' comment sheets to migrate from CMDB...'
 
-	DELETE FROM @CommentSheets WHERE originator not in (SELECT oldNationId FROM @TempNationMatching)
+    DELETE FROM @CommentSheets WHERE originator not in (SELECT oldNationId FROM @TempNationMatching)
 
-	--Insert Files
-	INSERT INTO [cms].[dbo].[File](Name,UploadedDate,[Type_Id],cmdbid,Archived)
-		SELECT d.[FileName],d.UploadedDate,t.Id,d.id,0
-			FROM @CommentSheets d
-			LEFT JOIN [cms].[dbo].[FileType] t on d.extension = t.extension
-			WHERE d.FileName != ''
-			AND t.id is not null
-
-
-	--A document
-	 INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived,DocumentNumberBase)
-		SELECT n.newNationId,
-			LTRIM(RTRIM(d.FileName)),
-			7,d.id,0,LTRIM(RTRIM(d.FileName))
-			FROM @CommentSheets d
-			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
-
-	--Insert CommentSheet
-	INSERT INTO [cms].[dbo].[CommentSheet](id,ChangeProposal_Id,ChangeProposalGroupBase_Id)
-		SELECT d.id,
-				CASE WHEN cs.mlId is null THEN cp.Id ELSE NULL END,
-				cg.Id
-			FROM @CommentSheets cs
-			LEFT JOIN [cms].[dbo].[Document] d on cs.id = d.cmdbid
-			LEFT JOIN [cms].[dbo].[ChangeProposal] cp on cs.cpId = cp.cmdbid
-			LEFT JOIN [cms].[dbo].[ChangeProposalGroup] cg on cs.mlId = cg.cmdbid
+    --Insert Files
+    INSERT INTO [cms].[dbo].[File](Name,UploadedDate,[Type_Id],cmdbid,Archived)
+        SELECT d.[FileName],d.UploadedDate,t.Id,d.id,0
+            FROM @CommentSheets d
+            LEFT JOIN [cms].[dbo].[FileType] t on d.extension = t.extension
+            WHERE d.FileName != ''
+            AND t.id is not null
 
 
-	DECLARE @commentSheetMigratedCount INT
-	SELECT @commentSheetMigratedCount = count(*) FROM [cms].[dbo].[CommentSheet]
-	Print cast(@commentSheetMigratedCount as nvarchar(max)) + ' comment sheets migrated'
+    --A document
+     INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived,DocumentNumberBase)
+        SELECT n.newNationId,
+            LTRIM(RTRIM(d.FileName)),
+            7,d.id,0,LTRIM(RTRIM(d.FileName))
+            FROM @CommentSheets d
+            LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
 
-	--Insert Revision
-
-	INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],ApprovedDate)
-		SELECT
-			CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
-			CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
-			0,d.meeting
-			,nd.id
-			,f.Id
-			,s.NewStatusId
-			,d.UploadedDate
-			FROM @CommentSheets d
-			LEFT JOIN @ReleasabilityMatcher rm on d.releasbility = rm.OldReleasabilityId
-			LEFT JOIN @ClassificationMatcher cm on d.classification = cm.OldClassificationId
-			LEFT JOIN [cms].[dbo].[Document] nd on d.id = nd.cmdbid
-			LEFT JOIN [cms].[dbo].[File] f on d.id = f.cmdbid
-			LEFT JOIN @FileStatusMatcher s on d.status = s.OldStatusId
+    --Insert CommentSheet
+    INSERT INTO [cms].[dbo].[CommentSheet](id,ChangeProposal_Id,ChangeProposalGroupBase_Id)
+        SELECT d.id,
+                CASE WHEN cs.mlId is null THEN cp.Id ELSE NULL END,
+                cg.Id
+            FROM @CommentSheets cs
+            LEFT JOIN [cms].[dbo].[Document] d on cs.id = d.cmdbid
+            LEFT JOIN [cms].[dbo].[ChangeProposal] cp on cs.cpId = cp.cmdbid
+            LEFT JOIN [cms].[dbo].[ChangeProposalGroup] cg on cs.mlId = cg.cmdbid
 
 
-	--clean migration columns to prevent collisisons
-	UPDATE [cms].[dbo].[document]
-		SET cmdbid = null
-	UPDATE [cms].[dbo].[file]
-		SET cmdbid = null
+    DECLARE @commentSheetMigratedCount INT
+    SELECT @commentSheetMigratedCount = count(*) FROM [cms].[dbo].[CommentSheet]
+    Print cast(@commentSheetMigratedCount as nvarchar(max)) + ' comment sheets migrated'
+
+    --Insert Revision
+
+    INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],ApprovedDate)
+        SELECT
+            CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
+            CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
+            0,d.meeting
+            ,nd.id
+            ,f.Id
+            ,s.NewStatusId
+            ,d.UploadedDate
+            FROM @CommentSheets d
+            LEFT JOIN @ReleasabilityMatcher rm on d.releasbility = rm.OldReleasabilityId
+            LEFT JOIN @ClassificationMatcher cm on d.classification = cm.OldClassificationId
+            LEFT JOIN [cms].[dbo].[Document] nd on d.id = nd.cmdbid
+            LEFT JOIN [cms].[dbo].[File] f on d.id = f.cmdbid
+            LEFT JOIN @FileStatusMatcher s on d.status = s.OldStatusId
+
+
+    --clean migration columns to prevent collisisons
+    UPDATE [cms].[dbo].[document]
+        SET cmdbid = null
+    UPDATE [cms].[dbo].[file]
+        SET cmdbid = null
 
 
 END
@@ -1197,87 +1197,87 @@ END
 -- Migrate Papers, Documents and Presentation----------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].Paper)
 BEGIN
-	--Gather documents from CMDB
-	DECLARE @CMDBDocuments TABLE (FileName nvarchar(300),UploadedDate datetime,extension nvarchar(100),originator int, title nvarchar(500),type nvarchar(50),classification int,releasbility int,meeting int,status int,id int)
-	INSERT INTO @CMDBDocuments (FileName,UploadedDate,extension,originator,title,type,classification,releasbility,meeting,status,id)
-	SELECT REVERSE(SUBSTRING(REVERSE(FileName),
-						   CHARINDEX('.', REVERSE(FileName)) + 1, 999)) as FileName,
-				d.DateCreated,
-				replace(reverse(left(reverse(Filename),charindex('.',reverse(Filename),-1))),'.','') as extension,
-				d.SubmittingNation,d.DocumentTitle,d.DocumentType,d.SecurityClassificationID,d.ReleasabilityID,d.MeetingID,d.SubmissionStatusID,d.DocumentID
-		FROM [DLWGCMDB].[dbo].[Document] d
-		WHERE active = 1
+    --Gather documents from CMDB
+    DECLARE @CMDBDocuments TABLE (FileName nvarchar(300),UploadedDate datetime,extension nvarchar(100),originator int, title nvarchar(500),type nvarchar(50),classification int,releasbility int,meeting int,status int,id int)
+    INSERT INTO @CMDBDocuments (FileName,UploadedDate,extension,originator,title,type,classification,releasbility,meeting,status,id)
+    SELECT REVERSE(SUBSTRING(REVERSE(FileName),
+                           CHARINDEX('.', REVERSE(FileName)) + 1, 999)) as FileName,
+                d.DateCreated,
+                replace(reverse(left(reverse(Filename),charindex('.',reverse(Filename),-1))),'.','') as extension,
+                d.SubmittingNation,d.DocumentTitle,d.DocumentType,d.SecurityClassificationID,d.ReleasabilityID,d.MeetingID,d.SubmissionStatusID,d.DocumentID
+        FROM [DLWGCMDB].[dbo].[Document] d
+        WHERE active = 1
 
-		update @cmdbdocuments set
-		filename = CASE WHEN charindex('\',filename) >0 THEN
-					REVERSE(SUBSTRING(REVERSE(Filename),0,CHARINDEX('\',REVERSE(filename))))
-					ELSE Filename
-					END
+        update @cmdbdocuments set
+        filename = CASE WHEN charindex('\',filename) >0 THEN
+                    REVERSE(SUBSTRING(REVERSE(Filename),0,CHARINDEX('\',REVERSE(filename))))
+                    ELSE Filename
+                    END
 
-	DECLARE @cmdbDocumentCount INT
-		SELECT @cmdbDocumentCount = count(*) FROM @CMDBDocuments
+    DECLARE @cmdbDocumentCount INT
+        SELECT @cmdbDocumentCount = count(*) FROM @CMDBDocuments
 
-		print cast(@cmdbDocumentCount as nvarchar(max)) + ' papers to insert from the CMDB...'
+        print cast(@cmdbDocumentCount as nvarchar(max)) + ' papers to insert from the CMDB...'
 
-		--ensure documents where an originator match hasn't been found is not added to cms
-	DELETE FROM @CMDBDocuments WHERE originator not in (SELECT oldNationId FROM @TempNationMatching)
-	--Insert into file
+        --ensure documents where an originator match hasn't been found is not added to cms
+    DELETE FROM @CMDBDocuments WHERE originator not in (SELECT oldNationId FROM @TempNationMatching)
+    --Insert into file
 
-	INSERT INTO [cms].[dbo].[File](Name,UploadedDate,[Type_Id],cmdbid,Archived)
-		SELECT d.[FileName],d.UploadedDate,t.Id,d.id,0
-			FROM @CMDBDocuments d
-			LEFT JOIN [cms].[dbo].[FileType] t on d.extension = t.extension
-			WHERE d.FileName != ''
-			AND t.id is not null
+    INSERT INTO [cms].[dbo].[File](Name,UploadedDate,[Type_Id],cmdbid,Archived)
+        SELECT d.[FileName],d.UploadedDate,t.Id,d.id,0
+            FROM @CMDBDocuments d
+            LEFT JOIN [cms].[dbo].[FileType] t on d.extension = t.extension
+            WHERE d.FileName != ''
+            AND t.id is not null
 
 
-	--A document
+    --A document
 
-	 INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived,DocumentNumberBase)
-		SELECT n.newNationId,
-			LTRIM(RTRIM(d.title)),
-			t.Id,d.id,0,LTRIM(RTRIM(d.title))
-			FROM @CMDBDocuments d
-			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
-			LEFT JOIN [cms].[dbo].[DocumentType] t on d.type = t.Name
+     INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived,DocumentNumberBase)
+        SELECT n.newNationId,
+            LTRIM(RTRIM(d.title)),
+            t.Id,d.id,0,LTRIM(RTRIM(d.title))
+            FROM @CMDBDocuments d
+            LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
+            LEFT JOIN [cms].[dbo].[DocumentType] t on d.type = t.Name
 
-	--A paper
+    --A paper
 
-	INSERT INTO [cms].[dbo].[Paper](Id)
-		SELECT nd.id
-			FROM @CMDBDocuments d
-			LEFT JOIN [cms].[dbo].[Document] nd on d.id = nd.cmdbid
+    INSERT INTO [cms].[dbo].[Paper](Id)
+        SELECT nd.id
+            FROM @CMDBDocuments d
+            LEFT JOIN [cms].[dbo].[Document] nd on d.id = nd.cmdbid
 
-	DECLARE @cmsDocumentCount INT
-	SELECT @cmsDocumentCount = count(*) from [cms].[dbo].[Paper]
+    DECLARE @cmsDocumentCount INT
+    SELECT @cmsDocumentCount = count(*) from [cms].[dbo].[Paper]
 
-	PRINT cast(@cmsDocumentCount as nvarchar(max)) + ' papers migrated into CMS'
+    PRINT cast(@cmsDocumentCount as nvarchar(max)) + ' papers migrated into CMS'
 
 
 -- A revision
    INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],ApprovedDate)
-		SELECT
-			CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
-			CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
-			0,d.meeting
-			,nd.id
-			,f.Id,
-			s.NewStatusId,
-			CASE WHEN s.NewStatusId = 0 OR s.NewStatusId = 1 THEN NULL ELSE d.UploadedDate END
-			FROM @CMDBDocuments d
-			LEFT JOIN @ReleasabilityMatcher rm on d.releasbility = rm.OldReleasabilityId
-			LEFT JOIN @ClassificationMatcher cm on d.classification = cm.OldClassificationId
-			LEFT JOIN [cms].[dbo].[Document] nd on d.id = nd.cmdbid
-			LEFT JOIN [cms].[dbo].[File] f on d.id = f.cmdbid
-			LEFT JOIN @FileStatusMatcher s on d.status = s.OldStatusId
+        SELECT
+            CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
+            CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
+            0,d.meeting
+            ,nd.id
+            ,f.Id,
+            s.NewStatusId,
+            CASE WHEN s.NewStatusId = 0 OR s.NewStatusId = 1 THEN NULL ELSE d.UploadedDate END
+            FROM @CMDBDocuments d
+            LEFT JOIN @ReleasabilityMatcher rm on d.releasbility = rm.OldReleasabilityId
+            LEFT JOIN @ClassificationMatcher cm on d.classification = cm.OldClassificationId
+            LEFT JOIN [cms].[dbo].[Document] nd on d.id = nd.cmdbid
+            LEFT JOIN [cms].[dbo].[File] f on d.id = f.cmdbid
+            LEFT JOIN @FileStatusMatcher s on d.status = s.OldStatusId
 
 
 
-	--clean migration columns to prevent collisisons
-	UPDATE [cms].[dbo].[document]
-		SET cmdbid = null
-	UPDATE [cms].[dbo].[file]
-		SET cmdbid = null
+    --clean migration columns to prevent collisisons
+    UPDATE [cms].[dbo].[document]
+        SET cmdbid = null
+    UPDATE [cms].[dbo].[file]
+        SET cmdbid = null
 END
 
 END TRY
@@ -1290,18 +1290,18 @@ END CATCH
 Print 'Removing temporary migration columns...'
 
 ALTER TABLE [cms].[dbo].[File]
-	DROP COLUMN cmdbId
+    DROP COLUMN cmdbId
 
 ALTER TABLE [cms].[dbo].[Document]
-	DROP COLUMN cmdbId
+    DROP COLUMN cmdbId
 
 ALTER TABLE [cms].[dbo].[ChangeProposalGroup]
-	DROP COLUMN cmdbid
+    DROP COLUMN cmdbid
 
 ALTER TABLE [cms].[dbo].[ChangeProposal]
-	DROP COLUMN cmdbid
+    DROP COLUMN cmdbid
 
 ALTER TABLE [cms].[dbo].[Revision]
-	DROP COLUMN cmdbid
+    DROP COLUMN cmdbid
 SET NOCOUNT OFF
 Print 'Migration completed'

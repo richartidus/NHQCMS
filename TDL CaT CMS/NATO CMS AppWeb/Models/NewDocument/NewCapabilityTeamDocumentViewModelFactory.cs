@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// Capability team the document originates from
         /// </summary>
-        public CapabilityTeam CapabilityTeam { get; set; }
+        public Group CapabilityTeam { get; set; }
 
         /// <summary>
         /// Factory that builds a new capability team document view model

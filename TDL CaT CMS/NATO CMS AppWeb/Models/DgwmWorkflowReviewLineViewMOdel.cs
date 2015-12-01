@@ -45,9 +45,25 @@ namespace Nato.Cms.App.Web.Models
         public SelectList Reviewers { get; set; }
 
         /// <summary>
+        /// A select list of the director user
+        /// </summary>
+        public SelectList Director { get; set; }
+
+        /// <summary>
+        /// A select list of the deputy director user
+        /// </summary>
+        public SelectList DeputyDirector { get; set; }
+
+        /// <summary>
+        /// A select list of the national co vice chairman
+        /// </summary>
+        public SelectList NationalCoViceChairman { get; set; }
+
+        /// <summary>
         /// A boolean value as to whether the view should allow editing of the line
         /// </summary>
         public bool EditReviewer { get; set; }
+
 
         /// <summary>
         /// The order in the list of review lines
@@ -58,6 +74,12 @@ namespace Nato.Cms.App.Web.Models
         /// Boolean value as to whether the increase in order for the line should be allowed
         /// </summary>
         public bool AllowIncreaseOrder { get; set; }
+
+
+        /// <summary>
+        /// Boolean value as to whether the decrease in order for the line should be allowed
+        /// </summary>
+        public bool AllowDecreaseOrder { get; set; }
 
         /// <summary>
         /// Boolean value as to whether the review line is the current review line

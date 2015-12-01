@@ -1,7 +1,18 @@
 @using Nato.Cms.Models.Domain
+@using Nato.Cms.Models.Domain.Enums
 @model Nato.Cms.App.Web.Models.Ac322ViewModel
 
-<h2>AC/322 Document Details</h2>
+<div class="row">
+    <div class="col-md-4">
+        <h2>AC/322 Document Details</h2>
+    </div>
+    <div class="col-md-offset-11">
+        @if (Model.Draft == null)
+        {
+            @Html.ActionLink("Create Extension", "Extension", new { @id = Model.Id }, new { @class = "btn btn-primary" })
+        }
+    </div>
+</div>
 <div class=" panel panel-primary">
     <div class="panel-heading">
         <h3 class="panel-title">Summary</h3>
@@ -11,7 +22,7 @@
         <div class="form-horizontal">
             <div class="form-group">
 
-                <label class="col-sm-2 control-label">Change Proposal Number</label>
+                <label class="col-sm-2 control-label">Document Number</label>
                 <div class="col-sm-10">
                     <p class="form-control-static">@Html.DisplayFor(m => m.DocumentNumber)</p>
                 </div>
@@ -22,6 +33,27 @@
                     <p class="form-control-static">@Html.DisplayFor(m => m.Title)</p>
                 </div>
             </div>
+            @if (Model.RelatedDocuments.Any())
+            {
+                <div class="form-group">
+                    @Html.LabelFor(m => m.RelatedDocuments, new { @class = "col-sm-2 control-label" })
+                    <div class="col-sm-10">
+                        @foreach (var relatedDocument in Model.RelatedDocuments)
+                        {
+                            <p class="form-control-static">@Html.ActionLink(relatedDocument.DocumentNumber, "Document", "Documents", new { id = relatedDocument.Id }, null)</p>
+                        }
+                    </div>
+                </div>
+            }
+            @if (Model.ParentDocument != null)
+            {
+                <div class="form-group">
+                    @Html.LabelFor(m => m.ParentDocument, new { @class = "col-sm-2 control-label" })
+                    <div class="col-sm-10">
+                        <p class="form-control-static">@Html.ActionLink(@Model.ParentDocument.DocumentNumber, "Document", "Documents", new { id = Model.ParentDocument.Id }, null)</p>
+                    </div>
+                </div>
+            }
             <div class="form-group">
                 @Html.LabelFor(m => m.SecurityClassification, new { @class = "col-sm-2 control-label" })
                 <div class="col-sm-10">
@@ -58,17 +90,17 @@
                     <p class="form-control-static">@Html.DisplayFor(m => m.ActionType)</p>
                 </div>
             </div>
-            @if (Model.ActionType != Ac322ActionType.None)
+            @if (Model.ActionType != ImsDocumentActionType.None)
             {
                 <div class="form-group">
                     @Html.LabelFor(m => m.EndOfCommentOrSilence, new { @class = "col-sm-2 control-label" })
                     <div class="col-sm-10">
-                        <p class="form-control-static">@Html.DisplayFor(m=>m.EndOfCommentOrSilence)</p>
+                        <p class="form-control-static">@Html.DisplayFor(m => m.EndOfCommentOrSilence)</p>
                     </div>
                 </div>
             }
             <div class="form-group">
-                @Html.LabelFor(m => m.Addressee, new {@class = "col-sm-2 control-label"})
+                @Html.LabelFor(m => m.Addressee, new { @class = "col-sm-2 control-label" })
                 <div class="col-sm-10">
                     <p class="form-control-static">@Html.DisplayFor(m => m.Addressee)</p>
                 </div>
@@ -81,45 +113,81 @@
             </div>
         </div>
     </div>
+
 </div>
-
-<div class=" panel panel-primary">
-    <div class="panel-heading">
-        <h3 class="panel-title">Document Review</h3>
-    </div>
-    <div class="panel-body">
-        @if (Model.Workflow == null)
-        {
-            <div class="alert alert-info" role="alert">
-                <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
-                No review is in progress for this document. To begin a new review, click the Start Review button below.
-            </div>
-        }
-        else
-        {
-    <div class="alert alert-info" role="alert">
-                <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
-        A review is currently in progress for this document. <br/>
-        Current State: <strong>@Html.DisplayFor(m => m.Workflow.State)</strong><br/>
-        Current Reviewer: <strong>@Model.UserReviewing</strong>
-            </div>
-        }
-    </div>
-    <div class="panel-footer">
-        @if (Model.Workflow == null)
-        {
-            @Html.ActionLink("Start Review", "Start", "DocumentReview", new {@id = Model.Id}, new {@class = "btn btn-default"})
-        }
-        else
-        {
-            @Html.ActionLink("Manage Review", "Manage", "DocumentReview", new { @id = Model.Workflow.Id}, new { @class = "btn btn-default" })
-        }
-    </div>
-</div>
-
-
 
 @if (Model.Draft != null)
 {
     Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
 }
+
+<div class=" panel panel-primary">
+
+    <div class="panel-heading">
+        <h3 class="panel-title">Document Review</h3>
+    </div>
+
+    @if (Model.Draft != null)
+    {
+        <div class="panel-body">
+            @if (Model.Workflow == null)
+            {
+                <div class="alert alert-info" role="alert">
+                    <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+                    @if (Model.IsCheckedOutToUser)
+                    {
+                        <span>No review is in progress for this document. To start the review, please discard or check in the document.</span>
+                    }
+                    else
+                    {
+                        <span>No review is in progress for this document. To begin a new review, click the Start Review button below.</span>
+                    }
+
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info" role="alert">
+                    <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+                    A review is currently in progress for this document. <br />
+                    Current State: <strong>@Html.DisplayFor(m => m.Workflow.State)</strong><br />
+                    @if (Model.UserReviewing != null)
+                    {
+                        <p>
+                            Current Reviewer: <strong> @Model.UserReviewing </strong>
+                        </p>
+                    }
+
+                </div>
+            }
+        </div>
+        <div class="panel-footer">
+            @if (Model.Workflow == null)
+            {
+                if (!Model.IsCheckedOutToUser)
+                {
+                    @Html.ActionLink("Start Review", "Start", "DocumentReview", new { @id = Model.Id }, new { @class = "btn btn-default" })
+                }
+            }
+            else
+            {
+                @Html.ActionLink("Manage Review", "Manage", "DocumentReview", new { @id = Model.Workflow.Id }, new { @class = "btn btn-default" })
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="panel-body">
+            <div class="alert alert-info" role="alert">
+                <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+                This document has been reviewed and published. Click the button below to view the document.
+            </div>
+        </div>
+        <div class="panel-footer">
+            @Html.ActionLink("View Document", "ViewRevision", new { id = Model.Revisions.First().Id }, new { @class = "btn btn-primary" })
+        </div>
+
+    }
+
+</div>

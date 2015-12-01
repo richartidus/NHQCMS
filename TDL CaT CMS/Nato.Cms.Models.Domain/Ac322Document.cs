@@ -7,11 +7,10 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class Ac322Document : ImsDocument
     {
-
         /// <summary>
-        /// Year of the document
+        /// The Related Document, for use by Extended Ac322 Documents.
         /// </summary>
-        public int Year { get; private set; }
+        public virtual Ac322Document RelatedDocument { get; private set; }
 
         /// <summary>
         /// The sequence number for the document
@@ -24,29 +23,14 @@ namespace Nato.Cms.Models.Domain
         public virtual Group SourceSubstructure { get; set; }
 
         /// <summary>
+        /// The Community that owns this document
+        /// </summary>
+        public virtual Community Owner { get; private set; }
+
+        /// <summary>
         /// Subtype of the document
         /// </summary>
         public Ac322DocumentSubType SubType { get; private set; }
-
-        /// <summary>
-        /// The action officer
-        /// </summary>
-        public virtual User ActionOfficer { get; set; }
-
-        /// <summary>
-        /// Date and time when comment or silence is due
-        /// </summary>
-        public DateTime? EndOfCommentOrSilence { get; set; }
-
-        /// <summary>
-        /// Where an action sheet is required
-        /// </summary>
-        public bool ActionSheetRequired { get; set; }
-
-        /// <summary>
-        /// The type of action to be taken with the document
-        /// </summary>
-        public Ac322ActionType ActionType { get; set; }
 
         /// <summary>
         /// EF constructor
@@ -68,13 +52,15 @@ namespace Nato.Cms.Models.Domain
         /// <param name="targetSubstructure">Group document is being submitted to</param>
         /// <param name="year">Year document was generated</param>
         /// <param name="number">Sequence number for the document</param>
+        /// <param name="relatedDocument">The related document, for use by extended ac322 documents</param>
         public Ac322Document(int year, int number, Ac322DocumentSubType subType, Community owner, Group targetSubstructure,
-            User originatingUser, string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
-            : base(owner, targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
+            User originatingUser, string documentNumberBase, DocumentOwner originator, DocumentType type,int id = default(int), Ac322Document relatedDocument = null)
+            : base(year, targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
         {
-            Year = year;
+            Owner = owner;
             Number = number;
             SubType = subType;
+            RelatedDocument = relatedDocument;
         }
 
     }
