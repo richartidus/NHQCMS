@@ -1,4 +1,5 @@
 using Nato.Cms.Domain.Services.DGWM;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -25,9 +26,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         protected override void AddAdditionalConcretePropertiesToViewModel()
-
         {
-            //TODO: Add extension document information to view model
+            var viewModel = (Ac322ViewModel)m_ViewModel;
+            var ac322Document = (Ac322Document)m_Document;
+            viewModel.ParentDocument = ac322Document.RelatedDocument;
+            viewModel.RelatedDocuments = m_unitOfWork.GetRepository<Ac322Document>().Get(document => document.RelatedDocument.Id == ac322Document.Id);
         }
     }
 }

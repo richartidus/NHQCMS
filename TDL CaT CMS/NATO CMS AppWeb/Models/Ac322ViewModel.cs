@@ -15,6 +15,10 @@ namespace Nato.Cms.App.Web.Models
     {
         //TODO: Currently empty but expect view data for related extension documents to appear in here
 
+        [DisplayName("Related Documents")]
         public IEnumerable<Ac322Document> RelatedDocuments { get; set; }
+
+        [DisplayName("Parent Document")]
+        public Ac322Document ParentDocument {get; set; }
     }
 }
