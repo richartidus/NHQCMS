@@ -23,6 +23,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
     /// <summary>
     /// Controller responsible NTDLIP main view
     /// </summary>
+    [OutputCache(NoStore = true, Duration = 0, VaryByParam = "*")]
     public class PlatformController : CmsController
     {
         public PlatformController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
