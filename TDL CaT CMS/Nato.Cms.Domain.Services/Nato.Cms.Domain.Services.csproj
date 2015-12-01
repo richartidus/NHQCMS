@@ -102,7 +102,11 @@
     <Compile Include="DocumentService\Enums\ChangeProposalExistingMultiLink.cs" />
     <Compile Include="DocumentService\Enums\ChangeProposalType.cs" />
     <Compile Include="DocumentService\IDocumentCreator.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\Nhqc3sDocumentMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ImsmDocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ImstamDocumentMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ImswmDocumentMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\McmDocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\Ac322DocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\Ac322SharePointMetadataMapperFactory.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ActionSheetMetadataMapper.cs" />

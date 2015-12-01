@@ -10,7 +10,7 @@ namespace Nato.Cms.SharePoint.ContentTypes.DgwmTypes
         /// <summary>
         /// The ID of the content type within SharePoint.
         /// </summary>
-        private const string CONTENT_TYPE_ID =
+        public const string CONTENT_TYPE_ID =
             "0x0101002CB337AF6B7D4E628A727A3A36DB9ABD00C63B4B0EBB30488BB8A8BECC83DD8427";
 
         /// <summary>
