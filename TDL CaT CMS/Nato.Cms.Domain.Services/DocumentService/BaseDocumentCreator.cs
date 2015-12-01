@@ -73,7 +73,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             using (var wordprocessingDocument = WordprocessingDocument.Open(templateStream, true))
             {
-                var metadataSyncFactory = new MetadataSyncFactory(m_document.GetUnpublishedRevision(),
+                var metadataSyncFactory = new MetadataSyncFactory(Document.GetUnpublishedRevision(),
                     wordprocessingDocument);
                 var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
                 metadataSync.Sync();

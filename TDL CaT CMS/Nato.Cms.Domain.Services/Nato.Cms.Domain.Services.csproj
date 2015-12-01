@@ -75,6 +75,7 @@
     <Compile Include="DocumentService\ImstamDocumentNumberGenerator.cs" />
     <Compile Include="DocumentService\Extensions\OpenXmlExtensions.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\Ac322MetadataSync.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\CapabilityTeamMetadataSync.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\IMetadataSync.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\MetadataSyncFactory.cs" />
     <Compile Include="DocumentService\NewAc322Details.cs" />
@@ -116,15 +117,6 @@
     <Compile Include="DocumentService\Enums\ChangeProposalExistingMultiLink.cs" />
     <Compile Include="DocumentService\Enums\ChangeProposalType.cs" />
     <Compile Include="DocumentService\IDocumentCreator.cs" />
-    <Compile Include="DocumentService\Extensions\XDocumentExtensions.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ImstamDocumentMetadataMapper.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ImswmDocumentMetadataMapper.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\McmDocumentMetadataMapper.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\Ac322SharePointMetadataMapperFactory.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ActionSheetMetadataMapper.cs" />
-    <Compile Include="DocumentService\XDocumentExtensions.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\Ac322DocumentMetadataMapper.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\BaseDgwmDocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\Extensions\XDocumentExtensions.cs" />
     <Compile Include="ImsHeaderLogoService\IImsHeaderLogoService.cs" />
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoImageException.cs" />
@@ -233,7 +225,7 @@
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">
   </Target>
