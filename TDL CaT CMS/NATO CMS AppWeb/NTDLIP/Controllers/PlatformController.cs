@@ -78,7 +78,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Model with data</returns>
         [HttpPost]
         [TdlCatGroupSideBar]
-        [ValidateAntiForgeryToken]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult Edit(PlatformDetailsViewModel model)
         {
