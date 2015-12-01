@@ -206,6 +206,7 @@
     <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
     <Compile Include="Models\ReviewViewModel.cs" />
     <Compile Include="Models\StandardImsDocumentViewModel.cs" />
+    <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\LogoController.cs" />
@@ -426,7 +427,6 @@
     <Compile Include="NTDLIP\Controllers\DataLinkController.cs" />
     <Compile Include="NTDLIP\Controllers\PlatformController.cs" />
     <Compile Include="NTDLIP\Models\DataLinkImplementationViewModel.cs" />
-    <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="NTDLIP\Models\MainViewModel.cs" />
     <Compile Include="NTDLIP\Models\PlatformDetailsViewModel.cs" />
     <Compile Include="NTDLIP\Models\PlatformDisplayTableViewModel.cs" />

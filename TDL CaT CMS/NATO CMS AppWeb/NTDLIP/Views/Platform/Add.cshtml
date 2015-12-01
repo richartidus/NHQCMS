@@ -1,7 +1,7 @@
 @using Nato.Cms.App.Web.NTDLIP.Models
 @model PlatformDetailsViewModel
 <h1>Add New Platform</h1>
-@using (Html.BeginForm("New", "Platform", FormMethod.Post, new { @class = "form-horizontal"}))
+@using (Html.BeginForm("New", "Platform", FormMethod.Post, new {@id="AddPlatformForm", @class = "form-horizontal"}))
 {
     
         <div class="modal-header" style="margin-bottom: 15px;">
@@ -87,62 +87,41 @@
     <div class="modal-header" style="margin-bottom: 15px;">
         <h4>Link Details</h4>
     </div>
-    <div class="row">
-        <div class="col-md-5">
-            <div class="form-group">
-                @Html.LabelFor(m => m.DataLinks, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-6">
-                    @Html.ListBoxFor(m => m.DataLinks, Model.DataLinks.Select(m => new SelectListItem()
-           {
-               Text = m.DataLinkName,
-               Value = m.DataLinkID == null ? "" : m.DataLinkID.ToString()
-           }), new { @class = "form-control input-lg", id = "DataLinks" })
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="col-md-6">
-                <div class="form-group">
-                    @Html.LabelFor(m => m.AvailableDataLinks, new { @class = "col-sm-3 control-label" })
-                    <div class="col-sm-9">
-                        @Html.DropDownListFor(m => m.AvailableDataLinkID, Model.AvailableDataLinks, "<Select Data Link>", new { @class = "form-control" })
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="form-group">
-                    @Html.LabelFor(m => m.Priorities, new { @class = "col-sm-3 control-label" })
-                    <div class="col-sm-9">
-                        @Html.DropDownListFor(m => m.PriorityId, Model.Priorities, "<Select Priority>", new { @class = "form-control" })
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="form-group">
-                    @Html.LabelFor(m => m.StartYear, new { @class = "col-sm-3 control-label" })
-                    <div class="col-sm-9">
-                        @Html.TextBoxFor(m => m.StartYear, new { @class = "form-control" })
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="form-group">
-                    @Html.LabelFor(m => m.EndYear, new { @class = "col-sm-3 control-label" })
-                    <div class="col-sm-9">
-                        @Html.TextBoxFor(m => m.EndYear, new { @class = "form-control" })
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-md-offset-6">
-                @Html.ActionLink("Add", "AddLink", "Platform", new {@class="btn btn-primary"})
-                @Html.ActionLink("Remove", "AddLink", "Platform", new { @class = "btn btn-primary" })
-            </div>
-        </div>
+    <div id="dataLinks">
+        @{Html.RenderPartial("~/NTDLIP/Views/Platform/_DataLinks.cshtml", Model);}
     </div>
-
+   
     <div class="row">
         <div class="col-md-7 col-sm-7">
             @Html.ValidationSummary()
         </div>
     </div>
 }
+
+<script>
+
+    $(document)
+    {
+        AssignEventHandlers();
+    }
+
+    function AssignEventHandlers() {
+        $("#addDataLink").click(function () {
+            $.ajax({
+                url: '@Url.Action("AddLink", "Platform")',
+                datatype: 'json',
+                type: "GET",
+                data: $("#AddPlatformForm").serialize(),
+                success: function (postdata) {
+                    $("#dataLinks").html(postdata);
+                    AssignEventHandlers();
+                },
+                error: function () { alert("Failed!") }
+            });
+        })
+
+        $("#removeDataLink").click(function () {
+            alert("clicked remove.");
+        })
+    }
+</script>

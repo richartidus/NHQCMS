@@ -95,7 +95,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var dataLinkImplementationView = new List<DataLinkViewModel>();
             foreach(var dataLinkImp in dataLinksDomainModels)
             {
-                var dataLinkViewModel = ConvertDataLinkToViewModel(dataLinkImp.DataLink, model.ID);
+                var dataLinkViewModel = ConvertDataLinkToViewModel(dataLinkImp.DataLink);
                 dataLinkImplementationView.Add(dataLinkViewModel);
             }
 
@@ -136,19 +136,20 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpGet]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         [TdlCatGroupSideBar]
-        public ActionResult AddLink (int platformId)
+        public PartialViewResult AddLink(PlatformDetailsViewModel model)
         {
-            var priorities = GetRepository<DataLinkImplementationPriority>().Get();
-            var dataLinks = GetRepository<DataLink>().Get();
-            var newDataLink = new DataLinkViewModel()
+            var dataLinkRepo = GetRepository<DataLink>();
+            var dataLink = dataLinkRepo.Get(model.AvailableDataLinkID);
+            var dataLinkViewModel = ConvertDataLinkToViewModel(dataLink);
+            var implementation = NewDataLinkImplementationViewModel(0, model.StartYear, model.EndYear);
+            dataLinkViewModel.ImplementationDetail = implementation;
+            if(model.DataLinks == null)
             {
-                DataLinkName = "New Data Link",           
-                DataLinks = new SelectList(dataLinks,"Id", "Name"),
-                ImplementationDetail = NewDataLinkImplementationViewModel(platformId, priorities)
-               
-            };
-            ViewData["DataLinkMessage"] = "New Data Link Implementation";
-            return View("../../NTDLIP/Views/Platform/EditDataLink", newDataLink);
+                model.DataLinks = new List<DataLinkViewModel>();
+            }
+            model.DataLinks.Add(dataLinkViewModel);
+            model = AppendModelLists(model);
+            return PartialView("~/NTDLIP/Views/Platform/_DataLinks.cshtml", model);
         }
 
         /// <summary>
@@ -232,6 +233,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var nation = user.CmsUser.GetParticipatingEntity();
             viewModel.Nation = nation.Name;
             viewModel.NationID = nation.Id;
+            viewModel.DataLinks = new List<DataLinkViewModel>();
             return View("../../NTDLIP/Views/Platform/Add", viewModel);
 
         }
@@ -309,7 +311,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var priorities = GetRepository<DataLinkImplementationPriority>().Get();
             model.Services = new SelectList(services, "Id", "Name");
             model.Roles = new SelectList(roles, "Id", "Name");
-            model.DataLinks = new List<DataLinkViewModel>();
             model.AvailableDataLinks = new SelectList(dataLinks, "Id", "Name");
             model.Priorities = new SelectList(priorities, "Id", "Name");
 
@@ -537,11 +538,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="dataLinkImplementations">Data links to implement into models</param>
         /// <returns></returns>
-        private IEnumerable<DataLinkViewModel> CreateDataLinkModels(ICollection<DataLinkImplementationDetail> dataLinkImplementations)
+        private List<DataLinkViewModel> CreateDataLinkModels(ICollection<DataLinkImplementationDetail> dataLinkImplementations)
         {
             var dataLinks = GetRepository<DataLink>().Get();
             var priorities = GetRepository<DataLinkImplementationPriority>().Get();
-            ICollection<DataLinkViewModel> dataLinkModels = new List<DataLinkViewModel>();
+            List<DataLinkViewModel> dataLinkModels = new List<DataLinkViewModel>();
             foreach(var implementation in dataLinkImplementations)
             {
                 dataLinkModels.Add(new DataLinkViewModel()
@@ -705,43 +706,32 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
         }
 
-        private DataLinkViewModel ConvertDataLinkToViewModel(DataLink dataLink, int platformID)
+        /// <summary>
+        /// Convert a domain data link to a view model
+        /// </summary>
+        /// <param name="dataLink">Data link to convert to a view model</param>
+        /// <returns>View model data link</returns>
+        private DataLinkViewModel ConvertDataLinkToViewModel(DataLink dataLink)
         {
             var dataImplementationRepo = GetRepository<DataLinkImplementationDetail>();
-            var implementationDetail = dataImplementationRepo.Get(m => m.DataLinkId == dataLink.Id && m.PlatformId == platformID).First();
-
             var priorityRepo = GetRepository<DataLinkImplementationPriority>();
-            var priorityName = priorityRepo.Get(implementationDetail.PriorityId).Name;
             var priorities = priorityRepo.Get();
             var viewModel = new DataLinkViewModel()
             {
                 DataLinkID = dataLink.Id,
                 DataLinkName = dataLink.Name,
-                ImplementationDetail = new DataLinkImplementationViewModel()
-                {
-                    EndDate = implementationDetail.EndDate.Year,
-                    StartDate = implementationDetail.StartDate.Year,
-                    DataLinkID = dataLink.Id,
-                    PlatformID = implementationDetail.PlatformId,
-                    PriorityID = implementationDetail.PriorityId,
-                    Priorities = new SelectList(priorities, "Id", "Name"),
-                    Priority = priorityName
-                }
             };
             return viewModel;
         }
 
-        private DataLinkImplementationViewModel NewDataLinkImplementationViewModel(int platformId, IEnumerable<DataLinkImplementationPriority> priorities)
+        private DataLinkImplementationViewModel NewDataLinkImplementationViewModel(int platformId, int startDate, int endDate)
         {
             var model = new DataLinkImplementationViewModel()
                 {
                     PlatformID = platformId,
-                    StartDate = DateTime.Today.Year,
-                    EndDate = DateTime.Today.Year + 10,
+                    StartDate = startDate,
+                    EndDate = endDate,
                     Id = 0,
-                    Priorities = new SelectList(priorities, "Id", "Name"),
-                    PriorityID = priorities.First().Id,
-                  
                 };
 
                 return model;

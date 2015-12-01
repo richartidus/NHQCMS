@@ -1,26 +1,54 @@
-@model IEnumerable<Nato.Cms.App.Web.NTDLIP.Models.DataLinkViewModel>
-
-<div class="col-md-6">
-    <div class="form-group">
-        @Html.LabelFor(m => m.FirstOrDefault().ImplementationDetail.Priority, new { @class = "col-sm-3 control-label" })
-        <div class="col-sm-9">
-            <input id="Priority" class="form-control" type="text" readonly="readonly" />
+@model Nato.Cms.App.Web.NTDLIP.Models.PlatformDetailsViewModel
+<div class="row">
+    <div class="col-md-5">
+        <div class="form-group">
+            @Html.LabelFor(m => m.DataLinks, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-6">
+                @Html.ListBoxFor(m => m.DataLinks, Model.DataLinks.Select(m => new SelectListItem()
+           {
+               Text = m.DataLinkName,
+               Value = m.DataLinkID == null ? "" : m.DataLinkID.ToString()
+           }), new { @class = "form-control input-lg", id = "DataLinks" })
+                @Html.EditorFor(m => m.DataLinks)
+            </div>
         </div>
     </div>
-</div>
-<div class="col-md-6">
-    <div class="form-group">
-        @Html.LabelFor(m => m.FirstOrDefault().ImplementationDetail.StartDate, new { @class = "col-sm-3 control-label" })
-        <div class="col-sm-9">
-            <input id="StartYear" class="form-control" type="text" readonly="readonly" />
+    <div class="col-md-6">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.AvailableDataLinks, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.DropDownListFor(m => m.AvailableDataLinkID, Model.AvailableDataLinks, "<Select Data Link>", new { @class = "form-control" })
+                </div>
+            </div>
         </div>
-    </div>
-</div>
-<div class="col-md-6">
-    <div class="form-group">
-        @Html.LabelFor(m => m.FirstOrDefault().ImplementationDetail.EndDate, new { @class = "col-sm-3 control-label" })
-        <div class="col-sm-9">
-            <input id="EndYear" class="form-control" type="text" readonly="readonly" />
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Priorities, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.DropDownListFor(m => m.PriorityId, Model.Priorities, "<Select Priority>", new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.StartYear, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(m => m.StartYear, new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.EndYear, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(m => m.EndYear, new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-md-offset-6">
+            <input type="button" id="addDataLink" value="Add" class="btn btn-primary" />
+            <input type="button" id="removeDataLink" value="Remove" class="btn btn-primary" />
         </div>
     </div>
 </div>

@@ -78,7 +78,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public SelectList Services { get; set; }
 
         [DisplayName("Data Links")]
-        public IEnumerable<DataLinkViewModel> DataLinks { get; set; }
+        public List<DataLinkViewModel> DataLinks { get; set; }
 
         public string Version { get; set; }
 
