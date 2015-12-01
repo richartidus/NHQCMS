@@ -79,6 +79,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpPost]
         [TdlCatGroupSideBar]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [ValidateAjaxAntiForgeryToken]
         public ActionResult Edit(PlatformDetailsViewModel model)
         {
             var returnView = default(ActionResult);
