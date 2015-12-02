@@ -170,18 +170,8 @@ namespace Nato.Cms.App.Web.Controllers
                 if (activePeriod.Any())
                 {
                     model.Movements = GetVoteableSections();
-                    int activePeriodId = activePeriod.First().Id;
 
-                    var allDocumentVotingPeriods =
-                        GetRepository<DocumentVotingLink>()
-                            .Get(dv => dv.VotingPeriodId == activePeriodId && dv.VotingEnded > DateTime.UtcNow);
-
-
-                    var documentVotingPeriodAlreadyVotedOn = GetRepository<VotingHistory>().Get(vh => vh.NationId == nation.Id)
-                        .Where(vh => allDocumentVotingPeriods.Contains(vh.DocumentVoting))
-                        .Select(vh => vh.DocumentVoting);
-
-                    var documentVotingPeriodsRequiringvotes = allDocumentVotingPeriods.Except(documentVotingPeriodAlreadyVotedOn);
+                    var documentVotingPeriodsRequiringvotes = GetDocumentVotingPeriodsRequiringvotes(activePeriod.First(), nation);
 
                     model.Documents = documentVotingPeriodsRequiringvotes.ToDictionary(k => k.Revision.Id, ConvertToDocumentData);
                     model.VotedMovementIds = model.Documents.Keys.ToDictionary(k => k, v => 0);
@@ -189,6 +179,27 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return model;
+        }
+
+        /// <summary>
+        /// Gets the document voting period still waiting on votes for the specified nation and voting period
+        /// </summary>
+        /// <param name="votingPeriod">Parent voting period of the document voting period</param>
+        /// <param name="nation">Nation to get document voting periods still requiring votes</param>
+        /// <returns>Document voting periods awaiting a vote from the nation</returns>
+        private IEnumerable<DocumentVotingLink> GetDocumentVotingPeriodsRequiringvotes(VotingPeriod votingPeriod, Nation nation)
+        {
+            var allDocumentVotingPeriods =
+                GetRepository<DocumentVotingLink>()
+                    .Get(dv => dv.VotingPeriodId == votingPeriod.Id && dv.VotingEnded > DateTime.UtcNow);
+
+            var documentVotingPeriodAlreadyVotedOn = GetRepository<VotingHistory>().Get(vh => vh.NationId == nation.Id)
+                .Where(vh => allDocumentVotingPeriods.Contains(vh.DocumentVoting))
+                .Select(vh => vh.DocumentVoting);
+
+            var documentVotingPeriodsRequiringvotes = allDocumentVotingPeriods.Except(documentVotingPeriodAlreadyVotedOn);
+
+            return documentVotingPeriodsRequiringvotes;
         }
 
         /// <summary>
