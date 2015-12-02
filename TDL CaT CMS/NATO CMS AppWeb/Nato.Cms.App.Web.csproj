@@ -646,6 +646,7 @@
     <Content Include="NTDLIP\Views\DataLink\Delete.cshtml" />
     <Content Include="NTDLIP\Views\Platform\DeleteDataLink.cshtml" />
     <Content Include="NTDLIP\Views\Platform\_DataLinks.cshtml" />
+    <Content Include="NTDLIP\Views\Platform\_EditDataLinks.cshtml" />
     <None Include="Properties\PublishProfiles\NCMS-STAGE-IIS.pubxml" />
     <Content Include="Scripts\bootstrap-toggle.js" />
     <Content Include="Scripts\Dgwm\review-action-sorter.js" />

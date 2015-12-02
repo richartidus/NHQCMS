@@ -133,11 +133,12 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="modelId">Model to add the data link to</param>
         /// <returns>View for the new data link</returns>
-        [HttpGet]
+        [HttpPost]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         [TdlCatGroupSideBar]
         public PartialViewResult AddLink(PlatformDetailsViewModel model)
         {
+            var partialView = default(PartialViewResult);
             var dataLinkRepo = GetRepository<DataLink>();
             var dataLink = dataLinkRepo.Get(model.AvailableDataLinkID);
             var dataLinkViewModel = ConvertDataLinkToViewModel(dataLink);
@@ -151,7 +152,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             }
             model.DataLinks.Add(dataLinkViewModel);
             model = AppendModelLists(model);
-            return PartialView("~/NTDLIP/Views/Platform/_DataLinks.cshtml", model);
+
+            if (model.ID == 0)
+            {
+                partialView = PartialView("~/NTDLIP/Views/Platform/_DataLinks.cshtml", model);
+            }
+            else
+            {
+                partialView = PartialView("~/NTDLIP/Views/Platform/_EditDataLinks.cshtml", model);
+            }
+            return partialView;
         }
 
         /// <summary>
@@ -319,9 +329,19 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Partial view result containing new model data</returns>
         [HttpPost]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
-        public PartialViewResult SaveLink(PlatformDetailsViewModel model, string dataLinkRef)
+        public PartialViewResult SaveLink(PlatformDetailsViewModel model, string linkId)
         {
-            return default(PartialViewResult);
+            var link = model.DataLinks.Where(m => m.ImplementationDetail.Reference.ToString() == linkId).FirstOrDefault();
+            if(link != null)
+            {
+                link.ImplementationDetail.StartDate = model.StartYear;
+                link.ImplementationDetail.EndDate = model.EndYear;
+                link.ImplementationDetail.PriorityID = model.PriorityId;
+            }
+
+            model = AppendModelLists(model);
+            model.FeedbackMessage = "Saved Data Link Implementation. Please save the platform to confirm these changes.";
+            return PartialView("~/NTDLIP/Views/Platform/_EditDataLinks.cshtml", model);
         }
 
         /// <summary>
@@ -535,7 +555,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             { 
                 ID = dataLink.DataLinkID, 
                 Name = dataLink.DataLinkName, 
-                Priority = dataLink.ImplementationDetail.Priority,
+                Priority = dataLink.ImplementationDetail.PriorityID,
                 StartYear = dataLink.ImplementationDetail.StartDate.ToString(),
                 EndYear = dataLink.ImplementationDetail.EndDate.ToString(),
             }, JsonRequestBehavior.AllowGet);
@@ -570,7 +590,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                             Priorities = new SelectList(priorities, "Id", "Name"),
                             Reference = Guid.NewGuid(),
                             Id = implementation.Id
-                          
                         }  
                     });
             }

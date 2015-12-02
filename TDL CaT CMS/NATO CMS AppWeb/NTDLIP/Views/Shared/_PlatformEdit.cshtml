@@ -71,76 +71,15 @@
             </div>
         </div>
          </div>
-    <div id="DataLinks">
-    @Html.EditorFor(m => m.DataLinks)
-        </div>
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.DataLinks, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-
-                @{
-                    var dataLinksList = Model.DataLinks.Select(m => new SelectListItem()
-                   {
-                       Text = m.DataLinkName,
-                       Value = m.ImplementationDetail == null ? "" : m.ImplementationDetail.Reference.ToString()
-                   });
-                   }
-                    @Html.ListBox("Data Links",dataLinksList, new { @class = "form-control input-lg", id = "lstDataLinks"})
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.AvailableDataLinkID, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.DropDownListFor(m => m.AvailableDataLinkID, Model.AvailableDataLinks, new { @class = "form-control" })
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.Priority, new {@class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    <input id="Priority" class="form-control" type="text"/>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.StartDate, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    <input id="StartYear" class="form-control" type="text"/>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-md-offset-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.EndDate, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    <input id="EndYear" class="form-control" type="text"/>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <span style="margin-left:5%">
-                    @Model.FeedbackMessage
-                </span>
-            </div>
-        </div>
-        <div class="col-md-7 col-sm-7">
-            @Html.ValidationSummary()
-        </div>
+    <div id="DataLinksSection">
+   @{Html.RenderPartial("~/NTDLIP/Views/Platform/_EditDataLinks.cshtml", Model);}
     </div>
-    
     <div class="row">
         <div class="col-md-6">
             <div class="form-group">
                 <div class="col-md-8">
                     <input type="button" class="btn btn-primary" onclick="SaveLink()" id="saveLink" value="Save"/>
-                    <input type="button" class="btn btn-primary" onclick="EditLink()" id="editLink" value="Add" />
+                    <input type="button" class="btn btn-primary" onclick="AddLink()" id="editLink" value="Add" />
                     <input type="button" class="btn btn-primary" onclick="RemoveLink()" id="save" value="Remove" />
                 </div>
             </div>
@@ -169,42 +108,34 @@
         }
     }
 
-    $('#add').click(function()
+    function AddLink()
     {
         $.ajax({
-            url: '@Url.Action("NewLinkImplementation", "DataLink")',
+            url: '@Url.Action("AddLink", "Platform")',
             datatype: 'json',
-            type: 'POST',
-            success: function(returnData){
-                $('#DataLinkBody').html(returnData);
-                $('#DataLinkModal').modal('show');
+            type: "POST",
+            data: $("#PlatformForm").serialize(),
+            success: function (postdata) {
+                $("#DataLinksSection").html(postdata);
             },
-        });
-    });
-
-    function EditLink()
-    {
-        var selectedLinkId = $('#lstDataLinks option:selected').val();
-        var platformId = @Model.ID
-        editLink = editLink + '?linkId=' + selectedLinkId + '&platformId='+platformId;
-        if(selectedLinkId)
-        {
-            window.location.href = editLink;
+            error: function () { alert("Failed!") }
         }
+        );
     }
 
     function SaveLink()
     {
+        alert("saving link");
         var selectedLink =  $("#lstDataLinks option:selected").val();
         var form = $('#PlatformForm').serialize() + '&linkId=' + selectedLink;
         $.ajax(
             {
                 url: '@Url.Action("SaveLink", "Platform")',
                 datatype: 'json',
-                type: "GET",
+                type: "POST",
                 data : form,
                 success: function(postData) {
-                    $('#platformDetailsBody').html(postData);
+                    $('#DataLinksSection').html(postData);
                 }
             })
     }
@@ -220,24 +151,23 @@
             success: function(postData) {
                 $('#platformDetailsBody').html(postData);
             }
-        
+
         });
     }
 
 
-    function PopulateDataLink(dataLinkId) {
+    function PopulateDataLink() {
 
-        var selectedLink =  $("#lstDataLinks option:selected").val();
-        var form = $('#PlatformForm').serialize() + '&dataLinkRef=' + selectedLink;
+        var selectedLink = $("#lstDataLinks option:selected").val();
         $.ajax({
             url: '@Url.Action("GetModelDataLink", "Platform")',
             datatype: 'json',
-            type: "GET",
-            data: form,
+            type: "POST",
+            data: $('#PlatformForm').serialize() + '&dataLinkRef=' + selectedLink,
             success: function (postdata) {
                 PopulateDataLinkFields(postdata);
             },
-            error: function () { alert("Failed!") }
+            error: function (error) { }
         });
 
     };

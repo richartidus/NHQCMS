@@ -90,6 +90,10 @@
     <div id="dataLinks">
         @{Html.RenderPartial("~/NTDLIP/Views/Platform/_DataLinks.cshtml", Model);}
     </div>
+            <div class="col-md-6 col-md-offset-6">
+            <input type="button" id="addDataLink" value="Add" class="btn btn-primary" />
+            <input type="button" id="removeDataLink" value="Remove" class="btn btn-primary" />
+        </div>
    
     <div class="row">
         <div class="col-md-7 col-sm-7">
@@ -118,7 +122,7 @@
             $.ajax({
                 url: '@Url.Action("AddLink", "Platform")',
                 datatype: 'json',
-                type: "GET",
+                type: "POST",
                 data: $("#AddPlatformForm").serialize(),
                 success: function (postdata) {
                     $("#dataLinks").html(postdata);
