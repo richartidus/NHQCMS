@@ -171,7 +171,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Style CreateBaseAgendaReferenceStyle(string referenceStyleID, string referenceStyleName)
         {
             Style referenceBaseStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.ReferenceLevelIndex, referenceStyleID, referenceStyleName, "Arial", "22", 1.25, 0.1, 0.1);
-            referenceBaseStyle.StyleRunProperties.Color = new Color { Val = "365F91" };
+            referenceBaseStyle.StyleRunProperties.Color = new Color { Val = "242990" };
             referenceBaseStyle.StyleRunProperties.AppendChild<Italic>(new Italic());
             return referenceBaseStyle;
         }
