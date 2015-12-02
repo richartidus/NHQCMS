@@ -385,7 +385,7 @@ namespace Nato.Cms.App.Web.Controllers
             Nation nation = GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser().CmsUser)).Nationality;
             foreach (int dlcp in confirmedDLCPs)
             {
-                int docVoteLink = GetRepository<DocumentVotingLink>().Get().Last(x => x.Revision.Id.Equals(model.Documents[dlcp].DocId)).Id;
+                int docVoteLink = GetRepository<DocumentVotingLink>().Get().Last(x => x.Revision.Id.Equals(model.Documents[dlcp].RevisionId)).Id;
                 VotingHistory record = new VotingHistory(docVoteLink, nation.Id, model.VotedMovementIds[dlcp]);
 
                 GetRepository<VotingHistory>().Save(record);
@@ -510,7 +510,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             VotingDocumentData data = new VotingDocumentData
             {
-                DocId = revision.Id,
+                RevisionId = revision.Id,
                 SectionId = movement.Section.Id,
                 Section = movement.Section.Name,
                 Name = revision.DocumentNumberForRevision,
