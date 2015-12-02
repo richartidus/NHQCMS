@@ -59,7 +59,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                 openXml => openXml.DocumentDate);
 
             SyncMetadataProperty(assignedReleasability,
-                releasability => releasability.Name,
+                releasability => releasability.DisplayName,
                 openXml => openXml.Releasability,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
