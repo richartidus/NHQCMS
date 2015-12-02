@@ -111,46 +111,14 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var document = GetRepository<ImsDocument>().Get(id);
-                var workflow = GetWorkflowFromDocument(document.Id);
-                var repo = GetRepository<DgwmWorkflow>();
-                if (workflow == null)
-                {
-                    var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser);
-                    var transaction = repo.BeginTransaction();
-                    var globalRoles = GetRepository<CmsGlobalRole>().Get(m => m.Role != GlobalRole.iHubPublishing);
-                    try
-                    {
-                        newWorkflow.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
-                        var documentHelper = new SharePointDocumentHelper(newWorkflow.Workflow.Document, UnitOfWork,
-                            GetSharePointContext());
-                        if ( !documentHelper.DocumentIsCheckedOutToUser(MembershipService, ProfileService, Logger, GetCurrentUser().CmsUser))
-                        {
-                            newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
-                            repo.Save(newWorkflow.Workflow);
-                            document.GetUnpublishedRevision().SetToUnderReview();
-                            GetRepository<Revision>().Save(document.GetUnpublishedRevision());
-                            transaction.Commit();
-                        returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
 
-                        }
-                        else
-                        {
-                              transaction.Rollback();
-                            ViewData["ErrorTitle"] = "Error Starting Review";
-                            ViewData["ErrorMessage"] =
-                                "An Error occured starting the workflow process. The document is currently checked out to you. Please discard or check in the document.";
-                            returnResult = View("ErrorAlert");
-                        }
-                    }
-                    catch (ArgumentException)
-                    {
-                        ViewData["ErrorTitle"] = "Global Roles Not Configured";
-                        ViewData["ErrorMessage"] = "Global CMS Roles have not been configured. Please make sure that the Director, Deputy Director and National Co Vice Chairman roles have users associated.";
-                        returnResult = View("ErrorAlert");
-                    }
+                if (!HasDocumentGotWorkflow(document))
+                {
+                    returnResult = StartWorkflow(document);
                 }
                 else
                 {
+                    var workflow = GetWorkflowForDocument(document.Id);
                     var workflowProcess = new DgwmWorkflowProcess(workflow);
                     var returnAction = GetWorkflowAction(workflowProcess);
                     returnResult = returnAction;
@@ -164,6 +132,118 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return returnResult;
+        }
+
+        /// <summary>
+        /// Checks whether document currently has work flow
+        /// </summary>
+        /// <param name="document">Document to check</param>
+        /// <returns>Result of query</returns>
+        private bool HasDocumentGotWorkflow(Document document)
+        {
+            var workflow = GetWorkflowForDocument(document.Id);
+            return workflow != null;
+        }
+
+        /// <summary>
+        /// Starts a work flow for the IMS document
+        /// </summary>
+        /// <param name="document">Document</param>
+        /// <returns>Result of the action</returns>
+        private ActionResult StartWorkflow(ImsDocument document)
+        {
+            var repo = GetRepository<DgwmWorkflow>();
+            ActionResult returnResult;
+
+            if (NoGlobalRoles())
+            {
+                returnResult = GenerateErrorView("Global Roles Not Configured",
+                    "Global CMS Roles have not been configured. Please make sure that the Director, Deputy Director and National Co Vice Chairman roles have users associated.");
+            }
+            else if (DocumentCheckedOutToUser(document))
+            {
+                returnResult = GenerateErrorView("Error Starting Review",
+                    "An Error occurred starting the work flow process. The document is currently checked out to you. Please discard or check in the document.");
+            }
+            else if (DocumentNotInDraft(document))
+            {
+                returnResult = GenerateErrorView("Error Starting Review",
+                    "An error occurred starting the work flow process. The document is not in draft.");
+            }
+            else
+            {
+                using (var transaction = repo.BeginTransaction())
+                {
+                    try
+                    {
+                        var globalRoles = GetRepository<CmsGlobalRole>().Get(m => m.Role != GlobalRole.iHubPublishing);
+
+                        var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser);
+                        newWorkflow.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
+                        newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
+                        repo.Save(newWorkflow.Workflow);
+                        document.GetUnpublishedRevision().SetToUnderReview();
+                        GetRepository<Revision>().Save(document.GetUnpublishedRevision());
+                        transaction.Commit();
+                        returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
+                    }
+                    catch (Exception)
+                    {
+                        transaction.Rollback();
+                        returnResult = GenerateErrorView("Error Starting Review", "An error occurred starting the work flow process.");
+                    }
+                }
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Generates error view using the provided details
+        /// </summary>
+        /// <param name="title">Title of the error page</param>
+        /// <param name="message">Message to be displayed</param>
+        /// <returns>Configured view</returns>
+        private ActionResult GenerateErrorView(string title, string message)
+        {
+            ViewData["ErrorTitle"] = title;
+            ViewData["ErrorMessage"] = message;
+            return View("ErrorAlert");
+        }
+
+        /// <summary>
+        /// Determines if the document is in draft or not
+        /// </summary>
+        /// <param name="document">Document to check</param>
+        /// <returns>Result of query</returns>
+        private bool DocumentNotInDraft(Document document)
+        {
+            var draftRevision = document.GetUnpublishedRevision();
+            return draftRevision.Status != RevisionStatus.Draft;
+        }
+
+        /// <summary>
+        /// Query function that determines if there are global roles in the system
+        /// </summary>
+        /// <returns>Result of query</returns>
+        private bool NoGlobalRoles()
+        {
+            var globalRoles = GetRepository<CmsGlobalRole>().Get(m => m.Role != GlobalRole.iHubPublishing);
+            return !globalRoles.Any();
+        }
+
+        /// <summary>
+        /// Checks if the document is checked out to the user
+        /// </summary>
+        /// <param name="document">Document to check</param>
+        /// <returns>Result of query</returns>
+        private bool DocumentCheckedOutToUser(Document document)
+        {
+            var documentHelper = new SharePointDocumentHelper(document, UnitOfWork,
+                   GetSharePointContext());
+
+            return documentHelper.DocumentIsCheckedOutToUser(MembershipService, ProfileService, Logger,
+                GetCurrentUser().CmsUser);
         }
 
         /// <summary>
@@ -479,9 +559,9 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         var helper = new SharePointDocumentHelper(domainModel.Workflow.Document, UnitOfWork,
                             GetSharePointContext());
-                        if (!helper.DocumentIsCheckedOutToUser(MembershipService,ProfileService, Logger,GetCurrentUser().CmsUser))
+                        if (!helper.DocumentIsCheckedOutToUser(MembershipService, ProfileService, Logger, GetCurrentUser().CmsUser))
                         {
-                        switch (viewModel.Decision)
+                            switch (viewModel.Decision)
                             {
                                 case "Approved":
                                     returnModel = Approve(domainModel);
@@ -491,8 +571,8 @@ namespace Nato.Cms.App.Web.Controllers
                                     returnModel = Reject(viewModel.SelectReviewerId, domainModel);
                                     break;
                                 case "Published":
-                                returnModel = Publish(domainModel.Workflow.Id, domainModel);
-                                NotifyReviewerAndOriginator(domainModel.Workflow);
+                                    returnModel = Publish(domainModel.Workflow.Id, domainModel);
+                                    NotifyReviewerAndOriginator(domainModel.Workflow);
                                     break;
                             }
                         }
@@ -762,7 +842,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="documentId">Document Id to retrieve a workflow for</param>
         /// <returns>Workflow object for the document id</returns>
-        private DgwmWorkflow GetWorkflowFromDocument(int documentId)
+        private DgwmWorkflow GetWorkflowForDocument(int documentId)
         {
             var workflow =
                 GetRepository<DgwmWorkflow>()
