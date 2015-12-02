@@ -168,15 +168,21 @@ namespace Nato.Cms.App.Web.Controllers
                 if (activePeriod.Any())
                 {
                     model.Movements = GetVoteableSections();
-
                     int activePeriodId = activePeriod.First().Id;
-                    List<int> dlcps = GetRepository<DocumentVotingLink>().Get().Where(dv => dv.VotingPeriodId.Equals(activePeriodId) && dv.VotingEnded > DateTime.UtcNow)
-                            .Select(dv => dv.RevisionId).ToList();
-                    List<int> alreadyVoted = GetRepository<VotingHistory>().Get().Where(vh => vh.NationId.Equals(nation.Id) && dlcps.Contains(vh.DocumentVoting.RevisionId))
-                            .Select(vh => vh.DocumentVoting.RevisionId).ToList();
-                    dlcps.RemoveAll(alreadyVoted.Contains);
 
-                    model.Documents = GetRepository<Revision>().Get().Where(fr => dlcps.Contains(fr.Id)).ToDictionary(k => k.Id, ConvertToDocumentData);
+                    var documentVotingPeriods =
+                        GetRepository<DocumentVotingLink>()
+                            .Get(dv => dv.VotingPeriodId == activePeriodId && dv.VotingEnded > DateTime.UtcNow);
+
+                    var revisionsWithVotingPeriod = documentVotingPeriods.Select(dv => dv.Revision).ToList();
+
+                    var revisionsAlreadyVotedOn = GetRepository<VotingHistory>().Get(vh => vh.NationId == nation.Id)
+                        .Where(vh => revisionsWithVotingPeriod.Contains(vh.DocumentVoting.Revision))
+                        .Select(vh=>vh.DocumentVoting.Revision);
+
+                    revisionsWithVotingPeriod.RemoveAll(revisionsAlreadyVotedOn.Contains);
+
+                    model.Documents = GetRepository<Revision>().Get().Where(revisionsWithVotingPeriod.Contains).ToDictionary(k => k.Id, ConvertToDocumentData);
                     model.VotedMovementIds = model.Documents.Keys.ToDictionary(k => k, v => 0);
                 }
             }
