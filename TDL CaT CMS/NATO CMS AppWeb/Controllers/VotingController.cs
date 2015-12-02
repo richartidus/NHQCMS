@@ -511,6 +511,7 @@ namespace Nato.Cms.App.Web.Controllers
             VotingDocumentData data = new VotingDocumentData
             {
                 RevisionId = revision.Id,
+                ChangeProposalId = revision.Document.Id,
                 SectionId = movement.Section.Id,
                 Section = movement.Section.Name,
                 Name = revision.DocumentNumberForRevision,
