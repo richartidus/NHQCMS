@@ -143,6 +143,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var dataLinkViewModel = ConvertDataLinkToViewModel(dataLink);
             var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityId);
             var implementation = NewDataLinkImplementationViewModel(0, model.StartYear, model.EndYear, priority.Id);
+            implementation.DataLinkID = model.AvailableDataLinkID;
             dataLinkViewModel.ImplementationDetail = implementation;
             if(model.DataLinks == null)
             {
@@ -276,7 +277,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             {
                 var dataImplementationRepo = GetRepository<DataLinkImplementationDetail>();
                 model.ImplementationDetail.DataLinkID = model.DataLinkID;
-                var domainDataImplementationModel = ConvertDataLinkImplementationToDomain(model.ImplementationDetail);
+                var domainDataImplementationModel = ConvertDataLinkImplementationToDomain(model.ImplementationDetail,null);
                 dataImplementationRepo.Save(domainDataImplementationModel);
                 result = new RedirectResult(Url.Action("Index") + "#platformId=" + model.ImplementationDetail.PlatformID);
             }
@@ -692,11 +693,18 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             domainModel.Version = model.Version;
             domainModel.RetirementDate = new DateTime(model.RetirementYear, 1, 1);
             domainModel.SourceReleaseDate = new DateTime(model.SourceReleaseDate, 1, 1);
+
+            foreach (var link in model.DataLinks)
+            {
+                var dataLinkDomainModel = ConvertDataLinkImplementationToDomain(link.ImplementationDetail, domainModel);
+                domainModel.DataLinks.Add(dataLinkDomainModel);
+            }
         
             return domainModel;
            
 
         }
+
 
         /// <summary>
         /// Convert a domain data link to a view model
@@ -736,10 +744,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// Converts the data link implementation to a domain model.
         /// </summary>
         /// <param name="model">Data Link Implementation View Model to convert to a Domain model</param>
+        /// <parm name="platform">Platform that the implementation detail will be for</parm>
         /// <returns>Domain model of the Data Link Implementation</returns>
-        private DataLinkImplementationDetail ConvertDataLinkImplementationToDomain(DataLinkImplementationViewModel model)
+        private DataLinkImplementationDetail ConvertDataLinkImplementationToDomain(DataLinkImplementationViewModel model, Platform platform)
         {
-            var platform = GetRepository<Platform>().Get(model.PlatformID);
             var dataLink = GetRepository<DataLink>().Get(model.DataLinkID);
             var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityID);
             var domainModel = new DataLinkImplementationDetail(platform, dataLink, priority, model.Id)
