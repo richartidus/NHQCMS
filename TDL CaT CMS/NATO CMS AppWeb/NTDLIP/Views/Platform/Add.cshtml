@@ -121,7 +121,18 @@
         })
 
         $("#removeDataLink").click(function () {
-            alert("clicked remove.");
-        })
+            var dataLinkRef = $("#DataLinks option:selected").val();
+            $.ajax({
+                url: '@Url.Action("DeleteLink", "Platform")',
+                datatype: 'json',
+                type: "GET",
+                data: $("#AddPlatformForm").serialize() + '&dataLinkToRemove=' + dataLinkRef,
+                success: function (postdata) {
+                    $("#dataLinks").html(postdata);
+                    AssignEventHandlers();
+                },
+                error: function () { alert("Failed!") }
+            });
+        });
     }
 </script>

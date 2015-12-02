@@ -4,10 +4,10 @@
         <div class="form-group">
             @Html.LabelFor(m => m.DataLinks, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-6">
-                @Html.ListBoxFor(m => m.DataLinks, Model.DataLinks.Select(m => new SelectListItem()
+                @Html.ListBox("ListBox",Model.DataLinks.Select(m => new SelectListItem()
            {
                Text = m.DataLinkName,
-               Value = m.DataLinkID == null ? "" : m.DataLinkID.ToString()
+               Value = m.ImplementationDetail == null ? "" : m.ImplementationDetail.Reference.ToString()
            }), new { @class = "form-control input-lg", id = "DataLinks" })
                 @Html.EditorFor(m => m.DataLinks)
             </div>

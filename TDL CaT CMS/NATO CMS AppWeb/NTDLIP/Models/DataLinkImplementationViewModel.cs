@@ -11,7 +11,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
     public class DataLinkImplementationViewModel
     {
        public int Id { get; set; }
-
+       public Guid Reference { get; set; }
        [Required]
        [DisplayName("Start Year")]
        [Range(1949, 9999, ErrorMessage = "Start Year must be between 1949 and 9999")]

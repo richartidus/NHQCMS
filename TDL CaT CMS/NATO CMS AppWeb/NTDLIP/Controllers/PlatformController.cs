@@ -141,13 +141,36 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var dataLinkRepo = GetRepository<DataLink>();
             var dataLink = dataLinkRepo.Get(model.AvailableDataLinkID);
             var dataLinkViewModel = ConvertDataLinkToViewModel(dataLink);
-            var implementation = NewDataLinkImplementationViewModel(0, model.StartYear, model.EndYear);
+            var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityId);
+            var implementation = NewDataLinkImplementationViewModel(0, model.StartYear, model.EndYear, priority.Id);
             dataLinkViewModel.ImplementationDetail = implementation;
             if(model.DataLinks == null)
             {
                 model.DataLinks = new List<DataLinkViewModel>();
             }
             model.DataLinks.Add(dataLinkViewModel);
+            model = AppendModelLists(model);
+            return PartialView("~/NTDLIP/Views/Platform/_DataLinks.cshtml", model);
+        }
+
+        /// <summary>
+        /// Delete a data link implementation
+        /// </summary>
+        /// <param name="model">Model containing the data link implementation id</param>
+        /// <param name="dataLinkId">Data link Id of the data link to delete</param>
+        /// <returns>View of Platform Details</returns>
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [HttpGet]
+        [TdlCatGroupSideBar]
+        public ActionResult DeleteLink(PlatformDetailsViewModel model, string dataLinkToRemove)
+        {
+            var referenceId = default(Guid);
+            Guid.TryParse(dataLinkToRemove, out referenceId);
+            if (referenceId != default(Guid))
+            {
+                model.DataLinks = model.DataLinks.Where(link => link.ImplementationDetail.Reference != referenceId).ToList();
+            }
+
             model = AppendModelLists(model);
             return PartialView("~/NTDLIP/Views/Platform/_DataLinks.cshtml", model);
         }
@@ -169,35 +192,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 .Where(i => i.PlatformId == platformId).ToList();
            var dataLinkViewModel = CreateDataLinkModels(implementations).First();
            return View("../../NTDLIP/Views/Platform/DeleteDataLink", dataLinkViewModel);
-        }
-
-        /// <summary>
-        /// Delete a data link implementation
-        /// </summary>
-        /// <param name="model">Model containing the data link implementation id</param>
-        /// <returns>View of Platform Details</returns>
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [TdlCatGroupSideBar]
-        public ActionResult DeleteLink(DataLinkViewModel model)
-        {
-            var result = default(ActionResult);
-            var implementationRepo = GetRepository<DataLinkImplementationDetail>();
-            var group = GetRepository<Group>().Get(3);
-            var currentUser = GetCurrentUser();
-
-            if(UserHasRoleInGroup(currentUser,group, Role.NatoHeadOfDelegation) 
-                || UserHasRoleInGroup(currentUser, group, Role.GroupManager) )
-            {
-              implementationRepo.Delete(model.ImplementationDetail.Id);
-              result = new RedirectResult(Url.Action("Index") + "#platformId=" + model.ImplementationDetail.PlatformID);
-            }
-            else
-            {
-                result = View("../../NTDLIP/Views/Platform/EditDataLink");
-            }
-            return result;
         }
 
         [TdlCatGroupSideBar]
@@ -290,7 +284,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             {
                 var dataLinks = GetRepository<DataLink>().Get();
                 var priorities = GetRepository<DataLinkImplementationPriority>().Get();
-                model.DataLinks = new SelectList(dataLinks, "Id", "Name");
                 model.ImplementationDetail.Priorities = new SelectList(dataLinks, "Id", "Name");
                 result = View("../../NTDLIP/Views/Platform/EditDataLink", model);
             }
@@ -550,7 +543,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                         DataLinkID = implementation.DataLinkId,
                         PlatformId = dataLinkImplementations.First().PlatformId,
                         DataLinkName = implementation.DataLink.Name,
-                        DataLinks = new SelectList(dataLinks,"Id","Name"),
                         ImplementationDetail = new DataLinkImplementationViewModel()
                         {
                             Priority = implementation.DataLinkImplementationPriority.Name,
@@ -724,7 +716,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return viewModel;
         }
 
-        private DataLinkImplementationViewModel NewDataLinkImplementationViewModel(int platformId, int startDate, int endDate)
+        private DataLinkImplementationViewModel NewDataLinkImplementationViewModel(int platformId, int startDate, int endDate, int priorityId)
         {
             var model = new DataLinkImplementationViewModel()
                 {
@@ -732,6 +724,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     StartDate = startDate,
                     EndDate = endDate,
                     Id = 0,
+                    Reference = Guid.NewGuid(),
+                    PriorityID = priorityId
                 };
 
                 return model;
