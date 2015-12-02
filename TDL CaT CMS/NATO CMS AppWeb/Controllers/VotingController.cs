@@ -14,6 +14,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.Data.Migrations;
+using DocumentType = Nato.Cms.Models.Domain.DocumentType;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -522,17 +524,16 @@ namespace Nato.Cms.App.Web.Controllers
         private VotingDocumentData ConvertToDocumentData(DocumentVotingLink documentVotingLink)
         {
             var revisionBeingVotedOn = documentVotingLink.Revision;
-
-            Movement movement = GetRepository<Movement>().Get(history => history.ChangeProposal.Id == revisionBeingVotedOn.Document.Id)
-                    .Last();
+            var changeProposal = (ChangeProposal)revisionBeingVotedOn.Document;
+            var currentSection = changeProposal.CurrentSection();
 
             VotingDocumentData data = new VotingDocumentData
             {
                 DocId = revisionBeingVotedOn.Id,
-                SectionId = movement.Section.Id,
-                Section = movement.Section.Name,
+                SectionId = currentSection.Id,
+                Section = currentSection.Name,
                 Name = revisionBeingVotedOn.DocumentNumberForRevision,
-                MoveOrder = movement.Section.MovementOrder,
+                MoveOrder = currentSection.MovementOrder,
                 DocumentTitle = revisionBeingVotedOn.Document.Title
             };
 
