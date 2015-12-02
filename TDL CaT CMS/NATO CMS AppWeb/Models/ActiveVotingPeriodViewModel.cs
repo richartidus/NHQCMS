@@ -17,6 +17,7 @@ namespace Nato.Cms.App.Web.Models
     public class VotingDocumentData
     {
         public int RevisionId { get; set; }
+        public int ChangeProposalId { get; set; }
         public string Title { get; set; }
         public string Section { get; set; }
         public int SectionId { get; set; }
