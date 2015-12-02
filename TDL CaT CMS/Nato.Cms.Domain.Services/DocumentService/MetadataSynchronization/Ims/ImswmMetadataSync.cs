@@ -1,28 +1,28 @@
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
 {
     /// <summary>
-    /// Updates metadata between a IMSTAM OpenXML Word Processing document and the CMS data store.
+    /// Updates metadata between a IMSWM OpenXML Word Processing document and the CMS data store.
     /// </summary>
-    class ImstamMetadataSync : BaseMetadataSync<ImstamOpenXmlWordprocessingMetadataHandler>
+    class ImswmMetadataSync : BaseMetadataSync<ImswmOpenXmlWordprocessingMetadataHandler>
     {
         /// <summary>
         /// The document domain model the revision is associated with.
         /// </summary>
-        private ImstamDocument ImstamDocument
+        private ImswmDocument ImswmDocument
         {
-            get { return Revision.Document as ImstamDocument; }
+            get { return Revision.Document as ImswmDocument; }
         }
 
         /// <summary>
-        /// Creates a new metadata sync for IMSTAM documents.
+        /// Creates a new metadata sync for IMSWM documents.
         /// </summary>
         /// <param name="revision">The revision of the .docx document.</param>
         /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
-        public ImstamMetadataSync(Revision revision, ImstamOpenXmlWordprocessingMetadataHandler xmlHandler)
+        public ImswmMetadataSync(Revision revision, ImswmOpenXmlWordprocessingMetadataHandler xmlHandler)
             : base(revision, xmlHandler) { }
 
         /// <summary>
@@ -35,9 +35,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                 openXml => openXml.DocumentNumber,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
+            SetMetadataPropertyIfNull("Insert silence procedure here...",
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.SilenceProcedure);
+
             SetActionOfficerMetadata();
 
-            SyncMetadataProperty(ImstamDocument,
+            SetMetadataPropertyIfNull("Insert downgrade instructions here...",
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.DowngradeInstructions);
+
+            SyncMetadataProperty(ImswmDocument,
                 document => document.Addressee,
                 openXml => openXml.Addressee,
                 MetadataSourcePriority.PrioritiseDocumentProperty);
@@ -68,7 +76,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// </summary>
         private void SetActionOfficerMetadata()
         {
-            var actionOfficer = ImstamDocument.ActionOfficer;
+            var actionOfficer = ImswmDocument.ActionOfficer;
             var formattedActionOfficerName = string.Format("{0} {1}. {2}, {3}",
                 actionOfficer.NatoRankTitle.Name, actionOfficer.FirstName[0],
                 actionOfficer.LastName, actionOfficer.GetParticipatingEntity().Abbreviation);

@@ -1,11 +1,11 @@
 using DocumentFormat.OpenXml.Packaging;
 
-namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
+namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
 {
     /// <summary>
-    /// Class for working with metadata in an OpenXmlWordprocessing object for an NHQC3S document.
+    /// Class for working with metadata in an OpenXmlWordprocessing object for an IMSWM document.
     /// </summary>
-    class Nhqc3sOpenXmlWordprocessingMetadataHandler : ImsOpenXmlWordprocessingMetadataHandler
+    class ImswmOpenXmlWordprocessingMetadataHandler : ImsOpenXmlWordprocessingMetadataHandler
     {
         /// <summary>
         /// The DocumentNumber server property of the document.
@@ -17,30 +17,39 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
-        /// The DocumentTo server property of the document.
+        /// The SilenceProcedure server property of the document.
         /// </summary>
-        public string DocumentTo
+        public string SilenceProcedure
         {
-            get { return ServerProperties["DocumentTo"]; }
-            set { ServerProperties["DocumentTo"] = value; }
+            get { return ServerProperties["SilenceProcedure"]; }
+            set { ServerProperties["SilenceProcedure"] = value; }
         }
 
         /// <summary>
-        /// The DocumentFrom server property of the document.
+        /// The ActionOfficerName server property of the document.
         /// </summary>
-        public string DocumentFrom
+        public string ActionOfficerName
         {
-            get { return ServerProperties["DocumentFrom"]; }
-            set { ServerProperties["DocumentFrom"] = value; }
+            get { return ServerProperties["ActionOfficerName"]; }
+            set { ServerProperties["ActionOfficerName"] = value; }
         }
 
         /// <summary>
-        /// The DocumentSubject server property of the document.
+        /// The DowngradeInstructions server property of the document.
         /// </summary>
-        public string DocumentSubject
+        public string DowngradeInstructions
         {
-            get { return ServerProperties["DocumentSubject"]; }
-            set { ServerProperties["DocumentSubject"] = value; }
+            get { return ServerProperties["DowngradeInstructions"]; }
+            set { ServerProperties["DowngradeInstructions"] = value; }
+        }
+
+        /// <summary>
+        /// The Addressee server property of the document.
+        /// </summary>
+        public string Addressee
+        {
+            get { return ServerProperties["Addressee"]; }
+            set { ServerProperties["Addressee"] = value; }
         }
 
         /// <summary>
@@ -71,12 +80,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
-        /// The DocumentAttachments server property of the document.
+        /// The DocumentAnnexes server property of the document.
         /// </summary>
-        public string DocumentAttachments
+        public string DocumentAnnexes
         {
-            get { return ServerProperties["DocumentAttachments"]; }
-            set { ServerProperties["DocumentAttachments"] = value; }
+            get { return ServerProperties["DocumentAnnexes"]; }
+            set { ServerProperties["DocumentAnnexes"] = value; }
         }
 
         /// <summary>
@@ -89,10 +98,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
-        /// Creates a new handler to work with properties within an OpenXML word processing document for an NHQC3S document.
+        /// Creates a new handler to work with properties within an OpenXML word processing document for an IMSWM document.
         /// </summary>
         /// <param name="wordprocessingDocument">The document containing the properties to work with.</param>
-        public Nhqc3sOpenXmlWordprocessingMetadataHandler(WordprocessingDocument wordprocessingDocument)
+        public ImswmOpenXmlWordprocessingMetadataHandler(WordprocessingDocument wordprocessingDocument)
             : base(wordprocessingDocument) { }
     }
 }

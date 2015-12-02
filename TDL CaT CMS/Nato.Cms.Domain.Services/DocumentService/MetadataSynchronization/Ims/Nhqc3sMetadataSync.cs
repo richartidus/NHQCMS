@@ -1,28 +1,28 @@
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
 {
     /// <summary>
-    /// Updates metadata between a IMSWM OpenXML Word Processing document and the CMS data store.
+    /// Updates metadata between a NHQC3S OpenXML Word Processing document and the CMS data store.
     /// </summary>
-    class ImswmMetadataSync : BaseMetadataSync<ImswmOpenXmlWordprocessingMetadataHandler>
+    class Nhqc3sMetadataSync : BaseMetadataSync<Nhqc3sOpenXmlWordprocessingMetadataHandler>
     {
         /// <summary>
         /// The document domain model the revision is associated with.
         /// </summary>
-        private ImswmDocument ImswmDocument
+        private Nhqc3sDocument Nhqc3sDocument
         {
-            get { return Revision.Document as ImswmDocument; }
+            get { return Revision.Document as  Nhqc3sDocument; }
         }
 
         /// <summary>
-        /// Creates a new metadata sync for IMSWM documents.
+        /// Creates a new metadata sync for NHQC3S documents.
         /// </summary>
         /// <param name="revision">The revision of the .docx document.</param>
         /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
-        public ImswmMetadataSync(Revision revision, ImswmOpenXmlWordprocessingMetadataHandler xmlHandler)
+        public Nhqc3sMetadataSync(Revision revision, Nhqc3sOpenXmlWordprocessingMetadataHandler xmlHandler)
             : base(revision, xmlHandler) { }
 
         /// <summary>
@@ -35,19 +35,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                 openXml => openXml.DocumentNumber,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            SetMetadataPropertyIfNull("Insert silence procedure here...",
+            SetMetadataPropertyIfNull("Insert Document To here...",
                 OpenXmlWordprocessingMetadataHandler,
-                openXml => openXml.SilenceProcedure);
+                openXml => openXml.DocumentTo);
 
-            SetActionOfficerMetadata();
-
-            SetMetadataPropertyIfNull("Insert downgrade instructions here...",
+            SetMetadataPropertyIfNull("Insert Document From here...",
                 OpenXmlWordprocessingMetadataHandler,
-                openXml => openXml.DowngradeInstructions);
+                openXml => openXml.DocumentFrom);
 
-            SyncMetadataProperty(ImswmDocument,
-                document => document.Addressee,
-                openXml => openXml.Addressee,
+            SyncMetadataProperty(Nhqc3sDocument,
+                ac322Document => ac322Document.Title,
+                openXml => openXml.DocumentSubject,
                 MetadataSourcePriority.PrioritiseDocumentProperty);
 
             SetMetadataPropertyIfNull("Insert document references here...",
@@ -62,28 +60,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.DocumentEnclosures);
 
-            SetMetadataPropertyIfNull("Insert document annexes here...",
+            SetMetadataPropertyIfNull("Insert document attachments here...",
                 OpenXmlWordprocessingMetadataHandler,
-                openXml => openXml.DocumentAnnexes);
+                openXml => openXml.DocumentAttachments);
 
             SetMetadataPropertyIfNull("Insert Copy To here...",
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.CopyTo);
-        }
-
-        /// <summary>
-        /// Formats the name of the action officer and updates the metadata.
-        /// </summary>
-        private void SetActionOfficerMetadata()
-        {
-            var actionOfficer = ImswmDocument.ActionOfficer;
-            var formattedActionOfficerName = string.Format("{0} {1}. {2}, {3}",
-                actionOfficer.NatoRankTitle.Name, actionOfficer.FirstName[0],
-                actionOfficer.LastName, actionOfficer.GetParticipatingEntity().Abbreviation);
-
-            SetMetadataProperty(formattedActionOfficerName,
-                OpenXmlWordprocessingMetadataHandler,
-                openXml => openXml.ActionOfficerName);
         }
     }
 }

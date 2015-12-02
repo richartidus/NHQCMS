@@ -1,9 +1,9 @@
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
 {
     /// <summary>
     /// Updates metadata between a AC/322 OpenXML Word Processing document and the CMS data store.

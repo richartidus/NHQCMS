@@ -1,6 +1,9 @@
 using System;
 using DocumentFormat.OpenXml.Packaging;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.CapabilityTeam;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization

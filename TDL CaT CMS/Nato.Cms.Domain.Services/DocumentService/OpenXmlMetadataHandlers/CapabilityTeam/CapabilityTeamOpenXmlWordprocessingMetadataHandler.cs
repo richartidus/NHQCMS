@@ -1,7 +1,7 @@
 using System;
 using DocumentFormat.OpenXml.Packaging;
 
-namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
+namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam
 {
     /// <summary>
     /// Class for working with metadata in an OpenXmlWordprocessing object for a Capability Team.

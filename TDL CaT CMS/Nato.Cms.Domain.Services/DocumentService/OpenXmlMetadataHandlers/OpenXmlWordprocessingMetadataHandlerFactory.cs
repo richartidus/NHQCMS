@@ -1,4 +1,5 @@
 using DocumentFormat.OpenXml.Packaging;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers

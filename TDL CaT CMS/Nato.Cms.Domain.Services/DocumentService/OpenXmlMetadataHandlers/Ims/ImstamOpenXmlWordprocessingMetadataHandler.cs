@@ -1,11 +1,11 @@
 using DocumentFormat.OpenXml.Packaging;
 
-namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
+namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
 {
     /// <summary>
-    /// Class for working with metadata in an OpenXmlWordprocessing object for an MCM document.
+    /// Class for working with metadata in an OpenXmlWordprocessing object for an IMSTAM document.
     /// </summary>
-    class McmOpenXmlWordprocessingMetadataHandler : ImsOpenXmlWordprocessingMetadataHandler
+    class ImstamOpenXmlWordprocessingMetadataHandler : ImsOpenXmlWordprocessingMetadataHandler
     {
         /// <summary>
         /// The DocumentNumber server property of the document.
@@ -14,6 +14,24 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         {
             get { return ServerProperties["DocumentNumber"]; }
             set { ServerProperties["DocumentNumber"] = value; }
+        }
+
+        /// <summary>
+        /// The ActionOfficerName server property of the document.
+        /// </summary>
+        public string ActionOfficerName
+        {
+            get { return ServerProperties["ActionOfficerName"]; }
+            set { ServerProperties["ActionOfficerName"] = value; }
+        }
+
+        /// <summary>
+        /// The Addressee server property of the document.
+        /// </summary>
+        public string Addressee
+        {
+            get { return ServerProperties["Addressee"]; }
+            set { ServerProperties["Addressee"] = value; }
         }
 
         /// <summary>
@@ -35,21 +53,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
-        /// The DocumentAnnexes server property of the document.
-        /// </summary>
-        public string DocumentAnnexes
-        {
-            get { return ServerProperties["DocumentAnnexes"]; }
-            set { ServerProperties["DocumentAnnexes"] = value; }
-        }
-
-        /// <summary>
         /// The DocumentEnclosures server property of the document.
         /// </summary>
         public string DocumentEnclosures
         {
             get { return ServerProperties["DocumentEnclosures"]; }
             set { ServerProperties["DocumentEnclosures"] = value; }
+        }
+
+        /// <summary>
+        /// The DocumentAnnexes server property of the document.
+        /// </summary>
+        public string DocumentAnnexes
+        {
+            get { return ServerProperties["DocumentAnnexes"]; }
+            set { ServerProperties["DocumentAnnexes"] = value; }
         }
 
         /// <summary>
@@ -62,19 +80,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
-        /// The ActionOfficerName server property of the document.
-        /// </summary>
-        public string ActionOfficerName
-        {
-            get { return ServerProperties["ActionOfficerName"]; }
-            set { ServerProperties["ActionOfficerName"] = value; }
-        }
-
-        /// <summary>
-        /// Creates a new handler to work with properties within an OpenXML word processing document for an MCM document.
+        /// Creates a new handler to work with properties within an OpenXML word processing document for an IMSTAM document.
         /// </summary>
         /// <param name="wordprocessingDocument">The document containing the properties to work with.</param>
-        public McmOpenXmlWordprocessingMetadataHandler(WordprocessingDocument wordprocessingDocument)
+        public ImstamOpenXmlWordprocessingMetadataHandler(WordprocessingDocument wordprocessingDocument)
             : base(wordprocessingDocument) { }
     }
 }

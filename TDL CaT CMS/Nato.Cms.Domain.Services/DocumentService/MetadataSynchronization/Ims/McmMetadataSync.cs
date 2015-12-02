@@ -1,28 +1,28 @@
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
 {
     /// <summary>
-    /// Updates metadata between a IMSM OpenXML Word Processing document and the CMS data store.
+    /// Updates metadata between a MCM OpenXML Word Processing document and the CMS data store.
     /// </summary>
-    class ImsmMetadataSync : BaseMetadataSync<ImsmOpenXmlWordprocessingMetadataHandler>
+    class McmMetadataSync : BaseMetadataSync<McmOpenXmlWordprocessingMetadataHandler>
     {
         /// <summary>
         /// The document domain model the revision is associated with.
         /// </summary>
-        private ImsmDocument ImsmDocument
+        private McmDocument McmDocument
         {
-            get { return Revision.Document as ImsmDocument; }
+            get { return Revision.Document as McmDocument; }
         }
 
         /// <summary>
-        /// Creates a new metadata sync for IMSM documents.
+        /// Creates a new metadata sync for MCM documents.
         /// </summary>
         /// <param name="revision">The revision of the .docx document.</param>
         /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
-        public ImsmMetadataSync(Revision revision, ImsmOpenXmlWordprocessingMetadataHandler xmlHandler)
+        public McmMetadataSync(Revision revision, McmOpenXmlWordprocessingMetadataHandler xmlHandler)
             : base(revision, xmlHandler) { }
 
         /// <summary>
@@ -35,13 +35,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                 openXml => openXml.DocumentNumber,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            SetActionOfficerMetadata();
-
-            SyncMetadataProperty(ImsmDocument,
-                document => document.Addressee,
-                openXml => openXml.Addressee,
-                MetadataSourcePriority.PrioritiseDocumentProperty);
-
             SetMetadataPropertyIfNull("Insert document references here...",
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.DocumentReferences);
@@ -50,17 +43,19 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.SignatureBlock);
 
-            SetMetadataPropertyIfNull("Insert document enclosures here...",
-                OpenXmlWordprocessingMetadataHandler,
-                openXml => openXml.DocumentEnclosures);
-
             SetMetadataPropertyIfNull("Insert document annexes here...",
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.DocumentAnnexes);
 
+            SetMetadataPropertyIfNull("Insert document enclosures here...",
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.DocumentEnclosures);
+
             SetMetadataPropertyIfNull("Insert Copy To here...",
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.CopyTo);
+
+            SetActionOfficerMetadata();
         }
 
         /// <summary>
@@ -68,7 +63,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// </summary>
         private void SetActionOfficerMetadata()
         {
-            var actionOfficer = ImsmDocument.ActionOfficer;
+            var actionOfficer = McmDocument.ActionOfficer;
             var formattedActionOfficerName = string.Format("{0} {1}. {2}, {3}",
                 actionOfficer.NatoRankTitle.Name, actionOfficer.FirstName[0],
                 actionOfficer.LastName, actionOfficer.GetParticipatingEntity().Abbreviation);
