@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <returns></returns>
         private Style CreateSectionHeaderStyle()
         {
-            Style headerStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.SectionHeaderLevelIndex, AgendaDocumentStyleInformation.SectionHeaderStyleId, "Section Header Style", "Arial", "28", 0.75, 1, 0.1);
+            Style headerStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.SectionHeaderLevelIndex, AgendaDocumentStyleInformation.SectionHeaderStyleId, "Section Header Style", "Arial", "24", 0.75, 1, 0.1);
             headerStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
             return headerStyle;
         }
