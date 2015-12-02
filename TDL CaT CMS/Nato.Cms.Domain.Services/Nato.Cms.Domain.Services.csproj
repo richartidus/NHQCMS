@@ -74,6 +74,7 @@
     <Compile Include="DocumentService\Exceptions\UnPublishedRevisionException.cs" />
     <Compile Include="DocumentService\ImstamDocumentNumberGenerator.cs" />
     <Compile Include="DocumentService\Extensions\OpenXmlExtensions.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\ActionSheetMetadataSync.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\ImsmMetadataSync.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\McmMetadataSync.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\ImswmMetadataSync.cs" />
@@ -85,6 +86,7 @@
     <Compile Include="DocumentService\MetadataSynchronization\MetadataSyncFactory.cs" />
     <Compile Include="DocumentService\NewAc322Details.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\BaseMetadataSync.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\ActionSheetOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\ImsmOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\McmOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\ImswmOpenXmlWordprocessingMetadataHandler.cs" />

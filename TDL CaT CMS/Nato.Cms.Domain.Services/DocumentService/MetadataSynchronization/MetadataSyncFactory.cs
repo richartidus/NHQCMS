@@ -65,8 +65,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
 
             if (m_revision.Document is Ac322Document)
             {
-                imsMetadataSync = new Ac322MetadataSync(
-                    m_revision, new Ac322OpenXmlWordprocessingMetadataHandler(m_openXmlDocument));
+                imsMetadataSync = GetAc322MetadataSync();
             }
             else if (m_revision.Document is ImstamDocument)
             {
@@ -100,6 +99,34 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
             }
 
             return imsMetadataSync;
+        }
+
+        /// <summary>
+        /// Gets the metadata sync for an AC/322 document.
+        /// </summary>
+        /// <returns>The correct metadata sync for the document in the factory.</returns>
+        private IMetadataSync GetAc322MetadataSync()
+        {
+            var ac322MetadataSync = default(IMetadataSync);
+
+            var ac322Document = m_revision.Document as Ac322Document;
+            if (ac322Document == null)
+            {
+                throw new InvalidCastException("Document is not an AC/322 document.");
+            }
+
+            if (ac322Document.SubType == Ac322DocumentSubType.ActionSheet)
+            {
+                ac322MetadataSync = new ActionSheetMetadataSync(
+                    m_revision, new ActionSheetOpenXmlWordprocessingMetadataHandler(m_openXmlDocument));
+            }
+            else
+            {
+                ac322MetadataSync = new Ac322MetadataSync(
+                    m_revision, new Ac322OpenXmlWordprocessingMetadataHandler(m_openXmlDocument));
+            }
+
+            return ac322MetadataSync;
         }
 
         /// <summary>
