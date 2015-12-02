@@ -94,6 +94,9 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
             {
                 WriteSectionHeaderWithSubContent(header);
             }
+
+           m_wordDocument.SetDocumentPageProperties();
+           m_wordDocument.SetDocumentPageMargins(Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)), Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)));
         }
 
         /// <summary>
