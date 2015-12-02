@@ -156,7 +156,7 @@ namespace Nato.Cms.App.Web.Controllers
                     returnResult = returnAction;
                 }
             }
-            catch (EntityNotFoundException ex)
+            catch (EntityNotFoundException)
             {
                 ViewData["ErrorTitle"] = "Document Not Found";
                 ViewData["ErrorMessage"] = "The requested document could not be found or does not exist.";
@@ -420,7 +420,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     NotifyReviewerAndOriginator(workflowProcess.Workflow);
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     returnModel = ConvertToProcessViewModel(domainModel, false, false);
                     returnModel.Message = new ProcessViewModelMessage(MessageType.Error, "Error sending mail. Document has been successfully published.");
@@ -533,7 +533,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     NotifyReviewerAndOriginator(domainModel.Workflow);
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     returnModel = ConvertToProcessViewModel(domainModel, false, false);
                     returnModel.Message = new ProcessViewModelMessage(MessageType.Error, "Error sending mail. Document has been successfully approved.");
@@ -575,7 +575,7 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             NotifyReviewerAndOriginator(domainModel.Workflow);
                         }
-                        catch (Exception ex)
+                        catch (Exception)
                         {
                             returnModel = ConvertToProcessViewModel(domainModel, false, false);
                             returnModel.Message = new ProcessViewModelMessage(MessageType.Error, "Error sending mail. Document has been successfully rejected.");
