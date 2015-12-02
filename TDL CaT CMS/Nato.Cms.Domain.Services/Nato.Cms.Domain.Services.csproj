@@ -74,12 +74,14 @@
     <Compile Include="DocumentService\Exceptions\UnPublishedRevisionException.cs" />
     <Compile Include="DocumentService\ImstamDocumentNumberGenerator.cs" />
     <Compile Include="DocumentService\Extensions\OpenXmlExtensions.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\ImstamMetadataSync.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\Ac322MetadataSync.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\CapabilityTeamMetadataSync.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\IMetadataSync.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\MetadataSyncFactory.cs" />
     <Compile Include="DocumentService\NewAc322Details.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\BaseMetadataSync.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\ImstamOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\Ac322OpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\NewAc322ExtensionDetails.cs" />
     <Compile Include="DocumentService\NewExternalImsDocumentDetails.cs" />
