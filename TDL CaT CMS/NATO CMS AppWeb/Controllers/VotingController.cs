@@ -534,7 +534,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Section = currentSection.Name,
                 Name = revisionBeingVotedOn.DocumentNumberForRevision,
                 MoveOrder = currentSection.MovementOrder,
-                DocumentTitle = revisionBeingVotedOn.Document.Title
+                DocumentTitle = revisionBeingVotedOn.Document.Title,
+                TimeRemaining = documentVotingLink.VotingEnded.Subtract(DateTime.UtcNow)
             };
 
             return data;
