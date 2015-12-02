@@ -170,19 +170,18 @@ namespace Nato.Cms.App.Web.Controllers
                     model.Movements = GetVoteableSections();
                     int activePeriodId = activePeriod.First().Id;
 
-                    var documentVotingPeriods =
+                    var allDocumentVotingPeriods =
                         GetRepository<DocumentVotingLink>()
                             .Get(dv => dv.VotingPeriodId == activePeriodId && dv.VotingEnded > DateTime.UtcNow);
 
-                    var revisionsWithVotingPeriod = documentVotingPeriods.Select(dv => dv.Revision).ToList();
 
-                    var revisionsAlreadyVotedOn = GetRepository<VotingHistory>().Get(vh => vh.NationId == nation.Id)
-                        .Where(vh => revisionsWithVotingPeriod.Contains(vh.DocumentVoting.Revision))
-                        .Select(vh=>vh.DocumentVoting.Revision);
+                    var documentVotingPeriodAlreadyVotedOn = GetRepository<VotingHistory>().Get(vh => vh.NationId == nation.Id)
+                        .Where(vh => allDocumentVotingPeriods.Contains(vh.DocumentVoting))
+                        .Select(vh => vh.DocumentVoting);
 
-                    revisionsWithVotingPeriod.RemoveAll(revisionsAlreadyVotedOn.Contains);
+                    var documentVotingPeriodsRequiringvotes = allDocumentVotingPeriods.Except(documentVotingPeriodAlreadyVotedOn);
 
-                    model.Documents = GetRepository<Revision>().Get().Where(revisionsWithVotingPeriod.Contains).ToDictionary(k => k.Id, ConvertToDocumentData);
+                    model.Documents = documentVotingPeriodsRequiringvotes.ToDictionary(k => k.Revision.Id, ConvertToDocumentData);
                     model.VotedMovementIds = model.Documents.Keys.ToDictionary(k => k, v => 0);
                 }
             }
@@ -520,19 +519,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Convert to the data model required for voting against a document
         /// </summary>
-        private VotingDocumentData ConvertToDocumentData(Revision revision)
+        private VotingDocumentData ConvertToDocumentData(DocumentVotingLink documentVotingLink)
         {
-            Movement movement = GetRepository<Movement>().Get(history => history.ChangeProposal.Id == revision.Document.Id)
+            var revisionBeingVotedOn = documentVotingLink.Revision;
+
+            Movement movement = GetRepository<Movement>().Get(history => history.ChangeProposal.Id == revisionBeingVotedOn.Document.Id)
                     .Last();
 
             VotingDocumentData data = new VotingDocumentData
             {
-                DocId = revision.Id,
+                DocId = revisionBeingVotedOn.Id,
                 SectionId = movement.Section.Id,
                 Section = movement.Section.Name,
-                Name = revision.DocumentNumberForRevision,
+                Name = revisionBeingVotedOn.DocumentNumberForRevision,
                 MoveOrder = movement.Section.MovementOrder,
-                DocumentTitle = revision.Document.Title
+                DocumentTitle = revisionBeingVotedOn.Document.Title
             };
 
             return data;
