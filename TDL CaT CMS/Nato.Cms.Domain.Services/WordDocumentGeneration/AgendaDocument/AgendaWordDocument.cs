@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocum
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
+using System.Globalization;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 {
@@ -70,17 +71,46 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             const string C3BLine = @"CONSULTATION, COMMAND AND CONTROL BOARD (C3B)";
             const string CisCapLine = @"COMMUNICATION AND INFORMATION SERVICES CAPABILITY PANEL (CIS CaP)";
             const string TdlCatLine = @"TACTICAL DATA LINK CAPABILITY TEAM (TDL CaT)";
+
             string meetingLine = "{0} " + group.Name + " Meeting";
             string meetingSubLine = "DRAFT Agenda";
+            string meetingDatesAndLocation = default(string);
+
+            if (m_Agenda.Meeting.Start.Month == m_Agenda.Meeting.End.Month)
+            {
+                meetingDatesAndLocation = "(" + 
+                    m_Agenda.Meeting.Start.Day +
+                    " – " +
+                    m_Agenda.Meeting.End.Day +
+                    " " +
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_Agenda.Meeting.Start.Month) +
+                    ", " +
+                    m_Agenda.Meeting.Location +
+                    ")";
+            }
+            else
+            {
+                meetingDatesAndLocation = m_Agenda.Meeting.Start.Date.ToShortDateString() +
+                    " – " +
+                    m_Agenda.Meeting.End.Date.ToShortDateString() +
+                    ", " +
+                    m_Agenda.Meeting.Location;
+            }
+
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(C3BLine));
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(CisCapLine));
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(TdlCatLine));
 
             WordDocumentFacade.AppendParagraph(new Paragraph());
 
-            string meetingNumberWithSuperScript= NumberOrdinal.Ordinal(m_Agenda.Meeting.Number);           
+            string meetingNumberWithSuperScript = NumberOrdinal.Ordinal(m_Agenda.Meeting.Number);
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(String.Format(meetingLine, meetingNumberWithSuperScript)));
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(String.Format(meetingSubLine, meetingNumberWithSuperScript)));
+
+            WordDocumentFacade.AppendParagraph(new Paragraph());
+
+            WordDocumentFacade.AppendParagraph(FormatSmallIntroductionTextParagraph(meetingDatesAndLocation));
+
         }
 
         private Paragraph FormatIntroductionTextParagraph(string agendaIntroductionLine)
@@ -99,6 +129,24 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             b.AppendChild<Bold>(new Bold());
             b.AppendChild<RunFonts>(new RunFonts { Ascii = "Arial" });
             b.AppendChild<FontSize>(new FontSize { Val = "24" });
+            paragraphRun.PrependChild<RunProperties>(b);
+            return paragraph;
+        }
+
+        private Paragraph FormatSmallIntroductionTextParagraph(string agendaIntroductionLine)
+        {
+
+            //Have to create whole paragraph here as the run properties needed to be created here
+            Paragraph paragraph = new Paragraph();
+            Run paragraphRun = new Run();
+            Text runText = new Text(agendaIntroductionLine);
+            paragraphRun.AppendChild<Text>(runText);
+            paragraph.AppendChild<Run>(paragraphRun);
+            RunProperties b = new RunProperties();
+            paragraph.ParagraphProperties = new ParagraphProperties();
+            paragraph.ParagraphProperties.Justification = new Justification { Val = JustificationValues.Center };
+            b.AppendChild<RunFonts>(new RunFonts { Ascii = "Arial" });
+            b.AppendChild<FontSize>(new FontSize { Val = "20" });
             paragraphRun.PrependChild<RunProperties>(b);
             return paragraph;
         }
