@@ -525,6 +525,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="dataLinkId">Data Link object to find</param>
         /// <returns>JSON object containing the Data Link object</returns>
         [RequireTdlCatPermission(Permission.NtdlipViewExport)]
+        [ValidateAjaxAntiForgeryToken]
         public JsonResult GetModelDataLink(PlatformDetailsViewModel model, string dataLinkRef)
         {
             var reference = default(Guid);
