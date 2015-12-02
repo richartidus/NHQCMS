@@ -6,6 +6,7 @@ using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
+using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 {
@@ -51,6 +52,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             WriteIntroductionText(group);
             //write document body
             m_documentBodyWriter.WriteDocumentBody(m_Agenda, m_meetingActionItem, WordDocumentFacade);
+
         }
 
         private void WriteIntroductionText(Group group)
@@ -67,11 +69,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
             const string C3BLine = @"CONSULTATION, COMMAND AND CONTROL BOARD (C3B)";
             const string CisCapLine = @"COMMUNICATION AND INFORMATION SERVICES CAPABILITY PANEL (CIS CaP)";
-            //const string TdlCatLine = @"TACTICAL DATA LINK CAPABILITY TEAM (TDL CaT)";
+            const string TdlCatLine = @"TACTICAL DATA LINK CAPABILITY TEAM (TDL CaT)";
             string meetingLine = "{0} " + group.Name + " Meeting";
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(C3BLine));
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(CisCapLine));
-            //WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(TdlCatLine));
+            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(TdlCatLine));
+
+            WordDocumentFacade.AppendParagraph(new Paragraph());
 
             string meetingNumberWithSuperScript= NumberOrdinal.Ordinal(m_Agenda.Meeting.Number);           
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(String.Format(meetingLine, meetingNumberWithSuperScript)));
@@ -92,12 +96,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             paragraph.ParagraphProperties.Justification = new Justification { Val = JustificationValues.Center };
             b.AppendChild<Bold>(new Bold());
             b.AppendChild<RunFonts>(new RunFonts { Ascii = "Arial" });
-            b.AppendChild<FontSize>(new FontSize { Val = "28" });
+            b.AppendChild<FontSize>(new FontSize { Val = "24" });
             paragraphRun.PrependChild<RunProperties>(b);
             return paragraph;
         }
-
-
 
     }
 }
