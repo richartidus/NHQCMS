@@ -71,6 +71,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             const string CisCapLine = @"COMMUNICATION AND INFORMATION SERVICES CAPABILITY PANEL (CIS CaP)";
             const string TdlCatLine = @"TACTICAL DATA LINK CAPABILITY TEAM (TDL CaT)";
             string meetingLine = "{0} " + group.Name + " Meeting";
+            string meetingSubLine = "DRAFT Agenda";
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(C3BLine));
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(CisCapLine));
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(TdlCatLine));
@@ -79,6 +80,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
             string meetingNumberWithSuperScript= NumberOrdinal.Ordinal(m_Agenda.Meeting.Number);           
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(String.Format(meetingLine, meetingNumberWithSuperScript)));
+            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(String.Format(meetingSubLine, meetingNumberWithSuperScript)));
         }
 
         private Paragraph FormatIntroductionTextParagraph(string agendaIntroductionLine)
