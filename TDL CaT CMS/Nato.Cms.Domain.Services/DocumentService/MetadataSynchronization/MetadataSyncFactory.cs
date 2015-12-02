@@ -59,7 +59,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// <summary>
         /// Gets the metadata sync for a CapabilityTeam document.
         /// </summary>
-        /// <returns>The correct metadata sync for a </returns>
+        /// <returns>The correct metadata sync for the document in the factory.</returns>
         private IMetadataSync GetCapabilityTeamMetadataSync()
         {
             var capabilityTeamMetadataSync = default(IMetadataSync);
