@@ -75,12 +75,19 @@
    @{Html.RenderPartial("~/NTDLIP/Views/Platform/_EditDataLinks.cshtml", Model);}
     </div>
     <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-9">
             <div class="form-group">
-                <div class="col-md-8">
-                    <input type="button" class="btn btn-primary" onclick="SaveLink()" id="saveLink" value="Save"/>
-                    <input type="button" class="btn btn-primary" onclick="AddLink()" id="editLink" value="Add" />
-                    <input type="button" class="btn btn-primary" onclick="RemoveLink()" id="save" value="Remove" />
+                <div class="col-md-6">
+                    <input type="button" class="btn btn-primary" onclick="SaveLink()" id="saveLink" value="Save Link"/>
+                    <input type="button" class="btn btn-primary" onclick="AddLink()" id="addLink" value="Add Link" />
+                    <input type="button" class="btn btn-primary" onclick="RemoveLink()" id="removeLink" value="Remove Link" />
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <div class="col-md-1 col-md-offset-4">
+                    <input type="submit" class="btn btn-primary" onclick="SaveLink()" id="saveLink" value="Save Platform" />
                 </div>
             </div>
         </div>
@@ -94,21 +101,42 @@
     var editLink = '@Url.Action("EditLink","Platform")';
     $(function()
     {
+        UnselectListBox();
         $(document).on("change", "#lstDataLinks", function () {
             PopulateDataLink(this.value);
         });
 
-        selectFirstDataLinkOption();
+        $(document).on("click", "#lstDataLinks", function()
+        {
+            SelectListBox();
+        })
+
+        $(document).on("click", "#availableDataLinks", function () {
+            UnselectListBox();
+        });
     });
 
-    function selectFirstDataLinkOption()
+    function SelectListBox()
     {
-        var sel = document.getElementById('lstDataLinks');
-        if(sel.length > 0)
-        {
-            sel.selectedIndex = 0;
-            PopulateDataLink(sel.options[0].value);
+        $("#addLink").hide();
+        if ($("#lstDataLinks option").size() !== 0) {
+            $("#saveLink").show();
+            $("#removeLink").show();
         }
+        else
+        {
+            $("#saveLink").hide();
+            $("#removeLink").hide();
+        }
+    }
+
+    ///Unselect the list box, hiding the save and remove links
+    function UnselectListBox()
+    {
+        $("#addLink").show();
+        $("#saveLink").hide();
+        $("#removeLink").hide();
+        $("#lstDataLinks").find("option").attr("selected", false);
     }
 
     function AddLink()
@@ -140,6 +168,7 @@
                 success: function (postdata) {
                     $("#DataLinksSection").html(postdata);
                     ClearControls();
+                    SelectListBox();
                 },
                 error: function () {}
             });

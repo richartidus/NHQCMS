@@ -55,7 +55,6 @@
 
         @if(Model.DataLinkID != 0)
         {
-    
             @Html.ActionLink("Delete", "Delete", "Platform", new { @linkId = Model.DataLinkID, @platformId = Model.ImplementationDetail.PlatformID }, new { @class = "btn btn-primary" })
         }
         </div>
