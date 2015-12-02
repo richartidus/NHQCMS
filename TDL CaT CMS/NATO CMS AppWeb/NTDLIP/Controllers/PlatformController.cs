@@ -332,15 +332,18 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         public PartialViewResult SaveLink(PlatformDetailsViewModel model, string linkId)
         {
             var link = model.DataLinks.Where(m => m.ImplementationDetail.Reference.ToString() == linkId).FirstOrDefault();
+            var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityId);
             if(link != null)
             {
-                link.ImplementationDetail.StartDate = model.StartYear;
-                link.ImplementationDetail.EndDate = model.EndYear;
-                link.ImplementationDetail.PriorityID = model.PriorityId;
+                model.DataLinks.Find(m => m == link).ImplementationDetail.StartDate = model.StartYear;
+                model.DataLinks.Find(m => m == link).ImplementationDetail.EndDate = model.EndYear;
+                model.DataLinks.Find(m => m == link).ImplementationDetail.PriorityID = model.PriorityId;
+                model.DataLinks.Find(m => m == link).ImplementationDetail.Priority = priority.Name;
             }
 
             model = AppendModelLists(model);
             model.FeedbackMessage = "Saved Data Link Implementation. Please save the platform to confirm these changes.";
+            ModelState.Clear();
             return PartialView("~/NTDLIP/Views/Platform/_EditDataLinks.cshtml", model);
         }
 

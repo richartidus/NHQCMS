@@ -117,6 +117,7 @@
             data: $("#PlatformForm").serialize(),
             success: function (postdata) {
                 $("#DataLinksSection").html(postdata);
+                ClearControls();
             },
             error: function () { alert("Failed!") }
         }
@@ -125,7 +126,6 @@
 
     function SaveLink()
     {
-        alert("saving link");
         var selectedLink =  $("#lstDataLinks option:selected").val();
         var form = $('#PlatformForm').serialize() + '&linkId=' + selectedLink;
         $.ajax(
@@ -136,8 +136,16 @@
                 data : form,
                 success: function(postData) {
                     $('#DataLinksSection').html(postData);
+                    ClearControls();
                 }
             })
+    }
+
+    function ClearControls()
+    {
+        $("#Priority").val("")
+        $("#StartYear").val("");
+        $("#EndYear").val("");
     }
 
     function SavePlatform()
