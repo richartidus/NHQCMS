@@ -17,24 +17,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
-        /// The ActionOfficerName server property of the document.
-        /// </summary>
-        public string ActionOfficerName
-        {
-            get { return ServerProperties["ActionOfficerName"]; }
-            set { ServerProperties["ActionOfficerName"] = value; }
-        }
-
-        /// <summary>
-        /// The Addressee server property of the document.
-        /// </summary>
-        public string Addressee
-        {
-            get { return ServerProperties["Addressee"]; }
-            set { ServerProperties["Addressee"] = value; }
-        }
-
-        /// <summary>
         /// The DocumentReferences server property of the document.
         /// </summary>
         public string DocumentReferences
@@ -53,15 +35,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
-        /// The DocumentEnclosures server property of the document.
-        /// </summary>
-        public string DocumentEnclosures
-        {
-            get { return ServerProperties["DocumentEnclosures"]; }
-            set { ServerProperties["DocumentEnclosures"] = value; }
-        }
-
-        /// <summary>
         /// The DocumentAnnexes server property of the document.
         /// </summary>
         public string DocumentAnnexes
@@ -71,12 +44,30 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
+        /// The DocumentEnclosures server property of the document.
+        /// </summary>
+        public string DocumentEnclosures
+        {
+            get { return ServerProperties["DocumentEnclosures"]; }
+            set { ServerProperties["DocumentEnclosures"] = value; }
+        }
+
+        /// <summary>
         /// The CopyTo server property of the document.
         /// </summary>
         public string CopyTo
         {
             get { return ServerProperties["CopyTo"]; }
             set { ServerProperties["CopyTo"] = value; }
+        }
+
+        /// <summary>
+        /// The ActionOfficerName server property of the document.
+        /// </summary>
+        public string ActionOfficerName
+        {
+            get { return ServerProperties["ActionOfficerName"]; }
+            set { ServerProperties["ActionOfficerName"] = value; }
         }
 
         /// <summary>

@@ -35,13 +35,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                 openXml => openXml.DocumentNumber,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            SetActionOfficerMetadata();
-
-            SyncMetadataProperty(McmDocument,
-                document => document.Addressee,
-                openXml => openXml.Addressee,
-                MetadataSourcePriority.PrioritiseDocumentProperty);
-
             SetMetadataPropertyIfNull("Insert document references here...",
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.DocumentReferences);
@@ -50,17 +43,19 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.SignatureBlock);
 
-            SetMetadataPropertyIfNull("Insert document enclosures here...",
-                OpenXmlWordprocessingMetadataHandler,
-                openXml => openXml.DocumentEnclosures);
-
             SetMetadataPropertyIfNull("Insert document annexes here...",
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.DocumentAnnexes);
 
+            SetMetadataPropertyIfNull("Insert document enclosures here...",
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.DocumentEnclosures);
+
             SetMetadataPropertyIfNull("Insert Copy To here...",
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.CopyTo);
+
+            SetActionOfficerMetadata();
         }
 
         /// <summary>
