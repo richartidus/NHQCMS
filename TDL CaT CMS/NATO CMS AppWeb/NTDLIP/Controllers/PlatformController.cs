@@ -142,7 +142,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var dataLink = dataLinkRepo.Get(model.AvailableDataLinkID);
             var dataLinkViewModel = ConvertDataLinkToViewModel(dataLink);
             var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityId);
-            var implementation = NewDataLinkImplementationViewModel(0, model.StartYear, model.EndYear, priority.Id);
+            var implementation = NewDataLinkImplementationViewModel(0, model.StartYear, model.EndYear, priority);
             implementation.DataLinkID = model.AvailableDataLinkID;
             dataLinkViewModel.ImplementationDetail = implementation;
             if(model.DataLinks == null)
@@ -309,6 +309,19 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             model.Priorities = new SelectList(priorities, "Id", "Name");
 
             return model;
+        }
+
+        /// <summary>
+        /// Save the details of a link within the view model
+        /// </summary>
+        /// <param name="model">Model to save the details of</param>
+        /// <param name="dataLinkRef">A guid of a data link</param>
+        /// <returns>Partial view result containing new model data</returns>
+        [HttpPost]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        public PartialViewResult SaveLink(PlatformDetailsViewModel model, string dataLinkRef)
+        {
+            return default(PartialViewResult);
         }
 
         /// <summary>
@@ -512,17 +525,18 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="dataLinkId">Data Link object to find</param>
         /// <returns>JSON object containing the Data Link object</returns>
         [RequireTdlCatPermission(Permission.NtdlipViewExport)]
-        public JsonResult GetModelDataLink(int platformId, int dataLinkId)
+        public JsonResult GetModelDataLink(PlatformDetailsViewModel model, string dataLinkRef)
         {
-           var platform = GetRepository<Platform>().Get(platformId);
-           var dataLink = platform.DataLinks.Where(dl => dl.DataLinkId == dataLinkId).First();
+            var reference = default(Guid);
+            Guid.TryParse(dataLinkRef, out reference);
+            var dataLink = model.DataLinks.Where(dl => dl.ImplementationDetail.Reference == reference).First();
             return Json(new 
             { 
-                ID = dataLink.Id, 
-                Name = dataLink.DataLink.Name, 
-                Priority = dataLink.DataLinkImplementationPriority.Name,
-                StartYear = dataLink.StartDate.Year.ToString(),
-                EndYear = dataLink.EndDate.Year.ToString(),
+                ID = dataLink.DataLinkID, 
+                Name = dataLink.DataLinkName, 
+                Priority = dataLink.ImplementationDetail.Priority,
+                StartYear = dataLink.ImplementationDetail.StartDate.ToString(),
+                EndYear = dataLink.ImplementationDetail.EndDate.ToString(),
             }, JsonRequestBehavior.AllowGet);
 
         }
@@ -553,6 +567,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                             DataLinkID = implementation.DataLinkId,
                             PriorityID = implementation.PriorityId,
                             Priorities = new SelectList(priorities, "Id", "Name"),
+                            Reference = Guid.NewGuid(),
                             Id = implementation.Id
                           
                         }  
@@ -724,7 +739,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return viewModel;
         }
 
-        private DataLinkImplementationViewModel NewDataLinkImplementationViewModel(int platformId, int startDate, int endDate, int priorityId)
+        private DataLinkImplementationViewModel NewDataLinkImplementationViewModel(int platformId, int startDate, int endDate, DataLinkImplementationPriority priority)
         {
             var model = new DataLinkImplementationViewModel()
                 {
@@ -733,7 +748,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     EndDate = endDate,
                     Id = 0,
                     Reference = Guid.NewGuid(),
-                    PriorityID = priorityId
+                    PriorityID = priority.Id,
+                    Priority = priority.Name
                 };
 
                 return model;

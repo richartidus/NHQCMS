@@ -24,8 +24,6 @@
         </div>
         <div class="col-md-6">
             <div class="form-group">
-            
-        
                 @Html.LabelFor(m => m.ServiceID, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
                     @Html.DropDownListFor(model => model.ServiceID, Model.Services, new { @class = "form-control" })
@@ -42,7 +40,6 @@
         </div>
         <div class="col-md-9">
             <div class="form-group">
-    
                 @Html.LabelFor(m => m.RoleID, new { @class = "col-sm-2 control-label" })
                 <div class="col-sm-9">
                     @Html.DropDownListFor(model => model.RoleID, Model.Roles, new { @class = "form-control" })
@@ -62,7 +59,6 @@
                 @Html.LabelFor(m => m.RetirementYear, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
                     @Html.TextBoxFor(m => m.RetirementYear, new { @class = "form-control", @id = "RetirementYear" })
-      
                 </div>
             </div>
         </div>
@@ -87,8 +83,8 @@
                 @{
                     var dataLinksList = Model.DataLinks.Select(m => new SelectListItem()
                    {
-                   Text = m.DataLinkName,
-                   Value = m.DataLinkID.ToString()
+                       Text = m.DataLinkName,
+                       Value = m.ImplementationDetail == null ? "" : m.ImplementationDetail.Reference.ToString()
                    });
                    }
                     @Html.ListBox("Data Links",dataLinksList, new { @class = "form-control input-lg", id = "lstDataLinks"})
@@ -97,9 +93,17 @@
         </div>
         <div class="col-md-6">
             <div class="form-group">
+                @Html.LabelFor(m => m.AvailableDataLinkID, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.DropDownListFor(m => m.AvailableDataLinkID, Model.AvailableDataLinks, new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
                 @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.Priority, new {@class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
-                    <input id="Priority" class="form-control" type="text" readonly="readonly"/>
+                    <input id="Priority" class="form-control" type="text"/>
                 </div>
             </div>
         </div>
@@ -107,15 +111,15 @@
             <div class="form-group">
                 @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.StartDate, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
-                    <input id="StartYear" class="form-control" type="text" readonly="readonly" />
+                    <input id="StartYear" class="form-control" type="text"/>
                 </div>
             </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-6 col-md-offset-6">
             <div class="form-group">
                 @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.EndDate, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
-                    <input id="EndYear" class="form-control" type="text" readonly="readonly" />
+                    <input id="EndYear" class="form-control" type="text"/>
                 </div>
             </div>
         </div>
@@ -124,7 +128,6 @@
                 <span style="margin-left:5%">
                     @Model.FeedbackMessage
                 </span>
-               
             </div>
         </div>
         <div class="col-md-7 col-sm-7">
@@ -136,9 +139,9 @@
         <div class="col-md-6">
             <div class="form-group">
                 <div class="col-md-8">
-                    @Html.ActionLink("Add Link", "AddLink", new {@platformId = Model.ID}, new {@class="btn btn-primary"})
-                    <input type="button" class="btn btn-primary" onclick="EditLink()" id="editLink" value="Edit" />
-                    <input type="button" class="btn btn-primary" onclick="SavePlatform()" id="save" value="Save" />
+                    <input type="button" class="btn btn-primary" onclick="SaveLink()" id="saveLink" value="Save"/>
+                    <input type="button" class="btn btn-primary" onclick="EditLink()" id="editLink" value="Add" />
+                    <input type="button" class="btn btn-primary" onclick="RemoveLink()" id="save" value="Remove" />
                 </div>
             </div>
         </div>
@@ -190,6 +193,22 @@
         }
     }
 
+    function SaveLink()
+    {
+        var selectedLink =  $("#lstDataLinks option:selected").val();
+        var form = $('#PlatformForm').serialize() + '&linkId=' + selectedLink;
+        $.ajax(
+            {
+                url: '@Url.Action("SaveLink", "Platform")',
+                datatype: 'json',
+                type: "GET",
+                data : form,
+                success: function(postData) {
+                    $('#platformDetailsBody').html(postData);
+                }
+            })
+    }
+
     function SavePlatform()
     {
         var form = $('#PlatformForm').serialize();
@@ -208,11 +227,13 @@
 
     function PopulateDataLink(dataLinkId) {
 
+        var selectedLink =  $("#lstDataLinks option:selected").val();
+        var form = $('#PlatformForm').serialize() + '&dataLinkRef=' + selectedLink;
         $.ajax({
             url: '@Url.Action("GetModelDataLink", "Platform")',
             datatype: 'json',
             type: "GET",
-            data: { dataLinkId: dataLinkId, platformId: @Model.ID },
+            data: form,
             success: function (postdata) {
                 PopulateDataLinkFields(postdata);
             },
