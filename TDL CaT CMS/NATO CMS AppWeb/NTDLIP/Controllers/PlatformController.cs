@@ -17,6 +17,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.App.Web.Models;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
@@ -143,16 +144,28 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var dataLink = dataLinkRepo.Get(model.AvailableDataLinkID);
             var dataLinkViewModel = ConvertDataLinkToViewModel(dataLink);
             var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityId);
-            var implementation = NewDataLinkImplementationViewModel(0, model.StartYear, model.EndYear, priority);
-            implementation.DataLinkID = model.AvailableDataLinkID;
-            dataLinkViewModel.ImplementationDetail = implementation;
-            if(model.DataLinks == null)
+            try
             {
-                model.DataLinks = new List<DataLinkViewModel>();
-            }
-            model.DataLinks.Add(dataLinkViewModel);
-            model = AppendModelLists(model);
+                var implementation = NewDataLinkImplementationViewModel(0, model.StartYear, model.EndYear, priority);
+                implementation.DataLinkID = model.AvailableDataLinkID;
+                dataLinkViewModel.ImplementationDetail = implementation;
+                if (model.DataLinks == null)
+                {
+                    model.DataLinks = new List<DataLinkViewModel>();
+                }
 
+                model.DataLinks.Add(dataLinkViewModel);
+                model.Message = new ProcessViewModelMessage(MessageType.Success,
+                  "Temporary Data Link Implementation Addition successful. Please save the platform to confirm deletion.");
+            }
+            catch(Exception ex)
+            {
+                var reference = Logger.LogUnhandledException(ex);
+                model.Message = new ProcessViewModelMessage(MessageType.Success,
+                  "Error adding Data Link Implementation. Please contact your system administrator. Error Reference " + reference);
+            }
+            model = AppendModelLists(model);
+            TempData["Message"] = model.Message;
             if (model.ID == 0)
             {
                 partialView = PartialView("~/NTDLIP/Views/Platform/_DataLinks.cshtml", model);
@@ -171,19 +184,36 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="dataLinkId">Data link Id of the data link to delete</param>
         /// <returns>View of Platform Details</returns>
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
-        [HttpGet]
+        [HttpPost]
         [TdlCatGroupSideBar]
         public ActionResult DeleteLink(PlatformDetailsViewModel model, string dataLinkToRemove)
         {
+            var returnResult = default(ActionResult);
             var referenceId = default(Guid);
             Guid.TryParse(dataLinkToRemove, out referenceId);
             if (referenceId != default(Guid))
             {
                 model.DataLinks = model.DataLinks.Where(link => link.ImplementationDetail.Reference != referenceId).ToList();
+                model.Message = new ProcessViewModelMessage(MessageType.Success,
+                    "Temporary Data Link Implementation Deletion successful. Please save the platform to confirm deletion.");
+            }
+            else
+            {
+                model.Message = new ProcessViewModelMessage(MessageType.Error,
+                    "Temporary Data Link Implementation Deletion failed. The referenced Data Link Implementation does not exist.");
             }
 
             model = AppendModelLists(model);
-            return PartialView("~/NTDLIP/Views/Platform/_DataLinks.cshtml", model);
+            TempData["Message"] = model.Message;
+            if (model.ID == 0) ///If the model is new
+            {
+                returnResult = PartialView("~/NTDLIP/Views/Platform/_DataLinks.cshtml", model);
+            }
+            else
+            {
+                returnResult = PartialView("~/NTDLIP/Views/Platform/_EditDataLinks.cshtml", model);
+            }
+            return returnResult;
         }
 
         /// <summary>
@@ -339,10 +369,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 model.DataLinks.Find(m => m == link).ImplementationDetail.EndDate = model.EndYear;
                 model.DataLinks.Find(m => m == link).ImplementationDetail.PriorityID = model.PriorityId;
                 model.DataLinks.Find(m => m == link).ImplementationDetail.Priority = priority.Name;
+                model.Message = new ProcessViewModelMessage(MessageType.Success,"Saved Data Link Implementation. Please save the platform to confirm these changes.");
+            }
+            else
+            {
+                model.Message = new ProcessViewModelMessage(MessageType.Error,
+                  "Error saving Data Link Implementation - Data Link Reference does not exist.");
             }
 
             model = AppendModelLists(model);
-            model.FeedbackMessage = "Saved Data Link Implementation. Please save the platform to confirm these changes.";
+            TempData["Message"] = model.Message;
             ModelState.Clear();
             return PartialView("~/NTDLIP/Views/Platform/_EditDataLinks.cshtml", model);
         }

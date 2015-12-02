@@ -137,7 +137,7 @@
             $.ajax({
                 url: '@Url.Action("DeleteLink", "Platform")',
                 datatype: 'json',
-                type: "GET",
+                type: "POST",
                 data: $("#AddPlatformForm").serialize() + '&dataLinkToRemove=' + dataLinkRef,
                 success: function (postdata) {
                     $("#dataLinks").html(postdata);

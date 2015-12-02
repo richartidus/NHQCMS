@@ -92,9 +92,12 @@
 <script type="text/javascript">
 
     var editLink = '@Url.Action("EditLink","Platform")';
-
     $(function()
     {
+        $(document).on("change", "#lstDataLinks", function () {
+            PopulateDataLink(this.value);
+        });
+
         selectFirstDataLinkOption();
     });
 
@@ -110,20 +113,39 @@
 
     function AddLink()
     {
-        $.ajax({
-            url: '@Url.Action("AddLink", "Platform")',
-            datatype: 'json',
-            type: "POST",
-            data: $("#PlatformForm").serialize(),
-            success: function (postdata) {
-                $("#DataLinksSection").html(postdata);
-                ClearControls();
-            },
-            error: function () { alert("Failed!") }
+        if ($("#Priority").val() != "") {
+            $.ajax({
+                url: '@Url.Action("AddLink", "Platform")',
+                datatype: 'json',
+                type: "POST",
+                data: $("#PlatformForm").serialize(),
+                success: function (postdata) {
+                    $("#DataLinksSection").html(postdata);
+                    ClearControls();
+                },
+                error: function () { alert("Failed!") }
+            }
+            );
         }
-        );
     }
 
+    function RemoveLink()
+    {
+            var dataLinkRef = $("#lstDataLinks option:selected").val();
+            $.ajax({
+                url: '@Url.Action("DeleteLink", "Platform")',
+                datatype: 'json',
+                type: "POST",
+                data: $("#PlatformForm").serialize() + '&dataLinkToRemove=' + dataLinkRef,
+                success: function (postdata) {
+                    $("#DataLinksSection").html(postdata);
+                    ClearControls();
+                },
+                error: function () {}
+            });
+        
+    }
+   
     function SaveLink()
     {
         var selectedLink =  $("#lstDataLinks option:selected").val();
@@ -186,13 +208,6 @@
         $('#StartYear').val(data['StartYear']);
         $('#EndYear').val(data['EndYear']);
     }
-
-    $(document).on("change","#lstDataLinks",function()
-    {
-        PopulateDataLink(this.value);
-    }
-    );
-
 </script>
 
 

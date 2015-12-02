@@ -1,4 +1,5 @@
 using Microsoft.SharePoint.Client;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.NTDLIP;
 using System;
@@ -14,6 +15,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
     public class PlatformDetailsViewModel
     {
         public int ID { get; set; }
+
+        public ProcessViewModelMessage Message { get; set; }
 
         [Required(ErrorMessage = "Name of the platform is required")]
         public string Name { get; set; }
