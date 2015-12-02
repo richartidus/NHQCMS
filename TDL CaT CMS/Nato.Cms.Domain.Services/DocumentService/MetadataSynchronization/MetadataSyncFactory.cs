@@ -78,6 +78,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                 imsMetadataSync = new Nhqc3sMetadataSync(
                     m_revision, new Nhqc3sOpenXmlWordprocessingMetadataHandler(m_openXmlDocument));
             }
+            else if (m_revision.Document is ImswmDocument)
+            {
+                imsMetadataSync = new ImswmMetadataSync(
+                    m_revision, new ImswmOpenXmlWordprocessingMetadataHandler(m_openXmlDocument));
+            }
             else
             {
                 throw new NotImplementedException(
