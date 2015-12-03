@@ -61,6 +61,21 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         }
 
         /// <summary>
+        /// Constructor for creating a new data link implementation detail, without specifying the platform
+        /// </summary>
+        /// <param name="dataLink">The data link being implemented</param>
+        /// <param name="priority">Priority of the implementation</param>
+        /// <param name="id">Id of the implementation detail</param>
+        public DataLinkImplementationDetail(DataLink dataLink, DataLinkImplementationPriority priority, int id = default(int)) : base(id)
+        {
+            PlatformId = 0;
+            DataLinkId = dataLink.Id;
+            DataLink = dataLink;
+            DataLinkImplementationPriority = priority;
+            PriorityId = priority.Id;
+        }
+
+        /// <summary>
         /// Id property for EF
         /// </summary>
         [ForeignKey("Platform")]

@@ -83,20 +83,24 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult Edit(PlatformDetailsViewModel model)
         {
-            var returnView = default(ActionResult);
-            UpdatePlatform(model);
+            try
+            {
+                UpdatePlatform(model);
+                model.Message = new ProcessViewModelMessage(MessageType.Success, "Platform and Data Link Implementations saved successfully.");
+            }
+            catch(Exception ex)
+            {
+                var errorReference = Logger.LogUnhandledException(ex);
+                model.Message = new ProcessViewModelMessage(MessageType.Error,
+                    string.Format("Plaform could not be saved. Please contact your system administrator. Error reference: - {0}",errorReference));
+            }
 
             model = AppendModelLists(model);
-            if (ModelState.IsValid)
-            {
-                var domainModel = ConvertToDomainModel(model);
-                model.FeedbackMessage = "Saved Succesfully.";
-            }
-            else
-            {        
-            }
-            returnView = PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model); 
-            return returnView;
+            TempData["Message"] = model.Message;
+            ModelState.Clear();
+
+            return PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model);
+
         }
 
         /// <summary>
@@ -105,8 +109,40 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">View model to update the platform within the database with</param>
         private void UpdatePlatform(PlatformDetailsViewModel model)
         {
-            UpdateExistingDataLinkImplementations(model);
-            CreateNewDataLinkImplementations(model);
+            var repo = GetRepository<Platform>();
+            using(var transaction = repo.BeginTransaction())
+            {
+                try
+                {
+                    UpdateExistingDataLinkImplementations(model);
+                    CreateNewDataLinkImplementations(model);
+                    UpdateAndSavePlatform(model);
+                    transaction.Commit();
+                }
+                catch(Exception ex)
+                {
+                    transaction.Rollback();
+                    throw ex;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Update and save the platform, derived from a view model
+        /// </summary>
+        /// <param name="model">View model to save the platform from</param>
+        private void UpdateAndSavePlatform(PlatformDetailsViewModel model)
+        {
+            var platform = GetRepository<Platform>().Get(model.ID);
+            platform.Comment = model.Comment;
+            platform.Name = model.Name;
+            platform.PlatformRoleId = model.RoleID;
+            platform.ServiceId = model.ServiceID;
+            platform.OwnerId = model.NationID;
+            platform.SourceReleaseDate = new DateTime(model.SourceReleaseDate, 1, 1);
+            platform.RetirementDate = new DateTime(model.RetirementYear, 1, 1);
+            platform.Version = model.Version;
+            GetRepository<Platform>().Save(platform);
         }
 
         /// <summary>
@@ -120,6 +156,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             {
                 if(existingDataLinks.Where(dl => dl.Id == dataLinkViewModel.ImplementationDetail.Id).Count() == 0)
                 {
+                    dataLinkViewModel.ImplementationDetail.PlatformID = model.ID;
                     SaveNewDataLinkImplementation(dataLinkViewModel.ImplementationDetail);
                 }
             }
@@ -135,7 +172,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var platform = GetRepository<Platform>().Get(model.PlatformID);
             var dataLink = GetRepository<DataLink>().Get(model.DataLinkID);
             var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityID);
-            var newDataLinkImplementation = new DataLinkImplementationDetail(platform, dataLink, priority);
+            var newDataLinkImplementation = new DataLinkImplementationDetail(platform,dataLink, priority)
+                {
+                    StartDate = new DateTime(model.StartDate, 1, 1),
+                    EndDate = new DateTime(model.EndDate, 1,1)
+                };
             repo.Save(newDataLinkImplementation);
         }
 
@@ -150,8 +191,13 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             {
                 if (model.DataLinks.Where(dl => dl.ImplementationDetail.Id == implementation.Id).Count() > 0)
                 {
-                    UpdateDataLinkImplementation(implementation, model);
+                    var viewModel = model.DataLinks.Where(m => m.ImplementationDetail.Id == implementation.Id).FirstOrDefault();
+                    if (viewModel != null)
+                    {
+                        UpdateDataLinkImplementation(implementation, viewModel.ImplementationDetail);
+                    }
                 }
+
                 else
                 {
                     DeleteDataLinkImplementation(implementation);
@@ -174,12 +220,12 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="detail">Data link implementation to update within the database</param>
         /// <param name="viewModel">View Model to update data link implementation for</param>
-        private void UpdateDataLinkImplementation(DataLinkImplementationDetail detail, PlatformDetailsViewModel viewModel)
+        private void UpdateDataLinkImplementation(DataLinkImplementationDetail detail, DataLinkImplementationViewModel viewModel)
         {
             var repo = GetRepository<DataLinkImplementationDetail>();
-            detail.PriorityId = viewModel.PriorityId;
-            detail.StartDate = new DateTime(viewModel.StartYear,0,0);
-            detail.EndDate = new DateTime(viewModel.EndYear,0,0);
+            detail.PriorityId = viewModel.PriorityID;
+            detail.StartDate = new DateTime(viewModel.StartDate,1,1);
+            detail.EndDate = new DateTime(viewModel.EndDate,1,1);
             repo.Save(detail);
         }
     
