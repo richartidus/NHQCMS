@@ -11,12 +11,12 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 using Document = Nato.Cms.Models.Domain.Document;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 {
     /// <summary>
     /// Creates template streams for new AC/322 documents.
     /// </summary>
-    class Ac322DocumentCreator : BaseDocumentCreator
+    class Ac322DocumentCreator : WordprocessingCreator
     {
         /// <summary>
         /// Service to use when working with IMS header logos.
@@ -46,7 +46,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Gets a stream containing a generated document as a Word document file.
         /// </summary>
         /// <returns>Stream containing generated Word document file.</returns>
-        public override Stream GenerateDocumentStream()
+        public override Stream GenerateStream()
         {
             var templateStream = GetTemplate();
 

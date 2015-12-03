@@ -8,12 +8,12 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 {
     /// <summary>
     /// Class for creating new Change Proposals.
     /// </summary>
-    public class ChangeProposalCreator : BaseDocumentCreator
+    public class ChangeProposalCreator : WordprocessingCreator
     {
         /// <summary>
         /// Model containing additional meta data used in Change Proposals.
@@ -45,7 +45,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Gets a stream containing a generated document as a Word document file.
         /// </summary>
         /// <returns>Stream containing generated Word document file.</returns>
-        public override Stream GenerateDocumentStream()
+        public override Stream GenerateStream()
         {
             var templateStream = GetTemplate();
 

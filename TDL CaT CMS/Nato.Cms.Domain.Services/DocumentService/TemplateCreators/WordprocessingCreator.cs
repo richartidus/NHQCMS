@@ -10,14 +10,14 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Models.Domain;
-using SharePointFile = Microsoft.SharePoint.Client.File;
+using Document = Nato.Cms.Models.Domain.Document;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 {
     /// <summary>
     /// Creates new Documents from a template within SharePoint.
     /// </summary>
-    public class BaseDocumentCreator : IDocumentCreator
+    public class WordprocessingCreator : TemplateCreatorBase
     {
         /// <summary>
         /// The XML namespace that is used within the Office server properties XML document.
@@ -26,52 +26,23 @@ namespace Nato.Cms.Domain.Services.DocumentService
             "http://schemas.microsoft.com/office/2006/metadata/properties";
 
         /// <summary>
-        /// File extension for Microsoft Word documents.
+        /// File extension for OpenXML word processing files.
         /// </summary>
         private const string WORD_DOCUMENT_EXTENSION = "docx";
 
         /// <summary>
-        /// The SharePoint context to use for SharePoint operations.
+        /// The file extension to use in file names of generated streams.
         /// </summary>
-        private readonly ClientContext m_sharePointContext;
-
-        /// <summary>
-        /// The content type in SharePoint for the new document.
-        /// </summary>
-        private readonly string m_sharePointContentTypeId;
-
-        /// <summary>
-        /// Model defining the data the document should be created with.
-        /// </summary>
-        protected readonly Models.Domain.Document Document;
-
-        /// <summary>
-        /// Get a new Document factory.
-        /// </summary>
-        /// <param name="sharePointContext">The SharePoint context to use in SharePoint operations.</param>
-        /// <param name="sharePointContentTypeId">The Content Type of the document within SharePoint.</param>
-        /// <param name="document">Data to create the document from.</param>
-        public BaseDocumentCreator(ClientContext sharePointContext, string sharePointContentTypeId, Models.Domain.Document document)
+        protected override string FileExtension
         {
-            m_sharePointContext = sharePointContext;
-            m_sharePointContentTypeId = sharePointContentTypeId;
-            Document = document;
-        }
-
-        /// <summary>
-        /// Generates the file name that should be used for this document.
-        /// </summary>
-        /// <returns>Filename name based on the document number from the model.</returns>
-        public string GenerateFileName()
-        {
-            return string.Format("{0}.{1}", Document.DocumentNumber, WORD_DOCUMENT_EXTENSION);
+            get { return WORD_DOCUMENT_EXTENSION; }
         }
 
         /// <summary>
         /// Gets a stream containing a generated document as a Word document file.
         /// </summary>
         /// <returns>Stream containing generated Word document file.</returns>
-        public virtual Stream GenerateDocumentStream()
+        public override Stream GenerateStream()
         {
             var templateStream = GetTemplate();
 
@@ -147,20 +118,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Gets the template file to use from the SharePoint server.
-        /// </summary>
-        /// <returns>Stream containing Word template file from SharePoint.</returns>
-        protected Stream GetTemplate()
-        {
-            var localStream = new MemoryStream();
-
-            var sharePointStream = SharePointFile.OpenBinaryDirect(m_sharePointContext, GetTemplateRelativeUrl()).Stream;
-            sharePointStream.CopyTo(localStream);
-
-            return localStream;
-        }
-
-        /// <summary>
         /// Finds an Custom XML Part in an OpenXML document by it's root namespace.
         /// </summary>
         /// <param name="customXmlParts">Collection of CustomXmlPart to search in.</param>
@@ -184,20 +141,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             throw new CustomXmlPartNotFoundException(string.Format(
                 "The root namespace {0} could not be found in any of the passed Custom XML Parts.", namespaceUri));
-        }
-
-        /// <summary>
-        /// Gets the URL to the document template file on the SharePoint server.
-        /// </summary>
-        /// <returns>Relative URL to the document template file on the SharePoint server.</returns>
-        private string GetTemplateRelativeUrl()
-        {
-            var documentContentType = m_sharePointContext.Web.AvailableContentTypes.GetById(m_sharePointContentTypeId);
-            m_sharePointContext.Load(documentContentType, type => type.DocumentTemplateUrl);
-            m_sharePointContext.ExecuteQuery();
-
-            //Substring removes first '/' to create a relative URL.
-            return documentContentType.DocumentTemplateUrl.Substring(1);
         }
 
         /// <summary>
@@ -244,11 +187,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Closes any opened connections.
+        /// Get a new Document factory.
         /// </summary>
-        public void Dispose()
-        {
-            m_sharePointContext.Dispose();
-        }
+        /// <param name="sharePointContext">The SharePoint context to use in SharePoint operations.</param>
+        /// <param name="sharePointContentTypeId">The Content Type of the document within SharePoint.</param>
+        /// <param name="document">Data to create the document from.</param>
+        public WordprocessingCreator(ClientContext sharePointContext, string sharePointContentTypeId, Document document)
+            : base(sharePointContext, sharePointContentTypeId, document) { }
     }
 }

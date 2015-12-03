@@ -61,7 +61,7 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="DocumentService\Ac322DocumentCreator.cs" />
+    <Compile Include="DocumentService\TemplateCreators\Ac322DocumentCreator.cs" />
     <Compile Include="DocumentService\Ac322DocumentNumberGenerator.cs" />
     <Compile Include="DocumentService\Ac322ExtensionNumberGenerator.cs" />
     <Compile Include="DocumentService\CapabilityTeamDocumentNumberGenerator.cs" />
@@ -77,7 +77,6 @@
     <Compile Include="DocumentService\NewExternalImsDocumentDetails.cs" />
     <Compile Include="DocumentService\NewExternalImsDocumentType.cs" />
     <Compile Include="DocumentService\NewImsDetails.cs" />
-    <Compile Include="DocumentService\NewImstamDetails.cs" />
     <Compile Include="DocumentService\NewNhqc3sDetails.cs" />
     <Compile Include="DocumentService\Nhqc3sDocumentNumberGenerator.cs" />
     <Compile Include="DocumentService\PaperNumberGenerator.cs" />
@@ -92,16 +91,16 @@
     <Compile Include="DocumentService\SharePointDraftCreator.cs" />
     <Compile Include="DocumentService\GenerateDocumentResult.cs" />
     <Compile Include="DocumentService\DocumentsService.cs" />
-    <Compile Include="DocumentService\ChangeProposalCreator.cs" />
+    <Compile Include="DocumentService\TemplateCreators\ChangeProposalCreator.cs" />
     <Compile Include="DocumentService\ChangeProposalNumberGenerator.cs" />
     <Compile Include="DocumentService\Exceptions\CustomXmlPartNotFoundException.cs" />
     <Compile Include="DocumentService\ChangeProposalModel.cs" />
     <Compile Include="DocumentService\DocumentCreatorFactory.cs" />
     <Compile Include="DocumentService\DocumentModel.cs" />
-    <Compile Include="DocumentService\BaseDocumentCreator.cs" />
+    <Compile Include="DocumentService\TemplateCreators\WordprocessingCreator.cs" />
     <Compile Include="DocumentService\Enums\ChangeProposalExistingMultiLink.cs" />
     <Compile Include="DocumentService\Enums\ChangeProposalType.cs" />
-    <Compile Include="DocumentService\IDocumentCreator.cs" />
+    <Compile Include="DocumentService\TemplateCreators\ITemplateCreator.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\Nhqc3sDocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ImsmDocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ImstamDocumentMetadataMapper.cs" />
@@ -117,6 +116,7 @@
     <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\Ac322DocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\BaseDgwmDocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\Extensions\XDocumentExtensions.cs" />
+    <Compile Include="DocumentService\TemplateCreators\TemplateCreatorBase.cs" />
     <Compile Include="ImsHeaderLogoService\IImsHeaderLogoService.cs" />
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoImageException.cs" />
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoFileSystemService.cs" />
