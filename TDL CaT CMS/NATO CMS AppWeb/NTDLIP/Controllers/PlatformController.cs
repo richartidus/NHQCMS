@@ -25,6 +25,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
     /// Controller responsible NTDLIP main view
     /// </summary>
     [OutputCache(NoStore = true, Duration = 0, VaryByParam = "None")]
+    [RequireTdlCatPermission(Permission.NtdlipViewExport)]
     public class PlatformController : CmsController
     {
         public PlatformController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
@@ -36,7 +37,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="groupId">Id of the group </param>
         /// <returns>Action result appropriate for the carried out action</returns>
-        [RequireTdlCatPermission(Permission.NtdlipViewExport)]
         [TdlCatGroupSideBar]
         public ActionResult Index()
         {
