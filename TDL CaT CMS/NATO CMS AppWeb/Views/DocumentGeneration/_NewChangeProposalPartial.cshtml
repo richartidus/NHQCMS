@@ -353,11 +353,13 @@
         /// <summary>Iterates the passed values and adds them to the Configuration Item Editions drop-down.</summary>
         /// <param name="values" type="object">The values to add to the drop-down.</param>
 
+        setDisabledAttribute(configurationItemEditionInput, false);
         clearDropdown(configurationItemEditionInput);
 
-        if (values.length !== 0) {
-            setDisabledAttribute(configurationItemEditionInput, false);
-
+        if (values.length === 0) {
+            setDisabledAttribute(configurationItemEditionInput, true);
+        }
+        else {
             $.each(values, function (index, value) {
                 $(configurationItemEditionInput).append(createOption(value.Id, value.Name));
             });
