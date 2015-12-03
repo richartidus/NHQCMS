@@ -267,6 +267,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>View for the new data link</returns>
         [HttpPost]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [ValidateAjaxAntiForgeryToken]
         [TdlCatGroupSideBar]
         public PartialViewResult AddLink(PlatformDetailsViewModel model)
         {
@@ -359,6 +360,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         [HttpPost]
         [TdlCatGroupSideBar]
+        [ValidateAjaxAntiForgeryToken]
         public ActionResult DeleteLink(PlatformDetailsViewModel model, string dataLinkToRemove)
         {
             var referenceId = default(Guid);
@@ -533,6 +535,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Partial view result containing new model data</returns>
         [HttpPost]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [ValidateAjaxAntiForgeryToken]
         public PartialViewResult SaveLink(PlatformDetailsViewModel model, string linkId)
         {
             try
@@ -629,9 +632,17 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Boolean value as to whether the System user is of the same nationality as the provided Document Owner</returns>
         private bool IsOfNationality(User user, DocumentOwner owner)
         {
-            var userNationality = user.Nationality;
-            var ownerNaitionality = owner; ;
-          return userNationality.Id == ownerNaitionality.Id;
+            var isOfNationality = false;
+            if (user.IsNatoHqStaff())
+            {
+               isOfNationality = user.GetParticipatingEntity().Id == owner.Id;
+            }
+            else
+            {
+                var userNationality = user.Nationality;
+                isOfNationality = userNationality.Id == owner.Id;
+            }
+            return isOfNationality;
         }
 
         /// <summary>

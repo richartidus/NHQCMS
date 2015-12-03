@@ -9,7 +9,7 @@
             <div class="form-group">
                 @Html.LabelFor(m => m.Nation, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
-                    @Html.DisplayFor(m => m.Nation, new { @class = "control-label", id = "Nation" })
+                    @Html.TextBoxFor(m => m.Nation, new { @class = "form-control", id = "Nation", @readonly = "readonly" })
                 </div>
             </div>
         </div>
