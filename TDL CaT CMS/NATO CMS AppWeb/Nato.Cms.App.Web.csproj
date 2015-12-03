@@ -644,7 +644,6 @@
     <Content Include="NTDLIP\Views\DataLink\Edit.cshtml" />
     <Content Include="NTDLIP\Views\Platform\Add.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\Delete.cshtml" />
-    <Content Include="NTDLIP\Views\Platform\DeleteDataLink.cshtml" />
     <Content Include="NTDLIP\Views\Platform\_DataLinks.cshtml" />
     <Content Include="NTDLIP\Views\Platform\_EditDataLinks.cshtml" />
     <None Include="Properties\PublishProfiles\NCMS-STAGE-IIS.pubxml" />
@@ -653,7 +652,6 @@
     <Content Include="Scripts\Editors\MatrixTableEditor.js" />
     <Content Include="Scripts\Editors\ReleasabilityMembersEditor.js" />
     <Content Include="Views\Shared\EditorTemplates\DataLinkViewModel.cshtml" />
-    <Content Include="NTDLIP\Views\Platform\EditDataLink.cshtml" />
     <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />

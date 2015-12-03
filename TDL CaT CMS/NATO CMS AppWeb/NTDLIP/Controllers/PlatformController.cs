@@ -197,7 +197,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var dataLinkImplementationsForPlatform = GetRepository<DataLinkImplementationDetail>().Get(m => m.PlatformId == model.ID);
             foreach (var implementation in dataLinkImplementationsForPlatform)
             {
-                if (model.DataLinks.Where(dl => dl.ImplementationDetail.Id == implementation.Id).Count() > 0)
+                if (model.DataLinks != null && model.DataLinks.Where(dl => dl.ImplementationDetail.Id == implementation.Id).Count() > 0)
                 {
                     var viewModel = model.DataLinks.Where(m => m.ImplementationDetail.Id == implementation.Id).FirstOrDefault();
                     if (viewModel != null)
@@ -388,44 +388,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Retrieve the confirmation page for deleting a data implementation link
-        /// </summary>
-        /// <param name="linkId">Data Link that the implementation belongs to</param>
-        /// <param name="platformId">Platform that the implementation is made against</param>
-        /// <returns>Confirmation page view for a data link implementation</returns>
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
-        [TdlCatGroupSideBar()]
-        [HttpGet]
-        public ActionResult Delete(int linkId, int platformId)
-        {
-            var dataLink = GetRepository<DataLink>().Get(linkId);
-            var implementations = GetRepository<DataLinkImplementationDetail>().Get()
-                .Where(i => i.DataLinkId == dataLink.Id)
-                .Where(i => i.PlatformId == platformId).ToList();
-           var dataLinkViewModel = CreateDataLinkModels(implementations).First();
-           return View("../../NTDLIP/Views/Platform/DeleteDataLink", dataLinkViewModel);
-        }
-
-        [TdlCatGroupSideBar]
-        [HttpGet]
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
-        public ActionResult EditLink(int linkId, int platformId)
-        {
-            var dataLinkRepo = GetRepository<DataLink>();
-            var implementationRepo = GetRepository<DataLinkImplementationDetail>();
-            var dataLink = dataLinkRepo.Get(linkId);
-
-            var implementationDetails = implementationRepo.Get()
-                .Where(i => i.DataLinkId == dataLink.Id)
-                .Where(i => i.PlatformId == platformId).ToList();
-
-
-            var dataLinkViewModel = CreateDataLinkModels(implementationDetails).First();
-            ViewData["DataLinkMessage"] = "Edit Data Link Implementation";
-            return View("../../NTDLIP/Views/Platform/EditDataLink", dataLinkViewModel);
-        }
-
-        /// <summary>
         /// Return the view for creating a new platform
         /// </summary>
         /// <returns>View for creating a new platform</returns>
@@ -473,36 +435,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return returnView;
         }
 
-        /// <summary>
-        /// Edit a Data Link Implementation
-        /// </summary>
-        /// <param name="model">Data Link View Model, containing the implementation model</param>
-        /// <returns>Implementation </returns>
-        [HttpPost]
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
-        [TdlCatGroupSideBar()]
-        [ValidateAntiForgeryToken]
-        public ActionResult EditLink(DataLinkViewModel model)
-        {
-            var result = default(ActionResult);
-            if (ModelState.IsValid)
-            {
-                var dataImplementationRepo = GetRepository<DataLinkImplementationDetail>();
-                model.ImplementationDetail.DataLinkID = model.DataLinkID;
-                var domainDataImplementationModel = ConvertDataLinkImplementationToDomain(model.ImplementationDetail,null);
-                dataImplementationRepo.Save(domainDataImplementationModel);
-                result = new RedirectResult(Url.Action("Index") + "#platformId=" + model.ImplementationDetail.PlatformID);
-            }
-            else
-            {
-                var dataLinks = GetRepository<DataLink>().Get();
-                var priorities = GetRepository<DataLinkImplementationPriority>().Get();
-                model.ImplementationDetail.Priorities = new SelectList(dataLinks, "Id", "Name");
-                result = View("../../NTDLIP/Views/Platform/EditDataLink", model);
-            }
-            return result;
-
-        }
 
         /// <summary>
         /// Append Select Lists to the view model, for use in the view

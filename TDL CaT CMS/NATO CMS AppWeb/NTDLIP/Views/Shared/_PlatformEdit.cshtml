@@ -171,8 +171,7 @@
                 success: function (postdata) {
                     $("#DataLinksSection").html(postdata);
                     ClearControls();
-                    SelectListBox();
-                    SetupEventHandlers();
+                    UnselectListBox();
                 },
                 error: function () { }
             });
@@ -190,7 +189,7 @@
                         type: "POST",
                         data: form,
                         success: function (postData) {
-                            SetupEventHandlers();
+                            $("#DataLinksSection").html(postdata);
                         }
                     })
             }
@@ -205,7 +204,6 @@
                 data: form,
                 success: function (postData) {
                     $('#platformDetailsBody').html(postData);
-                    SetupEventHandlers();
                 }
 
             });
