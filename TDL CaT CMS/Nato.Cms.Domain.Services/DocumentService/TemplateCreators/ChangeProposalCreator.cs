@@ -1,11 +1,10 @@
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 
@@ -54,10 +53,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             {
                 wordprocessingDocument.ChangeDocumentType(WordprocessingDocumentType.Document);
 
-                var openXmlMetadataHandler = OpenXmlWordprocessingMetadataHandlerFactory
-                    .GetHandlerForDocumentType(m_changeProposalDocument, wordprocessingDocument);
-                openXmlMetadataHandler.Title = m_changeProposalDocument.Title;
-                openXmlMetadataHandler.SetServerProperties(GetCpProperties());
+                var metadataSyncFactory = new MetadataSyncFactory(Document.GetUnpublishedRevision(),
+                    wordprocessingDocument);
+                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                metadataSync.Sync();
 
                 //Associated CPs and Movements are not stored as properties and need to be set here.
                 SetContentControlBlockValue(wordprocessingDocument, "AssociatedCPs", GetAssociatedCPsContentBlock(m_changeProposalDocument.ChangeProposalGroup));
@@ -91,23 +90,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             const string CIR_NOT_REQUIRED = "Not required.";
 
             return m_changeProposalDocument.CoordinatedImplementationRequired ? CIR_REQUIRED : CIR_NOT_REQUIRED;
-        }
-
-        /// <summary>
-        /// Gets the base document properties with additional ChangeProposal properties added.
-        /// </summary>
-        /// <returns>Key pairs of all document properties for Change Proposals.</returns>
-        private Dictionary<string, string> GetCpProperties()
-        {
-            var properties = GetBaseProperties();
-
-            properties.Add("ConfigurationItemVersion", m_changeProposalDocument.ConfigurationItem.Name);
-            properties.Add("DocumentGroup", m_changeProposalDocument.GetRevision(m_changeProposalDocument.RevisionNumber).Meeting.Group.DocumentPrefix);
-
-            //Booleans need to be stored as lower cased strings.
-            properties.Add("CoordinatedImplementation", m_changeProposalDocument.CoordinatedImplementationRequired.ToString().ToLower());
-
-            return properties;
         }
 
         /// <summary>

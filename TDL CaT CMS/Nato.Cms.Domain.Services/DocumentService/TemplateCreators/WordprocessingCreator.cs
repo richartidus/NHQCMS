@@ -59,42 +59,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         }
 
         /// <summary>
-        /// Gets the base document properties shared by all documents in the CMS.
-        /// </summary>
-        /// <returns>Key pair values of the base server properties set from the model.</returns>
-        protected Dictionary<string, string> GetBaseProperties()
-        {
-            var properties = new Dictionary<string, string>();
-
-            if (Document is CapabilityTeamDocument)
-            {
-                properties.Add("Classification", Document.Classification.Name);
-                properties.Add("DocumentDate", string.Format("{0:s}Z", DateTime.UtcNow));
-                properties.Add("DocumentNumber", Document.DocumentNumber);
-                properties.Add("Meeting", Document.GetRevision(Document.RevisionNumber).Meeting.Number.ToString());
-                properties.Add("Revision", Document.RevisionNumber.ToString());
-                properties.Add("Originator", Document.Originator.Abbreviation);
-
-                if (!string.Equals(Document.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
-                {
-                    properties.Add("Releasability", string.Format("Releasable to {0}", Document.Releasability.DisplayName));
-                }
-            }
-            else if (Document is ImsDocument)
-            {
-                properties.Add("Classification", Document.Classification.Name);
-                properties.Add("DocumentDate", string.Format("{0:s}Z", DateTime.UtcNow));
-
-                if (!string.Equals(Document.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
-                {
-                    properties.Add("Releasability", string.Format("Releasable to {0}", Document.Releasability.DisplayName));
-                }
-            }
-
-            return properties;
-        }
-
-        /// <summary>
         /// Sets the value of a content control in a document. Also removes any placeholders from the control.
         /// </summary>
         /// <param name="document">The document containing the content control to change.</param>
