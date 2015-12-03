@@ -84,28 +84,12 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         public ActionResult Edit(PlatformDetailsViewModel model)
         {
             var returnView = default(ActionResult);
-            var count = 0;
-            if(model.DataLinks != null)
-            {
-                count = model.DataLinks.Count();
-            }
-     
-            RemoveDateValidation(count);
-            var platformRepo = GetRepository<Platform>();
-            var dataLinksDomainModels = platformRepo.Get(model.ID).DataLinks;
-            var dataLinkImplementationView = new List<DataLinkViewModel>();
-            foreach(var dataLinkImp in dataLinksDomainModels)
-            {
-                var dataLinkViewModel = ConvertDataLinkToViewModel(dataLinkImp.DataLink);
-                dataLinkImplementationView.Add(dataLinkViewModel);
-            }
+            UpdatePlatform(model);
 
-            model.DataLinks = dataLinkImplementationView;
             model = AppendModelLists(model);
             if (ModelState.IsValid)
             {
-             var domainModel = ConvertToDomainModel(model);
-                platformRepo.Save(domainModel);
+                var domainModel = ConvertToDomainModel(model);
                 model.FeedbackMessage = "Saved Succesfully.";
             }
             else
@@ -115,6 +99,89 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return returnView;
         }
 
+        /// <summary>
+        /// Update a platform within the database, providing an existing platform details view model
+        /// </summary>
+        /// <param name="model">View model to update the platform within the database with</param>
+        private void UpdatePlatform(PlatformDetailsViewModel model)
+        {
+            UpdateExistingDataLinkImplementations(model);
+            CreateNewDataLinkImplementations(model);
+        }
+
+        /// <summary>
+        /// Create new data link implementations, where they are not already existing in the database
+        /// </summary>
+        /// <param name="model">Model to create new data link implementations from</param>
+        private void CreateNewDataLinkImplementations(PlatformDetailsViewModel model)
+        {
+            var existingDataLinks = GetRepository<DataLinkImplementationDetail>().Get(m => m.PlatformId == model.ID);
+            foreach(var dataLinkViewModel in model.DataLinks)
+            {
+                if(existingDataLinks.Where(dl => dl.Id == dataLinkViewModel.ImplementationDetail.Id).Count() == 0)
+                {
+                    SaveNewDataLinkImplementation(dataLinkViewModel.ImplementationDetail);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Create and save a new data link implementation, constructed from a data link implementation view model
+        /// </summary>
+        /// <param name="model">model to </param>
+        private void SaveNewDataLinkImplementation(DataLinkImplementationViewModel model)
+        {
+            var repo = GetRepository<DataLinkImplementationDetail>();
+            var platform = GetRepository<Platform>().Get(model.PlatformID);
+            var dataLink = GetRepository<DataLink>().Get(model.DataLinkID);
+            var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityID);
+            var newDataLinkImplementation = new DataLinkImplementationDetail(platform, dataLink, priority);
+            repo.Save(newDataLinkImplementation);
+        }
+
+        /// <summary>
+        /// Update the existing data link implementations, deleting or updating them as required.
+        /// </summary>
+        /// <param name="model">Model to update data link implementations for</param>
+        private void UpdateExistingDataLinkImplementations(PlatformDetailsViewModel model)
+        {
+            var dataLinkImplementationsForPlatform = GetRepository<DataLinkImplementationDetail>().Get(m => m.PlatformId == model.ID);
+            foreach (var implementation in dataLinkImplementationsForPlatform)
+            {
+                if (model.DataLinks.Where(dl => dl.ImplementationDetail.Id == implementation.Id).Count() > 0)
+                {
+                    UpdateDataLinkImplementation(implementation, model);
+                }
+                else
+                {
+                    DeleteDataLinkImplementation(implementation);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Deletes a data link implementation within the database
+        /// </summary>
+        /// <param name="detail">Data link Implementation to delete</param>
+        private void DeleteDataLinkImplementation(DataLinkImplementationDetail detail)
+        {
+            var repo = GetRepository<DataLinkImplementationDetail>();
+            repo.Delete(detail.Id);
+        }
+
+        /// <summary>
+        /// Updates a data link implementation within the database, via the view model that is provided
+        /// </summary>
+        /// <param name="detail">Data link implementation to update within the database</param>
+        /// <param name="viewModel">View Model to update data link implementation for</param>
+        private void UpdateDataLinkImplementation(DataLinkImplementationDetail detail, PlatformDetailsViewModel viewModel)
+        {
+            var repo = GetRepository<DataLinkImplementationDetail>();
+            detail.PriorityId = viewModel.PriorityId;
+            detail.StartDate = new DateTime(viewModel.StartYear,0,0);
+            detail.EndDate = new DateTime(viewModel.EndYear,0,0);
+            repo.Save(detail);
+        }
     
         /// <summary>
         /// Remove date validation, due to unwanted ids being placed within view
