@@ -95,9 +95,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         }
 
         /// <summary>
-        }
-
-        /// <summary>
         /// Sets the value of a content control in a document. Also removes any placeholders from the control.
         /// </summary>
         /// <param name="document">The document containing the content control to change.</param>
