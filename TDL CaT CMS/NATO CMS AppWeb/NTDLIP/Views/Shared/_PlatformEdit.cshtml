@@ -1,8 +1,8 @@
 @using Nato.Cms.App.Web.NTDLIP.Models
 @model PlatformDetailsViewModel 
-@Html.AntiForgeryToken()
 @using (Html.BeginForm("Edit", "Platform", FormMethod.Post, new { @class = "form-horizontal", @id="PlatformForm" }))
 {
+    @Html.AntiForgeryToken()
     <div class="row">
         <div class="col-md-6">
             <div class="form-group">
@@ -87,7 +87,7 @@
         <div class="col-md-3">
             <div class="form-group">
                 <div class="col-md-1 col-md-offset-4">
-                    <input type="submit" class="btn btn-primary" onclick="SaveLink()" id="saveLink" value="Save Platform" />
+                    <input type="submit" class="btn btn-primary"  id="saveLink" value="Save Platform" />
                 </div>
             </div>
         </div>
