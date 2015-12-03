@@ -5,6 +5,7 @@ using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 
@@ -49,21 +50,22 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         {
             var templateStream = GetTemplate();
 
-            using (var document = WordprocessingDocument.Open(templateStream, true))
+            using (var wordprocessingDocument = WordprocessingDocument.Open(templateStream, true))
             {
-                document.ChangeDocumentType(WordprocessingDocumentType.Document);
+                wordprocessingDocument.ChangeDocumentType(WordprocessingDocumentType.Document);
 
-                document.PackageProperties.Title = m_changeProposalDocument.Title;
-
-                SetServerDocumentProperties(document, GetCpProperties());
+                var openXmlMetadataHandler = OpenXmlWordprocessingMetadataHandlerFactory
+                    .GetHandlerForDocumentType(m_changeProposalDocument, wordprocessingDocument);
+                openXmlMetadataHandler.Title = m_changeProposalDocument.Title;
+                openXmlMetadataHandler.SetServerProperties(GetCpProperties());
 
                 //Associated CPs and Movements are not stored as properties and need to be set here.
-                SetContentControlBlockValue(document, "AssociatedCPs", GetAssociatedCPsContentBlock(m_changeProposalDocument.ChangeProposalGroup));
-                SetContentControlBlockValue(document, "Movements", GetMovementsContentBlock());
-                SetContentControlRunValue(document, "CoordinatedImplementationDisplay", GetCoordinatedImplementationContentRun());
+                SetContentControlBlockValue(wordprocessingDocument, "AssociatedCPs", GetAssociatedCPsContentBlock(m_changeProposalDocument.ChangeProposalGroup));
+                SetContentControlBlockValue(wordprocessingDocument, "Movements", GetMovementsContentBlock());
+                SetContentControlRunValue(wordprocessingDocument, "CoordinatedImplementationDisplay", GetCoordinatedImplementationContentRun());
 
-                document.MainDocumentPart.Document.Save();
-                document.Close();
+                wordprocessingDocument.MainDocumentPart.Document.Save();
+                wordprocessingDocument.Close();
             }
 
             templateStream.Position = 0;
