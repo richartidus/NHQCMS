@@ -27,6 +27,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
         public const string ActionStrikeThroughItemStyleId = "StrikeThroughActionItemStyle";
 
+        public const string IndentedNationStyleId = "IndentedNationStyle";
 
         /// <summary>
         /// The ID for the abstract numbering object for the word document

@@ -203,13 +203,18 @@ namespace Nato.Cms.App.Web.Controllers
                 document = new Agenda { Meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault() };
             }
 
-            var meetingActionItem = GetRepository<MeetingActionItem>().Get(mai => mai.Meeting.Id == id && mai.AgendaItemId != null);
+            var meetingActionItems = GetRepository<MeetingActionItem>().Get(mai => mai.Meeting.Id == id && mai.AgendaItemId != null);
+
+            foreach (var meetingActionItem in meetingActionItems)
+            {
+                meetingActionItem.ListOfNations = GetRepository<ActionItemNations>().Get(nation => nation.MeetingActionItemId == meetingActionItem.Id).ToList();
+            }
 
             document.SectionHeaders = GetAgendaMeeting(id).ToList();
 
             var releasability = GetAgendaWordDocumentReleasability(id);
 
-            AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document, releasability, meetingActionItem);
+            AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document, releasability, meetingActionItems);
 
             return new FileStreamResult(wordDoc.GetStream(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
             {

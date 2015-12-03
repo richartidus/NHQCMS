@@ -33,6 +33,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             wordDocument.AppendStyle(CreateFreeTextStyle());
             wordDocument.AppendStyle(CreateBoldStrikeMeetingActionStyle());
             wordDocument.AppendStyle(CreateStrikeMeetingActionStyle());
+            wordDocument.AppendStyle(IndentedNationStyle());
         }
 
 
@@ -166,6 +167,18 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             newReferenceStyle.StyleRunProperties = new StyleRunProperties();
             newReferenceStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
             return newReferenceStyle;
+        }
+
+        private Style IndentedNationStyle()
+        {
+            Style indentStyle = new Style();
+            indentStyle.StyleName = new StyleName { Val = "Nation Style" };
+            indentStyle.StyleId = AgendaDocumentStyleInformation.IndentedNationStyleId;
+
+            indentStyle.StyleParagraphProperties = new StyleParagraphProperties();
+            indentStyle.StyleParagraphProperties.AppendChild<Indentation>(new Indentation(){ Start = "720" });
+           
+            return indentStyle;
         }
 
         private Style CreateBaseAgendaReferenceStyle(string referenceStyleID, string referenceStyleName)
