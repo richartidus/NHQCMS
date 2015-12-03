@@ -3,6 +3,7 @@
 
 @using (Html.BeginForm("", "", FormMethod.Post, new { @class = "form-horizontal" }))
 {
+    @Html.AntiForgeryToken()
     <div class="row">
         <div class="col-md-6">
             <div class="form-group">
@@ -124,14 +125,14 @@
     function PopulateDataLink(dataLinkId) {
 
         $.ajax({
-            url: '@Url.Action("GetModelDataLink", "Platform")',
+            url: '@Url.Action("GetModelDataLinkReadOnly", "Platform")',
             datatype: 'json',
-            type: "GET",
+            type: "POST",
             data: { dataLinkId: dataLinkId, platformId: @Model.ID},
             success: function (postdata) {
                 PopulateDataLinkFields(postdata);
             },
-            error: function () { alert("Failed!") }
+            error: function (error) { alert(error.responseText) }
         });
 
     };

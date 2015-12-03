@@ -586,7 +586,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
                 PlatformDetailsViewModel model = GetDetailsViewModel(platformId);
 
-                if (CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipListManagement))
+                if (UserIsOfPlatformNation(model.ID) && CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipListManagement))
                 {
                         result = PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model);
                 }
@@ -610,19 +610,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="platformId">Platform Id, linking to a platform.</param>
         /// <returns>Boolean value as to whether the System User is a Head of Delegate for the provided platform</returns>
-        private bool IsHodOfPlatformNation(int platformId)
+        
+        private bool UserIsOfPlatformNation(int platformId)
         {
-            const string tdlName = "TDL CaT";
             var platformRepo = GetRepository<Platform>();
-            var groupRepo = GetRepository<Group>();
-
             var platform = platformRepo.Get(platformId);
-            var tdlGroup = groupRepo.Get(m => m.Name == tdlName).FirstOrDefault();
-      
-            var user = GetCurrentUser();
             var platformNation = GetPlatformOwner(platform);
 
-            return UserHasRoleInGroup(user, tdlGroup, Role.NatoHeadOfDelegation) && IsOfNationality(user, platformNation);
+            return IsOfNationality(GetCurrentUser().CmsUser, platformNation);
              
         }
 
@@ -632,11 +627,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="user">System user to check for nationality for</param>
         /// <param name="owner">Document Owner to check for nationality for</param>
         /// <returns>Boolean value as to whether the System user is of the same nationality as the provided Document Owner</returns>
-        private bool IsOfNationality(SystemUser user, DocumentOwner owner)
+        private bool IsOfNationality(User user, DocumentOwner owner)
         {
-          var userNationality = user.Nationality.Abbreviation;
-          var ownerNaitionality = owner.Abbreviation;
-            return userNationality == ownerNaitionality;
+            var userNationality = user.Nationality;
+            var ownerNaitionality = owner; ;
+          return userNationality.Id == ownerNaitionality.Id;
         }
 
         /// <summary>
@@ -768,8 +763,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// Return JSON object of a Data Link object
         /// </summary>
-        /// <param name="platformId">Platform to link Data Link object to</param>
-        /// <param name="dataLinkId">Data Link object to find</param>
+        /// <param name="model">View model, provided by the view</param>
+        /// <param name="dataLinkRef">Guid refence of the object to get model data for</param>
         /// <returns>JSON object containing the Data Link object</returns>
         [RequireTdlCatPermission(Permission.NtdlipViewExport)]
         [ValidateAjaxAntiForgeryToken]
@@ -786,6 +781,30 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 Priority = dataLink.ImplementationDetail.PriorityID,
                 StartYear = dataLink.ImplementationDetail.StartDate.ToString(),
                 EndYear = dataLink.ImplementationDetail.EndDate.ToString(),
+            }, JsonRequestBehavior.AllowGet);
+
+        }
+
+        /// <summary>
+        /// Return JSON object of a Data Link object. Used to Read only view - Needs to be refactored but has been left due to lack of time.
+        /// </summary>
+        /// <param name="platformId">Platform to link Data Link object to</param>
+        /// <param name="dataLinkId">Data Link object to find</param>
+        /// <returns>JSON object containing the Data Link object</returns>
+        [RequireTdlCatPermission(Permission.NtdlipViewExport)]
+        [ValidateAjaxAntiForgeryToken]
+        public JsonResult GetModelDataLinkReadOnly(int platformId, int dataLinkId)
+        {
+           var platform = GetRepository<Platform>().Get(platformId);
+           var dataLink = platform.DataLinks.Where(dl => dl.DataLinkId == dataLinkId).First();
+            ModelState.Clear();
+            return Json(new
+            {
+                ID = dataLink.Id,
+               Name = dataLink.DataLink.Name,
+               Priority = dataLink.DataLinkImplementationPriority.Name,
+                StartYear = dataLink.StartDate.Year.ToString(),
+               EndYear = dataLink.EndDate.Year.ToString(),
             }, JsonRequestBehavior.AllowGet);
 
         }
