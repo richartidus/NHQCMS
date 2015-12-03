@@ -8,6 +8,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using System.Globalization;
+using DocumentFormat.OpenXml;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 {
@@ -41,7 +42,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         {
             //set header and footer
             StandardNatoDocumentFooterCreator footerCreator = new StandardNatoDocumentFooterCreator();
-            WordDocumentFacade.AppendFooter(footerCreator.CreateFooter());
+            WordDocumentFacade.AppendFooter(footerCreator.CreateFooter(CreateNote()));
             StandardNatoDocumentHeaderCreator headerCreator = new StandardNatoDocumentHeaderCreator();
             WordDocumentFacade.AppendHeader(headerCreator.CreateHeader(m_releasability));
             //append styles
@@ -54,6 +55,45 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             //write document body
             m_documentBodyWriter.WriteDocumentBody(m_Agenda, m_meetingActionItem, WordDocumentFacade);
 
+        }
+
+        /// <summary>
+        /// Produces the first line of the footer
+        /// </summary>
+        /// <returns>The first line with correct styling of the footer</returns>
+        private Paragraph CreateNote()
+        {
+            Paragraph firstLineParagraph = new Paragraph();
+            firstLineParagraph.ParagraphProperties = new ParagraphProperties();
+            firstLineParagraph.ParagraphProperties.Justification = new Justification { Val = JustificationValues.Left };
+
+            Run topStrike = new Run();
+            topStrike.RunProperties = new RunProperties();
+            topStrike.RunProperties.AppendChild<RunFonts>(new RunFonts { Ascii = "Arial" });
+            topStrike.RunProperties.AppendChild<FontSize>(new FontSize { Val = "16" });
+            topStrike.AppendChild<Text>(new Text("_______________________________________"));
+            topStrike.Append(new Break());
+
+            Run firstLineRun = new Run();
+            firstLineRun.RunProperties = new RunProperties();
+            firstLineRun.RunProperties.AppendChild<RunFonts>(new RunFonts { Ascii = "Arial" });
+            firstLineRun.RunProperties.AppendChild<FontSize>(new FontSize { Val = "16" });
+            firstLineRun.AppendChild<Text>(new Text("Note: New References are highlighted ") { Space = SpaceProcessingModeValues.Preserve });
+           
+            Run firstLineRunBold = new Run();
+            firstLineRunBold.RunProperties = new RunProperties();
+            firstLineRunBold.RunProperties.AppendChild<Bold>(new Bold());
+            firstLineRunBold.RunProperties.AppendChild<Italic>(new Italic());
+            firstLineRunBold.RunProperties.AppendChild<RunFonts>(new RunFonts { Ascii = "Arial" });
+            firstLineRunBold.RunProperties.AppendChild<FontSize>(new FontSize { Val = "16" });
+            firstLineRunBold.AppendChild<Text>(new Text("Bold Italic"));
+
+            firstLineParagraph.AppendChild<Run>(topStrike);
+            firstLineParagraph.AppendChild<Run>(firstLineRun);
+            firstLineParagraph.AppendChild<Run>(firstLineRunBold);
+
+
+            return firstLineParagraph;
         }
 
         private void WriteIntroductionText(Group group)
