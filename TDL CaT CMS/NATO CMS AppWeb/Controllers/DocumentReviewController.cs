@@ -152,7 +152,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Result of the action</returns>
         private ActionResult StartWorkflow(ImsDocument document)
         {
-            var repo = GetRepository<DgwmWorkflow>();
             ActionResult returnResult;
 
             if (NoGlobalRoles())
@@ -172,29 +171,43 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                using (var transaction = repo.BeginTransaction())
-                {
-                    try
-                    {
-                        var globalRoles = GetRepository<CmsGlobalRole>().Get(m => m.Role != GlobalRole.iHubPublishing);
-
-                        var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser);
-                        newWorkflow.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
-                        newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
-                        repo.Save(newWorkflow.Workflow);
-                        document.GetUnpublishedRevision().SetToUnderReview();
-                        GetRepository<Revision>().Save(document.GetUnpublishedRevision());
-                        transaction.Commit();
-                        returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
-                    }
-                    catch (Exception)
-                    {
-                        transaction.Rollback();
-                        returnResult = GenerateErrorView("Error Starting Review", "An error occurred starting the work flow process.");
-                    }
-                }
+                returnResult = InitialiseWorkflowToConfirmingReviewLines(document);
             }
 
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Initialise a work flow to the confirming review lines state
+        /// </summary>
+        /// <param name="document">Document to set up work flow on </param>
+        /// <returns>Action result</returns>
+        private ActionResult InitialiseWorkflowToConfirmingReviewLines(ImsDocument document)
+        {
+            ActionResult returnResult;
+            var repo = GetRepository<DgwmWorkflow>();
+            using (var transaction = repo.BeginTransaction())
+            {
+                try
+                {
+                    var globalRoles = GetRepository<CmsGlobalRole>().Get(m => m.Role != GlobalRole.iHubPublishing);
+
+                    var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser);
+                    newWorkflow.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
+                    newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
+                    repo.Save(newWorkflow.Workflow);
+                    document.GetUnpublishedRevision().SetToUnderReview();
+                    GetRepository<Revision>().Save(document.GetUnpublishedRevision());
+                    transaction.Commit();
+                    returnResult = RedirectToAction("ConfirmReviewLines", new {id = newWorkflow.Workflow.Id});
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    returnResult = GenerateErrorView("Error Starting Review",
+                        "An error occurred starting the work flow process.");
+                }
+            }
             return returnResult;
         }
 
