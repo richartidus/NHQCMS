@@ -90,11 +90,6 @@
     <div id="dataLinks">
         @{Html.RenderPartial("~/NTDLIP/Views/Platform/_DataLinks.cshtml", Model);}
     </div>
-    <div class="row">
-        <div class="col-md-7 col-sm-7">
-            @Html.ValidationSummary()
-        </div>
-    </div>
     <div class="modal-header" style="margin-bottom: 15px;">
         <h4>Submit</h4>
     </div>
@@ -114,17 +109,19 @@
 
     function AssignEventHandlers() {
         $("#addDataLink").click(function () {
-            $.ajax({
-                url: '@Url.Action("AddLink", "Platform")',
-                datatype: 'json',
-                type: "POST",
-                data: $("#AddPlatformForm").serialize(),
-                success: function (postdata) {
-                    $("#dataLinks").html(postdata);
-                    AssignEventHandlers();
-                },
-                error: function () { alert("Failed!") }
-            });
+            if (($("#availablePriorities").val() != "") && ($("#availableDataLinks").val() != "") == true) {
+                $.ajax({
+                    url: '@Url.Action("AddLink", "Platform")',
+                    datatype: 'json',
+                    type: "POST",
+                    data: $("#AddPlatformForm").serialize(),
+                    success: function (postdata) {
+                        $("#dataLinks").html(postdata);
+                        AssignEventHandlers();
+                    },
+                    error: function () { alert("Failed!") }
+                });
+            }
         })
 
         $("#removeDataLink").click(function () {

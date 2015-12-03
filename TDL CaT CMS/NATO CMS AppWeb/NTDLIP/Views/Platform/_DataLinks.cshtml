@@ -19,7 +19,7 @@
             <div class="form-group">
                 @Html.LabelFor(m => m.AvailableDataLinks, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
-                    @Html.DropDownListFor(m => m.AvailableDataLinkID, Model.AvailableDataLinks, "<Select Data Link>", new { @class = "form-control" })
+                    @Html.DropDownListFor(m => m.AvailableDataLinkID, Model.AvailableDataLinks, "<Select Data Link>", new {@id = "availableDataLinks", @class = "form-control" })
                 </div>
             </div>
         </div>
@@ -27,7 +27,7 @@
             <div class="form-group">
                 @Html.LabelFor(m => m.Priorities, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
-                    @Html.DropDownListFor(m => m.PriorityId, Model.Priorities, "<Select Priority>", new { @class = "form-control" })
+                    @Html.DropDownListFor(m => m.PriorityId, Model.Priorities, "<Select Priority>", new {@id="availablePriorities", @class = "form-control" })
                 </div>
             </div>
         </div>
@@ -78,4 +78,9 @@
     }
 
 }
+</div>
+<div class="row">
+    <div class="col-md-7 col-sm-7">
+        @Html.ValidationSummary()
+    </div>
 </div>

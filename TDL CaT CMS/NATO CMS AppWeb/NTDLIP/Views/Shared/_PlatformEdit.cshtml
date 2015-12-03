@@ -78,16 +78,16 @@
         <div class="col-md-9">
             <div class="form-group">
                 <div class="col-md-6">
-                    <input type="button" class="btn btn-primary" onclick="SaveLink()" id="saveLink" value="Save Link"/>
-                    <input type="button" class="btn btn-primary" onclick="AddLink()" id="addLink" value="Add Link" />
-                    <input type="button" class="btn btn-primary" onclick="RemoveLink()" id="removeLink" value="Remove Link" />
+                    <input type="button" class="btn btn-primary"  id="saveLink" value="Save Link"/>
+                    <input type="button" class="btn btn-primary"  id="addLink" value="Add Link" />
+                    <input type="button" class="btn btn-primary"  id="removeLink" value="Remove Link" />
                 </div>
             </div>
         </div>
         <div class="col-md-3">
             <div class="form-group">
                 <div class="col-md-1 col-md-offset-4">
-                    <input type="button" class="btn btn-primary" onclick="SavePlatform()"  id="saveLink" value="Save Platform" />
+                    <input type="button" class="btn btn-primary" id="savePlatform" value="Save Platform" />
                 </div>
             </div>
         </div>
@@ -101,6 +101,7 @@
     var editLink = '@Url.Action("EditLink","Platform")';
     $(function()
     {
+        SetupEventHandlers();
         UnselectListBox();
         $(document).on("change", "#lstDataLinks", function () {
             PopulateDataLink(this.value);
@@ -113,6 +114,7 @@
 
         $(document).on("click", "#availableDataLinks", function () {
             UnselectListBox();
+            ClearControls();
         });
     });
 
@@ -139,26 +141,27 @@
         $("#lstDataLinks").find("option").attr("selected", false);
     }
 
-    function AddLink()
-    {
-        if ($("#Priority").val() != "") {
-            $.ajax({
-                url: '@Url.Action("AddLink", "Platform")',
-                datatype: 'json',
-                type: "POST",
-                data: $("#PlatformForm").serialize(),
-                success: function (postdata) {
-                    $("#DataLinksSection").html(postdata);
-                    ClearControls();
-                },
-                error: function () { alert("Failed!") }
+    function SetupEventHandlers() {
+        $("#addLink").click(function () {
+            if ($("#Priority").val() != "")
+            {
+                $.ajax({
+                    url: '@Url.Action("AddLink", "Platform")',
+                    datatype: 'json',
+                    type: "POST",
+                    data: $("#PlatformForm").serialize(),
+                    success: function (postdata) {
+                        $("#DataLinksSection").html(postdata);
+                        SetupEventHandlers();
+                    },
+                    error: function () { alert("Failed!") }
+                }
+                );
             }
-            );
-        }
-    }
+        });
 
-    function RemoveLink()
-    {
+
+        $("#removeLink").click(function () {
             var dataLinkRef = $("#lstDataLinks option:selected").val();
             $.ajax({
                 url: '@Url.Action("DeleteLink", "Platform")',
@@ -169,28 +172,45 @@
                     $("#DataLinksSection").html(postdata);
                     ClearControls();
                     SelectListBox();
+                    SetupEventHandlers();
                 },
-                error: function () {}
+                error: function () { }
             });
-        
-    }
-   
-    function SaveLink()
-    {
-        var selectedLink =  $("#lstDataLinks option:selected").val();
-        var form = $('#PlatformForm').serialize() + '&linkId=' + selectedLink;
-        $.ajax(
-            {
-                url: '@Url.Action("SaveLink", "Platform")',
+        });
+
+
+        $("#saveLink").click(function () {
+            if ($("#Priority").val() != "") {
+                var selectedLink = $("#lstDataLinks option:selected").val();
+                var form = $('#PlatformForm').serialize() + '&linkId=' + selectedLink;
+                $.ajax(
+                    {
+                        url: '@Url.Action("SaveLink", "Platform")',
+                        datatype: 'json',
+                        type: "POST",
+                        data: form,
+                        success: function (postData) {
+                            SetupEventHandlers();
+                        }
+                    })
+            }
+        });
+
+        $("#savePlatform").click(function () {
+            var form = $('#PlatformForm').serialize();
+            $.ajax({
+                url: '@Url.Action("Edit", "Platform")',
                 datatype: 'json',
                 type: "POST",
-                data : form,
-                success: function(postData) {
-                    $('#DataLinksSection').html(postData);
-                    ClearControls();
+                data: form,
+                success: function (postData) {
+                    $('#platformDetailsBody').html(postData);
+                    SetupEventHandlers();
                 }
-            })
-    }
+
+            });
+        });
+    };
 
     function ClearControls()
     {
@@ -198,22 +218,6 @@
         $("#StartYear").val("");
         $("#EndYear").val("");
     }
-
-    function SavePlatform()
-    {
-        var form = $('#PlatformForm').serialize();
-        $.ajax({
-            url: '@Url.Action("Edit", "Platform")',
-            datatype: 'json',
-            type: "POST",
-            data : form,
-            success: function(postData) {
-                $('#platformDetailsBody').html(postData);
-            }
-
-        });
-    }
-
 
     function PopulateDataLink() {
 

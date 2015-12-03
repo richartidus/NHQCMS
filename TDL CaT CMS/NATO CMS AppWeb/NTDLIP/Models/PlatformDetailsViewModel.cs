@@ -62,13 +62,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// The start year for a data link implementation
         /// </summary>
         [DisplayName("Start Year")]
+        [Range(1900, 9999, ErrorMessage = "Start Year must be between 1900 and 9999")]
         public int StartYear { get; set; }
 
         /// <summary>
         /// The end year for a data link implementation
         /// </summary>
         [DisplayName("End Year")]
+        [Range(1900, 9999, ErrorMessage = "End Year must be between 1900 and 9999")]
         public int EndYear { get; set; }
+
 
         public string Comment { get; set; }
 
@@ -85,11 +88,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
 
         public string Version { get; set; }
 
-        [Range(1949, 9999, ErrorMessage = "Retirement Year must be between 1949 and 9999")]
+        [Range(1900, 9999, ErrorMessage = "Retirement Year must be between 1900 and 9999")]
         [DisplayName("Retirement Year")]
         public int RetirementYear {get; set;}
 
-        [Range(1949, 9999, ErrorMessage="Source Release must be between 1949 and 9999")]
+        [Range(1900, 9999, ErrorMessage="Source Release must be between 1900 and 9999")]
     [DisplayName("Source Release Date")]
         public int SourceReleaseDate { get; set; }
 
