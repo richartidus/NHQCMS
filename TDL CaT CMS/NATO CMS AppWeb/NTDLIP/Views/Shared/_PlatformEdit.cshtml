@@ -75,7 +75,7 @@
    @{Html.RenderPartial("~/NTDLIP/Views/Platform/_EditDataLinks.cshtml", Model);}
     </div>
     <div class="row">
-        <div class="col-md-9">
+        <div class="col-md-8">
             <div class="form-group">
                 <div class="col-md-6">
                     <input type="button" class="btn btn-primary"  id="saveLink" value="Save Link"/>
@@ -84,15 +84,15 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="form-group">
-                <div class="col-md-1 col-md-offset-4">
+                <div class="col-md-12">
+                    <input type="button" class="btn btn-primary" id="deletePlatformPrompt" value="Delete Platform" />
                     <input type="button" class="btn btn-primary" id="savePlatform" value="Save Platform" />
                 </div>
             </div>
         </div>
     </div>
- 
 }
 
 
@@ -142,6 +142,30 @@
     }
 
     function SetupEventHandlers() {
+        $("#deletePlatformPrompt").click(function () {
+            $("#platformModal").modal('hide');
+            $("#confirmDeleteModal").modal('show');
+        })
+
+        $("#closeConfirmModal, #noConfirm").click(function () {
+            $("#platformModal").modal('show');
+            $("#confirmDeleteModal").modal('hide');
+        })
+
+        $("#confirmDelete").click(function()
+        {
+            $.ajax({
+                url: '@Url.Action("Delete", "Platform")',
+                datatype: 'json',
+                type: "POST",
+                data: $("#PlatformForm").serialize(),
+                success: function()
+                {
+                    location.reload();
+                }
+            })
+        })
+
         $("#addLink").click(function () {
             if ($("#Priority").val() != "")
             {
@@ -152,7 +176,6 @@
                     data: $("#PlatformForm").serialize(),
                     success: function (postdata) {
                         $("#DataLinksSection").html(postdata);
-                        SetupEventHandlers();
                     },
                     error: function () { alert("Failed!") }
                 }

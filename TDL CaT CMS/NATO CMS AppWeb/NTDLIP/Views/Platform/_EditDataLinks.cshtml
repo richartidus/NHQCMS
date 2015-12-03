@@ -53,28 +53,7 @@
     </div>
     <div class="col-md-12" >
         <div class="form-group">
-                @{
-                    var message = TempData["Message"] as ProcessViewModelMessage;
-                }
-                @if (message != null)
-{
-    switch (message.MessageType)
-    {
-        case MessageType.Error:
-            <div class="alert alert-danger" style="margin-left: 15px; margin-right:15px;" role="alert">
-                <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
-                @message.Content
-            </div>
-            break;
-        case MessageType.Success:
-        <div class="alert alert-success" style="margin-left: 15px; margin-right:15px;" role="alert">
-            <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
-            @message.Content
-        </div>
-            break;
-    }
-
-}
+          @{Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml");}
         </div>
     </div>
     <div class="col-md-7 col-sm-7">

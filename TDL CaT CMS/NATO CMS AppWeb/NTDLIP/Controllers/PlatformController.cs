@@ -18,6 +18,7 @@ using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.App.Web.Models;
+using System.Web.SessionState;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
@@ -259,6 +260,33 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             ModelState.Remove("SourceReleaseDate");
             ModelState.Remove("RetirementYear");
         }
+
+        [HttpPost]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [ValidateAjaxAntiForgeryToken]
+        public void Delete(PlatformDetailsViewModel model)
+        {
+            var platformRepo = GetRepository<Platform>();
+            try
+            {
+                if (UserIsOfPlatformNation(model.ID))
+                {
+                    platformRepo.Delete(model.ID);
+                    TempData["Message"] = new ProcessViewModelMessage(MessageType.Success, "Platform deleted successfully.");
+                }
+                else
+                {
+                    TempData["Message"] = new ProcessViewModelMessage(MessageType.Error, "Access Denied - Cannot delete platform.");
+                }
+            }
+            catch (Exception ex)
+            {
+                var errorReference = Logger.LogUnhandledException(ex);
+                TempData["Message"] = new ProcessViewModelMessage(MessageType.Error,
+                    string.Format("Error deleting platform. Please contact your administrator. Error Reference", errorReference));
+            }
+        }
+
 
         /// <summary>
         /// Return a view for adding a data link to the Platform model
