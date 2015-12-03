@@ -24,6 +24,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
     /// <summary>
     /// Controller responsible NTDLIP main view
     /// </summary>
+    [OutputCache(NoStore = true, Duration = 0, VaryByParam = "None")]
     public class PlatformController : CmsController
     {
         public PlatformController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
@@ -528,6 +529,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             {
                 result = HttpNotFound();
             }
+            ModelState.Clear();
             return result;
 
         }
