@@ -7,6 +7,7 @@ using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using System.Diagnostics;
+using Nato.Cms.Common;
 
 namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters
 {
@@ -45,7 +46,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDoc
 
             if (meetingDeadline != null)
             {
-                var deadLine = WordprocessingMLHelper.QuickParagraphCreateWithStyle("- " + meetingDeadline.Number + " " + meetingDeadline.Group.Name + " Meeting",
+                var deadLine = WordprocessingMLHelper.QuickParagraphCreateWithStyle("- " + NumberOrdinal.Ordinal(meetingDeadline.Number) + " " + meetingDeadline.Group.Name + " Meeting",
                     AgendaDocumentStyleInformation.IndentedNationStyleId);
                 agendaItemParagraphs.Add(deadLine);
             }
