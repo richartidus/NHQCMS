@@ -6,6 +6,7 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
@@ -18,6 +19,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// </summary>
     class Ac322DocumentCreator : BaseDocumentCreator
     {
+        /// <summary>
+        /// The document object the draft is being created.
+        /// </summary>
+        private readonly Ac322Document m_ac322Document;
+
         /// <summary>
         /// Service to use when working with IMS header logos.
         /// </summary>
@@ -40,6 +46,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             m_imsHeaderLogoService = imsHeaderLogoService;
             m_headerLogo = headerLogo;
+            m_ac322Document = document as Ac322Document;
         }
 
         /// <summary>
@@ -52,13 +59,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             using (var document = WordprocessingDocument.Open(templateStream, true))
             {
-                SetServerDocumentProperties(document, GetBaseProperties());
-
-                document.PackageProperties.Title = Document.Title;
-
                 document.ChangeDocumentType(WordprocessingDocumentType.Document);
 
-                SetHeaderLogo(document.MainDocumentPart.HeaderParts.Single());
+                var openXmlMetadataHandler = OpenXmlWordprocessingMetadataHandlerFactory
+                    .GetHandlerForDocumentType(m_ac322Document, document);
+                openXmlMetadataHandler.Title = m_ac322Document.Title;
+
+                SetHeaderLogo(document.MainDocumentPart.HeaderParts.First());
 
                 document.MainDocumentPart.Document.Save();
                 document.Close();
