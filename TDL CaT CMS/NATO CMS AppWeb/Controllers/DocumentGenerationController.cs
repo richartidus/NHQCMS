@@ -563,6 +563,25 @@ namespace Nato.Cms.App.Web.Controllers
         private void AdditionalImsValidationChecks(NewImsDocumentViewModel model)
         {
             ValidateActionTypeProperties(model);
+            ValidateLogoProperty(model);
+        }
+
+        /// <summary>
+        /// Checks that the logo property has been set correctly
+        /// </summary>
+        /// <param name="model"></param>
+        private void ValidateLogoProperty(NewImsDocumentViewModel model)
+        {
+            var viewModel = model as NewAc322DocumentBaseViewModel;
+            if (viewModel != null)
+            {
+                var ac322ViewModel = viewModel;
+                if (ac322ViewModel.SubType != Ac322DocumentSubType.ActionSheet && ac322ViewModel.ImsHeaderLogoId ==default(int))
+                {
+                    AddErrorToModelState<NewAc322DocumentViewModel,int?>(m => m.ImsHeaderLogoId,
+                       "Header logo is required");
+                }
+            }
         }
 
         private void ValidateActionTypeProperties(NewImsDocumentViewModel model)

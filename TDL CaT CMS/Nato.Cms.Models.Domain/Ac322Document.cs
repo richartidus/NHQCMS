@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The Related Document, for use by Extended Ac322 Documents.
         /// </summary>
-        public Ac322Document RelatedDocument { get; private set; }
+        public virtual Ac322Document RelatedDocument { get; private set; }
 
         /// <summary>
         /// The sequence number for the document

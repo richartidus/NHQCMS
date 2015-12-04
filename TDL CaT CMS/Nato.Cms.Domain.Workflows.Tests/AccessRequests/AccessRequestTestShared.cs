@@ -54,9 +54,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Gets a list of sample groups.
         /// </summary>
         /// <returns>List of sample groups.</returns>
-        public static List<CapabilityTeam> GetSampleGroups()
+        public static List<Group> GetSampleGroups()
         {
-            var groups = new List<CapabilityTeam>
+            var groups = new List<Group>
             {
                 new CapabilityTeam(1, "Test Group 1"),
                 new CapabilityTeam(2, "Test Group 2")
@@ -209,9 +209,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Gets a mocked group repository which contains test objects for certain IDs.
         /// </summary>
         /// <returns>Mocked Group repository with test data.</returns>
-        public static Mock<GenericRepository<CapabilityTeam>> GetPreparedMockGroupRepository()
+        public static Mock<GenericRepository<Group>> GetPreparedMockGroupRepository()
         {
-            var mockGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CapabilityTeam>, CapabilityTeam>(GetSampleGroups());
+            var mockGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(GetSampleGroups());
             return mockGroupRepo;
         }
 

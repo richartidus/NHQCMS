@@ -1,20 +1,24 @@
-using System;
+using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
-using System.Web;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.DGWMWorkflow;
 
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
-    /// View  model for Ac322 document
+    /// View model for AC322 Document
     /// </summary>
     public class Ac322ViewModel : ImsDocumentViewModelBase
     {
-        //TODO: Currently empty but expect view data for related extension documents to appear in here
+        /// <summary>
+        /// Contains a list of all the related Documents for <see cref="this"/> AC322 Document
+        /// </summary>
+        [DisplayName("Related Documents")]
+        public IEnumerable<Ac322Document> RelatedDocuments { get; internal set; }
 
-        public IEnumerable<Ac322Document> RelatedDocuments { get; set; }
+        /// <summary>
+        /// Contains the patent document for <see cref="this"/> Document
+        /// </summary>
+        [DisplayName("Parent Document")]
+        public Ac322Document ParentDocument {get; internal set; }
     }
 }
