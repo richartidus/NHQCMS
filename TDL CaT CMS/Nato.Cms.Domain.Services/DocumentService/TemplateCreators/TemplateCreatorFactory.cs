@@ -46,9 +46,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 
             switch (m_document.Type.Name)
             {
-                case "Presentation":
-                    templateCreator = new PresentationCreator(m_sharePointContext, m_contentTypeId, m_document);
-                    break;
+                //case "Presentation":
+                //    templateCreator = new PresentationCreator(m_sharePointContext, m_contentTypeId, m_document);
+                //    break;
                 case "Change Proposal":
                     var changeProposal = m_document as ChangeProposal;
                     templateCreator = new ChangeProposalCreator(m_sharePointContext, changeProposal);
