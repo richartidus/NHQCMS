@@ -107,7 +107,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>The support staffs group.</returns>
         private Group GetGroupForSupportStaff(SupportStaff supportStaff)
         {
-            return UnitOfWork.GetRepository<CapabilityTeam>().Get(group => group.SupportStaff.Id == supportStaff.Id).First();
+            return UnitOfWork.GetRepository<Group>().Get(group => group.SupportStaff.Id == supportStaff.Id).First();
         }
 
         /// <summary>
