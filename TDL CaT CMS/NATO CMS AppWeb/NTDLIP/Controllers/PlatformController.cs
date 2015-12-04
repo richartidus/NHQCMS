@@ -23,6 +23,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
     /// <summary>
     /// Controller responsible NTDLIP main view
     /// </summary>
+    [OutputCache(NoStore = true, Duration = 0, VaryByParam = "*")]
     public class PlatformController : CmsController
     {
         public PlatformController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
@@ -78,8 +79,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Model with data</returns>
         [HttpPost]
         [TdlCatGroupSideBar]
-        [ValidateAntiForgeryToken]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [ValidateAjaxAntiForgeryToken]
         public ActionResult Edit(PlatformDetailsViewModel model)
         {
             var returnView = default(ActionResult);

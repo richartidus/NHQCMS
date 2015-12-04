@@ -22,6 +22,7 @@ using System.Data.Entity.Infrastructure;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    [OutputCache(NoStore = true, Duration = 0, VaryByParam = "None")]
     public class AgendaController : CmsController
     {
         public AgendaController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
