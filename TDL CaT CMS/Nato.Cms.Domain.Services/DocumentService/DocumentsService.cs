@@ -200,8 +200,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var changeProposal = GenerateChangeProposal(changeProposalDetails);
 
-            var changeProposalCreator = DocumentCreatorFactory.GetChangeProposalDocumentCreator(
-                  sharePointContext, changeProposal);
+            var changeProposalCreator = new ChangeProposalCreator(sharePointContext, changeProposal);
 
             var revision = changeProposal.GetUnpublishedRevision();
             var fileType = GetRepository<FileType>().GetDocx();
