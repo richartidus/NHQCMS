@@ -8,6 +8,26 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models
     public class DocumentModel
     {
         /// <summary>
+        /// Member variable behind Property <see cref="Title"/>
+        /// </summary>
+        private string m_title;
+
+        /// <summary>
+        /// The Title of the new AC3322 Document.
+        /// </summary>
+        public string Title
+        {
+            get
+            {
+                return m_title;
+            }
+            set
+            {
+                m_title = value.Trim();
+            }
+        }
+
+        /// <summary>
         /// The classification of the Working Paper.
         /// </summary>
         public Classification Classification { get; set; }
@@ -16,11 +36,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models
         /// The releasability of the Working Paper.
         /// </summary>
         public Releasability Releasability { get; set; }
-
-        /// <summary>
-        /// The title of the Working Paper.
-        /// </summary>
-        public string Title { get; set; }
 
         /// <summary>
         /// The meeting the Working Paper belongs to.

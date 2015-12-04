@@ -9,36 +9,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models
     public class NewImsDetails : DocumentModel
     {
         /// <summary>
-        /// The classification of the new AC322 Document.
-        /// </summary>
-        public Classification Classification { get; set; }
-
-        /// <summary>
-        /// The releasability of the new AC322 document.
-        /// </summary>
-        public Releasability Releasability { get; set; }
-
-        /// <summary>
-        /// Member variable behind Property <see cref="Title"/>
-        /// </summary>
-        private string m_title;
-
-        /// <summary>
-        /// The Title of the new AC3322 Document.
-        /// </summary>
-        public string Title
-        {
-            get
-            {
-                return m_title;
-            }
-            set
-            {
-                m_title = value.Trim();
-            }
-        }
-
-        /// <summary>
         /// Year of the document
         /// </summary>
         public int Year { get; set; }
