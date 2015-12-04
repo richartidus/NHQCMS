@@ -51,5 +51,11 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("SSDL or Addressee")]
         public string Addressee { get; set; }
+
+        /// <summary>
+        /// Returns a boolean value as to whether the document is currently checked out to the current user
+        /// The extension documents of the current Ac322 Document
+        /// </summary>
+        public bool IsCheckedOutToUser { get; set; }
     }
 }

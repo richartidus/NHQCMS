@@ -83,34 +83,34 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="groupId">Group Id to retreive action item meetings for</param>
         /// <returns>Partial view result of the action items for the current meeting of a gorup</returns>
-       [GroupSideBar("groupId", GroupIdSource.GroupId)]
+        [GroupSideBar("groupId", GroupIdSource.GroupId)]
         [RequireGroupPermission(Permission.DocumentsViewActionItemStatusList, "groupId")]
         public PartialViewResult ActionItemsPartial(int groupId)
         {
             var result = default(PartialViewResult);
             var group = GetRepository<CapabilityTeam>().Get(groupId);
-           if(group != null)
-           {
-               try
-               {
-                   var meetingID = group.CurrentMeeting.Id;
-                   var actionItems = GetActionItems(meetingID);
-                   result = PartialView("~/Views/ActionItemStatus/_ActionItemStatus.cshtml", actionItems);
-               }
-               catch(NoCurrentMeetingException)
-               {
-                   Logger.Info(string.Format("No meetings available for group id {0}", groupId));
-                   result = PartialView("~/Views/ActionItemStatus/_ActionItemStatus.cshtml", null);
-               }
-           }
-           else
-           {
-               ViewBag.ErrorMessage = "The group requested does not exist.";
-               ViewBag.Title = "Error";
-               result = PartialView("ErrorAlert.cshtml");
-           }
+            if (group != null)
+            {
+                try
+                {
+                    var meetingID = group.CurrentMeeting.Id;
+                    var actionItems = GetActionItems(meetingID);
+                    result = PartialView("~/Views/ActionItemStatus/_ActionItemStatus.cshtml", actionItems);
+                }
+                catch (NoCurrentMeetingException)
+                {
+                    Logger.Info(string.Format("No meetings available for group id {0}", groupId));
+                    result = PartialView("~/Views/ActionItemStatus/_ActionItemStatus.cshtml", null);
+                }
+            }
+            else
+            {
+                ViewBag.ErrorMessage = "The group requested does not exist.";
+                ViewBag.Title = "Error";
+                result = PartialView("ErrorAlert.cshtml");
+            }
 
-           return result;
+            return result;
         }
 
         [RequireGroupPermission(Permission.DocumentsViewActionItemStatusList, "groupId")]
@@ -118,23 +118,23 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult ActionItemStatusList(int groupId)
         {
             var result = default(ActionResult);
-            var group = GetRepository<CapabilityTeam>().Get(groupId);
+            var group = GetRepository<Group>().Get(groupId);
             if (group != null)
             {
                 var meetingId = 0;
-                
-                    try
-                    {
-                        meetingId = group.CurrentMeeting.Id;
-                        result = RedirectToAction("Index", "ActionItemStatus", new { id = meetingId });
-                    }
-                    catch (NoCurrentMeetingException)
-                    {
-                        Logger.Info(string.Format("No meetings available for group id {0}", groupId));
-                        result = View("Index", null);
-                    }
-                    
-           
+
+                try
+                {
+                    meetingId = group.CurrentMeeting.Id;
+                    result = RedirectToAction("Index", "ActionItemStatus", new { id = meetingId });
+                }
+                catch (NoCurrentMeetingException)
+                {
+                    Logger.Info(string.Format("No meetings available for group id {0}", groupId));
+                    result = View("Index", null);
+                }
+
+
             }
             return result;
         }
@@ -404,13 +404,13 @@ namespace Nato.Cms.App.Web.Controllers
                 .Get(air => air.MeetingActionItem.Id == actionItemId)
                 .OrderBy(air => air.Revision.Document.Title)
                 .ToList();
-            
+
             // Get the group from the Meeting Action Item.
             var group = GetRepository<MeetingActionItem>().Get(actionItemId).Meeting.Group;
-            
+
             // Get the Group's current meeting, used to determine whether the item was added at this Meeting.
             var meeting = GetRepository<Meeting>().GetCurrentMeeting(group);
-            
+
             foreach (var item in result)
             {
                 var revisionItem = new RevisionViewModel
@@ -466,7 +466,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingNumber">A meeting number from an Action Item.</param>
         private void KeepTrackOfMeetingsWithOpenActionItems(Meeting meeting)
         {
-            if(!meetingsWithOpenActionItems.Contains(meeting))
+            if (!meetingsWithOpenActionItems.Contains(meeting))
                 meetingsWithOpenActionItems.Add(meeting);
         }
 
@@ -496,7 +496,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
         }
 
-       
+
         /// <summary>
         /// Figures out if the Head of Delegation is eligible to respond to the given Action Item. This is completed by looking to see whether
         /// the HoD is included under "All Nations and SCs", or is in the Included Actionees list. Though, if the HoD is in the Excluded Nations
@@ -510,7 +510,7 @@ namespace Nato.Cms.App.Web.Controllers
             return hasPermission && IsActionOpen(actionItem) && IsBeforeDeadline(actionItem)
                 && UserNationCanView(includedNations, excludedNations, actionItem)
                 && ActionHasOpenMeeting(actionItem);
-            
+
         }
 
         /// <summary>
@@ -521,7 +521,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="item">Action Item that the nation is requesting access to</param>
         /// <returns>Boolean value as to whether included nations can view the document, and excluded cannot.</returns>
         private bool UserNationCanView(IEnumerable<NationViewModel> includedNations, IEnumerable<NationViewModel> excludedNations, MeetingActionItem item)
-    {
+        {
 
             bool IsEligibleForResponding = false;
             var user = GetCurrentLogedInUser();
@@ -551,7 +551,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
             return IsEligibleForResponding;
-    }
+        }
 
         /// <summary>
         /// Return a boolean value as to whether the deadline for the Meeting Action Item is before the current date and time
@@ -562,7 +562,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return item.Deadline >= DateTime.UtcNow;
         }
-       
+
         /// <summary>
         /// Return a boolean value as to whether the action is currently open
         /// </summary>
@@ -573,7 +573,7 @@ namespace Nato.Cms.App.Web.Controllers
             return item.OpenClosed;
         }
 
-      
+
         /// <summary>
         /// Return a boolean value as to whether the action has an open meeting
         /// </summary>

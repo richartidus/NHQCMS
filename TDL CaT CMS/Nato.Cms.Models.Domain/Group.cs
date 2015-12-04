@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 using Nato.Cms.Models.Domain.Exceptions;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -30,6 +32,20 @@ namespace Nato.Cms.Models.Domain
         /// Member variable for the <see cref="Name"/> property
         /// </summary>
         private string m_Name = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="Meetings"/>.
+        /// </summary>
+        private ICollection<Meeting> m_meetings = new Collection<Meeting>();
+
+        /// <summary>
+        /// Meetings that are run by the group.
+        /// </summary>
+        public virtual ICollection<Meeting> Meetings
+        {
+            get { return m_meetings; }
+            set { m_meetings = value; }
+        }
 
         /// <summary>
         /// Name of the group
@@ -269,5 +285,47 @@ namespace Nato.Cms.Models.Domain
         /// Whether the group is currently accepting new submissions
         /// </summary>
         public abstract bool AcceptingNewSubmissions();
+
+        /// <summary>
+        /// The current meeting for the group.
+        /// </summary>
+        /// <exception cref="NoCurrentMeetingException">Thrown if the group does not have a current meeting.</exception>
+        public Meeting CurrentMeeting
+        {
+            get
+            {
+                var currentMeeting = GetCurrentMeeting();
+
+                if (currentMeeting == null)
+                {
+                    throw new NoCurrentMeetingException(string.Format("{0} does not have a current meeting.", Name));
+                }
+
+                return currentMeeting;
+            }
+        }
+
+        /// <summary>
+        /// Whether the group has an active current meeting.
+        /// </summary>
+        public bool HasCurrentMeeting
+        {
+            get
+            {
+                return GetCurrentMeeting() != null;
+            }
+        }
+
+        /// <summary>
+        /// Gets the current meeting for the group.
+        /// </summary>
+        /// <returns>The current meeting for the group, or null if there isn't one.</returns>
+        private Meeting GetCurrentMeeting()
+        {
+            return Meetings
+                    .Where(meeting => meeting.End >= DateTime.Now.Date && meeting.Status == MeetingStatus.Open)
+                    .OrderBy(meeting => meeting.End)
+                    .FirstOrDefault();
+        }
     }
 }

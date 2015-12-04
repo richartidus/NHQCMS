@@ -107,7 +107,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>The support staffs group.</returns>
         private Group GetGroupForSupportStaff(SupportStaff supportStaff)
         {
-            return UnitOfWork.GetRepository<CapabilityTeam>().Get(group => group.SupportStaff.Id == supportStaff.Id).First();
+            return UnitOfWork.GetRepository<Group>().Get(group => group.SupportStaff.Id == supportStaff.Id).First();
         }
 
         /// <summary>
@@ -186,7 +186,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="supportStaffGroupAccounts"></param>
         private void CreateAccountsForOtherGroupsManagedBySupportStaff(List<Account> supportStaffGroupAccounts)
         {
-            var groupsManagedBySupportStaff = UnitOfWork.GetRepository<CapabilityTeam>().Get(g => g.SupportStaff.Id == Account.Group.SupportStaff.Id).ToList();
+            var groupsManagedBySupportStaff = UnitOfWork.GetRepository<Group>().Get(g => g.SupportStaff.Id == Account.Group.SupportStaff.Id).ToList();
             groupsManagedBySupportStaff.Remove(Account.Group);
 
             foreach (var group in groupsManagedBySupportStaff)

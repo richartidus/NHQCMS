@@ -69,7 +69,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var sharePointFileHandler = new SharePointFileHandler(m_context);
             var sharePointFile = sharePointFileHandler.StoreFileInList(draftsList, fileName, stream);
 
-            var metadataMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(revision.Document.Type, sharePointFile);
+            var metadataMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(revision.Document, sharePointFile);
             metadataMapper.UpdateMetadata(revision);
 
             sharePointFile.CheckOut();

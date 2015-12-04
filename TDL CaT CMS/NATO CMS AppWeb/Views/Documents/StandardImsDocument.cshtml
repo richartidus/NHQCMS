@@ -100,7 +100,15 @@
             {
                 <div class="alert alert-info" role="alert">
                     <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
-                    No review is in progress for this document. To begin a new review, click the Start Review button below.
+                    @if (Model.IsCheckedOutToUser)
+                    {
+                        <span>No review is in progress for this document. To start the review, please discard or check in the document.</span>
+                    }
+                    else
+                    {
+                        <span>No review is in progress for this document. To begin a new review, click the Start Review button below.</span>
+                    }
+
                 </div>
             }
             else
@@ -122,7 +130,10 @@
         <div class="panel-footer">
             @if (Model.Workflow == null)
             {
-                @Html.ActionLink("Start Review", "Start", "DocumentReview", new { @id = Model.Id }, new { @class = "btn btn-default" })
+                if (!Model.IsCheckedOutToUser)
+                {
+                    @Html.ActionLink("Start Review", "Start", "DocumentReview", new { @id = Model.Id }, new { @class = "btn btn-default" })
+                }
             }
             else
             {

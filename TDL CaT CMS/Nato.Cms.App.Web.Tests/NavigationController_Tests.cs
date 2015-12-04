@@ -34,7 +34,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var result = controller.SideBar() as PartialViewResult;
 
-            Assert.AreEqual("_SideBar", result.ViewName);
+            Assert.AreEqual("_CapabilityTeamSideBar", result.ViewName);
         }
 
         /// <summary>

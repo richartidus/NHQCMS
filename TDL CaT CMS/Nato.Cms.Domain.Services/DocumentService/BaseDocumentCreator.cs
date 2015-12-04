@@ -8,6 +8,7 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Models.Domain;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 
@@ -30,12 +31,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private const string WORD_DOCUMENT_EXTENSION = "docx";
 
         /// <summary>
-        /// Content type for a Word document.
-        /// </summary>
-        public const string WORD_DOCUMENT_CONTENT_TYPE =
-            "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
-
-        /// <summary>
         /// The SharePoint context to use for SharePoint operations.
         /// </summary>
         private readonly ClientContext m_sharePointContext;
@@ -48,7 +43,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Model defining the data the document should be created with.
         /// </summary>
-        protected readonly Models.Domain.Document m_document;
+        protected readonly Models.Domain.Document Document;
 
         /// <summary>
         /// Get a new Document factory.
@@ -60,7 +55,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             m_sharePointContext = sharePointContext;
             m_sharePointContentTypeId = sharePointContentTypeId;
-            m_document = document;
+            Document = document;
         }
 
         /// <summary>
@@ -69,7 +64,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Filename name based on the document number from the model.</returns>
         public string GenerateFileName()
         {
-            return string.Format("{0}.{1}", m_document.DocumentNumber, WORD_DOCUMENT_EXTENSION);
+            return string.Format("{0}.{1}", Document.DocumentNumber, WORD_DOCUMENT_EXTENSION);
         }
 
         /// <summary>
@@ -84,7 +79,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 SetServerDocumentProperties(document, GetBaseProperties());
 
-                document.PackageProperties.Title = m_document.Title;
+                document.PackageProperties.Title = Document.Title;
 
                 document.ChangeDocumentType(WordprocessingDocumentType.Document);
                 document.MainDocumentPart.Document.Save();
@@ -103,28 +98,28 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var properties = new Dictionary<string, string>();
 
-            if (m_document is CapabilityTeamDocument)
+            if (Document is CapabilityTeamDocument)
             {
-                properties.Add("Classification", m_document.Classification.Name);
+                properties.Add("Classification", Document.Classification.Name);
                 properties.Add("DocumentDate", string.Format("{0:s}Z", DateTime.UtcNow));
-                properties.Add("DocumentNumber", m_document.DocumentNumber);
-                properties.Add("Meeting", m_document.GetRevision(m_document.RevisionNumber).Meeting.Number.ToString());
-                properties.Add("Revision", m_document.RevisionNumber.ToString());
-                properties.Add("Originator", m_document.Originator.Abbreviation);
+                properties.Add("DocumentNumber", Document.DocumentNumber);
+                properties.Add("Meeting", Document.GetRevision(Document.RevisionNumber).Meeting.Number.ToString());
+                properties.Add("Revision", Document.RevisionNumber.ToString());
+                properties.Add("Originator", Document.Originator.Abbreviation);
 
-                if (!string.Equals(m_document.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
+                if (!string.Equals(Document.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
                 {
-                    properties.Add("Releasability", string.Format("Releasable to {0}", m_document.Releasability.DisplayName));
+                    properties.Add("Releasability", string.Format("Releasable to {0}", Document.Releasability.DisplayName));
                 }
             }
-            else if (m_document is ImsDocument)
+            else if (Document is ImsDocument)
             {
-                properties.Add("Classification", m_document.Classification.Name);
+                properties.Add("Classification", Document.Classification.Name);
                 properties.Add("DocumentDate", string.Format("{0:s}Z", DateTime.UtcNow));
 
-                if (!string.Equals(m_document.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
+                if (!string.Equals(Document.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME, StringComparison.OrdinalIgnoreCase))
                 {
-                    properties.Add("Releasability", string.Format("Releasable to {0}", m_document.Releasability.DisplayName));
+                    properties.Add("Releasability", string.Format("Releasable to {0}", Document.Releasability.DisplayName));
                 }
             }
 
