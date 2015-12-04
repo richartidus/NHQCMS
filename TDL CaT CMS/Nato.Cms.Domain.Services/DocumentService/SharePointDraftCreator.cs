@@ -55,6 +55,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="fileType">The type of file that the revision is.</param>
         public SharePointFile SaveDraft(Revision revision, Stream stream, FileType fileType)
         {
+            //Need to take Stream to a type of stream that can be edited so OpenXML can be changed.
+            var editableStream = new MemoryStream((int)stream.Length);
+
+            stream.CopyTo(editableStream);
+            stream.Dispose();
+
             var draftsList = GetDraftDocumentRevisionsList(revision);
 
             var fileName = default(string);
@@ -67,18 +73,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 fileName = string.Format("{0}.{1}", revision.DocumentNumberForRevision, fileType.Extension);
             }
 
-            using (var wordprocessingDocument = WordprocessingDocument.Open(stream, true))
+            using (var wordprocessingDocument = WordprocessingDocument.Open(editableStream, true))
             {
                 var metadataSyncFactory = new MetadataSyncFactory(revision, wordprocessingDocument);
                 var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
                 metadataSync.Sync();
 
                 wordprocessingDocument.Close();
-                stream.Position = 0;
+                editableStream.Position = 0;
             }
 
             var sharePointFileHandler = new SharePointFileHandler(m_context);
-            var sharePointFile = sharePointFileHandler.StoreFileInList(draftsList, fileName, stream);
+            var sharePointFile = sharePointFileHandler.StoreFileInList(draftsList, fileName, editableStream);
 
             sharePointFile.CheckOut();
             m_context.ExecuteQuery();
