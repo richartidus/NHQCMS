@@ -17,13 +17,16 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.App.Web.Models;
+using System.Web.SessionState;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
     /// <summary>
     /// Controller responsible NTDLIP main view
     /// </summary>
-    [OutputCache(NoStore = true, Duration = 0, VaryByParam = "*")]
+    [OutputCache(NoStore = true, Duration = 0, VaryByParam = "None")]
+    [RequireTdlCatPermission(Permission.NtdlipViewExport)]
     public class PlatformController : CmsController
     {
         public PlatformController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
@@ -35,7 +38,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="groupId">Id of the group </param>
         /// <returns>Action result appropriate for the carried out action</returns>
-        [RequireTdlCatPermission(Permission.NtdlipViewExport)]
         [TdlCatGroupSideBar]
         public ActionResult Index()
         {
@@ -100,140 +102,334 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [ValidateAjaxAntiForgeryToken]
         public ActionResult Edit(PlatformDetailsViewModel model)
         {
-            var returnView = default(ActionResult);
-            var count = 0;
-            if (model.DataLinks != null)
+            try
             {
-                count = model.DataLinks.Count();
+                RemoveDataLinkEntryValidation();
+                if (ModelState.IsValid)
+                {
+                    UpdatePlatform(model);
+                    model.Message = new ProcessViewModelMessage(MessageType.Success, "Platform and Data Link Implementations saved successfully.");
+                    ModelState.Clear();
+                }
+            }
+            catch (Exception ex)
+            {
+                var errorReference = Logger.LogUnhandledException(ex);
+                model.Message = new ProcessViewModelMessage(MessageType.Error,
+                    string.Format("Plaform could not be saved. Please contact your system administrator. Error reference: - {0}", errorReference));
             }
 
-            RemoveDateValidation(count);
-            var platformRepo = GetRepository<Platform>();
-            var dataLinksDomainModels = platformRepo.Get(model.ID).DataLinks;
-            var dataLinkImplementationView = new List<DataLinkViewModel>();
-            foreach (var dataLinkImp in dataLinksDomainModels)
-            {
-                var dataLinkViewModel = ConvertDataLinkToViewModel(dataLinkImp.DataLink, model.ID);
-                dataLinkImplementationView.Add(dataLinkViewModel);
-            }
-
-            model.DataLinks = dataLinkImplementationView;
             model = AppendModelLists(model);
-            if (ModelState.IsValid)
-            {
-                var domainModel = ConvertToDomainModel(model);
-                platformRepo.Save(domainModel);
-                model.FeedbackMessage = "Saved Succesfully.";
-            }
-            else
-            {
-            }
-            returnView = PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model);
-            return returnView;
+            TempData["Message"] = model.Message;
+
+            return PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model);
+
         }
 
+        /// <summary>
+        /// Update a platform within the database, providing an existing platform details view model
+        /// </summary>
+        /// <param name="model">View model to update the platform within the database with</param>
+        private void UpdatePlatform(PlatformDetailsViewModel model)
+        {
+            var repo = GetRepository<Platform>();
+            using (var transaction = repo.BeginTransaction())
+            {
+                try
+                {
+                    UpdateExistingDataLinkImplementations(model);
+                    CreateNewDataLinkImplementations(model);
+                    UpdateAndSavePlatform(model);
+                    transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw ex;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Update and save the platform, derived from a view model
+        /// </summary>
+        /// <param name="model">View model to save the platform from</param>
+        private void UpdateAndSavePlatform(PlatformDetailsViewModel model)
+        {
+            var platform = GetRepository<Platform>().Get(model.ID);
+            platform.Comment = model.Comment;
+            platform.Name = model.Name;
+            platform.PlatformRoleId = model.RoleID;
+            platform.ServiceId = model.ServiceID;
+            platform.OwnerId = model.NationID;
+            platform.SourceReleaseDate = new DateTime(model.SourceReleaseDate, 1, 1);
+            platform.RetirementDate = new DateTime(model.RetirementYear, 1, 1);
+            platform.Version = model.Version;
+            GetRepository<Platform>().Save(platform);
+        }
+
+        /// <summary>
+        /// Create new data link implementations, where they are not already existing in the database
+        /// </summary>
+        /// <param name="model">Model to create new data link implementations from</param>
+        private void CreateNewDataLinkImplementations(PlatformDetailsViewModel model)
+        {
+            var existingDataLinks = GetRepository<DataLinkImplementationDetail>().Get(m => m.PlatformId == model.ID);
+            if (model.DataLinks != null)
+            {
+                foreach (var dataLinkViewModel in model.DataLinks)
+                {
+                    if (existingDataLinks.Where(dl => dl.Id == dataLinkViewModel.ImplementationDetail.Id).Count() == 0)
+                    {
+                        dataLinkViewModel.ImplementationDetail.PlatformID = model.ID;
+                        SaveNewDataLinkImplementation(dataLinkViewModel.ImplementationDetail);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Create and save a new data link implementation, constructed from a data link implementation view model
+        /// </summary>
+        /// <param name="model">model to </param>
+        private void SaveNewDataLinkImplementation(DataLinkImplementationViewModel model)
+        {
+            var repo = GetRepository<DataLinkImplementationDetail>();
+            var platform = GetRepository<Platform>().Get(model.PlatformID);
+            var dataLink = GetRepository<DataLink>().Get(model.DataLinkID);
+            var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityID);
+            var newDataLinkImplementation = new DataLinkImplementationDetail(platform, dataLink, priority)
+                {
+                    StartDate = new DateTime(model.StartDate, 1, 1),
+                    EndDate = new DateTime(model.EndDate, 1, 1)
+                };
+            repo.Save(newDataLinkImplementation);
+        }
+
+        /// <summary>
+        /// Update the existing data link implementations, deleting or updating them as required.
+        /// </summary>
+        /// <param name="model">Model to update data link implementations for</param>
+        private void UpdateExistingDataLinkImplementations(PlatformDetailsViewModel model)
+        {
+            var dataLinkImplementationsForPlatform = GetRepository<DataLinkImplementationDetail>().Get(m => m.PlatformId == model.ID);
+            foreach (var implementation in dataLinkImplementationsForPlatform)
+            {
+                if (model.DataLinks != null && model.DataLinks.Where(dl => dl.ImplementationDetail.Id == implementation.Id).Count() > 0)
+                {
+                    var viewModel = model.DataLinks.Where(m => m.ImplementationDetail.Id == implementation.Id).FirstOrDefault();
+                    if (viewModel != null)
+                    {
+                        UpdateDataLinkImplementation(implementation, viewModel.ImplementationDetail);
+                    }
+                }
+
+                else
+                {
+                    DeleteDataLinkImplementation(implementation);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Deletes a data link implementation within the database
+        /// </summary>
+        /// <param name="detail">Data link Implementation to delete</param>
+        private void DeleteDataLinkImplementation(DataLinkImplementationDetail detail)
+        {
+            var repo = GetRepository<DataLinkImplementationDetail>();
+            repo.Delete(detail.Id);
+        }
+
+        /// <summary>
+        /// Updates a data link implementation within the database, via the view model that is provided
+        /// </summary>
+        /// <param name="detail">Data link implementation to update within the database</param>
+        /// <param name="viewModel">View Model to update data link implementation for</param>
+        private void UpdateDataLinkImplementation(DataLinkImplementationDetail detail, DataLinkImplementationViewModel viewModel)
+        {
+            var repo = GetRepository<DataLinkImplementationDetail>();
+            detail.PriorityId = viewModel.PriorityID;
+            detail.StartDate = new DateTime(viewModel.StartDate, 1, 1);
+            detail.EndDate = new DateTime(viewModel.EndDate, 1, 1);
+            repo.Save(detail);
+        }
 
         /// <summary>
         /// Remove date validation, due to unwanted ids being placed within view
         /// </summary>
-        /// <param name="implementationCount">Number of Data link implementations associated with dates</param>
-        private void RemoveDateValidation(int implementationCount)
+        /// <param name="Data Links">Data links to remove date validation for</param>
+        private void RemoveDataLinkEntryValidation()
         {
-            for (int i = 0; i < implementationCount; i++)
+            ModelState.Remove("AvailableDataLinkID");
+            ModelState.Remove("PriorityID");
+            ModelState.Remove("StartYear");
+            ModelState.Remove("EndYear");
+        }
+
+        /// <summary>
+        /// Remove main view entry validation, to be used for submitting/editing a data link implementation
+        /// </summary>
+        private void RemoveMainViewEntryValidation()
+        {
+            ModelState.Remove("Name");
+            ModelState.Remove("RoleID");
+            ModelState.Remove("SourceReleaseDate");
+            ModelState.Remove("RetirementYear");
+        }
+
+        [HttpPost]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [ValidateAjaxAntiForgeryToken]
+        public void Delete(PlatformDetailsViewModel model)
+        {
+            var platformRepo = GetRepository<Platform>();
+            try
             {
-                ModelState.Remove(string.Format("DataLinks[{0}].ImplementationDetail.StartDate", i));
-                ModelState.Remove(string.Format("DataLinks[{0}].ImplementationDetail.EndDate", i));
+                if (UserIsOfPlatformNation(model.ID))
+                {
+                    platformRepo.Delete(model.ID);
+                    TempData["Message"] = new ProcessViewModelMessage(MessageType.Success, "Platform deleted successfully.");
+                }
+                else
+                {
+                    TempData["Message"] = new ProcessViewModelMessage(MessageType.Error, "Access Denied - Cannot delete platform.");
+                }
+            }
+            catch (Exception ex)
+            {
+                var errorReference = Logger.LogUnhandledException(ex);
+                TempData["Message"] = new ProcessViewModelMessage(MessageType.Error,
+                    string.Format("Error deleting platform. Please contact your administrator. Error Reference", errorReference));
             }
         }
+
 
         /// <summary>
         /// Return a view for adding a data link to the Platform model
         /// </summary>
         /// <param name="modelId">Model to add the data link to</param>
         /// <returns>View for the new data link</returns>
-        [HttpGet]
+        [HttpPost]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [ValidateAjaxAntiForgeryToken]
         [TdlCatGroupSideBar]
-        public ActionResult AddLink(int platformId)
+        public PartialViewResult AddLink(PlatformDetailsViewModel model)
         {
-            var priorities = GetRepository<DataLinkImplementationPriority>().Get();
-            var dataLinks = GetRepository<DataLink>().Get();
-            var newDataLink = new DataLinkViewModel()
+            var partialView = default(PartialViewResult);
+            var dataLinkRepo = GetRepository<DataLink>();
+            try
             {
-                DataLinkName = "New Data Link",
-                DataLinks = new SelectList(dataLinks, "Id", "Name"),
-                ImplementationDetail = NewDataLinkImplementationViewModel(platformId, priorities)
+                var dataLink = dataLinkRepo.Get(model.AvailableDataLinkID);
+                var dataLinkViewModel = ConvertDataLinkToViewModel(dataLink);
+                RemoveMainViewEntryValidation();
+                if (ModelState.IsValid)
+                {
+                    AddNewDataLinkToViewModel(model, dataLinkViewModel);
+                    model.Message = new ProcessViewModelMessage(MessageType.Success,
+                      "Temporary Data Link Implementation Addition successful. Please save the platform to confirm.");
+                    ModelState.Clear();
+                }
+            }
+            catch (Exception ex)
+            {
+                var reference = Logger.LogUnhandledException(ex);
+                model.Message = new ProcessViewModelMessage(MessageType.Error,
+                  "Error adding Data Link Implementation. Please contact your system administrator. Error Reference " + reference);
+            }
 
-            };
-            ViewData["DataLinkMessage"] = "New Data Link Implementation";
-            return View("../../NTDLIP/Views/Platform/EditDataLink", newDataLink);
+            model = AppendModelLists(model);
+            TempData["Message"] = model.Message;
+            partialView = ReturnPartialForEditingOrCreation(model);
+            return partialView;
+        }
+
+
+        /// <summary>
+        /// Add a list of errors to the model state
+        /// </summary>
+        /// <param name="errors">Errors to add to the model state</param>
+        /// <param name="key">Key of the model property</param>
+        private void AddModelErrors(ModelErrorCollection errors, string key)
+        {
+            foreach (var error in errors)
+            {
+                ModelState.AddModelError(key, error.ErrorMessage);
+            }
         }
 
         /// <summary>
-        /// Retrieve the confirmation page for deleting a data implementation link
+        /// return the correct partial view for creation or editin
         /// </summary>
-        /// <param name="linkId">Data Link that the implementation belongs to</param>
-        /// <param name="platformId">Platform that the implementation is made against</param>
-        /// <returns>Confirmation page view for a data link implementation</returns>
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
-        [TdlCatGroupSideBar()]
-        [HttpGet]
-        public ActionResult Delete(int linkId, int platformId)
+        /// <param name="model">View model to determine the correct partial view from </param>
+        /// <returns>Correct partial view result, depending on whether the platform is being edited or created.</returns>
+        private PartialViewResult ReturnPartialForEditingOrCreation(PlatformDetailsViewModel model)
         {
-            var dataLink = GetRepository<DataLink>().Get(linkId);
-            var implementations = GetRepository<DataLinkImplementationDetail>().Get()
-                .Where(i => i.DataLinkId == dataLink.Id)
-                .Where(i => i.PlatformId == platformId).ToList();
-            var dataLinkViewModel = CreateDataLinkModels(implementations).First();
-            return View("../../NTDLIP/Views/Platform/DeleteDataLink", dataLinkViewModel);
+            var partialView = default(PartialViewResult);
+            if (model.ID == 0)
+            {
+                partialView = PartialView("~/NTDLIP/Views/Platform/_DataLinks.cshtml", model);
+            }
+            else
+            {
+                partialView = PartialView("~/NTDLIP/Views/Platform/_EditDataLinks.cshtml", model);
+            }
+            return partialView;
+        }
+
+        /// <summary>
+        /// Add a new data link implementation to an existing view model
+        /// </summary>
+        /// <param name="model">View model to add to</param>
+        /// <param name="dataLinkViewModel">Data Link view model to add to the existing platform details view model</param>
+        private void AddNewDataLinkToViewModel(PlatformDetailsViewModel model, DataLinkViewModel dataLinkViewModel)
+        {
+            var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityId);
+            var implementation = NewDataLinkImplementationViewModel(0, model.StartYear, model.EndYear, priority);
+            implementation.DataLinkID = model.AvailableDataLinkID;
+            dataLinkViewModel.ImplementationDetail = implementation;
+            if (model.DataLinks == null)
+            {
+                model.DataLinks = new List<DataLinkViewModel>();
+            }
+
+            model.DataLinks.Add(dataLinkViewModel);
         }
 
         /// <summary>
         /// Delete a data link implementation
         /// </summary>
         /// <param name="model">Model containing the data link implementation id</param>
+        /// <param name="dataLinkId">Data link Id of the data link to delete</param>
         /// <returns>View of Platform Details</returns>
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         [HttpPost]
-        [ValidateAntiForgeryToken]
         [TdlCatGroupSideBar]
-        public ActionResult DeleteLink(DataLinkViewModel model)
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult DeleteLink(PlatformDetailsViewModel model, string dataLinkToRemove)
         {
-            var result = default(ActionResult);
-            var implementationRepo = GetRepository<DataLinkImplementationDetail>();
-            var group = GetRepository<Group>().Get(3);
-            var currentUser = GetCurrentUser();
-
-            if (UserHasRoleInGroup(currentUser, group, Role.NatoHeadOfDelegation)
-                || UserHasRoleInGroup(currentUser, group, Role.GroupManager))
+            var referenceId = default(Guid);
+            Guid.TryParse(dataLinkToRemove, out referenceId);
+            if (referenceId != default(Guid))
             {
-                implementationRepo.Delete(model.ImplementationDetail.Id);
-                result = new RedirectResult(Url.Action("Index") + "#platformId=" + model.ImplementationDetail.PlatformID);
+                model.DataLinks = model.DataLinks.Where(link => link.ImplementationDetail.Reference != referenceId).ToList();
+                if (model.ID != 0) ///If it's not a new model
+                {
+                    model.Message = new ProcessViewModelMessage(MessageType.Success,
+                        "Temporary Data Link Implementation Deletion successful. Please save the platform to confirm deletion.");
+                }
             }
             else
             {
-                result = View("../../NTDLIP/Views/Platform/EditDataLink");
+                model.Message = new ProcessViewModelMessage(MessageType.Error,
+                    "Temporary Data Link Implementation Deletion failed. The referenced Data Link Implementation does not exist.");
             }
-            return result;
-        }
 
-        [TdlCatGroupSideBar]
-        [HttpGet]
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
-        public ActionResult EditLink(int linkId, int platformId)
-        {
-            var dataLinkRepo = GetRepository<DataLink>();
-            var implementationRepo = GetRepository<DataLinkImplementationDetail>();
-            var dataLink = dataLinkRepo.Get(linkId);
+            model = AppendModelLists(model);
+            TempData["Message"] = model.Message;
+            ModelState.Clear();
 
-            var implementationDetails = implementationRepo.Get()
-                .Where(i => i.DataLinkId == dataLink.Id)
-                .Where(i => i.PlatformId == platformId).ToList();
-
-
-            var dataLinkViewModel = CreateDataLinkModels(implementationDetails).First();
-            ViewData["DataLinkMessage"] = "Edit Data Link Implementation";
-            return View("../../NTDLIP/Views/Platform/EditDataLink", dataLinkViewModel);
+            return ReturnPartialForEditingOrCreation(model);
         }
 
         /// <summary>
@@ -258,6 +454,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 viewModel.Nation = nation.Name;
             }
             viewModel.NationID = nation.Id;
+            viewModel.DataLinks = new List<DataLinkViewModel>();
             return View("../../NTDLIP/Views/Platform/Add", viewModel);
 
         }
@@ -276,6 +473,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             var returnView = default(ActionResult);
             var platformRepo = GetRepository<Platform>();
+            RemoveDataLinkEntryValidation();
             if (ModelState.IsValid)
             {
                 var domainModel = ConvertToDomainModel(model);
@@ -290,37 +488,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return returnView;
         }
 
-        /// <summary>
-        /// Edit a Data Link Implementation
-        /// </summary>
-        /// <param name="model">Data Link View Model, containing the implementation model</param>
-        /// <returns>Implementation </returns>
-        [HttpPost]
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
-        [TdlCatGroupSideBar()]
-        [ValidateAntiForgeryToken]
-        public ActionResult EditLink(DataLinkViewModel model)
-        {
-            var result = default(ActionResult);
-            if (ModelState.IsValid)
-            {
-                var dataImplementationRepo = GetRepository<DataLinkImplementationDetail>();
-                model.ImplementationDetail.DataLinkID = model.DataLinkID;
-                var domainDataImplementationModel = ConvertDataLinkImplementationToDomain(model.ImplementationDetail);
-                dataImplementationRepo.Save(domainDataImplementationModel);
-                result = new RedirectResult(Url.Action("Index") + "#platformId=" + model.ImplementationDetail.PlatformID);
-            }
-            else
-            {
-                var dataLinks = GetRepository<DataLink>().Get();
-                var priorities = GetRepository<DataLinkImplementationPriority>().Get();
-                model.DataLinks = new SelectList(dataLinks, "Id", "Name");
-                model.ImplementationDetail.Priorities = new SelectList(dataLinks, "Id", "Name");
-                result = View("../../NTDLIP/Views/Platform/EditDataLink", model);
-            }
-            return result;
-
-        }
 
         /// <summary>
         /// Append Select Lists to the view model, for use in the view
@@ -331,9 +498,64 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             var services = GetRepository<Service>().Get();
             var roles = GetRepository<PlatformRole>().Get();
+            var dataLinks = GetRepository<DataLink>().Get();
+            var priorities = GetRepository<DataLinkImplementationPriority>().Get();
             model.Services = new SelectList(services, "Id", "Name");
             model.Roles = new SelectList(roles, "Id", "Name");
+            model.AvailableDataLinks = new SelectList(dataLinks, "Id", "Name");
+            model.Priorities = new SelectList(priorities, "Id", "Name");
+            if (model.DataLinks == null)
+            {
+                model.DataLinks = new List<DataLinkViewModel>();
+            }
+
             return model;
+        }
+
+        /// <summary>
+        /// Save the details of a link within the view model
+        /// </summary>
+        /// <param name="model">Model to save the details of</param>
+        /// <param name="dataLinkRef">A guid of a data link</param>
+        /// <returns>Partial view result containing new model data</returns>
+        [HttpPost]
+        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [ValidateAjaxAntiForgeryToken]
+        public PartialViewResult SaveLink(PlatformDetailsViewModel model, string linkId)
+        {
+            try
+            {
+                var link = model.DataLinks.Where(m => m.ImplementationDetail.Reference.ToString() == linkId).FirstOrDefault();
+                var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityId);
+                if (link != null)
+                {
+                    RemoveMainViewEntryValidation();
+                    if (ModelState.IsValid)
+                    {
+                        model.DataLinks.Find(m => m == link).ImplementationDetail.StartDate = model.StartYear;
+                        model.DataLinks.Find(m => m == link).ImplementationDetail.EndDate = model.EndYear;
+                        model.DataLinks.Find(m => m == link).ImplementationDetail.PriorityID = model.PriorityId;
+                        model.DataLinks.Find(m => m == link).ImplementationDetail.Priority = priority.Name;
+                        model.Message = new ProcessViewModelMessage(MessageType.Success, "Saved Data Link Implementation. Please save the platform to confirm these changes.");
+                        ModelState.Clear();
+                    }
+                }
+                else
+                {
+                    model.Message = new ProcessViewModelMessage(MessageType.Error,
+                      "Error saving Data Link Implementation - Data Link Reference does not exist.");
+                }
+            }
+            catch (Exception ex)
+            {
+                var errorReference = Logger.LogUnhandledException(ex);
+                model.Message = new ProcessViewModelMessage(MessageType.Error,
+                    string.Format("Error saving Data Link Implementation. Please contact your system administrator. Error Reference - {0}", errorReference));
+            }
+
+            model = AppendModelLists(model);
+            TempData["Message"] = model.Message;
+            return PartialView("~/NTDLIP/Views/Platform/_EditDataLinks.cshtml", model);
         }
 
         /// <summary>
@@ -352,7 +574,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
                 PlatformDetailsViewModel model = GetDetailsViewModel(platformId);
 
-                if (CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipListManagement))
+                if (UserIsOfPlatformNation(model.ID) && CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipListManagement))
                 {
                     result = PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model);
                 }
@@ -365,6 +587,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             {
                 result = HttpNotFound();
             }
+            ModelState.Clear();
             return result;
 
         }
@@ -375,19 +598,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="platformId">Platform Id, linking to a platform.</param>
         /// <returns>Boolean value as to whether the System User is a Head of Delegate for the provided platform</returns>
-        private bool IsHodOfPlatformNation(int platformId)
+
+        private bool UserIsOfPlatformNation(int platformId)
         {
-            const string tdlName = "TDL CaT";
             var platformRepo = GetRepository<Platform>();
-            var groupRepo = GetRepository<Group>();
-
             var platform = platformRepo.Get(platformId);
-            var tdlGroup = groupRepo.Get(m => m.Name == tdlName).FirstOrDefault();
-
-            var user = GetCurrentUser();
             var platformNation = GetPlatformOwner(platform);
 
-            return UserHasRoleInGroup(user, tdlGroup, Role.NatoHeadOfDelegation) && IsOfNationality(user, platformNation);
+            return IsOfNationality(GetCurrentUser().CmsUser, platformNation);
 
         }
 
@@ -397,11 +615,12 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="user">System user to check for nationality for</param>
         /// <param name="owner">Document Owner to check for nationality for</param>
         /// <returns>Boolean value as to whether the System user is of the same nationality as the provided Document Owner</returns>
-        private bool IsOfNationality(SystemUser user, DocumentOwner owner)
+        private bool IsOfNationality(User user, DocumentOwner owner)
         {
-            var userNationality = user.Nationality.Abbreviation;
-            var ownerNaitionality = owner.Abbreviation;
-            return userNationality == ownerNaitionality;
+            var isOfNationality = false;
+            isOfNationality = user.GetParticipatingEntity().Id == owner.Id;
+
+            return isOfNationality;
         }
 
         /// <summary>
@@ -533,14 +752,41 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// Return JSON object of a Data Link object
         /// </summary>
+        /// <param name="model">View model, provided by the view</param>
+        /// <param name="dataLinkRef">Guid refence of the object to get model data for</param>
+        /// <returns>JSON object containing the Data Link object</returns>
+        [RequireTdlCatPermission(Permission.NtdlipViewExport)]
+        [ValidateAjaxAntiForgeryToken]
+        public JsonResult GetModelDataLink(PlatformDetailsViewModel model, string dataLinkRef)
+        {
+            var reference = default(Guid);
+            Guid.TryParse(dataLinkRef, out reference);
+            var dataLink = model.DataLinks.Where(dl => dl.ImplementationDetail.Reference == reference).First();
+            ModelState.Clear();
+            return Json(new
+            {
+                ID = dataLink.DataLinkID,
+                Name = dataLink.DataLinkName,
+                Priority = dataLink.ImplementationDetail.PriorityID,
+                StartYear = dataLink.ImplementationDetail.StartDate.ToString(),
+                EndYear = dataLink.ImplementationDetail.EndDate.ToString(),
+            }, JsonRequestBehavior.AllowGet);
+
+        }
+
+        /// <summary>
+        /// Return JSON object of a Data Link object. Used to Read only view - Needs to be refactored but has been left due to lack of time.
+        /// </summary>
         /// <param name="platformId">Platform to link Data Link object to</param>
         /// <param name="dataLinkId">Data Link object to find</param>
         /// <returns>JSON object containing the Data Link object</returns>
         [RequireTdlCatPermission(Permission.NtdlipViewExport)]
-        public JsonResult GetModelDataLink(int platformId, int dataLinkId)
+        [ValidateAjaxAntiForgeryToken]
+        public JsonResult GetModelDataLinkReadOnly(int platformId, int dataLinkId)
         {
             var platform = GetRepository<Platform>().Get(platformId);
             var dataLink = platform.DataLinks.Where(dl => dl.DataLinkId == dataLinkId).First();
+            ModelState.Clear();
             return Json(new
             {
                 ID = dataLink.Id,
@@ -557,11 +803,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="dataLinkImplementations">Data links to implement into models</param>
         /// <returns></returns>
-        private IEnumerable<DataLinkViewModel> CreateDataLinkModels(ICollection<DataLinkImplementationDetail> dataLinkImplementations)
+        private List<DataLinkViewModel> CreateDataLinkModels(ICollection<DataLinkImplementationDetail> dataLinkImplementations)
         {
             var dataLinks = GetRepository<DataLink>().Get();
             var priorities = GetRepository<DataLinkImplementationPriority>().Get();
-            ICollection<DataLinkViewModel> dataLinkModels = new List<DataLinkViewModel>();
+            List<DataLinkViewModel> dataLinkModels = new List<DataLinkViewModel>();
             foreach (var implementation in dataLinkImplementations)
             {
                 dataLinkModels.Add(new DataLinkViewModel()
@@ -569,7 +815,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                         DataLinkID = implementation.DataLinkId,
                         PlatformId = dataLinkImplementations.First().PlatformId,
                         DataLinkName = implementation.DataLink.Name,
-                        DataLinks = new SelectList(dataLinks, "Id", "Name"),
                         ImplementationDetail = new DataLinkImplementationViewModel()
                         {
                             Priority = implementation.DataLinkImplementationPriority.Name,
@@ -579,8 +824,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                             DataLinkID = implementation.DataLinkId,
                             PriorityID = implementation.PriorityId,
                             Priorities = new SelectList(priorities, "Id", "Name"),
+                            Reference = Guid.NewGuid(),
                             Id = implementation.Id
-
                         }
                     });
             }
@@ -751,48 +996,47 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             domainModel.RetirementDate = new DateTime(model.RetirementYear, 1, 1);
             domainModel.SourceReleaseDate = new DateTime(model.SourceReleaseDate, 1, 1);
 
+            foreach (var link in model.DataLinks)
+            {
+                var dataLinkDomainModel = ConvertDataLinkImplementationToDomain(link.ImplementationDetail, domainModel);
+                domainModel.DataLinks.Add(dataLinkDomainModel);
+            }
+
             return domainModel;
 
 
         }
 
-        private DataLinkViewModel ConvertDataLinkToViewModel(DataLink dataLink, int platformID)
+
+        /// <summary>
+        /// Convert a domain data link to a view model
+        /// </summary>
+        /// <param name="dataLink">Data link to convert to a view model</param>
+        /// <returns>View model data link</returns>
+        private DataLinkViewModel ConvertDataLinkToViewModel(DataLink dataLink)
         {
             var dataImplementationRepo = GetRepository<DataLinkImplementationDetail>();
-            var implementationDetail = dataImplementationRepo.Get(m => m.DataLinkId == dataLink.Id && m.PlatformId == platformID).First();
-
             var priorityRepo = GetRepository<DataLinkImplementationPriority>();
-            var priorityName = priorityRepo.Get(implementationDetail.PriorityId).Name;
             var priorities = priorityRepo.Get();
             var viewModel = new DataLinkViewModel()
             {
                 DataLinkID = dataLink.Id,
                 DataLinkName = dataLink.Name,
-                ImplementationDetail = new DataLinkImplementationViewModel()
-                {
-                    EndDate = implementationDetail.EndDate.Year,
-                    StartDate = implementationDetail.StartDate.Year,
-                    DataLinkID = dataLink.Id,
-                    PlatformID = implementationDetail.PlatformId,
-                    PriorityID = implementationDetail.PriorityId,
-                    Priorities = new SelectList(priorities, "Id", "Name"),
-                    Priority = priorityName
-                }
             };
             return viewModel;
         }
 
-        private DataLinkImplementationViewModel NewDataLinkImplementationViewModel(int platformId, IEnumerable<DataLinkImplementationPriority> priorities)
+        private DataLinkImplementationViewModel NewDataLinkImplementationViewModel(int platformId, int startDate, int endDate, DataLinkImplementationPriority priority)
         {
             var model = new DataLinkImplementationViewModel()
                 {
                     PlatformID = platformId,
-                    StartDate = DateTime.Today.Year,
-                    EndDate = DateTime.Today.Year + 10,
+                    StartDate = startDate,
+                    EndDate = endDate,
                     Id = 0,
-                    Priorities = new SelectList(priorities, "Id", "Name"),
-                    PriorityID = priorities.First().Id,
-
+                    Reference = Guid.NewGuid(),
+                    PriorityID = priority.Id,
+                    Priority = priority.Name
                 };
 
             return model;
@@ -803,10 +1047,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// Converts the data link implementation to a domain model.
         /// </summary>
         /// <param name="model">Data Link Implementation View Model to convert to a Domain model</param>
+        /// <parm name="platform">Platform that the implementation detail will be for</parm>
         /// <returns>Domain model of the Data Link Implementation</returns>
-        private DataLinkImplementationDetail ConvertDataLinkImplementationToDomain(DataLinkImplementationViewModel model)
+        private DataLinkImplementationDetail ConvertDataLinkImplementationToDomain(DataLinkImplementationViewModel model, Platform platform)
         {
-            var platform = GetRepository<Platform>().Get(model.PlatformID);
             var dataLink = GetRepository<DataLink>().Get(model.DataLinkID);
             var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityID);
             var domainModel = new DataLinkImplementationDetail(platform, dataLink, priority, model.Id)

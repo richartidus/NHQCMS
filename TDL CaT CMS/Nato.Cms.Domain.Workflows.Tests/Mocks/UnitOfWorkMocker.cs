@@ -14,7 +14,7 @@ using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 {
-   
+
     public class UnitOfWorkMocker
     {
 
@@ -77,7 +77,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         /// Guid of the user created in unit tests 
         /// </summary>
         private static readonly Guid USER_GUID = Guid.Parse("12341234-1234-1234-1234-123412341234");
-      
+
 
         public static Mock<GenericRepository<CapabilityTeam>> MockGroupSetup()
         {
@@ -96,7 +96,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return groupRepo;
         }
 
-    
+
 
         public static Mock<GenericRepository<Account>> MockAccountSetup()
         {
@@ -194,7 +194,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
                 user.Accounts = new List<Account> { associatedAccount };
             }
 
-            var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>,User>(new List<User>(){user});
+            var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(new List<User>() { user });
 
             return userRepo;
         }
@@ -235,7 +235,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             };
 
 
-            var mockMeeting=RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Meeting>,Meeting>(meetings);
+            var mockMeeting = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Meeting>, Meeting>(meetings);
 
             mockMeeting.Setup(m => m.Get(false)).Returns(meetings);
             mockMeeting.Setup(m => m.Get(1)).Returns(meetings[1]);
@@ -334,32 +334,54 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return mockDataLink;
         }
 
+        public static Mock<GenericRepository<DocumentOwner>> MockDocumentOwnerSetup()
+        {
+            IEnumerable<DocumentOwner> mockOwners = MockNationSetup().Object.Get();
+
+            var mockedRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<DocumentOwner>, DocumentOwner>(
+                mockOwners);
+
+            return mockedRepository;
+        }
+
         public static Mock<GenericRepository<Platform>> MockPlatformSetup()
         {
             List<Platform> mockPlatforms = new List<Platform>
             {
                 new Platform("SSSB",UnitOfWorkMocker.MockNationSetup().Object.Get(1),MockServiceSetup().Object.Get(1),1)
                 {
+                    Owner = MockNationSetup().Object.Get(1),
+                    OwnerId = MockNationSetup().Object.Get(1).Id,
                     Role = MockRoleSetup().Object.Get(114)
                 },
                 new Platform("ARS", UnitOfWorkMocker.MockNationSetup().Object.Get(1),MockServiceSetup().Object.Get(1),2)
                 {
+                    Owner = MockNationSetup().Object.Get(1),
+                    OwnerId = MockNationSetup().Object.Get(1).Id,
                     Role = MockRoleSetup().Object.Get(91),
                 },
                 new Platform("MASE/CSI", UnitOfWorkMocker.MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(1),3)
                 {
+                    Owner = MockNationSetup().Object.Get(1),
+                    OwnerId = MockNationSetup().Object.Get(1).Id,
                     Role = MockRoleSetup().Object.Get(34),
                 },
                 new Platform("HERIKKS", UnitOfWorkMocker.MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(3),4)
                 {
+                    Owner = MockNationSetup().Object.Get(1),
+                    OwnerId = MockNationSetup().Object.Get(1).Id,
                     Role = MockRoleSetup().Object.Get(37)
                 },
                 new Platform("TMRC", UnitOfWorkMocker.MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(1),5)
                 {
+                    Owner = MockNationSetup().Object.Get(1),
+                    OwnerId = MockNationSetup().Object.Get(1).Id,
                     Role = MockRoleSetup().Object.Get(95),
                 },
                 new Platform("PEACE EAGLE", UnitOfWorkMocker.MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(1),6)
                 {
+                    Owner = MockNationSetup().Object.Get(1),
+                    OwnerId = MockNationSetup().Object.Get(1).Id,
                     Role = MockRoleSetup().Object.Get(46),
                 }
             };
