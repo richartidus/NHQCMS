@@ -488,7 +488,7 @@
         configurationItemInput.empty();
         configurationItemInput.append($("<option/>"));
 
-        initialConfigurationItems.forEach(function (initialItem) {
+        $.each(initialConfigurationItems, function(index, initialItem) {
             if ($.inArray(initialItem.id, idValuesToRemove) === -1) {
                 configurationItemInput.append($("<option/>").attr("value", initialItem.id).text(initialItem.name));
             }
