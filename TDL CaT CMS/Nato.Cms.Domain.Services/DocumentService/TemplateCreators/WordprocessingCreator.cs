@@ -1,17 +1,10 @@
-using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Xml.Linq;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Domain.Services.DocumentService.Exceptions;
-using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
-using Nato.Cms.Models.Domain;
 using Document = Nato.Cms.Models.Domain.Document;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
