@@ -14,6 +14,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.Data.Migrations;
+using DocumentType = Nato.Cms.Models.Domain.DocumentType;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -167,19 +169,46 @@ namespace Nato.Cms.App.Web.Controllers
                 List<VotingPeriod> activePeriod = GetRepository<VotingPeriod>().Get(group).Where(v => v.Active).ToList();
                 if (activePeriod.Any())
                 {
-                    int activePeriodId = activePeriod.First().Id;
-                    List<int> dlcps = GetRepository<DocumentVotingLink>().Get().Where(dv => dv.VotingPeriodId.Equals(activePeriodId) && dv.VotingEnded > DateTime.UtcNow)
-                            .Select(dv => dv.RevisionId).ToList();
-                    List<int> alreadyVoted = GetRepository<VotingHistory>().Get().Where(vh => vh.NationId.Equals(nation.Id) && dlcps.Contains(vh.DocumentVoting.RevisionId))
-                            .Select(vh => vh.DocumentVoting.RevisionId).ToList();
-                    dlcps.RemoveAll(alreadyVoted.Contains);
-                    model.Documents = GetRepository<Revision>().Get().Where(fr => dlcps.Contains(fr.Id)).ToDictionary(k => k.Id, ConvertToDocumentData);
-                    model.Movements = GetRepository<Section>().Get().Where(m => m.AllowVote).Select(ConvertToMovementData).OrderBy(m => m.MoveOrder).ToList();
+                    model.Movements = GetVoteableSections();
+
+                    var documentVotingPeriodsRequiringvotes = GetDocumentVotingPeriodsRequiringvotes(activePeriod.First(), nation);
+
+                    model.Documents = documentVotingPeriodsRequiringvotes.ToDictionary(k => k.Revision.Id, ConvertToDocumentData);
                     model.VotedMovementIds = model.Documents.Keys.ToDictionary(k => k, v => 0);
                 }
             }
 
             return model;
+        }
+
+        /// <summary>
+        /// Gets the document voting period still waiting on votes for the specified nation and voting period
+        /// </summary>
+        /// <param name="votingPeriod">Parent voting period of the document voting period</param>
+        /// <param name="nation">Nation to get document voting periods still requiring votes</param>
+        /// <returns>Document voting periods awaiting a vote from the nation</returns>
+        private IEnumerable<DocumentVotingLink> GetDocumentVotingPeriodsRequiringvotes(VotingPeriod votingPeriod, Nation nation)
+        {
+            var allDocumentVotingPeriods =
+                GetRepository<DocumentVotingLink>()
+                    .Get(dv => dv.VotingPeriodId == votingPeriod.Id && dv.VotingEnded > DateTime.UtcNow);
+
+            var documentVotingPeriodAlreadyVotedOn = GetRepository<VotingHistory>().Get(vh => vh.NationId == nation.Id)
+                .Where(vh => allDocumentVotingPeriods.Contains(vh.DocumentVoting))
+                .Select(vh => vh.DocumentVoting);
+
+            var documentVotingPeriodsRequiringvotes = allDocumentVotingPeriods.Except(documentVotingPeriodAlreadyVotedOn);
+
+            return documentVotingPeriodsRequiringvotes;
+        }
+
+        /// <summary>
+        /// Gets a list of section CPs can be voted to.
+        /// </summary>
+        /// <returns>List of view models containing voteable sections</returns>
+        private List<MovementData> GetVoteableSections()
+        {
+            return GetRepository<Section>().Get().Where(m => m.AllowVote).Select(ConvertToMovementData).OrderBy(m => m.MoveOrder).ToList();
         }
 
         [HttpGet]
@@ -385,7 +414,7 @@ namespace Nato.Cms.App.Web.Controllers
             Nation nation = GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser().CmsUser)).Nationality;
             foreach (int dlcp in confirmedDLCPs)
             {
-                int docVoteLink = GetRepository<DocumentVotingLink>().Get().Last(x => x.Revision.Id.Equals(model.Documents[dlcp].DocId)).Id;
+                int docVoteLink = GetRepository<DocumentVotingLink>().Get().Last(x => x.Revision.Id.Equals(model.Documents[dlcp].RevisionId)).Id;
                 VotingHistory record = new VotingHistory(docVoteLink, nation.Id, model.VotedMovementIds[dlcp]);
 
                 GetRepository<VotingHistory>().Save(record);
@@ -503,19 +532,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Convert to the data model required for voting against a document
         /// </summary>
-        private VotingDocumentData ConvertToDocumentData(Revision revision)
+        private VotingDocumentData ConvertToDocumentData(DocumentVotingLink documentVotingLink)
         {
-            Movement movement = GetRepository<Movement>().Get(history => history.ChangeProposal.Id == revision.Document.Id)
-                    .Last();
+            var revisionBeingVotedOn = documentVotingLink.Revision;
+            var changeProposal = (ChangeProposal)revisionBeingVotedOn.Document;
+            var currentSection = changeProposal.CurrentSection();
 
             VotingDocumentData data = new VotingDocumentData
             {
-                DocId = revision.Id,
-                SectionId = movement.Section.Id,
-                Section = movement.Section.Name,
-                Name = revision.DocumentNumberForRevision,
-                MoveOrder = movement.Section.MovementOrder,
-                DocumentTitle = revision.Document.Title
+                RevisionId = revisionBeingVotedOn.Id,
+                ChangeProposalId = revisionBeingVotedOn.Document.Id,
+                Section = currentSection.Name,
+                Name = revisionBeingVotedOn.DocumentNumberForRevision,
+                MoveOrder = currentSection.MovementOrder,
+                DocumentTitle = revisionBeingVotedOn.Document.Title,
+                TimeRemaining = documentVotingLink.VotingEnded.Subtract(DateTime.UtcNow)
             };
 
             return data;
@@ -560,8 +591,8 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<VotingHistory>().Get()
                     .Where(vote => vote.DocumentVoting.Id == documentVotingLink.Id)
                     .GroupBy(vote => vote.NationId)
-                    .OrderBy(pair=>pair.Key)
-                    .Select(pair=>pair.OrderByDescending(vote=>vote.VoteDate)
+                    .OrderBy(pair => pair.Key)
+                    .Select(pair => pair.OrderByDescending(vote => vote.VoteDate)
                         .FirstOrDefault());
 
             result.Votes = nationsFinalVoteAgainstCP.ToDictionary(k => k.NationId, v => v.Section);
@@ -569,7 +600,7 @@ namespace Nato.Cms.App.Web.Controllers
             var changeProposal = documentVotingLink.Revision.Document as ChangeProposal;
 
             result.SectionName = changeProposal != null ? changeProposal.CurrentSection().Name : "-";
-           
+
             return result;
         }
     }
