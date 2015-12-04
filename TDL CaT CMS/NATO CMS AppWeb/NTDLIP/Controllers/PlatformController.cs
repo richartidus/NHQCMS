@@ -586,11 +586,25 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return platforms;
         }
 
+        /// <summary>
+        /// Add nation parameters within the search query. If the user has selected 'NATO', allow multiple ids of the NATO document owners.
+        /// </summary>
+        /// <param name="nationId">Id of the nation that has been selected as a search criteria</param>
+        /// <param name="builder">The builder being used to construct the query.</param>
+        private void AddNationCriteria(int nationId, SpecificationBuilder<Platform> builder)
+        {
+            if(nationId == 0) //If the user has selected NATO
+            {
+               // var natoOwners = GetRepository<DocumentOwner>().Get(m => m.)
+            }
+        }
+
         private Specification<Platform> BuildSearchCriteria(SearchBarViewModel model)
         {
             var searchCriteriaBuilder = new SpecificationBuilder<Platform>();
             if (model.NationId != null)
             {
+                AddNationCriteria(model.NationId.Value, searchCriteriaBuilder);
                 searchCriteriaBuilder.AddAnd(p => p.Owner.Id == model.NationId);
             }
             if (model.SearchText != null)
@@ -661,8 +675,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         private void AddSelectListDataToSearchModel(SearchBarViewModel searchModel)
         {
 
-            var nations =GetRepository<Nation>().Get().OrderBy(n => n.Name);
-            searchModel.Nations = new SelectList(nations, "Id", "Name");
+            var nations = GetRepository<Nation>().Get();
+            var selectListItems = new List<SelectListItem>();
+            foreach(var nation in nations)
+            {
+                selectListItems.Add(new SelectListItem() { Text = nation.Name, Value = nation.Id.ToString() });
+            }
+            var selectListItem = new SelectListItem() { Value = "0", Text = "NATO" };
+            selectListItems.Add(selectListItem);
+            searchModel.Nations = new SelectList(selectListItems.OrderBy(n => n.Text), "Value", "Text");
+
 
             var datalinks =GetRepository<DataLink>().Get().OrderBy(dl => dl.Name);
             searchModel.DataLinks = new SelectList(datalinks, "Id", "Name");
