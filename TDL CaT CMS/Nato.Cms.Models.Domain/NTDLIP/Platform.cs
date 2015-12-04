@@ -93,13 +93,13 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         }
 
         [ForeignKey("Service")]
-        public int ServiceId { get; private set; }
+        public int ServiceId { get; set; }
 
         [ForeignKey("Owner")]
-        public int OwnerId { get; private set; }
+        public int OwnerId { get; set; }
 
         [ForeignKey("Role")]
-        public int? PlatformRoleId { get; private set; }
+        public int? PlatformRoleId { get; set; }
 
 
 

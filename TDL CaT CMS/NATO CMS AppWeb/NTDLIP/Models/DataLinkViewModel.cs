@@ -20,16 +20,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string CategoryName { get; set; }
         public int CategoryID { get; set; }
         public SelectList Categories { get; set; }
-        public SelectList DataLinks { get; set; }
         public DataLinkImplementationViewModel ImplementationDetail { get; set; }
-
-        public DataLinkViewModel()
-        {
-            DataLinkName = "New Data Link";
-
-        }
-
-   
 
     }
 }

@@ -117,7 +117,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
 
         private static Nation GetSampleNation()
         {
-            return new Nation("UK",1);
+            return new Nation("UK", 1);
 
         }
 

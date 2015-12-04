@@ -51,9 +51,24 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         /// <param name="priority">Priority of the implementation</param>
         /// <param name="id">Id of the implementation detail</param>
         public DataLinkImplementationDetail(Platform platform, DataLink dataLink, DataLinkImplementationPriority priority,int id = default(int)) : base(id)
-        {                    
+        {
             Platform = platform;
             PlatformId = platform.Id;
+            DataLinkId = dataLink.Id;
+            DataLink = dataLink;
+            DataLinkImplementationPriority = priority;
+            PriorityId = priority.Id;
+        }
+
+        /// <summary>
+        /// Constructor for creating a new data link implementation detail, without specifying the platform
+        /// </summary>
+        /// <param name="dataLink">The data link being implemented</param>
+        /// <param name="priority">Priority of the implementation</param>
+        /// <param name="id">Id of the implementation detail</param>
+        public DataLinkImplementationDetail(DataLink dataLink, DataLinkImplementationPriority priority, int id = default(int)) : base(id)
+        {
+            PlatformId = 0;
             DataLinkId = dataLink.Id;
             DataLink = dataLink;
             DataLinkImplementationPriority = priority;
@@ -64,18 +79,18 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         /// Id property for EF
         /// </summary>
         [ForeignKey("Platform")]
-        public int PlatformId { get; private set; }
+        public int PlatformId { get; set; }
 
         /// <summary>
         /// Id property for EF. Relates to the DataLink property
         /// </summary>
         [ForeignKey("DataLink")]
-        public int DataLinkId { get; private set; }
+        public int DataLinkId { get; set; }
 
         /// <summary>
         /// Id property for EF. Relates to the Priority property
         /// </summary>
         [ForeignKey("DataLinkImplementationPriority")]
-        public int PriorityId { get; private set; }
+        public int PriorityId { get; set; }
     }
 }

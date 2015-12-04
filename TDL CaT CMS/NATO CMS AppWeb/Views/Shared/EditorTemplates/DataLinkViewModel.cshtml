@@ -1,8 +1,10 @@
 @model Nato.Cms.App.Web.NTDLIP.Models.DataLinkViewModel
-           @Html.HiddenFor(m => m.DataLinkID)
            @Html.HiddenFor(m => m.ImplementationDetail.PriorityID)
+           @Html.HiddenFor(m => m.ImplementationDetail.Priority)
            @Html.HiddenFor(m => m.ImplementationDetail.PlatformID)
-   
-
-          
-     
+           @Html.HiddenFor(m => m.ImplementationDetail.Id)
+           @Html.HiddenFor(m => m.DataLinkName)
+           @Html.HiddenFor(m => m.ImplementationDetail.DataLinkID)
+           @Html.HiddenFor(m => m.ImplementationDetail.Reference)
+           @Html.HiddenFor(m => m.ImplementationDetail.EndDate)
+           @Html.HiddenFor(m => m.ImplementationDetail.StartDate)
