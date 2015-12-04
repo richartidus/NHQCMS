@@ -160,7 +160,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         static public MembershipUser GetMockMembershipUser()
         {
             var mockMembershipUser = new Mock<MembershipUser> { DefaultValue = DefaultValue.Mock };
-            mockMembershipUser.Setup(user => user.ProviderUserKey).Returns(MOCK_USER_GUID);
+            mockMembershipUser.Setup(user => user.ProviderUserKey).Returns(MOCK_USER_GUID);       
 
             return mockMembershipUser.Object;
         }

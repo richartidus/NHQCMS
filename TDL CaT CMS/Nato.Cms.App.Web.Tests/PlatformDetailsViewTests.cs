@@ -32,11 +32,11 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
 
         [TestInitialize]
         public void TestInitialize()
-      
         {
             mockUnitOfWork = MockPermissionObjectsHelper.GetMockUnitOfWork();
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockPlatformSetup().Object);
-       
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockDocumentOwnerSetup().Object);
+
             var mockMembershipService = UserMocks.GetMockMembershipService();
             controller = new PlatformController(MockObject.Get<ILogger>(), mockUnitOfWork.Object, mockMembershipService.Object, MockObject.Get<IProfileService>());
         }
@@ -96,7 +96,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
             expectedPlatform.Role = new PlatformRole("", 1);
             var model = result.Model as PlatformDetailsViewModel;
             Assert.AreEqual(expectedPlatform.Role.Name, model.RoleName);
-         
+
         }
 
         /// <summary>
