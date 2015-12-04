@@ -194,7 +194,9 @@
 
     });
 
-    $("#PublishButton").click(function () {
+    $("#PublishButton").click(function (event) {
+        window.location.href = $(this).attr("href");
         $(this).attr("disabled", "disabled").button("publishing");
+        event.preventDefault();
     });
 </script>
