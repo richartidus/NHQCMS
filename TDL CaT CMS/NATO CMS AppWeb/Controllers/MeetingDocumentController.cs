@@ -21,6 +21,7 @@ using WebGrease.Css.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    [OutputCache(NoStore = true, Duration = 0, VaryByParam = "None")]
     public class MeetingDocumentController : CmsController
     {
         private UnitOfWork unitOfWork;
