@@ -1,14 +1,16 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Threading;
 using System.Web;
+using DocumentFormat.OpenXml.Packaging;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
-using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
@@ -489,20 +491,47 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         private void CheckInExistingDraftFile(SharePointFile file, Revision draftRevision, Stream fileStream, string checkInComment)
         {
-            var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = fileStream };
-            file.SaveBinary(fileSaveInformation);
+            //Need to take Stream to a type of stream that can be edited so OpenXML can be changed.
+            var editableStream = new MemoryStream((int) fileStream.Length);
 
-            var metadataMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(draftRevision.Document, file);
-            metadataMapper.UpdateMetadata(draftRevision);
+            fileStream.CopyTo(editableStream);
+            fileStream.Dispose();
 
-            m_context.Load(file, f => f.CheckOutType);
-            m_context.ExecuteQuery();
-            if (file.CheckOutType != CheckOutType.None)
+            using (var transaction = m_unitOfWork.GetRepository<Revision>().BeginTransaction())
             {
-                file.CheckIn(checkInComment, CheckinType.MinorCheckIn);
-            }
+                try
+                {
+                    using (var wordDocument = WordprocessingDocument.Open(editableStream, true))
+                    {
+                        var metadataSyncFactory = new MetadataSyncFactory(draftRevision, wordDocument);
+                        var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                        metadataSync.Sync();
+                        wordDocument.Close();
+                    }
 
-            m_context.ExecuteQuery();
+                    m_unitOfWork.GetRepository<Revision>().Save(draftRevision);
+
+                    editableStream.Position = 0;
+                    var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = editableStream };
+                    file.SaveBinary(fileSaveInformation);
+
+                    m_context.Load(file, f => f.CheckOutType);
+                    m_context.ExecuteQuery();
+                    if (file.CheckOutType != CheckOutType.None)
+                    {
+                        file.CheckIn(checkInComment, CheckinType.MinorCheckIn);
+                    }
+
+                    m_context.ExecuteQuery();
+
+                    transaction.Commit();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
         }
 
         public Stream GetDraftStream(Revision draftRevision, SystemUser userRequesting)
@@ -563,25 +592,35 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public SharePointFile PublishDraft(Revision draftRevision)
         {
             var draftFile = GetDraftRevisionFile(draftRevision);
-            var stream = draftFile.OpenBinaryStream();
+            var sharePointStream = draftFile.OpenBinaryStream();
 
             var targetList = GetPublishedRevisionsList(draftRevision);
 
             m_context.Load(draftFile, file => file.Name);
             m_context.ExecuteQuery();
 
+            var stream = new MemoryStream();
+            sharePointStream.Value.CopyTo(stream);
+
             var spFileHandler = new SharePointFileHandler(m_context);
 
-            var publishedFile = spFileHandler.StoreFileInList(targetList, draftFile.Name, stream.Value);
+            using (var wordprocessingDocument = WordprocessingDocument.Open(stream, true))
+            {
+                var metadataSyncFactory = new MetadataSyncFactory(draftRevision, wordprocessingDocument);
+                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                metadataSync.Sync();
+
+                wordprocessingDocument.Close();
+                stream.Position = 0;
+            }
+
+            var publishedFile = spFileHandler.StoreFileInList(targetList, draftFile.Name, stream);
             m_context.ExecuteQuery();
 
             if (publishedFile.ConvertsToPdf())
             {
                 publishedFile = VerifyPdfConversion(draftRevision, publishedFile);
             }
-
-            var metadataMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(draftRevision.Document, publishedFile);
-            metadataMapper.UpdateMetadata(draftRevision);
 
             return publishedFile;
         }
