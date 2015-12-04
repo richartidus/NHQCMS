@@ -43,7 +43,11 @@ namespace Nato.Cms.Domain.Repositories.Extensions
             return entity;
         }
 
-
+        /// <summary>
+        /// Gets the DLS (Data Link Support Staff) Document Owner
+        /// </summary>
+        /// <param name="repository">Instance of the repository to extend</param>
+        /// <returns>The DLS (Data Link Support Staff) Document Owner</returns>
         public static DocumentOwner GetDataLinkSupportStaffOwner(this GenericRepository<DocumentOwner> repository)
         {
             const string dataLinkSupportAbbreviation = "DLS";
@@ -56,6 +60,11 @@ namespace Nato.Cms.Domain.Repositories.Extensions
             return dataLinkSupport;
         }
 
+        /// <summary>
+        /// Gets the ACO (Allied Command Operations) Document Owner
+        /// </summary>
+        /// <param name="repository">Instance of the repository to extend</param>
+        /// <returns>The ACO (Allied Command Operations) Document Owner</returns>
         public static DocumentOwner GetACOStaffOwner(this GenericRepository<DocumentOwner> repository)
         {
             const string dataLinkSupportAbbreviation = "ACO";
@@ -68,13 +77,18 @@ namespace Nato.Cms.Domain.Repositories.Extensions
             return acoBody;
         }
 
+        /// <summary>
+        /// Gets the ACT (Allied Command Transformation) Document Owner
+        /// </summary>
+        /// <param name="repository">Instance of the repository to extend</param>
+        /// <returns>The ACT (Allied Command Transformation) Document Owner</returns>
         public static DocumentOwner GetACTStaffOwner(this GenericRepository<DocumentOwner> repository)
         {
             const string dataLinkSupportAbbreviation = "ACT";
             var actBody = repository.Get(m => m.Abbreviation == dataLinkSupportAbbreviation).FirstOrDefault();
             if (actBody == null)
             {
-                throw new EntityNotFoundException("Allied Command Operations Document Owner not found.");
+                throw new EntityNotFoundException("Allied Command Transformation Document Owner not found.");
             }
 
             return actBody;
