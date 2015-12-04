@@ -234,7 +234,7 @@ namespace Nato.Cms.App.Web.Controllers
             var draftRevision = document.GetUnpublishedRevision();
             return draftRevision.Status != RevisionStatus.Draft;
         }
-            catch (EntityNotFoundException)
+
         /// <summary>
         /// Query function that determines if there are global roles in the system
         /// </summary>
