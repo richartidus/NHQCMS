@@ -337,7 +337,7 @@ namespace Nato.Cms.App.Web.Controllers
             var documentsViewModel = new List<DocumentViewModel>();
             var user = GetCurrentLogedInUser();
             var Documents = GetRepository<Document>().Get()
-                .Where(fr => fr.Originator.Id == user.CmsUser.GetParticipatingEntity().Id);
+                .Where(fr => fr.Originator.Id == user.CmsUser.GetParticipatingEntity().Id && !(fr is Ac322Document));
 
             foreach (var document in Documents)
             {
