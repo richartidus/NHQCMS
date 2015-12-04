@@ -977,6 +977,7 @@
     <Content Include="Views\DocumentSearch\NHQC3SSearch.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewNhqc3sDocumentPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewExternalImsDocumentPartial.cshtml" />
+    <Content Include="Views\Documents\_ImsDocumentReviewPanelPartial.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
