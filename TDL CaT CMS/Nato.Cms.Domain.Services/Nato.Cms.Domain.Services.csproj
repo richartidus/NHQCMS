@@ -84,7 +84,7 @@
     <Compile Include="DocumentService\MetadataSynchronization\CapabilityTeam\CapabilityTeamMetadataSync.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\IMetadataSync.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\MetadataSyncFactory.cs" />
-    <Compile Include="DocumentService\NewAc322Details.cs" />
+    <Compile Include="DocumentService\Models\NewAc322Details.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\BaseMetadataSync.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\Ims\ActionSheetOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\Ims\ImsmOpenXmlWordprocessingMetadataHandler.cs" />
@@ -93,12 +93,12 @@
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\Ims\Nhqc3sOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\Ims\ImstamOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\Ims\Ac322OpenXmlWordprocessingMetadataHandler.cs" />
-    <Compile Include="DocumentService\NewAc322ExtensionDetails.cs" />
-    <Compile Include="DocumentService\NewExternalImsDocumentDetails.cs" />
+    <Compile Include="DocumentService\Models\NewAc322ExtensionDetails.cs" />
+    <Compile Include="DocumentService\Models\NewExternalImsDocumentDetails.cs" />
     <Compile Include="DocumentService\NewExternalImsDocumentType.cs" />
-    <Compile Include="DocumentService\NewImsDetails.cs" />
+    <Compile Include="DocumentService\Models\NewImsDetails.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\BaseOpenXmlWordprocessingMetadataHandler.cs" />
-    <Compile Include="DocumentService\NewNhqc3sDetails.cs" />
+    <Compile Include="DocumentService\Models\NewNhqc3sDetails.cs" />
     <Compile Include="DocumentService\Nhqc3sDocumentNumberGenerator.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\CapabilityTeam\CapabilityTeamOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\CapabilityTeam\ChangeProposalOpenXmlWordprocessingMetadataHandler.cs" />
@@ -121,9 +121,8 @@
     <Compile Include="DocumentService\TemplateCreators\ChangeProposalCreator.cs" />
     <Compile Include="DocumentService\ChangeProposalNumberGenerator.cs" />
     <Compile Include="DocumentService\Exceptions\CustomXmlPartNotFoundException.cs" />
-    <Compile Include="DocumentService\ChangeProposalModel.cs" />
-    <Compile Include="DocumentService\DocumentCreatorFactory.cs" />
-    <Compile Include="DocumentService\DocumentModel.cs" />
+    <Compile Include="DocumentService\Models\ChangeProposalModel.cs" />
+    <Compile Include="DocumentService\Models\DocumentModel.cs" />
     <Compile Include="DocumentService\TemplateCreators\WordprocessingCreator.cs" />
     <Compile Include="DocumentService\Enums\ChangeProposalExistingMultiLink.cs" />
     <Compile Include="DocumentService\Enums\ChangeProposalType.cs" />

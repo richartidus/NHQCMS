@@ -1,7 +1,7 @@
 using System;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace Nato.Cms.Domain.Services.DocumentService.Models
 {
     /// <summary>
     /// Contains details common to all IMS document types

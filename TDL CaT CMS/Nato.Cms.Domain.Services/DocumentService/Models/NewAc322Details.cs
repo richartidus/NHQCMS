@@ -1,6 +1,6 @@
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace Nato.Cms.Domain.Services.DocumentService.Models
 {
     /// <summary>
     /// Contains the details of a new AC322 that needs to be generated

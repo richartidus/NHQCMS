@@ -1,7 +1,6 @@
-using System;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace Nato.Cms.Domain.Services.DocumentService.Models
 {
     /// <summary>
     /// Model with values to use when creating a new Working Paper.

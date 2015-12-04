@@ -1,5 +1,6 @@
 using System.IO;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Models.Domain;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
@@ -23,7 +24,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <summary>
         /// Model defining the data the document should be created with.
         /// </summary>
-        protected readonly Models.Domain.Document Document;
+        protected readonly Document Document;
 
         /// <summary>
         /// The file extension to use in file names of generated streams.
@@ -36,7 +37,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <param name="sharePointContext">The SharePoint context to use in SharePoint operations.</param>
         /// <param name="sharePointContentTypeId">The Content Type of the document within SharePoint.</param>
         /// <param name="document">Data to create the document from.</param>
-        protected TemplateCreatorBase(ClientContext sharePointContext, string sharePointContentTypeId, Models.Domain.Document document)
+        protected TemplateCreatorBase(ClientContext sharePointContext, string sharePointContentTypeId, Document document)
         {
             m_sharePointContext = sharePointContext;
             m_sharePointContentTypeId = sharePointContentTypeId;

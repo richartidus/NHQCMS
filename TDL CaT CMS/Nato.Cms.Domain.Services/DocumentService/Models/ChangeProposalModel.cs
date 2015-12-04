@@ -2,7 +2,7 @@ using System;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace Nato.Cms.Domain.Services.DocumentService.Models
 {
     /// <summary>
     /// Document model with additional items for Change Proposal documents.
@@ -13,11 +13,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// The Configuration Item for the Change Proposal.
         /// </summary>
         public ConfigurationItem ConfigurationItem { get; set; }
-
-        /// <summary>
-        /// The group the Change Proposal belongs to.
-        /// </summary>
-        public Group Group { get; set; }
 
         /// <summary>
         /// Whether the Change Proposal required Co-ordinated Implementation.
@@ -34,7 +29,5 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public DateTime? Ned { get; set; }
 
         public ConfigurationItemEdition TargetEdition { get; set; }
-    
     }
-
 }
