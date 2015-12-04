@@ -43,6 +43,42 @@ namespace Nato.Cms.Domain.Repositories.Extensions
             return entity;
         }
 
+
+        public static DocumentOwner GetDataLinkSupportStaffOwner(this GenericRepository<DocumentOwner> repository)
+        {
+            const string dataLinkSupportAbbreviation = "DLS";
+            var dataLinkSupport = repository.Get(m => m.Abbreviation == dataLinkSupportAbbreviation).FirstOrDefault();
+            if (dataLinkSupport == null)
+            {
+                throw new EntityNotFoundException("Data Link Support Document Owner not found.");
+            }
+
+            return dataLinkSupport;
+        }
+
+        public static DocumentOwner GetACOStaffOwner(this GenericRepository<DocumentOwner> repository)
+        {
+            const string dataLinkSupportAbbreviation = "ACO";
+            var acoBody = repository.Get(m => m.Abbreviation == dataLinkSupportAbbreviation).FirstOrDefault();
+            if (acoBody == null)
+            {
+                throw new EntityNotFoundException("Allied Command Operations Document Owner not found.");
+            }
+
+            return acoBody;
+        }
+
+        public static DocumentOwner GetACTStaffOwner(this GenericRepository<DocumentOwner> repository)
+        {
+            const string dataLinkSupportAbbreviation = "ACT";
+            var actBody = repository.Get(m => m.Abbreviation == dataLinkSupportAbbreviation).FirstOrDefault();
+            if (actBody == null)
+            {
+                throw new EntityNotFoundException("Allied Command Operations Document Owner not found.");
+            }
+
+            return actBody;
+        }
     }
 }
 

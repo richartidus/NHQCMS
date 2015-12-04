@@ -595,7 +595,17 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             if(nationId == 0) //If the user has selected NATO
             {
-               // var natoOwners = GetRepository<DocumentOwner>().Get(m => m.)
+                var repo = GetRepository<DocumentOwner>();
+                var dataLinkSupportStaff = repo.GetDataLinkSupportStaffOwner();
+                var actOwner = repo.GetACTStaffOwner();
+                var acoOwner = repo.GetACOStaffOwner();
+                builder.AddAnd(m => m.Owner.Id == dataLinkSupportStaff.Id ||
+                    m.Owner.Id == acoOwner.Id ||
+                    m.Owner.Id == actOwner.Id);
+            }
+            else
+            {
+                builder.AddAnd(p => p.Owner.Id == nationId);
             }
         }
 
@@ -605,7 +615,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             if (model.NationId != null)
             {
                 AddNationCriteria(model.NationId.Value, searchCriteriaBuilder);
-                searchCriteriaBuilder.AddAnd(p => p.Owner.Id == model.NationId);
             }
             if (model.SearchText != null)
             {
