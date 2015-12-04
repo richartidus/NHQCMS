@@ -16,8 +16,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
     public static class AgendaDocumentFactory
     {
 
-        public static AgendaWordDocument CreateStandardAgendaDocument(Agenda agenda, string releasability, IEnumerable<MeetingActionItem> meetingActionItem)
+        public static AgendaWordDocument CreateStandardAgendaDocument(Agenda agenda, string releasability, IEnumerable<MeetingActionItem> meetingActionItem, bool withLinks = false)
         {
+            var wordDocument = new WordprocessingDocumentFacade();
             var setUpParameters = new AgendaDocumentBodyWriterSetUpParameters
             {
                 SectionHeaderWriter = new StandardAgendaSectionHeaderWriter(),
@@ -28,9 +29,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             };
 
             var documentBodyWriter = new AgendaDocumentBodyWriter(setUpParameters);
+            documentBodyWriter.WithLinks = withLinks;
 
             IWordDocumentStyler styler = new StandardAgendaWordDocumentStyler();
-            var wordDocument = new WordprocessingDocumentFacade();
             var documentName = DetermineWordFileName(agenda.Meeting);
             var standardDocument = new AgendaWordDocument(agenda, releasability, meetingActionItem, documentName, styler, documentBodyWriter, wordDocument);
             standardDocument.WriteAgendaDocument(agenda.Meeting.Group);

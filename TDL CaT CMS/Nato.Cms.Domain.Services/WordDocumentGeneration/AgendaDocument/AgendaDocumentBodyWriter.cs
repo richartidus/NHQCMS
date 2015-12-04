@@ -8,6 +8,11 @@ using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
+using Nato.Cms.Common.WordAutomation.Archiving;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml;
+using System.Security.Cryptography;
 
 
 namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
@@ -71,6 +76,8 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 
         private IEnumerable<MeetingActionItem> m_meetingActionItem = default(IEnumerable<MeetingActionItem>);
 
+        public bool WithLinks { get; set; }
+
         public AgendaDocumentBodyWriter(AgendaDocumentBodyWriterSetUpParameters setUpParameters)
         {
             m_sectionHeaderWriter = setUpParameters.SectionHeaderWriter;
@@ -95,8 +102,8 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
                 WriteSectionHeaderWithSubContent(header);
             }
 
-           m_wordDocument.SetDocumentPageProperties();
-           m_wordDocument.SetDocumentPageMargins(Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(2)), Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(2)));
+            m_wordDocument.SetDocumentPageProperties();
+            m_wordDocument.SetDocumentPageMargins(Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(2)), Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(2)));
         }
 
         /// <summary>
@@ -168,6 +175,27 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
             }
         }
 
+            public static string GetUniqueKey(int maxSize)
+            {
+                char[] chars = new char[62];
+                chars =
+                "abcdefghijklmnopqrstuvwxyz".ToCharArray();
+                byte[] data = new byte[1];
+                using (RNGCryptoServiceProvider crypto = new RNGCryptoServiceProvider())
+                {
+                    crypto.GetNonZeroBytes(data);
+                    data = new byte[maxSize];
+                    crypto.GetNonZeroBytes(data);
+                }
+                StringBuilder result = new StringBuilder(maxSize);
+                foreach (byte b in data)
+                {
+                    result.Append(chars[b % (chars.Length)]);
+                }
+                return result.ToString();
+            }
+
+
         /// <summary>
         /// Writes agenda references to the document
         /// </summary>
@@ -181,7 +209,9 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
             {
                 List<Paragraph> referenceParagraph = m_referenceWriter.WriteParagraph(reference);
                 foreach (Paragraph P in referenceParagraph)
+                {
                     m_wordDocument.AppendParagraph(P);
+                }
             }
         }
 
@@ -194,7 +224,9 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
                 {
                     List<Paragraph> meetingActionParagraph = m_actionItemWriter.WriteParagraph(actionItem);
                     foreach (Paragraph P in meetingActionParagraph)
+                    {
                         m_wordDocument.AppendParagraph(P);
+                    }
                 }
 
             }
