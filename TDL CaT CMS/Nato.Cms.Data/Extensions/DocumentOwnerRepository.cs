@@ -79,6 +79,32 @@ namespace Nato.Cms.Domain.Repositories.Extensions
 
             return actBody;
         }
+
+        /// <summary>
+        /// Gets the valid NATO document owners for NTDLIP
+        /// </summary>
+        /// <param name="repository">Instance of the repository to extend</param>
+        /// <returns>List of valid NATO document owners for NTDLIP</returns>
+        public static IEnumerable<DocumentOwner> GetNTDLIPNatoDocumentOwners(this GenericRepository<DocumentOwner> repository)
+        {
+            const string dataLinkSupportAbbreviation = "DLS";
+            var natoBodies = Get<NatoBody>(repository).ToList();
+            var dataLinkSupport = repository.Get(m => m.Abbreviation == dataLinkSupportAbbreviation).FirstOrDefault();
+            if (dataLinkSupport == null)
+            {
+                throw new EntityNotFoundException("Data Link Support Document Owner not found.");
+            }
+
+            var documentOwners = new List<DocumentOwner>();
+            foreach (var natoBody in natoBodies)
+            {
+                documentOwners.Add(natoBody);
+            }
+            documentOwners.Add(dataLinkSupport);
+
+            return documentOwners;
+        }
+
     }
 }
 
