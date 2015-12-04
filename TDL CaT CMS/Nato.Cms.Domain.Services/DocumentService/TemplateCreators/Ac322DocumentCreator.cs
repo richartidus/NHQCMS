@@ -20,11 +20,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
     class Ac322DocumentCreator : WordprocessingCreator
     {
         /// <summary>
-        /// The document object the draft is being created.
-        /// </summary>
-        private readonly Ac322Document m_ac322Document;
-
-        /// <summary>
         /// Service to use when working with IMS header logos.
         /// </summary>
         private readonly IImsHeaderLogoService m_imsHeaderLogoService;
