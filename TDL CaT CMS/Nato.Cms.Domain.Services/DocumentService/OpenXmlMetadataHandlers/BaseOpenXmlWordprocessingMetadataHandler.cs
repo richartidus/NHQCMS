@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Xml.Linq;
 using DocumentFormat.OpenXml.Packaging;
@@ -85,21 +84,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
                 .GetCustomXmlPartByNamespace(OFFICE_SERVER_PROPERTIES_XML_NAMESPACE);
 
             ServerProperties = new XDocumentElementDictionary(XDocument.Load(m_serverPropertiesPart.GetStream()));
-        }
-
-        /// <summary>
-        /// Sets the SharePoint Server document properties on a document.
-        /// The OpenXml document must be saved to commit changes made by this function.
-        /// </summary>
-        /// <param name="serverProperties">The server properties to set in the document.</param>
-        public void SetServerProperties(Dictionary<string, string> serverProperties)
-        {
-            foreach (var property in serverProperties)
-            {
-                ServerProperties[property.Key] = property.Value;
-            }
-
-            CommitChanges();
         }
 
         /// <summary>
