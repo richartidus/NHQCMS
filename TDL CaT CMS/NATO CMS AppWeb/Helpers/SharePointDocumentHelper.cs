@@ -66,7 +66,7 @@ namespace Nato.Cms.App.Web.Helpers
             }
             catch(ServerException)
             { }
-            catch (ServerObjectNullReferenceException ex)
+            catch (ServerObjectNullReferenceException)
             {
             }
     

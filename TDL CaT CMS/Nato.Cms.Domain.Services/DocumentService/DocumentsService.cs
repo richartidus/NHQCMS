@@ -833,7 +833,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 transaction.Commit();
                 returnDocument = ac322Document;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 transaction.Rollback();
                 throw;

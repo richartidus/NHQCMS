@@ -69,17 +69,44 @@
     <Compile Include="DGWM\DgwmWorkflowProcess.cs" />
     <Compile Include="DocumentService\CapabilityTeamNumberGeneratorExtensions.cs" />
     <Compile Include="DocumentService\DocumentLoader.cs" />
-    <Compile Include="DocumentService\Extensions\OpenXmlExtensions.cs" />
+    <Compile Include="DocumentService\Enums\MetadataSourcePriority.cs" />
+    <Compile Include="DocumentService\Extensions\StringExtensions.cs" />
     <Compile Include="DocumentService\Exceptions\UnPublishedRevisionException.cs" />
     <Compile Include="DocumentService\ImstamDocumentNumberGenerator.cs" />
+    <Compile Include="DocumentService\Extensions\OpenXmlExtensions.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\Ims\ActionSheetMetadataSync.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\Ims\ImsmMetadataSync.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\Ims\McmMetadataSync.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\Ims\ImswmMetadataSync.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\Ims\Nhqc3sMetadataSync.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\Ims\ImstamMetadataSync.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\Ims\Ac322MetadataSync.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\CapabilityTeam\CapabilityTeamMetadataSync.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\IMetadataSync.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\MetadataSyncFactory.cs" />
     <Compile Include="DocumentService\NewAc322Details.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\BaseMetadataSync.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\Ims\ActionSheetOpenXmlWordprocessingMetadataHandler.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\Ims\ImsmOpenXmlWordprocessingMetadataHandler.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\Ims\McmOpenXmlWordprocessingMetadataHandler.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\Ims\ImswmOpenXmlWordprocessingMetadataHandler.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\Ims\Nhqc3sOpenXmlWordprocessingMetadataHandler.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\Ims\ImstamOpenXmlWordprocessingMetadataHandler.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\Ims\Ac322OpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\NewAc322ExtensionDetails.cs" />
     <Compile Include="DocumentService\NewExternalImsDocumentDetails.cs" />
     <Compile Include="DocumentService\NewExternalImsDocumentType.cs" />
     <Compile Include="DocumentService\NewImsDetails.cs" />
     <Compile Include="DocumentService\NewImstamDetails.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\BaseOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\NewNhqc3sDetails.cs" />
     <Compile Include="DocumentService\Nhqc3sDocumentNumberGenerator.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\CapabilityTeam\CapabilityTeamOpenXmlWordprocessingMetadataHandler.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\CapabilityTeam\ChangeProposalOpenXmlWordprocessingMetadataHandler.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\CapabilityTeam\ChangeProposalMetadataSync.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\Ims\ImsOpenXmlWordprocessingMetadataHandler.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\OpenXmlWordprocessingMetadataHandlerFactory.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\XDocumentElementDictionary.cs" />
     <Compile Include="DocumentService\PaperNumberGenerator.cs" />
     <Compile Include="DocumentService\DocumentRevisioner.cs" />
     <Compile Include="DocumentService\DocumentSharePointConnector.cs" />
@@ -102,20 +129,6 @@
     <Compile Include="DocumentService\Enums\ChangeProposalExistingMultiLink.cs" />
     <Compile Include="DocumentService\Enums\ChangeProposalType.cs" />
     <Compile Include="DocumentService\IDocumentCreator.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\Nhqc3sDocumentMetadataMapper.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ImsmDocumentMetadataMapper.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ImstamDocumentMetadataMapper.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ImswmDocumentMetadataMapper.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\McmDocumentMetadataMapper.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\Ac322SharePointMetadataMapperFactory.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ActionSheetMetadataMapper.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\ChangeProposalMetadataMapper.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\ISharePointMetadataMapper.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\BaseCapabilityTeamDocumentMetadataMapper.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\SharePointMetadataMapperFactory.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\PaperMetadataMapper.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\Ac322DocumentMetadataMapper.cs" />
-    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\BaseDgwmDocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\Extensions\XDocumentExtensions.cs" />
     <Compile Include="ImsHeaderLogoService\IImsHeaderLogoService.cs" />
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoImageException.cs" />
@@ -224,7 +237,7 @@
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">
   </Target>

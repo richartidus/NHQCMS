@@ -143,7 +143,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 GetRepository<HomeGroupLinkModel>().Delete(linkID);
             }
-            catch (EntityNotFoundException ex)
+            catch (EntityNotFoundException)
             {
 
             }
