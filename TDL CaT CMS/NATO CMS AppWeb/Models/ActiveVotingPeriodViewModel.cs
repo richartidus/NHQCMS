@@ -1,4 +1,4 @@
-using Nato.Cms.Models.Domain;
+using System;
 using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Models
@@ -24,6 +24,7 @@ namespace Nato.Cms.App.Web.Models
         public string Name { get; set; }
         public int MoveOrder { get; set; }
         public string DocumentTitle { get; set; }
+        public TimeSpan TimeRemaining { get; set; }
     }
 
     public class MovementData
