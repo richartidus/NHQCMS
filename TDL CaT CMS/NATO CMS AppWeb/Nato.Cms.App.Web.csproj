@@ -206,6 +206,7 @@
     <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
     <Compile Include="Models\ReviewViewModel.cs" />
     <Compile Include="Models\StandardImsDocumentViewModel.cs" />
+    <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\LogoController.cs" />
@@ -426,7 +427,6 @@
     <Compile Include="NTDLIP\Controllers\DataLinkController.cs" />
     <Compile Include="NTDLIP\Controllers\PlatformController.cs" />
     <Compile Include="NTDLIP\Models\DataLinkImplementationViewModel.cs" />
-    <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="NTDLIP\Models\MainViewModel.cs" />
     <Compile Include="NTDLIP\Models\PlatformDetailsViewModel.cs" />
     <Compile Include="NTDLIP\Models\PlatformDisplayTableViewModel.cs" />
@@ -644,14 +644,14 @@
     <Content Include="NTDLIP\Views\DataLink\Edit.cshtml" />
     <Content Include="NTDLIP\Views\Platform\Add.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\Delete.cshtml" />
-    <Content Include="NTDLIP\Views\Platform\DeleteDataLink.cshtml" />
+    <Content Include="NTDLIP\Views\Platform\_DataLinks.cshtml" />
+    <Content Include="NTDLIP\Views\Platform\_EditDataLinks.cshtml" />
     <None Include="Properties\PublishProfiles\NCMS-STAGE-IIS.pubxml" />
     <Content Include="Scripts\bootstrap-toggle.js" />
     <Content Include="Scripts\Dgwm\review-action-sorter.js" />
     <Content Include="Scripts\Editors\MatrixTableEditor.js" />
     <Content Include="Scripts\Editors\ReleasabilityMembersEditor.js" />
     <Content Include="Views\Shared\EditorTemplates\DataLinkViewModel.cshtml" />
-    <Content Include="NTDLIP\Views\Platform\EditDataLink.cshtml" />
     <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
@@ -977,6 +977,8 @@
     <Content Include="Views\DocumentSearch\NHQC3SSearch.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewNhqc3sDocumentPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewExternalImsDocumentPartial.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_Feedback.cshtml" />
+    <Content Include="Views\Documents\_ImsDocumentReviewPanelPartial.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -1044,7 +1046,7 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>True</UseIIS>
+          <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>50869</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>

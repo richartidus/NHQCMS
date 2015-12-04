@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -155,6 +156,8 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public void SetToUnderReview()
         {
+            if(Status!=RevisionStatus.Draft)
+                throw new CannotChangeRevisionStatusException("Cannot set revision to under review as it is not in draft");
             Status = RevisionStatus.UnderReview;
         }
 

@@ -739,11 +739,11 @@ namespace Nato.Cms.App.Web.Controllers
 
                 result = View("JoinRequest", viewModel);
             }
-            catch (EntityNotFoundException ex)
+            catch (EntityNotFoundException)
             {
                 result = GetErrorAlertView("Group Not Found", "The requested group could not be found.", string.Empty);
             }
-            catch (GroupAccountExistsException ex)
+            catch (GroupAccountExistsException)
             {
                 result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", string.Empty);
             }
@@ -784,11 +784,11 @@ namespace Nato.Cms.App.Web.Controllers
 
                     result = RedirectToAction("JoinList");
                 }
-                catch (EntityNotFoundException ex)
+                catch (EntityNotFoundException)
                 {
                     result = GetErrorAlertView("Group Not Found", "The requested group could not be found.", string.Empty);
                 }
-                catch (GroupAccountExistsException ex)
+                catch (GroupAccountExistsException)
                 {
                     result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", string.Empty);
                 }

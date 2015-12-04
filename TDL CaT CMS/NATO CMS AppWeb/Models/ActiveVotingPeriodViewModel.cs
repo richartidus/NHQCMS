@@ -1,4 +1,4 @@
-using Nato.Cms.Models.Domain;
+using System;
 using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Models
@@ -16,13 +16,15 @@ namespace Nato.Cms.App.Web.Models
 
     public class VotingDocumentData
     {
-        public int DocId { get; set; }
+        public int RevisionId { get; set; }
+        public int ChangeProposalId { get; set; }
         public string Title { get; set; }
         public string Section { get; set; }
         public int SectionId { get; set; }
         public string Name { get; set; }
         public int MoveOrder { get; set; }
         public string DocumentTitle { get; set; }
+        public TimeSpan TimeRemaining { get; set; }
     }
 
     public class MovementData
