@@ -6,11 +6,11 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
+using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
-using Document = Nato.Cms.Models.Domain.Document;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 {
@@ -38,15 +38,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// Creates a new creator for AC/322 documents.
         /// </summary>
         /// <param name="sharePointContext">SharePoint context to use when working with SharePoint.</param>
-        /// <param name="document">Document to use for metadata.</param>
+        /// <param name="documentModel">Document to use for metadata.</param>
         /// <param name="imsHeaderLogoService">Service to use for IMS header logos.</param>
         /// <param name="headerLogo">The header logo to use on the template.</param>
-        public Ac322DocumentCreator(ClientContext sharePointContext, Document document, IImsHeaderLogoService imsHeaderLogoService, ImsHeaderLogo headerLogo)
-            : base(sharePointContext, Ac322ContentType.CONTENT_TYPE_ID, document)
+        public Ac322DocumentCreator(ClientContext sharePointContext, NewAc322Details documentModel, Revision unpublishedRevision, IImsHeaderLogoService imsHeaderLogoService)
+            : base(sharePointContext, Ac322ContentType.CONTENT_TYPE_ID, unpublishedRevision)
         {
             m_imsHeaderLogoService = imsHeaderLogoService;
-            m_headerLogo = headerLogo;
-            m_ac322Document = document as Ac322Document;
+            m_headerLogo = documentModel.ImsHeaderLogo;
         }
 
         /// <summary>

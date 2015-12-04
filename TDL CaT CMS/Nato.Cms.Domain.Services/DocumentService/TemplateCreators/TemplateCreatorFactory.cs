@@ -1,4 +1,6 @@
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Domain.Services.DocumentService.Models;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
@@ -21,19 +23,26 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <summary>
         /// The CMS document model to create an OpenXML template for.
         /// </summary>
-        private readonly Document m_document;
+        private readonly DocumentModel m_documentModel;
+
+        private readonly Revision m_unpublishedRevision;
+
+        private readonly IImsHeaderLogoService m_imsHeaderLogoService;
 
         /// <summary>
         /// Creates a new TemplateCreator factory using the passed objects.
         /// </summary>
         /// <param name="sharePointContext">Context the returned template creator will use to access SharePoint.</param>
         /// <param name="contentTypeId">The SharePoint ID of the content type the document will have.</param>
-        /// <param name="document">The CMS document model to create an OpenXML template for.</param>
-        public TemplateCreatorFactory(ClientContext sharePointContext, string contentTypeId, Document document)
+        /// <param name="documentModel">The document model to create an OpenXML template for.</param>
+        public TemplateCreatorFactory(
+            ClientContext sharePointContext, string contentTypeId, DocumentModel documentModel, Revision unpublishedRevision, IImsHeaderLogoService imsHeaderLogoService)
         {
             m_sharePointContext = sharePointContext;
             m_contentTypeId = contentTypeId;
-            m_document = document;
+            m_documentModel = documentModel;
+            m_unpublishedRevision = unpublishedRevision;
+            m_imsHeaderLogoService = imsHeaderLogoService;
         }
 
         /// <summary>
@@ -44,21 +53,19 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         {
             var templateCreator = default(ITemplateCreator);
 
-            switch (m_document.Type.Name)
+            if (m_documentModel is ChangeProposalModel)
             {
-                //case "Presentation":
-                //    templateCreator = new PresentationCreator(m_sharePointContext, m_contentTypeId, m_document);
-                //    break;
-                case "Change Proposal":
-                    var changeProposal = m_document as ChangeProposal;
-                    templateCreator = new ChangeProposalCreator(m_sharePointContext, changeProposal);
-                    break;
-                case "AC/322":
-                    //templateCreator = new Ac322DocumentCreator(m_sharePointContext, m_contentTypeId, m_document);
-                    break;
-                default:
-                    templateCreator = new WordprocessingCreator(m_sharePointContext, m_contentTypeId, m_document);
-                    break;
+                var changeProposalModel = m_documentModel as ChangeProposalModel;
+                templateCreator = new ChangeProposalCreator(m_sharePointContext, changeProposalModel, m_unpublishedRevision);
+            }
+            else if (m_documentModel is NewAc322Details)
+            {
+                var ac322Model = m_documentModel as NewAc322Details;
+                templateCreator = new Ac322DocumentCreator(m_sharePointContext, ac322Model, m_unpublishedRevision, m_imsHeaderLogoService);
+            }
+            else
+            {
+                templateCreator = new WordprocessingCreator(m_sharePointContext, m_contentTypeId, m_unpublishedRevision);
             }
 
             return templateCreator;

@@ -1,6 +1,5 @@
 using System.IO;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Models.Domain;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
@@ -22,26 +21,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         private readonly string m_sharePointContentTypeId;
 
         /// <summary>
-        /// Model defining the data the document should be created with.
-        /// </summary>
-        protected readonly Document Document;
-
-        /// <summary>
-        /// The file extension to use in file names of generated streams.
-        /// </summary>
-        protected abstract string FileExtension { get; }
-
-        /// <summary>
         /// Get a new Document factory.
         /// </summary>
         /// <param name="sharePointContext">The SharePoint context to use in SharePoint operations.</param>
         /// <param name="sharePointContentTypeId">The Content Type of the document within SharePoint.</param>
-        /// <param name="document">Data to create the document from.</param>
-        protected TemplateCreatorBase(ClientContext sharePointContext, string sharePointContentTypeId, Document document)
+        protected TemplateCreatorBase(ClientContext sharePointContext, string sharePointContentTypeId)
         {
             m_sharePointContext = sharePointContext;
             m_sharePointContentTypeId = sharePointContentTypeId;
-            Document = document;
         }
 
         /// <summary>
@@ -78,15 +65,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         public void Dispose()
         {
             m_sharePointContext.Dispose();
-        }
-
-        /// <summary>
-        /// Generates the file name that should be used for this document.
-        /// </summary>
-        /// <returns>Filename name based on the document number from the model.</returns>
-        public string GenerateFileName()
-        {
-            return string.Format("{0}.{1}", Document.DocumentNumber, FileExtension);
         }
 
         /// <summary>

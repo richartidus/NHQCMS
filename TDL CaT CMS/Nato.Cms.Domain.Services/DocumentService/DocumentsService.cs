@@ -177,7 +177,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var file = new File(revision.DocumentNumberForRevision, fileType, m_documentModel.Author);
             revision.AttachFile(file);
 
-            var templateCreatorFactory = new TemplateCreatorFactory(sharePointContext, contentTypeId, paper);
+            var templateCreatorFactory = new TemplateCreatorFactory(sharePointContext, contentTypeId, newDocumentDetails, revision, m_imsHeaderLogoService);
             var paperCreator = templateCreatorFactory.GetTemplateCreatorForDocumentType();
 
             GetRepository<Paper>().Save(paper);
@@ -198,9 +198,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var changeProposal = GenerateChangeProposal(changeProposalDetails);
 
-            var changeProposalCreator = new ChangeProposalCreator(sharePointContext, changeProposal);
+            
 
             var revision = changeProposal.GetUnpublishedRevision();
+            var changeProposalCreator = new ChangeProposalCreator(sharePointContext, changeProposalDetails, revision);
             var fileType = GetRepository<FileType>().GetDocx();
             var file = new File(revision.DocumentNumberForRevision, fileType, changeProposalDetails.Author);
             revision.AttachFile(file);
@@ -507,7 +508,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var file = new File(commentSheetRevision.DocumentNumberForRevision, docxFileType, raisingUser);
             commentSheetRevision.AttachFile(file);
 
-            var documentCreator = new WordprocessingCreator(sharePointContext, contentTypeId, commentSheet);
+            var documentCreator = new WordprocessingCreator(sharePointContext, contentTypeId, commentSheetRevision);
 
             GetRepository<ChangeProposal>().Save(changeProposal);
 
@@ -564,7 +565,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var file = new File(commentSheetRevision.DocumentNumberForRevision, docxFileType, raisingUser);
             commentSheetRevision.AttachFile(file);
 
-            var documentCreator = new WordprocessingCreator(sharePointContext, contentTypeId, commentSheet);
+            var documentCreator = new WordprocessingCreator(sharePointContext, contentTypeId, commentSheetRevision);
 
             GetRepository<ChangeProposalGroupBase>().Save(multiGroupBase);
 
@@ -588,7 +589,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var file = new File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
             revision.AttachFile(file);
 
-            var paperCreator = new Ac322DocumentCreator(sharePointContext, ac322Document, m_imsHeaderLogoService, details.ImsHeaderLogo);
+            var paperCreator = new Ac322DocumentCreator(sharePointContext, details, revision, m_imsHeaderLogoService);
             var result = new GenerateDocumentResult(file, paperCreator.GenerateStream());
 
             GetRepository<Ac322Document>().Save(ac322Document);
@@ -706,7 +707,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var file = new File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
             revision.AttachFile(file);
 
-            var paperCreator = new WordprocessingCreator(sharePointContext, ImstamDocumentContentType.CONTENT_TYPE_ID, imstamDocument);
+            var paperCreator = new WordprocessingCreator(sharePointContext, ImstamDocumentContentType.CONTENT_TYPE_ID, revision);
 
             GetRepository<ImstamDocument>().Save(imstamDocument);
 
@@ -811,11 +812,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 var paperCreator = default(WordprocessingCreator);
                 if (ac322Document.SubType == Ac322DocumentSubType.ActionSheet)
                 {
-                    paperCreator = new WordprocessingCreator(sharePointContext, ActionSheetContentType.CONTENT_TYPE_ID, ac322Document);
+                    paperCreator = new WordprocessingCreator(sharePointContext, ActionSheetContentType.CONTENT_TYPE_ID, revision);
                 }
                 else
                 {
-                    paperCreator = new Ac322DocumentCreator(sharePointContext, ac322Document,m_imsHeaderLogoService, details.ImsHeaderLogo);
+                    paperCreator = new Ac322DocumentCreator(sharePointContext, details,revision, m_imsHeaderLogoService);
                 }
                 var result = new GenerateDocumentResult(file, paperCreator.GenerateStream());
                 repo.Save(ac322Document);
@@ -954,7 +955,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             revision.AttachFile(file);
 
             var contentTypeId = GetImsContentTypeId(imsDocument.Type);
-            var paperCreator = new WordprocessingCreator(sharePointContext, contentTypeId, imsDocument);
+            var paperCreator = new WordprocessingCreator(sharePointContext, contentTypeId, revision);
 
             GetRepository<ImsDocument>().Save(imsDocument);
 
@@ -1048,7 +1049,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var file = new File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
             revision.AttachFile(file);
 
-            var paperCreator = new WordprocessingCreator(sharePointContext, Nhqc3sDocumentContentType.CONTENT_TYPE_ID, nhqc3sDocument);
+            var paperCreator = new WordprocessingCreator(sharePointContext, Nhqc3sDocumentContentType.CONTENT_TYPE_ID, revision);
 
             GetRepository<Nhqc3sDocument>().Save(nhqc3sDocument);
 

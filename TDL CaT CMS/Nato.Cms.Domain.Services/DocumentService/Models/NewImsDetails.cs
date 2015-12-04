@@ -6,7 +6,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models
     /// <summary>
     /// Contains details common to all IMS document types
     /// </summary>
-    public class NewImsDetails
+    public class NewImsDetails : DocumentModel
     {
         /// <summary>
         /// The classification of the new AC322 Document.

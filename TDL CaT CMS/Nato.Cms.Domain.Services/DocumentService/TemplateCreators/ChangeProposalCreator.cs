@@ -5,6 +5,7 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
+using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 
@@ -18,7 +19,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <summary>
         /// Model containing additional meta data used in Change Proposals.
         /// </summary>
-        private readonly ChangeProposal m_changeProposalDocument;
+        private ChangeProposalModel ChangeProposalDocumentModel;
 
         /// <summary>
         /// ID of the style in Word to use for content in a Change Proposal list.
@@ -34,11 +35,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// Creates a new ChangeProposalCreator.
         /// </summary>
         /// <param name="sharePointContext">Context to use when communicating with SharePoint.</param>
-        /// <param name="document">Data to use when creating the Change Proposal.</param>
-        public ChangeProposalCreator(ClientContext sharePointContext, ChangeProposal document)
-            : base(sharePointContext, ChangeProposalContentType.CONTENT_TYPE_ID, document)
+        /// <param name="documentModel">Data to use when creating the Change Proposal.</param>
+        public ChangeProposalCreator(ClientContext sharePointContext, ChangeProposalModel documentModel, Revision unpublishedRevision)
+            : base(sharePointContext, ChangeProposalContentType.CONTENT_TYPE_ID, unpublishedRevision)
         {
-            m_changeProposalDocument = document;
+            ChangeProposalDocumentModel = documentModel;
         }
 
         /// <summary>
@@ -53,13 +54,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             {
                 wordprocessingDocument.ChangeDocumentType(WordprocessingDocumentType.Document);
 
-                var metadataSyncFactory = new MetadataSyncFactory(Document.GetUnpublishedRevision(),
+                var metadataSyncFactory = new MetadataSyncFactory(m_unpublishedRevision,
                     wordprocessingDocument);
                 var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
                 metadataSync.Sync();
 
                 //Associated CPs and Movements are not stored as properties and need to be set here.
-                SetContentControlBlockValue(wordprocessingDocument, "AssociatedCPs", GetAssociatedCPsContentBlock(m_changeProposalDocument.ChangeProposalGroup));
+                SetContentControlBlockValue(wordprocessingDocument, "AssociatedCPs", GetAssociatedCPsContentBlock(ChangeProposalDocumentModel.MultiDocumentGroup));
                 SetContentControlBlockValue(wordprocessingDocument, "Movements", GetMovementsContentBlock());
                 SetContentControlRunValue(wordprocessingDocument, "CoordinatedImplementationDisplay", GetCoordinatedImplementationContentRun());
 
@@ -89,7 +90,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             const string CIR_REQUIRED = "Required.";
             const string CIR_NOT_REQUIRED = "Not required.";
 
-            return m_changeProposalDocument.CoordinatedImplementationRequired ? CIR_REQUIRED : CIR_NOT_REQUIRED;
+            return ChangeProposalDocumentModel.CoordinatedImplementation ? CIR_REQUIRED : CIR_NOT_REQUIRED;
         }
 
         /// <summary>
@@ -119,7 +120,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
                 foreach (var changeProposal in multiDocumentGroup.ChangeProposals)
                 {
 
-                    if (changeProposal.GetPublishedRevisions().Any() && !changeProposal.Equals(m_changeProposalDocument))
+                    if (changeProposal.GetPublishedRevisions().Any() && !changeProposal.Equals(ChangeProposalDocumentModel))
                     {
                         contentBlock.AppendChild(GetListParagraph(changeProposal.DocumentNumber));
                     }

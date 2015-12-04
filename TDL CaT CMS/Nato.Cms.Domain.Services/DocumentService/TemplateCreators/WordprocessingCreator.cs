@@ -5,7 +5,7 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
-using Document = Nato.Cms.Models.Domain.Document;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 {
@@ -14,18 +14,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
     /// </summary>
     public class WordprocessingCreator : TemplateCreatorBase
     {
-        /// <summary>
-        /// File extension for OpenXML word processing files.
-        /// </summary>
-        private const string OPENXML_WORDPROCESSING_EXTENSION = "docx";
-
-        /// <summary>
-        /// The file extension to use in file names of generated streams.
-        /// </summary>
-        protected override string FileExtension
-        {
-            get { return OPENXML_WORDPROCESSING_EXTENSION; }
-        }
+        protected readonly Revision m_unpublishedRevision;
 
         /// <summary>
         /// Gets a stream containing a generated document as a Word document file.
@@ -37,8 +26,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 
             using (var wordprocessingDocument = WordprocessingDocument.Open(templateStream, true))
             {
-                var metadataSyncFactory = new MetadataSyncFactory(Document.GetUnpublishedRevision(),
-                    wordprocessingDocument);
+                var metadataSyncFactory = new MetadataSyncFactory(m_unpublishedRevision, wordprocessingDocument);
                 var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
                 metadataSync.Sync();
 
@@ -99,8 +87,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// </summary>
         /// <param name="sharePointContext">The SharePoint context to use in SharePoint operations.</param>
         /// <param name="sharePointContentTypeId">The Content Type of the document within SharePoint.</param>
-        /// <param name="document">Data to create the document from.</param>
-        public WordprocessingCreator(ClientContext sharePointContext, string sharePointContentTypeId, Document document)
-            : base(sharePointContext, sharePointContentTypeId, document) { }
+        public WordprocessingCreator(ClientContext sharePointContext, string sharePointContentTypeId, Revision unpublishedRevision)
+            : base(sharePointContext, sharePointContentTypeId)
+        {
+            m_unpublishedRevision = unpublishedRevision;
+        }
     }
 }
