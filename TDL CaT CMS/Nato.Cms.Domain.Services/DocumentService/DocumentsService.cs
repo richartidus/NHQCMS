@@ -177,10 +177,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var file = new File(revision.DocumentNumberForRevision, fileType, m_documentModel.Author);
             revision.AttachFile(file);
 
-            var paperCreator = new WordprocessingCreator(sharePointContext,
-                  contentTypeId, paper);
-
-            var result = new GenerateDocumentResult(file, paperCreator.GenerateDocumentStream());
+            var templateCreatorFactory = new TemplateCreatorFactory(sharePointContext, contentTypeId, paper);
+            var paperCreator = templateCreatorFactory.GetTemplateCreatorForDocumentType();
 
             GetRepository<Paper>().Save(paper);
 

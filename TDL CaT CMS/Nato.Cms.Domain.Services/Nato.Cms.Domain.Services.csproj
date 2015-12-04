@@ -115,6 +115,7 @@
     <Compile Include="DocumentService\Exceptions\PdfConversionTimeoutException.cs" />
     <Compile Include="DocumentService\Exceptions\RevisionNotFoundException.cs" />
     <Compile Include="DocumentService\Exceptions\RevisionFileNotFoundException.cs" />
+    <Compile Include="DocumentService\TemplateCreators\TemplateCreatorFactory.cs" />
     <Compile Include="DocumentService\SharePointDraftCreator.cs" />
     <Compile Include="DocumentService\GenerateDocumentResult.cs" />
     <Compile Include="DocumentService\DocumentsService.cs" />
