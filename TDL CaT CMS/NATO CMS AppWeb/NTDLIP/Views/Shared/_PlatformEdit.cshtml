@@ -1,8 +1,8 @@
 @using Nato.Cms.App.Web.NTDLIP.Models
 @model PlatformDetailsViewModel 
-@Html.AntiForgeryToken()
 @using (Html.BeginForm("Edit", "Platform", FormMethod.Post, new { @class = "form-horizontal", @id="PlatformForm" }))
 {
+    @Html.AntiForgeryToken();
     <div class="row">
         <div class="col-md-6">
             <div class="form-group">
