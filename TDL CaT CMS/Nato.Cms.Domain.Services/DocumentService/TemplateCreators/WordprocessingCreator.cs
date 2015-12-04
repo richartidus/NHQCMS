@@ -17,14 +17,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <summary>
         /// File extension for OpenXML word processing files.
         /// </summary>
-        private const string WORD_DOCUMENT_EXTENSION = "docx";
+        private const string OPENXML_WORDPROCESSING_EXTENSION = "docx";
 
         /// <summary>
         /// The file extension to use in file names of generated streams.
         /// </summary>
         protected override string FileExtension
         {
-            get { return WORD_DOCUMENT_EXTENSION; }
+            get { return OPENXML_WORDPROCESSING_EXTENSION; }
         }
 
         /// <summary>
