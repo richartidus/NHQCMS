@@ -141,7 +141,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var wordDoc = GetDocumentFromSharepoint(reference.Revision);
-                    string agendaLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.ReferenceDirectory, reference.Revision.File.Name);
+                    string agendaLocationInZip = string.Format(@"{0}\{1}", MeetingZipDirectoryStructure.ReferenceDirectory, reference.Revision.File.FullFileName);
                     zipFile.AddFile(wordDoc, agendaLocationInZip);
                 }
                 catch (RevisionFileNotFoundException ex)
@@ -177,16 +177,18 @@ namespace Nato.Cms.App.Web.Controllers
                 AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document, GetReleasability(meetingId), meetingActionItem, true);
                 string agendaLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_Agenda, wordDoc.DocumentName);
                 zipFile.AddFile(wordDoc.GetStream(), agendaLocationInZip);
+
+
+                // Add Record of Meeting to the Zip file
+                if (document.IsClosed)
+                {
+                    var meeting = GetRepository<Meeting>().Get(meetingId);
+                    var wordDocument = AgendaDocumentFactory.CreateRecordOfMeetingWordDocument(meeting, unitOfWork);
+                    string reportLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_Record, wordDocument.DocumentName);
+                    zipFile.AddFile(wordDocument.GetStream(), reportLocationInZip);
+                }
             }
 
-            // Add Record of Meeting to the Zip file
-            if (document.IsClosed)
-            {
-                var meeting = GetRepository<Meeting>().Get(meetingId);
-                var wordDocument = AgendaDocumentFactory.CreateRecordOfMeetingWordDocument(meeting, unitOfWork);
-                string reportLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_Record, wordDocument.DocumentName);
-                zipFile.AddFile(wordDocument.GetStream(), reportLocationInZip);
-            }
 
         }
 
