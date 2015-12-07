@@ -508,7 +508,7 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
         (2,'Information Paper',0,'PaperDocumentType',0,1,'IP',3),
         (3,'Document',1,'PaperDocumentType',0,0,null,3),
         (4,'Note',1,'PaperDocumentType',0,0,null,3),
-        (5,'Presentation',0,'PaperDocumentType',0,0,'PT',3),
+        (5,'Presentation',0,'PaperDocumentType',0,1,'PT',3),
         (6,'Change Proposal',0,'CapabilityTeamDocumentType',0,1,null,3),
         (7,'Comment Sheet',0,'CapabilityTeamDocumentType',0,0,null,3),
         (8,'AC/322',0,'ImsDocumentType',0,1,NULL,NULL);
