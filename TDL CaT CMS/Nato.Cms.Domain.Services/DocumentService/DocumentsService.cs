@@ -172,7 +172,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var paper = BuildDomainModel(type);
             var revision = paper.GetUnpublishedRevision();
+
             var fileType = GetRepository<FileType>().GetDocx();
+            if (paper.Type.Name == "Presentation")
+            {
+                fileType = GetRepository<FileType>().GetPptx();
+            }
 
             var file = new File(revision.DocumentNumberForRevision, fileType, m_documentModel.Author);
             revision.AttachFile(file);
@@ -1088,5 +1093,34 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return ac322Document;
         }
 
+        /// <summary>
+        /// Generates a new presentation.
+        /// </summary>
+        /// <param name="newDocumentDetails">Details of the document to create</param>
+        /// <param name="sharePointContext">The context to use when communicating with SharePoint.</param>
+        public int GenerateNewPresentation(DocumentModel newDocumentDetails, ClientContext sharePointContext)
+        {
+            var presentationType =
+                GetRepository<PaperDocumentType>().GetPresentationType();
+
+            return GenerateNewPaper(presentationType, newDocumentDetails, sharePointContext, PresentationContentType.CONTENT_TYPE_ID);
+        }
+
+        /// <summary>
+        /// Creates a new presentation.
+        /// </summary>
+        /// <param name="newDocumentDetails">Details of the new presentation.</param>
+        /// <returns>CMS database ID of the new document.</returns>
+        /// <remarks>No document is produced in SharePoint.</remarks>
+        public int CreateNewPresentation(DocumentModel newDocumentDetails)
+        {
+            m_documentModel = newDocumentDetails;
+
+            var presentationPaperType = GetRepository<PaperDocumentType>().GetPresentationType();
+            var paper = BuildDomainModel(presentationPaperType);
+            GetRepository<Paper>().Save(paper);
+
+            return paper.Id;
+        }
     }
 }

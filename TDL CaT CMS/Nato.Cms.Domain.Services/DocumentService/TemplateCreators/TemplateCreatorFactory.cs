@@ -63,6 +63,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
                 var ac322Model = m_documentModel as NewAc322Details;
                 templateCreator = new Ac322DocumentCreator(m_sharePointContext, ac322Model, m_unpublishedRevision, m_imsHeaderLogoService);
             }
+            else if (m_documentModel is PresentationModel)
+            {
+                var presentationModel = m_documentModel as PresentationModel;
+                templateCreator = new PresentationCreator(m_sharePointContext, m_unpublishedRevision);
+            }
             else
             {
                 templateCreator = new WordprocessingCreator(m_sharePointContext, m_contentTypeId, m_unpublishedRevision);

@@ -952,5 +952,61 @@ namespace Nato.Cms.App.Web.Controllers
 
             return details;
         }
+
+        /// <summary>
+        /// Creates a new presentation document.
+        /// </summary>
+        /// <param name="model">Details to use when making the new presentation.</param>
+        /// <returns>Redirect to details for new presentation on success, same form on failure.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult NewPresentation(NewCapabilityTeamDocumentViewModel model)
+        {
+            var targetGroup = GetRepository<Group>().Get(model.GroupId);
+            RequireCurrentUserHasGroupPermission(targetGroup, Permission.DocumentsCreateDraftDocuments);
+
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                var sharePointFactory = new SharePointContextFactory(GetSharePointCookie(), Logger);
+
+                var currentUser = GetCurrentUser().CmsUser;
+                var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
+                var currentMeeting = group.CurrentMeeting;
+
+                var presentationModel = new PresentationModel
+                {
+                    Classification = GetRepository<Classification>().Get(model.ClassificationId),
+                    Releasability = DetermineReleasabilityFromViewModel(model),
+                    Author = currentUser,
+                    Meeting = currentMeeting,
+                    Title = model.Title
+                };
+
+                var newDocumentId = default(int);
+                if (model.CreateTemplate)
+                {
+                    newDocumentId = m_documentsService.GenerateNewPresentation(presentationModel,
+                        sharePointFactory.GetSharePointContext());
+                }
+                else
+                {
+                    newDocumentId = m_documentsService.CreateNewPresentation(presentationModel);
+                }
+
+                result = RedirectToAction("Document", "Documents", new { id = newDocumentId });
+            }
+            else
+            {
+                result = GetNewDocumentPartial(new NewDocumentPartialViewRequest
+                {
+                    DocumentTypeId = GetRepository<PaperDocumentType>().GetPresentationType().Id,
+                    GroupId = model.GroupId
+                });
+            }
+
+            return result;
+        }
     }
 }
