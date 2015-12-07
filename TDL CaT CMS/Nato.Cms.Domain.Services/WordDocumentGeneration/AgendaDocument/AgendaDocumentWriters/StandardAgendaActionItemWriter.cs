@@ -18,8 +18,6 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDoc
             List<Paragraph> agendaItemParagraphs = new List<Paragraph>();
             Paragraph agendaItemParagraph = default(Paragraph);
 
-            Paragraph nations = default(Paragraph);
-
             agendaItemParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle("Note the status of " +
                 actionItem.Meeting.Group.Name +
                 " Action Item " +

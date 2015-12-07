@@ -102,10 +102,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                         CONSULTATION, COMMAND AND CONTROL BOARD (C3B)
                 COMMUNICATION AND INFORMATION SERVICES CAPABILITY PANEL (CIS CaP)
                 
-                        TACTICAL DATA LINK CAPABILITY TEAM (TDL CaT)
+                      TACTICAL DATA LINK CAPABILITY TEAM (TDL CaT)
                                 5th TDL CaT Meeting
-                                Draft Agenda Chg 2
-                        NATO HQ, Brussels, 18 – 20 February 2013
+                                    Draft Agenda
+                       18 – 20 February 2013, NATO HQ, Brussels
             */
 
             const string C3BLine = @"CONSULTATION, COMMAND AND CONTROL BOARD (C3B)";

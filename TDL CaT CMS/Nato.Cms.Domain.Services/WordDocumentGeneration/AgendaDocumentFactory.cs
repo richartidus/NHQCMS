@@ -22,10 +22,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             var setUpParameters = new AgendaDocumentBodyWriterSetUpParameters
             {
                 SectionHeaderWriter = new StandardAgendaSectionHeaderWriter(),
-                AgendaItemWriter    = new StandardAgendaItemWriter(),
-                ReferenceWriter     = new StandardAgendaReferenceWriter(),
+                AgendaItemWriter = new StandardAgendaItemWriter(),
+                ReferenceWriter = new StandardAgendaReferenceWriter(),
                 MeetingActionWriter = new StandardAgendaMeetingActionWriter(),
-                ActionItemWriter    = new StandardAgendaActionItemWriter()
+                ActionItemWriter = new StandardAgendaActionItemWriter()
             };
 
             var documentBodyWriter = new AgendaDocumentBodyWriter(setUpParameters);
@@ -33,14 +33,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 
             IWordDocumentStyler styler = default(IWordDocumentStyler);
 
-            if (withLinks)
-            {
-                styler = new ZipFolderAgendaDocumentStyler();
-            }
-            else
-            {
-                 styler = new StandardAgendaWordDocumentStyler();
-            }
+
+            styler = new StandardAgendaWordDocumentStyler();
+
             var documentName = DetermineWordFileName(agenda.Meeting);
             var standardDocument = new AgendaWordDocument(agenda, releasability, meetingActionItem, documentName, styler, documentBodyWriter, wordDocument);
             standardDocument.WriteAgendaDocument(agenda.Meeting.Group);
@@ -57,10 +52,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         {
             var setUpParameters = new RecordOfMeetingDocumentBodyWriterSetUpParameters
             {
-                RecordOfMeetingSectionHeaderWriter     = new StandardRecordOfMeetingSectionHeaderWriter(),
-                RecordOfMeetingAgendaItemWriter        = new StandardRecordOfMeetingAgendaItemWriter(),
-                RecordOfMeetingReferenceWriter         = new StandardRecordOfMeetingReferenceWriter(),
-                RecordOfMeetingActionWriter            = new StandardRecordOfMeetingActionWriter(),
+                RecordOfMeetingSectionHeaderWriter = new StandardRecordOfMeetingSectionHeaderWriter(),
+                RecordOfMeetingAgendaItemWriter = new StandardRecordOfMeetingAgendaItemWriter(),
+                RecordOfMeetingReferenceWriter = new StandardRecordOfMeetingReferenceWriter(),
+                RecordOfMeetingActionWriter = new StandardRecordOfMeetingActionWriter(),
                 RecordOfMeetingMeetingActionItemWriter = new StandardRecordOfMeetingActionItemWriter(),
                 Meeting = meeting
             };
@@ -85,7 +80,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 
         public static string DetermineWordFileName(string mNumber, Group group)
         {
-            var fileName = "{0} "+ group.Name +" Meeting Agenda";
+            var fileName = "{0} " + group.Name + " Meeting Agenda";
 
             string meetingNumberWithSuperScript;
             int meetingNumber = 0;
