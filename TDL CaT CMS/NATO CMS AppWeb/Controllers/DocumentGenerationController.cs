@@ -349,7 +349,7 @@ namespace Nato.Cms.App.Web.Controllers
                     newDocumentId = m_documentsService.GenerateChangeProposal(changeProposalModel).Id;
                 }
 
-                result = RedirectToAction("Document", "Documents", new { id = newDocumentId });
+                result = PartialView("_RedirectToDocumentPartial", newDocumentId);
             }
             else
             {
@@ -394,11 +394,11 @@ namespace Nato.Cms.App.Web.Controllers
                         newExtension = m_documentsService.GenerateNewAc322Extension(details);
                     }
 
-                    result = RedirectToAction("Document", "Documents", new {id = newExtension.Id});
+                    result = RedirectToAction("Document", "Documents", new { id = newExtension.Id });
                 }
                 else
                 {
-                    result = RedirectToAction("Extension", "Documents", new {@id = model.Ac322DocumentId});
+                    result = RedirectToAction("Extension", "Documents", new { @id = model.Ac322DocumentId });
                 }
             }
             catch (EntityNotFoundException ex)
@@ -576,9 +576,9 @@ namespace Nato.Cms.App.Web.Controllers
             if (viewModel != null)
             {
                 var ac322ViewModel = viewModel;
-                if (ac322ViewModel.SubType != Ac322DocumentSubType.ActionSheet && ac322ViewModel.ImsHeaderLogoId ==default(int))
+                if (ac322ViewModel.SubType != Ac322DocumentSubType.ActionSheet && ac322ViewModel.ImsHeaderLogoId == default(int))
                 {
-                    AddErrorToModelState<NewAc322DocumentViewModel,int?>(m => m.ImsHeaderLogoId,
+                    AddErrorToModelState<NewAc322DocumentViewModel, int?>(m => m.ImsHeaderLogoId,
                        "Header logo is required");
                 }
             }
@@ -900,7 +900,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             return Json(result);
         }
-        
+
         /// <summary>
         /// Action used to generated either an IMSWM, IMSM or MCM document with the supplied view model
         /// </summary>
