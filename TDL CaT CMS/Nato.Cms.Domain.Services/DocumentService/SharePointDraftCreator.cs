@@ -73,15 +73,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 fileName = string.Format("{0}.{1}", revision.DocumentNumberForRevision, fileType.Extension);
             }
 
-            using (var wordprocessingDocument = WordprocessingDocument.Open(editableStream, true))
-            {
-                var metadataSyncFactory = new MetadataSyncFactory(revision, wordprocessingDocument);
-                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
-                metadataSync.Sync();
+            //using (var wordprocessingDocument = WordprocessingDocument.Open(editableStream, true))
+            //{
+            //    var metadataSyncFactory = new MetadataSyncFactory(revision, wordprocessingDocument);
+            //    var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+            //    metadataSync.Sync();
 
-                wordprocessingDocument.Close();
+            //    wordprocessingDocument.Close();
                 editableStream.Position = 0;
-            }
+            //}
 
             var sharePointFileHandler = new SharePointFileHandler(m_context);
             var sharePointFile = sharePointFileHandler.StoreFileInList(draftsList, fileName, editableStream);
