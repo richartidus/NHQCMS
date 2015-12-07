@@ -35,6 +35,11 @@ BEGIN
 	UPDATE [cms].[dbo].[Group]
         SET FullName = 'INFORMATION ASSURANCE AND CYBER DEFENCE CAPABILITY PANEL(IACD CaP)'
     WHERE Id = 37;
+	
+	--TDL CaT
+	UPDATE [cms].[dbo].[Group]
+        SET FullName = 'TACTICAL DATA LINK CAPABILITY TEAM (TDL CaT)'
+    WHERE Id = 3;
 END
 ------------------------------------------------------------------------------------------------------------------------------------------
 
