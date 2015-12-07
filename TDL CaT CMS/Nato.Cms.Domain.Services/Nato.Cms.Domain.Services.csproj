@@ -196,6 +196,7 @@
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\StandardAgendaWordDocumentStyler.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\ZipFolderAgendaDocumentStyler.cs" />
+    <Compile Include="WordDocumentGeneration\HyperlinkIdProvider.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecordWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordDocumentBodyWriter.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordDocumentFactory.cs" />

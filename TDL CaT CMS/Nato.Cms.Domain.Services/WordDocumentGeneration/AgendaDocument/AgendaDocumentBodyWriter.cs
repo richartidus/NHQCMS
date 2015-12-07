@@ -183,90 +183,69 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
             }
         }
 
-            public static string GetUniqueKey(int maxSize)
+
+        /// <summary>
+        /// Writes agenda references to the document
+        /// </summary>
+        /// <param name="agendaitem"></param>
+        private void WriteAgendaReference(AgendaItem agendaitem)
+        {
+            //add a heading for references  and then iterate the references
+            Paragraph referenceHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Reference:");
+            m_wordDocument.AppendParagraph(referenceHeadingParagraph);
+            foreach (var reference in agendaitem.References.OrderBy(r => r.Position))
             {
-                char[] chars = new char[62];
-                chars =
-                "abcdefghijklmnopqrstuvwxyz".ToCharArray();
-                byte[] data = new byte[1];
-                using (RNGCryptoServiceProvider crypto = new RNGCryptoServiceProvider())
+                var paragraph = default(Paragraph);
+                if (WithLinks)
                 {
-                    crypto.GetNonZeroBytes(data);
-                    data = new byte[maxSize];
-                    crypto.GetNonZeroBytes(data);
+                    var fileLocationRelativeToDocument =
+                        string.Format(@"../../{0}/{1}", MeetingZipDirectoryStructure.ReferenceDirectory, reference.Revision.File.FullFileName);
+
+                    var fileUri = new Uri(string.Format("{0}#{1}", fileLocationRelativeToDocument, reference.Id), UriKind.RelativeOrAbsolute);
+                    var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true, "rs" + reference.Id.ToString());
+
+                    paragraph = new Paragraph
+                    (
+                        new Hyperlink(
+                            new Run(new Text(reference.Revision.Document.Title)))
+                            {
+                                Id = hlRelationship.Id
+                            }
+                    );
+
+                    paragraph.ParagraphProperties = new ParagraphProperties();
+
+                    if (reference.ItemWasAddedAtMeeting(m_meeting))
+                    {
+                        paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.NewAgendaReferenceHyperLinkStyleID };
+                    }
+                    else
+                    {
+                        paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.AgendaReferenceHyperLinkStyleID };
+                    }
+
                 }
-                StringBuilder result = new StringBuilder(maxSize);
-                foreach (byte b in data)
+                else
                 {
-                    result.Append(chars[b % (chars.Length)]);
+                    paragraph = new Paragraph
+                    (
+                        new Run(new Text(reference.Revision.DocumentNumberForRevision))
+                    );
+
+                    paragraph.ParagraphProperties = new ParagraphProperties();
+                    if (reference.ItemWasAddedAtMeeting(m_meeting))
+                    {
+                        paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.NewAgendaReferenceStyleId };
+                    }
+                    else
+                    {
+                        paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.AgendaReferenceStyleId };
+                    }
                 }
-                return result.ToString();
+
+                m_wordDocument.AppendParagraph(paragraph);
             }
-
-
-            /// <summary>
-            /// Writes agenda references to the document
-            /// </summary>
-            /// <param name="agendaitem"></param>
-            private void WriteAgendaReference(AgendaItem agendaitem)
-            {
-                //add a heading for references  and then iterate the references
-                Paragraph referenceHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Reference:");
-                m_wordDocument.AppendParagraph(referenceHeadingParagraph);
-                foreach (var reference in agendaitem.References.OrderBy(r => r.Position))
-                {
-                    var paragraph = default(Paragraph);
-                        if (WithLinks)
-                        {
-                            var fileLocationRelativeToDocument = 
-                                string.Format(@"../../{0}/{1}", MeetingZipDirectoryStructure.ReferenceDirectory, reference.Revision.File.FullFileName);
-
-                            var fileUri = new Uri(string.Format("{0}#{1}", fileLocationRelativeToDocument, reference.Id), UriKind.RelativeOrAbsolute);
-                            var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true, "rs" + reference.Id.ToString());
-
-                            paragraph = new Paragraph
-                            (
-                                new Hyperlink(
-                                    new Run(new Text(reference.Revision.Document.Title)))
-                                    {
-                                        Id = hlRelationship.Id
-                                    }
-                            );
-
-                            paragraph.ParagraphProperties = new ParagraphProperties();
-
-                            if (reference.ItemWasAddedAtMeeting(m_meeting))
-                            {
-                                paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.NewAgendaReferenceHyperLinkStyleID };
-                            }
-                            else
-                            {
-                                paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.AgendaReferenceHyperLinkStyleID };
-                            }
-
-                        }
-                        else
-                        {
-                            paragraph.ParagraphProperties = new ParagraphProperties();
-
-                            paragraph = new Paragraph
-                            (
-                                new Run(new Text(reference.Revision.DocumentNumberForRevision)) 
-                            );
-
-                            if (reference.ItemWasAddedAtMeeting(m_meeting))
-                            {
-                                paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.NewAgendaReferenceStyleId };
-                            }
-                            else
-                            {
-                                paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.AgendaReferenceStyleId };
-                            }
-                        }
-
-                        m_wordDocument.AppendParagraph(paragraph);
-                    }                
-            }
+        }
 
         private void WriteMeetingActionItem(IEnumerable<MeetingActionItem> actionItems, AgendaItem agendaitem)
         {
