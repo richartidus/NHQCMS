@@ -770,12 +770,12 @@ namespace Nato.Cms.App.Web.Controllers
         private ActionResult GetNewDocumentPartial(NewDocumentPartialViewRequest request)
         {
             var documentType = GetRepository<DocumentType>().Get(request.DocumentTypeId);
-            var capabilityTeam = GetRepository<Group>().Get(request.GroupId);
+            var group = GetRepository<Group>().Get(request.GroupId);
             var viewConfigurator = new DocumentGenerationPartialViewConfigurationFactory(UnitOfWork,
                 GetCurrentUser(), m_imsHeaderLogoService);
             var viewConfigutation = viewConfigurator.GetDocumentGenerationPartialViewConfiguration(documentType,
-                capabilityTeam);
-            RequireCurrentUserHasGroupPermission(capabilityTeam, viewConfigutation.Permission);
+                group);
+            RequireCurrentUserHasGroupPermission(group, viewConfigutation.Permission);
 
             return PartialView(viewConfigutation.ViewName, viewConfigutation.Model);
         }
