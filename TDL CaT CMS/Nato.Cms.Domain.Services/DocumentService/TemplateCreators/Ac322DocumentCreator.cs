@@ -56,8 +56,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
                 document.ChangeDocumentType(WordprocessingDocumentType.Document);
 
                 var openXmlMetadataHandler = OpenXmlWordprocessingMetadataHandlerFactory
-                    .GetHandlerForDocumentType(m_ac322Document, document);
-                openXmlMetadataHandler.Title = m_ac322Document.Title;
+                    .GetHandlerForDocumentType(m_unpublishedRevision.Document, document);
+                openXmlMetadataHandler.Title = m_unpublishedRevision.Document.Title;
 
                 SetHeaderLogo(document.MainDocumentPart.HeaderParts.First());
 
