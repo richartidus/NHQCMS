@@ -262,7 +262,7 @@ namespace Nato.Cms.App.Web.Controllers
                     newDocumentId = m_documentsService.CreateNewInformationPaper(informationPaperModel);
                 }
 
-                result = RedirectToAction("Document", "Documents", new { id = newDocumentId });
+                result = PartialView("_RedirectToDocumentPartial", newDocumentId);
             }
             else
             {

@@ -1,132 +1,135 @@
 @model Nato.Cms.App.Web.Models.NewDocument.NewPaperViewModel
 
-@using (Html.BeginForm("NewInformationPaper", "DocumentGeneration", FormMethod.Post, new { @class = "form-horizontal" }))
-{
-    @Html.ValidationSummary(true, "Unable to create new information paper.", new { @class = "alert alert-danger" }, "strong")
-    
-    @Html.AntiForgeryToken()
-    @Html.HiddenFor(model => model.GroupId)
-    
-    <div class="form-group">
-        @Html.LabelFor(model => model.Title, new { @class = "col-sm-5 control-label" })
-        <div class="col-sm-7">
-            @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.Title)
+<div id="createDocument">
+
+    @using (Ajax.BeginForm("NewInformationPaper", "DocumentGeneration", new AjaxOptions() { UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith}))
+    {
+        @Html.ValidationSummary(true, "Unable to create new information paper.", new { @class = "alert alert-danger" }, "strong")
+
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.GroupId)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Title, new { @class = "col-sm-5 control-label" })
+            <div class="col-sm-7">
+                @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Title)
+            </div>
         </div>
-    </div>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.ClassificationId, new { @class = "col-sm-5 control-label" })
-        <div class="col-sm-7">
-            @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.ClassificationId)
+        <div class="form-group">
+            @Html.LabelFor(model => model.ClassificationId, new { @class = "col-sm-5 control-label" })
+            <div class="col-sm-7">
+                @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.ClassificationId)
+            </div>
         </div>
-    </div>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-5 control-label" })
-        <div class="col-sm-7">
-            @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.ReleasabilityId)
+        <div class="form-group">
+            @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-5 control-label" })
+            <div class="col-sm-7">
+                @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.ReleasabilityId)
+            </div>
         </div>
-    </div>
 
-    <div class="form-group hide">
-        @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "col-sm-5 control-label" })
-        <div class="col-sm-7">
-            @Html.EditorFor(model => model.OriginatorsChoice)
-            @Html.ValidationMessageFor(model => model.OriginatorsChoice)
+        <div class="form-group hide">
+            @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "col-sm-5 control-label" })
+            <div class="col-sm-7">
+                @Html.EditorFor(model => model.OriginatorsChoice)
+                @Html.ValidationMessageFor(model => model.OriginatorsChoice)
+            </div>
         </div>
-    </div>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.DocumentNumberPrefix, new { @class = "col-sm-5 control-label" })
-        <div class="col-sm-7">
-            <p class="form-control-static">
-                @Html.DisplayTextFor(model => model.DocumentNumberPrefix)<span id="DocumentNumberTitle"></span>
-            </p>
+        <div class="form-group">
+            @Html.LabelFor(model => model.DocumentNumberPrefix, new { @class = "col-sm-5 control-label" })
+            <div class="col-sm-7">
+                <p class="form-control-static">
+                    @Html.DisplayTextFor(model => model.DocumentNumberPrefix)<span id="DocumentNumberTitle"></span>
+                </p>
+            </div>
         </div>
-    </div>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.CreateTemplate, new { @class = "col-sm-5 control-label" })
-        <div class="col-sm-7">
-            <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, true) Use Template</label>
-            <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, false) Upload Document</label>
-            @Html.ValidationMessageFor(model => model.CreateTemplate)
+        <div class="form-group">
+            @Html.LabelFor(model => model.CreateTemplate, new { @class = "col-sm-5 control-label" })
+            <div class="col-sm-7">
+                <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, true) Use Template</label>
+                <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, false) Upload Document</label>
+                @Html.ValidationMessageFor(model => model.CreateTemplate)
+            </div>
         </div>
-    </div>
 
-    <div class="form-group">
-        <div class="col-sm-offset-5 col-sm-7">
-            <button type="submit" class="btn btn-primary"> Create Information Paper</button>
+        <div class="form-group">
+            <div class="col-sm-offset-5 col-sm-7">
+                <button type="submit" class="btn btn-primary"> Create Information Paper</button>
+            </div>
         </div>
-    </div>
-}
-
-@Scripts.Render("~/bundles/jqueryval")
-
-<script type="text/javascript">
-    /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
-    var titleInput;
-
-    /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
-    var releasabilityInput;
-
-    /// <field name="originatorsChoiceInput" type="Object">jQuery object of the Originators Choice input element.</field>
-    var originatorsChoiceInput;
-
-    /// <field name="documentNumberTitleSpan" type="Object">jQuery object of the document number span element.</field>
-    var documentNumberTitleSpan;
-
-    function assignInputsToGlobals() {
-        /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
-
-        titleInput = $("#@Html.IdFor(model => model.Title)");
-        releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
-        originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
-        documentNumberTitleSpan = $("#DocumentNumberTitle");
     }
 
-    function assignEventHandlers() {
-        /// <summary>Attaches event handlers to DOM objects that need them.</summary>
+    @Scripts.Render("~/bundles/jqueryval")
 
-        $(titleInput).bind("propertychange change click keyup input paste", function () {
-            updateDocumentNumber();
-        });
+    <script type="text/javascript">
+        /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
+        var titleInput;
 
-        releasabilityInput.change(onReleasabilityChange);
-    }
+        /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
+        var releasabilityInput;
 
-    function onReleasabilityChange() {
-        /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
+        /// <field name="originatorsChoiceInput" type="Object">jQuery object of the Originators Choice input element.</field>
+        var originatorsChoiceInput;
 
-        var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
+        /// <field name="documentNumberTitleSpan" type="Object">jQuery object of the document number span element.</field>
+        var documentNumberTitleSpan;
 
-        var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
+        function assignInputsToGlobals() {
+            /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
 
-        if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
-            inputHelpers.showInput(originatorsChoiceInput, false);
-            $(originatorsChoiceInput).parent().find("#@Html.IdFor(model => model.OriginatorsChoice)-modal").modal("show");
-        } else {
-            inputHelpers.hideInput(originatorsChoiceInput);
+            titleInput = $("#@Html.IdFor(model => model.Title)");
+            releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
+            originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
+            documentNumberTitleSpan = $("#DocumentNumberTitle");
         }
-    }
 
-    function updateDocumentNumber() {
-        /// <summary>Updates the document number title.</summary>
+        function assignEventHandlers() {
+            /// <summary>Attaches event handlers to DOM objects that need them.</summary>
 
-        var newDocumentNumber = $(titleInput).val();
-        $(documentNumberTitleSpan).text(newDocumentNumber);
-    }
+            $(titleInput).bind("propertychange change click keyup input paste", function() {
+                updateDocumentNumber();
+            });
 
-    $(document).ready(function () {
-        /// <summary>Initialise the page once the DOM is ready.</summary>
+            releasabilityInput.change(onReleasabilityChange);
+        }
 
-        assignInputsToGlobals();
-        assignEventHandlers();
+        function onReleasabilityChange() {
+            /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
 
-        updateDocumentNumber();
-        $(titleInput).focus();
-    });
-</script>
+            var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
+
+            var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
+
+            if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
+                inputHelpers.showInput(originatorsChoiceInput, false);
+                $(originatorsChoiceInput).parent().find("#@Html.IdFor(model => model.OriginatorsChoice)-modal").modal("show");
+            } else {
+                inputHelpers.hideInput(originatorsChoiceInput);
+            }
+        }
+
+        function updateDocumentNumber() {
+            /// <summary>Updates the document number title.</summary>
+
+            var newDocumentNumber = $(titleInput).val();
+            $(documentNumberTitleSpan).text(newDocumentNumber);
+        }
+
+        $(document).ready(function() {
+            /// <summary>Initialise the page once the DOM is ready.</summary>
+
+            assignInputsToGlobals();
+            assignEventHandlers();
+
+            updateDocumentNumber();
+            $(titleInput).focus();
+        });
+    </script>
+</div>
