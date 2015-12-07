@@ -13,6 +13,7 @@ using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml;
 using System.Security.Cryptography;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 
 
 namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
@@ -76,6 +77,11 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 
         private IEnumerable<MeetingActionItem> m_meetingActionItem = default(IEnumerable<MeetingActionItem>);
 
+        /// <summary>
+        /// Current Meeting for the Agenda
+        /// </summary>
+        private Meeting m_meeting;
+
         public bool WithLinks { get; set; }
 
         public AgendaDocumentBodyWriter(AgendaDocumentBodyWriterSetUpParameters setUpParameters)
@@ -93,6 +99,8 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
         ///<param name="wordDocument">Word document to write the ai report to</param>
         public void WriteDocumentBody(Agenda agenda, IEnumerable<MeetingActionItem> meetingActionItem, WordprocessingDocumentFacade wordDocument)
         {
+            m_meeting = agenda.Meeting;
+
             m_wordDocument = wordDocument;
             m_meetingActionItem = meetingActionItem;
 
@@ -196,24 +204,69 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
             }
 
 
-        /// <summary>
-        /// Writes agenda references to the document
-        /// </summary>
-        /// <param name="agendaitem"></param>
-        private void WriteAgendaReference(AgendaItem agendaitem)
-        {
-            //add a heading for references  and then iterate the references
-            Paragraph referenceHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Reference:");
-            m_wordDocument.AppendParagraph(referenceHeadingParagraph);
-            foreach (var reference in agendaitem.References.OrderBy(r => r.Position))
+            /// <summary>
+            /// Writes agenda references to the document
+            /// </summary>
+            /// <param name="agendaitem"></param>
+            private void WriteAgendaReference(AgendaItem agendaitem)
             {
-                List<Paragraph> referenceParagraph = m_referenceWriter.WriteParagraph(reference);
-                foreach (Paragraph P in referenceParagraph)
+                //add a heading for references  and then iterate the references
+                Paragraph referenceHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Reference:");
+                m_wordDocument.AppendParagraph(referenceHeadingParagraph);
+                foreach (var reference in agendaitem.References.OrderBy(r => r.Position))
                 {
-                    m_wordDocument.AppendParagraph(P);
-                }
+                    var paragraph = default(Paragraph);
+                        if (WithLinks)
+                        {
+                            var fileLocationRelativeToDocument = 
+                                string.Format(@"../../{0}/{1}", MeetingZipDirectoryStructure.ReferenceDirectory, reference.Revision.File.FullFileName);
+
+                            var fileUri = new Uri(string.Format("{0}#{1}", fileLocationRelativeToDocument, reference.Id), UriKind.RelativeOrAbsolute);
+                            var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true, "rs" + reference.Id.ToString());
+
+                            paragraph = new Paragraph
+                            (
+                                new Hyperlink(
+                                    new Run(new Text(reference.Revision.Document.Title)))
+                                    {
+                                        Id = hlRelationship.Id
+                                    }
+                            );
+
+                            paragraph.ParagraphProperties = new ParagraphProperties();
+
+                            if (reference.ItemWasAddedAtMeeting(m_meeting))
+                            {
+                                paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.NewAgendaReferenceHyperLinkStyleID };
+                            }
+                            else
+                            {
+                                paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.AgendaReferenceHyperLinkStyleID };
+                            }
+
+                        }
+                        else
+                        {
+                            paragraph.ParagraphProperties = new ParagraphProperties();
+
+                            paragraph = new Paragraph
+                            (
+                                new Run(new Text(reference.Revision.DocumentNumberForRevision)) 
+                            );
+
+                            if (reference.ItemWasAddedAtMeeting(m_meeting))
+                            {
+                                paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.NewAgendaReferenceStyleId };
+                            }
+                            else
+                            {
+                                paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.AgendaReferenceStyleId };
+                            }
+                        }
+
+                        m_wordDocument.AppendParagraph(paragraph);
+                    }                
             }
-        }
 
         private void WriteMeetingActionItem(IEnumerable<MeetingActionItem> actionItems, AgendaItem agendaitem)
         {

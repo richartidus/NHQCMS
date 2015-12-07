@@ -31,7 +31,16 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             var documentBodyWriter = new AgendaDocumentBodyWriter(setUpParameters);
             documentBodyWriter.WithLinks = withLinks;
 
-            IWordDocumentStyler styler = new StandardAgendaWordDocumentStyler();
+            IWordDocumentStyler styler = default(IWordDocumentStyler);
+
+            if (withLinks)
+            {
+                styler = new ZipFolderAgendaDocumentStyler();
+            }
+            else
+            {
+                 styler = new StandardAgendaWordDocumentStyler();
+            }
             var documentName = DetermineWordFileName(agenda.Meeting);
             var standardDocument = new AgendaWordDocument(agenda, releasability, meetingActionItem, documentName, styler, documentBodyWriter, wordDocument);
             standardDocument.WriteAgendaDocument(agenda.Meeting.Group);

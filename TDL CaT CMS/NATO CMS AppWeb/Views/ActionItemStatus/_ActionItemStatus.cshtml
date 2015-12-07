@@ -127,7 +127,7 @@ else
                                 <ul>
                                     @foreach (var document in actionItem.DocumentNames)
                                     {
-                                        if (document.ItemWasAddedAtSelectedOrPreviousMeeting(Model.MeetingBeingViewed))
+                                        if (document.AddedAtAPreviousMeeting(Model.MeetingBeingViewed))
                                         {
                                             <li>
                                                 @if (document.ItemWasAddedAtMeeting(Model.MeetingBeingViewed))
