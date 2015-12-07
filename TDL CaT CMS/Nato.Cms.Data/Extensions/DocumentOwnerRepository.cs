@@ -104,17 +104,17 @@ namespace Nato.Cms.Domain.Repositories.Extensions
             const string dataLinkSupportAbbreviation = "DLS";
             var natoBodies = Get<NatoBody>(repository).ToList();
             var dataLinkSupport = repository.Get(m => m.Abbreviation == dataLinkSupportAbbreviation).FirstOrDefault();
-            if (dataLinkSupport == null)
+            var documentOwners = new List<DocumentOwner>();
+
+            if (dataLinkSupport != null)
             {
-                throw new EntityNotFoundException("Data Link Support Document Owner not found.");
+                documentOwners.Add(dataLinkSupport);
             }
 
-            var documentOwners = new List<DocumentOwner>();
             foreach (var natoBody in natoBodies)
             {
                 documentOwners.Add(natoBody);
             }
-            documentOwners.Add(dataLinkSupport);
 
             return documentOwners;
         }
@@ -124,4 +124,4 @@ namespace Nato.Cms.Domain.Repositories.Extensions
 
 
 
-    
+
