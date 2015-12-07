@@ -299,7 +299,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             XElement Responses = new XElement("RecievedResponses");
             var responses = GetRepository<ActionItemResponse>().Get(response=> response.MeetingActionItem.ActionItem.Id == meetingActionItem.ActionItem.Id)
-                .Where(mir => mir.AddedAtAPreviousMeeting(meetingActionItem.Meeting));
+                .Where(mir => mir.ItemWasAddedAtSelectedOrPreviousMeeting(meetingActionItem.Meeting));
             foreach (var response in responses)
             {
                 Responses.Add(GenerateResponseXml(response));
