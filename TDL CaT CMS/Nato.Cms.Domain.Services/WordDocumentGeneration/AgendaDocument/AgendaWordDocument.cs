@@ -79,7 +79,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             firstLineRun.RunProperties.AppendChild<RunFonts>(new RunFonts { Ascii = "Arial" });
             firstLineRun.RunProperties.AppendChild<FontSize>(new FontSize { Val = "16" });
             firstLineRun.AppendChild<Text>(new Text("Note: New References are highlighted ") { Space = SpaceProcessingModeValues.Preserve });
-           
+
             Run firstLineRunBold = new Run();
             firstLineRunBold.RunProperties = new RunProperties();
             firstLineRunBold.RunProperties.AppendChild<Bold>(new Bold());
@@ -118,23 +118,33 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
             if (m_Agenda.Meeting.Start.Month == m_Agenda.Meeting.End.Month)
             {
-                meetingDatesAndLocation = "(" + 
-                    m_Agenda.Meeting.Start.Day +
+                meetingDatesAndLocation = "(" +
+                     m_Agenda.Meeting.Start.Day +
                     " – " +
                     m_Agenda.Meeting.End.Day +
                     " " +
                     CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_Agenda.Meeting.Start.Month) +
+                    " " +
+                    m_Agenda.Meeting.Start.Year +
                     ", " +
                     m_Agenda.Meeting.Location +
                     ")";
             }
             else
             {
-                meetingDatesAndLocation = m_Agenda.Meeting.Start.Date.ToShortDateString() +
+                meetingDatesAndLocation = "(" +
+                    m_Agenda.Meeting.Start.Day +
+                    " " +
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_Agenda.Meeting.Start.Month) +
                     " – " +
-                    m_Agenda.Meeting.End.Date.ToShortDateString() +
+                    m_Agenda.Meeting.End.Day +
+                    " " +
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_Agenda.Meeting.End.Month) +
+                    " " +
+                    m_Agenda.Meeting.Start.Year +
                     ", " +
-                    m_Agenda.Meeting.Location;
+                    m_Agenda.Meeting.Location +
+                    ")";
             }
 
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(C3BLine));
