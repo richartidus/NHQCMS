@@ -928,14 +928,36 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 //create the document and create redirect action
-                result = RedirectToAction("Document", "Documents", new { id = newDocument.Id });
+                result = PartialView("_RedirectToDocumentPartial", newDocument.Id);
             }
             else
             {
-                result = RedirectToAction("Index");
+                result = GetNewDocumentPartial(new NewDocumentPartialViewRequest()
+                {
+                    DocumentTypeId = DetermineDocumentTypeIdFromEnum(model),
+                });
             }
 
             return result;
+        }
+
+        private int DetermineDocumentTypeIdFromEnum(NewExternalImsDocumentViewModel model)
+        {
+            int documentTypeId = default(int);
+            var documentTypeRepo = GetRepository<ImsDocumentType>();
+            switch (model.NewDocumentType)
+            {
+                case NewExternalImsDocumentType.IMSM:
+                    documentTypeId = documentTypeRepo.GetImsmDocumentType().Id;
+                    break;
+                case NewExternalImsDocumentType.IMSWM:
+                    documentTypeId = documentTypeRepo.GetImswmDocumentType().Id;
+                    break;
+                case NewExternalImsDocumentType.MCM:
+                    documentTypeId = documentTypeRepo.GetMcmDocumentType().Id;
+                    break;
+            }
+            return documentTypeId;
         }
 
         /// <summary>
