@@ -1,12 +1,15 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Xml.Linq;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
+using DocumentFormat.OpenXml.Drawing;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Wordprocessing = DocumentFormat.OpenXml.Wordprocessing;
+using Presentation = DocumentFormat.OpenXml.Presentation;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Extensions
 {
@@ -45,11 +48,72 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <param name="tagValue">The value of the tag to find.</param>
         /// <returns>SdtBlock containing the tag.</returns>
         /// <exception cref="InvalidOperationException">Thrown if the tag cannot be found or if more than one instance exists.</exception>
-        public static SdtBlock GetBlockContainingContentControlTag(this OpenXmlElement element, string tagValue)
+        public static Wordprocessing.SdtBlock GetBlockContainingContentControlTag(this OpenXmlElement element, string tagValue)
         {
-            return element.Descendants<SdtBlock>().Single(sdtBlock =>
-                sdtBlock.Descendants<SdtProperties>().Single(sdtProperties =>
-                    sdtProperties.GetFirstChild<Tag>().Val == tagValue) != null);
+            return element.Descendants<Wordprocessing.SdtBlock>().Single(sdtBlock =>
+                sdtBlock.Descendants<Wordprocessing.SdtProperties>().Single(sdtProperties =>
+                    sdtProperties.GetFirstChild<Wordprocessing.Tag>().Val == tagValue) != null);
+        }
+
+        /// <summary>
+        /// Sets the fill of a Shape to a picture.
+        /// </summary>
+        /// <param name="shape">The shape to set the fill of.</param>
+        /// <param name="containingPart">The OpenXML part containing the shape.</param>
+        /// <param name="imageStream">The stream of the image to use as the fill.</param>
+        public static void FillUsingImage(this Presentation.Shape shape, OpenXmlPart containingPart, Stream imageStream)
+        {
+            var imagePart = CreateImagePartFromStream(containingPart, imageStream);
+
+            var shapeProperties = shape.GetFirstChild<Presentation.ShapeProperties>();
+            var solidFill = shapeProperties.GetFirstChild<SolidFill>();
+
+            var blip = new Blip { Embed = containingPart.GetIdOfPart(imagePart) };
+            var blipFill = new BlipFill(blip, GetStretchFillProperty()) { Dpi = 0U, RotateWithShape = true };
+            shapeProperties.InsertBefore(blipFill, solidFill);
+
+            solidFill.Remove();
+        }
+
+        /// <summary>
+        /// Creates an ImagePart from a Stream.
+        /// </summary>
+        /// <param name="containingPart">The OpenXmlPartContainer to store the ImagePart in.</param>
+        /// <param name="imageStream">The stream containing the image to use.</param>
+        /// <returns>The created ImagePart.</returns>
+        private static ImagePart CreateImagePartFromStream(OpenXmlPartContainer containingPart, Stream imageStream)
+        {
+            var imageMimeType = GetMimeTypeFromImageStream(imageStream);
+            var imagePart = containingPart.AddNewPart<ImagePart>(imageMimeType, null);
+            imagePart.FeedData(imageStream);
+
+            return imagePart;
+        }
+
+        /// <summary>
+        /// Gets the MIME type of a stream containing an image.
+        /// </summary>
+        /// <param name="imageStream">The stream containing the image.</param>
+        /// <returns>The MIME type of the image.</returns>
+        private static string GetMimeTypeFromImageStream(Stream imageStream)
+        {
+            var imageMimeType = default(string);
+
+            using (var image = Image.FromStream(imageStream))
+            {
+                imageMimeType = image.GetMimeType();
+            }
+
+            return imageMimeType;
+        }
+
+        /// <summary>
+        /// Gets a Stretch element that will stretch an image to fill the shape it is in.
+        /// </summary>
+        /// <returns>A Stretch element to fill the containing shape.</returns>
+        private static Stretch GetStretchFillProperty()
+        {
+            return new Stretch { FillRectangle = new FillRectangle() };
         }
     }
 }
