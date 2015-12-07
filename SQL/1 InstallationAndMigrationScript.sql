@@ -253,8 +253,7 @@ BEGIN
         (44, N'NCPAC Workshop', 37, 3, N'NCPACWS', 0, 342, NULL, N'CapabilityTeam', NULL),
         (45, N'SC (CISS)', 37, 3, N'SC (CISS)', 0, 343, NULL, N'CapabilityTeam', NULL),
         (47, N'Meta Data Harmonisation', 37, 3, N'Meta Data Harmonisation', 0, 341, NULL, N'CapabilityTeam', NULL),
-        (48, N'WECDIS CaT', 37, 3, N'WECDIS', 0, 328, N'a77e5f4a-8e48-4af4-8c68-e7a8e8731480.png', N'CapabilityTeam', NULL),
-        (49, N'NHQC3S', NULL, 4, NULL, 0, 344, NULL, N'NhqGroup', NULL);
+        (48, N'WECDIS CaT', 37, 3, N'WECDIS', 0, 328, N'a77e5f4a-8e48-4af4-8c68-e7a8e8731480.png', N'CapabilityTeam', NULL);
     SET IDENTITY_INSERT [cms].[dbo].[Group] OFF;
 
 
