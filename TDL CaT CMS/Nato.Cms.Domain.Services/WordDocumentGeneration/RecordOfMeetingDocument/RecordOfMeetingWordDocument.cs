@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
+using System.Globalization;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument
 {
@@ -93,6 +94,61 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             string meetingNumberWithSuperScript = NumberOrdinal.Ordinal(m_meeting.Number);
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(String.Format(meetingLine, meetingNumberWithSuperScript)));
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph("Record of the Meeting"));
+
+            WordDocumentFacade.AppendParagraph(new Paragraph());
+
+            string meetingDatesAndLocation = default(string);
+
+            if (m_meeting.Start.Month == m_meeting.End.Month)
+            {
+                meetingDatesAndLocation = "(" +
+                     m_meeting.Start.Day +
+                    " – " +
+                    m_meeting.End.Day +
+                    " " +
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.Start.Month) +
+                    " " +
+                    m_meeting.Start.Year +
+                    ", " +
+                    m_meeting.Location +
+                    ")";
+            }
+            else
+            {
+                meetingDatesAndLocation = "(" +
+                    m_meeting.Start.Day +
+                    " " +
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.Start.Month) +
+                    " – " +
+                    m_meeting.End.Day +
+                    " " +
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.End.Month) +
+                    " " +
+                    m_meeting.Start.Year +
+                    ", " +
+                    m_meeting.Location +
+                    ")";
+            }
+
+            WordDocumentFacade.AppendParagraph(FormatSmallIntroductionTextParagraph(meetingDatesAndLocation));
+        }
+
+        private Paragraph FormatSmallIntroductionTextParagraph(string agendaIntroductionLine)
+        {
+            //Have to create whole paragraph here as the run properties needed to be created here
+            Paragraph paragraph = new Paragraph();
+            Run paragraphRun = new Run();
+            Text runText = new Text(agendaIntroductionLine);
+            paragraphRun.AppendChild<Text>(runText);
+            paragraph.AppendChild<Run>(paragraphRun);
+            RunProperties b = new RunProperties();
+            paragraph.ParagraphProperties = new ParagraphProperties();
+            paragraph.ParagraphProperties.Justification = new Justification { Val = JustificationValues.Center };
+            b.AppendChild<RunFonts>(new RunFonts { Ascii = "Arial" });
+            b.AppendChild<FontSize>(new FontSize { Val = "20" });
+            paragraphRun.PrependChild<RunProperties>(b);
+
+            return paragraph;
         }
 
         /// <summary>
