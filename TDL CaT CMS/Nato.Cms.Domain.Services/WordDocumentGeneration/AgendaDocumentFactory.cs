@@ -52,7 +52,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                 RecordOfMeetingAgendaItemWriter        = new StandardRecordOfMeetingAgendaItemWriter(),
                 RecordOfMeetingReferenceWriter         = new StandardRecordOfMeetingReferenceWriter(wordDocument, withLinks),
                 RecordOfMeetingActionWriter            = new StandardRecordOfMeetingActionWriter(),
-                RecordOfMeetingMeetingActionItemWriter = new StandardRecordOfMeetingActionItemWriter(),
+                RecordOfMeetingMeetingActionItemWriter = new StandardRecordOfMeetingActionItemWriter(wordDocument, withLinks),
                 Meeting = meeting
             };
             var documentBodyWriter = new RecordOfMeetingDocumentBodyWriter(setUpParameters, unitOfWork);
