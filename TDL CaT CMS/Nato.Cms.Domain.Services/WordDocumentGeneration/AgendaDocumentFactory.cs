@@ -43,13 +43,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         /// </summary>
         /// <param name="meeting">The Meeting to return the Record of Meeting for</param>
         /// <returns>Record of Meeting Word Document</returns>
-        public static RecordOfMeetingWordDocument CreateRecordOfMeetingWordDocument(Meeting meeting, UnitOfWork unitOfWork)
+        public static RecordOfMeetingWordDocument CreateRecordOfMeetingWordDocument(Meeting meeting, UnitOfWork unitOfWork, bool withLinks = false)
         {
+            var wordDocument = new WordprocessingDocumentFacade();
             var setUpParameters = new RecordOfMeetingDocumentBodyWriterSetUpParameters
             {
                 RecordOfMeetingSectionHeaderWriter     = new StandardRecordOfMeetingSectionHeaderWriter(),
                 RecordOfMeetingAgendaItemWriter        = new StandardRecordOfMeetingAgendaItemWriter(),
-                RecordOfMeetingReferenceWriter         = new StandardRecordOfMeetingReferenceWriter(),
+                RecordOfMeetingReferenceWriter         = new StandardRecordOfMeetingReferenceWriter(wordDocument, withLinks),
                 RecordOfMeetingActionWriter            = new StandardRecordOfMeetingActionWriter(),
                 RecordOfMeetingMeetingActionItemWriter = new StandardRecordOfMeetingActionItemWriter(),
                 Meeting = meeting
@@ -57,7 +58,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             var documentBodyWriter = new RecordOfMeetingDocumentBodyWriter(setUpParameters, unitOfWork);
 
             IWordDocumentStyler styler = new StandardAgendaWordDocumentStyler();
-            var wordDocument = new WordprocessingDocumentFacade();
             var documentName = DetermineWordFileName(meeting);
 
             var standardDocument = new RecordOfMeetingWordDocument(unitOfWork, meeting, documentName, styler, documentBodyWriter, wordDocument);
