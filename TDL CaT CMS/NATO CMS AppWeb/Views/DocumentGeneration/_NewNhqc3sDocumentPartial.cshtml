@@ -2,7 +2,7 @@
 
 <div id="createDocument">
 
-    @using (Ajax.BeginForm("NewNhqc3sDocument", "DocumentGeneration", new AjaxOptions() { UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }))
+    @using (Ajax.BeginForm("NewNhqc3sDocument", "DocumentGeneration", new AjaxOptions() { OnBegin = "disableButton", UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }))
     {
         @Html.ValidationSummary(true, "New NHQC3S document could not be generated.", new { @class = "alert alert-danger" }, "strong")
 
@@ -46,7 +46,7 @@
 
         <div class="form-group">
             <div class="col-sm-offset-5 col-sm-7">
-                <button type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create NHQC3S Document</button>
+                <button id="createDocumentButton" type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create NHQC3S Document</button>
             </div>
         </div>
 
@@ -87,6 +87,10 @@
             $("#@Html.IdFor(model => model.BranchId)").change(onDocumentDetailsChange);
             onDocumentDetailsChange();
         });
+
+        function disableButton() {
+            $("#createDocumentButton").attr("disabled", "disabled").button("creating");
+        }
 
     </script>
 </div>
