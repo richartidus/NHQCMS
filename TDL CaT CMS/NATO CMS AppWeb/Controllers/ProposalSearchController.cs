@@ -84,12 +84,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>A view model for a Document, including the CP specific properties: Change Proposal Number and Section.</returns>
         protected override ChangeProposalSearchHitViewModel ConvertToSearchHitViewModel(ChangeProposal document)
         {
+            var currentSection = document.CurrentSection();
+            
+            
             return new ChangeProposalSearchHitViewModel()
             {
                 Id = document.Id,
                 ChangeProposalNumber = document.DocumentNumber,
                 Title = document.Title,
-                Section = document.CurrentSection()!=null ? document.CurrentSection().Name : "-",
+                Section = currentSection != null ? currentSection.Name : "-",
                 DateSubmitted = document.GetLatestRevision().ApprovedDate,
                 SubmittingNation = document.Originator.Abbreviation,
                 MeetingSubmittedAtId = document.GetLatestRevision().Meeting.Id,
@@ -148,6 +151,15 @@ namespace Nato.Cms.App.Web.Controllers
                 .ThenByDescending(cp=> cp.ChangeProposalGroup!=null?cp.ChangeProposalGroup.Number:0)
                 .ThenBy(cp => cp.ConfigurationItem.CiOrder)
                 .ThenByDescending(cp => cp.Number);
+        }
+
+        /// <summary>
+        /// Returns properties that should be eager loaded as part of the search
+        /// </summary>
+        /// <returns></returns>
+        protected override string GetDocumentPropertiesToEagerLoad()
+        {
+            return "Movements,Revisions";
         }
     }
 }
