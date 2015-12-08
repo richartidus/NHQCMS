@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -49,6 +50,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
                 var slideMaster = presentationDocument.GetSingleSlideMaster();
 
                 slideMaster.GetShapeByName("Document Number").Descendants<Run>().Single().Text = new Text(m_unpublishedRevision.DocumentNumberForRevision);
+                slideMaster.GetShapeByName("Classification / Releasability").Descendants<Run>().First().Text = new Text(m_unpublishedRevision.Classification.Name);
+                slideMaster.GetShapeByName("Classification / Releasability").Descendants<Run>().Last().Text = new Text(m_unpublishedRevision.Releasability.DisplayName);
+                slideMaster.GetShapeByName("Document Date").Descendants<Run>().Single().Text = new Text(DateTime.Now.ToString("d"));
 
                 SetGroupLogo(slideMaster);
 
