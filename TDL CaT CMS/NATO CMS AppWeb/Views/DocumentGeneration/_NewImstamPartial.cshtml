@@ -2,7 +2,7 @@
 
 <div id="createDocument">
 
-    @using (Ajax.BeginForm("NewImstamDocument", "DocumentGeneration", new AjaxOptions() { UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }))
+    @using (Ajax.BeginForm("NewImstamDocument", "DocumentGeneration", new AjaxOptions() { OnBegin = "disableButton", UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }))
     {
         @Html.ValidationSummary(true, "New IMSTAM document could not be generated.", new { @class = "alert alert-danger" }, "strong")
 
@@ -38,7 +38,7 @@
 
         <div class="form-group">
             <div class="col-sm-offset-5 col-sm-7">
-                <button type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create IMSTAM Document</button>
+                <button id="createDocumentButton" type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create IMSTAM Document</button>
             </div>
         </div>
 
@@ -78,6 +78,10 @@
             onDocumentDetailsChange();
 
         });
+
+        function disableButton() {
+            $("#createDocumentButton").attr("disabled", "disabled").button("creating");
+        }
 
     </script>
 </div>
