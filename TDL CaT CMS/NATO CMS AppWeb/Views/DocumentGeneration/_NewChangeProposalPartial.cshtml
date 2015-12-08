@@ -5,7 +5,7 @@
 
 <div id="createDocument">
 
-    @using (Ajax.BeginForm("NewChangeProposal", "DocumentGeneration", new AjaxOptions() { UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }))
+    @using (Ajax.BeginForm("NewChangeProposal", "DocumentGeneration", new AjaxOptions() { OnBegin = "disableButton", UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }))
     {
         @Html.ValidationSummary(true, "Unable to create new change proposal.", new { @class = "alert alert-danger" }, "strong")
 
@@ -120,7 +120,7 @@
 
         <div class="form-group">
             <div class="col-sm-offset-5 col-sm-7">
-                <button type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create Change Proposal</button>
+                <button id="createDocumentButton" type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create Change Proposal</button>
             </div>
         </div>
     }
@@ -521,5 +521,10 @@
             assignEventHandlers();
             initDatepicker();
         });
+
+        function disableButton() {
+            $("#createDocumentButton").attr("disabled", "disabled").button("creating");
+        }
+
     </script>
 </div>
