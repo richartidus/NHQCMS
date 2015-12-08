@@ -106,7 +106,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             paragraph.ParagraphProperties.Justification = new Justification { Val = JustificationValues.Center };
             b.AppendChild<Bold>(new Bold());
             b.AppendChild<RunFonts>(new RunFonts { Ascii = "Arial" });
-            b.AppendChild<FontSize>(new FontSize { Val = "28" });
+            b.AppendChild<FontSize>(new FontSize { Val = "24" });
             paragraphRun.PrependChild<RunProperties>(b);
             return paragraph;
         }

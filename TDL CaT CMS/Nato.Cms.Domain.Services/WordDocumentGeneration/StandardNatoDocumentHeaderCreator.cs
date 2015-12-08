@@ -53,7 +53,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             Run secondLineRun = new Run();
             secondLineRun.RunProperties = new RunProperties();
             secondLineRun.RunProperties.AppendChild<RunFonts>(new RunFonts { Ascii = "Arial" });
-            secondLineRun.RunProperties.AppendChild<FontSize>(new FontSize { Val = "22" });
+            secondLineRun.RunProperties.AppendChild<FontSize>(new FontSize { Val = "24" });
             secondLineRun.AppendChild<Text>(new Text("Releasable to " + releasability));
             secondLineParagraph.AppendChild<Run>(secondLineRun);
             return secondLineParagraph;
@@ -72,7 +72,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             firstLineRun.RunProperties = new RunProperties();
             firstLineRun.RunProperties.AppendChild<Bold>(new Bold());
             firstLineRun.RunProperties.AppendChild<RunFonts>(new RunFonts { Ascii = "Arial" });
-            firstLineRun.RunProperties.AppendChild<FontSize>(new FontSize { Val = "28" });
+            firstLineRun.RunProperties.AppendChild<FontSize>(new FontSize { Val = "24" });
             firstLineRun.AppendChild<Text>(new Text("NATO UNCLASSIFIED"));
             firstLineParagraph.AppendChild<Run>(firstLineRun);
             return firstLineParagraph;
