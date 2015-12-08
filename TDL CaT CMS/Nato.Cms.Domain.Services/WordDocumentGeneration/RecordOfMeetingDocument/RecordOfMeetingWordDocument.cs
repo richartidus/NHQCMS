@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 using Nato.Cms.Models.Domain;
+using System.Collections.Generic;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument
 {
@@ -17,12 +18,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         private readonly IWordDocumentStyler m_styler;
         private readonly RecordOfMeetingDocumentBodyWriter m_documentBodyWriter;
 
-        public RecordOfMeetingWordDocument(UnitOfWork unitOfWork, Meeting meeting, string documentName, IWordDocumentStyler styler, RecordOfMeetingDocumentBodyWriter documentBodyWriter, WordprocessingDocumentFacade wordDocument) 
+        public RecordOfMeetingWordDocument(UnitOfWork unitOfWork, Meeting meeting, string documentName, IWordDocumentStyler styler, RecordOfMeetingDocumentBodyWriter documentBodyWriter, WordprocessingDocumentFacade wordDocument)
             : base(documentName, wordDocument)
         {
-            m_unitOfWork         = unitOfWork;
-            m_meeting            = meeting;
-            m_styler             = styler;
+            m_unitOfWork = unitOfWork;
+            m_meeting = meeting;
+            m_styler = styler;
             m_documentBodyWriter = documentBodyWriter;
         }
 
@@ -81,14 +82,47 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                         NATO HQ, Brussels, 18 – 20 February 2013
             */
 
-            const string C3BLine = @"CONSULTATION, COMMAND AND CONTROL BOARD (C3B)";
-            const string CisCapLine = @"COMMUNICATION AND INFORMATION SERVICES CAPABILITY PANEL (CIS CaP)";
-            string meetingLine = "{0} " + group.Name + " Meeting";
-            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(C3BLine));
-            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(CisCapLine));
+            var headerlines = GetHeaderIntroductionTextForGroup(group);
+            headerlines.Reverse();
+            foreach (var line in headerlines)
+                WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(line));
 
+            WordDocumentFacade.AppendParagraph(new Paragraph());
+
+            string meetingLine = "{0} " + group.Name + " Meeting";
             string meetingNumberWithSuperScript = NumberOrdinal.Ordinal(m_meeting.Number);
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(String.Format(meetingLine, meetingNumberWithSuperScript)));
+            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph("Record of the Meeting"));
+        }
+
+        /// <summary>
+        /// Gets the header introduction text
+        /// </summary>
+        /// <param name="group"></param>
+        /// <returns></returns>
+        private List<string> GetHeaderIntroductionTextForGroup(Group group, List<string> headerIntroductionLines = null)
+        {
+            if (headerIntroductionLines == null)
+            {
+                headerIntroductionLines = new List<string>();
+            }
+
+            //add group details to list
+            if (group.FullName != null)
+            {
+                headerIntroductionLines.Add(group.FullName);
+            }
+            else
+            {
+                headerIntroductionLines.Add(group.Name);
+            }
+
+            if (group.Parent != null)
+            {
+                return GetHeaderIntroductionTextForGroup(group.Parent, headerIntroductionLines);
+            }
+
+            return headerIntroductionLines;
         }
 
         private Paragraph FormatIntroductionTextParagraph(string agendaIntroductionLine)
