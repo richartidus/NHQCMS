@@ -1,5 +1,6 @@
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Models;
+using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Models.Domain;
 
@@ -66,7 +67,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             else if (m_documentModel is PresentationModel)
             {
                 var presentationModel = m_documentModel as PresentationModel;
-                templateCreator = new PresentationCreator(m_sharePointContext, m_unpublishedRevision);
+                templateCreator = new PresentationCreator(m_sharePointContext, m_unpublishedRevision, new GroupLogoFileSystemService(@"C:\Users\bnewman\Desktop\Repositories\TDL-CaT-CMS\TDL CaT CMS\NATO CMS AppWeb\Content\img\GroupLogos\"));
             }
             else
             {

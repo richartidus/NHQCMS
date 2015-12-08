@@ -8,6 +8,8 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Shape = DocumentFormat.OpenXml.Presentation.Shape;
+using Nato.Cms.Domain.Services.DocumentService.Extensions;
+using Nato.Cms.Domain.Services.GroupLogoService;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 {
@@ -18,10 +20,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
     {
         private Revision m_unpublishedRevision;
 
-        public PresentationCreator(ClientContext sharePointContext, Revision revision)
+        private IGroupLogoService m_groupLogoService;
+
+        public PresentationCreator(ClientContext sharePointContext, Revision revision, IGroupLogoService groupLogoService)
             : base(sharePointContext, PresentationContentType.CONTENT_TYPE_ID)
         {
             m_unpublishedRevision = revision;
+            m_groupLogoService = groupLogoService;
         }
 
         /// <summary>
