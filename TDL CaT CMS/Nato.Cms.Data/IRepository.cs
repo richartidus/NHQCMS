@@ -42,6 +42,17 @@ namespace Nato.Cms.Data
             bool includeArchived = false);
 
         /// <summary>
+        /// Retrieve entities from data store based on supplied conditions
+        /// </summary>
+        /// <param name="filter">Linq expression to filter results by</param>
+        /// <param name="includeProperties">Properties of the entity to eager load</param>
+        /// <returns>Entities matching criteria</returns>
+        IEnumerable<TEntity> Get(
+            Expression<Func<TEntity, bool>> filter,
+            string includeProperties,
+            bool includeArchived = false);
+
+        /// <summary>
         /// Returns the entity that matches the supplied Id
         /// </summary>
         /// <param name="id">Id of the entity</param>

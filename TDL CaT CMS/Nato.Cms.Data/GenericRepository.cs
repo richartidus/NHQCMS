@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Data.Entity;
 using System.Data.Entity.Core;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 using LinqKit;
@@ -92,7 +93,7 @@ namespace Nato.Cms.Data
         /// <param name="includeArchived">Whether to include archived or not</param>
         /// <returns>Entities matching criteria</returns>
         public virtual IEnumerable<TEntity> Get(
-            System.Linq.Expressions.Expression<Func<TEntity, bool>> filter,
+            Expression<Func<TEntity, bool>> filter,
             bool includeArchived = false)
         {
 
@@ -103,6 +104,36 @@ namespace Nato.Cms.Data
             {
                 query = query.Where(entity => entity.Archived == false);
             }
+            return query.ToList();
+        }
+
+        /// <summary>
+        /// Retrieve entities from data store based on supplied conditions
+        /// </summary>
+        /// <param name="filter">Linq expression to filter results by</param>
+        /// <param name="includeProperties">Properties of the entity to eager load</param>
+        /// <returns>Entities matching criteria</returns>
+        public virtual IEnumerable<TEntity> Get(
+            Expression<Func<TEntity, bool>> filter,
+            string includeProperties,
+            bool includeArchived = false)
+        {
+
+            IQueryable<TEntity> query = entities.AsQueryable();
+            query = query.AsExpandable().Where(filter);
+
+            if (!includeArchived)
+            {
+                query = query.Where(entity => entity.Archived == false);
+            }
+
+
+            foreach (var includeProperty in includeProperties.Split
+                (new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                query = query.Include(includeProperty);
+            }
+
             return query.ToList();
         }
 
