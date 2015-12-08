@@ -634,6 +634,7 @@ namespace Nato.Cms.App.Web.Controllers
                 result = GetNewDocumentPartial(new NewDocumentPartialViewRequest()
                 {
                     DocumentTypeId = GetRepository<ImsDocumentType>().GetImstamDocumentType().Id,
+                    GroupId = model.SourceSubstructureId
                 });
             }
 
@@ -674,6 +675,7 @@ namespace Nato.Cms.App.Web.Controllers
                 result = GetNewDocumentPartial(new NewDocumentPartialViewRequest()
                 {
                     DocumentTypeId = GetRepository<ImsDocumentType>().GetNhqc3sDocumentType().Id,
+                    GroupId = model.SourceSubstructureId
                 });
             }
 
@@ -934,6 +936,7 @@ namespace Nato.Cms.App.Web.Controllers
                 result = GetNewDocumentPartial(new NewDocumentPartialViewRequest()
                 {
                     DocumentTypeId = DetermineDocumentTypeIdFromEnum(model),
+                    GroupId = model.SourceSubstructureId
                 });
             }
 
