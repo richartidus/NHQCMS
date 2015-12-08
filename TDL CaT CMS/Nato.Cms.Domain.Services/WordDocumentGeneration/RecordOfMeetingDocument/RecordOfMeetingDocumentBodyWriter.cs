@@ -113,7 +113,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// </summary>
         private void WriteReferences(ReportAgendaItem agendaItem)
         {
-            var referenceHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("REFERENCE:");
+            var referenceHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("References:");
             m_wordDocument.AppendParagraph(referenceHeadingParagraph);
             foreach (var reference in agendaItem.ReportReferences.OrderBy(r => r.Order))
             {
@@ -130,7 +130,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// </summary>
         private void WriteActions(ReportAgendaItem agendaItem)
         {
-            var actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("ACTIONS:");
+            var actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Actions:");
             m_wordDocument.AppendParagraph(actionHeadingParagraph);
             foreach (var action in agendaItem.ReportActions.OrderBy(r => r.Order))
             {
