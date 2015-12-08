@@ -101,33 +101,22 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 
             if (m_meeting.Start.Month == m_meeting.End.Month)
             {
-                meetingDatesAndLocation = "(" +
-                     m_meeting.Start.Day +
-                    " – " +
-                    m_meeting.End.Day +
-                    " " +
-                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.Start.Month) +
-                    " " +
-                    m_meeting.Start.Year +
-                    ", " +
-                    m_meeting.Location +
-                    ")";
+                meetingDatesAndLocation = string.Format("({0:D2} - {1:D2} {2} {3}, {4})",
+                    m_meeting.Start.Day,
+                    m_meeting.End.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.Start.Month),
+                    m_meeting.Start.Year,
+                    m_meeting.Location);
             }
             else
             {
-                meetingDatesAndLocation = "(" +
-                    m_meeting.Start.Day +
-                    " " +
-                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.Start.Month) +
-                    " – " +
-                    m_meeting.End.Day +
-                    " " +
-                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.End.Month) +
-                    " " +
-                    m_meeting.Start.Year +
-                    ", " +
-                    m_meeting.Location +
-                    ")";
+                meetingDatesAndLocation = string.Format("({0:D2} {1} - {2:D2} {3} {4}, {5})",
+                    m_meeting.Start.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.Start.Month),
+                    m_meeting.End.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.End.Month),
+                    m_meeting.Start.Year,
+                    m_meeting.Location);
             }
 
             WordDocumentFacade.AppendParagraph(FormatSmallIntroductionTextParagraph(meetingDatesAndLocation));
