@@ -108,10 +108,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                        18 – 20 February 2013, NATO HQ, Brussels
             */
 
-            const string C3BLine = @"CONSULTATION, COMMAND AND CONTROL BOARD (C3B)";
-            const string CisCapLine = @"COMMUNICATION AND INFORMATION SERVICES CAPABILITY PANEL (CIS CaP)";
-            const string TdlCatLine = @"TACTICAL DATA LINK CAPABILITY TEAM (TDL CaT)";
-
             string meetingLine = "{0} " + group.Name + " Meeting";
             string meetingSubLine = "DRAFT Agenda";
             string meetingDatesAndLocation = default(string);
@@ -147,9 +143,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                     ")";
             }
 
-            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(C3BLine));
-            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(CisCapLine));
-            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(TdlCatLine));
+            var headerlines = GetHeaderIntroductionTextForGroup(group);
+            headerlines.Reverse();
+            foreach (var line in headerlines)
+                WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(line));
 
             WordDocumentFacade.AppendParagraph(new Paragraph());
 
@@ -161,6 +158,36 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
             WordDocumentFacade.AppendParagraph(FormatSmallIntroductionTextParagraph(meetingDatesAndLocation));
 
+        }
+
+        /// <summary>
+        /// Gets the header introduction text
+        /// </summary>
+        /// <param name="group"></param>
+        /// <returns></returns>
+        private List<string> GetHeaderIntroductionTextForGroup(Group group, List<string> headerIntroductionLines = null)
+        {
+            if (headerIntroductionLines == null)
+            {
+                headerIntroductionLines = new List<string>();
+            }
+
+            //add group details to list
+            if (group.FullName != null)
+            {
+                headerIntroductionLines.Add(group.FullName);
+            }
+            else
+            {
+                headerIntroductionLines.Add(group.Name);
+            }
+
+            if (group.Parent != null)
+            {
+                return GetHeaderIntroductionTextForGroup(group.Parent, headerIntroductionLines);
+            }
+
+            return headerIntroductionLines;
         }
 
         private Paragraph FormatIntroductionTextParagraph(string agendaIntroductionLine)

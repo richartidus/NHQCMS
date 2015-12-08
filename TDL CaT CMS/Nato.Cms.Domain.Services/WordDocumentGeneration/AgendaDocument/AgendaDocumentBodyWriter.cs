@@ -144,8 +144,6 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
                 m_wordDocument.AppendParagraph(P);
             //sort action items and references
 
-
-
             if (agendaItem.References.Any())
             {
                 WriteAgendaReference(agendaItem);
@@ -266,13 +264,6 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
             {
                 if (actionItem.AgendaItemId == agendaitem.Id)
                 {
-                    //List<Paragraph> meetingActionParagraph = m_actionItemWriter.WriteParagraph(actionItem);
-                    //foreach (Paragraph P in meetingActionParagraph)
-                    //{
-                    //    m_wordDocument.AppendParagraph(P);
-                    //}
-
-
                     var paragraph = default(Paragraph);
                     if (WithLinks)
                     {
@@ -282,27 +273,35 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
                         var fileUri = new Uri(string.Format("{0}#{1}", fileLocationRelativeToDocument, actionItem.Id), UriKind.RelativeOrAbsolute);
                         var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true, "rs" + actionItem.Id.ToString());
 
+                        var hyperlinkText = new Text(actionItem.Meeting.Group.Name + " Action Item " + actionItem.IntroducedAtMeeting.Number + "/" + actionItem.ActionItem.ActionItemNumber);
+                        var actionHyperlinkRun = new Run();
+                        var actionHyperlinkRunProperties = new RunProperties();
+                        var runFont = new RunFonts() { Ascii = "Arial", HighAnsi = "Arial" };
+                        var text = hyperlinkText;
+                        var color = new Color() { Val = "242990" };
+
+                        actionHyperlinkRunProperties.Append(runFont);
+                        actionHyperlinkRunProperties.Append(color);
+                        actionHyperlinkRunProperties.Append(text);
+
+                        actionHyperlinkRun.Append(actionHyperlinkRunProperties);
+
+                        var actionItemLink = new Hyperlink(actionHyperlinkRun)
+                        {
+                            Id = hlRelationship.Id,
+                        };
+
+
+                        var noteTheStatusOf = new Run(new Text("Note the status of ") { Space = SpaceProcessingModeValues.Preserve });
+
                         paragraph = new Paragraph
                         (
-                            new Hyperlink(
-                                new Run(new Text(
-                                    "Note the status of " +
-                                    actionItem.Meeting.Group.Name +
-                                    " Action Item " +
-                                    actionItem.IntroducedAtMeeting.Number +
-                                    "/" +
-                                    actionItem.ActionItem.ActionItemNumber
-                                    )))
-                                {
-                                    Id = hlRelationship.Id
-                                }
+                            noteTheStatusOf,
+                            actionItemLink
                         );
 
                         paragraph.ParagraphProperties = new ParagraphProperties();
-
                         paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.ExistingAgendaItemStyleId };
-
-
                     }
                     else
                     {

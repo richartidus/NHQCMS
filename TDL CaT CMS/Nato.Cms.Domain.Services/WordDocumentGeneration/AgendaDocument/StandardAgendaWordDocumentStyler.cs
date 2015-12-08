@@ -196,7 +196,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Style CreateMeetingActionStyle()
         {
             Style meetingActionStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.ActionItemLevelIndex, AgendaDocumentStyleInformation.ExistingAgendaItemStyleId, "Meeting Action Style", "Arial", "22", 1.25, 0.1, 0.1);
-            meetingActionStyle.StyleRunProperties.Color = new Color { Val = "242990" };
+            meetingActionStyle.StyleRunProperties.Color = new Color { Val = "000000" };
             return meetingActionStyle;
         }
 
