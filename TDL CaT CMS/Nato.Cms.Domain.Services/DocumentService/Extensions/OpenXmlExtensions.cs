@@ -58,25 +58,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <summary>
         /// Gets a Shape by the Shape's name.
         /// </summary>
-        /// <param name="shapeTree">The ShapeTree to find the shape in.</param>
+        /// <param name="slideMaster">The SlideMaster to find the shape in.</param>
         /// <param name="shapeName">The name of the shape to find.</param>
         /// <returns>The requested shape.</returns>
         /// <exception cref="InvalidOperationException">Thrown if the shape cannot be found or if more than one instance exists.</exception>
-        public static Presentation.Shape GetShapeByName(this Presentation.ShapeTree shapeTree, string shapeName)
+        public static Presentation.Shape GetShapeByName(this Presentation.SlideMaster slideMaster, string shapeName)
         {
-            return shapeTree.Elements<Presentation.Shape>().Single(shape =>
+            return slideMaster.Descendants<Presentation.Shape>().Single(shape =>
                 shape.NonVisualShapeProperties.NonVisualDrawingProperties.Name == shapeName);
-        }
-
-        /// <summary>
-        /// Gets the ShapeTree in the SlideMaster.
-        /// </summary>
-        /// <param name="slideMaster">The SlideMaster to get the ShapeTree from.</param>
-        /// <returns>ShapeTree for the slide.</returns>
-        public static Presentation.ShapeTree GetShapeTree(this Presentation.SlideMaster slideMaster)
-        {
-            return slideMaster.GetFirstChild<Presentation.CommonSlideData>()
-                .GetFirstChild<Presentation.ShapeTree>();
         }
 
         /// <summary>

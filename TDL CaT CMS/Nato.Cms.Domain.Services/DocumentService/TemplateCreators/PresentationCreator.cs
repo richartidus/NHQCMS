@@ -80,8 +80,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             var groupSubmittedTo = m_unpublishedRevision.Document.SubmittedTo();
             var logoStream = m_groupLogoService.GetGroupLogoStream(groupSubmittedTo);
 
-            var shapeTree = presentation.PresentationPart.SlideMasterParts.Single().SlideMaster.GetShapeTree();
-            var groupLogoShape = shapeTree.GetShapeByName(GROUP_LOGO_SHAPE_NAME);
+            var slideMaster = presentation.PresentationPart.SlideMasterParts.Single().SlideMaster;
+            var groupLogoShape = slideMaster.GetShapeByName(GROUP_LOGO_SHAPE_NAME);
 
             groupLogoShape.FillUsingImage(presentation.PresentationPart.SlideMasterParts.Single(), logoStream);
         }
