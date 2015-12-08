@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
 using Nato.Cms.Models.Domain;
+using System;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument
 {
@@ -54,6 +55,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             {
                 WriteSectionWithSubContent(section);
             }
+
+            m_wordDocument.SetDocumentPageProperties();
+            m_wordDocument.SetDocumentPageMargins(Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)), Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)));
         }
 
         /// <summary>
