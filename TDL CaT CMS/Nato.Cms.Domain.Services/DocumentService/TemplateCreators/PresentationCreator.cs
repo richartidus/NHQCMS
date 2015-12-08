@@ -74,11 +74,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <param name="presentation">The PresentationDocument to update the logo of.</param>
         private void SetGroupLogo(PresentationDocument presentation)
         {
+            //The name of the shape that contains the Group Logo.
+            const string GROUP_LOGO_SHAPE_NAME = "Group Logo";
+
             var groupSubmittedTo = m_unpublishedRevision.Document.SubmittedTo();
             var logoStream = m_groupLogoService.GetGroupLogoStream(groupSubmittedTo);
 
             var shapeTree = presentation.PresentationPart.SlideMasterParts.Single().SlideMaster.GetShapeTree();
-            var groupLogoShape = shapeTree.GetShapeByName("Group Logo");
+            var groupLogoShape = shapeTree.GetShapeByName(GROUP_LOGO_SHAPE_NAME);
 
             groupLogoShape.FillUsingImage(presentation.PresentationPart.SlideMasterParts.Single(), logoStream);
         }
