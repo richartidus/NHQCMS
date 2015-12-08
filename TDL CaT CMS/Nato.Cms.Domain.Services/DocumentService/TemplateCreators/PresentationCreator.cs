@@ -4,12 +4,14 @@ using System.Linq;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Presentation;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Shape = DocumentFormat.OpenXml.Presentation.Shape;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Domain.Services.GroupLogoService;
+using Text = DocumentFormat.OpenXml.Drawing.Text;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 {
@@ -44,20 +46,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
                 //var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
                 //metadataSync.Sync();
 
-                var allShapes = new List<Shape>();
-                var allDocumentNumberPlaceholders = new List<Shape>();
-                foreach (var slidePart in presentationDocument.PresentationPart.SlideMasterParts)
-                {
-                    allShapes.AddRange(slidePart.SlideMaster.Descendants<Shape>());
-                    allDocumentNumberPlaceholders.AddRange(allShapes.Where(shpe => shpe.NonVisualShapeProperties.NonVisualDrawingProperties.Name == "Document Number"));
-                }
+                var slideMaster = presentationDocument.GetSingleSlideMaster();
 
-                foreach (var documentNumberPlaceholder in allDocumentNumberPlaceholders)
-                {
-                    documentNumberPlaceholder.Descendants<Run>().Single().Text = new Text(m_unpublishedRevision.DocumentNumberForRevision);
-                }
+                slideMaster.GetShapeByName("Document Number").Descendants<Run>().Single().Text = new Text(m_unpublishedRevision.DocumentNumberForRevision);
 
-                SetGroupLogo(presentationDocument);
+                SetGroupLogo(slideMaster);
 
                 presentationDocument.ChangeDocumentType(PresentationDocumentType.Presentation);
                 presentationDocument.PresentationPart.Presentation.Save();
@@ -71,8 +64,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <summary>
         /// Sets the group logo on the slide master.
         /// </summary>
-        /// <param name="presentation">The PresentationDocument to update the logo of.</param>
-        private void SetGroupLogo(PresentationDocument presentation)
+        /// <param name="slideMaster">The master slide to update the logo of.</param>
+        private void SetGroupLogo(SlideMaster slideMaster)
         {
             //The name of the shape that contains the Group Logo.
             const string GROUP_LOGO_SHAPE_NAME = "Group Logo";
@@ -80,10 +73,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             var groupSubmittedTo = m_unpublishedRevision.Document.SubmittedTo();
             var logoStream = m_groupLogoService.GetGroupLogoStream(groupSubmittedTo);
 
-            var slideMaster = presentation.PresentationPart.SlideMasterParts.Single().SlideMaster;
             var groupLogoShape = slideMaster.GetShapeByName(GROUP_LOGO_SHAPE_NAME);
 
-            groupLogoShape.FillUsingImage(presentation.PresentationPart.SlideMasterParts.Single(), logoStream);
+            groupLogoShape.FillUsingImage(slideMaster.SlideMasterPart, logoStream);
         }
     }
 }

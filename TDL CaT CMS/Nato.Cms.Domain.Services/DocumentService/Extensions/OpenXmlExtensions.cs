@@ -56,6 +56,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         }
 
         /// <summary>
+        /// Gets the slide master of a presentation containing only one slide master.
+        /// </summary>
+        /// <param name="presentationDocument">The presentation to get the slide master of.</param>
+        /// <returns>The slide master.</returns>
+        /// <exception cref="InvalidOperationException">Thrown if a slide master does not exist or if more than one slide master exists.</exception>
+        public static Presentation.SlideMaster GetSingleSlideMaster(this PresentationDocument presentationDocument)
+        {
+            return presentationDocument.PresentationPart.SlideMasterParts.Single().SlideMaster;
+        }
+
+        /// <summary>
         /// Gets a Shape by the Shape's name.
         /// </summary>
         /// <param name="slideMaster">The SlideMaster to find the shape in.</param>
