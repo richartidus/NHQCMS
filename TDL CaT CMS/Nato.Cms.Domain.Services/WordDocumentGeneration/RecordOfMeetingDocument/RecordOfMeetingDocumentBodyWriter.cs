@@ -98,13 +98,20 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                 WriteReferences(agendaItem);
             }
 
+
+            var meetingActionItems =
+                m_unitOfWork.GetRepository<MeetingActionItem>().Get(m => m.ReportAgendaItem.Id == agendaItem.Id);
+
+            if (meetingActionItems.Any() || agendaItem.ReportActions.Any())
+            {
+                var actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Actions:");
+                m_wordDocument.AppendParagraph(actionHeadingParagraph);
+            }
+
             if (agendaItem.ReportActions.Any())
             {
                 WriteActions(agendaItem);
             }
-
-            var meetingActionItems =
-                m_unitOfWork.GetRepository<MeetingActionItem>().Get(m => m.ReportAgendaItem.Id == agendaItem.Id);
 
             if (meetingActionItems.Any())
             {
@@ -134,8 +141,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// </summary>
         private void WriteActions(ReportAgendaItem agendaItem)
         {
-            var actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Actions:");
-            m_wordDocument.AppendParagraph(actionHeadingParagraph);
             foreach (var action in agendaItem.ReportActions.OrderBy(r => r.Order))
             {
                 var paragraphs = m_actionWriter.WriteParagraph(action);
