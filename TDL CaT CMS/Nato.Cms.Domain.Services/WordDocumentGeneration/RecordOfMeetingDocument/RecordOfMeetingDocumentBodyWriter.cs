@@ -95,6 +95,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 
             if (agendaItem.ReportReferences.Any())
             {
+                var actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("References:");
+                m_wordDocument.AppendParagraph(actionHeadingParagraph);
                 WriteReferences(agendaItem);
             }
 
@@ -124,8 +126,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// </summary>
         private void WriteReferences(ReportAgendaItem agendaItem)
         {
-            var referenceHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("References:");
-            m_wordDocument.AppendParagraph(referenceHeadingParagraph);
             foreach (var reference in agendaItem.ReportReferences.OrderBy(r => r.Order))
             {
                 var paragraphs = m_referenceWriter.WriteParagraph(reference);
