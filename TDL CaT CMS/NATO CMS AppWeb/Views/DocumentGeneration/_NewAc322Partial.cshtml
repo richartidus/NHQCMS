@@ -8,8 +8,6 @@
 
         @Html.AntiForgeryToken()
 
-        @Html.HiddenFor(model => model.SourceSubstructureId)
-
         <div class="form-group">
             @Html.LabelFor(model => model.Year, new { @class = "col-sm-5 control-label" })
             <div class="col-sm-7">
