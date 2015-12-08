@@ -141,7 +141,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var wordDoc = GetDocumentFromSharepoint(reference.Revision);
-                    string agendaLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.ReferenceDirectory, reference.Revision.File.Name);
+                    string agendaLocationInZip = string.Format(@"{0}\{1}", MeetingZipDirectoryStructure.ReferenceDirectory, reference.Revision.File.FullFileName);
                     zipFile.AddFile(wordDoc, agendaLocationInZip);
                 }
                 catch (RevisionFileNotFoundException ex)
@@ -183,7 +183,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (document.IsClosed)
             {
                 var meeting = GetRepository<Meeting>().Get(meetingId);
-                var wordDocument = AgendaDocumentFactory.CreateRecordOfMeetingWordDocument(meeting, unitOfWork);
+                var wordDocument = AgendaDocumentFactory.CreateRecordOfMeetingWordDocument(meeting, unitOfWork, true);
                 string reportLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_Record, wordDocument.DocumentName);
                 zipFile.AddFile(wordDocument.GetStream(), reportLocationInZip);
             }
