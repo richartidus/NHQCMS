@@ -18,12 +18,23 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 
         private WordprocessingDocumentFacade m_wordDocument = default(WordprocessingDocumentFacade);
 
+        /// <summary>
+        /// Constructor used to pass a reference to the word document (for adding hyper-link id's too) and for determining
+        /// whether the Record of Meeting is being created using the "download zip folder" option or not
+        /// </summary>
+        /// <param name="wordDocument"></param>
+        /// <param name="withLinks"></param>
         public StandardRecordOfMeetingReferenceWriter(WordprocessingDocumentFacade wordDocument, bool withLinks = false)
         {
             m_WithLinks = withLinks;
             m_wordDocument = wordDocument;
         }
 
+        /// <summary>
+        /// Creates a <see cref="Paragraph"/> based on the report reference given
+        /// </summary>
+        /// <param name="reportReference"></param>
+        /// <returns></returns>
         public List<Paragraph> WriteParagraph(ReportReference reportReference)
         {
             m_reportReference = reportReference;
@@ -40,7 +51,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             return returnValue;
         }
 
-
+        /// <summary>
+        /// Create a paragraph for a reference (for the Record of Meeting)
+        /// </summary>
+        /// <param name="referenceIsDeleted">If true, Paragraph will have the <see cref="Strike"/> run property applied</param>
+        /// <param name="referenceWasAddedAtCurrentMeeting">If true, Paragraph will have the <see cref="Bold"/> run property applied</param>
+        /// <returns>Fully formatted paragraph</returns>
         private Paragraph CreateParagraph(bool referenceIsDeleted, bool referenceWasAddedAtCurrentMeeting)
         {
             var returnValue = default(Paragraph);
