@@ -277,11 +277,13 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
                         var actionHyperlinkRun = new Run();
                         var actionHyperlinkRunProperties = new RunProperties();
                         var runFont = new RunFonts() { Ascii = "Arial", HighAnsi = "Arial" };
+                        var bold = new Bold();
                         var text = hyperlinkText;
                         var color = new Color() { Val = "242990" };
 
                         actionHyperlinkRunProperties.Append(runFont);
                         actionHyperlinkRunProperties.Append(color);
+                        actionHyperlinkRunProperties.Append(bold);
                         actionHyperlinkRunProperties.Append(text);
 
                         actionHyperlinkRun.Append(actionHyperlinkRunProperties);
