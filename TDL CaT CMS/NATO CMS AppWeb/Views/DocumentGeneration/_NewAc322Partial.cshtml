@@ -1,122 +1,126 @@
 @model Nato.Cms.App.Web.Models.NewDocument.NewAc322DocumentViewModel
 
-@using (Html.BeginForm("NewAc322Document", "DocumentGeneration", FormMethod.Post, new {@class = "form-horizontal", id = "new-ac322-form"}))
-{
-    @Html.ValidationSummary(true, "New AC322 document could not be generated.", new {@class = "alert alert-danger"}, "strong")
+<div id="createDocument">
 
-    @Html.AntiForgeryToken()
+    @using (Ajax.BeginForm("NewAc322Document", "DocumentGeneration", new AjaxOptions() { UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }))
+    {
+        @Html.ValidationSummary(true, "New AC322 document could not be generated.", new { @class = "alert alert-danger" }, "strong")
 
-    @Html.HiddenFor(model => model.SourceSubstructureId)
+        @Html.AntiForgeryToken()
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.Year, new {@class = "col-sm-5 control-label"})
-        <div class="col-sm-7">
-            @Html.DropDownListFor(model => model.Year, Model.ValidYears, new {@class = "form-control"})
-            @Html.ValidationMessageFor(model => model.Year)
+        @Html.HiddenFor(model => model.SourceSubstructureId)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Year, new { @class = "col-sm-5 control-label" })
+            <div class="col-sm-7">
+                @Html.DropDownListFor(model => model.Year, Model.ValidYears, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Year)
+            </div>
         </div>
-    </div>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.SubType, new {@class = "col-sm-5 control-label"})
-        <div class="col-sm-7">
-            @Html.DropDownListFor(model => model.SubType, Model.SubTypes, new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.SubType)
+        <div class="form-group">
+            @Html.LabelFor(model => model.SubType, new { @class = "col-sm-5 control-label" })
+            <div class="col-sm-7">
+                @Html.DropDownListFor(model => model.SubType, Model.SubTypes, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.SubType)
+            </div>
         </div>
-    </div>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.CommunityId, new {@class = "col-sm-5 control-label"})
-        <div class="col-sm-7">
-            @Html.DropDownListFor(model => model.CommunityId, Model.Communities, new {@class = "form-control"})
-            @Html.ValidationMessageFor(model => model.CommunityId)
+        <div class="form-group">
+            @Html.LabelFor(model => model.CommunityId, new { @class = "col-sm-5 control-label" })
+            <div class="col-sm-7">
+                @Html.DropDownListFor(model => model.CommunityId, Model.Communities, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.CommunityId)
+            </div>
         </div>
-    </div>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.TargetSubstructureId, new {@class = "col-sm-5 control-label"})
-        <div class="col-sm-7">
-            @Html.DropDownListFor(model => model.TargetSubstructureId, Model.TargetSubstructures, new {@class = "form-control"})
-            @Html.ValidationMessageFor(model => model.TargetSubstructureId)
+        <div class="form-group">
+            @Html.LabelFor(model => model.TargetSubstructureId, new { @class = "col-sm-5 control-label" })
+            <div class="col-sm-7">
+                @Html.DropDownListFor(model => model.TargetSubstructureId, Model.TargetSubstructures, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.TargetSubstructureId)
+            </div>
         </div>
-    </div>
 
-    Html.RenderPartial("_ImsCommonPropertiesMetadata", Model);
-    
-    <div class="form-group">
-        @Html.LabelFor(model => model.ImsHeaderLogoId, new { @class = "col-sm-5 control-label" })
-        <div class="col-sm-7">
-            @Html.DropDownListFor(model => model.ImsHeaderLogoId, Model.ImsHeaderLogos, string.Empty, new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.ImsHeaderLogoId)
+        Html.RenderPartial("_ImsCommonPropertiesMetadata", Model);
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.ImsHeaderLogoId, new { @class = "col-sm-5 control-label" })
+            <div class="col-sm-7">
+                @Html.DropDownListFor(model => model.ImsHeaderLogoId, Model.ImsHeaderLogos, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.ImsHeaderLogoId)
+            </div>
         </div>
-    </div>
-    <div class="form-group">
-        <label class="col-sm-5 control-label">Document Number</label>
-        <div class="col-sm-7">
-            <p class="form-control-static">
-                <span id="DocumentNumber"></span>
-            </p>
+        <div class="form-group">
+            <label class="col-sm-5 control-label">Document Number</label>
+            <div class="col-sm-7">
+                <p class="form-control-static">
+                    <span id="DocumentNumber"></span>
+                </p>
+            </div>
         </div>
-    </div>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.CreateTemplate, new { @class = "col-sm-5 control-label" })
-        <div class="col-sm-7">
-            <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, true) Use Template</label>
-            <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, false) Upload Document</label>
-            @Html.ValidationMessageFor(model => model.CreateTemplate)
+        <div class="form-group">
+            @Html.LabelFor(model => model.CreateTemplate, new { @class = "col-sm-5 control-label" })
+            <div class="col-sm-7">
+                <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, true) Use Template</label>
+                <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, false) Upload Document</label>
+                @Html.ValidationMessageFor(model => model.CreateTemplate)
+            </div>
         </div>
-    </div>
 
-    <div class="form-group">
-        <div class="col-sm-offset-5 col-sm-7">
-            <button type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create AC/322 Document</button>
+        <div class="form-group">
+            <div class="col-sm-offset-5 col-sm-7">
+                <button type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create AC/322 Document</button>
+            </div>
         </div>
-    </div>
-}
-
-<script type="text/javascript">
-
-    function onDocumentDetailsChange() {
-        ///<summary>Sets the document number displayed if the populated fields allow it</summary>
-        if ($("#@Html.IdFor(model=>model.SubType)").val() === "") {
-            $("#DocumentNumber").empty();
-            return;
-        }
-
-        var jsonData = {
-            Year: $("#@Html.IdFor(model=>model.Year)").val(),
-            CaveatId: $("#@Html.IdFor(model=>model.CommunityId)").val(),
-            TargetSubStructureId: $("#@Html.IdFor(model=>model.TargetSubstructureId)").val(),
-            Type: $("#@Html.IdFor(model=>model.SubType)").val()
-        };
-
-
-        $.ajax("@Url.Action("GetNewAc322Number", "DocumentGeneration")",
-        {
-            data: JSON.stringify(jsonData),
-            contentType: "application/json",
-            method: "POST"
-        }
-            )
-            .done(function (response) {
-                if (response.Success === true) {
-                    $("#DocumentNumber").text(response.Values);
-                } else {
-                    $("#DocumentNumber").empty();
-                }
-
-            });
-
     }
 
-    $(document).ready(function () {
-        /// <summary>Initialise the page once the DOM is ready.</summary>
-      
-        $("#@Html.IdFor(model=>model.Year)").change(onDocumentDetailsChange);
-        $("#@Html.IdFor(model=>model.SubType)").change(onDocumentDetailsChange);
-        $("#@Html.IdFor(model=>model.CommunityId)").change(onDocumentDetailsChange);
-        $("#@Html.IdFor(model=>model.TargetSubstructureId)").change(onDocumentDetailsChange);
+    <script type="text/javascript">
 
-    });
+        function onDocumentDetailsChange() {
+            ///<summary>Sets the document number displayed if the populated fields allow it</summary>
+            if ($("#@Html.IdFor(model => model.SubType)").val() === "") {
+                $("#DocumentNumber").empty();
+                return;
+            }
 
-</script>
+            var jsonData = {
+                Year: $("#@Html.IdFor(model => model.Year)").val(),
+                CaveatId: $("#@Html.IdFor(model => model.CommunityId)").val(),
+                TargetSubStructureId: $("#@Html.IdFor(model => model.TargetSubstructureId)").val(),
+                Type: $("#@Html.IdFor(model => model.SubType)").val()
+            };
+
+
+            $.ajax("@Url.Action("GetNewAc322Number", "DocumentGeneration")",
+                    {
+                        data: JSON.stringify(jsonData),
+                        contentType: "application/json",
+                        method: "POST"
+                    }
+                )
+                .done(function (response) {
+                    if (response.Success === true) {
+                        $("#DocumentNumber").text(response.Values);
+                    } else {
+                        $("#DocumentNumber").empty();
+                    }
+
+                });
+
+        }
+
+        $(document).ready(function () {
+            /// <summary>Initialise the page once the DOM is ready.</summary>
+
+            $("#@Html.IdFor(model => model.Year)").change(onDocumentDetailsChange);
+            $("#@Html.IdFor(model => model.SubType)").change(onDocumentDetailsChange);
+            $("#@Html.IdFor(model => model.CommunityId)").change(onDocumentDetailsChange);
+            $("#@Html.IdFor(model => model.TargetSubstructureId)").change(onDocumentDetailsChange);
+
+        });
+
+    </script>
+
+</div>
