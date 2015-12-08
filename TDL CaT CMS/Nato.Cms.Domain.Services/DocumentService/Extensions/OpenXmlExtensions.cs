@@ -99,10 +99,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         {
             var imageMimeType = default(string);
 
+            var oldStreamPosition = imageStream.Position;
+            imageStream.Position = 0;
+
             using (var image = Image.FromStream(imageStream))
             {
                 imageMimeType = image.GetMimeType();
             }
+
+            imageStream.Position = oldStreamPosition;
 
             return imageMimeType;
         }
