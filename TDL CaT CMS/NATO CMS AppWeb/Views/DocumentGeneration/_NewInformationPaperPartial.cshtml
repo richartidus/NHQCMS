@@ -2,7 +2,7 @@
 
 <div id="createDocument">
 
-    @using (Ajax.BeginForm("NewInformationPaper", "DocumentGeneration", new AjaxOptions() { UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith}))
+    @using (Ajax.BeginForm("NewInformationPaper", "DocumentGeneration", new AjaxOptions() { OnBegin = "disableButton", UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }))
     {
         @Html.ValidationSummary(true, "Unable to create new information paper.", new { @class = "alert alert-danger" }, "strong")
 
@@ -61,7 +61,7 @@
 
         <div class="form-group">
             <div class="col-sm-offset-5 col-sm-7">
-                <button type="submit" class="btn btn-primary"> Create Information Paper</button>
+                <button id="createDocumentButton" type="submit" class="btn btn-primary"> Create Information Paper</button>
             </div>
         </div>
     }
@@ -131,5 +131,10 @@
             updateDocumentNumber();
             $(titleInput).focus();
         });
+
+        function disableButton() {
+            $("#createDocumentButton").attr("disabled", "disabled").button("creating");
+        }
+
     </script>
 </div>
