@@ -114,33 +114,22 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
             if (m_Agenda.Meeting.Start.Month == m_Agenda.Meeting.End.Month)
             {
-                meetingDatesAndLocation = "(" +
-                     m_Agenda.Meeting.Start.Day +
-                    " – " +
-                    m_Agenda.Meeting.End.Day +
-                    " " +
-                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_Agenda.Meeting.Start.Month) +
-                    " " +
-                    m_Agenda.Meeting.Start.Year +
-                    ", " +
-                    m_Agenda.Meeting.Location +
-                    ")";
+                meetingDatesAndLocation = string.Format("({0:D2} - {1:D2} {2} {3}, {4})",
+                    m_Agenda.Meeting.Start.Day,
+                    m_Agenda.Meeting.End.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_Agenda.Meeting.Start.Month),
+                    m_Agenda.Meeting.Start.Year,
+                    m_Agenda.Meeting.Location);
             }
             else
             {
-                meetingDatesAndLocation = "(" +
-                    m_Agenda.Meeting.Start.Day +
-                    " " +
-                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_Agenda.Meeting.Start.Month) +
-                    " – " +
-                    m_Agenda.Meeting.End.Day +
-                    " " +
-                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_Agenda.Meeting.End.Month) +
-                    " " +
-                    m_Agenda.Meeting.Start.Year +
-                    ", " +
-                    m_Agenda.Meeting.Location +
-                    ")";
+                meetingDatesAndLocation = string.Format("({0:D2} {1} - {2:D2} {3} {4}, {5})",
+                    m_Agenda.Meeting.Start.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_Agenda.Meeting.Start.Month),
+                    m_Agenda.Meeting.End.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_Agenda.Meeting.End.Month),
+                    m_Agenda.Meeting.Start.Year,
+                    m_Agenda.Meeting.Location);
             }
 
             var headerlines = GetHeaderIntroductionTextForGroup(group);
@@ -223,7 +212,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             paragraph.ParagraphProperties = new ParagraphProperties();
             paragraph.ParagraphProperties.Justification = new Justification { Val = JustificationValues.Center };
             b.AppendChild<RunFonts>(new RunFonts { Ascii = "Arial" });
-            b.AppendChild<FontSize>(new FontSize { Val = "20" });
+            b.AppendChild<FontSize>(new FontSize { Val = "24" });
             paragraphRun.PrependChild<RunProperties>(b);
             return paragraph;
         }
