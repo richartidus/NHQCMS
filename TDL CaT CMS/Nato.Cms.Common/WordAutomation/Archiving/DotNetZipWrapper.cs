@@ -79,7 +79,15 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
         public void AddFile(Stream stream, string fileDestination)
         {
             stream.Position = 0;
-            m_ZipFile.AddEntry(fileDestination, stream);
+            try
+            {
+                m_ZipFile.AddEntry(fileDestination, stream);
+            }
+            catch (ArgumentException)
+            {
+                // If we get here, then the item has already been added. No need to add again.
+                // This does not need to be dealt with any further
+            }
         }
 
         /// <summary>
