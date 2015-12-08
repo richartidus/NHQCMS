@@ -11,15 +11,15 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
     public class DataLinkImplementationViewModel
     {
        public int Id { get; set; }
-
+       public Guid Reference { get; set; }
        [Required]
        [DisplayName("Start Year")]
-       [Range(1949, 9999, ErrorMessage = "Start Year must be between 1949 and 9999")]
+       [Range(1900, 9999, ErrorMessage = "Start Year must be between 1900 and 9999")]
        public int StartDate { get; set; }
 
        [Required]
        [DisplayName("End Year")]
-       [Range(1949, 9999, ErrorMessage = "End Year must be between 1949 and 9999")]
+       [Range(1900, 9999, ErrorMessage = "End Year must be between 1900 and 9999")]
        public int EndDate { get; set; }
        public int PlatformID { get; set; }
        public int PriorityID { get; set; }

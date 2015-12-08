@@ -2,7 +2,7 @@
 @model PlatformDetailsViewModel 
 @using (Html.BeginForm("Edit", "Platform", FormMethod.Post, new { @class = "form-horizontal", @id="PlatformForm" }))
 {
-    @Html.AntiForgeryToken();
+    @Html.AntiForgeryToken()
     <div class="row">
         <div class="col-md-6">
             <div class="form-group">
@@ -24,8 +24,6 @@
         </div>
         <div class="col-md-6">
             <div class="form-group">
-            
-        
                 @Html.LabelFor(m => m.ServiceID, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
                     @Html.DropDownListFor(model => model.ServiceID, Model.Services, new { @class = "form-control" })
@@ -42,7 +40,6 @@
         </div>
         <div class="col-md-9">
             <div class="form-group">
-    
                 @Html.LabelFor(m => m.RoleID, new { @class = "col-sm-2 control-label" })
                 <div class="col-sm-9">
                     @Html.DropDownListFor(model => model.RoleID, Model.Roles, new { @class = "form-control" })
@@ -62,7 +59,6 @@
                 @Html.LabelFor(m => m.RetirementYear, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
                     @Html.TextBoxFor(m => m.RetirementYear, new { @class = "form-control", @id = "RetirementYear" })
-      
                 </div>
             </div>
         </div>
@@ -75,148 +71,187 @@
             </div>
         </div>
          </div>
-    <div id="DataLinks">
-    @Html.EditorFor(m => m.DataLinks)
-        </div>
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.DataLinks, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-
-                @{
-                    var dataLinksList = Model.DataLinks.Select(m => new SelectListItem()
-                   {
-                   Text = m.DataLinkName,
-                   Value = m.DataLinkID.ToString()
-                   });
-                   }
-                    @Html.ListBox("Data Links",dataLinksList, new { @class = "form-control input-lg", id = "lstDataLinks"})
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.Priority, new {@class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    <input id="Priority" class="form-control" type="text" readonly="readonly"/>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.StartDate, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    <input id="StartYear" class="form-control" type="text" readonly="readonly" />
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.EndDate, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    <input id="EndYear" class="form-control" type="text" readonly="readonly" />
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <span style="margin-left:5%">
-                    @Model.FeedbackMessage
-                </span>
-               
-            </div>
-        </div>
-        <div class="col-md-7 col-sm-7">
-            @Html.ValidationSummary()
-        </div>
+    <div id="DataLinksSection">
+   @{Html.RenderPartial("~/NTDLIP/Views/Platform/_EditDataLinks.cshtml", Model);}
     </div>
-    
     <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-8">
             <div class="form-group">
-                <div class="col-md-8">
-                    @Html.ActionLink("Add Link", "AddLink", new {@platformId = Model.ID}, new {@class="btn btn-primary"})
-                    <input type="button" class="btn btn-primary" onclick="EditLink()" id="editLink" value="Edit" />
-                    <input type="button" class="btn btn-primary" onclick="SavePlatform()" id="save" value="Save" />
+                <div class="col-md-6">
+                    <input type="button" class="btn btn-primary"  id="saveLink" value="Save Link"/>
+                    <input type="button" class="btn btn-primary"  id="addLink" value="Add Link" />
+                    <input type="button" class="btn btn-primary"  id="removeLink" value="Remove Link" />
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <div class="col-md-12">
+                    <input type="button" class="btn btn-primary" id="deletePlatformPrompt" value="Delete Platform" />
+                    <input type="button" class="btn btn-primary" id="savePlatform" value="Save Platform" />
                 </div>
             </div>
         </div>
     </div>
- 
 }
 
 
 <script type="text/javascript">
 
     var editLink = '@Url.Action("EditLink","Platform")';
-
     $(function()
     {
-        selectFirstDataLinkOption();
-    });
+        SetupEventHandlers();
+        UnselectListBox();
+        $(document).on("change", "#lstDataLinks", function () {
+            PopulateDataLink(this.value);
+        });
 
-    function selectFirstDataLinkOption()
-    {
-        var sel = document.getElementById('lstDataLinks');
-        if(sel.length > 0)
+        $(document).on("click", "#lstDataLinks", function()
         {
-            sel.selectedIndex = 0;
-            PopulateDataLink(sel.options[0].value);
-        }
-    }
+            SelectListBox();
+        })
 
-    $('#add').click(function()
-    {
-        $.ajax({
-            url: '@Url.Action("NewLinkImplementation", "DataLink")',
-            datatype: 'json',
-            type: 'POST',
-            success: function(returnData){
-                $('#DataLinkBody').html(returnData);
-                $('#DataLinkModal').modal('show');
-            },
+        $(document).on("click", "#availableDataLinks", function () {
+            UnselectListBox();
+            ClearControls();
         });
     });
 
-    function EditLink()
+    function SelectListBox()
     {
-        var selectedLinkId = $('#lstDataLinks option:selected').val();
-        var platformId = @Model.ID
-        editLink = editLink + '?linkId=' + selectedLinkId + '&platformId='+platformId;
-        if(selectedLinkId)
+        $("#addLink").hide();
+        if ($("#lstDataLinks option").size() !== 0) {
+            $("#saveLink").show();
+            $("#removeLink").show();
+        }
+        else
         {
-            window.location.href = editLink;
+            $("#saveLink").hide();
+            $("#removeLink").hide();
         }
     }
 
-    function SavePlatform()
+    ///Unselect the list box, hiding the save and remove links
+    function UnselectListBox()
     {
-        var form = $('#PlatformForm').serialize();
-        $.ajax({
-            url: '@Url.Action("Edit", "Platform")',
-            datatype: 'json',
-            type: "POST",
-            data : form,
-            success: function(postData) {
-                $('#platformDetailsBody').html(postData);
+        $("#addLink").show();
+        $("#saveLink").hide();
+        $("#removeLink").hide();
+        $("#lstDataLinks").find("option").attr("selected", false);
+    }
+
+    function SetupEventHandlers() {
+        $("#deletePlatformPrompt").click(function () {
+            $("#platformModal").modal('hide');
+            $("#confirmDeleteModal").modal('show');
+        })
+
+        $("#closeConfirmModal, #noConfirm").click(function () {
+            $("#platformModal").modal('show');
+            $("#confirmDeleteModal").modal('hide');
+        })
+
+        $("#confirmDelete").click(function()
+        {
+            $.ajax({
+                url: '@Url.Action("Delete", "Platform")',
+                datatype: 'json',
+                type: "POST",
+                data: $("#PlatformForm").serialize(),
+                success: function()
+                {
+                    location.reload();
+                }
+            })
+        })
+
+        $("#addLink").click(function () {
+            if ($("#Priority").val() != "")
+            {
+                $.ajax({
+                    url: '@Url.Action("AddLink", "Platform")',
+                    datatype: 'json',
+                    type: "POST",
+                    data: $("#PlatformForm").serialize(),
+                    success: function (postdata) {
+                        $("#DataLinksSection").html(postdata);
+                    },
+                    error: function () { alert("Failed!") }
+                }
+                );
             }
-        
         });
+
+
+        $("#removeLink").click(function () {
+            var dataLinkRef = $("#lstDataLinks option:selected").val();
+            $.ajax({
+                url: '@Url.Action("DeleteLink", "Platform")',
+                datatype: 'json',
+                type: "POST",
+                data: $("#PlatformForm").serialize() + '&dataLinkToRemove=' + dataLinkRef,
+                success: function (postdata) {
+                    $("#DataLinksSection").html(postdata);
+                    ClearControls();
+                    UnselectListBox();
+                },
+                error: function () { }
+            });
+        });
+
+
+        $("#saveLink").click(function () {
+            if ($("#Priority").val() != "") {
+                var selectedLink = $("#lstDataLinks option:selected").val();
+                var form = $('#PlatformForm').serialize() + '&linkId=' + selectedLink;
+                $.ajax(
+                    {
+                        url: '@Url.Action("SaveLink", "Platform")',
+                        datatype: 'json',
+                        type: "POST",
+                        data: form,
+                        success: function (postData) {
+                            $("#DataLinksSection").html(postdata);
+                        }
+                    })
+            }
+        });
+
+        $("#savePlatform").click(function () {
+            var form = $('#PlatformForm').serialize();
+            $.ajax({
+                url: '@Url.Action("Edit", "Platform")',
+                datatype: 'json',
+                type: "POST",
+                data: form,
+                success: function (postData) {
+                    $('#platformDetailsBody').html(postData);
+                }
+
+            });
+        });
+    };
+
+    function ClearControls()
+    {
+        $("#Priority").val("")
+        $("#StartYear").val("");
+        $("#EndYear").val("");
     }
 
+    function PopulateDataLink() {
 
-    function PopulateDataLink(dataLinkId) {
-
+        var selectedLink = $("#lstDataLinks option:selected").val();
         $.ajax({
             url: '@Url.Action("GetModelDataLink", "Platform")',
             datatype: 'json',
-            type: "GET",
-            data: { dataLinkId: dataLinkId, platformId: @Model.ID },
+            type: "POST",
+            data: $('#PlatformForm').serialize() + '&dataLinkRef=' + selectedLink,
             success: function (postdata) {
                 PopulateDataLinkFields(postdata);
             },
-            error: function () { alert("Failed!") }
+            error: function (error) { }
         });
 
     };
@@ -227,13 +262,6 @@
         $('#StartYear').val(data['StartYear']);
         $('#EndYear').val(data['EndYear']);
     }
-
-    $(document).on("change","#lstDataLinks",function()
-    {
-        PopulateDataLink(this.value);
-    }
-    );
-
 </script>
 
 
