@@ -226,11 +226,11 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 
                     if (reference.ItemWasAddedAtMeeting(m_meeting))
                     {
-                        paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.NewAgendaReferenceStyleId };
+                        paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.NewAgendaReferenceStyleLinkId };
                     }
                     else
                     {
-                        paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.AgendaReferenceStyleId };
+                        paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.AgendaReferenceStyleLinkId };
                     }
 
                 }

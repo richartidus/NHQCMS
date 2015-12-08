@@ -34,6 +34,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             wordDocument.AppendStyle(CreateBoldStrikeMeetingActionStyle());
             wordDocument.AppendStyle(CreateStrikeMeetingActionStyle());
             wordDocument.AppendStyle(IndentedNationStyle());
+            wordDocument.AppendStyle(CreateNewAgendaReferenceStyle());
+            wordDocument.AppendStyle(CreateAgendaReferenceStyleLink());
         }
 
 
@@ -131,6 +133,38 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         {
             Style newReferenceStyle = new Style();
 
+            newReferenceStyle.StyleId = AgendaDocumentStyleInformation.NewAgendaReferenceStyleLinkId;
+            newReferenceStyle.StyleName = new StyleName { Val = "New Agenda Reference Style" };
+            newReferenceStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.AgendaReferenceStyleId };
+
+            //add bold property
+            newReferenceStyle.StyleRunProperties = new StyleRunProperties();
+            newReferenceStyle.StyleRunProperties.Color = new Color { Val = "242990" };
+            newReferenceStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
+            return newReferenceStyle;
+        }
+
+        /// <summary>
+        /// References added during the meeting period should appear bold this style should be applied to those instead of the normal agenda reference style.
+        /// </summary>
+        /// <returns></returns>
+        private Style CreateAgendaReferenceStyleLink()
+        {
+            Style newReferenceStyle = new Style();
+
+            newReferenceStyle.StyleId = AgendaDocumentStyleInformation.AgendaReferenceStyleLinkId;
+            newReferenceStyle.StyleName = new StyleName { Val = "New Agenda Reference Style" };
+            newReferenceStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.AgendaReferenceStyleId };
+            newReferenceStyle.StyleRunProperties = new StyleRunProperties();
+            newReferenceStyle.StyleRunProperties.Color = new Color { Val = "242990" };
+
+            return newReferenceStyle;
+        }
+
+        private Style NewAgendaReferenceStyleLink()
+        {
+            Style newReferenceStyle = new Style();
+
             newReferenceStyle.StyleId = AgendaDocumentStyleInformation.NewAgendaReferenceStyleId;
             newReferenceStyle.StyleName = new StyleName { Val = "New Agenda Reference Style" };
             newReferenceStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.AgendaReferenceStyleId };
@@ -184,7 +218,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Style CreateBaseAgendaReferenceStyle(string referenceStyleID, string referenceStyleName)
         {
             Style referenceBaseStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.ReferenceLevelIndex, referenceStyleID, referenceStyleName, "Arial", "22", 1.25, 0.1, 0.1);
-            referenceBaseStyle.StyleRunProperties.Color = new Color { Val = "242990" };
+            referenceBaseStyle.StyleRunProperties.Color = new Color { Val = "000000" };
             referenceBaseStyle.StyleRunProperties.AppendChild<Italic>(new Italic());
             return referenceBaseStyle;
         }
