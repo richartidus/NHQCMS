@@ -627,7 +627,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 //create the document and create redirect action
-                result = RedirectToAction("Document", "Documents", new { id = newDocument.Id });
+                result = PartialView("_RedirectToDocumentPartial", newDocument.Id);
             }
             else
             {
@@ -638,7 +638,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
-
         }
 
         /// <summary>
