@@ -57,6 +57,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
                     documentNumberPlaceholder.Descendants<Run>().Single().Text = new Text(m_unpublishedRevision.DocumentNumberForRevision);
                 }
 
+                SetGroupLogo(presentationDocument);
+
                 presentationDocument.ChangeDocumentType(PresentationDocumentType.Presentation);
                 presentationDocument.PresentationPart.Presentation.Save();
                 presentationDocument.Close();
@@ -64,6 +66,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 
             templateStream.Position = 0;
             return templateStream;
+        }
+
+        /// <summary>
+        /// Sets the group logo on the slide master.
+        /// </summary>
+        /// <param name="presentation">The PresentationDocument to update the logo of.</param>
+        private void SetGroupLogo(PresentationDocument presentation)
+        {
+            var groupSubmittedTo = m_unpublishedRevision.Document.SubmittedTo();
+            var logoStream = m_groupLogoService.GetGroupLogoStream(groupSubmittedTo);
+
+            var shapeTree = presentation.PresentationPart.SlideMasterParts.Single().SlideMaster.GetShapeTree();
+            var groupLogoShape = shapeTree.GetShapeByName("Group Logo");
+
+            groupLogoShape.FillUsingImage(presentation.PresentationPart.SlideMasterParts.Single(), logoStream);
         }
     }
 }
