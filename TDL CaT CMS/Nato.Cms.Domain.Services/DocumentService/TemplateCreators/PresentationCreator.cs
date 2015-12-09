@@ -21,10 +21,22 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
     /// </summary>
     class PresentationCreator : TemplateCreatorBase
     {
-        private Revision m_unpublishedRevision;
+        /// <summary>
+        /// The unpublished revision the template will be created for.
+        /// </summary>
+        private readonly Revision m_unpublishedRevision;
 
-        private IGroupLogoService m_groupLogoService;
+        /// <summary>
+        /// Service to use when working with group logos.
+        /// </summary>
+        private readonly IGroupLogoService m_groupLogoService;
 
+        /// <summary>
+        /// Creates a new Presentation creator for a presentation document.
+        /// </summary>
+        /// <param name="sharePointContext">Context to use when communicating with SharePoint.</param>
+        /// <param name="revision">The revision to create a template for.</param>
+        /// <param name="groupLogoService">Service to use when accessing group logos.</param>
         public PresentationCreator(ClientContext sharePointContext, Revision revision, IGroupLogoService groupLogoService)
             : base(sharePointContext, PresentationContentType.CONTENT_TYPE_ID)
         {
