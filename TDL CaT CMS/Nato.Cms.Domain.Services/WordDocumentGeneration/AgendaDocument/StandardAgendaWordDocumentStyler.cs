@@ -132,14 +132,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
             StyleParagraphProperties styleParagraphProperties1 = new StyleParagraphProperties();
             Indentation indentation1 = new Indentation() { Start = "720" };
-            ContextualSpacing contextualSpacing1 = new ContextualSpacing {  };
 
             styleParagraphProperties1.Append(indentation1);
-            styleParagraphProperties1.Append(contextualSpacing1);
 
             styleParagraphProperties1.NumberingProperties = new NumberingProperties();
-            styleParagraphProperties1.NumberingProperties.NumberingLevelReference = new NumberingLevelReference() { Val = 1 };
-            styleParagraphProperties1.NumberingProperties.NumberingId = new NumberingId() { Val = 3,  };
+            styleParagraphProperties1.NumberingProperties.NumberingLevelReference = new NumberingLevelReference() { Val = 4 };
+            styleParagraphProperties1.NumberingProperties.NumberingId = new NumberingId() { Val = 4 };
            
             style5.Append(styleParagraphProperties1);
 

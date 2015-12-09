@@ -8,6 +8,8 @@
 
 <hr />
 
+@{int freeTextCounter = 0;}
+
 @if (Model != null)
 {
     <h1 class="text-center">
@@ -44,9 +46,20 @@
             </h2>
             if (sectionHeader.FreeText != null || sectionHeader.FreeText != string.Empty)
             {
-                <i>
-                    @sectionHeader.FreeText
-                </i>
+
+                foreach (var paragraph in sectionHeader.FreeText.Split(new string[] { "\n" }, StringSplitOptions.None))
+                {
+                    if (!string.IsNullOrWhiteSpace(paragraph))
+                    {
+                        freeTextCounter = freeTextCounter + 1;
+                        <p>
+                            <i>(@freeTextCounter) @sectionHeader.FreeText</i>
+                        </p>
+                    }
+
+                }
+
+
             }
 
             foreach (var agendaItem in sectionHeader.ReportAgendaItems.OrderBy(a => a.Position))
@@ -68,9 +81,19 @@
                 </h3>
                 if (!string.IsNullOrEmpty(agendaItem.FreeText))
                 {
-                    <i>
-                        @agendaItem.FreeText
-                    </i>
+
+                    foreach (var paragraph in agendaItem.FreeText.Split(new string[] { "\n" }, StringSplitOptions.None))
+                    {
+                        if (!string.IsNullOrWhiteSpace(paragraph))
+                        {
+                            freeTextCounter = freeTextCounter + 1;
+                            <p>
+                                <i>(@freeTextCounter) @sectionHeader.FreeText</i>
+                            </p>
+                        }
+
+                    }
+
                 }
 
                 <h4>
@@ -113,9 +136,19 @@
                             @if (!string.IsNullOrEmpty(reference.FreeText))
                             {
                                 <br />
-                                <i>
-                                    @reference.FreeText
-                                </i>
+
+                                foreach (var paragraph in reference.FreeText.Split(new string[] { "\n" }, StringSplitOptions.None))
+                                {
+                                    if (!string.IsNullOrWhiteSpace(paragraph))
+                                    {
+                                        freeTextCounter = freeTextCounter + 1;
+                                        <p>
+                                            <i>(@freeTextCounter) @sectionHeader.FreeText</i>
+                                        </p>
+                                    }
+
+                                }
+
                             }
                         </li>
                     }
@@ -161,9 +194,19 @@
                             @if (!string.IsNullOrEmpty(reportAction.FreeText))
                             {
                                 <br />
-                                <i>
-                                    @reportAction.FreeText
-                                </i>
+
+                                foreach (var paragraph in reportAction.FreeText.Split(new string[] { "\n" }, StringSplitOptions.None))
+                                {
+                                    if (!string.IsNullOrWhiteSpace(paragraph))
+                                    {
+                                        freeTextCounter = freeTextCounter + 1;
+                                        <p>
+                                            <i>(@freeTextCounter) @sectionHeader.FreeText</i>
+                                        </p>
+                                    }
+
+                                }
+
                             }
                         </li>
                     }
@@ -227,7 +270,7 @@
 
 
 <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
         var url = window.location.href;
         var hash = url.substring(url.indexOf("#") + 1);
         document.getElementById(hash).scrollIntoView(true);
