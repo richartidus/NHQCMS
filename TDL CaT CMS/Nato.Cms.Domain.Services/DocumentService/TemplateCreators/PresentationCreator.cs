@@ -11,6 +11,7 @@ using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Text = DocumentFormat.OpenXml.Drawing.Text;
+using User = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 {
@@ -30,16 +31,23 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         private readonly IGroupLogoService m_groupLogoService;
 
         /// <summary>
+        /// The user creating the presentation template.
+        /// </summary>
+        private readonly User m_creatingUser;
+
+        /// <summary>
         /// Creates a new Presentation creator for a presentation document.
         /// </summary>
         /// <param name="sharePointContext">Context to use when communicating with SharePoint.</param>
         /// <param name="revision">The revision to create a template for.</param>
         /// <param name="groupLogoService">Service to use when accessing group logos.</param>
-        public PresentationCreator(ClientContext sharePointContext, Revision revision, IGroupLogoService groupLogoService)
+        /// <param name="creatingUser">User creating the template.</param>
+        public PresentationCreator(ClientContext sharePointContext, Revision revision, IGroupLogoService groupLogoService, User creatingUser)
             : base(sharePointContext, PresentationContentType.CONTENT_TYPE_ID)
         {
             m_unpublishedRevision = revision;
             m_groupLogoService = groupLogoService;
+            m_creatingUser = creatingUser;
         }
 
         /// <summary>

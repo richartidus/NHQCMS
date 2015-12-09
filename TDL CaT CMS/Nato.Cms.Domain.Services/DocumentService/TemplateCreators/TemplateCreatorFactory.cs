@@ -82,7 +82,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             }
             else if (m_documentModel is PresentationModel)
             {
-                templateCreator = new PresentationCreator(m_sharePointContext, m_unpublishedRevision, m_groupLogoService);
+                templateCreator = new PresentationCreator(m_sharePointContext, m_unpublishedRevision, m_groupLogoService, m_documentModel.Author);
             }
             else
             {
