@@ -177,7 +177,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
         {
             var returnValue = default(Paragraph);
 
-            var fileLocationRelativeToDocument = string.Format(@"../../{0}/{1}", MeetingZipDirectoryStructure.AgendaDirectory_Record, NumberOrdinal.Ordinal(actionItem.IntroducedAtMeeting.Number) + " " + actionItem.Meeting.Group.Name + " " + "Meeting Agenda.docx");
+            var fileLocationRelativeToDocument = string.Format(@"../../{0}/{1}", MeetingZipDirectoryStructure.AgendaDirectory_Record, NumberOrdinal.Ordinal(actionItem.Meeting.Number) + " " + actionItem.Meeting.Group.Name + " " + "Meeting Agenda.docx");
 
             var fileUri = new Uri(string.Format("{0}#{1}", fileLocationRelativeToDocument, actionItem.Id), UriKind.RelativeOrAbsolute);
             var hlRelationship = m_Document.AddHyperLinkRelationshipToDocument(fileUri, true, "rs" + actionItem.Id.ToString());
