@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using DocumentFormat.OpenXml;
@@ -9,7 +8,6 @@ using DocumentFormat.OpenXml.Presentation;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
-using Shape = DocumentFormat.OpenXml.Presentation.Shape;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Text = DocumentFormat.OpenXml.Drawing.Text;
