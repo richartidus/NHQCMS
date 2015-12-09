@@ -75,8 +75,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         {
             const string TITLE_SHAPE_NAME = "Document Title";
 
+            var titleRun = new Run(new Text(m_unpublishedRevision.Document.Title));
             titleSlide.GetShapeByName(TITLE_SHAPE_NAME)
-                .Descendants<Paragraph>().Single().InsertAt(new Run(new Text(m_unpublishedRevision.Document.Title)), 0);
+                .Descendants<Paragraph>().Single().InsertAt(titleRun, 0);
         }
 
         /// <summary>
