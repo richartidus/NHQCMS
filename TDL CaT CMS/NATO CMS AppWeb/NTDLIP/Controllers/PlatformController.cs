@@ -704,20 +704,20 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             using (var writer = new StreamWriter(stream))
             {
                 var csv = new CsvWriter(writer);
-
-                var requiredPlatformData = platforms.Select(platform =>
+                var index = 1;
+                var requiredPlatformData = platforms.OrderBy(platform => platform.Owner.Name).Select(platform =>
                         new
                         {
+                            Num = index++,
                             Nation = platform.Owner.Name,
                             Service = platform.Service.Name,
                             Platform = platform.Name,
                             Version = platform.Version,
-                            RetirementYear = platform.RetirementDate!=null?platform.RetirementDate.Value.Year.ToString(): "",
+                            RetirementYear = platform.RetirementDate != null ? platform.RetirementDate.Value.Year.ToString() : "",
                             SourceReleaseYear = platform.SourceReleaseDate.Year,
                             Comment = platform.Comment,
-
                         }
-                    ).OrderBy(platform=>platform.Nation);
+                    ).OrderBy(platform => platform.Num);
 
                 csv.WriteRecords(requiredPlatformData);
             }
