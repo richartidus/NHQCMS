@@ -69,13 +69,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <summary>
         /// Gets a Shape by the Shape's name.
         /// </summary>
-        /// <param name="slideMaster">The SlideMaster to find the shape in.</param>
+        /// <param name="slide">The slide to find the shape in.</param>
         /// <param name="shapeName">The name of the shape to find.</param>
         /// <returns>The requested shape.</returns>
         /// <exception cref="InvalidOperationException">Thrown if the shape cannot be found or if more than one instance exists.</exception>
-        public static Presentation.Shape GetShapeByName(this Presentation.SlideMaster slideMaster, string shapeName)
+        public static Presentation.Shape GetShapeByName(this OpenXmlPartRootElement slide, string shapeName)
         {
-            return slideMaster.Descendants<Presentation.Shape>().Single(shape =>
+            return slide.Descendants<Presentation.Shape>().Single(shape =>
                 shape.NonVisualShapeProperties.NonVisualDrawingProperties.Name == shapeName);
         }
 
