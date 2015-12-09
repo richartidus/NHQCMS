@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.DocumentService.TemplateCreators;
+using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
@@ -47,6 +48,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly IImsHeaderLogoService m_imsHeaderLogoService;
 
         /// <summary>
+        /// Service to use when working with group logos.
+        /// </summary>
+        private readonly IGroupLogoService m_groupLogoService;
+
+        /// <summary>
         /// Logger used by the service
         /// </summary>
         private readonly ILogger m_logger;
@@ -57,12 +63,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="unitOfWork">Data store this service will use</param>
         /// <param name="notificationService">Notification service this service will use</param>
         /// <param name="logger">Logger this service will use</param>
-        public DocumentsService(UnitOfWork unitOfWork, INotificationService notificationService, ILogger logger, IImsHeaderLogoService imsHeaderLogoService)
+        /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
+        /// <param name="groupLogoService">Service to use when working with group logos.</param>
+        public DocumentsService(UnitOfWork unitOfWork, INotificationService notificationService, ILogger logger, IImsHeaderLogoService imsHeaderLogoService, IGroupLogoService groupLogoService)
         {
             m_collaborationMailSender = new CollaborationMailSender(notificationService);
             m_unitOfWork = unitOfWork;
             m_logger = logger;
             m_imsHeaderLogoService = imsHeaderLogoService;
+            m_groupLogoService = groupLogoService;
         }
 
         /// <summary>
@@ -182,7 +191,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var file = new File(revision.DocumentNumberForRevision, fileType, m_documentModel.Author);
             revision.AttachFile(file);
 
-            var templateCreatorFactory = new TemplateCreatorFactory(sharePointContext, contentTypeId, newDocumentDetails, revision, m_imsHeaderLogoService);
+            var templateCreatorFactory = new TemplateCreatorFactory(sharePointContext, contentTypeId, newDocumentDetails, revision, m_imsHeaderLogoService, m_groupLogoService);
             var paperCreator = templateCreatorFactory.GetTemplateCreatorForDocumentType();
 
             GetRepository<Paper>().Save(paper);

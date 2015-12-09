@@ -26,9 +26,20 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// </summary>
         private readonly DocumentModel m_documentModel;
 
+        /// <summary>
+        /// The revision to create a template for.
+        /// </summary>
         private readonly Revision m_unpublishedRevision;
 
+        /// <summary>
+        /// Service to use when working with IMS header logos.
+        /// </summary>
         private readonly IImsHeaderLogoService m_imsHeaderLogoService;
+
+        /// <summary>
+        /// Service to use when working with group logos.
+        /// </summary>
+        private readonly IGroupLogoService m_groupLogoService;
 
         /// <summary>
         /// Creates a new TemplateCreator factory using the passed objects.
@@ -36,14 +47,19 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <param name="sharePointContext">Context the returned template creator will use to access SharePoint.</param>
         /// <param name="contentTypeId">The SharePoint ID of the content type the document will have.</param>
         /// <param name="documentModel">The document model to create an OpenXML template for.</param>
-        public TemplateCreatorFactory(
-            ClientContext sharePointContext, string contentTypeId, DocumentModel documentModel, Revision unpublishedRevision, IImsHeaderLogoService imsHeaderLogoService)
+        /// <param name="unpublishedRevision">Revision to create a template of.</param>
+        /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
+        /// <param name="groupLogoService">Service to use when working with group logos.</param>
+        public TemplateCreatorFactory(ClientContext sharePointContext, string contentTypeId,
+            DocumentModel documentModel, Revision unpublishedRevision,
+            IImsHeaderLogoService imsHeaderLogoService, IGroupLogoService groupLogoService)
         {
             m_sharePointContext = sharePointContext;
             m_contentTypeId = contentTypeId;
             m_documentModel = documentModel;
             m_unpublishedRevision = unpublishedRevision;
             m_imsHeaderLogoService = imsHeaderLogoService;
+            m_groupLogoService = groupLogoService;
         }
 
         /// <summary>
@@ -66,8 +82,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             }
             else if (m_documentModel is PresentationModel)
             {
-                var presentationModel = m_documentModel as PresentationModel;
-                templateCreator = new PresentationCreator(m_sharePointContext, m_unpublishedRevision, new GroupLogoFileSystemService(@"C:\Users\bnewman\Desktop\Repositories\TDL-CaT-CMS\TDL CaT CMS\NATO CMS AppWeb\Content\img\GroupLogos\"));
+                templateCreator = new PresentationCreator(m_sharePointContext, m_unpublishedRevision, m_groupLogoService);
             }
             else
             {

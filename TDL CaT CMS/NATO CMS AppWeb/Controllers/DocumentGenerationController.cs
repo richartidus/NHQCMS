@@ -17,6 +17,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Models;
+using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
@@ -49,13 +50,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="profileService">Service to use for accessing ASP.NET Profile information.</param>
         /// <param name="logger">Logger to write event messages to.</param>
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
+        /// <param name="groupLogoService">Service to use when working with group logos.</param>
         public DocumentGenerationController(ILogger logger, UnitOfWork unitOfWork,
             INotificationService notificationService, IMembershipService membershipService,
-            IProfileService profileService, IImsHeaderLogoService imsHeaderLogoService)
+            IProfileService profileService, IImsHeaderLogoService imsHeaderLogoService, IGroupLogoService groupLogoService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
             m_imsHeaderLogoService = imsHeaderLogoService;
-            m_documentsService = new DocumentsService(unitOfWork, notificationService, logger, m_imsHeaderLogoService);
+            m_documentsService = new DocumentsService(unitOfWork, notificationService, logger, m_imsHeaderLogoService, groupLogoService);
         }
 
         /// <summary>
