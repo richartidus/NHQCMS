@@ -116,6 +116,7 @@ namespace Nato.Cms.Data
         public virtual IEnumerable<TEntity> Get(
             Expression<Func<TEntity, bool>> filter,
             string includeProperties,
+            bool noTracking =false,
             bool includeArchived = false)
         {
 
@@ -127,11 +128,15 @@ namespace Nato.Cms.Data
                 query = query.Where(entity => entity.Archived == false);
             }
 
-
             foreach (var includeProperty in includeProperties.Split
                 (new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
             {
                 query = query.Include(includeProperty);
+            }
+
+            if (noTracking)
+            {
+                query.AsNoTracking();
             }
 
             return query.ToList();

@@ -50,6 +50,7 @@ namespace Nato.Cms.Data
         IEnumerable<TEntity> Get(
             Expression<Func<TEntity, bool>> filter,
             string includeProperties,
+            bool noTracking = false,
             bool includeArchived = false);
 
         /// <summary>
