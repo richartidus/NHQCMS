@@ -638,27 +638,40 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [TdlCatGroupSideBar()]
         public ActionResult Index(SearchBarViewModel model)
         {
+            var actionResult = default(ActionResult);
+
+            if (model.Submit == "Search")
+            {
+                actionResult = ReturnSearchAction(model);
+            }
+            else
+            {
+                actionResult = ReturnCsvExport(model);
+            }
+
+            return actionResult;
+        }
+
+        /// <summary>
+        /// Prepares the action result to be a view with the platforms returned by the search criteria
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        private ActionResult ReturnSearchAction(SearchBarViewModel model)
+        {
             MainViewModel mainModel = CreateMainViewModel(model);
-
-
             var platforms = PlatformsMatchingSearchCriteria(model);
-
             mainModel.TableModels = ConvertDomainModelsToIndexViewModels(platforms);
 
             return View("../../NTDLIP/Views/Platform/Index", mainModel);
         }
 
         /// <summary>
-        /// Returns action
+        /// Prepates the action result to be a csv with the platforms returned by the search criteria
         /// </summary>
         /// <param name="model"></param>
-        /// <param name="groupId"></param>
         /// <returns></returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [RequireTdlCatPermission(Permission.NtdlipViewExport)]
-        [TdlCatGroupSideBar()]
-        public ActionResult Export(SearchBarViewModel model)
+        private ActionResult ReturnCsvExport(SearchBarViewModel model)
         {
             var platforms = PlatformsMatchingSearchCriteria(model);
 
