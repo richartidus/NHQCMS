@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Filters;
@@ -19,6 +21,7 @@ using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.App.Web.Models;
 using System.Web.SessionState;
+using CsvHelper;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
@@ -624,7 +627,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Returns action 
+        /// Returns action
         /// </summary>
         /// <param name="model"></param>
         /// <param name="groupId"></param>
@@ -633,7 +636,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [ValidateAntiForgeryToken]
         [RequireTdlCatPermission(Permission.NtdlipViewExport)]
         [TdlCatGroupSideBar()]
-        public ActionResult Index(SearchBarViewModel model, int groupId)
+        public ActionResult Index(SearchBarViewModel model)
         {
             MainViewModel mainModel = CreateMainViewModel(model);
 
@@ -643,6 +646,83 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             mainModel.TableModels = ConvertDomainModelsToIndexViewModels(platforms);
 
             return View("../../NTDLIP/Views/Platform/Index", mainModel);
+        }
+
+        /// <summary>
+        /// Returns action
+        /// </summary>
+        /// <param name="model"></param>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireTdlCatPermission(Permission.NtdlipViewExport)]
+        [TdlCatGroupSideBar()]
+        public ActionResult Export(SearchBarViewModel model)
+        {
+            var platforms = PlatformsMatchingSearchCriteria(model);
+
+            return GetCsvFileResultForPlatforms(platforms);
+        }
+
+        /// <summary>
+        /// Prepares the controllers response for returning a csv file of the provided platforms
+        /// </summary>
+        /// <param name="platforms"></param>
+        /// <returns></returns>
+        private FileContentResult GetCsvFileResultForPlatforms(IEnumerable<Platform> platforms)
+        {
+            var filedata = GetPlatformCsvByteData(platforms);
+            AppendContentDispositionToHttpResponse();
+            const string contentType = "text/csv";
+            return File(filedata, contentType); ;
+        }
+
+        /// <summary>
+        /// Returns a CSV of provided platforms as byte data
+        /// </summary>
+        /// <param name="platforms"></param>
+        /// <returns></returns>
+        private byte[] GetPlatformCsvByteData(IEnumerable<Platform> platforms)
+        {
+            using (var stream = new MemoryStream())
+            {
+                WritePlatformCsvToStream(platforms, stream);
+                var filedata = stream.ToArray();
+
+                return filedata;
+            }
+        }
+
+        /// <summary>
+        /// Writes the platforms to the provided stream
+        /// </summary>
+        /// <param name="platforms">Platforms to write to CSV</param>
+        /// <param name="stream">Stream to write CSV to</param>
+        private static void WritePlatformCsvToStream(IEnumerable<Platform> platforms, Stream stream)
+        {
+            using (var writer = new StreamWriter(stream))
+            {
+                var csv = new CsvWriter(writer);
+                csv.WriteRecords(platforms);
+            }
+        }
+
+        /// <summary>
+        /// Appends the content disposition of the CSV file to the http response
+        /// </summary>
+        private void AppendContentDispositionToHttpResponse()
+        {
+            var timeStamp = DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
+            string filename = string.Format("{0} NTDLIP Data Export.csv", timeStamp);
+
+            var contentDisposition = new System.Net.Mime.ContentDisposition
+            {
+                FileName = filename,
+                Inline = true,
+            };
+
+            Response.AppendHeader("Content-Disposition", contentDisposition.ToString());
         }
 
 

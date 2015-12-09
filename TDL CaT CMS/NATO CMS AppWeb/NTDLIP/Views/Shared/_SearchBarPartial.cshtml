@@ -5,11 +5,13 @@
     .col-md-2 select {
         max-width: 100%;
     }
+
     .col-md-2 {
         border: solid black 1px;
         border-left: none;
         margin-left: -10px;
     }
+
     hr {
         border-color: black;
         margin-left: -17px;
@@ -19,56 +21,58 @@
 </style>
 <div class="col-md-2">
     <h3>Query</h3>
-    @using (Html.BeginForm("Index", "Platform", new {groupId = 3}))
+    @using (Html.BeginForm("Index", "Platform"))
     {
         @Html.AntiForgeryToken()
         <div class="form-horizontal">
             <div class="form-group">
                 <strong>Nation</strong>
-                <br/>
+                <br />
                 @Html.DropDownListFor(m => m.NationId, Model.Nations, string.Empty)
             </div>
             <div class="form-group">
                 <strong>Data Link</strong>
-                <br/>
-                @Html.DropDownListFor(m => m.DataLinkId, Model.DataLinks,string.Empty )
+                <br />
+                @Html.DropDownListFor(m => m.DataLinkId, Model.DataLinks, string.Empty)
             </div>
-            <hr/>
+            <hr />
             <div class="form-group">
                 <strong>Source Release</strong>
-                <br/>
+                <br />
                 From (YYYY/MM/DD)
-                <br/>
-                @Html.TextBoxFor(m => m.SourceReleaseFrom, "{0:yyyy/mm/dd}", new {@class = "datepicker"})
-                <br/>
+                <br />
+                @Html.TextBoxFor(m => m.SourceReleaseFrom, "{0:yyyy/mm/dd}", new { @class = "datepicker" })
+                <br />
                 To (YYYY/MM/DD)
-                <br/>
-                @Html.TextBoxFor(m => m.SourceReleaseTo, "{0:yyyy/mm/dd}", new {@class = "datepicker"})
+                <br />
+                @Html.TextBoxFor(m => m.SourceReleaseTo, "{0:yyyy/mm/dd}", new { @class = "datepicker" })
             </div>
-            <hr/>
+            <hr />
             <div class="form-group">
                 <strong>Text Search</strong>
-                <br/>
+                <br />
                 (Platform, role, version or comments)
-                <br/>
+                <br />
                 @Html.TextBoxFor(m => m.SearchText)
             </div>
-            <hr/>
+            <hr />
             <div class="form-group">
                 <strong>Data Link In Service</strong>
-                <br/>
+                <br />
                 From (YYYY)
-                <br/>
+                <br />
                 @Html.TextBoxFor(m => m.DataLinkServiceFrom, "YYYY")
-                <br/>
+                <br />
                 To (YYYY)
-                <br/>
+                <br />
                 @Html.TextBoxFor(m => m.DataLinkServiceTo, "YYYY")
             </div>
-            <hr/>
+            <hr />
             <div class="form-group">
-                <input type="submit" id="submit" value="Search" class="btn btn-primary"/>
+                <input type="submit" id="submit" value="Search" class="btn btn-primary" />
+                <input type="submit" id="export" formaction="@Url.Action("Export","Platform")" value="Export" class="btn btn-primary" />
             </div>
+
         </div>
     }
 </div>
