@@ -1,8 +1,9 @@
 using System;
 using System.IO;
 using System.Linq;
+using DocumentFormat.OpenXml.Packaging;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using CmsGroup = Nato.Cms.Models.Domain.Group;
@@ -54,6 +55,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="fileType">The type of file that the revision is.</param>
         public SharePointFile SaveDraft(Revision revision, Stream stream, FileType fileType)
         {
+            //Need to take Stream to a type of stream that can be edited so OpenXML can be changed.
+            var editableStream = new MemoryStream((int)stream.Length);
+
+            stream.CopyTo(editableStream);
+            stream.Dispose();
+
             var draftsList = GetDraftDocumentRevisionsList(revision);
 
             var fileName = default(string);
@@ -66,11 +73,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 fileName = string.Format("{0}.{1}", revision.DocumentNumberForRevision, fileType.Extension);
             }
 
-            var sharePointFileHandler = new SharePointFileHandler(m_context);
-            var sharePointFile = sharePointFileHandler.StoreFileInList(draftsList, fileName, stream);
+            using (var wordprocessingDocument = WordprocessingDocument.Open(editableStream, true))
+            {
+                var metadataSyncFactory = new MetadataSyncFactory(revision, wordprocessingDocument);
+                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                metadataSync.Sync();
 
-            var metadataMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(revision.Document, sharePointFile);
-            metadataMapper.UpdateMetadata(revision);
+                wordprocessingDocument.Close();
+                editableStream.Position = 0;
+            }
+
+            var sharePointFileHandler = new SharePointFileHandler(m_context);
+            var sharePointFile = sharePointFileHandler.StoreFileInList(draftsList, fileName, editableStream);
 
             sharePointFile.CheckOut();
             m_context.ExecuteQuery();

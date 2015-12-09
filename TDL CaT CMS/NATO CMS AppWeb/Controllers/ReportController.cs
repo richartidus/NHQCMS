@@ -21,6 +21,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for managing requests to view and manipulate a Meeting Report.
     /// </summary>
+    [OutputCache(NoStore = true, Duration = 0, VaryByParam = "None")]
     public class ReportController : CmsController
     {
         /// <summary>

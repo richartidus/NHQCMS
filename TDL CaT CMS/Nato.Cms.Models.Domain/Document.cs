@@ -181,7 +181,7 @@ namespace Nato.Cms.Models.Domain
         {
             return Revisions.Any(r => r.RevisionNumber == revisionNumber);
         }
-  
+
         /// <summary>
         /// Returns version of document
         /// </summary>
@@ -252,7 +252,7 @@ namespace Nato.Cms.Models.Domain
         public Revision GetUnpublishedRevision()
         {
             return Revisions
-                .FirstOrDefault(r => r.Status == RevisionStatus.Draft 
+                .FirstOrDefault(r => r.Status == RevisionStatus.Draft
                     || r.Status == RevisionStatus.ApprovalPending
                     || r.Status == RevisionStatus.UnderCollaboration
                     || r.Status == RevisionStatus.UnderReview);

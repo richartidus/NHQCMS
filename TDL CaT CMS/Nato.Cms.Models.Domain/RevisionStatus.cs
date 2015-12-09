@@ -15,7 +15,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Document is a draft and is only visible to the Nation/entity that submitted it
         /// </summary>
-        [Display(Name = "Draft")]      
+        [Display(Name = "Draft")]
         Draft = 0,
 
         /// <summary>
@@ -33,20 +33,20 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The document has been withdrawn from the community
         /// </summary>
-        [Display(Name="Withdrawn")]
+        [Display(Name = "Withdrawn")]
         Withdrawn = 3,
 
         /// <summary>
         /// The document is under collaboration with other members of the community.
         /// </summary>
-        [Display(Name="Under Collaboration")]
+        [Display(Name = "Under Collaboration")]
         UnderCollaboration = 4,
 
         /// <summary>
         /// The document is under review by the DGWM Workflow
         /// </summary>
-        [Display(Name="Under Review")]
+        [Display(Name = "Under Review")]
         UnderReview = 5
-      
+
     }
 }
