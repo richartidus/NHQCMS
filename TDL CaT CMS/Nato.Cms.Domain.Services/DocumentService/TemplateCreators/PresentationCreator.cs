@@ -69,6 +69,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <param name="slideMaster">The slide master to populate.</param>
         private void PopulateSlideMaster(SlideMaster slideMaster)
         {
+            //The names of the shapes that contains placeholders to update.
             const string DOCUMENT_NUMBER_SHAPE_NAME = "Document Number";
             const string CLASSIFICATION_RELEASABILITY_SHAPE_NAME = "Classification / Releasability";
             const string DOCUMENT_DATE_SHAPE_NAME = "Document Date";
