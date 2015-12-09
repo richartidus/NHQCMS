@@ -42,11 +42,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 
             using (var presentationDocument = PresentationDocument.Open(templateStream, true))
             {
-                //var metadataSyncFactory = new MetadataSyncFactory(Document.GetUnpublishedRevision(),
-                //    wordprocessingDocument);
-                //var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
-                //metadataSync.Sync();
-
                 var slideMaster = presentationDocument.GetSingleSlideMaster();
 
                 slideMaster.GetShapeByName("Document Number").Descendants<Run>().Single().Text = new Text(m_unpublishedRevision.DocumentNumberForRevision);
