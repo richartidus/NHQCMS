@@ -45,7 +45,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 
             if (!string.IsNullOrEmpty(reportReference.FreeText))
             {
-                returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.FreeText, AgendaDocumentStyleInformation.FreeTextId));
+                var freeTextParagraphs = reportReference.FreeText.Split(new string[] { "\n" }, StringSplitOptions.None);
+
+                foreach (var paragraph in freeTextParagraphs)
+                {
+                    if (!string.IsNullOrWhiteSpace(paragraph))
+                        returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, "ListParagraph"));
+                }
+
             }
 
             return returnValue;

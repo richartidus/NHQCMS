@@ -33,6 +33,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             wordDocument.AppendStyle(CreateFreeTextStyle());
             wordDocument.AppendStyle(CreateBoldStrikeMeetingActionStyle());
             wordDocument.AppendStyle(CreateStrikeMeetingActionStyle());
+            wordDocument.AppendStyle(FreeTextStyle());
         }
 
 
@@ -100,9 +101,15 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
         private Style CreateFreeTextStyle()
         {
-            Style agendaItemStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.ActionItemLevelIndex, AgendaDocumentStyleInformation.FreeTextId, "Agenda Item Style", "Arial", "24", 1, 0.0, 0.3);
-            agendaItemStyle.StyleRunProperties.Color = new Color { Val = "0000ff" };
+            Style agendaItemStyle = CreateNumberedStyleHelper(2, AgendaDocumentStyleInformation.FreeTextId, "Agenda Item Style", "Arial", "24", 0, 0.5, 0.1);
+            agendaItemStyle.StyleRunProperties.Color = new Color { Val = "000000" };
             agendaItemStyle.StyleRunProperties.AppendChild<Italic>(new Italic());
+
+
+            agendaItemStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.AgendaItemStyleId };
+
+
+
             return agendaItemStyle;
         }
 
@@ -113,6 +120,30 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Style CreateAgendaReferenceStyle()
         {
             return CreateBaseAgendaReferenceStyle(AgendaDocumentStyleInformation.AgendaReferenceStyleId, "Agenda Reference Style");
+        }
+
+        /// <summary>
+        /// Style for the meeting comments in the Record of Meeting
+        /// </summary>
+        /// <returns></returns>
+        private Style FreeTextStyle()
+        {
+            Style style5 = new Style() { Type = StyleValues.Paragraph, StyleId = "ListParagraph" };
+
+            StyleParagraphProperties styleParagraphProperties1 = new StyleParagraphProperties();
+            Indentation indentation1 = new Indentation() { Start = "720" };
+            ContextualSpacing contextualSpacing1 = new ContextualSpacing {  };
+
+            styleParagraphProperties1.Append(indentation1);
+            styleParagraphProperties1.Append(contextualSpacing1);
+
+            styleParagraphProperties1.NumberingProperties = new NumberingProperties();
+            styleParagraphProperties1.NumberingProperties.NumberingLevelReference = new NumberingLevelReference() { Val = 1 };
+            styleParagraphProperties1.NumberingProperties.NumberingId = new NumberingId() { Val = 3,  };
+           
+            style5.Append(styleParagraphProperties1);
+
+            return style5;
         }
 
         private Style CreateAgendaStrikeThroughReferenceStyle()

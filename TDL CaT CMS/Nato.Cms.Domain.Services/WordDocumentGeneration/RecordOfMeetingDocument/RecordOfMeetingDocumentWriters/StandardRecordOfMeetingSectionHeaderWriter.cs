@@ -4,6 +4,7 @@ using Nato.Cms.Models.Domain;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
+using System;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters
 {
@@ -22,7 +23,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             agendaItemParagraphs.Add(agendaItemParagraph);
             if (!string.IsNullOrEmpty(reportSectionHeader.FreeText))
             {
-                agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportSectionHeader.FreeText, AgendaDocumentStyleInformation.FreeTextId));
+                 var freeTextParagraphs = reportSectionHeader.FreeText.Split(new string[] { "\n" }, StringSplitOptions.None);
+
+                foreach (var paragraph in freeTextParagraphs)
+                {
+                    if (!string.IsNullOrWhiteSpace(paragraph))
+                        agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, "ListParagraph"));
+                }
+
             }
             return agendaItemParagraphs;
         }

@@ -4,6 +4,7 @@ using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
 using Nato.Cms.Models.Domain;
+using System;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters
 {
@@ -18,20 +19,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                 {
                     returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAction.Description,
                         AgendaDocumentStyleInformation.NewActionStrikeThroughItemStyleId));
-                    if (!string.IsNullOrEmpty(reportAction.FreeText))
-                    {
-                        returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAction.FreeText, AgendaDocumentStyleInformation.FreeTextId));
-                    }
-
                 }
                 else
                 {
                     returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAction.Description,
                         AgendaDocumentStyleInformation.ActionStrikeThroughItemStyleId));
-                    if (!string.IsNullOrEmpty(reportAction.FreeText))
-                    {
-                        returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAction.FreeText, AgendaDocumentStyleInformation.FreeTextId));
-                    }
                 }
             }
             else
@@ -40,21 +32,25 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                 {
                     returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAction.Description,
                         AgendaDocumentStyleInformation.NewAgendaItemStyleId));
-                    if (!string.IsNullOrEmpty(reportAction.FreeText))
-                    {
-                        returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAction.FreeText, AgendaDocumentStyleInformation.FreeTextId));
-                    }
 
                 }
                 else
                 {
                     returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAction.Description,
                         AgendaDocumentStyleInformation.ExistingAgendaItemStyleId));
-                    if (!string.IsNullOrEmpty(reportAction.FreeText))
-                    {
-                        returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAction.FreeText, AgendaDocumentStyleInformation.FreeTextId));
-                    }
                 }
+            }
+
+            if (!string.IsNullOrEmpty(reportAction.FreeText))
+            {
+                var freeTextParagraphs = reportAction.FreeText.Split(new string[] { "\n" }, StringSplitOptions.None);
+
+                foreach (var paragraph in freeTextParagraphs)
+                {
+                    if (!string.IsNullOrWhiteSpace(paragraph))
+                        returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, "ListParagraph"));
+                }
+
             }
 
             return returnValue;
