@@ -7,12 +7,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
 {
     public class ImswmDocumentMetadataMapper : BaseDgwmDocumentMetadataMapper<ImswmDocumentContentType>
     {
-        public ImswmDocumentMetadataMapper(File sharePointFile)
-            : base(new ImswmDocumentContentType(sharePointFile)) { }
+        public ImswmDocumentMetadataMapper(Revision revision, File sharePointFile)
+            : base(revision, new ImswmDocumentContentType(sharePointFile)) { }
 
-        protected override void UpdateAdditionalMetadata(Revision revision)
+        protected override void UpdateAdditionalMetadata()
         {
-            var imswmDocument = revision.Document as ImswmDocument;
+            var imswmDocument = Revision.Document as ImswmDocument;
 
             if (imswmDocument == null)
             {

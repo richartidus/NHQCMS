@@ -1,10 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Nato.Cms.Common.Helpers;
-using Nato.Cms.Domain.Services.UserService.AspNet;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 using File = Microsoft.SharePoint.Client.File;
@@ -13,12 +7,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
 {
     class ActionSheetMetadataMapper : BaseDgwmDocumentMetadataMapper<ActionSheetContentType>
     {
-        public ActionSheetMetadataMapper(File sharePointFile)
-            : base(new ActionSheetContentType(sharePointFile)) { }
+        public ActionSheetMetadataMapper(Revision revision, File sharePointFile)
+            : base(revision, new ActionSheetContentType(sharePointFile)) { }
 
-        protected override void UpdateAdditionalMetadata(Revision revision)
+        protected override void UpdateAdditionalMetadata()
         {
-            var ac322Document = revision.Document as Ac322Document;
+            var ac322Document = Revision.Document as Ac322Document;
 
             if (ac322Document == null)
             {

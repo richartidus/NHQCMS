@@ -1,4 +1,5 @@
 using System;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 
@@ -8,9 +9,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
     /// Base SharePoint mapper for content types that inherit the Document Revision content type.
     /// </summary>
     /// <typeparam name="TDocumentContentType">The type of content type inheriting from DocumentRevision.</typeparam>
-    public abstract class BaseDgwmDocumentMetadataMapper<TDocumentContentType> : ISharePointMetadataMapper
+    public abstract class BaseDgwmDocumentMetadataMapper<TDocumentContentType> : IMetadataSync
         where TDocumentContentType : DgwmRevisionContentType
     {
+        protected readonly Revision Revision;
+
         /// <summary>
         /// The string used by string.Format when formatting the releasability name.
         /// </summary>
@@ -24,20 +27,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
         /// <summary>
         /// Creates a mapper for a DocumentRevision document type.
         /// </summary>
+        /// <param name="revision">Revision to get data from.</param>
         /// <param name="contentTypeInstance">The instance of a content type to update.</param>
-        protected BaseDgwmDocumentMetadataMapper(TDocumentContentType contentTypeInstance)
+        protected BaseDgwmDocumentMetadataMapper(Revision revision, TDocumentContentType contentTypeInstance)
         {
+            Revision = revision;
             ContentTypeInstance = contentTypeInstance;
         }
 
         /// <summary>
         /// Updates the metadata of the content type instance this mapper is for.
         /// </summary>
-        /// <param name="revision">Revision to get data from.</param>
-        public void UpdateMetadata(Revision revision)
+        public void Sync()
         {
-            UpdateBaseMetadata(revision);
-            UpdateAdditionalMetadata(revision);
+            UpdateBaseMetadata();
+            UpdateAdditionalMetadata();
 
             ContentTypeInstance.CommitChanges();
         }
@@ -45,24 +49,22 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
         /// <summary>
         /// Updates common metadata that all DocumentRevision content types have.
         /// </summary>
-        /// <param name="revision">Revision to get data from.</param>
-        private void UpdateBaseMetadata(Revision revision)
+        private void UpdateBaseMetadata()
         {
-            ContentTypeInstance.Classification = revision.Classification.Name;
-            ContentTypeInstance.DocumentDate = revision.ApprovedDate ?? DateTime.UtcNow;
-            ContentTypeInstance.Title = revision.Document.Title;
+            ContentTypeInstance.Classification = Revision.Classification.Name;
+            ContentTypeInstance.DocumentDate = Revision.ApprovedDate ?? DateTime.UtcNow;
+            ContentTypeInstance.Title = Revision.Document.Title;
 
-            if (!ReleasabilityIsNone(revision))
+            if (!ReleasabilityIsNone(Revision))
             {
-                ContentTypeInstance.Releasability = string.Format(RELEASABILITY_FORMAT_STRING, revision.Releasability.DisplayName);
+                ContentTypeInstance.Releasability = string.Format(RELEASABILITY_FORMAT_STRING, Revision.Releasability.DisplayName);
             }
         }
 
         /// <summary>
         /// Updates metadata that is not included in the base mapper.
         /// </summary>
-        /// <param name="revision">The CMS revision object to get data from.</param>
-        protected abstract void UpdateAdditionalMetadata(Revision revision);
+        protected abstract void UpdateAdditionalMetadata();
 
         /// <summary>
         /// Checks if a revisions releasability is the "None" releasability.
@@ -80,7 +82,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
         /// </summary>
         /// <param name="imsDocument">Document to get the silence procedure of.</param>
         /// <returns>Text to display in document.</returns>
-        protected string GetSilenceProcedure(ImsDocument imsDocument)
+        protected static string GetSilenceProcedure(ImsDocument imsDocument)
         {
             var silenceProcedureText = "Insert silence procedure here...";
 

@@ -1,27 +1,23 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Models.Domain;
 using File = Microsoft.SharePoint.Client.File;
-
 
 namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.DgwmDocumentMappers
 {
    static class Ac322SharePointMetadataMapperFactory
     {
        /// <summary>
-       /// Return the relevant metadata mapper for an Ac322 Document - whether it is a mapper for the Ac322 document or
-       /// of its subytypes.
+       /// Return the relevant metadata mapper for an AC/322 Document - whether it is a mapper for the AC/322 document or
+       /// one of its sub-types.
        /// </summary>
-       /// <param name="document">Document to retrieve mapper for</param>
-       /// <param name="sharePointFile">Sharepoint file to provide to relevant mapper</param>
-       /// <returns>Metadata Mapper for the document provided</returns>
-       public static ISharePointMetadataMapper GetMapperforAc322Document(Document document, File sharePointFile)
+       /// <param name="revision">Revision to retrieve mapper for.</param>
+       /// <param name="sharePointFile">SharePoint file to provide to relevant mapper for.</param>
+       /// <returns>Metadata Mapper for the document provided.</returns>
+       public static IMetadataSync GetMapperforAc322Document(Revision revision, File sharePointFile)
        {
-           var mapperToReturn = default(ISharePointMetadataMapper);
-           var ac322Document = document as Ac322Document;
+           var mapperToReturn = default(IMetadataSync);
+           var ac322Document = revision.Document as Ac322Document;
 
            if (ac322Document == null)
            {
@@ -32,10 +28,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
            switch (ac322Document.SubType)
            {
                case Ac322DocumentSubType.ActionSheet:
-                   mapperToReturn = new ActionSheetMetadataMapper(sharePointFile);
+                   mapperToReturn = new ActionSheetMetadataMapper(revision, sharePointFile);
                    break;
                default:
-                   mapperToReturn = new Ac322DocumentMetadataMapper(sharePointFile);
+                   mapperToReturn = new Ac322DocumentMetadataMapper(revision, sharePointFile);
                break;
            }
 

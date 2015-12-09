@@ -1,4 +1,5 @@
 using System;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 
@@ -8,9 +9,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Cap
     /// Base SharePoint mapper for content types that inherit the Document Revision content type.
     /// </summary>
     /// <typeparam name="TDocumentContentType">The type of content type inheriting from DocumentRevision.</typeparam>
-    abstract class BaseCapabilityTeamDocumentMetadataMapper<TDocumentContentType> : ISharePointMetadataMapper
+    abstract class BaseCapabilityTeamDocumentMetadataMapper<TDocumentContentType> : IMetadataSync
         where TDocumentContentType : DocumentRevisionContentType
     {
+        protected readonly Revision Revision;
+
         /// <summary>
         /// The string used by string.Format when formatting the releasability name.
         /// </summary>
@@ -24,20 +27,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Cap
         /// <summary>
         /// Creates a mapper for a DocumentRevision document type.
         /// </summary>
+        /// <param name="revision">Revision to get data from.</param>
         /// <param name="contentTypeInstance">The instance of a content type to update.</param>
-        protected BaseCapabilityTeamDocumentMetadataMapper(TDocumentContentType contentTypeInstance)
+        protected BaseCapabilityTeamDocumentMetadataMapper(Revision revision, TDocumentContentType contentTypeInstance)
         {
+            Revision = revision;
             ContentTypeInstance = contentTypeInstance;
         }
 
         /// <summary>
         /// Updates the metadata of the content type instance this mapper is for.
         /// </summary>
-        /// <param name="revision">Revision to get data from.</param>
-        public void UpdateMetadata(Revision revision)
+        public void Sync()
         {
-            UpdateBaseMetadata(revision);
-            UpdateAdditionalMetadata(revision);
+            UpdateBaseMetadata(Revision);
+            UpdateAdditionalMetadata();
 
             ContentTypeInstance.CommitChanges();
         }
@@ -66,8 +70,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Cap
         /// <summary>
         /// Updates metadata that is not included in the base mapper.
         /// </summary>
-        /// <param name="revision">The CMS revision object to get data from.</param>
-        protected abstract void UpdateAdditionalMetadata(Revision revision);
+        protected abstract void UpdateAdditionalMetadata();
 
         /// <summary>
         /// Checks if a revisions releasability is the "None" releasability.

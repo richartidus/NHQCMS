@@ -1,5 +1,4 @@
 using System;
-using Nato.Cms.Common.Helpers;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 using File = Microsoft.SharePoint.Client.File;
@@ -8,12 +7,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
 {
     public class ImstamDocumentMetadataMapper : BaseDgwmDocumentMetadataMapper<ImstamDocumentContentType>
     {
-        public ImstamDocumentMetadataMapper(File sharePointFile)
-            : base(new ImstamDocumentContentType(sharePointFile)) { }
+        public ImstamDocumentMetadataMapper(Revision revision, File sharePointFile)
+            : base(revision, new ImstamDocumentContentType(sharePointFile)) { }
 
-        protected override void UpdateAdditionalMetadata(Revision revision)
+        protected override void UpdateAdditionalMetadata()
         {
-            var imstamDocument = revision.Document as ImstamDocument;
+            var imstamDocument = Revision.Document as ImstamDocument;
 
             if (imstamDocument == null)
             {

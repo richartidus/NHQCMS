@@ -8,12 +8,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
 {
     public class Ac322DocumentMetadataMapper : BaseDgwmDocumentMetadataMapper<Ac322ContentType>
     {
-        public Ac322DocumentMetadataMapper(File sharePointFile)
-            : base(new Ac322ContentType(sharePointFile)) { }
+        public Ac322DocumentMetadataMapper(Revision revision, File sharePointFile)
+            : base(revision, new Ac322ContentType(sharePointFile)) { }
 
-        protected override void UpdateAdditionalMetadata(Revision revision)
+        protected override void UpdateAdditionalMetadata()
         {
-            var ac322Document = revision.Document as Ac322Document;
+            var ac322Document = Revision.Document as Ac322Document;
 
             if (ac322Document == null)
             {

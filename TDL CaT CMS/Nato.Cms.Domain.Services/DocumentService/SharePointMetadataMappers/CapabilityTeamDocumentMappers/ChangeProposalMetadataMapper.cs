@@ -13,17 +13,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Cap
         /// <summary>
         /// Creates a mapper for the passed SharePoint file.
         /// </summary>
+        /// <param name="revision">Revision to get data from.</param>
         /// <param name="sharePointFile">The SharePoint file to update the metadata of.</param>
-        public ChangeProposalMetadataMapper(File sharePointFile)
-            : base(new ChangeProposalContentType(sharePointFile)) { }
+        public ChangeProposalMetadataMapper(Revision revision, File sharePointFile)
+            : base(revision, new ChangeProposalContentType(sharePointFile)) { }
 
         /// <summary>
         /// Updates metadata that is not included in the base mapper.
         /// </summary>
-        /// <param name="revision">The CMS revision object to get data from.</param>
-        protected override void UpdateAdditionalMetadata(Revision revision)
+        protected override void UpdateAdditionalMetadata()
         {
-            var changeProposal = revision.Document as ChangeProposal;
+            var changeProposal = Revision.Document as ChangeProposal;
 
             if (changeProposal == null)
             {
