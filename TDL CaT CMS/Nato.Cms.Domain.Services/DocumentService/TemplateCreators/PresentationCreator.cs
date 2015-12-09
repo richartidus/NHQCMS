@@ -48,11 +48,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <returns>Stream containing generated presentation document.</returns>
         public override Stream GenerateStream()
         {
+            const int TITLE_SLIDE_POSITION = 0;
+
             var templateStream = GetTemplate();
 
             using (var presentationDocument = PresentationDocument.Open(templateStream, true))
             {
                 PopulateSlideMaster(presentationDocument.GetSingleSlideMaster());
+
+                PopulateTitleSlide(presentationDocument.GetSlideByPosition(TITLE_SLIDE_POSITION));
 
                 presentationDocument.ChangeDocumentType(PresentationDocumentType.Presentation);
                 presentationDocument.PresentationPart.Presentation.Save();
@@ -61,6 +65,18 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 
             templateStream.Position = 0;
             return templateStream;
+        }
+
+        /// <summary>
+        /// Populates the first title slide of the template.
+        /// </summary>
+        /// <param name="titleSlide">The title slide to populate.</param>
+        private void PopulateTitleSlide(Slide titleSlide)
+        {
+            const string TITLE_SHAPE_NAME = "Document Title";
+
+            titleSlide.GetShapeByName(TITLE_SHAPE_NAME)
+                .Descendants<Paragraph>().Single().InsertAt(new Run(new Text(m_unpublishedRevision.Document.Title)), 0);
         }
 
         /// <summary>
