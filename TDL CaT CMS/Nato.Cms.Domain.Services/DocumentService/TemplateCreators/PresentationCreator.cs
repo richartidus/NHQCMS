@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using DocumentFormat.OpenXml;
@@ -10,6 +11,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Domain.Services.GroupLogoService;
+using Shape = DocumentFormat.OpenXml.Presentation.Shape;
 using Text = DocumentFormat.OpenXml.Drawing.Text;
 using User = Nato.Cms.Models.Domain.User;
 
@@ -20,6 +22,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
     /// </summary>
     class PresentationCreator : TemplateCreatorBase
     {
+        /// <summary>
+        /// Font size to use for second-level text.
+        /// </summary>
+        private const int SECONDARY_FONT_SIZE = 1200;
+
+        /// <summary>
+        /// Font size to use for third-level text.
+        /// </summary>
+        private const int TERTIARY_FONT_SIZE = 1100;
+
         /// <summary>
         /// The unpublished revision the template will be created for.
         /// </summary>
@@ -57,6 +69,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         public override Stream GenerateStream()
         {
             const int TITLE_SLIDE_POSITION = 0;
+            const int CONCLUSION_SLIDE_POSITION = 2;
 
             var templateStream = GetTemplate();
 
@@ -65,6 +78,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
                 PopulateSlideMaster(presentationDocument.GetSingleSlideMaster());
 
                 PopulateTitleSlide(presentationDocument.GetSlideByPosition(TITLE_SLIDE_POSITION));
+                PopulateConclusionSlide(presentationDocument.GetSlideByPosition(CONCLUSION_SLIDE_POSITION));
 
                 presentationDocument.ChangeDocumentType(PresentationDocumentType.Presentation);
                 presentationDocument.PresentationPart.Presentation.Save();
@@ -76,7 +90,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         }
 
         /// <summary>
-        /// Populates the first title slide of the template.
+        /// Populates the title slide of the template.
         /// </summary>
         /// <param name="titleSlide">The title slide to populate.</param>
         private void PopulateTitleSlide(Slide titleSlide)
@@ -88,14 +102,160 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             titleSlide.GetShapeByName(TITLE_SHAPE_NAME)
                 .Descendants<Paragraph>().Single().InsertAt(titleRun, 0);
 
-            var authorName = string.Format("{0} ({1}) {2} {3}", m_creatingUser.NatoRankTitle.Name,
-                m_creatingUser.Nationality.Abbreviation, m_creatingUser.FirstName, m_creatingUser.LastName);
-            var authorNameRun = new Run(new Text(authorName));
-            var authorEntity = string.Format("{0} / {1}", m_unpublishedRevision.Document.SubmittedTo().Name, m_creatingUser.GetParticipatingEntity().Name);
-            var authorEntityRun = new Paragraph(new Run(new RunProperties{ FontSize = 1200 }, new Text(authorEntity)));
-            var nameEntityParagraph = titleSlide.GetShapeByName(AUTHOR_ENTITY_SHAPE_NAME).Descendants<Paragraph>().Single();
-            nameEntityParagraph.InsertAt(authorNameRun, 0);
-            nameEntityParagraph.Parent.InsertAfter(authorEntityRun, nameEntityParagraph);
+            PopulateAuthorShape(titleSlide.GetShapeByName(AUTHOR_ENTITY_SHAPE_NAME));
+        }
+
+        /// <summary>
+        /// Populates the author shape on the Title slide.
+        /// </summary>
+        /// <param name="authorShape">The shape to populate.</param>
+        private void PopulateAuthorShape(Shape authorShape)
+        {
+            var authorBody = authorShape.TextBody;
+
+            var authorNameRun = GetAuthorsNameRun();
+            authorBody.GetFirstChild<Paragraph>().PrependChild(authorNameRun);
+
+            var entityParagraph = new Paragraph(GetAuthorsEntityRun());
+            authorBody.AppendChild(entityParagraph);
+        }
+
+        /// <summary>
+        /// Populates the conclusion slide of the template.
+        /// </summary>
+        /// <param name="conclusionSlide">The conclusion slide to populate.</param>
+        private void PopulateConclusionSlide(Slide conclusionSlide)
+        {
+            const string TITLE_SHAPE_NAME = "Document Title";
+            const string CONTACT_DETAILS_SHAPE_NAME = "Contact Details";
+
+            //Placeholder already has a paragraph; adding title as a run to it.
+            var titleRun = new Run(new Text(m_unpublishedRevision.Document.Title));
+            conclusionSlide.GetShapeByName(TITLE_SHAPE_NAME)
+                .Descendants<Paragraph>().Single().InsertAt(titleRun, 0);
+
+            PopulateContactShape(conclusionSlide.GetShapeByName(CONTACT_DETAILS_SHAPE_NAME));
+        }
+
+        /// <summary>
+        /// Populates the contact shape with the creating users contact details.
+        /// </summary>
+        /// <param name="contactShape"></param>
+        private void PopulateContactShape(Shape contactShape)
+        {
+            var shapeBody = contactShape.TextBody;
+
+            var authorNameRun = GetAuthorsNameRun();
+            shapeBody.GetFirstChild<Paragraph>().PrependChild(authorNameRun);
+
+            var entityParagraph = new Paragraph(GetAuthorsEntityRun());
+            shapeBody.AppendChild(entityParagraph);
+
+            var addressParagraph = new Paragraph(GetAddressTexts());
+            shapeBody.AppendChild(addressParagraph);
+
+            var phoneEmailParagraph = new Paragraph(GetPhoneEmailTexts());
+            shapeBody.AppendChild(phoneEmailParagraph);
+        }
+
+        /// <summary>
+        /// Gets the elements for the users phone/NSN/email on the conclusion slide.
+        /// </summary>
+        /// <returns>Elements to add to a Paragraph element.</returns>
+        private IEnumerable<OpenXmlElement> GetPhoneEmailTexts()
+        {
+            var elementList = new List<OpenXmlElement>();
+
+            elementList.AddRange(GetRunWithFollowingBreak(m_creatingUser.FormattedPhone, TERTIARY_FONT_SIZE));
+
+            if (!string.IsNullOrWhiteSpace(m_creatingUser.NsnDsn))
+            {
+                elementList.AddRange(GetRunWithFollowingBreak(m_creatingUser.NsnDsn, TERTIARY_FONT_SIZE));
+            }
+
+            elementList.Add(new Run(
+                new RunProperties { FontSize = TERTIARY_FONT_SIZE }, new Text(m_creatingUser.Email))
+            );
+
+            return elementList;
+        }
+
+        /// <summary>
+        /// Gets a run with the users entity in it.
+        /// </summary>
+        /// <returns>Run with users entity and font size set for the Entity run.</returns>
+        private Run GetAuthorsEntityRun()
+        {
+            return new Run(
+                new RunProperties{ FontSize = SECONDARY_FONT_SIZE },
+                new Text(GetAuthorsFormattedEntity()));
+        }
+
+        /// <summary>
+        /// Gets the authors entity formatted for the presentation.
+        /// </summary>
+        /// <returns>The group the presentation is submitted to along with the authors entity.</returns>
+        private string GetAuthorsFormattedEntity()
+        {
+            return string.Format("{0} / {1}",
+                m_unpublishedRevision.Document.SubmittedTo().Name,
+                m_creatingUser.GetParticipatingEntity().Name);
+        }
+
+        /// <summary>
+        /// Gets a run containing the authors name formatted for a presentation.
+        /// </summary>
+        /// <returns>The authors name in presentation format.</returns>
+        private Run GetAuthorsNameRun()
+        {
+            return new Run(new Text(GetsAuthorsFormattedName()));
+        }
+
+        /// <summary>
+        /// Formats the authors name for a presentation document.
+        /// </summary>
+        /// <returns>Authors name in format "TITLE (NATIONALITY) FIRST LAST".</returns>
+        private string GetsAuthorsFormattedName()
+        {
+            return string.Format("{0} ({1}) {2} {3}",
+                m_creatingUser.NatoRankTitle.Name, m_creatingUser.Nationality.Abbreviation,
+                m_creatingUser.FirstName, m_creatingUser.LastName);
+        }
+
+        /// <summary>
+        /// Gets the elements for the users address on the conclusion slide.
+        /// </summary>
+        /// <returns>Elements to add to a Paragraph element.</returns>
+        private IEnumerable<OpenXmlElement> GetAddressTexts()
+        {
+            var returnList = new List<OpenXmlElement>();
+
+            if (!string.IsNullOrWhiteSpace(m_creatingUser.AddressLine1))
+            {
+                returnList.AddRange(GetRunWithFollowingBreak(m_creatingUser.AddressLine1, SECONDARY_FONT_SIZE));
+            }
+
+            if (!string.IsNullOrWhiteSpace(m_creatingUser.AddressLine2))
+            {
+                returnList.AddRange(GetRunWithFollowingBreak(m_creatingUser.AddressLine2, SECONDARY_FONT_SIZE));
+            }
+
+            if (!string.IsNullOrWhiteSpace(m_creatingUser.AddressLine3))
+            {
+                returnList.AddRange(GetRunWithFollowingBreak(m_creatingUser.AddressLine3, SECONDARY_FONT_SIZE));
+            }
+
+            returnList.AddRange(GetRunWithFollowingBreak(m_creatingUser.City, SECONDARY_FONT_SIZE));
+
+            if (!string.IsNullOrWhiteSpace(m_creatingUser.State))
+            {
+                returnList.AddRange(GetRunWithFollowingBreak(m_creatingUser.State, SECONDARY_FONT_SIZE));
+            }
+
+            var zipCountry = string.Format("{0} {1}", m_creatingUser.ZipCode, m_creatingUser.Country.Name);
+            returnList.AddRange(GetRunWithFollowingBreak(zipCountry, SECONDARY_FONT_SIZE));
+
+            return returnList;
         }
 
         /// <summary>
@@ -138,6 +298,20 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             var groupLogoShape = slideMaster.GetShapeByName(GROUP_LOGO_SHAPE_NAME);
 
             groupLogoShape.FillUsingImage(slideMaster.SlideMasterPart, logoStream);
+        }
+
+        /// <summary>
+        /// Gets a enumerable containing a Run element with the passed text followed by a Break element.
+        /// </summary>
+        /// <param name="runText">The text to use for the Run element.</param>
+        /// <param name="fontSize">The font size to create the Run/Break with.</param>
+        /// <returns>Enumerable containing the Run and Break.</returns>
+        private static IEnumerable<OpenXmlElement> GetRunWithFollowingBreak(string runText, int fontSize)
+        {
+            var textRun = new Run(new RunProperties { FontSize = fontSize }, new Text(runText));
+            var breakRun = new Break(new RunProperties { FontSize = fontSize });
+
+            return new OpenXmlElement[] { textRun, breakRun };
         }
     }
 }
