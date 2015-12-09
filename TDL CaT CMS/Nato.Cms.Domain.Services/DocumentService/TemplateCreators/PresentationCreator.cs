@@ -82,10 +82,20 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         private void PopulateTitleSlide(Slide titleSlide)
         {
             const string TITLE_SHAPE_NAME = "Document Title";
+            const string AUTHOR_ENTITY_SHAPE_NAME = "Name / Entity";
 
             var titleRun = new Run(new Text(m_unpublishedRevision.Document.Title));
             titleSlide.GetShapeByName(TITLE_SHAPE_NAME)
                 .Descendants<Paragraph>().Single().InsertAt(titleRun, 0);
+
+            var authorName = string.Format("{0} ({1}) {2} {3}", m_creatingUser.NatoRankTitle.Name,
+                m_creatingUser.Nationality.Abbreviation, m_creatingUser.FirstName, m_creatingUser.LastName);
+            var authorNameRun = new Run(new Text(authorName));
+            var authorEntity = string.Format("{0} / {1}", m_unpublishedRevision.Document.SubmittedTo().Name, m_creatingUser.GetParticipatingEntity().Name);
+            var authorEntityRun = new Paragraph(new Run(new RunProperties{ FontSize = 1200 }, new Text(authorEntity)));
+            var nameEntityParagraph = titleSlide.GetShapeByName(AUTHOR_ENTITY_SHAPE_NAME).Descendants<Paragraph>().Single();
+            nameEntityParagraph.InsertAt(authorNameRun, 0);
+            nameEntityParagraph.Parent.InsertAfter(authorEntityRun, nameEntityParagraph);
         }
 
         /// <summary>
