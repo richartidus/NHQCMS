@@ -52,14 +52,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 
             using (var presentationDocument = PresentationDocument.Open(templateStream, true))
             {
-                var slideMaster = presentationDocument.GetSingleSlideMaster();
-
-                slideMaster.GetShapeByName("Document Number").Descendants<Run>().Single().Text = new Text(m_unpublishedRevision.DocumentNumberForRevision);
-                slideMaster.GetShapeByName("Classification / Releasability").Descendants<Run>().First().Text = new Text(m_unpublishedRevision.Classification.Name);
-                slideMaster.GetShapeByName("Classification / Releasability").Descendants<Run>().Last().Text = new Text(m_unpublishedRevision.Releasability.DisplayName);
-                slideMaster.GetShapeByName("Document Date").Descendants<Run>().Single().Text = new Text(DateTime.Now.ToString("d"));
-
-                SetGroupLogo(slideMaster);
+                PopulateSlideMaster(presentationDocument.GetSingleSlideMaster());
 
                 presentationDocument.ChangeDocumentType(PresentationDocumentType.Presentation);
                 presentationDocument.PresentationPart.Presentation.Save();
@@ -71,10 +64,34 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         }
 
         /// <summary>
+        /// Populates the Slide Master of the template.
+        /// </summary>
+        /// <param name="slideMaster">The slide master to populate.</param>
+        private void PopulateSlideMaster(SlideMaster slideMaster)
+        {
+            const string DOCUMENT_NUMBER_SHAPE_NAME = "Document Number";
+            const string CLASSIFICATION_RELEASABILITY_SHAPE_NAME = "Classification / Releasability";
+            const string DOCUMENT_DATE_SHAPE_NAME = "Document Date";
+
+            slideMaster.GetShapeByName(DOCUMENT_NUMBER_SHAPE_NAME)
+                .Descendants<Run>().Single().Text = new Text(m_unpublishedRevision.DocumentNumberForRevision);
+
+            slideMaster.GetShapeByName(CLASSIFICATION_RELEASABILITY_SHAPE_NAME)
+                .Descendants<Run>().First().Text = new Text(m_unpublishedRevision.Classification.Name);
+            slideMaster.GetShapeByName(CLASSIFICATION_RELEASABILITY_SHAPE_NAME)
+                .Descendants<Run>().Last().Text = new Text(m_unpublishedRevision.Releasability.DisplayName);
+
+            slideMaster.GetShapeByName(DOCUMENT_DATE_SHAPE_NAME)
+                .Descendants<Run>().Single().Text = new Text(DateTime.Now.ToString("d"));
+
+            PopulateGroupLogo(slideMaster);
+        }
+
+        /// <summary>
         /// Sets the group logo on the slide master.
         /// </summary>
         /// <param name="slideMaster">The master slide to update the logo of.</param>
-        private void SetGroupLogo(SlideMaster slideMaster)
+        private void PopulateGroupLogo(SlideMaster slideMaster)
         {
             //The name of the shape that contains the Group Logo.
             const string GROUP_LOGO_SHAPE_NAME = "Group Logo";
