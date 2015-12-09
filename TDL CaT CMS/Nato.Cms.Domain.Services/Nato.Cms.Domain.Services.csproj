@@ -63,6 +63,20 @@
   <ItemGroup>
     <Compile Include="DocumentService\Extensions\ImageExtensions.cs" />
     <Compile Include="DocumentService\Models\PresentationModel.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\BaseCapabilityTeamDocumentMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\ChangeProposalMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\PaperMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\Ac322DocumentMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\Ac322SharePointMetadataMapperFactory.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ActionSheetMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\BaseDgwmDocumentMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ImsmDocumentMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ImstamDocumentMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\ImswmDocumentMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\McmDocumentMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\DgwmDocumentMappers\Nhqc3sDocumentMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\ISharePointMetadataMapper.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\SharePointMetadataMapperFactory.cs" />
     <Compile Include="DocumentService\TemplateCreators\Ac322DocumentCreator.cs" />
     <Compile Include="DocumentService\Ac322DocumentNumberGenerator.cs" />
     <Compile Include="DocumentService\Ac322ExtensionNumberGenerator.cs" />
