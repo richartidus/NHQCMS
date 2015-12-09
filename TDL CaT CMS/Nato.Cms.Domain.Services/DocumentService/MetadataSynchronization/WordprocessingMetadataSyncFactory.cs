@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
     /// <summary>
     /// Gets the correct metadata sync class for given objects.
     /// </summary>
-    class MetadataSyncFactory
+    class WordprocessingMetadataSyncFactory
     {
         /// <summary>
         /// The revision containing metadata to update.
@@ -28,7 +28,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// </summary>
         /// <param name="revision">The revision containing metadata to update.</param>
         /// <param name="openXmlDocument">The OpenXML document containing metadata to update.</param>
-        public MetadataSyncFactory(Revision revision, WordprocessingDocument openXmlDocument)
+        public WordprocessingMetadataSyncFactory(Revision revision, WordprocessingDocument openXmlDocument)
         {
             m_revision = revision;
             m_openXmlDocument = openXmlDocument;

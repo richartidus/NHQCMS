@@ -503,7 +503,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 {
                     using (var wordDocument = WordprocessingDocument.Open(editableStream, true))
                     {
-                        var metadataSyncFactory = new MetadataSyncFactory(draftRevision, wordDocument);
+                        var metadataSyncFactory = new WordprocessingMetadataSyncFactory(draftRevision, wordDocument);
                         var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
                         metadataSync.Sync();
                         wordDocument.Close();
@@ -606,7 +606,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             using (var wordprocessingDocument = WordprocessingDocument.Open(stream, true))
             {
-                var metadataSyncFactory = new MetadataSyncFactory(draftRevision, wordprocessingDocument);
+                var metadataSyncFactory = new WordprocessingMetadataSyncFactory(draftRevision, wordprocessingDocument);
                 var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
                 metadataSync.Sync();
 
