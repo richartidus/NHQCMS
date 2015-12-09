@@ -67,6 +67,19 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         }
 
         /// <summary>
+        /// Gets a slide by its position in the presentation.
+        /// </summary>
+        /// <param name="presentationDocument">The presentation to get the slide from.</param>
+        /// <param name="slidePosition">The position of the slide in the presentation (zero-based index).</param>
+        /// <returns>The requested slide.</returns>
+        public static Presentation.Slide GetSlideByPosition(this PresentationDocument presentationDocument, int slidePosition)
+        {
+            var slideIndex = (Presentation.SlideId) presentationDocument.PresentationPart.Presentation.SlideIdList.ElementAt(slidePosition);
+            var slidePart = (SlidePart) presentationDocument.PresentationPart.GetPartById(slideIndex.RelationshipId);
+            return slidePart.Slide;
+        }
+
+        /// <summary>
         /// Gets a Shape by the Shape's name.
         /// </summary>
         /// <param name="slide">The slide to find the shape in.</param>
