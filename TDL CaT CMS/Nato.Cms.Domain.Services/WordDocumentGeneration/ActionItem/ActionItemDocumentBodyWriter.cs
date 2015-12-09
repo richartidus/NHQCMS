@@ -6,6 +6,10 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters.Interfaces;
+using Nato.Cms.Common.WordAutomation.Archiving;
+using Nato.Cms.Common;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 {
@@ -17,11 +21,15 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
         private readonly IActionItemReferenceWriter m_referenceWriter;
         private readonly IActionItemResponseWriter m_responseWriter;
 
+        private bool m_withLinks = false;
+        private UnitOfWork m_unitOfWork;
 
-        public ActionItemDocumentBodyWriter(IActionItemReferenceWriter referenceWriter, IActionItemResponseWriter responseWriter)
+        public ActionItemDocumentBodyWriter(IActionItemReferenceWriter referenceWriter, IActionItemResponseWriter responseWriter, UnitOfWork unitOfWork = default(UnitOfWork), bool withLinks = false)
         {
             m_referenceWriter = referenceWriter;
             m_responseWriter = responseWriter;
+            m_withLinks = withLinks;
+            m_unitOfWork = unitOfWork;
         }
 
         /// <summary>
@@ -45,8 +53,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
             var actionItems = rootElement.Elements();
             var distinctNumbers = (from actionItem in actionItems
                                    orderby (int.Parse(actionItem.Element("MeetingRaised").Value)) ascending
-                                   select new MeetingDetails { MeetingID = int.Parse(actionItem.Element("MeetingRaised").Value), MeetingNumber = actionItem.Element("MeetingRaisedNumber").Value }
-                                        )
+                                   select new MeetingDetails { MeetingID = int.Parse(actionItem.Element("MeetingRaised").Value), MeetingNumber = actionItem.Element("MeetingRaisedNumber").Value })
                                         .Distinct();
 
 
@@ -54,17 +61,18 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 
             TableProperties tableProps = new TableProperties();
 
+            tableProps.TableWidth = new TableWidth() { Width = WordprocessingMLHelper.CentimetreToTwip(26.56).ToString() }; // 29.1cm (A4) - total margins
 
             documentTable.Append(tableProps);
 
             TableGrid tableGrid = new TableGrid(
                 new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(1) },
-                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(9) },
-                 new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.75) },
-                 new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.75) },
-                 new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.5) },
-                 new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(7) },
-                 new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(1.25) });
+                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(6) },
+                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.75) },
+                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.75) },
+                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.5) },
+                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(7) },
+                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(1.25) });
             documentTable.Append(tableGrid);
 
             AppendTableHeader(documentTable);
@@ -90,8 +98,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                     TableRow aiRow = new TableRow();
                     Queue<TableCell> cellsToAdd = new Queue<TableCell>();
 
+                    // Gets a hyperlinked action item number paragraph
+                    var actionItemNumber = CreateReferenceParagraph(matchedAI.Element("Reference").Value, m_unitOfWork.GetRepository<MeetingActionItem>().Get(int.Parse(matchedAI.Element("Id").Value)));
+
                     //cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(matchedAI.Element("Reference").Value)) { TableCellProperties = new TableCellProperties() { TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center } } });
-                    cellsToAdd.Enqueue(new TableCell(m_referenceWriter.WriteParagraph(matchedAI.Element("Reference").Value)) { TableCellProperties = new TableCellProperties() { TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center } } });
+                    cellsToAdd.Enqueue(new TableCell(actionItemNumber) { TableCellProperties = new TableCellProperties() { TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center } } });
+
 
                     cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(matchedAI.Element("Description").Value),
                          new TableCellProperties() { TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center } }));
@@ -100,6 +112,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                         new ParagraphProperties() { Justification = new Justification() { Val = JustificationValues.Center } },
                         new RunProperties() { Bold = new Bold() { Val = true } }
                         ) { StyleId = "boldcenter" });
+
                     m_Document.AppendStyle(new Style(
                         new RunProperties() { Color = new Color() { Val = "FF0000" }, Caps = new Caps() { Val = true } }
                         ) { StyleId = "status", BasedOn = new BasedOn() { Val = "boldcenter" } });
@@ -152,6 +165,53 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
             m_Document.AppendTable(documentTable);
 
 
+        }
+
+        /// <summary>
+        /// Creates the hyper-linked AI No element
+        /// </summary>
+        /// <param name="text"></param>
+        /// <param name="actionItem"></param>
+        /// <returns></returns>
+        private Paragraph CreateReferenceParagraph(string text, MeetingActionItem actionItem)
+        {
+            var returnValue = default(Paragraph);
+
+            var fileLocationRelativeToDocument = string.Format(@"../../{0}/{1}", MeetingZipDirectoryStructure.AgendaDirectory_Record, NumberOrdinal.Ordinal(actionItem.Meeting.Number) + " " + actionItem.Meeting.Group.Name + " " + "Meeting Agenda.docx");
+
+            var fileUri = new Uri(string.Format("{0}#{1}", fileLocationRelativeToDocument, actionItem.Id), UriKind.RelativeOrAbsolute);
+            var hlRelationship = m_Document.AddHyperLinkRelationshipToDocument(fileUri, true, "rs" + actionItem.Id.ToString());
+
+            var referenceHyperlinkRun = new Run();
+            var referenceRunProperties = new RunProperties();
+            var runFont = new RunFonts() { Ascii = "Arial", HighAnsi = "Arial" };
+            var color = new Color() { Val = "242990" };
+
+            referenceRunProperties.Append(runFont);
+
+            if (m_withLinks)
+            {
+                 referenceRunProperties.Append(color);
+            }
+            referenceRunProperties.Append(new Text(text));
+
+            referenceHyperlinkRun.Append(referenceRunProperties);
+
+            if (m_withLinks)
+            {
+                var reference = new Hyperlink(referenceHyperlinkRun)
+                {
+                    Id = hlRelationship.Id,
+                };
+                returnValue = new Paragraph(reference);
+            }
+
+            else
+            {
+                returnValue = new Paragraph(referenceHyperlinkRun);
+            }
+
+            return returnValue;
         }
 
         /// <summary>

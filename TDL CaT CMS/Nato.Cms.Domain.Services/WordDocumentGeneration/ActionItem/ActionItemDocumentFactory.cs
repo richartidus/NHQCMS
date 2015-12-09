@@ -4,6 +4,7 @@ using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters.Interfaces;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 {
@@ -15,13 +16,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
         /// Generates a standard AI Status word document
         /// </summary>
         /// <returns></returns>
-        public static AiStatusListWordDocument GenerateStandardWordDocument(XDocument actionItemReportXml, Group group, string releasability)
+        public static AiStatusListWordDocument GenerateStandardWordDocument(XDocument actionItemReportXml, Group group, string releasability, UnitOfWork unitOfWork = default(UnitOfWork), bool withLinks = false)
         {
             string reportName = DetermineWordFileName(actionItemReportXml, group);
             WordprocessingDocumentFacade wordDocument = new WordprocessingDocumentFacade();
             IActionItemReferenceWriter refWriter = new StandardActionItemReferenceWriter();
             IActionItemResponseWriter resWriter = new StandardActionItemResponseWriter(actionItemReportXml);
-            ActionItemDocumentBodyWriter bodyWriter = new ActionItemDocumentBodyWriter(refWriter, resWriter);
+            ActionItemDocumentBodyWriter bodyWriter = new ActionItemDocumentBodyWriter(refWriter, resWriter, unitOfWork, withLinks);
             AiStatusListWordDocument aiReport = new AiStatusListWordDocument(reportName, releasability, actionItemReportXml, wordDocument, bodyWriter);
             aiReport.WriteActionItemReport();
             return aiReport;

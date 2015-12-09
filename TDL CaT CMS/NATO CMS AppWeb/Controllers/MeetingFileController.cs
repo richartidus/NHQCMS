@@ -212,7 +212,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void PopulateActionItemStatusListFolder(int meetingId, DotNetZipWrapper zipFile)
         {
-            AiStatusListWordDocument wordDoc = GenerateActionItemStatusWordDocument(meetingId);
+            AiStatusListWordDocument wordDoc = GenerateActionItemStatusWordDocument(meetingId, true);
             if (wordDoc != null)
             {
                 string aiStatusLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_ActionItemList, wordDoc.DocumentName);
@@ -220,12 +220,12 @@ namespace Nato.Cms.App.Web.Controllers
             }
         }
 
-        private AiStatusListWordDocument GenerateActionItemStatusWordDocument(int meetingId)
+        private AiStatusListWordDocument GenerateActionItemStatusWordDocument(int meetingId, bool withLinks = false)
         {
             var meeting = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault();
             var meetingActionItems = GetActionItemsForMeeting(meetingId);
             var xmlDocument = GenerateXMLForActionList(meetingActionItems, meeting);
-            AiStatusListWordDocument wordDoc = ActionItemDocumentFactory.GenerateStandardWordDocument(xmlDocument, meeting.Group, GetReleasability(meetingId));
+            AiStatusListWordDocument wordDoc = ActionItemDocumentFactory.GenerateStandardWordDocument(xmlDocument, meeting.Group, GetReleasability(meetingId), unitOfWork, withLinks);
             return wordDoc;
         }
 
@@ -261,6 +261,7 @@ namespace Nato.Cms.App.Web.Controllers
         private XElement GenerateActionItemStatusDocumentXML(MeetingActionItem meetingActionItem)
         {
             XElement ActionItem = new XElement("ActionItem",
+                    new XElement("Id", meetingActionItem.Id),
                     new XElement("Reference", meetingActionItem.IntroducedAtMeeting.Number + "/" + meetingActionItem.ActionItem.ActionItemNumber),
                     new XElement("MeetingRaised", meetingActionItem.ActionItem.MeetingId),
                     new XElement("ActionItemSub", meetingActionItem.Id),
