@@ -704,21 +704,34 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             using (var writer = new StreamWriter(stream))
             {
                 var csv = new CsvWriter(writer);
+
+                var requiredPlatformData = new List<object>();
                 var index = 1;
-                var requiredPlatformData = platforms.OrderBy(platform => platform.Owner.Name).Select(platform =>
-                        new
+                foreach (var platform in platforms.OrderBy(platform => platform.Owner.Name))
+                {
+                    foreach (var dataLinkImplementationDetail in platform.DataLinks)
+                    {
+                        var datalinkCsv = new
                         {
-                            Num = index++,
+                            PlatformNumber = index,
                             Nation = platform.Owner.Name,
                             Service = platform.Service.Name,
                             Platform = platform.Name,
                             Version = platform.Version,
-                            RetirementYear = platform.RetirementDate != null ? platform.RetirementDate.Value.Year.ToString() : "",
+                            RetirementYear =
+                                platform.RetirementDate != null ? platform.RetirementDate.Value.Year.ToString() : "",
                             SourceReleaseYear = platform.SourceReleaseDate.Year,
                             Comment = platform.Comment,
-                        }
-                    ).OrderBy(platform => platform.Num);
+                            DataLink = dataLinkImplementationDetail.DataLink.Name,
+                            Priority = dataLinkImplementationDetail.DataLinkImplementationPriority.Name,
+                            StartYear = dataLinkImplementationDetail.StartDate.Year,
+                            EndYear = dataLinkImplementationDetail.EndDate.Year,
+                        };
 
+                        requiredPlatformData.Add(datalinkCsv);
+                    }
+                    index++;
+                }
                 csv.WriteRecords(requiredPlatformData);
             }
         }
