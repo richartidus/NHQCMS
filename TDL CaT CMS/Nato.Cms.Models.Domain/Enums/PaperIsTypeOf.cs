@@ -9,7 +9,7 @@ namespace Nato.Cms.App.Web.Models.Documents.Enums
     /// Types of <see cref="Paper"/> documents.
     /// These relate to the Id's of the <see cref="DocumentType"/>
     /// </summary>
-    public enum PaperIsTypeOf
+    public enum PaperType
     {
         WorkingPaper = 1,
         InformationPaper = 2,

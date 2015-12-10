@@ -179,7 +179,6 @@
     <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Models\Documents\Ac322DocumentViewModelBuilder.cs" />
-    <Compile Include="Models\Documents\Enums\PaperIsTypeOf.cs" />
     <Compile Include="Models\Documents\Exceptions\NoRevisionsException.cs" />
     <Compile Include="Models\Documents\StandardImsDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\ImsDocumentViewModelBuilderBase.cs" />

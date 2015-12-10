@@ -149,7 +149,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
             {
                 var paper = (Paper)actionItemResponse.Revision.Document;
 
-                if (paper.Type)
+                if (paper.Type.Id == PaperIsTypeOf)
 
                 directory = MeetingZipDirectoryStructure.SubmissionDirectory_Wps;
             }
