@@ -78,7 +78,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
                         int responseId = int.Parse(response.Element("Id").Value);
                         var actionItemResponse = unitOfWork.GetRepository<ActionItemResponse>().Get(responseId);
 
-                        var currentMeeting = unitOfWork.GetRepository<Meeting>().Get(int.Parse(response.Element("MeetingSubmitted").Value));
+                        var groupsMeeting = unitOfWork.GetRepository<Meeting>().Get(int.Parse(response.Element("MeetingSubmitted").Value));
+
+                        var currentMeeting = unitOfWork.GetRepository<Meeting>()
+                            .Get(meeting => meeting.Group.Id == groupsMeeting.Group.Id)
+                            .Where(m => m.Status == Models.Domain.Enums.MeetingStatus.Open)
+                            .FirstOrDefault();
 
                         paragraph = CreateParagraph(actionItemResponse, currentMeeting, withLinks);
 
