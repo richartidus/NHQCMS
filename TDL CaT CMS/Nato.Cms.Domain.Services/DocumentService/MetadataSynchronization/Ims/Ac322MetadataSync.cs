@@ -33,7 +33,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         {
             var targetSubstructure = Ac322Document.TargetSubstructure;
 
-            SetMetadataProperty(EnumHelper.GetValueDisplayName<Ac322DocumentSubType>(Ac322Document.SubType),
+            SetMetadataProperty(GetAc322DocumentTypeValue(),
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.Ac322DocumentType);
 
@@ -65,6 +65,33 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 openXml => openXml.SignatureBlock);
 
             SetActionOfficerMetadata();
+        }
+
+        private string GetAc322DocumentTypeValue()
+        {
+            string documentType = string.Empty;
+
+            var baseDocument = GetAc322BaseDocument(Ac322Document);
+            documentType = EnumHelper.GetValueDisplayName<Ac322DocumentSubType>(baseDocument.SubType);
+
+            return documentType;
+        }
+
+        /// <summary>
+        /// Gets the base document for the AC322 document
+        /// </summary>
+        /// <param name="ac322Document"></param>
+        /// <returns></returns>
+        private Ac322Document GetAc322BaseDocument(Ac322Document ac322Document)
+        {
+            if (ac322Document.RelatedDocument == null)
+            {
+                return ac322Document;
+            }
+            else
+            {
+                return GetAc322BaseDocument(ac322Document.RelatedDocument);
+            }
         }
 
         /// <summary>
