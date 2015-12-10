@@ -7,6 +7,7 @@ using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Models.Domain.Interfaces;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 {
@@ -89,6 +90,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             m_Document.AppendStyle(new Style(new ParagraphProperties() { SpacingBetweenLines = new SpacingBetweenLines() { Before = "200" } }, new RunProperties() { Bold = new Bold() { Val = true }, FontSize = new FontSize() { Val = "24" } }) { StyleId = "cititle" });
             m_Document.AppendStyle(new Style(new ParagraphProperties() { Justification = new Justification() { Val = JustificationValues.Center } }) { StyleId = "center" });
 
+
             foreach (var singleDocument in singleDocuments)
             {
                 //write CI to the document
@@ -107,9 +109,18 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 
                     //DLCP
                     //cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(singleLink.Element("LongNumber").Value)));
-                    cellsToAdd.Enqueue(new TableCell(m_dlcpWriter.WriteParagraph(changeProposal),
+                    //cellsToAdd.Enqueue(new TableCell(m_dlcpWriter.WriteParagraph(changeProposal),
+                    //    new TableCellProperties() { TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(6), Type = TableWidthUnitValues.Dxa } }
+                    //    ));
+
+                    var movementRecordParagraphWriter = new MovementRecordParagraphWriter();
+                    var changeProposalRevision = unitOfWork.GetRepository<Revision>().Get(int.Parse(changeProposal.Element("Id").Value));
+
+                    cellsToAdd.Enqueue(new TableCell(movementRecordParagraphWriter.ChangeProposal(changeProposalRevision).WithLinks(withLinks).WordDocument(wordDocument).GetParagraph(),
                         new TableCellProperties() { TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(6), Type = TableWidthUnitValues.Dxa } }
-                        ));
+                    ));
+
+
                     //Section last meeting
                     cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle(changeProposal.Element("SectionAtLastMeeting").Value, "center"),
                         new TableCellProperties()
@@ -145,8 +156,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                         new TableCellProperties() { Shading = new Shading() { Fill = "CCCCCC" }, TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }, TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635), Type = TableWidthUnitValues.Dxa } }));
                     //Comment sheets               
                     var commentSheets = changeProposal.Elements("CommentSheet")
-                        .OrderBy(csElement=>csElement.Element("MeetingSubmitted").Attribute("MeetingId").Value)
-                        .ThenBy(csElement=> csElement.Element("Originator").Value);
+                        .OrderBy(csElement => csElement.Element("MeetingSubmitted").Attribute("MeetingId").Value)
+                        .ThenBy(csElement => csElement.Element("Originator").Value);
 
 
                     TableCell commentsCell = new TableCell(m_submissionWriter.WriteParagraph(commentSheets));
@@ -186,7 +197,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                 documentTable.Append(mlGroupRow);
 
                 var changeProposals = multiDocument.Elements("ChangeProposal");
-         
+
                 foreach (var changeProposal in changeProposals)
                 {
                     //write the details!!!
@@ -206,7 +217,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                         new TableCellProperties() { TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.2225), Type = TableWidthUnitValues.Dxa } }
                         ));
                     //DLCP Title
-                    
+
 
                     if (changeProposal == changeProposals.First())
                     {
@@ -245,7 +256,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     //group comment sheets together
                     if (changeProposal == changeProposals.First())
                     {
-                                        
+
                         var commentSheets = multiDocument.Elements("CommentSheet").ToList();
 
                         foreach (var cp in multiDocument.Elements("ChangeProposal"))
@@ -256,7 +267,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                         commentSheets = commentSheets
                          .OrderBy(csElement => csElement.Element("MeetingSubmitted").Attribute("MeetingId").Value)
                          .ThenBy(csElement => csElement.Element("Originator").Value).ToList();
-                        
+
                         TableCell commentsCell = new TableCell(m_submissionWriter.WriteParagraph(commentSheets));
                         commentsCell.Append(
                             new TableCellProperties()

@@ -23,7 +23,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             IMovementRecordDLCPWriter dlcpWriter = new StandardMovementRecordDLCPWriter(movementRecordReportXml);
             MovementRecordDocumentBodyWriter bodyWriter = new MovementRecordDocumentBodyWriter(subWriter, dlcpWriter);
             MovementRecordWordDocument returnDocument = new MovementRecordWordDocument(fileName, releasability, document, bodyWriter);
-            returnDocument.WriteMovementRecord(movementRecordReportXml, unitOfWork withLinks);
+            returnDocument.WriteMovementRecord(movementRecordReportXml, unitOfWork, withLinks);
             return returnDocument;
         }
 
