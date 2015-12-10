@@ -1,0 +1,12 @@
+@model Nato.Cms.App.Web.Models.DgwmNewContributerViewModel
+
+@using (Html.BeginForm("SaveComment", "DocumentReview", FormMethod.Post, new { @id = "commentForm" }))
+{
+    @Html.AntiForgeryToken()
+
+    @Html.HiddenFor(model => model.WorkflowId)
+
+    @Html.LabelFor(model => model.Contributers, new { @class = "control-label" })
+    @Html.DropDownListFor(model => model.ContributerId, Model.Contributers, new { @class = "form-control" })
+}
+
