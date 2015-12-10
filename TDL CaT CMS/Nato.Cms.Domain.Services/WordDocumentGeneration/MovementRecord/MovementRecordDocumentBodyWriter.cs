@@ -343,7 +343,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 
 
             cellProperties.GetFirstChild<TableCellWidth>().Width = WordprocessingMLHelper.CentimetreToTwipAsString(5.5);
-            headerCells.Enqueue((new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle("DLCP No", "99"), cellProperties.CloneNode(true))));
+            headerCells.Enqueue((new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle("CP No", "99"), cellProperties.CloneNode(true))));
 
             cellProperties.GetFirstChild<TableCellWidth>().Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635);
             headerCells.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle("LM", "99"), cellProperties.CloneNode(true)));
@@ -352,7 +352,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             headerCells.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle("Last Action", "99"), cellProperties.CloneNode(true)));
 
             cellProperties.GetFirstChild<TableCellWidth>().Width = WordprocessingMLHelper.CentimetreToTwipAsString(10);
-            headerCells.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle("DLCP Title", "99"), cellProperties.CloneNode(true)));
+            headerCells.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle("CP Title", "99"), cellProperties.CloneNode(true)));
 
             cellProperties.GetFirstChild<TableCellWidth>().Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635);
             headerCells.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle("OLV", "99"), cellProperties.CloneNode(true)));
