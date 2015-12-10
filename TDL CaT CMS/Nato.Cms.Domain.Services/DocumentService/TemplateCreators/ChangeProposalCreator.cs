@@ -17,22 +17,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
     public class ChangeProposalCreator : WordprocessingCreator
     {
         /// <summary>
-        /// Model containing additional meta data used in Change Proposals.
-        /// </summary>
-        private ChangeProposalModel ChangeProposalDocumentModel;
-
-        
-
-        /// <summary>
         /// Creates a new ChangeProposalCreator.
         /// </summary>
         /// <param name="sharePointContext">Context to use when communicating with SharePoint.</param>
         /// <param name="documentModel">Data to use when creating the Change Proposal.</param>
-        public ChangeProposalCreator(ClientContext sharePointContext, ChangeProposalModel documentModel, Revision unpublishedRevision)
-            : base(sharePointContext, ChangeProposalContentType.CONTENT_TYPE_ID, unpublishedRevision)
-        {
-            ChangeProposalDocumentModel = documentModel;
-        }
+        public ChangeProposalCreator(ClientContext sharePointContext, Revision unpublishedRevision)
+            : base(sharePointContext, ChangeProposalContentType.CONTENT_TYPE_ID, unpublishedRevision) { }
 
         /// <summary>
         /// Gets a stream containing a generated document as a Word document file.

@@ -72,8 +72,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 
             if (m_documentModel is ChangeProposalModel)
             {
-                var changeProposalModel = m_documentModel as ChangeProposalModel;
-                templateCreator = new ChangeProposalCreator(m_sharePointContext, changeProposalModel, m_unpublishedRevision);
+                templateCreator = new ChangeProposalCreator(m_sharePointContext, m_unpublishedRevision);
             }
             else if (m_documentModel is NewAc322Details)
             {
