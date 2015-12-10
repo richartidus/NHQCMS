@@ -31,5 +31,8 @@ namespace Nato.Cms.App.Web.Models
         {
 
         }
+
+        public DgwmNewContributerViewModel()
+        { }
     }
 }
