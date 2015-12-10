@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using System;
+using Nato.Cms.App.Web.Models.Documents.Enums;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters
 {
@@ -73,7 +74,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
                         int responseId = int.Parse(response.Element("Id").Value);
                         var actionItemResponse = unitOfWork.GetRepository<ActionItemResponse>().Get(responseId);
 
-                        paragraph = CreateParagraph(m_aiReport.Element("ActionList").Attribute("MeetingID").Value == response.Element("MeetingSubmitted").Value, actionItemResponse);
+                        var currentMeeting = unitOfWork.GetRepository<Meeting>().Get(int.Parse(response.Element("MeetingSubmitted").Value));
+
+                        paragraph = CreateParagraph(m_aiReport.Element("ActionList").Attribute("MeetingID").Value == response.Element("MeetingSubmitted").Value, actionItemResponse, currentMeeting);
 
 
 
@@ -106,11 +109,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
         }
 
 
-        private Paragraph CreateParagraph(bool referenceWasAddedAtCurrentMeeting, ActionItemResponse actionItemResponse)
+        private Paragraph CreateParagraph(bool referenceWasAddedAtCurrentMeeting, ActionItemResponse actionItemResponse, Meeting currentMeeting)
         {
             var returnValue = default(Paragraph);
+            string directory = DetermineDocumentType(actionItemResponse, currentMeeting);
 
-            string directory = DetermineDocumentType(actionItemResponse);
+
+
 
             return returnValue;
         }
@@ -120,7 +125,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
         /// </summary>
         /// <param name="actionItemResponse"></param>
         /// <returns></returns>
-        private string DetermineDocumentType(ActionItemResponse actionItemResponse)
+        private string DetermineDocumentType(ActionItemResponse actionItemResponse, Meeting currentMeeting)
         {
             string directory = string.Empty;
 
@@ -141,20 +146,53 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
             // Is it a Comment Sheet?
             if (actionItemResponse.Revision.Document is CommentSheet)
             {
-                directory = MeetingZipDirectoryStructure.SubmissionDirectory_Dcs;
+                if (!actionItemResponse.ItemWasAddedAtMeeting(currentMeeting))
+                {
+                    directory = MeetingZipDirectoryStructure.SubmissionDirectory_OldCommentSheets;
+                }
+                else
+                {
+                    directory = MeetingZipDirectoryStructure.SubmissionDirectory_Dcs;
+                }
             }
 
-            // Is it a Working Paper?
             if (actionItemResponse.Revision.Document is Paper)
             {
-                var paper = (Paper)actionItemResponse.Revision.Document;
+                var paper     = (Paper)actionItemResponse.Revision.Document;
+                var paperType = PaperType.Undefined;
 
-                if (paper.Type.Id == PaperIsTypeOf)
+                if (Enum.IsDefined(typeof(PaperType), paper.Type.Id))
+                {
+                    paperType = (PaperType)paper.Type.Id;
+                }
 
-                directory = MeetingZipDirectoryStructure.SubmissionDirectory_Wps;
+                if (paperType == PaperType.WorkingPaper)
+                    directory = MeetingZipDirectoryStructure.SubmissionDirectory_Wps;
+                if (paperType == PaperType.InformationPaper)
+                    directory = MeetingZipDirectoryStructure.SubmissionDirectory_Ips;
+                if (paperType == PaperType.Presentation)
+                    directory = MeetingZipDirectoryStructure.SubmissionDirectory_Presentations;
+                if (paperType == PaperType.Document)
+                    directory = MeetingZipDirectoryStructure.SubmissionDirectory_Documents;
+                if (paperType == PaperType.ChangeProposal)
+                {
+                    var revisions = paper.GetPublishedRevisions();
+                    if (revisions.Any())
+                    {
+                        var noNewRevisionsWereAddedAtCurrentMeeting = !revisions.Select(revision => revision.Meeting.Id == currentMeeting.Id).Any();
+
+                        if (noNewRevisionsWereAddedAtCurrentMeeting)
+                        {
+                            directory = MeetingZipDirectoryStructure.SubmissionDirectory_DLCPsNoRevisions;
+                        }
+                    }
+                }
             }
 
-            if (actionItemResponse.Revision.Document is )
+            if (directory == string.Empty)
+            {
+                directory = MeetingZipDirectoryStructure.SubmissionDirectory_Default;
+            }
 
             return directory;
         }

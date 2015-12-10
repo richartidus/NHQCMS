@@ -11,6 +11,7 @@ namespace Nato.Cms.App.Web.Models.Documents.Enums
     /// </summary>
     public enum PaperType
     {
+        Undefined = 0,
         WorkingPaper = 1,
         InformationPaper = 2,
         Document = 3,
