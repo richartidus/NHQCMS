@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller responsible for searching change proposals
     /// </summary>
-    public class ProposalSearchController : SearchControllerBase<ChangeProposalSearchViewModel,ChangeProposalSearchHitViewModel,ChangeProposal>
+    public class ProposalSearchController : SearchControllerBase<ChangeProposalSearchViewModel, ChangeProposalSearchHitViewModel, ChangeProposal>
     {
         /// <summary>
         /// Constructor
@@ -86,8 +86,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var currentSection = document.CurrentSection();
             var latestRevision = document.GetLatestRevision();
-            
-            
+
+
             return new ChangeProposalSearchHitViewModel()
             {
                 Id = document.Id,
@@ -111,12 +111,12 @@ namespace Nato.Cms.App.Web.Controllers
             //TODO Determine which are SL, ML or CO proposals
             if (ViewModel.IncludeSingleDocuments == false)
             {
-                specificationBuilder.AddAnd(cp=>cp.ChangeProposalGroup != null);
+                specificationBuilder.AddAnd(cp => cp.ChangeProposalGroup != null);
             }
             if (ViewModel.IncludeMultiDocuments == false)
             {
                 var mlGroupIds = GetRepository<MultiDocumentGroup>().Get().Select(mg => mg.Id);
-                specificationBuilder.AddAnd(cp=> !mlGroupIds.Contains(cp.ChangeProposalGroup.Id));
+                specificationBuilder.AddAnd(cp => !mlGroupIds.Contains(cp.ChangeProposalGroup.Id));
             }
             if (ViewModel.IncludeCompanionSetDocuments == false)
             {
@@ -125,13 +125,13 @@ namespace Nato.Cms.App.Web.Controllers
             }
             if (ViewModel.ChangeProposalNumber != null)
             {
-                specificationBuilder.AddAnd(cp=>
+                specificationBuilder.AddAnd(cp =>
                     cp.Number == ViewModel.ChangeProposalNumber || cp.ChangeProposalGroup.Number == ViewModel.ChangeProposalNumber
-                    );                
+                    );
             }
             if (ViewModel.ConfigurationItemId != null)
             {
-                specificationBuilder.AddAnd(cp=>cp.ConfigurationItem.Id ==ViewModel.ConfigurationItemId);
+                specificationBuilder.AddAnd(cp => cp.ConfigurationItem.Id == ViewModel.ConfigurationItemId);
             }
             if (ViewModel.IncorporatedIn != null)
             {
@@ -140,16 +140,16 @@ namespace Nato.Cms.App.Web.Controllers
             if (ViewModel.SectionId != null)
             {
                 specificationBuilder.AddAnd(
-                    cp=>cp.Movements.Where(m=>m.Archived==false).OrderByDescending(m=>m.MovedTime).
-                        ThenByDescending(m=>m.Section.MovementOrder).FirstOrDefault().Section.Id == ViewModel.SectionId);
+                    cp => cp.Movements.Where(m => m.Archived == false).OrderByDescending(m => m.MovedTime).
+                        ThenByDescending(m => m.Section.MovementOrder).FirstOrDefault().Section.Id == ViewModel.SectionId);
             }
 
         }
 
         protected override IEnumerable<ChangeProposal> SortResults(IEnumerable<ChangeProposal> results)
         {
-            return results.OrderBy(cp =>  cp.ChangeProposalGroup!=null?cp.ChangeProposalGroup.GetType().ToString():"")
-                .ThenByDescending(cp=> cp.ChangeProposalGroup!=null?cp.ChangeProposalGroup.Number:0)
+            return results.OrderBy(cp => cp.ChangeProposalGroup != null ? cp.ChangeProposalGroup.GetType().ToString() : "")
+                .ThenByDescending(cp => cp.ChangeProposalGroup != null ? cp.ChangeProposalGroup.Number : 0)
                 .ThenBy(cp => cp.ConfigurationItem.CiOrder)
                 .ThenByDescending(cp => cp.Number);
         }
