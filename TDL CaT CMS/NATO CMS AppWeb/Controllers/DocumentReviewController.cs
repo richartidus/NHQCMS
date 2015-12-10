@@ -882,11 +882,54 @@ namespace Nato.Cms.App.Web.Controllers
             return returnId;
         }
 
+       
+        /// <summary>
+        /// Add a contributer to a workflow
+        /// </summary>
+        /// <param name="viewModel">View model containing details to add a contributer from</param>
+        [HttpPost]
+        public void AddContributer(DgwmNewContributerViewModel viewModel)
+        {
+            var returnMessage = default(ProcessViewModelMessage);
+            try
+            {
+                var workflowProcess = GetWorkflowProcess(viewModel.WorkflowId);
+                var contributerToAdd = GetRepository<User>().Get(viewModel.ContributerId);
+
+                if(ContributerIsValid(contributerToAdd))
+                {
+                workflowProcess.AddContributer(contributerToAdd);
+                GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
+                returnMessage = new ProcessViewModelMessage(MessageType.Success,
+                    "Contributer added successfully.");
+                }
+            }
+            catch(Exception ex)
+            {
+                var reference = Logger.LogUnhandledException(ex);
+                returnMessage = new ProcessViewModelMessage(MessageType.Error,
+                    string.Format("An error occured adding a contributer. Please contact your system admininstrator. Error Reference - {0}", ex.Message));
+            }
+
+            TempData["Message"] = returnMessage;
+        }
+
+        /// <summary>
+        /// Returns a boolean value as to whether the contributer is a valid user within the Workflow Review module
+        /// </summary>
+        /// <param name="contributer">Contributer to determine whether is allowed within the Workflow Review model</param>
+        /// <returns>Boolean value as to whether the contributer is a valid user within the Workflow Review model</returns>  
+        private bool ContributerIsValid(User contributer)
+        {
+            return GetPossibleReviewers().Where(m => m.Value == contributer.Id.ToString()).Count() > 0;
+        }
+
         /// <summary>
         /// Retrieve the partial view for adding a contributer to the workflow
         /// </summary>
         /// <param name="workflowId">Workflow to add the contributer to</param>
         /// <returns>Partial view for adding a contributer</returns>
+        [HttpPost]
         public ActionResult GetAddContributerPartialView(int workflowId)
         {
             var returnPartial = default(ActionResult);
