@@ -6,8 +6,10 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims;
 using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
@@ -51,41 +53,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         {
             var templateStream = GetTemplate();
 
-            var openXmlMetadataHandler = OpenXmlWordprocessingMetadataHandlerFactory
-                .GetHandlerForDocumentType(m_unpublishedRevision.Document, templateStream, null);
-            openXmlMetadataHandler.Title = m_unpublishedRevision.Document.Title;
-
-            //SetHeaderLogo(document.MainDocumentPart.HeaderParts.First());
+            var openXmlMetadataHandler = new Ac322MetadataSync(m_unpublishedRevision, new Ac322OpenXmlWordprocessingMetadataHandler(templateStream, null), m_imsHeaderLogoService, m_headerLogo);
+            openXmlMetadataHandler.Sync();
 
             templateStream.Position = 0;
             return templateStream;
-        }
-
-        /// <summary>
-        /// Sets the AC/322 logo in the document header.
-        /// </summary>
-        /// <param name="headerDocumentPart">Header document part to update.</param>
-        private void SetHeaderLogo(HeaderPart headerDocumentPart)
-        {
-            //Tag of the content control in the Word template.
-            const string HEADER_LOGO_TAG = "Ac322HeaderLogo";
-
-            var blockContainingLogo = headerDocumentPart.Header.GetBlockContainingContentControlTag(HEADER_LOGO_TAG);
-
-            var blip = blockContainingLogo
-                .Descendants<Drawing>().Single()
-                .Descendants<Blip>().Single();
-
-            var imagePart = headerDocumentPart.AddImagePart(ImagePartType.Png);
-            var logoStream = m_imsHeaderLogoService.GetImsHeaderLogoStream(m_headerLogo);
-            imagePart.FeedData(logoStream);
-
-            blip.Embed = headerDocumentPart.GetIdOfPart(imagePart);
-
-            //Removes placeholder button to insert an image into the content control.
-            blockContainingLogo
-                .Descendants<SdtProperties>().Single()
-                .RemoveAllChildren<ShowingPlaceholder>();
         }
     }
 }

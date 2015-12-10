@@ -5,6 +5,7 @@ using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capabilit
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Models.Domain;
 using File = Microsoft.SharePoint.Client.File;
 
@@ -131,7 +132,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
             else
             {
                 ac322MetadataSync = new Ac322MetadataSync(
-                    m_revision, new Ac322OpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile));
+                    m_revision, new Ac322OpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile),
+                    null, null);
             }
 
             return ac322MetadataSync;

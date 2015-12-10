@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <summary>
         /// The SharePoint context to use for SharePoint operations.
         /// </summary>
-        private readonly ClientContext m_sharePointContext;
+        protected readonly ClientContext m_sharePointContext;
 
         /// <summary>
         /// The content type in SharePoint for the new document.
