@@ -25,54 +25,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             var templateStream = GetTemplate();
 
             var metadataSyncFactory = new WordprocessingMetadataSyncFactory(m_unpublishedRevision, templateStream, null);
-                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
-                metadataSync.Sync();
+            var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+            metadataSync.Sync();
 
             templateStream.Position = 0;
             return templateStream;
-        }
-
-        /// <summary>
-        /// Sets the value of a content control in a document. Also removes any placeholders from the control.
-        /// </summary>
-        /// <param name="document">The document containing the content control to change.</param>
-        /// <param name="controlTag">The Tag property of the content control to change.</param>
-        /// <param name="newContent">The new SdtContentBlock to use for the content control.</param>
-        protected static void SetContentControlBlockValue(WordprocessingDocument document, string controlTag, SdtContentBlock newContent)
-        {
-            var sdtBlocks = document.MainDocumentPart.Document.Descendants<SdtBlock>();
-            var controlBlock = sdtBlocks.First(block => block.SdtProperties.GetFirstChild<Tag>().Val.Value == controlTag);
-
-            controlBlock.SdtContentBlock = newContent;
-            RemovePlaceholders(controlBlock);
-        }
-
-        /// <summary>
-        /// Sets the value of a content control in a document. Also removes any placeholders from the control.
-        /// </summary>
-        /// <param name="document">The document containing the content control to change.</param>
-        /// <param name="controlTag">The Tag property of the content control to change.</param>
-        /// <param name="newContent">The new SdtContentRun to use for the content control.</param>
-        protected static void SetContentControlRunValue(WordprocessingDocument document, string controlTag, SdtContentRun newContent)
-        {
-            var sdtRuns = document.MainDocumentPart.Document.Descendants<SdtRun>();
-            var controlRun = sdtRuns.First(run => run.SdtProperties.GetFirstChild<Tag>().Val.Value == controlTag);
-
-            controlRun.SdtContentRun = newContent;
-            RemovePlaceholders(controlRun);
-        }
-
-        /// <summary>
-        /// Removes any ShowingPlaceholder elements from the passed element or it's descendants.
-        /// </summary>
-        /// <param name="element">The element to remove w:showingPlcHdr tags from.</param>
-        private static void RemovePlaceholders(OpenXmlElement element)
-        {
-            var placeholderElements = element.Descendants<ShowingPlaceholder>();
-            foreach (var placeholderElement in placeholderElements)
-            {
-                placeholderElement.Remove();
-            }
         }
 
         /// <summary>

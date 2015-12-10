@@ -23,7 +23,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// <summary>
         /// The OpenXML document containing the metadata to update.
         /// </summary>
-        private readonly WordprocessingDocument m_wordprocessingDocument;
+        public WordprocessingDocument WordprocessingDocument { get; private set; }
 
         /// <summary>
         /// The XmlPart of the document containing the server properties.
@@ -48,8 +48,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// </remarks>
         public string Title
         {
-            get { return m_wordprocessingDocument.PackageProperties.Title.GetWhitespaceAsNull(); }
-            set { m_wordprocessingDocument.PackageProperties.Title = value; }
+            get { return WordprocessingDocument.PackageProperties.Title.GetWhitespaceAsNull(); }
+            set { WordprocessingDocument.PackageProperties.Title = value; }
         }
 
         /// <summary>
@@ -87,8 +87,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         {
             m_documentStream = stream;
             m_sharePointFile = file;
-            m_wordprocessingDocument = WordprocessingDocument.Open(stream, true);
-            m_serverPropertiesPart = m_wordprocessingDocument.MainDocumentPart.CustomXmlParts
+            WordprocessingDocument = WordprocessingDocument.Open(stream, true);
+            m_serverPropertiesPart = WordprocessingDocument.MainDocumentPart.CustomXmlParts
                 .GetCustomXmlPartByNamespace(OFFICE_SERVER_PROPERTIES_XML_NAMESPACE);
 
             ServerProperties = new XDocumentElementDictionary(XDocument.Load(m_serverPropertiesPart.GetStream()));
@@ -101,7 +101,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         public void CommitChanges()
         {
             ServerProperties.Save(m_serverPropertiesPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
-            m_wordprocessingDocument.Close();
+            WordprocessingDocument.Close();
 
             if (m_sharePointFile != null)
             {
