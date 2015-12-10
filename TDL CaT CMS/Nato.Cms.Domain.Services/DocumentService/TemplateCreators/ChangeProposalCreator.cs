@@ -50,23 +50,23 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         {
             var templateStream = GetTemplate();
 
-            using (var wordprocessingDocument = WordprocessingDocument.Open(templateStream, true))
-            {
-                wordprocessingDocument.ChangeDocumentType(WordprocessingDocumentType.Document);
+            //using (var wordprocessingDocument = WordprocessingDocument.Open(templateStream, true))
+            //{
+            //    wordprocessingDocument.ChangeDocumentType(WordprocessingDocumentType.Document);
 
                 var metadataSyncFactory = new WordprocessingMetadataSyncFactory(m_unpublishedRevision,
-                    wordprocessingDocument);
+                    templateStream, null);
                 var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
                 metadataSync.Sync();
 
-                //Associated CPs and Movements are not stored as properties and need to be set here.
-                SetContentControlBlockValue(wordprocessingDocument, "AssociatedCPs", GetAssociatedCPsContentBlock(ChangeProposalDocumentModel.MultiDocumentGroup));
-                SetContentControlBlockValue(wordprocessingDocument, "Movements", GetMovementsContentBlock());
-                SetContentControlRunValue(wordprocessingDocument, "CoordinatedImplementationDisplay", GetCoordinatedImplementationContentRun());
+                ////Associated CPs and Movements are not stored as properties and need to be set here.
+                //SetContentControlBlockValue(wordprocessingDocument, "AssociatedCPs", GetAssociatedCPsContentBlock(ChangeProposalDocumentModel.MultiDocumentGroup));
+                //SetContentControlBlockValue(wordprocessingDocument, "Movements", GetMovementsContentBlock());
+                //SetContentControlRunValue(wordprocessingDocument, "CoordinatedImplementationDisplay", GetCoordinatedImplementationContentRun());
 
-                wordprocessingDocument.MainDocumentPart.Document.Save();
-                wordprocessingDocument.Close();
-            }
+                //wordprocessingDocument.MainDocumentPart.Document.Save();
+                //wordprocessingDocument.Close();
+            //}
 
             templateStream.Position = 0;
             return templateStream;

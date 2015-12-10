@@ -66,6 +66,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
             SyncAdditionalMetadata();
 
             OpenXmlWordprocessingMetadataHandler.CommitChanges();
+            
         }
 
         /// <summary>

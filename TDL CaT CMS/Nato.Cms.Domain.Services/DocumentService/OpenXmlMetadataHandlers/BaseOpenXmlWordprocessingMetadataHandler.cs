@@ -2,7 +2,9 @@ using System;
 using System.IO;
 using System.Xml.Linq;
 using DocumentFormat.OpenXml.Packaging;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
+using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
 {
@@ -32,6 +34,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// The server properties of the document.
         /// </summary>
         protected readonly XDocumentElementDictionary ServerProperties;
+
+        private Stream m_documentStream;
+
+        private File m_sharePointFile;
 
         /// <summary>
         /// The title of the documents.
@@ -77,9 +83,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// Creates a new handler to work with properties within an OpenXML word processing document.
         /// </summary>
         /// <param name="wordprocessingDocument">The document containing the properties to work with.</param>
-        public BaseOpenXmlWordprocessingMetadataHandler(WordprocessingDocument wordprocessingDocument)
+        public BaseOpenXmlWordprocessingMetadataHandler(Stream stream, File file)
         {
-            m_wordprocessingDocument = wordprocessingDocument;
+            m_documentStream = stream;
+            m_sharePointFile = file;
+            m_wordprocessingDocument = WordprocessingDocument.Open(stream, true);
             m_serverPropertiesPart = m_wordprocessingDocument.MainDocumentPart.CustomXmlParts
                 .GetCustomXmlPartByNamespace(OFFICE_SERVER_PROPERTIES_XML_NAMESPACE);
 
@@ -93,6 +101,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         public void CommitChanges()
         {
             ServerProperties.Save(m_serverPropertiesPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
+            m_wordprocessingDocument.Close();
+
+            if (m_sharePointFile != null)
+            {
+                m_documentStream.Position = 0;
+                var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = m_documentStream };
+                m_sharePointFile.SaveBinary(fileSaveInformation);
+                m_sharePointFile.Context.ExecuteQuery();
+            }
         }
     }
 }

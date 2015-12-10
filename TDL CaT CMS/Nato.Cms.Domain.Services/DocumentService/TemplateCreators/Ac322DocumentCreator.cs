@@ -51,19 +51,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         {
             var templateStream = GetTemplate();
 
-            using (var document = WordprocessingDocument.Open(templateStream, true))
-            {
-                document.ChangeDocumentType(WordprocessingDocumentType.Document);
+            var openXmlMetadataHandler = OpenXmlWordprocessingMetadataHandlerFactory
+                .GetHandlerForDocumentType(m_unpublishedRevision.Document, templateStream, null);
+            openXmlMetadataHandler.Title = m_unpublishedRevision.Document.Title;
 
-                var openXmlMetadataHandler = OpenXmlWordprocessingMetadataHandlerFactory
-                    .GetHandlerForDocumentType(m_unpublishedRevision.Document, document);
-                openXmlMetadataHandler.Title = m_unpublishedRevision.Document.Title;
-
-                SetHeaderLogo(document.MainDocumentPart.HeaderParts.First());
-
-                document.MainDocumentPart.Document.Save();
-                document.Close();
-            }
+            //SetHeaderLogo(document.MainDocumentPart.HeaderParts.First());
 
             templateStream.Position = 0;
             return templateStream;

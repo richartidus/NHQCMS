@@ -24,16 +24,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         {
             var templateStream = GetTemplate();
 
-            using (var wordprocessingDocument = WordprocessingDocument.Open(templateStream, true))
-            {
-                var metadataSyncFactory = new WordprocessingMetadataSyncFactory(m_unpublishedRevision, wordprocessingDocument);
+            var metadataSyncFactory = new WordprocessingMetadataSyncFactory(m_unpublishedRevision, templateStream, null);
                 var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
                 metadataSync.Sync();
-
-                wordprocessingDocument.ChangeDocumentType(WordprocessingDocumentType.Document);
-                wordprocessingDocument.MainDocumentPart.Document.Save();
-                wordprocessingDocument.Close();
-            }
 
             templateStream.Position = 0;
             return templateStream;
