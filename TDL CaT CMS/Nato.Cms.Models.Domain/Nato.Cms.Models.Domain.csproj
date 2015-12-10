@@ -73,7 +73,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Branch.cs" />
-    <Compile Include="Enums\PaperIsTypeOf.cs" />
+    <Compile Include="Enums\PaperType.cs" />
     <Compile Include="Exceptions\CannotChangeRevisionStatusException.cs" />
     <Compile Include="ImsDocumentActionType.cs" />
     <Compile Include="Ac322Document.cs" />

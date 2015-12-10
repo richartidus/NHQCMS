@@ -145,7 +145,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                     //var responses = (from response in matchedAI.Element("RecievedResponses").Elements() select response.Element("DocumentName").Value).ToArray();
                     //response cell is different as it requires the responses to be on a seperare line each.
 
-                    TableCell responsesCell = new TableCell(m_responseWriter.WriteParagraph(matchedAI.Element("RecievedResponses").Elements(), m_unitOfWork));
+                    TableCell responsesCell = new TableCell(m_responseWriter.WriteParagraph(matchedAI.Element("RecievedResponses").Elements(), m_unitOfWork, m_Document, m_withLinks));
                     cellsToAdd.Enqueue(responsesCell);
 
                     var statusprops = cellprops.CloneNode(true);

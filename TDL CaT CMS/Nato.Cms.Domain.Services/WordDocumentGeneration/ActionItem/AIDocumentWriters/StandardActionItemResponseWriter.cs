@@ -9,6 +9,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using System;
 using Nato.Cms.App.Web.Models.Documents.Enums;
+using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters
 {
@@ -16,6 +17,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
     {
         private const string m_refStyleId = "standardAiResponse";
         private const string m_newRefStyleId = "newStandardAiResponse";
+        private WordprocessingDocumentFacade m_wordDocument;
 
         private readonly XDocument m_aiReport;
 
@@ -60,8 +62,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
                 ) { StyleId = m_newRefStyleId };
         }
 
-        public List<Paragraph> WriteParagraph(IEnumerable<XElement> responses, UnitOfWork unitOfWork)
+        public List<Paragraph> WriteParagraph(IEnumerable<XElement> responses, UnitOfWork unitOfWork, WordprocessingDocumentFacade wordDocument, bool withLinks = false)
         {
+            m_wordDocument = wordDocument;
+
             var result = new List<Paragraph>();
 
             if (responses.Any())
@@ -76,7 +80,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
 
                         var currentMeeting = unitOfWork.GetRepository<Meeting>().Get(int.Parse(response.Element("MeetingSubmitted").Value));
 
-                        paragraph = CreateParagraph(m_aiReport.Element("ActionList").Attribute("MeetingID").Value == response.Element("MeetingSubmitted").Value, actionItemResponse, currentMeeting);
+                        paragraph = CreateParagraph(actionItemResponse, currentMeeting, withLinks);
 
 
 
@@ -85,16 +89,16 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
 
 
 
-                        if (m_aiReport.Element("ActionList").Attribute("MeetingID").Value == response.Element("MeetingSubmitted").Value)
-                        {
-                            paragraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(response.Element("DocumentName").Value, m_newRefStyleId);
-                            paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId() { Val = m_newRefStyleId };
-                        }
-                        else
-                        {
-                            paragraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(response.Element("DocumentName").Value, m_refStyleId);
-                            paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId() { Val = m_refStyleId };
-                        }
+                        //if (m_aiReport.Element("ActionList").Attribute("MeetingID").Value == response.Element("MeetingSubmitted").Value)
+                        //{
+                        //    paragraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(response.Element("DocumentName").Value, m_newRefStyleId);
+                        //    paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId() { Val = m_newRefStyleId };
+                        //}
+                        //else
+                        //{
+                        //    paragraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(response.Element("DocumentName").Value, m_refStyleId);
+                        //    paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId() { Val = m_refStyleId };
+                        //}
 
                         result.Add(paragraph);
                     });
@@ -109,13 +113,48 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
         }
 
 
-        private Paragraph CreateParagraph(bool referenceWasAddedAtCurrentMeeting, ActionItemResponse actionItemResponse, Meeting currentMeeting)
+        private Paragraph CreateParagraph(ActionItemResponse actionItemResponse, Meeting currentMeeting, bool withLinks)
         {
             var returnValue = default(Paragraph);
+
             string directory = DetermineDocumentType(actionItemResponse, currentMeeting);
 
+            var fileLocationRelativeToDocument = string.Format(@"../../{0}/{1}", directory, actionItemResponse.Revision.File.FullFileName);
+            var fileUri = new Uri(string.Format("{0}#{1}", fileLocationRelativeToDocument, actionItemResponse.Id), UriKind.RelativeOrAbsolute);
+            var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true, "rr" + actionItemResponse.Id.ToString());
 
+            var text = new Text(actionItemResponse.Revision.Document.Title);
+            var run = new Run();
+            var runProperties = new RunProperties();
+            var colour = new Color { Val = "242990" };
+            var bold = new Bold();
 
+            if (actionItemResponse.ItemWasAddedAtMeeting(currentMeeting))
+            {
+                runProperties.Append(bold);
+            }
+
+            if (withLinks)
+            {
+                runProperties.Append(colour);
+            }
+
+            runProperties.Append(text);
+            run.Append(runProperties);
+
+            if (withLinks)
+            {
+                var referenceLink = new Hyperlink(run)
+                {
+                    Id = hlRelationship.Id
+                };
+
+                returnValue = new Paragraph(referenceLink);
+            }
+            else
+            {
+                returnValue = new Paragraph(run);
+            }
 
             return returnValue;
         }
