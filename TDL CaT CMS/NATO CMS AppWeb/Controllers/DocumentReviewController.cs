@@ -882,6 +882,31 @@ namespace Nato.Cms.App.Web.Controllers
             return returnId;
         }
 
+        /// <summary>
+        /// Retrieve the partial view for adding a contributer to the workflow
+        /// </summary>
+        /// <param name="workflowId">Workflow to add the contributer to</param>
+        /// <returns>Partial view for adding a contributer</returns>
+        public ActionResult GetAddContributerPartialView(int workflowId)
+        {
+            var returnPartial = default(ActionResult);
+            try
+            {
+                var workflow = GetRepository<DgwmWorkflow>().Get(workflowId);
+                var model = new DgwmNewContributerViewModel(workflowId);
+                model.Contributers = GetPossibleReviewers();
+                returnPartial = PartialView("_AddContributer", model);
+            }
+            catch(EntityNotFoundException ex)
+            {
+                Logger.Log("Error finding workflow with id " + workflowId, LogEntry.LogType.Error);
+                ViewData["ErrorTitle"] = "Workflow Not Found";
+                ViewData["ErrorMessage"] = "The requested workflow could not be found or does not exist.";
+                returnPartial = View("ErrorAlert");
+            }
+            return returnPartial;
+        }
+
         public PartialViewResult AddComment(int id)
         {
             var viewModel = new DgwmCommentViewModel
@@ -890,6 +915,23 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return PartialView("_AddComment", viewModel);
+        }
+
+        /// <summary>
+        /// return a select list of the possible reviewers for a workflow
+        /// </summary>
+        /// <returns>Select list of the reviewers possible for a workflow</returns>
+        private SelectList GetPossibleReviewers()
+        {
+            var reviewerUsers = GetRepository<User>().Get()
+                  .Where(m => m.IsNatoHqStaff())
+                 .Select(u => new
+                 {
+                     FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
+                     Id = u.Id
+                 });
+
+            return new SelectList(reviewerUsers.OrderBy(u => u.FullName), "Id", "Fullname");
         }
 
         /// <summary>
