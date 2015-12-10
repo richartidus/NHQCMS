@@ -85,6 +85,7 @@ namespace Nato.Cms.App.Web.Controllers
         protected override ChangeProposalSearchHitViewModel ConvertToSearchHitViewModel(ChangeProposal document)
         {
             var currentSection = document.CurrentSection();
+            var latestRevision = document.GetLatestRevision();
             
             
             return new ChangeProposalSearchHitViewModel()
@@ -93,11 +94,11 @@ namespace Nato.Cms.App.Web.Controllers
                 ChangeProposalNumber = document.DocumentNumber,
                 Title = document.Title,
                 Section = currentSection != null ? currentSection.Name : "-",
-                DateSubmitted = document.GetLatestRevision().ApprovedDate,
+                DateSubmitted = latestRevision.ApprovedDate,
                 SubmittingNation = document.Originator.Abbreviation,
-                MeetingSubmittedAtId = document.GetLatestRevision().Meeting.Id,
-                MeetingNumber = document.GetLatestRevision().Meeting.Number,
-                Classification = document.GetLatestRevision().Classification.Name
+                MeetingSubmittedAtId = latestRevision.Meeting.Id,
+                MeetingNumber = latestRevision.Meeting.Number,
+                Classification = latestRevision.Classification.Name
             };
         }
 
