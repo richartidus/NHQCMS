@@ -42,6 +42,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
 
             try
             {
+                if (Path.GetExtension(m_sharePointFile.Name) != ".docx")
+                {
+                    throw new FileFormatException("Wordprocessing cannot process this type of file.");
+                }
                 var wordProcessingMetadataSyncFactory = new WordprocessingMetadataSyncFactory(m_revision,
                     localStream, m_sharePointFile);
                 metadataSync = wordProcessingMetadataSyncFactory.GetMetadataSyncForDocumentType();
