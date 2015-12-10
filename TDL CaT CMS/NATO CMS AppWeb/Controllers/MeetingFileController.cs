@@ -20,6 +20,7 @@ using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Data;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -98,11 +99,42 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void PopulateSubmissions(int id, DotNetZipWrapper zipFile)
         {
+            var meetingActionItems = GetRepository<MeetingActionItem>().Get(mai => mai.Meeting.Id == id);
+            var currentMeeting = GetRepository<Meeting>().Get(id);
+            var responses = new List<ActionItemResponse>();
+
+            foreach (var meetingActionItem in meetingActionItems)
+            {
+                responses.AddRange(GetRepository<ActionItemResponse>().Get(response => response.MeetingActionItem.ActionItem.Id == meetingActionItem.ActionItem.Id)
+                    .Where(mir => mir.ItemWasAddedAtSelectedOrPreviousMeeting(meetingActionItem.Meeting)));
+            }
+
             // Get document from SharePoint
+            foreach (var response in responses)
+            {
+                try
+                {
+                    string directory = FileLocationHelper.DetermineDocumentType(response, currentMeeting);
+                    var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
+                    var documentStream = documentSharePointConnector.GetRevisionStream(response.Revision, GetCurrentUser());
 
-            // Determine location in .zip file
+                    var file = new FileStreamResult(documentStream, response.Revision.File.Type.ContentType)
+                    {
+                        FileDownloadName = response.Revision.File.FullFileName
+                    };
 
-            // Add file to the .zip folder
+                    string agendaLocationInZip = string.Format(@"{0}\{1}", directory, file.FileDownloadName);
+                    zipFile.AddFile(file.FileStream, agendaLocationInZip);
+                }
+                catch (EntityNotFoundException)
+                {
+                    // do nothing, file was not found.
+                }
+                catch (RevisionFileNotFoundException exception)
+                {
+                    Logger.Warn(string.Format("Could not open revision {0}. SharePoint server error: {1}", id, exception.Message));
+                }
+            }
         }
 
         /// <summary>
