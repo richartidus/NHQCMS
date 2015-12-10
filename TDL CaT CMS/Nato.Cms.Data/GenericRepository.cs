@@ -91,10 +91,12 @@ namespace Nato.Cms.Data
         /// </summary>
         /// <param name="filter">Linq expression to filter results by</param>
         /// <param name="includeArchived">Whether to include archived or not</param>
+        /// <param name="noTracking">Whether retrieve objects should be tracked by the repository. True = read only</param>
         /// <returns>Entities matching criteria</returns>
         public virtual IEnumerable<TEntity> Get(
             Expression<Func<TEntity, bool>> filter,
-            bool includeArchived = false)
+            bool includeArchived = false,
+            bool noTracking = false)
         {
 
             IQueryable<TEntity> query = entities.AsQueryable();
@@ -104,6 +106,12 @@ namespace Nato.Cms.Data
             {
                 query = query.Where(entity => entity.Archived == false);
             }
+
+            if (noTracking)
+            {
+                query.AsNoTracking();
+            }
+
             return query.ToList();
         }
 
@@ -112,12 +120,15 @@ namespace Nato.Cms.Data
         /// </summary>
         /// <param name="filter">Linq expression to filter results by</param>
         /// <param name="includeProperties">Properties of the entity to eager load</param>
+        /// <param name="includeArchived">Whether archived objects should also be returned</param>
+        /// <param name="noTracking">Whether retrieve objects should be tracked by the repository. True = read only</param>
         /// <returns>Entities matching criteria</returns>
         public virtual IEnumerable<TEntity> Get(
             Expression<Func<TEntity, bool>> filter,
             string includeProperties,
-            bool noTracking = false,
-            bool includeArchived = false)
+            bool includeArchived = false,
+            bool noTracking = false
+            )
         {
 
             IQueryable<TEntity> query = entities.AsQueryable();

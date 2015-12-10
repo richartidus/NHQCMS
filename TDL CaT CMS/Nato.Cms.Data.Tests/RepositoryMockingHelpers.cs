@@ -28,8 +28,8 @@ namespace Nato.Cms.Data.Tests
             var repository = new Mock<TRepository>();
 
             repository.Setup(repo => repo.Get(false)).Returns(samples);
-            repository.Setup(repo => repo.Get(It.IsAny<Expression<Func<TModel, bool>>>(), false))
-                .Returns<Expression<Func<TModel, bool>>, bool>((expression, includeArchived) => samples.Where(expression.Compile()));
+            repository.Setup(repo => repo.Get(It.IsAny<Expression<Func<TModel, bool>>>(), false,false))
+                .Returns<Expression<Func<TModel, bool>>, bool,bool>((expression, includeArchived,trackChanges) => samples.Where(expression.Compile()));
 
             foreach (var sample in samples)
             {

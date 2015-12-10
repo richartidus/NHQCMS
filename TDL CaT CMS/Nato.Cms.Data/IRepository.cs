@@ -35,17 +35,21 @@ namespace Nato.Cms.Data
         /// Retrieve entities from data store based on supplied conditions
         /// </summary>
         /// <param name="filter">Linq expression to filter results by</param>
+        /// <param name="noTracking">Whether the repository should track the changes being made to the retrieved objects</param>
         /// <param name="includeArchived">Whether to include archived or not</param>
         /// <returns>Entities matching criteria</returns>
         IEnumerable<TEntity> Get(
             Expression<Func<TEntity, bool>> filter,
-            bool includeArchived = false);
+            bool includeArchived = false,
+            bool noTracking = false);
 
         /// <summary>
         /// Retrieve entities from data store based on supplied conditions
         /// </summary>
         /// <param name="filter">Linq expression to filter results by</param>
         /// <param name="includeProperties">Properties of the entity to eager load</param>
+        /// <param name="noTracking">Whether </param>
+        /// <param name="includeArchived">Included archived objects of this type</param>
         /// <returns>Entities matching criteria</returns>
         IEnumerable<TEntity> Get(
             Expression<Func<TEntity, bool>> filter,

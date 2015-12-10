@@ -78,10 +78,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private void BuildViewModel()
         {
-            ViewModel = new TViewModel { GroupId = Group.Id, GroupName = Group.Name, Results = new List<TSearchHit>()};
+            ViewModel = new TViewModel { GroupId = Group.Id, GroupName = Group.Name, Results = new List<TSearchHit>() };
             PopulateSearchViewModelSelectLists();
             PopulateConcreteViewModelSpecificProperties();
-            //PopulateResultsWithAllDocuments();
         }
 
         /// <summary>
@@ -89,27 +88,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         protected abstract void PopulateConcreteViewModelSpecificProperties();
 
-        private void PopulateResultsWithAllDocuments()
-        {
-
-            var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
-            var papers =default(IEnumerable<TDocument>);
-
-            if (propertiesToEagerLoad == string.Empty)
-            {
-                papers = GetRepository<TDocument>().GetPublished<TDocument>(Group);
-            }
-            else
-            {
-                papers = GetRepository<TDocument>()
-                    .GetPublished<TDocument>(Group, includeProperties: propertiesToEagerLoad);
-            }
-
-            papers = SortResults(papers);
-
-            var result = papers.Select(ConvertToSearchHitViewModel);
-            ViewModel.Results = result.ToList();
-        }
         /// <summary>
         /// Opportunity for child classes to provide a list of properties of the document it wants to eager load
         /// </summary>
@@ -167,17 +145,28 @@ namespace Nato.Cms.App.Web.Controllers
 
             var specification = BuildSearchSpecificationFromViewModel();
 
-            var documents = GetRepository<TDocument>().GetPublished<TDocument>(Group, specification);
+            var retrievedDocuments = default(IEnumerable<TDocument>);
 
-            documents = SortResults(documents);
+            var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
+            if (propertiesToEagerLoad == string.Empty)
+            {
+                retrievedDocuments = GetRepository<TDocument>().GetPublished<TDocument>(Group, specification);
+            }
+            else
+            {
+                retrievedDocuments = GetRepository<TDocument>()
+                    .GetPublished<TDocument>(Group, specification, includeProperties: propertiesToEagerLoad);
+            }
 
-            var results = documents.Select(ConvertToSearchHitViewModel);
+            retrievedDocuments = SortResults(retrievedDocuments);
+
+            var results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
 
             return Json(results);
         }
 
         /// <summary>
-        /// Opportunity for the base class to sort the results retrieved before sending 
+        /// Opportunity for the base class to sort the results retrieved before sending
         /// </summary>
         /// <param name="results"></param>
         protected abstract IEnumerable<TDocument> SortResults(IEnumerable<TDocument> results);

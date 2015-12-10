@@ -37,10 +37,13 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// Gets published documents for specified group
         /// </summary>
         /// <typeparam name="TDocument"></typeparam>
-        /// <param name="group"></param>
-        /// <param name="filter"></param>
+        /// <param name="repository">Repository being extended</param>
+        /// <param name="group">Group to get published documents for</param>
+        /// <param name="specificationBuilder">Optional additional filtering options</param>
+        /// <param name="includeProperties">Comma separated list of properties of the object to eager load</param>
+        /// <param name="noTracking">Whether the changes to the retrieved objects should be tracked</param>
         /// <returns></returns>
-        public static IEnumerable<TDocument> GetPublished<TDocument>(this  GenericRepository<TDocument> repository, Group group, SpecificationBuilder<TDocument> specificationBuilder = null, string includeProperties = null) where TDocument : Document
+        public static IEnumerable<TDocument> GetPublished<TDocument>(this  GenericRepository<TDocument> repository, Group group, SpecificationBuilder<TDocument> specificationBuilder = null, string includeProperties = null,bool noTracking=false) where TDocument : Document
         {
             if (specificationBuilder == null)
             {
@@ -59,11 +62,11 @@ namespace Nato.Cms.Domain.Repositories.Extensions
 
             if (includeProperties != null)
             {
-                results = repository.Get(specification.Predicate, includeProperties);
+                results = repository.Get(specification.Predicate, includeProperties, noTracking: noTracking);
             }
             else
             {
-                results = repository.Get(specification.Predicate);
+                results = repository.Get(specification.Predicate,noTracking:noTracking);
             }
 
             return results.ToList();
