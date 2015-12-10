@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Models.Domain;
@@ -45,11 +46,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                     localStream, m_sharePointFile);
                 metadataSync = wordProcessingMetadataSyncFactory.GetMetadataSyncForDocumentType();
             }
-            catch (OpenXmlPackageException)
+            catch (Exception exception)
             {
-                metadataSync =
-                    SharePointMetadataMappers.SharePointMetadataMapperFactory.GetMapperForDocumentType(m_revision,
-                        m_sharePointFile);
+                if (exception is OpenXmlPackageException || exception is FileFormatException)
+                {
+                    metadataSync = SharePointMetadataMappers.SharePointMetadataMapperFactory.GetMapperForDocumentType(m_revision,
+                            m_sharePointFile);
+                }
+                else
+                {
+                    throw;
+                }
             }
 
             return metadataSync;
