@@ -318,6 +318,7 @@ namespace Nato.Cms.App.Web.Controllers
             Response.Add(new XElement("Classification", actionItemResponse.Revision.Document.Classification.Name));
             Response.Add(new XElement("Releasability", actionItemResponse.Revision.Document.Releasability.DisplayName));
             Response.Add(new XElement("MeetingSubmitted", actionItemResponse.IntroducedAtMeeting.Id));
+            Response.Add(new XElement("Id", actionItemResponse.Id));
             return Response;
         }
 
