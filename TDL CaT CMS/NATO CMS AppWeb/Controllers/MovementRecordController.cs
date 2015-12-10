@@ -79,7 +79,7 @@ namespace Nato.Cms.App.Web.Controllers
             var group = meeting.Group;
             var movementRecordViewModel = PopulateViewModel(meetingId);
             var movementRecordXml = WriteMovementRecordWordDocument(movementRecordViewModel, meeting);
-            var wordDoc = MovementRecordDocumentFactory.GenerateStandardWordDocument(movementRecordXml, group, GetReleasability(meetingId), withLinks);
+            var wordDoc = MovementRecordDocumentFactory.GenerateStandardWordDocument(movementRecordXml, group, GetReleasability(meetingId), UnitOfWork, withLinks);
             return wordDoc;
         }
 

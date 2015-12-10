@@ -6,6 +6,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Models.Domain.Interfaces;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 {
@@ -27,7 +28,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             m_dlcpWriter = dlcpWriter;
         }
 
-        public void WriteDocumentBody(XDocument movementRecordXml, WordprocessingDocumentFacade wordDocument, bool withLinks)
+        public void WriteDocumentBody(XDocument movementRecordXml, WordprocessingDocumentFacade wordDocument, UnitOfWork unitOfWork, bool withLinks)
         {
             m_movementRecordXmlReport = movementRecordXml;
             m_Document = wordDocument;

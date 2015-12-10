@@ -4,6 +4,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 {
@@ -21,7 +22,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         }
 
 
-        public void WriteMovementRecord(XDocument movementRecord, bool withLinks)
+        public void WriteMovementRecord(XDocument movementRecord, UnitOfWork unitOfWork, bool withLinks)
         {
 
             StandardNatoDocumentFooterCreator footerCreator = new StandardNatoDocumentFooterCreator();
@@ -38,7 +39,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             this.WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(string.Format("{0}", DateTime.Now.ToString("dd MMMM yyyy")), "asofHeading"));
 
             //Write the main document body
-            m_bodyWriter.WriteDocumentBody(movementRecord, this.WordDocumentFacade, withLinks);
+            m_bodyWriter.WriteDocumentBody(movementRecord, this.WordDocumentFacade, unitOfWork, withLinks);
         }
     }
 }
