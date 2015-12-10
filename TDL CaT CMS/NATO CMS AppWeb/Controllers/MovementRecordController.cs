@@ -125,7 +125,8 @@ namespace Nato.Cms.App.Web.Controllers
                         new XElement("ChangeProposalTitle", singleDocument.ChangeProposal.Title),
                         new XElement("OnlineVotingStatus", singleDocument.OnlineVotingStatus),
                         new XElement("LastMovementInMeetingPeriod", singleDocument.LastMovementInMeetingPeriod),
-                        new XElement("ConfigurationItemName", singleDocument.ChangeProposal.ConfigurationItem.Name)
+                        new XElement("ConfigurationItemName", singleDocument.ChangeProposal.ConfigurationItem.Name),
+                        new XElement("Id", cpRevision.Id)
                         );
                     AddCommentSheetsToElement(singleDocument.ChangeProposal.CommentSheets, meeting, changeProposal);
                     singleDocumentChangeProposal.Add(changeProposal);
@@ -150,7 +151,8 @@ namespace Nato.Cms.App.Web.Controllers
                     new XElement("OnlineVotingStatus", mdChangeProposal.OnlineVotingStatus),
                     new XElement("LastMovementInMeetingPeriod", mdChangeProposal.LastMovementInMeetingPeriod),
                     new XElement("ConfigurationItemName", mdChangeProposal.ChangeProposal.ConfigurationItem.Name),
-                    new XElement("MultiDocumentNumber", mdChangeProposal.ChangeProposal.ChangeProposalGroup.Number)
+                    new XElement("MultiDocumentNumber", mdChangeProposal.ChangeProposal.ChangeProposalGroup.Number),
+                    new XElement("Id", cpRevision.Id)
                     );
 
                     AddCommentSheetsToElement(mdChangeProposal.ChangeProposal.CommentSheets, meeting, changeProposal);
