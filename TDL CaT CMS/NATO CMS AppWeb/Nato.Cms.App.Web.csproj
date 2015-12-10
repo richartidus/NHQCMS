@@ -873,7 +873,6 @@
     <Content Include="Views\MeetingDocument\_Document.cshtml" />
     <Content Include="Views\MeetingDocument\Action.cshtml" />
     <Content Include="Views\MeetingDocument\RecordOfMeeting.cshtml" />
-    <Content Include="Views\ProposalSearch\_ChangeProposalResultsPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewInformationPaperPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewChangeProposalPartial.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_HomeGroupLinksPartial.cshtml" />
