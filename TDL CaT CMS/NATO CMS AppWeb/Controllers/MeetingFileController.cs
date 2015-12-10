@@ -93,6 +93,16 @@ namespace Nato.Cms.App.Web.Controllers
             PopulateActionItemStatusListFolder(id, zipFile);
             PopulateAgendaReferences(id, zipFile);
             PopulateMovementRecord(id, zipFile);
+            PopulateSubmissions(id, zipFile);
+        }
+
+        private void PopulateSubmissions(int id, DotNetZipWrapper zipFile)
+        {
+            // Get document from SharePoint
+
+            // Determine location in .zip file
+
+            // Add file to the .zip folder
         }
 
         /// <summary>
@@ -225,7 +235,9 @@ namespace Nato.Cms.App.Web.Controllers
             var meeting = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault();
             var meetingActionItems = GetActionItemsForMeeting(meetingId);
             var xmlDocument = GenerateXMLForActionList(meetingActionItems, meeting);
-            AiStatusListWordDocument wordDoc = ActionItemDocumentFactory.GenerateStandardWordDocument(xmlDocument, meeting.Group, GetReleasability(meetingId), unitOfWork, withLinks);
+            var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
+
+            AiStatusListWordDocument wordDoc = ActionItemDocumentFactory.GenerateStandardWordDocument(xmlDocument, meeting.Group, GetReleasability(meetingId),  documentSharePointConnector, GetCurrentUser(), unitOfWork, withLinks);
             return wordDoc;
         }
 

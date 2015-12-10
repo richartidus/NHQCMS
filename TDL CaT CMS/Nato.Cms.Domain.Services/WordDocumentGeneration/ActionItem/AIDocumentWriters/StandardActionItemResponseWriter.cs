@@ -10,6 +10,9 @@ using Nato.Cms.Common.WordAutomation.Archiving;
 using System;
 using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
+using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters
 {
@@ -18,6 +21,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
         private const string m_refStyleId = "standardAiResponse";
         private const string m_newRefStyleId = "newStandardAiResponse";
         private WordprocessingDocumentFacade m_wordDocument;
+
+        private DocumentSharePointConnector m_sharePoint;
+        private SystemUser m_currentUser;
 
         private readonly XDocument m_aiReport;
 
@@ -62,9 +68,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
                 ) { StyleId = m_newRefStyleId };
         }
 
-        public List<Paragraph> WriteParagraph(IEnumerable<XElement> responses, UnitOfWork unitOfWork, WordprocessingDocumentFacade wordDocument, bool withLinks = false)
+        public List<Paragraph> WriteParagraph(IEnumerable<XElement> responses, UnitOfWork unitOfWork, WordprocessingDocumentFacade wordDocument, DocumentSharePointConnector sharePoint, SystemUser currentUser, bool withLinks = false)
         {
             m_wordDocument = wordDocument;
+            m_sharePoint = sharePoint;
+            m_currentUser = currentUser;
 
             var result = new List<Paragraph>();
 
@@ -87,24 +95,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
 
                         paragraph = CreateParagraph(actionItemResponse, currentMeeting, withLinks);
 
-
-
-
-
-
-
-
-                        //if (m_aiReport.Element("ActionList").Attribute("MeetingID").Value == response.Element("MeetingSubmitted").Value)
-                        //{
-                        //    paragraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(response.Element("DocumentName").Value, m_newRefStyleId);
-                        //    paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId() { Val = m_newRefStyleId };
-                        //}
-                        //else
-                        //{
-                        //    paragraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(response.Element("DocumentName").Value, m_refStyleId);
-                        //    paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId() { Val = m_refStyleId };
-                        //}
-
                         result.Add(paragraph);
                     });
             }
@@ -124,6 +114,16 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
 
             string directory = DetermineDocumentType(actionItemResponse, currentMeeting);
 
+            bool itemExistsInSharepoint = true;
+            try
+            {
+                m_sharePoint.GetRevisionStream(actionItemResponse.Revision, m_currentUser);
+            }
+            catch (RevisionFileNotFoundException)
+            {
+                itemExistsInSharepoint = false;
+            }
+
             var fileLocationRelativeToDocument = string.Format(@"../../{0}/{1}", directory, actionItemResponse.Revision.File.FullFileName);
             var fileUri = new Uri(string.Format("{0}#{1}", fileLocationRelativeToDocument, actionItemResponse.Id), UriKind.RelativeOrAbsolute);
             var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true, "rr" + actionItemResponse.Id.ToString());
@@ -139,7 +139,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
                 runProperties.Append(bold);
             }
 
-            if (withLinks)
+            if (withLinks && itemExistsInSharepoint)
             {
                 runProperties.Append(colour);
             }
@@ -147,7 +147,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
             runProperties.Append(text);
             run.Append(runProperties);
 
-            if (withLinks)
+            if (withLinks && itemExistsInSharepoint)
             {
                 var referenceLink = new Hyperlink(run)
                 {

@@ -10,6 +10,8 @@ using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Common;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.UserService;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 {
@@ -24,12 +26,17 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
         private bool m_withLinks = false;
         private UnitOfWork m_unitOfWork;
 
-        public ActionItemDocumentBodyWriter(IActionItemReferenceWriter referenceWriter, IActionItemResponseWriter responseWriter, UnitOfWork unitOfWork = default(UnitOfWork), bool withLinks = false)
+        private DocumentSharePointConnector m_sharePointConnector;
+        private SystemUser m_currentUser;
+
+        public ActionItemDocumentBodyWriter(IActionItemReferenceWriter referenceWriter, IActionItemResponseWriter responseWriter, UnitOfWork unitOfWork, DocumentSharePointConnector sharePoint, SystemUser currentUser, bool withLinks = false)
         {
             m_referenceWriter = referenceWriter;
             m_responseWriter = responseWriter;
             m_withLinks = withLinks;
             m_unitOfWork = unitOfWork;
+            m_sharePointConnector = sharePoint;
+            m_currentUser = currentUser;
         }
 
         /// <summary>
@@ -145,7 +152,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                     //var responses = (from response in matchedAI.Element("RecievedResponses").Elements() select response.Element("DocumentName").Value).ToArray();
                     //response cell is different as it requires the responses to be on a seperare line each.
 
-                    TableCell responsesCell = new TableCell(m_responseWriter.WriteParagraph(matchedAI.Element("RecievedResponses").Elements(), m_unitOfWork, m_Document, m_withLinks));
+                    TableCell responsesCell = new TableCell(m_responseWriter.WriteParagraph(matchedAI.Element("RecievedResponses").Elements(), m_unitOfWork, m_Document, m_sharePointConnector, m_currentUser, m_withLinks));
                     cellsToAdd.Enqueue(responsesCell);
 
                     var statusprops = cellprops.CloneNode(true);
@@ -176,6 +183,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
         private Paragraph CreateReferenceParagraph(string text, MeetingActionItem actionItem)
         {
             var returnValue = default(Paragraph);
+
 
             var fileLocationRelativeToDocument = string.Format(@"../../{0}/{1}", MeetingZipDirectoryStructure.AgendaDirectory_Record, NumberOrdinal.Ordinal(actionItem.Meeting.Number) + " " + actionItem.Meeting.Group.Name + " " + "Meeting Agenda.docx");
 
@@ -212,14 +220,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 
             return returnValue;
         }
-
-        //private Paragraph CreateResponsesReceivedParagraph(string text, MeetingActionItem actionItem)
-        //{
-        //    var returnValue = default(Paragraph);
-
-
-
-        //}
 
         /// <summary>
         /// appends headings to the supplied table Table headings
