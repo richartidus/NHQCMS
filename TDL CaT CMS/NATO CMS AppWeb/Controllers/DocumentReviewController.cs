@@ -434,6 +434,27 @@ namespace Nato.Cms.App.Web.Controllers
             return returnResult;
         }
 
+        /// <summary>
+        /// Notify the new contributer and teh originator of the contributer's addition to the workflow review process.
+        /// </summary>
+        /// <param name="workflow">Workflow to send email from</param>
+        /// <param name="contributer">Contributer to send email for</param>
+        private void NotifyNewContributerAndOriginator(DgwmWorkflow workflow, User contributer)
+        {
+            var workflowFromDb = GetRepository<DgwmWorkflow>().Get(workflow.Id);
+            var originatorUserID = workflowFromDb.GetOriginatorUser();
+            var originatorUser = GetRepository<User>().Get(originatorUserID.Value);
+            var document = GetRepository<Document>().Get(workflowFromDb.Document.Id);
+            var contributerUser = GetRepository<User>().Get(contributer.Id);
+
+            var contributerMessage =   string.Format("You have been added as a Contributer for document {0} by {1}.", document.DocumentNumber,
+                UserHelper.GetFullUserName(GetCurrentUser().CmsUser));
+            SendEmailAndNotification(contributerMessage, contributerUser, workflow);
+
+            var OriginatorMessage = string.Format("{0} has been added by {1} as a Contributer for document {2}.",
+                UserHelper.GetFullUserName(contributerUser), UserHelper.GetFullUserName(GetCurrentUser().CmsUser), document.DocumentNumber);
+            SendEmailAndNotification(OriginatorMessage,originatorUser, workflow);
+        }
 
         /// <summary>
         /// Notify appropriate users of the system that activity has occurred
@@ -900,6 +921,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                 workflowProcess.AddContributer(contributerToAdd);
                 GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
+                NotifyNewContributerAndOriginator(workflowProcess.Workflow, contributerToAdd);
                 returnMessage = new ProcessViewModelMessage(MessageType.Success,
                     "Contributer added successfully.");
                 }
