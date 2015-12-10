@@ -132,17 +132,18 @@ namespace Nato.Cms.Data
         {
 
             IQueryable<TEntity> query = entities.AsQueryable();
+
+            foreach (var includeProperty in includeProperties.Split
+              (new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                query = query.Include(includeProperty);
+            }
+
             query = query.AsExpandable().Where(filter);
 
             if (!includeArchived)
             {
                 query = query.Where(entity => entity.Archived == false);
-            }
-
-            foreach (var includeProperty in includeProperties.Split
-                (new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
-            {
-                query = query.Include(includeProperty);
             }
 
             if (noTracking)
