@@ -1,6 +1,6 @@
 @model Nato.Cms.App.Web.Models.PaperSearchViewModel
 @{
-    ViewBag.Title = string.Format("{0} Documents",Model.GroupName);
+    ViewBag.Title = string.Format("{0} Documents", Model.GroupName);
 }
 
 @section styles{
@@ -11,70 +11,108 @@
 <h2>@ViewBag.Title</h2>
 
 <h3>Search Criteria</h3>
-@using (Ajax.BeginForm("GetResults", "DocumentSearch", new AjaxOptions { UpdateTargetId = "SearchResults", OnSuccess = "ApplyDataTablesToResults" }))
+@using (Ajax.BeginForm("GetResults", "DocumentSearch", new AjaxOptions { OnSuccess = "UpdateResultsTable" }))
 {
-    @Html.HiddenFor(m=>m.GroupId)
-    
+    @Html.HiddenFor(m => m.GroupId)
+
     <div class="form-horizontal">
         <div class="form-group">
-            @Html.LabelFor(m => m.Title, new {@class = "control-label col-md-2"})
+            @Html.LabelFor(m => m.Title, new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.TextBoxFor(m => m.Title, new {@class = "form-control"})
+                @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
             </div>
         </div>
         <div class="form-group">
-            @Html.LabelFor(m => m.MeetingId, new {@class = "control-label col-md-2"})
+            @Html.LabelFor(m => m.MeetingId, new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.DropDownListFor(m => m.MeetingId, Model.Meetings, string.Empty, new {@class = "form-control"})
+                @Html.DropDownListFor(m => m.MeetingId, Model.Meetings, string.Empty, new { @class = "form-control" })
             </div>
         </div>
         <div class="form-group">
-            @Html.LabelFor(m => m.OriginatorId, new {@class = "control-label col-md-2"})
+            @Html.LabelFor(m => m.OriginatorId, new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.DropDownListFor(m => m.OriginatorId, Model.Originators, string.Empty, new {@class = "form-control"})
+                @Html.DropDownListFor(m => m.OriginatorId, Model.Originators, string.Empty, new { @class = "form-control" })
             </div>
         </div>
         <div class="form-group">
-            @Html.LabelFor(m => m.Types, new {@class = "control-label col-md-2"})
+            @Html.LabelFor(m => m.Types, new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.DropDownListFor(m=>m.TypeId,Model.Types,string.Empty,new {@class="form-control"})
+                @Html.DropDownListFor(m => m.TypeId, Model.Types, string.Empty, new { @class = "form-control" })
             </div>
         </div>
         <div class="form-group">
             <div class="col-md-10 col-md-offset-2">
-              
+
                 <button class="btn btn-primary"><span class="glyphicon glyphicon-search"></span> Search</button>
             </div>
         </div>
     </div>
 
-  
+
 }
 <h3>Results</h3>
-<div id="SearchResults">
-    @{ Html.RenderPartial("_PaperResultsPartial", Model.Results); }
-</div>
+
+<table id="resultsTable" class="table table-hover table-middle">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Date Submitted</th>
+            <th>Nation</th>
+            <th>Meeting</th>
+            <th>Document Type</th>
+            <th>Classification</th>
+        </tr>
+    </thead>
+</table>
+
 
 @section scripts{
     @Scripts.Render("~/bundles/jqueryajax")
-    @Scripts.Render("~/bundles/DataTables-Generic")
+
+    @Scripts.Render("~/bundles/DataTables-Basic")
+
     <script type="text/javascript">
         $(document).ready(function () {
-            SortTable();
+            dataTableResults = $("#resultsTable").DataTable({
+                paging: true,
+                displayLength: 100,
+                searching: false,
+                columns: [
+                    {
+                        "data": "DocumentNumber",
+                        "render": renderHyperLink
+                    },
+                    {
+                        "data": "DateSubmitted",
+                        "render": function (data) {
+                            return moment(data).format("DD/MM/YYYY");
+                        }
+                    },
+                    { "data": "SubmittingNation" },
+                    { "data": "MeetingNumber" },
+                    { "data": "DocumentType" },
+                    { "data": "Classification" },
+                    
+                ],
+                deferRender: true,
+                order: [0,"asc"],
+            }
+            );
+
         });
 
-        function ApplyDataTablesToResults() {
-            ApplyDatatableStyling();
-            //Default sort table by the 1st column.
-            SortTable();
-
+        function renderHyperLink(data, type, row) {
+            var hyperLinkBase = "@Url.Action("Document","Documents")";
+            
+            return "<a href=\"" + hyperLinkBase + "/" + row.Id + "\">" + data + "</a>";
         }
 
-        function SortTable() {
-            $(".sortable-table").DataTable().order([0, "asc"]).draw();
+        function UpdateResultsTable(data) {
+            dataTableResults.clear();
+            dataTableResults.rows.add(data);
+            dataTableResults.draw();
         }
-
-
+      
     </script>
 }
 
