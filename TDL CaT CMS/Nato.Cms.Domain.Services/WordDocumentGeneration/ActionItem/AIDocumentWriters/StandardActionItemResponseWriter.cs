@@ -4,6 +4,10 @@ using System.Xml.Linq;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters.Interfaces;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Common.WordAutomation.Archiving;
+using System;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters
 {
@@ -55,7 +59,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
                 ) { StyleId = m_newRefStyleId };
         }
 
-        public List<Paragraph> WriteParagraph(IEnumerable<XElement> responses)
+        public List<Paragraph> WriteParagraph(IEnumerable<XElement> responses, UnitOfWork unitOfWork)
         {
             var result = new List<Paragraph>();
 
@@ -65,6 +69,18 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
                     .ForEach(response =>
                     {
                         var paragraph = default(Paragraph);
+
+                        int responseId = int.Parse(response.Element("Id").Value);
+                        var actionItemResponse = unitOfWork.GetRepository<ActionItemResponse>().Get(responseId);
+
+                        paragraph = CreateParagraph(m_aiReport.Element("ActionList").Attribute("MeetingID").Value == response.Element("MeetingSubmitted").Value, actionItemResponse);
+
+
+
+
+
+
+
 
                         if (m_aiReport.Element("ActionList").Attribute("MeetingID").Value == response.Element("MeetingSubmitted").Value)
                         {
@@ -87,6 +103,60 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
             }
 
             return result;
+        }
+
+
+        private Paragraph CreateParagraph(bool referenceWasAddedAtCurrentMeeting, ActionItemResponse actionItemResponse)
+        {
+            var returnValue = default(Paragraph);
+
+            string directory = DetermineDocumentType(actionItemResponse);
+
+            return returnValue;
+        }
+
+        /// <summary>
+        /// Figure out the directory for the hyperlink
+        /// </summary>
+        /// <param name="actionItemResponse"></param>
+        /// <returns></returns>
+        private string DetermineDocumentType(ActionItemResponse actionItemResponse)
+        {
+            string directory = string.Empty;
+
+            // Is it a Change Proposal?
+            if (actionItemResponse.Revision.Document is ChangeProposal)
+            {
+                var changeProposal = (ChangeProposal)actionItemResponse.Revision.Document;
+                if (changeProposal.IsMultiDocumentChangeProposal)
+                {
+                    directory = MeetingZipDirectoryStructure.SubmissionDirectory_MLDlcps;
+                }
+                else
+                {
+                    directory = MeetingZipDirectoryStructure.SubmissionDirectory_SlDlcps;
+                }
+            }
+
+            // Is it a Comment Sheet?
+            if (actionItemResponse.Revision.Document is CommentSheet)
+            {
+                directory = MeetingZipDirectoryStructure.SubmissionDirectory_Dcs;
+            }
+
+            // Is it a Working Paper?
+            if (actionItemResponse.Revision.Document is Paper)
+            {
+                var paper = (Paper)actionItemResponse.Revision.Document;
+
+                if (paper.Type)
+
+                directory = MeetingZipDirectoryStructure.SubmissionDirectory_Wps;
+            }
+
+            if (actionItemResponse.Revision.Document is )
+
+            return directory;
         }
     }
 }
