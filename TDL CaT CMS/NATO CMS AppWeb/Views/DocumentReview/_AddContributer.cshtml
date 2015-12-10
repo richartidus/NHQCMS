@@ -1,6 +1,6 @@
 @model Nato.Cms.App.Web.Models.DgwmNewContributerViewModel
 
-@using (Html.BeginForm("SaveComment", "DocumentReview", FormMethod.Post, new { @id = "commentForm" }))
+@using (Html.BeginForm("AddContributer", "DocumentReview", FormMethod.Post, new { @id = "addContributerForm" }))
 {
     @Html.AntiForgeryToken()
 

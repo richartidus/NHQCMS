@@ -69,7 +69,12 @@
 @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
 {
     @Html.ActionLink("Change Order", "EditReviewLines", "DocumentReview", new { id = Model.WorkFlowId }, new { @class = "btn btn-primary" })
+      
+    if(!Model.ReviewLines.Last().IsCurrentReviewLine)
+    {
     <button type="button" id="addContributerBtn" data-toggle="mode" data-target="#addContributer" class="btn btn-primary">Add Contributer</button>
+    }
+    
     <button type="button" class="btn btn-success" data-toggle="modal" data-target="#myModal">Review</button>
             }
 
@@ -165,7 +170,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                <button type="button" id="submitComment" class="btn btn-primary">Add</button>
+                <button type="button" id="submitContributer" class="btn btn-primary">Add</button>
             </div>
         </div><!-- /.modal-content -->
     </div><!-- /.modal-dialog -->
@@ -177,6 +182,20 @@
         $('#submitComment').on("click", function () {
             $('#commentForm').submit();
         });
+
+        $('#submitContributer').on("click", function()
+        {
+            event.preventDefault();
+            var form = $('#addContributerForm');
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("AddContributer", "DocumentReview")',
+                data: form.serialize(),
+                success: function () {
+                    document.location.reload(true);
+                }
+            });
+        })
 
         $("#reviewChoice").on('change', function () {
             var selectedVal = $(this).val();
