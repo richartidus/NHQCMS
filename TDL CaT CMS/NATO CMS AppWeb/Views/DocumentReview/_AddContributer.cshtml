@@ -1,12 +1,22 @@
 @model Nato.Cms.App.Web.Models.DgwmNewContributerViewModel
 
-@using (Html.BeginForm("AddContributer", "DocumentReview", FormMethod.Post, new { @id = "addContributerForm" }))
+@using (Html.BeginForm("", "", FormMethod.Post, new {@class="form-horizontal", @id = "addContributerForm" }))
 {
     @Html.AntiForgeryToken()
 
     @Html.HiddenFor(model => model.WorkflowId)
-
-    @Html.LabelFor(model => model.Contributers, new { @class = "control-label" })
-    @Html.DropDownListFor(model => model.ContributerId, Model.Contributers, new { @class = "form-control" })
+    <div class="form-group">
+            @Html.LabelFor(model => model.Contributers, new { @class = "col-md-2 control-label" })
+        <div class="col-md-10">
+            @Html.DropDownListFor(model => model.ContributerId, Model.Contributers, new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="form-group" style="margin-bottom:-15px;">
+        <div class="col-md-12">
+            <div class="alert alert-info">
+                <strong><span class="glyphicon glyphicon-exclamation-sign"></span></strong> Added contributers will appear below the current reviewer.
+</div>
+        </div>
+    </div>
 }
 
