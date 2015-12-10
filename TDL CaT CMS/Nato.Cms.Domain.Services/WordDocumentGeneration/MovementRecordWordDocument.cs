@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         }
 
 
-        public void WriteMovementRecord(XDocument movementRecord)
+        public void WriteMovementRecord(XDocument movementRecord, bool withLinks)
         {
 
             StandardNatoDocumentFooterCreator footerCreator = new StandardNatoDocumentFooterCreator();
@@ -38,7 +38,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             this.WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(string.Format("{0}", DateTime.Now.ToString("dd MMMM yyyy")), "asofHeading"));
 
             //Write the main document body
-            m_bodyWriter.WriteDocumentBody(movementRecord, this.WordDocumentFacade);
+            m_bodyWriter.WriteDocumentBody(movementRecord, this.WordDocumentFacade, withLinks);
         }
     }
 }

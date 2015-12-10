@@ -103,7 +103,7 @@ namespace Nato.Cms.App.Web.Controllers
         private void PopulateMovementRecord(int id, DotNetZipWrapper zipFile)
         {
             var movementRecordController = new MovementRecordController(this.Logger, this.UnitOfWork, this.MembershipService, this.ProfileService);
-            var wordDoc = movementRecordController.GenerateMovementRecordWordDocument(id);
+            var wordDoc = movementRecordController.GenerateMovementRecordWordDocument(id, true);
             string agendaLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_MovementRecord, wordDoc.DocumentName);
             zipFile.AddFile(wordDoc.GetStream(), agendaLocationInZip);
         }

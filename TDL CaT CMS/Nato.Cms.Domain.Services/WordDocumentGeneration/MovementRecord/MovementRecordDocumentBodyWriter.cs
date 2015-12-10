@@ -27,7 +27,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             m_dlcpWriter = dlcpWriter;
         }
 
-        public void WriteDocumentBody(XDocument movementRecordXml, WordprocessingDocumentFacade wordDocument)
+        public void WriteDocumentBody(XDocument movementRecordXml, WordprocessingDocumentFacade wordDocument, bool withLinks)
         {
             m_movementRecordXmlReport = movementRecordXml;
             m_Document = wordDocument;

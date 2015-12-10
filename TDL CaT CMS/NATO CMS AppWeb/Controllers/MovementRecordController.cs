@@ -58,9 +58,9 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireGroupPermission(Permission.DocumentsViewChangeProposalMovementRecord, "id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         [EnforceManageMeetingReleasability("id")]
-        public ActionResult MovementRecordWordDocument(int id)
+        public ActionResult MovementRecordWordDocument(int id, bool withLinks = false)
         {
-            var wordDoc = GenerateMovementRecordWordDocument(id);
+            var wordDoc = GenerateMovementRecordWordDocument(id, withLinks);
 
             return new FileStreamResult(wordDoc.GetStream(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
             {
@@ -73,13 +73,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="meetingId"></param>
         /// <returns></returns>
-        internal MovementRecordWordDocument GenerateMovementRecordWordDocument(int meetingId)
+        internal MovementRecordWordDocument GenerateMovementRecordWordDocument(int meetingId, bool withLinks = false)
         {
             var meeting = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault();
             var group = meeting.Group;
             var movementRecordViewModel = PopulateViewModel(meetingId);
             var movementRecordXml = WriteMovementRecordWordDocument(movementRecordViewModel, meeting);
-            var wordDoc = MovementRecordDocumentFactory.GenerateStandardWordDocument(movementRecordXml, group, GetReleasability(meetingId));
+            var wordDoc = MovementRecordDocumentFactory.GenerateStandardWordDocument(movementRecordXml, group, GetReleasability(meetingId), withLinks);
             return wordDoc;
         }
 
