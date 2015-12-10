@@ -600,12 +600,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var spFileHandler = new SharePointFileHandler(m_context);
 
-            var metadataSyncFactory = new WordprocessingMetadataSyncFactory(draftRevision, stream, draftFile);
-            var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
-            metadataSync.Sync();
-
-            stream.Position = 0;
-
             var publishedFile = spFileHandler.StoreFileInList(targetList, draftFile.Name, stream);
             m_context.ExecuteQuery();
 
