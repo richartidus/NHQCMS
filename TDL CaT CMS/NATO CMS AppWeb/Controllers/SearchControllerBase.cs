@@ -78,10 +78,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private void BuildViewModel()
         {
-            ViewModel = new TViewModel { GroupId = Group.Id, GroupName = Group.Name };
+            ViewModel = new TViewModel { GroupId = Group.Id, GroupName = Group.Name, Results = new List<TSearchHit>()};
             PopulateSearchViewModelSelectLists();
             PopulateConcreteViewModelSpecificProperties();
-            PopulateResultsWithAllDocuments();
+            //PopulateResultsWithAllDocuments();
         }
 
         /// <summary>
@@ -108,7 +108,7 @@ namespace Nato.Cms.App.Web.Controllers
             papers = SortResults(papers);
 
             var result = papers.Select(ConvertToSearchHitViewModel);
-            ViewModel.Results = result;
+            ViewModel.Results = result.ToList();
         }
         /// <summary>
         /// Opportunity for child classes to provide a list of properties of the document it wants to eager load
@@ -158,7 +158,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// 
         /// </summary>
         /// <returns></returns>
-        public PartialViewResult GetResults(TViewModel criteria)
+        public JsonResult GetResults(TViewModel criteria)
         {
             PermissionCheck(criteria.GroupId);
 
@@ -173,7 +173,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var results = documents.Select(ConvertToSearchHitViewModel);
 
-            return PartialView(ResultsParialViewName, results);
+            return Json(results);
         }
 
         /// <summary>

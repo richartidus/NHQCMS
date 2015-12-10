@@ -9,14 +9,19 @@
 
 <h2>@ViewBag.Title</h2>
 
-<p>@Html.ActionLink("Create Change Proposal", "Index", "DocumentGeneration",
+<p>
+    @Html.ActionLink("Create Change Proposal", "Index", "DocumentGeneration",
     null, null, string.Format("group={0}&initialDocumentType={1}", Model.GroupId, Model.ChangeProposalTypeId),
-    null, new { @class = "btn btn-primary" })</p>
+    null, new { @class = "btn btn-primary" })
+</p>
 
 <h3>Search Criteria</h3>
 
 
-@using (Ajax.BeginForm("GetResults", "ProposalSearch", new AjaxOptions() { UpdateTargetId = "SearchResults", OnSuccess = "ApplyDataTablesToResults" }))
+@using (Ajax.BeginForm("GetResults", "ProposalSearch", new AjaxOptions()
+{
+    OnSuccess = "UpdateResultsTable"
+}))
 {
 
     @Html.HiddenFor(m => m.GroupId)
@@ -86,17 +91,87 @@
 
 <h3>Results</h3>
 <div id="SearchResults">
-    @{ Html.RenderPartial("_ChangeProposalResultsPartial", Model.Results);}
+    <table id="resultsTable" class="table table-hover table-middle">
+        <thead>
+            <tr>
+                <th>
+                    Change Proposal Number
+                </th>
+                <th>
+                    Title
+                </th>
+
+                <th>
+                    Date Submitted
+                </th>
+                <th>
+                    Nation
+                </th>
+                <th>
+                    Meeting
+                </th>
+                <th>
+                    Classification
+                </th>
+
+                <th>
+                    Section
+                </th>
+            </tr>
+        </thead>
+    </table>
+
 </div>
 @section scripts
 {
     @Scripts.Render("~/bundles/jqueryajax")
+
     @Scripts.Render("~/bundles/DataTables-Basic")
     <script type="text/javascript">
-        $(document).ready(function () {
-            ApplyDataTablesToResults();
 
-            $("#configurationItems").change(function() {
+        var dataTableResults;
+
+        $(document).ready(function () {
+
+            SetUpConfigurationItemOnChange();
+
+            dataTableResults = $("#resultsTable").DataTable({
+                paging: true,
+                displayLength: 100,
+                searching: false,
+                columns: [
+                    {
+                        "data": "ChangeProposalNumber",
+                        "render": renderHyperLink
+                    },
+                    { "data": "Title" },
+                    {
+                        "data": "DateSubmitted",
+                        "render": function (data) {
+                            return moment(data).format("DD/MM/YYYY");
+                        }
+                    },
+                    { "data": "SubmittingNation" },
+                    { "data": "MeetingNumber" },
+                    { "data": "Classification" },
+                    { "data": "Section" },
+                ],
+                deferRender: true,
+                order: [],
+            }
+            );
+
+
+        });
+
+        function renderHyperLink(data,type,row) {
+            var hyperLinkBase = "@Url.Action("Document","Documents")";
+            console.log(hyperLinkBase);
+            return  "<a href=\"" + hyperLinkBase + "/"+ row.Id + "\">"+ data +"</a>";
+        }
+
+        function SetUpConfigurationItemOnChange() {
+            $("#configurationItems").change(function () {
                 $("#editions").empty();
 
                 if ($("#configurationItems").val() !== "") {
@@ -106,42 +181,32 @@
                         url: '@Url.Action("GetEditionsForConfigurationItem")',
                         dataType: 'json',
                         data: { id: $("#configurationItems").val() },
-                        success: function(editions) {
+                        success: function (editions) {
                             $("#editions").append($("<option/>"));
 
-                            $.each(editions, function(i, edition) {
+                            $.each(editions, function (i, edition) {
                                 $("#editions").append($("<option/>", {
                                     value: edition.Id,
                                     text: edition.Name
                                 }));
                             });
                         },
-                        error: function(ex) {
+                        error: function (ex) {
                             alert('Failed to retrieve editions for configuration item');
                         }
                     });
                 }
             });
-
-        });
-
-        function ApplyDataTablesToResults() {
-            ApplyDatatableStyling();
         }
 
-        function ApplyDatatableStyling() {
-            $.fn.dataTable.moment("DD/MM/YYYY");
-            $(".sortable-table").dataTable({
-                paging: false,
-                searching: false,
-                 order:[],
-                columnDefs: [
-                    { targets: "dt-no-sort", orderable: false },
-                    { targets: "title", width: "75%" }
-                ]
-            });
+        function UpdateResultsTable(data) {
+            dataTableResults.clear();
+
+            dataTableResults.rows.add(data);
+
+            dataTableResults.draw();
         }
-      
+
     </script>
 }
 
