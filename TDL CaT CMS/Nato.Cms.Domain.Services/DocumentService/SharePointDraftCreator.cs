@@ -43,6 +43,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var sharePointFile = SaveDraft(revision, stream, fileType);
 
+            var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
+            var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+            metadataSync.Sync();
+
             sharePointFile.CheckIn(message, CheckinType.MinorCheckIn);
             m_context.ExecuteQuery();
         }
