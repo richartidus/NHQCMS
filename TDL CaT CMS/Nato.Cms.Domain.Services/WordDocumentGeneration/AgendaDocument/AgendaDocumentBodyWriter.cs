@@ -8,6 +8,13 @@ using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
+using Nato.Cms.Common.WordAutomation.Archiving;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml;
+using System.Security.Cryptography;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
+using Nato.Cms.Common;
 
 
 namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
@@ -71,6 +78,13 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 
         private IEnumerable<MeetingActionItem> m_meetingActionItem = default(IEnumerable<MeetingActionItem>);
 
+        /// <summary>
+        /// Current Meeting for the Agenda
+        /// </summary>
+        private Meeting m_meeting;
+
+        public bool WithLinks { get; set; }
+
         public AgendaDocumentBodyWriter(AgendaDocumentBodyWriterSetUpParameters setUpParameters)
         {
             m_sectionHeaderWriter = setUpParameters.SectionHeaderWriter;
@@ -86,6 +100,8 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
         ///<param name="wordDocument">Word document to write the ai report to</param>
         public void WriteDocumentBody(Agenda agenda, IEnumerable<MeetingActionItem> meetingActionItem, WordprocessingDocumentFacade wordDocument)
         {
+            m_meeting = agenda.Meeting;
+
             m_wordDocument = wordDocument;
             m_meetingActionItem = meetingActionItem;
 
@@ -94,6 +110,9 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
             {
                 WriteSectionHeaderWithSubContent(header);
             }
+
+            m_wordDocument.SetDocumentPageProperties();
+            m_wordDocument.SetDocumentPageMargins(Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(2)), Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(2)));
         }
 
         /// <summary>
@@ -124,14 +143,12 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
             foreach (Paragraph P in agendaItemParagraph)
                 m_wordDocument.AppendParagraph(P);
             //sort action items and references
+
             if (agendaItem.References.Any())
             {
                 WriteAgendaReference(agendaItem);
             }
-            if (agendaItem.MeetingActions.Any())
-            {
-                WriteActionItem(agendaItem);
-            }
+
             var containsActionItem = default(bool);
 
             foreach (var actionItem in m_meetingActionItem)
@@ -141,6 +158,18 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
                     containsActionItem = true;
                 }
             }
+
+            if (containsActionItem || agendaItem.MeetingActions.Any())
+            {
+                Paragraph actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Actions:");
+                m_wordDocument.AppendParagraph(actionHeadingParagraph);
+            }
+
+            if (agendaItem.MeetingActions.Any())
+            {
+                WriteActionItem(agendaItem);
+            }
+
             if (containsActionItem)
             {
                 WriteMeetingActionItem(m_meetingActionItem, agendaItem);
@@ -154,8 +183,6 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
         /// <param name="agendaitem"></param>
         private void WriteActionItem(AgendaItem agendaitem)
         {
-            Paragraph actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Actions:");
-            m_wordDocument.AppendParagraph(actionHeadingParagraph);
             //iterate meeting actions
             foreach (var meetingAction in agendaitem.MeetingActions.OrderBy(a => a.Position))
             {
@@ -164,6 +191,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
                     m_wordDocument.AppendParagraph(P);
             }
         }
+
 
         /// <summary>
         /// Writes agenda references to the document
@@ -176,26 +204,160 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
             m_wordDocument.AppendParagraph(referenceHeadingParagraph);
             foreach (var reference in agendaitem.References.OrderBy(r => r.Position))
             {
-                List<Paragraph> referenceParagraph = m_referenceWriter.WriteParagraph(reference);
-                foreach (Paragraph P in referenceParagraph)
-                    m_wordDocument.AppendParagraph(P);
+                var paragraph = default(Paragraph);
+                if (WithLinks)
+                {
+                    var fileLocationRelativeToDocument =
+                        string.Format(@"../../{0}/{1}", MeetingZipDirectoryStructure.ReferenceDirectory, reference.Revision.File.FullFileName);
+
+                    var fileUri = new Uri(string.Format("{0}#{1}", fileLocationRelativeToDocument, reference.Id), UriKind.RelativeOrAbsolute);
+                    var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true, "rs" + reference.Id.ToString());
+
+                    paragraph = new Paragraph
+                    (
+                        new Hyperlink(
+                            new Run(new Text(reference.Revision.Document.Title)))
+                            {
+                                Id = hlRelationship.Id
+                            }
+                    );
+
+                    paragraph.ParagraphProperties = new ParagraphProperties();
+
+                    if (reference.ItemWasAddedAtMeeting(m_meeting))
+                    {
+                        paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.NewAgendaReferenceStyleLinkId };
+                    }
+                    else
+                    {
+                        paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.AgendaReferenceStyleLinkId };
+                    }
+
+                }
+                else
+                {
+                    paragraph = new Paragraph
+                    (
+                        new Run(new Text(reference.Revision.DocumentNumberForRevision))
+                    );
+
+                    paragraph.ParagraphProperties = new ParagraphProperties();
+                    if (reference.ItemWasAddedAtMeeting(m_meeting))
+                    {
+                        paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.NewAgendaReferenceStyleId };
+                    }
+                    else
+                    {
+                        paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.AgendaReferenceStyleId };
+                    }
+                }
+
+                m_wordDocument.AppendParagraph(paragraph);
             }
         }
 
         private void WriteMeetingActionItem(IEnumerable<MeetingActionItem> actionItems, AgendaItem agendaitem)
         {
+
             //iterate meeting actions
             foreach (var actionItem in actionItems)
             {
                 if (actionItem.AgendaItemId == agendaitem.Id)
                 {
-                    List<Paragraph> meetingActionParagraph = m_actionItemWriter.WriteParagraph(actionItem);
-                    foreach (Paragraph P in meetingActionParagraph)
-                        m_wordDocument.AppendParagraph(P);
+                    var paragraph = default(Paragraph);
+                    if (WithLinks)
+                    {
+                        var fileLocationRelativeToDocument =
+                            string.Format(@"../../{0}/{1}", MeetingZipDirectoryStructure.AgendaDirectory_ActionItemList, NumberOrdinal.Ordinal(actionItem.Meeting.Number) + " " + actionItem.Meeting.Group.Name + " " + "Meeting Action Item Status List.docx");
+
+                        var fileUri = new Uri(string.Format("{0}#{1}", fileLocationRelativeToDocument, actionItem.Id), UriKind.RelativeOrAbsolute);
+                        var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true, "ai" + actionItem.Id.ToString());
+
+                        var hyperlinkText = new Text(actionItem.Meeting.Group.Name + " Action Item " + actionItem.IntroducedAtMeeting.Number + "/" + actionItem.ActionItem.ActionItemNumber);
+                        var actionHyperlinkRun = new Run();
+                        var actionHyperlinkRunProperties = new RunProperties();
+                        var runFont = new RunFonts() { Ascii = "Arial", HighAnsi = "Arial" };
+                        var bold = new Bold();
+                        var text = hyperlinkText;
+                        var color = new Color() { Val = "242990" };
+
+                        actionHyperlinkRunProperties.Append(runFont);
+                        actionHyperlinkRunProperties.Append(color);
+                        actionHyperlinkRunProperties.Append(bold);
+                        actionHyperlinkRunProperties.Append(text);
+
+                        actionHyperlinkRun.Append(actionHyperlinkRunProperties);
+
+                        var actionItemLink = new Hyperlink(actionHyperlinkRun)
+                        {
+                            Id = hlRelationship.Id,
+                        };
+
+
+                        var noteTheStatusOf = new Run(new Text("Note the status of ") { Space = SpaceProcessingModeValues.Preserve });
+
+                        paragraph = new Paragraph
+                        (
+                            noteTheStatusOf,
+                            actionItemLink
+                        );
+
+                        paragraph.ParagraphProperties = new ParagraphProperties();
+                        paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.ExistingAgendaItemStyleId };
+                    }
+                    else
+                    {
+                        paragraph = new Paragraph
+                        (
+                            new Run(new Text(
+                                "Note the status of " +
+                                    actionItem.Meeting.Group.Name +
+                                    " Action Item " +
+                                    actionItem.IntroducedAtMeeting.Number +
+                                    "/" +
+                                    actionItem.ActionItem.ActionItemNumber
+                                ))
+                        );
+
+                        paragraph.ParagraphProperties = new ParagraphProperties();
+
+                        paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.ExistingAgendaItemStyleId };
+
+                    }
+
+                    m_wordDocument.AppendParagraph(paragraph);
+
+                    List<Paragraph> agendaItemParagraphs = new List<Paragraph>();
+                    foreach (var nation in actionItem.ListOfNations)
+                    {
+                        if (nation.IsIncluded)
+                        {
+                            var includedNation = WordprocessingMLHelper.QuickParagraphCreateWithStyle("- " + nation.DocumentOwner.Abbreviation,
+                                AgendaDocumentStyleInformation.IndentedNationStyleId);
+                            agendaItemParagraphs.Add(includedNation);
+                        }
+
+                    }
+
+                    // Add the deadline for the meeting action item
+                    var meetingDeadline = actionItem.Meeting.Group.Meetings.Where(m => actionItem.Deadline.Date <= m.End.Date).OrderBy(m => m.Start).FirstOrDefault();
+
+                    if (meetingDeadline != null)
+                    {
+                        var deadLine = WordprocessingMLHelper.QuickParagraphCreateWithStyle("- " + NumberOrdinal.Ordinal(meetingDeadline.Number) + " " + meetingDeadline.Group.Name + " Meeting",
+                            AgendaDocumentStyleInformation.IndentedNationStyleId);
+                        agendaItemParagraphs.Add(deadLine);
+                    }
+
+                    foreach (var paragraphs in agendaItemParagraphs)
+                    {
+                        m_wordDocument.AppendParagraph(paragraphs);
+                    }
+
                 }
-
             }
-        }
 
+        }
     }
+
 }
