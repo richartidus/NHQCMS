@@ -167,7 +167,8 @@ namespace Nato.Cms.App.Web.Controllers
                     Releasability = DetermineReleasabilityFromViewModel(model),
                     Author = currentUser,
                     Meeting = currentMeeting,
-                    Title = model.Title
+                    Title = model.Title,
+                    TemplateType = model.TemplateType
                 };
 
                 var newDocumentId = default(int);
@@ -251,7 +252,8 @@ namespace Nato.Cms.App.Web.Controllers
                     Releasability = DetermineReleasabilityFromViewModel(model),
                     Author = currentUser,
                     Meeting = currentMeeting,
-                    Title = model.Title
+                    Title = model.Title,
+                    TemplateType = model.TemplateType
                 };
 
                 var newDocumentId = default(int);
@@ -476,6 +478,7 @@ namespace Nato.Cms.App.Web.Controllers
             details.SourceSubstructure = GetRepository<Group>().Get(model.SourceSubstructureId);
             details.SubType = model.SubType.Value;
             details.Community = GetRepository<Community>().Get(model.CommunityId.Value);
+            details.TemplateType = model.TemplateType;
             return details;
         }
 
@@ -694,6 +697,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var details = CreateNewImsDetailsFromModel<NewNhqc3sDetails>(model);
             details.Branch = GetRepository<Branch>().Get(model.BranchId.Value);
+            details.TemplateType = model.TemplateType;
             return details;
         }
 
