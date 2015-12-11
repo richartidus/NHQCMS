@@ -70,6 +70,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AgendaReleasability>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<GlobalPermission>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AccountPermission>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Group>>().Object);
             return mockUnitOfWork;
         }
 

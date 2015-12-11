@@ -94,8 +94,67 @@ namespace Nato.Cms.App.Web.Controllers
             PopulateActionItemStatusListFolder(id, zipFile);
             PopulateAgendaReferences(id, zipFile);
             PopulateMovementRecord(id, zipFile);
+            PopulateMovementRecordDocuments(id, zipFile);
             PopulateSubmissions(id, zipFile);
         }
+
+
+
+        private void PopulateMovementRecordDocuments(int id, DotNetZipWrapper zipFile)
+        {
+            var movementRecordController = new MovementRecordController(this.Logger, this.UnitOfWork, this.MembershipService, this.ProfileService);
+            var meeting = GetRepository<Meeting>().Get(id);
+            var changeProposals = movementRecordController.GetChangeProposalsForMovementRecord(meeting);
+            var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
+            foreach (var changeProposal in changeProposals)
+            {
+                var revisionLocation = MeetingZipDirectoryStructure.SubmissionDirectory_SlDlcps;
+
+                if (changeProposal.IsMultiDocumentChangeProposal)
+                    revisionLocation = MeetingZipDirectoryStructure.SubmissionDirectory_MLDlcps;
+
+                foreach (var revision in changeProposal.Revisions)
+                {
+                    try
+                    {
+                        var documentStream = documentSharePointConnector.GetRevisionStream(revision, GetCurrentUser());
+                        var agendaLocationInZip = string.Format(@"{0}\{1}", revisionLocation, revision.File.FullFileName);
+                        zipFile.AddFile(documentStream, agendaLocationInZip);
+                    }
+                    catch (EntityNotFoundException)
+                    {
+                        // file not found, no need to do anything 
+                    }
+                    catch (RevisionFileNotFoundException exception)
+                    {
+                        Logger.Warn(string.Format("Could not open revision {0}. SharePoint server error: {1}", id, exception.Message));
+                    }
+                }
+
+                foreach (var commentSheet in changeProposal.CommentSheets)
+                {
+                    foreach (var revision in commentSheet.Revisions)
+                    {
+                        try
+                        {
+                            var documentStream = documentSharePointConnector.GetRevisionStream(revision, GetCurrentUser());
+                            var agendaLocationInZip = string.Format(@"{0}\{1}", MeetingZipDirectoryStructure.SubmissionDirectory_Dcs, revision.File.FullFileName);
+                            zipFile.AddFile(documentStream, agendaLocationInZip);
+                        }
+                        catch (EntityNotFoundException)
+                        {
+                            // file not found, no need to do anything 
+                        }
+                        catch (RevisionFileNotFoundException exception)
+                        {
+                            Logger.Warn(string.Format("Could not open revision {0}. SharePoint server error: {1}", id, exception.Message));
+                        }
+                    }
+                }
+            }
+        }
+
+
 
         private void PopulateSubmissions(int id, DotNetZipWrapper zipFile)
         {
@@ -137,6 +196,9 @@ namespace Nato.Cms.App.Web.Controllers
             }
         }
 
+
+
+
         /// <summary>
         /// Populates the Agenda Movement Record with the Movement Record Word Document.
         /// </summary>
@@ -145,7 +207,7 @@ namespace Nato.Cms.App.Web.Controllers
         private void PopulateMovementRecord(int id, DotNetZipWrapper zipFile)
         {
             var movementRecordController = new MovementRecordController(this.Logger, this.UnitOfWork, this.MembershipService, this.ProfileService);
-            var wordDoc = movementRecordController.GenerateMovementRecordWordDocument(id);
+            var wordDoc = movementRecordController.GenerateMovementRecordWordDocument(id, true);
             string agendaLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_MovementRecord, wordDoc.DocumentName);
             zipFile.AddFile(wordDoc.GetStream(), agendaLocationInZip);
         }
@@ -271,7 +333,7 @@ namespace Nato.Cms.App.Web.Controllers
             var xmlDocument = GenerateXMLForActionList(meetingActionItems, meeting);
             var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
 
-            AiStatusListWordDocument wordDoc = ActionItemDocumentFactory.GenerateStandardWordDocument(xmlDocument, meeting.Group, GetReleasability(meetingId),  documentSharePointConnector, GetCurrentUser(), unitOfWork, withLinks);
+            AiStatusListWordDocument wordDoc = ActionItemDocumentFactory.GenerateStandardWordDocument(xmlDocument, meeting.Group, GetReleasability(meetingId), documentSharePointConnector, GetCurrentUser(), unitOfWork, withLinks);
             return wordDoc;
         }
 
@@ -283,7 +345,7 @@ namespace Nato.Cms.App.Web.Controllers
         private IEnumerable<MeetingActionItem> GetActionItemsForMeeting(int meetingId)
         {
             var meetingHasRecord = GetRepository<Report>().Get(r => r.MeetingId == meetingId).Any();
-            var meetingActionItems = GetRepository<MeetingActionItem>().Get(mai => mai.Meeting.Id == meetingId  &&((mai.AgendaItemId==null)==meetingHasRecord));
+            var meetingActionItems = GetRepository<MeetingActionItem>().Get(mai => mai.Meeting.Id == meetingId && ((mai.AgendaItemId == null) == meetingHasRecord));
 
             return meetingActionItems;
         }
@@ -308,7 +370,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             XElement ActionItem = new XElement("ActionItem",
                     new XElement("Id", meetingActionItem.Id),
-                    new XElement("Reference", string.Format("{0:D2}/{1:D2}",  meetingActionItem.IntroducedAtMeeting.Number, meetingActionItem.ActionItem.ActionItemNumber)),
+                    new XElement("Reference", string.Format("{0:D2}/{1:D2}", meetingActionItem.IntroducedAtMeeting.Number, meetingActionItem.ActionItem.ActionItemNumber)),
                     new XElement("MeetingRaised", meetingActionItem.ActionItem.MeetingId),
                     new XElement("ActionItemSub", meetingActionItem.Id),
                     new XElement("Description", meetingActionItem.Description),
@@ -343,7 +405,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
             XElement Responses = new XElement("RecievedResponses");
-            var responses = GetRepository<ActionItemResponse>().Get(response=> response.MeetingActionItem.ActionItem.Id == meetingActionItem.ActionItem.Id)
+            var responses = GetRepository<ActionItemResponse>().Get(response => response.MeetingActionItem.ActionItem.Id == meetingActionItem.ActionItem.Id)
                 .Where(mir => mir.ItemWasAddedAtSelectedOrPreviousMeeting(meetingActionItem.Meeting));
             foreach (var response in responses)
             {

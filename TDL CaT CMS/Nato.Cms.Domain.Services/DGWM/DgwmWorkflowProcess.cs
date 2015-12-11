@@ -10,6 +10,19 @@ using Nato.Cms.Models.Domain.DGWMWorkflow;
 
 namespace Nato.Cms.Domain.Services.DGWM
 {
+
+    /// <summary>
+    /// An exception representing an invalid operation wtihin the workflow
+    /// </summary>
+    public class WorkflowInvalidOperationException : Exception
+    {
+        public WorkflowInvalidOperationException(string message)
+            :base(message)
+        {
+
+        }
+    }
+
     /// <summary>
     /// Represents a workflow process for a document within the DGWM
     /// </summary>
@@ -29,6 +42,30 @@ namespace Nato.Cms.Domain.Services.DGWM
                 throw new ArgumentException("Document has not been saved.");
 
             Workflow = new DgwmWorkflow(document, originatorUser);
+        }
+
+        /// <summary>
+        /// Adds a contributer to the workflow process. The contributer is added underneath the contributer with the highest order wtihin the review lines.
+        /// </summary>
+        /// <param name="user">User to add as a Review Line</param>
+        public void AddContributer(User user)
+        {
+            var newReviewLine = new DgwmWorkflowReviewLine(DgwmReviewerType.Contributor, DgwmWorkflowReviewLineState.PendingAction, user);
+            var currentReviewer = GetCurrentViewLine();
+            if(currentReviewer.ReviewerType == DgwmReviewerType.IHubPublishing)
+            {
+                throw new WorkflowInvalidOperationException("Cannot add a contributer when the current reviewer is the iHubPublishing group.");
+            }
+            newReviewLine.Order = currentReviewer.Order + 1;
+
+            foreach(var reviewLine in Workflow.ReviewerLines)
+            {
+                if(reviewLine.Order >= newReviewLine.Order)
+                {
+                    reviewLine.Order ++;
+                }
+            }
+            Workflow.ReviewerLines.Add(newReviewLine);
         }
 
         /// <summary>

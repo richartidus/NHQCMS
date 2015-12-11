@@ -219,6 +219,7 @@
     <Compile Include="WordDocumentGeneration\MovementRecordWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordDocumentBodyWriter.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordDocumentFactory.cs" />
+    <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordParagraphWriter.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\StandardMovementRecordDLCPWriter.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\StandardMovementRecordSubmissionWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\Interfaces\IROMActionWriter.cs" />
