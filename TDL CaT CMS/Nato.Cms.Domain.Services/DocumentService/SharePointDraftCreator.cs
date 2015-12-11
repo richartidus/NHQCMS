@@ -43,6 +43,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var sharePointFile = SaveDraft(revision, stream, fileType);
 
+            var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
+            var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+            metadataSync.Sync();
+
             sharePointFile.CheckIn(message, CheckinType.MinorCheckIn);
             m_context.ExecuteQuery();
         }
@@ -73,18 +77,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 fileName = string.Format("{0}.{1}", revision.DocumentNumberForRevision, fileType.Extension);
             }
 
-            using (var wordprocessingDocument = WordprocessingDocument.Open(editableStream, true))
-            {
-                var metadataSyncFactory = new MetadataSyncFactory(revision, wordprocessingDocument);
-                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
-                metadataSync.Sync();
-
-                wordprocessingDocument.Close();
-                editableStream.Position = 0;
-            }
-
             var sharePointFileHandler = new SharePointFileHandler(m_context);
             var sharePointFile = sharePointFileHandler.StoreFileInList(draftsList, fileName, editableStream);
+            m_context.Load(sharePointFile);
+            m_context.ExecuteQuery();
+
+            var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
+            var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+            metadataSync.Sync();
+            m_context.ExecuteQuery();
 
             sharePointFile.CheckOut();
             m_context.ExecuteQuery();

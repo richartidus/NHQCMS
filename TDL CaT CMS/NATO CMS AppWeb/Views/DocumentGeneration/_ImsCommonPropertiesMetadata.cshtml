@@ -1,5 +1,7 @@
 @model Nato.Cms.App.Web.Models.NewDocument.NewImsDocumentViewModel
 
+@Html.HiddenFor(model => model.SourceSubstructureId)
+
 <div class="form-group">
     @Html.LabelFor(model => model.Title, new { @class = "col-sm-5 control-label" })
     <div class="col-sm-7">

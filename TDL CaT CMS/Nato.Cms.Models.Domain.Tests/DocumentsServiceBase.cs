@@ -8,6 +8,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Models.Domain.Tests.MockModels;
 
@@ -108,11 +109,11 @@ namespace Nato.Cms.Models.Domain.Tests
             unitOfWorkMock.Setup(unitOfWork => unitOfWork.GetRepository<DocumentCollaboration>())
                 .Returns(MockDocumentCollaborationRepository.Object);
 
-            unitOfWorkMock.Setup(repo => repo.GetRepository<User>().Get(It.IsAny<Expression<Func<User, bool>>>(), false))
+            unitOfWorkMock.Setup(repo => repo.GetRepository<User>().Get(It.IsAny<Expression<Func<User, bool>>>(), false,false))
                 .Returns(new List<User> { new User(8) { SuperUser = true } });
 
             unitOfWorkMock.Setup(
-                repo => repo.GetRepository<Account>().Get(It.IsAny<Expression<Func<Account, bool>>>(), false))
+                repo => repo.GetRepository<Account>().Get(It.IsAny<Expression<Func<Account, bool>>>(), false,false))
                 .Returns(new List<Account>
                 {
                     new Account() {Group = new CapabilityTeam("Test CT"), User = new User(8) {SuperUser = true}}
@@ -128,7 +129,7 @@ namespace Nato.Cms.Models.Domain.Tests
             var mockLogger = new Mock<ILogger>();
 
             DocumentsService = new DocumentsService(unitOfWorkMock.Object, MockNotificationService.Object,
-                mockLogger.Object, new Mock<IImsHeaderLogoService>().Object);
+                mockLogger.Object, new Mock<IImsHeaderLogoService>().Object, new Mock<IGroupLogoService>().Object);
         }
 
         /// <summary>

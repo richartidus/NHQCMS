@@ -1,6 +1,12 @@
+using System.Linq;
+using DocumentFormat.OpenXml.Drawing;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
@@ -10,6 +16,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
     /// </summary>
     class Ac322MetadataSync : BaseMetadataSync<Ac322OpenXmlWordprocessingMetadataHandler>
     {
+        private readonly IImsHeaderLogoService m_headerLogoService;
+        private readonly ImsHeaderLogo m_headerLogo;
+
         /// <summary>
         /// The AC/322 document model the revision is associated with.
         /// </summary>
@@ -23,8 +32,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         /// </summary>
         /// <param name="ac322Revision">The revision of the .docx document.</param>
         /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
-        public Ac322MetadataSync(Revision ac322Revision, Ac322OpenXmlWordprocessingMetadataHandler xmlHandler)
-            : base(ac322Revision, xmlHandler) { }
+        public Ac322MetadataSync(Revision ac322Revision, Ac322OpenXmlWordprocessingMetadataHandler xmlHandler, IImsHeaderLogoService headerLogoService, ImsHeaderLogo headerLogo)
+            : base(ac322Revision, xmlHandler)
+        {
+            m_headerLogoService = headerLogoService;
+            m_headerLogo = headerLogo;
+        }
 
         /// <summary>
         /// Updates metadata between an AC/322 OpenXML document and the CMS metadata.
@@ -33,7 +46,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         {
             var targetSubstructure = Ac322Document.TargetSubstructure;
 
-            SetMetadataProperty(EnumHelper.GetValueDisplayName<Ac322DocumentSubType>(Ac322Document.SubType),
+            SetMetadataProperty(GetAc322DocumentTypeValue(),
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.Ac322DocumentType);
 
@@ -67,6 +80,33 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
             SetActionOfficerMetadata();
         }
 
+        private string GetAc322DocumentTypeValue()
+        {
+            string documentType = string.Empty;
+
+            var baseDocument = GetAc322BaseDocument(Ac322Document);
+            documentType = EnumHelper.GetValueDisplayName<Ac322DocumentSubType>(baseDocument.SubType);
+
+            return documentType;
+        }
+
+        /// <summary>
+        /// Gets the base document for the AC322 document
+        /// </summary>
+        /// <param name="ac322Document"></param>
+        /// <returns></returns>
+        private Ac322Document GetAc322BaseDocument(Ac322Document ac322Document)
+        {
+            if (ac322Document.RelatedDocument == null)
+            {
+                return ac322Document;
+            }
+            else
+            {
+                return GetAc322BaseDocument(ac322Document.RelatedDocument);
+            }
+        }
+
         /// <summary>
         /// Formats the name of the action officer and updates the metadata.
         /// </summary>
@@ -80,6 +120,38 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
             SetMetadataProperty(formattedActionOfficerName,
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.ActionOfficerName);
+
+            if (m_headerLogo != null)
+            {
+                SetHeaderLogo(OpenXmlWordprocessingMetadataHandler.WordprocessingDocument.MainDocumentPart.HeaderParts.First());
+            }
+        }
+
+        /// <summary>
+        /// Sets the AC/322 logo in the document header.
+        /// </summary>
+        /// <param name="headerDocumentPart">Header document part to update.</param>
+        private void SetHeaderLogo(HeaderPart headerDocumentPart)
+        {
+            //Tag of the content control in the Word template.
+            const string HEADER_LOGO_TAG = "Ac322HeaderLogo";
+
+            var blockContainingLogo = headerDocumentPart.Header.GetBlockContainingContentControlTag(HEADER_LOGO_TAG);
+
+            var blip = blockContainingLogo
+                .Descendants<Drawing>().Single()
+                .Descendants<Blip>().Single();
+
+            var imagePart = headerDocumentPart.AddImagePart(ImagePartType.Png);
+            var logoStream = m_headerLogoService.GetImsHeaderLogoStream(m_headerLogo);
+            imagePart.FeedData(logoStream);
+
+            blip.Embed = headerDocumentPart.GetIdOfPart(imagePart);
+
+            //Removes placeholder button to insert an image into the content control.
+            blockContainingLogo
+                .Descendants<SdtProperties>().Single()
+                .RemoveAllChildren<ShowingPlaceholder>();
         }
     }
 }
