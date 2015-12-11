@@ -190,7 +190,6 @@ namespace Nato.Cms.Domain.Services.Tests
             ChangeProposal.NewRevision(MeetingTwelve, Classification, Releasability);
 
             AssertDatablockSameAsExpected(expectedResults);
-
         }
 
         /// <summary>
@@ -205,7 +204,6 @@ namespace Nato.Cms.Domain.Services.Tests
                 "M12 R1,",
             };
 
-            //SetMeetingTwelveAsOpen();
             var revisionZeroPublishedToB = new Movement(ChangeProposal, B, MeetingTwelve) { MovedTime = MeetingTwelve.Start.Subtract(new TimeSpan(4, 0, 0, 0)) };
             var revisionOnePublishedToB = new Movement(ChangeProposal, B, MeetingTwelve) { MovedTime = MeetingTwelve.Start.Subtract(new TimeSpan(2, 0, 0, 0)) };
             ChangeProposal.Movements.Add(revisionZeroPublishedToB);
@@ -254,11 +252,9 @@ namespace Nato.Cms.Domain.Services.Tests
 
             var movedToB = new Movement(ChangeProposal, B, MeetingTwelve) { MovedTime = MeetingTwelve.Start.AddDays(1) };
 
-
             ChangeProposal.Movements.Add(movedToB);
             ChangeProposal.NewRevision(MeetingTwelve, Classification, Releasability).SetToApproved(DateTime.Now);
             ChangeProposal.NewRevision(MeetingThirteen, Classification, Releasability);
-
 
             AssertDatablockSameAsExpected(expectedResults);
         }
@@ -277,7 +273,6 @@ namespace Nato.Cms.Domain.Services.Tests
                 "M15 R1, C",
                 "M16 R2,"
             };
-
 
             var movedToB = new Movement(ChangeProposal, B, MeetingTwelve) { MovedTime = MeetingTwelve.Start.AddDays(1) };
             var keptAtB = new Movement(ChangeProposal, B, MeetingThirteen)
