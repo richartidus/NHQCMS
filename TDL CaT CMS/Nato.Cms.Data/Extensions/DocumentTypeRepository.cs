@@ -95,6 +95,16 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         }
 
         /// <summary>
+        /// Returns the document type for presentation documents
+        /// </summary>
+        /// <param name="repository">Repository this extension method will extend</param>
+        /// <returns>The document type</returns>
+        public static PaperDocumentType GetPresentationType(this GenericRepository<PaperDocumentType> repository)
+        {
+            return GetDocumentType(repository, PRESENTATION);
+        }
+
+        /// <summary>
         /// Returns the document type for comment sheet documents
         /// </summary>
         /// <param name="repository">Repository this extension method will extend</param>

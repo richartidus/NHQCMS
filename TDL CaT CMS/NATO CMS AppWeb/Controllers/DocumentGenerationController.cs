@@ -16,6 +16,8 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Models;
+using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
@@ -48,13 +50,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="profileService">Service to use for accessing ASP.NET Profile information.</param>
         /// <param name="logger">Logger to write event messages to.</param>
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
+        /// <param name="groupLogoService">Service to use when working with group logos.</param>
         public DocumentGenerationController(ILogger logger, UnitOfWork unitOfWork,
             INotificationService notificationService, IMembershipService membershipService,
-            IProfileService profileService, IImsHeaderLogoService imsHeaderLogoService)
+            IProfileService profileService, IImsHeaderLogoService imsHeaderLogoService, IGroupLogoService groupLogoService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
             m_imsHeaderLogoService = imsHeaderLogoService;
-            m_documentsService = new DocumentsService(unitOfWork, notificationService, logger, m_imsHeaderLogoService);
+            m_documentsService = new DocumentsService(unitOfWork, notificationService, logger, m_imsHeaderLogoService, groupLogoService);
         }
 
         /// <summary>
@@ -950,6 +953,62 @@ namespace Nato.Cms.App.Web.Controllers
             details.DocumentNumber = model.DocumentNumber;
 
             return details;
+        }
+
+        /// <summary>
+        /// Creates a new presentation document.
+        /// </summary>
+        /// <param name="model">Details to use when making the new presentation.</param>
+        /// <returns>Redirect to details for new presentation on success, same form on failure.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult NewPresentation(NewCapabilityTeamDocumentViewModel model)
+        {
+            var targetGroup = GetRepository<Group>().Get(model.GroupId);
+            RequireCurrentUserHasGroupPermission(targetGroup, Permission.DocumentsCreateDraftDocuments);
+
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                var sharePointFactory = new SharePointContextFactory(GetSharePointCookie(), Logger);
+
+                var currentUser = GetCurrentUser().CmsUser;
+                var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
+                var currentMeeting = group.CurrentMeeting;
+
+                var presentationModel = new PresentationModel
+                {
+                    Classification = GetRepository<Classification>().Get(model.ClassificationId),
+                    Releasability = DetermineReleasabilityFromViewModel(model),
+                    Author = currentUser,
+                    Meeting = currentMeeting,
+                    Title = model.Title
+                };
+
+                var newDocumentId = default(int);
+                if (model.CreateTemplate)
+                {
+                    newDocumentId = m_documentsService.GenerateNewPresentation(presentationModel,
+                        sharePointFactory.GetSharePointContext());
+                }
+                else
+                {
+                    newDocumentId = m_documentsService.CreateNewPresentation(presentationModel);
+                }
+
+                result = RedirectToAction("Document", "Documents", new { id = newDocumentId });
+            }
+            else
+            {
+                result = GetNewDocumentPartial(new NewDocumentPartialViewRequest
+                {
+                    DocumentTypeId = GetRepository<PaperDocumentType>().GetPresentationType().Id,
+                    GroupId = model.GroupId
+                });
+            }
+
+            return result;
         }
     }
 }

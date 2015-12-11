@@ -17,6 +17,7 @@ using Nato.Cms.App.Web.Tests.TestShared;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests.Mocks;
+using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Tests;
@@ -110,8 +111,8 @@ namespace Nato.Cms.App.Web.Tests
                 MockObject.Get<INotificationService>(),
                 mockMembership.Object,
                 MockObject.Get<IProfileService>(),
-                MockObject.Get<IImsHeaderLogoService>()
-            );
+                MockObject.Get<IImsHeaderLogoService>(),
+                MockObject.Get<IGroupLogoService>());
             return collaborationController;
         }
 
