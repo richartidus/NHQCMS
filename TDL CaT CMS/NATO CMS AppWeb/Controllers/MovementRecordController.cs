@@ -323,7 +323,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="meeting">Meeting that movement record is for</param>
         /// <returns>Change proposals for movement record</returns>
-        private IEnumerable<ChangeProposal> GetChangeProposalsForMovementRecord(Meeting meeting)
+        internal IEnumerable<ChangeProposal> GetChangeProposalsForMovementRecord(Meeting meeting)
         {
             var previousMeeting = GetPreviousMeeting(meeting);
 
