@@ -697,7 +697,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var currentUser = GetCurrentUser();
 
-            var groupViewModels = GetRepository<CapabilityTeam>().Get()
+            var groupViewModels = GetRepository<Group>().Get()
                 //Where groups have an active manager
                 .Where(group => group.Accounts.Any(account => account.Role == Role.GroupManager))
                 .Select(group => new JoinGroupListViewModel
@@ -722,7 +722,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var group = GetRepository<CapabilityTeam>().Get(id);
+                var group = GetRepository<Group>().Get(id);
 
                 if (CurrentUserHasGroupAccount(group))
                 {
@@ -770,7 +770,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
+                    var group = GetRepository<Group>().Get(model.GroupId);
 
                     if (CurrentUserHasGroupAccount(group))
                     {
@@ -816,7 +816,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Populated view model.</returns>
         private RequestAccountViewModel PopulateJoinGroupRequestViewModel(RequestAccountViewModel model)
         {
-            var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
+            var group = GetRepository<Group>().Get(model.GroupId);
 
             model.GroupName = group.Name;
             model.UserTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
