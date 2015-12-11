@@ -696,6 +696,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var details = CreateNewImsDetailsFromModel<NewNhqc3sDetails>(model);
             details.Branch = GetRepository<Branch>().Get(model.BranchId.Value);
+            details.TemplateType = model.TemplateType;
             return details;
         }
 

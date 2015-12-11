@@ -1,7 +1,9 @@
 using System;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 
@@ -58,6 +60,13 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
             PopulateValidYears();
             PopulateAvailableActionOfficers();
+            PopulateTemplateTypes();
+        }
+
+        private void PopulateTemplateTypes()
+        {
+            m_viewModelBeingBuilt.TemplateTypes =
+                WebEnumHelper.GetSelectListWithOnlyAttributes<TemplateType>(typeof (ShowOnNewPartialAttribute));
         }
 
         /// <summary>

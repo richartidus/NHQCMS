@@ -87,7 +87,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void PopulateTemplateTypes()
         {
             m_viewModelBeingBuilt.TemplateTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<TemplateType>(
-                typeof (ShowOnNewWorkingInformationPaperAttribute));
+                typeof (ShowOnNewPartialAttribute));
         }
 
         /// <summary>

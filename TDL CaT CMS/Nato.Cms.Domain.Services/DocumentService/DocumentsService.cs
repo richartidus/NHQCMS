@@ -646,6 +646,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 paperCreator = new SpreadsheetCreator(sharePointContext, Ac322SpreadsheetContentType.CONTENT_TYPE_ID, revision);
             }
+            else
+            {
+                throw new NotImplementedException("Template type is not implemented.");
+            }
 
             GetRepository<Ac322Document>().Save(ac322Document);
 
@@ -1099,21 +1103,33 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var nhqc3sDocument = GenerateNewNhqc3sDocument(details);
 
             var revision = nhqc3sDocument.GetUnpublishedRevision();
-            var fileType = GetRepository<FileType>().GetDocx();
+            var fileType = GetFileTypeForTemplateType(details.TemplateType);
 
             var file = new File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
             revision.AttachFile(file);
 
-            var paperCreator = new WordprocessingCreator(sharePointContext, Nhqc3sDocumentContentType.CONTENT_TYPE_ID, revision);
+            var paperCreator = default(TemplateCreatorBase);
+            if (details.TemplateType == null || details.TemplateType == TemplateType.Document)
+            {
+                paperCreator = new WordprocessingCreator(sharePointContext, Nhqc3sDocumentContentType.CONTENT_TYPE_ID, revision);
+            }
+            else if (details.TemplateType == TemplateType.Spreadsheet)
+            {
+                paperCreator = new SpreadsheetCreator(sharePointContext, Nhqc3sDocumentSpreadsheetContentType.CONTENT_TYPE_ID, revision);
+            }
+            else
+            {
+                throw new NotImplementedException("Template type is not implemented.");
+            }
 
             GetRepository<Nhqc3sDocument>().Save(nhqc3sDocument);
 
             var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
-            sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateStream(), GetRepository<FileType>().GetDocx());
+            sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateStream(), fileType);
 
             return nhqc3sDocument;
         }
-        
+
         public Ac322Document ConstructAc322Extension(NewAc322ExtensionDetails details, Ac322Document baseDocument)
         {
             var documentNumberGenerator = new Ac322ExtensionNumberGenerator(m_unitOfWork)

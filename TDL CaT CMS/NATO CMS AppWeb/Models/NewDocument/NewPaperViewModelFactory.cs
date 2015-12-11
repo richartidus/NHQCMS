@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
             var viewModel = BuildPaperViewModel();
             viewModel.DocumentNumberPrefix = GetDocumentnumberPrefix();
-            viewModel.TemplateTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<TemplateType>(typeof(ShowOnNewWorkingInformationPaperAttribute));
+            viewModel.TemplateTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<TemplateType>(typeof(ShowOnNewPartialAttribute));
             return viewModel;
         }
 

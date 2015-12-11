@@ -41,6 +41,14 @@
             @Html.ValidationMessageFor(model => model.CreateTemplate)
         </div>
     </div>
+    
+    <div class="form-group">
+        @Html.LabelFor(model => model.TemplateType, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
+            @Html.DropDownListFor(model => model.TemplateType, Model.TemplateTypes, string.Empty, new{ @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.TemplateType)
+        </div>
+    </div>
 
     <div class="form-group">
         <div class="col-sm-offset-5 col-sm-7">
@@ -51,6 +59,11 @@
 }
 
 <script type="text/javascript">
+    /// <field name="templateInput" type="Object">jQuery object of the Template input element.</field>
+    var templateInput;
+
+    /// <field name="templateTypeInput" type="Object">jQuery object of the Template Type input element.</field>
+    var templateTypeInput;
 
     function onDocumentDetailsChange() {
         ///<summary>Sets the document number displayed if the populated fields allow it</summary>
@@ -78,11 +91,24 @@
 
     }
 
+    function onTemplateChange() {
+        /// <summary>Shows/hides Template Type selection depending on selected Template option.</summary>
+
+        if ($(this).val() === "True") {
+            inputHelpers.showAndRequireInput(templateTypeInput);
+        } else {
+            inputHelpers.hideInput(templateTypeInput);
+        }
+    }
+
     $(document).ready(function () {
         /// <summary>Initialise the page once the DOM is ready.</summary>
 
+        templateInput = $("input[name='@Html.IdFor(model => model.CreateTemplate)']");
+        templateTypeInput = $("#@Html.IdFor(model => model.TemplateType)");
         $("#@Html.IdFor(model=>model.Year)").change(onDocumentDetailsChange);
         $("#@Html.IdFor(model=>model.BranchId)").change(onDocumentDetailsChange);
+        templateInput.change(onTemplateChange);
         onDocumentDetailsChange();
     });
 
