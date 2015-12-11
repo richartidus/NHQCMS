@@ -162,7 +162,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Content\img\GroupLogos\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
@@ -205,6 +204,7 @@
     <Compile Include="Models\NewDocument\NewNhqc3sNumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
+    <Compile Include="Ninject\GroupLogoServiceDependancyResolver.cs" />
     <Compile Include="Ninject\ImsHeaderLogoServiceDependancyResolver.cs" />
     <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
     <Compile Include="Models\ReviewViewModel.cs" />
@@ -555,6 +555,37 @@
     <Content Include="Content\img\C3_Staff.png" />
     <Content Include="Content\img\FileTypeIcons\acrobat.ico" />
     <Content Include="Content\img\FileTypeIcons\word.ico" />
+    <Content Include="Content\img\GroupLogos\0a56dc7e-cb6a-4060-a8c7-b137acb4d2d1.png" />
+    <Content Include="Content\img\GroupLogos\102b16b1-a483-4675-92e4-9f2474a6d6f7.png" />
+    <Content Include="Content\img\GroupLogos\16e9d29a-8d06-4d13-a3d6-49a1bbd13a7a.png" />
+    <Content Include="Content\img\GroupLogos\2858e2b6-6c89-4aeb-bbea-b5c639c0bee5.png" />
+    <Content Include="Content\img\GroupLogos\2d0c8b11-e887-4ee0-8403-82a3bd8f7f3e.png" />
+    <Content Include="Content\img\GroupLogos\3367d19d-d7e6-4134-b8ef-d0dc68901693.png" />
+    <Content Include="Content\img\GroupLogos\563e1a13-0b65-4a5a-a54d-84a708f347fe.png" />
+    <Content Include="Content\img\GroupLogos\5917f8c7-b166-4f4b-9d55-b50556869ada.png" />
+    <Content Include="Content\img\GroupLogos\6c0d2ed2-c5b3-4ddd-baa3-026b7f52cb9a.png" />
+    <Content Include="Content\img\GroupLogos\7580bad7-7ea1-499f-9fbd-26dcaf7fc8d7.png" />
+    <Content Include="Content\img\GroupLogos\8964efc2-c51d-4ec9-af3a-b9f23e130461.png" />
+    <Content Include="Content\img\GroupLogos\8d8a7a9a-e152-47b6-8e27-0971467fd169.png" />
+    <Content Include="Content\img\GroupLogos\920e9e61-cad2-4bc7-bb12-75e7301f9aef.png" />
+    <Content Include="Content\img\GroupLogos\9adf987b-d392-4b7d-bbd2-f3d864e9a2a2.png" />
+    <Content Include="Content\img\GroupLogos\a77e5f4a-8e48-4af4-8c68-e7a8e8731480.png" />
+    <Content Include="Content\img\GroupLogos\b93b80e6-313f-4006-82fa-8326fadb5c94.png" />
+    <Content Include="Content\img\GroupLogos\cc7ed877-30a3-42b4-a721-826dd9d5da47.png" />
+    <Content Include="Content\img\GroupLogos\d2139c2c-e1c4-4ecb-a39a-a273097b20dc.png" />
+    <Content Include="Content\img\GroupLogos\d5dc153e-ac9b-44d0-9d2c-431af6e8cab4.png" />
+    <Content Include="Content\img\GroupLogos\dfd17272-a940-40bf-95d0-fd02db0620d4.png" />
+    <Content Include="Content\img\GroupLogos\e01b3990-4872-4055-8dae-cb0e83cbb26b.png" />
+    <Content Include="Content\img\GroupLogos\e6c8d9fc-fef6-4a21-866f-98be28d757f6.png" />
+    <Content Include="Content\img\GroupLogos\eae4b48f-9764-45e6-855b-a42e8618d552.png" />
+    <Content Include="Content\img\GroupLogos\ebf99aa1-48e1-4fce-832d-ccb02fddd977.png" />
+    <Content Include="Content\img\GroupLogos\efdb55d1-b49b-45e7-98e4-623bd63e020a.png" />
+    <Content Include="Content\img\GroupLogos\f0b50be0-5d40-44ad-bea2-6183454f7c55.png" />
+    <Content Include="Content\img\GroupLogos\fadf714d-b25d-4374-9823-9799311b8c2b.png" />
+    <Content Include="Content\img\GroupLogos\ff4946fd-7711-469d-abfe-0371d32e019a.png" />
+    <Content Include="Content\img\ImsHeaderLogo\28cba1ce-19e7-4386-9f3e-acf53d1ac2d0.png" />
+    <Content Include="Content\img\ImsHeaderLogo\5fc12083-f949-4901-b2e2-8b161db57d13.png" />
+    <Content Include="Content\img\ImsHeaderLogo\80ac73b3-a3b7-4737-9bff-d7983d29f08c.png" />
     <Content Include="Content\img\loader.GIF" />
     <Content Include="Content\img\nato_compass.png" />
     <Content Include="Content\img\nato_logo.png" />
@@ -876,7 +907,6 @@
     <Content Include="Views\MeetingDocument\_Document.cshtml" />
     <Content Include="Views\MeetingDocument\Action.cshtml" />
     <Content Include="Views\MeetingDocument\RecordOfMeeting.cshtml" />
-    <Content Include="Views\ProposalSearch\_ChangeProposalResultsPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewInformationPaperPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewChangeProposalPartial.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_HomeGroupLinksPartial.cshtml" />
@@ -980,6 +1010,7 @@
     <Content Include="Views\DocumentSearch\NHQC3SSearch.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewNhqc3sDocumentPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewExternalImsDocumentPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewPresentationPartial.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_Feedback.cshtml" />
     <Content Include="Views\Documents\_ImsDocumentReviewPanelPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_RedirectToDocumentPartial.cshtml" />
@@ -1050,11 +1081,11 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>False</UseIIS>
+          <UseIIS>True</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>50869</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:50871/NATO CMS</IISUrl>
+          <IISUrl>http://localhost:50810/NATO CMS</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

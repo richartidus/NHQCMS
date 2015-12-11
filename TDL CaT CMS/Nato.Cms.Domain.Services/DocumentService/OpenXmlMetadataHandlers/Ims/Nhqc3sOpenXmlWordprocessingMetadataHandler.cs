@@ -1,4 +1,6 @@
+using System.IO;
 using DocumentFormat.OpenXml.Packaging;
+using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
 {
@@ -92,7 +94,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         /// Creates a new handler to work with properties within an OpenXML word processing document for an NHQC3S document.
         /// </summary>
         /// <param name="wordprocessingDocument">The document containing the properties to work with.</param>
-        public Nhqc3sOpenXmlWordprocessingMetadataHandler(WordprocessingDocument wordprocessingDocument)
-            : base(wordprocessingDocument) { }
+        public Nhqc3sOpenXmlWordprocessingMetadataHandler(Stream documentStream, File sharePointFile)
+            : base(documentStream, sharePointFile) { }
     }
 }

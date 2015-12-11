@@ -249,7 +249,7 @@ namespace Nato.Cms.Domain.Services.Tests
             var expiredCollaborations = GetExpiredCollaborations();
 
             MockDocumentCollaborationRepository.Setup(
-                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
                 .Returns(expiredCollaborations);
 
             DocumentsService.EndElapsedCollaborations();
@@ -268,7 +268,7 @@ namespace Nato.Cms.Domain.Services.Tests
             var expiredCollaborations = GetExpiredCollaborations();
 
             MockDocumentCollaborationRepository.Setup(
-                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
                 .Returns(expiredCollaborations);
 
             MockDocumentCollaborationRepository.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()))
@@ -289,7 +289,7 @@ namespace Nato.Cms.Domain.Services.Tests
             var expiredCollaborations = GetExpiredCollaborations();
 
             MockDocumentCollaborationRepository.Setup(
-                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
                 .Returns(expiredCollaborations);
 
             MockNotificationService.Setup(
@@ -313,13 +313,13 @@ namespace Nato.Cms.Domain.Services.Tests
             var expiredCollaborations = GetExpiredCollaborations();
 
             MockDocumentCollaborationRepository.Setup(
-                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
                 .Returns(expiredCollaborations);
 
             MockNotificationService.Setup(
                 service =>
                     service.SendNotification(It.IsAny<User>(), It.IsAny<Group>(), It.IsAny<Notification.Categories>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()))
-                    .Callback(() => sendNotificationCollaboratorCalled ++);
+                    .Callback(() => sendNotificationCollaboratorCalled++);
 
             DocumentsService.EndElapsedCollaborations();
 

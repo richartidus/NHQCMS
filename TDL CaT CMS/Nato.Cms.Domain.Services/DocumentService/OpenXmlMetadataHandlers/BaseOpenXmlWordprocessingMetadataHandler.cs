@@ -1,9 +1,10 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Xml.Linq;
 using DocumentFormat.OpenXml.Packaging;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
+using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
 {
@@ -22,7 +23,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// <summary>
         /// The OpenXML document containing the metadata to update.
         /// </summary>
-        private readonly WordprocessingDocument m_wordprocessingDocument;
+        public WordprocessingDocument WordprocessingDocument { get; private set; }
 
         /// <summary>
         /// The XmlPart of the document containing the server properties.
@@ -34,6 +35,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// </summary>
         protected readonly XDocumentElementDictionary ServerProperties;
 
+        private Stream m_documentStream;
+
+        private File m_sharePointFile;
+
         /// <summary>
         /// The title of the documents.
         /// </summary>
@@ -43,8 +48,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// </remarks>
         public string Title
         {
-            get { return m_wordprocessingDocument.PackageProperties.Title.GetWhitespaceAsNull(); }
-            set { m_wordprocessingDocument.PackageProperties.Title = value; }
+            get { return WordprocessingDocument.PackageProperties.Title.GetWhitespaceAsNull(); }
+            set { WordprocessingDocument.PackageProperties.Title = value; }
         }
 
         /// <summary>
@@ -78,28 +83,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// Creates a new handler to work with properties within an OpenXML word processing document.
         /// </summary>
         /// <param name="wordprocessingDocument">The document containing the properties to work with.</param>
-        public BaseOpenXmlWordprocessingMetadataHandler(WordprocessingDocument wordprocessingDocument)
+        public BaseOpenXmlWordprocessingMetadataHandler(Stream stream, File file)
         {
-            m_wordprocessingDocument = wordprocessingDocument;
-            m_serverPropertiesPart = m_wordprocessingDocument.MainDocumentPart.CustomXmlParts
+            m_documentStream = stream;
+            m_sharePointFile = file;
+            WordprocessingDocument = WordprocessingDocument.Open(stream, true);
+            m_serverPropertiesPart = WordprocessingDocument.MainDocumentPart.CustomXmlParts
                 .GetCustomXmlPartByNamespace(OFFICE_SERVER_PROPERTIES_XML_NAMESPACE);
 
             ServerProperties = new XDocumentElementDictionary(XDocument.Load(m_serverPropertiesPart.GetStream()));
-        }
-
-        /// <summary>
-        /// Sets the SharePoint Server document properties on a document.
-        /// The OpenXml document must be saved to commit changes made by this function.
-        /// </summary>
-        /// <param name="serverProperties">The server properties to set in the document.</param>
-        public void SetServerProperties(Dictionary<string, string> serverProperties)
-        {
-            foreach (var property in serverProperties)
-            {
-                ServerProperties[property.Key] = property.Value;
-            }
-
-            CommitChanges();
         }
 
         /// <summary>
@@ -109,6 +101,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         public void CommitChanges()
         {
             ServerProperties.Save(m_serverPropertiesPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
+            WordprocessingDocument.Close();
+
+            if (m_sharePointFile != null)
+            {
+                m_documentStream.Position = 0;
+                var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = m_documentStream };
+                m_sharePointFile.SaveBinary(fileSaveInformation);
+                m_sharePointFile.Context.ExecuteQuery();
+            }
         }
     }
 }
