@@ -3,6 +3,7 @@ using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Interfaces;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 {
@@ -14,7 +15,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
         /// Generates a standard AI Status word document
         /// </summary>
         /// <returns></returns>
-        public static MovementRecordWordDocument GenerateStandardWordDocument(XDocument movementRecordReportXml, Group group, string releasability)
+        public static MovementRecordWordDocument GenerateStandardWordDocument(XDocument movementRecordReportXml, Group group, string releasability, UnitOfWork unitOfWork, bool withLinks)
         {
             string fileName = DetermineWordFileName(movementRecordReportXml, group);
             WordprocessingDocumentFacade document = new WordprocessingDocumentFacade();
@@ -22,7 +23,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             IMovementRecordDLCPWriter dlcpWriter = new StandardMovementRecordDLCPWriter(movementRecordReportXml);
             MovementRecordDocumentBodyWriter bodyWriter = new MovementRecordDocumentBodyWriter(subWriter, dlcpWriter);
             MovementRecordWordDocument returnDocument = new MovementRecordWordDocument(fileName, releasability, document, bodyWriter);
-            returnDocument.WriteMovementRecord(movementRecordReportXml);
+            returnDocument.WriteMovementRecord(movementRecordReportXml, unitOfWork, withLinks);
             return returnDocument;
         }
 
