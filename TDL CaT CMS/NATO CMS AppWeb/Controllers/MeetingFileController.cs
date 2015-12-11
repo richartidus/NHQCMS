@@ -155,8 +155,8 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
 
-        
-                private void PopulateSubmissions(int id, DotNetZipWrapper zipFile)
+
+        private void PopulateSubmissions(int id, DotNetZipWrapper zipFile)
         {
             var meetingActionItems = GetRepository<MeetingActionItem>().Get(mai => mai.Meeting.Id == id);
             var currentMeeting = GetRepository<Meeting>().Get(id);
@@ -331,7 +331,7 @@ namespace Nato.Cms.App.Web.Controllers
             var xmlDocument = GenerateXMLForActionList(meetingActionItems, meeting);
             var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
 
-            AiStatusListWordDocument wordDoc = ActionItemDocumentFactory.GenerateStandardWordDocument(xmlDocument, meeting.Group, GetReleasability(meetingId),  documentSharePointConnector, GetCurrentUser(), unitOfWork, withLinks);
+            AiStatusListWordDocument wordDoc = ActionItemDocumentFactory.GenerateStandardWordDocument(xmlDocument, meeting.Group, GetReleasability(meetingId), documentSharePointConnector, GetCurrentUser(), unitOfWork, withLinks);
             return wordDoc;
         }
 
@@ -368,7 +368,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             XElement ActionItem = new XElement("ActionItem",
                     new XElement("Id", meetingActionItem.Id),
-                    new XElement("Reference", string.Format("{0:D2}/{1:D2}",  meetingActionItem.IntroducedAtMeeting.Number, meetingActionItem.ActionItem.ActionItemNumber)),
+                    new XElement("Reference", string.Format("{0:D2}/{1:D2}", meetingActionItem.IntroducedAtMeeting.Number, meetingActionItem.ActionItem.ActionItemNumber)),
                     new XElement("MeetingRaised", meetingActionItem.ActionItem.MeetingId),
                     new XElement("ActionItemSub", meetingActionItem.Id),
                     new XElement("Description", meetingActionItem.Description),
