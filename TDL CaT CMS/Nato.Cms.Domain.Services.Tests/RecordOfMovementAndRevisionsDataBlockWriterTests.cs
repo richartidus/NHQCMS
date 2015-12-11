@@ -1,10 +1,8 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
