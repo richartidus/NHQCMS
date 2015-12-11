@@ -91,8 +91,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             }
             else if (m_documentModel.TemplateType == TemplateType.Spreadsheet)
             {
-                throw new NotImplementedException();
-                //templateCreator = new WordprocessingCreator(m_sharePointContext, m_contentTypeId, m_unpublishedRevision);
+                templateCreator = new SpreadsheetCreator(m_sharePointContext, m_contentTypeId, m_unpublishedRevision);
             }
             else
             {

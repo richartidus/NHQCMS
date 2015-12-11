@@ -13,6 +13,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Enums
         /// <summary>
         /// A spreadsheet document.
         /// </summary>
-        Spreadsheet
+        Spreadsheet,
+
+        /// <summary>
+        /// A presentation document.
+        /// </summary>
+        Presentation
     }
 }

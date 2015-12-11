@@ -189,11 +189,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var paper = BuildDomainModel(type);
             var revision = paper.GetUnpublishedRevision();
 
-            var fileType = GetRepository<FileType>().GetDocx();
-            if (paper.Type.Name == "Presentation")
-            {
-                fileType = GetRepository<FileType>().GetPptx();
-            }
+            var fileType = GetFileTypeForTemplateType(newDocumentDetails.TemplateType);
 
             var file = new File(revision.DocumentNumberForRevision, fileType, m_documentModel.Author);
             revision.AttachFile(file);
@@ -204,9 +200,37 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<Paper>().Save(paper);
 
             var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
-            sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateStream(), GetRepository<FileType>().GetDocx());
+            sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateStream(), fileType);
 
             return paper.Id;
+        }
+
+        /// <summary>
+        /// Gets the FileType for the type of template.
+        /// </summary>
+        /// <param name="templateType"></param>
+        /// <returns></returns>
+        private FileType GetFileTypeForTemplateType(TemplateType? templateType)
+        {
+            var fileType = default(FileType);
+
+            switch (templateType)
+            {
+                case TemplateType.Document:
+                case null:
+                    fileType = GetRepository<FileType>().GetDocx();
+                    break;
+                case TemplateType.Spreadsheet:
+                    fileType = GetRepository<FileType>().GetXlsx();
+                    break;
+                case TemplateType.Presentation:
+                    fileType = GetRepository<FileType>().GetPptx();
+                    break;
+                default:
+                    throw new NotImplementedException("Template type not implemented.");
+            }
+
+            return fileType;
         }
 
         /// <summary>
@@ -1114,8 +1138,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="sharePointContext">The context to use when communicating with SharePoint.</param>
         public int GenerateNewPresentation(DocumentModel newDocumentDetails, ClientContext sharePointContext)
         {
-            var presentationType =
-                GetRepository<PaperDocumentType>().GetPresentationType();
+            var presentationType = GetRepository<PaperDocumentType>().GetPresentationType();
+            newDocumentDetails.TemplateType = TemplateType.Presentation;
 
             return GenerateNewPaper(presentationType, newDocumentDetails, sharePointContext, PresentationContentType.CONTENT_TYPE_ID);
         }
