@@ -434,6 +434,27 @@ namespace Nato.Cms.App.Web.Controllers
             return returnResult;
         }
 
+        /// <summary>
+        /// Notify the new contributer and teh originator of the contributer's addition to the workflow review process.
+        /// </summary>
+        /// <param name="workflow">Workflow to send email from</param>
+        /// <param name="contributer">Contributer to send email for</param>
+        private void NotifyNewContributerAndOriginator(DgwmWorkflow workflow, User contributer)
+        {
+            var workflowFromDb = GetRepository<DgwmWorkflow>().Get(workflow.Id);
+            var originatorUserID = workflowFromDb.GetOriginatorUser();
+            var originatorUser = GetRepository<User>().Get(originatorUserID.Value);
+            var document = GetRepository<Document>().Get(workflowFromDb.Document.Id);
+            var contributerUser = GetRepository<User>().Get(contributer.Id);
+
+            var contributerMessage =   string.Format("You have been added as a Contributer for document {0} by {1}.", document.DocumentNumber,
+                UserHelper.GetFullUserName(GetCurrentUser().CmsUser));
+            SendEmailAndNotification(contributerMessage, contributerUser, workflow);
+
+            var OriginatorMessage = string.Format("{0} has been added by {1} as a Contributer for document {2}.",
+                UserHelper.GetFullUserName(contributerUser), UserHelper.GetFullUserName(GetCurrentUser().CmsUser), document.DocumentNumber);
+            SendEmailAndNotification(OriginatorMessage,originatorUser, workflow);
+        }
 
         /// <summary>
         /// Notify appropriate users of the system that activity has occurred
@@ -882,6 +903,75 @@ namespace Nato.Cms.App.Web.Controllers
             return returnId;
         }
 
+       
+        /// <summary>
+        /// Add a contributer to a workflow
+        /// </summary>
+        /// <param name="viewModel">View model containing details to add a contributer from</param>
+        [HttpPost]
+        public void AddContributer(DgwmNewContributerViewModel viewModel)
+        {
+            var returnMessage = default(ProcessViewModelMessage);
+            try
+            {
+                var workflowProcess = GetWorkflowProcess(viewModel.WorkflowId);
+                var contributerToAdd = GetRepository<User>().Get(viewModel.ContributerId);
+
+                if(ContributerIsValid(contributerToAdd))
+                {
+                workflowProcess.AddContributer(contributerToAdd);
+                GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
+                NotifyNewContributerAndOriginator(workflowProcess.Workflow, contributerToAdd);
+                returnMessage = new ProcessViewModelMessage(MessageType.Success,
+                    "Contributer added successfully.");
+                }
+            }
+            catch(Exception ex)
+            {
+                var reference = Logger.LogUnhandledException(ex);
+                returnMessage = new ProcessViewModelMessage(MessageType.Error,
+                    string.Format("An error occured adding a contributer. Please contact your system admininstrator. Error Reference - {0}", ex.Message));
+            }
+
+            TempData["Message"] = returnMessage;
+        }
+
+        /// <summary>
+        /// Returns a boolean value as to whether the contributer is a valid user within the Workflow Review module
+        /// </summary>
+        /// <param name="contributer">Contributer to determine whether is allowed within the Workflow Review model</param>
+        /// <returns>Boolean value as to whether the contributer is a valid user within the Workflow Review model</returns>  
+        private bool ContributerIsValid(User contributer)
+        {
+            return GetPossibleReviewers().Where(m => m.Value == contributer.Id.ToString()).Count() > 0;
+        }
+
+        /// <summary>
+        /// Retrieve the partial view for adding a contributer to the workflow
+        /// </summary>
+        /// <param name="workflowId">Workflow to add the contributer to</param>
+        /// <returns>Partial view for adding a contributer</returns>
+        [HttpPost]
+        public ActionResult GetAddContributerPartialView(int workflowId)
+        {
+            var returnPartial = default(ActionResult);
+            try
+            {
+                var workflow = GetRepository<DgwmWorkflow>().Get(workflowId);
+                var model = new DgwmNewContributerViewModel(workflowId);
+                model.Contributers = GetPossibleReviewers();
+                returnPartial = PartialView("_AddContributer", model);
+            }
+            catch(EntityNotFoundException ex)
+            {
+                Logger.Log("Error finding workflow with id " + workflowId, LogEntry.LogType.Error);
+                ViewData["ErrorTitle"] = "Workflow Not Found";
+                ViewData["ErrorMessage"] = "The requested workflow could not be found or does not exist.";
+                returnPartial = View("ErrorAlert");
+            }
+            return returnPartial;
+        }
+
         public PartialViewResult AddComment(int id)
         {
             var viewModel = new DgwmCommentViewModel
@@ -890,6 +980,23 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return PartialView("_AddComment", viewModel);
+        }
+
+        /// <summary>
+        /// return a select list of the possible reviewers for a workflow
+        /// </summary>
+        /// <returns>Select list of the reviewers possible for a workflow</returns>
+        private SelectList GetPossibleReviewers()
+        {
+            var reviewerUsers = GetRepository<User>().Get()
+                  .Where(m => m.IsNatoHqStaff())
+                 .Select(u => new
+                 {
+                     FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
+                     Id = u.Id
+                 });
+
+            return new SelectList(reviewerUsers.OrderBy(u => u.FullName), "Id", "Fullname");
         }
 
         /// <summary>
