@@ -978,6 +978,7 @@
     <Content Include="Views\DocumentGeneration\_NewExternalImsDocumentPartial.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_Feedback.cshtml" />
     <Content Include="Views\Documents\_ImsDocumentReviewPanelPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_RedirectToDocumentPartial.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
