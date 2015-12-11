@@ -357,7 +357,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             XElement Response = new XElement("Response",
                 new XElement("Ntion", actionItemResponse.User.GetParticipatingEntity().Abbreviation));
-            Response.Add(new XElement("DocumentName", actionItemResponse.Revision.Document.Title));
+            Response.Add(new XElement("DocumentName", actionItemResponse.Revision.DocumentNumberForRevision));
             Response.Add(new XElement("FileName", actionItemResponse.Revision.File.Name));
             Response.Add(new XElement("Classification", actionItemResponse.Revision.Document.Classification.Name));
             Response.Add(new XElement("Releasability", actionItemResponse.Revision.Document.Releasability.DisplayName));
