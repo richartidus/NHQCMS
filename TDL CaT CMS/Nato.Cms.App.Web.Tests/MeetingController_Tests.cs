@@ -44,7 +44,7 @@ namespace Nato.Cms.App.Web.Tests
             var originatorsChoice = new Releasability("Originators Choice", 1);
 
             var mockReleasability = new Mock<GenericRepository<Releasability>>();
-            mockReleasability.Setup(s => s.Get(It.IsAny<Expression<Func<Releasability, bool>>>(), It.IsAny<bool>()))
+            mockReleasability.Setup(s => s.Get(It.IsAny<Expression<Func<Releasability, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
                 .Returns(new List<Releasability>() { originatorsChoice });
 
             mockMeetingRepo.Setup(r => r.Get(It.IsAny<int>()))
@@ -57,20 +57,20 @@ namespace Nato.Cms.App.Web.Tests
                     };
 
             var mockAgendaReleasability = new Mock<GenericRepository<AgendaReleasability>>();
-            mockAgendaReleasability.Setup(a => a.Get(It.IsAny<Expression<Func<AgendaReleasability, bool>>>(), It.IsAny<bool>()))
+            mockAgendaReleasability.Setup(a => a.Get(It.IsAny<Expression<Func<AgendaReleasability, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
                 .Returns(new List<AgendaReleasability> { agendaReleasability });
 
             var votingPeriod = new VotingPeriod(It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<int>());
             votingPeriod.Meeting = meetingToUpdate;
 
             var mockVotingPeriod = new Mock<GenericRepository<VotingPeriod>>();
-            mockVotingPeriod.Setup(s => s.Get(It.IsAny<Expression<Func<VotingPeriod, bool>>>(), It.IsAny<bool>()))
+            mockVotingPeriod.Setup(s => s.Get(It.IsAny<Expression<Func<VotingPeriod, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
                 .Returns(new List<VotingPeriod>() { votingPeriod });
 
             var communities = new List<Community> { new Community("North Atlantic Treaty Organisation", "NATO", It.IsAny<int>())};
 
             var mockCommunityRepository = new Mock<GenericRepository<Community>>();
-            mockCommunityRepository.Setup(c => c.Get(It.IsAny<Expression<Func<Community, bool>>>(), It.IsAny<bool>()))
+            mockCommunityRepository.Setup(c => c.Get(It.IsAny<Expression<Func<Community, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
                 .Returns(communities);
             mockCommunityRepository.Setup(c => c.Get(It.IsAny<bool>()))
                 .Returns(communities);

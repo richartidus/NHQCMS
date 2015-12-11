@@ -122,7 +122,7 @@ namespace Nato.Cms.App.Web.Tests
 
             // Setup mocking for the User repository (used in the GetCurrentUser() call)
             var mockUserRepository = new Mock<GenericRepository<User>>();
-            mockUserRepository.Setup(set => set.Get(It.IsAny<Expression<Func<User, bool>>>(), It.IsAny<bool>()))
+            mockUserRepository.Setup(set => set.Get(It.IsAny<Expression<Func<User, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
                 .Returns(GetMockedUser());
 
             // Add mock repositories to the unit of work
