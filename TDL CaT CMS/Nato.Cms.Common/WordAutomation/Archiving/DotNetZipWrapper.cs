@@ -78,7 +78,7 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
         /// <param name="fileDestination">Destination of where to place the file in the directory structure</param>
         public void AddFile(Stream stream, string fileDestination)
         {
-            stream.Position = 0;
+                       
             try
             {
                 m_ZipFile.AddEntry(fileDestination, stream);
