@@ -32,6 +32,7 @@ namespace Nato.Cms.SharePoint
         /// <returns>The SharePoint file created.</returns>
         public File StoreFileInList(List list, string fileName, Stream stream)
         {
+            stream.Position = 0;
             var fileCreationInformation = new FileCreationInformation
             {
                 ContentStream = stream,

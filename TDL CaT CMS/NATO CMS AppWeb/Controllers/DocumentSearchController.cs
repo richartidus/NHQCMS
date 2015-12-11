@@ -108,5 +108,14 @@ namespace Nato.Cms.App.Web.Controllers
         {
            return results;
         }
+
+        /// <summary>
+        /// Returns properties that should be eager loaded as part of the search
+        /// </summary>
+        /// <returns></returns>
+        protected override string GetDocumentPropertiesToEagerLoad()
+        {
+            return "Revisions";
+        }
     }
 }

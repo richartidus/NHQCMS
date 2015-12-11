@@ -1,6 +1,8 @@
+using System.IO;
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam;
 using Nato.Cms.Models.Domain;
+using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
 {
@@ -16,21 +18,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// <param name="wordprocessingDocument">The OpenXml Word Processing document to update the metadata of.</param>
         /// <returns>Handle for the passed document initialised with the OpenXml document.</returns>
         public static BaseOpenXmlWordprocessingMetadataHandler GetHandlerForDocumentType(
-            Document document, WordprocessingDocument wordprocessingDocument)
+            Document document, Stream stream, File file)
         {
             var handler = default(BaseOpenXmlWordprocessingMetadataHandler);
 
             if (document is ChangeProposal)
             {
-                handler = new ChangeProposalOpenXmlWordprocessingMetadataHandler(wordprocessingDocument);
+                handler = new ChangeProposalOpenXmlWordprocessingMetadataHandler(stream, file);
             }
             else if (document is CapabilityTeamDocument)
             {
-                handler = new CapabilityTeamOpenXmlWordprocessingMetadataHandler(wordprocessingDocument);
+                handler = new CapabilityTeamOpenXmlWordprocessingMetadataHandler(stream, file);
             }
             else
             {
-                handler = new BaseOpenXmlWordprocessingMetadataHandler(wordprocessingDocument);
+                handler = new BaseOpenXmlWordprocessingMetadataHandler(stream, file);
             }
 
             return handler;

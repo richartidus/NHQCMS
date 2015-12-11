@@ -41,7 +41,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         static public Mock<GenericRepository<User>> GetMockUserRepoWithUser()
         {
             var mockUserRepo = new Mock<GenericRepository<User>> { DefaultValue = DefaultValue.Mock };
-            mockUserRepo.Setup(userRepo => userRepo.Get(It.IsAny<Expression<Func<User, bool>>>(), false)).Returns(new List<User> { GetMockUser() });
+            mockUserRepo.Setup(userRepo => userRepo.Get(It.IsAny<Expression<Func<User, bool>>>(), false,false)).Returns(new List<User> { GetMockUser() });
 
             return mockUserRepo;
         }

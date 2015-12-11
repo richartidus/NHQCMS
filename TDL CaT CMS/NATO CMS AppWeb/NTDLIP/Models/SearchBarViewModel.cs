@@ -54,5 +54,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// Match only data links with a service date less than the year specified
         /// </summary>
         public int? DataLinkServiceTo { get; set; }
+
+        /// <summary>
+        /// Type of form submit
+        /// </summary>
+        public string Submit { get; set; }
     }
 }
