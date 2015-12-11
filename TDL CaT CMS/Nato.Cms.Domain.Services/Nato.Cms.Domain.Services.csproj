@@ -84,6 +84,7 @@
     <Compile Include="CollaborationMailSender.cs" />
     <Compile Include="DGWM\DgwmWorkflowProcess.cs" />
     <Compile Include="DocumentService\CapabilityTeamNumberGeneratorExtensions.cs" />
+    <Compile Include="DocumentService\RecordOfMovementAndRevisionsDataBlockWriter.cs" />
     <Compile Include="DocumentService\DocumentLoader.cs" />
     <Compile Include="DocumentService\Enums\MetadataSourcePriority.cs" />
     <Compile Include="DocumentService\Extensions\StringExtensions.cs" />
