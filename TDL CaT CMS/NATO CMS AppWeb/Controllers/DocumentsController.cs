@@ -32,6 +32,7 @@ using SharePointFile = Microsoft.SharePoint.Client.File;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.App.Web.ViewConfigurationFactories;
+using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 
@@ -83,15 +84,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="urlService">Service to use for creating URLs to the system.</param>
         /// <param name="notificationService">Service to use for creating notifications.</param>
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
+        /// <param name="groupLogoService">Service to use when working with group logos.</param>
         public DocumentsController(ILogger logger, UnitOfWork unitOfWork,
             IMembershipService membershipService, IProfileService profileService,
             IMailHandler mailHandler, IUrlService urlService,
-            INotificationService notificationService, IImsHeaderLogoService imsHeaderLogoService)
+            INotificationService notificationService, IImsHeaderLogoService imsHeaderLogoService, IGroupLogoService groupLogoService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
             m_mailHandler = mailHandler;
             m_urlService = urlService;
-            m_documentsService = new DocumentsService(UnitOfWork, notificationService, Logger, imsHeaderLogoService);
+            m_documentsService = new DocumentsService(UnitOfWork, notificationService, Logger, imsHeaderLogoService, groupLogoService);
             m_documentPermissionServiceFactory = new DocumentPermissionServiceFactory(unitOfWork,PermissionChecker, GetCurrentUser());
             m_collaborationMailBuilder = new CollaborationMailSender(notificationService);
             m_imsHeaderLogoService = imsHeaderLogoService;
