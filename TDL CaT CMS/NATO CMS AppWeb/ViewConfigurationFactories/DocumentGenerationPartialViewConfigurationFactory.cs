@@ -125,12 +125,11 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         private NewNhqc3sDocumentViewModel GetNewNhqc3sDocumentViewModel()
         {
             var viewModelFactory = new NewNhqc3sDocumentViewModelFactory(m_unitOfWork,
-               m_currentUser);
+                m_currentUser) { SourceGroup = m_Group };
 
             return viewModelFactory.Build();
         }
 
-        
         /// <summary>
         /// Creates a view configuration for creating a new IMS document of one of the following types: IMSWM,IMSM or MCM
         /// </summary>
@@ -153,7 +152,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         private NewExternalImsDocumentViewModel GetExternalImsDocumentViewModel(NewExternalImsDocumentType newDocumentType)
         {
             var viewModelFactory = new NewImsDocumentViewModelFactoryBase<NewExternalImsDocumentViewModel>(m_unitOfWork,
-                m_currentUser);
+                m_currentUser) { SourceGroup = m_Group };
+
 
             var viewModel = viewModelFactory.Build();
             viewModel.NewDocumentType = newDocumentType;
@@ -183,7 +183,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         private NewImsDocumentViewModel GetNewImsDocumentViewModel()
         {
             var viewModelFactory = new NewImsDocumentViewModelFactoryBase<NewImsDocumentViewModel>(m_unitOfWork,
-                m_currentUser);
+                m_currentUser) { SourceGroup = m_Group };
+
 
             return viewModelFactory.Build();
         }

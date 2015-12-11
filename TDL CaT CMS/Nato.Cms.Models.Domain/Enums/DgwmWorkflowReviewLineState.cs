@@ -38,6 +38,12 @@ namespace Nato.Cms.Models.Domain.Enums
         /// To be published
         /// </summary>
         Published = 4,
+
+        /// <summary>
+        /// No user has been assigned to the review line, and action is not required.
+        /// </summary>
+        [Display(Name="Not Required")]
+        NotRequired = 5
     }
 
  
