@@ -159,8 +159,24 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                         .OrderBy(csElement => csElement.Element("MeetingSubmitted").Attribute("MeetingId").Value)
                         .ThenBy(csElement => csElement.Element("Originator").Value);
 
+                    var singleLinkSubmissions = new List<Paragraph>();
 
-                    TableCell commentsCell = new TableCell(m_submissionWriter.WriteParagraph(commentSheets));
+                    // for each comment sheet...
+                    foreach (var commentSheet in commentSheets)
+                    {
+                        var commentSheetRevisionId = int.Parse(commentSheet.FirstAttribute.Value);
+                        var databaseFetchedCommentSheets = unitOfWork.GetRepository<Revision>().Get(commentSheetRevisionId);
+                        movementRecordParagraphWriter = new MovementRecordParagraphWriter();
+                        var paragraph = movementRecordParagraphWriter.CommentSheet(databaseFetchedCommentSheets).WithLinks(true).WordDocument(m_Document).GetParagraph();
+                        singleLinkSubmissions.Add(paragraph);
+                    }
+
+                    if (!commentSheets.Any())
+                    {
+                        singleLinkSubmissions.Add(WordprocessingMLHelper.QuickParagraphCreate(string.Empty));
+                    }
+
+                    TableCell commentsCell = new TableCell(singleLinkSubmissions);
                     commentsCell.Append(
                         new TableCellProperties() { TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(8.3), Type = TableWidthUnitValues.Dxa } }
                         );
@@ -271,7 +287,24 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                          .OrderBy(csElement => csElement.Element("MeetingSubmitted").Attribute("MeetingId").Value)
                          .ThenBy(csElement => csElement.Element("Originator").Value).ToList();
 
-                        TableCell commentsCell = new TableCell(m_submissionWriter.WriteParagraph(commentSheets));
+                        var multiLinkSubmissions = new List<Paragraph>();
+
+                        // for each comment sheet...
+                        foreach (var commentSheet in commentSheets)
+                        {
+                            var commentSheetRevisionId = int.Parse(commentSheet.FirstAttribute.Value);
+                            var databaseFetchedCommentSheets = unitOfWork.GetRepository<Revision>().Get(commentSheetRevisionId);
+                            movementRecordParagraphWriter = new MovementRecordParagraphWriter();
+                            var paragraph = movementRecordParagraphWriter.CommentSheet(databaseFetchedCommentSheets).WithLinks(true).WordDocument(m_Document).GetParagraph();
+                            multiLinkSubmissions.Add(paragraph);
+                        }
+
+                        if (!commentSheets.Any())
+                        {
+                            multiLinkSubmissions.Add(WordprocessingMLHelper.QuickParagraphCreate(string.Empty));
+                        }
+
+                        TableCell commentsCell = new TableCell(multiLinkSubmissions);
                         commentsCell.Append(
                             new TableCellProperties()
                             {

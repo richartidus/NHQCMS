@@ -28,6 +28,16 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
         private ChangeProposal m_changeProposal;
 
         /// <summary>
+        /// Local store for the <see cref="CommentSheet"/> <see cref="Revision"/>
+        /// </summary>
+        private Revision m_commentSheetRevision;
+
+        /// <summary>
+        /// Comment sheet as derived from the Comment Sheet Revision
+        /// </summary>
+        private CommentSheet m_commentSheet;
+
+        /// <summary>
         /// Reference to the Word document (used for adding hyper links into the document)
         /// </summary>
         private WordprocessingDocumentFacade m_wordDocument;
@@ -50,6 +60,24 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             }
             m_changeProposalRevision = changeProposalRevision;
             m_changeProposal = (ChangeProposal)changeProposalRevision.Document;
+
+            return this;
+        }
+
+        /// <summary>
+        /// Sets the <see cref="CommentSheet"/> to write the Paragraph for
+        /// </summary>
+        /// <param name="commentSheetRevision">A comment sheet to either a Multi-link or Single-link Document</param>
+        /// <returns>This object</returns>
+        public MovementRecordParagraphWriter CommentSheet(Revision commentSheetRevision)
+        {
+            if (!(commentSheetRevision.Document is CommentSheet))
+            {
+                throw new ArgumentException("Revision must be a Comment Sheet");
+            }
+
+            m_commentSheetRevision = commentSheetRevision;
+            m_commentSheet = (CommentSheet)commentSheetRevision.Document;
 
             return this;
         }
@@ -78,37 +106,58 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             return this;
         }
 
+        // TODO: Refactor this 
         public Paragraph GetParagraph()
         {
             var returnValue = default(Paragraph);
 
+            var id = default(string);
+            var text = default(Text);
+
+            if (m_commentSheetRevision != null)
+            {
+                id = "cs" + m_commentSheet.Id.ToString();
+                text = new Text(m_commentSheetRevision.Document.DocumentNumber);
+            }
+            else
+            {
+                id = "cp" + m_changeProposal.Id.ToString();
+                text = new Text(m_changeProposalRevision.Document.DocumentNumber);
+            }
+
             string hyperlinkLocation = DetermineHyperlinkLocation();
 
             var fileUri = new Uri(string.Format("{0}", hyperlinkLocation), UriKind.RelativeOrAbsolute);
-            var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true, "mr" + m_changeProposal.Id.ToString());
+            var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true, id);
 
-            var text = new Text(m_changeProposalRevision.Document.DocumentNumber);
             var run = new Run();
             var runProperties = new RunProperties();
             var runFont = new RunFonts() { Ascii = "Arial", HighAnsi = "Arial" };
             var color = new Color() { Val = "242990" };
-
             var fontSize = new FontSize() { Val = "20" };
+
             runProperties.Append(fontSize);
-
-
             runProperties.Append(runFont);
 
-            if (m_withLinks && m_changeProposalRevision.File != null)
+            var shouldCreateHyperlinks = false;
+
+            if (m_withLinks && m_changeProposalRevision != null && m_changeProposalRevision.File != null)
             {
                 runProperties.Append(color);
+                shouldCreateHyperlinks = true;
+            }
+
+            if (m_withLinks && m_commentSheetRevision != null && m_commentSheetRevision.File != null)
+            {
+                runProperties.Append(color);
+                shouldCreateHyperlinks = true;
             }
 
             run.Append(runProperties);
 
             runProperties.Append(text);
 
-            if (m_withLinks && m_changeProposalRevision.File != null)
+            if (shouldCreateHyperlinks)
             {
                 var actionItemLink = new Hyperlink(run)
                 {
@@ -127,30 +176,37 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                 returnValue = new Paragraph(run);
             }
 
+            if (m_commentSheet != null)
+            {
+                returnValue.ParagraphProperties = new ParagraphProperties() { ParagraphStyleId = new ParagraphStyleId() { Val = "mrSubmission" } };
+            }
+
             return returnValue;
         }
 
         /// <summary>
-        /// Determines where
+        /// Determines where the Hyper-link should point to
         /// </summary>
-        /// <returns></returns>
+        /// <returns>Hyper-link including the file path (relative path)</returns>
         private string DetermineHyperlinkLocation()
         {
-            if (m_changeProposalRevision.File != null)
+            var returnValue = string.Empty;
+
+            // For Change Proposals
+            if (m_changeProposalRevision != null && m_changeProposalRevision.File != null)
             {
                 var documentLocation = MeetingZipDirectoryStructure.SubmissionDirectory_SlDlcps;
-
-                if (m_changeProposal.IsMultiDocumentChangeProposal)
-                {
+                if (m_changeProposal.IsMultiDocumentChangeProposal) 
                     documentLocation = MeetingZipDirectoryStructure.SubmissionDirectory_MLDlcps;
-                }
 
-                return string.Format(@"../../{0}/{1}", documentLocation, m_changeProposalRevision.File.FullFileName);
+                returnValue = string.Format(@"../../{0}/{1}", documentLocation, m_changeProposalRevision.File.FullFileName);
             }
-            else
-            {
-                return string.Empty;
-            }
+
+            // For Comment Sheets relating to Change Proposals
+            if (m_commentSheetRevision != null && m_commentSheetRevision.File != null)
+                returnValue = string.Format(@"../../{0}/{1}", MeetingZipDirectoryStructure.SubmissionDirectory_Dcs, m_commentSheetRevision.File.FullFileName);
+
+            return returnValue;
         }
     }
 }
