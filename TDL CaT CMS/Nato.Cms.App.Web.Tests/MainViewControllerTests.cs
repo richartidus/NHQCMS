@@ -43,7 +43,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var nations = model.SearchModel.Nations;
 
-            Assert.AreEqual(1,nations.Count());
+            Assert.AreEqual(2,nations.Count());
 
             var datalinks = model.SearchModel.DataLinks;
 

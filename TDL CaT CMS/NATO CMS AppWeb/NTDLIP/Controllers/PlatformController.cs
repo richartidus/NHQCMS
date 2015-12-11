@@ -66,7 +66,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 new PlatformDisplayTableViewModel
                 {
                     PlatformId = p.Id,
-                    Nation = p.Owner != null ? p.Owner.Name : "",
+                    Nation = GetNationName(p),
                     Platform = p.Name,
                     Service = p.Service != null ? p.Service.Name : "",
                     Version = p.Version ?? "",
@@ -76,6 +76,23 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
 
+        private string GetNationName(Platform platform)
+        {
+            var name = default(string);
+            if (platform.Owner != null)
+            {
+                if (DocumentOwnerIsNtdlipNATO(platform.Owner))
+                {
+                    name = "NATO";
+                }
+                else
+                {
+                    name = platform.Owner.Name;
+                }
+            }
+
+            return name;
+        }
 
         /// <summary>
         /// Post the details of the platform
@@ -430,7 +447,15 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var viewModel = NewPlatformDetailsViewModel();
             var user = GetCurrentUser();
             var nation = user.CmsUser.GetParticipatingEntity();
-            viewModel.Nation = nation.Name;
+
+            if(DocumentOwnerIsNtdlipNATO(nation))
+            {
+                viewModel.Nation = "NATO";
+            }
+            else
+            {
+                viewModel.Nation = nation.Name;
+            }
             viewModel.NationID = nation.Id;
             viewModel.DataLinks = new List<DataLinkViewModel>();
             return View("../../NTDLIP/Views/Platform/Add", viewModel);
@@ -826,7 +851,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 ID = platform.Id,
                 Name = platform.Name,
                 NationID = platform.Owner.Id,
-                Nation = platform.Owner.Name,
+                Nation = GetNationName(platform),
                 Version = platform.Version,
                 Service = platform.Service.Name,
                 ServiceID = platform.ServiceId,
@@ -953,12 +978,35 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return platforms;
         }
 
+        /// <summary>
+        /// Add nation parameters within the search query. If the user has selected 'NATO', allow multiple ids of the NATO document owners.
+        /// </summary>
+        /// <param name="nationId">Id of the nation that has been selected as a search criteria</param>
+        /// <param name="builder">The builder being used to construct the query.</param>
+        private void AddNationCriteria(int nationId, SpecificationBuilder<Platform> builder)
+        {
+            if (nationId == 0) //If the user has selected NATO
+            {
+                var repo = GetRepository<DocumentOwner>();
+                var dataLinkSupportStaff = repo.GetDataLinkSupportStaffOwner();
+                var actOwner = repo.GetACTStaffOwner();
+                var acoOwner = repo.GetACOStaffOwner();
+                builder.AddAnd(m => m.Owner.Id == dataLinkSupportStaff.Id ||
+                    m.Owner.Id == acoOwner.Id ||
+                    m.Owner.Id == actOwner.Id);
+            }
+            else
+            {
+                builder.AddAnd(p => p.Owner.Id == nationId);
+            }
+        }
+
         private Specification<Platform> BuildSearchCriteria(SearchBarViewModel model)
         {
             var searchCriteriaBuilder = new SpecificationBuilder<Platform>();
             if (model.NationId != null)
             {
-                searchCriteriaBuilder.AddAnd(p => p.Owner.Id == model.NationId);
+                AddNationCriteria(model.NationId.Value, searchCriteriaBuilder);
             }
             if (model.SearchText != null)
             {
@@ -1028,8 +1076,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         private void AddSelectListDataToSearchModel(SearchBarViewModel searchModel)
         {
 
-            var nations = GetRepository<Nation>().Get().OrderBy(n => n.Name);
-            searchModel.Nations = new SelectList(nations, "Id", "Name");
+            var nations = GetRepository<Nation>().Get();
+            var selectListItems = new List<SelectListItem>();
+            foreach (var nation in nations)
+            {
+                selectListItems.Add(new SelectListItem() { Text = nation.Name, Value = nation.Id.ToString() });
+            }
+            var selectListItem = new SelectListItem() { Value = "0", Text = "NATO" };
+            selectListItems.Add(selectListItem);
+            searchModel.Nations = new SelectList(selectListItems.OrderBy(n => n.Text), "Value", "Text");
+
 
             var datalinks = GetRepository<DataLink>().Get().OrderBy(dl => dl.Name);
             searchModel.DataLinks = new SelectList(datalinks, "Id", "Name");
@@ -1138,5 +1194,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return platformViewModel;
         }
 
+        /// <summary>
+        /// Return a boolean value as to whether a Document owner is NATO
+        /// </summary>
+        /// <param name="platform">Document Owner to determine whether is NATO</param>
+        /// <returns>boolean value as to whether a Document Owner is NATO</returns>
+        public bool DocumentOwnerIsNtdlipNATO(DocumentOwner documentOwner)
+        {
+            var user = GetCurrentUser().CmsUser;
+            var natoDocumentOwners = GetRepository<DocumentOwner>().GetNTDLIPNatoDocumentOwners();
+            return natoDocumentOwners.Any(m => m.Id == documentOwner.Id);
+        }
     }
 }

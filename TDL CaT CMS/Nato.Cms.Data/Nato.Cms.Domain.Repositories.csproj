@@ -802,7 +802,7 @@
     <Compile Include="Migrations\201511161111596_AddReadonlyToDGWMReviewLine.cs" />
     <Compile Include="Migrations\201511161111596_AddReadonlyToDGWMReviewLine.Designer.cs">
       <DependentUpon>201511161111596_AddReadonlyToDGWMReviewLine.cs</DependentUpon>
-    </Compile>  
+    </Compile>
     <Compile Include="Migrations\201511181517000_AddImsHeaderLogo.cs" />
     <Compile Include="Migrations\201511181517000_AddImsHeaderLogo.Designer.cs">
       <DependentUpon>201511181517000_AddImsHeaderLogo.cs</DependentUpon>
@@ -810,7 +810,7 @@
     <Compile Include="Migrations\201511231514482_AddRelatedDocumentToAc322.cs" />
     <Compile Include="Migrations\201511231514482_AddRelatedDocumentToAc322.Designer.cs">
       <DependentUpon>201511231514482_AddRelatedDocumentToAc322.cs</DependentUpon>
-    </Compile>  
+    </Compile>
     <Compile Include="Migrations\201511201541298_MakeSupportStaffRequired.cs" />
     <Compile Include="Migrations\201511201541298_MakeSupportStaffRequired.Designer.cs">
       <DependentUpon>201511201541298_MakeSupportStaffRequired.cs</DependentUpon>
@@ -1630,13 +1630,13 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511161111596_AddReadonlyToDGWMReviewLine.resx">
       <DependentUpon>201511161111596_AddReadonlyToDGWMReviewLine.cs</DependentUpon>
-    </EmbeddedResource>  
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511181517000_AddImsHeaderLogo.resx">
       <DependentUpon>201511181517000_AddImsHeaderLogo.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511231514482_AddRelatedDocumentToAc322.resx">
       <DependentUpon>201511231514482_AddRelatedDocumentToAc322.cs</DependentUpon>
-    </EmbeddedResource>  
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511201541298_MakeSupportStaffRequired.resx">
       <DependentUpon>201511201541298_MakeSupportStaffRequired.cs</DependentUpon>
     </EmbeddedResource>
