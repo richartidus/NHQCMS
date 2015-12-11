@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using Nato.Cms.App.Web.Models.Documents.Enums;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
@@ -13,5 +14,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         [DisplayName("Document Number")]
         public string DocumentNumberPrefix { get; set; }
 
+        /// <summary>
+        /// The type of template to generate.
+        /// </summary>
+        [DisplayName("Template Type")]
+        public TemplateType? TemplateType { get; set; }
     }
 }

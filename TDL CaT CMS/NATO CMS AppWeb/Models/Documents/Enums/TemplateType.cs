@@ -1,0 +1,18 @@
+namespace Nato.Cms.App.Web.Models.Documents.Enums
+{
+    /// <summary>
+    /// Type of template to use when generating documents.
+    /// </summary>
+    public enum TemplateType
+    {
+        /// <summary>
+        /// A word document.
+        /// </summary>
+        Document,
+
+        /// <summary>
+        /// A spreadsheet document.
+        /// </summary>
+        Spreadsheet
+    }
+}

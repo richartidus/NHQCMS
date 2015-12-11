@@ -56,6 +56,14 @@
             @Html.ValidationMessageFor(model => model.CreateTemplate)
         </div>
     </div>
+    
+    <div class="form-group">
+        @Html.LabelFor(model => model.TemplateType, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
+            @Html.EnumDropDownListFor(model => model.TemplateType, new{ @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.TemplateType)
+        </div>
+    </div>
 
     <div class="form-group">
         <div class="col-sm-offset-5 col-sm-7">
@@ -79,6 +87,12 @@
     /// <field name="documentNumberTitleSpan" type="Object">jQuery object of the document number span element.</field>
     var documentNumberTitleSpan;
 
+    /// <field name="templateInput" type="Object">jQuery object of the Template input element.</field>
+    var templateInput;
+
+    /// <field name="templateInput" type="Object">jQuery object of the Template Type input element.</field>
+    var templateTypeInput;
+
     function assignInputsToGlobals() {
         /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
 
@@ -86,6 +100,8 @@
         releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
         originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
         documentNumberTitleSpan = $("#DocumentNumberTitle");
+        templateInput = $("input[name='@Html.IdFor(model => model.CreateTemplate)']");
+        templateTypeInput = $("#@Html.IdFor(model => model.TemplateType)");
     }
 
     function assignEventHandlers() {
@@ -96,6 +112,17 @@
         });
 
         releasabilityInput.change(onReleasabilityChange);
+        templateInput.change(onTemplateChange);
+    }
+
+    function onTemplateChange() {
+        /// <summary>Shows/hides Template Type selection depending on selected Template option.</summary>
+
+        if ($(this).val() === "True") {
+            inputHelpers.showAndRequireInput(templateTypeInput);
+        } else {
+            inputHelpers.hideInput(templateTypeInput);
+        }
     }
 
     function onReleasabilityChange() {
