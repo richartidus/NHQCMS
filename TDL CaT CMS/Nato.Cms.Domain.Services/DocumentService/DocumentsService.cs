@@ -81,10 +81,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="document">Details of the document to create</param>
         public int GenerateNewInformationPaper(DocumentModel newDocumentDetails, ClientContext sharePointContext)
         {
-            var informationPaperType =
-                GetRepository<PaperDocumentType>().GetInformationPaperType();
+            var informationPaperType = GetRepository<PaperDocumentType>().GetInformationPaperType();
 
-            return GenerateNewPaper(informationPaperType, newDocumentDetails, sharePointContext, InformationPaperContentType.CONTENT_TYPE_ID);
+            var targetContentType = WorkingPaperContentType.CONTENT_TYPE_ID;
+            if (newDocumentDetails.TemplateType == TemplateType.Spreadsheet)
+            {
+                targetContentType = WorkingPaperSpreadsheetContentType.CONTENT_TYPE_ID;
+            }
+
+            return GenerateNewPaper(informationPaperType, newDocumentDetails, sharePointContext, targetContentType);
         }
 
         /// <summary>
