@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
@@ -94,8 +96,41 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
         /// <returns>SdtContentBlock containing Movements.</returns>
         private SdtContentBlock GetMovementsContentBlock()
         {
-            return new SdtContentBlock(GetListParagraph(NONE_CONTENT));
+            var lines = WriteMovementsContentBlockLines();
+
+            if (lines != null)
+            {
+                var contentBlock = new SdtContentBlock();
+
+                foreach (var line in lines)
+                {
+                    contentBlock.AppendChild(GetListParagraph(line));
+                }
+                return contentBlock;
+            }
+            else
+            {
+                return new SdtContentBlock(GetListParagraph(NONE_CONTENT));
+            }
+
         }
+
+        private IEnumerable<string> WriteMovementsContentBlockLines()
+        {
+            var lines = default(IEnumerable<string>);
+
+            try
+            {
+                var contentBlockWriter = new RecordOfMovementAndRevisionsDataBlockWriter();
+                lines = contentBlockWriter.WriteDataBlock(ChangeProposal);
+            }
+            catch (Exception)
+            {
+                //silent fail for time being
+            }
+            return lines;
+        }
+
 
         /// <summary>
         /// Gets the content block for the Associated CPs section of the Change Proposal.
