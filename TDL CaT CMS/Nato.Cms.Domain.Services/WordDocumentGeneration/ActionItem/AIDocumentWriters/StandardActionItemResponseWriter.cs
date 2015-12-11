@@ -115,21 +115,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
 
             string directory = FileLocationHelper.DetermineDocumentType(actionItemResponse, currentMeeting);
 
-            bool itemExistsInSharepoint = true;
-            try
-            {
-                m_sharePoint.GetRevisionStream(actionItemResponse.Revision, m_currentUser);
-            }
-            catch (RevisionFileNotFoundException)
-            {
-                itemExistsInSharepoint = false;
-            }
-
             var fileLocationRelativeToDocument = string.Format(@"../../{0}/{1}", directory, actionItemResponse.Revision.File.FullFileName);
             var fileUri = new Uri(string.Format("{0}#{1}", fileLocationRelativeToDocument, actionItemResponse.Id), UriKind.RelativeOrAbsolute);
             var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true, "rr" + actionItemResponse.Id.ToString());
 
-            var text = new Text(actionItemResponse.Revision.Document.Title);
+            var text = new Text(actionItemResponse.Revision.DocumentNumberForRevision);
             var run = new Run();
             var runProperties = new RunProperties();
             var colour = new Color { Val = "242990" };
@@ -140,7 +130,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
                 runProperties.Append(bold);
             }
 
-            if (withLinks && itemExistsInSharepoint)
+            if (withLinks)
             {
                 runProperties.Append(colour);
             }
@@ -148,7 +138,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
             runProperties.Append(text);
             run.Append(runProperties);
 
-            if (withLinks && itemExistsInSharepoint)
+            if (withLinks)
             {
                 var referenceLink = new Hyperlink(run)
                 {
