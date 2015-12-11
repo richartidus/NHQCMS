@@ -38,7 +38,7 @@
                     <button id="document-type-change" class="btn btn-default btn-xs"><span class="glyphicon glyphicon-pencil"></span> Change</button>
                 </span>
             </div>
-            <div class="list-group hide">              
+            <div class="list-group hide">
             </div>
             <div class="panel-body">Select a Group first.</div>
         </div>
@@ -52,7 +52,13 @@
     </div>
 </div>
 
+
+
 @section scripts {
+  
+    @Scripts.Render("~/bundles/jqueryajax")
+
+
     <script type="text/javascript">
         /// <field name="groupPanelElement" type="Object">jQuery object of the panel element for group selection.</field>
         var groupPanelElement;
@@ -414,7 +420,7 @@
             /// <summary>Attempts to set the initial document type via any URL hash parameters.</summary>
 
             //Should only select from URL if this is the initial load.
-            if (initialDocumentTypeSelection) { 
+            if (initialDocumentTypeSelection) {
                 var initialDocumentTypeId = getUrlHashValueForKey("initialDocumentType");
                 if (initialDocumentTypeId !== undefined) {
                     var documentTypeListItem = $(document).find('[data-documenttypeid="' + initialDocumentTypeId + '"]');

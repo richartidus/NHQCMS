@@ -33,11 +33,5 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         public SelectList TargetSubstructures { get; set; }
 
-        /// <summary>
-        /// The Source group of the document
-        /// </summary>
-        [Required]
-        public int SourceSubstructureId { get; set; }
-
     }
 }
