@@ -61,6 +61,8 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DocumentService\Enums\ShowOnNewPartialAttribute.cs" />
+    <Compile Include="DocumentService\Enums\TemplateType.cs" />
     <Compile Include="DocumentService\Extensions\ImageExtensions.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\MetadataSyncFactory.cs" />
     <Compile Include="DocumentService\Models\PresentationModel.cs" />
@@ -133,6 +135,7 @@
     <Compile Include="DocumentService\Exceptions\RevisionNotFoundException.cs" />
     <Compile Include="DocumentService\Exceptions\RevisionFileNotFoundException.cs" />
     <Compile Include="DocumentService\TemplateCreators\PresentationCreator.cs" />
+    <Compile Include="DocumentService\TemplateCreators\SpreadsheetCreator.cs" />
     <Compile Include="DocumentService\TemplateCreators\TemplateCreatorFactory.cs" />
     <Compile Include="DocumentService\SharePointDraftCreator.cs" />
     <Compile Include="DocumentService\GenerateDocumentResult.cs" />

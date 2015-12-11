@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+  <!-- Parent ContentType: Information Paper (0x010100A4227B11226946D3AE103A1282F39DF3008F782F8AD37442128CDEE94166427FDA) -->
+  <ContentType ID="0x010100A4227B11226946D3AE103A1282F39DF3008F782F8AD37442128CDEE94166427FDA00523BE7C7802F4578BF8EE61BAD0AA757"
+               Name="Information Paper (Spreadsheet)"
+               Group="NATO CMS Types"
+               Description="A Information Paper (Spreadsheet) within the NATO CMS application."
+               Inherits="TRUE"
+               Version="0"
+               ReadOnly="TRUE">
+    <DocumentTemplate TargetName="~site/OfficeDocuments/Templates/Spreadsheet.xlsx" />
+  </ContentType>
+</Elements>
