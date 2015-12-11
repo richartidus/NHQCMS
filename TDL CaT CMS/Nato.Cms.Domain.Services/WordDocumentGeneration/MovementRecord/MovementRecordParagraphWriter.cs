@@ -93,6 +93,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             var runFont = new RunFonts() { Ascii = "Arial", HighAnsi = "Arial" };
             var color = new Color() { Val = "242990" };
 
+            var fontSize = new FontSize() { Val = "20" };
+            runProperties.Append(fontSize);
+
+
             runProperties.Append(runFont);
 
             if (m_withLinks && m_changeProposalRevision.File != null)

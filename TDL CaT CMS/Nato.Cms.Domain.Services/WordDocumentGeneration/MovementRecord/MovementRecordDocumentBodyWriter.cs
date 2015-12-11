@@ -203,10 +203,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     //write the details!!!
                     Queue<TableCell> cellsToAdd = new Queue<TableCell>();
                     TableRow mlRow = new TableRow();
+                    var movementRecordParagraphWriter = new MovementRecordParagraphWriter();
+                    var id = int.Parse(changeProposal.Element("Id").Value);
+                    var changeProposalRevision = unitOfWork.GetRepository<Revision>().Get(id);
 
                     //DLCP
                     //cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(mlDLCP.Element("LongNumber").Value)));
-                    cellsToAdd.Enqueue(new TableCell(m_dlcpWriter.WriteParagraph(changeProposal),
+                    cellsToAdd.Enqueue(new TableCell(movementRecordParagraphWriter.ChangeProposal(changeProposalRevision).WithLinks(withLinks).WordDocument(wordDocument).GetParagraph(),
                         new TableCellProperties() { TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(5.5), Type = TableWidthUnitValues.Dxa } }
                         ));
                     //Section last meeting
