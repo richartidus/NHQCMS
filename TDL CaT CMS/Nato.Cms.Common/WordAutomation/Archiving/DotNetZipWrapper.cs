@@ -80,8 +80,9 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
         {
             try
             {
-                stream.Position = 0;
+            stream.Position = 0;
                 m_ZipFile.AddEntry(fileDestination, stream);
+
             }
             catch (ArgumentException)
             {
