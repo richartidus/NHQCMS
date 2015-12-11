@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Filters;
@@ -19,6 +21,7 @@ using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.App.Web.Models;
 using System.Web.SessionState;
+using CsvHelper;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
@@ -649,7 +652,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Returns action 
+        /// Returns action
         /// </summary>
         /// <param name="model"></param>
         /// <param name="groupId"></param>
@@ -658,16 +661,134 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [ValidateAntiForgeryToken]
         [RequireTdlCatPermission(Permission.NtdlipViewExport)]
         [TdlCatGroupSideBar()]
-        public ActionResult Index(SearchBarViewModel model, int groupId)
+        public ActionResult Index(SearchBarViewModel model)
+        {
+            var actionResult = default(ActionResult);
+
+            if (model.Submit == "Search")
+            {
+                actionResult = ReturnSearchAction(model);
+            }
+            else
+            {
+                actionResult = ReturnCsvExport(model);
+            }
+
+            return actionResult;
+        }
+
+        /// <summary>
+        /// Prepares the action result to be a view with the platforms returned by the search criteria
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        private ActionResult ReturnSearchAction(SearchBarViewModel model)
         {
             MainViewModel mainModel = CreateMainViewModel(model);
-
-
             var platforms = PlatformsMatchingSearchCriteria(model);
-
             mainModel.TableModels = ConvertDomainModelsToIndexViewModels(platforms);
 
             return View("../../NTDLIP/Views/Platform/Index", mainModel);
+        }
+
+        /// <summary>
+        /// Prepates the action result to be a csv with the platforms returned by the search criteria
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        private ActionResult ReturnCsvExport(SearchBarViewModel model)
+        {
+            var platforms = PlatformsMatchingSearchCriteria(model);
+
+            return GetCsvFileResultForPlatforms(platforms);
+        }
+
+        /// <summary>
+        /// Prepares the controllers response for returning a csv file of the provided platforms
+        /// </summary>
+        /// <param name="platforms"></param>
+        /// <returns></returns>
+        private FileContentResult GetCsvFileResultForPlatforms(IEnumerable<Platform> platforms)
+        {
+            var filedata = GetPlatformCsvByteData(platforms);
+            AppendContentDispositionToHttpResponse();
+            const string contentType = "text/csv";
+            return File(filedata, contentType); ;
+        }
+
+        /// <summary>
+        /// Returns a CSV of provided platforms as byte data
+        /// </summary>
+        /// <param name="platforms"></param>
+        /// <returns></returns>
+        private byte[] GetPlatformCsvByteData(IEnumerable<Platform> platforms)
+        {
+            using (var stream = new MemoryStream())
+            {
+                WritePlatformCsvToStream(platforms, stream);
+                var filedata = stream.ToArray();
+
+                return filedata;
+            }
+        }
+
+        /// <summary>
+        /// Writes the platforms to the provided stream
+        /// </summary>
+        /// <param name="platforms">Platforms to write to CSV</param>
+        /// <param name="stream">Stream to write CSV to</param>
+        private static void WritePlatformCsvToStream(IEnumerable<Platform> platforms, Stream stream)
+        {
+            using (var writer = new StreamWriter(stream))
+            {
+                var csv = new CsvWriter(writer);
+
+                var requiredPlatformData = new List<object>();
+                var index = 1;
+                foreach (var platform in platforms.OrderBy(platform => platform.Owner.Name))
+                {
+                    foreach (var dataLinkImplementationDetail in platform.DataLinks)
+                    {
+                        var datalinkCsv = new
+                        {
+                            PlatformNumber = index,
+                            Nation = platform.Owner.Name,
+                            Service = platform.Service.Name,
+                            Platform = platform.Name,
+                            Version = platform.Version,
+                            RetirementYear =
+                                platform.RetirementDate != null ? platform.RetirementDate.Value.Year.ToString() : "",
+                            SourceReleaseYear = platform.SourceReleaseDate.Year,
+                            Comment = platform.Comment,
+                            DataLink = dataLinkImplementationDetail.DataLink.Name,
+                            Priority = dataLinkImplementationDetail.DataLinkImplementationPriority.Name,
+                            StartYear = dataLinkImplementationDetail.StartDate.Year,
+                            EndYear = dataLinkImplementationDetail.EndDate.Year,
+                        };
+
+                        requiredPlatformData.Add(datalinkCsv);
+                    }
+                    index++;
+                }
+                csv.WriteRecords(requiredPlatformData);
+            }
+        }
+
+        /// <summary>
+        /// Appends the content disposition of the CSV file to the http response
+        /// </summary>
+        private void AppendContentDispositionToHttpResponse()
+        {
+            var timeStamp = DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
+            string filename = string.Format("{0} NTDLIP Data Export.csv", timeStamp);
+
+            var contentDisposition = new System.Net.Mime.ContentDisposition
+            {
+                FileName = filename,
+                Inline = true,
+            };
+
+            Response.AppendHeader("Content-Disposition", contentDisposition.ToString());
         }
 
 
