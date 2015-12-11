@@ -95,7 +95,10 @@ namespace Nato.Cms.App.Web.Controllers
             PopulateAgendaReferences(id, zipFile);
             PopulateMovementRecord(id, zipFile);
             PopulateMovementRecordDocuments(id, zipFile);
+            PopulateSubmissions(id, zipFile);
         }
+
+
 
         private void PopulateMovementRecordDocuments(int id, DotNetZipWrapper zipFile)
         {
@@ -151,6 +154,47 @@ namespace Nato.Cms.App.Web.Controllers
             }
         }
 
+
+        
+                private void PopulateSubmissions(int id, DotNetZipWrapper zipFile)
+        {
+            var meetingActionItems = GetRepository<MeetingActionItem>().Get(mai => mai.Meeting.Id == id);
+            var currentMeeting = GetRepository<Meeting>().Get(id);
+            var responses = new List<ActionItemResponse>();
+
+            foreach (var meetingActionItem in meetingActionItems)
+            {
+                responses.AddRange(GetRepository<ActionItemResponse>().Get(response => response.MeetingActionItem.ActionItem.Id == meetingActionItem.ActionItem.Id)
+                    .Where(mir => mir.ItemWasAddedAtSelectedOrPreviousMeeting(meetingActionItem.Meeting)));
+            }
+
+            // Get document from SharePoint
+            foreach (var response in responses)
+            {
+                try
+                {
+                    string directory = FileLocationHelper.DetermineDocumentType(response, currentMeeting);
+                    var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
+                    var documentStream = documentSharePointConnector.GetRevisionStream(response.Revision, GetCurrentUser());
+
+                    var file = new FileStreamResult(documentStream, response.Revision.File.Type.ContentType)
+                    {
+                        FileDownloadName = response.Revision.File.FullFileName
+                    };
+
+                    string agendaLocationInZip = string.Format(@"{0}\{1}", directory, file.FileDownloadName);
+                    zipFile.AddFile(file.FileStream, agendaLocationInZip);
+                }
+                catch (EntityNotFoundException)
+                {
+                    // do nothing, file was not found.
+                }
+                catch (RevisionFileNotFoundException exception)
+                {
+                    Logger.Warn(string.Format("Could not open revision {0}. SharePoint server error: {1}", id, exception.Message));
+                }
+            }
+        }
 
 
 
@@ -272,7 +316,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void PopulateActionItemStatusListFolder(int meetingId, DotNetZipWrapper zipFile)
         {
-            AiStatusListWordDocument wordDoc = GenerateActionItemStatusWordDocument(meetingId);
+            AiStatusListWordDocument wordDoc = GenerateActionItemStatusWordDocument(meetingId, true);
             if (wordDoc != null)
             {
                 string aiStatusLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_ActionItemList, wordDoc.DocumentName);
@@ -280,12 +324,14 @@ namespace Nato.Cms.App.Web.Controllers
             }
         }
 
-        private AiStatusListWordDocument GenerateActionItemStatusWordDocument(int meetingId)
+        private AiStatusListWordDocument GenerateActionItemStatusWordDocument(int meetingId, bool withLinks = false)
         {
             var meeting = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault();
             var meetingActionItems = GetActionItemsForMeeting(meetingId);
             var xmlDocument = GenerateXMLForActionList(meetingActionItems, meeting);
-            AiStatusListWordDocument wordDoc = ActionItemDocumentFactory.GenerateStandardWordDocument(xmlDocument, meeting.Group, GetReleasability(meetingId));
+            var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
+
+            AiStatusListWordDocument wordDoc = ActionItemDocumentFactory.GenerateStandardWordDocument(xmlDocument, meeting.Group, GetReleasability(meetingId),  documentSharePointConnector, GetCurrentUser(), unitOfWork, withLinks);
             return wordDoc;
         }
 
@@ -321,7 +367,8 @@ namespace Nato.Cms.App.Web.Controllers
         private XElement GenerateActionItemStatusDocumentXML(MeetingActionItem meetingActionItem)
         {
             XElement ActionItem = new XElement("ActionItem",
-                    new XElement("Reference", meetingActionItem.IntroducedAtMeeting.Number + "/" + meetingActionItem.ActionItem.ActionItemNumber),
+                    new XElement("Id", meetingActionItem.Id),
+                    new XElement("Reference", string.Format("{0:D2}/{1:D2}",  meetingActionItem.IntroducedAtMeeting.Number, meetingActionItem.ActionItem.ActionItemNumber)),
                     new XElement("MeetingRaised", meetingActionItem.ActionItem.MeetingId),
                     new XElement("ActionItemSub", meetingActionItem.Id),
                     new XElement("Description", meetingActionItem.Description),
@@ -372,11 +419,12 @@ namespace Nato.Cms.App.Web.Controllers
         {
             XElement Response = new XElement("Response",
                 new XElement("Ntion", actionItemResponse.User.GetParticipatingEntity().Abbreviation));
-            Response.Add(new XElement("DocumentName", actionItemResponse.Revision.Document.Title));
+            Response.Add(new XElement("DocumentName", actionItemResponse.Revision.DocumentNumberForRevision));
             Response.Add(new XElement("FileName", actionItemResponse.Revision.File.Name));
             Response.Add(new XElement("Classification", actionItemResponse.Revision.Document.Classification.Name));
             Response.Add(new XElement("Releasability", actionItemResponse.Revision.Document.Releasability.DisplayName));
             Response.Add(new XElement("MeetingSubmitted", actionItemResponse.IntroducedAtMeeting.Id));
+            Response.Add(new XElement("Id", actionItemResponse.Id));
             return Response;
         }
 

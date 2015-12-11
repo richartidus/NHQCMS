@@ -85,7 +85,7 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
             }
             catch (ArgumentException)
             {
-                // If we get this far, then the item has already been added to the folder. We don't need to add it again
+                // If we get this far, then the item has already been added to the zip, we don't need to add it again
             }
         }
 
