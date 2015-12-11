@@ -1,3 +1,4 @@
+using System;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Data;
@@ -71,6 +72,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
                 case "Information Paper":
                     result = NewPaper("_NewInformationPaperPartial", GetRepository<PaperDocumentType>().GetInformationPaperType());
                     break;
+                case "Presentation":
+                    result = NewPaper("_NewPresentationPartial", GetRepository<PaperDocumentType>().GetPresentationType());
+                    break;
                 case "Change Proposal":
                     result = NewChangeProposal();
                     break;
@@ -92,6 +96,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
                 case "MCM":
                     result = NewExternalImsDocument(NewExternalImsDocumentType.MCM);
                     break;
+                default:
+                    throw new NotImplementedException(
+                        string.Format("Document type '{0}' is not implemented.", documentType.Name));
             }
 
             return result;

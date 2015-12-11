@@ -108,3 +108,14 @@ BEGIN
 
 END
 -----------------------------------------------------------------------------------------
+
+--Add default IMS header logos-----------------------------------------------------------
+BEGIN
+    SET IDENTITY_INSERT [cms].[dbo].[ImsHeaderLogo] ON;
+    INSERT [dbo].[ImsHeaderLogo] ([Id], [DisplayName], [ImsDocumentTypeId], [ImageFileName], [Archived]) VALUES
+        (1, N'AC/322 NAC', 8, N'5fc12083-f949-4901-b2e2-8b161db57d13.png', 0),
+        (2, N'Draft Projet', 8, N'28cba1ce-19e7-4386-9f3e-acf53d1ac2d0.png', 0),
+        (3, N'IS Header', 8, N'80ac73b3-a3b7-4737-9bff-d7983d29f08c.png', 0);
+    SET IDENTITY_INSERT [dbo].[ImsHeaderLogo] OFF;
+END
+-----------------------------------------------------------------------------------------

@@ -78,7 +78,7 @@ namespace Nato.Cms.App.Web.Models.Converters
             var viewModel = new DgwmWorkflowReviewLineViewModel()
             {
                 ReviewLineID = domainModel.Id,
-                ReviewLineState = domainModel.ReviewLineState,
+                ReviewLineState = GetReviewLineStateForViewModel(domainModel),
                 Order = domainModel.Order,
                 ReviewerType = domainModel.ReviewerType,
                 ReviewerName = domainModel.Reviewer == null ? "" : UserHelper.GetFullUserName(domainModel.Reviewer),
@@ -92,6 +92,23 @@ namespace Nato.Cms.App.Web.Models.Converters
                 Comments = domainModel.Comments == null ? new List<DgwmWorkflowComment>() : domainModel.Comments
             };
             return viewModel;
+        }
+
+
+        /// <summary>
+        /// Return the relevant Review Line State, derived from a Review line domain model. If the line does not have a
+        /// Reviewer, and the review line is not iHubPublishing, the review line state is set to Not Required.
+        /// </summary>
+        /// <param name="reviewLine">Review line to retrieve a review line state for</param>
+        /// <returns>Review line state for the review line domain model</returns>
+        private DgwmWorkflowReviewLineState GetReviewLineStateForViewModel(DgwmWorkflowReviewLine reviewLine)
+        {
+            var reviewLineState = reviewLine.ReviewLineState;
+            if(reviewLine.ReviewerId == null && reviewLine.ReviewerType != DgwmReviewerType.IHubPublishing)
+            {
+                reviewLineState = DgwmWorkflowReviewLineState.NotRequired;
+            }
+            return reviewLineState;
         }
 
 
