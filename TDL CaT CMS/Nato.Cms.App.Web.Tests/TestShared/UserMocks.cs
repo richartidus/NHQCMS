@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// </summary>
         /// <param name="includeUserInGroup">Whether the mock group should include a mock account.</param>
         /// <returns>Mock group repository containing a mocked group.</returns>
-        static public Mock<GenericRepository<CapabilityTeam>> GetMockGroupRepoWithGroup(bool includeUserInGroup, Role accountRole = Role.Administrator)
+        static public Mock<GenericRepository<Group>> GetMockGroupRepoWithGroup(bool includeUserInGroup, Role accountRole = Role.Administrator)
         {
             var mockGroup = GetMockGroup();
             if (includeUserInGroup)
@@ -28,7 +28,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
                 mockGroup.Accounts.Add(GetMockAccount(accountRole));
             }
 
-            var mockGroupRepo = new Mock<GenericRepository<CapabilityTeam>> { DefaultValue = DefaultValue.Mock };
+            var mockGroupRepo = new Mock<GenericRepository<Group>> { DefaultValue = DefaultValue.Mock };
             mockGroupRepo.Setup(groupRepo => groupRepo.Get(1)).Returns(mockGroup);
 
             return mockGroupRepo;
