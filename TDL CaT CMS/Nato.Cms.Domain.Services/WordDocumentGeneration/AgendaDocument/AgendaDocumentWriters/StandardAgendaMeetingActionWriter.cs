@@ -8,11 +8,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
 {
     class StandardAgendaMeetingActionWriter : IMeetingActionWriter
     {
-        /// <summary>
-        /// Partial fix - though no Action Items in the system yet!
-        /// </summary>
-        /// <param name="meetingAction"></param>
-        /// <returns></returns>
+
         public List<Paragraph> WriteParagraph(AgendaAction meetingAction)
         {
             List<Paragraph> meetingActionParagraphs = new List<Paragraph>();

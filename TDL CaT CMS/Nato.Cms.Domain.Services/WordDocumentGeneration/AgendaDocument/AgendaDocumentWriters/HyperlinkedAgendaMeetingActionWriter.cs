@@ -1,12 +1,9 @@
-//using Borwell.Library.Xml.DocumentGeneration;
-//using Borwell.Library.Xml.OpenXml.Wordprocessing;
-//using BusinessLogicLayer.Reporting.WordDocumentGeneration.AgendaDocumentWriters.Interfaces;
-//using BusinessLogicLayer.Reporting.ZipFolder;
 //using DocumentFormat.OpenXml;
 //using DocumentFormat.OpenXml.Packaging;
 //using DocumentFormat.OpenXml.Wordprocessing;
-//using NatoBusinessObjects.BasicObjects;
-//using NatoBusinessObjects.Collections;
+//using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
+//using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
+//using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 //using System;
 //using System.Collections.Generic;
 //using System.Linq;

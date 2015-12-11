@@ -20,6 +20,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             return footer;
         }
 
+        public Footer CreateFooter(Paragraph paragraph)
+        {
+            //Create the footer part that footer will be contained and then creater footer and attach            
+            var footer = CreateDocumentFooter();
+            footer.InsertAt(paragraph, 0);
+            return footer;
+        }
+
         /// <summary>
         /// Builds the standard NATO document footer object
         /// </summary>
@@ -31,8 +39,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             Paragraph firstLineParagraph = this.CreateFirstLineParagraph();
             Paragraph secondLineParagraph = CreateSecondLineParagraph();
             //append the lines to the footer
-            footer.AppendChild<Paragraph>(firstLineParagraph);
             footer.AppendChild<Paragraph>(secondLineParagraph);
+            footer.AppendChild<Paragraph>(firstLineParagraph);
             return footer;
         }
 
