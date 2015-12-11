@@ -24,9 +24,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <summary>
         /// Mocked unit of work
         /// </summary>
-        private UnitOfWork m_UnitOfWorkMock {
-            get { return m_UnitOfWorkMocker.Object; }}
-    
+        private UnitOfWork m_UnitOfWorkMock
+        {
+            get { return m_UnitOfWorkMocker.Object; }
+        }
+
         /// <summary>
         /// Initializes items needed by all tests
         /// </summary>
@@ -314,8 +316,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Email = "jack.madderson@borwell.com";
-             
-            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);            
+
+            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
