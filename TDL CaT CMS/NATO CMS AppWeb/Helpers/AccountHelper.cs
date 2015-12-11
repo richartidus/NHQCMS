@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <returns>The pending account that is created for the user.</returns>
         public static Account CreateAndStorePendingAccount(RequestAccountViewModel model, User requestingUser, UnitOfWork unitOfWork, bool isSupportStaffRequest = false)
         {
-            var requestedGroup = unitOfWork.GetRepository<CapabilityTeam>().Get(model.GroupId);
+            var requestedGroup = unitOfWork.GetRepository<Group>().Get(model.GroupId);
             var usersNationality = requestingUser.Nationality;
 
             var pendingStatus = GetPendingStatus(requestedGroup, usersNationality, unitOfWork.GetRepository<Account>(), isSupportStaffRequest);
