@@ -30,6 +30,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             {
                 var freeTextParagraphs = reportAgendaItem.FreeText.Split(new string[] { "\n" }, StringSplitOptions.None);
 
+                agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate(string.Format("The {0}:", reportAgendaItem.Report_Section_Header.Report.Meeting.Group.Name)));
+
                 foreach (var paragraph in freeTextParagraphs)
                 {
                     if (!string.IsNullOrWhiteSpace(paragraph))
