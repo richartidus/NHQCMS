@@ -525,8 +525,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             bool IsEligibleForResponding = false;
             var user = GetCurrentLogedInUser();
-            var userNationality = user.CmsUser.GetParticipatingEntity();
-            if (userNationality != null)
+            var representingBody = user.CmsUser.GetParticipatingEntity();
+            if (representingBody != null)
             {
                 if (item.All)
                 {
@@ -536,7 +536,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     foreach (var nation in includedNations)
                     {
-                        if (nation.Id == userNationality.Id)
+                        if (nation.Id == representingBody.Id)
                         {
                             IsEligibleForResponding = true;
                         }
@@ -544,7 +544,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 foreach (var nation in excludedNations)
                 {
-                    if (nation.Id == userNationality.Id)
+                    if (nation.Id == representingBody.Id)
                     {
                         IsEligibleForResponding = false;
                     }
