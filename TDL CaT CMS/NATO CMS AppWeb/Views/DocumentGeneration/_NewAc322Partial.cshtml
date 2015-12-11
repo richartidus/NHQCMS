@@ -2,7 +2,7 @@
 
 <div id="createDocument">
 
-    @using (Ajax.BeginForm("NewAc322Document", "DocumentGeneration", new AjaxOptions() { OnBegin = "disableButton", UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }))
+    @using (Ajax.BeginForm("NewAc322Document", "DocumentGeneration", new AjaxOptions() { OnBegin = "disableButton", UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }, new { @class = "form-horizontal" }))
     {
         @Html.ValidationSummary(true, "New AC322 document could not be generated.", new { @class = "alert alert-danger" }, "strong")
 

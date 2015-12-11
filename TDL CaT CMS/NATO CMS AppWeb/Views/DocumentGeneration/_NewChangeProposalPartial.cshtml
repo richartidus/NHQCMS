@@ -5,7 +5,7 @@
 
 <div id="createDocument">
 
-    @using (Ajax.BeginForm("NewChangeProposal", "DocumentGeneration", new AjaxOptions() { OnBegin = "disableButton", UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }))
+    @using (Ajax.BeginForm("NewChangeProposal", "DocumentGeneration", new AjaxOptions() { OnBegin = "disableButton", UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }, new { @class = "form-horizontal" }))
     {
         @Html.ValidationSummary(true, "Unable to create new change proposal.", new { @class = "alert alert-danger" }, "strong")
 
