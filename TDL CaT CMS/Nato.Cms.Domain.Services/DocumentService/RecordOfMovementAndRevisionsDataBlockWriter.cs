@@ -44,25 +44,142 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
             else
             {
-                foreach (var revision in m_changeProposal.Revisions)
+                var meetings = GetMeetingsWithActivity();
+
+                foreach (var meeting in meetings)
                 {
-                    if(IsLastRevisisionSubmittedAtMeetingOfSubmission(revision) && GetFinalMovementForProposalAtMeeting(revision.Meeting)!=null)
-                    {
-                        var finalMovement = GetFinalMovementForProposalAtMeeting(revision.Meeting);
-                        var sectionForRevision = finalMovement.Section;
-                        var sectionText = sectionForRevision != null ? sectionForRevision.Name.PadLeft(2, ' ') : "";
-                        m_dataBlock.Add(string.Format("M{0} R{1},{2}", revision.Meeting.Number, revision.RevisionNumber, sectionText));
+                    var revisionsSubmittedAtMeeting = m_changeProposal.Revisions.Where(r => r.Meeting.Equals(meeting));
 
-                    }
-                    else
+                    if (revisionsSubmittedAtMeeting.Any())
                     {
-                        m_dataBlock.Add(string.Format("M{0} R{1},", revision.Meeting.Number, revision.RevisionNumber));
+                        ProcessMeetingWithNewRevisionSubmissions(revisionsSubmittedAtMeeting, meeting);
                     }
-
+                    else if (GetFinalMovementAtMeeting(meeting) != null)
+                    {
+                        ProcessMeetingWithNoNewSubmissions(meeting);
+                    }
                 }
             }
 
             return m_dataBlock;
+        }
+
+        /// <summary>
+        /// Processes a meeting where no new revisions were raised
+        /// </summary>
+        /// <param name="meeting">Meeting to process</param>
+        private void ProcessMeetingWithNoNewSubmissions(Meeting meeting)
+        {
+            var movementForProposalAtMeeting = GetFinalMovementAtMeeting(meeting);
+            var section = movementForProposalAtMeeting.Section;
+            var revision = GetLatestRevisionAtMeeting(meeting);
+
+            var sectionText = section != null ? section.Name.PadLeft(2, ' ') : "";
+            m_dataBlock.Add(string.Format("M{0} R{1},{2}", meeting.Number, revision.RevisionNumber, sectionText));
+        }
+
+        /// <summary>
+        /// Process revisions that were submitted at the meeting being processed
+        /// </summary>
+        /// <param name="revisionsSubmittedAtMeeting"></param>
+        /// <param name="meeting"></param>
+        private void ProcessMeetingWithNewRevisionSubmissions(IEnumerable<Revision> revisionsSubmittedAtMeeting, Meeting meeting)
+        {
+            foreach (var revision in revisionsSubmittedAtMeeting)
+            {
+                if (IsLastRevisisionSubmittedAtMeetingOfSubmission(revision) &&
+                    GetFinalMovementForProposalAtMeeting(revision.Meeting) != null)
+                {
+                    var finalMovement = GetFinalMovementForProposalAtMeeting(revision.Meeting);
+                    var sectionForRevision = finalMovement.Section;
+                    var sectionText = sectionForRevision != null ? sectionForRevision.Name.PadLeft(2, ' ') : "";
+                    m_dataBlock.Add(string.Format("M{0} R{1},{2}", meeting.Number, revision.RevisionNumber, sectionText));
+                }
+                else
+                {
+                    m_dataBlock.Add(string.Format("M{0} R{1},", meeting.Number, revision.RevisionNumber));
+                }
+            }
+        }
+
+        /// <summary>
+        /// Returns the latest revision available at time of the meeting
+        /// </summary>
+        /// <returns></returns>
+        private Revision GetLatestRevisionAtMeeting(Meeting meeting)
+        {
+            var latestRevisionAtMeeting =
+                m_changeProposal.Revisions.Where(revision => revision.Meeting.End <= meeting.End)
+                    .OrderByDescending(revision => revision.RevisionNumber)
+                    .FirstOrDefault();
+
+            return latestRevisionAtMeeting;
+        }
+
+        /// <summary>
+        /// Gets the final movement at the meeting
+        /// </summary>
+        /// <param name="meeting"></param>
+        /// <returns></returns>
+        private Movement GetFinalMovementAtMeeting(Meeting meeting)
+        {
+            return m_changeProposal.Movements.FirstOrDefault(movement => movement.Meeting.Equals(meeting) && IsFinalMovementForProposalAtMeeting(movement));
+        }
+
+        /// <summary>
+        /// Returns a list of meetings that this change proposal had activity
+        /// </summary>
+        /// <returns></returns>
+        private IEnumerable<Meeting> GetMeetingsWithActivity()
+        {
+            var meetingsWithActivity = new List<Meeting>();
+
+            meetingsWithActivity.AddRange(GetMeetingsWhereRevisionsWereSubmitted());
+            meetingsWithActivity.AddRange(GetMeetingsWhereMovementsWereAgreed());
+
+            return meetingsWithActivity.Distinct().OrderBy(m => m.Number);
+
+        }
+
+        /// <summary>
+        /// Meetings where a revision/s was submitted
+        /// </summary>
+        /// <returns></returns>
+        private IEnumerable<Meeting> GetMeetingsWhereRevisionsWereSubmitted()
+        {
+            var meetings = m_changeProposal.Revisions.Select(revision => revision.Meeting)
+                .Distinct();
+
+            return meetings;
+        }
+
+        /// <summary>
+        /// Returns a list of meetings where a movement was agreed during the physical meeting
+        /// </summary>
+        /// <returns></returns>
+        private IEnumerable<Meeting> GetMeetingsWhereMovementsWereAgreed()
+        {
+            var meetings = m_changeProposal.Movements.Where(IsFinalMovementForProposalAtMeeting)
+                .Select(movement => movement.Meeting)
+                .Distinct();
+
+            return meetings;
+        }
+
+        /// <summary>
+        /// Determines the final section movement of the proposal at the specified meeting
+        /// </summary>
+        /// <param name="meeting"></param>
+        /// <returns></returns>
+        private bool IsFinalMovementForProposalAtMeeting(Movement movement)
+        {
+            var finalMovementAtMeeting =
+                m_changeProposal.Movements.Where(m => m.Meeting.Equals(movement.Meeting) && m.MovedTime >= movement.Meeting.Start)
+                .OrderByDescending(m => m.Section.MovementOrder)
+                .ThenByDescending(m => m.MovedTime)
+                .FirstOrDefault();
+
+            return movement.Equals(finalMovementAtMeeting);
         }
 
         /// <summary>
