@@ -26,6 +26,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         protected T m_viewModelBeingBuilt;
 
         /// <summary>
+        /// Source group from which the document is being generated from
+        /// </summary>
+        public Group SourceGroup { get; set; }
+
+        /// <summary>
         /// Factory that builds a new document view model
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
