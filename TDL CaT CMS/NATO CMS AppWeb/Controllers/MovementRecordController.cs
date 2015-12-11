@@ -58,9 +58,9 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireGroupPermission(Permission.DocumentsViewChangeProposalMovementRecord, "id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         [EnforceManageMeetingReleasability("id")]
-        public ActionResult MovementRecordWordDocument(int id)
+        public ActionResult MovementRecordWordDocument(int id, bool withLinks = false)
         {
-            var wordDoc = GenerateMovementRecordWordDocument(id);
+            var wordDoc = GenerateMovementRecordWordDocument(id, withLinks);
 
             return new FileStreamResult(wordDoc.GetStream(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
             {
@@ -73,13 +73,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="meetingId"></param>
         /// <returns></returns>
-        internal MovementRecordWordDocument GenerateMovementRecordWordDocument(int meetingId)
+        internal MovementRecordWordDocument GenerateMovementRecordWordDocument(int meetingId, bool withLinks = false)
         {
             var meeting = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault();
             var group = meeting.Group;
             var movementRecordViewModel = PopulateViewModel(meetingId);
             var movementRecordXml = WriteMovementRecordWordDocument(movementRecordViewModel, meeting);
-            var wordDoc = MovementRecordDocumentFactory.GenerateStandardWordDocument(movementRecordXml, group, GetReleasability(meetingId));
+            var wordDoc = MovementRecordDocumentFactory.GenerateStandardWordDocument(movementRecordXml, group, GetReleasability(meetingId), UnitOfWork, withLinks);
             return wordDoc;
         }
 
@@ -125,7 +125,8 @@ namespace Nato.Cms.App.Web.Controllers
                         new XElement("ChangeProposalTitle", singleDocument.ChangeProposal.Title),
                         new XElement("OnlineVotingStatus", singleDocument.OnlineVotingStatus),
                         new XElement("LastMovementInMeetingPeriod", singleDocument.LastMovementInMeetingPeriod),
-                        new XElement("ConfigurationItemName", singleDocument.ChangeProposal.ConfigurationItem.Name)
+                        new XElement("ConfigurationItemName", singleDocument.ChangeProposal.ConfigurationItem.Name),
+                        new XElement("Id", cpRevision.Id)
                         );
                     AddCommentSheetsToElement(singleDocument.ChangeProposal.CommentSheets, meeting, changeProposal);
                     singleDocumentChangeProposal.Add(changeProposal);
@@ -150,7 +151,8 @@ namespace Nato.Cms.App.Web.Controllers
                     new XElement("OnlineVotingStatus", mdChangeProposal.OnlineVotingStatus),
                     new XElement("LastMovementInMeetingPeriod", mdChangeProposal.LastMovementInMeetingPeriod),
                     new XElement("ConfigurationItemName", mdChangeProposal.ChangeProposal.ConfigurationItem.Name),
-                    new XElement("MultiDocumentNumber", mdChangeProposal.ChangeProposal.ChangeProposalGroup.Number)
+                    new XElement("MultiDocumentNumber", mdChangeProposal.ChangeProposal.ChangeProposalGroup.Number),
+                    new XElement("Id", cpRevision.Id)
                     );
 
                     AddCommentSheetsToElement(mdChangeProposal.ChangeProposal.CommentSheets, meeting, changeProposal);
@@ -321,7 +323,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="meeting">Meeting that movement record is for</param>
         /// <returns>Change proposals for movement record</returns>
-        private IEnumerable<ChangeProposal> GetChangeProposalsForMovementRecord(Meeting meeting)
+        internal IEnumerable<ChangeProposal> GetChangeProposalsForMovementRecord(Meeting meeting)
         {
             var previousMeeting = GetPreviousMeeting(meeting);
 
