@@ -42,6 +42,25 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 WriteDataBlockForDraftRevisionZeroChangeProposal();
             }
+            else
+            {
+                foreach (var revision in m_changeProposal.Revisions)
+                {
+                    if(IsLastRevisisionSubmittedAtMeetingOfSubmission(revision) && GetFinalMovementForProposalAtMeeting(revision.Meeting)!=null)
+                    {
+                        var finalMovement = GetFinalMovementForProposalAtMeeting(revision.Meeting);
+                        var sectionForRevision = finalMovement.Section;
+                        var sectionText = sectionForRevision != null ? sectionForRevision.Name.PadLeft(2, ' ') : "";
+                        m_dataBlock.Add(string.Format("M{0} R{1},{2}", revision.Meeting.Number, revision.RevisionNumber, sectionText));
+
+                    }
+                    else
+                    {
+                        m_dataBlock.Add(string.Format("M{0} R{1},", revision.Meeting.Number, revision.RevisionNumber));
+                    }
+
+                }
+            }
 
             return m_dataBlock;
         }
@@ -55,6 +74,37 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var revision = m_changeProposal.GetUnpublishedRevision();
             m_dataBlock.Add(string.Format("M{0} R{1},", revision.Meeting.Number, revision.RevisionNumber));
+        }
+
+        /// <summary>
+        /// Determines the final section movement of the proposal at the specified meeting
+        /// </summary>
+        /// <param name="meeting"></param>
+        /// <returns></returns>
+        private Movement GetFinalMovementForProposalAtMeeting(Meeting meeting)
+        {
+            var movement =
+                m_changeProposal.Movements.Where(m => m.Meeting.Equals(meeting) && m.MovedTime >= meeting.Start)
+                .OrderByDescending(m => m.Section.MovementOrder)
+                .ThenByDescending(m => m.MovedTime)
+                .FirstOrDefault();
+
+            return movement;
+        }
+
+        /// <summary>
+        /// Revision was the last revision of proposal to be submitted at meeting
+        /// </summary>
+        /// <param name="revision"></param>
+        /// <param name="meeting"></param>
+        /// <returns></returns>
+        private bool IsLastRevisisionSubmittedAtMeetingOfSubmission(Revision revision)
+        {
+            var revisionsSubmittedAtMeeting = m_changeProposal.Revisions.Where(r => r.Meeting.Equals(revision.Meeting))
+                .OrderByDescending(r => r.RevisionNumber)
+                .FirstOrDefault();
+
+            return revision.Equals(revisionsSubmittedAtMeeting);
         }
 
     }
