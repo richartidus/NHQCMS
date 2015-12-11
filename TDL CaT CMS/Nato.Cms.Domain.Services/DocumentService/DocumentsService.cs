@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Mail;
+using DocumentFormat.OpenXml.ExtendedProperties;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
@@ -127,9 +128,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Id of the new Paper</returns>
         public int GenerateNewWorkingPaper(DocumentModel newDocumentDetails, ClientContext sharePointContext)
         {
-            var workingPaperType =
-            GetRepository<PaperDocumentType>().GetWorkingPaperType();
-            return GenerateNewPaper(workingPaperType, newDocumentDetails, sharePointContext, WorkingPaperContentType.CONTENT_TYPE_ID);
+            var workingPaperType = GetRepository<PaperDocumentType>().GetWorkingPaperType();
+
+            var targetContentType = WorkingPaperContentType.CONTENT_TYPE_ID;
+            if (newDocumentDetails.TemplateType == TemplateType.Spreadsheet)
+            {
+                targetContentType = WorkingPaperSpreadsheetContentType.CONTENT_TYPE_ID;
+            }
+
+            return GenerateNewPaper(workingPaperType, newDocumentDetails, sharePointContext, targetContentType);
         }
 
         /// <summary>

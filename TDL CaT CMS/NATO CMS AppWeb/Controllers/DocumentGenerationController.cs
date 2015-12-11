@@ -167,7 +167,8 @@ namespace Nato.Cms.App.Web.Controllers
                     Releasability = DetermineReleasabilityFromViewModel(model),
                     Author = currentUser,
                     Meeting = currentMeeting,
-                    Title = model.Title
+                    Title = model.Title,
+                    TemplateType = model.TemplateType
                 };
 
                 var newDocumentId = default(int);

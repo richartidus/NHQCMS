@@ -1,4 +1,6 @@
+using System;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
@@ -83,9 +85,18 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             {
                 templateCreator = new PresentationCreator(m_sharePointContext, m_unpublishedRevision, m_groupLogoService, m_documentModel.Author);
             }
-            else
+            else if (m_documentModel.TemplateType == null || m_documentModel.TemplateType == TemplateType.Document)
             {
                 templateCreator = new WordprocessingCreator(m_sharePointContext, m_contentTypeId, m_unpublishedRevision);
+            }
+            else if (m_documentModel.TemplateType == TemplateType.Spreadsheet)
+            {
+                throw new NotImplementedException();
+                //templateCreator = new WordprocessingCreator(m_sharePointContext, m_contentTypeId, m_unpublishedRevision);
+            }
+            else
+            {
+                throw new NotImplementedException("Unknown template type.");
             }
 
             return templateCreator;

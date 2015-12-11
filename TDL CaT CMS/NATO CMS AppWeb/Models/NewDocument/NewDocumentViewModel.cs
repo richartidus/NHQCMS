@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
@@ -73,6 +74,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         [DisplayName("Originators Choice")]
         public ReleasabilityMembersViewModelModal OriginatorsChoice { get; set; }
+
+        /// <summary>
+        /// The type of template to use.
+        /// </summary>
+        public TemplateType? TemplateType { get; set; }
 
         /// <summary>
         /// Constructor

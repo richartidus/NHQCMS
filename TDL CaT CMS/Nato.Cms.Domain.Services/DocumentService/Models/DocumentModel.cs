@@ -1,3 +1,4 @@
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Models
@@ -46,5 +47,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models
         /// The owner of the Working Paper.
         /// </summary>
         public User Author { get; set; }
+
+        /// <summary>
+        /// The type of document to create (Spreadsheet, Document etc.)
+        /// </summary>
+        public TemplateType? TemplateType { get; set; }
     }
 }
