@@ -36,6 +36,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             wordDocument.AppendStyle(IndentedNationStyle());
             wordDocument.AppendStyle(CreateNewAgendaReferenceStyle());
             wordDocument.AppendStyle(CreateAgendaReferenceStyleLink());
+            wordDocument.AppendStyle(NewAgendaReferenceStyleLink());
         }
 
 
