@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+  <!-- Parent ContentType: NHQC3S Document (Nato.Cms.SharePointIntegration\Nhqc3sDocument) (0x0101002CB337AF6B7D4E628A727A3A36DB9ABD00DCF6209AB4C54741969C642845E5D0CD) -->
+  <ContentType ID="0x0101002CB337AF6B7D4E628A727A3A36DB9ABD00DCF6209AB4C54741969C642845E5D0CD00E1036B4725AE455FA5F184D1D3E55A71"
+               Name="NHQC3S Document (Spreadsheet)"
+               Group="NATO CMS Types - DGWM"
+               Description="Represents a revision of an NHQC3S document (Spreadsheet) within the NATO CMS application."
+               Inherits="TRUE"
+               Version="0"
+               ReadOnly="TRUE">
+    <DocumentTemplate TargetName="~site/OfficeDocuments/Templates/Spreadsheet.xlsx" />
+  </ContentType>
+</Elements>
