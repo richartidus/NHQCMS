@@ -1,4 +1,5 @@
 using System.IO;
+using File = Nato.Cms.Models.Domain.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -10,8 +11,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// The document domain model create
         /// </summary>
-        public Models.Domain.File File { get; private set; }
-        
+        public File File { get; private set; }
+
         /// <summary>
         /// Document in bytes
         /// </summary>
@@ -22,11 +23,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="file">Document created</param>
         /// <param name="documentStream"> document bytes</param>
-        public GenerateDocumentResult(Models.Domain.File file, Stream documentStream)
+        public GenerateDocumentResult(File file, Stream documentStream)
         {
             File = file;
             DocumentStream = documentStream;
         }
-        
     }
 }

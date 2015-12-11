@@ -1,5 +1,7 @@
 using System;
+using System.IO;
 using DocumentFormat.OpenXml.Packaging;
+using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam
 {
@@ -48,7 +50,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Capab
         /// Creates a new handler to work with properties within an OpenXML word processing document for a change proposal.
         /// </summary>
         /// <param name="wordprocessingDocument">The change proposal document containing the properties to work with.</param>
-        public ChangeProposalOpenXmlWordprocessingMetadataHandler(WordprocessingDocument wordprocessingDocument)
-            : base(wordprocessingDocument) { }
+        public ChangeProposalOpenXmlWordprocessingMetadataHandler(Stream documentStream, File sharePointFile)
+            : base(documentStream, sharePointFile) { }
     }
 }

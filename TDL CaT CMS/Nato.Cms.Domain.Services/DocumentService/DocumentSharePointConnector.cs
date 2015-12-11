@@ -493,7 +493,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             //Need to take Stream to a type of stream that can be edited so OpenXML can be changed.
             var editableStream = new MemoryStream((int) fileStream.Length);
-
             fileStream.CopyTo(editableStream);
             fileStream.Dispose();
 
@@ -501,19 +500,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 try
                 {
-                    using (var wordDocument = WordprocessingDocument.Open(editableStream, true))
-                    {
-                        var metadataSyncFactory = new MetadataSyncFactory(draftRevision, wordDocument);
-                        var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
-                        metadataSync.Sync();
-                        wordDocument.Close();
-                    }
-
-                    m_unitOfWork.GetRepository<Revision>().Save(draftRevision);
-
                     editableStream.Position = 0;
                     var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = editableStream };
                     file.SaveBinary(fileSaveInformation);
+                    file.Context.ExecuteQuery();
+
+                    var metadataSyncFactory = new MetadataSyncFactory(draftRevision, file);
+                    var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                    metadataSync.Sync();
+                    m_context.ExecuteQuery();
+                    m_unitOfWork.GetRepository<Revision>().Save(draftRevision);
 
                     m_context.Load(file, f => f.CheckOutType);
                     m_context.ExecuteQuery();
@@ -604,16 +600,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var spFileHandler = new SharePointFileHandler(m_context);
 
-            using (var wordprocessingDocument = WordprocessingDocument.Open(stream, true))
-            {
-                var metadataSyncFactory = new MetadataSyncFactory(draftRevision, wordprocessingDocument);
-                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
-                metadataSync.Sync();
-
-                wordprocessingDocument.Close();
-                stream.Position = 0;
-            }
-
             var publishedFile = spFileHandler.StoreFileInList(targetList, draftFile.Name, stream);
             m_context.ExecuteQuery();
 
@@ -656,10 +642,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private SharePointFile VerifyPdfConversion(Revision revision, SharePointFile originalFile)
         {
             //Time (seconds) to wait before the PDF conversion is considered to have failed.
-            const int PDF_CONVERSION_TIMEOUT = 30;
+            const int PDF_CONVERSION_TIMEOUT = 300;
 
             //Time (milliseconds) to wait before polling SharePoint to see if the PDF file exists yet.
-            const int PDF_CONVERSION_CHECK_INTERVAL = 1000;
+            const int PDF_CONVERSION_CHECK_INTERVAL = 2000;
 
             var pdfFile = default(SharePointFile);
 
