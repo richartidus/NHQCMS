@@ -642,10 +642,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private SharePointFile VerifyPdfConversion(Revision revision, SharePointFile originalFile)
         {
             //Time (seconds) to wait before the PDF conversion is considered to have failed.
-            const int PDF_CONVERSION_TIMEOUT = 30;
+            const int PDF_CONVERSION_TIMEOUT = 300;
 
             //Time (milliseconds) to wait before polling SharePoint to see if the PDF file exists yet.
-            const int PDF_CONVERSION_CHECK_INTERVAL = 1000;
+            const int PDF_CONVERSION_CHECK_INTERVAL = 2000;
 
             var pdfFile = default(SharePointFile);
 
