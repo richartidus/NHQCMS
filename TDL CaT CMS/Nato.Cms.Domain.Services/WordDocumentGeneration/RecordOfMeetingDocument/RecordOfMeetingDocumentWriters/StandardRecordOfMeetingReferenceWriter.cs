@@ -4,67 +4,118 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Common.WordAutomation.Archiving;
+using System;
+using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters
 {
     class StandardRecordOfMeetingReferenceWriter : IROMReferenceWriter
     {
+        private bool m_WithLinks = false;
+
+        private ReportReference m_reportReference = default(ReportReference);
+
+        private WordprocessingDocumentFacade m_wordDocument = default(WordprocessingDocumentFacade);
+
+        /// <summary>
+        /// Constructor used to pass a reference to the word document (for adding hyper-link id's too) and for determining
+        /// whether the Record of Meeting is being created using the "download zip folder" option or not
+        /// </summary>
+        /// <param name="wordDocument"></param>
+        /// <param name="withLinks"></param>
+        public StandardRecordOfMeetingReferenceWriter(WordprocessingDocumentFacade wordDocument, bool withLinks = false)
+        {
+            m_WithLinks = withLinks;
+            m_wordDocument = wordDocument;
+        }
+
+        /// <summary>
+        /// Creates a <see cref="Paragraph"/> based on the report reference given
+        /// </summary>
+        /// <param name="reportReference"></param>
+        /// <returns></returns>
         public List<Paragraph> WriteParagraph(ReportReference reportReference)
         {
+            m_reportReference = reportReference;
+
             var returnValue = new List<Paragraph>();
 
-            if (reportReference.IsDeleted)
-            {
-                if (
-                    reportReference.ItemWasAddedAtMeeting(
-                        reportReference.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id))
-                {
-                    returnValue.Add(
-                        WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.Revision.Document.Title,
-                            AgendaDocumentStyleInformation.NewAgendaStrikeThroughReferenceStyleId));
-                    if (!string.IsNullOrEmpty(reportReference.FreeText))
-                    {
-                        returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.FreeText, AgendaDocumentStyleInformation.FreeTextId));
+            returnValue.Add(CreateParagraph(reportReference.IsDeleted, reportReference.ItemWasAddedAtMeeting(reportReference.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id)));
 
-                    }
-                }
-                else
+            if (!string.IsNullOrEmpty(reportReference.FreeText))
+            {
+                var freeTextParagraphs = reportReference.FreeText.Split(new string[] { "\n" }, StringSplitOptions.None);
+
+                returnValue.Add(WordprocessingMLHelper.QuickParagraphCreate(string.Format("The {0}:", reportReference.ReportAgendaItem.Report_Section_Header.Report.Meeting.Group.Name)));
+
+                foreach (var paragraph in freeTextParagraphs)
                 {
-                    returnValue.Add(
-                        WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.Revision.Document.Title,
-                            AgendaDocumentStyleInformation.AgendaStrikeThroughReferenceStyleId));
-                    if (!string.IsNullOrEmpty(reportReference.FreeText))
-                    {
-                        returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.FreeText, AgendaDocumentStyleInformation.FreeTextId));
-                    }
+                    if (!string.IsNullOrWhiteSpace(paragraph))
+                        returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, "ListParagraph"));
                 }
+
+            }
+
+            return returnValue;
+        }
+
+        /// <summary>
+        /// Create a paragraph for a reference (for the Record of Meeting)
+        /// </summary>
+        /// <param name="referenceIsDeleted">If true, Paragraph will have the <see cref="Strike"/> run property applied</param>
+        /// <param name="referenceWasAddedAtCurrentMeeting">If true, Paragraph will have the <see cref="Bold"/> run property applied</param>
+        /// <returns>Fully formatted paragraph</returns>
+        private Paragraph CreateParagraph(bool referenceIsDeleted, bool referenceWasAddedAtCurrentMeeting)
+        {
+            var returnValue = default(Paragraph);
+
+            var fileLocationRelativeToDocument = string.Format(@"../../{0}/{1}", MeetingZipDirectoryStructure.ReferenceDirectory, m_reportReference.Revision.File.FullFileName);
+            var fileUri = new Uri(string.Format("{0}#{1}", fileLocationRelativeToDocument, m_reportReference.Id), UriKind.RelativeOrAbsolute);
+            var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true, "rs" + m_reportReference.Id.ToString());
+
+            var text = new Text(m_reportReference.Revision.DocumentNumberForRevision);
+            var run = new Run();
+            var runProperties = new RunProperties();
+            var colour = new Color { Val = "242990" };
+            var bold = new Bold();
+            var strike = new Strike();
+
+            if (referenceIsDeleted)
+            {
+                runProperties.Append(strike);
+            }
+
+            if (referenceWasAddedAtCurrentMeeting)
+            {
+                runProperties.Append(bold);
+            }
+
+            if (m_WithLinks)
+            {
+                runProperties.Append(colour);
+            }
+
+            runProperties.Append(text);
+
+            run.Append(runProperties);
+
+            if (m_WithLinks)
+            {
+                var referenceLink = new Hyperlink(run)
+                {
+                    Id = hlRelationship.Id
+                };
+
+                returnValue = new Paragraph(referenceLink);
             }
             else
             {
-                if (
-    reportReference.ItemWasAddedAtMeeting(
-        reportReference.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id))
-                {
-                    returnValue.Add(
-                        WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.Revision.Document.Title,
-                            AgendaDocumentStyleInformation.NewAgendaReferenceStyleId));
-                    if (!string.IsNullOrEmpty(reportReference.FreeText))
-                    {
-                        returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.FreeText, AgendaDocumentStyleInformation.FreeTextId));
-
-                    }
-                }
-                else
-                {
-                    returnValue.Add(
-                        WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.Revision.Document.Title,
-                            AgendaDocumentStyleInformation.AgendaReferenceStyleId));
-                    if (!string.IsNullOrEmpty(reportReference.FreeText))
-                    {
-                        returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportReference.FreeText, AgendaDocumentStyleInformation.FreeTextId));
-                    }
-                }
+                returnValue = new Paragraph(run);
             }
+
+            returnValue.ParagraphProperties = new ParagraphProperties();
+            returnValue.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.AgendaReferenceStyleId };
 
             return returnValue;
         }

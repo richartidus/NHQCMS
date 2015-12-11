@@ -7,6 +7,8 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 using Nato.Cms.Models.Domain;
+using System.Collections.Generic;
+using System.Globalization;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument
 {
@@ -17,12 +19,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         private readonly IWordDocumentStyler m_styler;
         private readonly RecordOfMeetingDocumentBodyWriter m_documentBodyWriter;
 
-        public RecordOfMeetingWordDocument(UnitOfWork unitOfWork, Meeting meeting, string documentName, IWordDocumentStyler styler, RecordOfMeetingDocumentBodyWriter documentBodyWriter, WordprocessingDocumentFacade wordDocument) 
+        public RecordOfMeetingWordDocument(UnitOfWork unitOfWork, Meeting meeting, string documentName, IWordDocumentStyler styler, RecordOfMeetingDocumentBodyWriter documentBodyWriter, WordprocessingDocumentFacade wordDocument)
             : base(documentName, wordDocument)
         {
-            m_unitOfWork         = unitOfWork;
-            m_meeting            = meeting;
-            m_styler             = styler;
+            m_unitOfWork = unitOfWork;
+            m_meeting = meeting;
+            m_styler = styler;
             m_documentBodyWriter = documentBodyWriter;
         }
 
@@ -81,14 +83,91 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                         NATO HQ, Brussels, 18 – 20 February 2013
             */
 
-            const string C3BLine = @"CONSULTATION, COMMAND AND CONTROL BOARD (C3B)";
-            const string CisCapLine = @"COMMUNICATION AND INFORMATION SERVICES CAPABILITY PANEL (CIS CaP)";
-            string meetingLine = "{0} " + group.Name + " Meeting";
-            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(C3BLine));
-            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(CisCapLine));
+            var headerlines = GetHeaderIntroductionTextForGroup(group);
+            headerlines.Reverse();
+            foreach (var line in headerlines)
+                WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(line));
 
+            WordDocumentFacade.AppendParagraph(new Paragraph());
+
+            string meetingLine = "{0} " + group.Name + " Meeting";
             string meetingNumberWithSuperScript = NumberOrdinal.Ordinal(m_meeting.Number);
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(String.Format(meetingLine, meetingNumberWithSuperScript)));
+            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph("Record of the Meeting"));
+
+            WordDocumentFacade.AppendParagraph(new Paragraph());
+
+            string meetingDatesAndLocation = default(string);
+
+            if (m_meeting.Start.Month == m_meeting.End.Month)
+            {
+                meetingDatesAndLocation = string.Format("({0:D2} - {1:D2} {2} {3}, {4})",
+                    m_meeting.Start.Day,
+                    m_meeting.End.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.Start.Month),
+                    m_meeting.Start.Year,
+                    m_meeting.Location);
+            }
+            else
+            {
+                meetingDatesAndLocation = string.Format("({0:D2} {1} - {2:D2} {3} {4}, {5})",
+                    m_meeting.Start.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.Start.Month),
+                    m_meeting.End.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.End.Month),
+                    m_meeting.Start.Year,
+                    m_meeting.Location);
+            }
+
+            WordDocumentFacade.AppendParagraph(FormatSmallIntroductionTextParagraph(meetingDatesAndLocation));
+        }
+
+        private Paragraph FormatSmallIntroductionTextParagraph(string agendaIntroductionLine)
+        {
+            //Have to create whole paragraph here as the run properties needed to be created here
+            Paragraph paragraph = new Paragraph();
+            Run paragraphRun = new Run();
+            Text runText = new Text(agendaIntroductionLine);
+            paragraphRun.AppendChild<Text>(runText);
+            paragraph.AppendChild<Run>(paragraphRun);
+            RunProperties b = new RunProperties();
+            paragraph.ParagraphProperties = new ParagraphProperties();
+            paragraph.ParagraphProperties.Justification = new Justification { Val = JustificationValues.Center };
+            b.AppendChild<RunFonts>(new RunFonts { Ascii = "Arial" });
+            b.AppendChild<FontSize>(new FontSize { Val = "24" });
+            paragraphRun.PrependChild<RunProperties>(b);
+
+            return paragraph;
+        }
+
+        /// <summary>
+        /// Gets the header introduction text
+        /// </summary>
+        /// <param name="group"></param>
+        /// <returns></returns>
+        private List<string> GetHeaderIntroductionTextForGroup(Group group, List<string> headerIntroductionLines = null)
+        {
+            if (headerIntroductionLines == null)
+            {
+                headerIntroductionLines = new List<string>();
+            }
+
+            //add group details to list
+            if (group.FullName != null)
+            {
+                headerIntroductionLines.Add(group.FullName);
+            }
+            else
+            {
+                headerIntroductionLines.Add(group.Name);
+            }
+
+            if (group.Parent != null)
+            {
+                return GetHeaderIntroductionTextForGroup(group.Parent, headerIntroductionLines);
+            }
+
+            return headerIntroductionLines;
         }
 
         private Paragraph FormatIntroductionTextParagraph(string agendaIntroductionLine)
@@ -106,7 +185,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             paragraph.ParagraphProperties.Justification = new Justification { Val = JustificationValues.Center };
             b.AppendChild<Bold>(new Bold());
             b.AppendChild<RunFonts>(new RunFonts { Ascii = "Arial" });
-            b.AppendChild<FontSize>(new FontSize { Val = "28" });
+            b.AppendChild<FontSize>(new FontSize { Val = "24" });
             paragraphRun.PrependChild<RunProperties>(b);
             return paragraph;
         }
