@@ -33,6 +33,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             wordDocument.AppendStyle(CreateFreeTextStyle());
             wordDocument.AppendStyle(CreateBoldStrikeMeetingActionStyle());
             wordDocument.AppendStyle(CreateStrikeMeetingActionStyle());
+            wordDocument.AppendStyle(FreeTextStyle());
             wordDocument.AppendStyle(IndentedNationStyle());
             wordDocument.AppendStyle(CreateNewAgendaReferenceStyle());
             wordDocument.AppendStyle(CreateAgendaReferenceStyleLink());
@@ -75,7 +76,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <returns></returns>
         private Style CreateStrikedThroughSectionHeaderStyle()
         {
-            Style headerStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.SectionHeaderLevelIndex, AgendaDocumentStyleInformation.SectionStrikeThroughHeaderStyleId, "Section Header Style", "Arial", "28", 0.75, 1, 0.1);
+            Style headerStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.SectionHeaderLevelIndex, AgendaDocumentStyleInformation.SectionStrikeThroughHeaderStyleId, "Section Header Style", "Arial", "24", 0.75, 1, 0.1);
             headerStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
             headerStyle.StyleRunProperties.AppendChild<Strike>(new Strike());
             headerStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.SectionHeaderStyleId };
@@ -104,9 +105,15 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
         private Style CreateFreeTextStyle()
         {
-            Style agendaItemStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.ActionItemLevelIndex, AgendaDocumentStyleInformation.FreeTextId, "Agenda Item Style", "Arial", "18", 1, 0.0, 0.3);
-            agendaItemStyle.StyleRunProperties.Color = new Color { Val = "0000ff" };
+            Style agendaItemStyle = CreateNumberedStyleHelper(2, AgendaDocumentStyleInformation.FreeTextId, "Agenda Item Style", "Arial", "24", 0, 0.5, 0.1);
+            agendaItemStyle.StyleRunProperties.Color = new Color { Val = "000000" };
             agendaItemStyle.StyleRunProperties.AppendChild<Italic>(new Italic());
+
+
+            agendaItemStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.AgendaItemStyleId };
+
+
+
             return agendaItemStyle;
         }
 
@@ -119,10 +126,33 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             return CreateBaseAgendaReferenceStyle(AgendaDocumentStyleInformation.AgendaReferenceStyleId, "Agenda Reference Style");
         }
 
+        /// <summary>
+        /// Style for the meeting comments in the Record of Meeting
+        /// </summary>
+        /// <returns></returns>
+        private Style FreeTextStyle()
+        {
+            Style style5 = new Style() { Type = StyleValues.Paragraph, StyleId = "ListParagraph" };
+
+            StyleParagraphProperties styleParagraphProperties1 = new StyleParagraphProperties();
+            Indentation indentation1 = new Indentation() { Start = "720" };
+
+            styleParagraphProperties1.Append(indentation1);
+
+            styleParagraphProperties1.NumberingProperties = new NumberingProperties();
+            styleParagraphProperties1.NumberingProperties.NumberingLevelReference = new NumberingLevelReference() { Val = 4 };
+            styleParagraphProperties1.NumberingProperties.NumberingId = new NumberingId() { Val = 4 };
+           
+            style5.Append(styleParagraphProperties1);
+
+            return style5;
+        }
+
         private Style CreateAgendaStrikeThroughReferenceStyle()
         {
             var style = CreateBaseAgendaReferenceStyle(AgendaDocumentStyleInformation.AgendaStrikeThroughReferenceStyleId, "Agenda Reference Style");
             style.StyleRunProperties.AppendChild<Italic>(new Italic());
+
             return style;
         }
 
@@ -187,6 +217,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             newReferenceStyle.StyleRunProperties = new StyleRunProperties();
             newReferenceStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
             newReferenceStyle.StyleRunProperties.AppendChild<Strike>(new Strike());
+            newReferenceStyle.StyleRunProperties.Color = new Color { Val = "000000" };
             return newReferenceStyle;
         }
 
@@ -218,7 +249,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
         private Style CreateBaseAgendaReferenceStyle(string referenceStyleID, string referenceStyleName)
         {
-            Style referenceBaseStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.ReferenceLevelIndex, referenceStyleID, referenceStyleName, "Arial", "22", 1.25, 0.1, 0.1);
+            Style referenceBaseStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.ReferenceLevelIndex, referenceStyleID, referenceStyleName, "Arial", "24", 1.25, 0.1, 0.1);
             referenceBaseStyle.StyleRunProperties.Color = new Color { Val = "000000" };
             referenceBaseStyle.StyleRunProperties.AppendChild<Italic>(new Italic());
             return referenceBaseStyle;
@@ -230,14 +261,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <returns></returns>
         private Style CreateMeetingActionStyle()
         {
-            Style meetingActionStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.ActionItemLevelIndex, AgendaDocumentStyleInformation.ExistingAgendaItemStyleId, "Meeting Action Style", "Arial", "22", 1.25, 0.1, 0.1);
+            Style meetingActionStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.ActionItemLevelIndex, AgendaDocumentStyleInformation.ExistingAgendaItemStyleId, "Meeting Action Style", "Arial", "24", 1.25, 0.1, 0.1);
             meetingActionStyle.StyleRunProperties.Color = new Color { Val = "000000" };
             return meetingActionStyle;
         }
 
         private Style CreateBoldStrikeMeetingActionStyle()
         {
-            Style meetingActionStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.ActionItemLevelIndex, AgendaDocumentStyleInformation.NewActionStrikeThroughItemStyleId, "Meeting Action Style", "Arial", "22", 1.25, 0.1, 0.1);
+            Style meetingActionStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.ActionItemLevelIndex, AgendaDocumentStyleInformation.NewActionStrikeThroughItemStyleId, "Meeting Action Style", "Arial", "24", 1.25, 0.1, 0.1);
             meetingActionStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
             meetingActionStyle.StyleRunProperties.AppendChild<Strike>(new Strike());
             meetingActionStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.ExistingAgendaItemStyleId };
@@ -246,7 +277,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
         private Style CreateStrikeMeetingActionStyle()
         {
-            Style meetingActionStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.ActionItemLevelIndex, AgendaDocumentStyleInformation.ActionStrikeThroughItemStyleId, "Meeting Action Style", "Arial", "22", 1.25, 0.1, 0.1);
+            Style meetingActionStyle = CreateNumberedStyleHelper(AgendaDocumentStyleInformation.ActionItemLevelIndex, AgendaDocumentStyleInformation.ActionStrikeThroughItemStyleId, "Meeting Action Style", "Arial", "24", 1.25, 0.1, 0.1);
             meetingActionStyle.StyleRunProperties.AppendChild<Strike>(new Strike());
             meetingActionStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.ExistingAgendaItemStyleId };
             return meetingActionStyle;

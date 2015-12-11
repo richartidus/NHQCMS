@@ -94,6 +94,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             AgendaWordDocumentAbstractNumbering.AppendChild<Level>(CreateAgendaItemLevel());
             AgendaWordDocumentAbstractNumbering.AppendChild<Level>(CreateReferenceLevel());
             AgendaWordDocumentAbstractNumbering.AppendChild<Level>(CreateActionItemLevel());
+
             return AgendaWordDocumentAbstractNumbering;
         }
 
