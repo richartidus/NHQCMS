@@ -15,6 +15,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         where TMetadataHandler : BaseOpenXmlWordprocessingMetadataHandler
     {
         /// <summary>
+        /// The string used by string.Format when formatting the releasability name.
+        /// </summary>
+        private const string RELEASABILITY_FORMAT_STRING = "Releasable to {0}";
+
+        /// <summary>
         /// The CMS revision model for the document.
         /// </summary>
         protected readonly Revision Revision;
@@ -42,7 +47,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         {
             var associatedDocument = Revision.Document;
             var assignedClassification = Revision.Classification;
-            var assignedReleasability = Revision.Releasability;
 
             SyncMetadataProperty(associatedDocument,
                 document => document.Title,
@@ -58,14 +62,40 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.DocumentDate);
 
-            SyncMetadataProperty(assignedReleasability,
-                releasability => releasability.DisplayName,
-                openXml => openXml.Releasability,
-                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+            SetMetadataProperty(GetReleasability(),
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.Releasability);
 
             SyncAdditionalMetadata();
 
             OpenXmlWordprocessingMetadataHandler.CommitChanges();
+        }
+
+        /// <summary>
+        /// Gets the releasability string to display in headers.
+        /// </summary>
+        /// <returns>String to display in headers.</returns>
+        private string GetReleasability()
+        {
+            var releasability = string.Empty;
+
+            if (!ReleasabilityIsNone(Revision))
+            {
+                releasability = string.Format(RELEASABILITY_FORMAT_STRING, Revision.Releasability.DisplayName);
+            }
+
+            return releasability;
+        }
+
+        /// <summary>
+        /// Checks if a revisions releasability is the "None" releasability.
+        /// </summary>
+        /// <param name="revision">The revision to check the releasability of.</param>
+        /// <returns>True if the releasability is None, false otherwise.</returns>
+        private static bool ReleasabilityIsNone(Revision revision)
+        {
+            return string.Equals(revision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME,
+                StringComparison.OrdinalIgnoreCase);
         }
 
         /// <summary>
