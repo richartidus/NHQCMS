@@ -287,13 +287,13 @@ namespace Nato.Cms.App.Web.Controllers
                 if (document.IsClosed)
                 {
                     var meeting = GetRepository<Meeting>().Get(meetingId);
-                    var wordDocument = AgendaDocumentFactory.CreateRecordOfMeetingWordDocument(meeting, unitOfWork);
+                    var wordDocument = AgendaDocumentFactory.CreateRecordOfMeetingWordDocument(meeting, unitOfWork,true);
                     string reportLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_Record, wordDocument.DocumentName);
                     zipFile.AddFile(wordDocument.GetStream(), reportLocationInZip);
                 }
             }
 
-
+            
         }
 
 
