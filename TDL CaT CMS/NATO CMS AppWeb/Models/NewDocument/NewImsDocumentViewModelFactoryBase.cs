@@ -20,6 +20,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private T m_viewModelBeingBuilt;
 
         /// <summary>
+        /// Group that is the source of the document
+        /// </summary>
+        public Group SourceGroup { get; set; }
+
+        /// <summary>
         /// Factory that builds a new Ims document view model
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
@@ -37,6 +42,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
             SetupViewModel();
             PopulateViewModelSelectLists();
+
+            m_viewModelBeingBuilt.SourceSubstructureId = SourceGroup.Id;
 
             return m_viewModelBeingBuilt;
         }

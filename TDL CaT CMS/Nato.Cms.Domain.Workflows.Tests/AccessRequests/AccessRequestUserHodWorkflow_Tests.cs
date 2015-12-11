@@ -375,7 +375,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 {
                     account.Group = AccessRequestTestShared.GetSampleGroups()[0];
                 });
-            workflowWithMocks.MockAccountRepo.Setup(repo => repo.Get(It.IsAny<Expression<Func<Account, bool>>>(), false))
+            workflowWithMocks.MockAccountRepo.Setup(repo => repo.Get(It.IsAny<Expression<Func<Account, bool>>>(), false,false))
                 .Returns(new List<Account>());
 
             workflowWithMocks.Workflow.CreateRequest(accessRequest);

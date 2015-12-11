@@ -124,7 +124,7 @@ namespace Nato.Cms.App.Web.Tests
         public void EndElapsedCollaborations_HasMethod_DoesNotThrowAnyExceptions()
         {
             MockDocumentCollaborationRepository.Setup(
-                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>()))
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
                 .Throws(new ApplicationException());
 
             var controller = GetMockedCollaborationsController(MockDocumentCollaborationRepository.Object);

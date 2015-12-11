@@ -109,11 +109,11 @@ namespace Nato.Cms.Models.Domain.Tests
             unitOfWorkMock.Setup(unitOfWork => unitOfWork.GetRepository<DocumentCollaboration>())
                 .Returns(MockDocumentCollaborationRepository.Object);
 
-            unitOfWorkMock.Setup(repo => repo.GetRepository<User>().Get(It.IsAny<Expression<Func<User, bool>>>(), false))
+            unitOfWorkMock.Setup(repo => repo.GetRepository<User>().Get(It.IsAny<Expression<Func<User, bool>>>(), false,false))
                 .Returns(new List<User> { new User(8) { SuperUser = true } });
 
             unitOfWorkMock.Setup(
-                repo => repo.GetRepository<Account>().Get(It.IsAny<Expression<Func<Account, bool>>>(), false))
+                repo => repo.GetRepository<Account>().Get(It.IsAny<Expression<Func<Account, bool>>>(), false,false))
                 .Returns(new List<Account>
                 {
                     new Account() {Group = new CapabilityTeam("Test CT"), User = new User(8) {SuperUser = true}}
