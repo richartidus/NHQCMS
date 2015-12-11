@@ -1,5 +1,5 @@
 using System.ComponentModel;
-using Nato.Cms.App.Web.Models.Documents.Enums;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
