@@ -8,11 +8,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Enums
         /// <summary>
         /// A word document.
         /// </summary>
+        [ShowOnNewWorkingInformationPaper]
         Document,
 
         /// <summary>
         /// A spreadsheet document.
         /// </summary>
+        [ShowOnNewWorkingInformationPaper]
         Spreadsheet,
 
         /// <summary>

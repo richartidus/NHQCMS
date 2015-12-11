@@ -78,7 +78,13 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// The type of template to use.
         /// </summary>
+        [DisplayName("Template Type")]
         public TemplateType? TemplateType { get; set; }
+
+        /// <summary>
+        /// List of template types to show in the view.
+        /// </summary>
+        public SelectList TemplateTypes { get; set; }
 
         /// <summary>
         /// Constructor

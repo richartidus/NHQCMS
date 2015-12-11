@@ -61,6 +61,7 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DocumentService\Enums\ShowOnNewWorkingInformationPaperAttribute.cs" />
     <Compile Include="DocumentService\Enums\TemplateType.cs" />
     <Compile Include="DocumentService\Extensions\ImageExtensions.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\MetadataSyncFactory.cs" />

@@ -60,7 +60,7 @@
     <div class="form-group">
         @Html.LabelFor(model => model.TemplateType, new { @class = "col-sm-5 control-label" })
         <div class="col-sm-7">
-            @Html.EnumDropDownListFor(model => model.TemplateType, new{ @class = "form-control" })
+            @Html.DropDownListFor(model => model.TemplateType, Model.TemplateTypes, string.Empty, new{ @class = "form-control" })
             @Html.ValidationMessageFor(model => model.TemplateType)
         </div>
     </div>
