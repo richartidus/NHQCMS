@@ -16,7 +16,9 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Base class from which document search controllers can inherit from
     /// </summary>
-    public abstract class SearchControllerBase<TViewModel,TSearchHit,TDocument> : CmsController where TViewModel: SearchViewModelBase<TSearchHit>, new () where TDocument: Document
+    public abstract class SearchControllerBase<TViewModel, TSearchHit, TDocument> : CmsController
+        where TViewModel : SearchViewModelBase<TSearchHit>, new()
+        where TDocument : Document
     {
         /// <summary>
         /// Group the document search is being initiated for
@@ -37,7 +39,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Name of the partial view that will display the results
         /// </summary>
         protected abstract string ResultsParialViewName { get; }
-      
+
         protected SearchControllerBase(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
 
@@ -51,14 +53,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// 
         /// </summary>
         /// <returns></returns>
-       [GroupSideBar("groupId")]
-        public  ActionResult Search(int groupId)
+        [GroupSideBar("groupId")]
+        public ActionResult Search(int groupId)
         {
             PermissionCheck(groupId);
-            
+
             SetGroup(groupId);
             BuildViewModel();
-            return View(MainSearchViewName,ViewModel);
+            return View(MainSearchViewName, ViewModel);
         }
 
         /// <summary>
@@ -76,10 +78,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private void BuildViewModel()
         {
-            ViewModel = new TViewModel {GroupId = Group.Id, GroupName = Group.Name};
+            ViewModel = new TViewModel { GroupId = Group.Id, GroupName = Group.Name, Results = new List<TSearchHit>() };
             PopulateSearchViewModelSelectLists();
             PopulateConcreteViewModelSpecificProperties();
-            PopulateResultsWithAllDocuments();
         }
 
         /// <summary>
@@ -87,23 +88,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         protected abstract void PopulateConcreteViewModelSpecificProperties();
 
-        private void PopulateResultsWithAllDocuments()
-        {
-            var papers = GetRepository<TDocument>().GetPublished<TDocument>(Group);
-
-            papers = SortResults(papers);
-            
-            var result = papers.Select(ConvertToSearchHitViewModel);     
-            ViewModel.Results = result;
-        }
+        /// <summary>
+        /// Opportunity for child classes to provide a list of properties of the document it wants to eager load
+        /// </summary>
+        /// <returns>Comma delimited list of properties to eager load</returns>
+        protected abstract string GetDocumentPropertiesToEagerLoad();
 
         /// <summary>
         /// Convert the domain model returned in search to the view model for displaying
         /// </summary>
         /// <param name="documents"></param>
         /// <returns></returns>
+        /// <remarks>Return string.empty if you don't wish to include any properties</remarks>
         protected abstract TSearchHit ConvertToSearchHitViewModel(TDocument document);
-      
+
 
         /// <summary>
         /// Populates the select lists common to all search view models
@@ -138,26 +136,37 @@ namespace Nato.Cms.App.Web.Controllers
         /// 
         /// </summary>
         /// <returns></returns>
-        public PartialViewResult GetResults(TViewModel criteria)
+        public JsonResult GetResults(TViewModel criteria)
         {
             PermissionCheck(criteria.GroupId);
 
             ViewModel = criteria;
             SetGroup(criteria.GroupId);
-            
+
             var specification = BuildSearchSpecificationFromViewModel();
 
-            var documents = GetRepository<TDocument>().GetPublished<TDocument>(Group,specification);
-            
-            documents = SortResults(documents);
+            var retrievedDocuments = default(IEnumerable<TDocument>);
 
-            var results = documents.Select(ConvertToSearchHitViewModel);
+            var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
+            if (propertiesToEagerLoad == string.Empty)
+            {
+                retrievedDocuments = GetRepository<TDocument>().GetPublished<TDocument>(Group, specification,noTracking:true);
+            }
+            else
+            {
+                retrievedDocuments = GetRepository<TDocument>()
+                    .GetPublished<TDocument>(Group, specification,propertiesToEagerLoad,true);
+            }
 
-            return PartialView(ResultsParialViewName, results);
+            retrievedDocuments = SortResults(retrievedDocuments);
+
+            var results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
+
+            return Json(results);
         }
 
         /// <summary>
-        /// Opportunity for the base class to sort the results retrieved before sending 
+        /// Opportunity for the base class to sort the results retrieved before sending
         /// </summary>
         /// <param name="results"></param>
         protected abstract IEnumerable<TDocument> SortResults(IEnumerable<TDocument> results);
@@ -167,7 +176,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Builds the specification from the view model 
         /// </summary>
         /// <returns></returns>
-        protected  SpecificationBuilder<TDocument> BuildSearchSpecificationFromViewModel()
+        protected SpecificationBuilder<TDocument> BuildSearchSpecificationFromViewModel()
         {
             var specificationBuilder = new SpecificationBuilder<TDocument>();
 
@@ -189,7 +198,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             if (ViewModel.MeetingId != null)
             {
-                specificationBuilder.AddAnd(p => p.Revisions.FirstOrDefault(r => r.RevisionNumber==0).Meeting.Id ==ViewModel.MeetingId);
+                specificationBuilder.AddAnd(p => p.Revisions.FirstOrDefault(r => r.RevisionNumber == 0).Meeting.Id == ViewModel.MeetingId);
             }
             if (ViewModel.OriginatorId != null)
             {
@@ -198,6 +207,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         protected abstract void AddConcreteSpecificationsToBuilder(SpecificationBuilder<TDocument> specificationBuilder);
-       
+
     }
 }
