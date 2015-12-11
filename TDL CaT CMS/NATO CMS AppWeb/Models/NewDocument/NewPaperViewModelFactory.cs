@@ -1,5 +1,7 @@
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 
@@ -38,7 +40,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
             var viewModel = BuildPaperViewModel();
             viewModel.DocumentNumberPrefix = GetDocumentnumberPrefix();
-
+            viewModel.TemplateTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<TemplateType>(typeof(ShowOnNewPartialAttribute));
             return viewModel;
         }
 

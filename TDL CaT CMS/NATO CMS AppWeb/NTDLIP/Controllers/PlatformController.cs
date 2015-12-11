@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Filters;
@@ -19,6 +21,7 @@ using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.App.Web.Models;
 using System.Web.SessionState;
+using CsvHelper;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
@@ -63,7 +66,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 new PlatformDisplayTableViewModel
                 {
                     PlatformId = p.Id,
-                    Nation = p.Owner != null ? p.Owner.Name : "",
+                    Nation = GetNationName(p),
                     Platform = p.Name,
                     Service = p.Service != null ? p.Service.Name : "",
                     Version = p.Version ?? "",
@@ -73,6 +76,23 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
 
+        private string GetNationName(Platform platform)
+        {
+            var name = default(string);
+            if (platform.Owner != null)
+            {
+                if (DocumentOwnerIsNtdlipNATO(platform.Owner))
+                {
+                    name = "NATO";
+                }
+                else
+                {
+                    name = platform.Owner.Name;
+                }
+            }
+
+            return name;
+        }
 
         /// <summary>
         /// Post the details of the platform
@@ -427,7 +447,15 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var viewModel = NewPlatformDetailsViewModel();
             var user = GetCurrentUser();
             var nation = user.CmsUser.GetParticipatingEntity();
-            viewModel.Nation = nation.Name;
+
+            if(DocumentOwnerIsNtdlipNATO(nation))
+            {
+                viewModel.Nation = "NATO";
+            }
+            else
+            {
+                viewModel.Nation = nation.Name;
+            }
             viewModel.NationID = nation.Id;
             viewModel.DataLinks = new List<DataLinkViewModel>();
             return View("../../NTDLIP/Views/Platform/Add", viewModel);
@@ -624,7 +652,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Returns action 
+        /// Returns action
         /// </summary>
         /// <param name="model"></param>
         /// <param name="groupId"></param>
@@ -633,16 +661,134 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [ValidateAntiForgeryToken]
         [RequireTdlCatPermission(Permission.NtdlipViewExport)]
         [TdlCatGroupSideBar()]
-        public ActionResult Index(SearchBarViewModel model, int groupId)
+        public ActionResult Index(SearchBarViewModel model)
+        {
+            var actionResult = default(ActionResult);
+
+            if (model.Submit == "Search")
+            {
+                actionResult = ReturnSearchAction(model);
+            }
+            else
+            {
+                actionResult = ReturnCsvExport(model);
+            }
+
+            return actionResult;
+        }
+
+        /// <summary>
+        /// Prepares the action result to be a view with the platforms returned by the search criteria
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        private ActionResult ReturnSearchAction(SearchBarViewModel model)
         {
             MainViewModel mainModel = CreateMainViewModel(model);
-
-
             var platforms = PlatformsMatchingSearchCriteria(model);
-
             mainModel.TableModels = ConvertDomainModelsToIndexViewModels(platforms);
 
             return View("../../NTDLIP/Views/Platform/Index", mainModel);
+        }
+
+        /// <summary>
+        /// Prepates the action result to be a csv with the platforms returned by the search criteria
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        private ActionResult ReturnCsvExport(SearchBarViewModel model)
+        {
+            var platforms = PlatformsMatchingSearchCriteria(model);
+
+            return GetCsvFileResultForPlatforms(platforms);
+        }
+
+        /// <summary>
+        /// Prepares the controllers response for returning a csv file of the provided platforms
+        /// </summary>
+        /// <param name="platforms"></param>
+        /// <returns></returns>
+        private FileContentResult GetCsvFileResultForPlatforms(IEnumerable<Platform> platforms)
+        {
+            var filedata = GetPlatformCsvByteData(platforms);
+            AppendContentDispositionToHttpResponse();
+            const string contentType = "text/csv";
+            return File(filedata, contentType); ;
+        }
+
+        /// <summary>
+        /// Returns a CSV of provided platforms as byte data
+        /// </summary>
+        /// <param name="platforms"></param>
+        /// <returns></returns>
+        private byte[] GetPlatformCsvByteData(IEnumerable<Platform> platforms)
+        {
+            using (var stream = new MemoryStream())
+            {
+                WritePlatformCsvToStream(platforms, stream);
+                var filedata = stream.ToArray();
+
+                return filedata;
+            }
+        }
+
+        /// <summary>
+        /// Writes the platforms to the provided stream
+        /// </summary>
+        /// <param name="platforms">Platforms to write to CSV</param>
+        /// <param name="stream">Stream to write CSV to</param>
+        private static void WritePlatformCsvToStream(IEnumerable<Platform> platforms, Stream stream)
+        {
+            using (var writer = new StreamWriter(stream))
+            {
+                var csv = new CsvWriter(writer);
+
+                var requiredPlatformData = new List<object>();
+                var index = 1;
+                foreach (var platform in platforms.OrderBy(platform => platform.Owner.Name))
+                {
+                    foreach (var dataLinkImplementationDetail in platform.DataLinks)
+                    {
+                        var datalinkCsv = new
+                        {
+                            PlatformNumber = index,
+                            Nation = platform.Owner.Name,
+                            Service = platform.Service.Name,
+                            Platform = platform.Name,
+                            Version = platform.Version,
+                            RetirementYear =
+                                platform.RetirementDate != null ? platform.RetirementDate.Value.Year.ToString() : "",
+                            SourceReleaseYear = platform.SourceReleaseDate.Year,
+                            Comment = platform.Comment,
+                            DataLink = dataLinkImplementationDetail.DataLink.Name,
+                            Priority = dataLinkImplementationDetail.DataLinkImplementationPriority.Name,
+                            StartYear = dataLinkImplementationDetail.StartDate.Year,
+                            EndYear = dataLinkImplementationDetail.EndDate.Year,
+                        };
+
+                        requiredPlatformData.Add(datalinkCsv);
+                    }
+                    index++;
+                }
+                csv.WriteRecords(requiredPlatformData);
+            }
+        }
+
+        /// <summary>
+        /// Appends the content disposition of the CSV file to the http response
+        /// </summary>
+        private void AppendContentDispositionToHttpResponse()
+        {
+            var timeStamp = DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
+            string filename = string.Format("{0} NTDLIP Data Export.csv", timeStamp);
+
+            var contentDisposition = new System.Net.Mime.ContentDisposition
+            {
+                FileName = filename,
+                Inline = true,
+            };
+
+            Response.AppendHeader("Content-Disposition", contentDisposition.ToString());
         }
 
 
@@ -705,7 +851,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 ID = platform.Id,
                 Name = platform.Name,
                 NationID = platform.Owner.Id,
-                Nation = platform.Owner.Name,
+                Nation = GetNationName(platform),
                 Version = platform.Version,
                 Service = platform.Service.Name,
                 ServiceID = platform.ServiceId,
@@ -832,12 +978,35 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return platforms;
         }
 
+        /// <summary>
+        /// Add nation parameters within the search query. If the user has selected 'NATO', allow multiple ids of the NATO document owners.
+        /// </summary>
+        /// <param name="nationId">Id of the nation that has been selected as a search criteria</param>
+        /// <param name="builder">The builder being used to construct the query.</param>
+        private void AddNationCriteria(int nationId, SpecificationBuilder<Platform> builder)
+        {
+            if (nationId == 0) //If the user has selected NATO
+            {
+                var repo = GetRepository<DocumentOwner>();
+                var dataLinkSupportStaff = repo.GetDataLinkSupportStaffOwner();
+                var actOwner = repo.GetACTStaffOwner();
+                var acoOwner = repo.GetACOStaffOwner();
+                builder.AddAnd(m => m.Owner.Id == dataLinkSupportStaff.Id ||
+                    m.Owner.Id == acoOwner.Id ||
+                    m.Owner.Id == actOwner.Id);
+            }
+            else
+            {
+                builder.AddAnd(p => p.Owner.Id == nationId);
+            }
+        }
+
         private Specification<Platform> BuildSearchCriteria(SearchBarViewModel model)
         {
             var searchCriteriaBuilder = new SpecificationBuilder<Platform>();
             if (model.NationId != null)
             {
-                searchCriteriaBuilder.AddAnd(p => p.Owner.Id == model.NationId);
+                AddNationCriteria(model.NationId.Value, searchCriteriaBuilder);
             }
             if (model.SearchText != null)
             {
@@ -907,8 +1076,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         private void AddSelectListDataToSearchModel(SearchBarViewModel searchModel)
         {
 
-            var nations = GetRepository<Nation>().Get().OrderBy(n => n.Name);
-            searchModel.Nations = new SelectList(nations, "Id", "Name");
+            var nations = GetRepository<Nation>().Get();
+            var selectListItems = new List<SelectListItem>();
+            foreach (var nation in nations)
+            {
+                selectListItems.Add(new SelectListItem() { Text = nation.Name, Value = nation.Id.ToString() });
+            }
+            var selectListItem = new SelectListItem() { Value = "0", Text = "NATO" };
+            selectListItems.Add(selectListItem);
+            searchModel.Nations = new SelectList(selectListItems.OrderBy(n => n.Text), "Value", "Text");
+
 
             var datalinks = GetRepository<DataLink>().Get().OrderBy(dl => dl.Name);
             searchModel.DataLinks = new SelectList(datalinks, "Id", "Name");
@@ -1017,5 +1194,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return platformViewModel;
         }
 
+        /// <summary>
+        /// Return a boolean value as to whether a Document owner is NATO
+        /// </summary>
+        /// <param name="platform">Document Owner to determine whether is NATO</param>
+        /// <returns>boolean value as to whether a Document Owner is NATO</returns>
+        public bool DocumentOwnerIsNtdlipNATO(DocumentOwner documentOwner)
+        {
+            var user = GetCurrentUser().CmsUser;
+            var natoDocumentOwners = GetRepository<DocumentOwner>().GetNTDLIPNatoDocumentOwners();
+            return natoDocumentOwners.Any(m => m.Id == documentOwner.Id);
+        }
     }
 }

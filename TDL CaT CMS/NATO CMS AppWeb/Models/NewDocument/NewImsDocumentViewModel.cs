@@ -92,5 +92,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// Select list of IMS header logos. Used during AC/322 generation.
         /// </summary>
         public SelectList ImsHeaderLogos { get; set; }
+
+        /// <summary>
+        /// The Source group of the document
+        /// </summary>
+        public int SourceSubstructureId { get; set; }
     }
 }

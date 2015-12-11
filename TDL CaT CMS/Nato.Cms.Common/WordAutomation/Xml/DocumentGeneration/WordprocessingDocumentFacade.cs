@@ -220,7 +220,11 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         {
             MainDocumentPart mainDocumentPart = m_wordMldocument.MainDocumentPart;
             var sectProperties = new SectionProperties();
-            sectProperties.Append(new PageSize() { Width = width, Height = height, Orient = PageOrientationValues.Landscape });
+            if (orientation == PageOrientationValues.Landscape)
+                sectProperties.Append(new PageSize() { Width = width, Height = height, Orient = PageOrientationValues.Landscape });
+            else
+                sectProperties.Append(new PageSize() { Width = height, Height = width, Orient = PageOrientationValues.Portrait });
+
             mainDocumentPart.Document.Body.Append(sectProperties);
         }
 

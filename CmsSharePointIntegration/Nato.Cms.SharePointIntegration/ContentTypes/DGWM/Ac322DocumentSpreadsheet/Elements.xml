@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+  <!-- Parent ContentType: AC322 Document (Nato.Cms.SharePointIntegration\Ac322Document) (0x0101002CB337AF6B7D4E628A727A3A36DB9ABD00809CAAD1C4E947A88A59371081FE1876) -->
+  <ContentType ID="0x0101002CB337AF6B7D4E628A727A3A36DB9ABD00809CAAD1C4E947A88A59371081FE187600A995CE11F1FC4E5BB1B4CCB15F926CBA"
+               Name="AC322 Document (Spreadsheet)"
+               Group="NATO CMS Types - DGWM"
+               Description="Represents a revision of an AC/322 document (Spreadsheet) within the NATO CMS application."
+               Inherits="TRUE"
+               Version="0"
+               ReadOnly="TRUE">
+    <DocumentTemplate TargetName="~site/OfficeDocuments/Templates/Spreadsheet.xlsx" />
+  </ContentType>
+</Elements>

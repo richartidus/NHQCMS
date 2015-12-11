@@ -7,6 +7,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
@@ -19,11 +20,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     /// </summary>
     public class NewAc322DocumentViewModelFactory : NewDocumentViewModelFactoryBase<NewAc322DocumentViewModel>
     {
-
-        /// <summary>
-        /// The group that the document is being generated from
-        /// </summary>
-        public Group SourceGroup { get; set; }
 
         /// <summary>
         /// Service for accessing IMS header logos.
@@ -60,10 +56,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void SetupViewModel()
         {
             var documentViewFactory = new NewImsDocumentViewModelFactoryBase<NewAc322DocumentViewModel>(m_unitOfWork,
-                m_currentUser);
+                m_currentUser) { SourceGroup = SourceGroup };
 
             var viewModel = documentViewFactory.Build();
-            viewModel.SourceSubstructureId = SourceGroup.Id;
 
             m_viewModelBeingBuilt = viewModel;
         }
@@ -77,6 +72,16 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             PopulateCommunities();
             PopulateTargetSubstructures();
             PopulateImsHeaderLogos();
+            PopulateTemplateTypes();
+        }
+
+        /// <summary>
+        /// Populates the possible template types that can be generated.
+        /// </summary>
+        private void PopulateTemplateTypes()
+        {
+            m_viewModelBeingBuilt.TemplateTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<TemplateType>(
+                typeof (ShowOnNewPartialAttribute));
         }
 
         /// <summary>

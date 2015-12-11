@@ -1,3 +1,4 @@
+using System;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Data;
@@ -71,6 +72,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
                 case "Information Paper":
                     result = NewPaper("_NewInformationPaperPartial", GetRepository<PaperDocumentType>().GetInformationPaperType());
                     break;
+                case "Presentation":
+                    result = NewPaper("_NewPresentationPartial", GetRepository<PaperDocumentType>().GetPresentationType());
+                    break;
                 case "Change Proposal":
                     result = NewChangeProposal();
                     break;
@@ -92,6 +96,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
                 case "MCM":
                     result = NewExternalImsDocument(NewExternalImsDocumentType.MCM);
                     break;
+                default:
+                    throw new NotImplementedException(
+                        string.Format("Document type '{0}' is not implemented.", documentType.Name));
             }
 
             return result;
@@ -118,12 +125,11 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         private NewNhqc3sDocumentViewModel GetNewNhqc3sDocumentViewModel()
         {
             var viewModelFactory = new NewNhqc3sDocumentViewModelFactory(m_unitOfWork,
-               m_currentUser);
+                m_currentUser) { SourceGroup = m_Group };
 
             return viewModelFactory.Build();
         }
 
-        
         /// <summary>
         /// Creates a view configuration for creating a new IMS document of one of the following types: IMSWM,IMSM or MCM
         /// </summary>
@@ -146,7 +152,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         private NewExternalImsDocumentViewModel GetExternalImsDocumentViewModel(NewExternalImsDocumentType newDocumentType)
         {
             var viewModelFactory = new NewImsDocumentViewModelFactoryBase<NewExternalImsDocumentViewModel>(m_unitOfWork,
-                m_currentUser);
+                m_currentUser) { SourceGroup = m_Group };
+
 
             var viewModel = viewModelFactory.Build();
             viewModel.NewDocumentType = newDocumentType;
@@ -176,7 +183,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         private NewImsDocumentViewModel GetNewImsDocumentViewModel()
         {
             var viewModelFactory = new NewImsDocumentViewModelFactoryBase<NewImsDocumentViewModel>(m_unitOfWork,
-                m_currentUser);
+                m_currentUser) { SourceGroup = m_Group };
+
 
             return viewModelFactory.Build();
         }

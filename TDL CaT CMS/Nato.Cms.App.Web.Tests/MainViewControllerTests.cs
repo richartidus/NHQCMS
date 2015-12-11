@@ -19,9 +19,9 @@ namespace Nato.Cms.App.Web.Tests
         {
             var facade = MockPermissionObjectsHelper.GetMockUnitOfWork();
             var controller = new PlatformController(MockObject.Get<ILogger>(), facade.Object, MockPermissionObjectsHelper.GetMockMembershipService().Object, MockObject.Get<IProfileService>());
-            var result = controller.Index(new SearchBarViewModel(), 3);
+            var result = controller.Index(new SearchBarViewModel() { Submit = "Search" });
 
-            Assert.IsInstanceOfType(result,typeof(ActionResult));
+            Assert.IsInstanceOfType(result, typeof(ActionResult));
         }
 
         [TestMethod]
@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var controller = new PlatformController(MockObject.Get<ILogger>(), unitOfWorkMock.Object, MockPermissionObjectsHelper.GetMockMembershipService().Object, MockObject.Get<IProfileService>());
 
-            var result = controller.Index(new SearchBarViewModel(), 3) as ViewResult;
+            var result = controller.Index(new SearchBarViewModel() { Submit = "Search" }) as ViewResult;
 
             Assert.IsNotNull(result);
 
@@ -43,14 +43,14 @@ namespace Nato.Cms.App.Web.Tests
 
             var nations = model.SearchModel.Nations;
 
-            Assert.AreEqual(1,nations.Count());
+            Assert.AreEqual(2, nations.Count());
 
             var datalinks = model.SearchModel.DataLinks;
 
-            Assert.AreEqual(1,datalinks.Count());
+            Assert.AreEqual(1, datalinks.Count());
         }
 
-        
+
         [TestMethod]
         public void SearchReturnsCorrectValuesFromReleaseToFilter()
         {
@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Tests
             facade.RegisterMockRepository(UnitOfWorkMocker.MockPlatformSetup().Object);
             facade.RegisterMockRepository(UnitOfWorkMocker.MockServiceSetup().Object);
             facade.RegisterMockRepository(UnitOfWorkMocker.MockRoleSetup().Object);
-            
+
 
             var searchModel = new SearchBarViewModel()
             {
@@ -69,12 +69,13 @@ namespace Nato.Cms.App.Web.Tests
                 SourceReleaseFrom = null,
                 DataLinkServiceFrom = null,
                 SourceReleaseTo = DateTime.Parse("2009/01/01"),
-                DataLinkServiceTo = null
+                DataLinkServiceTo = null,
+                Submit = "Search"
             };
 
             var controller = new PlatformController(MockObject.Get<ILogger>(), facade.Object, MockPermissionObjectsHelper.GetMockMembershipService().Object, MockObject.Get<IProfileService>());
 
-            var results = controller.Index(searchModel, 3) as ViewResult;
+            var results = controller.Index(searchModel) as ViewResult;
 
             Assert.IsNotNull(results);
 
@@ -101,12 +102,13 @@ namespace Nato.Cms.App.Web.Tests
                 SourceReleaseFrom = null,
                 DataLinkServiceFrom = null,
                 SourceReleaseTo = null,
-                DataLinkServiceTo = null
+                DataLinkServiceTo = null,
+                Submit = "Search"
             };
 
             var controller = new PlatformController(MockObject.Get<ILogger>(), facade.Object, MockPermissionObjectsHelper.GetMockMembershipService().Object, MockObject.Get<IProfileService>());
 
-            var results = controller.Index(searchModel, 3) as ViewResult;
+            var results = controller.Index(searchModel) as ViewResult;
 
             Assert.IsNotNull(results);
 

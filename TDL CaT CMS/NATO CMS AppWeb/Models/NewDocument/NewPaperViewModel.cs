@@ -1,4 +1,6 @@
 using System.ComponentModel;
+using System.Web.Mvc;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
@@ -12,6 +14,5 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         [DisplayName("Document Number")]
         public string DocumentNumberPrefix { get; set; }
-
     }
 }

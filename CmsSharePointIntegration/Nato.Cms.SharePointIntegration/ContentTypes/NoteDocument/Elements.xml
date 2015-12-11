@@ -2,6 +2,6 @@
 <Elements xmlns="http://schemas.microsoft.com/sharepoint/">
   <!-- Parent ContentType: Document Revision (Nato.Cms.SharePointIntegration\DocumentRevision) (0x010100A4227B11226946D3AE103A1282F39DF3) -->
   <ContentType ID="0x010100A4227B11226946D3AE103A1282F39DF30097BA8DFDF7E14BE4B87E7BFE01888217" Name="Note Document" Group="NATO CMS Types" Description="A Note within the NATO CMS application." Inherits="TRUE" Version="0" ReadOnly="TRUE">
-    <FieldRefs></FieldRefs>
+    <DocumentTemplate TargetName="~site/OfficeDocuments/Templates/Note.docx" />
   </ContentType>
 </Elements>

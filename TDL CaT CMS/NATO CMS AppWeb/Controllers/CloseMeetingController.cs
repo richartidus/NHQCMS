@@ -436,7 +436,7 @@ namespace Nato.Cms.App.Web.Controllers
             var result = true;
             var reportActions = GetRepository<ReportAction>()
                 .Get(r => r.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id == id)
-                .Select(a => a.IsDeleted);
+                .Select(a => a.Status == "Revisited" || a.Status == "Discussed");
             if (reportActions.Contains(false))
             {
                 result = false;

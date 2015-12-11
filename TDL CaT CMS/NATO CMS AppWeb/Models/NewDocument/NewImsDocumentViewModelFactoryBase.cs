@@ -1,7 +1,9 @@
 using System;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 
@@ -16,6 +18,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// Ims document view model that is currently being built
         /// </summary>
         private T m_viewModelBeingBuilt;
+
+        /// <summary>
+        /// Group that is the source of the document
+        /// </summary>
+        public Group SourceGroup { get; set; }
 
         /// <summary>
         /// Factory that builds a new Ims document view model
@@ -35,6 +42,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
             SetupViewModel();
             PopulateViewModelSelectLists();
+
+            m_viewModelBeingBuilt.SourceSubstructureId = SourceGroup.Id;
 
             return m_viewModelBeingBuilt;
         }
@@ -58,6 +67,13 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
             PopulateValidYears();
             PopulateAvailableActionOfficers();
+            PopulateTemplateTypes();
+        }
+
+        private void PopulateTemplateTypes()
+        {
+            m_viewModelBeingBuilt.TemplateTypes =
+                WebEnumHelper.GetSelectListWithOnlyAttributes<TemplateType>(typeof (ShowOnNewPartialAttribute));
         }
 
         /// <summary>
