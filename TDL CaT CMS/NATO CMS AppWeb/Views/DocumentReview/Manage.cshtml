@@ -69,33 +69,39 @@
 @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
 {
     @Html.ActionLink("Change Order", "EditReviewLines", "DocumentReview", new { id = Model.WorkFlowId }, new { @class = "btn btn-primary" })
+      
+    if(!Model.ReviewLines.Last().IsCurrentReviewLine)
+    {
+    <button type="button" id="addContributerBtn" data-toggle="mode" data-target="#addContributer" class="btn btn-primary">Add Contributer</button>
+    }
+    
     <button type="button" class="btn btn-success" data-toggle="modal" data-target="#myModal">Review</button>
-}
+            }
 
 
-<div id="myModal" class="modal fade" role="dialog">
-    <div class="modal-dialog">
+        <div id="myModal" class="modal fade" role="dialog">
+            <div class="modal-dialog">
 
-        <!-- Modal content-->
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
-                <h4 class="modal-title">Submit Review Decision</h4>
-            </div>
-            <div class="modal-body">
-                <div class="form-horizontal">
-                    <div class="form-group">
+                <!-- Modal content-->
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        <h4 class="modal-title">Submit Review Decision</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-horizontal">
+                            <div class="form-group">
 
-                        <label for="reviewChoice" class="control-label col-sm-4">Review Decision:</label>
-                        <div class="col-sm-8">
-                            @{
+                                <label for="reviewChoice" class="control-label col-sm-4">Review Decision:</label>
+                                <div class="col-sm-8">
+                                    @{
                                 var dropDownListOptions = new List<DgwmWorkflowReviewLineState>();
-                                  
+
                                 if (Model.State != DgwmWorkflowState.iHubPublishing)
                                 {
                                     dropDownListOptions.Add(DgwmWorkflowReviewLineState.Approved);
                                 }
-                            
+
                                 if (Model.State == DgwmWorkflowState.iHubPublishing)
                                 {
                                     dropDownListOptions.Add(DgwmWorkflowReviewLineState.Published);
@@ -105,33 +111,33 @@
                                 {
                                     dropDownListOptions.Add(DgwmWorkflowReviewLineState.Rejected);
                                 }
-                            }
+                                    }
 
-                            @Html.DropDownList("ReviewChoice", new SelectList(dropDownListOptions), new { @class = "form-control", @id = "reviewChoice" })
+                                    @Html.DropDownList("ReviewChoice", new SelectList(dropDownListOptions), new { @class = "form-control", @id = "reviewChoice" })
+                                </div>
+                            </div>
+
+                            <div class="form-group" id="rejectedPanel" hidden>
+                                <label for="rejectReviewers" class="control-label col-sm-4">Select Reviewer:</label>
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(m => Model.ReturnReviewers, Model.ReturnReviewers, null, new { @class = "form-control", @id = "rejectionReviewers" })
+                                </div>
+                            </div>
+                            <label for="comment" class="control-label">
+                                @Html.DisplayNameFor(model => model.Comment):
+                            </label>
+                            @Html.TextAreaFor(model => model.Comment, new { @class = "commentInput", autofocus = "" })
+
                         </div>
                     </div>
-
-                    <div class="form-group" id="rejectedPanel" hidden>
-                        <label for="rejectReviewers" class="control-label col-sm-4">Select Reviewer:</label>
-                        <div class="col-sm-8">
-                            @Html.DropDownListFor(m => Model.ReturnReviewers, Model.ReturnReviewers, null, new { @class = "form-control", @id = "rejectionReviewers" })
-                        </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button id="SubmitReviewDecision" type="button" data-dismiss="modal" class="btn btn-primary">Save</button>
                     </div>
-                    <label for="comment" class="control-label">
-                        @Html.DisplayNameFor(model => model.Comment):
-                    </label>
-                    @Html.TextAreaFor(model => model.Comment, new { @class = "commentInput", autofocus = "" })
-
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                <button id="SubmitReviewDecision" type="button" data-dismiss="modal" class="btn btn-primary">Save</button>
+
             </div>
         </div>
-
-    </div>
-</div>
 
 </div>
 <div class="modal fade" id="addComment">
@@ -151,7 +157,24 @@
         </div><!-- /.modal-content -->
     </div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
-</div>
+
+<div class="modal fade" id="addContributer">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Add Contributer</h4>
+            </div>
+            <div class="modal-body" id="addContributerBody">
+                <!-- populated via Ajax  -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" id="submitContributer" class="btn btn-primary">Add</button>
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
 <script>
 
     (function () {
@@ -159,6 +182,20 @@
         $('#submitComment').on("click", function () {
             $('#commentForm').submit();
         });
+
+        $('#submitContributer').on("click", function()
+        {
+            event.preventDefault();
+            var form = $('#addContributerForm');
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("AddContributer", "DocumentReview")',
+                data: form.serialize(),
+                success: function () {
+                    document.location.reload(true);
+                }
+            });
+        })
 
         $("#reviewChoice").on('change', function () {
             var selectedVal = $(this).val();
@@ -209,6 +246,28 @@
                     $('#addComment').modal('show');
                 }
             })
+        });
+
+
+        $('#addContributerBtn').on("click", function (event) {
+            event.preventDefault();
+            var form = $('#manageWorkflowForm');
+            var token = $('input[name="__RequestVerificationToken"]', form).val();
+
+            var data = {
+                __RequestVerificationToken: token,
+                workflowId: '@Model.WorkFlowId'
+            };
+
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("GetAddContributerPartialView", "DocumentReview")',
+                data: data,
+                success: function (response) {
+                    $('#addContributerBody').html(response);
+                    $('#addContributer').modal('show');
+                }
+            });
         });
 
         $('#addComment').on('hidden.bs.modal', function () {

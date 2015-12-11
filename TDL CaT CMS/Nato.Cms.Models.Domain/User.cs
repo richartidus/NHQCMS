@@ -417,6 +417,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// The <see cref="Phone"/> property formatted with the + symbol at the start.
+        /// </summary>
+        public string FormattedPhone
+        {
+            get { return string.Format("+{0}", Phone); }
+        }
+
+        /// <summary>
         /// The users NSN/DSN number.
         /// </summary>
         public string NsnDsn
