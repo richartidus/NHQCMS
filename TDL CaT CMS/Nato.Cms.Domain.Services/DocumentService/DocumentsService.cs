@@ -86,7 +86,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var targetContentType = WorkingPaperContentType.CONTENT_TYPE_ID;
             if (newDocumentDetails.TemplateType == TemplateType.Spreadsheet)
             {
-                targetContentType = WorkingPaperSpreadsheetContentType.CONTENT_TYPE_ID;
+                targetContentType = InformationPaperContentType.CONTENT_TYPE_ID;
             }
 
             return GenerateNewPaper(informationPaperType, newDocumentDetails, sharePointContext, targetContentType);
@@ -632,18 +632,25 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var ac322Document = GenerateNewAc322Document(details);
 
             var revision = ac322Document.GetUnpublishedRevision();
-            var fileType = GetRepository<FileType>().GetDocx();
+            var fileType = GetFileTypeForTemplateType(details.TemplateType);
 
             var file = new File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
             revision.AttachFile(file);
 
-            var paperCreator = new Ac322DocumentCreator(sharePointContext, details, revision, m_imsHeaderLogoService);
-            var result = new GenerateDocumentResult(file, paperCreator.GenerateStream());
+            var paperCreator = default(TemplateCreatorBase);
+            if (details.TemplateType == null || details.TemplateType == TemplateType.Document)
+            {
+                paperCreator = new Ac322DocumentCreator(sharePointContext, Ac322ContentType.CONTENT_TYPE_ID, details, revision, m_imsHeaderLogoService);
+            }
+            else if (details.TemplateType == TemplateType.Spreadsheet)
+            {
+                paperCreator = new SpreadsheetCreator(sharePointContext, Ac322SpreadsheetContentType.CONTENT_TYPE_ID, revision);
+            }
 
             GetRepository<Ac322Document>().Save(ac322Document);
 
             var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
-            sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateStream(), GetRepository<FileType>().GetDocx());
+            sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateStream(), fileType);
 
             return ac322Document;
         }
@@ -864,7 +871,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 }
                 else
                 {
-                    paperCreator = new Ac322DocumentCreator(sharePointContext, details,revision, m_imsHeaderLogoService);
+                    paperCreator = new Ac322DocumentCreator(sharePointContext, Ac322ContentType.CONTENT_TYPE_ID, details,revision, m_imsHeaderLogoService);
                 }
                 var result = new GenerateDocumentResult(file, paperCreator.GenerateStream());
                 repo.Save(ac322Document);

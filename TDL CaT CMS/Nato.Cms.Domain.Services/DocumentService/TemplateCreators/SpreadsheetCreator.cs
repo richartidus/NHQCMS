@@ -54,7 +54,20 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
                 header.Text = string.Format("&C&\"Arial,Bold\"&12{0}\n{1}", m_unpublishedRevision.Classification.Name.ToUpper(), GetReleasability());
 
                 var footer = headerFooter.GetFirstChild<OddFooter>();
-                footer.Text = string.Format("&C&\"Arial,Regular\"&12Page &P of &N\n{0}", m_unpublishedRevision.Classification.Name.ToUpper());
+                var asAc322Document = m_unpublishedRevision.Document as Ac322Document;
+                if (asAc322Document == null)
+                {
+                    footer.Text = string.Format("&C&\"Arial,Regular\"&12Page &P of &N\n{0}",
+                        m_unpublishedRevision.Classification.Name.ToUpper());
+                }
+                else
+                {
+                    var formattedActionOfficerName = string.Format("{0} {1}. {2}, {3}",
+                        asAc322Document.ActionOfficer.NatoRankTitle.Name, asAc322Document.ActionOfficer.FirstName[0],
+                        asAc322Document.ActionOfficer.LastName, asAc322Document.ActionOfficer.GetParticipatingEntity().Abbreviation);
+                    footer.Text = string.Format("&C&\"Arial,Regular\"&12Page &P of &N\n{0}&RAction Officer: {1}\nOriginal: English",
+                        m_unpublishedRevision.Classification.Name.ToUpper(), formattedActionOfficerName);
+                }
 
                 spreadsheetDocument.Close();
             }
