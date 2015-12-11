@@ -21,11 +21,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     {
 
         /// <summary>
-        /// The group that the document is being generated from
-        /// </summary>
-        public Group SourceGroup { get; set; }
-
-        /// <summary>
         /// Service for accessing IMS header logos.
         /// </summary>
         private IImsHeaderLogoService m_imsHeaderLogoService;
@@ -60,10 +55,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void SetupViewModel()
         {
             var documentViewFactory = new NewImsDocumentViewModelFactoryBase<NewAc322DocumentViewModel>(m_unitOfWork,
-                m_currentUser);
+                m_currentUser) { SourceGroup = SourceGroup };
 
             var viewModel = documentViewFactory.Build();
-            viewModel.SourceSubstructureId = SourceGroup.Id;
 
             m_viewModelBeingBuilt = viewModel;
         }
