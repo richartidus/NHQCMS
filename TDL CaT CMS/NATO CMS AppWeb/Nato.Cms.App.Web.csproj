@@ -180,6 +180,7 @@
     <Compile Include="Controllers\ReviewController.cs" />
     <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
+    <Compile Include="Models\DgwmNewContributerViewModel.cs" />
     <Compile Include="Models\Documents\Ac322DocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\Exceptions\NoRevisionsException.cs" />
     <Compile Include="Models\Documents\StandardImsDocumentViewModelBuilder.cs" />
@@ -1013,6 +1014,7 @@
     <Content Include="Views\DocumentGeneration\_NewPresentationPartial.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_Feedback.cshtml" />
     <Content Include="Views\Documents\_ImsDocumentReviewPanelPartial.cshtml" />
+    <Content Include="Views\DocumentReview\_AddContributer.cshtml" />
     <Content Include="Views\DocumentGeneration\_RedirectToDocumentPartial.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
