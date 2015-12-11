@@ -271,7 +271,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
                             string.Format(@"../../{0}/{1}", MeetingZipDirectoryStructure.AgendaDirectory_ActionItemList, NumberOrdinal.Ordinal(actionItem.Meeting.Number) + " " + actionItem.Meeting.Group.Name + " " + "Meeting Action Item Status List.docx");
 
                         var fileUri = new Uri(string.Format("{0}#{1}", fileLocationRelativeToDocument, actionItem.Id), UriKind.RelativeOrAbsolute);
-                        var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true, "rs" + actionItem.Id.ToString());
+                        var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true, "ai" + actionItem.Id.ToString());
 
                         var hyperlinkText = new Text(actionItem.Meeting.Group.Name + " Action Item " + actionItem.IntroducedAtMeeting.Number + "/" + actionItem.ActionItem.ActionItemNumber);
                         var actionHyperlinkRun = new Run();
