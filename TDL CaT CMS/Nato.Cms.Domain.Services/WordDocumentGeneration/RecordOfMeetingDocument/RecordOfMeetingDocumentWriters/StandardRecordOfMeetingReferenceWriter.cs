@@ -74,7 +74,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             var fileUri = new Uri(string.Format("{0}#{1}", fileLocationRelativeToDocument, m_reportReference.Id), UriKind.RelativeOrAbsolute);
             var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true, "rs" + m_reportReference.Id.ToString());
 
-            var text = new Text(m_reportReference.Revision.File.FullFileName);
+            var text = new Text(m_reportReference.Revision.DocumentNumberForRevision);
             var run = new Run();
             var runProperties = new RunProperties();
             var colour = new Color { Val = "242990" };
