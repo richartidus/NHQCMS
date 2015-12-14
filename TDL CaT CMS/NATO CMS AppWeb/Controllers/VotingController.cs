@@ -598,7 +598,19 @@ namespace Nato.Cms.App.Web.Controllers
 
             var changeProposal = documentVotingLink.Revision.Document as ChangeProposal;
 
-            result.SectionName = changeProposal != null ? changeProposal.CurrentSection().Name : "-";
+            if(changeProposal !=null)
+            {
+
+                result.ChangeProposalSequenceNumber = changeProposal.Number;
+                result.ConfigurationItemAgendaOrder = changeProposal.ConfigurationItem.CiOrder;
+
+                if (changeProposal.IsMultiDocumentChangeProposal)
+                {
+                    result.MultiDocumentNumber = changeProposal.ChangeProposalGroup.Number;
+                }
+
+                result.SectionName = changeProposal.CurrentSection().Name ;
+            }
 
             return result;
         }
