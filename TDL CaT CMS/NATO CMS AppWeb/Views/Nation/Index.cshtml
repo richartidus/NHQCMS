@@ -27,7 +27,7 @@
                     <td>@Html.DisplayFor(modelItem => item.Abbreviation)</td>
                     <td>@Html.DisplayFor(modelItem => item.ShortAbbreviation)</td>
                     <td>@Html.DisplayFor(modelItem => item.CommunityName)</td>
-                    <td class="text-right">@Html.ActionLink("Archive", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })</td>
+                    <td class="text-right">@Html.ActionLink("Archive", "Archive", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })</td>
                 </tr>
             }
         </tbody>

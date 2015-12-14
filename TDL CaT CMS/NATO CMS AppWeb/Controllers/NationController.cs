@@ -252,7 +252,7 @@ namespace Nato.Cms.App.Web.Controllers
 
 
         [HttpGet]
-        public virtual ActionResult Delete(int id)
+        public virtual ActionResult Archive(int id)
         {
             ActionResult view;
             var model = default(NationViewModel);
@@ -279,7 +279,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public virtual ActionResult Delete(NationViewModel model)
+        public virtual ActionResult Archive(NationViewModel model)
         {
             ActionResult view;
 
