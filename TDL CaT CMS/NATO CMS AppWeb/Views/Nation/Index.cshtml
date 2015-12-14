@@ -34,7 +34,7 @@
                         <td class="grayout">@Html.DisplayFor(modelItem => item.Abbreviation)</td>
                         <td class="grayout">@Html.DisplayFor(modelItem => item.ShortAbbreviation)</td>
                         <td class="grayout">@Html.DisplayFor(modelItem => item.CommunityName)</td>
-                        <td class="grayout text-right"><button class="btn ben-default" id="reInstate" data-url="@Url.Action("Reinstate", "Nation", new { id = item.Id })">Re-instate</button></td>
+                        <td class="grayout text-right"><button class="btn btn-default reInstate" data-url="@Url.Action("Reinstate", "Nation", new { id = item.Id })">Re-instate</button></td>
                     </tr>
                 }
                 else
@@ -61,7 +61,7 @@
 }
 
 <script type="text/javascript">
-    $('#reInstate').click(function () {
+    $('.reInstate').click(function () {
         var form = $('#__AjaxAntiForgeryForm');
         var token = $('input[name="__RequestVerificationToken"]', form).val();
         $.ajax({
@@ -71,6 +71,6 @@
                 __RequestVerificationToken: token
             }
         });
-        return false;
+        location.reload();
     });
 </script>

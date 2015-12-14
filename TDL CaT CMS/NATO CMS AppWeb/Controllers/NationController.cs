@@ -31,14 +31,14 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var nations = GetRepository<Nation>().Get(true)
                 .Select(nation => new NationViewModel
-            {
-                Id = nation.Id,
-                Name = nation.Name,
-                Abbreviation = nation.Abbreviation,
-                ShortAbbreviation = nation.ShortAbbreviation,
-                CommunityName = nation.Community.Name,
-                IsArchived = nation.Archived
-            }).OrderBy(nation => nation.Name);
+                {
+                    Id = nation.Id,
+                    Name = nation.Name,
+                    Abbreviation = nation.Abbreviation,
+                    ShortAbbreviation = nation.ShortAbbreviation,
+                    CommunityName = nation.Community.Name,
+                    IsArchived = nation.Archived
+                }).OrderBy(nation => nation.Name);
 
             return View("Index", nations);
         }
@@ -59,9 +59,12 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Reinstate(int id)
+        public void Reinstate(int id)
         {
-            throw new NotImplementedException();
+            var nationToReinstate = GetRepository<Nation>().Get(nation => nation.Id == id, true)
+                .FirstOrDefault();
+            nationToReinstate.Archived = false;
+            GetRepository<Nation>().Save(nationToReinstate);
         }
 
         ///<summary>
