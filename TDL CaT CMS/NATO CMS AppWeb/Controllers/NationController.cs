@@ -57,6 +57,13 @@ namespace Nato.Cms.App.Web.Controllers
             return View("New", model);
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Reinstate(int id)
+        {
+            throw new NotImplementedException();
+        }
+
         ///<summary>
         ///convert to NationViewModel
         ///</summary>
