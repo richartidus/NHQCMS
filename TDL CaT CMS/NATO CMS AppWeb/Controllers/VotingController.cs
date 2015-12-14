@@ -502,7 +502,6 @@ namespace Nato.Cms.App.Web.Controllers
             List<VoteResultsViewModel> model = new List<VoteResultsViewModel>();
             List<int> documentVotingLinkIds = GetRepository<DocumentVotingLink>().Get(dv => dv.VotingPeriodId == periodId).Select(dv => dv.Id).ToList();
             Dictionary<int, string> nations = GetRepository<Nation>().Get().Where(n => n.Community.CanVote()).ToDictionary(k => k.Id, v => v.Abbreviation);
-            Dictionary<int, string> fileTypes = GetRepository<FileType>().Get().ToDictionary(k => k.Id, v => v.Extension);
             documentVotingLinkIds.ForEach(d => model.Add(ConvertToVoteResultsViewModel(d, nations)));
 
             return PartialView("DisplayTemplates/_VotingResultsTablePartial", model);
