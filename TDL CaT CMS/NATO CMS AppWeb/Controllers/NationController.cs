@@ -144,7 +144,7 @@ namespace Nato.Cms.App.Web.Controllers
             return View(model);
         }
 
-        protected  ActionResult PrepareDeleteView(NationViewModel model)
+        protected  ActionResult PrepareArchiveView(NationViewModel model)
         {
             var nation = GetRepository<Nation>().Get(model.Id);
             model.CommunityName = nation.Community.Name;
@@ -152,7 +152,7 @@ namespace Nato.Cms.App.Web.Controllers
             return View(model);
         }
 
-        protected  RedirectToRouteResult PrepareDeleteActionSuccessRedirect(NationViewModel model)
+        protected  RedirectToRouteResult PrepareArchiveActionSuccessRedirect(NationViewModel model)
         {
             return RedirectToAction("Index");
         }
@@ -262,7 +262,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var entity = GetRepository<Nation>().Get(id);
                 model = ConvertToViewModel(entity);
 
-                view = PrepareDeleteView(model);
+                view = PrepareArchiveView(model);
             }
             catch (EntityNotFoundException)
             {
@@ -271,7 +271,7 @@ namespace Nato.Cms.App.Web.Controllers
             catch (Exception ex)
             {
                 ModelState.AddModelError(string.Empty, ex.Message);
-                view = PrepareDeleteView(model);
+                view = PrepareArchiveView(model);
             }
 
             return view;
@@ -290,7 +290,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var entity = ConvertToDomainModel(model);
                     GetRepository<Nation>().Archive(entity.Id);
 
-                    view = PrepareDeleteActionSuccessRedirect(model);
+                    view = PrepareArchiveActionSuccessRedirect(model);
                 }
                 catch (EntityNotFoundException)
                 {
@@ -299,7 +299,7 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (Exception ex)
                 {
                     ModelState.AddModelError(string.Empty, ex.Message);
-                    view = PrepareDeleteView(model);
+                    view = PrepareArchiveView(model);
                 }
             }
             else
