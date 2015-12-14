@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Controllers
         ///</summary>
         ///<param name="nation"></param>
         ///<returns></returns>
-        protected  NationViewModel ConvertToViewModel(Nation nation)
+        protected NationViewModel ConvertToViewModel(Nation nation)
         {
             var model = new NationViewModel
             {
@@ -79,7 +79,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The ViewModel to convert from.</param>
         /// <returns>The resulting Nation model.</returns>
-        protected  Nation ConvertToDomainModel(NationViewModel model)
+        protected Nation ConvertToDomainModel(NationViewModel model)
         {
             var nation = new Nation(model.Name, model.Id)
             {
@@ -107,7 +107,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Model that can be used in the redirect</param>
         /// <returns>Redirect to route action</returns>
-        protected  RedirectToRouteResult PrepareNewActionSuccessRedirect(NationViewModel model)
+        protected RedirectToRouteResult PrepareNewActionSuccessRedirect(NationViewModel model)
         {
             return RedirectToAction("index");
         }
@@ -117,7 +117,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The model to  use in the view</param>
         /// <returns>The prepared view</returns>
-        protected  ActionResult PrepareNewView(NationViewModel model)
+        protected ActionResult PrepareNewView(NationViewModel model)
         {
             model.Communities = GetCommunitiesList(model.CommunityId);
             return View(model);
@@ -128,7 +128,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
-        protected  RedirectToRouteResult PrepareUpdateActionSuccessRedirect(NationViewModel model)
+        protected RedirectToRouteResult PrepareUpdateActionSuccessRedirect(NationViewModel model)
         {
             return RedirectToAction("Index");
         }
@@ -138,13 +138,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
-        protected  ActionResult PrepareUpdateView(NationViewModel model)
+        protected ActionResult PrepareUpdateView(NationViewModel model)
         {
             model.Communities = GetCommunitiesList(model.CommunityId);
             return View(model);
         }
 
-        protected  ActionResult PrepareArchiveView(NationViewModel model)
+        protected ActionResult PrepareArchiveView(NationViewModel model)
         {
             var nation = GetRepository<Nation>().Get(model.Id);
             model.CommunityName = nation.Community.Name;
@@ -152,7 +152,7 @@ namespace Nato.Cms.App.Web.Controllers
             return View(model);
         }
 
-        protected  RedirectToRouteResult PrepareArchiveActionSuccessRedirect(NationViewModel model)
+        protected RedirectToRouteResult PrepareArchiveActionSuccessRedirect(NationViewModel model)
         {
             return RedirectToAction("Index");
         }
@@ -170,23 +170,23 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Action result</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public virtual ActionResult New([Bind(Exclude="Id")]NationViewModel model)
+        public virtual ActionResult New([Bind(Exclude = "Id")]NationViewModel model)
         {
             ActionResult view;
 
             if (ModelState.IsValid)
             {
-                                           
+
                 try
                 {
-                    var entity = ConvertToDomainModel(model);   
+                    var entity = ConvertToDomainModel(model);
                     GetRepository<Nation>().Save(entity);
                     view = PrepareNewActionSuccessRedirect(model);
                 }
                 catch (Exception ex)
                 {
                     view = PrepareNewView(model);
-                    ModelState.AddModelError("",ex.Message);
+                    ModelState.AddModelError("", ex.Message);
                 }
             }
             else
@@ -228,15 +228,15 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ActionResult returnView;
 
-            if(ModelState.IsValid)
-            {             
+            if (ModelState.IsValid)
+            {
                 try
                 {
                     var entity = ConvertToDomainModel(model);
                     GetRepository<Nation>().Save(entity);
                     returnView = PrepareUpdateActionSuccessRedirect(model);
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     returnView = PrepareUpdateView(model);
                     ModelState.AddModelError(string.Empty, ex.Message);
@@ -244,7 +244,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                returnView =  PrepareUpdateView(model);
+                returnView = PrepareUpdateView(model);
             }
             return returnView;
         }
