@@ -12,6 +12,9 @@
     <OutputPath>.</OutputPath>
     <Name>JiraReleaseNotes</Name>
     <RootNamespace>JiraReleaseNotes</RootNamespace>
+    <LaunchProvider>Standard Python launcher</LaunchProvider>
+    <CommandLineArguments>https://old-jira NATO --no_verify_ssl</CommandLineArguments>
+    <EnableNativeCodeDebugging>False</EnableNativeCodeDebugging>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <DebugSymbols>true</DebugSymbols>
