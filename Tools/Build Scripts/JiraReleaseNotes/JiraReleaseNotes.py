@@ -1,5 +1,4 @@
 from jira import JIRA
-import hglib
 import argparse
 
 
@@ -38,6 +37,3 @@ textFile = open("Release Notes.md", "w")
 textFile.write("Release Notes\n")
 textFile.write("=============\n\n")
 write_issues(textFile, issuesForRelease)
-
-hgClient = hglib.open()
-tags = hgClient.tags()
