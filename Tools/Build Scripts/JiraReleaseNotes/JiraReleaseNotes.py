@@ -1,7 +1,7 @@
-from jira import JIRA
 import argparse
 import logging
-
+from jira import JIRA
+from VersionCollection import VersionCollection
 
 def get_arguments():
     argParser = argparse.ArgumentParser()
@@ -24,31 +24,38 @@ def write_issues(textFile, issues):
 
             textFile.write(formattedLine)
 
+
+def get_jira_client(arguments):
+    options = {
+        'server': arguments.jira_url,
+        'verify': arguments.no_verify_ssl
+    }
+
+    return JIRA(options)
+
+
+def get_versions(project):
+    allVersions = jira.project_versions(project)
+    return VersionCollection(allVersions)
+
+
 arguments = get_arguments()
-
-options = {
-    'server': arguments.jira_url,
-    'verify': arguments.no_verify_ssl
-}
-
-jira = JIRA(options)
+jira = get_jira_client(arguments)
 
 jiraProject = jira.project(arguments.jira_project)
-releasedVersions = [version for version in jira.project_versions(jiraProject) if version.released is True]
-unreleasedVersions = [version for version in jira.project_versions(jiraProject) if version.released is False]
-if len(unreleasedVersions) <= 0:
-    raise Exception("No unreleased versions exist for project in JIRA.")
-if len(unreleasedVersions) == 1:
-    logging.warning("More than one unreleased versions exist. Using version with lowest JIRA id.")
-lowestUnreleasedVersion = min(unreleasedVersions, key=lambda version: version.id)
+versions = get_versions(jiraProject)
 
-issuesForRelease = jira.search_issues('project = ' + jiraProject.id + ' AND fixVersion = ' + lowestUnreleasedVersion.id + ' ORDER BY key ASC', fields='key,summary')
 textFile = open("Release Notes.md", "w")
-textFile.write("Release Notes for " + jiraProject.name + "\n")
-textFile.write("=============\n")
-for release in sorted(unreleasedVersions, key=lambda r: r.id):
-    textFile.write("\n## Release " + release.name + " **[Unreleased]**\n")
-    write_issues(textFile, jira.search_issues('project = ' + jiraProject.id + ' AND fixVersion = ' + release.id + ' ORDER BY key ASC', fields='key,summary'))
-for release in sorted(releasedVersions, key=lambda r: r.releaseDate, reverse=True):
-    textFile.write("\n## Release " + release.name + "\n")
-    write_issues(textFile, jira.search_issues('project = ' + jiraProject.id + ' AND fixVersion = ' + release.id + ' ORDER BY key ASC', fields='key,summary'))
+releaseNotesTitle = "Release Notes for " + jiraProject.name
+textFile.write(releaseNotesTitle + "\n")
+textFile.write("=" * len(releaseNotesTitle) + "\n")
+
+if versions.has_any_versions() == False:
+    textFile.write("\n## No versions available\n")
+else:
+    for release in sorted(versions.unreleasedVersions, key=lambda r: r.id):
+        textFile.write("\n## Release " + release.name + " **[Unreleased]**\n")
+        write_issues(textFile, jira.search_issues('project = ' + jiraProject.id + ' AND fixVersion = ' + release.id + ' ORDER BY key ASC', fields='key,summary'))
+    for release in sorted(versions.releasedVersions, key=lambda r: r.releaseDate, reverse=True):
+        textFile.write("\n## Release " + release.name + "\n")
+        write_issues(textFile, jira.search_issues('project = ' + jiraProject.id + ' AND fixVersion = ' + release.id + ' ORDER BY key ASC', fields='key,summary'))

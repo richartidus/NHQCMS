@@ -25,6 +25,9 @@
     <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="VersionCollection.py">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="JiraReleaseNotes.py" />
   </ItemGroup>
   <ItemGroup>
