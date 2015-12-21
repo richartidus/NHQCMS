@@ -14,11 +14,32 @@ def parse_arguments():
     """
     argParser = argparse.ArgumentParser()
 
-    argParser.add_argument("jira_url")
-    argParser.add_argument("jira_project")
-    argParser.add_argument("--no_verify_ssl", action="store_false")
-    argParser.add_argument("--verify_path")
-    argParser.add_argument("--text_file_name", default="Release Notes.md")
+    argParser.add_argument(
+        "jira_url",
+        help="the base URL of the JIRA server hosting the project")
+
+    argParser.add_argument(
+        "jira_project",
+        help="the key of the project on the JIRA server")
+
+    argParser.add_argument(
+        "--no_verify_ssl",
+        action="store_false",
+        help="skips verification of the SSL connection to the JIRA server")
+
+    argParser.add_argument(
+        "--verify_path",
+        help="path to a Base64 certificate to use when verifying the SSL " +
+             "connection to the JIRA server. Overrides the " +
+             "--no_verify_ssl option")
+
+    argParser.add_argument(
+        "--text_file_name",
+        default="Release Notes.md",
+        help="filename of the Markdown (.md) file to store the release " +
+             "notes in. The file will be created if it does not exist. " +
+             "Defaults to 'Release Notes.md'.")
+
     argParser.set_defaults(feature=True)
 
     return argParser.parse_args()
