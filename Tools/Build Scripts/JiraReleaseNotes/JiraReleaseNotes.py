@@ -4,7 +4,7 @@ Gets release notes for a project from JIRA and stores in a text file.
 
 import argparse
 from jira import JIRA
-from ReleaseNotesBuilder import ReleaseNotesBuilder
+from NotesBuilder import NotesBuilder
 
 
 def get_arguments():
@@ -43,5 +43,5 @@ jira = get_jira_client(arguments)
 jiraProject = jira.project(arguments.jira_project)
 
 textFile = open("Release Notes.md", "w")
-releaseNotesBuilder = ReleaseNotesBuilder(jira, jiraProject, textFile)
+releaseNotesBuilder = NotesBuilder(jira, jiraProject, textFile)
 releaseNotesBuilder.process_release_notes()

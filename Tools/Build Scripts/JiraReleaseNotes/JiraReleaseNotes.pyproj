@@ -28,7 +28,7 @@
     <Compile Include="MarkdownWriter.py">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ReleaseNotesBuilder.py">
+    <Compile Include="NotesBuilder.py">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="VersionCollection.py">
