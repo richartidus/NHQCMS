@@ -7,7 +7,7 @@ from jira import JIRA
 from NotesBuilder import NotesBuilder
 
 
-def get_arguments():
+def parse_arguments():
     """Configures and parses command line arguments that are passed to the script.
 
     @returns    Parsed arguments passed to the script from the CLI.
@@ -18,30 +18,52 @@ def get_arguments():
     argParser.add_argument("jira_project")
     argParser.add_argument("--no_verify_ssl", action="store_false")
     argParser.add_argument("--verify_path")
+    argParser.add_argument("--text_file_name", default="Release Notes.md")
     argParser.set_defaults(feature=True)
 
     return argParser.parse_args()
 
 
-def get_jira_client(arguments):
-    sslVerifySetting = arguments.no_verify_ssl
+def get_jira_client(host_url, verify_ssl=True, certificate_path=None):
+    """Configures a JIRA client for communicating with the JIRA REST API.
 
-    if arguments.verify_path is not None:
-        sslVerifySetting = arguments.verify_path
+    @param  host_url            The base URL of the JIRA server to connect to.
+    @param  verify_ssl          Whether to verify the SSL certificate of the
+                                JIRA server. Defaults to True.
+    @param  certificate_path    Path to the certificate to use to verify the
+                                SSL connection to the JIRA server. If set
+                                overrides the verify_ssl param.
 
-    options = {
-        'server': arguments.jira_url,
-        'verify': sslVerifySetting
+    @returns    JIRA client created using passed arguments.
+    """
+
+    verify_option = verify_ssl
+    if certificate_path is not None:
+        verify_option = certificate_path
+
+    jira_options = {
+        'server': host_url,
+        'verify': verify_option
     }
 
-    return JIRA(options)
+    return JIRA(jira_options)
 
+"""Script entry point is below this line.
+"""
+if __name__ != "__main__":
+    raise EnvironmentError(
+        "JiraReleaseNotes must be called from a CLI. " +
+        "To use code in another script use the NotesBuilder module."
+    )
 
-arguments = get_arguments()
+arguments = parse_arguments()
 
-jira = get_jira_client(arguments)
-jiraProject = jira.project(arguments.jira_project)
+jira_client = get_jira_client(
+    arguments.jira_url, arguments.no_verify_ssl, arguments.verify_path)
+jira_project = jira_client.project(arguments.jira_project)
 
-textFile = open("Release Notes.md", "w")
-releaseNotesBuilder = NotesBuilder(jira, jiraProject, textFile)
+release_notes_file = open(arguments.text_file_name, "w")
+
+releaseNotesBuilder = NotesBuilder(
+    jira_client, jira_project, release_notes_file)
 releaseNotesBuilder.process_release_notes()

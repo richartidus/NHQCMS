@@ -13,7 +13,7 @@
     <Name>JiraReleaseNotes</Name>
     <RootNamespace>JiraReleaseNotes</RootNamespace>
     <LaunchProvider>Standard Python launcher</LaunchProvider>
-    <CommandLineArguments>https://old-jira NATO --verify_path C:/Users/bnewman/Desktop/base64.cer</CommandLineArguments>
+    <CommandLineArguments>https://old-jira NATO --verify_path C:/Users/bnewman/Certificates/OFFICE-HERCULES-CA.cer</CommandLineArguments>
     <EnableNativeCodeDebugging>False</EnableNativeCodeDebugging>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
