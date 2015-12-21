@@ -24,6 +24,23 @@ def parse_arguments():
     return argParser.parse_args()
 
 
+def get_verify_option_value(verify_ssl, certificate_path):
+    """Gets the value to use for the Verify param of the JIRA options object.
+
+    @param  verify_ssl          Whether to verify the SSL certificate of the
+                                JIRA server.
+    @param  certificate_path    Path to the certificate to use to verify the
+                                SSL connection to the JIRA server. If set
+                                overrides the verify_ssl param.
+    """
+
+    verify_option = verify_ssl
+    if certificate_path is not None:
+        verify_option = certificate_path
+
+    return verify_option
+
+
 def get_jira_client(host_url, verify_ssl=True, certificate_path=None):
     """Configures a JIRA client for communicating with the JIRA REST API.
 
@@ -37,9 +54,7 @@ def get_jira_client(host_url, verify_ssl=True, certificate_path=None):
     @returns    JIRA client created using passed arguments.
     """
 
-    verify_option = verify_ssl
-    if certificate_path is not None:
-        verify_option = certificate_path
+    verify_option = get_verify_option_value(verify_ssl, certificate_path)
 
     jira_options = {
         'server': host_url,
