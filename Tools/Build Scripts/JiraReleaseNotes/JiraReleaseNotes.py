@@ -8,6 +8,7 @@ def get_arguments():
     argParser.add_argument("jira_url")
     argParser.add_argument("jira_project")
     argParser.add_argument("--no_verify_ssl", action="store_false")
+    argParser.add_argument("--verify_path")
     argParser.set_defaults(feature=True)
     return argParser.parse_args()
 
@@ -26,9 +27,14 @@ def write_issues(textFile, issues):
 
 
 def get_jira_client(arguments):
+    sslVerifySetting = arguments.no_verify_ssl
+
+    if arguments.verify_path != None:
+        sslVerifySetting = arguments.verify_path
+
     options = {
         'server': arguments.jira_url,
-        'verify': arguments.no_verify_ssl
+        'verify': sslVerifySetting
     }
 
     return JIRA(options)
