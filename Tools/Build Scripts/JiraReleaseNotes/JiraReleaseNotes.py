@@ -63,6 +63,7 @@ def get_jira_client(host_url, verify_ssl=True, certificate_path=None):
 
     return JIRA(jira_options)
 
+
 """Script entry point is below this line.
 """
 if __name__ != "__main__":
