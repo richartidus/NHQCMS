@@ -189,9 +189,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-
                 try
                 {
+                    CheckForNameCollisions(model);
                     var entity = ConvertToDomainModel(model);
                     GetRepository<Nation>().Save(entity);
                     view = PrepareNewActionSuccessRedirect(model);
@@ -206,7 +206,20 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 view = PrepareNewView(model);
             }
+
             return view;
+        }
+
+        /// <summary>
+        /// Check if the nation already exists in the system
+        /// </summary>
+        /// <param name="model">Data back from the view</param>
+        private void CheckForNameCollisions(NationViewModel model)
+        {
+            if (GetRepository<Nation>().Get(true).Where(nation => nation.Name == model.Name).Any())
+            {
+                throw new ArgumentException("Nation already exists");
+            }
         }
 
         /// <summary>
