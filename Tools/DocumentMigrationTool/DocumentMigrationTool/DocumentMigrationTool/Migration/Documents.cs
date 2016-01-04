@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
 using System.Linq;
+using DocumentMigrationTool.Common;
 using Microsoft.SharePoint.Client;
 using Moq;
 using Nato.Cms.Common.Logging;

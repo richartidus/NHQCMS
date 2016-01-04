@@ -1,22 +1,18 @@
 using System;
 using System.IO;
+using DocumentMigrationTool.Common;
 using Microsoft.SharePoint.Client;
 
 namespace DocumentMigrationTool.Migration
 {
-    class MigrationMain
+    class MigrationMode
     {
         public static void Run()
         {
             try
             {
-                Console.WriteLine("Using configuration file '{0}'.", Path.GetFileName(AppDomain.CurrentDomain.SetupInformation.ConfigurationFile));
-                Console.WriteLine();
-
-                Output.Initialise();
-                Repositories.Initialise();
-
-                SharePoint.Initialise();
+                ConsoleHelpers.WriteTitle("Running in MIGRATION mode");
+                
                 SharePoint.VerifySite();
 
                 SharePointSites.CreateSites();
@@ -63,10 +59,6 @@ namespace DocumentMigrationTool.Migration
             {
                 SharePoint.Dispose();
             }
-
-            Console.ResetColor();
-            Console.Write("Press enter to exit.");
-            Console.ReadLine();
         }
     }
 }
