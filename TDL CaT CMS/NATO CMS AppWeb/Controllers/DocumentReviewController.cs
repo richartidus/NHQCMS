@@ -494,7 +494,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(r => GetRepository<User>().Get(r.UserId.Value));
                     foreach (var user in iHubUsers)
                     {
-                        SendEmailAndNotification(string.Format("Document {0} is ready for your approval.", document.DocumentNumber), originatorUser, workflowFromDb);
+                        SendEmailAndNotification(string.Format("Document {0} is ready for your approval.", document.DocumentNumber), user, workflowFromDb);
                     }
                 }
             }
