@@ -95,5 +95,10 @@ namespace Nato.Cms.App.Web.Models
         /// Stores the current logged in user
         /// </summary>
         public User CurrentUser { get; set; }
+
+        /// <summary>
+        /// Contains the names of all the reviewers who are marked as Reviewers
+        /// </summary>
+        public List<string> iHubPublishingReviewerNames { get; set; }
     }
 }

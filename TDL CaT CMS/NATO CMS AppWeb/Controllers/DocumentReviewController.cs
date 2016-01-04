@@ -277,12 +277,22 @@ namespace Nato.Cms.App.Web.Controllers
                 if (documentIsInState)
                 {
                     var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
+                    var iHubPublishing = viewModel.ReviewLines.Where(r => r.ReviewerType == DgwmReviewerType.IHubPublishing).FirstOrDefault();
+                    var iHubPublishingReviewers = GetRepository<CmsGlobalRole>().Get(roles => roles.Role == GlobalRole.iHubPublishing).Select(r => r.User);
+                    iHubPublishing.iHubPublishingReviewerNames = new List<string>();
+
+                    foreach (var user in iHubPublishingReviewers)
+                    {
+                        iHubPublishing.iHubPublishingReviewerNames.Add(user.ToString());
+                    }
+
                     returnResult = View(viewModel);
                 }
                 else
                 {
                     returnResult = GetWorkflowAction(workflowProcess);
                 }
+
                 return returnResult;
             }
             catch (EntityNotFoundException)
