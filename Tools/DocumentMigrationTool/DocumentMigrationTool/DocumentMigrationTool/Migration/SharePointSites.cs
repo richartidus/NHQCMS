@@ -6,7 +6,7 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.Exceptions;
 
-namespace DocumentMigrationTool
+namespace DocumentMigrationTool.Migration
 {
     static class SharePointSites
     {

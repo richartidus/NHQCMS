@@ -2,7 +2,7 @@ using System;
 using System.Configuration;
 using Microsoft.SharePoint.Client;
 
-namespace DocumentMigrationTool
+namespace DocumentMigrationTool.Migration
 {
     static class SharePoint
     {

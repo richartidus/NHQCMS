@@ -12,7 +12,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using File = Nato.Cms.Models.Domain.File;
 
-namespace DocumentMigrationTool
+namespace DocumentMigrationTool.Migration
 {
     static class Documents
     {

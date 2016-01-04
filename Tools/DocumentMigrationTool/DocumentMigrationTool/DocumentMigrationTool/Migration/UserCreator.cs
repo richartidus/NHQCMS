@@ -5,7 +5,7 @@ using Nato.Cms.Models.Domain;
 using System.Configuration;
 using Nato.Cms.Models.Domain.Enums;
 
-namespace DocumentMigrationTool
+namespace DocumentMigrationTool.Migration
 {
     static class UserCreator
     {
