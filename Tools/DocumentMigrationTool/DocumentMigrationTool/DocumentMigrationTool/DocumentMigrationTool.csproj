@@ -97,7 +97,9 @@
     <Compile Include="Migration\SharePointSites.cs" />
     <Compile Include="Migration\UserCreator.cs" />
     <Compile Include="Common\Repositories.cs" />
+    <Compile Include="Verification\HtmlBuilder.cs" />
     <Compile Include="Verification\VerificationMode.cs" />
+    <Compile Include="Verification\VerificationResult.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config">
