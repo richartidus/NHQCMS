@@ -98,7 +98,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="revision">The document revision of the draft to be stored.</param>
         /// <returns>List for draft documents owned by the owner and targets the document group.</returns>
-        private List GetDraftDocumentRevisionsList(Revision revision)
+        public List GetDraftDocumentRevisionsList(Revision revision)
         {
             var containerWebs = m_context.Web.Webs;
             m_context.Load(containerWebs);

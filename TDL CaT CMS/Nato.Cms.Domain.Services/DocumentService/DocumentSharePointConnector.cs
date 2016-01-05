@@ -375,7 +375,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="revision">The revision to get the published file of.</param>
         /// <returns>SharePoint file for the revision.</returns>
-        private SharePointFile GetPublishedRevisionFile(Revision revision)
+        public SharePointFile GetPublishedRevisionFile(Revision revision)
         {
             if (revision.File == null)
             {
@@ -605,7 +605,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             if (publishedFile.ConvertsToPdf())
             {
-                publishedFile = VerifyPdfConversion(draftRevision, publishedFile);
+                publishedFile = VerifyPdfConversion(draftRevision, publishedFile.Name);
             }
 
             return publishedFile;
@@ -639,7 +639,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="revision">The revision that has been published.</param>
         /// <param name="originalFile">The current file that has been published but has not been converted.</param>
-        private SharePointFile VerifyPdfConversion(Revision revision, SharePointFile originalFile)
+        public SharePointFile VerifyPdfConversion(Revision revision, string originalFile)
         {
             //Time (seconds) to wait before the PDF conversion is considered to have failed.
             const int PDF_CONVERSION_TIMEOUT = 300;
@@ -653,7 +653,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var publishedList = sharePointConnector.GetPublishedRevisionsList(revision);
 
             var pdfFileType = m_unitOfWork.GetRepository<FileType>().GetPdf();
-            var pdfFileName = Path.GetFileNameWithoutExtension(originalFile.Name) + ".pdf";
+            var pdfFileName = Path.GetFileNameWithoutExtension(originalFile) + ".pdf";
 
             var startTime = DateTime.Now;
             var secondsSinceFirstCheck = default(double);
