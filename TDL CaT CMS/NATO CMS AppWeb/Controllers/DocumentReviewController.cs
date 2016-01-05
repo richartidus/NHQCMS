@@ -1022,9 +1022,17 @@ namespace Nato.Cms.App.Web.Controllers
             reviewLine.Comments.Add(comment);
             var workFlow = GetRepository<DgwmWorkflow>().Get(w => w.ReviewerLines.Any(r => r.Id == reviewLine.Id)).FirstOrDefault();
 
+            // Check if the user is part of the iHubPublishing 
+            var userCanAddComment = false;
+            var currentUserId = GetCurrentUser().CmsUser.Id;
+            if (reviewLine.ReviewerType == DgwmReviewerType.IHubPublishing)
+                userCanAddComment = GetRepository<CmsGlobalRole>().Get(user => user.Id == currentUserId).Any();
+            else
+                userCanAddComment = reviewLine.Reviewer.Id == currentUserId;
+
             if (!string.IsNullOrEmpty(viewModel.Comment)
                 && reviewLine.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing
-                && reviewLine.Reviewer.Id == GetCurrentUser().CmsUser.Id)
+                && userCanAddComment)
             {
                 GetRepository<DgwmWorkflowReviewLine>().Save(reviewLine);
             }

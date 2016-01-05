@@ -100,5 +100,10 @@ namespace Nato.Cms.App.Web.Models
         /// Contains the names of all the reviewers who are marked as Reviewers
         /// </summary>
         public List<string> iHubPublishingReviewerNames { get; set; }
+
+        /// <summary>
+        /// True if the current logged in user should review the workflow
+        /// </summary>
+        public bool CanEditComments { get; set; }
     }
 }

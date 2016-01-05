@@ -73,7 +73,7 @@
                 {
                     <br />
                 }
-                @if (Model.CurrentUser.Id == Model.ReviewerID && Model.IsCurrentReviewLine)
+                @if (Model.CanEditComments && Model.IsCurrentReviewLine)
                 {
                     <button class="btn btn-primary btn-xs AddComment" data-review-line-id="@Model.ReviewLineID">
                         <span class="glyphicon glyphicon-plus" title="Add Comment"></span>
