@@ -131,7 +131,7 @@
         var dataTableResults;
 
         $(document).ready(function () {
-
+            $.fn.dataTable.moment("DD/MM/YYYY");
             SetUpConfigurationItemOnChange();
 
             dataTableResults = $("#resultsTable").DataTable({

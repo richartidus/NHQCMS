@@ -73,6 +73,9 @@
 
     <script type="text/javascript">
         $(document).ready(function () {
+
+            $.fn.dataTable.moment("DD/MM/YYYY");
+
             dataTableResults = $("#resultsTable").DataTable({
                 paging: true,
                 displayLength: 100,
