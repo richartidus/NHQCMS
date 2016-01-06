@@ -75,7 +75,7 @@
                 <tbody>
                     @foreach (var item in Model)
                     {
-                        <tr>
+                        <tr class="dont-break-out">
                             <td>
                                 @Html.DisplayFor(modelItem => item.Order, new { HtmlId = "order" + @item.Id })
                             </td>
