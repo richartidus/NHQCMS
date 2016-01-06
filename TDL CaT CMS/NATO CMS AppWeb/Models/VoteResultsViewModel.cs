@@ -17,5 +17,21 @@ namespace Nato.Cms.App.Web.Models
         public Dictionary<int,Section> Votes { get; set; }
 
         public Dictionary<int, string> Nations { get; set; }
+
+        /// <summary>
+        /// The Sequence number for the change proposal
+        /// </summary>
+        public int ChangeProposalSequenceNumber { get; set; }
+
+        /// <summary>
+        /// Multi document group number that the change proposal belongs to
+        /// </summary>
+        /// <remarks>Null if the CP is not part of a multi document group</remarks>
+        public int? MultiDocumentNumber { get; set; }
+
+        /// <summary>
+        /// The Agenda order of the configuration item that proposal has been raised against
+        /// </summary>
+        public int ConfigurationItemAgendaOrder { get; set; }
     }
 }
