@@ -445,13 +445,14 @@ namespace Nato.Cms.App.Web.Controllers
             if (viewModel.Count > 0)
             {
                 viewModel = viewModel.OrderBy(m => m.Order).ToList();
-                ViewBag.MaximumLength = new MeetingManagementConstants().GetMaximumLength;
                 returnable = PartialView("_Actions", viewModel);
             }
             else
             {
                 returnable = PartialView("_ActionsBlank");
             }
+
+            ViewBag.MaximumLength = new MeetingManagementConstants().GetMaximumLength;
 
             return returnable;
         }
