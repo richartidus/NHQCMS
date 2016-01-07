@@ -5,6 +5,7 @@ using Microsoft.SharePoint.Client;
 using Moq;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using File = Nato.Cms.Models.Domain.File;
@@ -74,8 +75,17 @@ namespace DocumentMigrationTool.Verification
 
                             if (WasValidator.CanConvertFile(draftRevisionFile))
                             {
-                                Console.Write("File type supports PDF conversion, checking for published PDF... ");
-                                documentSharePointConnector.VerifyPdfConversion(databaseFile.Revision, databaseFile.FullFileName);
+                                Output.Write("    > File type supports PDF conversion, checking for published PDF... ");
+                                try
+                                {
+                                    documentSharePointConnector.EnsurePdfPublished(databaseFile.Revision);
+                                    ConsoleHelpers.WriteSuccessString("Found, database updated.");
+                                }
+                                catch (PublishedPdfNotFoundException exception)
+                                {
+                                    ConsoleHelpers.WriteWarningString(string.Format(
+                                        "PDF not found. Exception details: {0}", exception.Message));
+                                }
                             }
                         }
                     }
