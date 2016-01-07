@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using DocumentMigrationTool.Common;
 using DocumentMigrationTool.Migration;
+using DocumentMigrationTool.SuperUserCreation;
 using DocumentMigrationTool.Verification;
 
 namespace DocumentMigrationTool
@@ -23,7 +24,7 @@ namespace DocumentMigrationTool
             {
                 continueRunning = false;
 
-                Output.WriteLine("M = Migration mode\nV = Verification mode\nCTRL + C = Exit");
+                Output.WriteLine("M = Migration mode\nU = SuperUser Creation mode\nV = Verification mode\nCTRL + C = Exit");
                 Output.Write("Type mode to run in: ");
                 switch (Console.ReadKey().Key)
                 {
@@ -34,6 +35,10 @@ namespace DocumentMigrationTool
                     case ConsoleKey.V:
                         Output.Write("\n");
                         VerificationMode.Run();
+                        break;
+                    case ConsoleKey.U:
+                        Output.Write("\n");
+                        SuperUserCreationMode.Run();
                         break;
                     default:
                         ConsoleHelpers.WriteWarningString("\nInvalid selection.\n");
