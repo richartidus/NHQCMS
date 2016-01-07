@@ -13,6 +13,26 @@ namespace DocumentMigrationTool.Migration
             {
                 ConsoleHelpers.WriteTitle("Running in MIGRATION mode");
                 
+                Output.Write("This will perform the CMS migration. This should only be performed against a new instance of SharePoint and the CMS database. Are you sure you wish to continue? [Y/N]: ");
+                var wantsToContinue = false;
+                do
+                {
+                    var enteredKey = Console.ReadKey();
+                    Console.WriteLine();
+
+                    switch (enteredKey.Key)
+                    {
+                        case ConsoleKey.Y:
+                            wantsToContinue = true;
+                            break;
+                        case ConsoleKey.N:
+                            return;
+                        default:
+                            ConsoleHelpers.WriteWarningString("Enter Y to continue. Enter N to exit.");
+                            break;
+                    }
+                } while (!wantsToContinue);
+
                 SharePoint.VerifySite();
 
                 SharePointSites.CreateSites();
