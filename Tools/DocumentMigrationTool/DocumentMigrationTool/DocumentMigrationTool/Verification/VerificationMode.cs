@@ -12,7 +12,7 @@ using File = Nato.Cms.Models.Domain.File;
 
 namespace DocumentMigrationTool.Verification
 {
-    class VerificationMode
+    static class VerificationMode
     {
         public static void Run()
         {
