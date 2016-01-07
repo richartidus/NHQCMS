@@ -25,9 +25,12 @@ namespace DocumentMigrationTool.Verification
                 .OrderBy(databaseFile => databaseFile.Id);
             ConsoleHelpers.WriteSuccessString("Done");
 
+            var filesProcessed = 0;
             foreach (var databaseFile in databaseFiles)
             {
-                Output.WriteLine("\nVerifying database file ID {0} ({1})... ", databaseFile.Id, databaseFile.FullFileName);
+                var percentComplete = (((double)filesProcessed / databaseFiles.Count()) * 100);
+                Output.WriteLine("\nVerifying database file ID {0} ({1}) [{2:F2}% complete]... ",
+                    databaseFile.Id, databaseFile.FullFileName, percentComplete);
 
                 if (databaseFile.Revision == null || databaseFile.Revision.Document == null)
                 {
@@ -89,6 +92,8 @@ namespace DocumentMigrationTool.Verification
                             }
                         }
                     }
+
+                    filesProcessed++;
                 }
             }
 
