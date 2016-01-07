@@ -244,7 +244,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (nationAlreadyExistsByShortAbbreviation != null)
             {
-                throw new ArgumentException(string.Format("The short abbreviation {0} is already in use by Nation {1}",
+                throw new ArgumentException(string.Format("The short abbreviation {0} is already in use by the nation {1}",
                     nationAlreadyExistsByShortAbbreviation.ShortAbbreviation,
                     nationAlreadyExistsByShortAbbreviation.Name));
             }
