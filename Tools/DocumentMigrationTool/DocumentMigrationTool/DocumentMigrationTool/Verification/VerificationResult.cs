@@ -1,9 +1,7 @@
-using System;
 using System.Linq;
 using DocumentMigrationTool.Common;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.SharePoint;
 
 namespace DocumentMigrationTool.Verification
 {
@@ -51,7 +49,7 @@ namespace DocumentMigrationTool.Verification
                 var targetList = ownerDraftWeb.Lists.First(list => list.Title == SubmittedList);
             }
 
-            Console.WriteLine("Expected draft list: {0} > {1} > {2}",
+            Output.WriteLine("Expected draft list: {0} > {1} > {2}",
                 OriginatorTypeName,
                 OriginatorName,
                 SubmittedList);
