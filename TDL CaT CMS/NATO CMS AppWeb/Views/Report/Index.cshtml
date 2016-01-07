@@ -1699,7 +1699,7 @@
             $("#order" + id).empty();
             $("#order" + id).append("<input class='editActionOrder' id='editOrder" + id + "'></input>");
             $("#description" + id).empty();
-            $("#description" + id).append("<input class='editActionDescription' id='editDescription" + id + "'></input>");
+            $("#description" + id).append("<input class='editActionDescription' id='editDescription" + id + "' maxlength='256''></input>");
             $("#editOrder" + id).val(order);
             $("#editDescription" + id).val(description).focus();
             $(this).text("Save").removeClass("btn-default");
