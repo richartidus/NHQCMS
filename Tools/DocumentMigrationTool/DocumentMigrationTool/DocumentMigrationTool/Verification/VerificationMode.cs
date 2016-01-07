@@ -111,7 +111,7 @@ namespace DocumentMigrationTool.Verification
                                     {
                                         documentSharePointConnector.EnsurePdfPublished(databaseFile.Revision);
                                         ConsoleHelpers.WriteSuccessString("Found, database updated.");
-                                        result.MigrationDraftStatus = "Updated database to PDF";
+                                        result.MigrationPublishedStatus = "Updated database to PDF";
                                     }
                                     catch (PublishedPdfNotFoundException exception)
                                     {
