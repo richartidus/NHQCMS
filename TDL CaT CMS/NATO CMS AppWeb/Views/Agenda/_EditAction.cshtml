@@ -17,7 +17,7 @@
     <div class="form-group">
         @Html.LabelFor(model => model.FirstOrDefault().Description, new { @class = "control-label col-md-2" })
         <div class="col-md-10">
-            @Html.TextBoxFor(model => model.FirstOrDefault().Description, new { @class = "form-control", id = "actionDescriptionNew" })
+            @Html.TextBoxFor(model => model.FirstOrDefault().Description, new { @class = "form-control", id = "actionDescriptionNew", maxlength = "256" })
             @Html.ValidationMessageFor(model => model.FirstOrDefault().Description)
         </div>
     </div>
