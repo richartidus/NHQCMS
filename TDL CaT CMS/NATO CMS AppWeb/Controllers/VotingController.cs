@@ -500,12 +500,29 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult VotingResultsCollector(int periodId)
         {
             List<VoteResultsViewModel> model = new List<VoteResultsViewModel>();
-            List<int> docs = GetRepository<DocumentVotingLink>().Get().Where(dv => dv.VotingPeriodId.Equals(periodId)).Select(dv => dv.Id).ToList();
+            List<int> documentVotingLinkIds = GetRepository<DocumentVotingLink>().Get(dv => dv.VotingPeriodId == periodId).Select(dv => dv.Id).ToList();
             Dictionary<int, string> nations = GetRepository<Nation>().Get().Where(n => n.Community.CanVote()).ToDictionary(k => k.Id, v => v.Abbreviation);
-            Dictionary<int, string> fileTypes = GetRepository<FileType>().Get().ToDictionary(k => k.Id, v => v.Extension);
-            docs.ForEach(d => model.Add(ConvertToVoteResultsViewModel(d, nations)));
+            documentVotingLinkIds.ForEach(d => model.Add(ConvertToVoteResultsViewModel(d, nations)));
+
+            model = OrderResults(model);
 
             return PartialView("DisplayTemplates/_VotingResultsTablePartial", model);
+        }
+
+        /// <summary>
+        /// Orders the list in following way:
+        /// Single links first then multi documents
+        /// Within the single links it should be be agenda order of the configuration item and then the sequence number
+        /// Within the multi documents it is by multi document number
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns>Sorted list</returns>
+        private static List<VoteResultsViewModel> OrderResults(List<VoteResultsViewModel> model)
+        {
+            model = model.OrderBy(result => result.MultiDocumentNumber ?? 0)
+                .ThenBy(result => result.ConfigurationItemAgendaOrder)
+                .ThenBy(result => result.ChangeProposalSequenceNumber).ToList();
+            return model;
         }
 
         /// <summary>
@@ -599,7 +616,19 @@ namespace Nato.Cms.App.Web.Controllers
 
             var changeProposal = documentVotingLink.Revision.Document as ChangeProposal;
 
-            result.SectionName = changeProposal != null ? changeProposal.CurrentSection().Name : "-";
+            if (changeProposal != null)
+            {
+
+                result.ChangeProposalSequenceNumber = changeProposal.Number;
+                result.ConfigurationItemAgendaOrder = changeProposal.ConfigurationItem.CiOrder;
+
+                if (changeProposal.IsMultiDocumentChangeProposal)
+                {
+                    result.MultiDocumentNumber = changeProposal.ChangeProposalGroup.Number;
+                }
+
+                result.SectionName = changeProposal.CurrentSection().Name;
+            }
 
             return result;
         }
