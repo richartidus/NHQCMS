@@ -1,4 +1,5 @@
 using System;
+using System.Configuration;
 using System.Linq;
 using DocumentMigrationTool.Common;
 using Microsoft.SharePoint.Client;
@@ -17,8 +18,6 @@ namespace DocumentMigrationTool.Verification
         public static void Run()
         {
             ConsoleHelpers.WriteTitle("Running in VERIFICATION mode");
-
-            //HtmlBuilder.Initialise();
 
             Output.Write("Loading all database files... ");
             var databaseFiles = Repositories.GetRepository<File>().Get()
@@ -40,63 +39,72 @@ namespace DocumentMigrationTool.Verification
                 else
                 {
                     Output.Write("    > Checking draft migrated... ");
-                    var documentSharePointConnector = new DocumentSharePointConnector(SharePoint.Context, Repositories.UnitOfWork, new Mock<ILogger>().Object);
-                    var draftRevisionFile = default(Microsoft.SharePoint.Client.File);
-
-                    try
+                    var clientContext = new ClientContext(ConfigurationManager.AppSettings["SharePoint_Site_Url"])
                     {
-                        draftRevisionFile = documentSharePointConnector.GetDraftRevisionFile(databaseFile.Revision);
-                        draftRevisionFile.Context.Load(draftRevisionFile, file => file.Name);
-                        draftRevisionFile.Context.ExecuteQuery();
-                        ConsoleHelpers.WriteSuccessString("Draft was migrated successfully.");
-                    }
-                    catch (ServerException serverException)
+                        AuthenticationMode = ClientAuthenticationMode.FormsAuthentication,
+                        FormsAuthenticationLoginInfo = SharePoint.GetFormsAuthenticationLoginInfo()
+                    };
+                    using (clientContext)
                     {
-                        ConsoleHelpers.WriteWarningString(string.Format(
-                            "Unable to load draft. SharePoint exception: {0}", serverException.Message));
-                    }
-
-                    if (databaseFile.Revision.Status != RevisionStatus.Approved)
-                    {
-                        Output.Write("    > File not published, skipping published check.");
-                    }
-                    else
-                    {
-                        Output.Write("    > Checking draft was published... ");
+                        var documentSharePointConnector = new DocumentSharePointConnector(clientContext, Repositories.UnitOfWork, new Mock<ILogger>().Object);
+                        var draftRevisionFile = default(Microsoft.SharePoint.Client.File);
 
                         try
                         {
-                            var publishedFile = documentSharePointConnector.GetPublishedRevisionFile(databaseFile.Revision);
-                            publishedFile.Context.Load(publishedFile, file => file.Title);
-                            publishedFile.Context.ExecuteQuery();
-                            ConsoleHelpers.WriteSuccessString("Draft was published successfully.");
+                            draftRevisionFile = documentSharePointConnector.GetDraftRevisionFile(databaseFile.Revision);
+                            draftRevisionFile.Context.Load(draftRevisionFile, file => file.Name);
+                            draftRevisionFile.Context.ExecuteQuery();
+                            ConsoleHelpers.WriteSuccessString("Draft was migrated successfully.");
                         }
                         catch (ServerException serverException)
                         {
                             ConsoleHelpers.WriteWarningString(string.Format(
-                                "Unable to load published file. SharePoint exception: {0}", serverException.Message));
+                                "Unable to load draft. SharePoint exception: {0}", serverException.Message));
+                        }
 
-                            if (WasValidator.CanConvertFile(draftRevisionFile))
+                        if (databaseFile.Revision.Status != RevisionStatus.Approved)
+                        {
+                            Output.Write("    > File not published, skipping published check.");
+                        }
+                        else
+                        {
+                            Output.Write("    > Checking draft was published... ");
+
+                            try
                             {
-                                Output.Write("    > File type supports PDF conversion, checking for published PDF... ");
-                                try
+                                var publishedFile = documentSharePointConnector.GetPublishedRevisionFile(databaseFile.Revision);
+                                publishedFile.Context.Load(publishedFile, file => file.Title);
+                                publishedFile.Context.ExecuteQuery();
+                                ConsoleHelpers.WriteSuccessString("Draft was published successfully.");
+                            }
+                            catch (ServerException serverException)
+                            {
+                                ConsoleHelpers.WriteWarningString(string.Format(
+                                    "Unable to load published file. SharePoint exception: {0}", serverException.Message));
+
+                                if (WasValidator.CanConvertFile(draftRevisionFile))
                                 {
-                                    documentSharePointConnector.EnsurePdfPublished(databaseFile.Revision);
-                                    ConsoleHelpers.WriteSuccessString("Found, database updated.");
-                                }
-                                catch (PublishedPdfNotFoundException exception)
-                                {
-                                    ConsoleHelpers.WriteWarningString(string.Format(
-                                        "PDF not found. Exception details: {0}", exception.Message));
+                                    Output.Write("    > File type supports PDF conversion, checking for published PDF... ");
+                                    try
+                                    {
+                                        documentSharePointConnector.EnsurePdfPublished(databaseFile.Revision);
+                                        ConsoleHelpers.WriteSuccessString("Found, database updated.");
+                                    }
+                                    catch (PublishedPdfNotFoundException exception)
+                                    {
+                                        ConsoleHelpers.WriteWarningString(string.Format(
+                                            "PDF not found. Exception details: {0}", exception.Message));
+                                    }
                                 }
                             }
                         }
                     }
-
+                    
                     filesProcessed++;
                 }
             }
 
+            //HtmlBuilder.Initialise();
             //Console.Write("Loading all database files... ");
             //var verificationResults = Repositories.GetRepository<File>().Get()
             //    .OrderBy(databaseFile => databaseFile.Id)
