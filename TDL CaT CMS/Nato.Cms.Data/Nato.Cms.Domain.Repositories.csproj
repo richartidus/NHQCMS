@@ -64,6 +64,7 @@
   <ItemGroup>
     <Compile Include="CmsDbContext.cs" />
     <Compile Include="CmsDbContextFactory.cs" />
+    <Compile Include="Constants\MeetingManagementConstants.cs" />
     <Compile Include="Conventions\DateConvention.cs" />
     <Compile Include="Extensions\AccountPermissionRepository.cs" />
     <Compile Include="Extensions\AccountRepository.cs" />
@@ -866,6 +867,10 @@
     <Compile Include="Migrations\201511261716321_AddImswmDocument.cs" />
     <Compile Include="Migrations\201511261716321_AddImswmDocument.Designer.cs">
       <DependentUpon>201511261716321_AddImswmDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201601070942220_SetCharacterLimitTo256OnSectionsAgendaitemsAndActions.cs" />
+    <Compile Include="Migrations\201601070942220_SetCharacterLimitTo256OnSectionsAgendaitemsAndActions.Designer.cs">
+      <DependentUpon>201601070942220_SetCharacterLimitTo256OnSectionsAgendaitemsAndActions.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -1678,6 +1683,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201511261716321_AddImswmDocument.resx">
       <DependentUpon>201511261716321_AddImswmDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201601070942220_SetCharacterLimitTo256OnSectionsAgendaitemsAndActions.resx">
+      <DependentUpon>201601070942220_SetCharacterLimitTo256OnSectionsAgendaitemsAndActions.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
