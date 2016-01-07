@@ -490,20 +490,16 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 SendEmailAndNotification(string.Format("New activity on the workflow review for document {0}", document.DocumentNumber), originatorUser, workflowFromDb);
 
-                var currentReviewer = workflowFromDb.GetCurrentReviewer();
-                if (currentReviewer != null)
+                if (workflow.State != DgwmWorkflowState.iHubPublishing)
                 {
-                    var currentReviewerFromRepo = GetRepository<User>().Get(currentReviewer.Value);
+                    var currentReviewerFromRepo = GetRepository<User>().Get(workflowFromDb.GetCurrentReviewer().Value);
                     SendEmailAndNotification(
                         String.Format("Document {0} is ready for your approval", document.DocumentNumber),
                         currentReviewerFromRepo, workflowFromDb);
                 }
                 else
-                {
-                    var iHubUsers = GetRepository<CmsGlobalRole>()
-                .Get(m => m.Role == GlobalRole.iHubPublishing)
-                .Select(r => GetRepository<User>().Get(r.UserId.Value));
-                    foreach (var user in iHubUsers)
+                {           
+                    foreach (var user in GetIHubUsers())
                     {
                         SendEmailAndNotification(string.Format("Document {0} is ready for your approval.", document.DocumentNumber), user, workflowFromDb);
                     }
@@ -513,7 +509,25 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 SendEmailAndNotification(string.Format("The review workflow has finished and is now closed for document {0}", document.DocumentNumber),
                     originatorUser, workflowFromDb);
+
+                foreach(var user in GetIHubUsers())
+                {
+                    SendEmailAndNotification(string.Format("The review workflow has finished and is now closed for document {0}", document.DocumentNumber),
+                    user, workflowFromDb);
+                }
             }
+        }
+
+        /// <summary>
+        /// Return a list of iHub Users
+        /// </summary>
+        /// <returns></returns>
+        private IEnumerable<User> GetIHubUsers()
+        {
+            var iHubUsers = GetRepository<CmsGlobalRole>()
+               .Get(m => m.Role == GlobalRole.iHubPublishing)
+               .Select(r => GetRepository<User>().Get(r.UserId.Value));
+            return iHubUsers;
         }
 
 
@@ -627,7 +641,6 @@ namespace Nato.Cms.App.Web.Controllers
                                     break;
                                 case "Published":
                                     returnModel = Publish(domainModel.Workflow.Id, domainModel);
-                                    NotifyReviewerAndOriginator(domainModel.Workflow);
                                     break;
                             }
                         }
