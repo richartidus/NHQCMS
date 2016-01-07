@@ -21,7 +21,8 @@ namespace Nato.Cms.App.Web.Controllers
     public class NationController : CmsController
     {
         public NationController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService) { }
+            : base(logger, unitOfWork, membershipService, profileService)
+        { }
 
         /// <summary>
         /// Default action.
@@ -216,9 +217,36 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Data back from the view</param>
         private void CheckForNameCollisions(NationViewModel model)
         {
-            if (GetRepository<Nation>().Get(true).Where(nation => nation.Name == model.Name).Any())
+            // Return a Nation if the Nations name is already in the database
+            var nationAlreadyExistsByName = GetRepository<Nation>().Get(true)
+                .Where(nation => nation.Name == model.Name).FirstOrDefault();
+
+            // Return a Nation if the nations abbreviation already exists in the database
+            var nationAlreadyExistsByAbbreviation = GetRepository<Nation>().Get(true)
+                .Where(nation => nation.Abbreviation == model.Abbreviation).FirstOrDefault();
+
+            // Return a Nation if the nations short abbrevisation already exists in the database
+            var nationAlreadyExistsByShortAbbreviation = GetRepository<Nation>().Get(true)
+                .Where(nation => nation.ShortAbbreviation == model.ShortAbbreviation).FirstOrDefault();
+
+            if (nationAlreadyExistsByName != null)
             {
-                throw new ArgumentException("Nation already exists");
+                throw new ArgumentException(string.Format("Nation {0} already exists",
+                    nationAlreadyExistsByName.Name));
+            }
+
+            if (nationAlreadyExistsByAbbreviation != null)
+            {
+                throw new ArgumentException(string.Format("The abbreviation {0} is already in use by the nation {1}",
+                    nationAlreadyExistsByAbbreviation.Abbreviation,
+                    nationAlreadyExistsByAbbreviation.Name));
+            }
+
+            if (nationAlreadyExistsByShortAbbreviation != null)
+            {
+                throw new ArgumentException(string.Format("The short abbreviation {0} is already in use by Nation {1}",
+                    nationAlreadyExistsByShortAbbreviation.ShortAbbreviation,
+                    nationAlreadyExistsByShortAbbreviation.Name));
             }
         }
 
