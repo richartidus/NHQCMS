@@ -21,6 +21,10 @@ namespace Nato.Cms.App.Web.Controllers
 {
     public class VotingController : CmsController
     {
+        private Nation m_Nation;
+
+        private VotingPeriod m_VotingPeriod;
+
         public VotingController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
 
@@ -156,22 +160,23 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         public ActiveVotingPeriodViewModel BuildVotingViewModel(int groupId)
         {
-            Nation nation = GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser().CmsUser)).Nationality;
+            m_Nation = GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser().CmsUser)).Nationality;
             Group group = GetRepository<CapabilityTeam>().Get(groupId);
             ActiveVotingPeriodViewModel model = new ActiveVotingPeriodViewModel
             {
                 GroupId = groupId,
                 GroupName = group.Name,
-                NationName = nation.Name
+                NationName = m_Nation.Name
             };
-            if (nation.Community.CanVote())
+            if (m_Nation.Community.CanVote())
             {
                 List<VotingPeriod> activePeriod = GetRepository<VotingPeriod>().Get(group).Where(v => v.Active).ToList();
                 if (activePeriod.Any())
                 {
                     model.Movements = GetVoteableSections();
 
-                    var documentVotingPeriodsRequiringvotes = GetDocumentVotingPeriodsRequiringvotes(activePeriod.First(), nation);
+                    m_VotingPeriod = activePeriod.First();
+                    var documentVotingPeriodsRequiringvotes = GetDocumentVotingPeriodsRequiringvotes(activePeriod.First(), m_Nation);
 
                     model.Documents = documentVotingPeriodsRequiringvotes.ToDictionary(k => k.Revision.Id, ConvertToDocumentData);
                     model.VotedMovementIds = model.Documents.Keys.ToDictionary(k => k, v => 0);
@@ -197,9 +202,11 @@ namespace Nato.Cms.App.Web.Controllers
                 .Where(vh => allDocumentVotingPeriods.Contains(vh.DocumentVoting))
                 .Select(vh => vh.DocumentVoting);
 
-            var documentVotingPeriodsRequiringvotes = allDocumentVotingPeriods.Except(documentVotingPeriodAlreadyVotedOn);
+            //var documentVotingPeriodsRequiringvotes = allDocumentVotingPeriods.Except(documentVotingPeriodAlreadyVotedOn);
 
-            return documentVotingPeriodsRequiringvotes;
+            //return documentVotingPeriodsRequiringvotes;
+
+            return allDocumentVotingPeriods;
         }
 
         /// <summary>
@@ -551,8 +558,28 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private VotingDocumentData ConvertToDocumentData(DocumentVotingLink documentVotingLink)
         {
+            var allDocumentVotingPeriods = GetRepository<DocumentVotingLink>()
+                .Get(dv => dv.VotingPeriodId == m_VotingPeriod.Id && dv.VotingEnded > DateTime.UtcNow);
+
+            var documentVotingPeriodAlreadyVotedOn = GetRepository<VotingHistory>().Get(vh => vh.NationId == m_Nation.Id)
+                .Where(vh => allDocumentVotingPeriods.Contains(vh.DocumentVoting))
+                .Select(vh => vh.DocumentVoting).ToList();
+
+            var listOfDocumentsThatNationHasVotedOn = documentVotingPeriodAlreadyVotedOn.Select(vh => (ChangeProposal)vh.Revision.Document);
+
             var revisionBeingVotedOn = documentVotingLink.Revision;
             var changeProposal = (ChangeProposal)revisionBeingVotedOn.Document;
+
+            
+            if (listOfDocumentsThatNationHasVotedOn.Contains(changeProposal))
+            {
+                changeProposal = listOfDocumentsThatNationHasVotedOn.Where(cp => cp.Id == changeProposal.Id).FirstOrDefault();
+
+                var voteHistory = GetRepository<VotingHistory>().Get(vh => vh.DocumentVoting.Revision.Id == revisionBeingVotedOn.Id).OrderByDescending(vh => vh.Section.MovementOrder).First();
+
+                changeProposal.CurrentSection().ChangeOrder(voteHistory.Section.MovementOrder + 1);
+            }
+
             var currentSection = changeProposal.CurrentSection();
 
             VotingDocumentData data = new VotingDocumentData
