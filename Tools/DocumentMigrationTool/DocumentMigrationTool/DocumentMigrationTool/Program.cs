@@ -23,16 +23,16 @@ namespace DocumentMigrationTool
             {
                 continueRunning = false;
 
-                Console.WriteLine("M = Migration mode\nV = Verification mode\nCTRL + C = Exit");
-                Console.Write("Type mode to run in: ");
+                Output.WriteLine("M = Migration mode\nV = Verification mode\nCTRL + C = Exit");
+                Output.Write("Type mode to run in: ");
                 switch (Console.ReadKey().Key)
                 {
                     case ConsoleKey.M:
-                        Console.Write("\n");
+                        Output.Write("\n");
                         MigrationMode.Run();
                         break;
                     case ConsoleKey.V:
-                        Console.Write("\n");
+                        Output.Write("\n");
                         VerificationMode.Run();
                         break;
                     default:
@@ -43,7 +43,7 @@ namespace DocumentMigrationTool
             } while (continueRunning);
 
             Console.ResetColor();
-            Console.Write("Press enter to exit.");
+            Output.Write("Press enter to exit.");
             Console.ReadLine();
         }
     }
