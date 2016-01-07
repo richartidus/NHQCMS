@@ -20,14 +20,14 @@ namespace DocumentMigrationTool.Verification
 
             //HtmlBuilder.Initialise();
 
-            Console.Write("Loading all database files... ");
+            Output.Write("Loading all database files... ");
             var databaseFiles = Repositories.GetRepository<File>().Get()
                 .OrderBy(databaseFile => databaseFile.Id);
             ConsoleHelpers.WriteSuccessString("Done");
 
             foreach (var databaseFile in databaseFiles)
             {
-                Console.WriteLine("Verifying database file id {0}... ", databaseFile.Id);
+                Output.WriteLine("\nVerifying database file ID {0} ({1})... ", databaseFile.Id, databaseFile.FullFileName);
 
                 if (databaseFile.Revision == null || databaseFile.Revision.Document == null)
                 {
@@ -36,7 +36,7 @@ namespace DocumentMigrationTool.Verification
                 }
                 else
                 {
-                    Console.Write("    > Checking draft migrated... ");
+                    Output.Write("    > Checking draft migrated... ");
                     var documentSharePointConnector = new DocumentSharePointConnector(SharePoint.Context, Repositories.UnitOfWork, new Mock<ILogger>().Object);
                     var draftRevisionFile = default(Microsoft.SharePoint.Client.File);
 
@@ -55,18 +55,18 @@ namespace DocumentMigrationTool.Verification
 
                     if (databaseFile.Revision.Status != RevisionStatus.Approved)
                     {
-                        Console.Write("    > File not published, skipping published check.");
+                        Output.Write("    > File not published, skipping published check.");
                     }
                     else
                     {
-                        Console.Write("    > Checking draft was published... ");
+                        Output.Write("    > Checking draft was published... ");
 
                         try
                         {
                             var publishedFile = documentSharePointConnector.GetPublishedRevisionFile(databaseFile.Revision);
                             publishedFile.Context.Load(publishedFile, file => file.Title);
                             publishedFile.Context.ExecuteQuery();
-                            ConsoleHelpers.WriteSuccessString("Draft was migrated successfully.");
+                            ConsoleHelpers.WriteSuccessString("Draft was published successfully.");
                         }
                         catch (ServerException serverException)
                         {
@@ -89,8 +89,6 @@ namespace DocumentMigrationTool.Verification
                             }
                         }
                     }
-                    
-                    Console.WriteLine();
                 }
             }
 
