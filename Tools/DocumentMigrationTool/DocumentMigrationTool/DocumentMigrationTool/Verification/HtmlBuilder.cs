@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using DocumentMigrationTool.Common;
 
 namespace DocumentMigrationTool.Verification
 {
@@ -10,7 +11,8 @@ namespace DocumentMigrationTool.Verification
 
         public static void Initialise()
         {
-            m_htmlFile = new FileStream("out.html", FileMode.Create);
+            m_htmlFile = new FileStream(
+                Path.GetFileNameWithoutExtension(Output.GenerateLogFilename("MigrationReport")) + ".html", FileMode.Create);
             m_streamWriter = new StreamWriter(m_htmlFile);
 
             m_streamWriter.WriteLine(@"<!doctype html>
@@ -37,8 +39,7 @@ namespace DocumentMigrationTool.Verification
                 <th>Database File Name</th>
                 <th>Associated Revision Document Number</th>
                 <th>Associated Revision Status</th>
-                <th>Associated Document Entity</th>
-                <th>Associated Document Submitted To</th>
+                <th>Associated Document Originator</th>
                 <th>File Converts to PDF</th>
                 <th>Migration Draft Status</th>
                 <th>Migration Published Status</th>
@@ -47,11 +48,9 @@ namespace DocumentMigrationTool.Verification
         <tbody>");
         }
 
-        public static void WriteLines(IEnumerable<VerificationResult> verificationResults)
+        public static void WriteLine(VerificationResult verificationResult)
         {
-            foreach (var verificationResult in verificationResults)
-            {
-                m_streamWriter.WriteLine(@"
+            m_streamWriter.WriteLine(@"
             <tr>
                 <td>{0}</td>
                 <td>{1}</td>
@@ -61,18 +60,17 @@ namespace DocumentMigrationTool.Verification
                 <td>{5}</td>
                 <td>{6}</td>
                 <td>{7}</td>
-                <td>{8}</td>
             </tr>",
                     verificationResult.DatabaseFileId,
                     verificationResult.DatabaseFileName,
                     verificationResult.AssociatedRevisionNumber,
-                    "N/A",
-                    "N/A",
-                    "N/A",
-                    "N/A",
+                    verificationResult.AssociatedRevisionStatus,
+                    verificationResult.OriginatorName,
+                    verificationResult.ConvertsToPdf,
                     verificationResult.MigrationDraftStatus,
                     verificationResult.MigrationPublishedStatus);
-            }
+
+            m_streamWriter.Flush();
         }
 
         public static void Close()

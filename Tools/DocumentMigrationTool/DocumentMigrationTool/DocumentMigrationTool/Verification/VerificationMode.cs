@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using DocumentMigrationTool.Common;
@@ -24,6 +25,8 @@ namespace DocumentMigrationTool.Verification
                 .OrderBy(databaseFile => databaseFile.Id);
             ConsoleHelpers.WriteSuccessString("Done");
 
+            HtmlBuilder.Initialise();
+
             var filesProcessed = 0;
             foreach (var databaseFile in databaseFiles)
             {
@@ -31,13 +34,25 @@ namespace DocumentMigrationTool.Verification
                 Output.WriteLine("\nVerifying database file ID {0} ({1}) [{2:F2}% complete]... ",
                     databaseFile.Id, databaseFile.FullFileName, percentComplete);
 
+                var result = new VerificationResult
+                {
+                    DatabaseFile = databaseFile,
+                    DatabaseFileId = databaseFile.Id.ToString(),
+                    DatabaseFileName = databaseFile.FullFileName
+                };
+
                 if (databaseFile.Revision == null || databaseFile.Revision.Document == null)
                 {
                     ConsoleHelpers.WriteWarningString(
                         "    > File has no associated revision and/or document and was not migrated.");
+                    result.AssociatedRevisionNumber = "NO ASSOCIATED REVISION";
                 }
                 else
                 {
+                    result.AssociatedRevisionNumber = databaseFile.Revision.DocumentNumberForRevision;
+                    result.OriginatorName = databaseFile.Revision.Document.Originator.Name;
+                    result.AssociatedRevisionStatus = databaseFile.Revision.Status.ToString();
+
                     Output.Write("    > Checking draft migrated... ");
                     var clientContext = new ClientContext(ConfigurationManager.AppSettings["SharePoint_Site_Url"])
                     {
@@ -55,6 +70,7 @@ namespace DocumentMigrationTool.Verification
                             draftRevisionFile.Context.Load(draftRevisionFile, file => file.Name);
                             draftRevisionFile.Context.ExecuteQuery();
                             ConsoleHelpers.WriteSuccessString("Draft was migrated successfully.");
+                            result.MigrationDraftStatus = "Was migrated";
                         }
                         catch (ServerException serverException)
                         {
@@ -65,6 +81,8 @@ namespace DocumentMigrationTool.Verification
                         if (databaseFile.Revision.Status != RevisionStatus.Approved)
                         {
                             Output.Write("    > File not published, skipping published check.");
+                            result.ConvertsToPdf = "N/A";
+                            result.MigrationPublishedStatus = "N/A";
                         }
                         else
                         {
@@ -76,6 +94,8 @@ namespace DocumentMigrationTool.Verification
                                 publishedFile.Context.Load(publishedFile, file => file.Title);
                                 publishedFile.Context.ExecuteQuery();
                                 ConsoleHelpers.WriteSuccessString("Draft was published successfully.");
+                                result.ConvertsToPdf = "N/A";
+                                result.MigrationPublishedStatus = "Was migrated";
                             }
                             catch (ServerException serverException)
                             {
@@ -84,48 +104,37 @@ namespace DocumentMigrationTool.Verification
 
                                 if (WasValidator.CanConvertFile(draftRevisionFile))
                                 {
-                                    Output.Write("    > File type supports PDF conversion, checking for published PDF... ");
+                                    result.ConvertsToPdf = "Yes";
+                                    Output.Write(
+                                        "    > File type supports PDF conversion, checking for published PDF... ");
                                     try
                                     {
                                         documentSharePointConnector.EnsurePdfPublished(databaseFile.Revision);
                                         ConsoleHelpers.WriteSuccessString("Found, database updated.");
+                                        result.MigrationDraftStatus = "Updated database to PDF";
                                     }
                                     catch (PublishedPdfNotFoundException exception)
                                     {
                                         ConsoleHelpers.WriteWarningString(string.Format(
                                             "PDF not found. Exception details: {0}", exception.Message));
+                                        result.MigrationPublishedStatus = "Was not migrated";
                                     }
+                                }
+                                else
+                                {
+                                    result.ConvertsToPdf = "No";
+                                    result.MigrationPublishedStatus = "Was not migrated";
                                 }
                             }
                         }
                     }
-                    
+
+                    HtmlBuilder.WriteLine(result);
                     filesProcessed++;
                 }
             }
 
-            //HtmlBuilder.Initialise();
-            //Console.Write("Loading all database files... ");
-            //var verificationResults = Repositories.GetRepository<File>().Get()
-            //    .OrderBy(databaseFile => databaseFile.Id)
-            //    .Select(databaseFile => new VerificationResult(databaseFile))
-            //    .ToList();
-            //ConsoleHelpers.WriteSuccessString("Done");
-
-            //foreach (var verificationResult in verificationResults)
-            //{
-            //    Console.Write("Verifying existance of database file ID: {0} | Name: \"{1}\"... ",
-            //        verificationResult.DatabaseFile.Id, verificationResult.DatabaseFile.FullFileName);
-
-            //    verificationResult.Verify();
-
-            //    ConsoleHelpers.WriteSuccessString("Done");
-            //}
-
-            //Console.Write("Writing results to HTML file... ");
-            //HtmlBuilder.WriteLines(verificationResults);
-            //HtmlBuilder.Close();
-            //ConsoleHelpers.WriteSuccessString("Done");
+            HtmlBuilder.Close();
         }
     }
 }
