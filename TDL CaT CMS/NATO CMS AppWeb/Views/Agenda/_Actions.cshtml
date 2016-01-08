@@ -1,5 +1,5 @@
 @model IEnumerable<Nato.Cms.App.Web.Models.AgendaActionViewModel>
-<div id="Actions" >
+<div id="Actions">
     <div class="panel panel-success">
         <div class="panel-heading">
             <h3 class="panel-title">Actions</h3>
@@ -137,7 +137,7 @@
                 Order: $('#actionOrderNew').val(),
                 Description: $("#actionDescriptionNew").val()
             };
-            $.post("@Url.Action("SaveAction", "Agenda")", postData, function (data){
+            $.post("@Url.Action("SaveAction", "Agenda")", postData, function (data) {
                 if (data.Success) {
                     $(".close").click();
                     setTimeout(function () {
@@ -160,13 +160,17 @@
     });
 
     function GetOrderForActions() {
-        var data = {
-            id: $('#dropDownAgenda :selected').val()
-        };
-        $.getJSON('@Url.Action("GetNextActionPosition", "Agenda")', data, function (response) {
-            $('#newSectionTitlePosition').val(response.Position);
-            $('#newSectionTitleName').focus();
-        });
+        if ($('#dropDownAgenda :selected').val()) {
+            var data = {
+                id: $('#dropDownAgenda :selected').val()
+            };
+
+            $.getJSON('@Url.Action("GetNextActionPosition", "Agenda")', data, function (response) {
+                $('#newSectionTitlePosition').val(response.Position);
+                $('#newSectionTitleName').focus();
+            });
+        }
+
     };
 
     function SaveNewAction() {
@@ -192,11 +196,11 @@
         link = link.replace("-1", actionId);
         $('#editActionItemTitle').attr('data-item-id', actionId);
         $('#editActionItemTitle').attr('data-agenda-item-id', agendaItemId);
-        
+
         $.ajax({
             url: link,
             dataType: "html",
-            success: function(data){
+            success: function (data) {
                 $('#editActionItemBody').html(data);
             }
         });
