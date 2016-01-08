@@ -15,6 +15,13 @@
             @Html.ValidationSummary(true, "Unable to check in.", new { @class = "alert alert-danger" }, "strong")
 
             <div class="form-group">
+                @Html.LabelFor(model => model.DocumentNumber, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    <p class="form-control-static">@Html.DisplayFor(model => model.DocumentNumber)</p>
+                </div>
+            </div>
+
+            <div class="form-group">
                 @Html.LabelFor(model => model.UploadedFile, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
                     @Html.EditorFor(model => model.UploadedFile)

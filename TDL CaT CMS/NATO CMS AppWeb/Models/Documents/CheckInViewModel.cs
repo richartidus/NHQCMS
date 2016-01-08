@@ -17,6 +17,13 @@ namespace Nato.Cms.App.Web.Models.Documents
         public int DocumentId { get; set; }
 
         /// <summary>
+        /// The document number for the draft revision (used in views only).
+        /// </summary>
+        [ReadOnly(true)]
+        [DisplayName("Document Number")]
+        public string DocumentNumber { get; set; }
+
+        /// <summary>
         /// File that the user has uploaded for checking in to the document.
         /// </summary>
         [Required]
@@ -43,6 +50,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         public CheckInViewModel(Document documentCheckingInTo)
         {
             DocumentId = documentCheckingInTo.Id;
+            DocumentNumber = documentCheckingInTo.Draft.DocumentNumberForRevision;
         }
     }
 }
