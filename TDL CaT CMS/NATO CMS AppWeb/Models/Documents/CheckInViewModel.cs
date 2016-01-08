@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web;
 
@@ -18,12 +19,15 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// File that the user has uploaded for checking in to the document.
         /// </summary>
         [Required]
+        [DataType(DataType.Upload)]
+        [DisplayName("Document File")]
         public HttpPostedFileBase UploadedFile { get; set; }
 
         /// <summary>
         /// Check in message provided by the user describing their changes.
         /// </summary>
         [Required]
+        [DisplayName("Check In Message")]
         public string CheckInMessage { get; set; }
     }
 }
