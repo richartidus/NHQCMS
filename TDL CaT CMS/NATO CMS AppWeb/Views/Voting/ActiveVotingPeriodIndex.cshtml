@@ -38,6 +38,7 @@
                             <th class="middle">Days Remaining</th>
                             <th class="middle">@Html.DisplayNameFor(m => m.Documents.First().Value.Title)</th>
                             <th class="middle">@Html.DisplayNameFor(m => m.Documents.First().Value.Section)</th>
+                            <th class="middle">Current Vote</th>
                             @for (int i = 0; i < Model.Movements.Count; i++)
                             {
                                 <th class="middle dt-no-sort">@Html.DisplayFor(m => m.Movements[i].Name)</th>
@@ -70,6 +71,10 @@
                                 @Model.Documents.ElementAt(i).Value.Section
                                 <input class="hidden" name="Documents[@i].Value.Section" value="@Model.Documents.ElementAt(i).Value.Section" />
                                 <input class="hidden" name="Documents[@i].Value.MovementId" value="@Model.Documents.ElementAt(i).Value.SectionId" />
+                            </td>
+                            <td class="middle">
+                                @Model.Documents.ElementAt(i).Value.SectionVotedTo
+                                <input class="hidden" name="Documents[@i].Value.SectionVotedTo" value="@Model.Documents.ElementAt(i).Value.SectionVotedTo" />
                             </td>
                             @foreach (MovementData move in Model.Movements)
                             {

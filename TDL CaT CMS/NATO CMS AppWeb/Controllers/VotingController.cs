@@ -26,7 +26,8 @@ namespace Nato.Cms.App.Web.Controllers
         private VotingPeriod m_VotingPeriod;
 
         public VotingController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService) { }
+            : base(logger, unitOfWork, membershipService, profileService)
+        { }
 
         [RequireGroupPermission(Permission.VotingManagePeriods, "groupId")]
         public ActionResult EditDocumentVotingEndDate(int revisionId, int groupId)
@@ -196,14 +197,14 @@ namespace Nato.Cms.App.Web.Controllers
             if (m_EnitityUserRepresents is Nation)
             {
                 var entityAsNation = m_EnitityUserRepresents as Nation;
-                canVote = entityAsNation.Community.CanVote();                
+                canVote = entityAsNation.Community.CanVote();
             }
-            else if(m_EnitityUserRepresents is NatoBody)
+            else if (m_EnitityUserRepresents is NatoBody)
             {
                 canVote = true;
             }
 
-            return canVote;           
+            return canVote;
         }
 
         /// <summary>
@@ -578,16 +579,18 @@ namespace Nato.Cms.App.Web.Controllers
             var changeProposal = revisionBeingVotedOn.Document as ChangeProposal;
 
             var sectionUserCanVoteFrom = default(Section);
-            
-           if(latestVoteByUsersEntityOnDocument != null)
+            var sectionVotedTo = "None";
+
+            if (latestVoteByUsersEntityOnDocument != null)
             {
                 sectionUserCanVoteFrom = latestVoteByUsersEntityOnDocument.Section;
+                sectionVotedTo = latestVoteByUsersEntityOnDocument.Section.Name;
             }
-           else
+            else
             {
                 sectionUserCanVoteFrom = changeProposal.CurrentSection();
-            }                            
-                                                       
+            }
+
             var currentSection = changeProposal.CurrentSection();
 
             VotingDocumentData data = new VotingDocumentData
@@ -597,6 +600,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Section = currentSection.Name,
                 Name = revisionBeingVotedOn.DocumentNumberForRevision,
                 MoveOrder = sectionUserCanVoteFrom.MovementOrder,
+                SectionVotedTo = sectionVotedTo,
                 DocumentTitle = revisionBeingVotedOn.Document.Title,
                 TimeRemaining = documentVotingLink.VotingEnded.Subtract(DateTime.UtcNow)
             };
