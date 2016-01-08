@@ -859,6 +859,42 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Form to check a draft in to a document.
+        /// </summary>
+        /// <param name="id">Database ID of the document to check in to.</param>
+        /// <returns>Draft upload view.</returns>
+        [HttpGet]
+        public ActionResult CheckIn(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var documentCheckingInTo = GetRepository<Document>().Get(id);
+
+                var documentPermissionService = m_documentPermissionServiceFactory.GetServiceForDocument(documentCheckingInTo);
+                if (!documentPermissionService.CanEditDraft(documentCheckingInTo))
+                    throw new MissingPermissionException("User does not have permission to check in a draft of document ID: " + documentCheckingInTo.Id);
+
+                var unpublishedRevision = documentCheckingInTo.GetUnpublishedRevision();
+                if (unpublishedRevision == null)
+                    throw new RevisionNotFoundException("Document contains no draft revisions.");
+
+                result = View("CheckIn", new CheckInViewModel(documentCheckingInTo));
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("Unable to find the requested document to check in to.");
+            }
+            catch (RevisionNotFoundException)
+            {
+                result = HttpNotFound("Unable to find a draft revision in the document to check in to.");
+            }
+            
+            return result;
+        }
+
+        /// <summary>
         /// Checks in a draft document.
         /// </summary>
         /// <param name="model">Model containing the draft document to check in.</param>
