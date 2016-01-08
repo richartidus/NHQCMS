@@ -1,0 +1,42 @@
+@model Nato.Cms.App.Web.Models.Documents.CheckInViewModel
+
+@{
+    ViewBag.Title = "Check In";
+}
+
+<h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    @using (Html.BeginForm("CheckInDraft", "Documents", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.DocumentId)
+
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true, "Unable to check in.", new { @class = "alert alert-danger" }, "strong")
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.UploadedFile, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.UploadedFile)
+                    @Html.ValidationMessageFor(model => model.UploadedFile)
+                    <p class="help-block">Select the revised document file to check in.</p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.CheckInMessage, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.TextAreaFor(model => model.CheckInMessage, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.CheckInMessage)
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    @Html.ActionLink("Cancel", "Document", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+                    <input type="submit" class="btn btn-primary" value="Check In" />
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -4,8 +4,6 @@
 @using Nato.Cms.Models.Domain
 @model DocumentsDraftViewModel
 
-@{ Html.RenderPartial("_CheckInPartial", new CheckInViewModel { DocumentId = Model.DocumentId }); }
-
 <div class="panel panel-primary">
     <div class="panel-heading">
         <h3 class="panel-title">Draft Revision</h3>
@@ -94,7 +92,7 @@
     <div class="panel-footer">
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CheckIn))
         {
-            <a class="btn btn-default" data-toggle="modal" data-target="#check-in-modal">Check In</a>
+            @Html.ActionLink("Check In", "CheckIn", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.View))
         {
