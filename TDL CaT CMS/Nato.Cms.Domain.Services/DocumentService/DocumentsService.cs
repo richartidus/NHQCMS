@@ -634,7 +634,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var revision = ac322Document.GetUnpublishedRevision();
             var fileType = GetFileTypeForTemplateType(details.TemplateType);
 
-            var file = new File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
+            var file = new File(revision.DocumentNumberForRevision.Replace("/", string.Empty), fileType, details.DocumentCreator);
             revision.AttachFile(file);
 
             var paperCreator = default(TemplateCreatorBase);
