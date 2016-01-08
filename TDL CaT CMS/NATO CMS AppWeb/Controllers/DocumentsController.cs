@@ -947,7 +947,11 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                result = HttpNotFound("Requested item could not be found.");
+                result = HttpNotFound("Unable to find requested entity.");
+            }
+            catch (RevisionNotFoundException)
+            {
+                result = HttpNotFound("Unable to find a draft revision in the document to check in to.");
             }
             catch (InvalidFileTypeException)
             {
