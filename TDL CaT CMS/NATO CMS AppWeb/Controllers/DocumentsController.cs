@@ -913,10 +913,10 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new MissingPermissionException("User does not have permission to check in a draft of document ID: " + documentCheckingIn.Id);
 
                 if (!documentCheckingIn.HasDraft)
-                    throw new Exception("No draft revision.");
+                    throw new RevisionNotFoundException("Document does not contain a draft revision.");
 
                 if (!CheckedUploadedFile(model.UploadedFile))
-                    throw new InvalidFileTypeException("Invalid file format.");
+                    throw new InvalidFileTypeException("Uploaded file is in an invalid file format.");
 
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
                 documentSharePointConnector.CheckInDraft(documentCheckingIn.Draft, model.UploadedFile, model.CheckInMessage,
