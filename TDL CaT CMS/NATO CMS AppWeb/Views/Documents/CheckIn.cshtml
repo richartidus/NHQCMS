@@ -12,7 +12,7 @@
             <div class="panel-heading">
                 Check draft in to document <strong>@Html.DisplayFor(model => model.DocumentNumber)</strong>
             </div>
-            @using (Html.BeginForm("CheckInDraft", "Documents", FormMethod.Post, new { enctype = "multipart/form-data", @class = "check-in-panel" }))
+            @using (Html.BeginForm("CheckIn", "Documents", FormMethod.Post, new { enctype = "multipart/form-data", @class = "check-in-panel" }))
             {
                 <div class="panel-body">
                     @Html.AntiForgeryToken()
