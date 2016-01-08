@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Controllers
 {
     public class VotingController : CmsController
     {
-        private Nation m_Nation;
+        private DocumentOwner m_EnitityUserRepresents;
 
         private VotingPeriod m_VotingPeriod;
 
