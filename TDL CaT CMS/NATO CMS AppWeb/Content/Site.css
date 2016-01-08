@@ -473,3 +473,8 @@ input[type="checkbox"].input-validation-error {
 .availableToVote {
     background-color: Highlight;
 }
+
+.color-swatch {
+    width: 15px;
+    height: 15px;
+}
