@@ -914,9 +914,7 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new MissingPermissionException("User does not have permission to check in a draft of document ID: " + documentCheckingIn.Id);
                 }
 
-                var revision = documentCheckingIn.GetUnpublishedRevision();
-
-                if (revision == null)
+                if (!documentCheckingIn.HasDraft)
                 {
                     throw new Exception("No draft revision.");
                 }
@@ -927,7 +925,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
-                documentSharePointConnector.CheckInDraft(revision, model.UploadedFile, model.CheckInMessage,
+                documentSharePointConnector.CheckInDraft(documentCheckingIn.Draft, model.UploadedFile, model.CheckInMessage,
                     GetCurrentUser());
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
