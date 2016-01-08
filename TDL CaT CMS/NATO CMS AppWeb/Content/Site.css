@@ -468,7 +468,7 @@ input[type="checkbox"].input-validation-error {
 }
 
 /* Check-in modal styles */
-.check-in-modal textarea {
+.check-in-panel textarea {
     width: 100%;
     max-width: 100%;
     min-height: 75px;

@@ -4,48 +4,49 @@
     ViewBag.Title = string.Format("Check In - {0}", Model.DocumentNumber);
 }
 
-<h2>@ViewBag.Title</h2>
+<h2>Check In</h2>
+
 <div class="row-fluid">
-    @using (Html.BeginForm("CheckInDraft", "Documents", FormMethod.Post, new { enctype = "multipart/form-data" }))
-    {
-        @Html.AntiForgeryToken()
-        @Html.HiddenFor(model => model.DocumentId)
-
-        <div class="form-horizontal">
-            @Html.ValidationSummary(true, "Unable to check in.", new { @class = "alert alert-danger" }, "strong")
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.DocumentNumber, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    <p class="form-control-static">@Html.DisplayFor(model => model.DocumentNumber)</p>
-                </div>
+    <div class="col-md-8 col-md-offset-2">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                Check draft in to document <strong>@Html.DisplayFor(model => model.DocumentNumber)</strong>
             </div>
+            @using (Html.BeginForm("CheckInDraft", "Documents", FormMethod.Post, new { enctype = "multipart/form-data", @class = "check-in-panel" }))
+            {
+                <div class="panel-body">
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(model => model.DocumentId)
 
-            <div class="form-group">
-                @Html.LabelFor(model => model.UploadedFile, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    @Html.EditorFor(model => model.UploadedFile)
-                    @Html.ValidationMessageFor(model => model.UploadedFile)
-                    <p class="help-block">Select the revised document file to check in.</p>
+                    <div class="form-horizontal">
+                        @Html.ValidationSummary(true, "Unable to check in.", new { @class = "alert alert-danger" }, "strong")
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.UploadedFile, new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.EditorFor(model => model.UploadedFile)
+                                @Html.ValidationMessageFor(model => model.UploadedFile)
+                                <p class="help-block">Select the revised document file to check in.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.CheckInMessage, new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.TextAreaFor(model => model.CheckInMessage, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.CheckInMessage)
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <div class="form-group">
-                @Html.LabelFor(model => model.CheckInMessage, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    @Html.TextAreaFor(model => model.CheckInMessage, new { @class = "form-control" })
-                    @Html.ValidationMessageFor(model => model.CheckInMessage)
-                </div>
-            </div>
-
-            <div class="form-group">
-                <div class="col-md-offset-2 col-md-10">
+                <div class="panel-footer text-right">
                     @Html.ActionLink("Cancel", "Document", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
                     <input type="submit" class="btn btn-primary" value="Check In" />
                 </div>
-            </div>
+            }
         </div>
-    }
+    </div>
 </div>
 
 @section Scripts {
