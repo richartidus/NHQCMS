@@ -8,11 +8,11 @@
 
 <div class="row-fluid">
     <div class="col-md-8 col-md-offset-2">
-        <div class="panel panel-default">
+        <div class="panel panel-default check-in-panel">
             <div class="panel-heading">
                 Check draft in to document <strong>@Html.DisplayFor(model => model.DocumentNumber)</strong>
             </div>
-            @using (Html.BeginForm("CheckIn", "Documents", FormMethod.Post, new { enctype = "multipart/form-data", @class = "check-in-panel" }))
+            @using (Html.BeginForm("CheckIn", "Documents", FormMethod.Post, new { id="check-in-form", enctype = "multipart/form-data" }))
             {
                 <div class="panel-body">
                     @Html.AntiForgeryToken()
@@ -42,7 +42,7 @@
 
                 <div class="panel-footer text-right">
                     @Html.ActionLink("Cancel", "Document", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
-                    <input type="submit" class="btn btn-primary" value="Check In" />
+                    <button type="submit" class="btn btn-primary">Check In</button>
                 </div>
             }
         </div>
@@ -56,6 +56,17 @@
         $(document).ready(function () {
             //Adds required validation rule to the file input.
             $("#@Html.IdFor(model => model.UploadedFile)").rules('add', { required: true });
+            $("#check-in-form").submit(onFormSubmit);
         });
+
+        function onFormSubmit() {
+            /// <summary>Checks if the form is valid and shows a loading button if necessary.</summary>
+
+            var submittedForm = $(this);
+            if (inputHelpers.formIsValid(submittedForm)) {
+                var submitButton = submittedForm.find(":submit");
+                inputHelpers.setButtonProcessingState(submitButton);
+            }
+        }
     </script>
 }
