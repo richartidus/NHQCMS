@@ -864,13 +864,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model containing the draft document to check in.</param>
         /// <returns>Redirect to document with TempData on success, error view otherwise.</returns>
         [HttpPost]
-        public ActionResult CheckInDraft(DocumentCheckInViewModel model)
+        public ActionResult CheckInDraft(CheckInViewModel model)
         {
             var result = default(ActionResult);
 
             try
             {
-                var documentCheckingIn = GetRepository<Document>().Get(model.Id);
+                var documentCheckingIn = GetRepository<Document>().Get(model.DocumentId);
 
                 var documentPermissionService = m_documentPermissionServiceFactory.GetServiceForDocument(documentCheckingIn);
                 if (!documentPermissionService.CanEditDraft(documentCheckingIn))
@@ -885,13 +885,13 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new Exception("No draft revision.");
                 }
 
-                if (!CheckedUploadedFile(model.Document))
+                if (!CheckedUploadedFile(model.UploadedFile))
                 {
                     throw new InvalidFileTypeException("Invalid file format.");
                 }
 
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
-                documentSharePointConnector.CheckInDraft(revision, model.Document, model.CheckInMessage,
+                documentSharePointConnector.CheckInDraft(revision, model.UploadedFile, model.CheckInMessage,
                     GetCurrentUser());
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
@@ -900,7 +900,7 @@ namespace Nato.Cms.App.Web.Controllers
                 NotifyOriginator(documentCheckingIn);
 
                 TempData["CheckInSuccess"] = true;
-                result = RedirectToAction("Document", new { id = model.Id });
+                result = RedirectToAction("Document", new { id = model.DocumentId });
             }
             catch (ServerException exception)
             {
