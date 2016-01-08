@@ -478,3 +478,7 @@ input[type="checkbox"].input-validation-error {
     width: 15px;
     height: 15px;
 }
+
+.key-colour-padding {
+    padding-top: 2px;
+}
