@@ -1,7 +1,7 @@
 @model Nato.Cms.App.Web.Models.Documents.CheckInViewModel
 
 @{
-    ViewBag.Title = "Check In";
+    ViewBag.Title = string.Format("Check In - {0}", Model.DocumentNumber);
 }
 
 <h2>@ViewBag.Title</h2>
