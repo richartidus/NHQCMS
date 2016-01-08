@@ -907,6 +907,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var documentCheckingIn = GetRepository<Document>().Get(model.DocumentId);
+                model.PopulateInformationProperties(documentCheckingIn);
 
                 var documentPermissionService = m_documentPermissionServiceFactory.GetServiceForDocument(documentCheckingIn);
                 if (!documentPermissionService.CanEditDraft(documentCheckingIn))
@@ -955,12 +956,8 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (InvalidFileTypeException)
             {
-                var errorView = new ErrorAlertView
-                {
-                    Title = "Invalid File Type",
-                    Message = "The system does not recognise the type of file uploaded and cannot continue."
-                };
-                result = errorView.ErrorViewResult;
+                AddErrorToModelState<CheckInViewModel>(viewModel => viewModel.UploadedFile, "Uploaded file is in an invalid format.");
+                result = View("CheckIn", model);
             }
 
             return result;

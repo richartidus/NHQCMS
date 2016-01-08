@@ -49,6 +49,15 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <param name="documentCheckingInTo">The document being checked in to.</param>
         public CheckInViewModel(Document documentCheckingInTo)
         {
+            PopulateInformationProperties(documentCheckingInTo);
+        }
+
+        /// <summary>
+        /// Populates properties which used for displaying information in views.
+        /// </summary>
+        /// <param name="documentCheckingInTo">The document being checked in to.</param>
+        public void PopulateInformationProperties(Document documentCheckingInTo)
+        {
             DocumentId = documentCheckingInTo.Id;
             DocumentNumber = documentCheckingInTo.Draft.DocumentNumberForRevision;
         }
