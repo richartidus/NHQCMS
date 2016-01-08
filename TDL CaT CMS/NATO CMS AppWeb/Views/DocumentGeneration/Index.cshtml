@@ -150,10 +150,9 @@
                             text: data[i].typeName
                         }));
 
-                        bindDocumentTypeEventHandler();
                         selectDocumentTypeFromUrl();
                     }
-
+                    bindDocumentTypeEventHandler();
                 } else {
                     setPanelBodyVisibility(documentTypePanelElement, true);
                     setPanelListVisibility(documentTypePanelElement, false);
