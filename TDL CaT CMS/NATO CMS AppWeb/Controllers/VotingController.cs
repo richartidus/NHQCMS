@@ -198,14 +198,6 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<DocumentVotingLink>()
                     .Get(dv => dv.VotingPeriodId == votingPeriod.Id && dv.VotingEnded > DateTime.UtcNow);
 
-            var documentVotingPeriodAlreadyVotedOn = GetRepository<VotingHistory>().Get(vh => vh.NationId == nation.Id)
-                .Where(vh => allDocumentVotingPeriods.Contains(vh.DocumentVoting))
-                .Select(vh => vh.DocumentVoting);
-
-            //var documentVotingPeriodsRequiringvotes = allDocumentVotingPeriods.Except(documentVotingPeriodAlreadyVotedOn);
-
-            //return documentVotingPeriodsRequiringvotes;
-
             return allDocumentVotingPeriods;
         }
 
