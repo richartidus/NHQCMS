@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -29,5 +30,19 @@ namespace Nato.Cms.App.Web.Models.Documents
         [Required]
         [DisplayName("Check In Message")]
         public string CheckInMessage { get; set; }
+
+        /// <summary>
+        /// Paramaterless constructor used by MVC model binding.
+        /// </summary>
+        public CheckInViewModel() { }
+
+        /// <summary>
+        /// Creates a new check in model for the passed document.
+        /// </summary>
+        /// <param name="documentCheckingInTo">The document being checked in to.</param>
+        public CheckInViewModel(Document documentCheckingInTo)
+        {
+            DocumentId = documentCheckingInTo.Id;
+        }
     }
 }
