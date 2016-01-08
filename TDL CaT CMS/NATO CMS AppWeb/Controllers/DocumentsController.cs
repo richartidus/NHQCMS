@@ -876,9 +876,8 @@ namespace Nato.Cms.App.Web.Controllers
                 if (!documentPermissionService.CanEditDraft(documentCheckingInTo))
                     throw new MissingPermissionException("User does not have permission to check in a draft of document ID: " + documentCheckingInTo.Id);
 
-                var unpublishedRevision = documentCheckingInTo.GetUnpublishedRevision();
-                if (unpublishedRevision == null)
-                    throw new RevisionNotFoundException("Document contains no draft revisions.");
+                if (!documentCheckingInTo.HasDraft)
+                    throw new RevisionNotFoundException("Document does not contain a draft revision.");
 
                 result = View("CheckIn", new CheckInViewModel(documentCheckingInTo));
             }
