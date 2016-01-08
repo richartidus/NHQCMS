@@ -40,3 +40,14 @@
         </div>
     }
 </div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        $(document).ready(function () {
+            //Adds required validation rule to the file input.
+            $("#@Html.IdFor(model => model.UploadedFile)").rules('add', { required: true });
+        });
+    </script>
+}
