@@ -919,12 +919,11 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new InvalidFileTypeException("Uploaded file is in an invalid file format.");
 
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
-                documentSharePointConnector.CheckInDraft(documentCheckingIn.Draft, model.UploadedFile, model.CheckInMessage,
-                    GetCurrentUser());
+                documentSharePointConnector.CheckInDraft(
+                    documentCheckingIn.Draft, model.UploadedFile, model.CheckInMessage, GetCurrentUser());
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
                 notificationService.NotifyDraftCheckedIn(documentCheckingIn, GetCurrentUser());
-
                 NotifyOriginator(documentCheckingIn);
 
                 TempData["CheckInSuccess"] = true;
