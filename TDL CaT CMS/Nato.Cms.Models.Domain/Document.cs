@@ -124,12 +124,19 @@ namespace Nato.Cms.Models.Domain
         public abstract Permission PublishRejectPermission { get; }
 
         /// <summary>
-        /// Whether the document contains a revision in the draft status. True if only one draft exists, false otherwise.
+        /// Gets the draft revision.
+        /// Returns null if there isn't a single draft revision.
         /// </summary>
-        public bool HasDraft
+        public Revision Draft
         {
-            get { return Revisions.SingleOrDefault(revision => revision.Status == RevisionStatus.Draft) != null; }
+            get { return Revisions.SingleOrDefault(revision => revision.Status == RevisionStatus.Draft); }
         }
+
+        /// <summary>
+        /// Whether the document contains a revision in the draft status.
+        /// True if only one draft exists, false otherwise.
+        /// </summary>
+        public bool HasDraft => Draft != null;
 
         /// <summary>
         /// EF constructor
