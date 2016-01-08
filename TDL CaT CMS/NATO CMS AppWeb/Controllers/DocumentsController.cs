@@ -899,6 +899,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model containing the draft document to check in.</param>
         /// <returns>Redirect to document with TempData on success, error view otherwise.</returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult CheckIn(CheckInViewModel model)
         {
             var result = default(ActionResult);
