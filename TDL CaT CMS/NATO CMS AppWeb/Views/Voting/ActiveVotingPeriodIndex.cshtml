@@ -47,52 +47,64 @@
                     </thead>
                     <tbody>
                         @{
-                if (Model.Documents != null)
-                {
-                    for (int i = 0; i < Model.Documents.Count; i++)
-                    {
-                        <tr id="@Model.Documents.ElementAt(i).Key">
-                            <td>
-                                @Html.ActionLink(Model.Documents.ElementAt(i).Value.Name, "Document", "Documents", new { id = Model.Documents.ElementAt(i).Value.ChangeProposalId }, null)
-                                <input class="hidden" name="Documents[@i].Key" value="@Model.Documents.ElementAt(i).Key" />
-                                <input class="hidden" name="Documents[@i].Value.Name" value="@Model.Documents.ElementAt(i).Value.Name" />
-                                <input class="hidden" name="Documents[@i].Value.ChangeProposalId" value="@Model.Documents.ElementAt(i).Value.ChangeProposalId" />
-                            </td>
-                            <td class="middle">
-                                @string.Format("{0}d", Model.Documents.ElementAt(i).Value.TimeRemaining.Days)
-                                <input class="hidden" name="Documents[@i].Value.TimeRemaining" value="@Model.Documents.ElementAt(i).Value.TimeRemaining" />
-                            </td>
-                            <td>
-                                @Model.Documents.ElementAt(i).Value.DocumentTitle
-                                <input class="hidden" name="Documents[@i].Value.DocumentTitle" value="@Model.Documents.ElementAt(i).Value.DocumentTitle" />
-                                <input class="hidden" name="Documents[@i].Value.RevisionId" value="@Model.Documents.ElementAt(i).Value.RevisionId" />
-                            </td>
-                            <td class="middle">
-                                @Model.Documents.ElementAt(i).Value.Section
-                                <input class="hidden" name="Documents[@i].Value.Section" value="@Model.Documents.ElementAt(i).Value.Section" />
-                                <input class="hidden" name="Documents[@i].Value.MovementId" value="@Model.Documents.ElementAt(i).Value.SectionId" />
-                            </td>
-                            <td class="middle">
-                                @Model.Documents.ElementAt(i).Value.SectionVotedTo
-                                <input class="hidden" name="Documents[@i].Value.SectionVotedTo" value="@Model.Documents.ElementAt(i).Value.SectionVotedTo" />
-                            </td>
-                            @foreach (MovementData move in Model.Movements)
+                            if (Model.Documents != null)
                             {
-                                if (move.AllowVote && move.MoveOrder >= Model.Documents.ElementAt(i).Value.MoveOrder)
+                                for (int i = 0; i < Model.Documents.Count; i++)
                                 {
-                                    <td class="middle">
-                                        @Html.RadioButtonFor(m => Model.VotedMovementIds[Model.Documents.ElementAt(i).Key], move.Id)
-                                    </td>
-                                }
-                                else
-                                {
-                                    <td><span></span></td>
+                                    <tr id="@Model.Documents.ElementAt(i).Key">
+                                        <td>
+                                            @Html.ActionLink(Model.Documents.ElementAt(i).Value.Name, "Document", "Documents", new { id = Model.Documents.ElementAt(i).Value.ChangeProposalId }, null)
+                                            <input class="hidden" name="Documents[@i].Key" value="@Model.Documents.ElementAt(i).Key" />
+                                            <input class="hidden" name="Documents[@i].Value.Name" value="@Model.Documents.ElementAt(i).Value.Name" />
+                                            <input class="hidden" name="Documents[@i].Value.ChangeProposalId" value="@Model.Documents.ElementAt(i).Value.ChangeProposalId" />
+                                        </td>
+                                        <td class="middle">
+                                            @string.Format("{0}d", Model.Documents.ElementAt(i).Value.TimeRemaining.Days)
+                                            <input class="hidden" name="Documents[@i].Value.TimeRemaining" value="@Model.Documents.ElementAt(i).Value.TimeRemaining" />
+                                        </td>
+                                        <td>
+                                            @Model.Documents.ElementAt(i).Value.DocumentTitle
+                                            <input class="hidden" name="Documents[@i].Value.DocumentTitle" value="@Model.Documents.ElementAt(i).Value.DocumentTitle" />
+                                            <input class="hidden" name="Documents[@i].Value.RevisionId" value="@Model.Documents.ElementAt(i).Value.RevisionId" />
+                                        </td>
+                                        <td class="middle">
+                                            @Model.Documents.ElementAt(i).Value.Section
+                                            <input class="hidden" name="Documents[@i].Value.Section" value="@Model.Documents.ElementAt(i).Value.Section" />
+                                            <input class="hidden" name="Documents[@i].Value.MovementId" value="@Model.Documents.ElementAt(i).Value.SectionId" />
+                                        </td>
+                                        <td class="middle">
+                                            @Model.Documents.ElementAt(i).Value.SectionVotedTo
+                                            <input class="hidden" name="Documents[@i].Value.SectionVotedTo" value="@Model.Documents.ElementAt(i).Value.SectionVotedTo" />
+                                            <input class="hidden" name="Documents[@i].Value.HasVotedOnBefore" value="@Model.Documents.ElementAt(i).Value.HasVotedOnBefore" />
+                                        </td>
+                                        @foreach (MovementData move in Model.Movements)
+                                        {
+                                            if (move.AllowVote && move.MoveOrder >= Model.Documents.ElementAt(i).Value.MoveOrder)
+                                            {
+                                                if (move.Name == Model.Documents.ElementAt(i).Value.SectionVotedTo)
+                                                {
+                                                <td class="votedTo middle">
+                                                    @Html.RadioButtonFor(m => Model.VotedMovementIds[Model.Documents.ElementAt(i).Key], move.Id)
+                                                </td>
+                                                }
+                                                else
+                                                {
+                                                    <td class="availableToVote middle">
+                                                        @Html.RadioButtonFor(m => Model.VotedMovementIds[Model.Documents.ElementAt(i).Key], move.Id)
+                                                    </td>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <td>
+                                                    <span></span>
+                                                </td>
+                                            }
+                                        }
+
+                                    </tr>
                                 }
                             }
-
-                        </tr>
-                    }
-                }
 
                         }
                     </tbody>
@@ -122,17 +134,17 @@
                 <div class="pull-right">
                     <input type="submit" value="Cast Vote(s)" class="btn btn-primary" />
                 </div>
-            }
-            else
-            {
-                <div class="alert alert-info" role="alert">
-                    <span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span>
-                    <span class="sr-only">Error:</span>
-                    There are no Documents awaiting votes from @Model.NationName in @Model.GroupName
-                </div>
-            }
+                            }
+                            else
+                            {
+                                <div class="alert alert-info" role="alert">
+                                    <span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span>
+                                    <span class="sr-only">Error:</span>
+                                    There are no Documents awaiting votes from @Model.NationName in @Model.GroupName
+                                </div>
+                            }
         </div>
-    }
+                            }
 </div>
 <script type="text/javascript">
     // Read a page's GET URL variables and return them as an associative array.

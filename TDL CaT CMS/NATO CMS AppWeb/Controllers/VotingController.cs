@@ -602,7 +602,8 @@ namespace Nato.Cms.App.Web.Controllers
                 MoveOrder = sectionUserCanVoteFrom.MovementOrder,
                 SectionVotedTo = sectionVotedTo,
                 DocumentTitle = revisionBeingVotedOn.Document.Title,
-                TimeRemaining = documentVotingLink.VotingEnded.Subtract(DateTime.UtcNow)
+                TimeRemaining = documentVotingLink.VotingEnded.Subtract(DateTime.UtcNow),
+                HasVotedOnBefore = latestVoteByUsersEntityOnDocument != null,
             };
 
             return data;

@@ -128,7 +128,7 @@ input[type="checkbox"].input-validation-error {
 }
 
 .grey {
-    background-color: grey;
+    background-color: lightgrey;
 }
 
 .middle {
@@ -465,4 +465,11 @@ input[type="checkbox"].input-validation-error {
     width: 100%;
     margin: 0 auto;
     margin-bottom: 3px;
+}
+
+.votedTo {
+    background-color: yellowgreen;
+}
+.availableToVote {
+    background-color: Highlight;
 }
