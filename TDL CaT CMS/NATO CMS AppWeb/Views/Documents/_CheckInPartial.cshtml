@@ -1,6 +1,6 @@
 @model Nato.Cms.App.Web.Models.Documents.CheckInViewModel
 
-<div id="check-in-modal" class="modal">
+<div id="check-in-modal" class="modal check-in-modal">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -25,7 +25,7 @@
 
                     <div class="form-group">
                         @Html.LabelFor(model => model.CheckInMessage)
-                        @Html.TextAreaFor(model => model.CheckInMessage)
+                        @Html.TextAreaFor(model => model.CheckInMessage, new { @class = "form-control" })
                         @Html.ValidationMessageFor(model => model.CheckInMessage)
                     </div>
                 </div>

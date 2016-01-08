@@ -466,3 +466,11 @@ input[type="checkbox"].input-validation-error {
     margin: 0 auto;
     margin-bottom: 3px;
 }
+
+/* Check-in modal styles */
+.check-in-modal textarea {
+    width: 100%;
+    max-width: 100%;
+    min-height: 75px;
+}
+/* End check-in modal styles */
