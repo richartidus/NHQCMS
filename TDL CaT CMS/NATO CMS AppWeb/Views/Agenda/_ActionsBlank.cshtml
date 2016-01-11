@@ -6,13 +6,15 @@
     });
 
     function GetNextActionPosition() {
-        var data = {
-            id: $("#dropDownAgenda :selected").val()
-        };
-        $.getJSON('@Url.Action("GetNextActionPosition", "Agenda")', data, function (response) {
-            $("#newSectionTitlePosition").val(response.Position);
-            $('#newSectionTitleName').focus();
-        });
+        if ($("#dropDownAgenda :selected").val()) {
+            var data = {
+                id: $("#dropDownAgenda :selected").val()
+            };
+            $.getJSON('@Url.Action("GetNextActionPosition", "Agenda")', data, function (response) {
+                $("#newSectionTitlePosition").val(response.Position);
+                $('#newSectionTitleName').focus();
+            });
+        }
     };
 
     $('#addMeetingAction').click(function(e) {
