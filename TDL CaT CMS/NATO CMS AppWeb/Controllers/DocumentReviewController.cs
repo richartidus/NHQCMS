@@ -89,7 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     ihubReviewLine.iHubPublishingReviewerNames = new List<string>();
 
-                    var iHubUsers = GetRepository<CmsGlobalRole>().Get().Select(gr => gr.User).Distinct();
+                    var iHubUsers = GetRepository<CmsGlobalRole>().Get(gr => gr.Role == GlobalRole.iHubPublishing).Select(gr => gr.User).Distinct();
 
                     foreach (var user in iHubUsers)
                     {
