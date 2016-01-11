@@ -919,7 +919,7 @@ namespace Nato.Cms.App.Web.Controllers
                 if (!documentCheckingIn.HasDraft)
                     throw new RevisionNotFoundException("Document does not contain a draft revision.");
 
-                if (!CheckedUploadedFile(model.UploadedFile))
+                if (!CheckUploadedFile(model.UploadedFile))
                     throw new InvalidFileTypeException("Uploaded file is in an invalid file format.");
 
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
@@ -1013,7 +1013,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="file">The uploaded file to verify.</param>
         /// <returns>True if file type is in the system, false otherwise.</returns>
-        private bool CheckedUploadedFile(HttpPostedFileBase file)
+        private bool CheckUploadedFile(HttpPostedFileBase file)
         {
             var fileExtension = DocumentSharePointConnector.GetFileExtension(file.FileName);
             var isValid = GetRepository<FileType>().Get(fileType =>
