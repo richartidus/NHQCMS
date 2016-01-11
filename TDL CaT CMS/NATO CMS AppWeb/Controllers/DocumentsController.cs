@@ -906,6 +906,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
+                if (!ModelState.IsValid)
+                    throw new ModelStateException();
+
                 var documentCheckingIn = GetRepository<Document>().Get(model.DocumentId);
                 model.PopulateInformationProperties(documentCheckingIn);
 
@@ -957,6 +960,10 @@ namespace Nato.Cms.App.Web.Controllers
             catch (InvalidFileTypeException)
             {
                 AddErrorToModelState<CheckInViewModel>(viewModel => viewModel.UploadedFile, "Uploaded file is in an invalid format.");
+                result = View("CheckIn", model);
+            }
+            catch (ModelStateException)
+            {
                 result = View("CheckIn", model);
             }
 
