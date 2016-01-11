@@ -2,6 +2,8 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Enums;
 using System.Collections.Generic;
+using System;
+using System.Linq;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -37,11 +39,25 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         /// <param name="workFlows">Domain Model</param>
         /// <param name="user">User making the request</param>
-        public ReviewViewModel(List<DgwmWorkflow> workFlows, User user)
+        public ReviewViewModel(List<DgwmWorkflow> workFlows, User user, List<CmsGlobalRole> iHubPublishingUsers)
         {
-            WorkFlows         = workFlows;
-            User              = user;
-            m_ReviewViewModel = new ReviewViewModel();
+            WorkFlows             = workFlows;
+            User                  = user;
+            m_ReviewViewModel     = new ReviewViewModel();
+            m_iHubPublishinguser  = iHubPublishingUsers.Where(i => i.User == user && i.Role == GlobalRole.iHubPublishing).FirstOrDefault();
+            DetermineIHubWorkflow();
+        }
+
+        private void DetermineIHubWorkflow()
+        {
+            if (m_iHubPublishinguser != null)
+            {
+                foreach (var workFlow in WorkFlows.Where(wf => wf.State == DgwmWorkflowState.iHubPublishing))
+                {
+                    var reviewLine = workFlow.GetReviewLineOfReviewType(DgwmReviewerType.IHubPublishing);
+                    reviewLine.Reviewer = User;
+                }
+            }
         }
 
         private ReviewViewModel() { }
@@ -55,6 +71,11 @@ namespace Nato.Cms.App.Web.Models
         /// Item to return when <see cref="GetViewModel"/> is called
         /// </summary>
         private List<ReviewViewModel> returnValue = new List<ReviewViewModel>();
+
+        /// <summary>
+        /// Contains a list of users who are members of the iHubPublishing
+        /// </summary>
+        private CmsGlobalRole m_iHubPublishinguser;
 
         /// <summary>
         /// Gets the view model for the review dashboard
