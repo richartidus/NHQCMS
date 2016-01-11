@@ -6,7 +6,7 @@
 }
 <div id="Manage">
 <h2>@ViewBag.Title</h2>
-@using (Html.BeginForm("Start", "DocumentReview", FormMethod.Post, new {@id = "manageWorkflowForm"}))
+@using (Html.BeginForm("Start", "DocumentReview", FormMethod.Post, new { @id = "manageWorkflowForm" }))
 {
     @Html.AntiForgeryToken()
     @Html.HiddenFor(m => m.WorkFlowId)
@@ -43,7 +43,7 @@
         }
     </div>
 @{
-    var message = TempData["Message"] as ProcessViewModelMessage;  
+    var message = TempData["Message"] as ProcessViewModelMessage;
 }
     @if (message != null)
     {
@@ -69,14 +69,14 @@
 @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
 {
     @Html.ActionLink("Change Order", "EditReviewLines", "DocumentReview", new { id = Model.WorkFlowId }, new { @class = "btn btn-primary" })
-      
-    if(!Model.ReviewLines.Last().IsCurrentReviewLine)
+
+    if (!Model.ReviewLines.Last().IsCurrentReviewLine)
     {
     <button type="button" id="addContributerBtn" data-toggle="mode" data-target="#addContributer" class="btn btn-primary">Add Contributer</button>
     }
-    
+
     <button type="button" class="btn btn-success" data-toggle="modal" data-target="#myModal">Review</button>
-            }
+}
 
 
         <div id="myModal" class="modal fade" role="dialog">
@@ -95,22 +95,22 @@
                                 <label for="reviewChoice" class="control-label col-sm-4">Review Decision:</label>
                                 <div class="col-sm-8">
                                     @{
-                                var dropDownListOptions = new List<DgwmWorkflowReviewLineState>();
+                                        var dropDownListOptions = new List<DgwmWorkflowReviewLineState>();
 
-                                if (Model.State != DgwmWorkflowState.iHubPublishing)
-                                {
-                                    dropDownListOptions.Add(DgwmWorkflowReviewLineState.Approved);
-                                }
+                                        if (Model.State != DgwmWorkflowState.iHubPublishing)
+                                        {
+                                            dropDownListOptions.Add(DgwmWorkflowReviewLineState.Approved);
+                                        }
 
-                                if (Model.State == DgwmWorkflowState.iHubPublishing)
-                                {
-                                    dropDownListOptions.Add(DgwmWorkflowReviewLineState.Published);
-                                }
+                                        if (Model.State == DgwmWorkflowState.iHubPublishing)
+                                        {
+                                            dropDownListOptions.Add(DgwmWorkflowReviewLineState.Published);
+                                        }
 
-                                if (Model.ReturnReviewers.Any())
-                                {
-                                    dropDownListOptions.Add(DgwmWorkflowReviewLineState.Rejected);
-                                }
+                                        if (Model.ReturnReviewers.Any())
+                                        {
+                                            dropDownListOptions.Add(DgwmWorkflowReviewLineState.Rejected);
+                                        }
                                     }
 
                                     @Html.DropDownList("ReviewChoice", new SelectList(dropDownListOptions), new { @class = "form-control", @id = "reviewChoice" })
@@ -158,27 +158,8 @@
     </div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
 
-<div class="modal fade" id="addContributer">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title">Add Contributer</h4>
-            </div>
-            <div class="modal-body" id="addContributerBody">
-                <!-- populated via Ajax  -->
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                <button type="button" id="submitContributer" class="btn btn-primary">Add</button>
-            </div>
-        </div><!-- /.modal-content -->
-    </div><!-- /.modal-dialog -->
-</div><!-- /.modal -->
+@{Html.RenderPartial("_AddContributerModal");}
 <script>
-
-    (function () {
-
         $('#submitComment').on("click", function () {
             $('#commentForm').submit();
         });
@@ -242,7 +223,7 @@
                 url: '@Url.Action("AddComment", "DocumentReview")',
                 data: data,
                 success: function (response) {
-                    $('#addCommentBody').html(response);
+                    $('#addContributerBody').html(response);
                     $('#addComment').modal('show');
                 }
             })
@@ -295,5 +276,5 @@
                 }
             });
         });
-    }());
+    
 </script>

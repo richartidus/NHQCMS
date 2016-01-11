@@ -960,7 +960,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var workflow = GetRepository<DgwmWorkflow>().Get(workflowId);
                 var model = new DgwmNewContributerViewModel(workflowId);
                 model.Contributers = GetPossibleReviewers();
-                returnPartial = PartialView("_AddContributer", model);
+                returnPartial = PartialView("_AddContributerContent", model);
             }
             catch(EntityNotFoundException ex)
             {
