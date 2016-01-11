@@ -123,9 +123,14 @@ namespace Nato.Cms.App.Web.Tests
             mockDgwmWorkflowRepository.Setup(set => set.Get(It.IsAny<bool>()))
                 .Returns(GetWorkflow());
 
+            var mockCmsGlobalRoles = new Mock<GenericRepository<CmsGlobalRole>>();
+            mockCmsGlobalRoles.Setup(set => set.Get(It.IsAny<bool>()))
+                .Returns(new List<CmsGlobalRole>());
+
             // Add mock repositories to the unit of work
             unitOfWork.RegisterMockRepository(mockUserRepository.Object);
             unitOfWork.RegisterMockRepository(mockDgwmWorkflowRepository.Object);
+            unitOfWork.RegisterMockRepository(mockCmsGlobalRoles.Object);
 
             return new ReviewController(It.IsAny<ILogger>(), unitOfWork.Object, mockMembershipService.Object, MockObject.Get<IProfileService>());
         }

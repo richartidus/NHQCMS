@@ -25,8 +25,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>A dashboard displaying all the documents for each reviewer role</returns>
         public ActionResult Dashboard()
         {
-            var model     = GetOpenWorkFlowsForCurrentLoggedInUser();
-            var viewModel = new ReviewViewModel(model, GetCurrentUser().CmsUser, GetRepository<CmsGlobalRole>().Get().ToList()).GetViewModel();
+            var model          = GetOpenWorkFlowsForCurrentLoggedInUser();
+            var cmsGlobalRoles = GetRepository<CmsGlobalRole>().Get().ToList();
+            var viewModel = new ReviewViewModel(model, GetCurrentUser().CmsUser, cmsGlobalRoles).GetViewModel();
 
             return View(viewModel);
         }
