@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var model          = GetOpenWorkFlowsForCurrentLoggedInUser();
             var cmsGlobalRoles = GetRepository<CmsGlobalRole>().Get().ToList();
-            var viewModel = new ReviewViewModel(model, GetCurrentUser().CmsUser, cmsGlobalRoles).GetViewModel();
+            var viewModel      = new ReviewViewModel(model, GetCurrentUser().CmsUser, cmsGlobalRoles).GetViewModel();
 
             return View(viewModel);
         }
