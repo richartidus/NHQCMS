@@ -67,7 +67,7 @@ namespace DocumentMigrationTool.Verification
                         try
                         {
                             draftRevisionFile = documentSharePointConnector.GetDraftRevisionFile(databaseFile.Revision);
-                            draftRevisionFile.Context.Load(draftRevisionFile, file => file.Name);
+                            draftRevisionFile.Context.Load(draftRevisionFile, file => file.Title, file => file.Name);
                             draftRevisionFile.Context.ExecuteQuery();
                             ConsoleHelpers.WriteSuccessString("Draft was migrated successfully.");
                             result.MigrationDraftStatus = "Was migrated";
@@ -76,6 +76,7 @@ namespace DocumentMigrationTool.Verification
                         {
                             ConsoleHelpers.WriteWarningString(string.Format(
                                 "Unable to load draft. SharePoint exception: {0}", serverException.Message));
+                            result.MigrationDraftStatus = "Was not migrated";
                         }
 
                         if (databaseFile.Revision.Status != RevisionStatus.Approved)
@@ -102,27 +103,35 @@ namespace DocumentMigrationTool.Verification
                                 ConsoleHelpers.WriteWarningString(string.Format(
                                     "Unable to load published file. SharePoint exception: {0}", serverException.Message));
 
-                                if (WasValidator.CanConvertFile(draftRevisionFile))
+                                try
                                 {
-                                    result.ConvertsToPdf = "Yes";
-                                    Output.Write(
-                                        "    > File type supports PDF conversion, checking for published PDF... ");
-                                    try
+                                    if (WasValidator.CanConvertFile(draftRevisionFile))
                                     {
-                                        documentSharePointConnector.EnsurePdfPublished(databaseFile.Revision);
-                                        ConsoleHelpers.WriteSuccessString("Found, database updated.");
-                                        result.MigrationPublishedStatus = "Updated database to PDF";
+                                        result.ConvertsToPdf = "Yes";
+                                        Output.Write(
+                                            "    > File type supports PDF conversion, checking for published PDF... ");
+                                        try
+                                        {
+                                            documentSharePointConnector.EnsurePdfPublished(databaseFile.Revision);
+                                            ConsoleHelpers.WriteSuccessString("Found, database updated.");
+                                            result.MigrationPublishedStatus = "Updated database to PDF";
+                                        }
+                                        catch (PublishedPdfNotFoundException exception)
+                                        {
+                                            ConsoleHelpers.WriteWarningString(string.Format(
+                                                "PDF not found. Exception details: {0}", exception.Message));
+                                            result.MigrationPublishedStatus = "Was not migrated";
+                                        }
                                     }
-                                    catch (PublishedPdfNotFoundException exception)
+                                    else
                                     {
-                                        ConsoleHelpers.WriteWarningString(string.Format(
-                                            "PDF not found. Exception details: {0}", exception.Message));
+                                        result.ConvertsToPdf = "No";
                                         result.MigrationPublishedStatus = "Was not migrated";
                                     }
                                 }
-                                else
+                                catch (PropertyOrFieldNotInitializedException)
                                 {
-                                    result.ConvertsToPdf = "No";
+                                    Output.WriteLine("    > No draft file. Not checking for PDF.");
                                     result.MigrationPublishedStatus = "Was not migrated";
                                 }
                             }
