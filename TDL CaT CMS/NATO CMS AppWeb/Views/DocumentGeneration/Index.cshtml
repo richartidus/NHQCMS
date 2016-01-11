@@ -149,11 +149,10 @@
                             "data-documenttypeid": data[i].id,
                             text: data[i].typeName
                         }));
-
-                        bindDocumentTypeEventHandler();
-                        selectDocumentTypeFromUrl();
                     }
 
+                    bindDocumentTypeEventHandler();
+                    selectDocumentTypeFromUrl();
                 } else {
                     setPanelBodyVisibility(documentTypePanelElement, true);
                     setPanelListVisibility(documentTypePanelElement, false);
