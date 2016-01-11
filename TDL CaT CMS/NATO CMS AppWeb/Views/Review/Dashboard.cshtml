@@ -1,75 +1,85 @@
 @model IEnumerable<Nato.Cms.App.Web.Models.ReviewViewModel>
 @using Nato.Cms.Models.Domain.Enums
+@using Nato.Cms.Models.Domain
 
 <h2>Review Dashboard</h2>
 <hr />
+@{var uniqueDocuments = Model.Select(d => d.Document).Distinct().ToList();}
 
-<div class="panel panel-primary">
-    <div class="panel-heading">
-        <h3 class="panel-title">Review Dashboard</h3>
-    </div>
-    @if (Model.Any())
+@if (uniqueDocuments.Any())
+{
+    foreach (var document in uniqueDocuments)
     {
-        <table class="table table-condensed sortable-table">
-            <thead>
-                <tr>
-                    <th>Document Number</th>
-                    <th>Document Title</th>
-                    <th>Review Role</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var model in Model)
-                {
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">@document.Title</h3>
+            </div>
+
+            <table class="table table-condensed sortable-table">
+                <thead>
                     <tr>
-                        <td>
-                            @Html.ActionLink(model.Document.DocumentNumber, "Document", "Documents", new { id = model.Document.Id }, null)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(m => model.Document.Title)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(m => model.ReviewerType)
-                        </td>
-                        <td>
-                            @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Approved)
-                            {
-                                <strong class="alert-success">
-                                    Reviewed &amp; Accepted
-                                </strong>
-                            }
-                            @if (model.ReviewLineState == DgwmWorkflowReviewLineState.PendingAction)
-                            {
-                                <strong class="alert-info">
-                                    Waiting on other reviewer(s)
-                                </strong>
-                            }
-                            @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Rejected)
-                            {
-                                <strong class="alert-danger">
-                                    Reviewed &amp; Declined
-                                </strong>
-                            }
-                            @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
-                            {
-                                <strong class="alert-warning">
-                                    Reviewing
-                                </strong>
-                            }
-                        </td>
+                        <th>Document Number</th>
+                        <th>Document Title</th>
+                        <th>Review Role</th>
+                        <th>Status</th>
                     </tr>
-                }
-            </tbody>
-        </table>
-    }
-    else
-    {
-        <div class="panel-body">
-            <i>You have not been nominated to review any Documents</i>
+                </thead>
+                <tbody>
+                    @foreach (var model in Model)
+                    {
+                        if (model.Document == document)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.ActionLink(model.Document.DocumentNumber, "Document", "Documents", new { id = model.Document.Id }, null)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(m => model.Document.Title)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(m => model.ReviewerType)
+                                </td>
+                                <td>
+                                    @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Approved)
+                                    {
+                                        <strong class="alert-success">
+                                            Reviewed &amp; Accepted
+                                        </strong>
+                                    }
+                                    @if (model.ReviewLineState == DgwmWorkflowReviewLineState.PendingAction)
+                                    {
+                                        <strong class="alert-info">
+                                            Waiting on other reviewer(s)
+                                        </strong>
+                                    }
+                                    @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Rejected)
+                                    {
+                                        <strong class="alert-danger">
+                                            Reviewed &amp; Declined
+                                        </strong>
+                                    }
+                                    @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
+                                    {
+                                        <strong class="alert-warning">
+                                            Reviewing
+                                        </strong>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
         </div>
     }
-</div>
+}
+else
+{
+    <div class="panel-body">
+        <i>You have not been nominated to review any Documents</i>
+    </div>
+}
+
 
 @section styles{
     @Styles.Render("~/Content/DataTables")
