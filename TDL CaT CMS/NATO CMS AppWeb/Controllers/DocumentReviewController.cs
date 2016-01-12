@@ -917,7 +917,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var workflowProcess = GetWorkflowProcess(viewModel.WorkflowId);
                 var contributerToAdd = GetRepository<User>().Get(viewModel.ContributerId);
 
-                if(ContributerIsValid(contributerToAdd))
+                if(ContributerIsValid(contributerToAdd) && CurrentUserIsReviewerOfWorkflowProcess(workflowProcess))
                 {
                 workflowProcess.AddContributer(contributerToAdd);
                 GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
