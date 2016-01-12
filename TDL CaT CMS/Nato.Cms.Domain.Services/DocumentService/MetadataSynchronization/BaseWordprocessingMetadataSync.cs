@@ -48,6 +48,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// <summary>
         /// Updates metadata between a OpenXML document and the CMS metadata.
         /// </summary>
+        /// <exception cref="MetadataSyncException">Thrown if the sync fails.</exception>
         public void Sync()
         {
             try
@@ -79,7 +80,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
             }
             catch (Exception exception)
             {
-                //TODO: Log warning here
+                throw new MetadataSyncException(exception);
             }
         }
 
