@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
@@ -10,9 +9,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
-using CmsGroup = Nato.Cms.Models.Domain.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
-using CmsUser = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
