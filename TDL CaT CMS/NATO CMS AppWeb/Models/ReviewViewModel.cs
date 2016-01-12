@@ -52,7 +52,7 @@ namespace Nato.Cms.App.Web.Models
         {
             if (m_iHubPublishinguser != null)
             {
-                foreach (var workFlow in WorkFlows.Where(wf => wf.State == DgwmWorkflowState.iHubPublishing))
+                foreach (var workFlow in WorkFlows)
                 {
                     var reviewLine = workFlow.GetReviewLineOfReviewType(DgwmReviewerType.IHubPublishing);
                     reviewLine.Reviewer = User;
