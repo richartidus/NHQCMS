@@ -223,7 +223,7 @@
                 url: '@Url.Action("AddComment", "DocumentReview")',
                 data: data,
                 success: function (response) {
-                    $('#addContributerBody').html(response);
+                    $('#addCommentBody').html(response);
                     $('#addComment').modal('show');
                 }
             })
