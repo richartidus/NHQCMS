@@ -35,6 +35,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Creates a new creator for storing draft documents within SharePoint.
         /// </summary>
         /// <param name="context">SharePoint context to use when working with SharePoint.</param>
+        /// <param name="logger">Logger to write messages to.</param>
         public SharePointDraftCreator(ClientContext context, ILogger logger)
         {
             m_context = context;
