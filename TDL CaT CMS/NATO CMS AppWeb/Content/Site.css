@@ -486,3 +486,8 @@ input[type="checkbox"].input-validation-error {
 .key-padding-bottom {
     padding-bottom: 2em;
 }
+
+.grayout {
+    background-color: #edf1f3;
+    color: #999999;
+}
