@@ -936,6 +936,7 @@ namespace Nato.Cms.App.Web.Controllers
             TempData["Message"] = returnMessage;
         }
 
+
         /// <summary>
         /// Returns a boolean value as to whether the contributer is a valid user within the Workflow Review module
         /// </summary>
@@ -1042,5 +1043,66 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
         }
+
+        /// <summary>
+        /// Returns a boolean value as to whether the current user is the reviewer of a workflow process.
+        /// <remarks>The conditions are, for each workflow state:
+        /// Starting: False
+        /// Closed: False
+        /// Confirming Lines: User has to be the originator
+        /// Under Review: User has to be the current reviewer
+        /// iHubPublishing: User has to be within iHub Publishing
+        /// </remarks>
+        /// </summary>
+        /// <param name="process">Workflow process to determine whether the current user is the reviewer for </param>
+        /// <returns>Boolean value as to whether the current user is the reviewer of a workflow process</returns>
+        #region Validation Logic
+        private bool CurrentUserIsReviewerOfWorkflowProcess(DgwmWorkflowProcess process)
+        {
+            var workflow = process.Workflow;
+            bool isCurrentReviewer = false;
+            switch(workflow.State)
+            {
+                case DgwmWorkflowState.ConfirmingLines:
+                    isCurrentReviewer = ValidateCurrentUserIsOriginator(workflow);
+                break;
+
+                case DgwmWorkflowState.iHubPublishing:
+                    isCurrentReviewer = UserIsIniHub();
+                    break;
+
+                case DgwmWorkflowState.UnderReview:
+                    isCurrentReviewer = ValidateReviewLineReviewerIsCurrentUser(process.GetCurrentViewLine());
+                    break;
+            }
+            return isCurrentReviewer;
+        }
+
+        /// <summary>
+        /// Validate that the current user is the reviewer of a provided review line
+        /// </summary>
+        /// <param name="reviewLine">Review line to determine whether the current user is a reviewer of</param>
+        /// <returns>Boolean value as to whether the current user is the reviewer of a review line</returns>
+        private bool ValidateReviewLineReviewerIsCurrentUser(DgwmWorkflowReviewLine reviewLine)
+        {
+            bool isCurrentReviewer = false;
+            if(reviewLine != null)
+            {
+                isCurrentReviewer = reviewLine.ReviewerId == GetCurrentUser().CmsUser.Id;
+            }
+            return isCurrentReviewer;
+        }
+
+        /// <summary>
+        /// Returns a boolean value as to whether the Originator reviewer is the current user
+        /// </summary>
+        /// <param name="workflow">Worfklow to determine whether the current user is the originator for</param>
+        /// <returns>Boolean value to</returns>
+        private bool ValidateCurrentUserIsOriginator(DgwmWorkflow workflow)
+        {
+            var originator = workflow.GetReviewLineOfReviewType(DgwmReviewerType.Contributor);
+            return ValidateReviewLineReviewerIsCurrentUser(originator);
+        }
+        #endregion
     }
 }
