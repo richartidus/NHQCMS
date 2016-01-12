@@ -6,6 +6,8 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
+using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
+using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 using CmsGroup = Nato.Cms.Models.Domain.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using CmsUser = Nato.Cms.Models.Domain.User;
@@ -82,6 +84,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.Load(sharePointFile);
             m_context.ExecuteQuery();
 
+            sharePointFile.ListItemAllFields["ContentTypeId"] = GetContentTypeIdForDocumentType(revision.Document.Type);
+            sharePointFile.ListItemAllFields.Update();
+            m_context.ExecuteQuery();
+
             var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
             var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
             metadataSync.Sync();
@@ -91,6 +97,66 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
 
             return sharePointFile;
+        }
+
+        /// <summary>
+        /// Gets the correct content type ID for a passed document type.
+        /// </summary>
+        /// <param name="documentType">The document type to get the content type id of.</param>
+        /// <returns>ID of the content type of the document.</returns>
+        private static string GetContentTypeIdForDocumentType(DocumentType documentType)
+        {
+            var contentTypeId = string.Empty;
+
+            switch (documentType.Name)
+            {
+                case "Working Paper":
+                    contentTypeId = WorkingPaperContentType.CONTENT_TYPE_ID;
+                    break;
+                case "Information Paper":
+                    contentTypeId = InformationPaperContentType.CONTENT_TYPE_ID;
+                    break;
+                case "Comment Sheet":
+                    contentTypeId = CommentSheetContentType.CONTENT_TYPE_ID;
+                    break;
+                case "Document":
+                    contentTypeId = DocumentPaperContentType.CONTENT_TYPE_ID;
+                    break;
+                case "Note":
+                    contentTypeId = NoteDocumentContentType.CONTENT_TYPE_ID;
+                    break;
+                case "Presentation":
+                    contentTypeId = PresentationContentType.CONTENT_TYPE_ID;
+                    break;
+                case "Change Proposal":
+                    contentTypeId = ChangeProposalContentType.CONTENT_TYPE_ID;
+                    break;
+                case "AC/322":
+                    contentTypeId = Ac322ContentType.CONTENT_TYPE_ID;
+                    break;
+                case "Action Sheet":
+                    contentTypeId = ActionSheetContentType.CONTENT_TYPE_ID;
+                    break;
+                case "MCM":
+                    contentTypeId = McmDocumentContentType.CONTENT_TYPE_ID;
+                    break;
+                case "IMSWM":
+                    contentTypeId = ImswmDocumentContentType.CONTENT_TYPE_ID;
+                    break;
+                case "IMSM":
+                    contentTypeId = ImsmDocumentContentType.CONTENT_TYPE_ID;
+                    break;
+                case "NHQC3S":
+                    contentTypeId = Nhqc3sDocumentContentType.CONTENT_TYPE_ID;
+                    break;
+                case "IMSTAM":
+                    contentTypeId = ImstamDocumentContentType.CONTENT_TYPE_ID;
+                    break;
+                default:
+                    throw new NotImplementedException("Document type is not implemented.");
+            }
+
+            return contentTypeId;
         }
 
         /// <summary>
