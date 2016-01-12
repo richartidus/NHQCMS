@@ -135,17 +135,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Checks whether document currently has work flow
-        /// </summary>
-        /// <param name="document">Document to check</param>
-        /// <returns>Result of query</returns>
-        private bool HasDocumentGotWorkflow(Document document)
-        {
-            var workflow = GetWorkflowForDocument(document.Id);
-            return workflow != null;
-        }
-
-        /// <summary>
         /// Starts a work flow for the IMS document
         /// </summary>
         /// <param name="document">Document</param>
@@ -243,20 +232,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var globalRoles = GetRepository<CmsGlobalRole>().Get(m => m.Role != GlobalRole.iHubPublishing);
             return !globalRoles.Any();
-        }
-
-        /// <summary>
-        /// Checks if the document is checked out to the user
-        /// </summary>
-        /// <param name="document">Document to check</param>
-        /// <returns>Result of query</returns>
-        private bool DocumentCheckedOutToUser(Document document)
-        {
-            var documentHelper = new SharePointDocumentHelper(document, UnitOfWork,
-                   GetSharePointContext());
-
-            return documentHelper.DocumentIsCheckedOutToUser(MembershipService, ProfileService, Logger,
-                GetCurrentUser().CmsUser);
         }
 
         /// <summary>
@@ -860,18 +835,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Return a boolean value as to whether a workflow is in a specific state
-        /// </summary>
-        /// <param name="workflowId">Document Id to process whether or not has a workflow that is in a specific state closed</param>
-        /// <param name="state">State to determine whether the workflow is in</param>
-        /// <returns>Boolean value as to whether the worfklow is in a specific state</returns>
-        private bool WorkflowIsInState(int workflowId, DgwmWorkflowState state)
-        {
-            var workflow = GetRepository<DgwmWorkflow>().Get(w => w.Id == workflowId).FirstOrDefault();
-            return workflow != null && workflow.State == state;
-        }
-
-        /// <summary>
         /// Retrieve an open workflow, if it exists, from a document id
         /// </summary>
         /// <param name="documentId">Document Id to retrieve a workflow for</param>
@@ -936,16 +899,6 @@ namespace Nato.Cms.App.Web.Controllers
             TempData["Message"] = returnMessage;
         }
 
-
-        /// <summary>
-        /// Returns a boolean value as to whether the contributer is a valid user within the Workflow Review module
-        /// </summary>
-        /// <param name="contributer">Contributer to determine whether is allowed within the Workflow Review model</param>
-        /// <returns>Boolean value as to whether the contributer is a valid user within the Workflow Review model</returns>  
-        private bool ContributerIsValid(User contributer)
-        {
-            return GetPossibleReviewers().Where(m => m.Value == contributer.Id.ToString()).Count() > 0;
-        }
 
         /// <summary>
         /// Retrieve the partial view for adding a contributer to the workflow
@@ -1044,6 +997,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
         }
 
+        #region Validation Logic
         /// <summary>
         /// Returns a boolean value as to whether the current user is the reviewer of a workflow process.
         /// <remarks>The conditions are, for each workflow state:
@@ -1056,7 +1010,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="process">Workflow process to determine whether the current user is the reviewer for </param>
         /// <returns>Boolean value as to whether the current user is the reviewer of a workflow process</returns>
-        #region Validation Logic
         private bool CurrentUserIsReviewerOfWorkflowProcess(DgwmWorkflowProcess process)
         {
             var workflow = process.Workflow;
@@ -1102,6 +1055,55 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var originator = workflow.GetReviewLineOfReviewType(DgwmReviewerType.Contributor);
             return ValidateReviewLineReviewerIsCurrentUser(originator);
+        }
+
+
+        /// <summary>
+        /// Return a boolean value as to whether a workflow is in a specific state
+        /// </summary>
+        /// <param name="workflowId">Document Id to process whether or not has a workflow that is in a specific state closed</param>
+        /// <param name="state">State to determine whether the workflow is in</param>
+        /// <returns>Boolean value as to whether the worfklow is in a specific state</returns>
+        private bool WorkflowIsInState(int workflowId, DgwmWorkflowState state)
+        {
+            var workflow = GetRepository<DgwmWorkflow>().Get(w => w.Id == workflowId).FirstOrDefault();
+            return workflow != null && workflow.State == state;
+        }
+
+        /// <summary>
+        /// Checks if the document is checked out to the user
+        /// </summary>
+        /// <param name="document">Document to check</param>
+        /// <returns>Result of query</returns>
+        private bool DocumentCheckedOutToUser(Document document)
+        {
+            var documentHelper = new SharePointDocumentHelper(document, UnitOfWork,
+                   GetSharePointContext());
+
+            return documentHelper.DocumentIsCheckedOutToUser(MembershipService, ProfileService, Logger,
+                GetCurrentUser().CmsUser);
+        }
+
+
+        /// <summary>
+        /// Checks whether document currently has work flow
+        /// </summary>
+        /// <param name="document">Document to check</param>
+        /// <returns>Result of query</returns>
+        private bool HasDocumentGotWorkflow(Document document)
+        {
+            var workflow = GetWorkflowForDocument(document.Id);
+            return workflow != null;
+        }
+
+        /// <summary>
+        /// Returns a boolean value as to whether the contributer is a valid user within the Workflow Review module
+        /// </summary>
+        /// <param name="contributer">Contributer to determine whether is allowed within the Workflow Review model</param>
+        /// <returns>Boolean value as to whether the contributer is a valid user within the Workflow Review model</returns>  
+        private bool ContributerIsValid(User contributer)
+        {
+            return GetPossibleReviewers().Where(m => m.Value == contributer.Id.ToString()).Count() > 0;
         }
         #endregion
     }
