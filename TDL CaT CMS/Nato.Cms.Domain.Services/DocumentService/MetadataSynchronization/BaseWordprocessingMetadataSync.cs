@@ -50,30 +50,37 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// </summary>
         public void Sync()
         {
-            var associatedDocument = Revision.Document;
-            var assignedClassification = Revision.Classification;
+            try
+            {
+                var associatedDocument = Revision.Document;
+                var assignedClassification = Revision.Classification;
 
-            SyncMetadataProperty(associatedDocument,
-                document => document.Title,
-                openXml => openXml.Title,
-                MetadataSourcePriority.PrioritiseDocumentProperty);
+                SyncMetadataProperty(associatedDocument,
+                    document => document.Title,
+                    openXml => openXml.Title,
+                    MetadataSourcePriority.PrioritiseDocumentProperty);
 
-            SyncMetadataProperty(assignedClassification,
-                classification => classification.Name,
-                openXml => openXml.Classification,
-                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+                SyncMetadataProperty(assignedClassification,
+                    classification => classification.Name,
+                    openXml => openXml.Classification,
+                    MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            SetMetadataProperty(Revision.ApprovedDate ?? DateTime.UtcNow,
-                OpenXmlWordprocessingMetadataHandler,
-                openXml => openXml.DocumentDate);
+                SetMetadataProperty(Revision.ApprovedDate ?? DateTime.UtcNow,
+                    OpenXmlWordprocessingMetadataHandler,
+                    openXml => openXml.DocumentDate);
 
-            SetMetadataProperty(GetReleasability(),
-                OpenXmlWordprocessingMetadataHandler,
-                openXml => openXml.Releasability);
+                SetMetadataProperty(GetReleasability(),
+                    OpenXmlWordprocessingMetadataHandler,
+                    openXml => openXml.Releasability);
 
-            SyncAdditionalMetadata();
+                SyncAdditionalMetadata();
 
-            OpenXmlWordprocessingMetadataHandler.CommitChanges();
+                OpenXmlWordprocessingMetadataHandler.CommitChanges();
+            }
+            catch (Exception exception)
+            {
+                //TODO: Log warning here
+            }
         }
 
         /// <summary>
