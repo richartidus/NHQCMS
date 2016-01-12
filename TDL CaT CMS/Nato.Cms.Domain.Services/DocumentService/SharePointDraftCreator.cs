@@ -3,7 +3,9 @@ using System.IO;
 using System.Linq;
 using DocumentFormat.OpenXml.Packaging;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
+using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
@@ -25,12 +27,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly ClientContext m_context;
 
         /// <summary>
+        /// Logger to write messages to.
+        /// </summary>
+        private readonly ILogger m_logger;
+
+        /// <summary>
         /// Creates a new creator for storing draft documents within SharePoint.
         /// </summary>
         /// <param name="context">SharePoint context to use when working with SharePoint.</param>
-        public SharePointDraftCreator(ClientContext context)
+        public SharePointDraftCreator(ClientContext context, ILogger logger)
         {
             m_context = context;
+            m_logger = logger;
         }
 
         /// <summary>
@@ -45,9 +53,20 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var sharePointFile = SaveDraft(revision, stream, fileType);
 
-            var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
-            var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
-            metadataSync.Sync();
+            try
+            {
+                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
+                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                metadataSync.Sync();
+            }
+            catch (MetadataSyncException exception)
+            {
+                m_logger.Warn(exception.Message);
+
+                //Could not update metadata using standard factory, use SharePointMetadataMapper instead.
+                var sharepointMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(revision, sharePointFile);
+                sharepointMapper.Sync();
+            }
 
             sharePointFile.CheckIn(message, CheckinType.MinorCheckIn);
             m_context.ExecuteQuery();
@@ -88,10 +107,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
             sharePointFile.ListItemAllFields.Update();
             m_context.ExecuteQuery();
 
-            var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
-            var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
-            metadataSync.Sync();
-            m_context.ExecuteQuery();
+            try
+            {
+                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
+                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                metadataSync.Sync();
+                m_context.ExecuteQuery();
+            }
+            catch (MetadataSyncException exception)
+            {
+                m_logger.Warn(exception.Message);
+
+                //Could not update metadata using standard factory, use SharePointMetadataMapper instead.
+                var sharepointMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(revision, sharePointFile);
+                sharepointMapper.Sync();
+            }
 
             sharePointFile.CheckOut();
             m_context.ExecuteQuery();

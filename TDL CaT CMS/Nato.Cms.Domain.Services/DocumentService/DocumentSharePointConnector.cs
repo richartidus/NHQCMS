@@ -482,7 +482,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         private void CheckInNewDraftFile(Revision draftRevision, Stream fileStream, FileType fileType, string checkInComment)
         {
-            var sharePointDraftCreator = new SharePointDraftCreator(m_context);
+            var sharePointDraftCreator = new SharePointDraftCreator(m_context, m_logger);
             sharePointDraftCreator.SaveDraftAndCheckIn(checkInComment, draftRevision, fileStream, fileType);
         }
 
@@ -502,9 +502,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     file.SaveBinary(fileSaveInformation);
                     file.Context.ExecuteQuery();
 
-                    var metadataSyncFactory = new MetadataSyncFactory(draftRevision, file);
-                    var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
-                    metadataSync.Sync();
+                    try
+                    {
+                        var metadataSyncFactory = new MetadataSyncFactory(draftRevision, file);
+                        var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                        metadataSync.Sync();
+                    }
+                    catch (MetadataSyncException) { }
+
                     m_context.ExecuteQuery();
                     m_unitOfWork.GetRepository<Revision>().Save(draftRevision);
 
