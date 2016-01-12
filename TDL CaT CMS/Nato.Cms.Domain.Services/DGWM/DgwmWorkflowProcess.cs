@@ -51,21 +51,46 @@ namespace Nato.Cms.Domain.Services.DGWM
         public void AddContributer(User user)
         {
             var newReviewLine = new DgwmWorkflowReviewLine(DgwmReviewerType.Contributor, DgwmWorkflowReviewLineState.PendingAction, user);
-            var currentReviewer = GetCurrentViewLine();
-            if(currentReviewer.ReviewerType == DgwmReviewerType.IHubPublishing)
+            switch(Workflow.State)
             {
-                throw new WorkflowInvalidOperationException("Cannot add a contributer when the current reviewer is the iHubPublishing group.");
-            }
-            newReviewLine.Order = currentReviewer.Order + 1;
+                case DgwmWorkflowState.UnderReview:
+                    var currentReviewer = GetCurrentViewLine();
+                    if (currentReviewer != null)
+                    {
+                        newReviewLine.Order = currentReviewer.Order + 1;
+                    }
+                    else
+                    {
+                        throw new WorkflowInvalidOperationException("Cannot find the current reviewer.");
+                    }
+                    break;
 
-            foreach(var reviewLine in Workflow.ReviewerLines)
+                case DgwmWorkflowState.ConfirmingLines:
+                    newReviewLine.Order = 2;        
+                    break;
+
+                case DgwmWorkflowState.iHubPublishing:
+                    throw new WorkflowInvalidOperationException("Cannot add a contributer when the current reviewer is the iHubPublishing group.");
+            }
+
+            UpdateReviewLineOrder(newReviewLine);
+        }
+
+        /// <summary>
+        /// Update the order of the review lines based on the review line provided. Review Lines with an Order property greater than the 
+        /// review line provided will have their order increased by 1.
+        /// </summary>
+        /// <param name="updatedReviewLine">Review Line to re-order the </param>
+        private void UpdateReviewLineOrder(DgwmWorkflowReviewLine updatedReviewLine)
+        {
+            foreach (var reviewLine in Workflow.ReviewerLines)
             {
-                if(reviewLine.Order >= newReviewLine.Order)
+                if (reviewLine.Order >= updatedReviewLine.Order)
                 {
-                    reviewLine.Order ++;
+                    reviewLine.Order++;
                 }
             }
-            Workflow.ReviewerLines.Add(newReviewLine);
+            Workflow.ReviewerLines.Add(updatedReviewLine);
         }
 
         /// <summary>
