@@ -899,7 +899,14 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult AddContributerTemporary(DgwmWorkflowProcessViewModel processViewModel)
         {
             var workflowProcess = ConvertToDgwmWorkflowProcess(processViewModel);
-            workflowProcess.AddContributerReviewLine();
+            try
+            {
+                workflowProcess.AddContributerReviewLine();
+            }
+            catch(Exception ex)
+            {
+                var reference = Logger.LogUnhandledException(ex);
+            }
             var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
             ModelState.Clear();
             return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
