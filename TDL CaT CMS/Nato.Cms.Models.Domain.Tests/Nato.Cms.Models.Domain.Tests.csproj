@@ -82,6 +82,7 @@
     <Compile Include="Mocks\DatabaseEntityBaseMock.cs" />
     <Compile Include="NatoWorkingStructureEntity_TestsBase.cs" />
     <Compile Include="NatoWorkingStructureSpecification.cs" />
+    <Compile Include="NhqGroup_Tests.cs" />
     <Compile Include="NTDLIP\CategoryTests.cs" />
     <Compile Include="NTDLIP\DataLinkTests.cs" />
     <Compile Include="NTDLIP\PlatformDataLinkPriorityTests.cs" />
