@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         {
             if (unitOfWork == null)
             {
-                throw new ArgumentNullException("unitOfWork","Unit of work cannot be null");
+                throw new ArgumentNullException("unitOfWork", "Unit of work cannot be null");
             }
             m_unitOfWork = unitOfWork;
         }
@@ -45,12 +45,12 @@ namespace Nato.Cms.App.Web.Models.Converters
             var reviewerUsers = m_unitOfWork.GetRepository<User>().Get()
                    .Where(m => m.IsNatoHqStaff())
                   .Select(u => new
-            {
-                FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
-                Id = u.Id
-            });
+                  {
+                      FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
+                      Id = u.Id
+                  });
 
-            var directorUser =  m_unitOfWork.GetRepository<CmsGlobalRole>()
+            var directorUser = m_unitOfWork.GetRepository<CmsGlobalRole>()
                 .Get(m => m.Role == GlobalRole.Director)
                 .Select(r => new
                 {
@@ -58,7 +58,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                     Id = r.UserId
                 });
 
-            var deputyDirectorUser =  m_unitOfWork.GetRepository<CmsGlobalRole>()
+            var deputyDirectorUser = m_unitOfWork.GetRepository<CmsGlobalRole>()
                 .Get(m => m.Role == GlobalRole.DeputyDirector)
                 .Select(r => new
                 {
@@ -66,7 +66,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                     Id = r.UserId
                 });
 
-            var nationalViceChairmanUser =  m_unitOfWork.GetRepository<CmsGlobalRole>()
+            var nationalViceChairmanUser = m_unitOfWork.GetRepository<CmsGlobalRole>()
                 .Get(m => m.Role == GlobalRole.NationalCoViceChairman)
                 .Select(r => new
                 {
@@ -83,10 +83,10 @@ namespace Nato.Cms.App.Web.Models.Converters
                 ReviewerType = domainModel.ReviewerType,
                 ReviewerName = domainModel.Reviewer == null ? "" : UserHelper.GetFullUserName(domainModel.Reviewer),
                 ReviewerID = (domainModel.ReviewerId != null) ? domainModel.ReviewerId : null,
-                Reviewers =  new SelectList(reviewerUsers.OrderBy(u => u.FullName), "Id", "Fullname"),
+                Reviewers = new SelectList(reviewerUsers.OrderBy(u => u.FullName), "Id", "Fullname"),
                 Director = new SelectList(directorUser, "Id", "Fullname"),
                 DeputyDirector = new SelectList(deputyDirectorUser, "Id", "Fullname"),
-                NationalCoViceChairman = new SelectList(nationalViceChairmanUser,"Id", "Fullname"),
+                NationalCoViceChairman = new SelectList(nationalViceChairmanUser, "Id", "Fullname"),
                 AllowIncreaseOrder = true,
                 AllowDecreaseOrder = true,
                 Comments = domainModel.Comments == null ? new List<DgwmWorkflowComment>() : domainModel.Comments
@@ -104,7 +104,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         private DgwmWorkflowReviewLineState GetReviewLineStateForViewModel(DgwmWorkflowReviewLine reviewLine)
         {
             var reviewLineState = reviewLine.ReviewLineState;
-            if(reviewLine.ReviewerId == null && reviewLine.ReviewerType != DgwmReviewerType.IHubPublishing)
+            if (reviewLine.ReviewerId == null && reviewLine.ReviewerType != DgwmReviewerType.IHubPublishing)
             {
                 reviewLineState = DgwmWorkflowReviewLineState.NotRequired;
             }
@@ -131,10 +131,10 @@ namespace Nato.Cms.App.Web.Models.Converters
         {
             var domainModels = new List<DgwmWorkflowReviewLine>();
             foreach (var line in models)
-            {   
+            {
                 domainModels.Add(ToDomainModel(line));
             }
-            return domainModels.OrderBy(m => m.Order);   
+            return domainModels.OrderBy(m => m.Order);
         }
 
         /// <summary>
@@ -144,12 +144,31 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <returns>A domain model, derived from the view model provided</returns>
         public DgwmWorkflowReviewLine ToDomainModel(DgwmWorkflowReviewLineViewModel model)
         {
-            var existingLine = m_unitOfWork.GetRepository<DgwmWorkflowReviewLine>().Get(model.ReviewLineID);
-            existingLine.ReviewerId = model.ReviewerID;
-            existingLine.Order = model.Order;
-            existingLine.ReviewerType = model.ReviewerType;
-            existingLine.ReviewLineState = model.ReviewLineState;
-            return existingLine;
+            var reviewLine = default(DgwmWorkflowReviewLine);
+            if (!ReviewLineIsNew(model))
+            {
+                reviewLine = m_unitOfWork.GetRepository<DgwmWorkflowReviewLine>().Get(model.ReviewLineID);
+            }
+            else
+            {
+                reviewLine = new DgwmWorkflowReviewLine(model.ReviewerType);
+            }
+
+            reviewLine.ReviewerId = model.ReviewerID;
+            reviewLine.Order = model.Order;
+            reviewLine.ReviewerType = model.ReviewerType;
+            reviewLine.ReviewLineState = model.ReviewLineState;
+            return reviewLine;
+        }
+
+        /// <summary>
+        /// Return a boolean value as to whether the review line is a new addition to the workflow
+        /// </summary>
+        /// <param name="viewModel">Review line to determine whether is new</param>
+        /// <returns>Boolean value as to whether the review line is a new addition to the workflow</returns>
+        private bool ReviewLineIsNew(DgwmWorkflowReviewLineViewModel viewModel)
+        {
+            return viewModel.ReviewLineID == 0;
         }
     }
 }
