@@ -151,7 +151,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var nato = new Community("North Atlantic Treaty Organisation", "NATO");
 
-            mockNationRepo.Setup(m => m.Get(false)).Returns
+            mockNationRepo.Setup(m => m.Get(true)).Returns
                 (
                     new List<Nation>()
                     {
