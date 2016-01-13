@@ -16,42 +16,21 @@
     <input type="submit" value="Confirm" class="btn btn-primary" />
     <button type="button" id="addContributerBtn" data-toggle="mode" data-target="#addContributer" class="btn btn-primary">Add Contributer</button>
 }
-@{Html.RenderPartial("_AddContributerModal");}
 @Html.ValidationSummary()
 @section Scripts{
     @Scripts.Render("~/bundles/dgwm")
 }
 <script>
-    $('#submitContributer').on("click", function () {
-        event.preventDefault();
-        var form = $('#addContributerForm');
-        $.ajax({
-            type: "POST",
-            url: '@Url.Action("AddContributer", "DocumentReview")',
-            data: form.serialize(),
-            success: function () {
-                document.location.reload(true);
-            }
-        });
-    })
-
     $('#addContributerBtn').on("click", function (event) {
         event.preventDefault();
-        var form = $('#manageWorkflowForm');
-        var token = $('input[name="__RequestVerificationToken"]', form).val();
-
-        var data = {
-            __RequestVerificationToken: token,
-            workflowId: '@Model.WorkFlowId'
-        };
-
+        var form = $('#editReviewLinesForm');
+ 
         $.ajax({
             type: "POST",
-            url: '@Url.Action("GetAddContributerPartialView", "DocumentReview")',
-            data: data,
+            url: '@Url.Action("AddContributerTemporary", "DocumentReview")',
+            data: form.serialize(),
             success: function (response) {
-                $('#addContributerBody').html(response);
-                $('#addContributer').modal('show');
+                $("#reviewLines").html(response);
             }
         });
     });
