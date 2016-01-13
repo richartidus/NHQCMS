@@ -93,10 +93,7 @@ namespace Nato.Cms.Data
         /// <param name="includeArchived">Whether to include archived or not</param>
         /// <param name="noTracking">Whether retrieve objects should be tracked by the repository. True = read only</param>
         /// <returns>Entities matching criteria</returns>
-        public virtual IEnumerable<TEntity> Get(
-            Expression<Func<TEntity, bool>> filter,
-            bool includeArchived = false,
-            bool noTracking = false)
+        public virtual IEnumerable<TEntity> Get(Expression<Func<TEntity, bool>> filter, bool includeArchived = false, bool noTracking = false)
         {
 
             IQueryable<TEntity> query = entities.AsQueryable();
