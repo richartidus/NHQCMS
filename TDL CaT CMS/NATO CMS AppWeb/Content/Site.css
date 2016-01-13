@@ -128,7 +128,7 @@ input[type="checkbox"].input-validation-error {
 }
 
 .grey {
-    background-color: grey;
+    background-color: lightgrey;
 }
 
 .middle {
@@ -472,5 +472,29 @@ input[type="checkbox"].input-validation-error {
     width: 100%;
     max-width: 100%;
     min-height: 75px;
+.votedTo {
+    background-color: yellowgreen;
+}
+.availableToVote {
+    background-color: Highlight;
 }
 /* End check-in modal styles */
+
+
+.color-swatch {
+    width: 15px;
+    height: 15px;
+}
+
+.key-colour-padding {
+    padding-top: 2px;
+}
+
+.key-padding-bottom {
+    padding-bottom: 2em;
+}
+
+.grayout {
+    background-color: #edf1f3;
+    color: #999999;
+}
