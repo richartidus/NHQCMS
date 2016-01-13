@@ -51,13 +51,22 @@ namespace Nato.Cms.Domain.Services.DGWM
         public void AddContributer(User user)
         {
             var newReviewLine = new DgwmWorkflowReviewLine(DgwmReviewerType.Contributor, DgwmWorkflowReviewLineState.PendingAction, user);
-            switch(Workflow.State)
+            AddReviewLineToWorkflow(newReviewLine);
+        }
+
+        /// <summary>
+        /// Add a review line to the workflow, calculating its order depending on the state of the workflow
+        /// </summary>
+        /// <param name="reviewLine">Review line to add to the workflow</param>
+        private void AddReviewLineToWorkflow(DgwmWorkflowReviewLine reviewLine)
+        {
+            switch (Workflow.State)
             {
                 case DgwmWorkflowState.UnderReview:
                     var currentReviewer = GetCurrentViewLine();
                     if (currentReviewer != null)
                     {
-                        newReviewLine.Order = currentReviewer.Order + 1;
+                        reviewLine.Order = currentReviewer.Order + 1;
                     }
                     else
                     {
@@ -66,14 +75,23 @@ namespace Nato.Cms.Domain.Services.DGWM
                     break;
 
                 case DgwmWorkflowState.ConfirmingLines:
-                    newReviewLine.Order = 2;        
+                    reviewLine.Order = 2;
                     break;
 
                 case DgwmWorkflowState.iHubPublishing:
                     throw new WorkflowInvalidOperationException("Cannot add a contributer when the current reviewer is the iHubPublishing group.");
             }
 
-            UpdateReviewLineOrder(newReviewLine);
+            UpdateReviewLineOrder(reviewLine);
+        }
+
+        /// <summary>
+        /// Add an empty contributer review line to the current workflow
+        /// </summary>
+        public void AddContributerReviewLine()
+        {
+            var newReviewLine = new DgwmWorkflowReviewLine(DgwmReviewerType.Contributor);
+            AddReviewLineToWorkflow(newReviewLine);
         }
 
         /// <summary>
