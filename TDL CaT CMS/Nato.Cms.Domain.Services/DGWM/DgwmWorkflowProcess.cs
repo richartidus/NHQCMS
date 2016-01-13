@@ -27,7 +27,12 @@ namespace Nato.Cms.Domain.Services.DGWM
     /// Represents a workflow process for a document within the DGWM
     /// </summary>
     public class DgwmWorkflowProcess
-    {
+    { 
+        /// <summary>
+        /// The workflow that is being used for the current document
+        /// </summary>
+        public DgwmWorkflow Workflow { get; private set; }
+
         /// <summary>
         /// Creates a new workflow process and workflow object using the document provided
         /// </summary>
@@ -52,6 +57,27 @@ namespace Nato.Cms.Domain.Services.DGWM
         {
             var newReviewLine = new DgwmWorkflowReviewLine(DgwmReviewerType.Contributor, DgwmWorkflowReviewLineState.PendingAction, user);
             AddReviewLineToWorkflow(newReviewLine);
+        }
+
+        /// <summary>
+        /// Return all the review lines of a certain type
+        /// </summary>
+        /// <param name="type">Type of review lines to return</param>
+        /// <returns>Return</returns>
+        public IEnumerable<DgwmWorkflowReviewLine> GetReviewLinesOfType(DgwmReviewerType type)
+        {
+            return Workflow.ReviewerLines.Where(m => m.ReviewerType == type);
+        }
+
+        /// <summary>
+        /// Retrieve a review line of a certain reviewer type
+        /// </summary>
+        /// <param name="reviewerType">Reviewer type to retrieve workflow review line for</param>
+        /// <returns>Review Line, retrieved by a provided reviewer type</returns>
+        public DgwmWorkflowReviewLine GetReviewLineOfReviewType(DgwmReviewerType reviewerType)
+        {
+            return Workflow.ReviewerLines
+                .FirstOrDefault(line => line.ReviewerType == reviewerType);
         }
 
         /// <summary>
@@ -84,6 +110,7 @@ namespace Nato.Cms.Domain.Services.DGWM
 
             UpdateReviewLineOrder(reviewLine);
         }
+
 
         /// <summary>
         /// Add an empty contributer review line to the current workflow
@@ -141,14 +168,14 @@ namespace Nato.Cms.Domain.Services.DGWM
                 throw new ArgumentException("No National Co Vice Chairman Global Role associated.");
             }
 
-            Workflow.GetReviewLineOfReviewType(DgwmReviewerType.DeputyDirector).ReviewerId = deputyDirector.UserId;
-            Workflow.GetReviewLineOfReviewType(DgwmReviewerType.DeputyDirector).Readonly = true;
+            GetReviewLineOfReviewType(DgwmReviewerType.DeputyDirector).ReviewerId = deputyDirector.UserId;
+            GetReviewLineOfReviewType(DgwmReviewerType.DeputyDirector).Readonly = true;
 
-            Workflow.GetReviewLineOfReviewType(DgwmReviewerType.Director).ReviewerId = director.UserId;
-            Workflow.GetReviewLineOfReviewType(DgwmReviewerType.Director).Readonly = true;
+            GetReviewLineOfReviewType(DgwmReviewerType.Director).ReviewerId = director.UserId;
+            GetReviewLineOfReviewType(DgwmReviewerType.Director).Readonly = true;
 
-            Workflow.GetReviewLineOfReviewType(DgwmReviewerType.NationalCoViceChairman).ReviewerId = nationalViceChair.UserId;
-            Workflow.GetReviewLineOfReviewType(DgwmReviewerType.NationalCoViceChairman).Readonly = true;
+            GetReviewLineOfReviewType(DgwmReviewerType.NationalCoViceChairman).ReviewerId = nationalViceChair.UserId;
+            GetReviewLineOfReviewType(DgwmReviewerType.NationalCoViceChairman).Readonly = true;
 
         }
 
@@ -162,13 +189,6 @@ namespace Nato.Cms.Domain.Services.DGWM
                 throw new ArgumentNullException("workflow", "Workflow cannot be null.");
             Workflow = workflow;
         }
-
-
-
-        /// <summary>
-        /// The workflow that is being used for the current document
-        /// </summary>
-        public DgwmWorkflow Workflow { get; private set; }
 
         /// <summary>
         /// Close the document review process
@@ -195,19 +215,19 @@ namespace Nato.Cms.Domain.Services.DGWM
         /// <summary>
         /// Increase the order of a Review Line
         /// </summary>
-        /// <param name="reviewLineId">The Id of the review line to increase order for</param>
-        public void IncreaseReviewLineOrder(int reviewLineId)
+        /// <param name="orderNumber">The Order Number of the review line to increase order for</param>
+        public void IncreaseReviewLineOrder(int orderNumber)
         {
-            Workflow.IncreaseReviewerOrder(reviewLineId);
+            Workflow.IncreaseReviewerOrder(orderNumber);
         }
 
         /// <summary>
         /// Decrease the order of a Review Line
         /// </summary>
-        /// <param name="reviewLineId">The Id of the review line to decrease order for</param>
-        public void DecreaseReviewerOrder(int reviewLineId)
+        /// <param name="reviewLineId">The Order Number of the review line to decrease order for</param>
+        public void DecreaseReviewerOrder(int orderNumber)
         {
-            Workflow.DecreaseReviewerOrder(reviewLineId);
+            Workflow.DecreaseReviewerOrder(orderNumber);
         }
 
         /// <summary>

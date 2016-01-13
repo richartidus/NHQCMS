@@ -470,6 +470,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
 
+
         /// <summary>
         /// Email a user with a message
         /// </summary>
@@ -803,7 +804,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var reviewLine = workflowProcess.Workflow.ReviewerLines.Where(m => m.Order == orderNumber).FirstOrDefault();
                 if (reviewLine != null)
                 {
-                    workflowProcess.IncreaseReviewLineOrder(reviewLine.Id);
+                    workflowProcess.IncreaseReviewLineOrder(reviewLine.Order);
                     var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
                     ModelState.Clear();
                     return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
@@ -835,7 +836,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var reviewLine = workflowProcess.Workflow.ReviewerLines.Where(m => m.Order == orderNumber).FirstOrDefault();
                 if (reviewLine != null)
                 {
-                    workflowProcess.DecreaseReviewerOrder(reviewLine.Id);
+                    workflowProcess.DecreaseReviewerOrder(reviewLine.Order);
                     var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
                     ModelState.Clear();
                     return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
@@ -1054,7 +1055,7 @@ namespace Nato.Cms.App.Web.Controllers
             switch (workflow.State)
             {
                 case DgwmWorkflowState.ConfirmingLines:
-                    isCurrentReviewer = ValidateCurrentUserIsOriginator(workflow);
+                    isCurrentReviewer = ValidateCurrentUserIsOriginator(process);
                     break;
 
                 case DgwmWorkflowState.iHubPublishing:
@@ -1086,11 +1087,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Returns a boolean value as to whether the Originator reviewer is the current user
         /// </summary>
-        /// <param name="workflow">Worfklow to determine whether the current user is the originator for</param>
+        /// <param name="workflowProcess">Worfklow to determine whether the current user is the originator for</param>
         /// <returns>Boolean value to</returns>
-        private bool ValidateCurrentUserIsOriginator(DgwmWorkflow workflow)
+        private bool ValidateCurrentUserIsOriginator(DgwmWorkflowProcess workflowProcess)
         {
-            var originator = workflow.GetReviewLineOfReviewType(DgwmReviewerType.Originator);
+            var originator = workflowProcess.GetReviewLineOfReviewType(DgwmReviewerType.Originator);
             return ValidateReviewLineReviewerIsCurrentUser(originator);
         }
 
