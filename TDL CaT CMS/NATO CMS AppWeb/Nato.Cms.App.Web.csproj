@@ -850,7 +850,7 @@
     <Content Include="Views\User\CreateFromEmailVerification.cshtml" />
     <Content Include="Views\Navigation\_NavBarBlank.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_DocumentsDisplayTablePartial.cshtml" />
-    <Content Include="Views\Nation\Delete.cshtml" />
+    <Content Include="Views\Nation\Archive.cshtml" />
     <Content Include="Views\Documents\PendingDocuments.cshtml" />
     <Content Include="Views\Shared\ErrorAlert.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_WaitingDisplayPartial.cshtml" />
