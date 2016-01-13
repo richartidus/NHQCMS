@@ -188,7 +188,7 @@ namespace Nato.Cms.App.Web.Controllers
                     document.GetUnpublishedRevision().SetToUnderReview();
                     GetRepository<Revision>().Save(document.GetUnpublishedRevision());
                     transaction.Commit();
-                    returnResult = RedirectToAction("ConfirmReviewLines", new {id = newWorkflow.Workflow.Id});
+                    returnResult = RedirectToAction("ConfirmReviewLines", new { id = newWorkflow.Workflow.Id });
                 }
                 catch (Exception)
                 {
@@ -304,28 +304,27 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var workflowProcess = GetWorkflowProcess(id);
-                var workflowIsInState = WorkflowIsInState(workflowProcess.Workflow.Id,
-                DgwmWorkflowState.UnderReview);
-                if (workflowIsInState)
+                if (CurrentUserIsReviewerOfWorkflowProcess(workflowProcess))
                 {
-                    var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
-                    if (viewModel.EditableReviewLines.Count == 0)
+                      var workflowIsInState = WorkflowIsInState(workflowProcess.Workflow.Id,
+                    DgwmWorkflowState.UnderReview);
+                    if (workflowIsInState)
                     {
-                        ViewData["ErrorTitle"] = "Permission Error";
-                        ViewData["ErrorMessage"] = "You are not the reviewer of this workflow.";
-                        returnResult = View("ErrorAlert");
-                    }
-                    else
-                    {
+                        var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
                         ModelState.Clear();
                         returnResult = View(viewModel);
                     }
+                    else
+                    {
+                        returnResult = GetWorkflowAction(workflowProcess);
+                    }
+               }
+               else
+               {
+                    ViewData["ErrorTitle"] = "Permission Error";
+                    ViewData["ErrorMessage"] = "You are not the reviewer of this workflow.";
+                    returnResult = View("ErrorAlert");
                 }
-                else
-                {
-                    returnResult = GetWorkflowAction(workflowProcess);
-                }
-
             }
             catch (EntityNotFoundException ex)
             {
@@ -422,13 +421,13 @@ namespace Nato.Cms.App.Web.Controllers
             var document = GetRepository<Document>().Get(workflowFromDb.Document.Id);
             var contributerUser = GetRepository<User>().Get(contributer.Id);
 
-            var contributerMessage =   string.Format("You have been added as a Contributer for document {0} by {1}.", document.DocumentNumber,
+            var contributerMessage = string.Format("You have been added as a Contributer for document {0} by {1}.", document.DocumentNumber,
                 UserHelper.GetFullUserName(GetCurrentUser().CmsUser));
             SendEmailAndNotification(contributerMessage, contributerUser, workflow);
 
             var OriginatorMessage = string.Format("{0} has been added by {1} as a Contributer for document {2}.",
                 UserHelper.GetFullUserName(contributerUser), UserHelper.GetFullUserName(GetCurrentUser().CmsUser), document.DocumentNumber);
-            SendEmailAndNotification(OriginatorMessage,originatorUser, workflow);
+            SendEmailAndNotification(OriginatorMessage, originatorUser, workflow);
         }
 
         /// <summary>
@@ -796,13 +795,28 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Partial view containing the updated list of review lines</returns>
         [ValidateAjaxAntiForgeryToken]
         [HttpPost]
-        public PartialViewResult IncreaseReviewLineOrder(int reviewLineId, DgwmWorkflowProcessViewModel process)
+        public PartialViewResult IncreaseReviewLineOrder(int orderNumber, DgwmWorkflowProcessViewModel process)
         {
             var workflowProcess = ConvertToDgwmWorkflowProcess(process);
-            workflowProcess.IncreaseReviewLineOrder(reviewLineId);
-            var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
-            ModelState.Clear();
-            return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
+            if (CurrentUserIsReviewerOfWorkflowProcess(workflowProcess))
+            {
+                var reviewLine = workflowProcess.Workflow.ReviewerLines.Where(m => m.Order == orderNumber).FirstOrDefault();
+                if (reviewLine != null)
+                {
+                    workflowProcess.IncreaseReviewLineOrder(reviewLine.Id);
+                    var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
+                    ModelState.Clear();
+                    return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
+                }
+                else
+                {
+                    throw new NullReferenceException(string.Format("Review Line with an order value of {0} could not be found.", orderNumber));
+                }
+            }
+            else
+            {
+                throw new AccessViolationException("User is not the current reviewer of the workflow.");
+            }
         }
 
         /// <summary>
@@ -813,13 +827,28 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Partial view containing the updated list of review lines</returns>
         [ValidateAjaxAntiForgeryToken]
         [HttpPost]
-        public PartialViewResult DecreaseReviewLineOrder(int reviewLineId, DgwmWorkflowProcessViewModel process)
+        public PartialViewResult DecreaseReviewLineOrder(int orderNumber, DgwmWorkflowProcessViewModel process)
         {
             var workflowProcess = ConvertToDgwmWorkflowProcess(process);
-            workflowProcess.DecreaseReviewerOrder(reviewLineId);
-            var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
-            ModelState.Clear();
-            return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
+            if (CurrentUserIsReviewerOfWorkflowProcess(workflowProcess))
+            {
+                var reviewLine = workflowProcess.Workflow.ReviewerLines.Where(m => m.Order == orderNumber).FirstOrDefault();
+                if (reviewLine != null)
+                {
+                    workflowProcess.DecreaseReviewerOrder(reviewLine.Id);
+                    var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
+                    ModelState.Clear();
+                    return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
+                }
+                else
+                {
+                    throw new NullReferenceException(string.Format("Review Line with an order value of {0} could not be found.", orderNumber));
+                }
+            }
+            else
+            {
+                throw new AccessViolationException("User is not the current reviewer of the workflow.");
+            }
         }
 
         /// <summary>
@@ -870,11 +899,11 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var workflowProcess = ConvertToDgwmWorkflowProcess(processViewModel);
             workflowProcess.AddContributerReviewLine();
-            var viewModel = ConvertToProcessViewModel(workflowProcess,true, false);
+            var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
             ModelState.Clear();
-            return PartialView("DisplayTemplates/_EditReviewLines", viewModel);   
+            return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
         }
-               
+
         /// <summary>
         /// Add a contributer to a workflow
         /// </summary>
@@ -888,16 +917,16 @@ namespace Nato.Cms.App.Web.Controllers
                 var workflowProcess = GetWorkflowProcess(viewModel.WorkflowId);
                 var contributerToAdd = GetRepository<User>().Get(viewModel.ContributerId);
 
-                if(ContributerIsValid(contributerToAdd) && CurrentUserIsReviewerOfWorkflowProcess(workflowProcess))
+                if (ContributerIsValid(contributerToAdd) && CurrentUserIsReviewerOfWorkflowProcess(workflowProcess))
                 {
-                workflowProcess.AddContributer(contributerToAdd);
-                GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
-                NotifyNewContributerAndOriginator(workflowProcess.Workflow, contributerToAdd);
-                returnMessage = new ProcessViewModelMessage(MessageType.Success,
-                    "Contributer added successfully.");
+                    workflowProcess.AddContributer(contributerToAdd);
+                    GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
+                    NotifyNewContributerAndOriginator(workflowProcess.Workflow, contributerToAdd);
+                    returnMessage = new ProcessViewModelMessage(MessageType.Success,
+                        "Contributer added successfully.");
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 var reference = Logger.LogUnhandledException(ex);
                 returnMessage = new ProcessViewModelMessage(MessageType.Error,
@@ -924,7 +953,7 @@ namespace Nato.Cms.App.Web.Controllers
                 model.Contributers = GetPossibleReviewers();
                 returnPartial = PartialView("_AddContributerContent", model);
             }
-            catch(EntityNotFoundException ex)
+            catch (EntityNotFoundException ex)
             {
                 Logger.Log("Error finding workflow with id " + workflowId, LogEntry.LogType.Error);
                 ViewData["ErrorTitle"] = "Workflow Not Found";
@@ -1022,11 +1051,11 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var workflow = process.Workflow;
             bool isCurrentReviewer = false;
-            switch(workflow.State)
+            switch (workflow.State)
             {
                 case DgwmWorkflowState.ConfirmingLines:
                     isCurrentReviewer = ValidateCurrentUserIsOriginator(workflow);
-                break;
+                    break;
 
                 case DgwmWorkflowState.iHubPublishing:
                     isCurrentReviewer = UserIsIniHub();
@@ -1047,7 +1076,7 @@ namespace Nato.Cms.App.Web.Controllers
         private bool ValidateReviewLineReviewerIsCurrentUser(DgwmWorkflowReviewLine reviewLine)
         {
             bool isCurrentReviewer = false;
-            if(reviewLine != null)
+            if (reviewLine != null)
             {
                 isCurrentReviewer = reviewLine.ReviewerId == GetCurrentUser().CmsUser.Id;
             }
