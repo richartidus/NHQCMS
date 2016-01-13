@@ -246,17 +246,26 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var workflowProcess = GetWorkflowProcess(id);
-                var documentIsInState = WorkflowIsInState(workflowProcess.Workflow.Id,
-                    DgwmWorkflowState.ConfirmingLines);
-
-                if (documentIsInState)
+                if (CurrentUserIsReviewerOfWorkflowProcess(workflowProcess))
                 {
-                    var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
-                    returnResult = View(viewModel);
+                    var documentIsInState = WorkflowIsInState(workflowProcess.Workflow.Id,
+                        DgwmWorkflowState.ConfirmingLines);
+
+                    if (documentIsInState)
+                    {
+                        var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
+                        returnResult = View(viewModel);
+                    }
+                    else
+                    {
+                        returnResult = GetWorkflowAction(workflowProcess);
+                    }
                 }
                 else
                 {
-                    returnResult = GetWorkflowAction(workflowProcess);
+                    ViewData["ErrorTitle"] = "Permission Error";
+                    ViewData["ErrorMessage"] = "You are not the reviewer of this workflow.";
+                    returnResult = View("ErrorAlert");
                 }
                 return returnResult;
             }
@@ -376,9 +385,9 @@ namespace Nato.Cms.App.Web.Controllers
             var workflowProcess = ConvertToDgwmWorkflowProcess(viewModel);
             var repo = GetRepository<DgwmWorkflow>();
             var transaction = repo.BeginTransaction();
-            var defaultActiveReviewerId = GetDefaultActiveReviewer(viewModel);
+            var defaultActiveReviewer = GetDefaultActiveReviewer(viewModel);
 
-            if (!defaultActiveReviewerId.HasValue)
+            if (defaultActiveReviewer == null)
             {
                 //Validation to guarantee at least two users are selected
                 viewModel = ConvertToProcessViewModel(workflowProcess, true, true);
@@ -389,8 +398,11 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    workflowProcess.ChangeState(DgwmWorkflowState.UnderReview);
-                    workflowProcess.AssignActiveReviewer(defaultActiveReviewerId.Value); ///Assigns next active reviewer
+                    workflowProcess.ChangeState(DgwmWorkflowState.UnderReview);                  
+                    repo.Save(workflowProcess.Workflow);
+                    var tempModel = ConvertToProcessViewModel(workflowProcess,false,false);
+                    defaultActiveReviewer = GetDefaultActiveReviewer(tempModel);
+                    workflowProcess.AssignActiveReviewer(defaultActiveReviewer.ReviewLineID); ///Assigns next active reviewer
                     repo.Save(workflowProcess.Workflow);
                     transaction.Commit();
                     NotifyReviewerAndOriginator(workflowProcess.Workflow);
@@ -884,16 +896,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">View model to retrieve the default active reviewer from</param>
         /// <returns>Id of the default active reviewer, being the first reviewer after the originator</returns>
-        private int? GetDefaultActiveReviewer(DgwmWorkflowProcessViewModel viewModel)
+        private DgwmWorkflowReviewLineViewModel GetDefaultActiveReviewer(DgwmWorkflowProcessViewModel viewModel)
         {
-            var returnId = default(int?);
             var activeReviewer =
                 viewModel.ReviewLines.FirstOrDefault(m => m.ReviewerType != DgwmReviewerType.Originator && m.ReviewerID != null);
-            if (activeReviewer != null)
-            {
-                returnId = activeReviewer.ReviewLineID;
-            }
-            return returnId;
+            return activeReviewer;
         }
 
         public PartialViewResult AddContributerTemporary(DgwmWorkflowProcessViewModel processViewModel)
