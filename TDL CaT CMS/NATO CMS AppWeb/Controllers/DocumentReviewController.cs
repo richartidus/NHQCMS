@@ -84,9 +84,20 @@ namespace Nato.Cms.App.Web.Controllers
                 else
                 {
                     var viewModel = ConvertToProcessViewModel(workflowProcess, false, false);
+
+                    var ihubReviewLine = viewModel.ReviewLines.Where(rl => rl.ReviewerType == DgwmReviewerType.IHubPublishing).FirstOrDefault();
+
+                    ihubReviewLine.iHubPublishingReviewerNames = new List<string>();
+
+                    var iHubUsers = GetRepository<CmsGlobalRole>().Get(gr => gr.Role == GlobalRole.iHubPublishing).Select(gr => gr.User).Distinct();
+
+                    foreach (var user in iHubUsers)
+                    {
+                        ihubReviewLine.iHubPublishingReviewerNames.Add(user.ToString());
+                    }
+                    
                     returnResult = View(viewModel);
                 }
-
             }
             catch (EntityNotFoundException)
             {
@@ -277,12 +288,22 @@ namespace Nato.Cms.App.Web.Controllers
                 if (documentIsInState)
                 {
                     var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
+                    var iHubPublishing = viewModel.ReviewLines.Where(r => r.ReviewerType == DgwmReviewerType.IHubPublishing).FirstOrDefault();
+                    var iHubPublishingReviewers = GetRepository<CmsGlobalRole>().Get(roles => roles.Role == GlobalRole.iHubPublishing).Select(r => r.User);
+                    iHubPublishing.iHubPublishingReviewerNames = new List<string>();
+
+                    foreach (var user in iHubPublishingReviewers)
+                    {
+                        iHubPublishing.iHubPublishingReviewerNames.Add(user.ToString());
+                    }
+
                     returnResult = View(viewModel);
                 }
                 else
                 {
                     returnResult = GetWorkflowAction(workflowProcess);
                 }
+
                 return returnResult;
             }
             catch (EntityNotFoundException)
@@ -469,22 +490,18 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 SendEmailAndNotification(string.Format("New activity on the workflow review for document {0}", document.DocumentNumber), originatorUser, workflowFromDb);
 
-                var currentReviewer = workflowFromDb.GetCurrentReviewer();
-                if (currentReviewer != null)
+                if (workflow.State != DgwmWorkflowState.iHubPublishing)
                 {
-                    var currentReviewerFromRepo = GetRepository<User>().Get(currentReviewer.Value);
+                    var currentReviewerFromRepo = GetRepository<User>().Get(workflowFromDb.GetCurrentReviewer().Value);
                     SendEmailAndNotification(
                         String.Format("Document {0} is ready for your approval", document.DocumentNumber),
                         currentReviewerFromRepo, workflowFromDb);
                 }
                 else
-                {
-                    var iHubUsers = GetRepository<CmsGlobalRole>()
-                .Get(m => m.Role == GlobalRole.iHubPublishing)
-                .Select(r => GetRepository<User>().Get(r.UserId.Value));
-                    foreach (var user in iHubUsers)
+                {           
+                    foreach (var user in GetIHubUsers())
                     {
-                        SendEmailAndNotification(string.Format("Document {0} is ready for your approval.", document.DocumentNumber), originatorUser, workflowFromDb);
+                        SendEmailAndNotification(string.Format("Document {0} is ready for your approval.", document.DocumentNumber), user, workflowFromDb);
                     }
                 }
             }
@@ -492,7 +509,25 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 SendEmailAndNotification(string.Format("The review workflow has finished and is now closed for document {0}", document.DocumentNumber),
                     originatorUser, workflowFromDb);
+
+                foreach(var user in GetIHubUsers())
+                {
+                    SendEmailAndNotification(string.Format("The review workflow has finished and is now closed for document {0}", document.DocumentNumber),
+                    user, workflowFromDb);
+                }
             }
+        }
+
+        /// <summary>
+        /// Return a list of iHub Users
+        /// </summary>
+        /// <returns></returns>
+        private IEnumerable<User> GetIHubUsers()
+        {
+            var iHubUsers = GetRepository<CmsGlobalRole>()
+               .Get(m => m.Role == GlobalRole.iHubPublishing)
+               .Select(r => GetRepository<User>().Get(r.UserId.Value));
+            return iHubUsers;
         }
 
 
@@ -606,7 +641,6 @@ namespace Nato.Cms.App.Web.Controllers
                                     break;
                                 case "Published":
                                     returnModel = Publish(domainModel.Workflow.Id, domainModel);
-                                    NotifyReviewerAndOriginator(domainModel.Workflow);
                                     break;
                             }
                         }
@@ -1012,9 +1046,17 @@ namespace Nato.Cms.App.Web.Controllers
             reviewLine.Comments.Add(comment);
             var workFlow = GetRepository<DgwmWorkflow>().Get(w => w.ReviewerLines.Any(r => r.Id == reviewLine.Id)).FirstOrDefault();
 
+            // Check if the user is part of the iHubPublishing 
+            var userCanAddComment = false;
+            var currentUserId = GetCurrentUser().CmsUser.Id;
+            if (reviewLine.ReviewerType == DgwmReviewerType.IHubPublishing)
+                userCanAddComment = GetRepository<CmsGlobalRole>().Get(user => user.Id == currentUserId).Any();
+            else
+                userCanAddComment = reviewLine.Reviewer.Id == currentUserId;
+
             if (!string.IsNullOrEmpty(viewModel.Comment)
                 && reviewLine.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing
-                && reviewLine.Reviewer.Id == GetCurrentUser().CmsUser.Id)
+                && userCanAddComment)
             {
                 GetRepository<DgwmWorkflowReviewLine>().Save(reviewLine);
             }
