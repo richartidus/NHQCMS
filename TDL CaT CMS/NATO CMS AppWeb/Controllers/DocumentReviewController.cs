@@ -1053,7 +1053,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Boolean value to</returns>
         private bool ValidateCurrentUserIsOriginator(DgwmWorkflow workflow)
         {
-            var originator = workflow.GetReviewLineOfReviewType(DgwmReviewerType.Contributor);
+            var originator = workflow.GetReviewLineOfReviewType(DgwmReviewerType.Originator);
             return ValidateReviewLineReviewerIsCurrentUser(originator);
         }
 
