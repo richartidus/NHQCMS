@@ -866,7 +866,15 @@ namespace Nato.Cms.App.Web.Controllers
             return returnId;
         }
 
-       
+        public PartialViewResult AddContributerTemporary(DgwmWorkflowProcessViewModel processViewModel)
+        {
+            var workflowProcess = ConvertToDgwmWorkflowProcess(processViewModel);
+            workflowProcess.AddContributerReviewLine();
+            var viewModel = ConvertToProcessViewModel(workflowProcess,true, false);
+            ModelState.Clear();
+            return PartialView("DisplayTemplates/_EditReviewLines", viewModel);   
+        }
+               
         /// <summary>
         /// Add a contributer to a workflow
         /// </summary>
