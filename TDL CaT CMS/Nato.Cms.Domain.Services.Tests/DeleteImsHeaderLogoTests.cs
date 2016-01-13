@@ -1,0 +1,66 @@
+using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
+using Moq;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Data;
+
+namespace Nato.Cms.Domain.Services.Tests
+{
+    /// <summary>
+    /// Tests for Deleting IMS Logo Headers with the <see cref="IImsHeaderLogoService"/>
+    /// </summary>
+    [TestClass]
+    public class DeleteImsHeaderLogoTests
+    {
+        /// <summary>
+        /// Path used when constructing an <see cref="ImsHeaderLogoFileSystemService"/>
+        /// </summary>
+        private const string Path = @"test/path\somewhere";
+
+        /// <summary>
+        /// Id of the example <see cref="ImsHeaderLogo"/>
+        /// </summary>
+        private const int Id = 8;
+
+        /// <summary>
+        /// Get an example ImsLogoHeader for use in unit testing
+        /// </summary>
+        /// <returns>An <see cref="ImsHeaderLogo"/> with a Display Name and Image File Name</returns>
+        private ImsHeaderLogo GetExampleImsHeaderLogoObject()
+        {
+            var imsHeaderLogo = new ImsHeaderLogo(Id)
+            {
+                DisplayName = "Test IMS Header Logo",
+                ImageFileName = "test.jpg"
+            };
+
+            return imsHeaderLogo;
+        }
+
+        /// <summary>
+        /// When the Delete command is issued, the reference to the IMS Header Logo should be removed from the database
+        /// </summary>
+        [TestMethod]
+        public void DeleteImsHeaderLogo_TakesHeaderLogo_RemovesReferenceFromDatabase()
+        {
+            bool itemWasDeleted = false;
+
+            var imsHeaderLogoRepository = new Mock<GenericRepository<ImsHeaderLogo>>();
+
+            imsHeaderLogoRepository.Setup(ims => ims.Get(Id))
+                .Returns(GetExampleImsHeaderLogoObject());
+
+            imsHeaderLogoRepository.Setup(ims => ims.Delete(Id))
+                .Callback(() => itemWasDeleted = true);
+
+            IImsHeaderLogoService imsHeaderLogoService = new ImsHeaderLogoFileSystemService(imsHeaderLogoRepository.Object, Path);
+
+            imsHeaderLogoService.DeleteImsHeaderLogo(GetExampleImsHeaderLogoObject());
+
+            Assert.IsTrue(itemWasDeleted);
+        }
+
+
+    }
+}

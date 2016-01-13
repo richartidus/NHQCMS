@@ -251,5 +251,10 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
 
             return targetBitmap;
         }
+
+        public void DeleteImsHeaderLogo(ImsHeaderLogo imsHeaderLogo)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
