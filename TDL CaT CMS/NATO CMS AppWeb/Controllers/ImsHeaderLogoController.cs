@@ -8,6 +8,11 @@ using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using System.Collections.Generic;
+using System.Web.Configuration;
+using Nato.Cms.Data;
+using System.IO;
+using System.Web.Hosting;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -43,8 +48,39 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var viewModels = ImsHeaderLogoViewModel.ConvertToViewModels(GetRepository<ImsHeaderLogo>().Get());
-            return View("Index", viewModels);
+            return View("Index", GetViewModel());
+        }
+
+        /// <summary>
+        /// Get the "confirm" modal for deleting IMS Header Logo Headers
+        /// </summary>
+        /// <param name="id">ID of the IMS Logo Header</param>
+        /// <returns>Partial view containing the modal</returns>
+        [HttpGet]
+        public ActionResult DeleteModal(int id)
+        {
+            return PartialView("_DeleteHeaderLogoModal", new DeleteHeaderLogoViewModel(GetRepository<ImsHeaderLogo>().Get(id)));
+        }
+
+        /// <summary>
+        /// Removes a logo from the database by Id.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        public ActionResult Delete(int id)
+        {
+            try
+            {
+                var logo = GetRepository<ImsHeaderLogo>().Get(id);
+                GetRepository<ImsHeaderLogo>().Delete(id);
+                var imsHeaderLogoFolderRelativePath = WebConfigurationManager.AppSettings["ImsHeaderLogoRelativeFolder"];
+                var imsHeaderLogoFolderFullPath = HostingEnvironment.MapPath(imsHeaderLogoFolderRelativePath);
+                var location = Path.Combine(imsHeaderLogoFolderFullPath, logo.ImageFileName);
+                System.IO.File.Delete(location);
+            }
+            catch (EntityNotFoundException) { } // No need to handle as we just need just refresh the page..
+
+            return View("Index", GetViewModel());
         }
 
         /// <summary>
@@ -109,11 +145,22 @@ namespace Nato.Cms.App.Web.Controllers
                     viewModel => viewModel.DisplayName, "The display name is not unique.");
             }
             //Don't handle ModelStateException. Errors are already added for ModelState by MVC.
-            else if(!(exceptionThrown is ModelStateException))
+            else if (!(exceptionThrown is ModelStateException))
             {
                 //Unknown exception, log it and show generic error message.
                 LogExceptionAndAddToModelStateError(exceptionThrown);
             }
+        }
+
+        /// <summary>
+        /// Builds a View Model for the Index page
+        /// </summary>
+        /// <returns></returns>
+        private IEnumerable<ImsHeaderLogoViewModel> GetViewModel()
+        {
+            var viewModels = ImsHeaderLogoViewModel.ConvertToViewModels(GetRepository<ImsHeaderLogo>().Get());
+
+            return viewModels;
         }
     }
 }
