@@ -56,7 +56,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
             SyncMetadataProperty(targetSubstructure,
-                substructure => substructure.Name,
+                substructure => substructure.Ac322GroupIdentification,
                 openXml => openXml.GroupIdentification,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
