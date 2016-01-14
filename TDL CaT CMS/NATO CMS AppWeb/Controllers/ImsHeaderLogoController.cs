@@ -68,7 +68,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             m_imsHeaderLogoService.DeleteImsHeaderLogo(GetRepository<ImsHeaderLogo>().Get(id), new FileSystem());
 
-            return View("Index", GetViewModel());
+            return RedirectToAction("Index", GetViewModel());
         }
 
         /// <summary>
