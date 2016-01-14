@@ -1,14 +1,15 @@
 using System;
 using System.IO;
 using System.Linq;
-using DocumentFormat.OpenXml.Packaging;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
+using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
-using CmsGroup = Nato.Cms.Models.Domain.Group;
+using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
+using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 using SharePointFile = Microsoft.SharePoint.Client.File;
-using CmsUser = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -23,12 +24,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly ClientContext m_context;
 
         /// <summary>
+        /// Logger to write messages to.
+        /// </summary>
+        private readonly ILogger m_logger;
+
+        /// <summary>
         /// Creates a new creator for storing draft documents within SharePoint.
         /// </summary>
         /// <param name="context">SharePoint context to use when working with SharePoint.</param>
-        public SharePointDraftCreator(ClientContext context)
+        /// <param name="logger">Logger to write messages to.</param>
+        public SharePointDraftCreator(ClientContext context, ILogger logger)
         {
             m_context = context;
+            m_logger = logger;
         }
 
         /// <summary>
@@ -43,9 +51,20 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var sharePointFile = SaveDraft(revision, stream, fileType);
 
-            var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
-            var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
-            metadataSync.Sync();
+            try
+            {
+                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
+                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                metadataSync.Sync();
+            }
+            catch (MetadataSyncException exception)
+            {
+                m_logger.Warn(exception.Message);
+
+                //Could not update metadata using standard factory, use SharePointMetadataMapper instead.
+                var sharepointMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(revision, sharePointFile);
+                sharepointMapper.Sync();
+            }
 
             sharePointFile.CheckIn(message, CheckinType.MinorCheckIn);
             m_context.ExecuteQuery();
@@ -82,10 +101,25 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.Load(sharePointFile);
             m_context.ExecuteQuery();
 
-            var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
-            var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
-            metadataSync.Sync();
+            sharePointFile.ListItemAllFields["ContentTypeId"] = GetContentTypeIdForDocumentType(revision.Document.Type);
+            sharePointFile.ListItemAllFields.Update();
             m_context.ExecuteQuery();
+
+            try
+            {
+                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
+                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                metadataSync.Sync();
+                m_context.ExecuteQuery();
+            }
+            catch (MetadataSyncException exception)
+            {
+                m_logger.Warn(exception.Message);
+
+                //Could not update metadata using standard factory, use SharePointMetadataMapper instead.
+                var sharepointMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(revision, sharePointFile);
+                sharepointMapper.Sync();
+            }
 
             sharePointFile.CheckOut();
             m_context.ExecuteQuery();
@@ -94,11 +128,71 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Gets the correct content type ID for a passed document type.
+        /// </summary>
+        /// <param name="documentType">The document type to get the content type id of.</param>
+        /// <returns>ID of the content type of the document.</returns>
+        private static string GetContentTypeIdForDocumentType(DocumentType documentType)
+        {
+            var contentTypeId = string.Empty;
+
+            switch (documentType.Name)
+            {
+                case "Working Paper":
+                    contentTypeId = WorkingPaperContentType.CONTENT_TYPE_ID;
+                    break;
+                case "Information Paper":
+                    contentTypeId = InformationPaperContentType.CONTENT_TYPE_ID;
+                    break;
+                case "Comment Sheet":
+                    contentTypeId = CommentSheetContentType.CONTENT_TYPE_ID;
+                    break;
+                case "Document":
+                    contentTypeId = DocumentPaperContentType.CONTENT_TYPE_ID;
+                    break;
+                case "Note":
+                    contentTypeId = NoteDocumentContentType.CONTENT_TYPE_ID;
+                    break;
+                case "Presentation":
+                    contentTypeId = PresentationContentType.CONTENT_TYPE_ID;
+                    break;
+                case "Change Proposal":
+                    contentTypeId = ChangeProposalContentType.CONTENT_TYPE_ID;
+                    break;
+                case "AC/322":
+                    contentTypeId = Ac322ContentType.CONTENT_TYPE_ID;
+                    break;
+                case "Action Sheet":
+                    contentTypeId = ActionSheetContentType.CONTENT_TYPE_ID;
+                    break;
+                case "MCM":
+                    contentTypeId = McmDocumentContentType.CONTENT_TYPE_ID;
+                    break;
+                case "IMSWM":
+                    contentTypeId = ImswmDocumentContentType.CONTENT_TYPE_ID;
+                    break;
+                case "IMSM":
+                    contentTypeId = ImsmDocumentContentType.CONTENT_TYPE_ID;
+                    break;
+                case "NHQC3S":
+                    contentTypeId = Nhqc3sDocumentContentType.CONTENT_TYPE_ID;
+                    break;
+                case "IMSTAM":
+                    contentTypeId = ImstamDocumentContentType.CONTENT_TYPE_ID;
+                    break;
+                default:
+                    throw new NotImplementedException("Document type is not implemented.");
+            }
+
+            return contentTypeId;
+        }
+
+        /// <summary>
         /// Gets the list that stores draft documents for the document owner and group.
         /// </summary>
         /// <param name="revision">The document revision of the draft to be stored.</param>
         /// <returns>List for draft documents owned by the owner and targets the document group.</returns>
-        private List GetDraftDocumentRevisionsList(Revision revision)
+        public List GetDraftDocumentRevisionsList(Revision revision)
         {
             var containerWebs = m_context.Web.Webs;
             m_context.Load(containerWebs);

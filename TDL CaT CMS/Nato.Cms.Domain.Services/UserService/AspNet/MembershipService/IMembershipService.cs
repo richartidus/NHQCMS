@@ -12,5 +12,6 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
         MembershipUser GetUser(object providerUserKey);
         MembershipUser CreateUser(string userName, string password, string email);
         bool DeleteUser(string userName);
+        void UpdateUser(MembershipUser membershipUser);
     }
 }

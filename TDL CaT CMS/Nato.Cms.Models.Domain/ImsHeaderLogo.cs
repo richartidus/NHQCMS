@@ -33,6 +33,13 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public int ImsDocumentTypeId { get; set; }
 
+        public ImsHeaderLogo(int id) : base(id) { }
+
+        public ImsHeaderLogo()
+        {
+
+        }
+
         /// <summary>
         /// The name for the header which will be shown in drop-down lists.
         /// </summary>
