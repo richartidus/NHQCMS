@@ -71,12 +71,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             try
             {
-                var logo = GetRepository<ImsHeaderLogo>().Get(id);
-                GetRepository<ImsHeaderLogo>().Delete(id);
-                var imsHeaderLogoFolderRelativePath = WebConfigurationManager.AppSettings["ImsHeaderLogoRelativeFolder"];
-                var imsHeaderLogoFolderFullPath = HostingEnvironment.MapPath(imsHeaderLogoFolderRelativePath);
-                var location = Path.Combine(imsHeaderLogoFolderFullPath, logo.ImageFileName);
-                System.IO.File.Delete(location);
+                var imsHeaderLogo = GetRepository<ImsHeaderLogo>().Get(id);
+                m_imsHeaderLogoService.DeleteImsHeaderLogo(imsHeaderLogo, new FileSystem());
             }
             catch (EntityNotFoundException) { } // No need to handle as we just need just refresh the page..
 
