@@ -62,16 +62,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Removes a logo from the database by Id.
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
+        /// <param name="id">Id for the <see cref="ImsHeaderLogo"/> to remove</param>
+        /// <returns>Back to the same page that the user was on</returns>
         public ActionResult Delete(int id)
         {
-            try
-            {
-                var imsHeaderLogo = GetRepository<ImsHeaderLogo>().Get(id);
-                m_imsHeaderLogoService.DeleteImsHeaderLogo(imsHeaderLogo, new FileSystem());
-            }
-            catch (EntityNotFoundException) { } // No need to handle as we just need just refresh the page..
+            m_imsHeaderLogoService.DeleteImsHeaderLogo(GetRepository<ImsHeaderLogo>().Get(id), new FileSystem());
 
             return View("Index", GetViewModel());
         }
@@ -148,7 +143,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Builds a View Model for the Index page
         /// </summary>
-        /// <returns></returns>
         private IEnumerable<ImsHeaderLogoViewModel> GetViewModel()
         {
             var viewModels = ImsHeaderLogoViewModel.ConvertToViewModels(GetRepository<ImsHeaderLogo>().Get());
