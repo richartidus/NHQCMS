@@ -59,10 +59,10 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <summary>
         /// Increase a reviewer's order in the list of reviewer lines
         /// </summary>
-        /// <param name="reviewLineId">Id of the user to increase order for</param>
-        public void IncreaseReviewerOrder(int reviewLineId)
+        /// <param name="orderNumber">Order Number of the user to increase order for</param>
+        public void IncreaseReviewerOrder(int orderNumber)
         {
-            var reviewLine = ReviewerLines.FirstOrDefault(l => l.Id == reviewLineId);
+            var reviewLine = ReviewerLines.FirstOrDefault(l => l.Order == orderNumber);
             if (reviewLine != null && reviewLine.ReviewerType != DgwmReviewerType.Originator)
             {
                 if (reviewLine.Order > 1)
@@ -97,10 +97,10 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <summary>
         /// Lower a reviewer's order in the list of reviewer lines
         /// </summary>
-        /// <param name="reviewLineId">Id of the user to lower order for</param>
-        public void DecreaseReviewerOrder(int reviewLineId)
+        /// <param name="orderNumber">Order Number of the user to lower order for</param>
+        public void DecreaseReviewerOrder(int orderNumber)
         {
-            var reviewLine = ReviewerLines.FirstOrDefault(l => l.Id == reviewLineId);
+            var reviewLine = ReviewerLines.FirstOrDefault(l => l.Order == orderNumber);
             if (reviewLine != null && reviewLine.ReviewerType != DgwmReviewerType.Originator)
             {
                 if (reviewLine.Order < ReviewerLines.Count)
@@ -172,16 +172,7 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
             return reviewerId;
         }
 
-        /// <summary>
-        /// Retrieve a review line of a certain reviewer type
-        /// </summary>
-        /// <param name="reviewerType">Reviewer type to retrieve workflow review line for</param>
-        /// <returns>Review Line, retrieved by a provided reviewer type</returns>
-        public DgwmWorkflowReviewLine GetReviewLineOfReviewType(DgwmReviewerType reviewerType)
-        {
-            return ReviewerLines
-                .FirstOrDefault(line => line.ReviewerType == reviewerType);
-        }
+    
 
         /// <summary>
         /// Get the <see cref="Group"/> that the latest revision was submitted to

@@ -93,6 +93,18 @@ namespace Nato.Cms.App.Web.Models.Converters
                 Comments = domainModel.Comments == null ? new List<DgwmWorkflowComment>() : domainModel.Comments,
                 CanEditComments = isActiveReviewer
             };
+
+            if(viewModel.ReviewerType == DgwmReviewerType.IHubPublishing)
+            {
+                var iHubPublishingReviewers = m_unitOfWork.GetRepository<CmsGlobalRole>().Get(roles => roles.Role == GlobalRole.iHubPublishing).Select(r => r.User);
+                viewModel.iHubPublishingReviewerNames = new List<string>();
+
+                foreach (var user in iHubPublishingReviewers)
+                {
+                    viewModel.iHubPublishingReviewerNames.Add(user.ToString());
+                }
+
+            }
             return viewModel;
         }
 
@@ -146,12 +158,31 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <returns>A domain model, derived from the view model provided</returns>
         public DgwmWorkflowReviewLine ToDomainModel(DgwmWorkflowReviewLineViewModel model)
         {
-            var existingLine = m_unitOfWork.GetRepository<DgwmWorkflowReviewLine>().Get(model.ReviewLineID);
-            existingLine.ReviewerId = model.ReviewerID;
-            existingLine.Order = model.Order;
-            existingLine.ReviewerType = model.ReviewerType;
-            existingLine.ReviewLineState = model.ReviewLineState;
-            return existingLine;
+            var reviewLine = default(DgwmWorkflowReviewLine);
+            if (!ReviewLineIsNew(model))
+            {
+                reviewLine = m_unitOfWork.GetRepository<DgwmWorkflowReviewLine>().Get(model.ReviewLineID);
+            }
+            else
+            {
+                reviewLine = new DgwmWorkflowReviewLine(model.ReviewerType);
+            }
+
+            reviewLine.ReviewerId = model.ReviewerID;
+            reviewLine.Order = model.Order;
+            reviewLine.ReviewerType = model.ReviewerType;
+            reviewLine.ReviewLineState = model.ReviewLineState;
+            return reviewLine;
+        }
+
+        /// <summary>
+        /// Return a boolean value as to whether the review line is a new addition to the workflow
+        /// </summary>
+        /// <param name="viewModel">Review line to determine whether is new</param>
+        /// <returns>Boolean value as to whether the review line is a new addition to the workflow</returns>
+        private bool ReviewLineIsNew(DgwmWorkflowReviewLineViewModel viewModel)
+        {
+            return viewModel.ReviewLineID == 0;
         }
     }
 }
