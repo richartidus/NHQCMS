@@ -1,4 +1,3 @@
-using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Moq;
@@ -56,7 +55,7 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// 
+        /// Test that when removing an ims logo header, that the file is removed from the disk
         /// </summary>
         [TestMethod]
         public void DeleteImsHeaderLogo_RemovesImsHeaderLogo_FromFileSystem()

@@ -1,18 +1,15 @@
-using System;
-using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using System;
 using System.Collections.Generic;
-using System.Web.Configuration;
-using Nato.Cms.Data;
-using System.IO;
-using System.Web.Hosting;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
 {
