@@ -115,7 +115,7 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
         public void DeleteImsHeaderLogo(ImsHeaderLogo imsHeaderLogo, IFileSystem fileSystem)
         {
             m_imsHeaderLogoRepository.Delete(imsHeaderLogo.Id);
-            fileSystem.Delete(m_imsHeaderLogoPath);
+            fileSystem.Delete(string.Format("{0}/{1}", m_imsHeaderLogoPath, imsHeaderLogo.ImageFileName));
         }
 
         /// <summary>
