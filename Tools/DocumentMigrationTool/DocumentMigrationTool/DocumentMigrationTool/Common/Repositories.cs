@@ -2,7 +2,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
-namespace DocumentMigrationTool
+namespace DocumentMigrationTool.Common
 {
     static class Repositories
     {

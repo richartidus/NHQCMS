@@ -1,6 +1,6 @@
 using System;
 
-namespace DocumentMigrationTool
+namespace DocumentMigrationTool.Common
 {
     static class ConsoleHelpers
     {

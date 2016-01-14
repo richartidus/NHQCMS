@@ -2,11 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using DocumentMigrationTool.Common;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.Exceptions;
 
-namespace DocumentMigrationTool
+namespace DocumentMigrationTool.Migration
 {
     static class SharePointSites
     {
