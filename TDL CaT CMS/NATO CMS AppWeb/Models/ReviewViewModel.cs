@@ -54,8 +54,15 @@ namespace Nato.Cms.App.Web.Models
             {
                 foreach (var workFlow in WorkFlows)
                 {
-                    var reviewLine = workFlow.GetReviewLineOfReviewType(DgwmReviewerType.IHubPublishing);
-                    reviewLine.Reviewer = User;
+                    var reviewLine = workFlow.ReviewerLines.Where(m => m.ReviewerType == DgwmReviewerType.IHubPublishing).FirstOrDefault();
+                    if (reviewLine != null)
+                    {
+                        reviewLine.Reviewer = User;
+                    }
+                    else
+                    {
+                        throw new InvalidOperationException("Could not find the iHubPublishing Reviewer Line.");
+                    }
                 }
             }
         }
