@@ -42,25 +42,35 @@ namespace Nato.Cms.Domain.Services.Tests
         /// When the Delete command is issued, the reference to the IMS Header Logo should be removed from the database
         /// </summary>
         [TestMethod]
-        public void DeleteImsHeaderLogo_TakesHeaderLogo_RemovesReferenceFromDatabase()
+        public void DeleteImsHeaderLogo_RemovesImsHeaderLogo_FromDatabase()
         {
-            bool itemWasDeleted = false;
-
+            bool itemWasDeletedFromDatabase = false;
             var imsHeaderLogoRepository = new Mock<GenericRepository<ImsHeaderLogo>>();
-
-            imsHeaderLogoRepository.Setup(ims => ims.Get(Id))
-                .Returns(GetExampleImsHeaderLogoObject());
-
             imsHeaderLogoRepository.Setup(ims => ims.Delete(Id))
-                .Callback(() => itemWasDeleted = true);
-
+                .Callback(() => itemWasDeletedFromDatabase = true);
             IImsHeaderLogoService imsHeaderLogoService = new ImsHeaderLogoFileSystemService(imsHeaderLogoRepository.Object, Path);
 
-            imsHeaderLogoService.DeleteImsHeaderLogo(GetExampleImsHeaderLogoObject());
+            imsHeaderLogoService.DeleteImsHeaderLogo(GetExampleImsHeaderLogoObject(), new Mock<IFileSystem>().Object);
 
-            Assert.IsTrue(itemWasDeleted);
+            Assert.IsTrue(itemWasDeletedFromDatabase);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        [TestMethod]
+        public void DeleteImsHeaderLogo_RemovesImsHeaderLogo_FromFileSystem()
+        {
+            bool itemWasDeletedFromFileSystem = false;
+            var imsHeaderLogoRepository = new Mock<GenericRepository<ImsHeaderLogo>>();
+            IImsHeaderLogoService imsHeaderLogoService = new ImsHeaderLogoFileSystemService(imsHeaderLogoRepository.Object, Path);
+            var mockFileSystem = new Mock<IFileSystem>();
+            mockFileSystem.Setup(IO => IO.Delete(Path))
+                .Callback(() => itemWasDeletedFromFileSystem = true);
 
+            imsHeaderLogoService.DeleteImsHeaderLogo(GetExampleImsHeaderLogoObject(), mockFileSystem.Object);
+
+            Assert.IsTrue(itemWasDeletedFromFileSystem);
+        }
     }
 }
