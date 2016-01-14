@@ -107,6 +107,13 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
             }
         }
 
+
+        public void DeleteImsHeaderLogo(ImsHeaderLogo imsHeaderLogo, IFileSystem fileSystem)
+        {
+            m_imsHeaderLogoRepository.Delete(imsHeaderLogo.Id);
+            fileSystem.Delete(m_imsHeaderLogoPath);
+        }
+
         /// <summary>
         /// Ensures that the display name of a new IMS header logo is unique.
         /// </summary>
@@ -250,11 +257,6 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
             }
 
             return targetBitmap;
-        }
-
-        public void DeleteImsHeaderLogo(ImsHeaderLogo imsHeaderLogo)
-        {
-            throw new NotImplementedException();
         }
     }
 }
