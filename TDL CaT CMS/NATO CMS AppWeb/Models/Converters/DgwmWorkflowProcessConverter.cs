@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Models.Converters
             {
                 DocumentId = domainModel.Workflow.Document.Id,
                 WorkFlowId = domainModel.Workflow.Id,
-                ReviewLines = converter.ToViewModels(domainModel.Workflow.ReviewerLines).ToList(),
+                ReviewLines = converter.ToViewModels(domainModel.Workflow.ReviewerLines, isActiveReviewer).ToList(),
                 IsEditing = isEditing,
                 IsActiveReviewer = isActiveReviewer,
                 State = domainModel.Workflow.State

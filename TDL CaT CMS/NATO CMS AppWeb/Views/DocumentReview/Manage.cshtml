@@ -5,46 +5,46 @@
     ViewBag.Title = "Document Review Workflow";
 }
 <div id="Manage">
-<h2>@ViewBag.Title</h2>
-@using (Html.BeginForm("Start", "DocumentReview", FormMethod.Post, new {@id = "manageWorkflowForm"}))
-{
-    @Html.AntiForgeryToken()
-    @Html.HiddenFor(m => m.WorkFlowId)
-    <table class="table table-responsive table-bordered sortable-table">
-        <thead>
-        <tr>
-            <td><b>Review Position</b></td>
-            <td><b>Reviewer</b></td>
-            <td><b>Current Status</b></td>
-            <td><b>Comment</b></td>
-        </tr>
-        </thead>
-        <tbody>
-        @if (Model.IsEditing)
-        {
-            @Html.EditorFor(m => m.ReviewLines)
-        }
-        else
-        {
-            @Html.DisplayFor(m => m.ReviewLines)
-        }
-        </tbody>
-    </table>
+    <h2>@ViewBag.Title</h2>
+    @using (Html.BeginForm("Start", "DocumentReview", FormMethod.Post, new { @id = "manageWorkflowForm" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.WorkFlowId)
+        <table class="table table-responsive table-bordered sortable-table">
+            <thead>
+                <tr>
+                    <td><b>Review Position</b></td>
+                    <td><b>Reviewer</b></td>
+                    <td><b>Current Status</b></td>
+                    <td><b>Comment</b></td>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.IsEditing)
+                {
+                    @Html.EditorFor(m => m.ReviewLines)
+                }
+                else
+                {
+                    @Html.DisplayFor(m => m.ReviewLines)
+                }
+            </tbody>
+        </table>
 
-}
+    }
     <div class="alert alert-info" role="alert">
-    Current State: <b>@Html.DisplayFor(m => Model.State)</b><br />
+        Current State: <b>@Html.DisplayFor(m => Model.State)</b><br />
         @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
         {<p>
-             You are
-             the current
-             reviewer.
-         </p>
+            You are
+            the current
+            reviewer.
+        </p>
         }
     </div>
-@{
-    var message = TempData["Message"] as ProcessViewModelMessage;  
-}
+    @{
+        var message = TempData["Message"] as ProcessViewModelMessage;
+    }
     @if (message != null)
     {
         switch (message.MessageType)
@@ -65,79 +65,79 @@
 
     }
 
-@Html.ActionLink("Document Details", "Document", "Documents", new { id = Model.DocumentId }, new { @class = "btn btn-primary" })
-@if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
-{
-    @Html.ActionLink("Change Order", "EditReviewLines", "DocumentReview", new { id = Model.WorkFlowId }, new { @class = "btn btn-primary" })
-      
-    if(!Model.ReviewLines.Last().IsCurrentReviewLine)
+    @Html.ActionLink("Document Details", "Document", "Documents", new { id = Model.DocumentId }, new { @class = "btn btn-primary" })
+    @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
     {
-    <button type="button" id="addContributerBtn" data-toggle="mode" data-target="#addContributer" class="btn btn-primary">Add Contributer</button>
+        @Html.ActionLink("Change Order", "EditReviewLines", "DocumentReview", new { id = Model.WorkFlowId }, new { @class = "btn btn-primary" })
+
+        if (!Model.ReviewLines.Last().IsCurrentReviewLine)
+        {
+            <button type="button" id="addContributerBtn" data-toggle="mode" data-target="#addContributer" class="btn btn-primary">Add Contributer</button>
+        }
+
+        <button type="button" class="btn btn-success" data-toggle="modal" data-target="#myModal">Review</button>
     }
-    
-    <button type="button" class="btn btn-success" data-toggle="modal" data-target="#myModal">Review</button>
-            }
 
 
-        <div id="myModal" class="modal fade" role="dialog">
-            <div class="modal-dialog">
+    <div id="myModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
 
-                <!-- Modal content-->
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal">&times;</button>
-                        <h4 class="modal-title">Submit Review Decision</h4>
-                    </div>
-                    <div class="modal-body">
-                        <div class="form-horizontal">
-                            <div class="form-group">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Submit Review Decision</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-horizontal">
+                        <div class="form-group">
 
-                                <label for="reviewChoice" class="control-label col-sm-4">Review Decision:</label>
-                                <div class="col-sm-8">
-                                    @{
-                                var dropDownListOptions = new List<DgwmWorkflowReviewLineState>();
+                            <label for="reviewChoice" class="control-label col-sm-4">Review Decision:</label>
+                            <div class="col-sm-8">
+                                @{
+                                    var dropDownListOptions = new List<DgwmWorkflowReviewLineState>();
 
-                                if (Model.State != DgwmWorkflowState.iHubPublishing)
-                                {
-                                    dropDownListOptions.Add(DgwmWorkflowReviewLineState.Approved);
-                                }
-
-                                if (Model.State == DgwmWorkflowState.iHubPublishing)
-                                {
-                                    dropDownListOptions.Add(DgwmWorkflowReviewLineState.Published);
-                                }
-
-                                if (Model.ReturnReviewers.Any())
-                                {
-                                    dropDownListOptions.Add(DgwmWorkflowReviewLineState.Rejected);
-                                }
+                                    if (Model.State != DgwmWorkflowState.iHubPublishing)
+                                    {
+                                        dropDownListOptions.Add(DgwmWorkflowReviewLineState.Approved);
                                     }
 
-                                    @Html.DropDownList("ReviewChoice", new SelectList(dropDownListOptions), new { @class = "form-control", @id = "reviewChoice" })
-                                </div>
-                            </div>
+                                    if (Model.State == DgwmWorkflowState.iHubPublishing)
+                                    {
+                                        dropDownListOptions.Add(DgwmWorkflowReviewLineState.Published);
+                                    }
 
-                            <div class="form-group" id="rejectedPanel" hidden>
-                                <label for="rejectReviewers" class="control-label col-sm-4">Select Reviewer:</label>
-                                <div class="col-sm-8">
-                                    @Html.DropDownListFor(m => Model.ReturnReviewers, Model.ReturnReviewers, null, new { @class = "form-control", @id = "rejectionReviewers" })
-                                </div>
-                            </div>
-                            <label for="comment" class="control-label">
-                                @Html.DisplayNameFor(model => model.Comment):
-                            </label>
-                            @Html.TextAreaFor(model => model.Comment, new { @class = "commentInput", autofocus = "" })
+                                    if (Model.ReturnReviewers.Any())
+                                    {
+                                        dropDownListOptions.Add(DgwmWorkflowReviewLineState.Rejected);
+                                    }
+                                }
 
+                                @Html.DropDownList("ReviewChoice", new SelectList(dropDownListOptions), new { @class = "form-control", @id = "reviewChoice" })
+                            </div>
                         </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                        <button id="SubmitReviewDecision" type="button" data-dismiss="modal" class="btn btn-primary">Save</button>
+
+                        <div class="form-group" id="rejectedPanel" hidden>
+                            <label for="rejectReviewers" class="control-label col-sm-4">Select Reviewer:</label>
+                            <div class="col-sm-8">
+                                @Html.DropDownListFor(m => Model.ReturnReviewers, Model.ReturnReviewers, null, new { @class = "form-control", @id = "rejectionReviewers" })
+                            </div>
+                        </div>
+                        <label for="comment" class="control-label">
+                            @Html.DisplayNameFor(model => model.Comment):
+                        </label>
+                        @Html.TextAreaFor(model => model.Comment, new { @class = "commentInput", autofocus = "" })
+
                     </div>
                 </div>
-
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button id="SubmitReviewDecision" type="button" data-dismiss="modal" class="btn btn-primary">Save</button>
+                </div>
             </div>
+
         </div>
+    </div>
 
 </div>
 <div class="modal fade" id="addComment">
@@ -183,8 +183,7 @@
             $('#commentForm').submit();
         });
 
-        $('#submitContributer').on("click", function()
-        {
+        $('#submitContributer').on("click", function () {
             event.preventDefault();
             var form = $('#addContributerForm');
             $.ajax({
