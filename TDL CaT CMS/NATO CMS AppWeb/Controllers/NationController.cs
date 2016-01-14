@@ -21,7 +21,8 @@ namespace Nato.Cms.App.Web.Controllers
     public class NationController : CmsController
     {
         public NationController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService) { }
+            : base(logger, unitOfWork, membershipService, profileService)
+        { }
 
         /// <summary>
         /// Default action.
@@ -29,14 +30,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all nations</returns>      
         public ActionResult Index()
         {
-            var nations = GetRepository<Nation>().Get().Select(nation => new NationViewModel
-            {
-                Id = nation.Id,
-                Name = nation.Name,
-                Abbreviation = nation.Abbreviation,
-                ShortAbbreviation = nation.ShortAbbreviation,
-                CommunityName = nation.Community.Name
-            }).OrderBy(nation => nation.Name);
+            var nations = GetRepository<Nation>().Get(true)
+                .Select(nation => new NationViewModel
+                {
+                    Id = nation.Id,
+                    Name = nation.Name,
+                    Abbreviation = nation.Abbreviation,
+                    ShortAbbreviation = nation.ShortAbbreviation,
+                    CommunityName = nation.Community.Name,
+                    IsArchived = nation.Archived
+                }).OrderBy(nation => nation.Name);
+
             return View("Index", nations);
         }
 
@@ -54,12 +58,22 @@ namespace Nato.Cms.App.Web.Controllers
             return View("New", model);
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public void Reinstate(int id)
+        {
+            var nationToReinstate = GetRepository<Nation>().Get(nation => nation.Id == id, true)
+                .FirstOrDefault();
+            nationToReinstate.Archived = false;
+            GetRepository<Nation>().Save(nationToReinstate);
+        }
+
         ///<summary>
         ///convert to NationViewModel
         ///</summary>
         ///<param name="nation"></param>
         ///<returns></returns>
-        protected  NationViewModel ConvertToViewModel(Nation nation)
+        protected NationViewModel ConvertToViewModel(Nation nation)
         {
             var model = new NationViewModel
             {
@@ -79,7 +93,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The ViewModel to convert from.</param>
         /// <returns>The resulting Nation model.</returns>
-        protected  Nation ConvertToDomainModel(NationViewModel model)
+        protected Nation ConvertToDomainModel(NationViewModel model)
         {
             var nation = new Nation(model.Name, model.Id)
             {
@@ -107,7 +121,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Model that can be used in the redirect</param>
         /// <returns>Redirect to route action</returns>
-        protected  RedirectToRouteResult PrepareNewActionSuccessRedirect(NationViewModel model)
+        protected RedirectToRouteResult PrepareNewActionSuccessRedirect(NationViewModel model)
         {
             return RedirectToAction("index");
         }
@@ -117,7 +131,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The model to  use in the view</param>
         /// <returns>The prepared view</returns>
-        protected  ActionResult PrepareNewView(NationViewModel model)
+        protected ActionResult PrepareNewView(NationViewModel model)
         {
             model.Communities = GetCommunitiesList(model.CommunityId);
             return View(model);
@@ -128,7 +142,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
-        protected  RedirectToRouteResult PrepareUpdateActionSuccessRedirect(NationViewModel model)
+        protected RedirectToRouteResult PrepareUpdateActionSuccessRedirect(NationViewModel model)
         {
             return RedirectToAction("Index");
         }
@@ -138,13 +152,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
-        protected  ActionResult PrepareUpdateView(NationViewModel model)
+        protected ActionResult PrepareUpdateView(NationViewModel model)
         {
             model.Communities = GetCommunitiesList(model.CommunityId);
             return View(model);
         }
 
-        protected  ActionResult PrepareDeleteView(NationViewModel model)
+        protected ActionResult PrepareArchiveView(NationViewModel model)
         {
             var nation = GetRepository<Nation>().Get(model.Id);
             model.CommunityName = nation.Community.Name;
@@ -152,7 +166,7 @@ namespace Nato.Cms.App.Web.Controllers
             return View(model);
         }
 
-        protected  RedirectToRouteResult PrepareDeleteActionSuccessRedirect(NationViewModel model)
+        protected RedirectToRouteResult PrepareArchiveActionSuccessRedirect(NationViewModel model)
         {
             return RedirectToAction("Index");
         }
@@ -170,30 +184,70 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Action result</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public virtual ActionResult New([Bind(Exclude="Id")]NationViewModel model)
+        public virtual ActionResult New([Bind(Exclude = "Id")]NationViewModel model)
         {
             ActionResult view;
 
             if (ModelState.IsValid)
             {
-                                           
                 try
                 {
-                    var entity = ConvertToDomainModel(model);   
+                    CheckForNameCollisions(model);
+                    var entity = ConvertToDomainModel(model);
                     GetRepository<Nation>().Save(entity);
                     view = PrepareNewActionSuccessRedirect(model);
                 }
                 catch (Exception ex)
                 {
                     view = PrepareNewView(model);
-                    ModelState.AddModelError("",ex.Message);
+                    ModelState.AddModelError("", ex.Message);
                 }
             }
             else
             {
                 view = PrepareNewView(model);
             }
+
             return view;
+        }
+
+        /// <summary>
+        /// Check if the nation already exists in the system
+        /// </summary>
+        /// <param name="model">Data back from the view</param>
+        private void CheckForNameCollisions(NationViewModel model)
+        {
+            // Return a Nation if the Nations name is already in the database
+            var nationAlreadyExistsByName = GetRepository<Nation>().Get(true)
+                .Where(nation => nation.Name == model.Name).FirstOrDefault();
+
+            // Return a Nation if the nations abbreviation already exists in the database
+            var nationAlreadyExistsByAbbreviation = GetRepository<Nation>().Get(true)
+                .Where(nation => nation.Abbreviation == model.Abbreviation).FirstOrDefault();
+
+            // Return a Nation if the nations short abbrevisation already exists in the database
+            var nationAlreadyExistsByShortAbbreviation = GetRepository<Nation>().Get(true)
+                .Where(nation => nation.ShortAbbreviation == model.ShortAbbreviation).FirstOrDefault();
+
+            if (nationAlreadyExistsByName != null)
+            {
+                throw new ArgumentException(string.Format("Nation {0} already exists",
+                    nationAlreadyExistsByName.Name));
+            }
+
+            if (nationAlreadyExistsByAbbreviation != null)
+            {
+                throw new ArgumentException(string.Format("The abbreviation {0} is already in use by the nation {1}",
+                    nationAlreadyExistsByAbbreviation.Abbreviation,
+                    nationAlreadyExistsByAbbreviation.Name));
+            }
+
+            if (nationAlreadyExistsByShortAbbreviation != null)
+            {
+                throw new ArgumentException(string.Format("The short abbreviation {0} is already in use by the nation {1}",
+                    nationAlreadyExistsByShortAbbreviation.ShortAbbreviation,
+                    nationAlreadyExistsByShortAbbreviation.Name));
+            }
         }
 
         /// <summary>
@@ -228,15 +282,15 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ActionResult returnView;
 
-            if(ModelState.IsValid)
-            {             
+            if (ModelState.IsValid)
+            {
                 try
                 {
                     var entity = ConvertToDomainModel(model);
                     GetRepository<Nation>().Save(entity);
                     returnView = PrepareUpdateActionSuccessRedirect(model);
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     returnView = PrepareUpdateView(model);
                     ModelState.AddModelError(string.Empty, ex.Message);
@@ -244,7 +298,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                returnView =  PrepareUpdateView(model);
+                returnView = PrepareUpdateView(model);
             }
             return returnView;
         }
@@ -252,7 +306,7 @@ namespace Nato.Cms.App.Web.Controllers
 
 
         [HttpGet]
-        public virtual ActionResult Delete(int id)
+        public virtual ActionResult Archive(int id)
         {
             ActionResult view;
             var model = default(NationViewModel);
@@ -262,7 +316,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var entity = GetRepository<Nation>().Get(id);
                 model = ConvertToViewModel(entity);
 
-                view = PrepareDeleteView(model);
+                view = PrepareArchiveView(model);
             }
             catch (EntityNotFoundException)
             {
@@ -271,7 +325,7 @@ namespace Nato.Cms.App.Web.Controllers
             catch (Exception ex)
             {
                 ModelState.AddModelError(string.Empty, ex.Message);
-                view = PrepareDeleteView(model);
+                view = PrepareArchiveView(model);
             }
 
             return view;
@@ -279,7 +333,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public virtual ActionResult Delete(NationViewModel model)
+        public virtual ActionResult Archive(NationViewModel model)
         {
             ActionResult view;
 
@@ -290,7 +344,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var entity = ConvertToDomainModel(model);
                     GetRepository<Nation>().Archive(entity.Id);
 
-                    view = PrepareDeleteActionSuccessRedirect(model);
+                    view = PrepareArchiveActionSuccessRedirect(model);
                 }
                 catch (EntityNotFoundException)
                 {
@@ -299,7 +353,7 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (Exception ex)
                 {
                     ModelState.AddModelError(string.Empty, ex.Message);
-                    view = PrepareDeleteView(model);
+                    view = PrepareArchiveView(model);
                 }
             }
             else
