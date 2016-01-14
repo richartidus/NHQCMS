@@ -93,6 +93,18 @@ namespace Nato.Cms.App.Web.Models.Converters
                 Comments = domainModel.Comments == null ? new List<DgwmWorkflowComment>() : domainModel.Comments,
                 CanEditComments = isActiveReviewer
             };
+
+            if(viewModel.ReviewerType == DgwmReviewerType.IHubPublishing)
+            {
+                var iHubPublishingReviewers = m_unitOfWork.GetRepository<CmsGlobalRole>().Get(roles => roles.Role == GlobalRole.iHubPublishing).Select(r => r.User);
+                viewModel.iHubPublishingReviewerNames = new List<string>();
+
+                foreach (var user in iHubPublishingReviewers)
+                {
+                    viewModel.iHubPublishingReviewerNames.Add(user.ToString());
+                }
+
+            }
             return viewModel;
         }
 

@@ -83,19 +83,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 else
                 {
-                    var viewModel = ConvertToProcessViewModel(workflowProcess, false, false);
-
-                    var ihubReviewLine = viewModel.ReviewLines.Where(rl => rl.ReviewerType == DgwmReviewerType.IHubPublishing).FirstOrDefault();
-
-                    ihubReviewLine.iHubPublishingReviewerNames = new List<string>();
-
-                    var iHubUsers = GetRepository<CmsGlobalRole>().Get(gr => gr.Role == GlobalRole.iHubPublishing).Select(gr => gr.User).Distinct();
-
-                    foreach (var user in iHubUsers)
-                    {
-                        ihubReviewLine.iHubPublishingReviewerNames.Add(user.ToString());
-                    }
-                    
+                    var viewModel = ConvertToProcessViewModel(workflowProcess, false, false);                    
                     returnResult = View(viewModel);
                 }
             }
@@ -264,16 +252,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     if (documentIsInState)
                     {
-                        var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
-                    var iHubPublishing = viewModel.ReviewLines.Where(r => r.ReviewerType == DgwmReviewerType.IHubPublishing).FirstOrDefault();
-                    var iHubPublishingReviewers = GetRepository<CmsGlobalRole>().Get(roles => roles.Role == GlobalRole.iHubPublishing).Select(r => r.User);
-                    iHubPublishing.iHubPublishingReviewerNames = new List<string>();
-
-                    foreach (var user in iHubPublishingReviewers)
-                    {
-                        iHubPublishing.iHubPublishingReviewerNames.Add(user.ToString());
-                    }
-
+                        var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);                 
                         returnResult = View(viewModel);
                     }
                     else
@@ -340,6 +319,7 @@ namespace Nato.Cms.App.Web.Controllers
                     if (workflowIsInState)
                     {
                         var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
+
                         ModelState.Clear();
                         returnResult = View(viewModel);
                     }
