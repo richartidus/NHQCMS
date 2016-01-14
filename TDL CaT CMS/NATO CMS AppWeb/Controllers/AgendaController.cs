@@ -452,7 +452,7 @@ namespace Nato.Cms.App.Web.Controllers
                 returnable = PartialView("_ActionsBlank");
             }
 
-            ViewBag.MaximumLength = new MeetingManagementConstants().GetMaximumLength;
+            ViewBag.MaximumLength = MeetingManagementConstants.MaximumLength;
 
             return returnable;
         }
