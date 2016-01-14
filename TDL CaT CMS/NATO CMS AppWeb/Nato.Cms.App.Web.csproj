@@ -283,7 +283,7 @@
     <Compile Include="Models\CloseMeetingViewModel.cs" />
     <Compile Include="Models\Documents\CommentSheetDocumentViewModelBuilder.cs" />
     <Compile Include="Models\CollaboratorViewModel.cs" />
-    <Compile Include="Models\Documents\DocumentCheckInViewModel.cs" />
+    <Compile Include="Models\Documents\CheckInViewModel.cs" />
     <Compile Include="Models\Documents\DocumentSearchBaseViewModel.cs" />
     <Compile Include="Models\Documents\DraftRejectionViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsDraftViewModel.cs" />
@@ -1016,6 +1016,7 @@
     <Content Include="Views\Documents\_ImsDocumentReviewPanelPartial.cshtml" />
     <Content Include="Views\DocumentReview\_AddContributer.cshtml" />
     <Content Include="Views\DocumentGeneration\_RedirectToDocumentPartial.cshtml" />
+    <Content Include="Views\Documents\CheckIn.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

@@ -44,6 +44,11 @@ namespace Nato.Cms.Domain.Services.UserService
         private readonly UnitOfWork m_unitOfWork;
 
         /// <summary>
+        /// Service to use when working with ASP.NET membership users.
+        /// </summary>
+        private readonly IMembershipService m_membershipService;
+
+        /// <summary>
         /// The users CMS entity.
         /// Should only be directly accessed when storing in the member variable of a database entity.
         /// </summary>
@@ -720,12 +725,13 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="profile">The ASP.NET profile to use for the user.</param>
         /// <param name="cmsUser">The internal CMS account to use for the user.</param>
         /// <param name="unitOfWork">The unit of work to use for database operations.</param>
-        public SystemUser(MembershipUser membershipUser, IUserProfile profile, User cmsUser, UnitOfWork unitOfWork)
+        public SystemUser(MembershipUser membershipUser, IUserProfile profile, User cmsUser, UnitOfWork unitOfWork, IMembershipService membershipService)
         {
             m_membershipUser = membershipUser;
             m_profile = profile;
             m_cmsUser = cmsUser;
             m_unitOfWork = unitOfWork;
+            m_membershipService = membershipService;
 
             if (MultipleProfilesCheck() && !CheckProfilesInSync())
             {
@@ -751,6 +757,11 @@ namespace Nato.Cms.Domain.Services.UserService
             if (CmsUser != null)
             {
                 m_unitOfWork.GetRepository<User>().Save(m_cmsUser);
+            }
+
+            if (m_membershipUser != null)
+            {
+                m_membershipService.UpdateUser(m_membershipUser);
             }
 
             if (m_profile != null)
@@ -1025,7 +1036,7 @@ namespace Nato.Cms.Domain.Services.UserService
                 profile = profileService.GetUserProfile(membershipUser.UserName);
             }
 
-            var systemUser = new SystemUser(membershipUser, profile, user, unitOfWork);
+            var systemUser = new SystemUser(membershipUser, profile, user, unitOfWork, membershipService);
             return systemUser;
         }
 
@@ -1063,7 +1074,7 @@ namespace Nato.Cms.Domain.Services.UserService
                 throw new NullReferenceException("User is logged in to ASP.NET membership but could not be found within the CMS database.");
             }
 
-            var currentUser = new SystemUser(currentMembershipUser, currentProfile, currentCmsUser, unitOfWork);
+            var currentUser = new SystemUser(currentMembershipUser, currentProfile, currentCmsUser, unitOfWork, membershipService);
             return currentUser;
         }
 

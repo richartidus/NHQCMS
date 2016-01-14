@@ -3,9 +3,10 @@ using System.Linq;
 using System.Web.Security;
 using Nato.Cms.Models.Domain;
 using System.Configuration;
+using DocumentMigrationTool.Common;
 using Nato.Cms.Models.Domain.Enums;
 
-namespace DocumentMigrationTool
+namespace DocumentMigrationTool.Migration
 {
     static class UserCreator
     {
