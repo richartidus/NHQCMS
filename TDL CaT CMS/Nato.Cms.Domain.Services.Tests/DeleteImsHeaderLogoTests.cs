@@ -18,6 +18,17 @@ namespace Nato.Cms.Domain.Services.Tests
         private const string Path = @"test/path\somewhere";
 
         /// <summary>
+        /// Get the correct file path including the file name
+        /// </summary>
+        public string FileLocation
+        {
+            get
+            {
+                return string.Format("{0}/{1}", Path, GetExampleImsHeaderLogoObject().ImageFileName);
+            }
+        }
+
+        /// <summary>
         /// Id of the example <see cref="ImsHeaderLogo"/>
         /// </summary>
         private const int Id = 8;
@@ -64,7 +75,7 @@ namespace Nato.Cms.Domain.Services.Tests
             var imsHeaderLogoRepository = new Mock<GenericRepository<ImsHeaderLogo>>();
             IImsHeaderLogoService imsHeaderLogoService = new ImsHeaderLogoFileSystemService(imsHeaderLogoRepository.Object, Path);
             var mockFileSystem = new Mock<IFileSystem>();
-            mockFileSystem.Setup(IO => IO.Delete(Path))
+            mockFileSystem.Setup(IO => IO.Delete(FileLocation))
                 .Callback(() => itemWasDeletedFromFileSystem = true);
 
             imsHeaderLogoService.DeleteImsHeaderLogo(GetExampleImsHeaderLogoObject(), mockFileSystem.Object);
