@@ -13,7 +13,7 @@ namespace Nato.Cms.Data.ModelMapping
 
             Property(reportSectonHeader => reportSectonHeader.Name)
                 .IsRequired()
-                .HasMaxLength(new MeetingManagementConstants().GetMaximumLength);
+                .HasMaxLength(MeetingManagementConstants.MaximumLength);
 
             Property(reportSectionHeader => reportSectionHeader.Position)
                 .IsRequired();
