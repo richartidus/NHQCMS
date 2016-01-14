@@ -153,6 +153,8 @@
     <Compile Include="DocumentService\TemplateCreators\TemplateCreatorBase.cs" />
     <Compile Include="GroupLogoService\GroupLogoFileSystemService.cs" />
     <Compile Include="GroupLogoService\IGroupLogoService.cs" />
+    <Compile Include="ImsHeaderLogoService\FileSystem.cs" />
+    <Compile Include="ImsHeaderLogoService\IFileSystem.cs" />
     <Compile Include="ImsHeaderLogoService\IImsHeaderLogoService.cs" />
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoImageException.cs" />
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoFileSystemService.cs" />
