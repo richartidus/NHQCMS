@@ -40,8 +40,9 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// </summary>
         /// <param name="domainModel">Domain model, to be converted to a view model</param>
         /// <returns>Domain model, derived from a view model</returns>
-        public DgwmWorkflowReviewLineViewModel ToViewModel(DgwmWorkflowReviewLine domainModel)
+        public DgwmWorkflowReviewLineViewModel ToViewModel(DgwmWorkflowReviewLine domainModel, bool isActiveReviewer)
         {
+
             var reviewerUsers = m_unitOfWork.GetRepository<User>().Get()
                    .Where(m => m.IsNatoHqStaff())
                   .Select(u => new
@@ -89,7 +90,8 @@ namespace Nato.Cms.App.Web.Models.Converters
                 NationalCoViceChairman = new SelectList(nationalViceChairmanUser, "Id", "Fullname"),
                 AllowIncreaseOrder = true,
                 AllowDecreaseOrder = true,
-                Comments = domainModel.Comments == null ? new List<DgwmWorkflowComment>() : domainModel.Comments
+                Comments = domainModel.Comments == null ? new List<DgwmWorkflowComment>() : domainModel.Comments,
+                CanEditComments = isActiveReviewer
             };
             return viewModel;
         }
@@ -117,9 +119,9 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// </summary>
         /// <param name="domainModels">Domain models, to be converted to view models</param>
         /// <returns>A list of view models, derived from a list of domain models</returns>
-        public IEnumerable<DgwmWorkflowReviewLineViewModel> ToViewModels(IEnumerable<DgwmWorkflowReviewLine> domainModels)
+        public IEnumerable<DgwmWorkflowReviewLineViewModel> ToViewModels(IEnumerable<DgwmWorkflowReviewLine> domainModels, bool isActiveReviewer)
         {
-            return domainModels.Select(ToViewModel).OrderBy(l => l.Order).ToList();
+            return domainModels.Select(m => ToViewModel(m, isActiveReviewer)).OrderBy(l => l.Order).ToList();
         }
 
         /// <summary>
