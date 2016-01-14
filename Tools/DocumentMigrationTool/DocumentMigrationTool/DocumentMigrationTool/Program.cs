@@ -1,6 +1,9 @@
 using System;
-using Microsoft.SharePoint.Client;
 using System.IO;
+using DocumentMigrationTool.Common;
+using DocumentMigrationTool.Migration;
+using DocumentMigrationTool.SuperUserCreation;
+using DocumentMigrationTool.Verification;
 
 namespace DocumentMigrationTool
 {
@@ -8,64 +11,44 @@ namespace DocumentMigrationTool
     {
         static void Main()
         {
-            try
+            Console.WriteLine("Using configuration file '{0}'.", Path.GetFileName(AppDomain.CurrentDomain.SetupInformation.ConfigurationFile));
+            Console.WriteLine();
+
+            Output.Initialise();
+            Repositories.Initialise();
+            SharePoint.Initialise();
+
+            ConsoleHelpers.WriteTitle("Select tool mode");
+            var continueRunning = default(bool);
+            do
             {
-                Console.WriteLine("Using configuration file '{0}'.", Path.GetFileName(AppDomain.CurrentDomain.SetupInformation.ConfigurationFile));
-                Console.WriteLine();
+                continueRunning = false;
 
-                Output.Initialise();
-                Repositories.Initialise();
-
-                SharePoint.Initialise();
-                SharePoint.VerifySite();
-
-                SharePointSites.CreateSites();
-
-                Documents.MigrateAll();
-
-                UserCreator.CreateInitialUser();
-
-                ConsoleHelpers.WriteTitle("Finishing");
-                Output.Write("Closing connections... ");
-                SharePoint.Dispose();
-                ConsoleHelpers.WriteSuccessString("Done");
-
-                ConsoleHelpers.WriteTitle("Finished");
-                ConsoleHelpers.WriteSuccessString("Migration completed successfully.");
-            }
-            catch (ServerException spException)
-            {
-                ConsoleHelpers.SetErrorColours();
-
-                Output.WriteLine(spException.Message);
-                Output.WriteLine(spException.StackTrace);
-
-                Output.WriteLine("HRESULT: {0}", spException.HResult);
-                Output.WriteLine("Server error code: {0}", spException.ServerErrorCode);
-                Output.WriteLine("Server error details: {0}", spException.ServerErrorDetails ?? "N/A");
-                Output.WriteLine("Server error trace correlation ID: {0}", spException.ServerErrorTraceCorrelationId ?? "N/A");
-                Output.WriteLine("Server error type name: {0}", spException.ServerErrorTypeName ?? "N/A");
-                Output.WriteLine("Server error value: {0}", spException.ServerErrorValue ?? "N/A");
-                var serverStackTrace = spException.ServerStackTrace;
-                if (string.IsNullOrWhiteSpace(serverStackTrace))
+                Output.WriteLine("M = Migration mode\nU = SuperUser Creation mode\nV = Verification mode\nCTRL + C = Exit");
+                Output.Write("Type mode to run in: ");
+                switch (Console.ReadKey().Key)
                 {
-                    serverStackTrace = "N/A";
+                    case ConsoleKey.M:
+                        Output.Write("\n");
+                        MigrationMode.Run();
+                        break;
+                    case ConsoleKey.V:
+                        Output.Write("\n");
+                        VerificationMode.Run();
+                        break;
+                    case ConsoleKey.U:
+                        Output.Write("\n");
+                        SuperUserCreationMode.Run();
+                        break;
+                    default:
+                        ConsoleHelpers.WriteWarningString("\nInvalid selection.\n");
+                        continueRunning = true;
+                        break;
                 }
-                Output.WriteLine("Server stack trace: {0}", serverStackTrace);
-            }
-            catch (Exception exception)
-            {
-                ConsoleHelpers.SetErrorColours();
-                Output.WriteLine(exception.Message);
-                Output.WriteLine(exception.StackTrace);
-            }
-            finally
-            {
-                SharePoint.Dispose();
-            }
+            } while (continueRunning);
 
             Console.ResetColor();
-            Console.Write("Press enter to exit.");
+            Output.Write("Press enter to exit.");
             Console.ReadLine();
         }
     }

@@ -61,8 +61,9 @@ namespace Nato.Cms.App.Web.Tests
             userProfile.Object.FirstName = FIRST_NAME_B;
 
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
+            var mockMembershipService = new Mock<IMembershipService>();
 
-            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser, mockRepository.Object);
+            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser, mockRepository.Object, mockMembershipService.Object);
             Assert.IsNotNull(mockUser);
             Assert.AreEqual(cmsUser.FirstName, userProfile.Object.FirstName);
         }
@@ -75,8 +76,9 @@ namespace Nato.Cms.App.Web.Tests
         {
             var cmsUser = GetMockUser();
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
+            var mockMembershipService = new Mock<IMembershipService>();
 
-            var systemUser = new SystemUser(null, null, cmsUser, mockRepository.Object);
+            var systemUser = new SystemUser(null, null, cmsUser, mockRepository.Object, mockMembershipService.Object);
             Assert.IsNotNull(systemUser);
         }
 
@@ -90,8 +92,9 @@ namespace Nato.Cms.App.Web.Tests
             var userProfile = GetMockProfile();
             var cmsUser = new Mock<User>();
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
+            var mockMembershipService = new Mock<IMembershipService>();
 
-            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser.Object, mockRepository.Object);
+            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser.Object, mockRepository.Object, mockMembershipService.Object);
 
             Assert.IsNotNull(mockUser.FirstName);
         }
@@ -277,8 +280,9 @@ namespace Nato.Cms.App.Web.Tests
             var userProfile = GetMockProfile();
             var cmsUser = GetMockUser();
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
+            var mockMembershipService = new Mock<IMembershipService>();
 
-            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser, mockRepository.Object);
+            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser, mockRepository.Object, mockMembershipService.Object);
 
             return mockUser;
         }
@@ -292,8 +296,9 @@ namespace Nato.Cms.App.Web.Tests
             var membershipUser = GetMockMembershipUser();
             var userProfile = GetMockProfile();
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
+            var mockMembershipService = new Mock<IMembershipService>();
 
-            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, null, mockRepository.Object);
+            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, null, mockRepository.Object, mockMembershipService.Object);
 
             return mockUser;
         }
