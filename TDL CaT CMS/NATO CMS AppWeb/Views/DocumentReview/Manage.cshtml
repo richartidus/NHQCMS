@@ -167,7 +167,7 @@
             $('#commentForm').submit();
         });
 
-        $('#submitContributer').on("click", function () {
+        $('#submitContributer').on("click", function (event) {
             event.preventDefault();
             var form = $('#addContributerForm');
             $.ajax({

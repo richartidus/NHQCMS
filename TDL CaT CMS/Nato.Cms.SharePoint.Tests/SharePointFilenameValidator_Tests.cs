@@ -18,7 +18,7 @@ namespace Nato.Cms.SharePoint.Tests
 
             var escapedFilename = SharePointFilenameValidator.GetValidSharePointFilename(INVALID_FILENAME);
 
-            Assert.AreEqual("Invalid_Filename.doc", escapedFilename);
+            Assert.AreEqual("InvalidFilename.doc", escapedFilename);
         }
 
         /// <summary>
@@ -31,7 +31,7 @@ namespace Nato.Cms.SharePoint.Tests
 
             var escapedFilename = SharePointFilenameValidator.GetValidSharePointFilename(INVALID_FILENAME);
 
-            Assert.AreEqual("Invalid_Filename.doc", escapedFilename);
+            Assert.AreEqual("InvalidFilename.doc", escapedFilename);
         }
     }
 }
