@@ -16,7 +16,7 @@ namespace Nato.Cms.SharePoint
         public static string GetValidSharePointFilename(string fullFilename)
         {
             var illegalCharactersRegex = new Regex(@"[~""#%&*:<>?/{|}\\]");
-            fullFilename = illegalCharactersRegex.Replace(fullFilename, "_");
+            fullFilename = illegalCharactersRegex.Replace(fullFilename, string.Empty);
 
             while (fullFilename.StartsWith("_") || fullFilename.StartsWith("."))
             {

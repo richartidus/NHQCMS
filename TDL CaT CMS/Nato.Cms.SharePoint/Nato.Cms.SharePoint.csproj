@@ -96,6 +96,7 @@
     <Compile Include="SharePointFilenameValidator.cs" />
     <Compile Include="SharePointHelper.cs" />
     <Compile Include="SharePointSiteDefinitions.cs" />
+    <Compile Include="SharePointValidation.cs" />
     <Compile Include="WasValidator.cs" />
   </ItemGroup>
   <ItemGroup>

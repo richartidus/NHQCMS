@@ -80,7 +80,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="meetingToBeRaisedAt">Meeting revision is to be raised at</param>
         public void CheckIsRevisable(Meeting meetingToBeRaisedAt)
         {
-            if (HasDraft())
+            if (HasDraftOrPending())
             {
                 throw new CannotReviseDocumentException("The document already has a document in the draft/pending process");
             }
