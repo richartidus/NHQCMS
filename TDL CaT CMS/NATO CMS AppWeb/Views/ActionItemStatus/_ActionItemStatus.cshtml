@@ -116,9 +116,14 @@ else
                                 }
                             </strong>
                         </td>
-                        <td class="col-md-1">
+                        <td class="col-md-1 text-center">
                             <strong>
                                 @actionItem.Deadline
+
+                                @if (actionItem.SilenceProcedure)
+                                {
+                                    <span>Silence Procedure</span>
+                                }
                             </strong>
                         </td>
                         <td class="col-md-3">
