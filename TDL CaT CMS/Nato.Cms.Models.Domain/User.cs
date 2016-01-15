@@ -740,5 +740,6 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="id"></param>
         public User(int id) : base(id) { }
+
     }
 }

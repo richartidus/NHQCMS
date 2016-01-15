@@ -25,6 +25,10 @@ namespace Nato.Cms.App.Web.Models
         public int MoveOrder { get; set; }
         public string DocumentTitle { get; set; }
         public TimeSpan TimeRemaining { get; set; }
+        public string SectionVotedTo { get; internal set; }
+        public bool HasVotedOnBefore { get; internal set; }
+
+
     }
 
     public class MovementData

@@ -859,48 +859,79 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Checks in a draft document.
+        /// Form to check a draft in to a document.
         /// </summary>
-        /// <param name="model">Model containing the draft document to check in.</param>
-        /// <returns>Redirect to document with TempData on success, error view otherwise.</returns>
-        [HttpPost]
-        public ActionResult CheckInDraft(DocumentCheckInViewModel model)
+        /// <param name="id">Database ID of the document to check in to.</param>
+        /// <returns>Draft upload view.</returns>
+        [HttpGet]
+        public ActionResult CheckIn(int id)
         {
             var result = default(ActionResult);
 
             try
             {
-                var documentCheckingIn = GetRepository<Document>().Get(model.Id);
+                var documentCheckingInTo = GetRepository<Document>().Get(id);
+
+                var documentPermissionService = m_documentPermissionServiceFactory.GetServiceForDocument(documentCheckingInTo);
+                if (!documentPermissionService.CanEditDraft(documentCheckingInTo))
+                    throw new MissingPermissionException("User does not have permission to check in a draft of document ID: " + documentCheckingInTo.Id);
+
+                if (!documentCheckingInTo.HasDraft)
+                    throw new RevisionNotFoundException("Document does not contain a draft revision.");
+
+                result = View("CheckIn", new CheckInViewModel(documentCheckingInTo));
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("Unable to find the requested document to check in to.");
+            }
+            catch (RevisionNotFoundException)
+            {
+                result = HttpNotFound("Unable to find a draft revision in the document to check in to.");
+            }
+            
+            return result;
+        }
+
+        /// <summary>
+        /// Checks in a draft document.
+        /// </summary>
+        /// <param name="model">Model containing the draft document to check in.</param>
+        /// <returns>Redirect to document with TempData on success, error view otherwise.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult CheckIn(CheckInViewModel model)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                if (!ModelState.IsValid)
+                    throw new ModelStateException();
+
+                var documentCheckingIn = GetRepository<Document>().Get(model.DocumentId);
+                model.PopulateInformationProperties(documentCheckingIn);
 
                 var documentPermissionService = m_documentPermissionServiceFactory.GetServiceForDocument(documentCheckingIn);
                 if (!documentPermissionService.CanEditDraft(documentCheckingIn))
-                {
                     throw new MissingPermissionException("User does not have permission to check in a draft of document ID: " + documentCheckingIn.Id);
-                }
 
-                var revision = documentCheckingIn.GetUnpublishedRevision();
+                if (!documentCheckingIn.HasDraft)
+                    throw new RevisionNotFoundException("Document does not contain a draft revision.");
 
-                if (revision == null)
-                {
-                    throw new Exception("No draft revision.");
-                }
-
-                if (!CheckedUploadedFile(model.Document))
-                {
-                    throw new InvalidFileTypeException("Invalid file format.");
-                }
+                if (!CheckUploadedFile(model.UploadedFile))
+                    throw new InvalidFileTypeException("Uploaded file is in an invalid file format.");
 
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
-                documentSharePointConnector.CheckInDraft(revision, model.Document, model.CheckInMessage,
-                    GetCurrentUser());
+                documentSharePointConnector.CheckInDraft(
+                    documentCheckingIn.Draft, model.UploadedFile, model.CheckInMessage, GetCurrentUser());
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
                 notificationService.NotifyDraftCheckedIn(documentCheckingIn, GetCurrentUser());
-
                 NotifyOriginator(documentCheckingIn);
 
                 TempData["CheckInSuccess"] = true;
-                result = RedirectToAction("Document", new { id = model.Id });
+                result = RedirectToAction("Document", new { id = model.DocumentId });
             }
             catch (ServerException exception)
             {
@@ -920,16 +951,20 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                result = HttpNotFound("Requested item could not be found.");
+                result = HttpNotFound("Unable to find requested entity.");
+            }
+            catch (RevisionNotFoundException)
+            {
+                result = HttpNotFound("Unable to find a draft revision in the document to check in to.");
             }
             catch (InvalidFileTypeException)
             {
-                var errorView = new ErrorAlertView
-                {
-                    Title = "Invalid File Type",
-                    Message = "The system does not recognise the type of file uploaded and cannot continue."
-                };
-                result = errorView.ErrorViewResult;
+                AddErrorToModelState<CheckInViewModel>(viewModel => viewModel.UploadedFile, "Uploaded file is in an invalid format.");
+                result = View("CheckIn", model);
+            }
+            catch (ModelStateException)
+            {
+                result = View("CheckIn", model);
             }
 
             return result;
@@ -978,7 +1013,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="file">The uploaded file to verify.</param>
         /// <returns>True if file type is in the system, false otherwise.</returns>
-        private bool CheckedUploadedFile(HttpPostedFileBase file)
+        private bool CheckUploadedFile(HttpPostedFileBase file)
         {
             var fileExtension = DocumentSharePointConnector.GetFileExtension(file.FileName);
             var isValid = GetRepository<FileType>().Get(fileType =>

@@ -64,5 +64,14 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
         {
             return Membership.DeleteUser(userName);
         }
+
+        /// <summary>
+        /// Commits change to a MembershipUser to the underlying data store.
+        /// </summary>
+        /// <param name="membershipUser">The membership user and data to save.</param>
+        public void UpdateUser(MembershipUser membershipUser)
+        {
+            Membership.UpdateUser(membershipUser);
+        }
     }
 }

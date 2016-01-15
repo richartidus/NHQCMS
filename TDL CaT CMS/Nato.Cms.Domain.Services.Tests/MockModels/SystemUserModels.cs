@@ -1,5 +1,7 @@
+using Moq;
 using Nato.Cms.Domain.Repositories.Tests.Mocks;
 using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Services.Tests.MockModels
@@ -15,7 +17,8 @@ namespace Nato.Cms.Domain.Services.Tests.MockModels
         /// <returns>Mock SystemUser for use in tests.</returns>
         public static SystemUser GetValidSystemUser()
         {
-            return new SystemUser(null, null, UserModels.GetValidUser(), UnitOfWorkMocks.GetValidUnitOfWork());
+            var mockMembershipService = new Mock<IMembershipService>();
+            return new SystemUser(null, null, UserModels.GetValidUser(), UnitOfWorkMocks.GetValidUnitOfWork(), mockMembershipService.Object);
         }
     }
 }

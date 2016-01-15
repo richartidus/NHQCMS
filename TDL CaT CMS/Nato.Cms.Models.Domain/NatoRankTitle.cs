@@ -93,5 +93,14 @@ namespace Nato.Cms.Models.Domain
         {
             Name = name;
         }
+
+        /// <summary>
+        /// Returns the Rank / Title name.
+        /// </summary>
+        /// <returns>The name of the rank or title.</returns>
+        public override string ToString()
+        {
+            return Name;
+        }
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
 using System.Linq;
+using DocumentMigrationTool.Common;
 using Microsoft.SharePoint.Client;
 using Moq;
 using Nato.Cms.Common.Logging;
@@ -12,7 +13,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using File = Nato.Cms.Models.Domain.File;
 
-namespace DocumentMigrationTool
+namespace DocumentMigrationTool.Migration
 {
     static class Documents
     {
@@ -69,7 +70,7 @@ namespace DocumentMigrationTool
                                 };
                                 using (clientContext)
                                 {
-                                    var sharePointDraftCreator = new SharePointDraftCreator(clientContext);
+                                    var sharePointDraftCreator = new SharePointDraftCreator(clientContext, new Mock<ILogger>().Object);
 
                                     sharePointDraftCreator.SaveDraftAndCheckIn("Migration from CMDB.", dbFile.Revision, fileStream, Repositories.GetRepository<FileType>().GetFileTypeFromFileName(fileSystemFile));
                                     dbFile.Name = Path.GetFileNameWithoutExtension(SharePointFilenameValidator.GetValidSharePointFilename(dbFile.FullFileName));

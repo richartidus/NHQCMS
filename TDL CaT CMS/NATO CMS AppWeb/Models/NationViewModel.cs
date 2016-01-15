@@ -61,5 +61,10 @@ namespace Nato.Cms.App.Web.Models
         /// List of communities for drop-downs. This is not stored in the actual model.
         /// </summary>
         public SelectList Communities { get; set; }
+
+        /// <summary>
+        /// Status of the Archive entry for the Nation in the database.
+        /// </summary>
+        public bool IsArchived { get; set; }
     }
 }

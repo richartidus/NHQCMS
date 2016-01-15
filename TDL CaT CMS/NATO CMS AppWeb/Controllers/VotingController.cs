@@ -21,8 +21,13 @@ namespace Nato.Cms.App.Web.Controllers
 {
     public class VotingController : CmsController
     {
+        private DocumentOwner m_EnitityUserRepresents;
+
+        private VotingPeriod m_VotingPeriod;
+
         public VotingController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService) { }
+            : base(logger, unitOfWork, membershipService, profileService)
+        { }
 
         [RequireGroupPermission(Permission.VotingManagePeriods, "groupId")]
         public ActionResult EditDocumentVotingEndDate(int revisionId, int groupId)
@@ -156,22 +161,23 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         public ActiveVotingPeriodViewModel BuildVotingViewModel(int groupId)
         {
-            Nation nation = GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser().CmsUser)).Nationality;
+            m_EnitityUserRepresents = GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser().CmsUser)).GetParticipatingEntity();
             Group group = GetRepository<CapabilityTeam>().Get(groupId);
             ActiveVotingPeriodViewModel model = new ActiveVotingPeriodViewModel
             {
                 GroupId = groupId,
                 GroupName = group.Name,
-                NationName = nation.Name
+                NationName = m_EnitityUserRepresents.Name
             };
-            if (nation.Community.CanVote())
+            if (UsersEntityCanVote())
             {
                 List<VotingPeriod> activePeriod = GetRepository<VotingPeriod>().Get(group).Where(v => v.Active).ToList();
                 if (activePeriod.Any())
                 {
                     model.Movements = GetVoteableSections();
 
-                    var documentVotingPeriodsRequiringvotes = GetDocumentVotingPeriodsRequiringvotes(activePeriod.First(), nation);
+                    m_VotingPeriod = activePeriod.First();
+                    var documentVotingPeriodsRequiringvotes = GetDocumentVotingPeriodsRequiringvotes(activePeriod.First());
 
                     model.Documents = documentVotingPeriodsRequiringvotes.ToDictionary(k => k.Revision.Id, ConvertToDocumentData);
                     model.VotedMovementIds = model.Documents.Keys.ToDictionary(k => k, v => 0);
@@ -182,24 +188,38 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Determines if the entity the user represents can vote on Change Proposals
+        /// </summary>
+        /// <returns></returns>
+        private bool UsersEntityCanVote()
+        {
+            bool canVote = false;
+            if (m_EnitityUserRepresents is Nation)
+            {
+                var entityAsNation = m_EnitityUserRepresents as Nation;
+                canVote = entityAsNation.Community.CanVote();
+            }
+            else if (m_EnitityUserRepresents is NatoBody)
+            {
+                canVote = true;
+            }
+
+            return canVote;
+        }
+
+        /// <summary>
         /// Gets the document voting period still waiting on votes for the specified nation and voting period
         /// </summary>
         /// <param name="votingPeriod">Parent voting period of the document voting period</param>
         /// <param name="nation">Nation to get document voting periods still requiring votes</param>
         /// <returns>Document voting periods awaiting a vote from the nation</returns>
-        private IEnumerable<DocumentVotingLink> GetDocumentVotingPeriodsRequiringvotes(VotingPeriod votingPeriod, Nation nation)
+        private IEnumerable<DocumentVotingLink> GetDocumentVotingPeriodsRequiringvotes(VotingPeriod votingPeriod)
         {
             var allDocumentVotingPeriods =
                 GetRepository<DocumentVotingLink>()
                     .Get(dv => dv.VotingPeriodId == votingPeriod.Id && dv.VotingEnded > DateTime.UtcNow);
 
-            var documentVotingPeriodAlreadyVotedOn = GetRepository<VotingHistory>().Get(vh => vh.NationId == nation.Id)
-                .Where(vh => allDocumentVotingPeriods.Contains(vh.DocumentVoting))
-                .Select(vh => vh.DocumentVoting);
-
-            var documentVotingPeriodsRequiringvotes = allDocumentVotingPeriods.Except(documentVotingPeriodAlreadyVotedOn);
-
-            return documentVotingPeriodsRequiringvotes;
+            return allDocumentVotingPeriods;
         }
 
         /// <summary>
@@ -500,12 +520,29 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult VotingResultsCollector(int periodId)
         {
             List<VoteResultsViewModel> model = new List<VoteResultsViewModel>();
-            List<int> docs = GetRepository<DocumentVotingLink>().Get().Where(dv => dv.VotingPeriodId.Equals(periodId)).Select(dv => dv.Id).ToList();
+            List<int> documentVotingLinkIds = GetRepository<DocumentVotingLink>().Get(dv => dv.VotingPeriodId == periodId).Select(dv => dv.Id).ToList();
             Dictionary<int, string> nations = GetRepository<Nation>().Get().Where(n => n.Community.CanVote()).ToDictionary(k => k.Id, v => v.Abbreviation);
-            Dictionary<int, string> fileTypes = GetRepository<FileType>().Get().ToDictionary(k => k.Id, v => v.Extension);
-            docs.ForEach(d => model.Add(ConvertToVoteResultsViewModel(d, nations)));
+            documentVotingLinkIds.ForEach(d => model.Add(ConvertToVoteResultsViewModel(d, nations)));
+
+            model = OrderResults(model);
 
             return PartialView("DisplayTemplates/_VotingResultsTablePartial", model);
+        }
+
+        /// <summary>
+        /// Orders the list in following way:
+        /// Single links first then multi documents
+        /// Within the single links it should be be agenda order of the configuration item and then the sequence number
+        /// Within the multi documents it is by multi document number
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns>Sorted list</returns>
+        private static List<VoteResultsViewModel> OrderResults(List<VoteResultsViewModel> model)
+        {
+            model = model.OrderBy(result => result.MultiDocumentNumber ?? 0)
+                .ThenBy(result => result.ConfigurationItemAgendaOrder)
+                .ThenBy(result => result.ChangeProposalSequenceNumber).ToList();
+            return model;
         }
 
         /// <summary>
@@ -534,8 +571,26 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private VotingDocumentData ConvertToDocumentData(DocumentVotingLink documentVotingLink)
         {
+            var latestVoteByUsersEntityOnDocument = GetRepository<VotingHistory>().Get(vh => vh.NationId == m_EnitityUserRepresents.Id && vh.DocumentVoting.Id == documentVotingLink.Id)
+                .OrderByDescending(vh => vh.Section.MovementOrder)
+                .FirstOrDefault();
+
             var revisionBeingVotedOn = documentVotingLink.Revision;
-            var changeProposal = (ChangeProposal)revisionBeingVotedOn.Document;
+            var changeProposal = revisionBeingVotedOn.Document as ChangeProposal;
+
+            var sectionUserCanVoteFrom = default(Section);
+            var sectionVotedTo = "None";
+
+            if (latestVoteByUsersEntityOnDocument != null)
+            {
+                sectionUserCanVoteFrom = latestVoteByUsersEntityOnDocument.Section;
+                sectionVotedTo = latestVoteByUsersEntityOnDocument.Section.Name;
+            }
+            else
+            {
+                sectionUserCanVoteFrom = changeProposal.CurrentSection();
+            }
+
             var currentSection = changeProposal.CurrentSection();
 
             VotingDocumentData data = new VotingDocumentData
@@ -544,9 +599,11 @@ namespace Nato.Cms.App.Web.Controllers
                 ChangeProposalId = revisionBeingVotedOn.Document.Id,
                 Section = currentSection.Name,
                 Name = revisionBeingVotedOn.DocumentNumberForRevision,
-                MoveOrder = currentSection.MovementOrder,
+                MoveOrder = sectionUserCanVoteFrom.MovementOrder,
+                SectionVotedTo = sectionVotedTo,
                 DocumentTitle = revisionBeingVotedOn.Document.Title,
-                TimeRemaining = documentVotingLink.VotingEnded.Subtract(DateTime.UtcNow)
+                TimeRemaining = documentVotingLink.VotingEnded.Subtract(DateTime.UtcNow),
+                HasVotedOnBefore = latestVoteByUsersEntityOnDocument != null,
             };
 
             return data;
@@ -599,7 +656,19 @@ namespace Nato.Cms.App.Web.Controllers
 
             var changeProposal = documentVotingLink.Revision.Document as ChangeProposal;
 
-            result.SectionName = changeProposal != null ? changeProposal.CurrentSection().Name : "-";
+            if (changeProposal != null)
+            {
+
+                result.ChangeProposalSequenceNumber = changeProposal.Number;
+                result.ConfigurationItemAgendaOrder = changeProposal.ConfigurationItem.CiOrder;
+
+                if (changeProposal.IsMultiDocumentChangeProposal)
+                {
+                    result.MultiDocumentNumber = changeProposal.ChangeProposalGroup.Number;
+                }
+
+                result.SectionName = changeProposal.CurrentSection().Name;
+            }
 
             return result;
         }

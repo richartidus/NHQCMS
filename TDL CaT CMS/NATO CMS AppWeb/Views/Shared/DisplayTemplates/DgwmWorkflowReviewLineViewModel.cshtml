@@ -16,6 +16,13 @@
     </td>
     <td>
         @Html.DisplayFor(m => m.ReviewerName)
+        @if (Model.ReviewerType == DgwmReviewerType.IHubPublishing)
+        {
+            foreach (var name in Model.iHubPublishingReviewerNames)
+            {
+                <p>@name</p>
+            }
+        }
     </td>
     <td>
         @Html.DisplayFor(m => m.ReviewLineState)
@@ -73,7 +80,7 @@
                 {
                     <br />
                 }
-                @if (Model.CurrentUser.Id == Model.ReviewerID && Model.IsCurrentReviewLine)
+                @if (Model.CanEditComments && Model.IsCurrentReviewLine)
                 {
                     <button class="btn btn-primary btn-xs AddComment" data-review-line-id="@Model.ReviewLineID">
                         <span class="glyphicon glyphicon-plus" title="Add Comment"></span>
