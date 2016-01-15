@@ -136,7 +136,10 @@ namespace Nato.Cms.Models.Domain
         /// Whether the document contains a revision in the draft status.
         /// True if only one draft exists, false otherwise.
         /// </summary>
-        public bool HasDraft => Draft != null;
+        public bool HasDraft
+        {
+            get { return Draft != null; }
+        } 
 
         /// <summary>
         /// EF constructor
