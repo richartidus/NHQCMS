@@ -68,7 +68,10 @@
     @Html.ActionLink("Document Details", "Document", "Documents", new { id = Model.DocumentId }, new { @class = "btn btn-primary" })
     @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
     {
+    if (Model.State != DgwmWorkflowState.iHubPublishing)
+    {
         @Html.ActionLink("Change Order", "EditReviewLines", "DocumentReview", new { id = Model.WorkFlowId }, new { @class = "btn btn-primary" })
+    }
 
         if (!Model.ReviewLines.Last().IsCurrentReviewLine)
         {
@@ -158,27 +161,8 @@
     </div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
 
-<div class="modal fade" id="addContributer">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title">Add Contributer</h4>
-            </div>
-            <div class="modal-body" id="addContributerBody">
-                <!-- populated via Ajax  -->
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                <button type="button" id="submitContributer" class="btn btn-primary">Add</button>
-            </div>
-        </div><!-- /.modal-content -->
-    </div><!-- /.modal-dialog -->
-</div><!-- /.modal -->
+@{Html.RenderPartial("_AddContributerModal");}
 <script>
-
-    (function () {
-
         $('#submitComment').on("click", function () {
             $('#commentForm').submit();
         });
@@ -294,5 +278,5 @@
                 }
             });
         });
-    }());
+    
 </script>

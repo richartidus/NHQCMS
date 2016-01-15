@@ -1,10 +1,10 @@
 "use strict";
 //Ajax call to the IncreaseActionLine method, increases the order of
-    //The action line
-    function IncreaseActionLine(id,postUrl) {
+    //The action line via its order number. Order Number is used because the id of a new line could be 0.
+    function IncreaseActionLine(orderNumber,postUrl) {
 
-        if (id) {
-            var serialisedForm = $("#editReviewLinesForm").serialize() + '&' + 'reviewLineId=' + id;
+        if (orderNumber) {
+            var serialisedForm = $("#editReviewLinesForm").serialize() + '&' + 'orderNumber=' + orderNumber;
             $.ajax({
                 type: "POST",
                 url: postUrl,
@@ -19,10 +19,10 @@
 
 
 //Ajax call to the DecreaseActionLine method, decreases the order of the
-//Action line
-function DecreaseActionLine(id, postUrl) {
-    if (id) {
-        var serialisedForm = $("#editReviewLinesForm").serialize() + '&'+'reviewLineId='+id;
+//The action line via its order number. Order Number is used because the id of a new line could be 0.
+function DecreaseActionLine(orderNumber, postUrl) {
+    if (orderNumber) {
+        var serialisedForm = $("#editReviewLinesForm").serialize() + '&'+'orderNumber='+ orderNumber;
         $.ajax({
             type: "POST",
             url: postUrl,
