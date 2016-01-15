@@ -282,10 +282,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var checkedOutToUser = false;
 
             var checkedOutToSpUser = file.CheckedOutByUser;
-            m_context.Load(checkedOutToSpUser, spUser => spUser.Email);
+            m_context.Load(checkedOutToSpUser, spUser => spUser.UserId);
             m_context.ExecuteQuery();
 
-            if (String.Equals(checkedOutToSpUser.Email, user.Email, StringComparison.CurrentCultureIgnoreCase))
+            if (String.Equals(checkedOutToSpUser.UserId.NameId, user.UserName, StringComparison.CurrentCultureIgnoreCase))
             {
                 checkedOutToUser = true;
             }
