@@ -23,6 +23,7 @@
     <TargetOfficeVersion>15.0</TargetOfficeVersion>
     <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
     <RestorePackages>true</RestorePackages>
+    <UseGlobalApplicationHostFile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -180,6 +181,7 @@
     <Compile Include="Controllers\ReviewController.cs" />
     <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
+    <Compile Include="Models\DeleteHeaderLogoViewModel.cs" />
     <Compile Include="Models\DgwmNewContributerViewModel.cs" />
     <Compile Include="Models\Documents\Ac322DocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\Exceptions\NoRevisionsException.cs" />
@@ -1014,9 +1016,11 @@
     <Content Include="Views\DocumentGeneration\_NewPresentationPartial.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_Feedback.cshtml" />
     <Content Include="Views\Documents\_ImsDocumentReviewPanelPartial.cshtml" />
-    <Content Include="Views\DocumentReview\_AddContributer.cshtml" />
+    <Content Include="Views\DocumentReview\_AddContributerContent.cshtml" />
     <Content Include="Views\DocumentGeneration\_RedirectToDocumentPartial.cshtml" />
+    <Content Include="Views\ImsHeaderLogo\_DeleteHeaderLogoModal.cshtml" />
     <Content Include="Views\Documents\CheckIn.cshtml" />
+    <Content Include="Views\DocumentReview\_AddContributerModal.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
