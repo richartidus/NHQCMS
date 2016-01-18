@@ -107,7 +107,7 @@ jira_client = get_jira_client(
     arguments.jira_url, arguments.jira_username, arguments.jira_password, arguments.no_verify_ssl, arguments.verify_path)
 jira_project = jira_client.project(arguments.jira_project)
 
-release_notes_file = open(arguments.text_file_name, "w")
+release_notes_file = open(arguments.text_file_name, "w", encoding="UTF-8")
 
 releaseNotesBuilder = NotesBuilder(
     jira_client, jira_project, release_notes_file)
