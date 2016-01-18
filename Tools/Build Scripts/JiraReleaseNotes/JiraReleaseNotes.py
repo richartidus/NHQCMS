@@ -19,6 +19,14 @@ def parse_arguments():
         help="the base URL of the JIRA server hosting the project")
 
     argParser.add_argument(
+        "jira_username",
+        help="The username to use when logging in to JIRA")
+
+    argParser.add_argument(
+        "jira_password",
+        help="The password to use when logging in to JIRA")
+
+    argParser.add_argument(
         "jira_project",
         help="the key of the project on the JIRA server")
 
@@ -62,7 +70,7 @@ def get_verify_option_value(verify_ssl, certificate_path):
     return verify_option
 
 
-def get_jira_client(host_url, verify_ssl=True, certificate_path=None):
+def get_jira_client(host_url, username, password, verify_ssl=True, certificate_path=None):
     """Configures a JIRA client for communicating with the JIRA REST API.
 
     @param  host_url            The base URL of the JIRA server to connect to.
@@ -82,7 +90,7 @@ def get_jira_client(host_url, verify_ssl=True, certificate_path=None):
         'verify': verify_option
     }
 
-    return JIRA(jira_options)
+    return JIRA(jira_options, basic_auth=(username, password))
 
 
 """Script entry point is below this line.
@@ -96,7 +104,7 @@ if __name__ != "__main__":
 arguments = parse_arguments()
 
 jira_client = get_jira_client(
-    arguments.jira_url, arguments.no_verify_ssl, arguments.verify_path)
+    arguments.jira_url, arguments.jira_username, arguments.jira_password, arguments.no_verify_ssl, arguments.verify_path)
 jira_project = jira_client.project(arguments.jira_project)
 
 release_notes_file = open(arguments.text_file_name, "w")
