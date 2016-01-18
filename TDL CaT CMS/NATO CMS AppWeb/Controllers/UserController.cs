@@ -12,6 +12,7 @@ using System.Net;
 using System.Net.Mail;
 using System.Web.Mvc;
 using System.Web.Security;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
@@ -514,7 +515,34 @@ namespace Nato.Cms.App.Web.Controllers
             user.ZipCode = model.ZipCode;
             user.Country = country;
 
+            UpdateSharePointEmail(user);
+
             return user;
+        }
+
+        /// <summary>
+        /// Updates the passed users SharePoint user to use the email address contained in the user object.
+        /// </summary>
+        /// <param name="user">User to update the SharePoint profile of and to get the email address from.</param>
+        /// <remarks>
+        /// This method should ideally be in the <see cref="SystemUser"/> class, and called whenever
+        /// the <see cref="SystemUser.Email"/> property changes. It is here because it would require 
+        /// significant changes to the <see cref="SystemUser"/> class to pass the required SharePoint
+        /// contexts and users around (e.g. the context is unavailable in filters which use <see cref="SystemUser"/>).
+        /// </remarks>
+        private void UpdateSharePointEmail(SystemUser user)
+        {
+            var sharePointContext = GetSharePointContext();
+            var allSharePointUsers = sharePointContext.Web.SiteUsers;
+            sharePointContext.Load(allSharePointUsers, collection => collection.Include(spUser => spUser.UserId));
+            sharePointContext.ExecuteQuery();
+
+            var sharePointUser = allSharePointUsers.First(spUser =>
+                spUser.UserId != null && string.Equals(spUser.UserId.NameId, user.UserName, StringComparison.InvariantCultureIgnoreCase));
+
+            sharePointUser.Email = user.Email;
+            sharePointUser.Update();
+            sharePointContext.ExecuteQuery();
         }
 
         /// <summary>
