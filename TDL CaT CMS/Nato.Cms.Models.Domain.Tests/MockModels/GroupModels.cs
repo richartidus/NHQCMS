@@ -12,7 +12,10 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         public static CapabilityTeam GetValidGroup()
         {
             const int VALID_GROUP_ID = 1;
-            return new CapabilityTeam(VALID_GROUP_ID, "Valid Group");
+            return new CapabilityTeam(VALID_GROUP_ID, "Valid Group")
+            {
+                FullName = "Valid Group Full Name"
+            };
         }
 
         /// <summary>
