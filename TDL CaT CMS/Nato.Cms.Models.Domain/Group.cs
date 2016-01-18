@@ -141,25 +141,6 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Name to use when shown in the headers of AC/322 documents.
-        /// Uses <see cref="FullName"/> if it exists, otherwise uses <see cref="Name"/>.
-        /// </summary>
-        public string Ac322GroupIdentification
-        {
-            get
-            {
-                var ac322Name = FullName;
-
-                if (string.IsNullOrWhiteSpace(ac322Name))
-                {
-                    ac322Name = Name;
-                }
-
-                return ac322Name;
-            }
-        }
-
-        /// <summary>
         /// Prefix that will be used in the generation of document numbers for the group
         /// </summary>
         public string DocumentPrefix { get; set; }
