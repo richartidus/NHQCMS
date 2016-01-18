@@ -1,4 +1,5 @@
 @model IEnumerable<Nato.Cms.App.Web.Models.AgendaActionViewModel>
+@using Nato.Cms.Domain.Repositories.Constants
 
 <form class="form-horizontal col-lg-12">
     <br />
@@ -17,7 +18,7 @@
     <div class="form-group">
         @Html.LabelFor(model => model.FirstOrDefault().Description, new { @class = "control-label col-md-2" })
         <div class="col-md-10">
-            @Html.TextBoxFor(model => model.FirstOrDefault().Description, new { @class = "form-control", id = "actionDescriptionNew", maxlength = "256" })
+            @Html.TextBoxFor(model => model.FirstOrDefault().Description, new { @class = "form-control", id = "actionDescriptionNew", maxlength=MeetingManagementConstants.MaximumLength })
             @Html.ValidationMessageFor(model => model.FirstOrDefault().Description)
         </div>
     </div>
