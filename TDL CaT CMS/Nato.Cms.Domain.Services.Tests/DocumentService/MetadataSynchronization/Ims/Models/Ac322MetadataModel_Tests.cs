@@ -1,0 +1,68 @@
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims.Models;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Tests.MockModels;
+
+namespace Nato.Cms.Domain.Services.Tests.DocumentService.MetadataSynchronization.Ims.Models
+{
+    /// <summary>
+    /// Tests for the <see cref="Ac322MetadataModel" />.
+    /// </summary>
+    [TestClass]
+    public class Ac322MetadataModel_Tests
+    {
+        /// <summary>
+        /// Ensures that the <see cref="Ac322MetadataModel.Ac322GroupIdentification"/> property returns <see cref="Group.Name"/>
+        /// when <see cref="Group.FullName"/> is null.
+        /// </summary>
+        [TestMethod]
+        public void Ac322GroupIdentification_NullFullName_Test()
+        {
+            var group = GroupModels.GetValidGroup();
+            group.FullName = null;
+
+            var mockDocument = new Mock<Ac322Document>();
+            mockDocument.Setup(document => document.SubmittedTo()).Returns(group);
+
+            var metadataModel = new Ac322MetadataModel(mockDocument.Object);
+
+            Assert.AreEqual(GroupModels.GetValidGroup().Name, metadataModel.Ac322GroupIdentification);
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="Ac322MetadataModel.Ac322GroupIdentification"/> property returns <see cref="Group.Name"/>
+        /// when <see cref="Group.FullName"/> is white space.
+        /// </summary>
+        [TestMethod]
+        public void Ac322GroupIdentification_WhitespaceFullName_Test()
+        {
+            var group = GroupModels.GetValidGroup();
+            group.FullName = "   \n\r   ";
+
+            var mockDocument = new Mock<Ac322Document>();
+            mockDocument.Setup(document => document.SubmittedTo()).Returns(group);
+
+            var metadataModel = new Ac322MetadataModel(mockDocument.Object);
+
+            Assert.AreEqual(GroupModels.GetValidGroup().Name, metadataModel.Ac322GroupIdentification);
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="Ac322MetadataModel.Ac322GroupIdentification"/> property returns <see cref="Group.FullName"/>
+        /// when it contains a string which is not null or whitespace.
+        /// </summary>
+        [TestMethod]
+        public void Ac322GroupIdentification_ValidFullName_Test()
+        {
+            var group = GroupModels.GetValidGroup();
+
+            var mockDocument = new Mock<Ac322Document>();
+            mockDocument.Setup(document => document.SubmittedTo()).Returns(group);
+
+            var metadataModel = new Ac322MetadataModel(mockDocument.Object);
+
+            Assert.AreEqual(GroupModels.GetValidGroup().FullName, metadataModel.Ac322GroupIdentification);
+        }
+    }
+}
