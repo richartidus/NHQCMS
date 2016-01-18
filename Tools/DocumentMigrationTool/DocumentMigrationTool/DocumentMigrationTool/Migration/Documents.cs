@@ -70,7 +70,7 @@ namespace DocumentMigrationTool.Migration
                                 };
                                 using (clientContext)
                                 {
-                                    var sharePointDraftCreator = new SharePointDraftCreator(clientContext);
+                                    var sharePointDraftCreator = new SharePointDraftCreator(clientContext, new Mock<ILogger>().Object);
 
                                     sharePointDraftCreator.SaveDraftAndCheckIn("Migration from CMDB.", dbFile.Revision, fileStream, Repositories.GetRepository<FileType>().GetFileTypeFromFileName(fileSystemFile));
                                     dbFile.Name = Path.GetFileNameWithoutExtension(SharePointFilenameValidator.GetValidSharePointFilename(dbFile.FullFileName));
