@@ -278,7 +278,7 @@
 <!--End Template for the References-->
 <!--Template for the Actions-->
 <script id="reportActionsTemplate" type="application/html-template">
-    <tr>
+    <tr class="dont-break-out">
         <td id="order{{orderid}}">{{order}} <button class="decreaseAction btn btn-default btn-xs" data-decrease-id="{{decrease-id}}"><span class="glyphicon glyphicon-arrow-up" aria-hidden="true"></span> </button> <button class="increaseAction btn btn-default btn-xs" data-increase-id="{{increase-id}}"><span class="glyphicon glyphicon-arrow-down" aria-hidden="true"></span> </button></td>
         <td id="description{{descriptionid}}">{{description}}</td>
         <td><button class="editAction btn btn-xs btn-default" data-action-id="{{edit}}">Edit</button></td>
@@ -639,7 +639,7 @@
                             <th>Add to Next Agenda</th>
                         </tr>
                     </thead>
-                    <tbody id="addedAction">
+                    <tbody id="addedAction" class="bottom-resize-line">
                         <!--Populated using Action Template-->
 
                     </tbody>
@@ -695,7 +695,7 @@
         </div>
     </div>
 
-    <div class="col-md-4" id="previewWindow">
+    <div class="col-md-4 dont-break-out" id="previewWindow">
 
     </div>
 </div>
@@ -1147,6 +1147,7 @@
                     } else {
                         var message = "No Sections Found!";
                         SectionHeadersNonexistent(message);
+                        $("#reportActionItems").hide();
                     }
                 },
                 fail: function (response) {

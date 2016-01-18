@@ -1,10 +1,8 @@
 using System;
 using System.IO;
 using System.Linq;
-using System.Linq.Expressions;
 using System.Threading;
 using System.Web;
-using DocumentFormat.OpenXml.Packaging;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -19,7 +17,6 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using SharePointFile = Microsoft.SharePoint.Client.File;
-using CmsUser = Nato.Cms.Models.Domain.User;
 using Document = Nato.Cms.Models.Domain.Document;
 using File = Nato.Cms.Models.Domain.File;
 using Group = Nato.Cms.Models.Domain.Group;
@@ -285,10 +282,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var checkedOutToUser = false;
 
             var checkedOutToSpUser = file.CheckedOutByUser;
-            m_context.Load(checkedOutToSpUser, spUser => spUser.Email);
+            m_context.Load(checkedOutToSpUser, spUser => spUser.UserId);
             m_context.ExecuteQuery();
 
-            if (String.Equals(checkedOutToSpUser.Email, user.Email, StringComparison.CurrentCultureIgnoreCase))
+            if (String.Equals(checkedOutToSpUser.UserId.NameId, user.UserName, StringComparison.CurrentCultureIgnoreCase))
             {
                 checkedOutToUser = true;
             }
@@ -375,7 +372,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="revision">The revision to get the published file of.</param>
         /// <returns>SharePoint file for the revision.</returns>
-        private SharePointFile GetPublishedRevisionFile(Revision revision)
+        public SharePointFile GetPublishedRevisionFile(Revision revision)
         {
             if (revision.File == null)
             {
@@ -485,7 +482,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         private void CheckInNewDraftFile(Revision draftRevision, Stream fileStream, FileType fileType, string checkInComment)
         {
-            var sharePointDraftCreator = new SharePointDraftCreator(m_context);
+            var sharePointDraftCreator = new SharePointDraftCreator(m_context, m_logger);
             sharePointDraftCreator.SaveDraftAndCheckIn(checkInComment, draftRevision, fileStream, fileType);
         }
 
@@ -505,9 +502,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     file.SaveBinary(fileSaveInformation);
                     file.Context.ExecuteQuery();
 
-                    var metadataSyncFactory = new MetadataSyncFactory(draftRevision, file);
-                    var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
-                    metadataSync.Sync();
+                    try
+                    {
+                        var metadataSyncFactory = new MetadataSyncFactory(draftRevision, file);
+                        var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                        metadataSync.Sync();
+                    }
+                    catch (MetadataSyncException) { }
+
                     m_context.ExecuteQuery();
                     m_unitOfWork.GetRepository<Revision>().Save(draftRevision);
 
@@ -605,7 +607,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             if (publishedFile.ConvertsToPdf())
             {
-                publishedFile = VerifyPdfConversion(draftRevision, publishedFile);
+                publishedFile = VerifyPdfConversion(draftRevision);
             }
 
             return publishedFile;
@@ -638,8 +640,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Checks to see if an uploaded document has been converted to a PDF by the SharePoint server.
         /// </summary>
         /// <param name="revision">The revision that has been published.</param>
-        /// <param name="originalFile">The current file that has been published but has not been converted.</param>
-        private SharePointFile VerifyPdfConversion(Revision revision, SharePointFile originalFile)
+        private SharePointFile VerifyPdfConversion(Revision revision)
         {
             //Time (seconds) to wait before the PDF conversion is considered to have failed.
             const int PDF_CONVERSION_TIMEOUT = 300;
@@ -648,12 +649,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             const int PDF_CONVERSION_CHECK_INTERVAL = 2000;
 
             var pdfFile = default(SharePointFile);
-
-            var sharePointConnector = new DocumentSharePointConnector(m_context, m_unitOfWork, m_logger);
-            var publishedList = sharePointConnector.GetPublishedRevisionsList(revision);
-
             var pdfFileType = m_unitOfWork.GetRepository<FileType>().GetPdf();
-            var pdfFileName = Path.GetFileNameWithoutExtension(originalFile.Name) + ".pdf";
 
             var startTime = DateTime.Now;
             var secondsSinceFirstCheck = default(double);
@@ -662,14 +658,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 Thread.Sleep(PDF_CONVERSION_CHECK_INTERVAL);
 
-                m_context.Load(publishedList.RootFolder.Files);
-                m_context.ExecuteQuery();
-
-                pdfFile = publishedList.RootFolder.Files.FirstOrDefault(file => file.Name == pdfFileName);
-                if (pdfFile != null)
+                try
                 {
-                    revision.File.Type = pdfFileType;
-                    m_unitOfWork.GetRepository<File>().Save(revision.File);
+                    pdfFile = EnsurePdfPublished(revision);
+                }
+                catch (PublishedPdfNotFoundException)
+                {
+                    //This needs to be caught so pdfFile stays null and loop runs again.
                 }
 
                 var currentTime = DateTime.Now;
@@ -686,6 +681,46 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
 
             return pdfFile;
+        }
+
+        /// <summary>
+        /// Checks if a revision has a PDF version of its database file in the published SharePoint list.
+        /// Updates the revision's file to the PDF file type if the PDF file does exist.
+        /// </summary>
+        /// <param name="revision">The revision to check for a PDF file of.</param>
+        /// <returns>The SharePoint file that contains the published PDF.</returns>
+        /// <exception cref="PublishedPdfNotFoundException">Thrown if a published PDF does not exist for the revision in SharePoint.</exception>
+        public SharePointFile EnsurePdfPublished(Revision revision)
+        {
+            var sharePointConnector = new DocumentSharePointConnector(m_context, m_unitOfWork, m_logger);
+            var pdfFileName = Path.GetFileNameWithoutExtension(revision.File.FullFileName) + ".pdf";
+
+            var publishedList = sharePointConnector.GetPublishedRevisionsList(revision);
+            m_context.Load(publishedList.RootFolder.Files);
+            m_context.ExecuteQuery();
+
+            var pdfFile = publishedList.RootFolder.Files.FirstOrDefault(file => file.Name == pdfFileName);
+
+            if (pdfFile == null)
+            {
+                throw new PublishedPdfNotFoundException(string.Format(
+                    "Could not find a published PDF for revision ID {0} ({1}). The list '{2}' in SharePoint web '{3}' does not contain a file named '{4}'.",
+                    revision.Id, revision.DocumentNumberForRevision, publishedList.Title, publishedList.ParentWebUrl, pdfFileName));
+            }
+
+            UpdateDatabaseFileToPdf(revision.File);
+
+            return pdfFile;
+        }
+
+        /// <summary>
+        /// Updates a File database object to use PDF as its extension.
+        /// </summary>
+        /// <param name="fileConvertedToPdf">The file to change the type of to PDF.</param>
+        private void UpdateDatabaseFileToPdf(File fileConvertedToPdf)
+        {
+            fileConvertedToPdf.Type = m_unitOfWork.GetRepository<FileType>().GetPdf();
+            m_unitOfWork.GetRepository<File>().Save(fileConvertedToPdf);
         }
     }
 }

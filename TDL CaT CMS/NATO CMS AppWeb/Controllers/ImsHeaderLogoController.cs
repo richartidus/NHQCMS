@@ -1,13 +1,15 @@
-using System;
-using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using System;
+using System.Collections.Generic;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -43,8 +45,30 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var viewModels = ImsHeaderLogoViewModel.ConvertToViewModels(GetRepository<ImsHeaderLogo>().Get());
-            return View("Index", viewModels);
+            return View("Index", GetViewModel());
+        }
+
+        /// <summary>
+        /// Get the "confirm" modal for deleting IMS Header Logo Headers
+        /// </summary>
+        /// <param name="id">ID of the IMS Logo Header</param>
+        /// <returns>Partial view containing the modal</returns>
+        [HttpGet]
+        public ActionResult DeleteModal(int id)
+        {
+            return PartialView("_DeleteHeaderLogoModal", new DeleteHeaderLogoViewModel(GetRepository<ImsHeaderLogo>().Get(id)));
+        }
+
+        /// <summary>
+        /// Removes a logo from the database by Id.
+        /// </summary>
+        /// <param name="id">Id for the <see cref="ImsHeaderLogo"/> to remove</param>
+        /// <returns>Back to the same page that the user was on</returns>
+        public ActionResult Delete(int id)
+        {
+            m_imsHeaderLogoService.DeleteImsHeaderLogo(GetRepository<ImsHeaderLogo>().Get(id), new FileSystem());
+
+            return RedirectToAction("Index", GetViewModel());
         }
 
         /// <summary>
@@ -109,11 +133,21 @@ namespace Nato.Cms.App.Web.Controllers
                     viewModel => viewModel.DisplayName, "The display name is not unique.");
             }
             //Don't handle ModelStateException. Errors are already added for ModelState by MVC.
-            else if(!(exceptionThrown is ModelStateException))
+            else if (!(exceptionThrown is ModelStateException))
             {
                 //Unknown exception, log it and show generic error message.
                 LogExceptionAndAddToModelStateError(exceptionThrown);
             }
+        }
+
+        /// <summary>
+        /// Builds a View Model for the Index page
+        /// </summary>
+        private IEnumerable<ImsHeaderLogoViewModel> GetViewModel()
+        {
+            var viewModels = ImsHeaderLogoViewModel.ConvertToViewModels(GetRepository<ImsHeaderLogo>().Get());
+
+            return viewModels;
         }
     }
 }

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Mail;
-using DocumentFormat.OpenXml.ExtendedProperties;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
@@ -15,6 +14,7 @@ using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.SharePoint;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 using File = Nato.Cms.Models.Domain.File;
@@ -196,7 +196,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var fileType = GetFileTypeForTemplateType(newDocumentDetails.TemplateType);
 
-            var file = new File(revision.DocumentNumberForRevision, fileType, m_documentModel.Author);
+            var escapedFilename = SharePointFilenameValidator.GetValidSharePointFilename(revision.DocumentNumberForRevision);
+            var file = new File(escapedFilename, fileType, m_documentModel.Author);
             revision.AttachFile(file);
 
             var templateCreatorFactory = new TemplateCreatorFactory(sharePointContext, contentTypeId, newDocumentDetails, revision, m_imsHeaderLogoService, m_groupLogoService);
@@ -204,7 +205,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             GetRepository<Paper>().Save(paper);
 
-            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, m_logger);
             sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateStream(), fileType);
 
             return paper.Id;
@@ -251,12 +252,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var revision = changeProposal.GetUnpublishedRevision();
             var changeProposalCreator = new ChangeProposalCreator(sharePointContext, revision);
             var fileType = GetRepository<FileType>().GetDocx();
-            var file = new File(revision.DocumentNumberForRevision, fileType, changeProposalDetails.Author);
+            var escapedFilename = SharePointFilenameValidator.GetValidSharePointFilename(revision.DocumentNumberForRevision);
+            var file = new File(escapedFilename, fileType, changeProposalDetails.Author);
             revision.AttachFile(file);
 
             GetRepository<ChangeProposal>().Save(changeProposal);
 
-            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, m_logger);
             sharePointDraftCreator.SaveDraft(revision, changeProposalCreator.GenerateStream(), GetRepository<FileType>().GetDocx());
 
             return changeProposal;
@@ -553,14 +555,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var docxFileType = GetRepository<FileType>().GetDocx();
 
-            var file = new File(commentSheetRevision.DocumentNumberForRevision, docxFileType, raisingUser);
+            var escapedFilename = SharePointFilenameValidator.GetValidSharePointFilename(commentSheetRevision.DocumentNumberForRevision);
+            var file = new File(escapedFilename, docxFileType, raisingUser);
             commentSheetRevision.AttachFile(file);
 
             var documentCreator = new WordprocessingCreator(sharePointContext, contentTypeId, commentSheetRevision);
 
             GetRepository<ChangeProposal>().Save(changeProposal);
 
-            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, m_logger);
             sharePointDraftCreator.SaveDraft(commentSheetRevision, documentCreator.GenerateStream(), docxFileType);
 
             return commentSheet.Id;
@@ -610,14 +613,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var docxFileType = GetRepository<FileType>().GetDocx();
 
-            var file = new File(commentSheetRevision.DocumentNumberForRevision, docxFileType, raisingUser);
+            var escapedFilename = SharePointFilenameValidator.GetValidSharePointFilename(commentSheetRevision.DocumentNumberForRevision);
+            var file = new File(escapedFilename, docxFileType, raisingUser);
             commentSheetRevision.AttachFile(file);
 
             var documentCreator = new WordprocessingCreator(sharePointContext, contentTypeId, commentSheetRevision);
 
             GetRepository<ChangeProposalGroupBase>().Save(multiGroupBase);
 
-            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, m_logger);
             sharePointDraftCreator.SaveDraft(commentSheetRevision, documentCreator.GenerateStream(), docxFileType);
 
             return commentSheet.Id;
@@ -634,7 +638,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var revision = ac322Document.GetUnpublishedRevision();
             var fileType = GetFileTypeForTemplateType(details.TemplateType);
 
-            var file = new File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
+            var escapedFilename = SharePointFilenameValidator.GetValidSharePointFilename(revision.DocumentNumberForRevision);
+            var file = new File(escapedFilename, fileType, details.DocumentCreator);
             revision.AttachFile(file);
 
             var paperCreator = default(TemplateCreatorBase);
@@ -653,7 +658,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             GetRepository<Ac322Document>().Save(ac322Document);
 
-            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, m_logger);
             sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateStream(), fileType);
 
             return ac322Document;
@@ -763,14 +768,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var revision = imstamDocument.GetUnpublishedRevision();
             var fileType = GetRepository<FileType>().GetDocx();
 
-            var file = new File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
+            var escapedFilename = SharePointFilenameValidator.GetValidSharePointFilename(revision.DocumentNumberForRevision);
+            var file = new File(escapedFilename, fileType, details.DocumentCreator);
             revision.AttachFile(file);
 
             var paperCreator = new WordprocessingCreator(sharePointContext, ImstamDocumentContentType.CONTENT_TYPE_ID, revision);
 
             GetRepository<ImstamDocument>().Save(imstamDocument);
 
-            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, m_logger);
             sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateStream(), GetRepository<FileType>().GetDocx());
 
             return imstamDocument;
@@ -821,14 +827,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     var revision = ac322Document.GetUnpublishedRevision();
                     var fileType = GetRepository<FileType>().GetDocx();
 
-                    var file = new File(revision.DocumentNumberForRevision, fileType,
+                    var escapedFilename = SharePointFilenameValidator.GetValidSharePointFilename(revision.DocumentNumberForRevision);
+                    var file = new File(escapedFilename, fileType,
                         details.DocumentCreator);
                     revision.AttachFile(file);
 
                     var result = new GenerateDocumentResult(file, stream);
                     repo.Save(ac322Document);
 
-                    var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+                    var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, m_logger);
                     sharePointDraftCreator.SaveDraft(revision, stream,
                         GetRepository<FileType>().GetDocx());
 
@@ -866,7 +873,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 var revision = ac322Document.GetUnpublishedRevision();
                 var fileType = GetRepository<FileType>().GetDocx();
 
-                var file = new File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
+                var escapedFilename = SharePointFilenameValidator.GetValidSharePointFilename(revision.DocumentNumberForRevision);
+                var file = new File(escapedFilename, fileType, details.DocumentCreator);
                 revision.AttachFile(file);
                 var paperCreator = default(WordprocessingCreator);
                 if (ac322Document.SubType == Ac322DocumentSubType.ActionSheet)
@@ -880,7 +888,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 var result = new GenerateDocumentResult(file, paperCreator.GenerateStream());
                 repo.Save(ac322Document);
 
-                var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+                var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, m_logger);
                 sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateStream(),
                     GetRepository<FileType>().GetDocx());
 
@@ -1010,7 +1018,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var revision = imsDocument.GetUnpublishedRevision();
             var fileType = GetRepository<FileType>().GetDocx();
 
-            var file = new File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
+            var escapedFilename = SharePointFilenameValidator.GetValidSharePointFilename(revision.DocumentNumberForRevision);
+            var file = new File(escapedFilename, fileType, details.DocumentCreator);
             revision.AttachFile(file);
 
             var contentTypeId = GetImsContentTypeId(imsDocument.Type);
@@ -1018,7 +1027,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             GetRepository<ImsDocument>().Save(imsDocument);
 
-            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, m_logger);
             sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateStream(), GetRepository<FileType>().GetDocx());
 
             return imsDocument;
@@ -1105,7 +1114,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var revision = nhqc3sDocument.GetUnpublishedRevision();
             var fileType = GetFileTypeForTemplateType(details.TemplateType);
 
-            var file = new File(revision.DocumentNumberForRevision, fileType, details.DocumentCreator);
+            var escapedFilename = SharePointFilenameValidator.GetValidSharePointFilename(revision.DocumentNumberForRevision);
+            var file = new File(escapedFilename, fileType, details.DocumentCreator);
             revision.AttachFile(file);
 
             var paperCreator = default(TemplateCreatorBase);
@@ -1124,7 +1134,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             GetRepository<Nhqc3sDocument>().Save(nhqc3sDocument);
 
-            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext);
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, m_logger);
             sharePointDraftCreator.SaveDraft(revision, paperCreator.GenerateStream(), fileType);
 
             return nhqc3sDocument;

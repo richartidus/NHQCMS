@@ -2,7 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Globalization;
 
-namespace DocumentMigrationTool
+namespace DocumentMigrationTool.Common
 {
     static class Output
     {
