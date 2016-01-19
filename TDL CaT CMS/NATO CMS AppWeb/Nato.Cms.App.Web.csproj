@@ -1130,10 +1130,7 @@ if $(ConfigurationName) == Debug xcopy /Y /I "$(TargetDir)Nato.Cms.*.pdb" "$(Sol
       AssemblyInfoFiles="@(AssemblyInfoFiles)"
 
       AssemblyRevision="$(BuildNumber)"
-      AssemblyRevisionType="DirectSet"
-
-      AssemblyFileRevision="$(BuildNumber)"
-      AssemblyFileRevisionType="DirectSet" />
+      AssemblyFileRevision="$(BuildNumber)" />
   </Target>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
        Other similar extension points exist, see Microsoft.Common.targets. -->
