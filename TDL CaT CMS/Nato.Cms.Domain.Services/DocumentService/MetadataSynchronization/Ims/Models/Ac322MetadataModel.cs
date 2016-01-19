@@ -18,17 +18,26 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims.M
         /// </summary>
         public string Ac322GroupIdentification
         {
-            get
+            get { return GetGroupDisplayNameForAc322(m_ac322Document.SubmittedTo()); }
+        }
+
+        /// <summary>
+        /// Gets the group name to use in headers of AC/322 documents.
+        /// </summary>
+        /// <param name="group">The group to get the AC/322 display name of.</param>
+        /// <returns>
+        /// The <see cref="Group.FullName"/> property if it exists, otherwise uses <see cref="Group.Name"/>.
+        /// </returns>
+        private static string GetGroupDisplayNameForAc322(Group group)
+        {
+            var ac322Name = group.FullName;
+
+            if (string.IsNullOrWhiteSpace(ac322Name))
             {
-                var ac322Name = m_ac322Document.SubmittedTo().FullName;
-
-                if (string.IsNullOrWhiteSpace(ac322Name))
-                {
-                    ac322Name = m_ac322Document.SubmittedTo().Name;
-                }
-
-                return ac322Name;
+                ac322Name = group.Name;
             }
+
+            return ac322Name;
         }
 
         /// <summary>
