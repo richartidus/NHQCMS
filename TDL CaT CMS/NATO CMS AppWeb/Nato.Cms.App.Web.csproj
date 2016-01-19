@@ -1119,10 +1119,27 @@ if $(ConfigurationName) == Debug xcopy /Y /I "$(TargetDir)Nato.Cms.*.pdb" "$(Sol
     </PropertyGroup>
     <Error Condition="!Exists('..\packages\MSBuild.Extension.Pack.1.8.0\build\net40\MSBuild.Extension.Pack.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\MSBuild.Extension.Pack.1.8.0\build\net40\MSBuild.Extension.Pack.targets'))" />
   </Target>
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
+  <Target Name="SetBuildNumber" Condition="'$(BuildNumber)' != ''">
+    <Message Text="Setting build number to $(BuildNumber)." />
+
+    <ItemGroup>
+      <AssemblyInfoFiles Include="**\AssemblyInfo.cs" />
+    </ItemGroup>
+
+    <AssemblyInfo
+      AssemblyInfoFiles="@(AssemblyInfoFiles)"
+
+      AssemblyRevision="$(BuildNumber)"
+      AssemblyRevisionType="DirectSet"
+
+      AssemblyFileRevision="$(BuildNumber)"
+      AssemblyFileRevisionType="DirectSet" />
   </Target>
-  <Target Name="AfterBuild">
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets. -->
+  <Target Name="BeforeBuild">
+    <CallTarget Targets="SetBuildNumber"/>
+  </Target>
+  <!-- <Target Name="AfterBuild">
   </Target> -->
 </Project>
