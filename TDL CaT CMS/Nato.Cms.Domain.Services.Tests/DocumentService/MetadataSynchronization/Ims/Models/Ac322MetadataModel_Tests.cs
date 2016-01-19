@@ -89,5 +89,39 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.MetadataSynchronization
 
             Assert.AreEqual(expectedGroupNames, metadataModel.Ac322GroupIdentification);
         }
+
+        /// <summary>
+        /// Ensures that the <see cref="Ac322MetadataModel.Ac322GroupIdentification"/> property returns
+        /// all parent group names and the group submitted to name.
+        /// </summary>
+        [TestMethod]
+        public void Ac322GroupIdentification_WithMultipleParentGroups_Test()
+        {
+            const string PARENT_GROUP_NAME = "Parent";
+            const string PARENT_GROUP_FULLNAME = "Parent Group Full Name";
+            const string GRANDPARENT_GROUP_NAME = "Grand Parent";
+            const string GRANDPARENT_GROUP_FULLNAME = "Grandparent Group Full Name";
+
+            var expectedGroupNames = string.Format("{0}\n" +
+                                                   "{1}\n" +
+                                                   "{2}",
+                GRANDPARENT_GROUP_FULLNAME,
+                PARENT_GROUP_FULLNAME,
+                GroupModels.GetValidGroup().FullName);
+
+            var groupSubmittedTo = GroupModels.GetValidGroup();
+            var parentGroup = new NhqGroup(2, PARENT_GROUP_NAME) { FullName = PARENT_GROUP_FULLNAME };
+            var grandParentGroup = new NhqGroup(3, GRANDPARENT_GROUP_NAME) { FullName = GRANDPARENT_GROUP_FULLNAME };
+
+            parentGroup.ChangeParent(grandParentGroup);
+            groupSubmittedTo.ChangeParent(parentGroup);
+
+            var mockDocument = new Mock<Ac322Document>();
+            mockDocument.Setup(document => document.SubmittedTo()).Returns(groupSubmittedTo);
+
+            var metadataModel = new Ac322MetadataModel(mockDocument.Object);
+
+            Assert.AreEqual(expectedGroupNames, metadataModel.Ac322GroupIdentification);
+        }
     }
 }
