@@ -112,6 +112,9 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="..\SharedAssemblyInfo.cs">
+      <Link>Properties\SharedAssemblyInfo.cs</Link>
+    </Compile>
     <Compile Include="ConfigurationItemController_Tests.cs" />
     <Compile Include="ConfigurationItemEditionController_Tests.cs" />
     <Compile Include="ConfigurationItemModelConverter_Tests.cs" />
