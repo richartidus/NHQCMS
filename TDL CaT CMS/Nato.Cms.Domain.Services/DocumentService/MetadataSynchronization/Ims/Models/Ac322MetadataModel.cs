@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims.Models
@@ -13,12 +14,40 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims.M
         private readonly Ac322Document m_ac322Document;
 
         /// <summary>
-        /// Group name to in the headers of AC/322 documents.
-        /// Uses <see cref="Group.FullName"/> if it exists, otherwise uses <see cref="Group.Name"/>.
+        /// Group name(s) to use in the headers of AC/322 documents.
+        /// Returns a string with each parent group on a different line.
         /// </summary>
+        /// <example>
+        /// Group Grandparent (GRAND)
+        /// Group Parent (PARENT)
+        /// Group Submitted To (GROUP)
+        /// </example>
         public string Ac322GroupIdentification
         {
-            get { return GetGroupDisplayNameForAc322(m_ac322Document.SubmittedTo()); }
+            get
+            {
+                var allGroupNames = GetListOfGroupParentsName(m_ac322Document.SubmittedTo());
+                return string.Join("\n", allGroupNames);
+            }
+        }
+
+        /// <summary>
+        /// Returns a list of group names for the passed group and each of its parents.
+        /// </summary>
+        /// <param name="baseGroup">The group to end the list of names with.</param>
+        /// <returns>List of group names, starting with the highest parent and ending with the passed base group.</returns>
+        private static IEnumerable<string> GetListOfGroupParentsName(Group baseGroup)
+        {
+            var groupNames = new List<string>();
+
+            if (baseGroup.Parent != null)
+            {
+                groupNames.AddRange(GetListOfGroupParentsName(baseGroup.Parent));
+            }
+
+            groupNames.Add(GetGroupDisplayNameForAc322(baseGroup));
+
+            return groupNames;
         }
 
         /// <summary>
