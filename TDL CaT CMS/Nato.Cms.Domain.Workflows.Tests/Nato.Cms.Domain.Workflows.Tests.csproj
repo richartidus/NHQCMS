@@ -68,6 +68,9 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="..\SharedAssemblyInfo.cs">
+      <Link>Properties\SharedAssemblyInfo.cs</Link>
+    </Compile>
     <Compile Include="AccessRequests\AccessRequestTestShared.cs" />
     <Compile Include="AccessRequests\AccessRequestUserHodWorkflow_Tests.cs" />
     <Compile Include="Mocks\MockObject.cs" />
