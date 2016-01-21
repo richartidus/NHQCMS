@@ -1126,7 +1126,7 @@ if $(ConfigurationName) == Debug xcopy /Y /I "$(TargetDir)Nato.Cms.*.pdb" "$(Sol
     <Message Text="Setting build number to $(BuildNumber)." />
 
     <ItemGroup>
-      <AssemblyInfoFiles Include="**\AssemblyInfo.cs" />
+      <AssemblyInfoFiles Include="..\SharedAssemblyInfo.cs" />
     </ItemGroup>
 
     <AssemblyInfo
