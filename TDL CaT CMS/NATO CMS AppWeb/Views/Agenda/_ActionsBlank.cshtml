@@ -1,4 +1,5 @@
 @model IEnumerable<Nato.Cms.App.Web.Models.AgendaActionViewModel>
+@using Nato.Cms.Domain.Repositories.Constants
 
 <script>
     $(document).ready(function () {
@@ -59,7 +60,7 @@
                     <label for="newSectionTitlePosition" class="control-label">Position:</label>
                     <input class="form-control" id="newSectionTitlePosition" name="newSectionTitlePosition">
                     <label for="newSectionTitleName" class="control-label">Title:</label>
-                    <input class="form-control" id="newSectionTitleName" name="newSectionTitleName">
+                    <input class="form-control" id="newSectionTitleName" name="newSectionTitleName" maxlength="@MeetingManagementConstants.MaximumLength">
                 </div>
                 <button class="btn btn-primary" id="addMeetingAction"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
 
