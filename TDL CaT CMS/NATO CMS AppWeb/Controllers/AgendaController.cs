@@ -19,6 +19,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Models.Domain.Enums;
 using System.Data.Entity.Infrastructure;
+using Nato.Cms.Domain.Repositories.Constants;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -26,7 +27,8 @@ namespace Nato.Cms.App.Web.Controllers
     public class AgendaController : CmsController
     {
         public AgendaController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService) { }
+            : base(logger, unitOfWork, membershipService, profileService)
+        { }
 
         /// <summary>
         /// Given a Meeting Id, we return the matching Agenda for the Meeting.
@@ -426,22 +428,19 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnable = default(ActionResult);
             var viewModel = new List<AgendaActionViewModel>();
-            if (AgendaItemId != null)
-            {
-                var allItems = GetRepository<AgendaAction>().Get();
-                var query = SelectActionsBasedOnAgendaItemRelationship(allItems, AgendaItemId);
+            var allItems = GetRepository<AgendaAction>().Get();
+            var query = SelectActionsBasedOnAgendaItemRelationship(allItems, AgendaItemId);
 
-                foreach (var item in query)
+            foreach (var item in query)
+            {
+                viewModel.Add(
+                new AgendaActionViewModel
                 {
-                    viewModel.Add(
-                    new AgendaActionViewModel
-                    {
-                        Agenda_Item_Id = (int)AgendaItemId,
-                        Description = item.Description,
-                        Id = item.Id,
-                        Order = item.Position
-                    });
-                }
+                    Agenda_Item_Id = (int)AgendaItemId,
+                    Description = item.Description,
+                    Id = item.Id,
+                    Order = item.Position
+                });
             }
             if (viewModel.Count > 0)
             {
@@ -452,6 +451,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnable = PartialView("_ActionsBlank");
             }
+
+            ViewBag.MaximumLength = MeetingManagementConstants.MaximumLength;
 
             return returnable;
         }
@@ -602,10 +603,10 @@ namespace Nato.Cms.App.Web.Controllers
             var matchingReferences = publishedGroupDocuments
                 .Where(m => m.GetLatestRevision().File != null)
                 .Select(document => new AgendaReferenceViewModel()
-                    {
-                        RevisionId = document.GetLatestRevision().Id,
-                        RevisionName = document.GetLatestRevision().File.Name
-                    });
+                {
+                    RevisionId = document.GetLatestRevision().Id,
+                    RevisionName = document.GetLatestRevision().File.Name
+                });
             matchingReferences = matchingReferences.OrderBy(r => r.RevisionName);
             return Json(matchingReferences, JsonRequestBehavior.AllowGet);
         }
@@ -736,7 +737,7 @@ namespace Nato.Cms.App.Web.Controllers
             GetRepository<Report>().Save(report);
 
             CarryOverRecordOfMeetingActionItems(report);
-       
+
         }
 
         /// <summary>
@@ -753,26 +754,26 @@ namespace Nato.Cms.App.Web.Controllers
                     var actionItems = GetRepository<MeetingActionItem>()
                         .Get().Where(mai => mai.AgendaItemId == agendaItem.AgendaItemId);
 
-                        foreach (var actionItem in actionItems)
+                    foreach (var actionItem in actionItems)
+                    {
+                        var meetingActionItem = new MeetingActionItem()
                         {
-                            var meetingActionItem = new MeetingActionItem()
-                            {
-                                Deadline = actionItem.Deadline,
-                                Description = actionItem.Description,
-                                SilenceProcedure = actionItem.SilenceProcedure,
-                                ActionItemId = actionItem.ActionItemId,
-                                MeetingId = actionItem.MeetingId,
-                                Status = actionItem.Status,
-                                All = actionItem.All,
-                                ReportAgendaItemId = agendaItem.Id,
-                                CarryOver = true,
-                                OpenClosed = actionItem.OpenClosed,
-                                IntroducedAtMeeting = actionItem.IntroducedAtMeeting
-                            };
-                            GetRepository<MeetingActionItem>().Save(meetingActionItem);
-                            var agendaNationsHelper = new AgendaNationsHelper(UnitOfWork);
-                            agendaNationsHelper.CarryOverRecordOfMeetingActionItemsNations(actionItem, meetingActionItem);
-                        }
+                            Deadline = actionItem.Deadline,
+                            Description = actionItem.Description,
+                            SilenceProcedure = actionItem.SilenceProcedure,
+                            ActionItemId = actionItem.ActionItemId,
+                            MeetingId = actionItem.MeetingId,
+                            Status = actionItem.Status,
+                            All = actionItem.All,
+                            ReportAgendaItemId = agendaItem.Id,
+                            CarryOver = true,
+                            OpenClosed = actionItem.OpenClosed,
+                            IntroducedAtMeeting = actionItem.IntroducedAtMeeting
+                        };
+                        GetRepository<MeetingActionItem>().Save(meetingActionItem);
+                        var agendaNationsHelper = new AgendaNationsHelper(UnitOfWork);
+                        agendaNationsHelper.CarryOverRecordOfMeetingActionItemsNations(actionItem, meetingActionItem);
+                    }
                 }
             }
         }
@@ -786,13 +787,13 @@ namespace Nato.Cms.App.Web.Controllers
                     .Get(ai => ai.SectionHeaderId == sectionHeader.Id);
 
                 sectionHeaders.Add(new ReportSectionHeader
-                    {
-                        Name = sectionHeader.Name,
-                        Position = sectionHeader.Position,
-                        ReportId = reportId,
-                        ReportAgendaItems = ConvertAgendaItemsToRecordOfMeetingItems(agendaItems).ToList(),
-                        AddToNextAgenda = true
-                    });
+                {
+                    Name = sectionHeader.Name,
+                    Position = sectionHeader.Position,
+                    ReportId = reportId,
+                    ReportAgendaItems = ConvertAgendaItemsToRecordOfMeetingItems(agendaItems).ToList(),
+                    AddToNextAgenda = true
+                });
 
             }
             return sectionHeaders;

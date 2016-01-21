@@ -1,4 +1,5 @@
 @model Nato.Cms.App.Web.Models.ReportViewModel
+@using Nato.Cms.Domain.Repositories.Constants
 
 <link rel="stylesheet" href="//code.jquery.com/ui/1.11.3/themes/smoothness/jquery-ui.css">
 <script src="//code.jquery.com/jquery-1.10.2.js"></script>
@@ -372,7 +373,7 @@
                         <div class="form-group" id="sectionHeaderFormGroup">
                             <label for="newSectionTitle" class="col-sm-2 control-label">Section Title:</label>
                             <div class="col-sm-8">
-                                <input class="form-control" id="newSectionTitle" name="newSectionTitle">
+                                <input class="form-control" id="newSectionTitle" name="newSectionTitle" maxlength="@MeetingManagementConstants.MaximumLength">
                             </div>
                         </div>
 
@@ -413,7 +414,7 @@
                         <div class="form-group" id="addSectionHeaderFormGroup">
                             <label for="modifySectionHeaderTitle" class="col-sm-2 control-label">Section Title:</label>
                             <div class="col-sm-10">
-                                <input id="modifySectionHeaderTitle" name="modifySectionHeaderTitle" class="form-control" placeholder="Enter Section Title" />
+                                <input id="modifySectionHeaderTitle" name="modifySectionHeaderTitle" class="form-control" placeholder="Enter Section Title" maxlength="@MeetingManagementConstants.MaximumLength" />
                             </div>
                         </div>
 
@@ -484,7 +485,7 @@
                         <div class="form-group" id="agendaItemFormGroup">
                             <label for="newAgendaItem" class="col-sm-2 control-label">Agenda Item:</label>
                             <div class="col-sm-8">
-                                <input class="form-control" id="newAgendaItem" name="newAgendaItem">
+                                <input class="form-control" id="newAgendaItem" name="newAgendaItem" maxlength="@MeetingManagementConstants.MaximumLength">
                             </div>
                         </div>
 
@@ -526,7 +527,7 @@
                         <div class="form-group" id="addAgendaItemFormGroup">
                             <label for="modifyAgendaItemTitle" class="col-sm-2 control-label">Agenda Item Title:</label>
                             <div class="col-sm-8">
-                                <input id="modifyAgendaItemTitle" name="modifyAgendaItemTitle" class="form-control" placeholder="Enter Agenda Item Title" />
+                                <input id="modifyAgendaItemTitle" name="modifyAgendaItemTitle" class="form-control" placeholder="Enter Agenda Item Title" maxlength="@MeetingManagementConstants.MaximumLength" />
                             </div>
                         </div>
 
@@ -652,7 +653,7 @@
                         <label for="newSectionTitlePosition" class="control-label">Position:</label>
                         <input class="form-control" id="newSectionTitlePosition" name="newSectionTitlePosition">
                         <label for="newSectionTitleName" class="control-label">Title:</label>
-                        <input class="form-control" id="newSectionTitleName" name="newSectionTitleName">
+                        <input class="form-control" id="newSectionTitleName" name="newSectionTitleName" maxlength="@MeetingManagementConstants.MaximumLength">
                     </div>
                     <button class="btn btn-primary" id="addMeetingAction"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
 
@@ -1699,7 +1700,7 @@
             $("#order" + id).empty();
             $("#order" + id).append("<input class='editActionOrder' id='editOrder" + id + "'></input>");
             $("#description" + id).empty();
-            $("#description" + id).append("<input class='editActionDescription' id='editDescription" + id + "'></input>");
+            $("#description" + id).append("<input class='editActionDescription' id='editDescription" + id + "' maxlength='@MeetingManagementConstants.MaximumLength'></input>");
             $("#editOrder" + id).val(order);
             $("#editDescription" + id).val(description).focus();
             $(this).text("Save").removeClass("btn-default");

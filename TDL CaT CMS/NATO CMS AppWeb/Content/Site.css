@@ -122,11 +122,6 @@ input[type="checkbox"].input-validation-error {
     width: 50%;
 }
 
-/* George /Agenda/Manage/ */
-#dropDownHeader, #dropDownAgenda, #sectionTitle, #Add_sectionTitle, #editAgendaTitle, #agendaTitle {
-    max-width: 100%;
-}
-
 .grey {
     background-color: lightgrey;
 }
@@ -472,6 +467,8 @@ input[type="checkbox"].input-validation-error {
     width: 100%;
     max-width: 100%;
     min-height: 75px;
+}
+
 .votedTo {
     background-color: yellowgreen;
 }
@@ -480,28 +477,26 @@ input[type="checkbox"].input-validation-error {
 }
 /* End check-in modal styles */
 
-
 .color-swatch {
     width: 15px;
     height: 15px;
 }
+
+/*
+    Attribution for CSS class dont-break-out
+    https://css-tricks.com/snippets/css/prevent-long-urls-from-breaking-out-of-container/
+*/
 .dont-break-out {
-
-  /* These are technically the same, but use both */
-  overflow-wrap: break-word;
-  word-wrap: break-word;
-
-  -ms-word-break: break-all;
-  /* This is the dangerous one in WebKit, as it breaks things wherever */
-  word-break: break-all;
-  /* Instead use this non-standard one: */
-  word-break: break-word;
-
-  /* Adds a hyphen where the word breaks, if supported (No Blink) */
-  -ms-hyphens: auto;
-  -moz-hyphens: auto;
-  -webkit-hyphens: auto;
-  hyphens: auto;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    -ms-word-break: break-all;
+    word-break: break-all;
+    word-break: break-word;
+    -ms-hyphens: auto;
+    -moz-hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+}
 
 .key-colour-padding {
     padding-top: 2px;
@@ -514,4 +509,8 @@ input[type="checkbox"].input-validation-error {
 .grayout {
     background-color: #edf1f3;
     color: #999999;
+}
+
+.text {
+    background-color: black !important;
 }

@@ -1,3 +1,4 @@
+using Nato.Cms.Domain.Repositories.Constants;
 using Nato.Cms.Models.Domain;
 using System.Data.Entity.ModelConfiguration;
 
@@ -12,7 +13,7 @@ namespace Nato.Cms.Data.ModelMapping
 
             Property(reportAgendaItem => reportAgendaItem.Name)
                 .IsRequired()
-                .HasMaxLength(100);
+                .HasMaxLength(MeetingManagementConstants.MaximumLength);
 
             Property(reportAgendaItem => reportAgendaItem.Position)
                 .IsRequired();

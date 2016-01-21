@@ -165,7 +165,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// <param name="sourcePriority">Whether to prioritise the CMS or OpenXML metadata.</param>
         protected void SyncMetadataProperty<TCmsModel, TProperty>(TCmsModel cmsModel, Expression<Func<TCmsModel, TProperty>> cmsProperty,
             Expression<Func<TMetadataHandler, TProperty>> openXmlProperty, MetadataSourcePriority sourcePriority)
-            where TCmsModel : DataStoreEntityBase
         {
             var cmsPropertyExpression = (MemberExpression)cmsProperty.Body;
             var cmsPropertyInfo = (PropertyInfo)cmsPropertyExpression.Member;

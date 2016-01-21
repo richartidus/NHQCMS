@@ -1,7 +1,5 @@
 @model Nato.Cms.App.Web.Models.AgendaViewModel
-
-
-
+@using Nato.Cms.Domain.Repositories.Constants
 
 <!--This region contains the code for the add a section panel.-->
 <div id="sectionHeaderContainer">
@@ -93,7 +91,7 @@
             <label for="sectionTitle" class="col-sm-2 control-label">Section Title:</label>
             <div class="col-sm-10">
                 <div id="sectionTitleErrorMessage"></div>
-                <input class="form-control" id="sectionTitle" value="{{Old-Heading-Name}}">
+                <input class="form-control" id="sectionTitle" value="{{Old-Heading-Name}}" maxlength="@MeetingManagementConstants.MaximumLength">
             </div>
         </div>
 
@@ -126,7 +124,7 @@
             <label for="sectionTitle" class="col-sm-2 control-label">Section Title:</label>
             <div class="col-sm-10">
                 <span id="Add_sectionTitle_error"></span>
-                <input class="form-control" id="Add_sectionTitle" placeholder="Enter Heading Name Here">
+                <input class="form-control" id="Add_sectionTitle" placeholder="Enter Heading Name Here" maxlength="@MeetingManagementConstants.MaximumLength">
             </div>
         </div>
 
