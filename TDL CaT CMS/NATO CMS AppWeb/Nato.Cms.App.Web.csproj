@@ -1115,30 +1115,10 @@
     <PostBuildEvent>xcopy /Y /I "$(TargetDir)Nato.Cms.*.dll" "$(SolutionDir)..\Tools\DocumentMigrationTool\DocumentMigrationTool\DocumentMigrationTool\bin\$(ConfigurationName)"
 if $(ConfigurationName) == Debug xcopy /Y /I "$(TargetDir)Nato.Cms.*.pdb" "$(SolutionDir)..\Tools\DocumentMigrationTool\DocumentMigrationTool\DocumentMigrationTool\bin\$(ConfigurationName)"</PostBuildEvent>
   </PropertyGroup>
-  <Import Project="..\packages\MSBuild.Extension.Pack.1.8.0\build\net40\MSBuild.Extension.Pack.targets" Condition="Exists('..\packages\MSBuild.Extension.Pack.1.8.0\build\net40\MSBuild.Extension.Pack.targets')" />
-  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
-    <PropertyGroup>
-      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
-    </PropertyGroup>
-    <Error Condition="!Exists('..\packages\MSBuild.Extension.Pack.1.8.0\build\net40\MSBuild.Extension.Pack.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\MSBuild.Extension.Pack.1.8.0\build\net40\MSBuild.Extension.Pack.targets'))" />
-  </Target>
-  <Target Name="SetBuildNumber" Condition="'$(BuildNumber)' != ''">
-    <Message Text="Setting build number to $(BuildNumber)." />
-
-    <ItemGroup>
-      <AssemblyInfoFiles Include="..\SharedAssemblyInfo.cs" />
-    </ItemGroup>
-
-    <AssemblyInfo
-      AssemblyInfoFiles="@(AssemblyInfoFiles)"
-
-      AssemblyRevision="$(BuildNumber)" />
-  </Target>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
        Other similar extension points exist, see Microsoft.Common.targets. -->
-  <Target Name="BeforeBuild">
-    <CallTarget Targets="SetBuildNumber"/>
+  <!-- <Target Name="BeforeBuild">
   </Target>
-  <!-- <Target Name="AfterBuild">
+  <Target Name="AfterBuild">
   </Target> -->
 </Project>
