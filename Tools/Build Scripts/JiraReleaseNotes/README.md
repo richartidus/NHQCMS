@@ -4,7 +4,7 @@ Script that builds a Markdown file containing release notes from generated from 
 
 ## Requirements
 * JIRA project which uses releases / versions.
-* Python 2.7
+* Python 3
 * JIRA Python package https://pypi.python.org/pypi/jira
   * Install from terminal with `pip install jira`
 * _Optional:_ To load project in Visual Studio the Python Tools
