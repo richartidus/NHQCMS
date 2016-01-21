@@ -13,7 +13,7 @@
     <Name>JiraReleaseNotes</Name>
     <RootNamespace>JiraReleaseNotes</RootNamespace>
     <LaunchProvider>Standard Python launcher</LaunchProvider>
-    <CommandLineArguments>https://old-jira NATO --verify_path C:/Users/bnewman/Certificates/OFFICE-HERCULES-CA.cer</CommandLineArguments>
+    <CommandLineArguments>JIRA_URL JIRA_USERNAME JIRA_PASSWORD JIRA_PROJECTKEY --verify_path PATH_TO_CA_CERTIFICATE</CommandLineArguments>
     <EnableNativeCodeDebugging>False</EnableNativeCodeDebugging>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
