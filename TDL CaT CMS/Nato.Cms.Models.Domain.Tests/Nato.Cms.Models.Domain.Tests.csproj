@@ -74,6 +74,7 @@
     <Compile Include="MeetingDateValidator_Tests.cs" />
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="MockModels\AccountModels.cs" />
+    <Compile Include="MockModels\CommunityModels.cs" />
     <Compile Include="MockModels\MeetingModels.cs" />
     <Compile Include="MockModels\NationModels.cs" />
     <Compile Include="MockModels\ReleasabilityModels.cs" />
