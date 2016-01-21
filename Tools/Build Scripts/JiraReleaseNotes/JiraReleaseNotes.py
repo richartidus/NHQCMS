@@ -3,8 +3,13 @@ Gets release notes for a project from JIRA and stores in a text file.
 """
 
 import argparse
+import sys
 from jira import JIRA
 from NotesBuilder import NotesBuilder
+
+
+if (sys.version_info < (3, 0)):
+    raise Exception("Script requires Python 3 or greater.")
 
 
 def parse_arguments():
