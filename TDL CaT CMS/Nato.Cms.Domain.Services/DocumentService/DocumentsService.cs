@@ -386,11 +386,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     documentCollaboration.Revision.SetToDraft();
                     documentCollaboration.EndDate = DateTime.UtcNow;
                     collaborationRepository.Save(documentCollaboration);
+                    transaction.Commit();
                     m_collaborationMailSender
                         .SetDocumentCollaboration(documentCollaboration)
                         .SetReason(reason)
                         .Send();
-                    transaction.Commit();
+                }
+                catch(SmtpException exception)
+                {
+                    HandleException("An error occured whilst sending mail. Collaboration has been successfully ended.", exception);
                 }
                 catch (Exception exception)
                 {

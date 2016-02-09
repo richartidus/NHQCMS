@@ -5,6 +5,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims.Models;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Models.Domain;
@@ -18,6 +19,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
     {
         private readonly IImsHeaderLogoService m_headerLogoService;
         private readonly ImsHeaderLogo m_headerLogo;
+
+        /// <summary>
+        /// Model containing the CMS metadata to sync.
+        /// </summary>
+        private readonly Ac322MetadataModel m_metadataModel;
 
         /// <summary>
         /// The AC/322 document model the revision is associated with.
@@ -37,6 +43,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         {
             m_headerLogoService = headerLogoService;
             m_headerLogo = headerLogo;
+            m_metadataModel = new Ac322MetadataModel(Ac322Document);
         }
 
         /// <summary>
@@ -44,8 +51,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         /// </summary>
         protected override void SyncAdditionalMetadata()
         {
-            var targetSubstructure = Ac322Document.TargetSubstructure;
-
             SetMetadataProperty(GetAc322DocumentTypeValue(),
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.Ac322DocumentType);
@@ -55,8 +60,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 openXml => openXml.DocumentNumbers,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            SyncMetadataProperty(targetSubstructure,
-                substructure => substructure.Name,
+            SyncMetadataProperty(m_metadataModel,
+                substructure => substructure.Ac322GroupIdentification,
                 openXml => openXml.GroupIdentification,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
