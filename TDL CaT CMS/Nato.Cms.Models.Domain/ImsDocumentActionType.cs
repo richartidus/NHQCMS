@@ -7,10 +7,12 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public enum ImsDocumentActionType
     {
-        None=0,
+        None = 0, 
+
         [Display(Name = "Under Silence")]
-        UnderSilence=1,
+        UnderSilence = 1, 
+
         [Display(Name = "For Comments")]
-        ForComments=2,
+        ForComments = 2, 
     }
 }

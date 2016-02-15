@@ -1,4 +1,3 @@
-using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Nato.Cms.Models.Domain.Tests
@@ -22,6 +21,5 @@ namespace Nato.Cms.Models.Domain.Tests
 
             Assert.AreEqual("Example Name", reportSectionHeader.Name);
         }
-
     }
 }

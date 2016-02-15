@@ -18,7 +18,6 @@
 </div>
 
 
-
 <div id="collaboratorList">
 
     <div class="col-md-6">
@@ -35,20 +34,21 @@
 
 </div>
 
-<br />
+<br/>
 
 <div class="row row-margin">
 
     <div class="col-md-6">
         <div class="ui-front">
-            <input id="search" data-collaborator="" placeholder="Type Collaborators name..." type="text" class="form-control" />
+            <input id="search" data-collaborator="" placeholder="Type Collaborators name..." type="text" class="form-control"/>
         </div>
     </div>
     <div class="col-md-5">
         @Html.DropDownList("UserAccess", EnumHelper.GetSelectList(typeof(CollaborationRight)), new { id = "collaborationRight", @class = "form-control" })
     </div>
     <div class="col-md-1">
-        <p id="addCollaborator" class="btn btn-primary"><span class="glyphicon glyphicon-plus"></span> </p>
+        <p id="addCollaborator" class="btn btn-primary">
+            <span class="glyphicon glyphicon-plus"></span> </p>
     </div>
 </div>
 
@@ -65,9 +65,8 @@
 
             var _userSearchSuccess = function(data) {
 
-                var autocompleteData =$.map(data, function(user) {
-                    return { label: user.title + " " + user.name + ", " + user.nation
-                        ,value:user.id };
+                var autocompleteData = $.map(data, function(user) {
+                    return { label: user.title + " " + user.name + ", " + user.nation, value: user.id };
                 });
                 response(autocompleteData);
             };
@@ -82,41 +81,41 @@
             }).done(_userSearchSuccess);
         };
         $("#search").autocomplete(
-            {
-                minLength: 1,
-                delay: 200,
-                source: _autoCompleteRetrieveAction,
-                select: function(event, ui) {
-                    event.preventDefault();
-                    $("#search").val(ui.item.label);
-                    $("#search").data("collaborator", ui.item.value);
-                },
-                focus: function(event, ui) {
-                    event.preventDefault();
-                    $("#search").val(ui.item.label);
-                    $("#search").data("collaborator", ui.item.value);
-                }
-            });
+        {
+            minLength: 1,
+            delay: 200,
+            source: _autoCompleteRetrieveAction,
+            select: function(event, ui) {
+                event.preventDefault();
+                $("#search").val(ui.item.label);
+                $("#search").data("collaborator", ui.item.value);
+            },
+            focus: function(event, ui) {
+                event.preventDefault();
+                $("#search").val(ui.item.label);
+                $("#search").data("collaborator", ui.item.value);
+            }
+        });
     }
 
     function SetUpAddCollaboratorButton() {
         ///<summary>Sets up the handler for the add collaborator button click event</summary>
         $("#addCollaborator").click(function() {
             $.ajax({
-                method: "POST",
-                contentType: "application/json",
-                url: '@Url.Action("GetCollaboratorRow","Collaboration")',
-                data: JSON.stringify({
-                    userId: $("#search").data("collaborator"),
-                    collaborationRight:$("#collaborationRight").val()
-                })
-            }
+                    method: "POST",
+                    contentType: "application/json",
+                    url: '@Url.Action("GetCollaboratorRow", "Collaboration")',
+                    data: JSON.stringify({
+                        userId: $("#search").data("collaborator"),
+                        collaborationRight: $("#collaborationRight").val()
+                    })
+                }
             ).done(function(html) {
-                $("#collaboratorList").append(html);
-                $("#search").val("");
-                $("#search").data("collaborator", "");
-            }
-                );
+                    $("#collaboratorList").append(html);
+                    $("#search").val("");
+                    $("#search").data("collaborator", "");
+                }
+            );
         });
 
 

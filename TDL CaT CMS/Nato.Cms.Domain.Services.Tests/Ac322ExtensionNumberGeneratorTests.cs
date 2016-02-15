@@ -47,7 +47,6 @@ namespace Nato.Cms.Domain.Services.Tests
             {
                 Assert.AreEqual("unitOfWork", ex.ParamName);
             }
-       
         }
 
         /// <summary>
@@ -67,9 +66,8 @@ namespace Nato.Cms.Domain.Services.Tests
             }
             catch (NotSupportedException ex)
             {
-              Assert.AreEqual("This AC322 Extended Document subtype is not supported.",ex.Message);
+                Assert.AreEqual("This AC322 Extended Document subtype is not supported.", ex.Message);
             }
-           
         }
     }
 }

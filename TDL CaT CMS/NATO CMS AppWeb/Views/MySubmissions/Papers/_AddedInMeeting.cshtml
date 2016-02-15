@@ -3,32 +3,32 @@
 
 <table class="table">
     <thead>
-        <tr>
-            <th>Type</th>
-            <th>Number</th>
-            <th>Title</th>
-            <th>Meeting</th>
-        </tr>
+    <tr>
+        <th>Type</th>
+        <th>Number</th>
+        <th>Title</th>
+        <th>Meeting</th>
+    </tr>
     </thead>
 
     <tbody>
 
-        @foreach (var revision in Model.SelectMany(document => document.Revisions
-            .Where(r => r.Status != RevisionStatus.Draft && r.Status != RevisionStatus.ApprovalPending)))
-        {
-            <tr>
-                <td>@revision.Document.Type.Name</td>
-                <td>
-                    @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
-                </td>
-                <td>
-                    @revision.Document.Title
-                </td>
-                <td>
-                    @Html.ActionLink(revision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = revision.Meeting.Id }, null)
-                </td>
-            </tr>
-        }
+    @foreach (var revision in Model.SelectMany(document => document.Revisions
+        .Where(r => r.Status != RevisionStatus.Draft && r.Status != RevisionStatus.ApprovalPending)))
+    {
+        <tr>
+            <td>@revision.Document.Type.Name</td>
+            <td>
+                @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
+            </td>
+            <td>
+                @revision.Document.Title
+            </td>
+            <td>
+                @Html.ActionLink(revision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = revision.Meeting.Id }, null)
+            </td>
+        </tr>
+    }
 
     </tbody>
 </table>

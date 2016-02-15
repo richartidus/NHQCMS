@@ -1,8 +1,3 @@
-using System;
-using System.Linq;
-using System.Web;
-using System.Web.Configuration;
-using System.Web.Hosting;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
@@ -20,7 +15,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     /// </summary>
     public class NewAc322DocumentViewModelFactory : NewDocumentViewModelFactoryBase<NewAc322DocumentViewModel>
     {
-
         /// <summary>
         /// Service for accessing IMS header logos.
         /// </summary>
@@ -32,7 +26,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <param name="unitOfWork">Unit of work factory will use</param>
         /// <param name="currentUser">The user attempting to view the generate document page</param>
         /// <param name="imsHeaderLogoService">Service to use when accessing IMS header logos.</param>
-        public NewAc322DocumentViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser, IImsHeaderLogoService imsHeaderLogoService)
+        public NewAc322DocumentViewModelFactory(
+            UnitOfWork unitOfWork, 
+            SystemUser currentUser, 
+            IImsHeaderLogoService imsHeaderLogoService)
             : base(unitOfWork, currentUser)
         {
             m_imsHeaderLogoService = imsHeaderLogoService;
@@ -55,8 +52,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         private void SetupViewModel()
         {
-            var documentViewFactory = new NewImsDocumentViewModelFactoryBase<NewAc322DocumentViewModel>(m_unitOfWork,
-                m_currentUser) { SourceGroup = SourceGroup };
+            var documentViewFactory = new NewImsDocumentViewModelFactoryBase<NewAc322DocumentViewModel>(
+                m_unitOfWork, 
+                m_currentUser) {
+                                  SourceGroup = SourceGroup 
+                               };
 
             var viewModel = documentViewFactory.Build();
 
@@ -81,7 +81,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void PopulateTemplateTypes()
         {
             m_viewModelBeingBuilt.TemplateTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<TemplateType>(
-                typeof (ShowOnNewPartialAttribute));
+                typeof(ShowOnNewPartialAttribute));
         }
 
         /// <summary>
@@ -101,7 +101,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void PopulateDocumentTypes()
         {
             m_viewModelBeingBuilt.SubTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Ac322DocumentSubType>(
-                      typeof(ShowOnNewAc322DocumentAttribute));
+                typeof(ShowOnNewAc322DocumentAttribute));
         }
 
         /// <summary>
@@ -127,6 +127,5 @@ namespace Nato.Cms.App.Web.Models.NewDocument
 
             m_viewModelBeingBuilt.Communities = new SelectList(communities, "Id", "Abbreviation");
         }
-
     }
 }

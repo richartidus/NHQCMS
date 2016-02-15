@@ -1,36 +1,34 @@
-@using Nato.Cms.App.Web.Models
-
-@model IEnumerable<VotingPeriodViewModel>
+@model IEnumerable<Nato.Cms.App.Web.Models.VotingPeriodViewModel>
 
 <table class="table sortable-table">
     <thead>
-        <tr>
-            <th>@Html.DisplayNameFor(model => model.First().StartDate)</th>
-            <th>@Html.DisplayNameFor(model => model.First().EndDate)</th>
-            <th>@Html.DisplayNameFor(model => model.First().VotingAssociationEndDate)</th>
-            <th>@Html.DisplayNameFor(model => model.First().Status)</th>
-            <th>Edit Voting Period</th>
-        </tr>
+    <tr>
+        <th>@Html.DisplayNameFor(model => model.First().StartDate)</th>
+        <th>@Html.DisplayNameFor(model => model.First().EndDate)</th>
+        <th>@Html.DisplayNameFor(model => model.First().VotingAssociationEndDate)</th>
+        <th>@Html.DisplayNameFor(model => model.First().Status)</th>
+        <th>Edit Voting Period</th>
+    </tr>
     </thead>
     <tbody>
-        @foreach (var model in Model)
-        {
-            var text = string.Format("{0} Period", (model.Status.Equals("Closed") ? "Open" : "Close"));
+    @foreach (var model in Model)
+    {
+        var text = string.Format("{0} Period", model.Status.Equals("Closed") ? "Open" : "Close");
 
-            <tr>
-                <td>@Html.DisplayFor(m => model.StartDate)</td>
-                <td>@Html.DisplayFor(m => model.EndDate)</td>
-                <td>@Html.DisplayFor(m => model.VotingAssociationEndDate)</td>
-                <td>@Html.DisplayFor(m => model.Status)</td>
-                <td>@Html.ActionLink("Edit Voting Period", "EditPeriod", "Voting", new { id = model.Id }, null)</td>
-            </tr>
-        }
+        <tr>
+            <td>@Html.DisplayFor(m => model.StartDate)</td>
+            <td>@Html.DisplayFor(m => model.EndDate)</td>
+            <td>@Html.DisplayFor(m => model.VotingAssociationEndDate)</td>
+            <td>@Html.DisplayFor(m => model.Status)</td>
+            <td>@Html.ActionLink("Edit Voting Period", "EditPeriod", "Voting", new { id = model.Id }, null)</td>
+        </tr>
+    }
     </tbody>
 </table>
 
 <script type="text/javascript">
-    $(document).ready(function () {
-        $('.changeStatus').click(function () {
+    $(document).ready(function() {
+        $('.changeStatus').click(function() {
             $('#waitingModalTrigger').click();
             var postData = {
                 periodId: $(this).attr('id'),
@@ -39,11 +37,11 @@
             };
 
             $.ajax({
-                url: '@Url.Action("ChangeStatus","Voting")',
+                url: '@Url.Action("ChangeStatus", "Voting")',
                 type: 'POST',
                 datatype: 'json',
                 data: postData,
-                success: function (returnData) {
+                success: function(returnData) {
                     $('#VotingPeriodsList').html(returnData);
                     $('#waitingModalTrigger').click();
                 }

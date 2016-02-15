@@ -42,6 +42,7 @@
                         </div>
                     </div>
                 }
+
                 <div class="form-group">
                     <label class="col-sm-2 control-label">Publish Status</label>
                     <div class="col-sm-10">
@@ -51,14 +52,14 @@
                                 <p class="form-control-static">Not Published</p>
                                 break;
                             case RevisionStatus.ApprovalPending:
-                            <p class="form-control-static">Awaiting Head of Delegation Approval</p>
+                                <p class="form-control-static">Awaiting Head of Delegation Approval</p>
                                 break;
                             case RevisionStatus.UnderCollaboration:
-                            <p class="form-control-static">Under Collaboration</p>
-                                break;  
+                                <p class="form-control-static">Under Collaboration</p>
+                                break;
                             case RevisionStatus.UnderReview:
-                            <p class="form-control-static">Under Workflow Review</p>
-                            break;
+                                <p class="form-control-static">Under Workflow Review</p>
+                                break;
                         }
                     </div>
                 </div>
@@ -76,11 +77,10 @@
                         <div class="col-sm-10">
                             @foreach (var collaborator in Model.Collaborators)
                             {
-
                                 <p class="form-control-static">
                                     @collaborator.DisplayName
-                                (@Html.DisplayFor(m => collaborator.CollaborationRight))
-                            </p>
+                                    (@Html.DisplayFor(m => collaborator.CollaborationRight))
+                                </p>
                             }
                         </div>
                     </div>
@@ -146,22 +146,22 @@
 @Scripts.Render("~/bundles/jqueryajax")
 <script type="text/javascript">
 
-    $(function () {
-        $("#startCollaboration-button").click(function () {
-            $("#collaborationModal-Target").load(encodeURI("@Url.Action("Start", "Collaboration", new {id = Model.DocumentId})"), function () {
+    $(function() {
+        $("#startCollaboration-button").click(function() {
+            $("#collaborationModal-Target").load(encodeURI("@Url.Action("Start", "Collaboration", new { id = Model.DocumentId })"), function() {
                 $("#startCollaboration-modal").modal("show");
             });
         });
 
-        $("#stopCollaboration-button").click(function () {
-            $("#collaborationModal-Target").load(encodeURI("@Url.Action("ConfirmStopModal","Collaboration",new {id=Model.DocumentId})"), function () {
+        $("#stopCollaboration-button").click(function() {
+            $("#collaborationModal-Target").load(encodeURI("@Url.Action("ConfirmStopModal", "Collaboration", new { id = Model.DocumentId })"), function() {
                 $("#stopCollaboration-modal").modal("show");
             });
         });
 
     });
 
-    $("#PublishButton").click(function (event) {
+    $("#PublishButton").click(function(event) {
         window.location.href = $(this).attr("href");
         $(this).attr("disabled", "disabled").button("publishing");
         event.preventDefault();

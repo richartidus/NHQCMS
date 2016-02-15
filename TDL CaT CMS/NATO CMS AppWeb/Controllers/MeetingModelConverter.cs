@@ -1,7 +1,7 @@
-using Nato.Cms.App.Web.Models;
-using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -10,7 +10,6 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class MeetingModelConverter
     {
-    
         /// <summary>
         /// Conversion from meeting entity to view model.
         /// </summary>
@@ -19,20 +18,19 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new MeetingViewModel
             {
-                Id= meeting.Id,
-                Number = meeting.Number,
-                HostId = meeting.HostId,
-                HostName = meeting.Host.Name,
-                Start = meeting.Start,
-                End= meeting.End,
-                GroupId = meeting.Group.Id,
-                Location = meeting.Location,
-                MeetingState = meeting.Status,
+                Id = meeting.Id, 
+                Number = meeting.Number, 
+                HostId = meeting.HostId, 
+                HostName = meeting.Host.Name, 
+                Start = meeting.Start, 
+                End = meeting.End, 
+                GroupId = meeting.Group.Id, 
+                Location = meeting.Location, 
+                MeetingState = meeting.Status, 
                 HasRecordOfMeeting = report.Any()
             };
 
             return viewModel;
-
         }
     }
 }

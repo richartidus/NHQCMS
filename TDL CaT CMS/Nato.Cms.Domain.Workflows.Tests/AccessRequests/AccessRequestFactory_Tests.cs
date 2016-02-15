@@ -1,7 +1,6 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
@@ -79,7 +78,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var model = GetValidUserRequest();
             model.UserType = null;
             model.Status = User.Statuses.NATO;
-            model.OrganisationId = (int) User.NatoOrganisations.NHQC3S;
+            model.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(model);
 
@@ -109,8 +108,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var account = new Account
             {
-                Role = Role.NatoHeadOfDelegation,
-                Group = new CapabilityTeam("Test group") { SupportStaff = new SupportStaff("Test Support Staff") },
+                Role = Role.NatoHeadOfDelegation, 
+                Group = new CapabilityTeam("Test group") { SupportStaff = new SupportStaff("Test Support Staff") }, 
                 User = new User { Status = User.Statuses.Industry }
             };
 
@@ -141,7 +140,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var mockUrlService = new Mock<IUrlService>().Object;
             var mailHandler = new Mock<IMailHandler>().Object;
 
-            return AccessRequestFactory.GetWorkflowForAccount(account, UnitOfWorkMocker.MockUnitOfWork().Object, mockUrlService, mailHandler);
+            return AccessRequestFactory.GetWorkflowForAccount(
+                account, 
+                UnitOfWorkMocker.MockUnitOfWork().Object, 
+                mockUrlService, 
+                mailHandler);
         }
 
         /// <summary>
@@ -169,17 +172,17 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var model = new AccessRequest
             {
-                LastName = "Newman",
-                FirstName = "Ben",
-                NationId = 1,
-                Position = "Software Engineer",
-                Email = "Ben.Newman@borwell.com",
-                Phone = "441684377980",
-                AddressLine1 = "Unit 32",
-                AddressLine2 = "Malvern Hills Science Park",
-                AddressLine3 = "Geraldine Road",
-                City = "Malvern",
-                ZipCode = "WR14 3SZ",
+                LastName = "Newman", 
+                FirstName = "Ben", 
+                NationId = 1, 
+                Position = "Software Engineer", 
+                Email = "Ben.Newman@borwell.com", 
+                Phone = "441684377980", 
+                AddressLine1 = "Unit 32", 
+                AddressLine2 = "Malvern Hills Science Park", 
+                AddressLine3 = "Geraldine Road", 
+                City = "Malvern", 
+                ZipCode = "WR14 3SZ", 
                 CountryId = 1
             };
 

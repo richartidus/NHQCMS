@@ -6,7 +6,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
     /// <summary>
     /// Responsible for adding the numbering styles to the word document
     /// </summary>
-    class AgendaDocumentNumberingStyler
+    internal class AgendaDocumentNumberingStyler
     {
         /// <summary>
         /// Defines what numbering the section header will use
@@ -55,16 +55,15 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <summary>
         /// Creates the numbering defintions for the agenda word document
         /// </summary>
-        /// <returns></returns>
         public void SetUpNumberingDefinitionsPart(WordprocessingDocumentFacade wordDocument)
         {
             AbstractNum documentAbstractNumbering = createAgendaWordDocumentAbstractNumbering();
-            //numbering object that will contain the numbering definitions for the document and then append 
+
+            // numbering object that will contain the numbering definitions for the document and then append 
             Numbering wordDocumentNumbering = new Numbering();
             wordDocument.AppendAbstractNumbering(documentAbstractNumbering);
             NumberingInstance numberInstance = CreateAgendaWordDocumentNumberingInstance();
             wordDocument.AppendNumberListIntance(numberInstance);
-
         }
 
         /// <summary>
@@ -73,10 +72,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <returns></returns>
         private NumberingInstance CreateAgendaWordDocumentNumberingInstance()
         {
-            //these few lines creates a numbering instances object that inherits it's styling from the abstract number list defined for the document           
+            // these few lines creates a numbering instances object that inherits it's styling from the abstract number list defined for the document           
             NumberingInstance sectionHeaderNumberInstance = new NumberingInstance();
             sectionHeaderNumberInstance.NumberID = AgendaDocumentStyleInformation.AgendaWordDocumentNumberInstanceID;
-            sectionHeaderNumberInstance.AbstractNumId = new AbstractNumId() { Val = AgendaDocumentStyleInformation.AgendaWordDocumentAbstractNumberingID };
+            sectionHeaderNumberInstance.AbstractNumId = new AbstractNumId()
+            {
+                Val = AgendaDocumentStyleInformation.AgendaWordDocumentAbstractNumberingID
+            };
             return sectionHeaderNumberInstance;
         }
 
@@ -87,8 +89,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private AbstractNum createAgendaWordDocumentAbstractNumbering()
         {
             AbstractNum AgendaWordDocumentAbstractNumbering = new AbstractNum();
-            AgendaWordDocumentAbstractNumbering.AbstractNumberId = AgendaDocumentStyleInformation.AgendaWordDocumentAbstractNumberingID;
-            //define the styling for object at first level (0) of this list.
+            AgendaWordDocumentAbstractNumbering.AbstractNumberId =
+                AgendaDocumentStyleInformation.AgendaWordDocumentAbstractNumberingID;
+
+            // define the styling for object at first level (0) of this list.
             Level sectionHeaderLevelStyling = CreateSectionHeaderLevel();
             AgendaWordDocumentAbstractNumbering.AppendChild<Level>(sectionHeaderLevelStyling);
             AgendaWordDocumentAbstractNumbering.AppendChild<Level>(CreateAgendaItemLevel());
@@ -104,7 +108,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <returns></returns>
         private Level CreateSectionHeaderLevel()
         {
-            Level numberingTopLevelStyling = CreateNumberingLevelHelper(AgendaDocumentStyleInformation.SectionHeaderLevelIndex, SectionHeaderLevelText, SectionHeaderStartingNumber, SectionHeaderAndAgendaItemNumberingType);
+            Level numberingTopLevelStyling =
+                CreateNumberingLevelHelper(
+                    AgendaDocumentStyleInformation.SectionHeaderLevelIndex, 
+                    SectionHeaderLevelText, 
+                    SectionHeaderStartingNumber, 
+                    SectionHeaderAndAgendaItemNumberingType);
             return numberingTopLevelStyling;
         }
 
@@ -114,19 +123,33 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <returns></returns>
         private Level CreateAgendaItemLevel()
         {
-            Level numberingAgendaItemLevelStyling = CreateNumberingLevelHelper(AgendaDocumentStyleInformation.AgendaItemLevelIndex, AgendaItemLevelText, AgendaItemStartingNumber, SectionHeaderAndAgendaItemNumberingType);
+            Level numberingAgendaItemLevelStyling =
+                CreateNumberingLevelHelper(
+                    AgendaDocumentStyleInformation.AgendaItemLevelIndex, 
+                    AgendaItemLevelText, 
+                    AgendaItemStartingNumber, 
+                    SectionHeaderAndAgendaItemNumberingType);
             return numberingAgendaItemLevelStyling;
         }
 
         private Level CreateReferenceLevel()
         {
-            Level agendaItemSubLevel = CreateNumberingLevelHelper(AgendaDocumentStyleInformation.ReferenceLevelIndex, ReferenceLevelText, ReferenceLevelStartingNumber, ReferenceAndAgendaActionsFormatType);
+            Level agendaItemSubLevel = CreateNumberingLevelHelper(
+                AgendaDocumentStyleInformation.ReferenceLevelIndex, 
+                ReferenceLevelText, 
+                ReferenceLevelStartingNumber, 
+                ReferenceAndAgendaActionsFormatType);
             return agendaItemSubLevel;
         }
 
         private Level CreateActionItemLevel()
         {
-            Level numberingActionItemLevelStyling = CreateNumberingLevelHelper(AgendaDocumentStyleInformation.ActionItemLevelIndex, ActionItemLevelText, ActionItemLevelStartingNumber, ReferenceAndAgendaActionsFormatType);
+            Level numberingActionItemLevelStyling =
+                CreateNumberingLevelHelper(
+                    AgendaDocumentStyleInformation.ActionItemLevelIndex, 
+                    ActionItemLevelText, 
+                    ActionItemLevelStartingNumber, 
+                    ReferenceAndAgendaActionsFormatType);
             return numberingActionItemLevelStyling;
         }
 
@@ -138,17 +161,20 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <param name="startingNumber">The start number for items in the list</param>
         /// <param name="levelFormatType">The format type of the numbering that is displayed</param>
         /// <returns></returns>
-        private Level CreateNumberingLevelHelper(int levelIndex, string levelTextFormat, int startingNumber, NumberFormatValues levelFormatType)
+        private Level CreateNumberingLevelHelper(
+            int levelIndex, 
+            string levelTextFormat, 
+            int startingNumber, 
+            NumberFormatValues levelFormatType)
         {
             Level newLevelStyle = new Level();
             newLevelStyle.LevelIndex = levelIndex;
-            //Although the level index starts at zero using it when defining the text starts at one
+
+            // Although the level index starts at zero using it when defining the text starts at one
             newLevelStyle.LevelText = new LevelText() { Val = levelTextFormat };
             newLevelStyle.StartNumberingValue = new StartNumberingValue() { Val = startingNumber };
             newLevelStyle.NumberingFormat = new NumberingFormat() { Val = levelFormatType };
             return newLevelStyle;
         }
-
-
     }
 }

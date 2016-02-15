@@ -10,8 +10,8 @@ using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
-using File = Microsoft.SharePoint.Client.File;
 using CmsGroup = Nato.Cms.Models.Domain.Group;
+using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -26,11 +26,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly ClientContext m_context;
 
         /// <summary>
-        /// Unit of Work to use when working with databases.
-        /// </summary>
-        private readonly UnitOfWork m_unitOfWork;
-
-        /// <summary>
         /// Logger to write logs to.
         /// </summary>
         private readonly ILogger m_logger;
@@ -39,6 +34,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Service to use for checking document and user permissions.
         /// </summary>
         private readonly IPermissionChecker m_permissionChecker;
+
+        /// <summary>
+        /// Unit of Work to use when working with databases.
+        /// </summary>
+        private readonly UnitOfWork m_unitOfWork;
 
         /// <summary>
         /// Creates a new instance of DocumentLoader.
@@ -54,7 +54,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_unitOfWork = unitOfWork;
             m_logger = logger;
             m_permissionChecker = new PermissionChecker(
-                unitOfWork.GetRepository<GlobalPermission>(), unitOfWork.GetRepository<AccountPermission>());
+                unitOfWork.GetRepository<GlobalPermission>(), 
+                unitOfWork.GetRepository<AccountPermission>());
         }
 
         /// <summary>
@@ -65,11 +66,17 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>IEnumerable of draft revisions that the user has permission to work with.</returns>
         public IEnumerable<Revision> GetUnpublishedRevisionsForUser(CmsGroup group, SystemUser user)
         {
-            var unpublishedRevisions = m_unitOfWork.GetRepository<Revision>().Get(revision =>
-                revision.Meeting.Group.Id == group.Id
-                && (revision.Status == RevisionStatus.Draft||revision.Status == RevisionStatus.ApprovalPending || revision.Status == RevisionStatus.UnderCollaboration));
+            var unpublishedRevisions = m_unitOfWork.GetRepository<Revision>().Get(
+                revision =>
+                    revision.Meeting.Group.Id == group.Id
+                    &&
+                    (revision.Status == RevisionStatus.Draft || revision.Status == RevisionStatus.ApprovalPending ||
+                     revision.Status == RevisionStatus.UnderCollaboration));
 
-            unpublishedRevisions = FilterUnpublishedRevisionsForRole(unpublishedRevisions, user.GetRoleInGroup(group), user.ParticipatingEntity.Id);
+            unpublishedRevisions = FilterUnpublishedRevisionsForRole(
+                unpublishedRevisions, 
+                user.GetRoleInGroup(group), 
+                user.ParticipatingEntity.Id);
             unpublishedRevisions = FilterUnpublishedRevisionByPermission(unpublishedRevisions, user, group);
 
             return unpublishedRevisions;
@@ -82,11 +89,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="user">The user who the filtered list will be for.</param>
         /// <param name="group">The group the documents belong to.</param>
         /// <returns>List of revisions without revisions that the user cannot view.</returns>
-        private IEnumerable<Revision> FilterUnpublishedRevisionByPermission(IEnumerable<Revision> unpublishedRevisions, SystemUser user, CmsGroup group)
+        private IEnumerable<Revision> FilterUnpublishedRevisionByPermission(
+            IEnumerable<Revision> unpublishedRevisions, 
+            SystemUser user, 
+            CmsGroup group)
         {
             var groupAccount = user.GetAccountForGroup(group);
             var usersGroupPermissions = m_permissionChecker.GetAllAccountPermissions(groupAccount);
-            return unpublishedRevisions.Where(revision => usersGroupPermissions.Contains(revision.Document.ViewDraftPermission));
+            return
+                unpublishedRevisions.Where(
+                    revision => usersGroupPermissions.Contains(revision.Document.ViewDraftPermission));
         }
 
         /// <summary>
@@ -96,20 +108,26 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="role">The role the user has within the group the drafts belong to.</param>
         /// <param name="participatingEntityId">Database ID of the users participating entity.</param>
         /// <returns>Filtered list depending on the users role in the group and the participating entity they belong to.</returns>
-        private IEnumerable<Revision> FilterUnpublishedRevisionsForRole(IEnumerable<Revision> unfilteredRevisions, Role role, int participatingEntityId)
+        private IEnumerable<Revision> FilterUnpublishedRevisionsForRole(
+            IEnumerable<Revision> unfilteredRevisions, 
+            Role role, 
+            int participatingEntityId)
         {
             switch (role)
             {
                 case Role.Administrator:
                 case Role.GroupManager:
-                    //Group administrators / managers can see all draft documents for the group, no filtering needed.
+
+                    // Group administrators / managers can see all draft documents for the group, no filtering needed.
                     return unfilteredRevisions;
                 case Role.NatoHeadOfDelegation:
                 case Role.LimitedHeadOfDelegation:
                 case Role.NatoUser:
                 case Role.LimitedUser:
-                    //HoDs and users can only see drafts for their own nationality; filter results here.
-                    return unfilteredRevisions.Where(revision => revision.Document.Originator.Id == participatingEntityId);
+
+                    // HoDs and users can only see drafts for their own nationality; filter results here.
+                    return
+                        unfilteredRevisions.Where(revision => revision.Document.Originator.Id == participatingEntityId);
                 default:
                     throw new NotImplementedException(
                         string.Format("User role ({0}) is not implemented for draft list filtering.", role));
@@ -131,11 +149,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var documentOwner = revision.Document.Originator;
 
-            var fileUrl = string.Format("{0}/{1}/{2}/{3}/{4}",
-                m_context.Web.ServerRelativeUrl,
-                SharePointHelper.GetUrlOfString(SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType())),
-                SharePointHelper.GetUrlOfString(documentOwner.Name),
-                SharePointHelper.GetUrlOfString(SharePointDraftCreator.GetDraftListTitle(revision)),
+            var fileUrl = string.Format(
+                "{0}/{1}/{2}/{3}/{4}", 
+                m_context.Web.ServerRelativeUrl, 
+                SharePointHelper.GetUrlOfString(
+                    SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType())), 
+                SharePointHelper.GetUrlOfString(documentOwner.Name), 
+                SharePointHelper.GetUrlOfString(SharePointDraftCreator.GetDraftListTitle(revision)), 
                 SharePointFilenameValidator.GetValidSharePointFilename(revision.File.FullFileName));
             m_logger.Trace("File URL is: " + fileUrl);
             var file = m_context.Web.GetFileByServerRelativeUrl(fileUrl);

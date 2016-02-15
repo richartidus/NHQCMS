@@ -14,6 +14,9 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
         /// Details of why the image is invalid.
         /// May be shown to the user, so do not include sensitive information.
         /// </param>
-        public ImsHeaderLogoImageException(string message) : base(message) { }
+        public ImsHeaderLogoImageException(string message)
+            : base(message)
+        {
+        }
     }
 }

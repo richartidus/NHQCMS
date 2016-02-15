@@ -1,7 +1,6 @@
-@using Nato.Cms.App.Web.Models.Releasabilities
-@model ReleasabilityMembersViewModel
+@model Nato.Cms.App.Web.Models.Releasabilities.ReleasabilityMembersViewModel
 @{
-    //Unique ID for use in view and JS; used to identify the editor instance.
+    // Unique ID for use in view and JS; used to identify the editor instance.
     var editorHtmlId = string.Format("{0}-editor", Html.IdForModel());
 }
 
@@ -9,13 +8,13 @@
     <div class="col-md-6">
         <table class="table community-table">
             <thead>
-                <tr>
-                    <th>Community</th>
-                    <th style="width: 100px;">Included</th>
-                </tr>
+            <tr>
+                <th>Community</th>
+                <th style="width: 100px;">Included</th>
+            </tr>
             </thead>
             <tbody>
-                @Html.EditorFor(model => model.CommunitiesList)
+            @Html.EditorFor(model => model.CommunitiesList)
             </tbody>
         </table>
     </div>
@@ -23,13 +22,13 @@
     <div class="col-md-6">
         <table class="table nation-table">
             <thead>
-                <tr>
-                    <th>Nations</th>
-                    <th style="width: 100px;">Included</th>
-                </tr>
+            <tr>
+                <th>Nations</th>
+                <th style="width: 100px;">Included</th>
+            </tr>
             </thead>
             <tbody>
-                @Html.EditorFor(model => model.NationsList)
+            @Html.EditorFor(model => model.NationsList)
             </tbody>
         </table>
     </div>

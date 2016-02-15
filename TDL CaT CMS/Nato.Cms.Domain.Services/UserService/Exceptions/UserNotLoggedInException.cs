@@ -11,6 +11,9 @@ namespace Nato.Cms.Domain.Services.UserService.Exceptions
         /// <summary>
         /// Thrown if a request is made that requires a user to be logged in to ASP.NET membership.
         /// </summary>
-        public UserNotLoggedInException(string message) : base(message) { }
+        public UserNotLoggedInException(string message)
+            : base(message)
+        {
+        }
     }
 }

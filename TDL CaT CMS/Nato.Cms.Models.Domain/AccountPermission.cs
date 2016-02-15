@@ -8,6 +8,24 @@ namespace Nato.Cms.Models.Domain
     public class AccountPermission : DataStoreEntityBase
     {
         /// <summary>
+        /// Grants a permission to an account.
+        /// </summary>
+        /// <param name="account">The account the permission is for.</param>
+        /// <param name="permission">The permission being granted to the account.</param>
+        public AccountPermission(Account account, Permission permission)
+        {
+            Account = account;
+            Permission = permission;
+        }
+
+        /// <summary>
+        /// Parameterless constructor for Entity Framework.
+        /// </summary>
+        public AccountPermission()
+        {
+        }
+
+        /// <summary>
         /// The ID of the account the permission is for.
         /// Used by model mapping to define unique index.
         /// </summary>
@@ -22,21 +40,5 @@ namespace Nato.Cms.Models.Domain
         /// The permission being granted to the account.
         /// </summary>
         public Permission Permission { get; set; }
-
-        /// <summary>
-        /// Grants a permission to an account.
-        /// </summary>
-        /// <param name="account">The account the permission is for.</param>
-        /// <param name="permission">The permission being granted to the account.</param>
-        public AccountPermission(Account account, Permission permission)
-        {
-            Account = account;
-            Permission = permission;
-        }
-
-        /// <summary>
-        /// Parameterless constructor for Entity Framework.
-        /// </summary>
-        public AccountPermission() { }
     }
 }

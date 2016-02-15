@@ -12,14 +12,17 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum Categories
         {
-            Action = 0,
+            Action = 0, 
+
             Information = 1
         }
 
         /// <summary>
-        /// Member variable for <see cref="Time"/> property
+        /// Member variable for <see cref="Action"/> property
         /// </summary>
-        private DateTime m_Time = default(DateTime);
+        private string m_Action = string.Empty;
+
+        private int? m_ActionId = null;
 
         /// <summary>
         /// Member variable for <see cref="Category"/> property
@@ -27,26 +30,40 @@ namespace Nato.Cms.Models.Domain
         private Categories m_Category = default(Categories);
 
         /// <summary>
-        /// Member variable for <see cref="Message"/> property
-        /// </summary>
-        private string m_Message = string.Empty;
-
-        /// <summary>
         /// Member variable for <see cref="Controller"/> property
         /// </summary>
         private string m_Controller = string.Empty;
 
         /// <summary>
-        /// Member variable for <see cref="Action"/> property
+        /// Member variable for <see cref="Message"/> property
         /// </summary>
-        private string m_Action = string.Empty;
+        private string m_Message = string.Empty;
 
         /// <summary>
         /// Member variable for <see cref="Read"/> property
         /// </summary>
         private bool m_Read = false;
 
-        private int? m_ActionId = null;
+        /// <summary>
+        /// Member variable for <see cref="Time"/> property
+        /// </summary>
+        private DateTime m_Time = default(DateTime);
+
+        /// <summary>
+        /// Constructor used for loading from EF. Cannot be private else lazy loading breaks!
+        /// </summary>
+        protected Notification()
+        {
+        }
+
+        /// <summary>
+        /// Constructor for Notification
+        /// </summary>
+        /// <param name="id">Database ID of the Notification</param>
+        public Notification(int id = default(int))
+            : base(id)
+        {
+        }
 
         /// <summary>
         /// The user the notification belongs to.
@@ -58,14 +75,8 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public DateTime Time
         {
-            get
-            {
-                return m_Time;
-            }
-            set
-            {
-                m_Time = value;
-            }
+            get { return m_Time; }
+            set { m_Time = value; }
         }
 
         /// <summary>
@@ -73,14 +84,8 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public Categories Category
         {
-            get
-            {
-                return m_Category;
-            }
-            set
-            {
-                m_Category = value;
-            }
+            get { return m_Category; }
+            set { m_Category = value; }
         }
 
         /// <summary>
@@ -88,10 +93,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Message
         {
-            get
-            {
-                return m_Message;
-            }
+            get { return m_Message; }
             set
             {
                 value = value.Trim();
@@ -110,10 +112,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Controller
         {
-            get
-            {
-                return m_Controller;
-            }
+            get { return m_Controller; }
             set
             {
                 if (!string.IsNullOrEmpty(value))
@@ -130,10 +129,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Action
         {
-            get
-            {
-                return m_Action;
-            }
+            get { return m_Action; }
             set
             {
                 if (!string.IsNullOrEmpty(value))
@@ -150,37 +146,14 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public bool Read
         {
-            get
-            {
-                return m_Read;
-            }
-            set
-            {
-                m_Read = value;
-            }
+            get { return m_Read; }
+            set { m_Read = value; }
         }
 
         public int? ActionId
         {
-            get
-            {
-                return m_ActionId;
-            }
-            set
-            {
-                m_ActionId = value;
-            }
+            get { return m_ActionId; }
+            set { m_ActionId = value; }
         }
-
-        /// <summary>
-        /// Constructor used for loading from EF. Cannot be private else lazy loading breaks!
-        /// </summary>
-        protected Notification() { }
-
-        /// <summary>
-        /// Constructor for Notification
-        /// </summary>
-        /// <param name="id">Database ID of the Notification</param>
-        public Notification(int id = default(int)) : base(id) { }
     }
 }

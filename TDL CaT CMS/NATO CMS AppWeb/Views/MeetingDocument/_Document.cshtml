@@ -1,14 +1,12 @@
 @model Nato.Cms.Models.Domain.Report
 
 <style>
-    i {
-        color: navy;
-    }
+    i { color: navy; }
 </style>
 
-<hr />
+<hr/>
 
-@{int freeTextCounter = 0;}
+@{ int freeTextCounter = 0; }
 
 @if (Model != null)
 {
@@ -18,12 +16,9 @@
         </strong>
     </h1>
 
-
-    <hr />
-
+    <hr/>
     {
         var headingCount = 0;
-
 
         foreach (var sectionHeader in Model.ReportSectionHeaders.OrderBy(s => s.Position))
         {
@@ -46,8 +41,7 @@
             </h2>
             if (!string.IsNullOrEmpty(sectionHeader.FreeText))
             {
-
-                foreach (var paragraph in sectionHeader.FreeText.Split(new string[] { "\n" }, StringSplitOptions.None))
+                foreach (var paragraph in sectionHeader.FreeText.Split(new[] { "\n" }, StringSplitOptions.None))
                 {
                     if (!string.IsNullOrWhiteSpace(paragraph))
                     {
@@ -56,10 +50,7 @@
                             <i>(@freeTextCounter) @paragraph</i>
                         </p>
                     }
-
                 }
-
-
             }
 
             foreach (var agendaItem in sectionHeader.ReportAgendaItems.OrderBy(a => a.Position))
@@ -81,8 +72,7 @@
                 </h3>
                 if (!string.IsNullOrEmpty(agendaItem.FreeText))
                 {
-
-                    foreach (var paragraph in agendaItem.FreeText.Split(new string[] { "\n" }, StringSplitOptions.None))
+                    foreach (var paragraph in agendaItem.FreeText.Split(new[] { "\n" }, StringSplitOptions.None))
                     {
                         if (!string.IsNullOrWhiteSpace(paragraph))
                         {
@@ -91,9 +81,7 @@
                                 <i>(@freeTextCounter) @paragraph</i>
                             </p>
                         }
-
                     }
-
                 }
 
                 <h4>
@@ -135,9 +123,9 @@
                             }
                             @if (!string.IsNullOrEmpty(reference.FreeText))
                             {
-                                <br />
+                                <br/>
 
-                                foreach (var paragraph in reference.FreeText.Split(new string[] { "\n" }, StringSplitOptions.None))
+                                foreach (var paragraph in reference.FreeText.Split(new[] { "\n" }, StringSplitOptions.None))
                                 {
                                     if (!string.IsNullOrWhiteSpace(paragraph))
                                     {
@@ -146,9 +134,7 @@
                                             <i>(@freeTextCounter) @paragraph</i>
                                         </p>
                                     }
-
                                 }
-
                             }
                         </li>
                     }
@@ -193,9 +179,9 @@
                             }
                             @if (!string.IsNullOrEmpty(reportAction.FreeText))
                             {
-                                <br />
+                                <br/>
 
-                                foreach (var paragraph in reportAction.FreeText.Split(new string[] { "\n" }, StringSplitOptions.None))
+                                foreach (var paragraph in reportAction.FreeText.Split(new[] { "\n" }, StringSplitOptions.None))
                                 {
                                     if (!string.IsNullOrWhiteSpace(paragraph))
                                     {
@@ -204,9 +190,7 @@
                                             <i>(@freeTextCounter) @paragraph</i>
                                         </p>
                                     }
-
                                 }
-
                             }
                         </li>
                     }
@@ -245,7 +229,7 @@
                                 {
                                     <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
                                         <strong>
-                                            <a href="@Url.Action("Index", "ActionItemStatus", new {id = @Model.Meeting.Id})#@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
+                                            <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
                                                 New @Model.Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
                                             </a>
                                         </strong>
@@ -254,7 +238,7 @@
                                 else
                                 {
                                     <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
-                                        <a href="@Url.Action("Index", "ActionItemStatus", new {id = @Model.Meeting.Id})#@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
+                                        <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
                                             @Model.Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
                                         </a>
                                     </li>
@@ -270,7 +254,7 @@
 
 
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         var url = window.location.href;
         var hash = url.substring(url.indexOf("#") + 1);
         document.getElementById(hash).scrollIntoView(true);

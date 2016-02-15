@@ -28,7 +28,8 @@ namespace Nato.Cms.Domain.Repositories.Extensions
 
             if (originatorsChoice == null)
             {
-                throw new EntityNotFoundException("Originators Choice releasability could not be found in the repository.");
+                throw new EntityNotFoundException(
+                    "Originators Choice releasability could not be found in the repository.");
             }
 
             return originatorsChoice;

@@ -25,13 +25,18 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
             var mockGlobalPermissionRepository = MockGlobalPermissionRepository(new List<GlobalPermission>());
             var mockAccountPermissionRepository = MockAccountPermissionRepository(new List<AccountPermission>());
 
-            var permissionChecker = new PermissionChecker(mockGlobalPermissionRepository, mockAccountPermissionRepository);
+            var permissionChecker = new PermissionChecker(
+                mockGlobalPermissionRepository, 
+                mockAccountPermissionRepository);
             try
             {
                 permissionChecker.RequirePermission(testAccount, Permission.ChangeProposalPublishReject);
                 Assert.Fail("Permission exception not thrown.");
             }
-            catch (MissingPermissionException) { } //Expected exception
+            catch (MissingPermissionException)
+            {
+            }
+ // Expected exception
         }
 
         /// <summary>
@@ -44,13 +49,16 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
             const Permission TEST_PERMISSION = Permission.ChangeProposalSearch;
 
             var testAccount = new Account { Role = TEST_ROLE };
-            var mockGlobalPermissionRepository = MockGlobalPermissionRepository(new List<GlobalPermission>
-            {
-                new GlobalPermission(TEST_ROLE, TEST_PERMISSION)
-            });
+            var mockGlobalPermissionRepository = MockGlobalPermissionRepository(
+                new List<GlobalPermission>
+                {
+                    new GlobalPermission(TEST_ROLE, TEST_PERMISSION)
+                });
             var mockAccountPermissionRepository = MockAccountPermissionRepository(new List<AccountPermission>());
 
-            var permissionChecker = new PermissionChecker(mockGlobalPermissionRepository, mockAccountPermissionRepository);
+            var permissionChecker = new PermissionChecker(
+                mockGlobalPermissionRepository, 
+                mockAccountPermissionRepository);
             permissionChecker.RequirePermission(testAccount, TEST_PERMISSION);
         }
 
@@ -64,12 +72,15 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
 
             var testAccount = new Account();
             var mockGlobalPermissionRepository = MockGlobalPermissionRepository(new List<GlobalPermission>());
-            var mockAccountPermissionRepository = MockAccountPermissionRepository(new List<AccountPermission>
-            {
-                new AccountPermission(testAccount, TEST_PERMISSION)
-            });
+            var mockAccountPermissionRepository = MockAccountPermissionRepository(
+                new List<AccountPermission>
+                {
+                    new AccountPermission(testAccount, TEST_PERMISSION)
+                });
 
-            var permissionChecker = new PermissionChecker(mockGlobalPermissionRepository, mockAccountPermissionRepository);
+            var permissionChecker = new PermissionChecker(
+                mockGlobalPermissionRepository, 
+                mockAccountPermissionRepository);
             permissionChecker.RequirePermission(testAccount, TEST_PERMISSION);
         }
 
@@ -82,14 +93,17 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
             const Role TEST_ROLE = Role.NatoUser;
             const Permission TEST_PERMISSION = Permission.ChangeProposalSearch;
 
-            var mockGlobalPermissionRepository = MockGlobalPermissionRepository(new List<GlobalPermission>
-            {
-                new GlobalPermission(TEST_ROLE, TEST_PERMISSION)
-            });
+            var mockGlobalPermissionRepository = MockGlobalPermissionRepository(
+                new List<GlobalPermission>
+                {
+                    new GlobalPermission(TEST_ROLE, TEST_PERMISSION)
+                });
             var mockAccountPermissionRepository = MockAccountPermissionRepository(new List<AccountPermission>());
             var testAccount = new Account { Role = TEST_ROLE };
 
-            var permissionChecker = new PermissionChecker(mockGlobalPermissionRepository, mockAccountPermissionRepository);
+            var permissionChecker = new PermissionChecker(
+                mockGlobalPermissionRepository, 
+                mockAccountPermissionRepository);
 
             Assert.IsTrue(permissionChecker.HasPermission(testAccount, TEST_PERMISSION));
         }
@@ -104,8 +118,10 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
             var mockAccountPermissionRepository = MockAccountPermissionRepository(new List<AccountPermission>());
             var testAccount = new Account();
 
-            var permissionChecker = new PermissionChecker(mockGlobalPermissionRepository, mockAccountPermissionRepository);
-            
+            var permissionChecker = new PermissionChecker(
+                mockGlobalPermissionRepository, 
+                mockAccountPermissionRepository);
+
             Assert.IsFalse(permissionChecker.HasPermission(testAccount, Permission.ChangeProposalPublishReject));
         }
 
@@ -118,7 +134,8 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
             IEnumerable<GlobalPermission> samplePermissions)
         {
             return RepositoryMockingHelpers
-                .GetMockedRepositoryWithSamples<GenericRepository<GlobalPermission>, GlobalPermission>(samplePermissions).Object;
+                .GetMockedRepositoryWithSamples<GenericRepository<GlobalPermission>, GlobalPermission>(
+                    samplePermissions).Object;
         }
 
         /// <summary>
@@ -130,7 +147,8 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
             IEnumerable<AccountPermission> samplePermissions)
         {
             return RepositoryMockingHelpers
-                .GetMockedRepositoryWithSamples<GenericRepository<AccountPermission>, AccountPermission>(samplePermissions).Object;
+                .GetMockedRepositoryWithSamples<GenericRepository<AccountPermission>, AccountPermission>(
+                    samplePermissions).Object;
         }
     }
 }

@@ -6,7 +6,7 @@
 <h2>@ViewBag.Title</h2>
 @Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })
 <div class="row-fluid">
-    @Html.ActionLink("New...","New")
+    @Html.ActionLink("New...", "New")
     <table class="table table-hover table-middle sortable-table">
         <thead>
         <tr>
@@ -19,7 +19,7 @@
         @foreach (var item in Model)
         {
             <tr>
-                <td>@Html.ActionLink(item.Name,"Update",new{id=item.Id})</td>
+                <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
                 <td>@Html.DisplayFor(m => item.SeniorBodyName)</td>
                 <td class="text-right">@Html.ActionLink("Archive", "Archive", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })</td>
             </tr>

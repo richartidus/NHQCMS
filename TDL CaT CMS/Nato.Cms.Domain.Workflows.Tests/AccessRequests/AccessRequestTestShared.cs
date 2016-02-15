@@ -1,12 +1,8 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Linq.Expressions;
 using System.Net.Mail;
 using Moq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data;
-
 using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
@@ -17,7 +13,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
     /// <summary>
     /// Methods that are used throughout access request tests.
     /// </summary>
-    static class AccessRequestTestShared
+    internal static class AccessRequestTestShared
     {
         /// <summary>
         /// Gets a valid access request for use in testing.
@@ -27,23 +23,23 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var validRequest = new AccessRequest
             {
-                TitleId = GetSampleRankTitles()[0].Id,
-                LastName = "Newman",
-                FirstName = "Ben",
-                NationId = GetSampleNation().Id,
-                Status = User.Statuses.Industry,
-                Organisation = "borwell Ltd.",
-                Position = "Software Engineer",
-                AddressLine1 = "Unit 32",
-                AddressLine2 = "Malvern Hills Science Park",
-                City = "Malvern",
-                State = "Worcestershire",
-                ZipCode = "WR14 3SZ",
-                CountryId = GetSampleNation().Id,
-                UserType = Role.NatoUser,
-                GroupId = GetSampleGroups()[0].Id,
-                Email = "Ben.Newman@borwell.com",
-                Phone = "441684377980",
+                TitleId = GetSampleRankTitles()[0].Id, 
+                LastName = "Newman", 
+                FirstName = "Ben", 
+                NationId = GetSampleNation().Id, 
+                Status = User.Statuses.Industry, 
+                Organisation = "borwell Ltd.", 
+                Position = "Software Engineer", 
+                AddressLine1 = "Unit 32", 
+                AddressLine2 = "Malvern Hills Science Park", 
+                City = "Malvern", 
+                State = "Worcestershire", 
+                ZipCode = "WR14 3SZ", 
+                CountryId = GetSampleNation().Id, 
+                UserType = Role.NatoUser, 
+                GroupId = GetSampleGroups()[0].Id, 
+                Email = "Ben.Newman@borwell.com", 
+                Phone = "441684377980", 
                 Reason = "Sample reason."
             };
 
@@ -58,7 +54,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var groups = new List<Group>
             {
-                new CapabilityTeam(1, "Test Group 1"),
+                new CapabilityTeam(1, "Test Group 1"), 
                 new CapabilityTeam(2, "Test Group 2")
             };
 
@@ -75,17 +71,17 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             {
                 new User(1)
                 {
-                    Email = "SampleUser1@borwell.com",
+                    Email = "SampleUser1@borwell.com", 
                     Nationality = GetSampleNation()
-                },
+                }, 
                 new User(2)
                 {
-                    Email = "SampleUser2@borwell.com",
+                    Email = "SampleUser2@borwell.com", 
                     Nationality = GetSampleNation()
-                },
+                }, 
                 new User(3)
                 {
-                    Email = "SampleUser3@borwell.com",
+                    Email = "SampleUser3@borwell.com", 
                     Nationality = GetSampleNation()
                 }
             };
@@ -99,7 +95,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Mocked account repository with test data.</returns>
         public static Mock<GenericRepository<Account>> GetPreparedMockAccountRepository()
         {
-            var mockAccountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(GetSampleAccounts());
+            var mockAccountRepo =
+                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(
+                    GetSampleAccounts());
             return mockAccountRepo;
         }
 
@@ -113,32 +111,32 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             {
                 new Account(1)
                 {
-                    Role = Role.NatoHeadOfDelegation,
-                    Group = GetSampleGroups()[0],
-                    User = GetSampleUsers()[0],
-                    Status = Account.AccountStatus.Activated,
-                    RecieveEmailNotifications = true,
-                },
+                    Role = Role.NatoHeadOfDelegation, 
+                    Group = GetSampleGroups()[0], 
+                    User = GetSampleUsers()[0], 
+                    Status = Account.AccountStatus.Activated, 
+                    RecieveEmailNotifications = true, 
+                }, 
                 new Account(2)
                 {
-                    Role = Role.GroupManager,
-                    Group = GetSampleGroups()[0],
-                    User = GetSampleUsers()[1],
-                    Status = Account.AccountStatus.Activated,
-                    RecieveEmailNotifications = true,
-                },
+                    Role = Role.GroupManager, 
+                    Group = GetSampleGroups()[0], 
+                    User = GetSampleUsers()[1], 
+                    Status = Account.AccountStatus.Activated, 
+                    RecieveEmailNotifications = true, 
+                }, 
                 new Account(3)
                 {
-                    Role = Role.GroupManager,
-                    Group = GetSampleGroups()[1],
-                    User = GetSampleUsers()[2],
-                    Status = Account.AccountStatus.Activated,
-                    RecieveEmailNotifications = true,
+                    Role = Role.GroupManager, 
+                    Group = GetSampleGroups()[1], 
+                    User = GetSampleUsers()[2], 
+                    Status = Account.AccountStatus.Activated, 
+                    RecieveEmailNotifications = true, 
                 }
             };
 
             return accounts;
-        } 
+        }
 
         /// <summary>
         /// Gets a valid test Nation.
@@ -201,7 +199,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Mocked NatoRankTitle repository with test data.</returns>
         public static Mock<GenericRepository<NatoRankTitle>> GetPreparedMockNatoRankTitleRepository()
         {
-            var mockRankTitleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoRankTitle>, NatoRankTitle>(GetSampleRankTitles());
+            var mockRankTitleRepo =
+                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoRankTitle>, NatoRankTitle>
+                    (GetSampleRankTitles());
             return mockRankTitleRepo;
         }
 
@@ -211,7 +211,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Mocked Group repository with test data.</returns>
         public static Mock<GenericRepository<Group>> GetPreparedMockGroupRepository()
         {
-            var mockGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(GetSampleGroups());
+            var mockGroupRepo =
+                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                    GetSampleGroups());
             return mockGroupRepo;
         }
 
@@ -269,19 +271,20 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             const string NO_REPLY_ADDRESS = "cms-support@borwell.com";
 
             var mockMailHandler = new Mock<IMailHandler>();
-            
+
             mockMailHandler.Setup(handler => handler.NewMailMessageFromSystem(It.IsAny<string>(), It.IsAny<string>()))
-                .Returns((string primaryAddress, string additionalAddress) =>
-                {
-                    var mailMessage = new MailMessage(NO_REPLY_ADDRESS, primaryAddress);
-
-                    if (additionalAddress != null)
+                .Returns(
+                    (string primaryAddress, string additionalAddress) =>
                     {
-                        mailMessage.To.Add(additionalAddress);
-                    }
+                        var mailMessage = new MailMessage(NO_REPLY_ADDRESS, primaryAddress);
 
-                    return mailMessage;
-                });
+                        if (additionalAddress != null)
+                        {
+                            mailMessage.To.Add(additionalAddress);
+                        }
+
+                        return mailMessage;
+                    });
 
             return mockMailHandler;
         }

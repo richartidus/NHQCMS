@@ -1,20 +1,21 @@
 @model Nato.Cms.App.Web.Models.DgwmNewContributerViewModel
-@using (Html.BeginForm("", "", FormMethod.Post, new {@class="form-horizontal", @id = "addContributerForm" }))
+@using (Html.BeginForm(string.Empty, string.Empty, FormMethod.Post, new { @class = "form-horizontal", @id = "addContributerForm" }))
 {
     @Html.AntiForgeryToken()
 
     @Html.HiddenFor(model => model.WorkflowId)
     <div class="form-group">
-            @Html.LabelFor(model => model.Contributers, new { @class = "col-md-2 control-label" })
+        @Html.LabelFor(model => model.Contributers, new { @class = "col-md-2 control-label" })
         <div class="col-md-10">
             @Html.DropDownListFor(model => model.ContributerId, Model.Contributers, new { @class = "form-control" })
         </div>
     </div>
-    <div class="form-group" style="margin-bottom:-15px;">
+    <div class="form-group" style="margin-bottom: -15px;">
         <div class="col-md-12">
             <div class="alert alert-info">
-                <strong><span class="glyphicon glyphicon-exclamation-sign"></span></strong> Added contributers will appear below the current reviewer.
-</div>
+                <strong>
+                    <span class="glyphicon glyphicon-exclamation-sign"></span></strong> Added contributers will appear below the current reviewer.
+            </div>
         </div>
     </div>
 }

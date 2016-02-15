@@ -2,26 +2,23 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
+using CsvHelper;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.NTDLIP.Models;
-using Nato.Cms.App.Web.Services;
-using Nato.Cms.Data;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.NTDLIP;
 using Nato.Cms.Common.Logging;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
-using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.App.Web.Models;
-using System.Web.SessionState;
-using CsvHelper;
+using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
@@ -32,9 +29,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
     [RequireTdlCatPermission(Permission.NtdlipViewExport)]
     public class PlatformController : CmsController
     {
-        public PlatformController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService) { }
-
+        public PlatformController(
+            ILogger logger, 
+            UnitOfWork unitOfWork, 
+            IMembershipService membershipService, 
+            IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+        }
 
         /// <summary>
         /// Index action for the controller
@@ -44,7 +46,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [TdlCatGroupSideBar]
         public ActionResult Index()
         {
-
             MainViewModel model = CreateMainViewModel();
 
             var platforms = GetRepository<Platform>().Get();
@@ -53,28 +54,27 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return View("../../NTDLIP/Views/Platform/Index", model);
         }
 
-
-
         /// <summary>
         /// Converts list of platform domain models into view models for the index view
         /// </summary>
         /// <param name="platforms"></param>
         /// <returns></returns>
-        private List<PlatformDisplayTableViewModel> ConvertDomainModelsToIndexViewModels(IEnumerable<Platform> platforms)
+        private List<PlatformDisplayTableViewModel> ConvertDomainModelsToIndexViewModels(
+            IEnumerable<Platform> platforms)
         {
-            return platforms.Select(p =>
-                new PlatformDisplayTableViewModel
-                {
-                    PlatformId = p.Id,
-                    Nation = GetNationName(p),
-                    Platform = p.Name,
-                    Service = p.Service != null ? p.Service.Name : "",
-                    Version = p.Version ?? "",
-                    Role = p.Role != null ? p.Role.Name : "",
-                    RetirementYear = p.RetirementDate.HasValue ? p.RetirementDate.Value.ToString("yyyy") : ""
-                }).OrderBy(p => p.Nation).ToList();
+            return platforms.Select(
+                p =>
+                    new PlatformDisplayTableViewModel
+                    {
+                        PlatformId = p.Id, 
+                        Nation = GetNationName(p), 
+                        Platform = p.Name, 
+                        Service = p.Service != null ? p.Service.Name : string.Empty, 
+                        Version = p.Version ?? string.Empty, 
+                        Role = p.Role != null ? p.Role.Name : string.Empty, 
+                        RetirementYear = p.RetirementDate.HasValue ? p.RetirementDate.Value.ToString("yyyy") : string.Empty
+                    }).OrderBy(p => p.Nation).ToList();
         }
-
 
         private string GetNationName(Platform platform)
         {
@@ -111,22 +111,26 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 if (ModelState.IsValid)
                 {
                     UpdatePlatform(model);
-                    model.Message = new ProcessViewModelMessage(MessageType.Success, "Platform and Data Link Implementations saved successfully.");
+                    model.Message = new ProcessViewModelMessage(
+                        MessageType.Success, 
+                        "Platform and Data Link Implementations saved successfully.");
                     ModelState.Clear();
                 }
             }
             catch (Exception ex)
             {
                 var errorReference = Logger.LogUnhandledException(ex);
-                model.Message = new ProcessViewModelMessage(MessageType.Error,
-                    string.Format("Plaform could not be saved. Please contact your system administrator. Error reference: - {0}", errorReference));
+                model.Message = new ProcessViewModelMessage(
+                    MessageType.Error, 
+                    string.Format(
+                        "Plaform could not be saved. Please contact your system administrator. Error reference: - {0}", 
+                        errorReference));
             }
 
             model = AppendModelLists(model);
             TempData["Message"] = model.Message;
 
             return PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model);
-
         }
 
         /// <summary>
@@ -202,10 +206,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var dataLink = GetRepository<DataLink>().Get(model.DataLinkID);
             var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityID);
             var newDataLinkImplementation = new DataLinkImplementationDetail(platform, dataLink, priority)
-                {
-                    StartDate = new DateTime(model.StartDate, 1, 1),
-                    EndDate = new DateTime(model.EndDate, 1, 1)
-                };
+            {
+                StartDate = new DateTime(model.StartDate, 1, 1), 
+                EndDate = new DateTime(model.EndDate, 1, 1)
+            };
             repo.Save(newDataLinkImplementation);
         }
 
@@ -215,18 +219,20 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">Model to update data link implementations for</param>
         private void UpdateExistingDataLinkImplementations(PlatformDetailsViewModel model)
         {
-            var dataLinkImplementationsForPlatform = GetRepository<DataLinkImplementationDetail>().Get(m => m.PlatformId == model.ID);
+            var dataLinkImplementationsForPlatform =
+                GetRepository<DataLinkImplementationDetail>().Get(m => m.PlatformId == model.ID);
             foreach (var implementation in dataLinkImplementationsForPlatform)
             {
-                if (model.DataLinks != null && model.DataLinks.Where(dl => dl.ImplementationDetail.Id == implementation.Id).Count() > 0)
+                if (model.DataLinks != null &&
+                    model.DataLinks.Where(dl => dl.ImplementationDetail.Id == implementation.Id).Count() > 0)
                 {
-                    var viewModel = model.DataLinks.Where(m => m.ImplementationDetail.Id == implementation.Id).FirstOrDefault();
+                    var viewModel =
+                        model.DataLinks.Where(m => m.ImplementationDetail.Id == implementation.Id).FirstOrDefault();
                     if (viewModel != null)
                     {
                         UpdateDataLinkImplementation(implementation, viewModel.ImplementationDetail);
                     }
                 }
-
                 else
                 {
                     DeleteDataLinkImplementation(implementation);
@@ -249,7 +255,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="detail">Data link implementation to update within the database</param>
         /// <param name="viewModel">View Model to update data link implementation for</param>
-        private void UpdateDataLinkImplementation(DataLinkImplementationDetail detail, DataLinkImplementationViewModel viewModel)
+        private void UpdateDataLinkImplementation(
+            DataLinkImplementationDetail detail, 
+            DataLinkImplementationViewModel viewModel)
         {
             var repo = GetRepository<DataLinkImplementationDetail>();
             detail.PriorityId = viewModel.PriorityID;
@@ -292,21 +300,27 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 if (UserIsOfPlatformNation(model.ID))
                 {
                     platformRepo.Delete(model.ID);
-                    TempData["Message"] = new ProcessViewModelMessage(MessageType.Success, "Platform deleted successfully.");
+                    TempData["Message"] = new ProcessViewModelMessage(
+                        MessageType.Success, 
+                        "Platform deleted successfully.");
                 }
                 else
                 {
-                    TempData["Message"] = new ProcessViewModelMessage(MessageType.Error, "Access Denied - Cannot delete platform.");
+                    TempData["Message"] = new ProcessViewModelMessage(
+                        MessageType.Error, 
+                        "Access Denied - Cannot delete platform.");
                 }
             }
             catch (Exception ex)
             {
                 var errorReference = Logger.LogUnhandledException(ex);
-                TempData["Message"] = new ProcessViewModelMessage(MessageType.Error,
-                    string.Format("Error deleting platform. Please contact your administrator. Error Reference", errorReference));
+                TempData["Message"] = new ProcessViewModelMessage(
+                    MessageType.Error, 
+                    string.Format(
+                        "Error deleting platform. Please contact your administrator. Error Reference", 
+                        errorReference));
             }
         }
-
 
         /// <summary>
         /// Return a view for adding a data link to the Platform model
@@ -329,16 +343,19 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 if (ModelState.IsValid)
                 {
                     AddNewDataLinkToViewModel(model, dataLinkViewModel);
-                    model.Message = new ProcessViewModelMessage(MessageType.Success,
-                      "Temporary Data Link Implementation Addition successful. Please save the platform to confirm.");
+                    model.Message = new ProcessViewModelMessage(
+                        MessageType.Success, 
+                        "Temporary Data Link Implementation Addition successful. Please save the platform to confirm.");
                     ModelState.Clear();
                 }
             }
             catch (Exception ex)
             {
                 var reference = Logger.LogUnhandledException(ex);
-                model.Message = new ProcessViewModelMessage(MessageType.Error,
-                  "Error adding Data Link Implementation. Please contact your system administrator. Error Reference " + reference);
+                model.Message = new ProcessViewModelMessage(
+                    MessageType.Error, 
+                    "Error adding Data Link Implementation. Please contact your system administrator. Error Reference " +
+                    reference);
             }
 
             model = AppendModelLists(model);
@@ -346,7 +363,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             partialView = ReturnPartialForEditingOrCreation(model);
             return partialView;
         }
-
 
         /// <summary>
         /// Add a list of errors to the model state
@@ -377,6 +393,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             {
                 partialView = PartialView("~/NTDLIP/Views/Platform/_EditDataLinks.cshtml", model);
             }
+
             return partialView;
         }
 
@@ -415,16 +432,20 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             Guid.TryParse(dataLinkToRemove, out referenceId);
             if (referenceId != default(Guid))
             {
-                model.DataLinks = model.DataLinks.Where(link => link.ImplementationDetail.Reference != referenceId).ToList();
-                if (model.ID != 0) ///If it's not a new model
+                model.DataLinks =
+                    model.DataLinks.Where(link => link.ImplementationDetail.Reference != referenceId).ToList();
+                if (model.ID != 0)
                 {
-                    model.Message = new ProcessViewModelMessage(MessageType.Success,
+                    // If it's not a new model
+                    model.Message = new ProcessViewModelMessage(
+                        MessageType.Success, 
                         "Temporary Data Link Implementation Deletion successful. Please save the platform to confirm deletion.");
                 }
             }
             else
             {
-                model.Message = new ProcessViewModelMessage(MessageType.Error,
+                model.Message = new ProcessViewModelMessage(
+                    MessageType.Error, 
                     "Temporary Data Link Implementation Deletion failed. The referenced Data Link Implementation does not exist.");
             }
 
@@ -448,7 +469,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var user = GetCurrentUser();
             var nation = user.CmsUser.GetParticipatingEntity();
 
-            if(DocumentOwnerIsNtdlipNATO(nation))
+            if (DocumentOwnerIsNtdlipNATO(nation))
             {
                 viewModel.Nation = "NATO";
             }
@@ -456,12 +477,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             {
                 viewModel.Nation = nation.Name;
             }
+
             viewModel.NationID = nation.Id;
             viewModel.DataLinks = new List<DataLinkViewModel>();
             return View("../../NTDLIP/Views/Platform/Add", viewModel);
-
         }
-
 
         /// <summary>
         /// Save the model when creating a new platform
@@ -488,9 +508,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 model = AppendModelLists(model);
                 returnView = View("../../NTDLIP/Views/Platform/Add", model);
             }
+
             return returnView;
         }
-
 
         /// <summary>
         /// Append Select Lists to the view model, for use in the view
@@ -528,7 +548,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             try
             {
-                var link = model.DataLinks.Where(m => m.ImplementationDetail.Reference.ToString() == linkId).FirstOrDefault();
+                var link =
+                    model.DataLinks.Where(m => m.ImplementationDetail.Reference.ToString() == linkId).FirstOrDefault();
                 var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityId);
                 if (link != null)
                 {
@@ -539,21 +560,27 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                         model.DataLinks.Find(m => m == link).ImplementationDetail.EndDate = model.EndYear;
                         model.DataLinks.Find(m => m == link).ImplementationDetail.PriorityID = model.PriorityId;
                         model.DataLinks.Find(m => m == link).ImplementationDetail.Priority = priority.Name;
-                        model.Message = new ProcessViewModelMessage(MessageType.Success, "Saved Data Link Implementation. Please save the platform to confirm these changes.");
+                        model.Message = new ProcessViewModelMessage(
+                            MessageType.Success, 
+                            "Saved Data Link Implementation. Please save the platform to confirm these changes.");
                         ModelState.Clear();
                     }
                 }
                 else
                 {
-                    model.Message = new ProcessViewModelMessage(MessageType.Error,
-                      "Error saving Data Link Implementation - Data Link Reference does not exist.");
+                    model.Message = new ProcessViewModelMessage(
+                        MessageType.Error, 
+                        "Error saving Data Link Implementation - Data Link Reference does not exist.");
                 }
             }
             catch (Exception ex)
             {
                 var errorReference = Logger.LogUnhandledException(ex);
-                model.Message = new ProcessViewModelMessage(MessageType.Error,
-                    string.Format("Error saving Data Link Implementation. Please contact your system administrator. Error Reference - {0}", errorReference));
+                model.Message = new ProcessViewModelMessage(
+                    MessageType.Error, 
+                    string.Format(
+                        "Error saving Data Link Implementation. Please contact your system administrator. Error Reference - {0}", 
+                        errorReference));
             }
 
             model = AppendModelLists(model);
@@ -574,10 +601,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             ActionResult result;
             if (PlatformExists(platformId))
             {
-
                 PlatformDetailsViewModel model = GetDetailsViewModel(platformId);
 
-                if (UserIsOfPlatformNation(model.ID) && CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipListManagement))
+                if (UserIsOfPlatformNation(model.ID) &&
+                    CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipListManagement))
                 {
                     result = PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model);
                 }
@@ -590,9 +617,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             {
                 result = HttpNotFound();
             }
+
             ModelState.Clear();
             return result;
-
         }
 
         /// <summary>
@@ -601,7 +628,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="platformId">Platform Id, linking to a platform.</param>
         /// <returns>Boolean value as to whether the System User is a Head of Delegate for the provided platform</returns>
-
         private bool UserIsOfPlatformNation(int platformId)
         {
             var platformRepo = GetRepository<Platform>();
@@ -609,7 +635,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var platformNation = GetPlatformOwner(platform);
 
             return IsOfNationality(GetCurrentUser().CmsUser, platformNation);
-
         }
 
         /// <summary>
@@ -713,7 +738,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var filedata = GetPlatformCsvByteData(platforms);
             AppendContentDispositionToHttpResponse();
             const string contentType = "text/csv";
-            return File(filedata, contentType); ;
+            return File(filedata, contentType);
+            
         }
 
         /// <summary>
@@ -751,25 +777,27 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     {
                         var datalinkCsv = new
                         {
-                            PlatformNumber = index,
-                            Nation = platform.Owner.Name,
-                            Service = platform.Service.Name,
-                            Platform = platform.Name,
-                            Version = platform.Version,
+                            PlatformNumber = index, 
+                            Nation = platform.Owner.Name, 
+                            Service = platform.Service.Name, 
+                            Platform = platform.Name, 
+                            Version = platform.Version, 
                             RetirementYear =
-                                platform.RetirementDate != null ? platform.RetirementDate.Value.Year.ToString() : "",
-                            SourceReleaseYear = platform.SourceReleaseDate.Year,
-                            Comment = platform.Comment,
-                            DataLink = dataLinkImplementationDetail.DataLink.Name,
-                            Priority = dataLinkImplementationDetail.DataLinkImplementationPriority.Name,
-                            StartYear = dataLinkImplementationDetail.StartDate.Year,
-                            EndYear = dataLinkImplementationDetail.EndDate.Year,
+                                platform.RetirementDate != null ? platform.RetirementDate.Value.Year.ToString() : string.Empty, 
+                            SourceReleaseYear = platform.SourceReleaseDate.Year, 
+                            Comment = platform.Comment, 
+                            DataLink = dataLinkImplementationDetail.DataLink.Name, 
+                            Priority = dataLinkImplementationDetail.DataLinkImplementationPriority.Name, 
+                            StartYear = dataLinkImplementationDetail.StartDate.Year, 
+                            EndYear = dataLinkImplementationDetail.EndDate.Year, 
                         };
 
                         requiredPlatformData.Add(datalinkCsv);
                     }
+
                     index++;
                 }
+
                 csv.WriteRecords(requiredPlatformData);
             }
         }
@@ -784,13 +812,12 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             var contentDisposition = new System.Net.Mime.ContentDisposition
             {
-                FileName = filename,
-                Inline = true,
+                FileName = filename, 
+                Inline = true, 
             };
 
             Response.AppendHeader("Content-Disposition", contentDisposition.ToString());
         }
-
 
         /// <summary>
         /// Creates the main model used in the view model
@@ -812,8 +839,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             AddSelectListDataToSearchModel(searchBarModel);
             MainViewModel mainModel = new MainViewModel()
             {
-                SearchModel = searchBarModel,
-                CanManageLists = CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipListManagement)
+                SearchModel = searchBarModel, 
+                CanManageLists =
+                    CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipListManagement)
             };
             return mainModel;
         }
@@ -843,23 +871,22 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>new PlatformDetails Model</returns>
         private PlatformDetailsViewModel GetDetailsViewModel(int platformID)
         {
-
             var platform = GetRepository<Platform>().Get(platformID);
 
             var model = new PlatformDetailsViewModel()
             {
-                ID = platform.Id,
-                Name = platform.Name,
-                NationID = platform.Owner.Id,
-                Nation = GetNationName(platform),
-                Version = platform.Version,
-                Service = platform.Service.Name,
-                ServiceID = platform.ServiceId,
-                RoleID = platform.Role == null ? 0 : platform.Role.Id,
-                RoleName = platform.Role == null ? "" : platform.Role.Name,
-                DataLinks = CreateDataLinkModels(platform.DataLinks),
-                Comment = platform.Comment,
-                RetirementYear = (platform.RetirementDate == null) ? default(int) : platform.RetirementDate.Value.Year,
+                ID = platform.Id, 
+                Name = platform.Name, 
+                NationID = platform.Owner.Id, 
+                Nation = GetNationName(platform), 
+                Version = platform.Version, 
+                Service = platform.Service.Name, 
+                ServiceID = platform.ServiceId, 
+                RoleID = platform.Role == null ? 0 : platform.Role.Id, 
+                RoleName = platform.Role == null ? string.Empty : platform.Role.Name, 
+                DataLinks = CreateDataLinkModels(platform.DataLinks), 
+                Comment = platform.Comment, 
+                RetirementYear = (platform.RetirementDate == null) ? default(int) : platform.RetirementDate.Value.Year, 
                 SourceReleaseDate = platform.SourceReleaseDate.Year
             };
 
@@ -867,8 +894,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             return model;
         }
-
-
 
         /// <summary>
         /// Return JSON object of a Data Link object
@@ -884,15 +909,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             Guid.TryParse(dataLinkRef, out reference);
             var dataLink = model.DataLinks.Where(dl => dl.ImplementationDetail.Reference == reference).First();
             ModelState.Clear();
-            return Json(new
-            {
-                ID = dataLink.DataLinkID,
-                Name = dataLink.DataLinkName,
-                Priority = dataLink.ImplementationDetail.PriorityID,
-                StartYear = dataLink.ImplementationDetail.StartDate.ToString(),
-                EndYear = dataLink.ImplementationDetail.EndDate.ToString(),
-            }, JsonRequestBehavior.AllowGet);
-
+            return Json(
+                new
+                {
+                    ID = dataLink.DataLinkID, 
+                    Name = dataLink.DataLinkName, 
+                    Priority = dataLink.ImplementationDetail.PriorityID, 
+                    StartYear = dataLink.ImplementationDetail.StartDate.ToString(), 
+                    EndYear = dataLink.ImplementationDetail.EndDate.ToString(), 
+                }, 
+                JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
@@ -908,15 +934,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var platform = GetRepository<Platform>().Get(platformId);
             var dataLink = platform.DataLinks.Where(dl => dl.DataLinkId == dataLinkId).First();
             ModelState.Clear();
-            return Json(new
-            {
-                ID = dataLink.Id,
-                Name = dataLink.DataLink.Name,
-                Priority = dataLink.DataLinkImplementationPriority.Name,
-                StartYear = dataLink.StartDate.Year.ToString(),
-                EndYear = dataLink.EndDate.Year.ToString(),
-            }, JsonRequestBehavior.AllowGet);
-
+            return Json(
+                new
+                {
+                    ID = dataLink.Id, 
+                    Name = dataLink.DataLink.Name, 
+                    Priority = dataLink.DataLinkImplementationPriority.Name, 
+                    StartYear = dataLink.StartDate.Year.ToString(), 
+                    EndYear = dataLink.EndDate.Year.ToString(), 
+                }, 
+                JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
@@ -924,28 +951,30 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="dataLinkImplementations">Data links to implement into models</param>
         /// <returns></returns>
-        private List<DataLinkViewModel> CreateDataLinkModels(ICollection<DataLinkImplementationDetail> dataLinkImplementations)
+        private List<DataLinkViewModel> CreateDataLinkModels(
+            ICollection<DataLinkImplementationDetail> dataLinkImplementations)
         {
             var dataLinks = GetRepository<DataLink>().Get();
             var priorities = GetRepository<DataLinkImplementationPriority>().Get();
             List<DataLinkViewModel> dataLinkModels = new List<DataLinkViewModel>();
             foreach (var implementation in dataLinkImplementations)
             {
-                dataLinkModels.Add(new DataLinkViewModel()
+                dataLinkModels.Add(
+                    new DataLinkViewModel()
                     {
-                        DataLinkID = implementation.DataLinkId,
-                        PlatformId = dataLinkImplementations.First().PlatformId,
-                        DataLinkName = implementation.DataLink.Name,
+                        DataLinkID = implementation.DataLinkId, 
+                        PlatformId = dataLinkImplementations.First().PlatformId, 
+                        DataLinkName = implementation.DataLink.Name, 
                         ImplementationDetail = new DataLinkImplementationViewModel()
                         {
-                            Priority = implementation.DataLinkImplementationPriority.Name,
-                            EndDate = implementation.EndDate.Year,
-                            StartDate = implementation.StartDate.Year,
-                            PlatformID = implementation.PlatformId,
-                            DataLinkID = implementation.DataLinkId,
-                            PriorityID = implementation.PriorityId,
-                            Priorities = new SelectList(priorities, "Id", "Name"),
-                            Reference = Guid.NewGuid(),
+                            Priority = implementation.DataLinkImplementationPriority.Name, 
+                            EndDate = implementation.EndDate.Year, 
+                            StartDate = implementation.StartDate.Year, 
+                            PlatformID = implementation.PlatformId, 
+                            DataLinkID = implementation.DataLinkId, 
+                            PriorityID = implementation.PriorityId, 
+                            Priorities = new SelectList(priorities, "Id", "Name"), 
+                            Reference = Guid.NewGuid(), 
                             Id = implementation.Id
                         }
                     });
@@ -953,7 +982,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             return dataLinkModels;
         }
-
 
         /// <summary>
         /// filter the platforms by filter parameters provided by the ViewModel
@@ -975,6 +1003,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             {
                 platforms = GetRepository<Platform>().Get(searchCriteria.Predicate);
             }
+
             return platforms;
         }
 
@@ -985,15 +1014,17 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="builder">The builder being used to construct the query.</param>
         private void AddNationCriteria(int nationId, SpecificationBuilder<Platform> builder)
         {
-            if (nationId == 0) //If the user has selected NATO
+            if (nationId == 0)
             {
+                // If the user has selected NATO
                 var repo = GetRepository<DocumentOwner>();
                 var dataLinkSupportStaff = repo.GetDataLinkSupportStaffOwner();
                 var actOwner = repo.GetACTStaffOwner();
                 var acoOwner = repo.GetACOStaffOwner();
-                builder.AddAnd(m => m.Owner.Id == dataLinkSupportStaff.Id ||
-                    m.Owner.Id == acoOwner.Id ||
-                    m.Owner.Id == actOwner.Id);
+                builder.AddAnd(
+                    m => m.Owner.Id == dataLinkSupportStaff.Id ||
+                         m.Owner.Id == acoOwner.Id ||
+                         m.Owner.Id == actOwner.Id);
             }
             else
             {
@@ -1008,24 +1039,26 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             {
                 AddNationCriteria(model.NationId.Value, searchCriteriaBuilder);
             }
+
             if (model.SearchText != null)
             {
-                //TODO determine why the embedded specification predicates do not work with EF. 
+                // TODO determine why the embedded specification predicates do not work with EF. 
                 var searchTextLowered = model.SearchText.ToLower();
 
-                searchCriteriaBuilder.AddAnd(p =>
-                    p.Role.Name.ToLower().Contains(searchTextLowered) ||
-                    p.Version.ToLower().Contains(searchTextLowered) ||
-                    p.Name.ToLower().Contains(searchTextLowered) ||
-                    p.Comment.ToLower().Contains(searchTextLowered)
-
+                searchCriteriaBuilder.AddAnd(
+                    p =>
+                        p.Role.Name.ToLower().Contains(searchTextLowered) ||
+                        p.Version.ToLower().Contains(searchTextLowered) ||
+                        p.Name.ToLower().Contains(searchTextLowered) ||
+                        p.Comment.ToLower().Contains(searchTextLowered)
                     );
             }
+
             if (model.DataLinkServiceFrom != null)
             {
                 var dataLinkServiceFrom = new DateTime(model.DataLinkServiceFrom.Value, 1, 1);
 
-                //TODO Research need for this embedded IF.  Currently required as otherwise search returns platforms because other Data Links they implement
+                // TODO Research need for this embedded IF.  Currently required as otherwise search returns platforms because other Data Links they implement
                 if (model.DataLinkId == null)
                 {
                     searchCriteriaBuilder.AddAnd(
@@ -1034,14 +1067,19 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 else
                 {
                     searchCriteriaBuilder.AddAnd(
-                        p => p.DataLinks.Count(implementation => implementation.StartDate >= dataLinkServiceFrom && implementation.DataLink.Id == model.DataLinkId) > 0);
+                        p =>
+                            p.DataLinks.Count(
+                                implementation =>
+                                    implementation.StartDate >= dataLinkServiceFrom &&
+                                    implementation.DataLink.Id == model.DataLinkId) > 0);
                 }
             }
+
             if (model.DataLinkServiceTo != null)
             {
                 var dataLinkServiceTo = new DateTime(model.DataLinkServiceTo.Value, 1, 1);
 
-                //TODO Research need for this embedded IF.  Currently required as otherwise search returns platforms because other Data Links they implement
+                // TODO Research need for this embedded IF.  Currently required as otherwise search returns platforms because other Data Links they implement
                 if (model.DataLinkId == null)
                 {
                     searchCriteriaBuilder.AddAnd(
@@ -1050,20 +1088,28 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 else
                 {
                     searchCriteriaBuilder.AddAnd(
-                        p => p.DataLinks.Count(implementation => implementation.EndDate <= dataLinkServiceTo && implementation.DataLink.Id == model.DataLinkId) > 0);
+                        p =>
+                            p.DataLinks.Count(
+                                implementation =>
+                                    implementation.EndDate <= dataLinkServiceTo &&
+                                    implementation.DataLink.Id == model.DataLinkId) > 0);
                 }
             }
+
             if (model.SourceReleaseFrom != null)
             {
                 searchCriteriaBuilder.AddAnd(p => p.SourceReleaseDate >= model.SourceReleaseFrom);
             }
+
             if (model.SourceReleaseTo != null)
             {
                 searchCriteriaBuilder.AddAnd(p => p.SourceReleaseDate <= model.SourceReleaseTo);
             }
+
             if (model.DataLinkId != null)
             {
-                searchCriteriaBuilder.AddAnd(p => p.DataLinks.Count(implementation => implementation.DataLink.Id == model.DataLinkId) > 0);
+                searchCriteriaBuilder.AddAnd(
+                    p => p.DataLinks.Count(implementation => implementation.DataLink.Id == model.DataLinkId) > 0);
             }
 
             return searchCriteriaBuilder.ToSpecification();
@@ -1075,17 +1121,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="searchModel">Model to populate</param>
         private void AddSelectListDataToSearchModel(SearchBarViewModel searchModel)
         {
-
             var nations = GetRepository<Nation>().Get();
             var selectListItems = new List<SelectListItem>();
             foreach (var nation in nations)
             {
                 selectListItems.Add(new SelectListItem() { Text = nation.Name, Value = nation.Id.ToString() });
             }
+
             var selectListItem = new SelectListItem() { Value = "0", Text = "NATO" };
             selectListItems.Add(selectListItem);
             searchModel.Nations = new SelectList(selectListItems.OrderBy(n => n.Text), "Value", "Text");
-
 
             var datalinks = GetRepository<DataLink>().Get().OrderBy(dl => dl.Name);
             searchModel.DataLinks = new SelectList(datalinks, "Id", "Name");
@@ -1093,7 +1138,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
         private Platform ConvertToDomainModel(PlatformDetailsViewModel model)
         {
-
             var role = GetRepository<PlatformRole>().Get(model.RoleID);
             var documentOwner = GetRepository<DocumentOwner>().Get(model.NationID);
             var service = GetRepository<Service>().Get(model.ServiceID);
@@ -1124,10 +1168,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             }
 
             return domainModel;
-
-
         }
-
 
         /// <summary>
         /// Convert a domain data link to a view model
@@ -1141,28 +1182,31 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var priorities = priorityRepo.Get();
             var viewModel = new DataLinkViewModel()
             {
-                DataLinkID = dataLink.Id,
-                DataLinkName = dataLink.Name,
+                DataLinkID = dataLink.Id, 
+                DataLinkName = dataLink.Name, 
             };
             return viewModel;
         }
 
-        private DataLinkImplementationViewModel NewDataLinkImplementationViewModel(int platformId, int startDate, int endDate, DataLinkImplementationPriority priority)
+        private DataLinkImplementationViewModel NewDataLinkImplementationViewModel(
+            int platformId, 
+            int startDate, 
+            int endDate, 
+            DataLinkImplementationPriority priority)
         {
             var model = new DataLinkImplementationViewModel()
-                {
-                    PlatformID = platformId,
-                    StartDate = startDate,
-                    EndDate = endDate,
-                    Id = 0,
-                    Reference = Guid.NewGuid(),
-                    PriorityID = priority.Id,
-                    Priority = priority.Name
-                };
+            {
+                PlatformID = platformId, 
+                StartDate = startDate, 
+                EndDate = endDate, 
+                Id = 0, 
+                Reference = Guid.NewGuid(), 
+                PriorityID = priority.Id, 
+                Priority = priority.Name
+            };
 
             return model;
         }
-
 
         /// <summary>
         /// Converts the data link implementation to a domain model.
@@ -1170,13 +1214,15 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">Data Link Implementation View Model to convert to a Domain model</param>
         /// <parm name="platform">Platform that the implementation detail will be for</parm>
         /// <returns>Domain model of the Data Link Implementation</returns>
-        private DataLinkImplementationDetail ConvertDataLinkImplementationToDomain(DataLinkImplementationViewModel model, Platform platform)
+        private DataLinkImplementationDetail ConvertDataLinkImplementationToDomain(
+            DataLinkImplementationViewModel model, 
+            Platform platform)
         {
             var dataLink = GetRepository<DataLink>().Get(model.DataLinkID);
             var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityID);
             var domainModel = new DataLinkImplementationDetail(platform, dataLink, priority, model.Id)
             {
-                EndDate = new DateTime(model.EndDate, 1, 1),
+                EndDate = new DateTime(model.EndDate, 1, 1), 
                 StartDate = new DateTime(model.StartDate, 1, 1)
             };
 

@@ -84,7 +84,7 @@
 
             <div class="form-group">
                 <div class="col-md-offset-2 col-md-10">
-                    <input type="submit" value="Update" class="btn btn-primary" />
+                    <input type="submit" value="Update" class="btn btn-primary"/>
                 </div>
             </div>
         </div>
@@ -106,7 +106,7 @@
 @Scripts.Render("~/bundles/jqueryval")
 
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         CheckIfMeetingCanBeOpened();
 
         /// <summary>Initialise the page once the DOM is ready.</summary>
@@ -116,7 +116,7 @@
         // Fixes datepicker validation for Google Chrome.
         $(".datepicker").datepicker({ dateFormat: 'dd/mm/yy' });
 
-        jQuery.validator.methods.date = function (value, element) {
+        jQuery.validator.methods.date = function(value, element) {
             var isChrome = /Chrome/.test(navigator.userAgent) && /Google Inc/.test(navigator.vendor);
             if (isChrome) {
                 var d = new Date();
@@ -128,11 +128,11 @@
     });
 
     var postData = {
-        id : '@Model.Id'
+        id: '@Model.Id'
     };
 
     function CheckIfMeetingCanBeOpened() {
-        $.getJSON('@Url.Action("CheckIfMeetingCanBeOpened", "Meeting")', postData, function (response) {
+        $.getJSON('@Url.Action("CheckIfMeetingCanBeOpened", "Meeting")', postData, function(response) {
             if (response.OpenMeeting) {
                 $('#openMeeting').show();
             };

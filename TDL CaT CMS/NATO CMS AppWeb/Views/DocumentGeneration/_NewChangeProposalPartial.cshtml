@@ -5,526 +5,526 @@
 
 <div id="createDocument">
 
-    @using (Ajax.BeginForm("NewChangeProposal", "DocumentGeneration", new AjaxOptions() { OnBegin = "disableButton", UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }, new { @class = "form-horizontal" }))
-    {
-        @Html.ValidationSummary(true, "Unable to create new change proposal.", new { @class = "alert alert-danger" }, "strong")
+@using (Ajax.BeginForm("NewChangeProposal", "DocumentGeneration", new AjaxOptions() { OnBegin = "disableButton", UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }, new { @class = "form-horizontal" }))
+{
+    @Html.ValidationSummary(true, "Unable to create new change proposal.", new { @class = "alert alert-danger" }, "strong")
 
-        @Html.AntiForgeryToken()
-        @Html.HiddenFor(model => model.GroupId)
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.GroupId)
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.Type, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
-                @Html.EnumDropDownListFor(model => model.Type, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.Type)
-            </div>
+    <div class="form-group">
+        @Html.LabelFor(model => model.Type, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
+            @Html.EnumDropDownListFor(model => model.Type, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Type)
         </div>
+    </div>
 
-        <div class="form-group hide">
-            @Html.LabelFor(model => model.ExistingMultiLink, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
-                @Html.EnumDropDownListFor(model => model.ExistingMultiLink, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.ExistingMultiLink)
-            </div>
+    <div class="form-group hide">
+        @Html.LabelFor(model => model.ExistingMultiLink, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
+            @Html.EnumDropDownListFor(model => model.ExistingMultiLink, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ExistingMultiLink)
         </div>
+    </div>
 
-        <div class="form-group hide">
-            @Html.LabelFor(model => model.ExistingMultilinkId, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
-                @Html.DropDownListFor(model => model.ExistingMultilinkId, Model.ExistingMultiLinkNumbers, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.ExistingMultilinkId)
-            </div>
+    <div class="form-group hide">
+        @Html.LabelFor(model => model.ExistingMultilinkId, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
+            @Html.DropDownListFor(model => model.ExistingMultilinkId, Model.ExistingMultiLinkNumbers, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ExistingMultilinkId)
         </div>
+    </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.Title, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
-                @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.Title)
-            </div>
+    <div class="form-group">
+        @Html.LabelFor(model => model.Title, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
+            @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Title)
         </div>
+    </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.ConfigurationItemId, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
-                @Html.DropDownListFor(model => model.ConfigurationItemId, Model.ConfigurationItems, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.ConfigurationItemId)
-            </div>
+    <div class="form-group">
+        @Html.LabelFor(model => model.ConfigurationItemId, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
+            @Html.DropDownListFor(model => model.ConfigurationItemId, Model.ConfigurationItems, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ConfigurationItemId)
         </div>
+    </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.ConfigurationItemEditionId, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
-                @Html.DropDownListFor(model => model.ConfigurationItemEditionId, Enumerable.Empty<SelectListItem>(), string.Empty, new { @class = "form-control", @disabled = "disabled" })
-                @Html.ValidationMessageFor(model => model.ConfigurationItemEditionId)
-            </div>
+    <div class="form-group">
+        @Html.LabelFor(model => model.ConfigurationItemEditionId, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
+            @Html.DropDownListFor(model => model.ConfigurationItemEditionId, Enumerable.Empty<SelectListItem>(), string.Empty, new { @class = "form-control", @disabled = "disabled" })
+            @Html.ValidationMessageFor(model => model.ConfigurationItemEditionId)
         </div>
+    </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.ClassificationId, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
-                @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.ClassificationId)
-            </div>
+    <div class="form-group">
+        @Html.LabelFor(model => model.ClassificationId, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
+            @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ClassificationId)
         </div>
+    </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
-                @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.ReleasabilityId)
-            </div>
+    <div class="form-group">
+        @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
+            @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ReleasabilityId)
         </div>
+    </div>
 
-        <div class="form-group hide">
-            @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
-                @Html.EditorFor(model => model.OriginatorsChoice)
-                @Html.ValidationMessageFor(model => model.OriginatorsChoice)
-            </div>
+    <div class="form-group hide">
+        @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
+            @Html.EditorFor(model => model.OriginatorsChoice)
+            @Html.ValidationMessageFor(model => model.OriginatorsChoice)
         </div>
+    </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.Cir, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7 checkbox-nolabel">
-                @Html.CheckBoxFor(model => model.Cir)
-                @Html.ValidationMessageFor(model => model.Cir)
-            </div>
+    <div class="form-group">
+        @Html.LabelFor(model => model.Cir, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7 checkbox-nolabel">
+            @Html.CheckBoxFor(model => model.Cir)
+            @Html.ValidationMessageFor(model => model.Cir)
         </div>
+    </div>
 
-        <div class="form-group hide">
-            @Html.LabelFor(model => model.Ned, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
-                @Html.TextBoxFor(model => model.Ned, "{0:dd/MM/yyyy}", new { @class = "form-control datepicker" })
-                @Html.ValidationMessageFor(model => model.Ned)
-            </div>
+    <div class="form-group hide">
+        @Html.LabelFor(model => model.Ned, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
+            @Html.TextBoxFor(model => model.Ned, "{0:dd/MM/yyyy}", new { @class = "form-control datepicker" })
+            @Html.ValidationMessageFor(model => model.Ned)
         </div>
+    </div>
 
-        <div class="form-group">
-            <label class="col-sm-5 control-label">Document Number</label>
-            <div class="col-sm-7">
-                <p class="form-control-static">
-                    <span id="DocumentNumber"></span>
-                </p>
-            </div>
+    <div class="form-group">
+        <label class="col-sm-5 control-label">Document Number</label>
+        <div class="col-sm-7">
+            <p class="form-control-static">
+                <span id="DocumentNumber"></span>
+            </p>
         </div>
+    </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.CreateTemplate, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
-                <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, true) Use Template</label>
-                <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, false) Upload Document</label>
-                @Html.ValidationMessageFor(model => model.CreateTemplate)
-            </div>
+    <div class="form-group">
+        @Html.LabelFor(model => model.CreateTemplate, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
+            <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, true) Use Template</label>
+            <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, false) Upload Document</label>
+            @Html.ValidationMessageFor(model => model.CreateTemplate)
         </div>
+    </div>
 
-        <div class="form-group">
-            <div class="col-sm-offset-5 col-sm-7">
-                <button id="createDocumentButton" type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create Change Proposal</button>
-            </div>
+    <div class="form-group">
+        <div class="col-sm-offset-5 col-sm-7">
+            <button id="createDocumentButton" type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create Change Proposal</button>
         </div>
+    </div>
+}
+
+@Scripts.Render("~/bundles/jqueryval")
+<script src="~/Scripts/Helpers/inputHelpers.js"></script>
+
+@(Html.GetEnums<ChangeProposalType>())
+@(Html.GetEnums<ChangeProposalExistingMultiLink>())
+
+<script type="text/javascript">
+    /// <field name="typeInput" type="Object">jQuery object of the Type input element.</field>
+    var typeInput;
+
+    /// <field name="multiLinkInput" type="Object">jQuery object of the Multi Link input element.</field>
+    var multiLinkInput;
+
+    /// <field name="multiLinkNumberInput" type="Object">jQuery object of the Existing Multi Link Number input element.</field>
+    var multiLinkNumberInput;
+
+    /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
+    var titleInput;
+
+    /// <field name="configurationItemInput" type="Object">jQuery object of the Configuration Item input element.</field>
+    var configurationItemInput;
+
+    /// <field name="configurationItemEditionInput" type="Object">jQuery object of the Configuration Item Edition input element.</field>
+    var configurationItemEditionInput;
+
+    /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
+    var releasabilityInput;
+
+    /// <field name="originatorsChoiceInput" type="Object">jQuery object of the Originators Choice input element.</field>
+    var originatorsChoiceInput;
+
+    /// <field name="cirInput" type="Object">jQuery object of the CIR check box element.</field>
+    var cirInput;
+
+    /// <field name="nedInput" type="Object">jQuery object of the NED input element.</field>
+    var nedInput;
+
+    /// <field name="documentNumberTitleSpan" type="Object">jQuery object of the Document Number span element.</field>
+    var documentNumberSpan;
+
+    /// <field name="documentNumberAjaxRequest" type="Object">jQuery AJAX object used when getting document numbers.</field>
+    var documentNumberAjaxRequest = null;
+
+    /// <field name="multiDocumentDetailsAjaxRequest" type="Object">jQuery AJAX object used when getting details for a multi document group.</field>
+    var multiDocumentDetailsAjaxRequest = null;
+
+    /// <field name="newCpForm" type="Object">jQuery object of the New Change Proposal form element.</field>
+    var newCpForm;
+
+    /// <field name="initialConfigurationItems" type="Array">Array of initial Configuration Item values. Used to restore the input after changes.</field>
+    var initialConfigurationItems = [];
+
+    function assignInputsToGlobals() {
+        /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
+
+        typeInput = $("#@Html.IdFor(model => model.Type)");
+        multiLinkInput = $("#@Html.IdFor(model => model.ExistingMultiLink)");
+        multiLinkNumberInput = $("#@Html.IdFor(model => model.ExistingMultilinkId)");
+        titleInput = $("#@Html.IdFor(model => model.Title)");
+        configurationItemInput = $("#@Html.IdFor(model => model.ConfigurationItemId)");
+        configurationItemEditionInput = $("#@Html.IdFor(model => model.ConfigurationItemEditionId)");
+        releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
+        originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
+        cirInput = $("#@Html.IdFor(model => model.Cir)");
+        nedInput = $("#@Html.IdFor(model => model.Ned)");
+        documentNumberSpan = $("#DocumentNumber");
+        newCpForm = $("#new-cp-form");
     }
 
-    @Scripts.Render("~/bundles/jqueryval")
-    <script src="~/Scripts/Helpers/inputHelpers.js"></script>
+    function assignEventHandlers() {
+        /// <summary>Attaches event handlers to DOM objects that need them.</summary>
 
-    @(Html.GetEnums<ChangeProposalType>())
-    @(Html.GetEnums<ChangeProposalExistingMultiLink>())
+        $(typeInput).change(function() {
+            onTypeChange();
+        });
 
-    <script type="text/javascript">
-        /// <field name="typeInput" type="Object">jQuery object of the Type input element.</field>
-        var typeInput;
+        $(multiLinkInput).change(function() {
+            onMultiLinkChange();
+        });
 
-        /// <field name="multiLinkInput" type="Object">jQuery object of the Multi Link input element.</field>
-        var multiLinkInput;
+        $(multiLinkNumberInput).change(function() {
+            onMultiLinkNumberChange();
+        });
 
-        /// <field name="multiLinkNumberInput" type="Object">jQuery object of the Existing Multi Link Number input element.</field>
-        var multiLinkNumberInput;
+        releasabilityInput.change(onReleasabilityChange);
 
-        /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
-        var titleInput;
+        $(configurationItemInput).change(function() {
+            onConfigurationItemChange();
+        });
 
-        /// <field name="configurationItemInput" type="Object">jQuery object of the Configuration Item input element.</field>
-        var configurationItemInput;
+        $(cirInput).change(function() {
+            onCirChange();
+        });
 
-        /// <field name="configurationItemEditionInput" type="Object">jQuery object of the Configuration Item Edition input element.</field>
-        var configurationItemEditionInput;
+        $(newCpForm).submit(function() {
+            onFormSubmit();
+        });
+    }
 
-        /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
-        var releasabilityInput;
+    function onReleasabilityChange() {
+        /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
 
-        /// <field name="originatorsChoiceInput" type="Object">jQuery object of the Originators Choice input element.</field>
-        var originatorsChoiceInput;
+        var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
 
-        /// <field name="cirInput" type="Object">jQuery object of the CIR check box element.</field>
-        var cirInput;
+        var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
 
-        /// <field name="nedInput" type="Object">jQuery object of the NED input element.</field>
-        var nedInput;
+        if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
+            inputHelpers.showInput(originatorsChoiceInput, false);
+            $(originatorsChoiceInput).parent().find("#@Html.IdFor(model => model.OriginatorsChoice)-modal").modal("show");
+        } else {
+            inputHelpers.hideInput(originatorsChoiceInput);
+        }
+    }
 
-        /// <field name="documentNumberTitleSpan" type="Object">jQuery object of the Document Number span element.</field>
-        var documentNumberSpan;
+    function onFormSubmit() {
+        /// <summary>Checks if the form is valid and shows a loading button if necessary.</summary>
 
-        /// <field name="documentNumberAjaxRequest" type="Object">jQuery AJAX object used when getting document numbers.</field>
-        var documentNumberAjaxRequest = null;
+        if (inputHelpers.formIsValid(newCpForm)) {
+            var submitButton = newCpForm.find(":submit");
+            submitButton.attr("disabled", "disabled").button("creating");
+        }
+    }
 
-        /// <field name="multiDocumentDetailsAjaxRequest" type="Object">jQuery AJAX object used when getting details for a multi document group.</field>
-        var multiDocumentDetailsAjaxRequest = null;
+    function onTypeChange() {
+        /// <summary>Updates required fields depending on selected type.</summary>
 
-        /// <field name="newCpForm" type="Object">jQuery object of the New Change Proposal form element.</field>
-        var newCpForm;
+        var selectedType = inputHelpers.getValueAsInt(typeInput);
 
-        /// <field name="initialConfigurationItems" type="Array">Array of initial Configuration Item values. Used to restore the input after changes.</field>
-        var initialConfigurationItems = [];
-
-        function assignInputsToGlobals() {
-            /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
-
-            typeInput = $("#@Html.IdFor(model => model.Type)");
-            multiLinkInput = $("#@Html.IdFor(model => model.ExistingMultiLink)");
-            multiLinkNumberInput = $("#@Html.IdFor(model => model.ExistingMultilinkId)");
-            titleInput = $("#@Html.IdFor(model => model.Title)");
-            configurationItemInput = $("#@Html.IdFor(model => model.ConfigurationItemId)");
-            configurationItemEditionInput = $("#@Html.IdFor(model => model.ConfigurationItemEditionId)");
-            releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
-            originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
-            cirInput = $("#@Html.IdFor(model => model.Cir)");
-            nedInput = $("#@Html.IdFor(model => model.Ned)");
-            documentNumberSpan = $("#DocumentNumber");
-            newCpForm = $("#new-cp-form");
+        if (selectedType === Enum.ChangeProposalType.MultiLink) {
+            inputHelpers.showAndRequireInput(multiLinkInput);
+        } else {
+            var inputsToHide = [multiLinkInput, multiLinkNumberInput];
+            inputHelpers.hideInputs(inputsToHide);
         }
 
-        function assignEventHandlers() {
-            /// <summary>Attaches event handlers to DOM objects that need them.</summary>
+        updateDocumentNumber();
+    }
 
-            $(typeInput).change(function() {
-                onTypeChange();
-            });
+    function onConfigurationItemChange() {
+        /// <summary>Event handler for when the Configuration Item value is changed.</summary>
 
-            $(multiLinkInput).change(function() {
-                onMultiLinkChange();
-            });
-
-            $(multiLinkNumberInput).change(function() {
-                onMultiLinkNumberChange();
-            });
-
-            releasabilityInput.change(onReleasabilityChange);
-
-            $(configurationItemInput).change(function() {
-                onConfigurationItemChange();
-            });
-
-            $(cirInput).change(function() {
-                onCirChange();
-            });
-
-            $(newCpForm).submit(function() {
-                onFormSubmit();
-            });
-        }
-
-        function onReleasabilityChange() {
-            /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
-
-            var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
-
-            var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
-
-            if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
-                inputHelpers.showInput(originatorsChoiceInput, false);
-                $(originatorsChoiceInput).parent().find("#@Html.IdFor(model => model.OriginatorsChoice)-modal").modal("show");
-            } else {
-                inputHelpers.hideInput(originatorsChoiceInput);
-            }
-        }
-
-        function onFormSubmit() {
-            /// <summary>Checks if the form is valid and shows a loading button if necessary.</summary>
-
-            if (inputHelpers.formIsValid(newCpForm)) {
-                var submitButton = newCpForm.find(":submit");
-                submitButton.attr("disabled", "disabled").button("creating");
-            }
-        }
-
-        function onTypeChange() {
-            /// <summary>Updates required fields depending on selected type.</summary>
-
-            var selectedType = inputHelpers.getValueAsInt(typeInput);
-
-            if (selectedType === Enum.ChangeProposalType.MultiLink) {
-                inputHelpers.showAndRequireInput(multiLinkInput);
-            } else {
-                var inputsToHide = [multiLinkInput, multiLinkNumberInput];
-                inputHelpers.hideInputs(inputsToHide);
-            }
-
-            updateDocumentNumber();
-        }
-
-        function onConfigurationItemChange() {
-            /// <summary>Event handler for when the Configuration Item value is changed.</summary>
-
-            if (configurationItemInput.val() === "") {
-                clearDropdown(configurationItemEditionInput);
-
-                inputHelpers.changeInputRequired(configurationItemEditionInput, false);
-                setDisabledAttribute(configurationItemEditionInput, true);
-            } else {
-                loadConfigurationItemEditions();
-            }
-
-            updateDocumentNumber();
-        }
-
-        function onMultiLinkChange() {
-            /// <summary>Updates required fields depending on selected multi link existence.</summary>
-
-            var selectedMultiLink = inputHelpers.getValueAsInt(multiLinkInput);
-
-            if (selectedMultiLink === Enum.ChangeProposalExistingMultiLink.Existing) {
-                inputHelpers.showAndRequireInput(multiLinkNumberInput);
-            } else {
-                inputHelpers.hideInput(multiLinkNumberInput);
-            }
-
-            updateDocumentNumber();
-        }
-
-        function onMultiLinkNumberChange() {
-            /// <summary>Updates required fields depending on selected multi link number.</summary>
-
-            if (multiDocumentDetailsAjaxRequest !== null) {
-                multiDocumentDetailsAjaxRequest.abort();
-            }
-
-            titleInput.val("");
-
-            multiDocumentDetailsAjaxRequest = $.ajax("@Url.Action("GetMultiDocumentGroupDetails", "DocumentGeneration")",
-                {
-                    data: JSON.stringify({ id: multiLinkNumberInput.val() }),
-                    contentType: "application/json",
-                    method: "POST"
-                })
-                .done(function(response) {
-                    if (response.Success === true) {
-                        if (titleInput.val() === "") {
-                            titleInput.val(response.Values.LatestTitle);
-                        }
-
-                        restoreConfigurationItemsWithoutId(response.Values.ExistingConfigurationItems);
-                    }
-                });
-
-            updateDocumentNumber();
-        }
-
-        function onCirChange() {
-            /// <summary>Updates required fields depending on CIR state.</summary>
-
-            var cirSelected = inputHelpers.getCheckboxAsBool(cirInput);
-
-            if (cirSelected) {
-                inputHelpers.showAndRequireInput(nedInput);
-            } else {
-                inputHelpers.hideInput(nedInput);
-            }
-        }
-
-        function loadConfigurationItemEditions() {
-            /// <summary>Runs an AJAX request to get configuration item editions for the selected configuration item.</summary>
-
-            setDropdownLoading(configurationItemEditionInput);
-
-            $.ajax("@Url.Action("GetConfigurationItemEditions", "DocumentGeneration")",
-                {
-                    data: JSON.stringify({ configurationItemId: $(configurationItemInput).val() }),
-                    contentType: "application/json",
-                    method: "POST"
-                })
-                .done(function(response) {
-                    if (response.Success === true) {
-                        updateConfigurationItemEditions(response.Values);
-                    } else {
-                        alert(response.ErrorMessage);
-                    }
-                });
-        }
-
-        function updateConfigurationItemEditions(values) {
-            /// <summary>Iterates the passed values and adds them to the Configuration Item Editions drop-down.</summary>
-            /// <param name="values" type="object">The values to add to the drop-down.</param>
-
-            setDisabledAttribute(configurationItemEditionInput, false);
+        if (configurationItemInput.val() === "") {
             clearDropdown(configurationItemEditionInput);
 
-            if (values.length === 0) {
-                setDisabledAttribute(configurationItemEditionInput, true);
-            } else {
-                $.each(values, function(index, value) {
-                    $(configurationItemEditionInput).append(createOption(value.Id, value.Name));
-                });
-            }
+            inputHelpers.changeInputRequired(configurationItemEditionInput, false);
+            setDisabledAttribute(configurationItemEditionInput, true);
+        } else {
+            loadConfigurationItemEditions();
         }
 
-        function createOption(value, text) {
-            /// <summary>Creates a option element for use in select elements.</summary>
-            /// <param name="value" type="string">The form value to give the option.</param>
-            /// <param name="text" type="string">The displayed text for the option.</param>
-            /// <returns type="Object">jQuery object containing the new option element.</returns>
+        updateDocumentNumber();
+    }
 
-            var newOption = $("<option/>");
-            newOption.val(value);
-            newOption.text(text);
+    function onMultiLinkChange() {
+        /// <summary>Updates required fields depending on selected multi link existence.</summary>
 
-            return newOption;
+        var selectedMultiLink = inputHelpers.getValueAsInt(multiLinkInput);
+
+        if (selectedMultiLink === Enum.ChangeProposalExistingMultiLink.Existing) {
+            inputHelpers.showAndRequireInput(multiLinkNumberInput);
+        } else {
+            inputHelpers.hideInput(multiLinkNumberInput);
         }
 
-        function setDisabledAttribute(input, disable) {
-            /// <summary>Sets the disabled attribute on the passed input.</summary>
-            /// <param name="input" type="Object">jQuery object of the input field to change the disabled status of.</param>
-            /// <param name="disable" type="Boolean">True to disable the input, false to enable.</param>
+        updateDocumentNumber();
+    }
 
-            if (disable) {
-                $(input).attr("disabled", "disabled");
-            } else {
-                $(input).removeAttr("disabled", "disabled");
-            }
+    function onMultiLinkNumberChange() {
+        /// <summary>Updates required fields depending on selected multi link number.</summary>
+
+        if (multiDocumentDetailsAjaxRequest !== null) {
+            multiDocumentDetailsAjaxRequest.abort();
         }
 
-        function setDropdownLoading(selectInput) {
-            /// <summary>Clears the passed drop-down input, adds a loading message and disables it.</summary>
-            /// <param name="selectInput" type="Object">The select element to change.</param>
+        titleInput.val("");
 
-            $(selectInput)
-                .empty()
-                .append(getLoadingOption)
-                .attr("disabled", "disabled");
+        multiDocumentDetailsAjaxRequest = $.ajax("@Url.Action("GetMultiDocumentGroupDetails", "DocumentGeneration")",
+            {
+                data: JSON.stringify({ id: multiLinkNumberInput.val() }),
+                contentType: "application/json",
+                method: "POST"
+            })
+            .done(function(response) {
+                if (response.Success === true) {
+                    if (titleInput.val() === "") {
+                        titleInput.val(response.Values.LatestTitle);
+                    }
+
+                    restoreConfigurationItemsWithoutId(response.Values.ExistingConfigurationItems);
+                }
+            });
+
+        updateDocumentNumber();
+    }
+
+    function onCirChange() {
+        /// <summary>Updates required fields depending on CIR state.</summary>
+
+        var cirSelected = inputHelpers.getCheckboxAsBool(cirInput);
+
+        if (cirSelected) {
+            inputHelpers.showAndRequireInput(nedInput);
+        } else {
+            inputHelpers.hideInput(nedInput);
+        }
+    }
+
+    function loadConfigurationItemEditions() {
+        /// <summary>Runs an AJAX request to get configuration item editions for the selected configuration item.</summary>
+
+        setDropdownLoading(configurationItemEditionInput);
+
+        $.ajax("@Url.Action("GetConfigurationItemEditions", "DocumentGeneration")",
+            {
+                data: JSON.stringify({ configurationItemId: $(configurationItemInput).val() }),
+                contentType: "application/json",
+                method: "POST"
+            })
+            .done(function(response) {
+                if (response.Success === true) {
+                    updateConfigurationItemEditions(response.Values);
+                } else {
+                    alert(response.ErrorMessage);
+                }
+            });
+    }
+
+    function updateConfigurationItemEditions(values) {
+        /// <summary>Iterates the passed values and adds them to the Configuration Item Editions drop-down.</summary>
+        /// <param name="values" type="object">The values to add to the drop-down.</param>
+
+        setDisabledAttribute(configurationItemEditionInput, false);
+        clearDropdown(configurationItemEditionInput);
+
+        if (values.length === 0) {
+            setDisabledAttribute(configurationItemEditionInput, true);
+        } else {
+            $.each(values, function(index, value) {
+                $(configurationItemEditionInput).append(createOption(value.Id, value.Name));
+            });
+        }
+    }
+
+    function createOption(value, text) {
+        /// <summary>Creates a option element for use in select elements.</summary>
+        /// <param name="value" type="string">The form value to give the option.</param>
+        /// <param name="text" type="string">The displayed text for the option.</param>
+        /// <returns type="Object">jQuery object containing the new option element.</returns>
+
+        var newOption = $("<option/>");
+        newOption.val(value);
+        newOption.text(text);
+
+        return newOption;
+    }
+
+    function setDisabledAttribute(input, disable) {
+        /// <summary>Sets the disabled attribute on the passed input.</summary>
+        /// <param name="input" type="Object">jQuery object of the input field to change the disabled status of.</param>
+        /// <param name="disable" type="Boolean">True to disable the input, false to enable.</param>
+
+        if (disable) {
+            $(input).attr("disabled", "disabled");
+        } else {
+            $(input).removeAttr("disabled", "disabled");
+        }
+    }
+
+    function setDropdownLoading(selectInput) {
+        /// <summary>Clears the passed drop-down input, adds a loading message and disables it.</summary>
+        /// <param name="selectInput" type="Object">The select element to change.</param>
+
+        $(selectInput)
+            .empty()
+            .append(getLoadingOption)
+            .attr("disabled", "disabled");
+    }
+
+    function clearDropdown(selectInput) {
+        /// <summary>Clears the passed drop-down input and adds a blank option to it.</summary>
+        /// <param name="selectInput" type="Object">The select element to change.</param>
+
+        $(selectInput)
+            .empty()
+            .append(getEmptyOption);
+    }
+
+    function getEmptyOption() {
+        /// <summary>Creates an empty option element.</summary>
+        /// <returns type="Object">jQuery object containing the new empty option element.</returns>
+
+        return $("<option/>");
+    }
+
+    function getLoadingOption() {
+        /// <summary>Creates an option element which displays 'Loading...'.</summary>
+        /// <returns type="Object">jQuery object containing the option element.</returns>
+
+        return getEmptyOption().text("Loading...");
+    }
+
+    function initDatepicker() {
+        /// <summary>Initialises the jQuery UI date picker on all elements with the class 'datepicker'.</summary>
+
+        $(".datepicker").datepicker({ dateFormat: "dd/mm/yy" });
+
+        //Disables client-side validation because our jquery.validate.js only supports US date formats.
+        $(".datepicker").rules("remove", "date");
+    }
+
+    function updateDocumentNumber() {
+        /// <summary>Updates the document number element.</summary>
+
+        //Only try if both the type and configuration item fields have been selected.
+        if (typeInput.val() === "" || configurationItemInput.val() === "") {
+            documentNumberSpan.empty();
+            return;
         }
 
-        function clearDropdown(selectInput) {
-            /// <summary>Clears the passed drop-down input and adds a blank option to it.</summary>
-            /// <param name="selectInput" type="Object">The select element to change.</param>
-
-            $(selectInput)
-                .empty()
-                .append(getEmptyOption);
-        }
-
-        function getEmptyOption() {
-            /// <summary>Creates an empty option element.</summary>
-            /// <returns type="Object">jQuery object containing the new empty option element.</returns>
-
-            return $("<option/>");
-        }
-
-        function getLoadingOption() {
-            /// <summary>Creates an option element which displays 'Loading...'.</summary>
-            /// <returns type="Object">jQuery object containing the option element.</returns>
-
-            return getEmptyOption().text("Loading...");
-        }
-
-        function initDatepicker() {
-            /// <summary>Initialises the jQuery UI date picker on all elements with the class 'datepicker'.</summary>
-
-            $(".datepicker").datepicker({ dateFormat: "dd/mm/yy" });
-
-            //Disables client-side validation because our jquery.validate.js only supports US date formats.
-            $(".datepicker").rules("remove", "date");
-        }
-
-        function updateDocumentNumber() {
-            /// <summary>Updates the document number element.</summary>
-
-            //Only try if both the type and configuration item fields have been selected.
-            if (typeInput.val() === "" || configurationItemInput.val() === "") {
+        if (inputHelpers.getValueAsInt(typeInput) === Enum.ChangeProposalType.MultiLink) {
+            if (multiLinkInput.val() === "") {
                 documentNumberSpan.empty();
                 return;
             }
 
-            if (inputHelpers.getValueAsInt(typeInput) === Enum.ChangeProposalType.MultiLink) {
-                if (multiLinkInput.val() === "") {
-                    documentNumberSpan.empty();
-                    return;
-                }
-
-                if (inputHelpers.getValueAsInt(multiLinkInput) === Enum.ChangeProposalExistingMultiLink.Existing
-                    && multiLinkNumberInput.val() === "") {
-                    documentNumberSpan.empty();
-                    return;
-                }
+            if (inputHelpers.getValueAsInt(multiLinkInput) === Enum.ChangeProposalExistingMultiLink.Existing
+                && multiLinkNumberInput.val() === "") {
+                documentNumberSpan.empty();
+                return;
             }
+        }
 
-            documentNumberSpan.text("Loading...");
+        documentNumberSpan.text("Loading...");
 
-            if (documentNumberAjaxRequest !== null) {
-                documentNumberAjaxRequest.abort();
+        if (documentNumberAjaxRequest !== null) {
+            documentNumberAjaxRequest.abort();
+        }
+
+        var jsonData = {
+            Type: typeInput.val(),
+            ConfigurationItemId: configurationItemInput.val(),
+            MultiLinkId: multiLinkNumberInput.val()
+        };
+
+        documentNumberAjaxRequest = $.ajax("@Url.Action("GetNewChangeProposalNumber", "DocumentGeneration")",
+            {
+                data: JSON.stringify(jsonData),
+                contentType: "application/json",
+                method: "POST"
+            })
+            .done(function(response) {
+                if (response.Success === true) {
+                    documentNumberSpan.text(response.Values);
+                } else {
+                    alert(response.ErrorMessage);
+                }
+                documentNumberAjaxRequest = null;
+            });
+    }
+
+    function restoreConfigurationItemsWithoutId(idValuesToRemove) {
+        /// <summary>Restores the initial Configuration Items input and removes any passed IDs.</summary>
+        /// <param name="idValuesToRemove" type="Array">Array of IDs to remove from the Configuration Items.</param>
+
+        configurationItemInput.empty();
+        configurationItemInput.append($("<option/>"));
+
+        $.each(initialConfigurationItems, function(index, initialItem) {
+            if ($.inArray(initialItem.id, idValuesToRemove) === -1) {
+                configurationItemInput.append($("<option/>").attr("value", initialItem.id).text(initialItem.name));
             }
-
-            var jsonData = {
-                Type: typeInput.val(),
-                ConfigurationItemId: configurationItemInput.val(),
-                MultiLinkId: multiLinkNumberInput.val()
-            };
-
-            documentNumberAjaxRequest = $.ajax("@Url.Action("GetNewChangeProposalNumber", "DocumentGeneration")",
-                {
-                    data: JSON.stringify(jsonData),
-                    contentType: "application/json",
-                    method: "POST"
-                })
-                .done(function(response) {
-                    if (response.Success === true) {
-                        documentNumberSpan.text(response.Values);
-                    } else {
-                        alert(response.ErrorMessage);
-                    }
-                    documentNumberAjaxRequest = null;
-                });
-        }
-
-        function restoreConfigurationItemsWithoutId(idValuesToRemove) {
-            /// <summary>Restores the initial Configuration Items input and removes any passed IDs.</summary>
-            /// <param name="idValuesToRemove" type="Array">Array of IDs to remove from the Configuration Items.</param>
-
-            configurationItemInput.empty();
-            configurationItemInput.append($("<option/>"));
-
-            $.each(initialConfigurationItems, function(index, initialItem) {
-                if ($.inArray(initialItem.id, idValuesToRemove) === -1) {
-                    configurationItemInput.append($("<option/>").attr("value", initialItem.id).text(initialItem.name));
-                }
-            });
-        }
-
-        function storeConfigurationItemList() {
-            /// <summary>Stores the values of the Configuration Item input to the global variable.</summary>
-
-            configurationItemInput.children("option").each(function() {
-                var itemId = inputHelpers.getValueAsInt($(this));
-                if (!isNaN(itemId)) {
-                    initialConfigurationItems.push({
-                        id: itemId,
-                        name: $(this).text()
-                    });
-                }
-            });
-        }
-
-        $(document).ready(function() {
-            /// <summary>Initialise the page once the DOM is ready.</summary>
-
-            assignInputsToGlobals();
-            storeConfigurationItemList();
-            assignEventHandlers();
-            initDatepicker();
         });
+    }
 
-        function disableButton() {
-            $("#createDocumentButton").attr("disabled", "disabled").button("creating");
-        }
+    function storeConfigurationItemList() {
+        /// <summary>Stores the values of the Configuration Item input to the global variable.</summary>
 
-    </script>
+        configurationItemInput.children("option").each(function() {
+            var itemId = inputHelpers.getValueAsInt($(this));
+            if (!isNaN(itemId)) {
+                initialConfigurationItems.push({
+                    id: itemId,
+                    name: $(this).text()
+                });
+            }
+        });
+    }
+
+    $(document).ready(function() {
+        /// <summary>Initialise the page once the DOM is ready.</summary>
+
+        assignInputsToGlobals();
+        storeConfigurationItemList();
+        assignEventHandlers();
+        initDatepicker();
+    });
+
+    function disableButton() {
+        $("#createDocumentButton").attr("disabled", "disabled").button("creating");
+    }
+
+</script>
 </div>

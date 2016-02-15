@@ -1,10 +1,10 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.Data.Entity.Core;
 using System.Data.Entity.Infrastructure;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Reflection;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Nato.Cms.Data.Tests
 {
@@ -109,23 +109,35 @@ namespace Nato.Cms.Data.Tests
         private static T Construct<T>(int ctorIndex, params object[] p)
         {
             return (from ctor in typeof(T).GetConstructors(BindingFlags.NonPublic | BindingFlags.Instance)
-                    where ctor.GetParameters().Count() == p.Count()
-                    select (T)ctor.Invoke(p)).Single();
+                where ctor.GetParameters().Count() == p.Count()
+                select (T)ctor.Invoke(p)).Single();
         }
 
         public static SqlException MakeSqlException(int errorNumber)
         {
-
             var collection = Construct<SqlErrorCollection>(0);
-            var error = Construct<SqlError>(1, errorNumber, (byte)2, (byte)3, "server name", "This is a Mock-SqlException", "proc", 100);
+            var error = Construct<SqlError>(
+                1, 
+                errorNumber, 
+                (byte)2, 
+                (byte)3, 
+                "server name", 
+                "This is a Mock-SqlException", 
+                "proc", 
+                100);
 
             typeof(SqlErrorCollection)
                 .GetMethod("Add", BindingFlags.NonPublic | BindingFlags.Instance)
                 .Invoke(collection, new object[] { error });
 
-
             var e = typeof(SqlException)
-                .GetMethod("CreateException", BindingFlags.NonPublic | BindingFlags.Static, null, CallingConventions.ExplicitThis, new[] { typeof(SqlErrorCollection), typeof(string) }, new ParameterModifier[] { })
+                .GetMethod(
+                    "CreateException", 
+                    BindingFlags.NonPublic | BindingFlags.Static, 
+                    null, 
+                    CallingConventions.ExplicitThis, 
+                    new[] { typeof(SqlErrorCollection), typeof(string) }, 
+                    new ParameterModifier[] { })
                 .Invoke(null, new object[] { collection, "7.0.0" }) as SqlException;
 
             return e;

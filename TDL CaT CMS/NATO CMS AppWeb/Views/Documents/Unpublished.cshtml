@@ -19,29 +19,29 @@ else
 {
     <table class="table sortable-table">
         <thead>
-            <tr>
-                <th>Title</th>
-                <th>Document Number</th>
-                <th>Status</th>
-                <th>Owner</th>
-                <th>Document Type</th>
-                <th>Classification</th>
-                
-            </tr>
+        <tr>
+            <th>Title</th>
+            <th>Document Number</th>
+            <th>Status</th>
+            <th>Owner</th>
+            <th>Document Type</th>
+            <th>Classification</th>
+
+        </tr>
         </thead>
         <tbody>
-            @foreach (var unpublishedDocument in Model.UnpublishedDocuments)
-            {
-                <tr>
-                    <td>@Html.ActionLink(unpublishedDocument.Title, "Document", new { id = unpublishedDocument.DocumentId })</td>
-                    <td>@unpublishedDocument.DocumentNumber</td>
-                    <td>@Html.DisplayFor(m => unpublishedDocument.Status)</td>
-                    <td>@unpublishedDocument.Owner</td>
-                    <td>@unpublishedDocument.Type</td>
-                    <td>@unpublishedDocument.Classification</td>
-                 
-                </tr>
-            }
+        @foreach (var unpublishedDocument in Model.UnpublishedDocuments)
+        {
+            <tr>
+                <td>@Html.ActionLink(unpublishedDocument.Title, "Document", new { id = unpublishedDocument.DocumentId })</td>
+                <td>@unpublishedDocument.DocumentNumber</td>
+                <td>@Html.DisplayFor(m => unpublishedDocument.Status)</td>
+                <td>@unpublishedDocument.Owner</td>
+                <td>@unpublishedDocument.Type</td>
+                <td>@unpublishedDocument.Classification</td>
+
+            </tr>
+        }
         </tbody>
     </table>
 }

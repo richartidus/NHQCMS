@@ -7,53 +7,54 @@
 <h2>@ViewBag.Title</h2>
 
 
-
 <div class="row-fluid">
     <table class="table table-middle table-hover sortable-table table-urlrows">
         <thead>
-            <tr>
-                <th>@Html.DisplayNameFor(model => model.Nation)</th>
-                <th>@Html.DisplayNameFor(model => model.Status)</th>
-                <th>@Html.DisplayNameFor(model => model.Name)</th>
-                <th>@Html.DisplayNameFor(model => model.GroupPosition)</th>
-                <th>@Html.DisplayNameFor(model => model.Email)</th>
-                <th>@Html.DisplayNameFor(model => model.Phone)</th>
-                <th>@Html.DisplayNameFor(model => model.Organisation)</th>
-                <th>@Html.DisplayNameFor(model => model.Position)</th>
-                @if ((bool)TempData["AllowMoreUserDetails"])
-                {
-                    <th class="dt-no-sort"></th>
-                }
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Nation)</th>
+            <th>@Html.DisplayNameFor(model => model.Status)</th>
+            <th>@Html.DisplayNameFor(model => model.Name)</th>
+            <th>@Html.DisplayNameFor(model => model.GroupPosition)</th>
+            <th>@Html.DisplayNameFor(model => model.Email)</th>
+            <th>@Html.DisplayNameFor(model => model.Phone)</th>
+            <th>@Html.DisplayNameFor(model => model.Organisation)</th>
+            <th>@Html.DisplayNameFor(model => model.Position)</th>
+            @if ((bool)TempData["AllowMoreUserDetails"])
+            {
+                <th class="dt-no-sort"></th>
+            }
 
 
-            </tr>
+        </tr>
         </thead>
         <tbody>
-            @foreach (var item in Model)
+        @foreach (var item in Model)
+        {
+            var tableLink = string.Empty;
+            if ((bool)TempData["AllowMoreUserDetails"])
             {
-                var tableLink = "";
-                if ((bool)TempData["AllowMoreUserDetails"])
-                {
-                    tableLink = Url.Action("Details", "User", new { id = item.UserId });
-                }
-                <tr data-url="@tableLink">
-                    <td>@item.Nation</td>
-                    <td>@item.Status</td>
-                    <td>@item.Name</td>
-                    <td>@item.GroupPosition</td>
-                    <td>@item.Email</td>
-                    <td>@item.Phone</td>
-                    <td>@item.Organisation</td>
-                    <td>@item.Position</td>
-                    @if ((bool)TempData["AllowMoreUserDetails"])
-                    {
-                        <td>
-                            <a href="@Url.Action("AccountMatrix", "Permission", new { id = item.AccountId })" data-toggle="tooltip" data-placement="top" title="Permissions" style="color: #000;"><span class="glyphicon glyphicon-list"></span></a>
-                            <span data-toggle="tooltip" data-placement="top" title="Remove" data-accountid="@item.AccountId" class="removeParticipant glyphicon glyphicon-remove-circle"></span>
-                        </td>
-                    }
-                </tr>
+                tableLink = Url.Action("Details", "User", new { id = item.UserId });
             }
+
+            <tr data-url="@tableLink">
+                <td>@item.Nation</td>
+                <td>@item.Status</td>
+                <td>@item.Name</td>
+                <td>@item.GroupPosition</td>
+                <td>@item.Email</td>
+                <td>@item.Phone</td>
+                <td>@item.Organisation</td>
+                <td>@item.Position</td>
+                @if ((bool)TempData["AllowMoreUserDetails"])
+                {
+                    <td>
+                        <a href="@Url.Action("AccountMatrix", "Permission", new { id = item.AccountId })" data-toggle="tooltip" data-placement="top" title="Permissions" style="color: #000;">
+                            <span class="glyphicon glyphicon-list"></span></a>
+                        <span data-toggle="tooltip" data-placement="top" title="Remove" data-accountid="@item.AccountId" class="removeParticipant glyphicon glyphicon-remove-circle"></span>
+                    </td>
+                }
+            </tr>
+        }
         </tbody>
     </table>
 </div>
@@ -69,13 +70,9 @@
     @if ((bool)TempData["AllowMoreUserDetails"])
     {
         <style>
-            .table-urlrows tr > td:not(:last-child) {
-                cursor: pointer;
-            }
+            .table-urlrows tr > td:not(:last-child) { cursor: pointer; }
 
-            .removeParticipant {
-                cursor: pointer;
-            }
+            .removeParticipant { cursor: pointer; }
         </style>
     }
 }
@@ -85,19 +82,19 @@
     @if ((bool)TempData["AllowMoreUserDetails"])
     {
         <script>
-            $(function () {
+            $(function() {
                 $('[data-toggle="tooltip"]').tooltip();
             });
 
-            $(".table-urlrows tbody > tr > td:not(:last-child)").click(function () {
+            $(".table-urlrows tbody > tr > td:not(:last-child)").click(function() {
                 window.location.href = $(this).parent().data("url");
             });
 
-            $(".removeParticipant").click(function () {
+            $(".removeParticipant").click(function() {
 
                 $("#removeParticipant-modalTarget").load(encodeURI('@Url.Action("GetRemoveParticipantModal", "Group")'),
                     { "id": $(this).data("accountid") },
-                    function () {
+                    function() {
                         $("#removeParticipant-modal").modal("show");
                     });
             });

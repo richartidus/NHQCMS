@@ -1,64 +1,64 @@
 @model Nato.Cms.App.Web.Models.EditorForReleasabilityViewModel
-    <div class="form-group">
-        @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-md-2 control-label" })
-        <div class="col-md-10">
-           @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.ReleasabilityId)
-        </div>
+<div class="form-group">
+    @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-md-2 control-label" })
+    <div class="col-md-10">
+        @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.ReleasabilityId)
     </div>
+</div>
 
-    <div class="form-group hide">
-        @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "col-md-2 control-label" })
-        <div class="col-md-10">
-            @Html.EditorFor(model => model.OriginatorsChoice)
-            @Html.ValidationMessageFor(model => model.OriginatorsChoice)
-        </div>
+<div class="form-group hide">
+    @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "col-md-2 control-label" })
+    <div class="col-md-10">
+        @Html.EditorFor(model => model.OriginatorsChoice)
+        @Html.ValidationMessageFor(model => model.OriginatorsChoice)
     </div>
+</div>
 
-    <script type="text/javascript">
+<script type="text/javascript">
 
-        /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
-        var releasabilityInput;
+    /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
+    var releasabilityInput;
 
-        /// <field name="originatorsChoiceInput" type="Object">jQuery object of the Originators Choice input element.</field>
-        var originatorsChoiceInput;
+    /// <field name="originatorsChoiceInput" type="Object">jQuery object of the Originators Choice input element.</field>
+    var originatorsChoiceInput;
 
-        function assignInputsToGlobals() {
-            /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
+    function assignInputsToGlobals() {
+        /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
 
-            releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
-            originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
-           
+        releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
+        originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
+
+    }
+
+    function onReleasabilityChange() {
+        /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
+
+        var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
+
+        var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
+
+        if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
+            inputHelpers.showInput(originatorsChoiceInput, false);
+            $(originatorsChoiceInput).parent().find("#@Html.IdFor(model => model.OriginatorsChoice)-modal").modal("show");
+        } else {
+            inputHelpers.hideInput(originatorsChoiceInput);
         }
+    }
 
-        function onReleasabilityChange() {
-            /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
+    function assignEventHandlers() {
+        /// <summary>Attaches event handlers to DOM objects that need them.</summary>
 
-            var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
+        releasabilityInput.change(onReleasabilityChange);
 
-            var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
+    }
 
-            if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
-                inputHelpers.showInput(originatorsChoiceInput, false);
-                $(originatorsChoiceInput).parent().find("#@Html.IdFor(model => model.OriginatorsChoice)-modal").modal("show");
-            } else {
-                inputHelpers.hideInput(originatorsChoiceInput);
-            }
-        }
+    $(document).ready(function() {
+        /// <summary>Initialise the page once the DOM is ready.</summary>
 
-        function assignEventHandlers() {
-            /// <summary>Attaches event handlers to DOM objects that need them.</summary>
+        assignInputsToGlobals();
+        assignEventHandlers();
 
-            releasabilityInput.change(onReleasabilityChange);
+    });
 
-        }
-
-        $(document).ready(function () {
-            /// <summary>Initialise the page once the DOM is ready.</summary>
-
-            assignInputsToGlobals();
-            assignEventHandlers();
-
-        });
-
-    </script>
+</script>

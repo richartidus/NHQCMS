@@ -13,7 +13,7 @@
     <div id="reviewLines">
         @Html.Partial("DisplayTemplates/_EditReviewLines", Model)
     </div>
-    <input type="submit" value="Confirm" class="btn btn-primary" />
+    <input type="submit" value="Confirm" class="btn btn-primary"/>
     <button type="button" id="addContributerBtn" data-toggle="mode" data-target="#addContributer" class="btn btn-primary">Add Contributer</button>
 }
 @Html.ValidationSummary()
@@ -21,15 +21,15 @@
     @Scripts.Render("~/bundles/dgwm")
 }
 <script>
-    $('#addContributerBtn').on("click", function (event) {
+    $('#addContributerBtn').on("click", function(event) {
         event.preventDefault();
         var form = $('#editReviewLinesForm');
- 
+
         $.ajax({
             type: "POST",
             url: '@Url.Action("AddContributerTemporary", "DocumentReview")',
             data: form.serialize(),
-            success: function (response) {
+            success: function(response) {
                 $("#reviewLines").html(response);
             }
         });

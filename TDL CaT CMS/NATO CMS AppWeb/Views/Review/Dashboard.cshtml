@@ -1,8 +1,8 @@
-@model IEnumerable<Nato.Cms.App.Web.Models.ReviewViewModel>
 @using Nato.Cms.Models.Domain.Enums
+@model IEnumerable<Nato.Cms.App.Web.Models.ReviewViewModel>
 
 <h2>Review Dashboard</h2>
-<hr />
+<hr/>
 
 <div class="panel panel-primary">
     <div class="panel-heading">
@@ -12,54 +12,54 @@
     {
         <table class="table table-condensed sortable-table">
             <thead>
-                <tr>
-                    <th>Document Number</th>
-                    <th>Document Title</th>
-                    <th>Review Role</th>
-                    <th>Status</th>
-                </tr>
+            <tr>
+                <th>Document Number</th>
+                <th>Document Title</th>
+                <th>Review Role</th>
+                <th>Status</th>
+            </tr>
             </thead>
             <tbody>
-                @foreach (var model in Model)
-                {
-                    <tr>
-                        <td>
-                            @Html.ActionLink(model.Document.DocumentNumber, "Document", "Documents", new { id = model.Document.Id }, null)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(m => model.Document.Title)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(m => model.ReviewerType)
-                        </td>
-                        <td>
-                            @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Approved)
-                            {
-                                <strong class="alert-success">
-                                    Reviewed &amp; Accepted
-                                </strong>
-                            }
-                            @if (model.ReviewLineState == DgwmWorkflowReviewLineState.PendingAction)
-                            {
-                                <strong class="alert-info">
-                                    Waiting on other reviewer(s)
-                                </strong>
-                            }
-                            @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Rejected)
-                            {
-                                <strong class="alert-danger">
-                                    Reviewed &amp; Declined
-                                </strong>
-                            }
-                            @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
-                            {
-                                <strong class="alert-warning">
-                                    Reviewing
-                                </strong>
-                            }
-                        </td>
-                    </tr>
-                }
+            @foreach (var model in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.ActionLink(model.Document.DocumentNumber, "Document", "Documents", new { id = model.Document.Id }, null)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(m => model.Document.Title)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(m => model.ReviewerType)
+                    </td>
+                    <td>
+                        @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Approved)
+                        {
+                            <strong class="alert-success">
+                                Reviewed &amp; Accepted
+                            </strong>
+                        }
+                        @if (model.ReviewLineState == DgwmWorkflowReviewLineState.PendingAction)
+                        {
+                            <strong class="alert-info">
+                                Waiting on other reviewer(s)
+                            </strong>
+                        }
+                        @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Rejected)
+                        {
+                            <strong class="alert-danger">
+                                Reviewed &amp; Declined
+                            </strong>
+                        }
+                        @if (model.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
+                        {
+                            <strong class="alert-warning">
+                                Reviewing
+                            </strong>
+                        }
+                    </td>
+                </tr>
+            }
             </tbody>
         </table>
     }

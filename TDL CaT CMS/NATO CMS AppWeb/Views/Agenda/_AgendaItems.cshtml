@@ -1,5 +1,5 @@
-@using Nato.Cms.Domain.Repositories.Constants
-<div id="AgendaItems" style="display:none;">
+﻿@using Nato.Cms.Domain.Repositories.Constants
+<div id="AgendaItems" style="display: none;">
 
     <div class="panel">
         <div class="panel-heading">
@@ -112,35 +112,34 @@
 </script>
 <!--JS Templates end-->
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
 
         $('#EditAgenda').hide(); // Automatically hide the edit dropdown on the Agenda item panel.
-        $('#AddAgenda').hide();  // Automatically hide the add new Agenda dropdown on the Agenda item panel.
-        $('#AddAgenda').on("click", "#AgendaItemButtonSave", function () {
+        $('#AddAgenda').hide(); // Automatically hide the add new Agenda dropdown on the Agenda item panel.
+        $('#AddAgenda').on("click", "#AgendaItemButtonSave", function() {
             if ($("#agendaTitle").val()) {
                 AddNewAgenda();
                 $("#AddAgendaArea .btn").prop("disabled", false);
-            }
-            else {
+            } else {
                 $("#agendaTitle").addClass("has-error");
                 $("#agendaTitle_Error").html("<label class='control-label' for='inputWarning1'>Cannot be blank:</label>")
             }
         });
 
-        $('select[name="Agenda_Items"]').change(function () {
-            UpdateEditAgendaItemButton();   // Creates (and removes the old) button with the Id of the selected header.
+        $('select[name="Agenda_Items"]').change(function() {
+            UpdateEditAgendaItemButton(); // Creates (and removes the old) button with the Id of the selected header.
             ShowEditAgendaDropdownWindow();
             // Renders a partial view based on the Agenda items.
             RenderAction($('select[name="Agenda_Items"]').val());
         });
 
-        $('#EditAgenda').on("click", "#UpdateAgendaItem", function () {
+        $('#EditAgenda').on("click", "#UpdateAgendaItem", function() {
             UpdateAgendaItem();
         });
 
-        $('#EditAgenda').on("click", "#DeleteAgendaItem", function () {
+        $('#EditAgenda').on("click", "#DeleteAgendaItem", function() {
             $('#confirm').modal({ backdrop: 'static', keyboard: false })
-                .one('click', '#delete', function () {
+                .one('click', '#delete', function() {
                     $(".close").click();
                     DeleteAgendaItem();
                 });
@@ -169,12 +168,12 @@
             type: "POST",
             datatype: 'json',
             data: postData,
-            success: function (data) {
+            success: function(data) {
                 if (data[0] != null) {
                     $("#dropDownAgenda").show();
                     $("#agendaMessage").empty();
                     var firstrun = false;
-                    $.each(data, function (key, value) {
+                    $.each(data, function(key, value) {
                         if (firstrun === false) {
                             var id = value.Id;
                             $('#EditAgendaArea .btn').prop("id", id);
@@ -193,9 +192,8 @@
                     }
                     $("#EditAgendaArea .btn").removeAttr("disabled");
                     InitialDocumentLoad();
-                    
-                }
-                else {
+
+                } else {
                     // var defaultOption = $('<option selected="true" style="display:none;">No Pre-existing Agendas</option>')
                     // $("#dropDownAgenda").append(defaultOption);
                     $("#dropDownAgenda").hide();
@@ -209,7 +207,7 @@
                     $('#reportActions').hide();
                 }
                 RenderAction($('select[name="Agenda_Items"]').val());
-                
+
             }
         })
     };
@@ -226,17 +224,16 @@
             type: "POST",
             datatype: "json",
             data: postData,
-            success: function (data) {
+            success: function(data) {
                 if (data.Success === true) {
                     GetListOfAgendas(data.Id);
                     UpdateSectionHeaderDropDown(postData.SectionHeaderId);
                     $("#AddNewAgendaCloseButton").trigger("click");
                     $("#EditAgendaArea .btn").removeAttr("disabled");
-                }
-                else {
+                } else {
                     $("#AgendaItemButtonSave").addClass("btn-danger").html('Failed!');
                     $("#ErrorMessage").html("Warning!" + data.Exception);
-                    setTimeout(function () {
+                    setTimeout(function() {
                         $("#AgendaItemButtonSave")
                             .removeClass("btn-danger")
                             .addClass("btn-primary")
@@ -246,7 +243,7 @@
                     $("#ErrorMessage").html("<div class='alert alert-warning' role='alert'> <strong>Warning!</strong> " + data.Exception + "</div>");
                 }
             },
-            fail: function (data) {
+            fail: function(data) {
                 $('#AgendaItemButtonSave').attr("disabled", false);
                 $('#AgendaItemButtonSave').removeClass(".btn-success");
                 $('#AgendaItemButtonSave').addClass(".btn-danger");
@@ -257,14 +254,12 @@
     }
 
 
-
-    function UpdateAgendaItem(){
+    function UpdateAgendaItem() {
 
         if ($("#editAgendaTitle").val() === "") {
             $("#EditAgendaItemTitleFormGroup").addClass("has-error");
             $("#agendaItemTitleErrorMessage").html("<label class='control-label' for='inputWarning1'>Cannot be blank:</label>")
-        }
-        else {
+        } else {
             var query = {
                 AgendaItemId: $('select[name="Agenda_Items"]').val(),
                 Name: $("#editAgendaTitle").val(),
@@ -276,46 +271,44 @@
                 type: "POST",
                 url: "@Url.Action("UpdateAgendaItems", "Agenda")",
                 data: query,
-            success: function (data) {
-                GetListOfAgendas(query.AgendaItemId); // Update the drop down list.
-                        
-                $("#EditAgendaItemTitleFormGroup").removeClass("has-error");
-                $("#agendaItemTitleErrorMessage").empty();
+                success: function(data) {
+                    GetListOfAgendas(query.AgendaItemId); // Update the drop down list.
 
-                if (data.Success === true) {
-                    $("#EditAgendaCloseButton").trigger("click");
-                }
-                else{
+                    $("#EditAgendaItemTitleFormGroup").removeClass("has-error");
+                    $("#agendaItemTitleErrorMessage").empty();
+
+                    if (data.Success === true) {
+                        $("#EditAgendaCloseButton").trigger("click");
+                    } else {
+                        $("#UpdateAgendaItem").addClass("btn-danger").html('Failed!');
+                        setTimeout(function() {
+                            $("#UpdateAgendaItem")
+                                .removeClass("btn-danger")
+                                .addClass("btn-primary")
+                                .removeAttr("disabled")
+                                .html('<span class="glyphicon glyphicon-ok"></span> Save')
+                        }, 2750);
+                    }
+
+                },
+                fail: function(data) {
                     $("#UpdateAgendaItem").addClass("btn-danger").html('Failed!');
-                    setTimeout(function () {
+                    setTimeout(function() {
                         $("#UpdateAgendaItem")
                             .removeClass("btn-danger")
                             .addClass("btn-primary")
                             .removeAttr("disabled")
                             .html('<span class="glyphicon glyphicon-ok"></span> Save')
                     }, 2750);
+                    $("#ErrorMessage").html("<div class='alert alert-warning' role='alert'> <strong>Warning!</strong> " + data.Exception + "</div>");
                 }
-
-            },
-            fail: function (data) {
-                $("#UpdateAgendaItem").addClass("btn-danger").html('Failed!');
-                setTimeout(function () {
-                    $("#UpdateAgendaItem")
-                        .removeClass("btn-danger")
-                        .addClass("btn-primary")
-                        .removeAttr("disabled")
-                        .html('<span class="glyphicon glyphicon-ok"></span> Save')
-                }, 2750);
-                $("#ErrorMessage").html("<div class='alert alert-warning' role='alert'> <strong>Warning!</strong> " + data.Exception + "</div>");
-            }
-        });
-    }
+            });
+        }
     };
 
 
-
-    // Used for displaying the edit agenda popdown element in those <ul> <li> tags.
-    $('#EditAgendaArea').click(function () {
+// Used for displaying the edit agenda popdown element in those <ul> <li> tags.
+    $('#EditAgendaArea').click(function() {
         $('#EditAgenda').show();
         $('#AddAgenda').hide();
         $("#AddAgendaArea .btn").prop("disabled", false);
@@ -323,7 +316,7 @@
         $("#editAgendaTitle").focus();
     });
 
-    $('#AddAgendaArea').click(function () {
+    $('#AddAgendaArea').click(function() {
         $("#AddAgendaArea .btn").prop("disabled", true);
         $('#AddAgenda').show();
         $('#EditAgenda').hide();
@@ -332,7 +325,7 @@
         var data = {
             id: $('#dropDownHeader :selected').val()
         };
-        $.getJSON('@Url.Action("GetNextAgendaItemPosition", "Agenda")', data, function (response) {
+        $.getJSON('@Url.Action("GetNextAgendaItemPosition", "Agenda")', data, function(response) {
             console.log(response.Position);
             $("#agendaPosition").text(response.Position);
             $("#agendaTitle").focus();
@@ -340,7 +333,7 @@
     });
 
 
-    function DeleteAgendaItem(){
+    function DeleteAgendaItem() {
         var query = {
             Id: $("#EditAgendaArea .btn").attr('id'), // Get the ID of the item we want to delete (the Id is stored in the button).
         };
@@ -350,35 +343,34 @@
             type: "POST",
             url: "@Url.Action("DeleteAgendaItem", "Agenda")",
             data: query,
-        success: function(data) {
-            GetListOfAgendas(); // Update the list to reflect that this has actually been removed.
+            success: function(data) {
+                GetListOfAgendas(); // Update the list to reflect that this has actually been removed.
 
-            if (data.Success === true){
-                var title = $("#editAgendaTitle").val();
-                $("#ErrorMessage").show();
-                $("#ErrorMessage").html("<div class='alert alert-success' role='alert'> <strong>Removed:</strong> " + title + "</div>");
-                setTimeout(function () {
-                    $("#ErrorMessage").hide();
-                }, 5750);
-            }
-            else {
+                if (data.Success === true) {
+                    var title = $("#editAgendaTitle").val();
+                    $("#ErrorMessage").show();
+                    $("#ErrorMessage").html("<div class='alert alert-success' role='alert'> <strong>Removed:</strong> " + title + "</div>");
+                    setTimeout(function() {
+                        $("#ErrorMessage").hide();
+                    }, 5750);
+                } else {
+                    var title = $("#editAgendaTitle").val();
+                    $("#ErrorMessage").show();
+                    $("#ErrorMessage").html("<div class='alert alert-warning' role='alert'> <strong>Warning: Unable to remove </strong> " + title + " " + data.Exception + "</div>");
+                    setTimeout(function() {
+                        $("#ErrorMessage").hide();
+                    }, 5750);
+                }
+            },
+            fail: function(data) {
                 var title = $("#editAgendaTitle").val();
                 $("#ErrorMessage").show();
                 $("#ErrorMessage").html("<div class='alert alert-warning' role='alert'> <strong>Warning: Unable to remove </strong> " + title + " " + data.Exception + "</div>");
-                setTimeout(function () {
+                setTimeout(function() {
                     $("#ErrorMessage").hide();
                 }, 5750);
             }
-        },
-        fail: function(data){
-            var title = $("#editAgendaTitle").val();
-            $("#ErrorMessage").show();
-            $("#ErrorMessage").html("<div class='alert alert-warning' role='alert'> <strong>Warning: Unable to remove </strong> " + title + " " + data.Exception + "</div>");
-            setTimeout(function () {
-                $("#ErrorMessage").hide();
-            }, 5750);
-        }
-    });
+        });
     }
 
     // Shows the edit drop down.
@@ -400,7 +392,7 @@
             .replace('{{Old-Agenda-Repeating-Value}}', isChecked)
         console.log(agendaName);
         $('#EditAgenda').append(html);
-        
+
     }
 
     function ShowAddAgendaDropdownWindow() {
@@ -410,12 +402,12 @@
     }
 
     // For the close button on the edit Agenda item.
-    $('#EditAgenda').on("click", "#EditAgendaCloseButton", function () {
+    $('#EditAgenda').on("click", "#EditAgendaCloseButton", function() {
         $('#EditAgenda').hide();
     })
 
     //For the close button on the new Agenda item.
-    $('#AddAgenda').on("click", "#AddNewAgendaCloseButton", function () {
+    $('#AddAgenda').on("click", "#AddNewAgendaCloseButton", function() {
         $('#AddAgenda').hide();
         $("#AddAgendaArea .btn").prop("disabled", false);
     })

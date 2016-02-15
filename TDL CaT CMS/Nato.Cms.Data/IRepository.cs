@@ -1,17 +1,15 @@
-using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data
 {
     /// <summary>
     /// Generic Interface for basic repository
     /// </summary>
-    public interface IRepository<TEntity> : IDisposable where TEntity : IDataStoreEntity
+    public interface IRepository<TEntity> : IDisposable
+        where TEntity : IDataStoreEntity
     {
         /// <summary>
         /// Inserts the entity into the repository
@@ -39,8 +37,8 @@ namespace Nato.Cms.Data
         /// <param name="includeArchived">Whether to include archived or not</param>
         /// <returns>Entities matching criteria</returns>
         IEnumerable<TEntity> Get(
-            Expression<Func<TEntity, bool>> filter,
-            bool includeArchived = false,
+            Expression<Func<TEntity, bool>> filter, 
+            bool includeArchived = false, 
             bool noTracking = false);
 
         /// <summary>
@@ -52,9 +50,9 @@ namespace Nato.Cms.Data
         /// <param name="includeArchived">Included archived objects of this type</param>
         /// <returns>Entities matching criteria</returns>
         IEnumerable<TEntity> Get(
-            Expression<Func<TEntity, bool>> filter,
-            string includeProperties,
-            bool noTracking = false,
+            Expression<Func<TEntity, bool>> filter, 
+            string includeProperties, 
+            bool noTracking = false, 
             bool includeArchived = false);
 
         /// <summary>

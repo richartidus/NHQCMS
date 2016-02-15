@@ -1,34 +1,25 @@
-using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.App.Web.NTDLIP.Controllers;
 using System.Net;
 using System.Web.Mvc;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Nato.Cms.App.Web.NTDLIP.Controllers;
 using Nato.Cms.App.Web.NTDLIP.Models;
-using Nato.Cms.Models.Domain.NTDLIP;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.App.Web.Tests.Helpers;
+using Nato.Cms.App.Web.Tests.TestShared;
 using Nato.Cms.Common.Logging;
-using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.App.Web.Tests.TestShared;
-using Nato.Cms.Common.Mail;
-using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Data.Tests;
-using System.Collections.Generic;
-using Nato.Cms.App.Web.Tests.Helpers;
+using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.App.Web.Tests.NTDLIP
 {
     [TestClass]
     public class PlatformDetailsViewTests
     {
-
         private Mock<UnitOfWork> mockUnitOfWork { get; set; }
-        private PlatformController controller { get; set; }
 
+        private PlatformController controller { get; set; }
 
         [TestInitialize]
         public void TestInitialize()
@@ -38,9 +29,12 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockDocumentOwnerSetup().Object);
 
             var mockMembershipService = UserMocks.GetMockMembershipService();
-            controller = new PlatformController(MockObject.Get<ILogger>(), mockUnitOfWork.Object, mockMembershipService.Object, MockObject.Get<IProfileService>());
+            controller = new PlatformController(
+                MockObject.Get<ILogger>(), 
+                mockUnitOfWork.Object, 
+                mockMembershipService.Object, 
+                MockObject.Get<IProfileService>());
         }
-
 
         /// <summary>
         /// Test that requesting a platform that does not exist returns a HTTP Not found
@@ -51,7 +45,6 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
             var result = controller.ViewDetails(40000) as HttpStatusCodeResult;
             Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)result.StatusCode);
         }
-
 
         /// <summary>
         /// Test that viewing a Platform returns a view and a model. 
@@ -80,7 +73,6 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
             var expectedPlatform = mockUnitOfWork.Object.GetRepository<Platform>().Get(1);
 
             AssertDataDisplayedIsCorrect(expectedPlatform, model);
-
         }
 
         /// <summary>
@@ -93,10 +85,9 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
             var expectedPlatform = mockUnitOfWork.Object.GetRepository<Platform>().Get(1);
             mockUnitOfWork.Object.GetRepository<Platform>().Get(1).Role = null;
             var result = platController.ViewDetails(1) as PartialViewResult;
-            expectedPlatform.Role = new PlatformRole("", 1);
+            expectedPlatform.Role = new PlatformRole(string.Empty, 1);
             var model = result.Model as PlatformDetailsViewModel;
             Assert.AreEqual(expectedPlatform.Role.Name, model.RoleName);
-
         }
 
         /// <summary>
@@ -113,10 +104,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
             var result = controller.ViewDetails(1) as PartialViewResult;
             var model = result.Model as PlatformDetailsViewModel;
             AssertDataDisplayedIsCorrect(expectedPlatform, model);
-
         }
-
-
 
         /// <summary>
         /// Test that expected model data is being reflected within the model
@@ -139,6 +127,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
             {
                 Assert.AreEqual(expectedPlatform.RetirementDate.Value.Year.ToString(), model.RetirementYear);
             }
+
             Assert.AreEqual(expectedPlatform.SourceReleaseDate.Year.ToString(), model.SourceReleaseDate.ToString());
         }
 
@@ -148,7 +137,11 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
             var mockProfile = new Mock<IProfileService>();
             var mockLogger = new Mock<ILogger>();
 
-            var platformController = new PlatformController(mockLogger.Object, mockUnitOfWork.Object, mockMembershipService.Object, mockProfile.Object);
+            var platformController = new PlatformController(
+                mockLogger.Object, 
+                mockUnitOfWork.Object, 
+                mockMembershipService.Object, 
+                mockProfile.Object);
             return platformController;
         }
     }

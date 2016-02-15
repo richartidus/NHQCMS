@@ -19,10 +19,19 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="urlService">Service for getting system URLs.</param>
         /// <param name="mailHandler">Handler to use when send mail messages.</param>
         /// <returns>Work flow for the passed accessRequest.</returns>
-        public static IAccessRequestWorkflow GetWorkflowFromAccessRequest(IAccessRequest request,
-            UnitOfWork unitOfWork, IUrlService urlService, IMailHandler mailHandler)
+        public static IAccessRequestWorkflow GetWorkflowFromAccessRequest(
+            IAccessRequest request, 
+            UnitOfWork unitOfWork, 
+            IUrlService urlService, 
+            IMailHandler mailHandler)
         {
-            return GetWorkflow(request.Status, request.UserType, request.OrganisationId, unitOfWork, urlService, mailHandler);
+            return GetWorkflow(
+                request.Status, 
+                request.UserType, 
+                request.OrganisationId, 
+                unitOfWork, 
+                urlService, 
+                mailHandler);
         }
 
         /// <summary>
@@ -32,18 +41,28 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="urlService">Service for getting system URLs.</param>
         /// <param name="mailHandler">Handler to use when send mail messages.</param>
         /// <returns>Work flow for the passed accessRequest.</returns>
-        public static IAccessRequestWorkflow GetWorkflowForAccount(Account account,
-            UnitOfWork unitOfWork, IUrlService urlService, IMailHandler mailHandler)
+        public static IAccessRequestWorkflow GetWorkflowForAccount(
+            Account account, 
+            UnitOfWork unitOfWork, 
+            IUrlService urlService, 
+            IMailHandler mailHandler)
         {
             var organisationId = default(int);
 
             if (account.Role == Role.GroupManager
                 && account.Group.SupportStaff != null)
             {
-                organisationId = (int) User.NatoOrganisations.NHQC3S;
+                organisationId = (int)User.NatoOrganisations.NHQC3S;
             }
 
-            return GetWorkflow(account.User.Status, account.Role, organisationId, unitOfWork, urlService, mailHandler, account);
+            return GetWorkflow(
+                account.User.Status, 
+                account.Role, 
+                organisationId, 
+                unitOfWork, 
+                urlService, 
+                mailHandler, 
+                account);
         }
 
         /// <summary>
@@ -55,8 +74,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="mailHandler">Handler to use when send mail messages.</param>
         /// <param name="account">The account to get the work flow for. Null for a new access request work flow.</param>
         /// <returns>Work flow for the passed accessRequest.</returns>
-        private static IAccessRequestWorkflow GetWorkflow(User.Statuses? status, Role? requestedRole, int? organisationId,
-            UnitOfWork unitOfWork, IUrlService urlService, IMailHandler mailHandler, Account account = null)
+        private static IAccessRequestWorkflow GetWorkflow(
+            User.Statuses? status, 
+            Role? requestedRole, 
+            int? organisationId, 
+            UnitOfWork unitOfWork, 
+            IUrlService urlService, 
+            IMailHandler mailHandler, 
+            Account account = null)
         {
             var workflow = default(IAccessRequestWorkflow);
 

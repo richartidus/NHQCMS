@@ -1,12 +1,8 @@
-using Nato.Cms.App.Web.Models.Releasabilities;
-using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -16,12 +12,20 @@ namespace Nato.Cms.App.Web.Models
     public class EditorForReleasabilityViewModel
     {
         /// <summary>
+        /// Constructor
+        /// </summary>
+        public EditorForReleasabilityViewModel()
+        {
+            OriginatorsChoice = new ReleasabilityMembersViewModelModal();
+        }
+
+        /// <summary>
         /// The releasability of the new working paper.
         /// </summary>
         [Required]
         [DisplayName("Releasability")]
         public int? ReleasabilityId { get; set; }
-                
+
         /// <summary>
         /// Drop down list of Releasabilities.
         /// </summary>
@@ -37,13 +41,5 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Originators Choice")]
         public ReleasabilityMembersViewModelModal OriginatorsChoice { get; set; }
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        public EditorForReleasabilityViewModel()
-        {
-            OriginatorsChoice = new ReleasabilityMembersViewModelModal();
-        }
     }
 }

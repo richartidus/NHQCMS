@@ -7,7 +7,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models
     /// </summary>
     public class NewAc322Details : NewImsDetails
     {
-
         /// <summary>
         /// Substructure element (e.g. C3 Board or Capability Panel) the document is being submitted to
         /// </summary>

@@ -32,6 +32,5 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// Substructure element (e.g. C3 Board or Capability Panel) the document is being submitted to
         /// </summary>
         public SelectList TargetSubstructures { get; set; }
-
     }
 }

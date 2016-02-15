@@ -11,9 +11,9 @@ namespace Nato.Cms.Models.Domain.Tests.NTDLIP
         {
             const string name = "test";
 
-            Service service = new Service(name,1);
+            Service service = new Service(name, 1);
 
-            Assert.AreEqual(name,service.Name);
+            Assert.AreEqual(name, service.Name);
         }
     }
 }

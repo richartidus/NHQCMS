@@ -11,9 +11,9 @@ namespace Nato.Cms.Models.Domain.Tests.NTDLIP
         {
             const string name = "test";
 
-            DataLinkImplementationPriority dataLinkImplementationPriority=new DataLinkImplementationPriority(name,1);
+            DataLinkImplementationPriority dataLinkImplementationPriority = new DataLinkImplementationPriority(name, 1);
 
-            Assert.AreEqual(name,dataLinkImplementationPriority.Name);
+            Assert.AreEqual(name, dataLinkImplementationPriority.Name);
         }
     }
 }

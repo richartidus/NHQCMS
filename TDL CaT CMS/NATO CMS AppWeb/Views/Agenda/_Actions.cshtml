@@ -1,5 +1,5 @@
-@model IEnumerable<Nato.Cms.App.Web.Models.AgendaActionViewModel>
 @using Nato.Cms.Domain.Repositories.Constants
+@model IEnumerable<Nato.Cms.App.Web.Models.AgendaActionViewModel>
 
 <div id="Actions">
     <div class="panel panel-success">
@@ -54,44 +54,42 @@
         </div>
 
 
-
-
         <div class="ActionTable">
             <table class="table table-condensed">
                 <thead>
-                    <tr>
-                        <th>
-                            Order
-                        </th>
-                        <th>
-                            Description
-                        </th>
-                        <th>
-                            Edit
-                        </th>
-                        <th>
-                            Delete
-                        </th>
-                    </tr>
+                <tr>
+                    <th>
+                        Order
+                    </th>
+                    <th>
+                        Description
+                    </th>
+                    <th>
+                        Edit
+                    </th>
+                    <th>
+                        Delete
+                    </th>
+                </tr>
                 </thead>
                 <tbody>
-                    @foreach (var item in Model)
-                    {
-                        <tr class="dont-break-out">
-                            <td>
-                                @Html.DisplayFor(modelItem => item.Order, new { HtmlId = "order" + @item.Id })
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.Description)
-                            </td>
-                            <td>
-                                <button class="btn btn-default btn-xs EditAction" data-toggle="modal" data-target="#editActionItem" data-action-id="@item.Id" data-agenda-id="@item.Agenda_Item_Id"> Edit</button>
-                            </td>
-                            <td>
-                                <button class="reportExists btn btn-danger btn-xs DeleteAction" data-toggle="modal" data-target="#deleteAction" data-delete-action-id="@item.Id"> Delete</button>
-                            </td>
-                        </tr>
-                    }
+                @foreach (var item in Model)
+                {
+                    <tr class="dont-break-out">
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Order, new { HtmlId = "order" + @item.Id })
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Description)
+                        </td>
+                        <td>
+                            <button class="btn btn-default btn-xs EditAction" data-toggle="modal" data-target="#editActionItem" data-action-id="@item.Id" data-agenda-id="@item.Agenda_Item_Id"> Edit</button>
+                        </td>
+                        <td>
+                            <button class="reportExists btn btn-danger btn-xs DeleteAction" data-toggle="modal" data-target="#deleteAction" data-delete-action-id="@item.Id"> Delete</button>
+                        </td>
+                    </tr>
+                }
                 </tbody>
             </table>
         </div>
@@ -112,46 +110,45 @@
 </div>
 
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         GetOrderForActions();
-        $('#AddActionButtonContainer').on("click", "#addAction", function () {
+        $('#AddActionButtonContainer').on("click", "#addAction", function() {
             $("#AddActionButtonContainer .btn").prop("disabled", true);
             $('#addActionSection').show();
         });
 
-        $('#addMeetingAction').click(function (e) {
+        $('#addMeetingAction').click(function(e) {
             e.preventDefault();
             SaveNewAction();
         });
-        $('#actionFooter').on("click", "#newActionClose", function () {
+        $('#actionFooter').on("click", "#newActionClose", function() {
             $("#AddActionButtonContainer .btn").prop("disabled", false);
         });
-        $('.ActionTable').on("click", ".EditAction", function () {
+        $('.ActionTable').on("click", ".EditAction", function() {
             EditAction($(this).attr('data-action-id'), $(this).attr('data-agenda-id'));
         });
-        $('.ActionTable').on("click", ".DeleteAction", function () {
+        $('.ActionTable').on("click", ".DeleteAction", function() {
             $("#deleteAction").attr("data-id-to-delete", $(this).attr('data-delete-action-id'));
         });
-        $('.modal-content').on("click", "#saveAction", function () {
+        $('.modal-content').on("click", "#saveAction", function() {
             var postData = {
                 Id: $("#editActionItemTitle").attr('data-item-id'),
                 Agenda_Item_Id: $("#editActionItemTitle").attr('data-agenda-item-id'),
                 Order: $('#actionOrderNew').val(),
                 Description: $("#actionDescriptionNew").val()
             };
-            $.post("@Url.Action("SaveAction", "Agenda")", postData, function (data) {
+            $.post("@Url.Action("SaveAction", "Agenda")", postData, function(data) {
                 if (data.Success) {
                     $(".close").click();
-                    setTimeout(function () {
+                    setTimeout(function() {
                         RenderAction($('select[name="Agenda_Items"]').val());
                     }, 1000)
-                }
-                else {
+                } else {
 
                 }
             });
         });
-        $('.modal-content').on("click", "#deleteAction", function () {
+        $('.modal-content').on("click", "#deleteAction", function() {
             var id = $("#deleteAction").attr('data-id-to-delete');
             var postData = {
                 Id: id
@@ -167,7 +164,7 @@
                 id: $('#dropDownAgenda :selected').val()
             };
 
-            $.getJSON('@Url.Action("GetNextActionPosition", "Agenda")', data, function (response) {
+            $.getJSON('@Url.Action("GetNextActionPosition", "Agenda")', data, function(response) {
                 $('#newSectionTitlePosition').val(response.Position);
                 $('#newSectionTitleName').focus();
             });
@@ -186,7 +183,7 @@
             type: "POST",
             url: "@Url.Action("SaveAction", "Agenda")",
             data: postData,
-            success: function (data) {
+            success: function(data) {
                 RenderAction($('select[name="Agenda_Items"]').val());
             }
         })
@@ -202,21 +199,20 @@
         $.ajax({
             url: link,
             dataType: "html",
-            success: function (data) {
+            success: function(data) {
                 $('#editActionItemBody').html(data);
             }
         });
     };
 
     function DeleteAction(postData) {
-        $.post("@Url.Action("DeleteAction", "Agenda")", postData, function (data) {
+        $.post("@Url.Action("DeleteAction", "Agenda")", postData, function(data) {
             if (data.Success) {
                 $(".close").click();
-                setTimeout(function () {
+                setTimeout(function() {
                     RenderAction($('select[name="Agenda_Items"]').val());
                 }, 1000)
-            }
-            else {
+            } else {
                 console.log("fail");
             }
         });

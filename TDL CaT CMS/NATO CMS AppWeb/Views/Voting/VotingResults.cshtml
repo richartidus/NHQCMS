@@ -1,6 +1,6 @@
 @using Nato.Cms.App.Web.Models
 @model VotingResultsViewModel
-           
+
 @{
     ViewBag.Title = string.Format("{0} Voting Information", Model.GroupName);
 }
@@ -22,7 +22,7 @@
     </div>
 </div>
 <div>
-    @{Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial");}
+    @{ Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial"); }
 </div>
 <script type="text/javascript">
     $(document).ready(function() {
@@ -48,7 +48,7 @@
                 type: 'POST',
                 datatype: 'json',
                 data: postData,
-                success: function (returnData) {
+                success: function(returnData) {
                     $('#results').html(returnData);
                     $('#waitingModalTrigger').click();
                 }

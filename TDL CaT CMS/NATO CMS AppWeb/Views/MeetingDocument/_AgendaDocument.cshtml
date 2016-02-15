@@ -1,13 +1,10 @@
-@using Nato.Cms.Models.Domain
-@model IEnumerable<SectionHeader>
+@model IEnumerable<Nato.Cms.Models.Domain.SectionHeader>
 
 <style>
-    i {
-        color: navy;
-    }
+    i { color: navy; }
 </style>
 
-<hr />
+<hr/>
 
 <strong>
     @if (Model.Any())
@@ -18,7 +15,7 @@
     }
 </strong>
 
-<hr />
+<hr/>
 
 @{
     var headingCount = 0;
@@ -89,7 +86,6 @@
             {
                 foreach (var actionItem in agendaItem.AgendActionItems)
                 {
-
                     if (actionItem.ItemWasAddedAtMeeting(Model.FirstOrDefault().Meeting))
                     {
                         <li>

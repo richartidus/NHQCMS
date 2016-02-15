@@ -8,7 +8,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
     public class ImsmDocumentMetadataMapper : BaseDgwmDocumentMetadataMapper<ImsmDocumentContentType>
     {
         public ImsmDocumentMetadataMapper(Revision revision, File sharePointFile)
-            : base(revision, new ImsmDocumentContentType(sharePointFile)) { }
+            : base(revision, new ImsmDocumentContentType(sharePointFile))
+        {
+        }
 
         protected override void UpdateAdditionalMetadata()
         {
@@ -21,10 +23,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
             }
 
             ContentTypeInstance.DocumentNumber = imswmDocument.DocumentNumber;
-            ContentTypeInstance.ActionOfficerName = string.Format("{0} {1}. {2}, {3}",
-                imswmDocument.ActionOfficer.NatoRankTitle.Name, imswmDocument.ActionOfficer.FirstName[0],
-                imswmDocument.ActionOfficer.LastName, imswmDocument.ActionOfficer.GetParticipatingEntity().Abbreviation);
-            ContentTypeInstance.Addressee = string.IsNullOrWhiteSpace(imswmDocument.Addressee) ? "Insert addressee here..." : imswmDocument.Addressee;
+            ContentTypeInstance.ActionOfficerName = string.Format(
+                "{0} {1}. {2}, {3}", 
+                imswmDocument.ActionOfficer.NatoRankTitle.Name, 
+                imswmDocument.ActionOfficer.FirstName[0], 
+                imswmDocument.ActionOfficer.LastName, 
+                imswmDocument.ActionOfficer.GetParticipatingEntity().Abbreviation);
+            ContentTypeInstance.Addressee = string.IsNullOrWhiteSpace(imswmDocument.Addressee)
+                ? "Insert addressee here..."
+                : imswmDocument.Addressee;
             ContentTypeInstance.DocumentReferences = "Insert references here...";
             ContentTypeInstance.SignatureBlock = "Insert signature here...";
             ContentTypeInstance.DocumentEnclosures = "Insert enclosures here...";

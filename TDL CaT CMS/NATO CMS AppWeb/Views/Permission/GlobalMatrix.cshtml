@@ -9,8 +9,10 @@
 {
     @Html.ValidationSummary(true, "Unable to update permission matrix.", new { @class = "alert alert-danger" }, "strong")
     @Html.AntiForgeryToken()
-    
-    <p><input type="submit" class="btn btn-primary" value="Save" /></p>
+
+    <p>
+        <input type="submit" class="btn btn-primary" value="Save"/>
+    </p>
     @Html.EditorFor(model => model.PermissionsMatrix)
 }
 

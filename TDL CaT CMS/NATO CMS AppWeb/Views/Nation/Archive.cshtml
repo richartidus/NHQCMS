@@ -13,32 +13,32 @@
         @Html.ValidationSummary(true)
         @Html.AntiForgeryToken()
         @Html.HiddenFor(item => item.Id)
-        
+
         <table class="table table-bordered table-striped">
             <colgroup>
-                <col class="col-xs-1" />
-                <col class="col-xs-7" />
+                <col class="col-xs-1"/>
+                <col class="col-xs-7"/>
             </colgroup>
             <tbody>
-                <tr>
-                    <td>@Html.DisplayNameFor(item => item.Name)</td>
-                    <td>@Html.DisplayTextFor(item => item.Name) @Html.HiddenFor(item => item.Name)</td>
-                </tr>
-                <tr>
-                    <td>@Html.DisplayNameFor(item => item.Abbreviation)</td>
-                    <td>@Html.DisplayTextFor(item => item.Abbreviation) @Html.HiddenFor(item => item.Abbreviation)</td>
-                </tr>
-                <tr>
-                    <td>@Html.DisplayNameFor(item => item.ShortAbbreviation)</td>
-                    <td>@Html.DisplayTextFor(item => item.ShortAbbreviation) @Html.HiddenFor(item => item.ShortAbbreviation)</td>
-                </tr>
-                <tr>
-                    <td>@Html.DisplayNameFor(item => item.CommunityName)</td>
-                    <td>@Html.DisplayTextFor(item => item.CommunityName) @Html.HiddenFor(item => item.CommunityId)</td>
-                </tr>
+            <tr>
+                <td>@Html.DisplayNameFor(item => item.Name)</td>
+                <td>@Html.DisplayTextFor(item => item.Name) @Html.HiddenFor(item => item.Name)</td>
+            </tr>
+            <tr>
+                <td>@Html.DisplayNameFor(item => item.Abbreviation)</td>
+                <td>@Html.DisplayTextFor(item => item.Abbreviation) @Html.HiddenFor(item => item.Abbreviation)</td>
+            </tr>
+            <tr>
+                <td>@Html.DisplayNameFor(item => item.ShortAbbreviation)</td>
+                <td>@Html.DisplayTextFor(item => item.ShortAbbreviation) @Html.HiddenFor(item => item.ShortAbbreviation)</td>
+            </tr>
+            <tr>
+                <td>@Html.DisplayNameFor(item => item.CommunityName)</td>
+                <td>@Html.DisplayTextFor(item => item.CommunityName) @Html.HiddenFor(item => item.CommunityId)</td>
+            </tr>
             </tbody>
         </table>
-        
+
         <div class="pull-right">
             @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-default" })
             <button type="submit" class="btn btn-warning">Archive</button>

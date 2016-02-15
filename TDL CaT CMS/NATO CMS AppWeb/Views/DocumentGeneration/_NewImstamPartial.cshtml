@@ -41,7 +41,6 @@
                 <button id="createDocumentButton" type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create IMSTAM Document</button>
             </div>
         </div>
-
     }
 
     <script type="text/javascript">
@@ -60,7 +59,7 @@
                         method: "POST"
                     }
                 )
-                .done(function (response) {
+                .done(function(response) {
                     if (response.Success === true) {
                         $("#DocumentNumber").text(response.Values);
                     } else {
@@ -71,7 +70,7 @@
 
         }
 
-        $(document).ready(function () {
+        $(document).ready(function() {
             /// <summary>Initialise the page once the DOM is ready.</summary>
 
             $("#@Html.IdFor(model => model.Year)").change(onDocumentDetailsChange);

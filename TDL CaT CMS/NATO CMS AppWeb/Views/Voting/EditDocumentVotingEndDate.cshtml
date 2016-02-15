@@ -1,7 +1,7 @@
 @model Nato.Cms.App.Web.Models.EditVotingRevisionViewModel
 
 <h2>Change @Model.DocumentName Document Voting End Date</h2>
-<hr />
+<hr/>
 @using (Html.BeginForm("SaveDocumentVotingEndDate", "Voting", FormMethod.Post))
 {
     <div class="form-group">
@@ -18,7 +18,7 @@
 }
 
 <script>
-    $(function () {
+    $(function() {
         $("#DateTime").datepicker({
             dateFormat: "dd/mm/yy"
         });

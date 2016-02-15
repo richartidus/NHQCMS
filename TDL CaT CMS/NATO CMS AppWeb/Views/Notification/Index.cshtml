@@ -13,12 +13,14 @@
             <th>@Html.DisplayNameFor(model => model.Message)</th>
             <th style="width: 65px;">Delete</th>
         </tr>
-        
+
         @if (!Model.Any())
         {
-            <tr><td colspan="3" style="text-align: center;">No notifications.</td></tr>
+            <tr>
+                <td colspan="3" style="text-align: center;">No notifications.</td>
+            </tr>
         }
-        else 
+        else
         {
             foreach (var notification in Model)
             {
@@ -40,21 +42,24 @@
                         categoryIconClass = "glyphicon-question-sign";
                         break;
                 }
+
                 <tr>
                     <td style="text-align: center;">
                         @if (!notification.Read)
                         {
                             <span title="Unread Notification" class="glyphicon glyphicon-asterisk"></span>
                         }
-                        
+
                         <span title="@categoryTitle Category" class="glyphicon @categoryIconClass"></span>
                     </td>
-                    <td><a href="@Url.Action("Open", "Notification", new {id = notification.Id})">
+                    <td>
+                        <a href="@Url.Action("Open", "Notification", new { id = notification.Id })">
                             @notification.Message<br/>
                             <small>@notification.Time</small>
-                        </a></td>
+                        </a>
+                    </td>
                     <td style="text-align: center">
-                        <a href="@Url.Action("Delete", "Notification", new {id = notification.Id})" title="Delete Notification">Delete</a>
+                        <a href="@Url.Action("Delete", "Notification", new { id = notification.Id })" title="Delete Notification">Delete</a>
                     </td>
                 </tr>
             }

@@ -1,15 +1,14 @@
+using System;
+using System.Collections.Generic;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
-using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
-using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -32,7 +31,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService">Service to use when working with ASP.NET membership.</param>
         /// <param name="profileService">Service to use when working with ASP.NET profiles.</param>
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
-        public ImsHeaderLogoController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService, IImsHeaderLogoService imsHeaderLogoService)
+        public ImsHeaderLogoController(
+            ILogger logger, 
+            UnitOfWork unitOfWork, 
+            IMembershipService membershipService, 
+            IProfileService profileService, 
+            IImsHeaderLogoService imsHeaderLogoService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
             m_imsHeaderLogoService = imsHeaderLogoService;
@@ -56,7 +60,9 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult DeleteModal(int id)
         {
-            return PartialView("_DeleteHeaderLogoModal", new DeleteHeaderLogoViewModel(GetRepository<ImsHeaderLogo>().Get(id)));
+            return PartialView(
+                "_DeleteHeaderLogoModal", 
+                new DeleteHeaderLogoViewModel(GetRepository<ImsHeaderLogo>().Get(id)));
         }
 
         /// <summary>
@@ -92,16 +98,20 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult New(
-            [Bind(Include = "DisplayName,ImsDocumentTypeId,HeaderLogoFile")]ImsHeaderLogoViewModel submittedModel)
+            [Bind(Include = "DisplayName,ImsDocumentTypeId,HeaderLogoFile")] ImsHeaderLogoViewModel submittedModel)
         {
             var result = default(ActionResult);
 
             try
             {
-                if (!ModelState.IsValid) throw new ModelStateException();
+                if (!ModelState.IsValid)
+                {
+                    throw new ModelStateException();
+                }
 
                 m_imsHeaderLogoService.CreateImsHeaderLogo(
-                    submittedModel.ConvertToDomainModel(UnitOfWork), submittedModel.HeaderLogoFile.InputStream);
+                    submittedModel.ConvertToDomainModel(UnitOfWork), 
+                    submittedModel.HeaderLogoFile.InputStream);
                 result = RedirectToAction("Index");
             }
             catch (Exception exception)
@@ -125,17 +135,20 @@ namespace Nato.Cms.App.Web.Controllers
             if (exceptionThrown is ImsHeaderLogoImageException)
             {
                 AddErrorToModelState<ImsHeaderLogoViewModel>(
-                    viewModel => viewModel.HeaderLogoFile, exceptionThrown.Message);
+                    viewModel => viewModel.HeaderLogoFile, 
+                    exceptionThrown.Message);
             }
             else if (exceptionThrown is NotUniqueException)
             {
                 AddErrorToModelState<ImsHeaderLogoViewModel>(
-                    viewModel => viewModel.DisplayName, "The display name is not unique.");
+                    viewModel => viewModel.DisplayName, 
+                    "The display name is not unique.");
             }
-            //Don't handle ModelStateException. Errors are already added for ModelState by MVC.
+
+            // Don't handle ModelStateException. Errors are already added for ModelState by MVC.
             else if (!(exceptionThrown is ModelStateException))
             {
-                //Unknown exception, log it and show generic error message.
+                // Unknown exception, log it and show generic error message.
                 LogExceptionAndAddToModelStateError(exceptionThrown);
             }
         }

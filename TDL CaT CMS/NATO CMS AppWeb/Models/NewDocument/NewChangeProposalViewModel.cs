@@ -53,6 +53,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public int CurrentMeeting { get; set; }
 
         public SelectList ConfigurationItems { get; set; }
+
         public SelectList ExistingMultiLinkNumbers { get; set; }
     }
 }

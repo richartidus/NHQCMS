@@ -1,3 +1,8 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web.Mvc;
+using System.Xml.Linq;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
@@ -6,26 +11,22 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
-using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using System.Web.Mvc;
-using System.Xml.Linq;
-using Nato.Cms.Models.Domain.Enums;
-using dotless.Core.Parser.Tree;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     public class MovementRecordController : CmsController
     {
-        public MovementRecordController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+        public MovementRecordController(
+            ILogger logger, 
+            UnitOfWork unitOfWork, 
+            IMembershipService membershipService, 
+            IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
-
         }
 
         /// <summary>
@@ -62,7 +63,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var wordDoc = GenerateMovementRecordWordDocument(id, withLinks);
 
-            return new FileStreamResult(wordDoc.GetStream(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+            return new FileStreamResult(
+                wordDoc.GetStream(), 
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
             {
                 FileDownloadName = wordDoc.DocumentName + ".docx"
             };
@@ -79,7 +82,12 @@ namespace Nato.Cms.App.Web.Controllers
             var group = meeting.Group;
             var movementRecordViewModel = PopulateViewModel(meetingId);
             var movementRecordXml = WriteMovementRecordWordDocument(movementRecordViewModel, meeting);
-            var wordDoc = MovementRecordDocumentFactory.GenerateStandardWordDocument(movementRecordXml, group, GetReleasability(meetingId), UnitOfWork, withLinks);
+            var wordDoc = MovementRecordDocumentFactory.GenerateStandardWordDocument(
+                movementRecordXml, 
+                group, 
+                GetReleasability(meetingId), 
+                UnitOfWork, 
+                withLinks);
             return wordDoc;
         }
 
@@ -107,59 +115,83 @@ namespace Nato.Cms.App.Web.Controllers
             XDocument returnDocument = new XDocument();
             XElement movementRecordElement = new XElement("MovementRecord");
             movementRecordElement.SetAttributeValue("MeetingID", movementRecord.CurrentMeetingId);
-            movementRecordElement.SetAttributeValue("MeetingNumber", GetRepository<Meeting>().Get(m => m.Id == movementRecord.CurrentMeetingId).FirstOrDefault().Number);
+            movementRecordElement.SetAttributeValue(
+                "MeetingNumber", 
+                GetRepository<Meeting>().Get(m => m.Id == movementRecord.CurrentMeetingId).FirstOrDefault().Number);
 
-            //process single documents
-            foreach (var configurationItem in movementRecord.SingleDocumentChangeProposals.Select(cp => cp.ChangeProposal.ConfigurationItem).Distinct().OrderBy(ci => ci.CiOrder).ToList())
+            // process single documents
+            foreach (
+                var configurationItem in
+                    movementRecord.SingleDocumentChangeProposals.Select(cp => cp.ChangeProposal.ConfigurationItem)
+                        .Distinct()
+                        .OrderBy(ci => ci.CiOrder)
+                        .ToList())
             {
-                var singleDocumentChangeProposal = new XElement("SingleDocument", new XElement("DocumentStandardName", configurationItem.Name));
+                var singleDocumentChangeProposal = new XElement(
+                    "SingleDocument", 
+                    new XElement("DocumentStandardName", configurationItem.Name));
 
-                foreach (var singleDocument in movementRecord.SingleDocumentChangeProposals.Where(cp => cp.ChangeProposal.ConfigurationItem.Id == configurationItem.Id).OrderBy(cp => cp.ChangeProposal.Number))
+                foreach (
+                    var singleDocument in
+                        movementRecord.SingleDocumentChangeProposals.Where(
+                            cp => cp.ChangeProposal.ConfigurationItem.Id == configurationItem.Id)
+                            .OrderBy(cp => cp.ChangeProposal.Number))
                 {
                     var cpRevision = singleDocument.ChangeProposal.GetLatestRevisionAvailableAtMeeting(meeting);
-                    var changeProposal = new XElement("ChangeProposal",
-                        new XElement("ChangeProposalNumber", cpRevision.DocumentNumberForRevision),
-                        new XElement("SubmittedAt", cpRevision.Meeting.Id),
-                        new XElement("SectionAtLastMeeting", singleDocument.SectionAtLastMeeting),
-                        new XElement("LastAction", singleDocument.LastAction),
-                        new XElement("ChangeProposalTitle", singleDocument.ChangeProposal.Title),
-                        new XElement("OnlineVotingStatus", singleDocument.OnlineVotingStatus),
-                        new XElement("LastMovementInMeetingPeriod", singleDocument.LastMovementInMeetingPeriod),
-                        new XElement("ConfigurationItemName", singleDocument.ChangeProposal.ConfigurationItem.Name),
+                    var changeProposal = new XElement(
+                        "ChangeProposal", 
+                        new XElement("ChangeProposalNumber", cpRevision.DocumentNumberForRevision), 
+                        new XElement("SubmittedAt", cpRevision.Meeting.Id), 
+                        new XElement("SectionAtLastMeeting", singleDocument.SectionAtLastMeeting), 
+                        new XElement("LastAction", singleDocument.LastAction), 
+                        new XElement("ChangeProposalTitle", singleDocument.ChangeProposal.Title), 
+                        new XElement("OnlineVotingStatus", singleDocument.OnlineVotingStatus), 
+                        new XElement("LastMovementInMeetingPeriod", singleDocument.LastMovementInMeetingPeriod), 
+                        new XElement("ConfigurationItemName", singleDocument.ChangeProposal.ConfigurationItem.Name), 
                         new XElement("Id", cpRevision.Id)
                         );
                     AddCommentSheetsToElement(singleDocument.ChangeProposal.CommentSheets, meeting, changeProposal);
                     singleDocumentChangeProposal.Add(changeProposal);
                 }
+
                 movementRecordElement.Add(singleDocumentChangeProposal);
             }
 
-            //process multi-document
-            foreach (var multiDocument in movementRecord.MultiDocumentGroups.OrderBy(md => md.MultiDocumentGroup.Number).ToList())
+            // process multi-document
+            foreach (
+                var multiDocument in
+                    movementRecord.MultiDocumentGroups.OrderBy(md => md.MultiDocumentGroup.Number).ToList())
             {
-                var multiDocumentChangeProposal = new XElement("MultiDocument", new XElement("MultiLinkNumber", multiDocument.MultiDocumentGroup.Number));
+                var multiDocumentChangeProposal = new XElement(
+                    "MultiDocument", 
+                    new XElement("MultiLinkNumber", multiDocument.MultiDocumentGroup.Number));
 
-                foreach (var mdChangeProposal in multiDocument.ChangeProposals.OrderBy(cp => cp.ChangeProposal.Number).ToList())
+                foreach (
+                    var mdChangeProposal in
+                        multiDocument.ChangeProposals.OrderBy(cp => cp.ChangeProposal.Number).ToList())
                 {
-
                     var cpRevision = mdChangeProposal.ChangeProposal.GetLatestRevisionAvailableAtMeeting(meeting);
-                    var changeProposal = new XElement("ChangeProposal",
-                    new XElement("ChangeProposalNumber", cpRevision.DocumentNumberForRevision),
-                    new XElement("SectionAtLastMeeting", mdChangeProposal.SectionAtLastMeeting),
-                    new XElement("LastAction", mdChangeProposal.LastAction),
-                    new XElement("ChangeProposalTitle", mdChangeProposal.ChangeProposal.Title),
-                    new XElement("OnlineVotingStatus", mdChangeProposal.OnlineVotingStatus),
-                    new XElement("LastMovementInMeetingPeriod", mdChangeProposal.LastMovementInMeetingPeriod),
-                    new XElement("ConfigurationItemName", mdChangeProposal.ChangeProposal.ConfigurationItem.Name),
-                    new XElement("MultiDocumentNumber", mdChangeProposal.ChangeProposal.ChangeProposalGroup.Number),
-                    new XElement("Id", cpRevision.Id)
-                    );
+                    var changeProposal = new XElement(
+                        "ChangeProposal", 
+                        new XElement("ChangeProposalNumber", cpRevision.DocumentNumberForRevision), 
+                        new XElement("SectionAtLastMeeting", mdChangeProposal.SectionAtLastMeeting), 
+                        new XElement("LastAction", mdChangeProposal.LastAction), 
+                        new XElement("ChangeProposalTitle", mdChangeProposal.ChangeProposal.Title), 
+                        new XElement("OnlineVotingStatus", mdChangeProposal.OnlineVotingStatus), 
+                        new XElement("LastMovementInMeetingPeriod", mdChangeProposal.LastMovementInMeetingPeriod), 
+                        new XElement("ConfigurationItemName", mdChangeProposal.ChangeProposal.ConfigurationItem.Name), 
+                        new XElement("MultiDocumentNumber", mdChangeProposal.ChangeProposal.ChangeProposalGroup.Number), 
+                        new XElement("Id", cpRevision.Id)
+                        );
 
                     AddCommentSheetsToElement(mdChangeProposal.ChangeProposal.CommentSheets, meeting, changeProposal);
                     multiDocumentChangeProposal.Add(changeProposal);
                 }
 
-                AddCommentSheetsToElement(multiDocument.MultiDocumentGroup.CommentSheets, meeting, multiDocumentChangeProposal);
+                AddCommentSheetsToElement(
+                    multiDocument.MultiDocumentGroup.CommentSheets, 
+                    meeting, 
+                    multiDocumentChangeProposal);
                 movementRecordElement.Add(multiDocumentChangeProposal);
             }
 
@@ -174,18 +206,29 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="commentSheets">Comment sheets to add</param>
         /// <param name="meeting">Meeting the xml is being produced in context with</param>
         /// <param name="element">Element to add comment sheet xml to </param>
-        private void AddCommentSheetsToElement(IEnumerable<CommentSheet> commentSheets, Meeting meeting, XElement element)
+        private void AddCommentSheetsToElement(
+            IEnumerable<CommentSheet> commentSheets, 
+            Meeting meeting, 
+            XElement element)
         {
             foreach (var commentSheet in commentSheets)
             {
                 var revision = commentSheet.GetLatestRevisionAvailableAtMeeting(meeting);
                 if (revision != null)
-                    element.Add(new XElement("CommentSheet", new XElement("DocumentNumber", revision.DocumentNumberForRevision),
-                        new XAttribute("RevisionId", revision.Id),
-                        new XElement("MeetingSubmitted"
-                            , new XAttribute("MeetingId", revision.Meeting.Id)
-                            , new XElement("Number", revision.Meeting.Number)),
-                        new XElement("Originator", revision.Document.Originator.Abbreviation)));
+                {
+                    element.Add(
+                        new XElement(
+                            "CommentSheet", 
+                            new XElement("DocumentNumber", revision.DocumentNumberForRevision), 
+                            new XAttribute("RevisionId", revision.Id), 
+                            new XElement(
+                                "MeetingSubmitted"
+                                , 
+                                new XAttribute("MeetingId", revision.Meeting.Id)
+                                , 
+                                new XElement("Number", revision.Meeting.Number)), 
+                            new XElement("Originator", revision.Document.Originator.Abbreviation)));
+                }
             }
         }
 
@@ -205,7 +248,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             viewModel.Meetings = GetMeetingsSinceGivenTime(filterDate, meeting.Group.Id);
             viewModel.CurrentMeetingId = id;
-            viewModel.DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name + " Meeting Change Proposal Movement Record";
+            viewModel.DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name +
+                                      " Meeting Change Proposal Movement Record";
 
             PopulateMovementRecord(viewModel, GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault());
             return viewModel;
@@ -213,32 +257,34 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void PopulateMovementRecord(MovementRecordViewModel viewModel, Meeting meeting)
         {
-
             var previousMeeting = GetPreviousMeeting(meeting);
 
             var changeProposals = GetChangeProposalsForMovementRecord(meeting)
-                   .OrderBy(cp => cp.DocumentNumber);
+                .OrderBy(cp => cp.DocumentNumber);
 
-            var meetingVotingPeriod = GetRepository<VotingPeriod>().Get(p => p.Meeting.Id == meeting.Id).FirstOrDefault();
-
+            var meetingVotingPeriod =
+                GetRepository<VotingPeriod>().Get(p => p.Meeting.Id == meeting.Id).FirstOrDefault();
 
             foreach (var changeProposal in changeProposals)
             {
                 var lastActionDate = LastActionDate(changeProposal, meeting);
 
-                //on line voting status...                
+                // on line voting status...                
                 var votingResult = GetVotingResultForVotingPeriod(changeProposal, meetingVotingPeriod);
 
-                var sectionAtLastMeeting = GetLastSectionMovementAtMeetingForChangeProposal(changeProposal, previousMeeting);
+                var sectionAtLastMeeting = GetLastSectionMovementAtMeetingForChangeProposal(
+                    changeProposal, 
+                    previousMeeting);
                 var sectionAtEndOfMeeting = GetLastMovementDuringPhysicalMeeting(meeting, changeProposal);
 
                 var changeProposalViewModel = new MovementRecordChangeProposalItemViewModel
                 {
-                    ChangeProposal = changeProposal,
-                    LastAction = lastActionDate.ToString("dd-MMM-yyyy"),
-                    SectionAtLastMeeting = sectionAtLastMeeting != null ? sectionAtLastMeeting.Section.Name : "-",
-                    OnlineVotingStatus = votingResult != null ? votingResult.Name : "-",
-                    LastMovementInMeetingPeriod = sectionAtEndOfMeeting != null ? sectionAtEndOfMeeting.Section.Name : "-",
+                    ChangeProposal = changeProposal, 
+                    LastAction = lastActionDate.ToString("dd-MMM-yyyy"), 
+                    SectionAtLastMeeting = sectionAtLastMeeting != null ? sectionAtLastMeeting.Section.Name : "-", 
+                    OnlineVotingStatus = votingResult != null ? votingResult.Name : "-", 
+                    LastMovementInMeetingPeriod =
+                        sectionAtEndOfMeeting != null ? sectionAtEndOfMeeting.Section.Name : "-", 
                 };
 
                 if (changeProposal.IsMultiDocumentChangeProposal)
@@ -252,18 +298,19 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                     else
                     {
-                        //create new MD group
+                        // create new MD group
                         var mdGroup = new MovementRecordMultiDocumentGroupViewModel()
                         {
-                            MultiDocumentGroup = changeProposal.ChangeProposalGroup as MultiDocumentGroup,
+                            MultiDocumentGroup = changeProposal.ChangeProposalGroup as MultiDocumentGroup, 
                         };
 
                         mdGroup.ChangeProposals.Add(changeProposalViewModel);
                         viewModel.MultiDocumentGroups.Add(mdGroup);
                     }
                 }
-                else //not a multi document
+                else
                 {
+                    // not a multi document
                     viewModel.SingleDocumentChangeProposals.Add(changeProposalViewModel);
                 }
             }
@@ -309,11 +356,12 @@ namespace Nato.Cms.App.Web.Controllers
                 lastActionDate.Add((DateTime)publishedDateOfLastRevision);
             }
 
-            lastActionDate.AddRange(from commentSheet in changeProposal.CommentSheets
-                                    select commentSheet.GetLatestRevisionAvailableAtMeeting(meeting)
-                                        into commentSheetRevisionAtMeeting
-                                        where commentSheetRevisionAtMeeting != null && commentSheetRevisionAtMeeting.ApprovedDate != null
-                                        select commentSheetRevisionAtMeeting.ApprovedDate.Value);
+            lastActionDate.AddRange(
+                from commentSheet in changeProposal.CommentSheets
+                select commentSheet.GetLatestRevisionAvailableAtMeeting(meeting)
+                into commentSheetRevisionAtMeeting
+                where commentSheetRevisionAtMeeting != null && commentSheetRevisionAtMeeting.ApprovedDate != null
+                select commentSheetRevisionAtMeeting.ApprovedDate.Value);
 
             return lastActionDate.Max();
         }
@@ -328,14 +376,22 @@ namespace Nato.Cms.App.Web.Controllers
             var previousMeeting = GetPreviousMeeting(meeting);
 
             var changeProposalsOfInterest = GetRepository<ChangeProposal>()
-                .Get(cp => cp.Revisions.FirstOrDefault().Meeting.Group.Id == meeting.Group.Id &&
-                           cp.Revisions.Any(revision => revision.Status == RevisionStatus.Approved && revision.ApprovedDate <= meeting.End) &&
-                           cp.Movements.Where(m => m.Meeting.End <= meeting.End).OrderByDescending(m => m.MovedTime).ThenByDescending(m => m.Section.MovementOrder).FirstOrDefault().Section.AllowVote);
+                .Get(
+                    cp => cp.Revisions.FirstOrDefault().Meeting.Group.Id == meeting.Group.Id &&
+                          cp.Revisions.Any(
+                              revision =>
+                                  revision.Status == RevisionStatus.Approved && revision.ApprovedDate <= meeting.End) &&
+                          cp.Movements.Where(m => m.Meeting.End <= meeting.End)
+                              .OrderByDescending(m => m.MovedTime)
+                              .ThenByDescending(m => m.Section.MovementOrder)
+                              .FirstOrDefault()
+                              .Section.AllowVote);
 
             var changeProposalsForMovementRecord =
                 changeProposalsOfInterest.Where(
                     cp =>
-                        GetLastSectionMovementAtMeetingForChangeProposal(cp, previousMeeting) == null || GetLastSectionMovementAtMeetingForChangeProposal(cp, previousMeeting).Section.VoteFrom);
+                        GetLastSectionMovementAtMeetingForChangeProposal(cp, previousMeeting) == null ||
+                        GetLastSectionMovementAtMeetingForChangeProposal(cp, previousMeeting).Section.VoteFrom);
 
             return changeProposalsForMovementRecord;
         }
@@ -353,7 +409,12 @@ namespace Nato.Cms.App.Web.Controllers
             if (votingPeriod != null)
             {
                 var changeProposalLatestRevisionId = proposal.GetLatestRevision().Id;
-                var castVotes = GetRepository<VotingHistory>().Get(h => h.DocumentVoting.Revision.Id == changeProposalLatestRevisionId && h.DocumentVoting.VotingPeriodId == votingPeriod.Id);
+                var castVotes =
+                    GetRepository<VotingHistory>()
+                        .Get(
+                            h =>
+                                h.DocumentVoting.Revision.Id == changeProposalLatestRevisionId &&
+                                h.DocumentVoting.VotingPeriodId == votingPeriod.Id);
                 result = GetResultFromVotes(castVotes, proposal.Originator);
             }
 
@@ -404,7 +465,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="changeProposal"></param>
         /// <param name="meeting"></param>
         /// <returns></returns>
-        private Movement GetLastSectionMovementAtMeetingForChangeProposal(ChangeProposal changeProposal, Meeting meeting)
+        private Movement GetLastSectionMovementAtMeetingForChangeProposal(
+            ChangeProposal changeProposal, 
+            Meeting meeting)
         {
             var movements = changeProposal.Movements.Where(m => m.Meeting.End <= meeting.End);
 
@@ -430,10 +493,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>List of meetings since a given date/time.</returns>
         private SelectList GetMeetingsSinceGivenTime(DateTime minimumMeetingDate, int groupId)
         {
-            var meetings = new SelectList(GetRepository<Meeting>()
-                .Get(m => m.Group.Id == groupId)
-                .Where(m => m.Start > minimumMeetingDate)
-                .OrderByDescending(m => m.Number), "Id", "Number");
+            var meetings = new SelectList(
+                GetRepository<Meeting>()
+                    .Get(m => m.Group.Id == groupId)
+                    .Where(m => m.Start > minimumMeetingDate)
+                    .OrderByDescending(m => m.Number), 
+                "Id", 
+                "Number");
             return meetings;
         }
 

@@ -9,15 +9,23 @@ namespace Nato.Cms.App.Web.Models.Editors.MatrixTable
     [Serializable]
     public class RowColumnMismatchException : Exception
     {
-        public RowColumnMismatchException() { }
+        public RowColumnMismatchException()
+        {
+        }
 
         public RowColumnMismatchException(string message)
-            : base(message) { }
+            : base(message)
+        {
+        }
 
         public RowColumnMismatchException(string message, Exception inner)
-            : base(message, inner) { }
+            : base(message, inner)
+        {
+        }
 
         protected RowColumnMismatchException(SerializationInfo info, StreamingContext context)
-            : base(info, context) { }
+            : base(info, context)
+        {
+        }
     }
 }

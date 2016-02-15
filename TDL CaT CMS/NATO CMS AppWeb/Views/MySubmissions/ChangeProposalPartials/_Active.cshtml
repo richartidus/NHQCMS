@@ -1,32 +1,31 @@
-@using Nato.Cms.Models.Domain
-@model IEnumerable<ChangeProposal>
+@model IEnumerable<Nato.Cms.Models.Domain.ChangeProposal>
 
 <table class="table">
     <thead>
-        <tr>
-            <th>Number</th>
-            <th>Title</th>
-            <th>CI</th>
-        </tr>
+    <tr>
+        <th>Number</th>
+        <th>Title</th>
+        <th>CI</th>
+    </tr>
     </thead>
 
     <tbody>
 
-        @foreach (var changeProposal in Model)
+    @foreach (var changeProposal in Model)
+    {
+        if (changeProposal.CurrentSection() != null)
         {
-            if (changeProposal.CurrentSection() != null)
+            if (changeProposal.CurrentSection().VoteFrom)
             {
-                if (changeProposal.CurrentSection().VoteFrom)
-                {
-                    <tr>
-                        <td>
-                            @Html.ActionLink(changeProposal.GetLatestRevision().DocumentNumberForRevision, "Document", "Documents", new { id = changeProposal.GetLatestRevision().Document.Id }, null)
-                        </td>
-                        <td>@changeProposal.GetLatestRevision().Document.Title</td>
-                        <td>@changeProposal.ConfigurationItem.Name</td>
-                    </tr>
-                }
+                <tr>
+                    <td>
+                        @Html.ActionLink(changeProposal.GetLatestRevision().DocumentNumberForRevision, "Document", "Documents", new { id = changeProposal.GetLatestRevision().Document.Id }, null)
+                    </td>
+                    <td>@changeProposal.GetLatestRevision().Document.Title</td>
+                    <td>@changeProposal.ConfigurationItem.Name</td>
+                </tr>
             }
         }
+    }
     </tbody>
 </table>

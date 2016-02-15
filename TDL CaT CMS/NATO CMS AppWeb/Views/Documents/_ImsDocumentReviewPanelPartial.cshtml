@@ -32,8 +32,8 @@
             {
                 <div class="alert alert-info" role="alert">
                     <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
-                    A review is currently in progress for this document. <br />
-                    Current State: <strong>@Html.DisplayFor(m => m.Workflow.State)</strong><br />
+                    A review is currently in progress for this document. <br/>
+                    Current State: <strong>@Html.DisplayFor(m => m.Workflow.State)</strong><br/>
                     @if (Model.UserReviewing != null)
                     {
                         <p>
@@ -47,7 +47,7 @@
         <div class="panel-footer">
             @if (Model.Workflow == null)
             {
-                if (!Model.IsCheckedOutToUser && Model.Draft.RevisionStatus!= RevisionStatus.UnderCollaboration)
+                if (!Model.IsCheckedOutToUser && Model.Draft.RevisionStatus != RevisionStatus.UnderCollaboration)
                 {
                     @Html.ActionLink("Start Review", "Start", "DocumentReview", new { @id = Model.Id }, new { @class = "btn btn-default" })
                 }
@@ -70,7 +70,6 @@
         <div class="panel-footer">
             @Html.ActionLink("View Document", "ViewRevision", new { id = Model.Revisions.First().Id }, new { @class = "btn btn-primary" })
         </div>
-
     }
 
 </div>

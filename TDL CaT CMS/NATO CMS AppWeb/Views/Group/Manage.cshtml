@@ -15,26 +15,26 @@
     </p>
     <table class="table sortable-table">
         <thead>
-            <tr>
-                <th>@Html.DisplayNameFor(model => model.Name)</th>
-                <th>@Html.DisplayNameFor(model => model.ParentName)</th>
-                <th>@Html.DisplayNameFor(model => model.DocumentPrefix)</th>
-                <th>@Html.DisplayNameFor(model => model.GroupType)</th>
-                <th>@Html.DisplayNameFor(model => model.SupportStaffName)</th>
-            </tr>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Name)</th>
+            <th>@Html.DisplayNameFor(model => model.ParentName)</th>
+            <th>@Html.DisplayNameFor(model => model.DocumentPrefix)</th>
+            <th>@Html.DisplayNameFor(model => model.GroupType)</th>
+            <th>@Html.DisplayNameFor(model => model.SupportStaffName)</th>
+        </tr>
         </thead>
 
         <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
-                    <td>@Html.DisplayName(item.ParentName)</td>
-                    <td>@Html.DisplayName(item.DocumentPrefix)</td>
-                    <td>@Html.DisplayFor(m => item.GroupType)</td>
-                    <td>@Html.DisplayName(item.SupportStaffName)</td>
-                </tr>
-            }
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
+                <td>@Html.DisplayName(item.ParentName)</td>
+                <td>@Html.DisplayName(item.DocumentPrefix)</td>
+                <td>@Html.DisplayFor(m => item.GroupType)</td>
+                <td>@Html.DisplayName(item.SupportStaffName)</td>
+            </tr>
+        }
         </tbody>
     </table>
 </div>

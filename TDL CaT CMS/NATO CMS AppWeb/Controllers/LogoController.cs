@@ -3,11 +3,9 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.GroupsLogo;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
@@ -30,11 +28,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly string m_serverPath;
 
-        public LogoController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService,
-            IProfileService profileService, string serverPath = "")
+        public LogoController(
+            ILogger logger, 
+            UnitOfWork unitOfWork, 
+            IMembershipService membershipService, 
+            IProfileService profileService, 
+            string serverPath = "")
             : base(logger, unitOfWork, membershipService, profileService)
         {
-            m_serverPath = serverPath == "" ? System.Web.HttpContext.Current.Server.MapPath(m_groupLogoDirectory) : serverPath;
+            m_serverPath = serverPath == string.Empty
+                ? System.Web.HttpContext.Current.Server.MapPath(m_groupLogoDirectory)
+                : serverPath;
         }
 
         /// <summary>
@@ -49,9 +53,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var errorAlertView = new ErrorAlertView
             {
-                Message     = "Logo Upload Failed",
-                Title       = "Failed to save the Groups logo",
-                Description = "Please check that the file is under 2 Megabytes. If the problem persists, please contact your administrator"
+                Message = "Logo Upload Failed", 
+                Title = "Failed to save the Groups logo", 
+                Description =
+                    "Please check that the file is under 2 Megabytes. If the problem persists, please contact your administrator"
             };
 
             ActionResult returnValue = errorAlertView.ErrorViewResult;
@@ -71,7 +76,7 @@ namespace Nato.Cms.App.Web.Controllers
                             .ToString();
                         groupRepository.Save(group);
                         transaction.Commit();
-                        returnValue = RedirectToAction("Edit", "Group", new {groupId = viewModel.GroupId});
+                        returnValue = RedirectToAction("Edit", "Group", new { groupId = viewModel.GroupId });
                     }
                 }
                 catch (Exception)

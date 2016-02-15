@@ -3,26 +3,29 @@ namespace Nato.Cms.Models.Domain.NTDLIP
     /// <summary>
     /// Represents a Military service
     /// </summary>
-    public class Service: DataStoreEntityBase
+    public class Service : DataStoreEntityBase
     {
-        /// <summary>
-        /// Name of the service
-        /// </summary>
-        public string Name { get; set; }
-
         /// <summary>
         /// Constructor for EF;
         /// </summary>
-        protected Service() { }
+        protected Service()
+        {
+        }
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="name">Name of the service</param>
         /// <param name="id">Database Id of the service</param>
-        public Service(string name, int id = default(int)) : base(id)
+        public Service(string name, int id = default(int))
+            : base(id)
         {
             Name = name;
         }
+
+        /// <summary>
+        /// Name of the service
+        /// </summary>
+        public string Name { get; set; }
     }
 }

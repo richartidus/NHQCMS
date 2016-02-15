@@ -1,14 +1,12 @@
 using System;
 using System.Net;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -26,6 +24,22 @@ namespace Nato.Cms.App.Web.Controllers
         private bool m_disposed = false;
 
         /// <summary>
+        /// Standard constructor
+        /// </summary>
+        /// <param name="logger">Service to write log messages with.</param>
+        /// <param name="unitOfWork">Primary controller repository</param>
+        /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
+        /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
+        protected StandardMvcControllerBase(
+            ILogger logger, 
+            UnitOfWork unitOfWork, 
+            IMembershipService membershipService, 
+            IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+        }
+
+        /// <summary>
         /// Contains the Id of a new entity that was saved.
         /// </summary>
         protected int NewEntityId { get; set; }
@@ -37,13 +51,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Action result</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public virtual ActionResult New([Bind(Exclude = "Id")]TViewModel model)
+        public virtual ActionResult New([Bind(Exclude = "Id")] TViewModel model)
         {
             ActionResult view;
 
             if (ModelState.IsValid)
             {
-
                 try
                 {
                     var entity = ConvertToDomainModel(model);
@@ -54,13 +67,14 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (Exception ex)
                 {
                     view = PrepareNewView(model);
-                    ModelState.AddModelError("", ex.Message);
+                    ModelState.AddModelError(string.Empty, ex.Message);
                 }
             }
             else
             {
                 view = PrepareNewView(model);
             }
+
             return view;
         }
 
@@ -83,6 +97,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
             }
+
             return view;
         }
 
@@ -129,6 +144,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnView = PrepareUpdateView(model);
             }
+
             return returnView;
         }
 
@@ -235,26 +251,18 @@ namespace Nato.Cms.App.Web.Controllers
         protected override void Dispose(bool disposing)
         {
             if (m_disposed)
+            {
                 return;
+            }
 
             if (disposing)
             {
                 UnitOfWork.Dispose();
             }
+
             m_disposed = true;
             base.Dispose(disposing);
         }
-
-        /// <summary>
-        /// Standard constructor
-        /// </summary>
-        /// <param name="logger">Service to write log messages with.</param>
-        /// <param name="unitOfWork">Primary controller repository</param>
-        /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
-        /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
-        protected StandardMvcControllerBase(
-            ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Converts the view model into the entity
@@ -269,6 +277,5 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="entity">Entity to convert</param>
         /// <returns>Converted view model</returns>
         protected abstract TViewModel ConvertToViewModel(TEntity entity);
-
     }
 }

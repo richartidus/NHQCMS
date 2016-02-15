@@ -1,9 +1,8 @@
+using System;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.SharePoint;
-using System;
-using System.Web.Mvc;
-using System.Web.Security;
 
 namespace Nato.Cms.App.Web.Filters
 {
@@ -33,7 +32,9 @@ namespace Nato.Cms.App.Web.Filters
         /// </summary>
         /// <param name="filterContext">The context the authorization is running within.</param>
         /// <param name="formsAuthenticationService">The FormsAuthenticationService to use when working with FormsAuthentication.</param>
-        public void OnAuthorization(AuthorizationContext filterContext, IFormsAuthenticationService formsAuthenticationService)
+        public void OnAuthorization(
+            AuthorizationContext filterContext, 
+            IFormsAuthenticationService formsAuthenticationService)
         {
             m_logger.Trace("Entering OnAuthorization.");
 
@@ -74,7 +75,7 @@ namespace Nato.Cms.App.Web.Filters
             if (userIsAuthenticated)
             {
                 var currentUserName = filterContext.RequestContext.HttpContext.User.Identity.Name ?? "Null Username";
-                m_logger.Debug(String.Format("User is authenticated as {0}.", currentUserName));
+                m_logger.Debug(string.Format("User is authenticated as {0}.", currentUserName));
             }
             else
             {
@@ -89,8 +90,10 @@ namespace Nato.Cms.App.Web.Filters
         /// </summary>
         /// <param name="filterContext">The context to look for the cookie in.</param>
         /// <returns>True if the user has the cookie, false otherwise.</returns>
-        private bool UserHasSharePointCookie(AuthorizationContext filterContext){
-            var userHasSharePointCookie = filterContext.HttpContext.Session[SharePointHelper.COOKIE_SESSION_VARIABLE] != null;
+        private bool UserHasSharePointCookie(AuthorizationContext filterContext)
+        {
+            var userHasSharePointCookie = filterContext.HttpContext.Session[SharePointHelper.COOKIE_SESSION_VARIABLE] !=
+                                          null;
 
             if (userHasSharePointCookie)
             {

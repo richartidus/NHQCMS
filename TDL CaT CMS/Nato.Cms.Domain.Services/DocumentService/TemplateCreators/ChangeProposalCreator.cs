@@ -17,7 +17,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <param name="sharePointContext">Context to use when communicating with SharePoint.</param>
         /// <param name="unpublishedRevision">Data to use when creating the Change Proposal.</param>
         public ChangeProposalCreator(ClientContext sharePointContext, Revision unpublishedRevision)
-            : base(sharePointContext, ChangeProposalContentType.CONTENT_TYPE_ID, unpublishedRevision) { }
+            : base(sharePointContext, ChangeProposalContentType.CONTENT_TYPE_ID, unpublishedRevision)
+        {
+        }
 
         /// <summary>
         /// Gets a stream containing a generated document as a Word document file.
@@ -27,8 +29,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         {
             var templateStream = GetTemplate();
 
-            var metadataSyncFactory = new WordprocessingMetadataSyncFactory(m_unpublishedRevision,
-                templateStream, null);
+            var metadataSyncFactory = new WordprocessingMetadataSyncFactory(
+                m_unpublishedRevision, 
+                templateStream, 
+                null);
             var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
             metadataSync.Sync();
 

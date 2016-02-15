@@ -1,13 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net.Mime;
-using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Models.Domain;
 
@@ -27,13 +24,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Document owner repository
         /// </summary>
-        private readonly  GenericRepository<DocumentOwner> m_documentOwnerRepository;
+        private readonly GenericRepository<DocumentOwner> m_documentOwnerRepository;
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="controller"></param>
-        public NatoAgencyController(GenericRepository<NatoAgency> agencyRepository,GenericRepository<DocumentOwner> documentOwner )
+        public NatoAgencyController(
+            GenericRepository<NatoAgency> agencyRepository, 
+            GenericRepository<DocumentOwner> documentOwner)
         {
             m_AgencyRepository = agencyRepository;
             m_documentOwnerRepository = documentOwner;
@@ -64,10 +63,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return new NatoAgencyViewModel()
             {
-                Id = agency.Id,
-                Name = agency.Name,
-                SeniorBodyId = agency.SeniorNatoBody.Id,
-                SeniorBodyName = agency.SeniorNatoBody.Name,
+                Id = agency.Id, 
+                Name = agency.Name, 
+                SeniorBodyId = agency.SeniorNatoBody.Id, 
+                SeniorBodyName = agency.SeniorNatoBody.Name, 
             };
         }
 
@@ -98,6 +97,7 @@ namespace Nato.Cms.App.Web.Controllers
                 ModelState.AddModelError(string.Empty, exception.Message);
                 view = View();
             }
+
             return view;
         }
 
@@ -117,14 +117,14 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var body = m_documentOwnerRepository.Get<NatoBody>(model.SeniorBodyId);
-                    var domainModel = new NatoAgency(model.Name,body,model.Id);
+                    var domainModel = new NatoAgency(model.Name, body, model.Id);
                     m_AgencyRepository.Save(domainModel);
                     view = RedirectToActionPermanent("Index");
                 }
                 catch (Exception exception)
                 {
                     view = View(model);
-                    ModelState.AddModelError("", exception.Message);
+                    ModelState.AddModelError(string.Empty, exception.Message);
                     PopulateViewModelSelectList(model);
                 }
             }
@@ -133,7 +133,7 @@ namespace Nato.Cms.App.Web.Controllers
                 view = View(model);
                 PopulateViewModelSelectList(model);
             }
-            
+
             return view;
         }
 
@@ -181,6 +181,7 @@ namespace Nato.Cms.App.Web.Controllers
                 view = View(model);
                 PopulateViewModelSelectList(model);
             }
+
             return view;
         }
 
@@ -198,7 +199,8 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                throw new ApplicationException("No active NATO Bodies found. Required to make modifications to NATO Agency List");
+                throw new ApplicationException(
+                    "No active NATO Bodies found. Required to make modifications to NATO Agency List");
             }
         }
 
@@ -217,8 +219,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var agency = m_AgencyRepository.Get(id);
                 var model = new NatoAgencyViewModel()
                 {
-                    Id=agency.Id,
-                    Name = agency.Name,
+                    Id = agency.Id, 
+                    Name = agency.Name, 
                 };
                 view = View(model);
             }
@@ -232,6 +234,7 @@ namespace Nato.Cms.App.Web.Controllers
                 ModelState.AddModelError(string.Empty, exception.Message);
                 view = View();
             }
+
             return view;
         }
 
@@ -258,10 +261,10 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (Exception exception)
             {
-                ModelState.AddModelError(string.Empty,exception.Message);
+                ModelState.AddModelError(string.Empty, exception.Message);
                 view = View(model);
             }
-            
+
             return view;
         }
     }

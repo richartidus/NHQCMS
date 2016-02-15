@@ -1,20 +1,19 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Moq;
-using Nato.Cms.App.Web.Controllers;
-using Nato.Cms.App.Web.Models;
-using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using System.Web.Script.Serialization;
+using System.Web.Security;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using System.Linq.Expressions;
-using System.Web.Security;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -36,19 +35,24 @@ namespace Nato.Cms.App.Web.Tests
             var mockRepository = new Mock<GenericRepository<Meeting>>();
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             mockRepository.Setup(g => g.Get(It.IsAny<int>()))
-                .Returns(() =>
-                {
-                    var mockMeeting = new Mock<Meeting>();
-                    mockMeeting.Object.Number = expectedMeetingNumber;
-                    mockMeeting.SetupGet(x => x.Group).Returns(new CapabilityTeam("blah"));
-                    return mockMeeting.Object;
-                });
+                .Returns(
+                    () =>
+                    {
+                        var mockMeeting = new Mock<Meeting>();
+                        mockMeeting.Object.Number = expectedMeetingNumber;
+                        mockMeeting.SetupGet(x => x.Group).Returns(new CapabilityTeam("blah"));
+                        return mockMeeting.Object;
+                    });
 
             mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
 
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockUnitOfWork.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
-            var view = controller.Manage(3) as ViewResult;     // Store our view.
-            var returnedModel = (AgendaViewModel)view.Model;   // Must cast as view model type.
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockUnitOfWork.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
+            var view = controller.Manage(3) as ViewResult; // Store our view.
+            var returnedModel = (AgendaViewModel)view.Model; // Must cast as view model type.
 
             Assert.AreEqual(returnedModel.Section_Header_Meeting_Number, expectedMeetingNumber);
         }
@@ -61,7 +65,11 @@ namespace Nato.Cms.App.Web.Tests
         public void Get_Json_Result_From_Controller_For_Agenda_Section_Headers()
         {
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
             var result = controller.GetSectionHeaders(8);
 
             Assert.IsInstanceOfType(result, typeof(JsonResult));
@@ -75,19 +83,20 @@ namespace Nato.Cms.App.Web.Tests
         public void Getting_Section_Headers_Returned_In_Asscending_Order()
         {
             var json = new JavaScriptSerializer();
+
             // Non-ordered test data. Typical result from _repositoryFacade.SectionHeaderRepository.Get();
             var testInputData = new List<SectionHeader>
             {
-                new SectionHeader{Position = 1, MeetingId = 8},
-                new SectionHeader{Position = 3, MeetingId = 8},
-                new SectionHeader{Position = 2, MeetingId = 8}
+                new SectionHeader { Position = 1, MeetingId = 8 }, 
+                new SectionHeader { Position = 3, MeetingId = 8 }, 
+                new SectionHeader { Position = 2, MeetingId = 8 }
             };
 
             var testOutputData = new List<GetSectionHeadersViewModel>
             {
-                new GetSectionHeadersViewModel{Position = 1, Section_Header_Name = ""},
-                new GetSectionHeadersViewModel{Position = 3, Section_Header_Name = ""},
-                new GetSectionHeadersViewModel{Position = 2, Section_Header_Name = ""}
+                new GetSectionHeadersViewModel { Position = 1, Section_Header_Name = string.Empty }, 
+                new GetSectionHeadersViewModel { Position = 3, Section_Header_Name = string.Empty }, 
+                new GetSectionHeadersViewModel { Position = 2, Section_Header_Name = string.Empty }
             };
 
             // Ascending order.
@@ -101,12 +110,17 @@ namespace Nato.Cms.App.Web.Tests
 
             mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
 
-
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockUnitOfWork.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockUnitOfWork.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
             var result = json.Serialize(controller.GetSectionHeaders(8).Data);
 
             Assert.AreEqual(expected, result);
-            Assert.AreNotEqual(nonOrdered, result); // Because this shouldn't be ordered - checks the test data is not in order.
+            Assert.AreNotEqual(nonOrdered, result);
+
+                // Because this shouldn't be ordered - checks the test data is not in order.
         }
 
         /// <summary>
@@ -116,15 +130,17 @@ namespace Nato.Cms.App.Web.Tests
         public void Getting_Agenda_Item_Returned_In_Asscending_Order()
         {
             var json = new JavaScriptSerializer();
+
             // Non-ordered test data. Typical result from _repositoryFacade.SectionHeaderRepository.Get();
             var testInputData = new List<AgendaItem>
             {
-                new AgendaItem{Position = 1, SectionHeaderId = 8, Name = "a"},
-                new AgendaItem{Position = 3, SectionHeaderId = 8, Name = "a"},
-                new AgendaItem{Position = 2, SectionHeaderId = 8, Name = "a"}
+                new AgendaItem { Position = 1, SectionHeaderId = 8, Name = "a" }, 
+                new AgendaItem { Position = 3, SectionHeaderId = 8, Name = "a" }, 
+                new AgendaItem { Position = 2, SectionHeaderId = 8, Name = "a" }
             };
 
-            var expected = "[{\"Id\":0,\"Name\":\"a\",\"Position\":1,\"Use_Next_Agenda\":false},{\"Id\":0,\"Name\":\"a\",\"Position\":2,\"Use_Next_Agenda\":false},{\"Id\":0,\"Name\":\"a\",\"Position\":3,\"Use_Next_Agenda\":false}]";
+            var expected =
+                "[{\"Id\":0,\"Name\":\"a\",\"Position\":1,\"Use_Next_Agenda\":false},{\"Id\":0,\"Name\":\"a\",\"Position\":2,\"Use_Next_Agenda\":false},{\"Id\":0,\"Name\":\"a\",\"Position\":3,\"Use_Next_Agenda\":false}]";
 
             var mockRepository = new Mock<GenericRepository<AgendaItem>>();
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
@@ -132,7 +148,11 @@ namespace Nato.Cms.App.Web.Tests
 
             mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
 
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockUnitOfWork.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockUnitOfWork.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
             var result = json.Serialize(controller.GetAgendaItems(8).Data);
 
             Assert.AreEqual(expected, result);
@@ -146,7 +166,11 @@ namespace Nato.Cms.App.Web.Tests
         public void Get_Json_Result_From_Controller_For_Agenda_Items()
         {
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
             var result = controller.GetAgendaItems(8);
 
             Assert.IsInstanceOfType(result, typeof(JsonResult));
@@ -164,7 +188,11 @@ namespace Nato.Cms.App.Web.Tests
             var newSectionHeader = new AgendaViewModel { Section_Header_Name = "Example Name" };
 
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
             var result = controller.SaveSectionHeader(newSectionHeader).Data;
             var actual = json.Serialize(result);
 
@@ -184,9 +212,14 @@ namespace Nato.Cms.App.Web.Tests
 
             mockRepository.Setup(context => context.Save(newSectionHeader))
                 .Throws<Exception>();
+
             // Now pass our new mockd up and setup repository to the facade.
             mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockUnitOfWork.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockUnitOfWork.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
 
             try
             {
@@ -199,13 +232,12 @@ namespace Nato.Cms.App.Web.Tests
                 // Why are we catching exception? Well, whilst the DbEntityValidationException
                 // inherits from System.Exception, I was getting an "does not inherit from System.Exception" error.
             }
-
         }
 
-        //<summary>
-        //Even though we throw an exception on save failure, we want to make sure the 
-        //error is reflected in the json message that is returned.
-        //</summary>
+        // <summary>
+        // Even though we throw an exception on save failure, we want to make sure the 
+        // error is reflected in the json message that is returned.
+        // </summary>
         [TestMethod]
         public void Saving_New_Null_Section_Returns_Correct_Json()
         {
@@ -214,7 +246,11 @@ namespace Nato.Cms.App.Web.Tests
             var viewModel = new AgendaViewModel { };
             var result = default(JsonResult);
             mockFacade.RegisterMockRepository(mockContext.Object);
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
             try
             {
                 result = controller.SaveSectionHeader(viewModel);
@@ -233,13 +269,16 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Saving_New_Empty_Section_Returns_Correct_Json()
         {
-
             var mockContext = new Mock<GenericRepository<SectionHeader>>();
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
-            var viewModel = new AgendaViewModel { Section_Header_Name = "" };
+            var viewModel = new AgendaViewModel { Section_Header_Name = string.Empty };
             var result = default(JsonResult);
             mockFacade.RegisterMockRepository(mockContext.Object);
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
             try
             {
                 result = controller.SaveSectionHeader(viewModel);
@@ -262,7 +301,11 @@ namespace Nato.Cms.App.Web.Tests
             var expected = "{\"Success\":true,\"Exception\":null,\"Id\":0}";
 
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
             var newAgendaItem = new AgendaItemSaveViewModel { Name = "George" };
 
             var result = controller.SaveAgendaItem(newAgendaItem).Data; // Grab the json data result.
@@ -284,9 +327,14 @@ namespace Nato.Cms.App.Web.Tests
 
             mockContext.Setup(context => context.Save(agendaItem))
                 .Throws<Exception>();
+
             // Now pass our new mockd up and setup repository to the facade.
             mockFacade.RegisterMockRepository(mockContext.Object);
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
 
             try
             {
@@ -299,7 +347,6 @@ namespace Nato.Cms.App.Web.Tests
                 // Why are we catching exception? Well, whilst the DbEntityValidationException
                 // inherits from System.Exception, I was getting an "does not inherit from System.Exception" error.
             }
-
         }
 
         /// <summary>
@@ -315,11 +362,14 @@ namespace Nato.Cms.App.Web.Tests
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             var result = default(JsonResult);
 
-
             mockRepository.Setup(context => context.Save(newAgendaItem))
                 .Throws(new Exception()); // Test that we are returning that message too.
             mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockUnitOfWork.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockUnitOfWork.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
 
             try
             {
@@ -330,8 +380,9 @@ namespace Nato.Cms.App.Web.Tests
             {
                 // Nothing to do here, expected behavior was observerd.
             }
-            finally // Just make sure that we are getting the correct json back.
+            finally
             {
+                // Just make sure that we are getting the correct json back.
                 Assert.IsInstanceOfType(result, typeof(JsonResult));
             }
         }
@@ -346,7 +397,11 @@ namespace Nato.Cms.App.Web.Tests
             var expected = "{\"Success\":true,\"Exception\":null}";
 
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
             var result = controller.DeleteSectionHeader(8).Data; // Grab the json data result.
             var actual = json.Serialize(result);
 
@@ -367,7 +422,11 @@ namespace Nato.Cms.App.Web.Tests
                 .Throws<Exception>();
 
             mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockUnitOfWork.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockUnitOfWork.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
 
             try
             {
@@ -395,7 +454,11 @@ namespace Nato.Cms.App.Web.Tests
                 .Throws(new Exception());
 
             mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockUnitOfWork.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockUnitOfWork.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
 
             try
             {
@@ -423,7 +486,11 @@ namespace Nato.Cms.App.Web.Tests
             var expected = "{\"Success\":true,\"Exception\":null}";
 
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
             var result = controller.DeleteAgendaItem(8).Data; // Grab the json data result.
             var actual = json.Serialize(result);
 
@@ -444,7 +511,11 @@ namespace Nato.Cms.App.Web.Tests
                 .Throws<Exception>();
 
             mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockUnitOfWork.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockUnitOfWork.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
 
             try
             {
@@ -472,7 +543,11 @@ namespace Nato.Cms.App.Web.Tests
                 .Throws(new Exception());
 
             mockUnitOfWork.RegisterMockRepository(mockContext.Object);
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockUnitOfWork.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockUnitOfWork.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
 
             try
             {
@@ -496,7 +571,11 @@ namespace Nato.Cms.App.Web.Tests
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
             mockFacade.DefaultValue = DefaultValue.Mock;
 
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
 
             var result = controller.GetListOfDocumentTypes();
 
@@ -507,7 +586,11 @@ namespace Nato.Cms.App.Web.Tests
         public void Return_Documents()
         {
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
 
             var viewModel = new AgendaReferenceDocumentQueryViewModel { GroupId = 1, TypeId = 1 };
 
@@ -515,6 +598,7 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.IsInstanceOfType(result, typeof(JsonResult));
         }
+
         /// <summary>
         /// Tests that the method returns the expected type.
         /// This test should pass if the type returned is of type ActionResult.
@@ -522,9 +606,12 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Display_Agenda_Action_Items_Returns_Expected_Type()
         {
-
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
 
             var result = controller.DisplayAgendaActionItems(9);
 
@@ -536,7 +623,11 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
             var viewModel = new AgendaReferenceDocumentQueryViewModel { GroupId = 2, TypeId = 3 };
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
             var result = controller.GetListOfDocuments(viewModel);
 
             Assert.IsInstanceOfType(result, typeof(JsonResult));
@@ -549,7 +640,11 @@ namespace Nato.Cms.App.Web.Tests
         public void Get_References_Based_On_Agenda_Item_Id()
         {
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
             var result = controller.GetExistingReferences(new AgendaReferenceViewModel());
 
             Assert.IsInstanceOfType(result, typeof(JsonResult));
@@ -570,7 +665,7 @@ namespace Nato.Cms.App.Web.Tests
                 Section_Header = new SectionHeader(0)
                 {
                     Meeting = new Meeting(It.IsAny<int>(), new DateTime(2015, 1, 2), new DateTime(2015, 2, 3), group)
-                },
+                }, 
             };
 
             mockAgenda.Setup(s => s.Get(It.IsAny<int>()))
@@ -586,12 +681,16 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.RegisterMockRepository(mockAgenda.Object);
             mockFacade.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
 
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade.Object, mockMembershipService.Object, MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade.Object, 
+                mockMembershipService.Object, 
+                MockObject.Get<IProfileService>());
 
             var newReference = new AgendaReferenceViewModel
             {
-                RevisionName = "Name of the document",
-                RevisionId = 1132,
+                RevisionName = "Name of the document", 
+                RevisionId = 1132, 
                 Order = 2
             };
             try
@@ -614,11 +713,15 @@ namespace Nato.Cms.App.Web.Tests
         {
             var javaScriptSerializer = new JavaScriptSerializer();
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
             var dummyData = new AgendaActionViewModel
             {
-                Agenda_Item_Id = 3,
-                Description = "Test Desctiption",
+                Agenda_Item_Id = 3, 
+                Description = "Test Desctiption", 
                 Order = 102
             };
             var result = controller.SaveAction(dummyData);
@@ -642,7 +745,11 @@ namespace Nato.Cms.App.Web.Tests
                 .Throws(new Exception());
 
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
 
             var result = default(JsonResult);
 
@@ -670,7 +777,11 @@ namespace Nato.Cms.App.Web.Tests
         public void Edit_Action_Returns_Correct_Type()
         {
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
 
             var result = controller.EditAction(1);
 
@@ -686,7 +797,11 @@ namespace Nato.Cms.App.Web.Tests
         public void Delete_Action_Returns_Correct_Type()
         {
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
 
             var result = controller.DeleteAction(1);
 
@@ -708,7 +823,11 @@ namespace Nato.Cms.App.Web.Tests
                 .Callback(() => result = expected);
 
             mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockUnitOfWork.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockUnitOfWork.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
 
             controller.DeleteAgendaReference(8);
 
@@ -724,7 +843,11 @@ namespace Nato.Cms.App.Web.Tests
             var mockContext = new Mock<GenericRepository<AgendaReferences>>();
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
             mockFacade.RegisterMockRepository(mockContext.Object);
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
 
             var result = controller.DeleteAgendaReference(8);
 
@@ -741,7 +864,11 @@ namespace Nato.Cms.App.Web.Tests
             var mockContext = new Mock<GenericRepository<AgendaReferences>>();
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
             mockFacade.RegisterMockRepository(mockContext.Object);
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockFacade.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
 
             var result = controller.DeleteAgendaReference(8);
             var expectedJsonData = "{\"Success\":true,\"Exception\":null}";
@@ -761,7 +888,11 @@ namespace Nato.Cms.App.Web.Tests
                 .Throws(new Exception());
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockUnitOfWork.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new AgendaController(
+                MockObject.Get<ILogger>(), 
+                mockUnitOfWork.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
 
             var result = controller.DeleteAgendaReference(8);
             var expectedJsonData = "{\"Success\":false,\"Exception\":\"The Reference could not be deleted\"}";

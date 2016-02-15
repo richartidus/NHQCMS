@@ -20,10 +20,11 @@
         if (ViewBag.CreateAccountSuccess != null)
         {
             <div class="alert alert-success" role="alert">
-                <strong>Your account has been created.</strong><br />
+                <strong>Your account has been created.</strong><br/>
                 You can now log in using your credentials below.
             </div>
         }
+
         using (Html.BeginForm(null, null, new { returnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "login-form" }))
         {
             @Html.AntiForgeryToken()
@@ -51,7 +52,7 @@
     @Scripts.Render("~/bundles/jqueryval")
 
     <script>
-        $(document).ready(function () {
+        $(document).ready(function() {
             if ($("#UserName").val() === "") {
                 $("#UserName").focus();
             } else {

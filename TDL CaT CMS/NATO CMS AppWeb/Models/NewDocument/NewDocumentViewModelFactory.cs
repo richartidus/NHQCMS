@@ -14,7 +14,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     /// Factory that builds a new document view model
     /// </summary>
     /// <typeparam name="T">Document View Model type</typeparam>
-    public class NewDocumentViewModelFactory<T>:NewDocumentViewModelFactoryBase<T> where T : NewDocumentViewModel, new()
+    public class NewDocumentViewModelFactory<T> : NewDocumentViewModelFactoryBase<T>
+        where T : NewDocumentViewModel, new()
     {
         /// <summary>
         /// Factory that builds a new document view model
@@ -34,9 +35,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
             var viewModel = new T
             {
-                Classifications = GetClassificationsSelectList(),
-                Releasabilities = GetReleasabilitiesSelectList(),
-                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
+                Classifications = GetClassificationsSelectList(), 
+                Releasabilities = GetReleasabilitiesSelectList(), 
+                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(), 
                 OriginatorsChoice = GetOriginatorsChoiceModal()
             };
 
@@ -49,12 +50,16 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <returns></returns>
         private ReleasabilityMembersViewModelModal GetOriginatorsChoiceModal()
         {
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
+                GetRepository<Community>(), 
+                GetRepository<Nation>());
             var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
             {
                 Members =
-                    releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel(),
-                        GetRepository<Community>().GetNatoCommunity(), m_currentUser.Nationality)
+                    releasabilityMembersHelper.PopulateCommunityNations(
+                        new ReleasabilityMembersViewModel(), 
+                        GetRepository<Community>().GetNatoCommunity(), 
+                        m_currentUser.Nationality)
             };
             return originatorsChoiceViewModelModal;
         }
@@ -75,8 +80,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <returns>SelectList of classifications ordered by name.</returns>
         private SelectList GetClassificationsSelectList()
         {
-            var classificationsList = new SelectList(GetRepository<Classification>().Get()
-                .OrderBy(classification => classification.Name), "Id", "Name");
+            var classificationsList = new SelectList(
+                GetRepository<Classification>().Get()
+                    .OrderBy(classification => classification.Name), 
+                "Id", 
+                "Name");
             return classificationsList;
         }
 
@@ -89,6 +97,5 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
             return m_unitOfWork.GetRepository<TEntity>();
         }
-
     }
 }

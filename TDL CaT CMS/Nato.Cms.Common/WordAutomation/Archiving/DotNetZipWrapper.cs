@@ -7,23 +7,14 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
     /// <summary>
     /// Facade for the DotNetZip file so that it can implement the Borwell IZipFile interface
     /// </summary>
-    public class DotNetZipWrapper : IZipFile, IDisposable
+    public class DotNetZipWrapper
+        : IZipFile, 
+            IDisposable
     {
-
         /// <summary>
         /// The DotNetZip zip file that this class wraps
         /// </summary>
         private ZipFile m_ZipFile = default(ZipFile);
-
-
-        /// <summary>
-        /// Property indicating if the object has been disposed
-        /// </summary>
-        public bool IsDisposed
-        {
-            get;
-            private set;
-        }
 
         /// <summary>
         /// Default constructor for the zip file
@@ -31,7 +22,7 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
         public DotNetZipWrapper()
         {
             m_ZipFile = new ZipFile();
-            this.initaliseObject();
+            initaliseObject();
         }
 
         /// <summary>
@@ -41,16 +32,13 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
         public DotNetZipWrapper(string name)
         {
             m_ZipFile = new ZipFile(name);
-            this.initaliseObject();
+            initaliseObject();
         }
 
         /// <summary>
-        /// Sets up class for use
+        /// Property indicating if the object has been disposed
         /// </summary>
-        private void initaliseObject()
-        {
-            this.IsDisposed = false;
-        }
+        public bool IsDisposed { get; private set; }
 
         /// <summary>
         /// Creates a directory in the zip file 
@@ -58,7 +46,7 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
         /// <param name="">Name of directory to create</param>
         public void CreateDirectory(string directory)
         {
-            this.m_ZipFile.AddDirectoryByName(directory);
+            m_ZipFile.AddDirectoryByName(directory);
         }
 
         /// <summary>
@@ -78,12 +66,10 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
         /// <param name="fileDestination">Destination of where to place the file in the directory structure</param>
         public void AddFile(Stream stream, string fileDestination)
         {
-                       
             try
             {
                 stream.Position = 0;
                 m_ZipFile.AddEntry(fileDestination, stream);
-
             }
             catch (ArgumentException)
             {
@@ -127,12 +113,20 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
         /// </summary>
         public void Dispose()
         {
-            //if not disposed dispose and set bool
-            if (!this.IsDisposed)
+            // if not disposed dispose and set bool
+            if (!IsDisposed)
             {
                 m_ZipFile.Dispose();
-                this.IsDisposed = true;
+                IsDisposed = true;
             }
+        }
+
+        /// <summary>
+        /// Sets up class for use
+        /// </summary>
+        private void initaliseObject()
+        {
+            IsDisposed = false;
         }
     }
 }

@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using Nato.Cms.Models.Domain;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models
@@ -13,7 +13,14 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class AccessRequestViewModel : IAccessRequest
     {
+        /// <summary>
+        /// All nations that are a part of NATO.
+        /// Used in JavaScript to filter Nationality select lists.
+        /// </summary>
+        public IEnumerable<Nation> NatoNations { get; set; }
+
         #region Properties
+
         /// <summary>
         /// The ID of the group the user is requesting an account in.
         /// </summary>
@@ -111,7 +118,9 @@ namespace Nato.Cms.App.Web.Models
         /// The users NATO / National Communications Network number.
         /// </summary>
         [MaxLength(User.PHONE_MAX_LENGTH)]
-        [RegularExpression(CommonRegex.ALPHA_NUMERIC_HYPHEN_SPACE_REGULAR_EXPRESSION, ErrorMessage = "NATO / National Communications Network can only contain numbers, letters, hyphens and spaces.")]
+        [RegularExpression(CommonRegex.ALPHA_NUMERIC_HYPHEN_SPACE_REGULAR_EXPRESSION, 
+            ErrorMessage =
+                "NATO / National Communications Network can only contain numbers, letters, hyphens and spaces.")]
         [DisplayName("NATO / National Communications Network")]
         public string NsnDsn { get; set; }
 
@@ -120,14 +129,20 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [MaxLength(User.PHONE_MAX_LENGTH)]
-        [RegularExpression(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION, ErrorMessage = "Phone number is only allowed in international format omitting (+). Format is: (country code)(area code)(number) without spaces.")]
+        [RegularExpression(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION, 
+            ErrorMessage =
+                "Phone number is only allowed in international format omitting (+). Format is: (country code)(area code)(number) without spaces."
+            )]
         public string Phone { get; set; }
 
         /// <summary>
         /// The users Fax number.
         /// </summary>
         [MaxLength(User.PHONE_MAX_LENGTH)]
-        [RegularExpression(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION, ErrorMessage = "Fax number is only allowed in international format omitting (+). Format is: (country code)(area code)(number) without spaces.")]
+        [RegularExpression(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION, 
+            ErrorMessage =
+                "Fax number is only allowed in international format omitting (+). Format is: (country code)(area code)(number) without spaces."
+            )]
         public string Fax { get; set; }
 
         /// <summary>
@@ -204,9 +219,11 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         [DisplayName("Reason for Request")]
         public string Reason { get; set; }
+
         #endregion
 
         #region SelectLists
+
         /// <summary>
         /// List of groups for group drop-down.
         /// </summary>
@@ -246,12 +263,7 @@ namespace Nato.Cms.App.Web.Models
         /// List of NATO agencies for the NATO agency drop-down.
         /// </summary>
         public SelectList NatoAgencies { get; set; }
-        #endregion
 
-        /// <summary>
-        /// All nations that are a part of NATO.
-        /// Used in JavaScript to filter Nationality select lists.
-        /// </summary>
-        public IEnumerable<Nation> NatoNations { get; set; }
+        #endregion
     }
 }

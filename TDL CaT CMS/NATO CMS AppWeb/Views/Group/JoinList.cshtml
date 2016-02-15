@@ -13,43 +13,43 @@
     @if (TempData["AccountRemoved"] != null)
     {
         <div class="alert alert-success" role="alert">
-            <strong>Your account has been removed.</strong><br />
+            <strong>Your account has been removed.</strong><br/>
             Your access to the @TempData["AccountRemoved"] group has been removed. You will need to submit an access request to add it again.
         </div>
     }
 
     <table class="table sortable-table table-middle">
         <thead>
-            <tr>
-                <th>@Html.DisplayNameFor(model => model.Name)</th>
-                <th style="width: 300px;" class="dt-no-sort"></th>
-            </tr>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Name)</th>
+            <th style="width: 300px;" class="dt-no-sort"></th>
+        </tr>
         </thead>
 
         <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>@Html.DisplayName(item.Name)</td>
-                    <td style="text-align: right;">
-                        @switch (item.UserStatusInGroup)
-                        {
-                            case Nato.Cms.Models.Domain.Account.AccountStatus.Activated:
-                                <button class="btn btn-success btn-sm" disabled>Active</button>
-                                break;
-                            case Nato.Cms.Models.Domain.Account.AccountStatus.AwaitingApproval:
-                                <button class="btn btn-warning btn-sm" disabled>Awaiting Head of Delegation Approval</button>
-                                break;
-                            case Nato.Cms.Models.Domain.Account.AccountStatus.AwaitingActivation:
-                                <button class="btn btn-warning btn-sm" disabled>Awaiting Manager Activation</button>
-                                break;
-                            default:
-                                <a href="@Url.Action("Join", new { id = item.Id })" class="btn btn-primary btn-sm">Request Access</a>
-                                break;
-                        }
-                    </td>
-                </tr>
-            }
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayName(item.Name)</td>
+                <td style="text-align: right;">
+                    @switch (item.UserStatusInGroup)
+                    {
+                        case Nato.Cms.Models.Domain.Account.AccountStatus.Activated:
+                            <button class="btn btn-success btn-sm" disabled>Active</button>
+                            break;
+                        case Nato.Cms.Models.Domain.Account.AccountStatus.AwaitingApproval:
+                            <button class="btn btn-warning btn-sm" disabled>Awaiting Head of Delegation Approval</button>
+                            break;
+                        case Nato.Cms.Models.Domain.Account.AccountStatus.AwaitingActivation:
+                            <button class="btn btn-warning btn-sm" disabled>Awaiting Manager Activation</button>
+                            break;
+                        default:
+                            <a href="@Url.Action("Join", new { id = item.Id })" class="btn btn-primary btn-sm">Request Access</a>
+                            break;
+                    }
+                </td>
+            </tr>
+        }
         </tbody>
     </table>
 </div>

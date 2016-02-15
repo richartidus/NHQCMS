@@ -16,18 +16,17 @@
 
             @if (Model != null)
             {
-
                 <div class="form-group">
-                    @Html.LabelFor(model => model.Name, new {@class = "control-label col-md-2"})
+                    @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
-                        @Html.TextBoxFor(model => model.Name, new {@class = "form-control", @autofocus = "autofocus"})
+                        @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @autofocus = "autofocus" })
                         @Html.ValidationMessageFor(model => model.Name)
                     </div>
                 </div>
                 <div class="form-group">
-                    @Html.LabelFor(model => model.SeniorBodyId, new {@class = "control-label col-md-2"})
+                    @Html.LabelFor(model => model.SeniorBodyId, new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
-                        @Html.DropDownListFor(nation => nation.SeniorBodyId, Model.NatoBodies, new {@class = "form-control"})
+                        @Html.DropDownListFor(nation => nation.SeniorBodyId, Model.NatoBodies, new { @class = "form-control" })
                         @Html.ValidationMessageFor(nation => nation.SeniorBodyId)
                     </div>
                 </div>

@@ -1,11 +1,9 @@
-using Nato.Cms.Models.Domain;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Data.Entity.Infrastructure.Annotations;
 using System.Data.Entity.ModelConfiguration;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class FileTypeMap : EntityTypeConfiguration<FileType>
+    internal class FileTypeMap : EntityTypeConfiguration<FileType>
     {
         public FileTypeMap()
         {

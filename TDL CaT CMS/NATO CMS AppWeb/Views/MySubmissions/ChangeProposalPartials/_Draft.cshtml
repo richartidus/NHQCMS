@@ -2,31 +2,31 @@
 @model IEnumerable<ChangeProposal>
 <table class="table">
     <thead>
-        <tr>
-            <th>Number</th>
-            <th>Title</th>
-            <th>CI</th>
-        </tr>
+    <tr>
+        <th>Number</th>
+        <th>Title</th>
+        <th>CI</th>
+    </tr>
     </thead>
 
     <tbody>
 
-        @foreach (var changeProposal in Model)
+    @foreach (var changeProposal in Model)
+    {
+        foreach (var revision in changeProposal.Revisions)
         {
-            foreach (var revision in changeProposal.Revisions)
+            if (revision.Status == RevisionStatus.Draft)
             {
-                if (revision.Status == RevisionStatus.Draft)
-                {
-                    <tr>
-                        <td>
-                            @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
-                        </td>
-                        <td>@revision.Document.Title</td>
-                        <td>@changeProposal.ConfigurationItem.Name</td>
-                    </tr>
-                }
+                <tr>
+                    <td>
+                        @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
+                    </td>
+                    <td>@revision.Document.Title</td>
+                    <td>@changeProposal.ConfigurationItem.Name</td>
+                </tr>
             }
         }
+    }
 
     </tbody>
 </table>

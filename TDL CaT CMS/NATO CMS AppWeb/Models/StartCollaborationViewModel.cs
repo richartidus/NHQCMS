@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -11,6 +9,13 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class StartCollaborationViewModel
     {
+        /// <summary>
+        /// Constructor for view model
+        /// </summary>
+        public StartCollaborationViewModel()
+        {
+            Collaborators = new List<CollaboratorViewModel>();
+        }
 
         /// <summary>
         /// The date the collaboration will be set to end
@@ -30,15 +35,5 @@ namespace Nato.Cms.App.Web.Models
         /// Collaborators to work on document
         /// </summary>
         public List<CollaboratorViewModel> Collaborators { get; set; }
-
-        /// <summary>
-        /// Constructor for view model
-        /// </summary>
-        public StartCollaborationViewModel()
-        {
-            Collaborators = new List<CollaboratorViewModel>();
-        }
-    
-    
     }
 }

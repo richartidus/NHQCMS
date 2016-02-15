@@ -22,21 +22,20 @@ namespace Nato.Cms.Common.Tests
         {
             var sourceString = "Internet Of Things";
 
-            var goodValues= new string[]
+            var goodValues = new[]
             {
-                "INTERNET",
-                "Things",
-                "ThIngS",
+                "INTERNET", 
+                "Things", 
+                "ThIngS", 
                 "of"
             };
 
             foreach (var value in goodValues)
             {
-                    Assert.IsTrue(sourceString.Contains(value,StringComparison.OrdinalIgnoreCase));
+                Assert.IsTrue(sourceString.Contains(value, StringComparison.OrdinalIgnoreCase));
             }
 
             Assert.IsFalse(sourceString.Contains("Lolz", StringComparison.OrdinalIgnoreCase));
-
         }
 
         /// <summary>
@@ -47,10 +46,10 @@ namespace Nato.Cms.Common.Tests
         {
             var testValues = new[]
             {
-                " ",
-                "\n",
-                "      ",
-                "\t",
+                " ", 
+                "\n", 
+                "      ", 
+                "\t", 
                 "\n\t  \n\n \r\n"
             };
 
@@ -68,10 +67,10 @@ namespace Nato.Cms.Common.Tests
         {
             var testValues = new[]
             {
-                "This should be allowed.",
-                " Should also be allowed. ",
-                "Should",
-                "be, ",
+                "This should be allowed.", 
+                " Should also be allowed. ", 
+                "Should", 
+                "be, ", 
                 " good."
             };
 
@@ -100,9 +99,9 @@ namespace Nato.Cms.Common.Tests
 
             var untrimmedValues = new[]
             {
-                "     Sample value.      ",
-                "\nSample value.",
-                "\r\t\nSample value.\r",
+                "     Sample value.      ", 
+                "\nSample value.", 
+                "\r\t\nSample value.\r", 
                 "      Sample value."
             };
 

@@ -12,7 +12,7 @@
             <div class="panel-heading">
                 Check draft in to document <strong>@Html.DisplayFor(model => model.DocumentNumber)</strong>
             </div>
-            @using (Html.BeginForm("CheckIn", "Documents", FormMethod.Post, new { id="check-in-form", enctype = "multipart/form-data" }))
+            @using (Html.BeginForm("CheckIn", "Documents", FormMethod.Post, new { id = "check-in-form", enctype = "multipart/form-data" }))
             {
                 <div class="panel-body">
                     @Html.AntiForgeryToken()
@@ -53,7 +53,7 @@
     @Scripts.Render("~/bundles/jqueryval")
 
     <script>
-        $(document).ready(function () {
+        $(document).ready(function() {
             //Adds required validation rule to the file input.
             $("#@Html.IdFor(model => model.UploadedFile)").rules('add', { required: true });
             $("#check-in-form").submit(onFormSubmit);

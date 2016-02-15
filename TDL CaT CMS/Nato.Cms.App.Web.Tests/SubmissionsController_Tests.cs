@@ -1,3 +1,9 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Web.Mvc;
+using System.Web.Security;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
@@ -7,12 +13,6 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Linq.Expressions;
-using System.Web.Mvc;
-using System.Web.Security;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -50,34 +50,42 @@ namespace Nato.Cms.App.Web.Tests
                     Ac322DocumentSubType.Notice, 
                     new Community("test community", "tc", 456), 
                     It.IsAny<Group>(), 
-                    GetMockedUser().FirstOrDefault(), // Make sure the user is the one used in the test 
+                    GetMockedUser().FirstOrDefault(), 
+
+                    // Make sure the user is the one used in the test 
                     "test document number base", 
-                    It.IsAny<DocumentOwner>(),
-                    It.IsAny<DocumentType>(),
+                    It.IsAny<DocumentOwner>(), 
+                    It.IsAny<DocumentType>(), 
                     123 // Id of the document
-                    ),
+                    ), 
                 new Ac322Document(
                     2015, 
                     1234, 
                     Ac322DocumentSubType.Notice, 
                     new Community("test community", "tc", 456), 
                     It.IsAny<Group>(), 
-                    GetMockedUser().FirstOrDefault(), // Make sure the user is the one used in the test 
+                    GetMockedUser().FirstOrDefault(), 
+
+                    // Make sure the user is the one used in the test 
                     "test document number base", 
-                    It.IsAny<DocumentOwner>(),
-                    It.IsAny<DocumentType>(),
+                    It.IsAny<DocumentOwner>(), 
+                    It.IsAny<DocumentType>(), 
                     456 // Id of the document
-                    ),
-                new Ac322Document( // This document should not appear in any of the test!
+                    ), 
+                new Ac322Document(
+
+                    // This document should not appear in any of the test!
                     2015, 
                     1234, 
                     Ac322DocumentSubType.Notice, 
                     new Community("test community", "tc", 456), 
                     It.IsAny<Group>(), 
-                    GetMockedUser().FirstOrDefault(), // Make sure the user is the one used in the test 
+                    GetMockedUser().FirstOrDefault(), 
+
+                    // Make sure the user is the one used in the test 
                     "test document number base", 
-                    It.IsAny<DocumentOwner>(),
-                    It.IsAny<DocumentType>(),
+                    It.IsAny<DocumentOwner>(), 
+                    It.IsAny<DocumentType>(), 
                     789 // Id of the document
                     )
             };
@@ -86,15 +94,23 @@ namespace Nato.Cms.App.Web.Tests
             foreach (var document in Ac322Documents)
             {
                 var revision = document.NewRevision(
-                    new Classification("test classification", true),
+                    new Classification("test classification", true), 
                     new Releasability("Test Releasability"));
 
                 if (document.Id == 123)
+                {
                     revision.SetToDraft();
+                }
+
                 if (document.Id == 456)
+                {
                     revision.SetToUnderReview();
+                }
+
                 if (document.Id == 789)
+                {
                     revision.SetToApproved(DateTime.UtcNow);
+                }
             }
 
             return Ac322Documents;
@@ -122,14 +138,19 @@ namespace Nato.Cms.App.Web.Tests
 
             // Setup mocking for the User repository (used in the GetCurrentUser() call)
             var mockUserRepository = new Mock<GenericRepository<User>>();
-            mockUserRepository.Setup(set => set.Get(It.IsAny<Expression<Func<User, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
+            mockUserRepository.Setup(
+                set => set.Get(It.IsAny<Expression<Func<User, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
                 .Returns(GetMockedUser());
 
             // Add mock repositories to the unit of work
             unitOfWork.RegisterMockRepository(mockImsDocument.Object);
             unitOfWork.RegisterMockRepository(mockUserRepository.Object);
 
-            return new SubmissionsController(It.IsAny<ILogger>(), unitOfWork.Object, mockMembershipService.Object, MockObject.Get<IProfileService>());
+            return new SubmissionsController(
+                It.IsAny<ILogger>(), 
+                unitOfWork.Object, 
+                mockMembershipService.Object, 
+                MockObject.Get<IProfileService>());
         }
 
         /// <summary>
@@ -138,11 +159,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void DraftSubmissions_ReturnsDraftDocumentsForUser_ListContainsCorrectDocument()
         {
-            var controller           = GetController();
+            var controller = GetController();
             var documentsForTestUser = GetDocumentsForUser();
 
-            var result               = controller.DraftSubmissions() as ViewResult;
-            var model                = result.Model as IEnumerable<ImsDocument>;
+            var result = controller.DraftSubmissions() as ViewResult;
+            var model = result.Model as IEnumerable<ImsDocument>;
 
             Assert.IsTrue(model.Where(r => r.Id == 123).Any());
         }
@@ -153,11 +174,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void DraftSubmissions_ReturnsDocumentsUnderReview_ListContainsCorrectDocument()
         {
-            var controller           = GetController();
+            var controller = GetController();
             var documentsForTestUser = GetDocumentsForUser();
 
-            var result               = controller.DraftSubmissions() as ViewResult;
-            var model                = result.Model as IEnumerable<ImsDocument>;
+            var result = controller.DraftSubmissions() as ViewResult;
+            var model = result.Model as IEnumerable<ImsDocument>;
 
             Assert.IsTrue(model.Where(r => r.Id == 456).Any());
         }

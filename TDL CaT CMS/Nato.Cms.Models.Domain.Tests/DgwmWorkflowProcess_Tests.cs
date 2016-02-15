@@ -3,12 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.DGWM;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Tests.MockModels;
-using Nato.Cms.Common.Mail;
-using Nato.Cms.Domain.Services;
-using Nato.Cms.Domain.Services.DGWM;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
@@ -23,23 +22,35 @@ namespace Nato.Cms.Models.Domain.Tests
         private ImsDocument GetDocument(int id)
         {
             var newDocument = new Ac322Document(
-                It.IsAny<int>(),
-                It.IsAny<int>(),
-                It.IsAny<Ac322DocumentSubType>(),
-                It.IsAny<Community>(),
-                It.IsAny<Group>(),
-                It.IsAny<User>(),
-                It.IsAny<string>(),
-                It.IsAny<DocumentOwner>(),
-                It.IsAny<DocumentType>(),
+                It.IsAny<int>(), 
+                It.IsAny<int>(), 
+                It.IsAny<Ac322DocumentSubType>(), 
+                It.IsAny<Community>(), 
+                It.IsAny<Group>(), 
+                It.IsAny<User>(), 
+                It.IsAny<string>(), 
+                It.IsAny<DocumentOwner>(), 
+                It.IsAny<DocumentType>(), 
                 1234
                 );
-            
-            var meeting = new Meeting(It.IsAny<int>(), DateTime.UtcNow, DateTime.UtcNow.AddDays(1), new CapabilityTeam("test"));
 
-            var revision = newDocument.NewRevision(new Classification("Test Classification", true), new Releasability("Test Releasability"));
+            var meeting = new Meeting(
+                It.IsAny<int>(), 
+                DateTime.UtcNow, 
+                DateTime.UtcNow.AddDays(1), 
+                new CapabilityTeam("test"));
 
-            revision = new Revision(It.IsAny<int>(), meeting, new Classification("test", true), new Releasability("Test Releasability"), It.IsAny<Document>(), It.IsAny<int>());
+            var revision = newDocument.NewRevision(
+                new Classification("Test Classification", true), 
+                new Releasability("Test Releasability"));
+
+            revision = new Revision(
+                It.IsAny<int>(), 
+                meeting, 
+                new Classification("test", true), 
+                new Releasability("Test Releasability"), 
+                It.IsAny<Document>(), 
+                It.IsAny<int>());
 
             revision.SetToApproved(DateTime.UtcNow);
 
@@ -56,7 +67,7 @@ namespace Nato.Cms.Models.Domain.Tests
             {
                 var doc = default(ImsDocument);
                 var workflow = new DgwmWorkflowProcess(doc, UserModels.GetValidUser());
-                Assert.Fail(); //If the test has got this far, the argument null exception was not thrown. Fail.
+                Assert.Fail(); // If the test has got this far, the argument null exception was not thrown. Fail.
             }
             catch (ArgumentNullException ex)
             {
@@ -70,7 +81,6 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void TestAmmendReviewLinesNullReviewLines()
         {
-
             var document = GetDocument(666);
             try
             {
@@ -100,7 +110,6 @@ namespace Nato.Cms.Models.Domain.Tests
             workflowProcess.AmmendReviewerLines(reviewLines);
             CollectionAssert.AreEqual(reviewLines, workflowProcess.Workflow.ReviewerLines.ToList());
         }
-
 
         /// <summary>
         /// Test that providing a null object to the ConstrucTDefaultReviewersFromGlobalRoles method throws
@@ -156,8 +165,8 @@ namespace Nato.Cms.Models.Domain.Tests
             var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser());
             var globalRoles = new List<CmsGlobalRole>()
             {
-                (new CmsGlobalRole(99999) {Role = GlobalRole.Director}),
-                (new CmsGlobalRole(92349234) {Role = GlobalRole.NationalCoViceChairman})
+                new CmsGlobalRole(99999) { Role = GlobalRole.Director }, 
+                new CmsGlobalRole(92349234) { Role = GlobalRole.NationalCoViceChairman }
             };
             try
             {
@@ -180,8 +189,8 @@ namespace Nato.Cms.Models.Domain.Tests
             var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser());
             var globalRoles = new List<CmsGlobalRole>()
             {
-                (new CmsGlobalRole(99999) {Role = GlobalRole.DeputyDirector}),
-                (new CmsGlobalRole(92349234) {Role = GlobalRole.NationalCoViceChairman})
+                new CmsGlobalRole(99999) { Role = GlobalRole.DeputyDirector }, 
+                new CmsGlobalRole(92349234) { Role = GlobalRole.NationalCoViceChairman }
             };
             try
             {
@@ -204,8 +213,8 @@ namespace Nato.Cms.Models.Domain.Tests
             var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser());
             var globalRoles = new List<CmsGlobalRole>()
             {
-                (new CmsGlobalRole(99999) {Role = GlobalRole.DeputyDirector}),
-                (new CmsGlobalRole(92349234) {Role = GlobalRole.Director})
+                new CmsGlobalRole(99999) { Role = GlobalRole.DeputyDirector }, 
+                new CmsGlobalRole(92349234) { Role = GlobalRole.Director }
             };
             try
             {
@@ -228,24 +237,36 @@ namespace Nato.Cms.Models.Domain.Tests
             var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser());
             var globalRoles = new List<CmsGlobalRole>()
             {
-                (new CmsGlobalRole(99999) {Role = GlobalRole.DeputyDirector,UserId = UserModels.GetValidUser().Id}),
-                (new CmsGlobalRole(92349234) {Role = GlobalRole.Director, UserId = UserModels.GetValidUser().Id}),
-                (new CmsGlobalRole(29349234) {Role = GlobalRole.NationalCoViceChairman, UserId = UserModels.GetValidUser().Id})
+                new CmsGlobalRole(99999) { Role = GlobalRole.DeputyDirector, UserId = UserModels.GetValidUser().Id }, 
+                new CmsGlobalRole(92349234) { Role = GlobalRole.Director, UserId = UserModels.GetValidUser().Id }, 
+                new CmsGlobalRole(29349234)
+                {
+                    Role = GlobalRole.NationalCoViceChairman, 
+                    UserId = UserModels.GetValidUser().Id
+                }
             };
 
-                documentWorkflowProcess.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
-                Assert.IsTrue(documentWorkflowProcess.Workflow.ReviewerLines
-                    .Any(r => r.ReviewerType == DgwmReviewerType.DeputyDirector && r.ReviewerId == UserModels.GetValidUser().Id));
+            documentWorkflowProcess.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
+            Assert.IsTrue(
+                documentWorkflowProcess.Workflow.ReviewerLines
+                    .Any(
+                        r =>
+                            r.ReviewerType == DgwmReviewerType.DeputyDirector &&
+                            r.ReviewerId == UserModels.GetValidUser().Id));
 
-                documentWorkflowProcess.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
-                Assert.IsTrue(documentWorkflowProcess.Workflow.ReviewerLines
-                    .Any(r => r.ReviewerType == DgwmReviewerType.Director && r.ReviewerId == UserModels.GetValidUser().Id));
+            documentWorkflowProcess.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
+            Assert.IsTrue(
+                documentWorkflowProcess.Workflow.ReviewerLines
+                    .Any(
+                        r => r.ReviewerType == DgwmReviewerType.Director && r.ReviewerId == UserModels.GetValidUser().Id));
 
-                documentWorkflowProcess.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
-                Assert.IsTrue(documentWorkflowProcess.Workflow.ReviewerLines
-                    .Any(r => r.ReviewerType == DgwmReviewerType.NationalCoViceChairman && r.ReviewerId == UserModels.GetValidUser().Id));
-
-
+            documentWorkflowProcess.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
+            Assert.IsTrue(
+                documentWorkflowProcess.Workflow.ReviewerLines
+                    .Any(
+                        r =>
+                            r.ReviewerType == DgwmReviewerType.NationalCoViceChairman &&
+                            r.ReviewerId == UserModels.GetValidUser().Id));
         }
 
         /// <summary>
@@ -255,9 +276,16 @@ namespace Nato.Cms.Models.Domain.Tests
         private Mock<INotificationService> GetMockNotificationService()
         {
             var mockNotificationSerivce = new Mock<INotificationService>();
-            mockNotificationSerivce.Setup(notificationService => notificationService
-                .SendNotification(It.IsAny<User>(), It.IsAny<Group>(), Notification.Categories.Action,
-                    It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>()));
+            mockNotificationSerivce.Setup(
+                notificationService => notificationService
+                    .SendNotification(
+                        It.IsAny<User>(), 
+                        It.IsAny<Group>(), 
+                        Notification.Categories.Action, 
+                        It.IsAny<string>(), 
+                        It.IsAny<string>(), 
+                        It.IsAny<string>(), 
+                        It.IsAny<int>()));
             return mockNotificationSerivce;
         }
     }

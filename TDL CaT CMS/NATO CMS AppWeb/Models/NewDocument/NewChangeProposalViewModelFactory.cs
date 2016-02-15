@@ -1,7 +1,5 @@
-using System;
 using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
@@ -14,18 +12,19 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     public class NewChangeProposalViewModelFactory : NewDocumentViewModelFactoryBase<NewChangeProposalViewModel>
     {
         /// <summary>
-        /// Capability team the change proposal is for
-        /// </summary>
-        public Group Group { get; set; }
-
-        /// <summary>
         /// Factory that builds a new change proposal view model
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
         /// <param name="currentUser">User the view is for</param>
         public NewChangeProposalViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser)
             : base(unitOfWork, currentUser)
-        { }
+        {
+        }
+
+        /// <summary>
+        /// Capability team the change proposal is for
+        /// </summary>
+        public Group Group { get; set; }
 
         /// <summary>
         /// Builds the view model that will be used in the generate change proposal view
@@ -58,8 +57,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                 .Get(configurationItem => configurationItem.Group.Id == Group.Id);
 
             var configurationItemsList = new SelectList(
-                configurationItems.OrderBy(configurationItem => configurationItem.Name),
-                "Id", "Name");
+                configurationItems.OrderBy(configurationItem => configurationItem.Name), 
+                "Id", 
+                "Name");
             return configurationItemsList;
         }
 
@@ -69,10 +69,12 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <returns>SelectList of existing ML numbers ordered by number.</returns>
         private SelectList GetExistingMultiLinkNumbersSelectList()
         {
-            var existingMlList = new SelectList(GetRepository<MultiDocumentGroup>().Get()
-                .OrderByDescending(multiDocumentGroup => multiDocumentGroup.Number), "Id", "Number");
+            var existingMlList = new SelectList(
+                GetRepository<MultiDocumentGroup>().Get()
+                    .OrderByDescending(multiDocumentGroup => multiDocumentGroup.Number), 
+                "Id", 
+                "Number");
             return existingMlList;
         }
-
     }
 }

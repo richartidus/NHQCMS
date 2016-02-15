@@ -1,11 +1,13 @@
 @model Nato.Cms.App.Web.Models.LinkDocumentsListModel
-           
+
 @if (Model.Files != null)
 {
     <ul class="list-unstyled" id="Documents">
         @foreach (var file in Model.Files)
         {
-            <li id="@file.Id">@file.Title<input type="button" class="btn btn-danger" value="X" style="width: 40px;margin-left: 20px;"/></li>
+            <li id="@file.Id">
+                @file.Title<input type="button" class="btn btn-danger" value="X" style="width: 40px; margin-left: 20px;"/>
+            </li>
         }
     </ul>
 }
@@ -18,10 +20,10 @@
             var postData = { fileId: $(this).attr('id') };
 
             $.ajax({
-                url: '@Url.Action("RemoveFileFromDocumentsLinkList","MultiLinkDocumentSelection")',
+                url: '@Url.Action("RemoveFileFromDocumentsLinkList", "MultiLinkDocumentSelection")',
                 type: 'POST',
                 data: postData,
-                success: function (returnData) {
+                success: function(returnData) {
                     $('#LinkedDocuments').html(returnData);
                 }
             });

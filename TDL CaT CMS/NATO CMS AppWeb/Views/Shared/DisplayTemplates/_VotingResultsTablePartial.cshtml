@@ -16,29 +16,30 @@
         </tr>
         </thead>
         <tbody>
-            @{
-                if (Model.First().DlcpNumber != null)
+        @{
+            if (Model.First().DlcpNumber != null)
+            {
+                foreach (VoteResultsViewModel model in Model)
                 {
-                    foreach (VoteResultsViewModel model in Model)
-                    {
-                        <tr>
-                            <td>@Html.ActionLink(model.DlcpNumber,"Document","Documents",new {id = model.DocId},null)</td>
-                            <td>@Html.DisplayFor(m => model.SectionName)</td>
-                            @foreach (KeyValuePair<int, string> nation in model.Nations)
+                    <tr>
+                        <td>@Html.ActionLink(model.DlcpNumber, "Document", "Documents", new { id = model.DocId }, null)</td>
+                        <td>@Html.DisplayFor(m => model.SectionName)</td>
+                        @foreach (KeyValuePair<int, string> nation in model.Nations)
+                        {
+                            if (model.Votes.ContainsKey(nation.Key))
                             {
-                                if (model.Votes.ContainsKey(nation.Key))
-                                {
-                                    <td>@Html.DisplayFor(m => model.Votes[nation.Key].Name)</td>
-                                }
-                                else
-                                {
-                                    <td>-</td>
-                                }
+                                <td>@Html.DisplayFor(m => model.Votes[nation.Key].Name)</td>
                             }
-                        </tr>
-                    }
+                            else
+                            {
+                                <td>-</td>
+                            }
+                        }
+                    </tr>
                 }
             }
+
+        }
         </tbody>
     </table>
 }

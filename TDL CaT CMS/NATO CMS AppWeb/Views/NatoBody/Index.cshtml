@@ -10,22 +10,22 @@
     <p>@Html.ActionLink("New...", "New")</p>
     <table class="table table-hover table-middle sortable-table">
         <thead>
-            <tr>
-                <th>@Html.DisplayNameFor(model => model.Name)</th>
-                <th>@Html.DisplayNameFor(model => model.Abbreviation)</th>
-                <th class="dt-no-sort"></th>
-            </tr>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Name)</th>
+            <th>@Html.DisplayNameFor(model => model.Abbreviation)</th>
+            <th class="dt-no-sort"></th>
+        </tr>
         </thead>
 
         <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
-                    <td>@Html.DisplayFor(modelItem => item.Abbreviation)</td>
-                    <td class="text-right">@Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })</td>
-                </tr>
-            }
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
+                <td>@Html.DisplayFor(modelItem => item.Abbreviation)</td>
+                <td class="text-right">@Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })</td>
+            </tr>
+        }
         </tbody>
     </table>
 </div>

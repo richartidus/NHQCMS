@@ -1,14 +1,9 @@
+using System.Data.Entity.Migrations;
+using Nato.Cms.Data.Migrations.Operation;
+
 namespace Nato.Cms.Data.Migrations
 {
-    using Nato.Cms.Data.Migrations.Operation;
-    using Nato.Cms.Models.Domain;
-    using System;
-    using System.Collections.Generic;
-    using System.Data.Entity;
-    using System.Data.Entity.Migrations;
-    using System.Linq;
-
-    internal sealed class Configuration : DbMigrationsConfiguration<Nato.Cms.Data.CmsDbContext>
+    internal sealed class Configuration : DbMigrationsConfiguration<CmsDbContext>
     {
         public Configuration()
         {
@@ -17,8 +12,8 @@ namespace Nato.Cms.Data.Migrations
             SetSqlGenerator("System.Data.SqlClient", new IdentityChangeMigrationSqlGenerator());
         }
 
-        protected override void Seed(Nato.Cms.Data.CmsDbContext context)
-        {       
+        protected override void Seed(CmsDbContext context)
+        {
         }
     }
 }

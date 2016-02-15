@@ -1,12 +1,7 @@
-using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
-using System.Web.UI.WebControls;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -24,15 +19,18 @@ namespace Nato.Cms.App.Web.Models
         /// Name of the Nation
         /// </summary>
         [Required]
-        [RegularExpression(NatoBody.VALID_NAME_CHARACTERS_REGULAR_EXPRESSION,ErrorMessage="Nation name can only contain characters from the Latin alphabet and spaces")]
+        [RegularExpression(NatoBody.VALID_NAME_CHARACTERS_REGULAR_EXPRESSION, 
+            ErrorMessage = "Nation name can only contain characters from the Latin alphabet and spaces")]
         public string Name { get; set; }
 
         /// <summary>
         /// Abbreviation of the nation
         /// </summary>
         [Required]
-        [StringLength(Nation.ABBREVIATION_LENGTH,ErrorMessage="Invalid Abbreviation length",MinimumLength=Nation.ABBREVIATION_LENGTH)]
-        [RegularExpression(Nation.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION,ErrorMessage="Abbreviation can only contain upper characters from the Latin alphabet")]
+        [StringLength(Nation.ABBREVIATION_LENGTH, ErrorMessage = "Invalid Abbreviation length", 
+            MinimumLength = Nation.ABBREVIATION_LENGTH)]
+        [RegularExpression(Nation.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, 
+            ErrorMessage = "Abbreviation can only contain upper characters from the Latin alphabet")]
         public string Abbreviation { get; set; }
 
         /// <summary>
@@ -40,8 +38,10 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [DisplayName("Short Abbreviation")]
-        [StringLength(Nation.SHORT_ABBREVIATION_LENGTH,ErrorMessage="Invalid short abbreviation length",MinimumLength=Nation.SHORT_ABBREVIATION_LENGTH)]
-        [RegularExpression(Nation.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, ErrorMessage = "Short abbreviation can only contain upper characters from the Latin alphabet")]       
+        [StringLength(Nation.SHORT_ABBREVIATION_LENGTH, ErrorMessage = "Invalid short abbreviation length", 
+            MinimumLength = Nation.SHORT_ABBREVIATION_LENGTH)]
+        [RegularExpression(Nation.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, 
+            ErrorMessage = "Short abbreviation can only contain upper characters from the Latin alphabet")]
         public string ShortAbbreviation { get; set; }
 
         /// <summary>

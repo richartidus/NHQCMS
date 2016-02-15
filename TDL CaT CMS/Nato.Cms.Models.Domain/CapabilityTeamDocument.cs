@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Models.Domain.Exceptions;
@@ -23,9 +22,14 @@ namespace Nato.Cms.Models.Domain
         /// <param name="originator">Originator of the document</param>
         /// <param name="type">Type of document</param>
         /// <param name="id">Id of the document</param>
-        protected CapabilityTeamDocument(string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
+        protected CapabilityTeamDocument(
+            string documentNumberBase, 
+            DocumentOwner originator, 
+            DocumentType type, 
+            int id = default(int))
             : base(documentNumberBase, originator, type, id)
-        { }
+        {
+        }
 
         /// <summary>
         /// Returns the revisions of this document that are publicly available for a given meeting.
@@ -54,7 +58,10 @@ namespace Nato.Cms.Models.Domain
         public Revision GetLatestRevisionAvailableAtMeeting(Meeting meeting)
         {
             var publishedRevisions = GetPublishedRevisions();
-            return publishedRevisions.Where(r => r.ApprovedDate <= meeting.End).OrderByDescending(r => r.RevisionNumber).FirstOrDefault();
+            return
+                publishedRevisions.Where(r => r.ApprovedDate <= meeting.End)
+                    .OrderByDescending(r => r.RevisionNumber)
+                    .FirstOrDefault();
         }
 
         /// <summary>
@@ -82,7 +89,8 @@ namespace Nato.Cms.Models.Domain
         {
             if (HasDraftOrPending())
             {
-                throw new CannotReviseDocumentException("The document already has a document in the draft/pending process");
+                throw new CannotReviseDocumentException(
+                    "The document already has a document in the draft/pending process");
             }
 
             AdditionalNewRevisionChecks(meetingToBeRaisedAt);
@@ -94,7 +102,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="meetingToBeRaisedAt">Meeting revision is being raised at</param>
         protected abstract void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt);
 
-         /// <summary>
+        /// <summary>
         /// Checks if a user can work with draft documents.
         /// </summary>
         /// <param name="user">The user to check if they can work with drafts of this document.</param>

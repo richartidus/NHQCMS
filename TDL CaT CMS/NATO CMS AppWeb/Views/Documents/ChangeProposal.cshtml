@@ -11,7 +11,8 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title">New Movement</h4>
             </div>
 
@@ -93,8 +94,6 @@
                         }
                     </div>
                 </div>
-
-
             }
         </div>
     </div>
@@ -112,10 +111,8 @@
 
 @if (!Model.IsCollaborator)
 {
-
     if (Model.Revisions != null && Model.Revisions.Any())
     {
-
         <div class="panel panel-primary">
             <div class="panel-heading">
                 <h3 class="panel-title">Comment Sheets</h3>
@@ -127,6 +124,64 @@
                 }
                 <table class="table table-condensed">
                     <thead>
+                    <tr>
+                        <th>Meeting</th>
+                        <th>Nation</th>
+                        <th>Accepted Date</th>
+                        <th>Electronic Copy</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+
+                    @foreach (var comment in Model.Comments)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(m => comment.MeetingNumber)</td>
+                            <td>@Html.DisplayFor(m => comment.Originator)</td>
+                            <td>@Html.DisplayFor(m => comment.AcceptedDate)</td>
+                            <td>
+                                @if (comment.LatestPublishedRevison != null)
+                                {
+                                    @Html.ActionLink(comment.LatestPublishedRevison.DocumentNumberForRevision, "ViewRevision", new { id = comment.LatestPublishedRevison.Id })
+                                }
+                                else
+                                {
+                                    @Html.ActionLink(comment.LatestRevision.DocumentNumberForRevision, "ViewRevision", new { id = comment.LatestRevision.Id })
+                                }
+                            </td>
+                            <td>
+                                @if ((comment.LatestRevision.Status == RevisionStatus.Draft || comment.LatestRevision.Status == RevisionStatus.ApprovalPending) && comment.LatestPublishedRevison != null)
+                                {
+                                    @:Revising
+                                }
+                                else
+                                {
+                                    @Html.DisplayFor(m => comment.LatestRevision.Status)
+                                }
+                                @if (comment.LatestRevision.Status == RevisionStatus.Draft || comment.LatestRevision.Status == RevisionStatus.ApprovalPending)
+                                {
+                                    @Html.ActionLink("Details", "Document", new { id = comment.Id }, new { @class = "btn btn-default btn-xs" })
+                                }
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                    <tfoot>
+                    <tr>
+                        <td colspan="5">
+                            @Html.ActionLink("New Comment", "NewComment", "Documents", new { id = Model.Id }, new { @class = "btn btn-success" })
+                        </td>
+                    </tr>
+                    </tfoot>
+
+                </table>
+
+                @if (Model.MultiDocumentGroup != null)
+                {
+                    @:<b>Comment Sheets For Entire Multi Document Group</b>
+                    <table class="table table-condensed">
+                        <thead>
                         <tr>
                             <th>Meeting</th>
                             <th>Nation</th>
@@ -134,10 +189,10 @@
                             <th>Electronic Copy</th>
                             <th>Status</th>
                         </tr>
-                    </thead>
-                    <tbody>
+                        </thead>
+                        <tbody>
 
-                        @foreach (var comment in Model.Comments)
+                        @foreach (var comment in Model.MultiDocumentGroup.Comments)
                         {
                             <tr>
                                 <td>@Html.DisplayFor(m => comment.MeetingNumber)</td>
@@ -157,7 +212,7 @@
                                     @if ((comment.LatestRevision.Status == RevisionStatus.Draft || comment.LatestRevision.Status == RevisionStatus.ApprovalPending) && comment.LatestPublishedRevison != null)
                                     {
                                         @:Revising
-                                }
+                                    }
                                     else
                                     {
                                         @Html.DisplayFor(m => comment.LatestRevision.Status)
@@ -169,83 +224,22 @@
                                 </td>
                             </tr>
                         }
-                    </tbody>
-                    <tfoot>
-                        <tr>
-                            <td colspan="5">
-                                @Html.ActionLink("New Comment", "NewComment", "Documents", new { id = Model.Id }, new { @class = "btn btn-success" })
-                            </td>
-                        </tr>
-                    </tfoot>
-
-                </table>
-
-                @if (Model.MultiDocumentGroup != null)
-                {
-                    @:<b>Comment Sheets For Entire Multi Document Group</b>
-                    <table class="table table-condensed">
-                        <thead>
-                            <tr>
-                                <th>Meeting</th>
-                                <th>Nation</th>
-                                <th>Accepted Date</th>
-                                <th>Electronic Copy</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-
-                            @foreach (var comment in Model.MultiDocumentGroup.Comments)
-                            {
-                                <tr>
-                                    <td>@Html.DisplayFor(m => comment.MeetingNumber)</td>
-                                    <td>@Html.DisplayFor(m => comment.Originator)</td>
-                                    <td>@Html.DisplayFor(m => comment.AcceptedDate)</td>
-                                    <td>
-                                        @if (comment.LatestPublishedRevison != null)
-                                        {
-                                            @Html.ActionLink(comment.LatestPublishedRevison.DocumentNumberForRevision, "ViewRevision", new { id = comment.LatestPublishedRevison.Id })
-                                        }
-                                        else
-                                        {
-                                            @Html.ActionLink(comment.LatestRevision.DocumentNumberForRevision, "ViewRevision", new { id = comment.LatestRevision.Id })
-                                        }
-                                    </td>
-                                    <td>
-                                        @if ((comment.LatestRevision.Status == RevisionStatus.Draft || comment.LatestRevision.Status == RevisionStatus.ApprovalPending) && comment.LatestPublishedRevison != null)
-                                        {
-                                            @:Revising
-                                    }
-                                        else
-                                        {
-                                            @Html.DisplayFor(m => comment.LatestRevision.Status)
-                                        }
-                                        @if (comment.LatestRevision.Status == RevisionStatus.Draft || comment.LatestRevision.Status == RevisionStatus.ApprovalPending)
-                                        {
-                                            @Html.ActionLink("Details", "Document", new { id = comment.Id }, new { @class = "btn btn-default btn-xs" })
-                                        }
-                                    </td>
-                                </tr>
-                            }
                         </tbody>
                         <tfoot>
-                            <tr>
-                                <td colspan="5">
-                                    @Html.ActionLink("New MD Comment", "NewMultiLinkComment", "Documents", new { id = Model.MultiDocumentGroup.Id }, new { @class = "btn btn-success" })
-                                </td>
-                            </tr>
+                        <tr>
+                            <td colspan="5">
+                                @Html.ActionLink("New MD Comment", "NewMultiLinkComment", "Documents", new { id = Model.MultiDocumentGroup.Id }, new { @class = "btn btn-success" })
+                            </td>
+                        </tr>
                         </tfoot>
                     </table>
                 }
             </div>
         </div>
-
     }
 
     if (Model.Revisions != null && Model.Revisions.Any())
     {
-
-
         <div class="panel panel-primary">
             <div class="panel-heading">
                 <h3 class="panel-title">Movements</h3>
@@ -253,41 +247,41 @@
             <div class="panel-body">
                 <table class="table table-condensed">
                     <thead>
-                        <tr>
-                            <th>Section</th>
-                            <th>Meeting</th>
-                            <th>Date</th>
-                            <th></th>
-                        </tr>
+                    <tr>
+                        <th>Section</th>
+                        <th>Meeting</th>
+                        <th>Date</th>
+                        <th></th>
+                    </tr>
                     </thead>
                     <tbody>
 
-                        @foreach (var movement in Model.Movements)
-                        {
-                            <tr>
-                                <td>@Html.DisplayFor(m => movement.Section)</td>
-                                <td>@Html.DisplayFor(m => movement.Meeting)</td>
-                                <td>@Html.DisplayFor(m => movement.Date)</td>
-                                <td>
-                                    @if (Model.IsGroupManager)
-                                    {
-                                        <a href="@Url.Action("Delete", "Movements", new {id = movement.Id})" class="btn btn-danger">
-                                            Delete
-                                        </a>
-                                    }
-                                </td>
-                            </tr>
-                        }
+                    @foreach (var movement in Model.Movements)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(m => movement.Section)</td>
+                            <td>@Html.DisplayFor(m => movement.Meeting)</td>
+                            <td>@Html.DisplayFor(m => movement.Date)</td>
+                            <td>
+                                @if (Model.IsGroupManager)
+                                {
+                                    <a href="@Url.Action("Delete", "Movements", new { id = movement.Id })" class="btn btn-danger">
+                                        Delete
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
                     </tbody>
                     <tfoot>
-                        @if (Model.IsGroupManager)
-                        {
-                            <tr>
-                                <td colspan="4">
-                                    <button data-toggle="modal" data-target="#newMovement" class="btn btn-success" type="button">New Movement</button>
-                                </td>
-                            </tr>
-                        }
+                    @if (Model.IsGroupManager)
+                    {
+                        <tr>
+                            <td colspan="4">
+                                <button data-toggle="modal" data-target="#newMovement" class="btn btn-success" type="button">New Movement</button>
+                            </td>
+                        </tr>
+                    }
                     </tfoot>
                 </table>
             </div>
@@ -298,14 +292,14 @@
 @if (Model.IsGroupManager && !Model.IsCollaborator)
 {
     <script>
-        $(document).ready(function () {
+        $(document).ready(function() {
             $('#newMovementBody').load(encodeURI("@Url.Action("UpdateMovementHistory", "Movements", new { Id = Model.Id })"));
         });
     </script>
 }
 
 <script>
-    $('#addNewMovementRecord').on("click", function ($modal) {
+    $('#addNewMovementRecord').on("click", function($modal) {
         var form = $('#__AjaxAntiForgeryForm');
         var token = $('input[name="__RequestVerificationToken"]', form).val();
         var data = {
@@ -319,7 +313,7 @@
             $('#movementError').show();
             $('#movementErrorMessage').text("You must select a movement and a meeting");
         } else {
-            $.post('@Url.Action("UpdateMovementHistory", "Movements")', data, function (response) {
+            $.post('@Url.Action("UpdateMovementHistory", "Movements")', data, function(response) {
                 if (response.Success) {
                     location.reload();
                 } else {
@@ -331,7 +325,7 @@
         };
     });
 
-    $('#closeAddNewMovement').on("click", function () {
+    $('#closeAddNewMovement').on("click", function() {
         ResetAddNewMovementRecordModal();
     });
 

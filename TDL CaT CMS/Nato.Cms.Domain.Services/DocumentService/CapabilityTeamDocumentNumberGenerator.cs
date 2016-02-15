@@ -4,22 +4,11 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
-
     /// <summary>
     /// Generates document numbers for document types submitted to capability teams
     /// </summary>
     public abstract class CapabilityTeamDocumentNumberGenerator
     {
-        /// <summary>
-        /// Meeting the document will be submitted to
-        /// </summary>
-        public Meeting Meeting { get; set; }
-
-        /// <summary>
-        /// Originator of the document
-        /// </summary>
-        public DocumentOwner Originator { get; set; }
-
         /// <summary>
         /// Data store to use for queries
         /// </summary>
@@ -33,6 +22,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             m_unitOfWork = unitOfWork;
         }
+
+        /// <summary>
+        /// Meeting the document will be submitted to
+        /// </summary>
+        public Meeting Meeting { get; set; }
+
+        /// <summary>
+        /// Originator of the document
+        /// </summary>
+        public DocumentOwner Originator { get; set; }
 
         /// <summary>
         /// Gets a repository for requested type

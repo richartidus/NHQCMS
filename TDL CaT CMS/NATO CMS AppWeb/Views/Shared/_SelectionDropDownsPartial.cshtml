@@ -1,11 +1,10 @@
-@using Nato.Cms.App.Web.Models
 @section Styles {
 
     @Styles.Render("~/Content/BootstrapExtensions")
 }
-@model MultiLinkDocumentsViewModel
+@model Nato.Cms.App.Web.Models.MultiLinkDocumentsViewModel
 
-    <span><strong>Refine by:</strong></span><br />
+<span><strong>Refine by:</strong></span><br/>
 <div class="form-horizontal">
     @if (Model.Meetings != null)
     {
@@ -29,13 +28,13 @@
         <div class="form-group">
             <label for="classification" class="col-sm-3 control-label">Classification:</label>
             <div class="col-sm-9">
-            <select id="classification" class="classification form-control">
-                <option></option>
-                @foreach (var classification in Model.Classifications)
-                {
-                    <option id="@classification.Id">@classification.Name</option>
-                }
-            </select>
+                <select id="classification" class="classification form-control">
+                    <option></option>
+                    @foreach (var classification in Model.Classifications)
+                    {
+                        <option id="@classification.Id">@classification.Name</option>
+                    }
+                </select>
             </div>
         </div>
     }
@@ -44,14 +43,14 @@
         <div class="form-group">
             <label for="docType" class="col-sm-3 control-label">Document Type:</label>
             <div class="col-sm-9">
-            <select id="docType" class="docType form-control">
-                <option></option>
-                @foreach (var docType in Model.DocTypes)
-                {
-                    <option id="@docType.Id">@docType.Title</option>
-                }
-            </select>
-        </div>
+                <select id="docType" class="docType form-control">
+                    <option></option>
+                    @foreach (var docType in Model.DocTypes)
+                    {
+                        <option id="@docType.Id">@docType.Title</option>
+                    }
+                </select>
+            </div>
         </div>
     }
     @if (Model.Items != null)
@@ -72,14 +71,14 @@
     <div class="form-group">
         <label for="startDate" class="col-sm-3 control-label">Created After:</label>
         <div class="col-sm-9">
-            <input id="startDate" class="datepicker startDate form-control" type="datetime" />
+            <input id="startDate" class="datepicker startDate form-control" type="datetime"/>
         </div>
     </div>
 
     <div class="form-group">
         <label for="endDate" class="col-sm-3 control-label">Created Before:</label>
         <div class="col-sm-9">
-            <input id="endDate" class="datepicker form-control endDate" type="datetime" />
+            <input id="endDate" class="datepicker form-control endDate" type="datetime"/>
         </div>
     </div>
 </div>

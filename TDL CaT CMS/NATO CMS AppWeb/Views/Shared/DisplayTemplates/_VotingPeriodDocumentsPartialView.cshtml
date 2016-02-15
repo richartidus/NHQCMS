@@ -1,5 +1,4 @@
 @using Nato.Cms.App.Web.Models
-
 @model IEnumerable<VotingPeriodDocumentsViewModel>
 
 
@@ -27,30 +26,29 @@
     <div class="row-fluid">
         <table class="table sortable-table">
             <thead>
-                <tr>
-                    <th>@Html.DisplayNameFor(m => m.Documents.First().ChangeProposalNumber)</th>
-                    <th>@Html.DisplayNameFor(m => m.Documents.First().RevisionNumber)</th>
-                    <th>@Html.DisplayNameFor(m => m.Documents.First().VotingStarted)</th>
-                    <th>@Html.DisplayNameFor(m => m.Documents.First().VotingEnded)</th>
-                </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(m => m.Documents.First().ChangeProposalNumber)</th>
+                <th>@Html.DisplayNameFor(m => m.Documents.First().RevisionNumber)</th>
+                <th>@Html.DisplayNameFor(m => m.Documents.First().VotingStarted)</th>
+                <th>@Html.DisplayNameFor(m => m.Documents.First().VotingEnded)</th>
+            </tr>
             </thead>
             <tbody>
-                @foreach (var revisionVotingPeriod in model.Documents)
-                {
-                    <tr>
-                        <td>@Html.ActionLink(revisionVotingPeriod.ChangeProposalNumber, "Document", "Documents", new { id = revisionVotingPeriod.DocumentId }, null)</td>
-                        <td>@Html.DisplayFor(m => revisionVotingPeriod.RevisionNumber)</td>
-                        <td>@Html.DisplayFor(m => revisionVotingPeriod.VotingStarted)</td>
-                        <td>
-                            @Html.DisplayFor(m => revisionVotingPeriod.VotingEnded) &nbsp;
-                            @if (revisionVotingPeriod.VotingEnded >= DateTime.UtcNow)
-                            {
-                                @Html.ActionLink("edit", "EditDocumentVotingEndDate", "Voting", new { revisionId = revisionVotingPeriod.Id, groupId = model.VotingPeriod.GroupId }, new { @class = "btn btn-default btn-xs" })
-
-                            }
-                        </td>
-                        </tr>
-                }
+            @foreach (var revisionVotingPeriod in model.Documents)
+            {
+                <tr>
+                    <td>@Html.ActionLink(revisionVotingPeriod.ChangeProposalNumber, "Document", "Documents", new { id = revisionVotingPeriod.DocumentId }, null)</td>
+                    <td>@Html.DisplayFor(m => revisionVotingPeriod.RevisionNumber)</td>
+                    <td>@Html.DisplayFor(m => revisionVotingPeriod.VotingStarted)</td>
+                    <td>
+                        @Html.DisplayFor(m => revisionVotingPeriod.VotingEnded) &nbsp;
+                        @if (revisionVotingPeriod.VotingEnded >= DateTime.UtcNow)
+                        {
+                            @Html.ActionLink("edit", "EditDocumentVotingEndDate", "Voting", new { revisionId = revisionVotingPeriod.Id, groupId = model.VotingPeriod.GroupId }, new { @class = "btn btn-default btn-xs" })
+                        }
+                    </td>
+                </tr>
+            }
             </tbody>
         </table>
     </div>

@@ -5,25 +5,25 @@
         Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)</text>
 
     <div class="pull-right">
-        @Html.ActionLink("Download as Word Document", "GetActionItemStatusWordDocument", "MeetingFile", new { id = (ViewContext.RouteData.Values["Id"]) }, new { @class = "btn btn-sm btn-primary" })
+        @Html.ActionLink("Download as Word Document", "GetActionItemStatusWordDocument", "MeetingFile", new { id = ViewContext.RouteData.Values["Id"] }, new { @class = "btn btn-sm btn-primary" })
     </div>
 
     <script>
-        (function () {
+        (function() {
             var currentMeetingId = '@(ViewContext.RouteData.Values["Id"])';
 
-            $('#currentMeeting').on("change", function () {
+            $('#currentMeeting').on("change", function() {
 
-                var url = '@Url.Action( "Index","ActionItemStatus", new { id = "" })' + "/Index/" + $("#currentMeeting :selected").val();
+                var url = '@Url.Action("Index", "ActionItemStatus", new { id = string.Empty })' + "/Index/" + $("#currentMeeting :selected").val();
                 window.location.href = url;
             });
 
-            $(document).ready(function () {
+            $(document).ready(function() {
                 $('#currentMeeting').val(currentMeetingId);
             });
         }());
     </script>
-    <hr />
+    <hr/>
     Html.RenderPartial("~/Views/ActionItemStatus/_ActionItemStatus.cshtml");
 }
 else

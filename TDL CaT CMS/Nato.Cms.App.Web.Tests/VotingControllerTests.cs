@@ -1,3 +1,10 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Web;
+using System.Web.Mvc;
+using System.Web.Routing;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
@@ -9,13 +16,6 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
-using System;
-using System.Net;
-using System.Web;
-using System.Web.Mvc;
-using System.Web.Routing;
-using System.Linq;
-using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -34,7 +34,9 @@ namespace Nato.Cms.App.Web.Tests
     public class VotingControllerTests
     {
         private VotingController _controller;
+
         private IMembershipService _membershipService;
+
         private IProfileService _profileService;
 
         private ControllerContext MockControllerContext()
@@ -43,14 +45,18 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockCookie = new Cookie()
             {
-                Name = "FedAuth",
-                Value = "77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48U1A+MCMuZnxleHR8bWFkZGVyc29uajAxLDAjLmZ8ZXh0fG1hZGRlcnNvbmowMSwxMzA2MzYzMTAwNjc2NTAxODAsVHJ1ZSx0NW1RbytsUWRGcHl4RjRBUkRnME9RbWtKbFFEbXFpMnVycTZ5dGt5REp3QmJzL2lWaHRwQXVFSm1TcnR3T0w1YVBrczJ5c2svMDBHUDFldVFWRTVNVU05NHo0bUsyR3orN2ZrQjZRUW9YUkpJN09zdXpSaUs2dlBmVzlydTVGRFpuajRjSzUwN0pEbnkxajAxVHI5a0tBRy83MUVTY2hWdlNvOHVJQ3hkcmxmallERTJiTEJKWUZ0ZkZ0M3JoTlJQNno1dHdkT0t4aE9qNmc3b1NraGxPZm41Q2EyVlJwbXJrNWlJRzBySUZ2RWpEZFZpUFFBWUpNZEMwbDBoTWlBSkF0aUg5OFhqUHQ0Y3BPbTJPRStyWk10em1uZXE2cG1PeUV0d1dNVEY3UmFtaEdZWjB5RC83SFBvalR5cTBtUlBpTWl2SUw3YXRKVjU3ZHkzL1JNY0E9PSxodHRwczovL3Nwc3J2LWJuOjgzL192dGlfYmluL2F1dGhlbnRpY2F0aW9uLmFzbXg8L1NQPg==",
+                Name = "FedAuth", 
+                Value =
+                    "77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48U1A+MCMuZnxleHR8bWFkZGVyc29uajAxLDAjLmZ8ZXh0fG1hZGRlcnNvbmowMSwxMzA2MzYzMTAwNjc2NTAxODAsVHJ1ZSx0NW1RbytsUWRGcHl4RjRBUkRnME9RbWtKbFFEbXFpMnVycTZ5dGt5REp3QmJzL2lWaHRwQXVFSm1TcnR3T0w1YVBrczJ5c2svMDBHUDFldVFWRTVNVU05NHo0bUsyR3orN2ZrQjZRUW9YUkpJN09zdXpSaUs2dlBmVzlydTVGRFpuajRjSzUwN0pEbnkxajAxVHI5a0tBRy83MUVTY2hWdlNvOHVJQ3hkcmxmallERTJiTEJKWUZ0ZkZ0M3JoTlJQNno1dHdkT0t4aE9qNmc3b1NraGxPZm41Q2EyVlJwbXJrNWlJRzBySUZ2RWpEZFZpUFFBWUpNZEMwbDBoTWlBSkF0aUg5OFhqUHQ0Y3BPbTJPRStyWk10em1uZXE2cG1PeUV0d1dNVEY3UmFtaEdZWjB5RC83SFBvalR5cTBtUlBpTWl2SUw3YXRKVjU3ZHkzL1JNY0E9PSxodHRwczovL3Nwc3J2LWJuOjgzL192dGlfYmluL2F1dGhlbnRpY2F0aW9uLmFzbXg8L1NQPg==", 
                 Domain = "spsrv-bn"
             };
 
             mockHttpContext.Setup(c => c.Session[SharePointHelper.COOKIE_SESSION_VARIABLE]).Returns(mockCookie);
 
-            ControllerContext controllerContext = new ControllerContext(mockHttpContext.Object, new RouteData(), new Mock<ControllerBase>().Object);
+            ControllerContext controllerContext = new ControllerContext(
+                mockHttpContext.Object, 
+                new RouteData(), 
+                new Mock<ControllerBase>().Object);
 
             return controllerContext;
         }
@@ -66,13 +72,14 @@ namespace Nato.Cms.App.Web.Tests
                 .RegisterMockRepository(UnitOfWorkMocker.MockMeetingSetup().Object)
                 .RegisterMockRepository(UnitOfWorkMocker.MockVotingPeriodSetup().Object);
 
-
             _membershipService = UnitOfWorkMocker.MockMembershipService().Object;
             _profileService = new Mock<IProfileService>().Object;
 
-
-
-            _controller = new VotingController(MockObject.Get<ILogger>(), unitOfWork.Object, _membershipService, _profileService)
+            _controller = new VotingController(
+                MockObject.Get<ILogger>(), 
+                unitOfWork.Object, 
+                _membershipService, 
+                _profileService)
             {
                 ControllerContext = MockControllerContext()
             };
@@ -84,10 +91,10 @@ namespace Nato.Cms.App.Web.Tests
         /// <returns></returns>
         private static ActiveVotingPeriodViewModel CreateActiveVotingPeriodViewModel(int vote1, int vote2)
         {
-            var model = new ActiveVotingPeriodViewModel 
-            { 
-                VotedMovementIds = new Dictionary<int, int>(),
-                Documents = new Dictionary<int,VotingDocumentData>()
+            var model = new ActiveVotingPeriodViewModel
+            {
+                VotedMovementIds = new Dictionary<int, int>(), 
+                Documents = new Dictionary<int, VotingDocumentData>()
             };
 
             model.VotedMovementIds.Add(1, vote1);
@@ -115,7 +122,6 @@ namespace Nato.Cms.App.Web.Tests
             Assert.AreEqual("VotingResults", view.ViewName);
         }
 
-
         /// <summary>
         /// Tests providing a group ID that does not exist to the controller
         /// Expected behavior is that a HTTP Not Found error is shown
@@ -131,8 +137,11 @@ namespace Nato.Cms.App.Web.Tests
 
             mockUnitOfWork.RegisterMockRepository(groupRepo.Object);
 
-
-            var controller = new VotingController(MockObject.Get<ILogger>(), mockUnitOfWork.Object, _membershipService, _profileService);
+            var controller = new VotingController(
+                MockObject.Get<ILogger>(), 
+                mockUnitOfWork.Object, 
+                _membershipService, 
+                _profileService);
             var httpResult = controller.VotingResults(4000) as HttpStatusCodeResult;
 
             Assert.IsNotNull(httpResult);
@@ -155,7 +164,6 @@ namespace Nato.Cms.App.Web.Tests
             Assert.AreEqual("You must cast at least 1 vote to continue", actual);
         }
 
-
         /// <summary>
         /// Given one of two tests, the no votes casted error should not be thrown.
         /// The test will fail if the model state contains an error with the key noVotesCasted.
@@ -170,7 +178,7 @@ namespace Nato.Cms.App.Web.Tests
                 var actual = _controller.ViewData.ModelState.GetErrorMessageForKey("noVotesCasted");
                 Assert.Fail("Votes were casted but the no votes casted error was observed.");
             }
-            catch(NullReferenceException)
+            catch (NullReferenceException)
             {
                 // Nothing to do here, expected behavior was observed.
             }

@@ -10,9 +10,9 @@
 <h2>@ViewBag.Title</h2>
 
 <p>
-    @Html.ActionLink("Create Change Proposal", "Index", "DocumentGeneration",
-    null, null, string.Format("group={0}&initialDocumentType={1}", Model.GroupId, Model.ChangeProposalTypeId),
-    null, new { @class = "btn btn-primary" })
+    @Html.ActionLink("Create Change Proposal", "Index", "DocumentGeneration", 
+        null, null, string.Format("group={0}&initialDocumentType={1}", Model.GroupId, Model.ChangeProposalTypeId), 
+        null, new { @class = "btn btn-primary" })
 </p>
 
 <h3>Search Criteria</h3>
@@ -23,7 +23,6 @@
     OnSuccess = "UpdateResultsTable"
 }))
 {
-
     @Html.HiddenFor(m => m.GroupId)
 
     <div class="form-horizontal">
@@ -93,31 +92,31 @@
 
 <table id="resultsTable" class="table table-hover table-middle">
     <thead>
-        <tr>
-            <th>
-                Change Proposal Number
-            </th>
-            <th>
-                Title
-            </th>
+    <tr>
+        <th>
+            Change Proposal Number
+        </th>
+        <th>
+            Title
+        </th>
 
-            <th>
-                Date Submitted
-            </th>
-            <th>
-                Nation
-            </th>
-            <th>
-                Meeting
-            </th>
-            <th>
-                Classification
-            </th>
+        <th>
+            Date Submitted
+        </th>
+        <th>
+            Nation
+        </th>
+        <th>
+            Meeting
+        </th>
+        <th>
+            Classification
+        </th>
 
-            <th>
-                Section
-            </th>
-        </tr>
+        <th>
+            Section
+        </th>
+    </tr>
     </thead>
 </table>
 
@@ -130,47 +129,47 @@
 
         var dataTableResults;
 
-        $(document).ready(function () {
+        $(document).ready(function() {
             $.fn.dataTable.moment("DD/MM/YYYY");
             SetUpConfigurationItemOnChange();
 
             dataTableResults = $("#resultsTable").DataTable({
-                paging: true,
-                displayLength: 100,
-                searching: false,
-                columns: [
-                    {
-                        "data": "ChangeProposalNumber",
-                        "render": renderHyperLink
-                    },
-                    { "data": "Title" },
-                    {
-                        "data": "DateSubmitted",
-                        "render": function (data) {
-                            return moment(data).format("DD/MM/YYYY");
-                        }
-                    },
-                    { "data": "SubmittingNation" },
-                    { "data": "MeetingNumber" },
-                    { "data": "Classification" },
-                    { "data": "Section" }
-                ],
-                deferRender: true,
-                order: []
-            }
+                    paging: true,
+                    displayLength: 100,
+                    searching: false,
+                    columns: [
+                        {
+                            "data": "ChangeProposalNumber",
+                            "render": renderHyperLink
+                        },
+                        { "data": "Title" },
+                        {
+                            "data": "DateSubmitted",
+                            "render": function(data) {
+                                return moment(data).format("DD/MM/YYYY");
+                            }
+                        },
+                        { "data": "SubmittingNation" },
+                        { "data": "MeetingNumber" },
+                        { "data": "Classification" },
+                        { "data": "Section" }
+                    ],
+                    deferRender: true,
+                    order: []
+                }
             );
 
 
         });
 
         function renderHyperLink(data, type, row) {
-            var hyperLinkBase = "@Url.Action("Document","Documents")";
+            var hyperLinkBase = "@Url.Action("Document", "Documents")";
 
             return "<a href=\"" + hyperLinkBase + "/" + row.Id + "\">" + data + "</a>";
         }
 
         function SetUpConfigurationItemOnChange() {
-            $("#configurationItems").change(function () {
+            $("#configurationItems").change(function() {
                 $("#editions").empty();
 
                 if ($("#configurationItems").val() !== "") {
@@ -180,17 +179,17 @@
                         url: '@Url.Action("GetEditionsForConfigurationItem")',
                         dataType: 'json',
                         data: { id: $("#configurationItems").val() },
-                        success: function (editions) {
+                        success: function(editions) {
                             $("#editions").append($("<option/>"));
 
-                            $.each(editions, function (i, edition) {
+                            $.each(editions, function(i, edition) {
                                 $("#editions").append($("<option/>", {
                                     value: edition.Id,
                                     text: edition.Name
                                 }));
                             });
                         },
-                        error: function (ex) {
+                        error: function(ex) {
                             alert('Failed to retrieve editions for configuration item');
                         }
                     });

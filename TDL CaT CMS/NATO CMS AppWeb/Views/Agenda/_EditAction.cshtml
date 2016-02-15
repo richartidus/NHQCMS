@@ -1,8 +1,8 @@
-@model IEnumerable<Nato.Cms.App.Web.Models.AgendaActionViewModel>
 @using Nato.Cms.Domain.Repositories.Constants
+@model IEnumerable<Nato.Cms.App.Web.Models.AgendaActionViewModel>
 
 <form class="form-horizontal col-lg-12">
-    <br />
+    <br/>
     @Html.ValidationSummary(true)
     @Html.HiddenFor(model => model.FirstOrDefault().Id)
     @Html.HiddenFor(model => model.FirstOrDefault().Agenda_Item_Id)
@@ -18,7 +18,7 @@
     <div class="form-group">
         @Html.LabelFor(model => model.FirstOrDefault().Description, new { @class = "control-label col-md-2" })
         <div class="col-md-10">
-            @Html.TextBoxFor(model => model.FirstOrDefault().Description, new { @class = "form-control", id = "actionDescriptionNew", maxlength=MeetingManagementConstants.MaximumLength })
+            @Html.TextBoxFor(model => model.FirstOrDefault().Description, new { @class = "form-control", id = "actionDescriptionNew", maxlength = MeetingManagementConstants.MaximumLength })
             @Html.ValidationMessageFor(model => model.FirstOrDefault().Description)
         </div>
     </div>

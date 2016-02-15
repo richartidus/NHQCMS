@@ -1,7 +1,6 @@
-@using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.HomeGroupViewModel
 
-<hr />
+<hr/>
 
 <div class="row">
     <div class="col-md-9">
@@ -9,7 +8,13 @@
             <div class="panel-heading">
                 <div class="panel-title">
                     @Html.HiddenFor(m => m.Id)
-                    @{if (string.IsNullOrWhiteSpace(Model.WelcomeMessageHeader)) { Model.WelcomeMessageHeader = "Header"; } }
+                    @{
+                        if (string.IsNullOrWhiteSpace(Model.WelcomeMessageHeader))
+                        {
+                            Model.WelcomeMessageHeader = "Header";
+                        }
+
+                    }
                     @Html.DisplayFor(m => m.WelcomeMessageHeader)
                 </div>
             </div>
@@ -35,9 +40,10 @@
                     foreach (var link in Model.QuickLinks)
                     {
                         <ul>
-                            <li><a href="@link.RedirectLink">@link.DisplayText</a></li>
+                            <li>
+                                <a href="@link.RedirectLink">@link.DisplayText</a>
+                            </li>
                         </ul>
-
                     }
                 }
             </div>

@@ -9,10 +9,9 @@ namespace Nato.Cms.Common
         /// </summary>
         /// <param name="number"></param>
         /// <returns></returns>
-
         public static string Ordinal(int number)
         {
-            string suffix = String.Empty;
+            string suffix = string.Empty;
 
             int ones = number % 10;
             int tens = (int)Math.Floor(number / 10M) % 10;
@@ -42,7 +41,8 @@ namespace Nato.Cms.Common
                         break;
                 }
             }
-            return String.Format("{0}{1}", number, suffix);
+
+            return string.Format("{0}{1}", number, suffix);
         }
     }
 }

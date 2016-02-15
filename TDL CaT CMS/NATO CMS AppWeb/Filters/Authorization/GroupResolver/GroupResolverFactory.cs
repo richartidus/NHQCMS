@@ -6,7 +6,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
     /// <summary>
     /// Factory for getting a GroupResolver.
     /// </summary>
-    class GroupResolverFactory
+    internal class GroupResolverFactory
     {
         /// <summary>
         /// Unit of Work to use for resolving the group.
@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
                     return new SectionHeaderGroupResolver(m_unitOfWork);
                 case GroupIdSource.VotingPeriodId:
                     return new VotingPeriodResolver(m_unitOfWork);
-                
+
                 default:
                     throw new NotImplementedException("Group ID source not implemented.");
             }

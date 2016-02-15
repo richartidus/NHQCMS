@@ -7,24 +7,24 @@
 <div class="row-fluid">
     <table class="table sortable-table">
         <thead>
-            <tr>
-                <th>@Html.DisplayNameFor(model => model.LastName)</th>
-                <th>@Html.DisplayNameFor(model => model.FirstName)</th>
-                <th>@Html.DisplayNameFor(model => model.Organisation)</th>
-                <th>@Html.DisplayNameFor(model => model.Email)</th>
-            </tr>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.LastName)</th>
+            <th>@Html.DisplayNameFor(model => model.FirstName)</th>
+            <th>@Html.DisplayNameFor(model => model.Organisation)</th>
+            <th>@Html.DisplayNameFor(model => model.Email)</th>
+        </tr>
         </thead>
 
         <tbody>
-            @foreach (var user in Model)
-            {
-                <tr>
-                    <td>@user.LastName</td>
-                    <td>@user.FirstName</td>
-                    <td>@user.Organisation</td>
-                    <td>@Html.ActionLink(user.Email, "Details", "User", new { user.Id }, null)</td>
-                </tr>
-            }
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.LastName</td>
+                <td>@user.FirstName</td>
+                <td>@user.Organisation</td>
+                <td>@Html.ActionLink(user.Email, "Details", "User", new { user.Id }, null)</td>
+            </tr>
+        }
         </tbody>
     </table>
 </div>

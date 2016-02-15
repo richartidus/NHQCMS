@@ -17,8 +17,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                "This is a test notification.",
-                "This notification notifies of something.",
+                "This is a test notification.", 
+                "This notification notifies of something.", 
                 "A new user has requested access."
             };
 
@@ -36,9 +36,9 @@ namespace Nato.Cms.Models.Domain.Tests
             const string expectedValue = "This is a test notification.";
             var untrimmedValues = new[]
             {
-                " This is a test notification.",
-                "This is a test notification. ",
-                " This is a test notification. ",
+                " This is a test notification.", 
+                "This is a test notification. ", 
+                " This is a test notification. ", 
                 "   This is a test notification.  "
             };
 
@@ -57,8 +57,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                "User",
-                "Administration",
+                "User", 
+                "Administration", 
                 "Group"
             };
 
@@ -76,9 +76,9 @@ namespace Nato.Cms.Models.Domain.Tests
             const string expectedValue = "User";
             var untrimmedValues = new[]
             {
-                " User",
-                "User ",
-                " User ",
+                " User", 
+                "User ", 
+                " User ", 
                 "   User  "
             };
 
@@ -97,8 +97,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                "Create",
-                "Update",
+                "Create", 
+                "Update", 
                 "New"
             };
 
@@ -116,9 +116,9 @@ namespace Nato.Cms.Models.Domain.Tests
             const string expectedValue = "Create";
             var untrimmedValues = new[]
             {
-                " Create",
-                "Create ",
-                " Create ",
+                " Create", 
+                "Create ", 
+                " Create ", 
                 "   Create  "
             };
 
@@ -137,10 +137,10 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                new DateTime(2014, 11, 5, 14, 39, 23),
-                new DateTime(2014, 11, 3, 13, 2, 3),
-                new DateTime(2014, 10, 21, 12, 12, 12),
-                new DateTime(2014, 9, 5, 9, 31, 21),
+                new DateTime(2014, 11, 5, 14, 39, 23), 
+                new DateTime(2014, 11, 3, 13, 2, 3), 
+                new DateTime(2014, 10, 21, 12, 12, 12), 
+                new DateTime(2014, 9, 5, 9, 31, 21), 
                 new DateTime(2014, 10, 11, 11, 12, 13)
             };
 
@@ -171,7 +171,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void SetRead_Test()
         {
             var notification = new Notification();
-            
+
             notification.Read = true;
 
             Assert.AreEqual(true, notification.Read);

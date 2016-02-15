@@ -1,5 +1,3 @@
-using Nato.Cms.App.Web.Filters;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web

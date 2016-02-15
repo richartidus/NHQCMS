@@ -6,13 +6,10 @@
     <div class="hidden" id="groupId"></div>
     <strong>New MD Number? </strong>
     @{
-
         @Html.RadioButtonFor(m => m.NewMl, true)<span>Yes</span>
         @Html.RadioButtonFor(m => m.NewMl, false)<span>No</span>
-
-
     }
-    <div id="MlNumberLink" style="display:none;">
+    <div id="MlNumberLink" style="display: none;">
         <h3>Select Existing MD Number:</h3>
         @{
             Html.RenderPartial("_SelectionDropDownsPartial", Model);
@@ -20,45 +17,45 @@
     </div>
     <div id="MlNumberLinkList">
         @{
-            Html.RenderPartial("../DocumentGeneration/_LinkNumbersListPartial",new List<LinkNumbersViewModel>());    
+            Html.RenderPartial("../DocumentGeneration/_LinkNumbersListPartial", new List<LinkNumbersViewModel>());
         }
     </div>
 </div>
 
 
 <script type="text/javascript">
-    $(function () {
+    $(function() {
         if ($('#mlNumber').text() != 0) {
             var linkDropDowns = $('#MultiLinksPartial #MlNumberLink select');
             var linkSelects = $('#MlNumberLinkList td input.btn');
             var numb = '@Model.NewMlNumber';
 
-            var update = function (selectionText, obj) {
+            var update = function(selectionText, obj) {
                 var postData = { newSelection: selectionText, objectType: obj };
 
                 $.ajax({
-                    url: '@Url.Action("UpdateDocumentName","DocumentGeneration")',
+                    url: '@Url.Action("UpdateDocumentName", "DocumentGeneration")',
                     type: "POST",
                     dataType: 'json',
                     data: postData
                 });
             };
 
-            var bindSelects = function () {
-                linkSelects.click(function () {
+            var bindSelects = function() {
+                linkSelects.click(function() {
                     var id = $(this).attr('id');
                     update(id, "MlNumber");
                     $('.mlNumber').text(id);
                 });
             };
 
-            var getUpdatedFilterList = function (postData, actionUrl, successObj) {
+            var getUpdatedFilterList = function(postData, actionUrl, successObj) {
                 $.ajax({
                     url: actionUrl,
                     type: 'POST',
                     datatype: 'json',
                     data: postData,
-                    success: function (returnData) {
+                    success: function(returnData) {
                         successObj.html(returnData);
                         linkSelects = $('#MlNumberLinkList td input.btn');
                         bindSelects();
@@ -67,7 +64,7 @@
             }
 
             var options = $('input[name="NewMl"]');
-            options.change(function () {
+            options.change(function() {
                 if ($(this).attr('value') === "True") {
                     update(numb, "MlNumber");
                     $('#MlNumberLink').hide();
@@ -78,7 +75,7 @@
                 }
             });
 
-            linkDropDowns.change(function () {
+            linkDropDowns.change(function() {
                 var postData = {
                     groupId: $('#groupId').text(),
                     configItemId: $('#MlNumberLink .configItem option:selected').attr('id'),
@@ -92,7 +89,7 @@
                 getUpdatedFilterList(postData, action, $('#MlNumberLinkList'));
             });
 
-            $('#MlNumberLink .datepicker').change(function () {
+            $('#MlNumberLink .datepicker').change(function() {
                 var postData = {
                     groupId: $('#groupId').text(),
                     configItemId: $('#MlNumberLink .configItem option:selected').attr('id'),

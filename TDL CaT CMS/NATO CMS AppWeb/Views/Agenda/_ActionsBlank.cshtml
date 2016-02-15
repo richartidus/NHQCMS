@@ -1,8 +1,8 @@
-@model IEnumerable<Nato.Cms.App.Web.Models.AgendaActionViewModel>
 @using Nato.Cms.Domain.Repositories.Constants
+@model IEnumerable<Nato.Cms.App.Web.Models.AgendaActionViewModel>
 
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         GetNextActionPosition()
     });
 
@@ -11,7 +11,7 @@
             var data = {
                 id: $("#dropDownAgenda :selected").val()
             };
-            $.getJSON('@Url.Action("GetNextActionPosition", "Agenda")', data, function (response) {
+            $.getJSON('@Url.Action("GetNextActionPosition", "Agenda")', data, function(response) {
                 $("#newSectionTitlePosition").val(response.Position);
                 $('#newSectionTitleName').focus();
             });
@@ -23,7 +23,7 @@
         SaveNewAction();
     });
 
-    
+
     function SaveNewAction() {
         var postData = {
             Agenda_Item_Id: $('select[name="Agenda_Items"]').val(),
@@ -35,10 +35,10 @@
             type: "POST",
             url: "@Url.Action("SaveAction", "Agenda")",
             data: postData,
-        success: function (data) {
-            RenderAction($('select[name="Agenda_Items"]').val());
-        }
-    })
+            success: function(data) {
+                RenderAction($('select[name="Agenda_Items"]').val());
+            }
+        })
     };
 </script>
 

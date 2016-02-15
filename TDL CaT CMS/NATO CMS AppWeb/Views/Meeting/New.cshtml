@@ -74,7 +74,7 @@
 
             <div class="form-group">
                 <div class="col-md-offset-2 col-md-10">
-                    <input type="submit" value="Create" class="btn btn-primary" />
+                    <input type="submit" value="Create" class="btn btn-primary"/>
                 </div>
             </div>
         </div>
@@ -89,7 +89,7 @@
 @Scripts.Render("~/bundles/jqueryval")
 
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         /// <summary>Initialise the page once the DOM is ready.</summary>
         assignInputsToGlobals();
         assignEventHandlers();
@@ -97,7 +97,7 @@
         // Fixes datepicker validation for Google Chrome.
         $(".datepicker").datepicker({ dateFormat: 'dd/mm/yy' });
 
-        jQuery.validator.methods.date = function (value, element) {
+        jQuery.validator.methods.date = function(value, element) {
             var isChrome = /Chrome/.test(navigator.userAgent) && /Google Inc/.test(navigator.vendor);
             if (isChrome) {
                 var d = new Date();
@@ -109,7 +109,7 @@
     });
 
     var postData = {
-        id : '@Model.Id'
+        id: '@Model.Id'
     };
 
     /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>

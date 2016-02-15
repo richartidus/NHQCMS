@@ -1,4 +1,3 @@
-@using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.HomeGroupViewModel
 
 @{
@@ -16,7 +15,7 @@
         Html.RenderPartial("DisplayTemplates/MyCollaborationsPartial", Model.CollaborationsViewModel);
     }
 
-    <br />
+    <br/>
 
     <div class="row">
         <p class="text-center">@Html.ActionLink("Create Document", "Index", "DocumentGeneration", null, new { @class = "btn btn-primary btn-lg" })</p>
@@ -31,7 +30,7 @@
 }
 
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('.table').DataTable({
             "paging": false,
             "info": false,

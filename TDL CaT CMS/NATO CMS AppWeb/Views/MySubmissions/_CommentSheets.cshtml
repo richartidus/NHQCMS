@@ -1,5 +1,4 @@
-@using Nato.Cms.Models.Domain
-@model IEnumerable<CommentSheet>
+@model IEnumerable<Nato.Cms.Models.Domain.CommentSheet>
 
 <div class="panel panel-primary">
     <div class="panel-heading">
@@ -7,12 +6,12 @@
     </div>
     <div class="panel-body">
         <h3>Draft</h3>
-        @{Html.RenderPartial("CommentSheetPartials/_Draft", Model);}
+        @{ Html.RenderPartial("CommentSheetPartials/_Draft", Model); }
 
         <h3>Approval Pending</h3>
-        @{Html.RenderPartial("CommentSheetPartials/_ApprovalPending", Model);}
+        @{ Html.RenderPartial("CommentSheetPartials/_ApprovalPending", Model); }
 
         <h3>Approved</h3>
-        @{Html.RenderPartial("CommentSheetPartials/_Active", Model);}
+        @{ Html.RenderPartial("CommentSheetPartials/_Active", Model); }
     </div>
 </div>

@@ -47,21 +47,19 @@
             </div>
         </div>
     </div>
-
-
 }
 <h3>Results</h3>
 
 <table id="resultsTable" class="table table-hover table-middle">
     <thead>
-        <tr>
-            <th>Title</th>
-            <th>Date Submitted</th>
-            <th>Nation</th>
-            <th>Meeting</th>
-            <th>Document Type</th>
-            <th>Classification</th>
-        </tr>
+    <tr>
+        <th>Title</th>
+        <th>Date Submitted</th>
+        <th>Nation</th>
+        <th>Meeting</th>
+        <th>Document Type</th>
+        <th>Classification</th>
+    </tr>
     </thead>
 </table>
 
@@ -72,42 +70,41 @@
     @Scripts.Render("~/bundles/DataTables-Basic")
 
     <script type="text/javascript">
-        $(document).ready(function () {
+        $(document).ready(function() {
 
             $.fn.dataTable.moment("DD/MM/YYYY");
 
             dataTableResults = $("#resultsTable").DataTable({
-                paging: true,
-                displayLength: 100,
-                searching: false,
-                columns: [
-                    {
-                        "data": "DocumentNumber",
-                        "render": renderHyperLink,
-                        "width":"70%"
-                    },
-                    {
-                        "data": "DateSubmitted",
-                        "render": function (data) {
-                            return moment(data).format("DD/MM/YYYY");
-                        }
-                    },
-                    { "data": "SubmittingNation" },
-                    { "data": "MeetingNumber" },
-                    { "data": "DocumentType" },
-                    { "data": "Classification" }
-                    
-                ],
-                deferRender: true,
-                order: [0,"asc"]
-            }
+                    paging: true,
+                    displayLength: 100,
+                    searching: false,
+                    columns: [
+                        {
+                            "data": "DocumentNumber",
+                            "render": renderHyperLink,
+                            "width": "70%"
+                        },
+                        {
+                            "data": "DateSubmitted",
+                            "render": function(data) {
+                                return moment(data).format("DD/MM/YYYY");
+                            }
+                        },
+                        { "data": "SubmittingNation" },
+                        { "data": "MeetingNumber" },
+                        { "data": "DocumentType" },
+                        { "data": "Classification" }
+                    ],
+                    deferRender: true,
+                    order: [0, "asc"]
+                }
             );
 
         });
 
         function renderHyperLink(data, type, row) {
-            var hyperLinkBase = "@Url.Action("Document","Documents")";
-            
+            var hyperLinkBase = "@Url.Action("Document", "Documents")";
+
             return "<a href=\"" + hyperLinkBase + "/" + row.Id + "\">" + data + "</a>";
         }
 
@@ -116,7 +113,7 @@
             dataTableResults.rows.add(data);
             dataTableResults.draw();
         }
-      
+
     </script>
 }
 

@@ -1,6 +1,4 @@
-@using System.ComponentModel.DataAnnotations
-@using Nato.Cms.App.Web.Models
-@model IEnumerable<SuggestedVotingItemsViewModel>
+@model IEnumerable<Nato.Cms.App.Web.Models.SuggestedVotingItemsViewModel>
 
 @{
     ViewBag.Title = "Suggested Documents for Entry into current Voting Period";
@@ -17,10 +15,10 @@
             <div class="form-horizontal">
                 <table class="table sortable-table">
                     <thead>
-                        <tr>
-                            <th>@Html.DisplayNameFor(m => m.First().Name)</th>
-                            <th class="dt-no-sort">Add To Votes</th>
-                        </tr>
+                    <tr>
+                        <th>@Html.DisplayNameFor(m => m.First().Name)</th>
+                        <th class="dt-no-sort">Add To Votes</th>
+                    </tr>
                     </thead>
                     <tbody>
                     @Html.DisplayFor(m => Model)

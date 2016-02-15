@@ -1,20 +1,19 @@
-using Nato.Cms.App.Web.Filters;
-using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data;
-using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -28,8 +27,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// Constructor used for changing the repository to that of a mocked repository.
         /// </summary>
         /// <param name="repository">Mocked item from one of the Repository Interfaces.</param>
-        public ReportController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService) { }
+        public ReportController(
+            ILogger logger, 
+            UnitOfWork unitOfWork, 
+            IMembershipService membershipService, 
+            IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+        }
 
         /// <summary>
         /// Gets the Report for editing based on a <see cref="Meeting"/>.
@@ -59,8 +64,8 @@ namespace Nato.Cms.App.Web.Controllers
             var meetingId = report.MeetingId;
             var viewModel = new ReportViewModel
             {
-                Id = id,
-                GroupId = groupId,
+                Id = id, 
+                GroupId = groupId, 
                 MeetingId = meetingId
             };
             return View(viewModel);
@@ -70,12 +75,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// Given an Agenda Item, check if all the child elements have been deleted, and if so
         /// mark the Agenda Item as deleted.
         /// </summary>
-        /// <param name="id">The Id of the Agenda Item</param>
-        /// <returns>True if the Section header needs to be deleted, false if it should be set as not deleted.</returns>
+        /// <param name="id">
+        /// The Id of the Agenda Item
+        /// </param>
         private void ShouldAgendaItemBeDeleted(int id)
         {
-            var actions = GetRepository<ReportAction>().Get(ra => ra.ReportAgendaItemId == id).Where(ra => ra.IsDeleted == false);
-            var meetingActionItems = GetRepository<MeetingActionItem>().Get(mai => mai.ReportAgendaItemId == id).Where(mai => mai.Status != "Discussed");
+            var actions =
+                GetRepository<ReportAction>().Get(ra => ra.ReportAgendaItemId == id).Where(ra => ra.IsDeleted == false);
+            var meetingActionItems =
+                GetRepository<MeetingActionItem>()
+                    .Get(mai => mai.ReportAgendaItemId == id)
+                    .Where(mai => mai.Status != "Discussed");
             var reportAgendaItem = GetRepository<ReportAgendaItem>().Get(rai => rai.Id == id).FirstOrDefault();
             if (actions.Count() == 0 && meetingActionItems.Count() == 0)
             {
@@ -85,17 +95,22 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 MarkAgenaItemAsStrikedThrough(id, false);
             }
+
             ShouldSectionHeaderBeDeleted(reportAgendaItem.ReportSectionHeaderId);
         }
 
         /// <summary>
         /// Given a Section Header, if all of the Section Header children are closed off/deleted then close off the Section Header.
         /// </summary>
-        /// <param name="id">The Id of the Section Header.</param>
-        /// <returns>True if the Section Header needs to be Deleted</returns>
+        /// <param name="id">
+        /// The Id of the Section Header.
+        /// </param>
         private void ShouldSectionHeaderBeDeleted(int id)
         {
-            var agendaItems = GetRepository<ReportAgendaItem>().Get(rai => rai.ReportSectionHeaderId == id).Where(rai => rai.IsDeleted == false);
+            var agendaItems =
+                GetRepository<ReportAgendaItem>()
+                    .Get(rai => rai.ReportSectionHeaderId == id)
+                    .Where(rai => rai.IsDeleted == false);
 
             if (agendaItems.Count() == 0)
             {
@@ -182,6 +197,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnable.ExceptionMessage = "Name cannot be white space";
             }
+
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
@@ -218,6 +234,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnable.ExceptionMessage = "Name cannot be white space";
             }
+
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
@@ -240,6 +257,7 @@ namespace Nato.Cms.App.Web.Controllers
                     .Get(sh => sh.ReportId == report.Id)
                     .ToList();
             }
+
             return report;
         }
 
@@ -260,16 +278,18 @@ namespace Nato.Cms.App.Web.Controllers
                     reportSectionHeaderViewModel.Add(
                         new ReportSectionHeaderViewModel
                         {
-                            Id = sectionheader.Id,
-                            Name = sectionheader.Name,
-                            Position = sectionheader.Position,
-                            IsDeleted = sectionheader.IsDeleted,
+                            Id = sectionheader.Id, 
+                            Name = sectionheader.Name, 
+                            Position = sectionheader.Position, 
+                            IsDeleted = sectionheader.IsDeleted, 
                             NextAgenda = sectionheader.AddToNextAgenda
                         }
-                    );
+                        );
                 }
+
                 reportSectionHeaderViewModel = OrderSectionHeaders(reportSectionHeaderViewModel);
             }
+
             return reportSectionHeaderViewModel;
         }
 
@@ -278,7 +298,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="unorderedSectionHeaders"></param>
         /// <returns></returns>
-        private List<ReportSectionHeaderViewModel> OrderSectionHeaders(IEnumerable<ReportSectionHeaderViewModel> unorderedSectionHeaders)
+        private List<ReportSectionHeaderViewModel> OrderSectionHeaders(
+            IEnumerable<ReportSectionHeaderViewModel> unorderedSectionHeaders)
         {
             var orderedSectionHeaders = unorderedSectionHeaders
                 .OrderBy(sh => sh.Position);
@@ -290,12 +311,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="reportSectionHeaderViewModel"></param>
         /// <returns></returns>
-        private ReportSectionHeader ConvertSectionHeaderToDomainModel(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
+        private ReportSectionHeader ConvertSectionHeaderToDomainModel(
+            ReportSectionHeaderViewModel reportSectionHeaderViewModel)
         {
             var sectionHeader = new ReportSectionHeader(reportSectionHeaderViewModel.Id)
             {
-                Name = reportSectionHeaderViewModel.Name,
-                Position = reportSectionHeaderViewModel.Position,
+                Name = reportSectionHeaderViewModel.Name, 
+                Position = reportSectionHeaderViewModel.Position, 
                 ReportId = reportSectionHeaderViewModel.ReportId
             };
             return sectionHeader;
@@ -310,8 +332,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var agendaItem = new ReportAgendaItem(reportAgendaItemViewModel.Id)
             {
-                Name = reportAgendaItemViewModel.Name,
-                Position = reportAgendaItemViewModel.Position,
+                Name = reportAgendaItemViewModel.Name, 
+                Position = reportAgendaItemViewModel.Position, 
                 ReportSectionHeaderId = reportAgendaItemViewModel.SectionHeaderId
             };
             return agendaItem;
@@ -322,7 +344,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="unorderedSectionHeaders"></param>
         /// <returns></returns>
-        private List<ReportAgendaItemViewModel> OrderAgendaItems(IEnumerable<ReportAgendaItemViewModel> unorderedAgendaItems)
+        private List<ReportAgendaItemViewModel> OrderAgendaItems(
+            IEnumerable<ReportAgendaItemViewModel> unorderedAgendaItems)
         {
             var orderedAgendaItems = unorderedAgendaItems
                 .OrderBy(sh => sh.Position);
@@ -347,7 +370,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (sectionHeader != null)
             {
                 var agendaItem = GetRepository<ReportAgendaItem>()
-                .Get((reportAgendaItem) => reportAgendaItem.ReportSectionHeaderId == sectionHeader.Id);
+                    .Get((reportAgendaItem) => reportAgendaItem.ReportSectionHeaderId == sectionHeader.Id);
                 agendaItems = convertListOfAgendaItemsToViewModel(agendaItem);
             }
 
@@ -359,22 +382,24 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="listOfAgendaItems"></param>
         /// <returns></returns>
-        private IEnumerable<ReportAgendaItemViewModel> convertListOfAgendaItemsToViewModel(IEnumerable<ReportAgendaItem> listOfAgendaItems)
+        private IEnumerable<ReportAgendaItemViewModel> convertListOfAgendaItemsToViewModel(
+            IEnumerable<ReportAgendaItem> listOfAgendaItems)
         {
             var reportAgendaItemViewModel = new List<ReportAgendaItemViewModel>();
             foreach (var agendaItem in listOfAgendaItems)
             {
                 var viewModel = new ReportAgendaItemViewModel
                 {
-                    Id = agendaItem.Id,
-                    Name = agendaItem.Name,
-                    Position = agendaItem.Position,
-                    SectionHeaderId = agendaItem.ReportSectionHeaderId,
-                    IsDeleted = agendaItem.IsDeleted,
+                    Id = agendaItem.Id, 
+                    Name = agendaItem.Name, 
+                    Position = agendaItem.Position, 
+                    SectionHeaderId = agendaItem.ReportSectionHeaderId, 
+                    IsDeleted = agendaItem.IsDeleted, 
                     NextAgenda = agendaItem.AddToNextAgenda
                 };
                 reportAgendaItemViewModel.Add(viewModel);
             }
+
             return OrderAgendaItems(reportAgendaItemViewModel);
         }
 
@@ -411,15 +436,16 @@ namespace Nato.Cms.App.Web.Controllers
                 returnable.Add(
                     new ReportReferencesViewModel
                     {
-                        RevisionId = reference.RevisionId,
-                        Order = reference.Order,
-                        Group = reference.Revision.Meeting.Group.Name,
-                        Type = reference.Revision.Document.Type.Name,
-                        RevisionName = reference.Revision.File.Name,
-                        Id = reference.Id,
+                        RevisionId = reference.RevisionId, 
+                        Order = reference.Order, 
+                        Group = reference.Revision.Meeting.Group.Name, 
+                        Type = reference.Revision.Document.Type.Name, 
+                        RevisionName = reference.Revision.File.Name, 
+                        Id = reference.Id, 
                         IsDeleted = reference.IsDeleted
                     });
             }
+
             returnable = returnable.OrderBy(r => r.Order)
                 .ToList();
             return returnable;
@@ -436,8 +462,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnable = new SaveResultViewModel();
             var referenceAlreadyExists = GetRepository<ReportReference>()
-                .Get().Where(r => r.RevisionId == viewModel.RevisionId
-                && r.ReportAgendaItemId == viewModel.AgendaId);
+                .Get().Where(
+                    r => r.RevisionId == viewModel.RevisionId
+                         && r.ReportAgendaItemId == viewModel.AgendaId);
             try
             {
                 if (referenceAlreadyExists.Count() == 0)
@@ -455,6 +482,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnable.ExceptionMessage = "There was an error whilst trying to save the item.";
             }
+
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
@@ -468,13 +496,15 @@ namespace Nato.Cms.App.Web.Controllers
             var group = GetRepository<Meeting>().Get(viewModel.MeetingId).Group;
 
             if (!GetCurrentUser().GetActiveGroups().Contains(group))
+            {
                 throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
+            }
 
             var reportReference = new ReportReference
             {
-                ReportAgendaItemId = viewModel.AgendaId,
-                Order = viewModel.Order,
-                RevisionId = viewModel.RevisionId,
+                ReportAgendaItemId = viewModel.AgendaId, 
+                Order = viewModel.Order, 
+                RevisionId = viewModel.RevisionId, 
                 IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
             };
             return reportReference;
@@ -500,21 +530,24 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="actionsDomainModel"></param>
         /// <returns></returns>
-        private IEnumerable<ReportActionsViewModel> ConvertActionsDomainModelToViewModel(IEnumerable<ReportAction> actionsDomainModel)
+        private IEnumerable<ReportActionsViewModel> ConvertActionsDomainModelToViewModel(
+            IEnumerable<ReportAction> actionsDomainModel)
         {
             var returnable = new List<ReportActionsViewModel>();
             foreach (var action in actionsDomainModel)
             {
-                returnable.Add(new ReportActionsViewModel
-                {
-                    Id = action.Id,
-                    Description = action.Description,
-                    Order = action.Order,
-                    IsDeleted = action.IsDeleted,
-                    Status = action.Status,
-                    NextAgenda = action.AddToNextAgenda
-                });
+                returnable.Add(
+                    new ReportActionsViewModel
+                    {
+                        Id = action.Id, 
+                        Description = action.Description, 
+                        Order = action.Order, 
+                        IsDeleted = action.IsDeleted, 
+                        Status = action.Status, 
+                        NextAgenda = action.AddToNextAgenda
+                    });
             }
+
             return returnable;
         }
 
@@ -539,6 +572,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnable.ExceptionMessage = ex.Message;
             }
+
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
@@ -549,18 +583,23 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private ReportAction convertActionToDomainModel(ReportActionsViewModel viewModel)
         {
-            var group = GetRepository<ReportAgendaItem>().Get(viewModel.ReportAgendaItemId).Report_Section_Header.Report.Meeting.Group;
+            var group =
+                GetRepository<ReportAgendaItem>()
+                    .Get(viewModel.ReportAgendaItemId)
+                    .Report_Section_Header.Report.Meeting.Group;
 
             if (!GetCurrentUser().GetActiveGroups().Contains(group))
+            {
                 throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
+            }
 
             var reportActionDomainModel = new ReportAction(viewModel.Id)
             {
-                Order = viewModel.Order,
-                Description = viewModel.Description,
-                ReportAgendaItemId = viewModel.ReportAgendaItemId,
-                Status = "NotDiscussed",
-                AddToNextAgenda = true,
+                Order = viewModel.Order, 
+                Description = viewModel.Description, 
+                ReportAgendaItemId = viewModel.ReportAgendaItemId, 
+                Status = "NotDiscussed", 
+                AddToNextAgenda = true, 
                 IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
             };
             return reportActionDomainModel;
@@ -587,6 +626,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     throw new ArgumentException();
                 }
+
                 var existingOrder = reference.Order;
                 reference.Order = reference.Order - decrementValue;
                 GetRepository<ReportReference>()
@@ -601,6 +641,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnable.ExceptionMessage = ex.Message;
             }
+
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
@@ -620,6 +661,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     throw new ArgumentException();
                 }
+
                 var existingOrder = action.Order;
                 action.Order = action.Order - decrementValue;
                 GetRepository<ReportAction>()
@@ -634,9 +676,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnable.ExceptionMessage = ex.Message;
             }
+
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
-
 
         /// <summary>
         /// Moves a given Report Reference down the list by 1.
@@ -664,6 +706,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnable.ExceptionMessage = ex.Message;
             }
+
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
@@ -688,6 +731,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnable.ExceptionMessage = ex.Message;
             }
+
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
@@ -715,6 +759,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnable.ExceptionMessage = ex.Message;
             }
+
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
@@ -752,6 +797,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnable.ExceptionMessage = ex.Message;
             }
+
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
@@ -796,6 +842,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnable.ExceptionMessage = ex.Message;
             }
+
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
@@ -825,8 +872,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 if (viewModel.FreeText == null)
                 {
-                    viewModel.FreeText = String.Empty;
+                    viewModel.FreeText = string.Empty;
                 }
+
                 SaveFreeText(viewModel.ReportSectionType, viewModel.Id, viewModel.FreeText);
                 returnable.Success = true;
             }
@@ -834,6 +882,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnable.ExceptionMessage = ex.Message;
             }
+
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
@@ -846,8 +895,9 @@ namespace Nato.Cms.App.Web.Controllers
                     .Select(ra => ra.FreeText).FirstOrDefault();
                 if (freetext == null)
                 {
-                    freetext = String.Empty;
+                    freetext = string.Empty;
                 }
+
                 return freetext;
             }
             else if (reportSectionType == ReportSectionType.Report_Agenda_Item)
@@ -857,8 +907,9 @@ namespace Nato.Cms.App.Web.Controllers
                     .Select(rai => rai.FreeText).FirstOrDefault();
                 if (freetext == null)
                 {
-                    freetext = String.Empty;
+                    freetext = string.Empty;
                 }
+
                 return freetext;
             }
             else if (reportSectionType == ReportSectionType.Report_Reference)
@@ -868,8 +919,9 @@ namespace Nato.Cms.App.Web.Controllers
                     .Select(rr => rr.FreeText).FirstOrDefault();
                 if (freetext == null)
                 {
-                    freetext = String.Empty;
+                    freetext = string.Empty;
                 }
+
                 return freetext;
             }
             else
@@ -879,8 +931,9 @@ namespace Nato.Cms.App.Web.Controllers
                     .Select(rsh => rsh.FreeText).FirstOrDefault();
                 if (freetext == null)
                 {
-                    freetext = String.Empty;
+                    freetext = string.Empty;
                 }
+
                 return freetext;
             }
         }
@@ -916,7 +969,6 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<ReportSectionHeader>().Save(item);
             }
         }
-       
 
         /// <summary>
         /// Fetches the Agenda Item <see cref="id"/> and changes the <see cref="IsDeleted"/> variable to the value of <see cref="setting"/>.
@@ -929,7 +981,7 @@ namespace Nato.Cms.App.Web.Controllers
             var agendaItem = GetRepository<ReportAgendaItem>()
                 .Get(r => r.Id == id)
                 .FirstOrDefault();
-                agendaItem.IsDeleted = setting;
+            agendaItem.IsDeleted = setting;
 
             if (setting)
             {
@@ -950,6 +1002,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 action.IsDeleted = true;
             }
+
             return agendaItem;
         }
 
@@ -977,6 +1030,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnable.ExceptionMessage = ex.Message;
             }
+
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
@@ -1013,7 +1067,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// ensure that this item is moved over to the next Agenda.
         /// </summary>
         /// <param name="id">The Id of the Section Header to set the bit for.</param>
-        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.ReportSectionHeaderId)]        
+        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.ReportSectionHeaderId)]
         public JsonResult AddMeetingSectionHeaderToNextAgenda(int id, bool set)
         {
             var saveResult = new SaveResultViewModel();
@@ -1031,6 +1085,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 saveResult.ExceptionMessage = ex.Message;
             }
+
             return Json(saveResult, JsonRequestBehavior.AllowGet);
         }
 
@@ -1054,6 +1109,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 saveResult.ExceptionMessage = ex.Message;
             }
+
             return Json(saveResult, JsonRequestBehavior.AllowGet);
         }
 
@@ -1077,6 +1133,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 saveResult.ExceptionMessage = ex.Message;
             }
+
             return Json(saveResult, JsonRequestBehavior.AllowGet);
         }
     }

@@ -5,14 +5,16 @@
 
 <div class="col-md-offset-4 col-md-4">
     <h2>@ViewBag.Title</h2>
-    <div class="alert alert-info"><i class="fa fa-info-circle"></i> Your user name will be the email address shown below.</div>
+    <div class="alert alert-info">
+        <i class="fa fa-info-circle"></i> Your user name will be the email address shown below.
+    </div>
     @using (Html.BeginForm(null, null, new { returnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "login-form" }))
     {
         @Html.AntiForgeryToken()
         @Html.HiddenFor(m => m.CreationToken)
-        
+
         @Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })
-        
+
         <div class="form-group">
             @Html.LabelFor(m => m.UserName)
             @Html.TextBoxFor(m => m.UserName, new { @class = "form-control", @readonly = "readonly" })
@@ -24,7 +26,7 @@
             @Html.PasswordFor(m => m.NewPassword, new { @class = "form-control" })
             @Html.ValidationMessageFor(m => m.NewPassword)
         </div>
-        
+
         <div class="form-group">
             @Html.LabelFor(m => m.ConfirmPassword)
             @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control" })
@@ -39,7 +41,7 @@
     @Scripts.Render("~/bundles/jqueryval")
 
     <script>
-        $(document).ready(function () {
+        $(document).ready(function() {
             $("#NewPassword").focus();
         });
     </script>

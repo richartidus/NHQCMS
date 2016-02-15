@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
-
     /// <summary>
     /// View model used in the generation of new capability team documents
     /// </summary>
@@ -18,6 +17,5 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         [Required]
         public int GroupId { get; set; }
-
     }
 }

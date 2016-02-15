@@ -20,7 +20,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         /// <returns>Header part that was appended.</returns>
         public Header CreateHeader(string releasability)
         {
-            //create a new header for the document,create header and then return      
+            // create a new header for the document,create header and then return      
             var header = CreateDocumentHeader(releasability);
             return header;
         }
@@ -32,9 +32,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         private Header CreateDocumentHeader(string releasability)
         {
             var header = new Header();
-            //firstline run
+
+            // firstline run
             Paragraph firstLineParagraph = CreateHeaderFirstLine();
-            //secondline run
+
+            // secondline run
             Paragraph secondLineParagraph = CreateHeaderSecondLine(releasability);
             header.AppendChild<Paragraph>(firstLineParagraph);
             header.AppendChild<Paragraph>(secondLineParagraph);
@@ -49,7 +51,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         {
             Paragraph secondLineParagraph = new Paragraph();
             secondLineParagraph.ParagraphProperties = new ParagraphProperties();
-            secondLineParagraph.ParagraphProperties.Justification = new Justification { Val = JustificationValues.Center };
+            secondLineParagraph.ParagraphProperties.Justification = new Justification
+            {
+                Val = JustificationValues.Center
+            };
             Run secondLineRun = new Run();
             secondLineRun.RunProperties = new RunProperties();
             secondLineRun.RunProperties.AppendChild<RunFonts>(new RunFonts { Ascii = "Arial" });
@@ -67,7 +72,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         {
             Paragraph firstLineParagraph = new Paragraph();
             firstLineParagraph.ParagraphProperties = new ParagraphProperties();
-            firstLineParagraph.ParagraphProperties.Justification = new Justification { Val = JustificationValues.Center };
+            firstLineParagraph.ParagraphProperties.Justification = new Justification
+            {
+                Val = JustificationValues.Center
+            };
             Run firstLineRun = new Run();
             firstLineRun.RunProperties = new RunProperties();
             firstLineRun.RunProperties.AppendChild<Bold>(new Bold());
@@ -77,6 +85,5 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             firstLineParagraph.AppendChild<Run>(firstLineRun);
             return firstLineParagraph;
         }
-
     }
 }

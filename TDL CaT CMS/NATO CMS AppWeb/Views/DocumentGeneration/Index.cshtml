@@ -1,4 +1,3 @@
-@using Nato.Cms.App.Web.Models.Releasabilities
 @model Nato.Cms.App.Web.Models.DocumentGenerationIndexViewModel
 @{
     ViewBag.Title = "Create Document";
@@ -53,9 +52,8 @@
 </div>
 
 
-
 @section scripts {
-  
+
     @Scripts.Render("~/bundles/jqueryajax")
 
 
@@ -98,7 +96,7 @@
                     GroupId: getDataValueFromActiveItemInList(groupPanelElement.children(".list-group"), "groupid"),
                     DocumentTypeId: getDataValueFromActiveItemInList(documentTypePanelElement.children(".list-group"), "documenttypeid")
                 })
-                .done(function (response) {
+                .done(function(response) {
                     setPanelBodyContent(documentDetailsPanelElement, response);
                 });
         }
@@ -128,40 +126,40 @@
 
 
             $(documentTypePanelElement.children(".list-group"))
-                            .empty();
+                .empty();
             $.ajax({
-                data: JSON.stringify({ "id": groupId }),
-                method: "POST",
-                url: "@Url.Action("GetSupportedDocumentTypesForGroup", "DocumentGeneration")",
-                contentType: "application/json"
-            }).done(function (data) {
-                if (data.length > 0) {
+                    data: JSON.stringify({ "id": groupId }),
+                    method: "POST",
+                    url: "@Url.Action("GetSupportedDocumentTypesForGroup", "DocumentGeneration")",
+                    contentType: "application/json"
+                }).done(function(data) {
+                        if (data.length > 0) {
 
-                    setPanelBodyVisibility(documentTypePanelElement, false);
-                    setPanelListVisibility(documentTypePanelElement, true);
-                    $(documentTypePanelElement.children(".list-group"))
-                        .empty();
-                    for (var i = 0; i < data.length; i += 1) {
-                        $(documentTypePanelElement.children(".list-group"))
-                        .append($("<a>", {
-                            href: "#",
-                            "class": "list-group-item",
-                            "data-documenttypeid": data[i].id,
-                            text: data[i].typeName
-                        }));
+                            setPanelBodyVisibility(documentTypePanelElement, false);
+                            setPanelListVisibility(documentTypePanelElement, true);
+                            $(documentTypePanelElement.children(".list-group"))
+                                .empty();
+                            for (var i = 0; i < data.length; i += 1) {
+                                $(documentTypePanelElement.children(".list-group"))
+                                    .append($("<a>", {
+                                        href: "#",
+                                        "class": "list-group-item",
+                                        "data-documenttypeid": data[i].id,
+                                        text: data[i].typeName
+                                    }));
+                            }
+
+                            bindDocumentTypeEventHandler();
+                            selectDocumentTypeFromUrl();
+                        } else {
+                            setPanelBodyVisibility(documentTypePanelElement, true);
+                            setPanelListVisibility(documentTypePanelElement, false);
+                            setPanelBodyContent(documentTypePanelElement, "No supported document types for group");
+                        }
                     }
-
-                    bindDocumentTypeEventHandler();
-                    selectDocumentTypeFromUrl();
-                } else {
-                    setPanelBodyVisibility(documentTypePanelElement, true);
-                    setPanelListVisibility(documentTypePanelElement, false);
-                    setPanelBodyContent(documentTypePanelElement, "No supported document types for group");
-                }
-            }
                 )
                 .fail(
-                    function () {
+                    function() {
                         setPanelBodyContent(documentTypePanelElement, "Error retrieving supported document types for the group.  Please try again.  If the problem persists contact support.");
                         setPanelBodyVisibility(documentTypePanelElement, true);
                         setPanelListVisibility(documentTypePanelElement, false);
@@ -176,14 +174,14 @@
             $(".left-nav").empty();
 
             $.ajax("@Url.Action("SideBarAjax", "Navigation")",
-            {
-                data: { GroupId: groupId },
-                method: "POST",
-                contentType: "application/x-www-form-urlencoded"
-            })
-            .done(function (response) {
-                $(".left-nav").html(response);
-            });
+                {
+                    data: { GroupId: groupId },
+                    method: "POST",
+                    contentType: "application/x-www-form-urlencoded"
+                })
+                .done(function(response) {
+                    $(".left-nav").html(response);
+                });
         }
 
         function onDocumentTypeSelection(selectedTypeElement) {
@@ -324,7 +322,7 @@
         function bindEventHandlers() {
             /// <summary>Attaches event handlers to DOM objects that need them.</summary>
 
-            getAllListItemLinks(groupPanelElement).bind("click", function (event) {
+            getAllListItemLinks(groupPanelElement).bind("click", function(event) {
                 event.preventDefault();
                 onGroupSelection($(this));
             });
@@ -337,7 +335,7 @@
         }
 
         function bindDocumentTypeEventHandler() {
-            getAllListItemLinks(documentTypePanelElement).bind("click", function (event) {
+            getAllListItemLinks(documentTypePanelElement).bind("click", function(event) {
                 event.preventDefault();
                 onDocumentTypeSelection($(this));
             });
@@ -444,7 +442,7 @@
             return window.location.hash.substring(1);
         }
 
-        $(document).ready(function () {
+        $(document).ready(function() {
             /// <summary>Runs initialisation functions once the DOM is ready.</summary>
 
             assignInputsToVars();

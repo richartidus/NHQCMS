@@ -1,10 +1,6 @@
-using System;
 using System.Collections.Generic;
 using System.Data.Entity.Migrations;
 using System.Data.Entity.Migrations.Infrastructure;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Data.Migrations.Operation
 {
@@ -23,16 +19,16 @@ namespace Nato.Cms.Data.Migrations.Operation
         /// <param name="principalColumn">Column to modify idenity settingsfor</param>
         /// <returns>Wrapper containing identity change operation</returns>
         public static IdentityChangeOperationWrapper ChangeIdentity(
-            this DbMigration migration,
-            IdentityChange change,
-            string principalTable,
+            this DbMigration migration, 
+            IdentityChange change, 
+            string principalTable, 
             string principalColumn)
         {
             var operation = new ChangeIdentityOperation
             {
-                Change = change,
-                PrincipalTable = principalTable,
-                PrincipalColumn = principalColumn,
+                Change = change, 
+                PrincipalTable = principalTable, 
+                PrincipalColumn = principalColumn, 
                 DependentColumns = new List<DependentColumn>()
             };
 
@@ -67,14 +63,15 @@ namespace Nato.Cms.Data.Migrations.Operation
             /// <param name="foreignKeyColumn">Name of dependant column</param>
             /// <returns>This wrapper class</returns>
             public IdentityChangeOperationWrapper WithDependentColumn(
-                string table,
+                string table, 
                 string foreignKeyColumn)
             {
-                _operation.DependentColumns.Add(new DependentColumn
-                {
-                    DependentTable = table,
-                    ForeignKeyColumn = foreignKeyColumn
-                });
+                _operation.DependentColumns.Add(
+                    new DependentColumn
+                    {
+                        DependentTable = table, 
+                        ForeignKeyColumn = foreignKeyColumn
+                    });
 
                 return this;
             }

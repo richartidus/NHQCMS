@@ -3,41 +3,41 @@
 
 <table class="table">
     <thead>
-        <tr>
-            <th>Document</th>
-            <th>Releasability</th>
-            <th>Meeting</th>
-            <th>Date</th>
-        </tr>
+    <tr>
+        <th>Document</th>
+        <th>Releasability</th>
+        <th>Meeting</th>
+        <th>Date</th>
+    </tr>
     </thead>
 
     <tbody>
 
-        @foreach (var commentSheet in Model)
+    @foreach (var commentSheet in Model)
+    {
+        foreach (var revision in commentSheet.Revisions)
         {
-            foreach (var revision in commentSheet.Revisions)
+            if (revision.Status == RevisionStatus.Approved)
             {
-                if (revision.Status == RevisionStatus.Approved)
-                {
-                    <tr>
-                        <td>
-                            @if (revision.Document.DocumentNumber != string.Empty && revision.Document.DocumentNumber != null)
-                            {
-                                @Html.ActionLink(revision.Document.DocumentNumber, "Document", "Documents", new { id = revision.Document.Id }, null)
-                            }
-                        </td>
-                        <td>
-                            @revision.Releasability.DisplayName
-                        </td>
-                        <td>
-                            @Html.ActionLink(revision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = revision.Meeting.Id }, null)
-                        </td>
-                        <td>
-                            @revision.ApprovedDate.Value
-                        </td>
-                    </tr>
-                }
+                <tr>
+                    <td>
+                        @if (revision.Document.DocumentNumber != string.Empty && revision.Document.DocumentNumber != null)
+                        {
+                            @Html.ActionLink(revision.Document.DocumentNumber, "Document", "Documents", new { id = revision.Document.Id }, null)
+                        }
+                    </td>
+                    <td>
+                        @revision.Releasability.DisplayName
+                    </td>
+                    <td>
+                        @Html.ActionLink(revision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = revision.Meeting.Id }, null)
+                    </td>
+                    <td>
+                        @revision.ApprovedDate.Value
+                    </td>
+                </tr>
             }
         }
+    }
     </tbody>
 </table>

@@ -1,8 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Common.Logging
 {
@@ -81,7 +77,7 @@ namespace Nato.Cms.Common.Logging
         {
             var entry = new LogEntry()
             {
-                Message = message,
+                Message = message, 
                 Level = level.ToString()
             };
 
@@ -99,8 +95,8 @@ namespace Nato.Cms.Common.Logging
         {
             var entry = new LogEntry()
             {
-                Message = message,
-                Level = level.ToString(),
+                Message = message, 
+                Level = level.ToString(), 
                 ErrorReference = reference
             };
 
@@ -115,8 +111,10 @@ namespace Nato.Cms.Common.Logging
         /// <returns>GUID of the error reference assigned to the log entry.</returns>
         public static Guid LogUnhandledException(this ILogger logger, Exception unhandledException)
         {
-            var logMessage = String.Format("Uncaught exception | {0}\n{1}",
-                unhandledException.Message, unhandledException.StackTrace ?? "Null stack trace");
+            var logMessage = string.Format(
+                "Uncaught exception | {0}\n{1}", 
+                unhandledException.Message, 
+                unhandledException.StackTrace ?? "Null stack trace");
             var errorId = Guid.NewGuid();
 
             logger.Log(logMessage, LogEntry.LogType.Fatal, errorId.ToString());

@@ -8,7 +8,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Enums
     public enum ChangeProposalType
     {
         [Display(Name = "Single Document")]
-        SingleLink = 1,
+        SingleLink = 1, 
+
         [Display(Name = "Multi Document")]
         MultiLink = 2
     }

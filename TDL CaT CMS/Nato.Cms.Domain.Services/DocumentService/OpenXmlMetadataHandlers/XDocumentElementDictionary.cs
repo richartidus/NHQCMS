@@ -53,7 +53,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
                 {
                     element.SetElementAttribute("nil", null);
                 }
-                catch (InvalidOperationException) { } //Not all will have nil attribute. This is expected.
+                catch (InvalidOperationException)
+                {
+                }
+ // Not all will have nil attribute. This is expected.
             }
         }
 
