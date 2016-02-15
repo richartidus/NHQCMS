@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-
 namespace Nato.Cms.App.Web.Models.Documents.Enums
 {
     /// <summary>
@@ -11,19 +6,32 @@ namespace Nato.Cms.App.Web.Models.Documents.Enums
     /// </summary>
     public enum PaperType
     {
-        Undefined = 0,
-        WorkingPaper = 1,
-        InformationPaper = 2,
-        Document = 3,
-        Note = 4,
-        Presentation = 5,
-        ChangeProposal = 6,
-        CommentSheet = 7,
-        AC322 = 8,
-        IMSTAM = 9,
-        NHQC3S = 10,
-        IMSWM = 11,
-        IMSM = 12,
+        Undefined = 0, 
+
+        WorkingPaper = 1, 
+
+        InformationPaper = 2, 
+
+        Document = 3, 
+
+        Note = 4, 
+
+        Presentation = 5, 
+
+        ChangeProposal = 6, 
+
+        CommentSheet = 7, 
+
+        AC322 = 8, 
+
+        IMSTAM = 9, 
+
+        NHQC3S = 10, 
+
+        IMSWM = 11, 
+
+        IMSM = 12, 
+
         MCM = 13
     }
 }

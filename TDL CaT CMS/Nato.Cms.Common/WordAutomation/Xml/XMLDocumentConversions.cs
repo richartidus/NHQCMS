@@ -15,6 +15,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml
             {
                 xmlDocument.Load(xmlReader);
             }
+
             return xmlDocument;
         }
 

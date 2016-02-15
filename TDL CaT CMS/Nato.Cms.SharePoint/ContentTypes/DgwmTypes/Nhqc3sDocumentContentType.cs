@@ -14,6 +14,15 @@ namespace Nato.Cms.SharePoint.ContentTypes.DgwmTypes
             "0x0101002CB337AF6B7D4E628A727A3A36DB9ABD00DCF6209AB4C54741969C642845E5D0CD";
 
         /// <summary>
+        /// Content type for a file that is a revision of an NHQC3S document within SharePoint.
+        /// </summary>
+        /// <param name="sharePointFile">The File within SharePoint that uses the content type.</param>
+        public Nhqc3sDocumentContentType(File sharePointFile)
+            : base(sharePointFile, CONTENT_TYPE_ID)
+        {
+        }
+
+        /// <summary>
         /// The document number of the document.
         /// </summary>
         public string DocumentNumber
@@ -84,11 +93,5 @@ namespace Nato.Cms.SharePoint.ContentTypes.DgwmTypes
         {
             set { ListItemAllFields["CopyTo"] = value; }
         }
-
-        /// <summary>
-        /// Content type for a file that is a revision of an NHQC3S document within SharePoint.
-        /// </summary>
-        /// <param name="sharePointFile">The File within SharePoint that uses the content type.</param>
-        public Nhqc3sDocumentContentType(File sharePointFile) : base(sharePointFile, CONTENT_TYPE_ID) { }
     }
 }

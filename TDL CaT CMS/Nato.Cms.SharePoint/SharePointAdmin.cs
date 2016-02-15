@@ -1,6 +1,6 @@
-using Microsoft.SharePoint.Client;
 using System.Linq;
 using System.Web.Configuration;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.SharePoint.Extensions;
 
 namespace Nato.Cms.SharePoint
@@ -14,12 +14,14 @@ namespace Nato.Cms.SharePoint
         /// <summary>
         /// The user name of the SharePoint account to be used for system administrative tasks.
         /// </summary>
-        private static readonly string SYSTEM_ACCOUNT_LOGINNAME = WebConfigurationManager.AppSettings["SystemAccountUsername"];
+        private static readonly string SYSTEM_ACCOUNT_LOGINNAME =
+            WebConfigurationManager.AppSettings["SystemAccountUsername"];
 
         /// <summary>
         /// The password of the SharePoint account to be used for system administrative tasks.
         /// </summary>
-        private static readonly string SYSTEM_ACCOUNT_PASSWORD = WebConfigurationManager.AppSettings["SystemAccountPassword"];
+        private static readonly string SYSTEM_ACCOUNT_PASSWORD =
+            WebConfigurationManager.AppSettings["SystemAccountPassword"];
 
         /// <summary>
         /// Client context for performing administrative actions.
@@ -48,9 +50,10 @@ namespace Nato.Cms.SharePoint
         {
             var context = new ClientContext(SharePointHelper.SHAREPOINT_URL)
             {
-                AuthenticationMode = ClientAuthenticationMode.FormsAuthentication,
+                AuthenticationMode = ClientAuthenticationMode.FormsAuthentication, 
                 FormsAuthenticationLoginInfo = new FormsAuthenticationLoginInfo(
-                    SYSTEM_ACCOUNT_LOGINNAME, SYSTEM_ACCOUNT_PASSWORD)
+                    SYSTEM_ACCOUNT_LOGINNAME, 
+                    SYSTEM_ACCOUNT_PASSWORD)
             };
 
             return context;
@@ -72,7 +75,7 @@ namespace Nato.Cms.SharePoint
 
             context.ExecuteQuery();
         }
-        
+
         /// <summary>
         /// Creates a SharePoint site within the group container site.
         /// TODO: Finish this for groups/roles integration in SharePoint.
@@ -88,10 +91,10 @@ namespace Nato.Cms.SharePoint
 
                 var webCreationInformation = new WebCreationInformation
                 {
-                    Title = title,
-                    Description = description,
-                    WebTemplate = SharePointSiteDefinitions.CONFIGURATION_GROUP_SITE,
-                    Url = SharePointHelper.GetUrlOfString(title),
+                    Title = title, 
+                    Description = description, 
+                    WebTemplate = SharePointSiteDefinitions.CONFIGURATION_GROUP_SITE, 
+                    Url = SharePointHelper.GetUrlOfString(title), 
                     UseSamePermissionsAsParentSite = true
                 };
 
@@ -117,12 +120,12 @@ namespace Nato.Cms.SharePoint
                 var existingWeb = containerWeb.Webs.First(web => web.Title == currentTitle);
                 existingWeb.Title = newTitle;
                 existingWeb.ServerRelativeUrl = SharePointHelper.GetUrlOfString(newTitle);
-                
+
                 if (newDescription != null)
                 {
                     existingWeb.Description = newDescription;
                 }
-                
+
                 existingWeb.Update();
                 context.ExecuteQuery();
             }
@@ -136,7 +139,7 @@ namespace Nato.Cms.SharePoint
         /// <returns>The requested container site.</returns>
         private static Web GetContainerWeb(ClientContext baseContext, string containerName)
         {
-            //Only load Webs if they aren't already loaded.
+            // Only load Webs if they aren't already loaded.
             if (!baseContext.Web.IsObjectPropertyInstantiated("Webs"))
             {
                 baseContext.LoadAndExecute(baseContext.Web.Webs);

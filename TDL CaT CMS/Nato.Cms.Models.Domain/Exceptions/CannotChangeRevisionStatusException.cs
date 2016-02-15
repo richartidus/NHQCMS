@@ -15,7 +15,6 @@ namespace Nato.Cms.Models.Domain.Exceptions
         public CannotChangeRevisionStatusException()
             : base()
         {
-
         }
 
         /// <summary>
@@ -25,7 +24,6 @@ namespace Nato.Cms.Models.Domain.Exceptions
         public CannotChangeRevisionStatusException(string message)
             : base(message)
         {
-
         }
 
         /// <summary>
@@ -36,7 +34,6 @@ namespace Nato.Cms.Models.Domain.Exceptions
         public CannotChangeRevisionStatusException(string message, Exception inner)
             : base(message, inner)
         {
-
         }
 
         /// <summary>
@@ -47,7 +44,6 @@ namespace Nato.Cms.Models.Domain.Exceptions
         protected CannotChangeRevisionStatusException(SerializationInfo info, StreamingContext context)
             : base(info, context)
         {
-
         }
     }
 }

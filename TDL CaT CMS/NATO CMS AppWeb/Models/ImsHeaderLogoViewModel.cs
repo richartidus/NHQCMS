@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Models
 
             var imsHeaderLogo = new ImsHeaderLogo
             {
-                DisplayName = DisplayName,
+                DisplayName = DisplayName, 
                 ImsDocumentType = associatedImsDocumentType
             };
 
@@ -86,10 +86,10 @@ namespace Nato.Cms.App.Web.Models
         {
             return new ImsHeaderLogoViewModel
             {
-                Id = imsHeaderLogo.Id,
-                DisplayName = imsHeaderLogo.DisplayName,
-                ImsDocumentTypeId = imsHeaderLogo.ImsDocumentType.Id,
-                ImsDocumentTypeName = imsHeaderLogo.ImsDocumentType.Name,
+                Id = imsHeaderLogo.Id, 
+                DisplayName = imsHeaderLogo.DisplayName, 
+                ImsDocumentTypeId = imsHeaderLogo.ImsDocumentType.Id, 
+                ImsDocumentTypeName = imsHeaderLogo.ImsDocumentType.Name, 
                 ImageFileName = imsHeaderLogo.ImageFileName
             };
         }

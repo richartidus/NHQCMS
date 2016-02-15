@@ -18,7 +18,8 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller responsible for searching change proposals
     /// </summary>
-    public class ProposalSearchController : SearchControllerBase<ChangeProposalSearchViewModel, ChangeProposalSearchHitViewModel, ChangeProposal>
+    public class ProposalSearchController :
+        SearchControllerBase<ChangeProposalSearchViewModel, ChangeProposalSearchHitViewModel, ChangeProposal>
     {
         /// <summary>
         /// Constructor
@@ -27,8 +28,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork"></param>
         /// <param name="membershipService"></param>
         /// <param name="profileService"></param>
-        public ProposalSearchController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService) { }
+        public ProposalSearchController(
+            ILogger logger, 
+            UnitOfWork unitOfWork, 
+            IMembershipService membershipService, 
+            IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+        }
 
         protected override string MainSearchViewName
         {
@@ -68,12 +75,16 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(dropDownData, JsonRequestBehavior.AllowGet);
         }
 
-
         protected override void PopulateConcreteViewModelSpecificProperties()
         {
             ViewModel.ConfigurationItems = new SelectList(
-                 GetRepository<ConfigurationItem>().Get(c => c.Group.Id == Group.Id).OrderBy(c => c.CiOrder), "Id", "Name");
-            ViewModel.Sections = new SelectList(GetRepository<Section>().Get().OrderBy(s => s.MovementOrder), "Id", "Name");
+                GetRepository<ConfigurationItem>().Get(c => c.Group.Id == Group.Id).OrderBy(c => c.CiOrder), 
+                "Id", 
+                "Name");
+            ViewModel.Sections = new SelectList(
+                GetRepository<Section>().Get().OrderBy(s => s.MovementOrder), 
+                "Id", 
+                "Name");
             ViewModel.ChangeProposalTypeId = GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType().Id;
         }
 
@@ -87,17 +98,16 @@ namespace Nato.Cms.App.Web.Controllers
             var currentSection = document.CurrentSection();
             var latestRevision = document.GetLatestRevision();
 
-
             return new ChangeProposalSearchHitViewModel()
             {
-                Id = document.Id,
-                ChangeProposalNumber = document.DocumentNumber,
-                Title = document.Title,
-                Section = currentSection != null ? currentSection.Name : "-",
-                DateSubmitted = latestRevision.ApprovedDate,
-                SubmittingNation = document.Originator.Abbreviation,
-                MeetingSubmittedAtId = latestRevision.Meeting.Id,
-                MeetingNumber = latestRevision.Meeting.Number,
+                Id = document.Id, 
+                ChangeProposalNumber = document.DocumentNumber, 
+                Title = document.Title, 
+                Section = currentSection != null ? currentSection.Name : "-", 
+                DateSubmitted = latestRevision.ApprovedDate, 
+                SubmittingNation = document.Originator.Abbreviation, 
+                MeetingSubmittedAtId = latestRevision.Meeting.Id, 
+                MeetingNumber = latestRevision.Meeting.Number, 
                 Classification = latestRevision.Classification.Name
             };
         }
@@ -106,49 +116,59 @@ namespace Nato.Cms.App.Web.Controllers
         /// Adds additional filter parameters to the specification builder specific to change proposals
         /// </summary>
         /// <param name="specificationBuilder"></param>
-        protected override void AddConcreteSpecificationsToBuilder(SpecificationBuilder<ChangeProposal> specificationBuilder)
+        protected override void AddConcreteSpecificationsToBuilder(
+            SpecificationBuilder<ChangeProposal> specificationBuilder)
         {
-            //TODO Determine which are SL, ML or CO proposals
+            // TODO Determine which are SL, ML or CO proposals
             if (ViewModel.IncludeSingleDocuments == false)
             {
                 specificationBuilder.AddAnd(cp => cp.ChangeProposalGroup != null);
             }
+
             if (ViewModel.IncludeMultiDocuments == false)
             {
                 var mlGroupIds = GetRepository<MultiDocumentGroup>().Get().Select(mg => mg.Id);
                 specificationBuilder.AddAnd(cp => !mlGroupIds.Contains(cp.ChangeProposalGroup.Id));
             }
+
             if (ViewModel.IncludeCompanionSetDocuments == false)
             {
                 var coGroupIds = GetRepository<CompanionSetChangeProposalGroup>().Get().Select(cg => cg.Id);
                 specificationBuilder.AddAnd(cp => !coGroupIds.Contains(cp.ChangeProposalGroup.Id));
             }
+
             if (ViewModel.ChangeProposalNumber != null)
             {
-                specificationBuilder.AddAnd(cp =>
-                    cp.Number == ViewModel.ChangeProposalNumber || cp.ChangeProposalGroup.Number == ViewModel.ChangeProposalNumber
+                specificationBuilder.AddAnd(
+                    cp =>
+                        cp.Number == ViewModel.ChangeProposalNumber ||
+                        cp.ChangeProposalGroup.Number == ViewModel.ChangeProposalNumber
                     );
             }
+
             if (ViewModel.ConfigurationItemId != null)
             {
                 specificationBuilder.AddAnd(cp => cp.ConfigurationItem.Id == ViewModel.ConfigurationItemId);
             }
+
             if (ViewModel.IncorporatedIn != null)
             {
                 specificationBuilder.AddAnd(cp => cp.EditionIncorporatedIn.Id == ViewModel.IncorporatedIn);
             }
+
             if (ViewModel.SectionId != null)
             {
                 specificationBuilder.AddAnd(
                     cp => cp.Movements.Where(m => m.Archived == false).OrderByDescending(m => m.MovedTime).
-                        ThenByDescending(m => m.Section.MovementOrder).FirstOrDefault().Section.Id == ViewModel.SectionId);
+                        ThenByDescending(m => m.Section.MovementOrder).FirstOrDefault().Section.Id ==
+                          ViewModel.SectionId);
             }
-
         }
 
         protected override IEnumerable<ChangeProposal> SortResults(IEnumerable<ChangeProposal> results)
         {
-            return results.OrderBy(cp => cp.ChangeProposalGroup != null ? cp.ChangeProposalGroup.GetType().ToString() : "")
+            return results.OrderBy(
+                cp => cp.ChangeProposalGroup != null ? cp.ChangeProposalGroup.GetType().ToString() : string.Empty)
                 .ThenByDescending(cp => cp.ChangeProposalGroup != null ? cp.ChangeProposalGroup.Number : 0)
                 .ThenBy(cp => cp.ConfigurationItem.CiOrder)
                 .ThenByDescending(cp => cp.Number);

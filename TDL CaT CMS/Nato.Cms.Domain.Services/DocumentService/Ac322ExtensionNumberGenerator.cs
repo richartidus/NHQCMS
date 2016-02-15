@@ -1,13 +1,8 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using DocumentFormat.OpenXml.Bibliography;
+using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.App.Web;
-using Nato.Cms.App.Web.Models.Documents.Exceptions;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -17,26 +12,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
     public class Ac322ExtensionNumberGenerator
     {
         /// <summary>
-        /// The base document that the Extension document derives from
-        /// </summary>
-        public Ac322Document BaseDocument { get; set; }
-
-        /// <summary>
-        /// The type of document that the extension document is
-        /// </summary>
-        public Ac322DocumentSubType DocumentType { get; set; }
-
-        /// <summary>
         /// The abbreviation of the document type
         /// </summary>
         private string _mAbbreviation;
+
+        private int _mAbbreviationCount;
 
         /// <summary>
         /// The unit of work for processing the correct number
         /// </summary>
         private UnitOfWork _mUnitOfWork;
-
-        private int _mAbbreviationCount;
 
         /// <summary>
         /// Constructor for the number generator
@@ -52,6 +37,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
             _mUnitOfWork = unitOfWork;
         }
 
+        /// <summary>
+        /// The base document that the Extension document derives from
+        /// </summary>
+        public Ac322Document BaseDocument { get; set; }
+
+        /// <summary>
+        /// The type of document that the extension document is
+        /// </summary>
+        public Ac322DocumentSubType DocumentType { get; set; }
 
         /// <summary>
         /// Gets document number
@@ -59,7 +53,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Document number</returns>
         public string GetNumber()
         {
-            var returnNumber = "";
+            var returnNumber = string.Empty;
             if (BaseDocument == null)
             {
                 throw new NullReferenceException("BaseDocument cannot be null.");
@@ -72,11 +66,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 var extensionDocumentsOfType = _mUnitOfWork.GetRepository<Ac322Document>()
                     .Get(m => m.RelatedDocument.Id == BaseDocument.Id && m.SubType == DocumentType);
                 var containsUnpublishedDocuments = extensionDocumentsOfType.Any(m => !m.GetPublishedRevisions().Any());
-                
+
                 if (!extensionDocumentsOfType.Any() || !containsUnpublishedDocuments)
                 {
-                     _mAbbreviationCount = extensionDocumentsOfType.Count() + 1;
-                    returnNumber = string.Format("{0}-{1}{2}", BaseDocument.DocumentNumber, _mAbbreviation,
+                    _mAbbreviationCount = extensionDocumentsOfType.Count() + 1;
+                    returnNumber = string.Format(
+                        "{0}-{1}{2}", 
+                        BaseDocument.DocumentNumber, 
+                        _mAbbreviation, 
                         _mAbbreviationCount);
                 }
                 else
@@ -87,14 +84,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
                             extensionDocumentsOfType
                                 .FirstOrDefault(m => m.GetUnpublishedRevision() != null);
                         throw new UnPublishedRevisionException(
-                            String.Format(
+                            string.Format(
                                 "An extension document of type '{0}' is currently unpublished for the document '{1}'." +
-                                " Please publish the document '{2}' to create another extension of this type. ",
-                                DocumentType,BaseDocument.DocumentNumber, unpublishedDocument.DocumentNumber));
+                                " Please publish the document '{2}' to create another extension of this type. ", 
+                                DocumentType, 
+                                BaseDocument.DocumentNumber, 
+                                unpublishedDocument.DocumentNumber));
                     }
-
                 }
             }
+
             return returnNumber;
         }
 
@@ -104,7 +103,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Abbreviation to be used in extension document</returns>
         private string GetDocumentTypeAbbreviation()
         {
-            string abbreviation = "";
+            string abbreviation = string.Empty;
 
             switch (DocumentType)
             {
@@ -120,13 +119,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 case Ac322DocumentSubType.ActionSheet:
                     abbreviation = "AS";
                     break;
-                    case Ac322DocumentSubType.Revision:
+                case Ac322DocumentSubType.Revision:
                     abbreviation = "REV";
                     break;
                 default:
                     throw new NotSupportedException("This AC322 Extended Document subtype is not supported.");
-
             }
+
             return abbreviation;
         }
     }

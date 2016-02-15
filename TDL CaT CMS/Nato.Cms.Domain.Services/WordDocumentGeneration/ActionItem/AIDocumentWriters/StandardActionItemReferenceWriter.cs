@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWrite
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters
 {
-    class StandardActionItemReferenceWriter : IActionItemReferenceWriter
+    internal class StandardActionItemReferenceWriter : IActionItemReferenceWriter
     {
         private const string m_refStyleId = "standardAiReference";
 

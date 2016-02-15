@@ -1,8 +1,4 @@
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
-using System.Web;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -15,7 +11,7 @@ namespace Nato.Cms.App.Web.Models
         /// The ID of the participant in the User table.
         /// </summary>
         public int UserId { get; set; }
-        
+
         /// <summary>
         /// The full name (including rank/title) of the user.
         /// </summary>

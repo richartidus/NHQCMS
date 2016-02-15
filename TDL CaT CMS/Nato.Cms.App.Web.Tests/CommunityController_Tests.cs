@@ -25,7 +25,11 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockContext = UnitOfWorkMocker.MockUnitOfWork();
 
-            var controller = new CommunityController(MockObject.Get<ILogger>(), mockContext.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new CommunityController(
+                MockObject.Get<ILogger>(), 
+                mockContext.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
             var view = controller.Index() as ViewResult;
 
             Assert.IsNotNull(view);
@@ -40,7 +44,11 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockContext = UnitOfWorkMocker.MockUnitOfWork();
 
-            var controller = new CommunityController(MockObject.Get<ILogger>(), mockContext.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new CommunityController(
+                MockObject.Get<ILogger>(), 
+                mockContext.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
             var view = controller.New() as ViewResult;
 
             Assert.IsNotNull(view);
@@ -53,23 +61,30 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionModelSaving_Test()
         {
-            var testViewModels = new[]{
-                new CommunityViewModel { Name = "European Atlantic Partnership Council", Abbreviation = "EAPC"},
+            var testViewModels = new[]
+            {
+                new CommunityViewModel { Name = "European Atlantic Partnership Council", Abbreviation = "EAPC" }, 
                 new CommunityViewModel { Name = "Partnership for Peace", Abbreviation = "PfP" }
             };
 
             var mockContext = UnitOfWorkMocker.MockCommunitySetup();
-            var passedObject = new Community("TemporaryName", "Abbrev"); //Will hold the object passed to repository.Save()
+            var passedObject = new Community("TemporaryName", "Abbrev");
+
+            // Will hold the object passed to repository.Save()
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
 
-            //When m_repository.Save is called using a Community object, run the callback.
-            //Callback captures parameter passed to m_repository.Save and stores it in local variable.
+            // When m_repository.Save is called using a Community object, run the callback.
+            // Callback captures parameter passed to m_repository.Save and stores it in local variable.
             mockContext.Setup(repository => repository.Save(It.IsAny<Community>()))
                 .Callback<Community>(passedToMethod => passedObject = passedToMethod);
 
             mockFacade.RegisterMockRepository(mockContext.Object);
 
-            var controller = new CommunityController(MockObject.Get<ILogger>(), mockFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new CommunityController(
+                MockObject.Get<ILogger>(), 
+                mockFacade.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
             foreach (var model in testViewModels)
             {
                 controller.New(model);
@@ -85,21 +100,28 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateActionModelSaving_Test()
         {
-            var testViewModels = new[]{
-                new CommunityViewModel { Name = "European Atlantic Partnership Council", Abbreviation = "EAPC"},
+            var testViewModels = new[]
+            {
+                new CommunityViewModel { Name = "European Atlantic Partnership Council", Abbreviation = "EAPC" }, 
                 new CommunityViewModel { Name = "Partnership for Peace", Abbreviation = "PfP" }
             };
 
             var mockRepository = UnitOfWorkMocker.MockCommunitySetup();
-                var mockUnitOfWork=UnitOfWorkMocker.MockUnitOfWork();
-            var passedObject = new Community("TemporaryName", "Abbrev"); //Will hold the object passed to repository.Save()
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            var passedObject = new Community("TemporaryName", "Abbrev");
 
-            //When m_repository.Save is called using a Community object, run the callback.
-            //Callback captures parameter passed to m_repository.Save and stores it in local variable.
+            // Will hold the object passed to repository.Save()
+
+            // When m_repository.Save is called using a Community object, run the callback.
+            // Callback captures parameter passed to m_repository.Save and stores it in local variable.
             mockRepository.Setup(repository => repository.Save(It.IsAny<Community>()))
                 .Callback<Community>(passedToMethod => passedObject = passedToMethod);
             mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
-            var controller = new CommunityController(MockObject.Get<ILogger>(), mockUnitOfWork.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new CommunityController(
+                MockObject.Get<ILogger>(), 
+                mockUnitOfWork.Object, 
+                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<IProfileService>());
             foreach (var model in testViewModels)
             {
                 controller.Update(model);

@@ -59,7 +59,9 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// </summary>
         private void DeleteExistingAccountPermissions(Account targetAccount)
         {
-            foreach (var existingPermissionId in targetAccount.AccountPermissions.Select(permission => permission.Id).ToList())
+            foreach (
+                var existingPermissionId in
+                    targetAccount.AccountPermissions.Select(permission => permission.Id).ToList())
             {
                 m_accountPermissionRepository.Delete(existingPermissionId);
             }

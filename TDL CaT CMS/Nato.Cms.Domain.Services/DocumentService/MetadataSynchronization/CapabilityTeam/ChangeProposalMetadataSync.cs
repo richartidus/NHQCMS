@@ -11,7 +11,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
     /// <summary>
     /// Updates metadata between a Change Proposal OpenXML Word Processing document and the CMS data store.
     /// </summary>
-    class ChangeProposalMetadataSync : CapabilityTeamMetadataSync<ChangeProposalOpenXmlWordprocessingMetadataHandler>
+    internal class ChangeProposalMetadataSync :
+        CapabilityTeamMetadataSync<ChangeProposalOpenXmlWordprocessingMetadataHandler>
     {
         /// <summary>
         /// ID of the style in Word to use for content in a Change Proposal list.
@@ -24,20 +25,24 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
         private const string NONE_CONTENT = "None.";
 
         /// <summary>
+        /// Creates a new metadata sync for Change Proposal documents.
+        /// </summary>
+        /// <param name="changeProposalRevision">The revision of the .docx document.</param>
+        /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
+        public ChangeProposalMetadataSync(
+            Revision changeProposalRevision, 
+            ChangeProposalOpenXmlWordprocessingMetadataHandler xmlHandler)
+            : base(changeProposalRevision, xmlHandler)
+        {
+        }
+
+        /// <summary>
         /// The Change Proposal model the revision is associated with.
         /// </summary>
         private ChangeProposal ChangeProposal
         {
             get { return Revision.Document as ChangeProposal; }
         }
-
-        /// <summary>
-        /// Creates a new metadata sync for Change Proposal documents.
-        /// </summary>
-        /// <param name="changeProposalRevision">The revision of the .docx document.</param>
-        /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
-        public ChangeProposalMetadataSync(Revision changeProposalRevision, ChangeProposalOpenXmlWordprocessingMetadataHandler xmlHandler)
-            : base(changeProposalRevision, xmlHandler) { }
 
         /// <summary>
         /// Updates metadata between a Change Proposal OpenXML document and the CMS metadata.
@@ -48,26 +53,37 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
 
             var associatedConfigurationItem = ChangeProposal.ConfigurationItem;
 
-            SyncMetadataProperty(associatedConfigurationItem,
-                configurationItem => configurationItem.Name,
-                openXml => openXml.ConfigurationItemVersion,
+            SyncMetadataProperty(
+                associatedConfigurationItem, 
+                configurationItem => configurationItem.Name, 
+                openXml => openXml.ConfigurationItemVersion, 
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            SyncMetadataProperty(ChangeProposal,
-                changeProposal => changeProposal.CoordinatedImplementationRequired,
-                openXml => openXml.CoordinatedImplementation,
+            SyncMetadataProperty(
+                ChangeProposal, 
+                changeProposal => changeProposal.CoordinatedImplementationRequired, 
+                openXml => openXml.CoordinatedImplementation, 
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            SyncMetadataProperty(ChangeProposal,
-                changeProposal => changeProposal.NatoEffectiveDate,
-                openXml => openXml.NatoEffectiveDate,
+            SyncMetadataProperty(
+                ChangeProposal, 
+                changeProposal => changeProposal.NatoEffectiveDate, 
+                openXml => openXml.NatoEffectiveDate, 
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            SetContentControlBlockValue(OpenXmlWordprocessingMetadataHandler.WordprocessingDocument, "AssociatedCPs", GetAssociatedCPsContentBlock(ChangeProposal.ChangeProposalGroup));
-            SetContentControlBlockValue(OpenXmlWordprocessingMetadataHandler.WordprocessingDocument, "Movements", GetMovementsContentBlock());
-            SetContentControlRunValue(OpenXmlWordprocessingMetadataHandler.WordprocessingDocument, "CoordinatedImplementationDisplay", GetCoordinatedImplementationContentRun());
+            SetContentControlBlockValue(
+                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument, 
+                "AssociatedCPs", 
+                GetAssociatedCPsContentBlock(ChangeProposal.ChangeProposalGroup));
+            SetContentControlBlockValue(
+                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument, 
+                "Movements", 
+                GetMovementsContentBlock());
+            SetContentControlRunValue(
+                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument, 
+                "CoordinatedImplementationDisplay", 
+                GetCoordinatedImplementationContentRun());
         }
-
 
         /// <summary>
         /// Gets the content run for the Co-ordinated Implementation section of the Change Proposal.
@@ -106,13 +122,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
                 {
                     contentBlock.AppendChild(GetListParagraph(line));
                 }
+
                 return contentBlock;
             }
             else
             {
                 return new SdtContentBlock(GetListParagraph(NONE_CONTENT));
             }
-
         }
 
         private IEnumerable<string> WriteMovementsContentBlockLines()
@@ -126,11 +142,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
             }
             catch (Exception)
             {
-                //silent fail for time being
+                // silent fail for time being
             }
+
             return lines;
         }
-
 
         /// <summary>
         /// Gets the content block for the Associated CPs section of the Change Proposal.
@@ -149,7 +165,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
             {
                 foreach (var changeProposal in multiDocumentGroup.ChangeProposals)
                 {
-
                     if (changeProposal.GetPublishedRevisions().Any() && !changeProposal.Equals(ChangeProposal))
                     {
                         contentBlock.AppendChild(GetListParagraph(changeProposal.DocumentNumber));

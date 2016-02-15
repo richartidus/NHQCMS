@@ -13,30 +13,30 @@ namespace Nato.Cms.Models.Domain
         /// For groups that have a type that does not match any other criteria
         /// </summary>
         [Display(Name = "None")]
-        None = 0,
+        None = 0, 
+
         /// <summary>
         /// For board level group
         /// </summary>
         [Display(Name = "C3 Board")]
-        Board = 1,
+        Board = 1, 
 
         /// <summary>
         /// for groups at CaP level
         /// </summary>
         [Display(Name = "CaP")]
-        CAP = 2,
+        CAP = 2, 
 
         /// <summary>
         /// For groups at the CaT level
         /// </summary>
         [Display(Name = "CaT Level")]
-        CATLevel = 3,
+        CATLevel = 3, 
 
         /// <summary>
         /// For NHQC3S groups
         /// </summary>
         [Display(Name = "NHQC3S")]
-        NHQC3S = 4,
-
+        NHQC3S = 4, 
     }
 }

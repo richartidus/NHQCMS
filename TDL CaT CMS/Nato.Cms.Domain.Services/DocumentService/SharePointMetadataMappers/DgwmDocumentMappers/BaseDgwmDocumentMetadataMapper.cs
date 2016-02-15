@@ -12,17 +12,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
     public abstract class BaseDgwmDocumentMetadataMapper<TDocumentContentType> : IMetadataSync
         where TDocumentContentType : DgwmRevisionContentType
     {
-        protected readonly Revision Revision;
-
         /// <summary>
         /// The string used by string.Format when formatting the releasability name.
         /// </summary>
         private const string RELEASABILITY_FORMAT_STRING = "Releasable to {0}";
 
-        /// <summary>
-        /// The instance of the content type to update the metadata of.
-        /// </summary>
-        protected TDocumentContentType ContentTypeInstance { get; private set; }
+        protected readonly Revision Revision;
 
         /// <summary>
         /// Creates a mapper for a DocumentRevision document type.
@@ -34,6 +29,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
             Revision = revision;
             ContentTypeInstance = contentTypeInstance;
         }
+
+        /// <summary>
+        /// The instance of the content type to update the metadata of.
+        /// </summary>
+        protected TDocumentContentType ContentTypeInstance { get; private set; }
 
         /// <summary>
         /// Updates the metadata of the content type instance this mapper is for.
@@ -57,7 +57,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
 
             if (!ReleasabilityIsNone(Revision))
             {
-                ContentTypeInstance.Releasability = string.Format(RELEASABILITY_FORMAT_STRING, Revision.Releasability.DisplayName);
+                ContentTypeInstance.Releasability = string.Format(
+                    RELEASABILITY_FORMAT_STRING, 
+                    Revision.Releasability.DisplayName);
             }
         }
 
@@ -73,7 +75,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
         /// <returns>True if the releasability is None, false otherwise.</returns>
         private static bool ReleasabilityIsNone(Revision revision)
         {
-            return string.Equals(revision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME,
+            return string.Equals(
+                revision.Releasability.DisplayName, 
+                Releasability.NONE_RELEASABILITY_NAME, 
                 StringComparison.OrdinalIgnoreCase);
         }
 

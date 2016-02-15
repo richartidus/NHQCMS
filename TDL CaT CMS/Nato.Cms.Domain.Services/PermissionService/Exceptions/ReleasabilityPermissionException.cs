@@ -9,6 +9,9 @@ namespace Nato.Cms.Domain.Services.PermissionService.Exceptions
         /// Exception thrown when a user's nation does not have the releasability of a document.
         /// </summary>
         /// <param name="message">Details for the exception.</param>
-        public ReleasabilityPermissionException(string message) : base(message) { }
+        public ReleasabilityPermissionException(string message)
+            : base(message)
+        {
+        }
     }
 }

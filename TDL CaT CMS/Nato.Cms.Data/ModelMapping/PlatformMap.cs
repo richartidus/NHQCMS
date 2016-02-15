@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class PlatformMap:EntityTypeConfiguration<Platform>
+    internal class PlatformMap : EntityTypeConfiguration<Platform>
     {
         public PlatformMap()
         {

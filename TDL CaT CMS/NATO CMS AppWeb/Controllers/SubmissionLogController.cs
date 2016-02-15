@@ -1,4 +1,9 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -6,11 +11,6 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web.Mvc;
-using Nato.Cms.App.Web.Filters.Authorization;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -19,11 +19,6 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class SubmissionLogController : CmsController
     {
-        /// <summary>
-        /// Containing all the Documents for a meeting.
-        /// </summary>
-        private List<Revision> m_RevisionsSubmittedDuringMeeting = new List<Revision>();
-
         /// <summary>
         /// Contains all the distinct dates for the view.
         /// </summary>
@@ -34,8 +29,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private Meeting m_meeting;
 
-        public SubmissionLogController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService) { }
+        /// <summary>
+        /// Containing all the Documents for a meeting.
+        /// </summary>
+        private List<Revision> m_RevisionsSubmittedDuringMeeting = new List<Revision>();
+
+        public SubmissionLogController(
+            ILogger logger, 
+            UnitOfWork unitOfWork, 
+            IMembershipService membershipService, 
+            IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+        }
 
         /// <summary>
         /// For a given group, resolve the Meeting for Meeting status either being open or closed.
@@ -46,17 +52,22 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index(int id)
         {
             var latestMeetingForGroup = GetRepository<Meeting>()
-                .Get(m => 
-                    m.Group.Id  == id 
-                    && m.Status == MeetingStatus.Open 
-                    || m.Status == MeetingStatus.Closed)
+                .Get(
+                    m =>
+                        m.Group.Id == id
+                        && m.Status == MeetingStatus.Open
+                        || m.Status == MeetingStatus.Closed)
                 .OrderByDescending(m => m.End)
                 .FirstOrDefault();
 
             if (latestMeetingForGroup == null)
+            {
                 return RedirectToAction("Error", "SubmissionLog", new { id = id });
+            }
             else
+            {
                 return RedirectToAction("Log", "SubmissionLog", new { id = latestMeetingForGroup.Id });
+            }
         }
 
         /// <summary>
@@ -85,12 +96,12 @@ namespace Nato.Cms.App.Web.Controllers
             PopulateRevisionsSubmittedAtMeeting();
 
             // build up view model and return to view
-            var viewModel = new MeetingLogViewModel 
-            { 
-                DocumentRevisions = BuildMeetingLogViewModel(),
-                DocumentType =  GetRepository<DocumentType>().Get(),
-                GroupName = m_meeting.Group.Name,
-                MeetingNumber = m_meeting.Number,
+            var viewModel = new MeetingLogViewModel
+            {
+                DocumentRevisions = BuildMeetingLogViewModel(), 
+                DocumentType = GetRepository<DocumentType>().Get(), 
+                GroupName = m_meeting.Group.Name, 
+                MeetingNumber = m_meeting.Number, 
                 OtherMeetings = GetOtherMeetings()
             };
 
@@ -107,9 +118,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var selectList = new List<SelectListItem>();
             var meetingsToDisplay = GetRepository<Meeting>()
-                .Get(m => m.Group.Id == m_meeting.Group.Id 
-                    && (m.Status == MeetingStatus.Open || m.Status == MeetingStatus.Closed)
-                    && m.End > new DateTime(2011, 05, 11))
+                .Get(
+                    m => m.Group.Id == m_meeting.Group.Id
+                         && (m.Status == MeetingStatus.Open || m.Status == MeetingStatus.Closed)
+                         && m.End > new DateTime(2011, 05, 11))
                 .OrderByDescending(m => m.End);
             foreach (var meeting in meetingsToDisplay)
             {
@@ -148,7 +160,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 foreach (var revision in m_RevisionsSubmittedDuringMeeting)
                 {
-                    var existingSubmissionLogDate = viewModel.FirstOrDefault(m => m.DateTime.Date == revision.ApprovedDate.Value.Date);
+                    var existingSubmissionLogDate =
+                        viewModel.FirstOrDefault(m => m.DateTime.Date == revision.ApprovedDate.Value.Date);
                     if (existingSubmissionLogDate != null)
                     {
                         existingSubmissionLogDate.Revisions.Add(revision);
@@ -156,16 +169,16 @@ namespace Nato.Cms.App.Web.Controllers
                     else
                     {
                         var newSubmissionLogDate = new MeetingLogRevisionsForDate
-                            {
-                                DateTime = revision.ApprovedDate.Value,
-                            };
+                        {
+                            DateTime = revision.ApprovedDate.Value, 
+                        };
                         newSubmissionLogDate.Revisions.Add(revision);
                         viewModel.Add(newSubmissionLogDate);
                     }
                 }
             }
 
-            return viewModel.OrderByDescending(m=>m.DateTime.Date).ToList();
+            return viewModel.OrderByDescending(m => m.DateTime.Date).ToList();
         }
     }
 }

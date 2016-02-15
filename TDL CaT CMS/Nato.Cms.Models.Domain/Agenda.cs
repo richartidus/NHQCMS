@@ -1,9 +1,5 @@
-using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -14,14 +10,16 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         protected Agenda()
         {
-
         }
 
         /// <summary>
         /// Used for creating a Report object.
         /// </summary>
         /// <param name="Id"></param>
-        public Agenda(int Id = default(int)) : base(Id) { }
+        public Agenda(int Id = default(int))
+            : base(Id)
+        {
+        }
 
         /// <summary>
         /// Identifies if an Agenda Meeting is closed or not.
@@ -40,6 +38,5 @@ namespace Nato.Cms.Models.Domain
         public virtual Meeting Meeting { get; set; }
 
         public virtual ICollection<SectionHeader> SectionHeaders { get; set; }
-    
     }
 }

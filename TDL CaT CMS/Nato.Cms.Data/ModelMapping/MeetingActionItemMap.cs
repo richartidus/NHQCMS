@@ -1,14 +1,9 @@
-using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
 using System.Data.Entity.ModelConfiguration;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class MeetingActionItemMap : EntityTypeConfiguration<MeetingActionItem>
+    internal class MeetingActionItemMap : EntityTypeConfiguration<MeetingActionItem>
     {
         public MeetingActionItemMap()
         {
@@ -23,16 +18,15 @@ namespace Nato.Cms.Data.ModelMapping
             Property(meetingActionItem => meetingActionItem.SilenceProcedure)
                 .IsRequired();
 
-             HasRequired(r => r.Meeting)
+            HasRequired(r => r.Meeting)
                 .WithMany()
                 .WillCascadeOnDelete(false);
 
-             HasOptional(r => r.ReportAgendaItem)
+            HasOptional(r => r.ReportAgendaItem)
                 .WithMany();
 
-             HasOptional(r => r.AgendaItem)
+            HasOptional(r => r.AgendaItem)
                 .WithMany();
-                
         }
     }
 }

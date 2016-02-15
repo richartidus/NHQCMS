@@ -30,7 +30,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void SetCommunityName_Test()
         {
-            var communityNames = new string[] { "European Atlantic Partnership Council", "Partnership for Peace" };
+            var communityNames = new[] { "European Atlantic Partnership Council", "Partnership for Peace" };
             var community = new Community("Test", "Abbrev");
             TestHelpers.AssignValidValuesToProperty_TestHelper(community, communityNames, x => x.Name);
         }
@@ -42,11 +42,11 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TrimWhiteSpaceOnNameSet_Test()
         {
             var expectedValue = "EAPC";
-            var testValues = new string[]
+            var testValues = new[]
             {
-                " EAPC ",
-                " EAPC",
-                "EAPC ",
+                " EAPC ", 
+                " EAPC", 
+                "EAPC ", 
                 "  EAPC "
             };
 
@@ -63,9 +63,10 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void BlankNameException_Test()
         {
-            var testStrings = new string[]{
-                string.Empty,
-                "",
+            var testStrings = new[]
+            {
+                string.Empty, 
+                string.Empty, 
                 "      "
             };
 
@@ -76,7 +77,9 @@ namespace Nato.Cms.Models.Domain.Tests
                     var community = new Community(test, "Abbrev");
                     Assert.Fail("Exception not thrown!");
                 }
-                catch (ArgumentException) { }
+                catch (ArgumentException)
+                {
+                }
             }
         }
 
@@ -86,7 +89,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void SetCommunityAbbreviation_Test()
         {
-            var communityAbbreviations = new string[] { "EAPC", "PfP" };
+            var communityAbbreviations = new[] { "EAPC", "PfP" };
             var community = new Community("Test", "Abbrev");
             TestHelpers.AssignValidValuesToProperty_TestHelper(community, communityAbbreviations, x => x.Abbreviation);
         }
@@ -100,9 +103,9 @@ namespace Nato.Cms.Models.Domain.Tests
             const string EXPECTED_ABBREVIATION = "EAPC";
             var testValues = new[]
             {
-                " EAPC ",
-                " EAPC",
-                "EAPC ",
+                " EAPC ", 
+                " EAPC", 
+                "EAPC ", 
                 "  EAPC "
             };
 
@@ -121,8 +124,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidAbbreviations = new[]
             {
-                "Far Too Long",
-                "TOOOOOO LONG",
+                "Far Too Long", 
+                "TOOOOOO LONG", 
                 "Wayyyyyyyy to long."
             };
 
@@ -145,8 +148,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var emptyStrings = new[]
             {
-                string.Empty,
-                "",
+                string.Empty, 
+                string.Empty, 
                 "      "
             };
 

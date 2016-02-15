@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
-    class BranchModelMap : EntityTypeConfiguration<Branch>
+    internal class BranchModelMap : EntityTypeConfiguration<Branch>
     {
         public BranchModelMap()
         {

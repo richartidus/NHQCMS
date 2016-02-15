@@ -24,7 +24,7 @@ namespace Nato.Cms.Models.Domain.Tests
                 agendaItem.Name = null;
                 Assert.Fail(); // We should never get this far, thus we force fail at this point.
             }
-            catch(ArgumentNullException)
+            catch (ArgumentNullException)
             {
                 // Nothing to do here, expected behavior was observed.
             }
@@ -41,7 +41,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             try
             {
-                agendaItem.Name = String.Empty; // Same as "" and " ".
+                agendaItem.Name = string.Empty; // Same as "" and " ".
                 Assert.Fail();
             }
             catch (ArgumentException)

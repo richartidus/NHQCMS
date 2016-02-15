@@ -1,14 +1,9 @@
-using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
 using System.Data.Entity.ModelConfiguration;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class ActionItemMap : EntityTypeConfiguration<ActionItem>
+    internal class ActionItemMap : EntityTypeConfiguration<ActionItem>
     {
         public ActionItemMap()
         {

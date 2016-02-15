@@ -1,11 +1,9 @@
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Data.Entity.Infrastructure.Annotations;
 using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class DocumentVotingLinkMap:EntityTypeConfiguration<DocumentVotingLink>
+    internal class DocumentVotingLinkMap : EntityTypeConfiguration<DocumentVotingLink>
     {
         public DocumentVotingLinkMap()
         {

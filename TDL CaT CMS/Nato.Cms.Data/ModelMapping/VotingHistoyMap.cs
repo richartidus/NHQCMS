@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class VotingHistoyMap:EntityTypeConfiguration<VotingHistory>
+    internal class VotingHistoyMap : EntityTypeConfiguration<VotingHistory>
     {
         public VotingHistoyMap()
         {

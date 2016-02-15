@@ -1,5 +1,3 @@
-using System;
-
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
@@ -8,10 +6,10 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class GetSectionHeadersViewModel
     {
-        public Int32 Section_Header_Id { get; set; }
+        public int Section_Header_Id { get; set; }
 
-        public String Section_Header_Name { get; set; }
+        public string Section_Header_Name { get; set; }
 
-        public Int32 Position { get; set; }
+        public int Position { get; set; }
     }
 }

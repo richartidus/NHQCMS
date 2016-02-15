@@ -1,17 +1,12 @@
+using System.Linq;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data;
-
-using Nato.Cms.Models.Domain;
-using System;
-using System.Linq;
-using System.Net;
-using System.Web.Mvc;
-using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -21,8 +16,14 @@ namespace Nato.Cms.App.Web.Controllers
     [RequireSuperUser]
     public class ClassificationController : StandardMvcControllerBase<ClassificationViewModel, Classification>
     {
-        public ClassificationController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService) { }
+        public ClassificationController(
+            ILogger logger, 
+            UnitOfWork unitOfWork, 
+            IMembershipService membershipService, 
+            IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+        }
 
         /// <summary>
         /// Loads the Index view containing a list of Classifications.
@@ -31,21 +32,22 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index()
         {
             var classifications = GetRepository<Classification>().Get()
-                .Select(classification => new ClassificationViewModel
-                {
-                    Id = classification.Id,
-                    Name = classification.Name,
-                    InternetTransmissible = classification.InternetTransmissible
-                })
+                .Select(
+                    classification => new ClassificationViewModel
+                    {
+                        Id = classification.Id, 
+                        Name = classification.Name, 
+                        InternetTransmissible = classification.InternetTransmissible
+                    })
                 .OrderBy(classification => classification.Name);
 
             return View("Index", classifications);
         }
 
-        //<summary>
-        //Creates a view with a blank form to create a new Classification.
-        //</summary>
-        //<returns>View with a blank new form.</returns>
+        // <summary>
+        // Creates a view with a blank form to create a new Classification.
+        // </summary>
+        // <returns>View with a blank new form.</returns>
         public ActionResult New()
         {
             return View("New", new ClassificationViewModel());
@@ -131,8 +133,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new ClassificationViewModel
             {
-                Id = entity.Id,
-                Name = entity.Name,
+                Id = entity.Id, 
+                Name = entity.Name, 
                 InternetTransmissible = entity.InternetTransmissible
             };
 

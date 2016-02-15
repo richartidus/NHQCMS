@@ -15,6 +15,15 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
             "0x010100A4227B11226946D3AE103A1282F39DF300471F83D7744A4CEAAB493A23C4F6C944";
 
         /// <summary>
+        /// Content type for a file that is a revision of a Change Proposal within SharePoint.
+        /// </summary>
+        /// <param name="sharePointFile">The File within SharePoint that uses the content type.</param>
+        public ChangeProposalContentType(File sharePointFile)
+            : base(sharePointFile, CONTENT_TYPE_ID)
+        {
+        }
+
+        /// <summary>
         /// The Configuration / Sponsored Item Version the proposal is for.
         /// </summary>
         public string ConfigurationItemVersion
@@ -45,11 +54,5 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
         {
             set { ListItemAllFields["NationalCode"] = value; }
         }
-
-        /// <summary>
-        /// Content type for a file that is a revision of a Change Proposal within SharePoint.
-        /// </summary>
-        /// <param name="sharePointFile">The File within SharePoint that uses the content type.</param>
-        public ChangeProposalContentType(File sharePointFile) : base(sharePointFile, CONTENT_TYPE_ID) { }
     }
 }

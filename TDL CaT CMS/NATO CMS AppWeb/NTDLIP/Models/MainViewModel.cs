@@ -18,6 +18,5 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// Model for the Platform data
         /// </summary>
         public List<PlatformDisplayTableViewModel> TableModels { get; set; }
-
     }
 }

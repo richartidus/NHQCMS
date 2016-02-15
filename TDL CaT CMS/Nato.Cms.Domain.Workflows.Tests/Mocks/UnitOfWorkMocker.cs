@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Linq.Expressions;
 using System.Web.Security;
 using Moq;
 using Nato.Cms.Data;
@@ -14,9 +13,12 @@ using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 {
-
     public class UnitOfWorkMocker
     {
+        /// <summary>
+        /// Guid of the user created in unit tests 
+        /// </summary>
+        private static readonly Guid USER_GUID = Guid.Parse("12341234-1234-1234-1234-123412341234");
 
         /// <summary>
         /// Mock unit of work facade
@@ -74,17 +76,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return mockUnitOfWork;
         }
 
-        /// <summary>
-        /// Guid of the user created in unit tests 
-        /// </summary>
-        private static readonly Guid USER_GUID = Guid.Parse("12341234-1234-1234-1234-123412341234");
-
-
         public static Mock<GenericRepository<CapabilityTeam>> MockGroupSetup()
         {
             CapabilityTeam sampleGroup = new CapabilityTeam(1, "TDL CaT")
             {
-                DocumentPrefix = "TDL",
+                DocumentPrefix = "TDL", 
                 GroupType = GroupType.CATLevel
             };
 
@@ -93,22 +89,19 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             groupRepo.Setup(r => r.Get(sampleGroup.Id)).Returns(sampleGroup);
             groupRepo.Setup(r => r.Get(false)).Returns(new List<CapabilityTeam> { sampleGroup });
 
-
             return groupRepo;
         }
-
-
 
         public static Mock<GenericRepository<Account>> MockAccountSetup()
         {
             var accRepo = new Mock<GenericRepository<Account>>();
             Account account = new Account
             {
-                Group = MockGroupSetup().Object.Get(1),
-                Role = Role.GroupManager,
-                User = MockUserSetup().Object.Get(1),
-                Approved = true,
-                Activated = true,
+                Group = MockGroupSetup().Object.Get(1), 
+                Role = Role.GroupManager, 
+                User = MockUserSetup().Object.Get(1), 
+                Approved = true, 
+                Activated = true, 
                 Status = Account.AccountStatus.Activated
             };
 
@@ -116,15 +109,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             accRepo.Setup(a => a.Get(false)).Returns(new List<Account> { account });
 
             return accRepo;
-
         }
 
         public static Mock<GenericRepository<Nation>> MockNationSetup()
         {
             Nation nation = new Nation("United Kingdom", 1)
             {
-                Abbreviation = "GBR",
-                ShortAbbreviation = "GB",
+                Abbreviation = "GBR", 
+                ShortAbbreviation = "GB", 
                 Community = MockCommunitySetup().Object.Get().First()
             };
 
@@ -169,24 +161,24 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             User user = new User(1)
             {
-                FirstName = "Jack",
-                LastName = "Madderson",
-                Organisation = "borwell",
-                Position = "test",
-                Email = "jack.madderson@borwell.com",
-                Phone = "54619169615",
-                AddressLine1 = "Malvern Hills Science Park",
-                AddressLine2 = "Unit 32",
-                AddressLine3 = "Geraldine Road",
-                City = "Malvern",
-                State = "Worcestershire",
-                ZipCode = "WR14 3SZ",
-                Country = MockNationSetup().Object.Get(1),
-                Nationality = MockNationSetup().Object.Get(1),
-                NatoRankTitle = MockRankTitleSetup().Object.Get(1),
-                Status = User.Statuses.Industry,
-                SubStatus = null,
-                SuperUser = true,
+                FirstName = "Jack", 
+                LastName = "Madderson", 
+                Organisation = "borwell", 
+                Position = "test", 
+                Email = "jack.madderson@borwell.com", 
+                Phone = "54619169615", 
+                AddressLine1 = "Malvern Hills Science Park", 
+                AddressLine2 = "Unit 32", 
+                AddressLine3 = "Geraldine Road", 
+                City = "Malvern", 
+                State = "Worcestershire", 
+                ZipCode = "WR14 3SZ", 
+                Country = MockNationSetup().Object.Get(1), 
+                Nationality = MockNationSetup().Object.Get(1), 
+                NatoRankTitle = MockRankTitleSetup().Object.Get(1), 
+                Status = User.Statuses.Industry, 
+                SubStatus = null, 
+                SuperUser = true, 
                 AspNetMembershipId = USER_GUID
             };
 
@@ -195,7 +187,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
                 user.Accounts = new List<Account> { associatedAccount };
             }
 
-            var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(new List<User>() { user });
+            var userRepo =
+                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
+                    new List<User>() { user });
 
             return userRepo;
         }
@@ -208,41 +202,41 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
                 new Meeting(1, DateTime.Parse("17/10/2011"), DateTime.Parse("20/10/2011"), group, 1)
                 {
                     Host = MockNationSetup().Object.Get(1)
-                },
+                }, 
                 new Meeting(2, DateTime.Parse("06/02/2012"), DateTime.Parse("09/02/2012"), group, 2)
                 {
                     Host = MockNationSetup().Object.Get(1)
-                },
+                }, 
                 new Meeting(3, DateTime.Parse("11/06/2012"), DateTime.Parse("15/06/2012"), group, 3)
                 {
                     Host = MockNationSetup().Object.Get(1)
-                },
+                }, 
                 new Meeting(4, DateTime.Parse("05/11/2012"), DateTime.Parse("09/11/2012"), group, 4)
                 {
                     Host = MockNationSetup().Object.Get(1)
-                },
+                }, 
                 new Meeting(5, DateTime.Parse("18/02/2013"), DateTime.Parse("21/02/2013"), group, 5)
                 {
                     Host = MockNationSetup().Object.Get(1)
-                },
+                }, 
                 new Meeting(6, DateTime.Parse("03/06/2013"), DateTime.Parse("07/06/2013"), group, 6)
                 {
                     Host = MockNationSetup().Object.Get(1)
-                },
+                }, 
                 new Meeting(7, DateTime.Parse("28/10/2014"), DateTime.Parse("31/10/2014"), group, 7)
                 {
                     Host = MockNationSetup().Object.Get(1)
-                },
+                }, 
             };
 
-
-            var mockMeeting = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Meeting>, Meeting>(meetings);
+            var mockMeeting =
+                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Meeting>, Meeting>(meetings);
 
             mockMeeting.Setup(m => m.Get(false)).Returns(meetings);
             mockMeeting.Setup(m => m.Get(1)).Returns(meetings[1]);
             mockMeeting.Setup(m => m.Get(2)).Returns(meetings[2]);
-            //mockMeeting.Setup(r => r.Get(group)).Returns(meetings);
 
+            // mockMeeting.Setup(r => r.Get(group)).Returns(meetings);
             return mockMeeting;
         }
 
@@ -250,8 +244,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             List<Community> communities = new List<Community>()
             {
-                new Community("North Atlantic Treaty Organisation", "NATO"){ IsNatoCommunity = true },
-                new Community("European Atlantic Partnership Council", "EAPC"),
+                new Community("North Atlantic Treaty Organisation", "NATO") { IsNatoCommunity = true }, 
+                new Community("European Atlantic Partnership Council", "EAPC"), 
                 new Community("Partnership for Peace", "PfP")
             };
 
@@ -265,8 +259,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             List<ConfigurationItem> items = new List<ConfigurationItem>
             {
-                new ConfigurationItem(0, "STANAG 5516", "5516", MockNationSetup().Object.Get(1)),
-                new ConfigurationItem(1, "STANAG 5511", "5511", MockNationSetup().Object.Get(1)),
+                new ConfigurationItem(0, "STANAG 5516", "5516", MockNationSetup().Object.Get(1)), 
+                new ConfigurationItem(1, "STANAG 5511", "5511", MockNationSetup().Object.Get(1)), 
                 new ConfigurationItem(2, "STANAG 5522", "5522", MockNationSetup().Object.Get(1))
             };
 
@@ -281,8 +275,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             var existingUsernames = new List<string>
             {
-                "NewmanB01",
-                "NewmanB02",
+                "NewmanB01", 
+                "NewmanB02", 
                 "MaddersonJ01"
             };
 
@@ -291,15 +285,16 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 
             var mockMembershipService = new Mock<IMembershipService>();
 
-            mockMembershipService.Setup(set => set.GetUser(It.IsAny<string>())).Returns((string s) =>
-            {
-                if (existingUsernames.Contains(s))
+            mockMembershipService.Setup(set => set.GetUser(It.IsAny<string>())).Returns(
+                (string s) =>
                 {
-                    return mockMembershipUser.Object;
-                }
+                    if (existingUsernames.Contains(s))
+                    {
+                        return mockMembershipUser.Object;
+                    }
 
-                return null;
-            });
+                    return null;
+                });
 
             mockMembershipService.Setup(set => set.GetUser()).Returns(mockMembershipUser.Object);
 
@@ -312,9 +307,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             Meeting meeting2 = MockMeetingSetup().Object.Get(1);
             List<VotingPeriod> periods = new List<VotingPeriod>
             {
-                new VotingPeriod(DateTime.UtcNow, DateTime.UtcNow.AddDays(5), 1, 1) {Meeting = meeting1},
-                new VotingPeriod(DateTime.UtcNow.AddDays(5), DateTime.UtcNow.AddDays(10), 1, 2) {Meeting = meeting2},
-                new VotingPeriod(DateTime.UtcNow.AddDays(10), DateTime.UtcNow.AddDays(15), 1, 3) {Meeting = meeting2}
+                new VotingPeriod(DateTime.UtcNow, DateTime.UtcNow.AddDays(5), 1, 1) { Meeting = meeting1 }, 
+                new VotingPeriod(DateTime.UtcNow.AddDays(5), DateTime.UtcNow.AddDays(10), 1, 2) { Meeting = meeting2 }, 
+                new VotingPeriod(DateTime.UtcNow.AddDays(10), DateTime.UtcNow.AddDays(15), 1, 3) { Meeting = meeting2 }
             };
 
             var mockVotingPeriodRepo = new Mock<GenericRepository<VotingPeriod>>();
@@ -339,8 +334,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             IEnumerable<DocumentOwner> mockOwners = MockNationSetup().Object.Get();
 
-            var mockedRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<DocumentOwner>, DocumentOwner>(
-                mockOwners);
+            var mockedRepository = RepositoryMockingHelpers
+                .GetMockedRepositoryWithSamples<GenericRepository<DocumentOwner>, DocumentOwner>(
+                    mockOwners);
 
             return mockedRepository;
         }
@@ -349,41 +345,41 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             List<Platform> mockPlatforms = new List<Platform>
             {
-                new Platform("SSSB",UnitOfWorkMocker.MockNationSetup().Object.Get(1),MockServiceSetup().Object.Get(1),1)
+                new Platform("SSSB", MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(1), 1)
                 {
-                    Owner = MockNationSetup().Object.Get(1),
-                    OwnerId = MockNationSetup().Object.Get(1).Id,
+                    Owner = MockNationSetup().Object.Get(1), 
+                    OwnerId = MockNationSetup().Object.Get(1).Id, 
                     Role = MockRoleSetup().Object.Get(114)
-                },
-                new Platform("ARS", UnitOfWorkMocker.MockNationSetup().Object.Get(1),MockServiceSetup().Object.Get(1),2)
+                }, 
+                new Platform("ARS", MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(1), 2)
                 {
-                    Owner = MockNationSetup().Object.Get(1),
-                    OwnerId = MockNationSetup().Object.Get(1).Id,
-                    Role = MockRoleSetup().Object.Get(91),
-                },
-                new Platform("MASE/CSI", UnitOfWorkMocker.MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(1),3)
+                    Owner = MockNationSetup().Object.Get(1), 
+                    OwnerId = MockNationSetup().Object.Get(1).Id, 
+                    Role = MockRoleSetup().Object.Get(91), 
+                }, 
+                new Platform("MASE/CSI", MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(1), 3)
                 {
-                    Owner = MockNationSetup().Object.Get(1),
-                    OwnerId = MockNationSetup().Object.Get(1).Id,
-                    Role = MockRoleSetup().Object.Get(34),
-                },
-                new Platform("HERIKKS", UnitOfWorkMocker.MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(3),4)
+                    Owner = MockNationSetup().Object.Get(1), 
+                    OwnerId = MockNationSetup().Object.Get(1).Id, 
+                    Role = MockRoleSetup().Object.Get(34), 
+                }, 
+                new Platform("HERIKKS", MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(3), 4)
                 {
-                    Owner = MockNationSetup().Object.Get(1),
-                    OwnerId = MockNationSetup().Object.Get(1).Id,
+                    Owner = MockNationSetup().Object.Get(1), 
+                    OwnerId = MockNationSetup().Object.Get(1).Id, 
                     Role = MockRoleSetup().Object.Get(37)
-                },
-                new Platform("TMRC", UnitOfWorkMocker.MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(1),5)
+                }, 
+                new Platform("TMRC", MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(1), 5)
                 {
-                    Owner = MockNationSetup().Object.Get(1),
-                    OwnerId = MockNationSetup().Object.Get(1).Id,
-                    Role = MockRoleSetup().Object.Get(95),
-                },
-                new Platform("PEACE EAGLE", UnitOfWorkMocker.MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(1),6)
+                    Owner = MockNationSetup().Object.Get(1), 
+                    OwnerId = MockNationSetup().Object.Get(1).Id, 
+                    Role = MockRoleSetup().Object.Get(95), 
+                }, 
+                new Platform("PEACE EAGLE", MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(1), 6)
                 {
-                    Owner = MockNationSetup().Object.Get(1),
-                    OwnerId = MockNationSetup().Object.Get(1).Id,
-                    Role = MockRoleSetup().Object.Get(46),
+                    Owner = MockNationSetup().Object.Get(1), 
+                    OwnerId = MockNationSetup().Object.Get(1).Id, 
+                    Role = MockRoleSetup().Object.Get(46), 
                 }
             };
 
@@ -404,9 +400,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             var services = new List<Service>
             {
-                new Service("AIR FORCE",1),
-                new Service("NAVY",2),
-                new Service("ARMY",3)
+                new Service("AIR FORCE", 1), 
+                new Service("NAVY", 2), 
+                new Service("ARMY", 3)
             };
 
             var mockService = new Mock<GenericRepository<Service>>();
@@ -423,11 +419,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             var roles = new List<PlatformRole>
             {
-                new PlatformRole("AIR DEFENCE AND CONTROL", 34),
-                new PlatformRole("AIR DEFENSE EW C2", 37),
-                new PlatformRole("AIRBORNE EW & C3", 46),
-                new PlatformRole("C2& AIR DEFENCE", 91),
-                new PlatformRole("C3", 95),
+                new PlatformRole("AIR DEFENCE AND CONTROL", 34), 
+                new PlatformRole("AIR DEFENSE EW C2", 37), 
+                new PlatformRole("AIRBORNE EW & C3", 46), 
+                new PlatformRole("C2& AIR DEFENCE", 91), 
+                new PlatformRole("C3", 95), 
                 new PlatformRole("EW / DATA FORWARDING", 114)
             };
 
@@ -443,89 +439,117 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return mockRoleSetup;
         }
 
-
-
         public static IEnumerable<DataLinkImplementationDetail> MockPlatformDataPrioritySetup()
         {
-
             var priorityOne = new DataLinkImplementationPriority("Primary", 1);
             var priorityTwo = new DataLinkImplementationPriority("Secondary", 2);
             var priorityThree = new DataLinkImplementationPriority("Tertiary", 3);
 
-
-
-
             List<DataLinkImplementationDetail> platformDataLinks = new List<DataLinkImplementationDetail>
             {
-                new DataLinkImplementationDetail(MockPlatformSetup().Object.Get(1),MockDataLinkSetup().Object.Get(1), priorityTwo, 18)
+                new DataLinkImplementationDetail(
+                    MockPlatformSetup().Object.Get(1), 
+                    MockDataLinkSetup().Object.Get(1), 
+                    priorityTwo, 
+                    18)
                 {
-                    StartDate =DateTime.Parse("2015-01-01 00:00:00.000") ,
-                    EndDate=DateTime.Parse("2029-01-01 00:00:00.000"),
-                    Status = DataLinkImplementationStatus.Yellow,
-
-                },
-                new DataLinkImplementationDetail(MockPlatformSetup().Object.Get(1),MockDataLinkSetup().Object.Get(1), priorityOne, 20)
-                {                
-                    StartDate=DateTime.Parse("2010-01-01 00:00:00.000"),
-                    EndDate = DateTime.Parse("2014-01-01 00:00:00.000"),
-                    Status = DataLinkImplementationStatus.Yellow,
-
-                },
-                new DataLinkImplementationDetail(MockPlatformSetup().Object.Get(2),MockDataLinkSetup().Object.Get(1), priorityThree, 26)
+                    StartDate = DateTime.Parse("2015-01-01 00:00:00.000"), 
+                    EndDate = DateTime.Parse("2029-01-01 00:00:00.000"), 
+                    Status = DataLinkImplementationStatus.Yellow, 
+                }, 
+                new DataLinkImplementationDetail(
+                    MockPlatformSetup().Object.Get(1), 
+                    MockDataLinkSetup().Object.Get(1), 
+                    priorityOne, 
+                    20)
                 {
-                    StartDate=DateTime.Parse("2013-01-01 00:00:00.000"),
-                    EndDate =DateTime.Parse("2029-01-01 00:00:00.000") ,
-                    Status =DataLinkImplementationStatus.Yellow ,
-                },
-                new DataLinkImplementationDetail(MockPlatformSetup().Object.Get(3), MockDataLinkSetup().Object.Get(1), priorityThree, 28)
-                {                    
-                    StartDate=DateTime.Parse("2015-01-01 00:00:00.000"),
-                    EndDate = DateTime.Parse("2099-01-01 00:00:00.000"),
-                    Status = DataLinkImplementationStatus.Yellow,
-                },
-                new DataLinkImplementationDetail(MockPlatformSetup().Object.Get(4), MockDataLinkSetup().Object.Get(1), priorityThree, 32)
+                    StartDate = DateTime.Parse("2010-01-01 00:00:00.000"), 
+                    EndDate = DateTime.Parse("2014-01-01 00:00:00.000"), 
+                    Status = DataLinkImplementationStatus.Yellow, 
+                }, 
+                new DataLinkImplementationDetail(
+                    MockPlatformSetup().Object.Get(2), 
+                    MockDataLinkSetup().Object.Get(1), 
+                    priorityThree, 
+                    26)
                 {
-                    StartDate=DateTime.Parse("2016-01-01 00:00:00.000"),
-                    EndDate = DateTime.Parse("2099-01-01 00:00:00.000"),
-                    Status = DataLinkImplementationStatus.Yellow,
-                },
-                new DataLinkImplementationDetail(MockPlatformSetup().Object.Get(3), MockDataLinkSetup().Object.Get(1), priorityTwo, 50)
-                {                
-                    StartDate=DateTime.Parse("2013-01-01 00:00:00.000"),
-                    EndDate =DateTime.Parse("2014-01-01 00:00:00.000") ,
-                    Status =  DataLinkImplementationStatus.Yellow,
-                },
-                new DataLinkImplementationDetail(MockPlatformSetup().Object.Get(5), MockDataLinkSetup().Object.Get(1), priorityTwo, 51)
-                {                 
-                    StartDate=DateTime.Parse("2016-01-01 00:00:00.000"),
-                    EndDate = DateTime.Parse("2099-01-01 00:00:00.000"),
-                    Status = DataLinkImplementationStatus.Yellow,
-                },
-                new DataLinkImplementationDetail(MockPlatformSetup().Object.Get(4), MockDataLinkSetup().Object.Get(1), priorityTwo, 59)
-                {                    
-                    StartDate=DateTime.Parse("2012-01-01 00:00:00.000"),
-                    EndDate = DateTime.Parse("2015-01-01 00:00:00.000"),
-                    Status = DataLinkImplementationStatus.Yellow,
-                },
-                new DataLinkImplementationDetail(MockPlatformSetup().Object.Get(3), MockDataLinkSetup().Object.Get(1), priorityOne, 68)
-                {  
-                    StartDate=DateTime.Parse("2010-01-01 00:00:00.000"),
-                    EndDate = DateTime.Parse("2012-01-01 00:00:00.000"),
-                    Status = DataLinkImplementationStatus.Yellow,
-                },
-                new DataLinkImplementationDetail(MockPlatformSetup().Object.Get(6),MockDataLinkSetup().Object.Get(1), priorityOne, 129)
+                    StartDate = DateTime.Parse("2013-01-01 00:00:00.000"), 
+                    EndDate = DateTime.Parse("2029-01-01 00:00:00.000"), 
+                    Status = DataLinkImplementationStatus.Yellow, 
+                }, 
+                new DataLinkImplementationDetail(
+                    MockPlatformSetup().Object.Get(3), 
+                    MockDataLinkSetup().Object.Get(1), 
+                    priorityThree, 
+                    28)
                 {
-                    StartDate=DateTime.Parse("2010-01-01 00:00:00.000"),
-                    EndDate =  DateTime.Parse("2011-01-01 00:00:00.000"),
-                    Status = DataLinkImplementationStatus.Yellow,
+                    StartDate = DateTime.Parse("2015-01-01 00:00:00.000"), 
+                    EndDate = DateTime.Parse("2099-01-01 00:00:00.000"), 
+                    Status = DataLinkImplementationStatus.Yellow, 
+                }, 
+                new DataLinkImplementationDetail(
+                    MockPlatformSetup().Object.Get(4), 
+                    MockDataLinkSetup().Object.Get(1), 
+                    priorityThree, 
+                    32)
+                {
+                    StartDate = DateTime.Parse("2016-01-01 00:00:00.000"), 
+                    EndDate = DateTime.Parse("2099-01-01 00:00:00.000"), 
+                    Status = DataLinkImplementationStatus.Yellow, 
+                }, 
+                new DataLinkImplementationDetail(
+                    MockPlatformSetup().Object.Get(3), 
+                    MockDataLinkSetup().Object.Get(1), 
+                    priorityTwo, 
+                    50)
+                {
+                    StartDate = DateTime.Parse("2013-01-01 00:00:00.000"), 
+                    EndDate = DateTime.Parse("2014-01-01 00:00:00.000"), 
+                    Status = DataLinkImplementationStatus.Yellow, 
+                }, 
+                new DataLinkImplementationDetail(
+                    MockPlatformSetup().Object.Get(5), 
+                    MockDataLinkSetup().Object.Get(1), 
+                    priorityTwo, 
+                    51)
+                {
+                    StartDate = DateTime.Parse("2016-01-01 00:00:00.000"), 
+                    EndDate = DateTime.Parse("2099-01-01 00:00:00.000"), 
+                    Status = DataLinkImplementationStatus.Yellow, 
+                }, 
+                new DataLinkImplementationDetail(
+                    MockPlatformSetup().Object.Get(4), 
+                    MockDataLinkSetup().Object.Get(1), 
+                    priorityTwo, 
+                    59)
+                {
+                    StartDate = DateTime.Parse("2012-01-01 00:00:00.000"), 
+                    EndDate = DateTime.Parse("2015-01-01 00:00:00.000"), 
+                    Status = DataLinkImplementationStatus.Yellow, 
+                }, 
+                new DataLinkImplementationDetail(
+                    MockPlatformSetup().Object.Get(3), 
+                    MockDataLinkSetup().Object.Get(1), 
+                    priorityOne, 
+                    68)
+                {
+                    StartDate = DateTime.Parse("2010-01-01 00:00:00.000"), 
+                    EndDate = DateTime.Parse("2012-01-01 00:00:00.000"), 
+                    Status = DataLinkImplementationStatus.Yellow, 
+                }, 
+                new DataLinkImplementationDetail(
+                    MockPlatformSetup().Object.Get(6), 
+                    MockDataLinkSetup().Object.Get(1), 
+                    priorityOne, 
+                    129)
+                {
+                    StartDate = DateTime.Parse("2010-01-01 00:00:00.000"), 
+                    EndDate = DateTime.Parse("2011-01-01 00:00:00.000"), 
+                    Status = DataLinkImplementationStatus.Yellow, 
                 }
             };
 
-
-
             return platformDataLinks;
         }
-
     }
 }
-

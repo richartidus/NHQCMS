@@ -1,10 +1,8 @@
-@using Nato.Cms.App.Web.NTDLIP.Models
-@model PlatformDetailsViewModel
+@model Nato.Cms.App.Web.NTDLIP.Models.PlatformDetailsViewModel
 <h1>Add New Platform</h1>
-@using (Html.BeginForm("New", "Platform", FormMethod.Post, new {@id="AddPlatformForm", @class = "form-horizontal"}))
+@using (Html.BeginForm("New", "Platform", FormMethod.Post, new { @id = "AddPlatformForm", @class = "form-horizontal" }))
 {
-    
-        <div class="modal-header" style="margin-bottom: 15px;">
+    <div class="modal-header" style="margin-bottom: 15px;">
         <h4>Platform Details</h4>
     </div>
     @Html.AntiForgeryToken()
@@ -23,11 +21,11 @@
                 @Html.LabelFor(m => m.Nation, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
                     @Html.HiddenFor(m => m.NationID)
-                    @Html.TextBoxFor(m => m.Nation, new { @class = "form-control", id = "Nation", @readonly ="readonly" })
+                    @Html.TextBoxFor(m => m.Nation, new { @class = "form-control", id = "Nation", @readonly = "readonly" })
                 </div>
             </div>
         </div>
-        </div>
+    </div>
     <div class="row">
         <div class="col-md-6">
             <div class="form-group">
@@ -55,7 +53,7 @@
                 </div>
             </div>
         </div>
-        </div>
+    </div>
     <div class="row">
         <div class="col-md-6">
             <div class="form-group">
@@ -88,14 +86,14 @@
         <h4>Link Details</h4>
     </div>
     <div id="dataLinks">
-        @{Html.RenderPartial("~/NTDLIP/Views/Platform/_DataLinks.cshtml", Model);}
+        @{ Html.RenderPartial("~/NTDLIP/Views/Platform/_DataLinks.cshtml", Model); }
     </div>
     <div class="modal-header" style="margin-bottom: 15px;">
         <h4>Submit</h4>
     </div>
     <div class="row">
         <div class="col-md-7">
-            <input type="submit" class="btn btn-primary" value="Save Platform" />
+            <input type="submit" class="btn btn-primary" value="Save Platform"/>
         </div>
     </div>
 }
@@ -108,34 +106,34 @@
     }
 
     function AssignEventHandlers() {
-        $("#addDataLink").click(function () {
+        $("#addDataLink").click(function() {
             if (($("#availablePriorities").val() != "") && ($("#availableDataLinks").val() != "") == true) {
                 $.ajax({
                     url: '@Url.Action("AddLink", "Platform")',
                     datatype: 'json',
                     type: "POST",
                     data: $("#AddPlatformForm").serialize(),
-                    success: function (postdata) {
+                    success: function(postdata) {
                         $("#dataLinks").html(postdata);
                         AssignEventHandlers();
                     },
-                    error: function () { alert("Failed!") }
+                    error: function() { alert("Failed!") }
                 });
             }
         })
 
-        $("#removeDataLink").click(function () {
+        $("#removeDataLink").click(function() {
             var dataLinkRef = $("#DataLinks option:selected").val();
             $.ajax({
                 url: '@Url.Action("DeleteLink", "Platform")',
                 datatype: 'json',
                 type: "POST",
                 data: $("#AddPlatformForm").serialize() + '&dataLinkToRemove=' + dataLinkRef,
-                success: function (postdata) {
+                success: function(postdata) {
                     $("#dataLinks").html(postdata);
                     AssignEventHandlers();
                 },
-                error: function () { alert("Failed!") }
+                error: function() { alert("Failed!") }
             });
         });
     }

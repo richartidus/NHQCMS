@@ -17,13 +17,16 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <param name="account">The account to check.</param>
         /// <param name="permission">The permission to check the account has.</param>
         /// <returns>True if permission is assigned to account, false otherwise.</returns>
-        public static bool AccountPermissionExists(this GenericRepository<AccountPermission> accountPermissionRepository,
-            Account account, Permission permission)
+        public static bool AccountPermissionExists(
+            this GenericRepository<AccountPermission> accountPermissionRepository, 
+            Account account, 
+            Permission permission)
         {
             return accountPermissionRepository
-                .Get(accountPermission =>
-                    accountPermission.Account.Id == account.Id &&
-                    accountPermission.Permission == permission)
+                .Get(
+                    accountPermission =>
+                        accountPermission.Account.Id == account.Id &&
+                        accountPermission.Permission == permission)
                 .Any();
         }
     }

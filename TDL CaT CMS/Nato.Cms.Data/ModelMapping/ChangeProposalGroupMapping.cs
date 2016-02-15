@@ -1,14 +1,9 @@
-using System;
-using System.Collections.Generic;
 using System.Data.Entity.ModelConfiguration;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class ChangeProposalGroupMapping : EntityTypeConfiguration<ChangeProposalGroupBase>
+    internal class ChangeProposalGroupMapping : EntityTypeConfiguration<ChangeProposalGroupBase>
     {
         public ChangeProposalGroupMapping()
         {
@@ -19,12 +14,10 @@ namespace Nato.Cms.Data.ModelMapping
             HasRequired(g => g.Group);
 
             HasMany(g => g.ChangeProposals)
-                .WithOptional(cp=>cp.ChangeProposalGroup);
+                .WithOptional(cp => cp.ChangeProposalGroup);
 
             HasMany(g => g.CommentSheets)
                 .WithOptional();
-
-
         }
     }
 }

@@ -11,6 +11,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// Exception thrown when metadata sync fails.
         /// </summary>
         /// <param name="innerException">Exception containing reason sync failed.</param>
-        public MetadataSyncException(Exception innerException) : base(innerException.Message, innerException) { }
+        public MetadataSyncException(Exception innerException)
+            : base(innerException.Message, innerException)
+        {
+        }
     }
 }

@@ -6,23 +6,25 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters
 {
-    class StandardAgendaMeetingActionWriter : IMeetingActionWriter
+    internal class StandardAgendaMeetingActionWriter : IMeetingActionWriter
     {
-
         public List<Paragraph> WriteParagraph(AgendaAction meetingAction)
         {
             List<Paragraph> meetingActionParagraphs = new List<Paragraph>();
 
             Paragraph meetingActionParagraph = default(Paragraph);
 
-
             if (meetingAction.ItemWasAddedAtMeeting(meetingAction.Agenda_Item.Section_Header.Meeting.Id))
             {
-                meetingActionParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(meetingAction.Description, AgendaDocumentStyleInformation.NewAgendaItemStyleId);
+                meetingActionParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(
+                    meetingAction.Description, 
+                    AgendaDocumentStyleInformation.NewAgendaItemStyleId);
             }
             else
             {
-                meetingActionParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(meetingAction.Description, AgendaDocumentStyleInformation.ExistingAgendaItemStyleId);                
+                meetingActionParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(
+                    meetingAction.Description, 
+                    AgendaDocumentStyleInformation.ExistingAgendaItemStyleId);
             }
 
             meetingActionParagraphs.Add(meetingActionParagraph);

@@ -13,17 +13,20 @@ namespace Nato.Cms.Models.Domain.Exceptions
         {
         }
 
-        public NoCurrentMeetingException(string message) : base(message)
+        public NoCurrentMeetingException(string message)
+            : base(message)
         {
         }
 
-        public NoCurrentMeetingException(string message, Exception inner) : base(message, inner)
+        public NoCurrentMeetingException(string message, Exception inner)
+            : base(message, inner)
         {
         }
 
         protected NoCurrentMeetingException(
-            SerializationInfo info,
-            StreamingContext context) : base(info, context)
+            SerializationInfo info, 
+            StreamingContext context)
+            : base(info, context)
         {
         }
     }

@@ -33,7 +33,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         protected abstract void AddAdditionalConcretePropertiesToViewModel();
 
-
         /// <summary>
         /// Adds AC322 view model specific data to the view model
         /// </summary>
@@ -47,6 +46,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 m_imsViewModel.EndOfCommentOrSilence =
                     m_imsDocument.EndOfCommentOrSilence.Value.ToString("dd MMM yyyy hh:mm");
             }
+
             m_imsViewModel.ActionSheetRequired = m_imsDocument.ActionSheetRequired;
             m_imsViewModel.FrenchTranslationRequired = m_imsDocument.FrenchTranslationRequired;
             m_imsViewModel.Remarks = m_imsDocument.Remarks;

@@ -1,9 +1,4 @@
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -16,37 +11,36 @@ namespace Nato.Cms.Models.Domain
         /// Document is a draft and is only visible to the Nation/entity that submitted it
         /// </summary>
         [Display(Name = "Draft")]
-        Draft = 0,
+        Draft = 0, 
 
         /// <summary>
         /// document is pending acceptance by the HoD
         /// </summary>
         [Display(Name = "Approval Pending")]
-        ApprovalPending = 1,
+        ApprovalPending = 1, 
 
         /// <summary>
         /// The document has been accepted and is visible to the community
         /// </summary>
         [Display(Name = "Approved")]
-        Approved = 2,
+        Approved = 2, 
 
         /// <summary>
         /// The document has been withdrawn from the community
         /// </summary>
         [Display(Name = "Withdrawn")]
-        Withdrawn = 3,
+        Withdrawn = 3, 
 
         /// <summary>
         /// The document is under collaboration with other members of the community.
         /// </summary>
         [Display(Name = "Under Collaboration")]
-        UnderCollaboration = 4,
+        UnderCollaboration = 4, 
 
         /// <summary>
         /// The document is under review by the DGWM Workflow
         /// </summary>
         [Display(Name = "Under Review")]
         UnderReview = 5
-
     }
 }

@@ -1,7 +1,4 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -10,6 +7,14 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class MeetingIndexViewModel
     {
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        public MeetingIndexViewModel()
+        {
+            Meetings = new List<MeetingViewModel>();
+        }
+
         /// <summary>
         /// Id of the group the meetings are for
         /// </summary>
@@ -24,14 +29,5 @@ namespace Nato.Cms.App.Web.Models
         /// Meetings for the group
         /// </summary>
         public IEnumerable<MeetingViewModel> Meetings { get; set; }
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        public MeetingIndexViewModel()
-        {
-            Meetings = new List<MeetingViewModel>();
-        }
-
     }
 }

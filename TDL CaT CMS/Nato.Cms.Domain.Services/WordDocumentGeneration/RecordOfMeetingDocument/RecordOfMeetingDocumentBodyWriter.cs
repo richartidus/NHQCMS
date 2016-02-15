@@ -1,13 +1,12 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
 using Nato.Cms.Models.Domain;
-using System;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument
 {
@@ -16,12 +15,18 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
     /// </summary>
     public class RecordOfMeetingDocumentBodyWriter
     {
-        private readonly IROMSectionHeaderWriter m_sectionHeaderWriter;
-        private readonly IROMAgendaItemWriter m_agendaItemWriter;
-        private readonly IROMReferenceWriter m_referenceWriter;
         private readonly IROMActionWriter m_actionWriter;
-        private readonly IROMMeetingActionItemWriter m_meetingActionItemWriter;
+
+        private readonly IROMAgendaItemWriter m_agendaItemWriter;
+
         private readonly Meeting m_meeting;
+
+        private readonly IROMMeetingActionItemWriter m_meetingActionItemWriter;
+
+        private readonly IROMReferenceWriter m_referenceWriter;
+
+        private readonly IROMSectionHeaderWriter m_sectionHeaderWriter;
+
         private readonly UnitOfWork m_unitOfWork;
 
         /// <summary>
@@ -29,15 +34,17 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// </summary>
         private WordprocessingDocumentFacade m_wordDocument;
 
-        public RecordOfMeetingDocumentBodyWriter(RecordOfMeetingDocumentBodyWriterSetUpParameters setUpParameters, UnitOfWork unitOfWork)
+        public RecordOfMeetingDocumentBodyWriter(
+            RecordOfMeetingDocumentBodyWriterSetUpParameters setUpParameters, 
+            UnitOfWork unitOfWork)
         {
-            m_sectionHeaderWriter     = setUpParameters.RecordOfMeetingSectionHeaderWriter;
-            m_agendaItemWriter        = setUpParameters.RecordOfMeetingAgendaItemWriter;
-            m_referenceWriter         = setUpParameters.RecordOfMeetingReferenceWriter;
-            m_actionWriter            = setUpParameters.RecordOfMeetingActionWriter;
+            m_sectionHeaderWriter = setUpParameters.RecordOfMeetingSectionHeaderWriter;
+            m_agendaItemWriter = setUpParameters.RecordOfMeetingAgendaItemWriter;
+            m_referenceWriter = setUpParameters.RecordOfMeetingReferenceWriter;
+            m_actionWriter = setUpParameters.RecordOfMeetingActionWriter;
             m_meetingActionItemWriter = setUpParameters.RecordOfMeetingMeetingActionItemWriter;
-            m_meeting                 = setUpParameters.Meeting;
-            m_unitOfWork              = unitOfWork;
+            m_meeting = setUpParameters.Meeting;
+            m_unitOfWork = unitOfWork;
         }
 
         /// <summary>
@@ -57,7 +64,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             }
 
             m_wordDocument.SetDocumentPageProperties();
-            m_wordDocument.SetDocumentPageMargins(Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)), Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)));
+            m_wordDocument.SetDocumentPageMargins(
+                Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)), 
+                Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)));
         }
 
         /// <summary>
@@ -92,14 +101,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             }
 
             // Order References, Actions and Meeting Action Items before writing
-
             if (agendaItem.ReportReferences.Any())
             {
                 var actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("References:");
                 m_wordDocument.AppendParagraph(actionHeadingParagraph);
                 WriteReferences(agendaItem);
             }
-
 
             var meetingActionItems =
                 m_unitOfWork.GetRepository<MeetingActionItem>().Get(m => m.ReportAgendaItem.Id == agendaItem.Id);

@@ -16,21 +16,24 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         private readonly IPermissionChecker m_permissionChecker;
 
         /// <summary>
-        /// Repository for database interaction
-        /// </summary>
-        private readonly UnitOfWork m_unitOfWork;
-
-        /// <summary>
         /// The user to check the permissions of.
         /// </summary>
         private readonly SystemUser m_systemUser;
+
+        /// <summary>
+        /// Repository for database interaction
+        /// </summary>
+        private readonly UnitOfWork m_unitOfWork;
 
         /// <summary>
         /// Creates a new factory to get document permission services for a document.
         /// </summary>
         /// <param name="permissionChecker">The permission checker the services will use.</param>
         /// <param name="systemUser">The user to check the permissions against.</param>
-        public DocumentPermissionServiceFactory(UnitOfWork unitOfWork,IPermissionChecker permissionChecker, SystemUser systemUser)
+        public DocumentPermissionServiceFactory(
+            UnitOfWork unitOfWork, 
+            IPermissionChecker permissionChecker, 
+            SystemUser systemUser)
         {
             m_permissionChecker = permissionChecker;
             m_systemUser = systemUser;
@@ -48,16 +51,23 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
 
             if (document is CapabilityTeamDocument)
             {
-                documentPermissionService = new CapabilityTeamDocumentPermissionService(m_permissionChecker, m_systemUser);
+                documentPermissionService = new CapabilityTeamDocumentPermissionService(
+                    m_permissionChecker, 
+                    m_systemUser);
             }
             else if (document is ImsDocument)
             {
-                documentPermissionService = new ImsDocumentPermissionService(m_unitOfWork,m_permissionChecker, m_systemUser);
+                documentPermissionService = new ImsDocumentPermissionService(
+                    m_unitOfWork, 
+                    m_permissionChecker, 
+                    m_systemUser);
             }
             else
             {
                 throw new NotImplementedException(
-                    string.Format("Document type '{0}' does not have a permission service implemented.", document.GetType().FullName));
+                    string.Format(
+                        "Document type '{0}' does not have a permission service implemented.", 
+                        document.GetType().FullName));
             }
 
             return documentPermissionService;

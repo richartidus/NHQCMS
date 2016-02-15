@@ -6,12 +6,15 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
     /// <summary>
     /// Gets the group from a report section header.
     /// </summary>
-    class ReportSectionHeaderResolver : BaseGroupResolver
+    internal class ReportSectionHeaderResolver : BaseGroupResolver
     {
         /// <summary>
         /// Creates a resolver that gets a group from a report section header.
         /// </summary>
-        public ReportSectionHeaderResolver(UnitOfWork unitOfWork) : base(unitOfWork) { }
+        public ReportSectionHeaderResolver(UnitOfWork unitOfWork)
+            : base(unitOfWork)
+        {
+        }
 
         /// <summary>
         /// Resolves the group from the passed domain object ID.

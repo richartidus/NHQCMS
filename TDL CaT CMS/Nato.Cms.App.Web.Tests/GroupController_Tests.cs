@@ -1,22 +1,18 @@
-using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.App.Web.Controllers;
-using Moq;
-using System.Web.Mvc;
-using Nato.Cms.App.Web.Models;
 using System.Collections.Generic;
-using System.Linq.Expressions;
-using System.Web.Security;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Data;
+using System.Web.Mvc;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Tests.TestShared;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Data;
+using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.App.Web.Tests.TestShared;
-using Nato.Cms.Domain.Services;
+using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Tests
@@ -40,7 +36,7 @@ namespace Nato.Cms.App.Web.Tests
             Assert.AreEqual("JoinList", result.ViewName);
             Assert.IsInstanceOfType(result.Model, typeof(IEnumerable<JoinGroupListViewModel>));
         }
-        
+
         /// <summary>
         /// Makes sure the Join action returns the correct view and model when a group ID is passed to it.
         /// </summary>
@@ -69,7 +65,7 @@ namespace Nato.Cms.App.Web.Tests
         public void GetJoinView_NonExistentGroup_Test()
         {
             var controller = GetGroupControllerWithNoGroups();
-            
+
             var result = controller.Join(1) as ViewResult;
 
             AssertErrorView("Group Not Found", "The requested group could not be found.", result);
@@ -98,7 +94,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var viewModel = new RequestAccountViewModel
             {
-                GroupId = 1,
+                GroupId = 1, 
                 UserType = Role.NatoUser
             };
 
@@ -116,7 +112,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var viewModel = new RequestAccountViewModel
             {
-                GroupId = 1,
+                GroupId = 1, 
                 UserType = Role.NatoUser
             };
 
@@ -145,12 +141,19 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockLogger = new Mock<ILogger>();
 
-            var controller = new GroupController(mockLogger.Object, mockRepository.Object, mockMembershipService.Object, mockProfile.Object, mockUrlService.Object, mockMail.Object,mockNotification.Object);
+            var controller = new GroupController(
+                mockLogger.Object, 
+                mockRepository.Object, 
+                mockMembershipService.Object, 
+                mockProfile.Object, 
+                mockUrlService.Object, 
+                mockMail.Object, 
+                mockNotification.Object);
 
             var viewModel = new RequestAccountViewModel
             {
-                GroupId = 1,
-                UserType = Role.NatoUser,
+                GroupId = 1, 
+                UserType = Role.NatoUser, 
                 Reason = "I need access to the group."
             };
 
@@ -181,12 +184,19 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockLogger = new Mock<ILogger>();
 
-            var controller = new GroupController(mockLogger.Object, mockRepository.Object, mockMembershipService.Object, mockProfile.Object, mockUrlService.Object, mockMail.Object,mockNotification.Object);
+            var controller = new GroupController(
+                mockLogger.Object, 
+                mockRepository.Object, 
+                mockMembershipService.Object, 
+                mockProfile.Object, 
+                mockUrlService.Object, 
+                mockMail.Object, 
+                mockNotification.Object);
 
             var viewModel = new RequestAccountViewModel
             {
-                GroupId = 1,
-                UserType = Role.NatoHeadOfDelegation,
+                GroupId = 1, 
+                UserType = Role.NatoHeadOfDelegation, 
                 Reason = "I am a HoD. Let me in."
             };
 
@@ -203,11 +213,12 @@ namespace Nato.Cms.App.Web.Tests
         private Mock<GenericRepository<Account>> GetMockAccountRepoWithAccountAndCallback()
         {
             var mockAccountRepo = new Mock<GenericRepository<Account>> { DefaultValue = DefaultValue.Mock };
-            mockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback((Account account) =>
-            {
-                Assert.AreEqual(UserMocks.GetMockGroup().Id, account.Group.Id);
-                Assert.AreEqual(UserMocks.GetMockUser().Id, account.User.Id);
-            });
+            mockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback(
+                (Account account) =>
+                {
+                    Assert.AreEqual(UserMocks.GetMockGroup().Id, account.Group.Id);
+                    Assert.AreEqual(UserMocks.GetMockUser().Id, account.User.Id);
+                });
 
             return mockAccountRepo;
         }
@@ -254,7 +265,14 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockLogger = new Mock<ILogger>();
 
-            var controller = new GroupController(mockLogger.Object, mockRepository.Object, mockMembershipService.Object, mockProfile.Object, mockUrlService.Object, mockMail.Object,mockNotification.Object);
+            var controller = new GroupController(
+                mockLogger.Object, 
+                mockRepository.Object, 
+                mockMembershipService.Object, 
+                mockProfile.Object, 
+                mockUrlService.Object, 
+                mockMail.Object, 
+                mockNotification.Object);
             return controller;
         }
 
@@ -288,7 +306,14 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockLogger = new Mock<ILogger>();
 
-            var controller = new GroupController(mockLogger.Object, mockRepository.Object, mockMembershipService.Object, mockProfile.Object, mockUrlService.Object, mockMail.Object,mockNotification.Object);
+            var controller = new GroupController(
+                mockLogger.Object, 
+                mockRepository.Object, 
+                mockMembershipService.Object, 
+                mockProfile.Object, 
+                mockUrlService.Object, 
+                mockMail.Object, 
+                mockNotification.Object);
             return controller;
         }
 
@@ -310,10 +335,15 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockLogger = new Mock<ILogger>();
 
-            var controller = new GroupController(mockLogger.Object, mockRepository.Object, mockMembershipService.Object, mockProfile.Object, mockUrlService.Object, mockMail.Object,mockNotification.Object);
+            var controller = new GroupController(
+                mockLogger.Object, 
+                mockRepository.Object, 
+                mockMembershipService.Object, 
+                mockProfile.Object, 
+                mockUrlService.Object, 
+                mockMail.Object, 
+                mockNotification.Object);
             return controller;
         }
-
-        
     }
 }

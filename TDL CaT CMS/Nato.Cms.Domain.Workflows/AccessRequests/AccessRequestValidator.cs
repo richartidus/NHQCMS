@@ -94,9 +94,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="viewModel">The access request to be validated.</param>
         /// <param name="unitOfWork">Unit of work this validator will use to make checks in the database</param>
-        public AccessRequestValidator(IAccessRequest viewModel,UnitOfWork unitOfWork)
+        public AccessRequestValidator(IAccessRequest viewModel, UnitOfWork unitOfWork)
         {
-            m_accessRequest = viewModel;            
+            m_accessRequest = viewModel;
             m_result = new AccessRequestValidationResult();
             m_unitOfWork = unitOfWork;
         }
@@ -123,10 +123,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 var emailToCheck = m_accessRequest.Email.Trim();
                 var userRepository = m_unitOfWork.GetRepository<User>();
-                
+
                 var emailMatches = userRepository.Get(u => u.Email == emailToCheck);
                 if (emailMatches.Any())
-                    m_result.AddFieldError(GetFieldName<IAccessRequest, string>(field => field.Email), ERROR_EMAIL_ALREADY_TAKEN);
+                {
+                    m_result.AddFieldError(
+                        GetFieldName<IAccessRequest, string>(field => field.Email), 
+                        ERROR_EMAIL_ALREADY_TAKEN);
+                }
             }
         }
 
@@ -142,7 +146,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 m_result.AddGlobalError(ERROR_ADDRESS_LINE_REQUIRED);
             }
         }
-        
+
         /// <summary>
         /// Validates organisation fields depending on if NATO was chosen or not.
         /// </summary>
@@ -167,7 +171,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             switch (m_accessRequest.OrganisationId)
             {
                 case null:
-                    m_result.AddFieldError(GetFieldName<IAccessRequest, int?>(field => field.OrganisationId), ERROR_NATOORGANISATION_REQUIRED);
+                    m_result.AddFieldError(
+                        GetFieldName<IAccessRequest, int?>(field => field.OrganisationId), 
+                        ERROR_NATOORGANISATION_REQUIRED);
                     break;
                 case (int)User.NatoOrganisations.NHQC3S:
                     ValidateSupportStaffField();
@@ -185,7 +191,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             if (m_accessRequest.AssociatedBodyId == null)
             {
-                m_result.AddFieldError(GetFieldName<IAccessRequest, int?>(field => field.AssociatedBodyId), ERROR_SUPPORTSTAFF_REQUIRED);
+                m_result.AddFieldError(
+                    GetFieldName<IAccessRequest, int?>(field => field.AssociatedBodyId), 
+                    ERROR_SUPPORTSTAFF_REQUIRED);
             }
         }
 
@@ -201,7 +209,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             if (m_accessRequest.UserType == null)
             {
-                m_result.AddFieldError(GetFieldName<IAccessRequest, Role?>(field => field.UserType), ERROR_USERTYPE_REQUIRED);
+                m_result.AddFieldError(
+                    GetFieldName<IAccessRequest, Role?>(field => field.UserType), 
+                    ERROR_USERTYPE_REQUIRED);
             }
         }
 
@@ -212,7 +222,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             if (string.IsNullOrWhiteSpace(m_accessRequest.Organisation))
             {
-                m_result.AddFieldError(GetFieldName<IAccessRequest, string>(field => field.Organisation), ERROR_ORGANISATION_REQUIRED);
+                m_result.AddFieldError(
+                    GetFieldName<IAccessRequest, string>(field => field.Organisation), 
+                    ERROR_ORGANISATION_REQUIRED);
             }
         }
 
@@ -234,7 +246,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     ValidateSubStatusField();
                     break;
                 default:
-                    m_result.AddFieldError(GetFieldName<IAccessRequest, User.Statuses?>(field => field.Status), ERROR_STATUS_INVALID);
+                    m_result.AddFieldError(
+                        GetFieldName<IAccessRequest, User.Statuses?>(field => field.Status), 
+                        ERROR_STATUS_INVALID);
                     break;
             }
         }
@@ -249,13 +263,16 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 var selectedNationality = m_unitOfWork.GetRepository<Nation>().Get(m_accessRequest.NationId);
                 if (!selectedNationality.Community.IsNatoCommunity)
                 {
-                    m_result.AddFieldError(GetFieldName<IAccessRequest, int>(field => field.NationId),
+                    m_result.AddFieldError(
+                        GetFieldName<IAccessRequest, int>(field => field.NationId), 
                         ERROR_NON_NATO_NATIONALITY);
                 }
             }
             else
             {
-                m_result.AddFieldError(GetFieldName<IAccessRequest, int>(field => field.NationId), ERROR_NON_NATO_NATIONALITY);
+                m_result.AddFieldError(
+                    GetFieldName<IAccessRequest, int>(field => field.NationId), 
+                    ERROR_NON_NATO_NATIONALITY);
             }
         }
 
@@ -273,10 +290,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     ValidateRankField();
                     break;
                 case null:
-                    m_result.AddFieldError(GetFieldName<IAccessRequest, User.SubStatuses?>(field => field.SubStatus), ERROR_SUBSTATUS_REQUIRED);
+                    m_result.AddFieldError(
+                        GetFieldName<IAccessRequest, User.SubStatuses?>(field => field.SubStatus), 
+                        ERROR_SUBSTATUS_REQUIRED);
                     break;
                 default:
-                    m_result.AddFieldError(GetFieldName<IAccessRequest, User.SubStatuses?>(field => field.SubStatus), ERROR_SUBSTATUS_INVALID);
+                    m_result.AddFieldError(
+                        GetFieldName<IAccessRequest, User.SubStatuses?>(field => field.SubStatus), 
+                        ERROR_SUBSTATUS_INVALID);
                     break;
             }
         }
@@ -318,6 +339,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 return me.Member.Name;
             }
+
             return null;
         }
     }

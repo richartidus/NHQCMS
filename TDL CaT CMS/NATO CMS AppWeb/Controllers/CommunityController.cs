@@ -1,12 +1,12 @@
+using System.Linq;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Models.Domain;
-using System.Web.Mvc;
-using System.Linq;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -16,8 +16,14 @@ namespace Nato.Cms.App.Web.Controllers
     [RequireSuperUser]
     public class CommunityController : StandardMvcControllerBase<CommunityViewModel, Community>
     {
-        public CommunityController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService) { }
+        public CommunityController(
+            ILogger logger, 
+            UnitOfWork unitOfWork, 
+            IMembershipService membershipService, 
+            IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+        }
 
         /// <summary>
         /// Default action
@@ -26,14 +32,15 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index()
         {
             var communities = UnitOfWork.GetRepository<Community>().Get()
-                .Select(community => new CommunityViewModel
-                {
-                    Id = community.Id,
-                    Name = community.Name,
-                    Abbreviation = community.Abbreviation
-                })
+                .Select(
+                    community => new CommunityViewModel
+                    {
+                        Id = community.Id, 
+                        Name = community.Name, 
+                        Abbreviation = community.Abbreviation
+                    })
                 .OrderBy(community => community.Name);
-            
+
             return View("Index", communities);
         }
 
@@ -126,8 +133,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new CommunityViewModel
             {
-                Id = entity.Id,
-                Name = entity.Name,
+                Id = entity.Id, 
+                Name = entity.Name, 
                 Abbreviation = entity.Abbreviation
             };
 
@@ -145,14 +152,17 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
 
-            var isNatoCommunity = GetRepository<Community>().Get(community =>
-                community.Id == model.Id &&
-                community.IsNatoCommunity)
+            var isNatoCommunity = GetRepository<Community>().Get(
+                community =>
+                    community.Id == model.Id &&
+                    community.IsNatoCommunity)
                 .Any();
-            
+
             if (isNatoCommunity)
             {
-                ModelState.AddModelError(string.Empty, "This community is required by the system and cannot be deleted.");
+                ModelState.AddModelError(
+                    string.Empty, 
+                    "This community is required by the system and cannot be deleted.");
                 result = View("Delete", model);
             }
             else

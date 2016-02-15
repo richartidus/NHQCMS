@@ -1,12 +1,8 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
-    public class PaperDocumentViewModelBuilder:DocumentViewModelBuilderBase
+    public class PaperDocumentViewModelBuilder : DocumentViewModelBuilderBase
     {
         public override string ViewName
         {

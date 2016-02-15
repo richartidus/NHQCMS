@@ -1,6 +1,3 @@
-using System.Collections.Generic;
-using Moq;
-
 namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
     /// <summary>
@@ -14,7 +11,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// <returns>Valid nation.</returns>
         public static Nation GetValidNation()
         {
-            var nation = new Nation("United Kingdom",1);
+            var nation = new Nation("United Kingdom", 1);
             return nation;
         }
     }

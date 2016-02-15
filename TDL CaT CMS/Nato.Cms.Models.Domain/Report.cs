@@ -1,7 +1,5 @@
-using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -10,13 +8,18 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class Report : DataStoreEntityBase
     {
-        protected Report() { }
+        protected Report()
+        {
+        }
 
         /// <summary>
         /// Used for creating a Report object.
         /// </summary>
         /// <param name="Id"></param>
-        public Report(int Id = default(int)) : base(Id) { }
+        public Report(int Id = default(int))
+            : base(Id)
+        {
+        }
 
         /// <summary>
         /// The FK relating to a Meeting.
@@ -34,7 +37,5 @@ namespace Nato.Cms.Models.Domain
         /// <see cref="GetSectionHeaderBasedOnMeeting"/> method.
         /// </summary>
         public virtual ICollection<ReportSectionHeader> ReportSectionHeaders { get; set; }
-
-
     }
 }

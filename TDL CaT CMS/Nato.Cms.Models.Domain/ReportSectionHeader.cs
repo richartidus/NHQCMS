@@ -1,7 +1,7 @@
 using System;
-using System.Linq;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -10,24 +10,29 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class ReportSectionHeader : DataStoreEntityBase
     {
-        protected ReportSectionHeader() { }
+        /// <summary>
+        /// Member variable for <see cref="Name"/>
+        /// </summary>
+        private string m_Name = string.Empty;
+
+        protected ReportSectionHeader()
+        {
+        }
 
         /// <summary>
         /// Overloaded when we want to update an existing entity in the database.
         /// </summary>
         /// <param name="Id">The Id of the entity that we want to update within the database.</param>
-        public ReportSectionHeader (int Id = default(int)) : base(Id) { }
+        public ReportSectionHeader(int Id = default(int))
+            : base(Id)
+        {
+        }
 
         /// <summary>
         /// This indicates that the item in question is not to be carried into the next Meeting Agenda, though
         /// the item will still appear on the view in the Report (but shown as striked through).
         /// </summary>
         public bool IsDeleted { get; set; }
-
-        /// <summary>
-        /// Member variable for <see cref="Name"/>
-        /// </summary>
-        private string m_Name = string.Empty;
 
         /// <summary>
         /// The name of the Section Header(s) as visible in the drop down menu on the view.
@@ -41,6 +46,7 @@ namespace Nato.Cms.Models.Domain
             {
                 return m_Name;             // Fetch the private member and return it.
             }
+
             set
             {
                 // Make sure that we are actually being passed a value.
@@ -48,11 +54,13 @@ namespace Nato.Cms.Models.Domain
                 {
                     throw new ArgumentNullException("Name");
                 }
+
                 // Check If the string is being accessed without first being set.
                 if (string.IsNullOrWhiteSpace(value))
                 {
                     throw new ArgumentException("Name");
                 }
+
                 // Get rid of the white space from the start and end of the input data.
                 value = value.Trim();
                 if (value.Count() > 256)
@@ -60,7 +68,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentOutOfRangeException("Name");
                 }
 
-                m_Name = value;            // If all is good, return the value.
+                m_Name = value; // If all is good, return the value.
             }
         }
 
@@ -97,7 +105,5 @@ namespace Nato.Cms.Models.Domain
         /// A Section Header can have many Agenda Items.
         /// </summary>
         public virtual ICollection<ReportAgendaItem> ReportAgendaItems { get; set; }
-
-
     }
 }

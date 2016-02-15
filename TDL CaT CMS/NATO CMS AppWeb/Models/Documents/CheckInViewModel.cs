@@ -12,6 +12,22 @@ namespace Nato.Cms.App.Web.Models.Documents
     public class CheckInViewModel
     {
         /// <summary>
+        /// Paramaterless constructor used by MVC model binding.
+        /// </summary>
+        public CheckInViewModel()
+        {
+        }
+
+        /// <summary>
+        /// Creates a new check in model for the passed document.
+        /// </summary>
+        /// <param name="documentCheckingInTo">The document being checked in to.</param>
+        public CheckInViewModel(Document documentCheckingInTo)
+        {
+            PopulateInformationProperties(documentCheckingInTo);
+        }
+
+        /// <summary>
         /// Database ID of the document that the check in is for.
         /// </summary>
         [Required]
@@ -39,20 +55,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         [DisplayName("Check In Message")]
         [MaxLength(SharePointValidation.CHECK_IN_MAX_LENGTH, ErrorMessage = "{0} cannot exceed {1} characters.")]
         public string CheckInMessage { get; set; }
-
-        /// <summary>
-        /// Paramaterless constructor used by MVC model binding.
-        /// </summary>
-        public CheckInViewModel() { }
-
-        /// <summary>
-        /// Creates a new check in model for the passed document.
-        /// </summary>
-        /// <param name="documentCheckingInTo">The document being checked in to.</param>
-        public CheckInViewModel(Document documentCheckingInTo)
-        {
-            PopulateInformationProperties(documentCheckingInTo);
-        }
 
         /// <summary>
         /// Populates properties which used for displaying information in views.

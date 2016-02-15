@@ -1,10 +1,7 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
@@ -14,7 +11,6 @@ namespace Nato.Cms.Models.Domain.Tests
     [TestClass]
     public class MeetingDateValidator_Tests
     {
-
         /// <summary>
         /// Set of existing meetings to be used by most tests
         /// </summary>
@@ -34,15 +30,51 @@ namespace Nato.Cms.Models.Domain.Tests
             TdlCaT = new CapabilityTeam("TDL CaT");
             var meetings = new List<Meeting>()
             {
-                new Meeting(9,DateTime.ParseExact("16/06/2014","dd/MM/yyyy",null),DateTime.ParseExact("19/06/2014","dd/MM/yyyy",null),TdlCaT),
-                new Meeting(8,DateTime.ParseExact("17/03/2014","dd/MM/yyyy",null),DateTime.ParseExact("20/03/2014","dd/MM/yyyy",null),TdlCaT),
-                new Meeting(7,DateTime.ParseExact("28/10/2013","dd/MM/yyyy",null),DateTime.ParseExact("31/10/2013","dd/MM/yyyy",null),TdlCaT),
-                new Meeting(6,DateTime.ParseExact("03/06/2013","dd/MM/yyyy",null),DateTime.ParseExact("07/06/2013","dd/MM/yyyy",null),TdlCaT),
-                new Meeting(5,DateTime.ParseExact("18/02/2013","dd/MM/yyyy",null),DateTime.ParseExact("21/02/2013","dd/MM/yyyy",null),TdlCaT),
-                new Meeting(4,DateTime.ParseExact("05/11/2012","dd/MM/yyyy",null),DateTime.ParseExact("09/11/2012","dd/MM/yyyy",null),TdlCaT),
-                new Meeting(3,DateTime.ParseExact("11/06/2012","dd/MM/yyyy",null),DateTime.ParseExact("15/06/2012","dd/MM/yyyy",null),TdlCaT),
-                new Meeting(2,DateTime.ParseExact("06/02/2012","dd/MM/yyyy",null),DateTime.ParseExact("09/02/2012","dd/MM/yyyy",null),TdlCaT),
-                new Meeting(1,DateTime.ParseExact("17/10/2011","dd/MM/yyyy",null),DateTime.ParseExact("20/10/2011","dd/MM/yyyy",null),TdlCaT)
+                new Meeting(
+                    9, 
+                    DateTime.ParseExact("16/06/2014", "dd/MM/yyyy", null), 
+                    DateTime.ParseExact("19/06/2014", "dd/MM/yyyy", null), 
+                    TdlCaT), 
+                new Meeting(
+                    8, 
+                    DateTime.ParseExact("17/03/2014", "dd/MM/yyyy", null), 
+                    DateTime.ParseExact("20/03/2014", "dd/MM/yyyy", null), 
+                    TdlCaT), 
+                new Meeting(
+                    7, 
+                    DateTime.ParseExact("28/10/2013", "dd/MM/yyyy", null), 
+                    DateTime.ParseExact("31/10/2013", "dd/MM/yyyy", null), 
+                    TdlCaT), 
+                new Meeting(
+                    6, 
+                    DateTime.ParseExact("03/06/2013", "dd/MM/yyyy", null), 
+                    DateTime.ParseExact("07/06/2013", "dd/MM/yyyy", null), 
+                    TdlCaT), 
+                new Meeting(
+                    5, 
+                    DateTime.ParseExact("18/02/2013", "dd/MM/yyyy", null), 
+                    DateTime.ParseExact("21/02/2013", "dd/MM/yyyy", null), 
+                    TdlCaT), 
+                new Meeting(
+                    4, 
+                    DateTime.ParseExact("05/11/2012", "dd/MM/yyyy", null), 
+                    DateTime.ParseExact("09/11/2012", "dd/MM/yyyy", null), 
+                    TdlCaT), 
+                new Meeting(
+                    3, 
+                    DateTime.ParseExact("11/06/2012", "dd/MM/yyyy", null), 
+                    DateTime.ParseExact("15/06/2012", "dd/MM/yyyy", null), 
+                    TdlCaT), 
+                new Meeting(
+                    2, 
+                    DateTime.ParseExact("06/02/2012", "dd/MM/yyyy", null), 
+                    DateTime.ParseExact("09/02/2012", "dd/MM/yyyy", null), 
+                    TdlCaT), 
+                new Meeting(
+                    1, 
+                    DateTime.ParseExact("17/10/2011", "dd/MM/yyyy", null), 
+                    DateTime.ParseExact("20/10/2011", "dd/MM/yyyy", null), 
+                    TdlCaT)
             };
 
             ExistingMeetings = meetings;
@@ -60,7 +92,6 @@ namespace Nato.Cms.Models.Domain.Tests
             var end = DateTime.Now.Date.AddDays(5);
 
             AssertMeetingCreatedSuccessfully_TestHelper(number, start, end, existingMeetings);
-
         }
 
         /// <summary>
@@ -89,22 +120,21 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var existingMeetings = ExistingMeetings;
 
-            //Create an open period by creating two meetings that are before and after today and add to the list
+            // Create an open period by creating two meetings that are before and after today and add to the list
             var lastMeetingStart = DateTime.Now.Date.Subtract(new TimeSpan(25, 0, 0, 0));
             var lastMeetingFinish = DateTime.Now.Date.Subtract(new TimeSpan(20, 0, 0, 0));
-            var lastMeeting = new Meeting(10, lastMeetingStart, lastMeetingFinish, this.TdlCaT);
+            var lastMeeting = new Meeting(10, lastMeetingStart, lastMeetingFinish, TdlCaT);
             existingMeetings.Add(lastMeeting);
 
             var nextMeetingStart = DateTime.Now.Date.Add(new TimeSpan(20, 0, 0, 0));
             var nextMeetingFinish = DateTime.Now.Date.Add(new TimeSpan(25, 0, 0, 0));
-            var nextMeeting = new Meeting(11, nextMeetingStart, nextMeetingFinish, this.TdlCaT);
+            var nextMeeting = new Meeting(11, nextMeetingStart, nextMeetingFinish, TdlCaT);
             existingMeetings.Add(nextMeeting);
 
             var newMeetingStart = DateTime.Now.Add(new TimeSpan(23, 0, 0, 0));
             var newMeetingFinish = DateTime.Now.Date.Add(new TimeSpan(28, 0, 0, 0));
 
-            AssertMeetingCreateFails_TestHelper(this.TdlCaT, existingMeetings, newMeetingStart, newMeetingFinish);
-
+            AssertMeetingCreateFails_TestHelper(TdlCaT, existingMeetings, newMeetingStart, newMeetingFinish);
         }
 
         /// <summary>
@@ -115,21 +145,21 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var existingMeetings = ExistingMeetings;
 
-            //Create an open period by creating two meetings that are before and after today and add to the list
+            // Create an open period by creating two meetings that are before and after today and add to the list
             var lastMeetingStart = DateTime.Now.Date.Subtract(new TimeSpan(25, 0, 0, 0));
             var lastMeetingFinish = DateTime.Now.Date.Subtract(new TimeSpan(23, 0, 0, 0));
-            var lastMeeting = new Meeting(10, lastMeetingStart, lastMeetingFinish, this.TdlCaT);
+            var lastMeeting = new Meeting(10, lastMeetingStart, lastMeetingFinish, TdlCaT);
             existingMeetings.Add(lastMeeting);
 
             var nextMeetingStart = DateTime.Now.Date.Add(new TimeSpan(20, 0, 0, 0));
             var nextMeetingFinish = DateTime.Now.Date.Add(new TimeSpan(25, 0, 0, 0));
-            var nextMeeting = new Meeting(11, nextMeetingStart, nextMeetingFinish, this.TdlCaT);
+            var nextMeeting = new Meeting(11, nextMeetingStart, nextMeetingFinish, TdlCaT);
             existingMeetings.Add(nextMeeting);
 
             var newMeetingStart = DateTime.Now.Date.Subtract(new TimeSpan(28, 0, 0, 0));
             var newMeetingFinish = DateTime.Now.Date.Subtract(new TimeSpan(23, 0, 0, 0));
 
-            AssertMeetingCreateFails_TestHelper(this.TdlCaT, existingMeetings, newMeetingStart, newMeetingFinish);
+            AssertMeetingCreateFails_TestHelper(TdlCaT, existingMeetings, newMeetingStart, newMeetingFinish);
         }
 
         /// <summary>
@@ -138,9 +168,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void EnsureNewMeetingStartDateClashWithExistingMeetingFails_Test()
         {
-
-            AssertMeetingCreateFails_TestHelper(this.TdlCaT, ExistingMeetings, "19/06/2014", "24/06/2014");
-
+            AssertMeetingCreateFails_TestHelper(TdlCaT, ExistingMeetings, "19/06/2014", "24/06/2014");
         }
 
         /// <summary>
@@ -149,8 +177,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void EnsureNewMeetingEndDateClashWithExistingMeetingFails_Test()
         {
-
-            AssertMeetingCreateFails_TestHelper(this.TdlCaT, ExistingMeetings, "15/06/2014", "19/06/2014");
+            AssertMeetingCreateFails_TestHelper(TdlCaT, ExistingMeetings, "15/06/2014", "19/06/2014");
         }
 
         /// <summary>
@@ -167,7 +194,6 @@ namespace Nato.Cms.Models.Domain.Tests
 
                 meetingToChange.Location = "Cardiff";
                 validator.Validate(meetingToChange);
-
             }
             else
             {
@@ -190,7 +216,6 @@ namespace Nato.Cms.Models.Domain.Tests
                 meetingToChange.ChangesDates(meetingToChange.Start, meetingToChange.End.AddDays(1));
 
                 validator.Validate(meetingToChange);
-
             }
             else
             {
@@ -210,7 +235,6 @@ namespace Nato.Cms.Models.Domain.Tests
             {
                 var validator = new MeetingDateValidator(ExistingMeetings);
 
-
                 meetingToChange.ChangesDates(new DateTime(2012, 02, 01), new DateTime(2012, 02, 06));
 
                 try
@@ -220,9 +244,8 @@ namespace Nato.Cms.Models.Domain.Tests
                 }
                 catch (ArgumentException)
                 {
-                    //pass!!
+                    // pass!!
                 }
-
             }
             else
             {
@@ -238,29 +261,26 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var existingMeetings = ExistingMeetings;
 
-            //Create an open period by creating two meetings that are before and after today and add to the list
+            // Create an open period by creating two meetings that are before and after today and add to the list
             var lastMeetingStart = DateTime.Now.Date.Subtract(new TimeSpan(25, 0, 0, 0));
             var lastMeetingFinish = DateTime.Now.Date.Subtract(new TimeSpan(20, 0, 0, 0));
-            var lastMeeting = new Meeting(10, lastMeetingStart, lastMeetingFinish, this.TdlCaT);
+            var lastMeeting = new Meeting(10, lastMeetingStart, lastMeetingFinish, TdlCaT);
             existingMeetings.Add(lastMeeting);
 
             var nextMeetingStart = DateTime.Now.Date.Add(new TimeSpan(20, 0, 0, 0));
             var nextMeetingFinish = DateTime.Now.Date.Add(new TimeSpan(25, 0, 0, 0));
-            var nextMeeting = new Meeting(11, nextMeetingStart, nextMeetingFinish, this.TdlCaT);
+            var nextMeeting = new Meeting(11, nextMeetingStart, nextMeetingFinish, TdlCaT);
             existingMeetings.Add(nextMeeting);
-
 
             var futureMeetingStart = DateTime.Now.Date.Add(new TimeSpan(100, 0, 0, 0));
             var futureMeetingFinish = DateTime.Now.Date.Add(new TimeSpan(105, 0, 0, 0));
-            var futureMeeting = new Meeting(12, futureMeetingStart, futureMeetingFinish, this.TdlCaT);
+            var futureMeeting = new Meeting(12, futureMeetingStart, futureMeetingFinish, TdlCaT);
             existingMeetings.Add(futureMeeting);
 
             var validator = new MeetingDateValidator(existingMeetings);
 
             nextMeeting.ChangesDates(nextMeeting.Start.AddDays(2), nextMeeting.End);
             validator.Validate(nextMeeting);
-
-
         }
 
         /// <summary>
@@ -271,27 +291,25 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var existingMeetings = ExistingMeetings;
 
-            //Create an open period by creating two meetings that are before and after today and add to the list
+            // Create an open period by creating two meetings that are before and after today and add to the list
             var lastMeetingStart = DateTime.Now.Date.Subtract(new TimeSpan(25, 0, 0, 0));
             var lastMeetingFinish = DateTime.Now.Date.Subtract(new TimeSpan(20, 0, 0, 0));
-            var lastMeeting = new Meeting(10, lastMeetingStart, lastMeetingFinish, this.TdlCaT);
+            var lastMeeting = new Meeting(10, lastMeetingStart, lastMeetingFinish, TdlCaT);
             existingMeetings.Add(lastMeeting);
 
             var nextMeetingStart = DateTime.Now.Date.Add(new TimeSpan(20, 0, 0, 0));
             var nextMeetingFinish = DateTime.Now.Date.Add(new TimeSpan(25, 0, 0, 0));
-            var nextMeeting = new Meeting(11, nextMeetingStart, nextMeetingFinish, this.TdlCaT);
+            var nextMeeting = new Meeting(11, nextMeetingStart, nextMeetingFinish, TdlCaT);
             existingMeetings.Add(nextMeeting);
-
 
             var futureMeetingStart = DateTime.Now.Date.Add(new TimeSpan(100, 0, 0, 0));
             var futureMeetingFinish = DateTime.Now.Date.Add(new TimeSpan(105, 0, 0, 0));
-            var futureMeeting = new Meeting(12, futureMeetingStart, futureMeetingFinish, this.TdlCaT);
+            var futureMeeting = new Meeting(12, futureMeetingStart, futureMeetingFinish, TdlCaT);
             existingMeetings.Add(futureMeeting);
 
             var validator = new MeetingDateValidator(existingMeetings);
 
-
-            nextMeeting.ChangesDates(nextMeeting.End.AddDays(-5),futureMeeting.End.AddDays(-2));
+            nextMeeting.ChangesDates(nextMeeting.End.AddDays(-5), futureMeeting.End.AddDays(-2));
 
             try
             {
@@ -300,7 +318,7 @@ namespace Nato.Cms.Models.Domain.Tests
             }
             catch (ArgumentException)
             {
-                //pass
+                // pass
             }
         }
 
@@ -316,7 +334,7 @@ namespace Nato.Cms.Models.Domain.Tests
             {
                 var newMeetingStart = innerMeeting.Start.AddDays(-2);
                 var newMeetingEnd = innerMeeting.End.AddDays(2);
-                var newMeeting = new Meeting(4, newMeetingStart, newMeetingEnd, this.TdlCaT);
+                var newMeeting = new Meeting(4, newMeetingStart, newMeetingEnd, TdlCaT);
 
                 var validator = new MeetingDateValidator(ExistingMeetings);
 
@@ -327,17 +345,14 @@ namespace Nato.Cms.Models.Domain.Tests
                 }
                 catch (ArgumentException)
                 {
-                    //pass
+                    // pass
                 }
-
             }
             else
             {
                 Assert.Inconclusive("No inner meeting found to carry out test");
             }
-
         }
-
 
         /// <summary>
         /// Helper method that asserts the creation of the meeting fails
@@ -346,7 +361,11 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <param name="existingMeetings">Meetings that already exist</param>
         /// <param name="newMeetingStart">New meeting start</param>
         /// <param name="newMeetingFinish">New meeting end</param>
-        private static void AssertMeetingCreateFails_TestHelper(CapabilityTeam group, List<Meeting> existingMeetings, DateTime newMeetingStart, DateTime newMeetingFinish)
+        private static void AssertMeetingCreateFails_TestHelper(
+            CapabilityTeam group, 
+            List<Meeting> existingMeetings, 
+            DateTime newMeetingStart, 
+            DateTime newMeetingFinish)
         {
             try
             {
@@ -359,7 +378,7 @@ namespace Nato.Cms.Models.Domain.Tests
             }
             catch (ArgumentException)
             {
-                //pass
+                // pass
             }
         }
 
@@ -382,7 +401,11 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <param name="endDate">the end date</param>
         /// <param name="group">Group that new meeting will belong to</param>
         /// <param name="existingMeetings">Set of existing meetings to use</param>
-        private void AssertMeetingCreatedSuccessfully_TestHelper(int meetingNumber, string startDate, string endDate, IEnumerable<Meeting> existingMeetings)
+        private void AssertMeetingCreatedSuccessfully_TestHelper(
+            int meetingNumber, 
+            string startDate, 
+            string endDate, 
+            IEnumerable<Meeting> existingMeetings)
         {
             var start = DateTime.ParseExact(startDate, "dd/MM/yyyy", null);
             var end = DateTime.ParseExact(endDate, "dd/MM/yyyy", null);
@@ -397,16 +420,20 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <param name="startDate"></param>
         /// <param name="endDate"></param>
         /// <param name="existingMeetings"></param>
-        private void AssertMeetingCreatedSuccessfully_TestHelper(int meetingNumber, DateTime startDate, DateTime endDate, IEnumerable<Meeting> existingMeetings)
+        private void AssertMeetingCreatedSuccessfully_TestHelper(
+            int meetingNumber, 
+            DateTime startDate, 
+            DateTime endDate, 
+            IEnumerable<Meeting> existingMeetings)
         {
             var validator = new MeetingDateValidator(existingMeetings);
-            var meeting = new Meeting(meetingNumber, startDate, endDate, this.TdlCaT);
+            var meeting = new Meeting(meetingNumber, startDate, endDate, TdlCaT);
             validator.Validate(meeting);
 
             Assert.AreEqual(meetingNumber, meeting.Number);
             Assert.AreEqual(startDate, meeting.Start);
             Assert.AreEqual(endDate, meeting.End);
-            Assert.AreEqual(this.TdlCaT, meeting.Group);
+            Assert.AreEqual(TdlCaT, meeting.Group);
         }
 
         /// <summary>
@@ -416,13 +443,15 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <param name="existingMeetings">Meetings that already exist</param>
         /// <param name="newMeetingStart">New meeting start</param>
         /// <param name="newMeetingFinish">New meeting end</param>
-        private static void AssertMeetingCreateFails_TestHelper(CapabilityTeam group, List<Meeting> existingMeetings, string newMeetingStart, string newMeetingFinish)
+        private static void AssertMeetingCreateFails_TestHelper(
+            CapabilityTeam group, 
+            List<Meeting> existingMeetings, 
+            string newMeetingStart, 
+            string newMeetingFinish)
         {
             var start = DateTime.ParseExact(newMeetingStart, "dd/MM/yyyy", null);
             var end = DateTime.ParseExact(newMeetingFinish, "dd/MM/yyyy", null);
             AssertMeetingCreateFails_TestHelper(group, existingMeetings, start, end);
         }
-
-
     }
 }

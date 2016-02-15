@@ -1,8 +1,4 @@
 using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 
 namespace Nato.Cms.App.Web.Models.Converters
 {
@@ -11,7 +7,6 @@ namespace Nato.Cms.App.Web.Models.Converters
     /// </summary>
     public class ConfigurationItemEditionModelConverter
     {
-
         /// <summary>
         /// Converts from domain model to view model
         /// </summary>
@@ -21,12 +16,11 @@ namespace Nato.Cms.App.Web.Models.Converters
         {
             var viewModel = new ConfigurationItemEditionViewModel()
             {
-                Id = edition.Id,
-                Name = edition.Name,
+                Id = edition.Id, 
+                Name = edition.Name, 
                 ConfigurationItemId = edition.ConfigurationItem.Id
             };
             return viewModel;
         }
-
     }
 }

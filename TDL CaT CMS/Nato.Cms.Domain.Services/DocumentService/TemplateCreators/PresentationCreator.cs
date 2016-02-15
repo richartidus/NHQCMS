@@ -7,10 +7,10 @@ using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Presentation;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Domain.Services.GroupLogoService;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Shape = DocumentFormat.OpenXml.Presentation.Shape;
 using Text = DocumentFormat.OpenXml.Drawing.Text;
 using User = Nato.Cms.Models.Domain.User;
@@ -20,7 +20,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
     /// <summary>
     /// Creates an OpenXML presentation from a template.
     /// </summary>
-    class PresentationCreator : TemplateCreatorBase
+    internal class PresentationCreator : TemplateCreatorBase
     {
         /// <summary>
         /// Font size to use for second-level text.
@@ -33,9 +33,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         private const int TERTIARY_FONT_SIZE = 1100;
 
         /// <summary>
-        /// The unpublished revision the template will be created for.
+        /// The user creating the presentation template.
         /// </summary>
-        private readonly Revision m_unpublishedRevision;
+        private readonly User m_creatingUser;
 
         /// <summary>
         /// Service to use when working with group logos.
@@ -43,9 +43,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         private readonly IGroupLogoService m_groupLogoService;
 
         /// <summary>
-        /// The user creating the presentation template.
+        /// The unpublished revision the template will be created for.
         /// </summary>
-        private readonly User m_creatingUser;
+        private readonly Revision m_unpublishedRevision;
 
         /// <summary>
         /// Creates a new Presentation creator for a presentation document.
@@ -54,7 +54,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <param name="revision">The revision to create a template for.</param>
         /// <param name="groupLogoService">Service to use when accessing group logos.</param>
         /// <param name="creatingUser">User creating the template.</param>
-        public PresentationCreator(ClientContext sharePointContext, Revision revision, IGroupLogoService groupLogoService, User creatingUser)
+        public PresentationCreator(
+            ClientContext sharePointContext, 
+            Revision revision, 
+            IGroupLogoService groupLogoService, 
+            User creatingUser)
             : base(sharePointContext, PresentationContentType.CONTENT_TYPE_ID)
         {
             m_unpublishedRevision = revision;
@@ -129,7 +133,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             const string TITLE_SHAPE_NAME = "Document Title";
             const string CONTACT_DETAILS_SHAPE_NAME = "Contact Details";
 
-            //Placeholder already has a paragraph; adding title as a run to it.
+            // Placeholder already has a paragraph; adding title as a run to it.
             var titleRun = new Run(new Text(m_unpublishedRevision.Document.Title));
             conclusionSlide.GetShapeByName(TITLE_SHAPE_NAME)
                 .Descendants<Paragraph>().Single().InsertAt(titleRun, 0);
@@ -173,9 +177,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
                 elementList.AddRange(GetRunWithFollowingBreak(m_creatingUser.NsnDsn, TERTIARY_FONT_SIZE));
             }
 
-            elementList.Add(new Run(
-                new RunProperties { FontSize = TERTIARY_FONT_SIZE }, new Text(m_creatingUser.Email))
-            );
+            elementList.Add(
+                new Run(
+                    new RunProperties { FontSize = TERTIARY_FONT_SIZE }, 
+                    new Text(m_creatingUser.Email))
+                );
 
             return elementList;
         }
@@ -187,7 +193,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         private Run GetAuthorsEntityRun()
         {
             return new Run(
-                new RunProperties{ FontSize = SECONDARY_FONT_SIZE },
+                new RunProperties { FontSize = SECONDARY_FONT_SIZE }, 
                 new Text(GetAuthorsFormattedEntity()));
         }
 
@@ -197,8 +203,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <returns>The group the presentation is submitted to along with the authors entity.</returns>
         private string GetAuthorsFormattedEntity()
         {
-            return string.Format("{0} / {1}",
-                m_unpublishedRevision.Document.SubmittedTo().Name,
+            return string.Format(
+                "{0} / {1}", 
+                m_unpublishedRevision.Document.SubmittedTo().Name, 
                 m_creatingUser.GetParticipatingEntity().Name);
         }
 
@@ -217,9 +224,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <returns>Authors name in format "TITLE (NATIONALITY) FIRST LAST".</returns>
         private string GetsAuthorsFormattedName()
         {
-            return string.Format("{0} ({1}) {2} {3}",
-                m_creatingUser.NatoRankTitle.Name, m_creatingUser.Nationality.Abbreviation,
-                m_creatingUser.FirstName, m_creatingUser.LastName);
+            return string.Format(
+                "{0} ({1}) {2} {3}", 
+                m_creatingUser.NatoRankTitle.Name, 
+                m_creatingUser.Nationality.Abbreviation, 
+                m_creatingUser.FirstName, 
+                m_creatingUser.LastName);
         }
 
         /// <summary>
@@ -264,7 +274,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <param name="slideMaster">The slide master to populate.</param>
         private void PopulateSlideMaster(SlideMaster slideMaster)
         {
-            //The names of the shapes that contains placeholders to update.
+            // The names of the shapes that contains placeholders to update.
             const string DOCUMENT_NUMBER_SHAPE_NAME = "Document Number";
             const string CLASSIFICATION_RELEASABILITY_SHAPE_NAME = "Classification / Releasability";
             const string DOCUMENT_DATE_SHAPE_NAME = "Document Date";
@@ -289,7 +299,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <param name="slideMaster">The master slide to update the logo of.</param>
         private void PopulateGroupLogo(SlideMaster slideMaster)
         {
-            //The name of the shape that contains the Group Logo.
+            // The name of the shape that contains the Group Logo.
             const string GROUP_LOGO_SHAPE_NAME = "Group Logo";
 
             var groupSubmittedTo = m_unpublishedRevision.Document.SubmittedTo();

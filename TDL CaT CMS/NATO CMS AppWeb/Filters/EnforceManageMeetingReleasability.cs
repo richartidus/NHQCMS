@@ -1,3 +1,6 @@
+using System;
+using System.Linq;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
@@ -5,19 +8,11 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Ninject;
-using System;
-using System.Linq;
-using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Filters
 {
     public class EnforceManageMeetingReleasability : AuthorizeAttribute
     {
-        /// <summary>
-        /// The Meeting Id, used to get the Releasability for a meeting.
-        /// </summary>
-        string MeetingId { get; set; }
-
         /// <summary>
         /// In order to check the Releasability for a component relating to the Meeting Management, the Meeting is required.
         /// </summary>
@@ -30,6 +25,11 @@ namespace Nato.Cms.App.Web.Filters
 
             MeetingId = meetingId;
         }
+
+        /// <summary>
+        /// The Meeting Id, used to get the Releasability for a meeting.
+        /// </summary>
+        private string MeetingId { get; set; }
 
         /// <summary>
         /// If the Agenda had a releasability, and the user is not in that releasability, then the method sets the 
@@ -60,23 +60,29 @@ namespace Nato.Cms.App.Web.Filters
             {
                 foreach (var ar in agendaReleasability)
                 {
-                    var releasability = repository.GetRepository<Releasability>().Get().FirstOrDefault(r => r.Id == ar.Releasability.Id);
+                    var releasability =
+                        repository.GetRepository<Releasability>().Get().FirstOrDefault(r => r.Id == ar.Releasability.Id);
                     CheckUserIsInReleasability(filterContext, user, releasability);
-                };
+                }
+
+                ;
             }
         }
 
         /// <summary>
         /// Checks that the requested document is accessible to a given user.
         /// </summary>
-        private void CheckUserIsInReleasability(AuthorizationContext filterContext, SystemUser user, Releasability releasability)
+        private void CheckUserIsInReleasability(
+            AuthorizationContext filterContext, 
+            SystemUser user, 
+            Releasability releasability)
         {
             if (!user.Nationality.IsInReleasability(releasability))
             {
                 var errorAlert = new ErrorAlertView
                 {
-                    Title = "You do not have permission to access this document.",
-                    Message = "You cannot access this document.",
+                    Title = "You do not have permission to access this document.", 
+                    Message = "You cannot access this document.", 
                     Description = "Access has been restricted based on your account information."
                 };
                 filterContext.Result = errorAlert.ErrorViewResult;

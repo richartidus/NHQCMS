@@ -1,4 +1,3 @@
-using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Data.Migrations.Operation;
 
@@ -21,8 +20,6 @@ namespace Nato.Cms.Data.Tests
             string supplied = "table", expected = "[table]";
 
             Assert.AreEqual(expected, tableName.BracketName(supplied));
-
-
         }
 
         /// <summary>
@@ -50,6 +47,5 @@ namespace Nato.Cms.Data.Tests
 
             Assert.AreEqual(expected, tableName.BracketName(supplied));
         }
-
     }
 }

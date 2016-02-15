@@ -1,5 +1,5 @@
-using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.MySubmissions
 {

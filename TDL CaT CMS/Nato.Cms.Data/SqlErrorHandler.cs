@@ -1,11 +1,6 @@
-using System;
-using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Data.Entity.Infrastructure;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Data
 {
@@ -17,11 +12,13 @@ namespace Nato.Cms.Data
         /// <summary>
         /// Used for errors that are not handled by our code.
         /// </summary>
-        Unknown = 0,
+        Unknown = 0, 
+
         /// <summary>
         /// Cannot insert duplicate key row in object with unique index.
         /// </summary>
-        UniqueIndexViolation = 2601,
+        UniqueIndexViolation = 2601, 
+
         /// <summary>
         /// Violation of constraint. Cannot insert duplicate key in object.
         /// </summary>

@@ -1,9 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
@@ -20,7 +14,7 @@ namespace Nato.Cms.Models.Domain
         /// Whether the current entity has been archived (soft deleted)
         /// </summary>
         bool Archived { get; set; }
-                
+
         /// <summary>
         /// Whether the object was retrieved from the datastore
         /// </summary>

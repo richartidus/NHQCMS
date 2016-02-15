@@ -1,11 +1,9 @@
+using System.Collections.Generic;
+using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.Common.Logging;
-using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
-using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Tests.Filters
 {
@@ -34,7 +32,8 @@ namespace Nato.Cms.App.Web.Tests.Filters
             var passedLogEntry = default(LogEntry);
 
             var mockLogger = new Mock<ILogger>();
-            mockLogger.Setup(logger => logger.Log(It.IsAny<LogEntry>())).Callback<LogEntry>(passedParam => passedLogEntry = passedParam);
+            mockLogger.Setup(logger => logger.Log(It.IsAny<LogEntry>()))
+                .Callback<LogEntry>(passedParam => passedLogEntry = passedParam);
             var mockContext = GetMockedContext<ActionExecutingContext>();
             var logFilter = new GlobalActionLogFilterAttribute(mockLogger.Object);
 
@@ -52,7 +51,8 @@ namespace Nato.Cms.App.Web.Tests.Filters
             var passedLogEntry = default(LogEntry);
 
             var mockLogger = new Mock<ILogger>();
-            mockLogger.Setup(logger => logger.Log(It.IsAny<LogEntry>())).Callback<LogEntry>(passedParam => passedLogEntry = passedParam);
+            mockLogger.Setup(logger => logger.Log(It.IsAny<LogEntry>()))
+                .Callback<LogEntry>(passedParam => passedLogEntry = passedParam);
             var mockContext = GetMockedContext<ActionExecutedContext>();
             var logFilter = new GlobalActionLogFilterAttribute(mockLogger.Object);
 
@@ -70,7 +70,8 @@ namespace Nato.Cms.App.Web.Tests.Filters
             var passedLogEntry = default(LogEntry);
 
             var mockLogger = new Mock<ILogger>();
-            mockLogger.Setup(logger => logger.Log(It.IsAny<LogEntry>())).Callback<LogEntry>(passedParam => passedLogEntry = passedParam);
+            mockLogger.Setup(logger => logger.Log(It.IsAny<LogEntry>()))
+                .Callback<LogEntry>(passedParam => passedLogEntry = passedParam);
             var mockContext = GetMockedContext<ResultExecutingContext>();
             var logFilter = new GlobalActionLogFilterAttribute(mockLogger.Object);
 
@@ -88,7 +89,8 @@ namespace Nato.Cms.App.Web.Tests.Filters
             var passedLogEntry = default(LogEntry);
 
             var mockLogger = new Mock<ILogger>();
-            mockLogger.Setup(logger => logger.Log(It.IsAny<LogEntry>())).Callback<LogEntry>(passedParam => passedLogEntry = passedParam);
+            mockLogger.Setup(logger => logger.Log(It.IsAny<LogEntry>()))
+                .Callback<LogEntry>(passedParam => passedLogEntry = passedParam);
             var mockContext = GetMockedContext<ResultExecutedContext>();
             var logFilter = new GlobalActionLogFilterAttribute(mockLogger.Object);
 

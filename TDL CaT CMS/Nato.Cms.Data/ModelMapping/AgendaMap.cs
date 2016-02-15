@@ -3,14 +3,13 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class AgendaMap : EntityTypeConfiguration<Agenda>
+    internal class AgendaMap : EntityTypeConfiguration<Agenda>
     {
         public AgendaMap()
         {
             ToTable("Agenda");
             HasKey(fr => fr.Id);
             Ignore(a => a.SectionHeaders);
-
         }
     }
 }

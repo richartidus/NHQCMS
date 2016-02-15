@@ -5,6 +5,5 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 {
     public interface IROMAgendaItemWriter : INatoReportContentWriter<ReportAgendaItem>
     {
-         
     }
 }

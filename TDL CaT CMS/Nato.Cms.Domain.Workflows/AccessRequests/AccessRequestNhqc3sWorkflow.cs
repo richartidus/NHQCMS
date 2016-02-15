@@ -22,9 +22,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="urlService">Service for working with URLs.</param>
         /// <param name="mailHandler">Handler to use to send email.</param>
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
-        public AccessRequestNhqc3sWorkflow(UnitOfWork unitOfWork, IUrlService urlService, IMailHandler mailHandler,
+        public AccessRequestNhqc3sWorkflow(
+            UnitOfWork unitOfWork, 
+            IUrlService urlService, 
+            IMailHandler mailHandler, 
             Account account = null)
-            : base(unitOfWork, urlService, mailHandler, account) { }
+            : base(unitOfWork, urlService, mailHandler, account)
+        {
+        }
 
         /// <summary>
         /// Stores an access request to a support staff group in the system.
@@ -62,10 +67,17 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             foreach (var user in usersToNotify)
             {
                 var notificationService = new NotificationService(UnitOfWork, MailHandler, UrlService);
-                notificationService.SendNotification(user, Account.Group, Notification.Categories.Action,
-                    String.Format("A new access request to the support staff group {0} has been submitted by {1} {2}.",
-                        Account.Group.SupportStaff.Name, User.FirstName, User.LastName),
-                    "User", "Pending");
+                notificationService.SendNotification(
+                    user, 
+                    Account.Group, 
+                    Notification.Categories.Action, 
+                    string.Format(
+                        "A new access request to the support staff group {0} has been submitted by {1} {2}.", 
+                        Account.Group.SupportStaff.Name, 
+                        User.FirstName, 
+                        User.LastName), 
+                    "User", 
+                    "Pending");
             }
         }
 
@@ -75,9 +87,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>List of accounts with a super user.</returns>
         private IEnumerable<Account> GetActiveSuperUserAccounts()
         {
-            var accounts = UnitOfWork.GetRepository<Account>().Get(account =>
-                account.User.SuperUser
-                && account.Status == Account.AccountStatus.Activated);
+            var accounts = UnitOfWork.GetRepository<Account>().Get(
+                account =>
+                    account.User.SuperUser
+                    && account.Status == Account.AccountStatus.Activated);
 
             return accounts;
         }
@@ -91,11 +104,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var group = GetGroupForSupportStaff(supportStaff);
 
-            var accounts = UnitOfWork.GetRepository<Account>().Get(account =>
-                account.Group.Id == group.Id
-                && account.User.AssociatedBody.Id == supportStaff.Id
-                && account.Role == Role.GroupManager
-                && account.Status == Account.AccountStatus.Activated);
+            var accounts = UnitOfWork.GetRepository<Account>().Get(
+                account =>
+                    account.Group.Id == group.Id
+                    && account.User.AssociatedBody.Id == supportStaff.Id
+                    && account.Role == Role.GroupManager
+                    && account.Status == Account.AccountStatus.Activated);
 
             return accounts;
         }
@@ -186,18 +200,19 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="supportStaffGroupAccounts"></param>
         private void CreateAccountsForOtherGroupsManagedBySupportStaff(List<Account> supportStaffGroupAccounts)
         {
-            var groupsManagedBySupportStaff = UnitOfWork.GetRepository<Group>().Get(g => g.SupportStaff.Id == Account.Group.SupportStaff.Id).ToList();
+            var groupsManagedBySupportStaff =
+                UnitOfWork.GetRepository<Group>().Get(g => g.SupportStaff.Id == Account.Group.SupportStaff.Id).ToList();
             groupsManagedBySupportStaff.Remove(Account.Group);
 
             foreach (var group in groupsManagedBySupportStaff)
             {
                 var account = new Account
                 {
-                    User = User,
-                    Group = group,
-                    Role = Role.GroupManager,
-                    Status = Account.AccountStatus.AwaitingSupportStaffActivation,
-                    RecieveEmailNotifications = true,
+                    User = User, 
+                    Group = group, 
+                    Role = Role.GroupManager, 
+                    Status = Account.AccountStatus.AwaitingSupportStaffActivation, 
+                    RecieveEmailNotifications = true, 
                     Approved = true
                 };
                 supportStaffGroupAccounts.Add(account);
@@ -207,12 +222,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Checks if the passed user can activate the request.
         /// </summary>
-        /// <param name="invoker">The user performing the action.</param>
-        /// <returns>True if user can perform action, false otherwise.</returns>
+        /// <param name="invoker">
+        /// The user performing the action.
+        /// </param>
         private void CheckInvokerCanPerformAction(User invoker)
         {
             var hasValidRole = false;
-            var supportStaffUsers = GetSupportStaffAccounts(Account.Group.SupportStaff).Select(account => account.User).ToList();
+            var supportStaffUsers =
+                GetSupportStaffAccounts(Account.Group.SupportStaff).Select(account => account.User).ToList();
 
             if (!supportStaffUsers.Any())
             {

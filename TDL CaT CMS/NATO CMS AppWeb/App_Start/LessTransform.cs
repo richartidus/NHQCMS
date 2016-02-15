@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.Optimization;
 
 namespace Nato.Cms.App.Web.App_Start
@@ -9,7 +5,7 @@ namespace Nato.Cms.App.Web.App_Start
     /// <summary>
     /// Transforms less files
     /// </summary>
-    public class LessTransform:IBundleTransform
+    public class LessTransform : IBundleTransform
     {
         public void Process(BundleContext context, BundleResponse response)
         {

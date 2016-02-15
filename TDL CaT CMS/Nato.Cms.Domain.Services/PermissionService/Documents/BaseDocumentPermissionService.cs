@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using Nato.Cms.Common.Helpers;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
@@ -23,11 +22,6 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         private readonly IPermissionChecker m_permissionChecker;
 
         /// <summary>
-        /// The user the permission checks are for.
-        /// </summary>
-        protected SystemUser User { get; private set; }
-
-        /// <summary>
         /// Creates a new base document permission service for the passed user.
         /// </summary>
         /// <param name="permissionChecker">The permission checker service to use for checking permissions.</param>
@@ -39,11 +33,9 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         }
 
         /// <summary>
-        /// Gets the users account for the document.
+        /// The user the permission checks are for.
         /// </summary>
-        /// <param name="document">The document to get the group account of.</param>
-        /// <returns>Group account for the user this service is for and for the group the document is for.</returns>
-        protected abstract Account GetUserGroupAccountForDocument(Document document);
+        protected SystemUser User { get; private set; }
 
         /// <summary>
         /// Checks if the user the service is for has the passed permission on a document.
@@ -51,7 +43,9 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <param name="document">The document to check the permission for.</param>
         /// <param name="permissionToCheck">The document property containing the required permission.</param>
         /// <returns>True if the user has the permission, false otherwise.</returns>
-        public bool HasDocumentPermissionFromProperty(Document document, Expression<Func<Document, Permission>> permissionToCheck)
+        public bool HasDocumentPermissionFromProperty(
+            Document document, 
+            Expression<Func<Document, Permission>> permissionToCheck)
         {
             var requiredPermission = permissionToCheck.Compile()(document);
             return HasDocumentPermission(document, requiredPermission);
@@ -66,7 +60,8 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         public bool HasDocumentPermission(Document document, Permission requiredPermission)
         {
             return m_permissionChecker.HasPermission(
-                GetUserGroupAccountForDocument(document), requiredPermission);
+                GetUserGroupAccountForDocument(document), 
+                requiredPermission);
         }
 
         /// <summary>
@@ -74,14 +69,20 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// </summary>
         /// <param name="document">The document the user is attempting to view.</param>
         /// <param name="permissionToCheck">The document property containing the required permission.</param>
-        public void RequiresDocumentPermissionFromProperty(Document document, Expression<Func<Document, Permission>> permissionToCheck)
+        public void RequiresDocumentPermissionFromProperty(
+            Document document, 
+            Expression<Func<Document, Permission>> permissionToCheck)
         {
             var requiredPermission = permissionToCheck.Compile()(document);
             if (!HasDocumentPermission(document, requiredPermission))
             {
-                throw new MissingPermissionException(string.Format(
-                    "User ID '{0}' does not have the permission '{1}' for document '{2}' ({3}).",
-                    User.CmsUser.Id, EnumHelper.GetValueDisplayName<Permission>(requiredPermission), document.Id, document.Type.Name));
+                throw new MissingPermissionException(
+                    string.Format(
+                        "User ID '{0}' does not have the permission '{1}' for document '{2}' ({3}).", 
+                        User.CmsUser.Id, 
+                        EnumHelper.GetValueDisplayName<Permission>(requiredPermission), 
+                        document.Id, 
+                        document.Type.Name));
             }
         }
 
@@ -94,9 +95,13 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         {
             if (!HasDocumentPermission(document, requiredPermission))
             {
-                throw new MissingPermissionException(string.Format(
-                    "User ID '{0}' does not have the permission '{1}' for document '{2}' ({3}).",
-                    User.CmsUser.Id, EnumHelper.GetValueDisplayName<Permission>(requiredPermission), document.Id, document.Type.Name));
+                throw new MissingPermissionException(
+                    string.Format(
+                        "User ID '{0}' does not have the permission '{1}' for document '{2}' ({3}).", 
+                        User.CmsUser.Id, 
+                        EnumHelper.GetValueDisplayName<Permission>(requiredPermission), 
+                        document.Id, 
+                        document.Type.Name));
             }
         }
 
@@ -113,11 +118,76 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         {
             if (!CanViewDocumentMetadata(documentBeingViewed))
             {
-                throw new MissingPermissionException(string.Format(
-                    "User ID '{0}' does not have the correct permission or participating entity to view metadata for document '{1}' ({2}).",
-                    User.CmsUser.Id, documentBeingViewed.Id, documentBeingViewed.Type.Name));
+                throw new MissingPermissionException(
+                    string.Format(
+                        "User ID '{0}' does not have the correct permission or participating entity to view metadata for document '{1}' ({2}).", 
+                        User.CmsUser.Id, 
+                        documentBeingViewed.Id, 
+                        documentBeingViewed.Type.Name));
             }
         }
+
+        /// <summary>
+        /// Checks if the user has the correct participating entity and permission to view draft documents.
+        /// </summary>
+        /// <param name="documentWithDraft">The document containing the draft being viewed.</param>
+        /// <returns>True if user the service is for can view drafts, false otherwise.</returns>
+        public bool CanViewDraft(Document documentWithDraft)
+        {
+            var userCanViewDraft = false;
+
+            try
+            {
+                userCanViewDraft = CanViewDraftOfDocument(documentWithDraft);
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                // User doesn't have group account, so permission check failed on group permissions
+            }
+
+            if (UserIsDraftCollaborator(documentWithDraft))
+            {
+                userCanViewDraft = true;
+            }
+
+            return userCanViewDraft;
+        }
+
+        /// <summary>
+        /// Checks if the user has permission to edit a draft document.
+        /// </summary>
+        /// <param name="documentWithDraft">The document containing the draft.</param>
+        /// <returns>True if the user has permission to edit draft documents, false otherwise.</returns>
+        public bool CanEditDraft(Document documentWithDraft)
+        {
+            var userCanEditDraft = false;
+
+            try
+            {
+                userCanEditDraft = CanEditDraftOfDocument(documentWithDraft);
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                // User doesn't have group account, so permission check failed on group permissions
+            }
+
+            if (UserIsDraftCollaborator(documentWithDraft))
+            {
+                userCanEditDraft = GetActiveCollaboratorsForDocument(documentWithDraft).Any(
+                    collaborator =>
+                        collaborator.User.Id == User.CmsUser.Id
+                        && collaborator.CollaborationRight == CollaborationRight.ReadWrite);
+            }
+
+            return userCanEditDraft;
+        }
+
+        /// <summary>
+        /// Gets the users account for the document.
+        /// </summary>
+        /// <param name="document">The document to get the group account of.</param>
+        /// <returns>Group account for the user this service is for and for the group the document is for.</returns>
+        protected abstract Account GetUserGroupAccountForDocument(Document document);
 
         /// <summary>
         /// Checks if a user has the correct permissions and/or participating entity to view a documents metadata.
@@ -132,40 +202,13 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             {
                 canViewDocumentData = true;
             }
-            else if (!documentBeingViewed.OnlyContainsDrafts && HasDocumentPermission(documentBeingViewed, documentBeingViewed.ViewPublishedMetadataPermission))
+            else if (!documentBeingViewed.OnlyContainsDrafts &&
+                     HasDocumentPermission(documentBeingViewed, documentBeingViewed.ViewPublishedMetadataPermission))
             {
                 canViewDocumentData = true;
             }
 
             return canViewDocumentData;
-        }
-
-        /// <summary>
-        /// Checks if the user has the correct participating entity and permission to view draft documents.
-        /// </summary>
-        /// <param name="documentWithDraft">The document containing the draft being viewed.</param>
-        /// <returns>True if user the service is for can view drafts, false otherwise.</returns>
-        public bool CanViewDraft(Document documentWithDraft)
-        {
-            var userCanViewDraft = false;
-
-            try
-            {
-
-                userCanViewDraft = CanViewDraftOfDocument(documentWithDraft);
-
-            }
-            catch (GroupAccountNotFoundException)
-            {
-                // User doesn't have group account, so permission check failed on group permissions
-            }
-
-            if (UserIsDraftCollaborator(documentWithDraft))
-            {
-                userCanViewDraft = true;
-            }
-
-            return userCanViewDraft;
         }
 
         /// <summary>
@@ -203,34 +246,6 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             }
 
             return activeCollaborators;
-        }
-
-        /// <summary>
-        /// Checks if the user has permission to edit a draft document.
-        /// </summary>
-        /// <param name="documentWithDraft">The document containing the draft.</param>
-        /// <returns>True if the user has permission to edit draft documents, false otherwise.</returns>
-        public bool CanEditDraft(Document documentWithDraft)
-        {
-            var userCanEditDraft = false;
-
-            try
-            {
-                userCanEditDraft = CanEditDraftOfDocument(documentWithDraft);
-            }
-            catch (GroupAccountNotFoundException)
-            {
-                // User doesn't have group account, so permission check failed on group permissions
-            }
-
-            if (UserIsDraftCollaborator(documentWithDraft))
-            {
-                userCanEditDraft = GetActiveCollaboratorsForDocument(documentWithDraft).Any(collaborator =>
-                    collaborator.User.Id == User.CmsUser.Id
-                    && collaborator.CollaborationRight == CollaborationRight.ReadWrite);
-            }
-
-            return userCanEditDraft;
         }
 
         /// <summary>

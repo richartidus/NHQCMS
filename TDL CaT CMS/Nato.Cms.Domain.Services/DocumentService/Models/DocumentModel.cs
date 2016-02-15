@@ -18,14 +18,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models
         /// </summary>
         public string Title
         {
-            get
-            {
-                return m_title;
-            }
-            set
-            {
-                m_title = value.Trim();
-            }
+            get { return m_title; }
+            set { m_title = value.Trim(); }
         }
 
         /// <summary>

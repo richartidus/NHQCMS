@@ -1,20 +1,20 @@
 using System;
-using System.Linq;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Collections.Generic;
-using Nato.Cms.Models.Domain;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Web.Mvc;
+using System.Web.Security;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
-using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using System.Web.Security;
-using Nato.Cms.Data;
-using System.Linq.Expressions;
-using Nato.Cms.Models.Domain.DGWMWorkflow;
-using Nato.Cms.Common.Logging;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
-using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Common.Logging;
+using Nato.Cms.Data;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.DGWMWorkflow;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -59,45 +59,52 @@ namespace Nato.Cms.App.Web.Tests
         {
             // valid document
             var imsDocument = new Ac322Document(
-                2015,
-                1234,
-                Ac322DocumentSubType.Notice,
-                new Community("test community", "tc", 789),
-                It.IsAny<Group>(),
-                GetMockedUser().FirstOrDefault(), // Make sure the user is the one used in the test 
-                "test document number base",
-                It.IsAny<DocumentOwner>(),
-                It.IsAny<DocumentType>(),
+                2015, 
+                1234, 
+                Ac322DocumentSubType.Notice, 
+                new Community("test community", "tc", 789), 
+                It.IsAny<Group>(), 
+                GetMockedUser().FirstOrDefault(), 
+
+                // Make sure the user is the one used in the test 
+                "test document number base", 
+                It.IsAny<DocumentOwner>(), 
+                It.IsAny<DocumentType>(), 
                 456 // Id of the document
-            );
+                );
 
             // invalid document
             var unrelatedImsDocument = new Ac322Document(
-                2015,
-                1234,
-                Ac322DocumentSubType.Notice,
-                new Community("test community", "tc", 789),
-                It.IsAny<Group>(),
-                GetMockedUser().FirstOrDefault(), // Make sure the user is the one used in the test 
-                "test document number base",
-                It.IsAny<DocumentOwner>(),
-                It.IsAny<DocumentType>(),
+                2015, 
+                1234, 
+                Ac322DocumentSubType.Notice, 
+                new Community("test community", "tc", 789), 
+                It.IsAny<Group>(), 
+                GetMockedUser().FirstOrDefault(), 
+
+                // Make sure the user is the one used in the test 
+                "test document number base", 
+                It.IsAny<DocumentOwner>(), 
+                It.IsAny<DocumentType>(), 
                 123 // Id of the document
-            );
+                );
 
             // Use the correct user as users are not being tested here
             var dgwmClosedWorkFlow = new DgwmWorkflow(imsDocument, GetMockedUser().FirstOrDefault());
+
             // Close this state
             dgwmClosedWorkFlow.State = Cms.Models.Domain.Enums.DgwmWorkflowState.Closed;
 
             var dgwmWorkflows = new List<DgwmWorkflow>
             {
                 // Valid state (should always show up)
-                new DgwmWorkflow(imsDocument, GetMockedUser().FirstOrDefault()),
+                new DgwmWorkflow(imsDocument, GetMockedUser().FirstOrDefault()), 
+
                 // State for different user (should never show up)
-                new DgwmWorkflow(unrelatedImsDocument, GetUnrelatedUser().FirstOrDefault()),
+                new DgwmWorkflow(unrelatedImsDocument, GetUnrelatedUser().FirstOrDefault()), 
+
                 // Closed state (should never show up)
-                dgwmClosedWorkFlow 
+                dgwmClosedWorkFlow
             };
 
             return dgwmWorkflows;
@@ -115,7 +122,8 @@ namespace Nato.Cms.App.Web.Tests
 
             // Setup mocking for the User repository (used in the GetCurrentUser() call)
             var mockUserRepository = new Mock<GenericRepository<User>>();
-            mockUserRepository.Setup(set => set.Get(It.IsAny<Expression<Func<User, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
+            mockUserRepository.Setup(
+                set => set.Get(It.IsAny<Expression<Func<User, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
                 .Returns(GetMockedUser());
 
             // Setup mocking for the DGWM work-flow
@@ -132,9 +140,12 @@ namespace Nato.Cms.App.Web.Tests
             unitOfWork.RegisterMockRepository(mockDgwmWorkflowRepository.Object);
             unitOfWork.RegisterMockRepository(mockCmsGlobalRoles.Object);
 
-            return new ReviewController(It.IsAny<ILogger>(), unitOfWork.Object, mockMembershipService.Object, MockObject.Get<IProfileService>());
+            return new ReviewController(
+                It.IsAny<ILogger>(), 
+                unitOfWork.Object, 
+                mockMembershipService.Object, 
+                MockObject.Get<IProfileService>());
         }
-
 
         /// <summary>
         /// The Dashboard should take the current logged in user to the a list of documents they have been referenced as a reviewer

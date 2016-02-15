@@ -1,15 +1,15 @@
+using System.Reflection;
+using System.Web.Configuration;
+using System.Web.Mvc;
+using System.Web.Optimization;
+using System.Web.Routing;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Ninject;
 using Ninject.Web.Common;
 using Ninject.Web.Mvc.FilterBindingSyntax;
-using System.Reflection;
-using System.Web.Mvc;
-using System.Web.Optimization;
-using System.Web.Routing;
-using Nato.Cms.App.Web.Filters.Authorization;
-using System.Web.Configuration;
 
 namespace Nato.Cms.App.Web
 {
@@ -36,12 +36,13 @@ namespace Nato.Cms.App.Web
 
             kernal.Bind<CmsDbContext>().To<CmsDbContext>().InRequestScope().WithConstructorArgument("CmsContext");
 
-            kernal.Bind<ILogger>().ToMethod(x =>
-            {
-                var scope = x.Request.ParentRequest.Service.FullName;
-                var log = new NLogProxy(WebConfigurationManager.AppSettings["LogFolder"], scope);
-                return log;
-            });
+            kernal.Bind<ILogger>().ToMethod(
+                x =>
+                {
+                    var scope = x.Request.ParentRequest.Service.FullName;
+                    var log = new NLogProxy(WebConfigurationManager.AppSettings["LogFolder"], scope);
+                    return log;
+                });
 
             kernal.BindFilter<SharePointAuthorizeFilter>(FilterScope.Global, 0);
             kernal.BindFilter<UnhandledExceptionLogFilterAttribute>(FilterScope.Global, 1);
@@ -49,19 +50,33 @@ namespace Nato.Cms.App.Web
 
             kernal.BindFilter<RequireUserInGroupFilter>(FilterScope.Action, 0)
                 .WhenActionMethodHas<RequireUserInGroupAttribute>()
-                .WithConstructorArgumentFromActionAttribute<RequireUserInGroupAttribute>("idProperty", attribute => attribute.IdProperty)
-                .WithConstructorArgumentFromActionAttribute<RequireUserInGroupAttribute>("groupIdSource", attribute => attribute.GroupIdSource)
-                .WithConstructorArgumentFromActionAttribute<RequireUserInGroupAttribute>("requiredRole", attribute => attribute.RequiredRole);
+                .WithConstructorArgumentFromActionAttribute<RequireUserInGroupAttribute>(
+                    "idProperty", 
+                    attribute => attribute.IdProperty)
+                .WithConstructorArgumentFromActionAttribute<RequireUserInGroupAttribute>(
+                    "groupIdSource", 
+                    attribute => attribute.GroupIdSource)
+                .WithConstructorArgumentFromActionAttribute<RequireUserInGroupAttribute>(
+                    "requiredRole", 
+                    attribute => attribute.RequiredRole);
 
             kernal.BindFilter<RequireGroupPermissionFilter>(FilterScope.Action, 0)
                 .WhenActionMethodHas<RequireGroupPermissionAttribute>()
-                .WithConstructorArgumentFromActionAttribute<RequireGroupPermissionAttribute>("requiredPermission", attribute => attribute.RequiredPermission)
-                .WithConstructorArgumentFromActionAttribute<RequireGroupPermissionAttribute>("idProperty", attribute => attribute.IdProperty)
-                .WithConstructorArgumentFromActionAttribute<RequireGroupPermissionAttribute>("groupIdSource", attribute => attribute.GroupIdSource);
+                .WithConstructorArgumentFromActionAttribute<RequireGroupPermissionAttribute>(
+                    "requiredPermission", 
+                    attribute => attribute.RequiredPermission)
+                .WithConstructorArgumentFromActionAttribute<RequireGroupPermissionAttribute>(
+                    "idProperty", 
+                    attribute => attribute.IdProperty)
+                .WithConstructorArgumentFromActionAttribute<RequireGroupPermissionAttribute>(
+                    "groupIdSource", 
+                    attribute => attribute.GroupIdSource);
 
             kernal.BindFilter<RequireTdlCatPermissionFilter>(FilterScope.Action, 0)
                 .WhenActionMethodHas<RequireTdlCatPermissionAttribute>()
-                .WithConstructorArgumentFromActionAttribute<RequireTdlCatPermissionAttribute>("requiredPermission", attribute => attribute.RequiredPermission);
+                .WithConstructorArgumentFromActionAttribute<RequireTdlCatPermissionAttribute>(
+                    "requiredPermission", 
+                    attribute => attribute.RequiredPermission);
 
             return kernal;
         }

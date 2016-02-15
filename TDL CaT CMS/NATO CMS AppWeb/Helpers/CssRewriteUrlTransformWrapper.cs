@@ -1,6 +1,5 @@
 using System.Web;
 using System.Web.Optimization;
-using Microsoft.Ajax.Utilities;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -12,7 +11,10 @@ namespace Nato.Cms.App.Web.Helpers
     {
         public string Process(string includedVirtualPath, string input)
         {
-            return new CssRewriteUrlTransform().Process("~" + VirtualPathUtility.ToAbsolute(includedVirtualPath).Replace(" ", "%20"), input);
+            return
+                new CssRewriteUrlTransform().Process(
+                    "~" + VirtualPathUtility.ToAbsolute(includedVirtualPath).Replace(" ", "%20"), 
+                    input);
         }
     }
 }
