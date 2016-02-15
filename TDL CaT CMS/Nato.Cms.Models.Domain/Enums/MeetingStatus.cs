@@ -10,5 +10,5 @@ namespace Nato.Cms.Models.Domain.Enums
         Planned = 1, 
 
         Open = 2, 
-    };
+    }
 }

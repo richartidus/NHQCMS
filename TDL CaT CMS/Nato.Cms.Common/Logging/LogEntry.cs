@@ -25,7 +25,7 @@ namespace Nato.Cms.Common.Logging
             Debug = 5, 
 
             Trace = 6
-        };
+        }
 
         /// <summary>
         /// The database ID for the log entry.

@@ -27,5 +27,5 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "iHub Publishing")]
         iHubPublishing = 3
-    };
+    }
 }

@@ -64,8 +64,6 @@ namespace Nato.Cms.App.Web.Filters
                         repository.GetRepository<Releasability>().Get().FirstOrDefault(r => r.Id == ar.Releasability.Id);
                     CheckUserIsInReleasability(filterContext, user, releasability);
                 }
-
-                ;
             }
         }
 

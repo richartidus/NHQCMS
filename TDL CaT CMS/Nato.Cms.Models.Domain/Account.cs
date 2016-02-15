@@ -40,7 +40,7 @@ namespace Nato.Cms.Models.Domain
 
             [Display(Name = "Awaiting Support Staff Activation")]
             AwaitingSupportStaffActivation = 6, 
-        };
+        }
 
         /// <summary>
         /// Member variable for <see cref="Activated"/> property.
