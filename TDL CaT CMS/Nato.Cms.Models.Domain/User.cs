@@ -1,3 +1,4 @@
+using Nato.Cms.Common;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -11,24 +12,12 @@ namespace Nato.Cms.Models.Domain
     public class User : DataStoreEntityBase
     {
         /// <summary>
-        /// The types of NATO organisations; used on the request access form.
-        /// </summary>
-        public enum NatoOrganisations
-        {
-            NHQC3S = -1, 
-
-            Other = 0
-        }
-
-        /// <summary>
         /// The sector the person belongs to.
         /// </summary>
         public enum Statuses
         {
-            National = 1, 
-
-            NATO = 2, 
-
+            National = 1,
+            NATO = 2,
             Industry = 3
         }
 
@@ -37,9 +26,17 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum SubStatuses
         {
-            Military = 0, 
-
+            Military = 0,
             Civilian = 1
+        }
+
+        /// <summary>
+        /// The types of NATO organisations; used on the request access form.
+        /// </summary>
+        public enum NatoOrganisations
+        {
+            NHQC3S = -1,
+            Other = 0
         }
 
         /// <summary>
@@ -75,8 +72,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Regular expression for emails, using format from: http://stackoverflow.com/questions/16167983/best-regular-expression-for-email-validation-in-c-sharp
         /// </summary>
-        private const string VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION =
-            @"[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?";
+        private const string VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION = @"[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?";
 
         /// <summary>
         /// Regular expression for removing whitespace.
@@ -84,9 +80,64 @@ namespace Nato.Cms.Models.Domain
         private const string REMOVE_WHITESPACE_REGULAR_EXPRESSION = @"\s+";
 
         /// <summary>
+        /// Member variable for <see cref="AspNetMembershipId"/> property
+        /// </summary>
+        private Guid? m_AspNetMembershipId;
+
+        /// <summary>
+        /// Member variable for <see cref="LastName"/> property
+        /// </summary>
+        private string m_LastName = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="FirstName"/> property
+        /// </summary>
+        private string m_FirstName = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="Status"/> property
+        /// </summary>
+        private Statuses m_Status;
+
+        /// <summary>
+        /// Member variable for <see cref="SubStatus"/> property
+        /// </summary>
+        private SubStatuses? m_SubStatus;
+
+        /// <summary>
+        /// Member variable for <see cref="Organisation"/> property
+        /// </summary>
+        private string m_Organisation = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="Position"/> property
+        /// </summary>
+        private string m_Position = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="Email"/> property
+        /// </summary>
+        private string m_Email = string.Empty;
+
+        /// <summary>
         /// Member variable for <see cref="AdditionalEmail"/> property
         /// </summary>
         private string m_AdditionalEmail;
+
+        /// <summary>
+        /// Member variable for <see cref="Phone"/> property
+        /// </summary>
+        private string m_Phone = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="NsnDsn"/> property
+        /// </summary>
+        private string m_NsnDsn;
+
+        /// <summary>
+        /// Member variable for <see cref="Fax"/> property
+        /// </summary>
+        private string m_Fax;
 
         /// <summary>
         /// Member variable for <see cref="AddressLine1"/> property
@@ -104,79 +155,9 @@ namespace Nato.Cms.Models.Domain
         private string m_AddressLine3;
 
         /// <summary>
-        /// Member variable for <see cref="AspNetMembershipId"/> property
-        /// </summary>
-        private Guid? m_AspNetMembershipId;
-
-        /// <summary>
         /// Member variable for <see cref="City"/> property
         /// </summary>
         private string m_City = string.Empty;
-
-        /// <summary>
-        /// Member variable for <see cref="CreationToken"/> property
-        /// </summary>
-        private string m_CreationToken;
-
-        /// <summary>
-        /// Member variable for <see cref="Email"/> property
-        /// </summary>
-        private string m_Email = string.Empty;
-
-        /// <summary>
-        /// Member variable for <see cref="Fax"/> property
-        /// </summary>
-        private string m_Fax;
-
-        /// <summary>
-        /// Member variable for <see cref="FirstName"/> property
-        /// </summary>
-        private string m_FirstName = string.Empty;
-
-        /// <summary>
-        /// Member variable for <see cref="LastName"/> property
-        /// </summary>
-        private string m_LastName = string.Empty;
-
-        /// <summary>
-        /// Member variable for <see cref="NsnDsn"/> property
-        /// </summary>
-        private string m_NsnDsn;
-
-        /// <summary>
-        /// Member variable for <see cref="Organisation"/> property
-        /// </summary>
-        private string m_Organisation = string.Empty;
-
-        /// <summary>
-        /// Member variable for <see cref="Phone"/> property
-        /// </summary>
-        private string m_Phone = string.Empty;
-
-        /// <summary>
-        /// Member variable for <see cref="Position"/> property
-        /// </summary>
-        private string m_Position = string.Empty;
-
-        /// <summary>
-        /// Member variable for <see cref="State"/> property
-        /// </summary>
-        private string m_State;
-
-        /// <summary>
-        /// Member variable for <see cref="Status"/> property
-        /// </summary>
-        private Statuses m_Status;
-
-        /// <summary>
-        /// Member variable for <see cref="SubStatus"/> property
-        /// </summary>
-        private SubStatuses? m_SubStatus;
-
-        /// <summary>
-        /// Member variable for <see cref="SuperUser"/> property
-        /// </summary>
-        private bool m_SuperUser = false;
 
         /// <summary>
         /// Member variable for <see cref="ZipCode"/> property
@@ -184,20 +165,19 @@ namespace Nato.Cms.Models.Domain
         private string m_ZipCode = string.Empty;
 
         /// <summary>
-        /// Constructor for Mock
+        /// Member variable for <see cref="State"/> property
         /// </summary>
-        public User()
-        {
-        }
+        private string m_State;
 
         /// <summary>
-        /// constructor
+        /// Member variable for <see cref="SuperUser"/> property
         /// </summary>
-        /// <param name="id"></param>
-        public User(int id)
-            : base(id)
-        {
-        }
+        private bool m_SuperUser = false;
+
+        /// <summary>
+        /// Member variable for <see cref="CreationToken"/> property
+        /// </summary>
+        private string m_CreationToken;
 
         /// <summary>
         /// The ID of the users account in ASP .NET Membership (which is used by Extranet Collaboration Manager).
@@ -214,7 +194,10 @@ namespace Nato.Cms.Models.Domain
         [DisplayName("Last Name")]
         public string LastName
         {
-            get { return m_LastName; }
+            get
+            {
+                return m_LastName;
+            }
             set
             {
                 value = value.Trim();
@@ -239,7 +222,10 @@ namespace Nato.Cms.Models.Domain
         [DisplayName("First Name")]
         public string FirstName
         {
-            get { return m_FirstName; }
+            get
+            {
+                return m_FirstName;
+            }
             set
             {
                 value = value.Trim();
@@ -281,7 +267,10 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Organisation
         {
-            get { return m_Organisation; }
+            get
+            {
+                return m_Organisation;
+            }
             set
             {
                 value = value.Trim();
@@ -305,7 +294,10 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Position
         {
-            get { return m_Position; }
+            get
+            {
+                return m_Position;
+            }
             set
             {
                 value = value.Trim();
@@ -329,7 +321,10 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Email
         {
-            get { return m_Email; }
+            get
+            {
+                return m_Email;
+            }
             set
             {
                 value = value.Trim();
@@ -354,7 +349,10 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string AdditionalEmail
         {
-            get { return m_AdditionalEmail; }
+            get
+            {
+                return m_AdditionalEmail;
+            }
             set
             {
                 if (!string.IsNullOrEmpty(value))
@@ -376,11 +374,22 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Constructor for Mock
+        /// </summary>
+        public User()
+        {
+
+        }
+
+        /// <summary>
         /// The users phone number in international format.
         /// </summary>
         public string Phone
         {
-            get { return m_Phone; }
+            get
+            {
+                return m_Phone;
+            }
             set
             {
                 value = value.Trim();
@@ -395,7 +404,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Phone cannot exceed " + PHONE_MAX_LENGTH + " characters.");
                 }
 
-                value = value.Replace(" ", string.Empty).Replace("+", string.Empty);
+                value = value.Replace(" ", "").Replace("+", "");
 
                 var regex = new Regex(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION);
                 if (!regex.IsMatch(value))
@@ -420,18 +429,20 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string NsnDsn
         {
-            get { return m_NsnDsn; }
+            get
+            {
+                return m_NsnDsn;
+            }
             set
             {
                 if (!string.IsNullOrEmpty(value))
                 {
                     var whitespaceRegex = new Regex(REMOVE_WHITESPACE_REGULAR_EXPRESSION);
-                    whitespaceRegex.Replace(value, string.Empty);
+                    whitespaceRegex.Replace(value, "");
 
                     if (value.Length > PHONE_MAX_LENGTH)
                     {
-                        throw new ArgumentException(
-                            "NATO Communications Network cannot exceed " + PHONE_MAX_LENGTH + " characters.");
+                        throw new ArgumentException("NATO Communications Network cannot exceed " + PHONE_MAX_LENGTH + " characters.");
                     }
 
                     var regex = new Regex(CommonRegex.ALPHA_NUMERIC_HYPHEN_SPACE_REGULAR_EXPRESSION);
@@ -454,14 +465,17 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Fax
         {
-            get { return m_Fax; }
+            get
+            {
+                return m_Fax;
+            }
             set
             {
                 if (!string.IsNullOrEmpty(value))
                 {
                     value = value.Trim();
 
-                    value = value.Replace(" ", string.Empty).Replace("+", string.Empty);
+                    value = value.Replace(" ", "").Replace("+", "");
 
                     if (value.Length > PHONE_MAX_LENGTH)
                     {
@@ -497,8 +511,7 @@ namespace Nato.Cms.Models.Domain
 
                     if (value.Length > ADDRESS_MAX_LENGTH)
                     {
-                        throw new ArgumentException(
-                            "Address Line 1 cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                        throw new ArgumentException("Address Line 1 cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
                     }
                 }
                 else
@@ -524,8 +537,7 @@ namespace Nato.Cms.Models.Domain
 
                     if (value.Length > ADDRESS_MAX_LENGTH)
                     {
-                        throw new ArgumentException(
-                            "Address Line 2 cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                        throw new ArgumentException("Address Line 2 cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
                     }
                 }
                 else
@@ -545,14 +557,13 @@ namespace Nato.Cms.Models.Domain
             get { return m_AddressLine3; }
             set
             {
-                if (!string.IsNullOrEmpty(value))
+                if(!string.IsNullOrEmpty(value))
                 {
                     value = value.Trim();
 
                     if (value.Length > ADDRESS_MAX_LENGTH)
                     {
-                        throw new ArgumentException(
-                            "Address Line 3 cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                        throw new ArgumentException("Address Line 3 cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
                     }
                 }
                 else
@@ -721,7 +732,14 @@ namespace Nato.Cms.Models.Domain
         /// <returns>Boolean value indicating whether the participating entity provided is of a support staff entity.</returns>
         public bool IsNatoHqStaff()
         {
-            return GetParticipatingEntity() is SupportStaff;
+            return this.GetParticipatingEntity() is SupportStaff;
         }
+
+        /// <summary>
+        /// constructor
+        /// </summary>
+        /// <param name="id"></param>
+        public User(int id) : base(id) { }
+
     }
 }

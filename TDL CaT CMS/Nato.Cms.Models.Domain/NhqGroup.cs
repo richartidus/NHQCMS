@@ -8,19 +8,14 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Represents a NATO HQ group
         /// </summary>
-        protected NhqGroup()
-        {
-        }
+        protected NhqGroup() { }
 
         /// <summary>
         /// Represents a NATO HQ group
         /// </summary>
         /// <param name="id"></param>
         /// <param name="name"></param>
-        public NhqGroup(int id, string name)
-            : base(id, name)
-        {
-        }
+        public NhqGroup(int id, string name) : base(id, name) { }
 
         /// <summary>
         /// Query function that determines Whether the group is accepting new submissions

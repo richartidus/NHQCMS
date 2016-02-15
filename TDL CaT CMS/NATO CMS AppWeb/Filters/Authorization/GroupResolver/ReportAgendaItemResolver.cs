@@ -6,15 +6,12 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
     /// <summary>
     /// Gets the group from a report agenda item.
     /// </summary>
-    internal class ReportAgendaItemResolver : BaseGroupResolver
+    class ReportAgendaItemResolver : BaseGroupResolver
     {
         /// <summary>
         /// Creates a resolver that gets a group from a report agenda item.
         /// </summary>
-        public ReportAgendaItemResolver(UnitOfWork unitOfWork)
-            : base(unitOfWork)
-        {
-        }
+        public ReportAgendaItemResolver(UnitOfWork unitOfWork) : base(unitOfWork) { }
 
         /// <summary>
         /// Resolves the group from the passed domain object ID.

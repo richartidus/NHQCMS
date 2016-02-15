@@ -1,5 +1,7 @@
 using System;
-using System.Runtime.Serialization;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -9,25 +11,12 @@ namespace Nato.Cms.App.Web.Helpers
     [Serializable]
     public class NotUniqueException : Exception
     {
-        public NotUniqueException()
-        {
-        }
-
-        public NotUniqueException(string message)
-            : base(message)
-        {
-        }
-
-        public NotUniqueException(string message, Exception inner)
-            : base(message, inner)
-        {
-        }
-
+        public NotUniqueException() { }
+        public NotUniqueException(string message) : base(message) { }
+        public NotUniqueException(string message, Exception inner) : base(message, inner) { }
         protected NotUniqueException(
-            SerializationInfo info, 
-            StreamingContext context)
-            : base(info, context)
-        {
-        }
+          System.Runtime.Serialization.SerializationInfo info,
+          System.Runtime.Serialization.StreamingContext context)
+            : base(info, context) { }
     }
 }

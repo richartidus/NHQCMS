@@ -37,8 +37,7 @@ namespace Nato.Cms.Domain.Services.PermissionService
         public bool UserIsActiveCollaborator()
         {
             return m_revision.ActiveCollaboration != null &&
-                   m_revision.ActiveCollaboration.Collaborators.Any(
-                       collaborator => collaborator.User.Id == m_user.CmsUser.Id);
+                m_revision.ActiveCollaboration.Collaborators.Any(collaborator => collaborator.User.Id == m_user.CmsUser.Id);
         }
     }
 }

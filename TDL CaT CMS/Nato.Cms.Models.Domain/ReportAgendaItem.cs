@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -9,25 +10,20 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class ReportAgendaItem : DataStoreEntityBase
     {
-        /// <summary>
-        /// Member variable for <see cref="Name"/>
-        /// </summary>
-        private string m_Name = string.Empty;
+        protected ReportAgendaItem() { }
 
-        protected ReportAgendaItem()
-        {
-        }
-
-        public ReportAgendaItem(int Id = default(int))
-            : base(Id)
-        {
-        }
+        public ReportAgendaItem (int Id = default(int)) : base(Id) { }
 
         /// <summary>
         /// This indicates that the item in question is not to be carried into the next Meeting Agenda, though
         /// the item will still appear on the view in the Report (but shown as striked through).
         /// </summary>
         public bool IsDeleted { get; set; }
+
+        /// <summary>
+        /// Member variable for <see cref="Name"/>
+        /// </summary>
+        private string m_Name = string.Empty;
 
         /// <summary>
         /// The name of the Section Header(s) as visible in the drop down menu on the view.
@@ -41,24 +37,17 @@ namespace Nato.Cms.Models.Domain
             {
                 return m_Name;             // Fetch the private member and return it.
             }
-
             set
             {
-                if (value == null)
-                {
-                    // Make sure that we are actually being passed a value.
+                if (value == null)         // Make sure that we are actually being passed a value.
                     throw new ArgumentNullException("Section Header null");
-                }
 
-                if (string.IsNullOrWhiteSpace(value))
-                {
-                    // Check If the string is being accessed without first being set.
+                if (String.IsNullOrWhiteSpace(value)) // Check If the string is being accessed without first being set.
                     throw new ArgumentException("Section Header Blank");
-                }
 
-                value = value.Trim(); // Get rid of the white space from the start and end of the input data.
+                value = value.Trim();      // Get rid of the white space from the start and end of the input data.
 
-                m_Name = value; // If all is good, return the value.
+                m_Name = value;            // If all is good, return the value.
             }
         }
 

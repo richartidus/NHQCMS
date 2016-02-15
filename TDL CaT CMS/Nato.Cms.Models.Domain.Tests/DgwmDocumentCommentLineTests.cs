@@ -11,7 +11,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <summary>
         /// Dummy string comment for use in tests
         /// </summary>
-        private const string comment = "This is a test review line comment";
+        const string comment = "This is a test review line comment";
 
         /// <summary>
         /// Test that providing a null user produces an Argument Null Exception
@@ -22,11 +22,11 @@ namespace Nato.Cms.Models.Domain.Tests
             try
             {
                 var commentLine = new DgwmWorkflowComment("This is a test comment", null);
-                Assert.Fail(); // ArgumentNullException was not caught
+                Assert.Fail(); //ArgumentNullException was not caught
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("user", ex.ParamName);
+               Assert.AreEqual("user", ex.ParamName);
             }
         }
 
@@ -39,7 +39,7 @@ namespace Nato.Cms.Models.Domain.Tests
             try
             {
                 var commentLine = new DgwmWorkflowComment(null, new User());
-                Assert.Fail(); // ArgumentNullException was not caught
+                Assert.Fail(); //ArgumentNullException was not caught
             }
             catch (ArgumentNullException ex)
             {
@@ -55,8 +55,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             try
             {
-                var commentLine = new DgwmWorkflowComment(string.Empty, new User());
-                Assert.Fail(); // ArgumentNullException was not caught
+                var commentLine = new DgwmWorkflowComment("", new User());
+                Assert.Fail(); //ArgumentNullException was not caught
             }
             catch (ArgumentNullException ex)
             {
@@ -87,5 +87,8 @@ namespace Nato.Cms.Models.Domain.Tests
 
             Assert.AreEqual(user, commentLine.User);
         }
+
+  
+
     }
 }

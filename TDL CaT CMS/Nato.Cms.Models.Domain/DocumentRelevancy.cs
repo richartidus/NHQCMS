@@ -1,12 +1,12 @@
+
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
     /// document relevancy types supported by CMS
     /// </summary>
-    public enum DocumentRelevancy : byte
+    public enum DocumentRelevancy:byte
     {
-        SingleDocument = 0, 
-
+        SingleDocument = 0,
         MultipleDocument = 1
     }
 
@@ -17,7 +17,7 @@ namespace Nato.Cms.Models.Domain
     {
         public static string GetDocumentRelevancyAbbreviations(DocumentRelevancy docRelevancy)
         {
-            string abbreviation = string.Empty;
+            string abbreviation="";
             switch (docRelevancy)
             {
                 case DocumentRelevancy.SingleDocument:
@@ -27,7 +27,6 @@ namespace Nato.Cms.Models.Domain
                     abbreviation = "MD";
                     break;
             }
-
             return abbreviation;
         }
     }

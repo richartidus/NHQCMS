@@ -9,6 +9,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
     /// </summary>
     public static class GroupRepository
     {
+
         /// <summary>
         /// Gets the TDL CaT group from the database.
         /// </summary>

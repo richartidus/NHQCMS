@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.ViewConfigurationFactories
@@ -21,5 +25,6 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// Permission that should be used for the permission
         /// </summary>
         public Permission Permission { get; set; }
+
     }
 }

@@ -1,4 +1,9 @@
 using Nato.Cms.Models.Domain;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -21,25 +26,16 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Id of the header logo to remove
         /// </summary>
-        public int HeaderLogoId
-        {
-            get { return HeaderLogo.Id; }
-        }
+        public int HeaderLogoId { get { return HeaderLogo.Id; } }
 
         /// <summary>
         /// Name of the header logo to remove
         /// </summary>
-        public string HeaderLogoName
-        {
-            get { return HeaderLogo.DisplayName; }
-        }
+        public string HeaderLogoName { get { return HeaderLogo.DisplayName; } }
 
         /// <summary>
         /// Image file URL location
         /// </summary>
-        public string ImageSrc
-        {
-            get { return "Content/img/ImsHeaderLogo/" + HeaderLogo.ImageFileName; }
-        }
+        public string ImageSrc { get { return "Content/img/ImsHeaderLogo/" + HeaderLogo.ImageFileName; } }
     }
 }

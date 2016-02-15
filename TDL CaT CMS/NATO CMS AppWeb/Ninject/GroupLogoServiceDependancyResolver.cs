@@ -18,9 +18,7 @@ namespace Nato.Cms.App.Web.Ninject
             var groupLogoFolderRelativePath = WebConfigurationManager.AppSettings["GroupLogoRelativeFolder"];
             var groupLogoFolderFullPath = HostingEnvironment.MapPath(groupLogoFolderRelativePath);
 
-            Bind<IGroupLogoService>()
-                .To<GroupLogoFileSystemService>()
-                .WithConstructorArgument("groupLogoPath", groupLogoFolderFullPath);
+            Bind<IGroupLogoService>().To<GroupLogoFileSystemService>().WithConstructorArgument("groupLogoPath", groupLogoFolderFullPath);
         }
     }
 }

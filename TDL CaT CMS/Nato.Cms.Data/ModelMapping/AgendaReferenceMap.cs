@@ -1,9 +1,11 @@
-using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Models.Domain;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Data.Entity.Infrastructure.Annotations;
+using System.Data.Entity.ModelConfiguration;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    internal class AgendaReferenceMap : EntityTypeConfiguration<AgendaReferences>
+    class AgendaReferenceMap : EntityTypeConfiguration<AgendaReferences>
     {
         public AgendaReferenceMap()
         {

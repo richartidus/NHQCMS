@@ -17,9 +17,6 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
         /// Content type for a file that is a revision of a Working Paper within SharePoint.
         /// </summary>
         /// <param name="sharePointFile">The File within SharePoint that uses the content type.</param>
-        public WorkingPaperContentType(File sharePointFile)
-            : base(sharePointFile, CONTENT_TYPE_ID)
-        {
-        }
+        public WorkingPaperContentType(File sharePointFile) : base(sharePointFile, CONTENT_TYPE_ID) { }
     }
 }

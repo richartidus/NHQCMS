@@ -1,6 +1,11 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Helpers;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
 using Nato.Cms.Models.Domain.Enums;
+using System.Threading.Tasks;
 
 namespace Nato.Cms.App.Web.Tests.Helpers
 {
@@ -37,9 +42,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         public void IsAllowedMultipleUsersViceChairman()
         {
             var expectedValue = false;
-            Assert.AreEqual(
-                expectedValue, 
-                CmsGlobalRoleHelper.IsAllowedMultipleUsers(GlobalRole.NationalCoViceChairman));
+            Assert.AreEqual(expectedValue, CmsGlobalRoleHelper.IsAllowedMultipleUsers(GlobalRole.NationalCoViceChairman));
         }
 
         /// <summary>
@@ -52,4 +55,5 @@ namespace Nato.Cms.App.Web.Tests.Helpers
             Assert.AreEqual(expectedValue, CmsGlobalRoleHelper.IsAllowedMultipleUsers(GlobalRole.Director));
         }
     }
+
 }

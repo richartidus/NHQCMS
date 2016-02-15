@@ -1,6 +1,10 @@
-using System.Linq;
-using Nato.Cms.Data;
+
 using Nato.Cms.Models.Domain;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using Nato.Cms.Data;
 
 namespace Nato.Cms.App.Web.Models.Converters
 {
@@ -12,13 +16,11 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <summary>
         /// Model converter for configuration item edition 
         /// </summary>
-        private ConfigurationItemEditionModelConverter m_configurationItemEditionConverter =
-            new ConfigurationItemEditionModelConverter();
+        private ConfigurationItemEditionModelConverter m_configurationItemEditionConverter = new ConfigurationItemEditionModelConverter();
 
         private GenericRepository<ConfigurationItemEdition> m_configurationItemEditionRepository;
 
-        public ConfigurationItemModelConverter(
-            GenericRepository<ConfigurationItemEdition> configurationItemEditionRepository)
+        public ConfigurationItemModelConverter(GenericRepository<ConfigurationItemEdition> configurationItemEditionRepository)
         {
             m_configurationItemEditionRepository = configurationItemEditionRepository;
         }
@@ -30,25 +32,22 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <returns>The converted view model</returns>
         public ConfigurationItemViewModel ToViewModel(ConfigurationItem domainModel)
         {
-            var viewModel = new ConfigurationItemViewModel()
-            {
-                Id = domainModel.Id, 
-                Name = domainModel.Name, 
-                Abbreviation = domainModel.Abbreviation, 
-                CustodianId = domainModel.Custodian.Id, 
-                GroupId = domainModel.Group.Id, 
-                CustodianName = domainModel.Custodian.Name
-            };
+             var viewModel = new ConfigurationItemViewModel()
+             {
+                 Id = domainModel.Id,
+                 Name = domainModel.Name,
+                 Abbreviation = domainModel.Abbreviation,
+                 CustodianId = domainModel.Custodian.Id,
+                 GroupId = domainModel.Group.Id,
+                 CustodianName = domainModel.Custodian.Name
+             };
 
-            var configurationItemEditions =
-                m_configurationItemEditionRepository.Get().Where(cie => cie.ConfigurationItemId == domainModel.Id);
+             var configurationItemEditions = m_configurationItemEditionRepository.Get().Where(cie => cie.ConfigurationItemId == domainModel.Id);
 
-            foreach (var edition in configurationItemEditions)
-            {
-                viewModel.Editions.Add(m_configurationItemEditionConverter.ToViewModel(edition));
-            }
+             foreach (var edition in configurationItemEditions)
+                 viewModel.Editions.Add(m_configurationItemEditionConverter.ToViewModel(edition));
 
-            return viewModel;
+             return viewModel;     
         }
     }
 }

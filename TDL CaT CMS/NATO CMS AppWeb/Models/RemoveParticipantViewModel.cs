@@ -1,3 +1,8 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
@@ -14,5 +19,6 @@ namespace Nato.Cms.App.Web.Models
         /// Name to display for the user in confirmation modal
         /// </summary>
         public string UserDisplayName { get; set; }
+    
     }
 }

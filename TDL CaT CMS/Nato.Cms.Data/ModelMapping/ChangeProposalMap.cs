@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    internal class ChangeProposalMap : EntityTypeConfiguration<ChangeProposal>
+    class ChangeProposalMap:EntityTypeConfiguration<ChangeProposal>
     {
         public ChangeProposalMap()
         {
@@ -13,7 +13,7 @@ namespace Nato.Cms.Data.ModelMapping
             HasMany(cp => cp.CommentSheets).WithOptional();
             HasOptional(cp => cp.TargetEdition);
             HasRequired(cp => cp.ConfigurationItem);
-            HasOptional(cp => cp.EditionIncorporatedIn);
+            HasOptional(cp => cp.EditionIncorporatedIn);           
         }
     }
 }

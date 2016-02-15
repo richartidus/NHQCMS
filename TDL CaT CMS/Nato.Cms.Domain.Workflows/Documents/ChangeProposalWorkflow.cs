@@ -12,7 +12,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
     /// <summary>
     /// Work flow used by change proposal documents.
     /// </summary>
-    internal class ChangeProposalWorkflow : BaseDocumentWorkflow
+    class ChangeProposalWorkflow : BaseDocumentWorkflow
     {
         /// <summary>
         /// The change proposal the work flow is for.
@@ -27,10 +27,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// <param name="logger">Logger to use for writing log messages.</param>
         /// <param name="changeProposal">The document the work flow is operating on.</param>
         public ChangeProposalWorkflow(
-            ClientContext sharePointContext, 
-            UnitOfWork unitOfWork, 
-            ILogger logger, 
-            ChangeProposal changeProposal)
+            ClientContext sharePointContext, UnitOfWork unitOfWork, ILogger logger, ChangeProposal changeProposal)
             : base(sharePointContext, unitOfWork, logger, changeProposal)
         {
             m_changeProposal = changeProposal;
@@ -45,9 +42,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
             var publishedRevision = base.Publish();
 
             if (publishedRevision.IsInitialRevision)
-            {
                 MoveToSectionB(publishedRevision.Meeting);
-            }
 
             EndExistingVotingLinksForDocument(publishedRevision.Document);
 
@@ -64,9 +59,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
         private void AddDocumentToVotingPeriod(Revision publishedRevision)
         {
             if (publishedRevision.ApprovedDate <= GetVotingPeriod(publishedRevision).VotingAssociationDate)
-            {
                 AddToActiveVotingPeriod(publishedRevision);
-            }
         }
 
         /// <summary>
@@ -92,10 +85,9 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// <param name="document">The document to end existing voting periods for.</param>
         private void EndExistingVotingLinksForDocument(Document document)
         {
-            var existingVotingLinks = UnitOfWork.GetRepository<DocumentVotingLink>().Get(
-                votingLink =>
-                    votingLink.Revision.Document.Id == document.Id
-                    && votingLink.VotingEnded > DateTime.Now);
+            var existingVotingLinks = UnitOfWork.GetRepository<DocumentVotingLink>().Get(votingLink =>
+                votingLink.Revision.Document.Id == document.Id
+                && votingLink.VotingEnded > DateTime.Now);
             foreach (var existingLink in existingVotingLinks)
             {
                 existingLink.EndVoting();
@@ -108,16 +100,13 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// <param name="publishedRevision">The revision to add to an active voting period.</param>
         private void AddToActiveVotingPeriod(Revision publishedRevision)
         {
-            var activeVotingPeriod = UnitOfWork.GetRepository<VotingPeriod>().Get(
-                period =>
-                    period.Meeting.Id == publishedRevision.Meeting.Id
-                    && period.Active)
+            var activeVotingPeriod = UnitOfWork.GetRepository<VotingPeriod>().Get(period =>
+                period.Meeting.Id == publishedRevision.Meeting.Id
+                && period.Active)
                 .FirstOrDefault();
             if (activeVotingPeriod != null)
             {
-                var votingLink = new DocumentVotingLink(
-                    publishedRevision.Id, 
-                    activeVotingPeriod.Id, 
+                var votingLink = new DocumentVotingLink(publishedRevision.Id, activeVotingPeriod.Id,
                     activeVotingPeriod.PeriodEnd);
                 UnitOfWork.GetRepository<DocumentVotingLink>().Save(votingLink);
             }

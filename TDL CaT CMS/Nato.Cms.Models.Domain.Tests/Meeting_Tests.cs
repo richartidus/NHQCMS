@@ -9,6 +9,7 @@ namespace Nato.Cms.Models.Domain.Tests
     [TestClass]
     public class Meeting_Tests
     {
+
         /// <summary>
         /// Creates a group for testing
         /// </summary>
@@ -40,15 +41,17 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidStartDatesFail_Test()
         {
-            var badValues = new[]
+
+            var badValues = new DateTime[]
             {
-                DateTime.MinValue, 
-                DateTime.MaxValue, 
-                new DateTime(2014, 06, 21) // invalid as it is after end date
+                DateTime.MinValue,
+                DateTime.MaxValue,
+                new DateTime(2014,06,21) //invalid as it is after end date
             };
 
             foreach (var badValue in badValues)
             {
+
                 try
                 {
                     var end = new DateTime(2014, 06, 20);
@@ -57,9 +60,11 @@ namespace Nato.Cms.Models.Domain.Tests
                 }
                 catch (ArgumentException)
                 {
-                    // pass
+                    //pass
                 }
+
             }
+
         }
 
         /// <summary>
@@ -68,25 +73,27 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidEndDatesFail_Test()
         {
-            var badValues = new[]
+            var badValues = new DateTime[]
             {
-                DateTime.MinValue, 
-                DateTime.MaxValue, 
-                new DateTime(2014, 06, 14) // invalid as it is before start date
+                DateTime.MinValue,
+                DateTime.MaxValue,
+                new DateTime(2014,06,14) //invalid as it is before start date
             };
 
             foreach (var badValue in badValues)
             {
+
                 try
                 {
                     var start = new DateTime(2014, 06, 15);
-                    var meeting = new Meeting(2, start, badValue, MakeGroup());
+                    var meeting = new Meeting(2, start,badValue , MakeGroup());
                     Assert.Fail();
                 }
                 catch (ArgumentException)
                 {
-                    // pass
+                    //pass
                 }
+
             }
         }
     }

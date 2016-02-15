@@ -1,6 +1,9 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Web;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -9,13 +12,6 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class ConfigurationItemViewModel
     {
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        public ConfigurationItemViewModel()
-        {
-            Editions = new List<ConfigurationItemEditionViewModel>();
-        }
 
         /// <summary>
         /// Database id of the configuration item
@@ -40,7 +36,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Custodian")]
         public string CustodianName { get; set; }
-
+        
         /// <summary>
         /// Name of the configuration item
         /// </summary>
@@ -59,5 +55,14 @@ namespace Nato.Cms.App.Web.Models
         /// Editions of the configuration item
         /// </summary>
         public List<ConfigurationItemEditionViewModel> Editions { get; set; }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        public ConfigurationItemViewModel()
+        {
+            Editions = new List<ConfigurationItemEditionViewModel>();
+        }
+
     }
 }

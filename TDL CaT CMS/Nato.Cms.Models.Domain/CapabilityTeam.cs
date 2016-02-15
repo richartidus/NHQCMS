@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
+using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -9,11 +12,6 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class CapabilityTeam : Group
     {
-        /// <summary>
-        /// Collection of configuration items this group manages
-        /// </summary>
-        private ICollection<ConfigurationItem> m_ConfigurationItems = new Collection<ConfigurationItem>();
-
         /// <summary>
         /// Constructor for EF
         /// </summary>
@@ -25,8 +23,7 @@ namespace Nato.Cms.Models.Domain
         /// Constructor
         /// </summary>
         /// <param name="name">Name of the group</param>
-        public CapabilityTeam(string name)
-            : base(name)
+        public CapabilityTeam(string name) : base(name)
         {
         }
 
@@ -41,11 +38,19 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Collection of configuration items this group manages
+        /// </summary>
+        private ICollection<ConfigurationItem> m_ConfigurationItems = new Collection<ConfigurationItem>();
+
+        /// <summary>
         /// The configuration items the group is responsible for managing
         /// </summary>
         public virtual ICollection<ConfigurationItem> ConfigurationItems
         {
-            get { return m_ConfigurationItems; }
+            get
+            {
+                return m_ConfigurationItems;
+            }
         }
 
         /// <summary>
@@ -54,20 +59,16 @@ namespace Nato.Cms.Models.Domain
         /// <param name="item"></param>
         public void AddConfigurationItem(ConfigurationItem item)
         {
-            if (item == null)
-            {
-                throw new ArgumentNullException("item");
-            }
 
-            if (!Equals(item.Group))
-            {
+            if (item == null)
+                throw new ArgumentNullException("item");
+
+            if (!this.Equals(item.Group))
                 item.SetGroup(this);
-            }
 
             if (!m_ConfigurationItems.Contains(item))
-            {
                 m_ConfigurationItems.Add(item);
-            }
+
         }
 
         /// <summary>

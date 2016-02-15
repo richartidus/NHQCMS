@@ -22,9 +22,9 @@ namespace Nato.Cms.App.Web.Filters.Authorization
     public class RequireGroupPermissionFilter : AuthorizeAttribute
     {
         /// <summary>
-        /// The source object to resolve the group ID from.
+        /// The ID value to resolve the group from.
         /// </summary>
-        private readonly GroupIdSource m_groupIdSource;
+        private int m_id;
 
         /// <summary>
         /// The name of the property which holds the ID to resolve the group from.
@@ -32,19 +32,19 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         private readonly string m_idProperty;
 
         /// <summary>
-        /// Logger to write log messages to.
+        /// The source object to resolve the group ID from.
         /// </summary>
-        private readonly ILogger m_logger;
+        private readonly GroupIdSource m_groupIdSource;
 
         /// <summary>
         /// The permission the users group account requires.
         /// </summary>
         private readonly Permission m_requiredPermission;
 
-        /// <summary>
-        /// The ID value to resolve the group from.
+         /// <summary>
+        /// Logger to write log messages to.
         /// </summary>
-        private int m_id;
+        private readonly ILogger m_logger;
 
         /// <summary>
         /// Requires a user's group account to have a permission.
@@ -52,11 +52,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// <param name="idProperty">The name of the property which holds the ID of the object to get the required group from.</param>
         /// <param name="groupIdSource">The source to resolve the group ID from.</param>
         /// <param name="requiredPermission">The permission the users group account requires.</param>
-        public RequireGroupPermissionFilter(
-            ILogger logger, 
-            string idProperty, 
-            GroupIdSource groupIdSource, 
-            Permission requiredPermission)
+        public RequireGroupPermissionFilter(ILogger logger,string idProperty, GroupIdSource groupIdSource, Permission requiredPermission)
         {
             m_idProperty = idProperty;
             m_groupIdSource = groupIdSource;
@@ -72,14 +68,12 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         {
             base.OnAuthorization(filterContext);
 
-            // Services are injected here; injecting in constructor causes caching issue.
+            //Services are injected here; injecting in constructor causes caching issue.
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var unitOfWork = kernel.Get<UnitOfWork>();
 
             var currentUser = SystemUser.GetCurrentUser(
-                kernel.Get<IMembershipService>(), 
-                kernel.Get<IProfileService>(), 
-                kernel.Get<UnitOfWork>());
+                    kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<UnitOfWork>());
 
             UpdateIdValue(filterContext);
 
@@ -91,8 +85,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 var group = groupResolver.GetGroup(m_id);
 
                 var account = currentUser.GetAccountForGroup(group);
-                var roleChecker = new PermissionChecker(
-                    unitOfWork.GetRepository<GlobalPermission>(), 
+                var roleChecker = new PermissionChecker(unitOfWork.GetRepository<GlobalPermission>(),
                     unitOfWork.GetRepository<AccountPermission>());
                 roleChecker.RequirePermission(account, m_requiredPermission);
             }
@@ -128,7 +121,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         {
             var errorAlert = new ErrorAlertView
             {
-                Title = "Access Denied", 
+                Title = "Access Denied",
                 Message = "You do not have the required permission(s) to view this page."
             };
 

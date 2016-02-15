@@ -1,6 +1,7 @@
+using Nato.Cms.Models.Domain;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -16,7 +17,7 @@ namespace Nato.Cms.App.Web.Models
         public IList<SectionHeader> Section_Header_Items { get; set; }
 
         // Only required for updating an entity.
-        public int Section_Header_Id { get; set; }
+        public Int32 Section_Header_Id { get; set; }
 
         [Required(ErrorMessage = "Section name is required")]
         public string Section_Header_Name { get; set; }

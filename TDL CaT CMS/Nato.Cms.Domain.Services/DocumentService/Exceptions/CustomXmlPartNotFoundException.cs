@@ -11,9 +11,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Exceptions
         /// Thrown when a requested Custom XML Part could not be found.
         /// </summary>
         /// <param name="message">Error message for the exception.</param>
-        public CustomXmlPartNotFoundException(string message)
-            : base(message)
-        {
-        }
+        public CustomXmlPartNotFoundException(string message) : base(message) { }
     }
 }

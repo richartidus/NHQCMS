@@ -1,10 +1,12 @@
-using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.Data;
+using Ninject;
+using System.Web.Mvc;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
-using Ninject;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Filters
 {
@@ -18,15 +20,13 @@ namespace Nato.Cms.App.Web.Filters
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
 
             var currentUser = SystemUser.GetCurrentUser(
-                kernel.Get<IMembershipService>(), 
-                kernel.Get<IProfileService>(), 
-                kernel.Get<UnitOfWork>());
-
+                kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<UnitOfWork>());
+            
             if (!currentUser.SuperUser)
             {
                 var errorAlert = new ErrorAlertView
                 {
-                    Title = "Access Denied", 
+                    Title = "Access Denied",
                     Message = "You do not have the correct permissions to access to this page."
                 };
 

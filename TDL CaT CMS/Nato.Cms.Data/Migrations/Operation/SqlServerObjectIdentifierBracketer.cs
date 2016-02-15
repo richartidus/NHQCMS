@@ -1,3 +1,9 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
 namespace Nato.Cms.Data.Migrations.Operation
 {
     /// <summary>
@@ -6,6 +12,7 @@ namespace Nato.Cms.Data.Migrations.Operation
     /// </summary>
     public class SqlServerObjectIdentifierBracketer
     {
+
         /// <summary>
         /// Adds brackets to an sql server object name
         /// </summary>
@@ -14,23 +21,25 @@ namespace Nato.Cms.Data.Migrations.Operation
         /// <remarks>Will account for identifiers upto and including database name</remarks>
         public string BracketName(string name)
         {
+
             var identifiers = name.Split('.');
 
             string bracketedName = string.Empty;
 
-            foreach (var identifier in identifiers)
+            foreach(var identifier in identifiers)
             {
-                if (bracketedName != string.Empty)
+                if(bracketedName != string.Empty)
                 {
-                    bracketedName = string.Format("{0}.[{1}]", bracketedName, identifier);
+                    bracketedName = string.Format("{0}.[{1}]", bracketedName, identifier);                                     
                 }
                 else
                 {
-                    bracketedName = string.Format("[{0}]", identifier);
+                    bracketedName = string.Format("[{0}]",identifier);
                 }
             }
 
             return bracketedName;
         }
+
     }
 }

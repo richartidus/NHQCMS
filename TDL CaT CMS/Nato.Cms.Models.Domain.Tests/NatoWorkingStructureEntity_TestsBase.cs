@@ -1,7 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using System.Text;
+using System.Threading.Tasks;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Nato.Cms.Models.Domain.Tests
@@ -11,9 +14,14 @@ namespace Nato.Cms.Models.Domain.Tests
     /// </summary>
     /// <typeparam name="TNatoWorkingStructure"></typeparam>
     [TestClass]
-    public abstract class NatoWorkingStructureEntity_TestsBase<TNatoWorkingStructure>
-        where TNatoWorkingStructure : NatoWorkingStructureEntity
+    public abstract class NatoWorkingStructureEntity_TestsBase<TNatoWorkingStructure> where TNatoWorkingStructure:NatoWorkingStructureEntity
     {
+
+        /// <summary>
+        /// Specification that this class will test the working structure 
+        /// </summary>
+        private NatoWorkingStructureSpecification<TNatoWorkingStructure> WorkingStructureSpecification { get; set; }
+
         /// <summary>
         /// Constructor
         /// </summary>
@@ -23,11 +31,6 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             WorkingStructureSpecification = specification;
         }
-
-        /// <summary>
-        /// Specification that this class will test the working structure 
-        /// </summary>
-        private NatoWorkingStructureSpecification<TNatoWorkingStructure> WorkingStructureSpecification { get; set; }
 
         /// <summary>
         /// Asserts that valid names for the nato working structure can be set to valid values
@@ -48,10 +51,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidNames = WorkingStructureSpecification.InvalidNameExamples;
             var particiaptingEntity = WorkingStructureSpecification.NatoWorkingStructureExampleFactoryMethod();
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<TNatoWorkingStructure, ArgumentException, string>(
-                particiaptingEntity, 
-                invalidNames, 
-                x => x.Name);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<TNatoWorkingStructure, ArgumentException, string>(particiaptingEntity, invalidNames, x => x.Name);
         }
 
         /// <summary>
@@ -69,17 +69,15 @@ namespace Nato.Cms.Models.Domain.Tests
         /// </summary>
         /// <param name="propertyExpression">Property to assign untrimmed values to</param>
         /// <param name="expectedValue">The expected value</param>
-        protected void AssertWhiteSpaceTrimmedOnPropertySet_Helper(
-            Expression<Func<TNatoWorkingStructure, string>> propertyExpression, 
-            string expectedValue)
+        protected void AssertWhiteSpaceTrimmedOnPropertySet_Helper(Expression<Func<TNatoWorkingStructure, string>> propertyExpression, string expectedValue)
         {
-            var untrimmedValues = new[]
-            {
-                string.Format(" {0}", expectedValue), 
-                string.Format("{0} ", expectedValue), 
-                string.Format(" {0} ", expectedValue), 
-                string.Format("   {0}  ", expectedValue)
-            };
+            var untrimmedValues = new string[]
+                {
+                    string.Format(" {0}",expectedValue),
+                    string.Format("{0} ",expectedValue),
+                    string.Format(" {0} ",expectedValue),
+                    string.Format("   {0}  ",expectedValue)
+                };
 
             foreach (var untrimmedValue in untrimmedValues)
             {
@@ -91,5 +89,11 @@ namespace Nato.Cms.Models.Domain.Tests
                 Assert.AreEqual(member.GetValue(participatingEntity), expectedValue);
             }
         }
+
+
     }
+
+
+
+    
 }

@@ -8,14 +8,16 @@ using System.Web;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.App.Web.Controllers;
-using Nato.Cms.App.Web.Models.GroupsLogo;
+using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.App.Web.Models.GroupsLogo;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -58,7 +60,7 @@ namespace Nato.Cms.App.Web.Tests
         /// <returns>Returns a mocked group where the user is apart of group (id = 0 by default)</returns>
         private Mock<GenericRepository<Account>> GetMockedAccount()
         {
-            return MockAccount(new CapabilityTeam(1, "Test Group"));
+            return MockAccount(new CapabilityTeam(1,"Test Group"));
         }
 
         /// <summary>
@@ -79,16 +81,15 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockAccount = new Mock<GenericRepository<Account>>();
             mockAccount.Setup(setup => setup.Get(false))
-                .Returns(
-                    new List<Account>
+                .Returns(new List<Account>
+                {
+                    new Account
                     {
-                        new Account
-                        {
-                            User = new User(1), 
-                            Group = group, 
-                            Status = Account.AccountStatus.Activated
-                        }
-                    });
+                        User = new User(1),
+                        Group = group,
+                        Status = Account.AccountStatus.Activated
+                    }
+                });
 
             return mockAccount;
         }
@@ -106,18 +107,13 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockTransaction = new Mock<ITransaction>();
             var mockGroup = new Mock<GenericRepository<Group>>();
-            mockGroup.Setup(g => g.Get(It.IsAny<int>())).Returns(new NhqGroup(1, "CaP One"));
+            mockGroup.Setup(g => g.Get(It.IsAny<int>())).Returns(new NhqGroup(1,"CaP One"));
             mockGroup.Setup(mg => mg.BeginTransaction()).Returns(mockTransaction.Object);
             unitOfWorkMock.RegisterMockRepository(mockGroup.Object);
 
             unitOfWorkMock.RegisterMockRepository(mockAccount.Object);
 
-            var controller = new LogoController(
-                MockObject.Get<ILogger>(), 
-                unitOfWorkMock.Object, 
-                MockPermissionObjectsHelper.GetMockMembershipService().Object, 
-                MockObject.Get<IProfileService>(), 
-                "http://www.example.com/");
+            var controller = new LogoController(MockObject.Get<ILogger>(), unitOfWorkMock.Object, MockPermissionObjectsHelper.GetMockMembershipService().Object, MockObject.Get<IProfileService>(), "http://www.example.com/");
 
             return controller;
         }
@@ -178,9 +174,9 @@ namespace Nato.Cms.App.Web.Tests
 
             var listOfAcceptableFileTypes = new List<string>
             {
-                "image/gif", 
-                "image/jpeg", 
-                "image/pjpeg", 
+                "image/gif",
+                "image/jpeg",
+                "image/pjpeg",
                 "image/png"
             };
 
@@ -190,12 +186,8 @@ namespace Nato.Cms.App.Web.Tests
                 var viewModel = new LogoViewModel { Image = mockPostedFile.Object };
                 var controllerResult = GetController(GetMockedAccount()).Save(viewModel) as RedirectToRouteResult;
 
-                Assert.AreEqual(
-                    "Edit", 
-                    controllerResult.RouteValues.Values.FirstOrDefault(value => ReferenceEquals(value, "Edit")));
-                Assert.AreEqual(
-                    "Group", 
-                    controllerResult.RouteValues.Values.FirstOrDefault(value => ReferenceEquals(value, "Group")));
+                Assert.AreEqual("Edit", controllerResult.RouteValues.Values.FirstOrDefault(value => ReferenceEquals(value, "Edit")));
+                Assert.AreEqual("Group", controllerResult.RouteValues.Values.FirstOrDefault(value => ReferenceEquals(value, "Group")));
             }
 
             stream.Dispose();
@@ -238,6 +230,7 @@ namespace Nato.Cms.App.Web.Tests
             {
                 Assert.Fail("Was not a guid");
             }
+
         }
     }
 }

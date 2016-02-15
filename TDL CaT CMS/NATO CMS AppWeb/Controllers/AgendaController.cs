@@ -1,34 +1,34 @@
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Data;
+using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity.Infrastructure;
+using System.Collections.Specialized;
 using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Constants;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Models.Domain.Interfaces;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Models.Domain.Enums;
+using System.Data.Entity.Infrastructure;
+using Nato.Cms.Domain.Repositories.Constants;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     [OutputCache(NoStore = true, Duration = 0, VaryByParam = "None")]
     public class AgendaController : CmsController
     {
-        public AgendaController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
-            IProfileService profileService)
+        public AgendaController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
-        {
-        }
+        { }
 
         /// <summary>
         /// Given a Meeting Id, we return the matching Agenda for the Meeting.
@@ -46,12 +46,12 @@ namespace Nato.Cms.App.Web.Controllers
             var isAgendaClosedAndAgreed = HasAgendaBeenAgreed(id);
             var viewModel = new AgendaViewModel
             {
-                Section_Header_Meeting_Number = meetingForGroup.Number, 
-                Section_Header_Meeting_Id = meetingForGroup.Id, 
-                Group_Id = meetingForGroup.GroupId, 
-                Group_Name = meetingForGroup.Group.Name, 
-                MeetingId = id, 
-                IsAgendaClosedAndAgreed = isAgendaClosedAndAgreed, 
+                Section_Header_Meeting_Number = meetingForGroup.Number,
+                Section_Header_Meeting_Id = meetingForGroup.Id,
+                Group_Id = meetingForGroup.GroupId,
+                Group_Name = meetingForGroup.Group.Name,
+                MeetingId = id,
+                IsAgendaClosedAndAgreed = isAgendaClosedAndAgreed,
                 ReportId = GetReportIdFromMeetingId(id)
             };
             return View(viewModel);
@@ -68,10 +68,11 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var newAgenda = new Agenda
                 {
-                    MeetingId = id, 
+                    MeetingId = id,
                 };
                 GetRepository<Agenda>().Save(newAgenda);
             }
+
         }
 
         /// <summary>
@@ -97,9 +98,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnable = default(int);
             returnable = GetRepository<Report>()
-                .Get(rr => rr.MeetingId == meetingId)
-                .Select(rr => rr.Id)
-                .FirstOrDefault();
+            .Get(rr => rr.MeetingId == meetingId)
+            .Select(rr => rr.Id)
+            .FirstOrDefault();
             return returnable;
         }
 
@@ -117,13 +118,12 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var item in sectionHeaders)
             {
-                FormattedSectionHeaders.Add(
-                    new GetSectionHeadersViewModel
-                    {
-                        Section_Header_Id = item.Id, 
-                        Section_Header_Name = item.Name, 
-                        Position = item.Position, 
-                    });
+                FormattedSectionHeaders.Add(new GetSectionHeadersViewModel
+                {
+                    Section_Header_Id = item.Id,
+                    Section_Header_Name = item.Name,
+                    Position = item.Position,
+                });
             }
 
             FormattedSectionHeaders = FormattedSectionHeaders
@@ -155,24 +155,21 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 newSectionHeader = new SectionHeader()
                 {
-                    Name = saveSectionHeader.Section_Header_Name, 
-                    Position = saveSectionHeader.Section_Header_Position, 
-                    MeetingId = saveSectionHeader.Section_Header_Meeting_Id, 
+                    Name = saveSectionHeader.Section_Header_Name,
+                    Position = saveSectionHeader.Section_Header_Position,
+                    MeetingId = saveSectionHeader.Section_Header_Meeting_Id,
                 };
 
                 GetRepository<SectionHeader>().Save(newSectionHeader);
                 success = true; // We were able to save, thus we were successful.
             }
-            catch (Exception ex)
+            catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
             {
-                // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
                 success = false;
-                exception = ex.Message; // Add the error message to the JSON result.
+                exception = ex.Message;       // Add the error message to the JSON result.
             }
 
-            return Json(
-                new { Success = success, Exception = exception, Id = newSectionHeader.Id }, 
-                JsonRequestBehavior.AllowGet);
+            return Json(new { Success = success, Exception = exception, Id = newSectionHeader.Id }, JsonRequestBehavior.AllowGet);
         }
 
         [HttpPost]
@@ -187,25 +184,23 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 newSectionHeader = new SectionHeader(saveSectionHeader.Section_Header_Id)
                 {
-                    Name = saveSectionHeader.Section_Header_Name, 
-                    Position = saveSectionHeader.Section_Header_Position, 
-                    MeetingId = saveSectionHeader.Section_Header_Meeting_Id, 
+                    Name = saveSectionHeader.Section_Header_Name,
+                    Position = saveSectionHeader.Section_Header_Position,
+                    MeetingId = saveSectionHeader.Section_Header_Meeting_Id,
                 };
 
                 GetRepository<SectionHeader>().Save(newSectionHeader);
                 success = true; // We were able to save, thus we were successful.
             }
-            catch (Exception ex)
+            catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
             {
-                // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
                 success = false;
-                exception = ex.Message; // Add the error message to the JSON result.
+                exception = ex.Message;       // Add the error message to the JSON result.
             }
 
-            return Json(
-                new { Success = success, Exception = exception, Selected = saveSectionHeader.Section_Header_Id }, 
-                JsonRequestBehavior.AllowGet);
+            return Json(new { Success = success, Exception = exception, Selected = saveSectionHeader.Section_Header_Id }, JsonRequestBehavior.AllowGet);
         }
+
 
         /// <summary>
         /// Based on the Section Header Id, we return the pertaining Agenda Items.
@@ -222,13 +217,12 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var item in agendaItems)
             {
-                FormattedAgendaItems.Add(
-                    new GetAgendaItemsViewModel
-                    {
-                        Id = item.Id, 
-                        Name = item.Name, 
-                        Position = item.Position, 
-                    });
+                FormattedAgendaItems.Add(new GetAgendaItemsViewModel
+                {
+                    Id = item.Id,
+                    Name = item.Name,
+                    Position = item.Position,
+                });
             }
 
             FormattedAgendaItems = FormattedAgendaItems
@@ -257,9 +251,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             var agendaItem = new AgendaItem
             {
-                SectionHeaderId = newAgendaItem.SectionHeaderId, 
-                Name = newAgendaItem.Name, 
-                Position = newAgendaItem.Position, 
+                SectionHeaderId = newAgendaItem.SectionHeaderId,
+                Name = newAgendaItem.Name,
+                Position = newAgendaItem.Position,
             };
 
             try
@@ -272,9 +266,7 @@ namespace Nato.Cms.App.Web.Controllers
                 exception = ex.Message; // We don't need to set success to false as this is defaulted to false.
             }
 
-            return Json(
-                new { Success = success, Exception = exception, Id = agendaItem.Id }, 
-                JsonRequestBehavior.AllowGet);
+            return Json(new { Success = success, Exception = exception, Id = agendaItem.Id }, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
@@ -294,7 +286,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 nextPosition = model.Select(sh => sh.Position).Max() + 1;
             }
-
             return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
         }
 
@@ -315,7 +306,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 nextPosition = model.Select(sh => sh.Position).Max() + 1;
             }
-
             return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
         }
 
@@ -336,7 +326,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 nextPosition = model.Select(sh => sh.Position).Max() + 1;
             }
-
             return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
         }
 
@@ -357,24 +346,21 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 newSectionHeader = new AgendaItem(updatedAgendaItem.AgendaItemId)
                 {
-                    Name = updatedAgendaItem.Name, 
-                    Position = updatedAgendaItem.Position, 
+                    Name = updatedAgendaItem.Name,
+                    Position = updatedAgendaItem.Position,
                     SectionHeaderId = updatedAgendaItem.SectionHeaderId
                 };
 
                 GetRepository<AgendaItem>().Save(newSectionHeader);
                 success = true; // We were able to save, thus we were successful.
             }
-            catch (Exception ex)
+            catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
             {
-                // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
                 success = false;
-                exception = ex.Message; // Add the error message to the JSON result.
+                exception = ex.Message;       // Add the error message to the JSON result.
             }
 
-            return Json(
-                new { Success = success, Exception = exception, Selected = updatedAgendaItem.AgendaItemId }, 
-                JsonRequestBehavior.AllowGet);
+            return Json(new { Success = success, Exception = exception, Selected = updatedAgendaItem.AgendaItemId }, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
@@ -397,11 +383,10 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<SectionHeader>().Delete(Id);
                 success = true; // We were able to save, thus we were successful.
             }
-            catch (Exception ex)
+            catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
             {
-                // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
                 success = false;
-                exception = ex.Message; // Add the error message to the JSON result.
+                exception = ex.Message;       // Add the error message to the JSON result.
             }
 
             return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
@@ -449,15 +434,14 @@ namespace Nato.Cms.App.Web.Controllers
             foreach (var item in query)
             {
                 viewModel.Add(
-                    new AgendaActionViewModel
-                    {
-                        Agenda_Item_Id = (int)AgendaItemId, 
-                        Description = item.Description, 
-                        Id = item.Id, 
-                        Order = item.Position
-                    });
+                new AgendaActionViewModel
+                {
+                    Agenda_Item_Id = (int)AgendaItemId,
+                    Description = item.Description,
+                    Id = item.Id,
+                    Order = item.Position
+                });
             }
-
             if (viewModel.Count > 0)
             {
                 viewModel = viewModel.OrderBy(m => m.Order).ToList();
@@ -478,9 +462,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Given <paramref name="AgendaItemId"/>, select from query items that match.
         /// </summary>
         /// <returns>Agenda Actions where the foreign key for the Agenda Item Id matches that of <param name="agendaItemId"></param></returns>
-        private IEnumerable<AgendaAction> SelectActionsBasedOnAgendaItemRelationship(
-            IEnumerable<AgendaAction> query, 
-            int agendaItemId)
+        private IEnumerable<AgendaAction> SelectActionsBasedOnAgendaItemRelationship(IEnumerable<AgendaAction> query, int agendaItemId)
         {
             return query.Where(a => a.Agenda_Item_Id == agendaItemId);
         }
@@ -503,15 +485,13 @@ namespace Nato.Cms.App.Web.Controllers
                 var group = GetRepository<AgendaItem>().Get(postData.Agenda_Item_Id).Section_Header.Meeting.Group;
 
                 if (!GetCurrentUser().GetActiveGroups().Contains(group))
-                {
                     throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
-                }
 
                 agendaAction = new AgendaAction(postData.Id)
                 {
-                    Agenda_Item_Id = postData.Agenda_Item_Id, 
-                    Description = postData.Description, 
-                    Position = postData.Order, 
+                    Agenda_Item_Id = postData.Agenda_Item_Id,
+                    Description = postData.Description,
+                    Position = postData.Order,
                     IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
                 };
 
@@ -539,16 +519,14 @@ namespace Nato.Cms.App.Web.Controllers
             var ViewModel = new List<AgendaActionViewModel>();
             foreach (var item in ActionToBeEdited)
             {
-                ViewModel.Add(
-                    new AgendaActionViewModel
-                    {
-                        Agenda_Item_Id = item.Agenda_Item_Id, 
-                        Description = item.Description, 
-                        Id = item.Id, 
-                        Order = item.Position
-                    });
+                ViewModel.Add(new AgendaActionViewModel
+                {
+                    Agenda_Item_Id = item.Agenda_Item_Id,
+                    Description = item.Description,
+                    Id = item.Id,
+                    Order = item.Position
+                });
             }
-
             return PartialView("_EditAction", ViewModel);
         }
 
@@ -573,7 +551,6 @@ namespace Nato.Cms.App.Web.Controllers
                 success = false;
                 error = ex.Message;
             }
-
             return Json(new { Success = success, Error = error }, JsonRequestBehavior.AllowGet);
         }
 
@@ -590,7 +567,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 groupViewModel.Add(new GroupViewModel { Id = item.Id, Name = item.Name });
             }
-
             groupViewModel = groupViewModel.OrderBy(group => group.Name).ToList();
 
             return Json(groupViewModel, JsonRequestBehavior.AllowGet);
@@ -610,7 +586,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 documentTypeViewModel.Add(new DocumentTypeViewModel { Id = item.Id, Title = item.Name });
             }
-
             documentTypeViewModel = documentTypeViewModel.OrderByDescending(type => type.Title).ToList();
 
             return Json(documentTypeViewModel, JsonRequestBehavior.AllowGet);
@@ -627,20 +602,19 @@ namespace Nato.Cms.App.Web.Controllers
                 .GetAllPublishedDocumentsOfTypeForGroup(viewModel.GroupId, viewModel.TypeId);
             var matchingReferences = publishedGroupDocuments
                 .Where(m => m.GetLatestRevision().File != null)
-                .Select(
-                    document => new AgendaReferenceViewModel()
-                    {
-                        RevisionId = document.GetLatestRevision().Id, 
-                        RevisionName = document.GetLatestRevision().File.Name
-                    });
+                .Select(document => new AgendaReferenceViewModel()
+                {
+                    RevisionId = document.GetLatestRevision().Id,
+                    RevisionName = document.GetLatestRevision().File.Name
+                });
             matchingReferences = matchingReferences.OrderBy(r => r.RevisionName);
             return Json(matchingReferences, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
-        // return repository.FileBaseRepository.Get<FileRevision>(file => file.Meeting.GroupId == groupId);
-        // var documentsWithMatchingType = repository.DocumentRepository
-        // return repository.DocumentRepository
+        //return repository.FileBaseRepository.Get<FileRevision>(file => file.Meeting.GroupId == groupId);
+        //var documentsWithMatchingType = repository.DocumentRepository
+        //return repository.DocumentRepository
         /// Save a Reference to an Agenda Item.
         ///     Exceptions: Throws ArgumentException on RevisionName for string.IsNullOrWhiteSpace.
         /// </summary>
@@ -648,23 +622,20 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public JsonResult SaveAgendaReference(AgendaReferenceViewModel newReference)
         {
-            var elementAlreadyExists =
-                GetRepository<AgendaReferences>()
-                    .Get(r => r.RevisionId == newReference.RevisionId && r.AgendaItem.Id == newReference.AgendaId);
+            var elementAlreadyExists = GetRepository<AgendaReferences>().Get(r => r.RevisionId == newReference.RevisionId && r.AgendaItem.Id == newReference.AgendaId);
             var group = GetRepository<AgendaItem>().Get(newReference.AgendaId).Section_Header.Meeting.Group;
 
             if (!elementAlreadyExists.Any() && GetCurrentUser().GetActiveGroups().Contains(group))
             {
                 var reference = new AgendaReferences
                 {
-                    AgendaItemId = newReference.AgendaId, 
-                    RevisionId = newReference.RevisionId, 
-                    Position = newReference.Order, 
+                    AgendaItemId = newReference.AgendaId,
+                    RevisionId = newReference.RevisionId,
+                    Position = newReference.Order,
                     IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
                 };
                 GetRepository<AgendaReferences>().Save(reference);
             }
-
             return Json(new { exists = elementAlreadyExists.Count() }, JsonRequestBehavior.AllowGet);
         }
 
@@ -700,24 +671,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="references">Model from the database.</param>
         /// <returns>The Order, the Document Id and the Document Name.</returns>
-        private IEnumerable<AgendaReferenceViewModel> ConvertReferencesToViewModel(
-            IEnumerable<AgendaReferences> references)
+        private IEnumerable<AgendaReferenceViewModel> ConvertReferencesToViewModel(IEnumerable<AgendaReferences> references)
         {
             var sortedReferenceViewModel = new List<AgendaReferenceViewModel>();
             foreach (var reference in references)
             {
-                sortedReferenceViewModel.Add(
-                    new AgendaReferenceViewModel
-                    {
-                        Id = reference.Id, 
-                        Order = reference.Position, 
-                        RevisionId = reference.RevisionId, 
-                        RevisionName = reference.Revision.File.Name, 
-                        Group = reference.Revision.Meeting.Group.Name, 
-                        Type = reference.Revision.Document.Type.Name, 
-                    });
+                sortedReferenceViewModel.Add(new AgendaReferenceViewModel
+                {
+                    Id = reference.Id,
+                    Order = reference.Position,
+                    RevisionId = reference.RevisionId,
+                    RevisionName = reference.Revision.File.Name,
+                    Group = reference.Revision.Meeting.Group.Name,
+                    Type = reference.Revision.Document.Type.Name,
+                });
             }
-
             sortedReferenceViewModel = sortedReferenceViewModel
                 .OrderBy(s => s.Order)
                 .ToList();
@@ -742,9 +710,8 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<AgendaReferences>().Delete(ReferenceIdToDelete);
                     deleteWasSuccessful = true;
                 }
-                catch (Exception)
+                catch (Exception) // Unable to access EF exceptions.
                 {
-                    // Unable to access EF exceptions.
                     throw new OperationCanceledException("The Reference could not be deleted");
                 }
             }
@@ -753,10 +720,9 @@ namespace Nato.Cms.App.Web.Controllers
                 exceptionMessage = ex.Message;
             }
 
-            return Json(
-                new { Success = deleteWasSuccessful, Exception = exceptionMessage }, 
-                JsonRequestBehavior.AllowGet);
+            return Json(new { Success = deleteWasSuccessful, Exception = exceptionMessage }, JsonRequestBehavior.AllowGet);
         }
+
 
         /// <summary>
         /// Populate and save a report object within the database
@@ -771,6 +737,7 @@ namespace Nato.Cms.App.Web.Controllers
             GetRepository<Report>().Save(report);
 
             CarryOverRecordOfMeetingActionItems(report);
+
         }
 
         /// <summary>
@@ -783,6 +750,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 foreach (var agendaItem in sectionHeader.ReportAgendaItems)
                 {
+
                     var actionItems = GetRepository<MeetingActionItem>()
                         .Get().Where(mai => mai.AgendaItemId == agendaItem.AgendaItemId);
 
@@ -790,16 +758,16 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         var meetingActionItem = new MeetingActionItem()
                         {
-                            Deadline = actionItem.Deadline, 
-                            Description = actionItem.Description, 
-                            SilenceProcedure = actionItem.SilenceProcedure, 
-                            ActionItemId = actionItem.ActionItemId, 
-                            MeetingId = actionItem.MeetingId, 
-                            Status = actionItem.Status, 
-                            All = actionItem.All, 
-                            ReportAgendaItemId = agendaItem.Id, 
-                            CarryOver = true, 
-                            OpenClosed = actionItem.OpenClosed, 
+                            Deadline = actionItem.Deadline,
+                            Description = actionItem.Description,
+                            SilenceProcedure = actionItem.SilenceProcedure,
+                            ActionItemId = actionItem.ActionItemId,
+                            MeetingId = actionItem.MeetingId,
+                            Status = actionItem.Status,
+                            All = actionItem.All,
+                            ReportAgendaItemId = agendaItem.Id,
+                            CarryOver = true,
+                            OpenClosed = actionItem.OpenClosed,
                             IntroducedAtMeeting = actionItem.IntroducedAtMeeting
                         };
                         GetRepository<MeetingActionItem>().Save(meetingActionItem);
@@ -810,9 +778,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
         }
 
-        private IEnumerable<ReportSectionHeader> PopulateSectionHeaders(
-            IEnumerable<SectionHeader> agendaSectionHeaders, 
-            int reportId)
+        private IEnumerable<ReportSectionHeader> PopulateSectionHeaders(IEnumerable<SectionHeader> agendaSectionHeaders, int reportId)
         {
             var sectionHeaders = new List<ReportSectionHeader>();
             foreach (var sectionHeader in agendaSectionHeaders)
@@ -820,22 +786,20 @@ namespace Nato.Cms.App.Web.Controllers
                 var agendaItems = GetRepository<AgendaItem>()
                     .Get(ai => ai.SectionHeaderId == sectionHeader.Id);
 
-                sectionHeaders.Add(
-                    new ReportSectionHeader
-                    {
-                        Name = sectionHeader.Name, 
-                        Position = sectionHeader.Position, 
-                        ReportId = reportId, 
-                        ReportAgendaItems = ConvertAgendaItemsToRecordOfMeetingItems(agendaItems).ToList(), 
-                        AddToNextAgenda = true
-                    });
-            }
+                sectionHeaders.Add(new ReportSectionHeader
+                {
+                    Name = sectionHeader.Name,
+                    Position = sectionHeader.Position,
+                    ReportId = reportId,
+                    ReportAgendaItems = ConvertAgendaItemsToRecordOfMeetingItems(agendaItems).ToList(),
+                    AddToNextAgenda = true
+                });
 
+            }
             return sectionHeaders;
         }
 
-        private IEnumerable<ReportAgendaItem> ConvertAgendaItemsToRecordOfMeetingItems(
-            IEnumerable<AgendaItem> agendaItems)
+        private IEnumerable<ReportAgendaItem> ConvertAgendaItemsToRecordOfMeetingItems(IEnumerable<AgendaItem> agendaItems)
         {
             var reportAgendaItems = new List<ReportAgendaItem>();
             foreach (var agendaItem in agendaItems)
@@ -849,19 +813,20 @@ namespace Nato.Cms.App.Web.Controllers
                 var agendaActionItem = GetRepository<MeetingActionItem>()
                     .Get(e => e.AgendaItemId == agendaItem.Id);
 
+
                 var reportAgendaItem = new ReportAgendaItem
                 {
-                    Name = agendaItem.Name, 
-                    Position = agendaItem.Position, 
-                    ReportReferences = PopulateReferences(agendaReferences).ToList(), 
-                    ReportActions = PopulateActions(agendaActions).ToList(), 
-                    AddToNextAgenda = true, 
-                    AgendaItemId = agendaItem.Id, 
+                    Name = agendaItem.Name,
+                    Position = agendaItem.Position,
+                    ReportReferences = PopulateReferences(agendaReferences).ToList(),
+                    ReportActions = PopulateActions(agendaActions).ToList(),
+                    AddToNextAgenda = true,
+                    AgendaItemId = agendaItem.Id,
                 };
+
 
                 reportAgendaItems.Add(reportAgendaItem);
             }
-
             return reportAgendaItems;
         }
 
@@ -870,15 +835,13 @@ namespace Nato.Cms.App.Web.Controllers
             var reportAgendaReferences = new List<ReportReference>();
             foreach (var reference in agendaReferences)
             {
-                reportAgendaReferences.Add(
-                    new ReportReference
-                    {
-                        RevisionId = reference.RevisionId, 
-                        Order = reference.Position, 
-                        IntroducedAtMeeting = reference.IntroducedAtMeeting
-                    });
+                reportAgendaReferences.Add(new ReportReference
+                {
+                    RevisionId = reference.RevisionId,
+                    Order = reference.Position,
+                    IntroducedAtMeeting = reference.IntroducedAtMeeting
+                });
             }
-
             return reportAgendaReferences;
         }
 
@@ -887,17 +850,15 @@ namespace Nato.Cms.App.Web.Controllers
             var reportAgendaActions = new List<ReportAction>();
             foreach (var action in agendaActions)
             {
-                reportAgendaActions.Add(
-                    new ReportAction
-                    {
-                        Description = action.Description, 
-                        Order = action.Position, 
-                        AddToNextAgenda = true, 
-                        Status = "NotDiscussed", 
-                        IntroducedAtMeeting = action.IntroducedAtMeeting
-                    });
+                reportAgendaActions.Add(new ReportAction
+                {
+                    Description = action.Description,
+                    Order = action.Position,
+                    AddToNextAgenda = true,
+                    Status = "NotDiscussed",
+                    IntroducedAtMeeting = action.IntroducedAtMeeting
+                });
             }
-
             return reportAgendaActions;
         }
 
@@ -910,6 +871,7 @@ namespace Nato.Cms.App.Web.Controllers
             };
             return View("AgreeAgenda", model);
         }
+
 
         [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
         [HttpGet]
@@ -936,7 +898,6 @@ namespace Nato.Cms.App.Web.Controllers
                     PopulateReport(report);
                     reportId = report.Id;
                 }
-
                 returnValue = RedirectToAction("Index", "Report", new { id = reportId });
             }
             else
@@ -946,5 +907,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             return returnValue;
         }
+
+
     }
 }

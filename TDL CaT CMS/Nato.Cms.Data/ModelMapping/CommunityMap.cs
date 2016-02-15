@@ -1,32 +1,33 @@
+using Nato.Cms.Models.Domain;
+using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity.Infrastructure.Annotations;
 using System.Data.Entity.ModelConfiguration;
-using Nato.Cms.Models.Domain;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace Nato.Cms.Data.ModelMapping
 {
     /// <summary>
     /// Contains mapping information between the database and the Community model
     /// </summary>
-    internal class CommunityMap : EntityTypeConfiguration<Community>
+    class CommunityMap : EntityTypeConfiguration<Community>
     {
         public CommunityMap()
         {
-            ToTable("Community");
-            HasKey(community => community.Id);
+            this.ToTable("Community");
+            this.HasKey(community => community.Id);
 
-            Property(community => community.Name)
+            this.Property(community => community.Name)
                 .IsRequired()
-                .HasColumnAnnotation(
-                    "Index", 
-                    new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }))
+                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }))
                 .HasMaxLength(60);
 
-            Property(community => community.Abbreviation)
+            this.Property(community => community.Abbreviation)
                 .IsRequired()
-                .HasColumnAnnotation(
-                    "Index", 
-                    new IndexAnnotation(new IndexAttribute("unique_Abbreviation") { IsUnique = true }))
+                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_Abbreviation") { IsUnique = true }))
                 .HasMaxLength(Community.ABBREVIATION_MAX_LENGTH);
         }
     }

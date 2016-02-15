@@ -18,8 +18,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Generator of document numbers for Capability Team papers
         /// </summary>
         /// <param name="unitOfWork">Data store to use for queries</param>
-        public PaperNumberGenerator(UnitOfWork unitOfWork)
-            : base(unitOfWork)
+        public PaperNumberGenerator(UnitOfWork unitOfWork) : base(unitOfWork)
         {
         }
 
@@ -42,12 +41,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public override string GetNumber()
         {
             var nextPaperNumber = GetNextPaperSequenceNumber();
-            var documentNumberPrefix = string.Format(
-                "{0}-{1}-M{2:00}-{3}{4:00}", 
-                Meeting.Group.DocumentPrefix, 
-                Originator.Abbreviation, 
-                Meeting.Number, 
-                m_paperType.PaperTypeAbbreviaton, 
+            var documentNumberPrefix = string.Format("{0}-{1}-M{2:00}-{3}{4:00}",
+                Meeting.Group.DocumentPrefix,
+                Originator.Abbreviation,
+                Meeting.Number,
+                m_paperType.PaperTypeAbbreviaton,
                 nextPaperNumber);
 
             return documentNumberPrefix;
@@ -59,13 +57,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Next paper sequence</returns>
         private int GetNextPaperSequenceNumber()
         {
-            var currentPaperNumber = GetRepository<Document>().Get(
-                document =>
-                    document.Type.Id == m_paperType.Id
-                    && document.Originator.Id == Originator.Id
-                    &&
-                    document.Revisions.Count(
-                        revision => revision.Meeting.Id == Meeting.Id && revision.RevisionNumber == 0) > 0)
+            var currentPaperNumber = GetRepository<Document>().Get(document =>
+                document.Type.Id == m_paperType.Id
+                && document.Originator.Id == Originator.Id
+                && document.Revisions.Count(revision => revision.Meeting.Id == Meeting.Id && revision.RevisionNumber == 0) > 0)
                 .Count();
 
             return currentPaperNumber + 1;

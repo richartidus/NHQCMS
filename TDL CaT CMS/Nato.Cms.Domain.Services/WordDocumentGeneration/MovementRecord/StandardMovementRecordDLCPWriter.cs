@@ -7,11 +7,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 {
     public class StandardMovementRecordDLCPWriter : IMovementRecordDLCPWriter
     {
+        private readonly XDocument m_movementRecords;
+
         private const string m_dlcpStyleId = "standardMrDlcp";
 
         private const string m_newDlcpStyleId = "newMrDlcp";
-
-        private readonly XDocument m_movementRecords;
 
         public StandardMovementRecordDLCPWriter(XDocument movementRecords)
         {
@@ -30,11 +30,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                 {
                     Bold = new Bold() { Val = true }
                 }
-                )
-            {
-                StyleId = m_newDlcpStyleId, 
-                BasedOn = new BasedOn() { Val = m_dlcpStyleId }
-            };
+                ) { StyleId = m_newDlcpStyleId, BasedOn = new BasedOn() { Val = m_dlcpStyleId } };
         }
 
         public Paragraph WriteParagraph(XElement dlcp)
@@ -42,26 +38,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             if (dlcp.Element("SubmittedAt") != null)
             {
                 if (m_movementRecords.Root.Attribute("MeetingID").Value == dlcp.Element("SubmittedAt").Value)
-                {
-                    return
-                        WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                            dlcp.Element("ChangeProposalNumber").Value, 
-                            m_newDlcpStyleId);
-                }
+                    return WordprocessingMLHelper.QuickParagraphCreateWithStyle(dlcp.Element("ChangeProposalNumber").Value, m_newDlcpStyleId);
                 else
-                {
-                    return
-                        WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                            dlcp.Element("ChangeProposalNumber").Value, 
-                            m_dlcpStyleId);
-                }
+                    return WordprocessingMLHelper.QuickParagraphCreateWithStyle(dlcp.Element("ChangeProposalNumber").Value, m_dlcpStyleId);
             }
             else
-            {
-                return WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                    dlcp.Element("ChangeProposalNumber").Value, 
-                    m_dlcpStyleId);
-            }
+                return WordprocessingMLHelper.QuickParagraphCreateWithStyle(dlcp.Element("ChangeProposalNumber").Value, m_dlcpStyleId);
         }
     }
 }

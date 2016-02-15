@@ -1,4 +1,8 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
@@ -6,6 +10,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
 {
     public class ImstamDocumentNumberGenerator
     {
+        /// <summary>
+        /// Year document was generated
+        /// </summary>
+        public int Year { get; set; }
+
         /// <summary>
         /// Unit of work this class will use to retrieve data
         /// </summary>
@@ -19,11 +28,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             m_unitOfWork = unitOfWork;
         }
-
-        /// <summary>
-        /// Year document was generated
-        /// </summary>
-        public int Year { get; set; }
 
         /// <summary>
         /// Gets document number
@@ -47,9 +51,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var documentWithHigestSequenceNumber = GetImstamDocumentWithHighestSequenceNumber();
 
             if (documentWithHigestSequenceNumber != null)
-            {
                 nextSequenceNumber = documentWithHigestSequenceNumber.Number + 1;
-            }
 
             return nextSequenceNumber;
         }

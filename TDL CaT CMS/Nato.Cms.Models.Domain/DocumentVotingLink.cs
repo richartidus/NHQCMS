@@ -6,28 +6,9 @@ namespace Nato.Cms.Models.Domain
 {
     public class DocumentVotingLink : DataStoreEntityBase
     {
-        protected DocumentVotingLink()
-        {
-        }
-
-        public DocumentVotingLink(int revId, int votePeriodId, DateTime periodEnd)
-        {
-            RevisionId = revId;
-            VotingPeriodId = votePeriodId;
-            VotingStarted = DateTime.UtcNow;
-            VotingEnded = periodEnd;
-        }
-
-        public DocumentVotingLink(int revId, int votePeriodId, DateTime periodStart, DateTime periodEnd)
-        {
-            RevisionId = revId;
-            VotingPeriodId = votePeriodId;
-            VotingStarted = periodStart;
-            VotingEnded = periodEnd;
-        }
-
         [ForeignKey("Revision")]
         public int RevisionId { get; private set; }
+
 
         public int VotingPeriodId { get; private set; }
 
@@ -37,7 +18,23 @@ namespace Nato.Cms.Models.Domain
         [DisplayName("Voting Finished")]
         public DateTime VotingEnded { get; private set; }
 
-        public virtual Revision Revision { get; set; }
+        protected DocumentVotingLink() { }
+
+        public DocumentVotingLink(int revId, int votePeriodId,DateTime periodEnd)
+        {
+            RevisionId = revId;
+            VotingPeriodId = votePeriodId;
+            VotingStarted = DateTime.UtcNow;
+            VotingEnded = periodEnd;
+        }
+
+        public DocumentVotingLink(int revId, int votePeriodId,DateTime periodStart, DateTime periodEnd)
+        {
+            RevisionId = revId;
+            VotingPeriodId = votePeriodId;
+            VotingStarted = periodStart;
+            VotingEnded = periodEnd;
+        }
 
         public void EndVoting()
         {
@@ -53,5 +50,7 @@ namespace Nato.Cms.Models.Domain
         {
             VotingEnded = newDate;
         }
+
+        public virtual Revision Revision { get; set; }
     }
 }

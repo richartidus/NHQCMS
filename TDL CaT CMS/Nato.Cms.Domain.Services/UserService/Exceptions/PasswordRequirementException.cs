@@ -10,9 +10,6 @@ namespace Nato.Cms.Domain.Services.UserService.Exceptions
         /// <summary>
         /// Exception thrown when a password does not meet password requirements.
         /// </summary>
-        public PasswordRequirementException(string message)
-            : base(message)
-        {
-        }
+        public PasswordRequirementException(string message) : base(message) { }
     }
 }

@@ -8,9 +8,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
     public class ImswmDocumentMetadataMapper : BaseDgwmDocumentMetadataMapper<ImswmDocumentContentType>
     {
         public ImswmDocumentMetadataMapper(Revision revision, File sharePointFile)
-            : base(revision, new ImswmDocumentContentType(sharePointFile))
-        {
-        }
+            : base(revision, new ImswmDocumentContentType(sharePointFile)) { }
 
         protected override void UpdateAdditionalMetadata()
         {
@@ -24,16 +22,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
 
             ContentTypeInstance.DocumentNumber = imswmDocument.DocumentNumber;
             ContentTypeInstance.SilenceProcedure = GetSilenceProcedure(imswmDocument);
-            ContentTypeInstance.ActionOfficerName = string.Format(
-                "{0} {1}. {2}, {3}", 
-                imswmDocument.ActionOfficer.NatoRankTitle.Name, 
-                imswmDocument.ActionOfficer.FirstName[0], 
-                imswmDocument.ActionOfficer.LastName, 
-                imswmDocument.ActionOfficer.GetParticipatingEntity().Abbreviation);
+            ContentTypeInstance.ActionOfficerName = string.Format("{0} {1}. {2}, {3}",
+                imswmDocument.ActionOfficer.NatoRankTitle.Name, imswmDocument.ActionOfficer.FirstName[0],
+                imswmDocument.ActionOfficer.LastName, imswmDocument.ActionOfficer.GetParticipatingEntity().Abbreviation);
             ContentTypeInstance.DowngradeInstructions = "Insert downgrade instructions here...";
-            ContentTypeInstance.Addressee = string.IsNullOrWhiteSpace(imswmDocument.Addressee)
-                ? "Insert addressee here..."
-                : imswmDocument.Addressee;
+            ContentTypeInstance.Addressee = string.IsNullOrWhiteSpace(imswmDocument.Addressee) ? "Insert addressee here..." : imswmDocument.Addressee;
             ContentTypeInstance.DocumentReferences = "Insert references here...";
             ContentTypeInstance.SignatureBlock = "Insert signature here...";
             ContentTypeInstance.DocumentEnclosures = "Insert enclosures here...";

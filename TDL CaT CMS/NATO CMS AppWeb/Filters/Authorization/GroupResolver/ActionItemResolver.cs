@@ -6,15 +6,12 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
     /// <summary>
     /// Gets the group from an action item.
     /// </summary>
-    internal class ActionItemResolver : BaseGroupResolver
+    class ActionItemResolver : BaseGroupResolver
     {
         /// <summary>
         /// Creates a resolver that gets a group from an action item.
         /// </summary>
-        public ActionItemResolver(UnitOfWork unitOfWork)
-            : base(unitOfWork)
-        {
-        }
+        public ActionItemResolver(UnitOfWork unitOfWork) : base(unitOfWork) { }
 
         /// <summary>
         /// Resolves the group from the passed domain object ID.

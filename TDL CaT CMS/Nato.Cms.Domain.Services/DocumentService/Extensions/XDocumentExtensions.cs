@@ -7,7 +7,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
     /// <summary>
     /// Extension methods for the XDocument class.
     /// </summary>
-    internal static class XDocumentExtensions
+    static class XDocumentExtensions
     {
         /// <summary>
         /// Finds the element with the passed name and assigns it a new value.

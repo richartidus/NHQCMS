@@ -1,7 +1,10 @@
+@using System.Web.Mvc.Html
 @model Nato.Cms.App.Web.NTDLIP.Models.SearchBarViewModel
 
 <style>
-    .col-md-2 select { max-width: 100%; }
+    .col-md-2 select {
+        max-width: 100%;
+    }
 
     .col-md-2 {
         border: solid black 1px;
@@ -24,50 +27,50 @@
         <div class="form-horizontal">
             <div class="form-group">
                 <strong>Nation</strong>
-                <br/>
+                <br />
                 @Html.DropDownListFor(m => m.NationId, Model.Nations, string.Empty)
             </div>
             <div class="form-group">
                 <strong>Data Link</strong>
-                <br/>
+                <br />
                 @Html.DropDownListFor(m => m.DataLinkId, Model.DataLinks, string.Empty)
             </div>
-            <hr/>
+            <hr />
             <div class="form-group">
                 <strong>Source Release</strong>
-                <br/>
+                <br />
                 From (YYYY/MM/DD)
-                <br/>
+                <br />
                 @Html.TextBoxFor(m => m.SourceReleaseFrom, "{0:yyyy/mm/dd}", new { @class = "datepicker" })
-                <br/>
+                <br />
                 To (YYYY/MM/DD)
-                <br/>
+                <br />
                 @Html.TextBoxFor(m => m.SourceReleaseTo, "{0:yyyy/mm/dd}", new { @class = "datepicker" })
             </div>
-            <hr/>
+            <hr />
             <div class="form-group">
                 <strong>Text Search</strong>
-                <br/>
+                <br />
                 (Platform, role, version or comments)
-                <br/>
+                <br />
                 @Html.TextBoxFor(m => m.SearchText)
             </div>
-            <hr/>
+            <hr />
             <div class="form-group">
                 <strong>Data Link In Service</strong>
-                <br/>
+                <br />
                 From (YYYY)
-                <br/>
+                <br />
                 @Html.TextBoxFor(m => m.DataLinkServiceFrom, "YYYY")
-                <br/>
+                <br />
                 To (YYYY)
-                <br/>
+                <br />
                 @Html.TextBoxFor(m => m.DataLinkServiceTo, "YYYY")
             </div>
-            <hr/>
+            <hr />
             <div class="form-group">
-                <input type="submit" id="submit" name="Submit" value="Search" class="btn btn-primary"/>
-                <input type="submit" id="export" name="Submit" value="Export" class="btn btn-primary"/>
+                <input type="submit" id="submit" name="Submit" value="Search" class="btn btn-primary" />
+                <input type="submit" id="export" name="Submit" value="Export" class="btn btn-primary" />
             </div>
 
         </div>

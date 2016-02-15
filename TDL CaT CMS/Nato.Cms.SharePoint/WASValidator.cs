@@ -44,20 +44,16 @@ namespace Nato.Cms.SharePoint
         /// <returns>List of strings containing supported Word Automation Services extensions.</returns>
         private static IEnumerable<string> GetSupportedInputExtensions()
         {
-            // Supported extensions based on list at:
-            // https://msdn.microsoft.com/en-us/library/office/ee558830%28v=office.14%29.aspx
+            //Supported extensions based on list at:
+            //https://msdn.microsoft.com/en-us/library/office/ee558830%28v=office.14%29.aspx
+
             var supportedExtensions = new List<string>
             {
-                ".docx", 
-                ".docm", 
-                ".dotx", 
-                ".dotm", // Open XML File Format documents
-                ".doc", 
-                ".dot", // Word 97-2003 documents
-                ".rtf", // Rich Text Format files
-                ".mht", 
-                ".mhtml", // Single File Web Pages
-                ".xml" // Word 2003 XML Documents & Word XML Document
+                ".docx", ".docm", ".dotx", ".dotm", //Open XML File Format documents
+                ".doc", ".dot",                     //Word 97-2003 documents
+                ".rtf",                             //Rich Text Format files
+                ".mht", ".mhtml",                   //Single File Web Pages
+                ".xml"                              //Word 2003 XML Documents & Word XML Document
             };
 
             return supportedExtensions;

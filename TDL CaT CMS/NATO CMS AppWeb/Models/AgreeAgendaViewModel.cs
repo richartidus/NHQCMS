@@ -1,4 +1,8 @@
+using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.Models.Domain;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -9,5 +13,6 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         public int MeetingId { get; set; }
+
     }
 }

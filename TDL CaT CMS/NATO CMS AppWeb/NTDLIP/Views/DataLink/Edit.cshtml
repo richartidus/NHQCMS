@@ -1,4 +1,6 @@
-@model Nato.Cms.App.Web.NTDLIP.Models.DataLinkViewModel
+@using System.Web.Mvc.Html
+@using Nato.Cms.App.Web.NTDLIP.Models
+@model DataLinkViewModel
 
 <h3>Edit Data Link</h3>
 
@@ -20,9 +22,10 @@
         </div>
     </div>
 
+
     <div class="form-group">
         <div class="col-sm-offset-1 col-sm-1">
-            <input type="submit" value="Save" class="btn btn-primary"/>
+            <input type="submit" value="Save" class="btn btn-primary" />
         </div>
         <div class="col-sm-5">
             @Html.ActionLink("Delete", "Delete", "DataLink", new { @dataLinkId = Model.DataLinkID }, new { @class = "btn btn-primary" })

@@ -1,7 +1,7 @@
-using System;
-using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using System;
+using System.Collections.Generic;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
 
@@ -35,7 +35,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             try
             {
-                group.Name = string.Empty;
+                group.Name = "";
                 Assert.Fail();
             }
             catch (ArgumentException)
@@ -58,7 +58,9 @@ namespace Nato.Cms.Models.Domain.Tests
             }
             catch (ArgumentNullException)
             {
+
             }
+
         }
 
         /// <summary>
@@ -90,7 +92,7 @@ namespace Nato.Cms.Models.Domain.Tests
             }
             catch (ArgumentException)
             {
-                // ensure no action has occured
+                //ensure no action has occured
                 Assert.AreNotEqual(group, group.Parent);
             }
         }
@@ -107,7 +109,9 @@ namespace Nato.Cms.Models.Domain.Tests
 
             child.ChangeParent(null);
             Assert.IsFalse(parent.Children.Contains(child));
+
         }
+
 
         /// <summary>
         /// Simple test to ensure child can be added to a group
@@ -139,6 +143,7 @@ namespace Nato.Cms.Models.Domain.Tests
             }
             catch (ArgumentNullException)
             {
+
             }
         }
 
@@ -162,7 +167,7 @@ namespace Nato.Cms.Models.Domain.Tests
             }
             catch (CyclicHeirarchyException)
             {
-                // Ensure heirarchy hasn't been modified
+                //Ensure heirarchy hasn't been modified
                 Assert.AreNotEqual(levelThree, levelOne.Parent);
                 Assert.IsFalse(levelThree.Children.Contains(levelOne));
             }
@@ -191,6 +196,7 @@ namespace Nato.Cms.Models.Domain.Tests
                 Assert.AreNotEqual(levelThree, levelOne.Parent);
                 Assert.IsFalse(levelThree.Children.Contains(levelOne));
             }
+
         }
 
         /// <summary>
@@ -209,6 +215,7 @@ namespace Nato.Cms.Models.Domain.Tests
             }
             catch (ArgumentException)
             {
+
             }
         }
 
@@ -247,6 +254,7 @@ namespace Nato.Cms.Models.Domain.Tests
             Assert.IsFalse(fftCat.Children.Contains(xmlWorkshop));
             Assert.IsTrue(tdlCat.Children.Contains(xmlWorkshop));
             Assert.AreEqual(tdlCat, xmlWorkshop.Parent);
+
         }
 
         /// <summary>
@@ -263,6 +271,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             Assert.IsTrue(capOne.Children.Contains(tdlCat));
             Assert.AreEqual(capOne, tdlCat.Parent);
+
         }
 
         /// <summary>
@@ -311,7 +320,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var group = new CapabilityTeam("TDL CaT");
             var nation = new Mock<Nation>();
-            var configurationItem = new ConfigurationItem("STANAG 5516", "5516", nation.Object);
+            var configurationItem = new ConfigurationItem("STANAG 5516","5516",nation.Object);
 
             group.AddConfigurationItem(configurationItem);
             Assert.IsTrue(group.ConfigurationItems.Contains(configurationItem));
@@ -333,7 +342,7 @@ namespace Nato.Cms.Models.Domain.Tests
             }
             catch (ArgumentNullException)
             {
-                // pass!
+                //pass!
             }
         }
 
@@ -344,20 +353,14 @@ namespace Nato.Cms.Models.Domain.Tests
         public void GetCurrentMeetingReturns_Test()
         {
             var group = new CapabilityTeam("TDL CaT");
-            var testCurrentMeeting = new Meeting(
-                3, 
-                DateTime.Now.Subtract(TimeSpan.FromDays(7)), 
-                DateTime.Now.AddDays(7), 
-                group)
-            {
-                Status = MeetingStatus.Open
-            };
+            var testCurrentMeeting = new Meeting(3, DateTime.Now.Subtract(TimeSpan.FromDays(7)), DateTime.Now.AddDays(7),
+                group) {Status = MeetingStatus.Open};
 
             var testMeetings = new List<Meeting>
             {
-                new Meeting(1, new DateTime(2000, 1, 1), new DateTime(2000, 1, 8), group), // Old meeting
-                testCurrentMeeting, 
-                new Meeting(2, new DateTime(2002, 6, 12), new DateTime(2002, 6, 26), group) // Old meeting
+                new Meeting(1, new DateTime(2000, 1, 1), new DateTime(2000, 1, 8), group), //Old meeting
+                testCurrentMeeting,
+                new Meeting(2, new DateTime(2002, 6, 12), new DateTime(2002, 6, 26), group) //Old meeting
             };
             group.Meetings = testMeetings;
 
@@ -373,8 +376,8 @@ namespace Nato.Cms.Models.Domain.Tests
             var group = new CapabilityTeam("TDL CaT");
             var testMeetings = new List<Meeting>
             {
-                new Meeting(1, new DateTime(2000, 1, 1), new DateTime(2000, 1, 8), group), // Old meeting
-                new Meeting(2, new DateTime(2002, 6, 12), new DateTime(2002, 6, 26), group) // Old meeting
+                new Meeting(1, new DateTime(2000, 1, 1), new DateTime(2000, 1, 8), group), //Old meeting
+                new Meeting(2, new DateTime(2002, 6, 12), new DateTime(2002, 6, 26), group) //Old meeting
             };
             group.Meetings = testMeetings;
 

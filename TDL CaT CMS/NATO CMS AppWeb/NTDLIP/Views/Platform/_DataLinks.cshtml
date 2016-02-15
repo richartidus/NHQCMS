@@ -1,14 +1,15 @@
+@using Nato.Cms.App.Web.Models
 @model Nato.Cms.App.Web.NTDLIP.Models.PlatformDetailsViewModel
 <div class="row">
     <div class="col-md-5">
         <div class="form-group">
             @Html.LabelFor(m => m.DataLinks, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-6">
-                @Html.ListBox("ListBox", Model.DataLinks.Select(m => new SelectListItem()
-                {
-                    Text = m.DataLinkName, 
-                    Value = m.ImplementationDetail == null ? string.Empty : m.ImplementationDetail.Reference.ToString()
-                }), new { @class = "form-control input-lg", id = "DataLinks" })
+                @Html.ListBox("ListBox",Model.DataLinks.Select(m => new SelectListItem()
+           {
+               Text = m.DataLinkName,
+               Value = m.ImplementationDetail == null ? "" : m.ImplementationDetail.Reference.ToString()
+           }), new { @class = "form-control input-lg", id = "DataLinks" })
                 @Html.EditorFor(m => m.DataLinks)
             </div>
         </div>
@@ -18,7 +19,7 @@
             <div class="form-group">
                 @Html.LabelFor(m => m.AvailableDataLinks, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
-                    @Html.DropDownListFor(m => m.AvailableDataLinkID, Model.AvailableDataLinks, "<Select Data Link>", new { @id = "availableDataLinks", @class = "form-control" })
+                    @Html.DropDownListFor(m => m.AvailableDataLinkID, Model.AvailableDataLinks, "<Select Data Link>", new {@id = "availableDataLinks", @class = "form-control" })
                 </div>
             </div>
         </div>
@@ -26,7 +27,7 @@
             <div class="form-group">
                 @Html.LabelFor(m => m.Priorities, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
-                    @Html.DropDownListFor(m => m.PriorityId, Model.Priorities, "<Select Priority>", new { @id = "availablePriorities", @class = "form-control" })
+                    @Html.DropDownListFor(m => m.PriorityId, Model.Priorities, "<Select Priority>", new {@id="availablePriorities", @class = "form-control" })
                 </div>
             </div>
         </div>
@@ -48,14 +49,14 @@
         </div>
     </div>
 </div>
-<div class="row" style="margin-bottom: 15px;">
-    <div class="col-md-6 col-md-offset-6">
-        <input type="button" id="addDataLink" value="Add" class="btn btn-primary"/>
-        <input type="button" id="removeDataLink" value="Remove" class="btn btn-primary"/>
-    </div>
+<div class="row" style="margin-bottom:15px;">
+        <div class="col-md-6 col-md-offset-6">
+            <input type="button" id="addDataLink" value="Add" class="btn btn-primary" />
+            <input type="button" id="removeDataLink" value="Remove" class="btn btn-primary" />
+        </div>
 </div>
 <div class="row">
-    @{ Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml"); }
+    @{Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml");}
 </div>
 <div class="row">
     <div class="col-md-7 col-sm-7">

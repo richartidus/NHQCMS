@@ -11,8 +11,7 @@ namespace Nato.Cms.App.Web.Models.Documents.Exceptions
         {
         }
 
-        public NoRevisionsException(string message)
-            : base(message)
+        public NoRevisionsException(string message) : base(message)
         {
         }
     }

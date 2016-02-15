@@ -15,8 +15,7 @@ namespace Nato.Cms.Models.Domain
         public static string BuildDocNumberString(List<string> componentOrder, Dictionary<string, string> components)
         {
             StringBuilder docNumBuilder = new StringBuilder();
-            componentOrder.ForEach(
-                c => docNumBuilder.Append(DetermineString(c, components.ContainsKey(c) ? components[c] : string.Empty)));
+            componentOrder.ForEach(c => docNumBuilder.Append(DetermineString(c, components.ContainsKey(c)?components[c]:"")));
 
             return docNumBuilder.ToString();
         }

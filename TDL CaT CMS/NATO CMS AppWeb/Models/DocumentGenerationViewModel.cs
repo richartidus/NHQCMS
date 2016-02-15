@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Nato.Cms.Models.Domain;
+using Group = Nato.Cms.Models.Domain.Group;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -13,7 +14,7 @@ namespace Nato.Cms.App.Web.Models
 
         public Group Group { get; set; }
 
-        public Dictionary<string, string> DocRelevancies { get; set; }
+        public Dictionary<string,string> DocRelevancies { get; set; }
 
         public string DocRelevancy { get; set; }
 

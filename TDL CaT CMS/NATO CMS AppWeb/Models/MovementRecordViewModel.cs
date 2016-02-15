@@ -1,4 +1,7 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.Models.Domain;
 
@@ -9,15 +12,6 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class MovementRecordViewModel
     {
-        /// <summary>
-        /// View model that represents a movement record
-        /// </summary>
-        public MovementRecordViewModel()
-        {
-            MultiDocumentGroups = new List<MovementRecordMultiDocumentGroupViewModel>();
-            SingleDocumentChangeProposals = new List<MovementRecordChangeProposalItemViewModel>();
-        }
-
         /// <summary>
         /// Id of the current meeting
         /// </summary>
@@ -47,5 +41,14 @@ namespace Nato.Cms.App.Web.Models
         /// Single Document change proposal.
         /// </summary>
         public List<MovementRecordChangeProposalItemViewModel> SingleDocumentChangeProposals { get; set; }
+
+        /// <summary>
+        /// View model that represents a movement record
+        /// </summary>
+        public MovementRecordViewModel()
+        {
+            MultiDocumentGroups = new List<MovementRecordMultiDocumentGroupViewModel>();
+            SingleDocumentChangeProposals = new List<MovementRecordChangeProposalItemViewModel>();
+        }
     }
 }

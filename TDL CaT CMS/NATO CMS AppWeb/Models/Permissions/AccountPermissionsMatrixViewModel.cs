@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.App.Web.Models.Editors.MatrixTable;
+using Nato.Cms.Data.Migrations;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models.Permissions
@@ -19,19 +20,6 @@ namespace Nato.Cms.App.Web.Models.Permissions
         /// Name given to the column which contains the check boxes on Account Permission matrix tables.
         /// </summary>
         private const string GRANTED_COLUMN_NAME = "Granted";
-
-        /// <summary>
-        /// Initialises the properties of the view model.
-        /// </summary>
-        public AccountPermissionsMatrixViewModel()
-        {
-            PermissionsMatrix = new MatrixTableEditorModel();
-
-            PermissionsMatrix.Headers = new Dictionary<int, string>
-            {
-                { GRANTED_COLOUMN_ID, GRANTED_COLUMN_NAME }
-            };
-        }
 
         /// <summary>
         /// The database ID of the account the permissions are for.
@@ -82,6 +70,19 @@ namespace Nato.Cms.App.Web.Models.Permissions
         public bool SaveSuccessful { get; set; }
 
         /// <summary>
+        /// Initialises the properties of the view model.
+        /// </summary>
+        public AccountPermissionsMatrixViewModel()
+        {
+            PermissionsMatrix = new MatrixTableEditorModel();
+
+            PermissionsMatrix.Headers = new Dictionary<int, string>
+            {
+                { GRANTED_COLOUMN_ID, GRANTED_COLUMN_NAME }
+            };
+        }
+
+        /// <summary>
         /// Checks the passed permissions in the matrix.
         /// </summary>
         /// <param name="permissionsToMark">List of permissions that need to be checked.</param>
@@ -90,9 +91,8 @@ namespace Nato.Cms.App.Web.Models.Permissions
         {
             foreach (var permissionToMark in permissionsToMark)
             {
-                var assoicatedMatrixItem = PermissionsMatrix.AllItems.FirstOrDefault(
-                    item =>
-                        item.RowId == (int)permissionToMark);
+                var assoicatedMatrixItem = PermissionsMatrix.AllItems.FirstOrDefault(item =>
+                    item.RowId == (int)permissionToMark);
                 if (assoicatedMatrixItem != null)
                 {
                     assoicatedMatrixItem.Checked = true;

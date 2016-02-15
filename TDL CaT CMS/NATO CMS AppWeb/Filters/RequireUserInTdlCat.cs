@@ -1,3 +1,4 @@
+using System;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
@@ -6,6 +7,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Ninject;
 
@@ -40,13 +42,11 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         {
             base.OnAuthorization(filterContext);
 
-            // Services are injected here; injecting in constructor causes caching issue.
+            //Services are injected here; injecting in constructor causes caching issue.
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var unitOfWork = kernel.Get<UnitOfWork>();
             var currentUser = SystemUser.GetCurrentUser(
-                kernel.Get<IMembershipService>(), 
-                kernel.Get<IProfileService>(), 
-                kernel.Get<UnitOfWork>());
+                    kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<UnitOfWork>());
 
             var groupResolverFactory = new GroupResolverFactory(unitOfWork);
             var groupResolver = new IdResolver(unitOfWork);
@@ -68,9 +68,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 {
                     var errorAlert = new ErrorAlertView
                     {
-                        Title = "Access Denied", 
-                        Message =
-                            "You are not a member of the required group or do not have the required role to access this page."
+                        Title = "Access Denied",
+                        Message = "You are not a member of the required group or do not have the required role to access this page."
                     };
 
                     filterContext.Result = errorAlert.ErrorViewResult;

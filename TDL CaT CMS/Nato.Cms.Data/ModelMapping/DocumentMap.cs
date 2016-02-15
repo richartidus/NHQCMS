@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    internal class DocumentMap : EntityTypeConfiguration<Document>
+    class DocumentMap:EntityTypeConfiguration<Document>
     {
         public DocumentMap()
         {

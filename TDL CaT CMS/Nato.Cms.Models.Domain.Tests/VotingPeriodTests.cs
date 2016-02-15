@@ -1,6 +1,6 @@
 using System;
-using System.Globalization;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System.Globalization;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
@@ -13,7 +13,7 @@ namespace Nato.Cms.Models.Domain.Tests
             DateTime startDate = DateTime.UtcNow;
             DateTime finishTime = DateTime.UtcNow.AddMonths(1);
 
-            VotingPeriod votePeriod = new VotingPeriod(startDate, finishTime, 1, 1);
+            VotingPeriod votePeriod = new VotingPeriod(startDate, finishTime, 1,1);
 
             Assert.IsTrue(votePeriod.PeriodStart.Equals(startDate));
         }
@@ -21,10 +21,10 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ChangePeriodStart_Test()
         {
-            DateTime startDate = DateTime.ParseExact("03.01.1995", "dd.mm.yyyy", CultureInfo.InvariantCulture);
+            DateTime startDate = DateTime.ParseExact("03.01.1995","dd.mm.yyyy",CultureInfo.InvariantCulture);
             DateTime finishTime = DateTime.UtcNow.AddMonths(1);
 
-            VotingPeriod votePeriod = new VotingPeriod(startDate, finishTime, 1, 1);
+            VotingPeriod votePeriod = new VotingPeriod(startDate, finishTime, 1,1);
 
             votePeriod.ChangePeriodStart(DateTime.UtcNow);
         }
@@ -50,7 +50,7 @@ namespace Nato.Cms.Models.Domain.Tests
             DateTime startDate = DateTime.UtcNow;
             DateTime finishTime = DateTime.UtcNow.AddMonths(1);
 
-            VotingPeriod votePeriod = new VotingPeriod(startDate, finishTime, 1, 1);
+            VotingPeriod votePeriod = new VotingPeriod(startDate, finishTime, 1,1);
 
             votePeriod.CloseVotingPeriod();
 
@@ -70,10 +70,11 @@ namespace Nato.Cms.Models.Domain.Tests
             Assert.IsTrue(votePeriod.Active);
         }
 
+
         [TestMethod]
         public void NewVotingHistoryTest()
         {
-            VotingHistory voteHistory = new VotingHistory(1, 1, 1, 1);
+            VotingHistory voteHistory = new VotingHistory(1,1,1,1);
 
             Assert.IsTrue(voteHistory.NationId.Equals(1));
         }

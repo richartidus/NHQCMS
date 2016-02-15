@@ -30,12 +30,9 @@ namespace Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing
         /// <returns>New paragraph with style id information</returns>
         public static Paragraph QuickParagraphCreateWithStyle(string paragraphText, string styleID)
         {
-            // call the standard quick create and append styleid information
+            //call the standard quick create and append styleid information
             Paragraph newParagraph = QuickParagraphCreate(paragraphText);
-            newParagraph.ParagraphProperties = new ParagraphProperties
-            {
-                ParagraphStyleId = new ParagraphStyleId { Val = styleID }
-            };
+            newParagraph.ParagraphProperties = new ParagraphProperties { ParagraphStyleId = new ParagraphStyleId { Val = styleID } };
             return newParagraph;
         }
 
@@ -46,15 +43,15 @@ namespace Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing
         /// <returns>TWIP value as as string</returns>
         public static string CentimetreToTwipAsString(double centimetre)
         {
-            // There are 567 TWIPs to a centimetre     
+            //There are 567 TWIPs to a centimetre     
             return CentimetreToTwip(centimetre).ToString();
         }
 
         public static double CentimetreToTwip(double centimetre)
         {
-            // There are 567 TWIPs to a centimetre
+            //There are 567 TWIPs to a centimetre
             const int numberOfTwipsToCentimetre = 567;
-            return numberOfTwipsToCentimetre * centimetre;
+            return (numberOfTwipsToCentimetre * centimetre);
         }
     }
 }

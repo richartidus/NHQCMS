@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Models.Domain.Enums;
 
@@ -9,37 +10,6 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public abstract class ImsDocument : Document
     {
-        /// <summary>
-        /// EF constructor
-        /// </summary>
-        protected ImsDocument()
-        {
-        }
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="originatingUser">User that created the document</param>
-        /// <param name="documentNumberBase">Immutable part of the document number</param>
-        /// <param name="originator">Originator of the document</param>
-        /// <param name="type">Type of document</param>
-        /// <param name="id">Id of the document</param>
-        /// <param name="year">Year document was generated</param>
-        /// <param name="targetSubstructure">Group document is being submitted to</param>
-        protected ImsDocument(
-            int year, 
-            Group targetSubstructure, 
-            User originatingUser, 
-            string documentNumberBase, 
-            DocumentOwner originator, 
-            DocumentType type, 
-            int id = default(int))
-            : base(documentNumberBase, originator, type, id)
-        {
-            Year = year;
-            TargetSubstructure = targetSubstructure;
-            OriginatingUser = originatingUser;
-        }
 
         /// <summary>
         /// Year of the document
@@ -92,6 +62,31 @@ namespace Nato.Cms.Models.Domain
         public string Addressee { get; set; }
 
         /// <summary>
+        /// EF constructor
+        /// </summary>
+        protected ImsDocument()
+        {
+        }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="originatingUser">User that created the document</param>
+        /// <param name="documentNumberBase">Immutable part of the document number</param>
+        /// <param name="originator">Originator of the document</param>
+        /// <param name="type">Type of document</param>
+        /// <param name="id">Id of the document</param>
+        /// <param name="year">Year document was generated</param>
+        /// <param name="targetSubstructure">Group document is being submitted to</param>
+        protected ImsDocument(int year, Group targetSubstructure, User originatingUser, string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
+            : base(documentNumberBase, originator, type, id)
+        {
+            Year = year;
+            TargetSubstructure = targetSubstructure;
+            OriginatingUser = originatingUser;
+        }
+
+        /// <summary>
         /// Factory method that creates a new revision of the document
         /// </summary>
         /// <param name="meetingRaisedAt">Meeting the revision is being raised at</param>
@@ -137,7 +132,6 @@ namespace Nato.Cms.Models.Domain
         }
 
         #region Permissions
-
         /// <summary>
         /// The permission required to view metadata of the document.
         /// </summary>

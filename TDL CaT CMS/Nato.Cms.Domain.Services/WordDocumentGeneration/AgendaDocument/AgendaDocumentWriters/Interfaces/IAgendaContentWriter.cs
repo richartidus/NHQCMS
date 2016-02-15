@@ -9,6 +9,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
     /// <typeparam name="T">The Agenda Subcontent type that the writer handles</typeparam>
     public interface INatoReportContentWriter<T>
     {
+
         /// <summary>
         /// Writes a paragraph for the agenda content
         /// </summary>

@@ -1,4 +1,4 @@
-using Microsoft.SharePoint.Client;
+using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.SharePoint
 {

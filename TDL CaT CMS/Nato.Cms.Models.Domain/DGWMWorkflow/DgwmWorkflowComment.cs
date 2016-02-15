@@ -1,4 +1,7 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
 
 namespace Nato.Cms.Models.Domain.DGWMWorkflow
 {
@@ -7,32 +10,6 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
     /// </summary>
     public class DgwmWorkflowComment : DataStoreEntityBase
     {
-        /// <summary>
-        /// Constructor for the comment, providing the content and the user that made the coment
-        /// </summary>
-        /// <param name="comment">Content of the comment being made</param>
-        /// <param name="user">User that made the comment</param>
-        public DgwmWorkflowComment(string comment, User user)
-        {
-            if (user == null)
-            {
-                throw new ArgumentNullException("user", "User cannot be null");
-            }
-
-            if (string.IsNullOrWhiteSpace(comment))
-            {
-                throw new ArgumentNullException("comment", "Comment cannot be null");
-            }
-
-            Comment = comment;
-            User = user;
-            CommentTime = DateTime.UtcNow;
-        }
-
-        protected DgwmWorkflowComment()
-        {
-        }
-
         /// <summary>
         /// Content of the comment made
         /// </summary>
@@ -47,5 +24,31 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// Time that the comment was made
         /// </summary>
         public DateTime CommentTime { get; private set; }
+
+        /// <summary>
+        /// Constructor for the comment, providing the content and the user that made the coment
+        /// </summary>
+        /// <param name="comment">Content of the comment being made</param>
+        /// <param name="user">User that made the comment</param>
+        public DgwmWorkflowComment(string comment, User user)
+        {
+            if (user == null)
+            {
+                throw new ArgumentNullException("user","User cannot be null");
+            }
+
+
+            if (String.IsNullOrWhiteSpace(comment))
+            {
+                throw new ArgumentNullException("comment","Comment cannot be null");
+            }
+
+            Comment = comment;
+            User = user;
+            CommentTime = DateTime.UtcNow;
+        }
+
+        protected DgwmWorkflowComment()
+        { }
     }
 }

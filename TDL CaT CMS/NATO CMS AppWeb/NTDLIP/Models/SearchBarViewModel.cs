@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.NTDLIP.Models
@@ -8,11 +9,12 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
     /// </summary>
     public class SearchBarViewModel
     {
+
         /// <summary>
         /// Nations for drop down list
         /// </summary>
         public SelectList Nations { get; set; }
-
+        
         /// <summary>
         /// Datalinks for drop down list
         /// </summary>
@@ -22,22 +24,22 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// Id of the selected nation
         /// </summary>
         public int? NationId { get; set; }
-
+        
         /// <summary>
         /// Id of the data link to use
         /// </summary>
         public int? DataLinkId { get; set; }
-
+        
         /// <summary>
         /// Match only platforms with a source release greater than this date
         /// </summary>
         public DateTime? SourceReleaseFrom { get; set; }
-
+        
         /// <summary>
         /// Match only platforms with a source release lower than this date
         /// </summary>
         public DateTime? SourceReleaseTo { get; set; }
-
+        
         /// <summary>
         /// Free text search value
         /// </summary>
@@ -47,7 +49,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// Match only data links with a service date from the year specified
         /// </summary>
         public int? DataLinkServiceFrom { get; set; }
-
+        
         /// <summary>
         /// Match only data links with a service date less than the year specified
         /// </summary>

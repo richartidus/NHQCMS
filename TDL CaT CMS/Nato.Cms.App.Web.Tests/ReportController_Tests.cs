@@ -1,16 +1,16 @@
-using System.Collections.Generic;
-using System.Web.Script.Serialization;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
+using Nato.Cms.Models.Domain;
+using System.Collections.Generic;
+using System.Web.Script.Serialization;
+using Moq;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -20,6 +20,7 @@ namespace Nato.Cms.App.Web.Tests
     [TestClass]
     public class ReportController_Tests
     {
+
         /// <summary>
         /// There should be a method that returns a JSON representation of all the 
         /// sections for a given report.
@@ -31,43 +32,31 @@ namespace Nato.Cms.App.Web.Tests
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
             var listOfReports = new List<Report>()
             {
-                new Report(1)
+                new Report(1) 
                 {
                     MeetingId = 8
-                }
+                } 
             };
             var listOfReportSectionHeaders = new List<ReportSectionHeader>
             {
                 new ReportSectionHeader(2)
-                {
-                    ReportId = 1, 
-                    Name = "Section Header", 
+                { 
+                    ReportId = 1,
+                    Name = "Section Header",
                     Position = 2
                 }
             };
-
             // This must be the same as the id within the mockReportRepository.
             var reportViewModel = new ReportViewModel { Id = 1 };
-
             // Mock items within the Facade.
-            var mockReportRepository =
-                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Report>, Report>(
-                    listOfReports);
-            var mockReportSectionHeader =
-                RepositoryMockingHelpers
-                    .GetMockedRepositoryWithSamples<GenericRepository<ReportSectionHeader>, ReportSectionHeader>(
-                        listOfReportSectionHeaders);
+            var mockReportRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Report>, Report>(listOfReports);
+            var mockReportSectionHeader = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<ReportSectionHeader>, ReportSectionHeader>(listOfReportSectionHeaders);
             mockFacade.RegisterMockRepository(mockReportRepository.Object);
             mockFacade.RegisterMockRepository(mockReportSectionHeader.Object);
-            var controller = new ReportController(
-                MockObject.Get<ILogger>(), 
-                mockFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
-                MockObject.Get<IProfileService>());
+            var controller = new ReportController(MockObject.Get<ILogger>(), mockFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var actual = json.Serialize(controller.GetReportSectionHeaders(reportViewModel).Data);
-            var expected =
-                "[{\"Id\":2,\"Name\":\"Section Header\",\"Position\":2,\"ReportId\":0,\"IsDeleted\":false,\"NextAgenda\":false,\"ReportAgendaItem\":null}]";
+            var expected = "[{\"Id\":2,\"Name\":\"Section Header\",\"Position\":2,\"ReportId\":0,\"IsDeleted\":false,\"NextAgenda\":false,\"ReportAgendaItem\":null}]";
 
             Assert.AreEqual(expected, actual);
         }
@@ -84,12 +73,8 @@ namespace Nato.Cms.App.Web.Tests
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
             var expected = "[]";
             var reportViewModel = new ReportViewModel { Id = 123456789 };
-            var controller = new ReportController(
-                MockObject.Get<ILogger>(), 
-                mockFacade, 
-                MockObject.Get<IMembershipService>(), 
-                MockObject.Get<IProfileService>());
-
+            var controller = new ReportController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            
             var actual = json.Serialize(controller.GetReportSectionHeaders(reportViewModel).Data);
 
             Assert.AreEqual(expected, actual);
@@ -104,17 +89,13 @@ namespace Nato.Cms.App.Web.Tests
             var json = new JavaScriptSerializer();
             var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
             {
-                Name = "Example View Model", 
-                Position = 1, 
+                Name = "Example View Model",
+                Position = 1,
                 ReportId = 2
             };
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
             var expected = "{\"Success\":true,\"Id\":0,\"ExceptionMessage\":null}";
-            var controller = new ReportController(
-                MockObject.Get<ILogger>(), 
-                mockFacade, 
-                MockObject.Get<IMembershipService>(), 
-                MockObject.Get<IProfileService>());
+            var controller = new ReportController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
 
@@ -131,16 +112,12 @@ namespace Nato.Cms.App.Web.Tests
             var json = new JavaScriptSerializer();
             var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
             {
-                Position = 1, 
+                Position = 1,
                 ReportId = 2
             };
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
             var expected = "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be null\"}";
-            var controller = new ReportController(
-                MockObject.Get<ILogger>(), 
-                mockFacade, 
-                MockObject.Get<IMembershipService>(), 
-                MockObject.Get<IProfileService>());
+            var controller = new ReportController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
 
@@ -156,17 +133,13 @@ namespace Nato.Cms.App.Web.Tests
             var json = new JavaScriptSerializer();
             var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
             {
-                Name = " ", 
-                Position = 1, 
+                Name = " ",
+                Position = 1,
                 ReportId = 2
             };
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
             var expected = "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be white space\"}";
-            var controller = new ReportController(
-                MockObject.Get<ILogger>(), 
-                mockFacade, 
-                MockObject.Get<IMembershipService>(), 
-                MockObject.Get<IProfileService>());
+            var controller = new ReportController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
 
@@ -183,9 +156,8 @@ namespace Nato.Cms.App.Web.Tests
             var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
             {
                 // There are 257 "i" here...
-                Name =
-                    "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii", 
-                Position = 1, 
+                Name = "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+                Position = 1,
                 ReportId = 2
             };
 
@@ -193,13 +165,9 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.DefaultValue = DefaultValue.Mock;
             var mockFacadeMocker = mockFacade.Object;
 
-            var expected =
-                "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be greater than 256 characters\"}";
-            var controller = new ReportController(
-                MockObject.Get<ILogger>(), 
-                mockFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
-                MockObject.Get<IProfileService>());
+
+            var expected = "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be greater than 256 characters\"}";
+            var controller = new ReportController(MockObject.Get<ILogger>(), mockFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
 
@@ -217,9 +185,8 @@ namespace Nato.Cms.App.Web.Tests
             var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
             {
                 // There are 255 i's here but with 3 spaces at the start and end.
-                Name =
-                    "   iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii   ", 
-                Position = 1, 
+                Name = "   iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii   ",
+                Position = 1,
                 ReportId = 2
             };
 
@@ -227,12 +194,9 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.DefaultValue = DefaultValue.Mock;
             var mockFacadeMocker = mockFacade.Object;
 
+
             var expected = "{\"Success\":true,\"Id\":0,\"ExceptionMessage\":null}";
-            var controller = new ReportController(
-                MockObject.Get<ILogger>(), 
-                mockFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
-                MockObject.Get<IProfileService>());
+            var controller = new ReportController(MockObject.Get<ILogger>(), mockFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
 
@@ -251,46 +215,35 @@ namespace Nato.Cms.App.Web.Tests
             {
                 new ReportAgendaItem(3)
                 {
-                    ReportSectionHeaderId = 2, 
-                    Position = 1, 
+                    ReportSectionHeaderId = 2,
+                    Position = 1,
                     Name = "Agenda Item"
                 }
             };
             var listOfReportSectionHeaders = new List<ReportSectionHeader>
             {
                 new ReportSectionHeader(2)
-                {
-                    Name = "Section Header", 
-                    Position = 2, 
+                { 
+                    Name = "Section Header",
+                    Position = 2,
                 }
             };
 
             // This must be the same as the id within the mockReportRepository.
             var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel { Id = 2 };
-
             // Mock items within the Facade.
-            var mockReportSectionHeader =
-                RepositoryMockingHelpers
-                    .GetMockedRepositoryWithSamples<GenericRepository<ReportSectionHeader>, ReportSectionHeader>(
-                        listOfReportSectionHeaders);
-            var mockReportAgendaItems =
-                RepositoryMockingHelpers
-                    .GetMockedRepositoryWithSamples<GenericRepository<ReportAgendaItem>, ReportAgendaItem>(
-                        listOfReportAgendaItems);
+            var mockReportSectionHeader = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<ReportSectionHeader>, ReportSectionHeader>(listOfReportSectionHeaders);
+            var mockReportAgendaItems = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<ReportAgendaItem>, ReportAgendaItem>(listOfReportAgendaItems);
 
             mockFacade.RegisterMockRepository(mockReportSectionHeader.Object);
             mockFacade.RegisterMockRepository(mockReportAgendaItems.Object);
-            var controller = new ReportController(
-                MockObject.Get<ILogger>(), 
-                mockFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
-                MockObject.Get<IProfileService>());
+            var controller = new ReportController(MockObject.Get<ILogger>(), mockFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var actual = json.Serialize(controller.GetAgendaItems(reportSectionHeaderViewModel).Data);
-            var expected =
-                "[{\"Id\":3,\"Name\":\"Agenda Item\",\"Position\":1,\"SectionHeaderId\":2,\"IsDeleted\":false,\"NextAgenda\":false,\"ReportReference\":null,\"ReportActions\":null}]";
-
+            var expected = "[{\"Id\":3,\"Name\":\"Agenda Item\",\"Position\":1,\"SectionHeaderId\":2,\"IsDeleted\":false,\"NextAgenda\":false,\"ReportReference\":null,\"ReportActions\":null}]";
+                
             Assert.AreEqual(expected, actual);
         }
+
     }
 }

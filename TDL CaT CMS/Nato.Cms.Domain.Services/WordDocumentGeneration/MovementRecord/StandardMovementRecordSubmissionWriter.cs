@@ -7,13 +7,12 @@ using Nato.Cms.Models.Domain.Interfaces;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 {
-    internal class StandardMovementRecordSubmissionWriter : IMovementRecordSubmissionWriter
+    class StandardMovementRecordSubmissionWriter : IMovementRecordSubmissionWriter
     {
-        private const string m_subStyleId = "mrSubmission";
-
-        private const string m_newSubStyleId = "newMrSubmission";
-
         private readonly XDocument m_movementRecords;
+
+        private const string m_subStyleId = "mrSubmission";
+        private const string m_newSubStyleId = "newMrSubmission";
 
         public StandardMovementRecordSubmissionWriter(XDocument movementRecords)
         {
@@ -27,14 +26,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                 {
                     SpacingBetweenLines = new SpacingBetweenLines()
                     {
-                        Before = "0", 
+                        Before = "0",
                         After = "0"
                     }
                 }
-                )
-            {
-                StyleId = m_subStyleId
-            };
+                ) { StyleId = m_subStyleId };
         }
 
         public Style NewSubmissionStyle()
@@ -44,11 +40,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                 {
                     Bold = new Bold() { Val = true }
                 }
-                )
-            {
-                StyleId = m_newSubStyleId, 
-                BasedOn = new BasedOn() { Val = m_subStyleId }
-            };
+                ) { StyleId = m_newSubStyleId, BasedOn = new BasedOn() { Val = m_subStyleId } };
         }
 
         public List<Paragraph> WriteParagraph(IEnumerable<XElement> submissions)
@@ -56,44 +48,27 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             var result = new List<Paragraph>();
 
             if (submissions.Count() > 0)
-            {
+            {                                          
                 submissions.ToList()
-                    .ForEach(
-                        submission =>
-                        {
-                            var paragraphText = submission.Element("DocumentNumber").Value;
-                            var paragraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                                paragraphText, 
-                                m_subStyleId);
-                            paragraph.ParagraphProperties = new ParagraphProperties()
-                            {
-                                ParagraphStyleId = new ParagraphStyleId() { Val = m_subStyleId }
-                            };
+                    .ForEach(submission =>
+                    {
+                        var paragraphText = submission.Element("DocumentNumber").Value;
+                        var paragraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraphText, m_subStyleId);
+                        paragraph.ParagraphProperties = new ParagraphProperties() { ParagraphStyleId = new ParagraphStyleId() { Val = m_subStyleId } };
 
-                            // If the Comment Sheet was added at this meeting then make it bold.
-                            if (m_movementRecords.Root.Attribute("MeetingID").Value ==
-                                submission.Element("MeetingSubmitted").Attribute("MeetingId").Value)
-                            {
-                                paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId()
-                                {
-                                    Val = m_newSubStyleId
-                                };
-                            }
-                            else
-                            {
-                                // do not make it bold.
-                                paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId()
-                                {
-                                    Val = m_subStyleId
-                                };
-                            }
+                        // If the Comment Sheet was added at this meeting then make it bold.
+                        if (m_movementRecords.Root.Attribute("MeetingID").Value == submission.Element("MeetingSubmitted").Attribute("MeetingId").Value)
+                            paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId() { Val = m_newSubStyleId };
+                        else // do not make it bold.
+                            paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId() { Val = m_subStyleId };
 
-                            result.Add(paragraph);
-                        });
+
+                        result.Add(paragraph);
+                    });
             }
             else
             {
-                // TableCells are considered corrupt unless if they don't contain a paragraph. if no comment sheets were present then add a blank paragraph
+                //TableCells are considered corrupt unless if they don't contain a paragraph. if no comment sheets were present then add a blank paragraph
                 result.Add(WordprocessingMLHelper.QuickParagraphCreate(string.Empty));
             }
 

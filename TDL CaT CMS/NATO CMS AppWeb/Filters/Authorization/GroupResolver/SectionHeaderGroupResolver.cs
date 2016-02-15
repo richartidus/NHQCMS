@@ -3,15 +3,12 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
 {
-    internal class SectionHeaderGroupResolver : BaseGroupResolver
+    class SectionHeaderGroupResolver : BaseGroupResolver
     {
         /// <summary>
         /// Creates a resolver that gets a group from a section header.
         /// </summary>
-        public SectionHeaderGroupResolver(UnitOfWork unitOfWork)
-            : base(unitOfWork)
-        {
-        }
+        public SectionHeaderGroupResolver(UnitOfWork unitOfWork) : base(unitOfWork) { }
 
         /// <summary>
         /// Resolves the group from the passed domain object ID.

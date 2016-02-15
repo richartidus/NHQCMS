@@ -1,4 +1,9 @@
+using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -6,11 +11,13 @@ namespace Nato.Cms.Models.Domain
     {
         protected ActionItem()
         {
+
         }
 
         public ActionItem(int Id = default(int))
             : base(Id)
         {
+
         }
 
         /// <summary>
@@ -31,5 +38,6 @@ namespace Nato.Cms.Models.Domain
         /// Object relational link to a meeting.
         /// </summary>
         public virtual Meeting Meeting { get; set; }
+
     }
 }

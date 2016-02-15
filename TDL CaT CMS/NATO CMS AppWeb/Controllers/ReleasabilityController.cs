@@ -1,8 +1,11 @@
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Filters;
+using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common.Logging;
@@ -10,7 +13,6 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
-using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -20,14 +22,8 @@ namespace Nato.Cms.App.Web.Controllers
     [RequireSuperUser]
     public class ReleasabilityController : StandardMvcControllerBase<ReleasabilityViewModel, Releasability>
     {
-        public ReleasabilityController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
-            IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService)
-        {
-        }
+        public ReleasabilityController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Gets the Index view.
@@ -36,12 +32,11 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index()
         {
             var releasabilities = GetRepository<Releasability>().GetDisplayableReleasabilities()
-                .Select(
-                    releasability => new ReleasabilityViewModel
-                    {
-                        Id = releasability.Id, 
-                        Name = releasability.Name
-                    })
+                .Select(releasability => new ReleasabilityViewModel
+                {
+                    Id = releasability.Id,
+                    Name = releasability.Name
+                })
                 .OrderBy(releasability => releasability.Name);
 
             return View("Index", releasabilities);
@@ -55,9 +50,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new ReleasabilityViewModel();
 
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(), 
-                GetRepository<Nation>());
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
             viewModel.Members = releasabilityMembersHelper.PopulateCommunityNations(viewModel.Members);
 
             return View("New", viewModel);
@@ -81,7 +74,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var releasability = GetRepository<Releasability>().Get(model.Id);
                     ClearExistingCommunitiesAndNations(releasability);
 
-                    // Set new name & communities and nations
+                    //Set new name & communities and nations
                     releasability.Name = model.Name;
 
                     foreach (var community in model.Members.CommunitiesList)
@@ -102,7 +95,7 @@ namespace Nato.Cms.App.Web.Controllers
                         }
                     }
 
-                    GetRepository<Releasability>().Save(releasability);
+                   GetRepository<Releasability>().Save(releasability);
 
                     returnView = RedirectToAction("Index");
                 }
@@ -184,16 +177,13 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var releasability = new Releasability(viewModel.Name, viewModel.Id)
             {
-                Communities = new List<Community>(), 
+                Communities = new List<Community>(),
                 Nations = new List<Nation>()
             };
 
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(), 
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(),
                 GetRepository<Nation>());
-            releasabilityMembersHelper.AddCheckedCommunitiesToReleasability(
-                releasability, 
-                viewModel.Members.CommunitiesList);
+            releasabilityMembersHelper.AddCheckedCommunitiesToReleasability(releasability, viewModel.Members.CommunitiesList);
             releasabilityMembersHelper.AddCheckedNationsToReleasability(releasability, viewModel.Members.NationsList);
 
             return releasability;
@@ -206,14 +196,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Classification view model.</returns>
         protected override ReleasabilityViewModel ConvertToViewModel(Releasability entity)
         {
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(), 
-                GetRepository<Nation>());
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(GetRepository<Community>(), GetRepository<Nation>());
 
             var model = new ReleasabilityViewModel
             {
-                Id = entity.Id, 
-                Name = entity.Name, 
+                Id = entity.Id,
+                Name = entity.Name,
                 Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel())
             };
 

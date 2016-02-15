@@ -1,20 +1,20 @@
-using System;
 using System.Collections.Generic;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
 using DocumentFormat.OpenXml.Wordprocessing;
-using Nato.Cms.Common.WordAutomation.Archiving;
-using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Common.WordAutomation.Archiving;
+using System;
+using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters
 {
-    internal class StandardRecordOfMeetingReferenceWriter : IROMReferenceWriter
+    class StandardRecordOfMeetingReferenceWriter : IROMReferenceWriter
     {
-        private ReportReference m_reportReference = default(ReportReference);
-
         private bool m_WithLinks = false;
+
+        private ReportReference m_reportReference = default(ReportReference);
 
         private WordprocessingDocumentFacade m_wordDocument = default(WordprocessingDocumentFacade);
 
@@ -41,30 +41,20 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 
             var returnValue = new List<Paragraph>();
 
-            returnValue.Add(
-                CreateParagraph(
-                    reportReference.IsDeleted, 
-                    reportReference.ItemWasAddedAtMeeting(
-                        reportReference.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id)));
+            returnValue.Add(CreateParagraph(reportReference.IsDeleted, reportReference.ItemWasAddedAtMeeting(reportReference.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id)));
 
             if (!string.IsNullOrEmpty(reportReference.FreeText))
             {
-                var freeTextParagraphs = reportReference.FreeText.Split(new[] { "\n" }, StringSplitOptions.None);
+                var freeTextParagraphs = reportReference.FreeText.Split(new string[] { "\n" }, StringSplitOptions.None);
 
-                returnValue.Add(
-                    WordprocessingMLHelper.QuickParagraphCreate(
-                        string.Format(
-                            "The {0}:", 
-                            reportReference.ReportAgendaItem.Report_Section_Header.Report.Meeting.Group.Name)));
+                returnValue.Add(WordprocessingMLHelper.QuickParagraphCreate(string.Format("The {0}:", reportReference.ReportAgendaItem.Report_Section_Header.Report.Meeting.Group.Name)));
 
                 foreach (var paragraph in freeTextParagraphs)
                 {
                     if (!string.IsNullOrWhiteSpace(paragraph))
-                    {
-                        returnValue.Add(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, "ListParagraph"));
-                    }
+                        returnValue.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, "ListParagraph"));
                 }
+
             }
 
             return returnValue;
@@ -80,17 +70,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         {
             var returnValue = default(Paragraph);
 
-            var fileLocationRelativeToDocument = string.Format(
-                @"../../{0}/{1}", 
-                MeetingZipDirectoryStructure.ReferenceDirectory, 
-                m_reportReference.Revision.File.FullFileName);
-            var fileUri = new Uri(
-                string.Format("{0}#{1}", fileLocationRelativeToDocument, m_reportReference.Id), 
-                UriKind.RelativeOrAbsolute);
-            var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(
-                fileUri, 
-                true, 
-                "rs" + m_reportReference.Id.ToString());
+            var fileLocationRelativeToDocument = string.Format(@"../../{0}/{1}", MeetingZipDirectoryStructure.ReferenceDirectory, m_reportReference.Revision.File.FullFileName);
+            var fileUri = new Uri(string.Format("{0}#{1}", fileLocationRelativeToDocument, m_reportReference.Id), UriKind.RelativeOrAbsolute);
+            var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true, "rs" + m_reportReference.Id.ToString());
 
             var text = new Text(m_reportReference.Revision.DocumentNumberForRevision);
             var run = new Run();
@@ -133,10 +115,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             }
 
             returnValue.ParagraphProperties = new ParagraphProperties();
-            returnValue.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId
-            {
-                Val = AgendaDocumentStyleInformation.AgendaReferenceStyleId
-            };
+            returnValue.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.AgendaReferenceStyleId };
 
             return returnValue;
         }

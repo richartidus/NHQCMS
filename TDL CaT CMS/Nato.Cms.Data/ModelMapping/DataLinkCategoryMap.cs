@@ -6,7 +6,7 @@ namespace Nato.Cms.Data.ModelMapping
     /// <summary>
     /// Mapping to db tables for <see cref="DataLinkCategory"/>
     /// </summary>
-    internal class DataLinkCategoryMap : EntityTypeConfiguration<DataLinkCategory>
+    class DataLinkCategoryMap:EntityTypeConfiguration<DataLinkCategory>
     {
         public DataLinkCategoryMap()
         {

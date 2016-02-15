@@ -1,5 +1,5 @@
-using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Models.Domain;
+using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -17,9 +17,8 @@ namespace Nato.Cms.App.Web.Models
         /// Name of the Support Staff group.
         /// </summary>
         [Required]
-        [MaxLength(NatoWorkingStructureEntity.NAME_MAX_LENGTH, ErrorMessage = "Name cannot exceed {1} characters.")]
-        [RegularExpression(SupportStaff.VALID_NAME_CHARACTERS_REGULAR_EXPRESSION, 
-            ErrorMessage = "Name can only contain letters, numbers, spaces, /, - and &.")]
+        [MaxLength(DocumentOwner.NAME_MAX_LENGTH, ErrorMessage = "Name cannot exceed {1} characters.")]
+        [RegularExpression(SupportStaff.VALID_NAME_CHARACTERS_REGULAR_EXPRESSION, ErrorMessage = "Name can only contain letters, numbers, spaces, /, - and &.")]
         public string Name { get; set; }
 
         /// <summary>
@@ -27,8 +26,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [StringLength(SupportStaff.ABBREVIATION_LENGTH, ErrorMessage = "Abbreviation cannot exceed {1} characters.")]
-        [RegularExpression(SupportStaff.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, 
-            ErrorMessage = "Abbreviation can only contain upper case characters and numbers.")]
+        [RegularExpression(SupportStaff.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, ErrorMessage = "Abbreviation can only contain upper case characters and numbers.")]
         public string Abbreviation { get; set; }
     }
 }

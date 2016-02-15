@@ -15,33 +15,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
     /// <summary>
     /// Updates metadata between a AC/322 OpenXML Word Processing document and the CMS data store.
     /// </summary>
-    internal class Ac322MetadataSync : BaseMetadataSync<Ac322OpenXmlWordprocessingMetadataHandler>
+    class Ac322MetadataSync : BaseMetadataSync<Ac322OpenXmlWordprocessingMetadataHandler>
     {
-        private readonly ImsHeaderLogo m_headerLogo;
-
         private readonly IImsHeaderLogoService m_headerLogoService;
+        private readonly ImsHeaderLogo m_headerLogo;
 
         /// <summary>
         /// Model containing the CMS metadata to sync.
         /// </summary>
         private readonly Ac322MetadataModel m_metadataModel;
-
-        /// <summary>
-        /// Creates a new metadata sync for AC/322 documents.
-        /// </summary>
-        /// <param name="ac322Revision">The revision of the .docx document.</param>
-        /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
-        public Ac322MetadataSync(
-            Revision ac322Revision, 
-            Ac322OpenXmlWordprocessingMetadataHandler xmlHandler, 
-            IImsHeaderLogoService headerLogoService, 
-            ImsHeaderLogo headerLogo)
-            : base(ac322Revision, xmlHandler)
-        {
-            m_headerLogoService = headerLogoService;
-            m_headerLogo = headerLogo;
-            m_metadataModel = new Ac322MetadataModel(Ac322Document);
-        }
 
         /// <summary>
         /// The AC/322 document model the revision is associated with.
@@ -52,46 +34,52 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         }
 
         /// <summary>
+        /// Creates a new metadata sync for AC/322 documents.
+        /// </summary>
+        /// <param name="ac322Revision">The revision of the .docx document.</param>
+        /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
+        public Ac322MetadataSync(Revision ac322Revision, Ac322OpenXmlWordprocessingMetadataHandler xmlHandler, IImsHeaderLogoService headerLogoService, ImsHeaderLogo headerLogo)
+            : base(ac322Revision, xmlHandler)
+        {
+            m_headerLogoService = headerLogoService;
+            m_headerLogo = headerLogo;
+            m_metadataModel = new Ac322MetadataModel(Ac322Document);
+        }
+
+        /// <summary>
         /// Updates metadata between an AC/322 OpenXML document and the CMS metadata.
         /// </summary>
         protected override void SyncAdditionalMetadata()
         {
-            SetMetadataProperty(
-                GetAc322DocumentTypeValue(), 
-                OpenXmlWordprocessingMetadataHandler, 
+            SetMetadataProperty(GetAc322DocumentTypeValue(),
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.Ac322DocumentType);
 
-            SyncMetadataProperty(
-                Revision, 
-                revision => revision.DocumentNumberForRevision, 
-                openXml => openXml.DocumentNumbers, 
+            SyncMetadataProperty(Revision,
+                revision => revision.DocumentNumberForRevision,
+                openXml => openXml.DocumentNumbers,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            SyncMetadataProperty(
-                m_metadataModel, 
-                substructure => substructure.Ac322GroupIdentification, 
-                openXml => openXml.GroupIdentification, 
+            SyncMetadataProperty(m_metadataModel,
+                substructure => substructure.Ac322GroupIdentification,
+                openXml => openXml.GroupIdentification,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            SyncMetadataProperty(
-                Ac322Document, 
-                ac322Document => ac322Document.Title, 
-                openXml => openXml.DocumentSubject, 
+            SyncMetadataProperty(Ac322Document,
+                ac322Document => ac322Document.Title,
+                openXml => openXml.DocumentSubject,
                 MetadataSourcePriority.PrioritiseDocumentProperty);
 
-            SetMetadataPropertyIfNull(
-                "Note by the Secretary", 
-                OpenXmlWordprocessingMetadataHandler, 
+            SetMetadataPropertyIfNull("Note by the Secretary",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.SignatureHeader);
 
-            SetMetadataPropertyIfNull(
-                "English", 
-                OpenXmlWordprocessingMetadataHandler, 
+            SetMetadataPropertyIfNull("English",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.OriginalLanguage);
 
-            SetMetadataPropertyIfNull(
-                "Insert signature here...", 
-                OpenXmlWordprocessingMetadataHandler, 
+            SetMetadataPropertyIfNull("Insert signature here...",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.SignatureBlock);
 
             SetActionOfficerMetadata();
@@ -130,22 +118,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         private void SetActionOfficerMetadata()
         {
             var actionOfficer = Ac322Document.ActionOfficer;
-            var formattedActionOfficerName = string.Format(
-                "{0} {1}. {2}, {3}", 
-                actionOfficer.NatoRankTitle.Name, 
-                actionOfficer.FirstName[0], 
-                actionOfficer.LastName, 
-                actionOfficer.GetParticipatingEntity().Abbreviation);
+            var formattedActionOfficerName = string.Format("{0} {1}. {2}, {3}",
+                actionOfficer.NatoRankTitle.Name, actionOfficer.FirstName[0],
+                actionOfficer.LastName, actionOfficer.GetParticipatingEntity().Abbreviation);
 
-            SetMetadataProperty(
-                formattedActionOfficerName, 
-                OpenXmlWordprocessingMetadataHandler, 
+            SetMetadataProperty(formattedActionOfficerName,
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.ActionOfficerName);
 
             if (m_headerLogo != null)
             {
-                SetHeaderLogo(
-                    OpenXmlWordprocessingMetadataHandler.WordprocessingDocument.MainDocumentPart.HeaderParts.First());
+                SetHeaderLogo(OpenXmlWordprocessingMetadataHandler.WordprocessingDocument.MainDocumentPart.HeaderParts.First());
             }
         }
 
@@ -155,7 +138,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         /// <param name="headerDocumentPart">Header document part to update.</param>
         private void SetHeaderLogo(HeaderPart headerDocumentPart)
         {
-            // Tag of the content control in the Word template.
+            //Tag of the content control in the Word template.
             const string HEADER_LOGO_TAG = "Ac322HeaderLogo";
 
             var blockContainingLogo = headerDocumentPart.Header.GetBlockContainingContentControlTag(HEADER_LOGO_TAG);
@@ -170,7 +153,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
 
             blip.Embed = headerDocumentPart.GetIdOfPart(imagePart);
 
-            // Removes placeholder button to insert an image into the content control.
+            //Removes placeholder button to insert an image into the content control.
             blockContainingLogo
                 .Descendants<SdtProperties>().Single()
                 .RemoveAllChildren<ShowingPlaceholder>();

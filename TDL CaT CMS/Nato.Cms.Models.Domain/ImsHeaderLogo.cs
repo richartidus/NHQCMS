@@ -27,20 +27,18 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         private string m_imageFileName;
 
-        public ImsHeaderLogo(int id)
-            : base(id)
-        {
-        }
-
-        public ImsHeaderLogo()
-        {
-        }
-
         /// <summary>
         /// The ID of the ImsDocumentType associated with this logo.
         /// Needed for EF mappings; should not be used in code.
         /// </summary>
         public int ImsDocumentTypeId { get; set; }
+
+        public ImsHeaderLogo(int id) : base(id) { }
+
+        public ImsHeaderLogo()
+        {
+
+        }
 
         /// <summary>
         /// The name for the header which will be shown in drop-down lists.
@@ -56,7 +54,6 @@ namespace Nato.Cms.Models.Domain
                 {
                     throw new ArgumentException("DisplayName cannot be null or whitespace.");
                 }
-
                 if (value.Length > MAX_DISPLAY_NAME_LENGTH)
                 {
                     throw new ArgumentException(
@@ -70,12 +67,12 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The file name of the image file containing the header on the file system.
         /// </summary>
-        public string ImageFileName
-        {
+        public string ImageFileName {
             get { return m_imageFileName; }
             set
             {
-                // Don't trim ImageFileName, filenames can start/end with whitespace.
+                //Don't trim ImageFileName, filenames can start/end with whitespace.
+
                 if (value.Length > MAX_FILENAME_LENGTH)
                 {
                     throw new ArgumentException(

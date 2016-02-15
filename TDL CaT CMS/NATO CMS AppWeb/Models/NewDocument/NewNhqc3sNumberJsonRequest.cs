@@ -1,3 +1,8 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
     /// <summary>
@@ -14,5 +19,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// Id of the branch it is for
         /// </summary>
         public int BranchId { get; set; }
+
     }
 }

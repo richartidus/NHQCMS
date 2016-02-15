@@ -110,7 +110,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         {
             return new User(1)
             {
-                AspNetMembershipId = new Guid("12341234-1234-1234-1234-123412341234"), 
+                AspNetMembershipId = new Guid("12341234-1234-1234-1234-123412341234"),
                 AssociatedBody = GetSampleNation()
             };
         }
@@ -118,6 +118,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         private static Nation GetSampleNation()
         {
             return new Nation("UK", 1);
+
         }
 
         /// <summary>
@@ -137,10 +138,10 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         {
             return new Account
             {
-                UserId = GetSampleLoggedInUser().Id, 
-                GroupId = GetSampleTdlCatGroup().Id, 
-                User = GetSampleLoggedInUser(), 
-                Group = GetSampleTdlCatGroup(), 
+                UserId = GetSampleLoggedInUser().Id,
+                GroupId = GetSampleTdlCatGroup().Id,
+                User = GetSampleLoggedInUser(),
+                Group = GetSampleTdlCatGroup(),
                 Status = Account.AccountStatus.Activated
             };
         }

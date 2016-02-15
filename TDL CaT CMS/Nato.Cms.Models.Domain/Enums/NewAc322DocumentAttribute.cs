@@ -1,4 +1,8 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain.Enums
 {
@@ -8,5 +12,7 @@ namespace Nato.Cms.Models.Domain.Enums
     [AttributeUsage(AttributeTargets.Field, AllowMultiple = true)]
     public class ShowOnNewAc322DocumentAttribute : Attribute
     {
+
     }
+
 }

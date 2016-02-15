@@ -1,8 +1,13 @@
-using System;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 {
@@ -13,19 +18,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
     public class MovementRecordParagraphWriter
     {
         /// <summary>
-        /// Change proposal as derived from the Change Proposal Revision
-        /// </summary>
-        private ChangeProposal m_changeProposal;
-
-        /// <summary>
         /// Local store of the <see cref="ChangeProposal"/> <see cref="Revision"/>
         /// </summary>
         private Revision m_changeProposalRevision;
 
         /// <summary>
-        /// Comment sheet as derived from the Comment Sheet Revision
+        /// Change proposal as derived from the Change Proposal Revision
         /// </summary>
-        private CommentSheet m_commentSheet;
+        private ChangeProposal m_changeProposal;
 
         /// <summary>
         /// Local store for the <see cref="CommentSheet"/> <see cref="Revision"/>
@@ -33,14 +33,19 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
         private Revision m_commentSheetRevision;
 
         /// <summary>
-        /// If True, then the Paragraph is created with a hyper link (e.g. is part of the .zip folder)
+        /// Comment sheet as derived from the Comment Sheet Revision
         /// </summary>
-        private bool m_withLinks = false;
+        private CommentSheet m_commentSheet;
 
         /// <summary>
         /// Reference to the Word document (used for adding hyper links into the document)
         /// </summary>
         private WordprocessingDocumentFacade m_wordDocument;
+
+        /// <summary>
+        /// If True, then the Paragraph is created with a hyper link (e.g. is part of the .zip folder)
+        /// </summary>
+        private bool m_withLinks = false;
 
         /// <summary>
         /// Set the <see cref="ChangeProposal"/> to write the Paragraph for
@@ -53,7 +58,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             {
                 throw new ArgumentException("Revision must be a Change Proposal");
             }
-
             m_changeProposalRevision = changeProposalRevision;
             m_changeProposal = (ChangeProposal)changeProposalRevision.Document;
 
@@ -157,7 +161,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             {
                 var actionItemLink = new Hyperlink(run)
                 {
-                    Id = hlRelationship.Id, 
+                    Id = hlRelationship.Id,
                 };
 
                 var referenceLink = new Hyperlink(actionItemLink)
@@ -174,10 +178,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 
             if (m_commentSheet != null)
             {
-                returnValue.ParagraphProperties = new ParagraphProperties()
-                {
-                    ParagraphStyleId = new ParagraphStyleId() { Val = "mrSubmission" }
-                };
+                returnValue.ParagraphProperties = new ParagraphProperties() { ParagraphStyleId = new ParagraphStyleId() { Val = "mrSubmission" } };
             }
 
             return returnValue;
@@ -195,25 +196,15 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             if (m_changeProposalRevision != null && m_changeProposalRevision.File != null)
             {
                 var documentLocation = MeetingZipDirectoryStructure.SubmissionDirectory_SlDlcps;
-                if (m_changeProposal.IsMultiDocumentChangeProposal)
-                {
+                if (m_changeProposal.IsMultiDocumentChangeProposal) 
                     documentLocation = MeetingZipDirectoryStructure.SubmissionDirectory_MLDlcps;
-                }
 
-                returnValue = string.Format(
-                    @"../../{0}/{1}", 
-                    documentLocation, 
-                    m_changeProposalRevision.File.FullFileName);
+                returnValue = string.Format(@"../../{0}/{1}", documentLocation, m_changeProposalRevision.File.FullFileName);
             }
 
             // For Comment Sheets relating to Change Proposals
             if (m_commentSheetRevision != null && m_commentSheetRevision.File != null)
-            {
-                returnValue = string.Format(
-                    @"../../{0}/{1}", 
-                    MeetingZipDirectoryStructure.SubmissionDirectory_Dcs, 
-                    m_commentSheetRevision.File.FullFileName);
-            }
+                returnValue = string.Format(@"../../{0}/{1}", MeetingZipDirectoryStructure.SubmissionDirectory_Dcs, m_commentSheetRevision.File.FullFileName);
 
             return returnValue;
         }

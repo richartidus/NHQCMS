@@ -1,5 +1,8 @@
 using System.Web;
+using System.Web.Configuration;
 using System.Web.Mvc;
+using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Ninject.Modules;
 

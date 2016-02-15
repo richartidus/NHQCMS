@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Web.Mvc;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -9,8 +6,11 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
-using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.NTDLIP;
+using System;
+using System.Collections.Generic;
+using System.Web.Mvc;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
@@ -19,19 +19,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
     /// </summary>
     public class DataLinkController : CmsController
     {
-        public DataLinkController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
-            IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService)
-        {
-        }
+        
+        public DataLinkController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
-        /// <summary>
-        /// Returns view for managing of data links
-        /// </summary>
-        /// <returns>View for managing data links</returns>
+       /// <summary>
+       /// Returns view for managing of data links
+       /// </summary>
+       /// <returns>View for managing data links</returns>
         [HttpGet]
         [TdlCatGroupSideBar()]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
@@ -41,15 +36,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var DataLinks = dataLinkRepository.Get();
             var dataViewModels = new List<DataLinkViewModel>();
 
-            foreach (var dataLink in DataLinks)
+            
+            foreach(var dataLink in DataLinks)
             {
                 var viewModel = ConvertDataLinkToViewModel(dataLink);
                 dataViewModels.Add(viewModel);
             }
 
-            return View(
-                "../../NTDLIP/Views/DataLink/Manage", 
-                dataViewModels
+            return View("../../NTDLIP/Views/DataLink/Manage",dataViewModels
                 );
         }
 
@@ -78,7 +72,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             var returnView = default(ActionResult);
             var dataLinkRepo = GetRepository<DataLink>();
-            if (ModelState.IsValid)
+            if(ModelState.IsValid)
             {
                 var domainModel = ConvertDataLinkViewToDomainModel(model);
                 dataLinkRepo.Save(domainModel);
@@ -87,6 +81,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             return returnView;
         }
+
 
         /// <summary>
         /// Return the DeleteConfirmation view for a data link
@@ -98,10 +93,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult Delete(int dataLinkId)
         {
-            var dataLinkRepo = GetRepository<DataLink>();
+              var dataLinkRepo = GetRepository<DataLink>();
             var dataLink = dataLinkRepo.Get(dataLinkId);
             var viewModel = ConvertDataLinkToViewModel(dataLink);
-            return View("../../NTDLIP/Views/DataLink/Delete", viewModel);
+            return View("../../NTDLIP/Views/DataLink/Delete",viewModel);
         }
 
         /// <summary>
@@ -145,7 +140,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         public ActionResult Add(DataLinkViewModel model)
         {
             var returnView = default(ActionResult);
-            if (ModelState.IsValid)
+            if(ModelState.IsValid)
             {
                 var dataLinkRepo = GetRepository<DataLink>();
                 var domainModel = ConvertDataLinkViewToDomainModel(model);
@@ -157,6 +152,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             return returnView;
         }
+
 
         /// <summary>
         /// Convert a data link view model to a domain model
@@ -178,13 +174,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Data link view model</returns>
         private DataLinkViewModel ConvertDataLinkToViewModel(DataLink dataLink)
         {
+            
             var viewModel = new DataLinkViewModel()
             {
-                DataLinkID = dataLink.Id, 
+                DataLinkID = dataLink.Id,
                 DataLinkName = dataLink.Name
             };
 
-            if (dataLink.CategoryId != null)
+            if(dataLink.CategoryId != null)
             {
                 var categoryId = Convert.ToInt32(dataLink.CategoryId);
                 var category = GetRepository<DataLinkCategory>().Get(categoryId);
@@ -195,6 +192,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             {
                 viewModel.CategoryName = "N/A";
             }
+          
 
             return viewModel;
         }
@@ -219,5 +217,5 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var categories = GetRepository<DataLinkCategory>().Get();
             return new SelectList(categories, "Id", "Name");
         }
-    }
+	}
 }

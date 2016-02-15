@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -7,31 +8,8 @@ namespace Nato.Cms.Models.Domain.NTDLIP
     /// <summary>
     /// Contains details of a platform within the NTDLIP
     /// </summary>
-    public class Platform : DataStoreEntityBase
+    public class Platform:DataStoreEntityBase
     {
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        protected Platform()
-        {
-        }
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="name">Name of the platform</param>
-        /// <param name="owner">Owner of the platform</param>
-        /// <param name="service">Service</param>
-        /// <param name="id">Id of the platform</param>
-        public Platform(string name, DocumentOwner owner, Service service, int id = default(int))
-            : base(id)
-        {
-            Name = name;
-            Service = service;
-            Owner = owner;
-            DataLinks = new List<DataLinkImplementationDetail>();
-        }
-
         /// <summary>
         /// Name of the platform
         /// </summary>
@@ -46,7 +24,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         /// Review Date of the platform
         /// </summary>
         public DateTime? ReviewDate { get; set; }
-
+        
         /// <summary>
         /// Source release date of the platform
         /// </summary>
@@ -76,12 +54,12 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         /// Version of the property
         /// </summary>
         public string Version { get; set; }
-
+        
         /// <summary>
         /// Comments about the platform
         /// </summary>
-        public string Comment { get; set; }
-
+        public string Comment { get;  set; }
+        
         /// <summary>
         /// Start date of the platform 
         /// </summary>
@@ -92,6 +70,28 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         /// </summary>
         public DateTime? EndDate { get; set; }
 
+       
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        protected Platform() { }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="name">Name of the platform</param>
+        /// <param name="owner">Owner of the platform</param>
+        /// <param name="service">Service</param>
+        /// <param name="id">Id of the platform</param>
+        public Platform(string name, DocumentOwner owner, Service service, int id = default(int))
+            : base(id)
+        {
+            Name = name;
+            Service = service;
+            Owner = owner;
+            DataLinks = new List<DataLinkImplementationDetail>();
+        }
+
         [ForeignKey("Service")]
         public int ServiceId { get; set; }
 
@@ -100,5 +100,8 @@ namespace Nato.Cms.Models.Domain.NTDLIP
 
         [ForeignKey("Role")]
         public int? PlatformRoleId { get; set; }
+
+
+
     }
 }

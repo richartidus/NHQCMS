@@ -1,4 +1,8 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Models.Domain;
@@ -8,7 +12,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// <summary>
     /// Generates change proposal numbers
     /// </summary>
-    public class ChangeProposalNumberGenerator : CapabilityTeamDocumentNumberGenerator
+    public class ChangeProposalNumberGenerator:CapabilityTeamDocumentNumberGenerator
     {
         /// <summary>
         /// Type of change proposal
@@ -25,12 +29,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         private MultiDocumentGroup m_multiDocumentGroup;
 
+
         /// <summary>
         /// Generates change proposal numbers
         /// </summary>
         /// <param name="unitOfWork"></param>
-        public ChangeProposalNumberGenerator(UnitOfWork unitOfWork)
-            : base(unitOfWork)
+        public ChangeProposalNumberGenerator(UnitOfWork unitOfWork):base(unitOfWork)
         {
         }
 
@@ -80,17 +84,17 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var documentRelevancy = GetDocumentRelevancyNumber();
             var nextChangeProposalNumber = GetNextChangeProposalNumber();
 
-            var documentNumber = string.Format(
-                "{0}-{1}-{2:D3}-{3}-{4}-M{5:D2}", 
-                m_configurationItem.Group.DocumentPrefix, 
-                documentRelevancy, 
-                nextChangeProposalNumber, 
-                m_configurationItem.Abbreviation, 
-                Originator.Abbreviation, 
+            var documentNumber = string.Format("{0}-{1}-{2:D3}-{3}-{4}-M{5:D2}",
+                m_configurationItem.Group.DocumentPrefix,
+                documentRelevancy,
+                nextChangeProposalNumber,
+                m_configurationItem.Abbreviation,
+                Originator.Abbreviation,
                 Meeting.Number);
 
             return documentNumber;
         }
+
 
         private string GetDocumentRelevancyNumber()
         {
@@ -111,7 +115,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     {
                         multiLinkNumber = GetNextMultiLinkNumber();
                     }
-
                     documentRelevancyNumber = string.Format("MD{0:D3}", multiLinkNumber);
                     break;
             }
@@ -121,11 +124,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         public int GetNextMultiLinkNumber()
         {
-            var highestNumber =
-                GetRepository<MultiDocumentGroup>()
-                    .Get(documentGroup => documentGroup.Group.Id == Meeting.Group.Id)
-                    .Max(m => m.Number);
+            var highestNumber  = GetRepository<MultiDocumentGroup>().Get(documentGroup=> documentGroup.Group.Id == Meeting.Group.Id).Max(m => m.Number);
             return highestNumber + 1;
+
         }
 
         public int GetNextChangeProposalNumber()
@@ -144,10 +145,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private ChangeProposal GetHighestChangeProposal()
         {
             var highestChangeProposal = GetRepository<ChangeProposal>()
-                .Get(
-                    changeProposal =>
-                        changeProposal.ConfigurationItem.Id == m_configurationItem.Id &&
-                        changeProposal.Revisions.FirstOrDefault().Meeting.Group.Id == Meeting.Group.Id)
+                .Get(changeProposal => changeProposal.ConfigurationItem.Id == m_configurationItem.Id && changeProposal.Revisions.FirstOrDefault().Meeting.Group.Id==Meeting.Group.Id )
                 .OrderByDescending(changeProposal => changeProposal.Number)
                 .FirstOrDefault();
 

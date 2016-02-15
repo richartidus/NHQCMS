@@ -6,30 +6,8 @@ namespace Nato.Cms.Models.Domain
 {
     public class VotingPeriod : DataStoreEntityBase
     {
-        protected VotingPeriod()
-        {
-        }
-
-        public VotingPeriod(DateTime start, DateTime end, DateTime votingAssociationDate, int meetingId)
-        {
-            PeriodStart = start;
-            PeriodEnd = end;
-            VotingAssociationDate = votingAssociationDate;
-            MeetingId = meetingId;
-        }
-
-        public VotingPeriod(DateTime start, DateTime end, int meetingId, int id)
-            : base(id)
-        {
-            PeriodStart = start;
-            PeriodEnd = end;
-            MeetingId = meetingId;
-            Active = false;
-        }
-
         [DisplayName("Period Start")]
         public DateTime PeriodStart { get; private set; }
-
         [DisplayName("Period End")]
         public DateTime PeriodEnd { get; private set; }
 
@@ -43,7 +21,23 @@ namespace Nato.Cms.Models.Domain
         [ForeignKey("Meeting")]
         public int MeetingId { get; private set; }
 
-        public virtual Meeting Meeting { get; set; }
+        protected VotingPeriod() { }
+
+        public VotingPeriod(DateTime start, DateTime end, DateTime votingAssociationDate, int meetingId) 
+        {
+            PeriodStart = start;
+            PeriodEnd = end;
+            VotingAssociationDate = votingAssociationDate;
+            MeetingId = meetingId;
+        }
+
+        public VotingPeriod(DateTime start, DateTime end, int meetingId, int id): base(id)
+        {
+            PeriodStart = start;
+            PeriodEnd = end;
+            MeetingId = meetingId;
+            Active = false;
+        }
 
         public void CloseVotingPeriod()
         {
@@ -75,5 +69,9 @@ namespace Nato.Cms.Models.Domain
         {
             Active = true;
         }
+
+        public virtual Meeting Meeting { get; set; }
+
+
     }
 }

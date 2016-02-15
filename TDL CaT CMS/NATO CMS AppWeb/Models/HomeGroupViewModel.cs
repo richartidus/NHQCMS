@@ -1,23 +1,18 @@
+using Nato.Cms.Models.Domain;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
     public class HomeGroupViewModel
     {
-        public HomeGroupViewModel()
-        {
-            QuickLinks = new List<HomeGroupLinkViewModel>();
-        }
 
         public MyCollaborationViewModel CollaborationsViewModel { get; set; }
 
         public int Id { get; set; }
-
         public int? GroupId { get; set; }
-
         public string GroupName { get; set; }
 
         [Display(Name = "Message Header")]
@@ -32,6 +27,11 @@ namespace Nato.Cms.App.Web.Models
 
         public bool IsCapabilityTeam { get; set; }
 
+        public HomeGroupViewModel()
+        {
+            QuickLinks = new List<HomeGroupLinkViewModel>();
+        }
+
         /// <summary>
         /// Create a domain model and return it
         /// </summary>
@@ -40,20 +40,19 @@ namespace Nato.Cms.App.Web.Models
         {
             var domainModel = new HomeGroupModel(Id)
             {
-                GroupId = GroupId, 
-                WelcomeMessage = WelcomeMessage, 
-                WelcomeMessageHeader = WelcomeMessageHeader
+                GroupId = this.GroupId,
+                WelcomeMessage = this.WelcomeMessage,
+                WelcomeMessageHeader = this.WelcomeMessageHeader
             };
 
-            foreach (var link in QuickLinks)
+            foreach (var link in this.QuickLinks)
             {
-                domainModel.QuickLinks.Add(
-                    new HomeGroupLinkModel(link.Id)
-                    {
-                        RedirectLink = link.RedirectLink, 
-                        DisplayText = link.DisplayText, 
-                        HomeGroupModelID = Id, 
-                    });
+                domainModel.QuickLinks.Add(new HomeGroupLinkModel(link.Id)
+                {
+                    RedirectLink = link.RedirectLink,
+                    DisplayText = link.DisplayText,
+                    HomeGroupModelID = Id,
+                });
             }
 
             return domainModel;

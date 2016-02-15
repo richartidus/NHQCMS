@@ -9,9 +9,6 @@ namespace Nato.Cms.Domain.Services.PermissionService.Exceptions
         /// Exception thrown when a user is not from the same participating entity as a document owner.
         /// </summary>
         /// <param name="message">Details for the exception.</param>
-        public OriginatorPermissionException(string message)
-            : base(message)
-        {
-        }
+        public OriginatorPermissionException(string message) : base(message) { }
     }
 }

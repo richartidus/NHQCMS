@@ -1,5 +1,10 @@
-using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Models.Domain;
+using System;
+using System.Collections.Generic;
+using System.Data.Entity.ModelConfiguration;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
@@ -7,8 +12,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public ActionItemResponseMap()
         {
-            ToTable("ActionItemResponse");
-            HasKey(actionItemResponse => actionItemResponse.Id);
+            this.ToTable("ActionItemResponse");
+            this.HasKey(actionItemResponse => actionItemResponse.Id);
         }
     }
 }

@@ -63,7 +63,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         public static FileType GetFileTypeFromFileName(this GenericRepository<FileType> repository, string fileName)
         {
             var fileExtension = Path.GetExtension(fileName);
-            fileExtension = fileExtension.Replace(".", string.Empty);
+            fileExtension = fileExtension.Replace(".", "");
             return repository.Get(type => type.Extension == fileExtension).First();
         }
     }

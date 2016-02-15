@@ -1,6 +1,11 @@
-using System.ComponentModel;
+using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Web;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Data.ModelMapping;
+using System.ComponentModel;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -19,8 +24,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [MaxLength(NatoRankTitle.NAME_MAX_LENGTH, ErrorMessage = "Name cannot exceed {1} characters.")]
-        [RegularExpression(NatoRankTitle.NAME_ALLOWED_REGEX, 
-            ErrorMessage = "Name can only contain letters, numbers and hyphens.")]
+        [RegularExpression(NatoRankTitle.NAME_ALLOWED_REGEX, ErrorMessage = "Name can only contain letters, numbers and hyphens.")]
         public string Name { get; set; }
 
         /// <summary>

@@ -20,15 +20,6 @@ namespace Nato.Cms.App.Web.Controllers
         where TViewModel : SearchViewModelBase<TSearchHit>, new()
         where TDocument : Document
     {
-        protected SearchControllerBase(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
-            IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService)
-        {
-        }
-
         /// <summary>
         /// Group the document search is being initiated for
         /// </summary>
@@ -48,6 +39,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// Name of the partial view that will display the results
         /// </summary>
         protected abstract string ResultsParialViewName { get; }
+
+        protected SearchControllerBase(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Method that runs before actions run.
@@ -81,6 +75,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Builds the view model to be returned
         /// </summary>
+        /// <returns></returns>
         private void BuildViewModel()
         {
             ViewModel = new TViewModel { GroupId = Group.Id, GroupName = Group.Name, Results = new List<TSearchHit>() };
@@ -107,6 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <remarks>Return string.empty if you don't wish to include any properties</remarks>
         protected abstract TSearchHit ConvertToSearchHitViewModel(TDocument document);
 
+
         /// <summary>
         /// Populates the select lists common to all search view models
         /// </summary>
@@ -122,9 +118,7 @@ namespace Nato.Cms.App.Web.Controllers
         private void PopulateMeetingSelectList()
         {
             ViewModel.Meetings =
-                new SelectList(
-                    GetRepository<Meeting>().Get(m => m.Group.Id == Group.Id).OrderByDescending(m => m.End), 
-                    "Id", 
+                new SelectList(GetRepository<Meeting>().Get(m => m.Group.Id == Group.Id).OrderByDescending(m => m.End), "Id",
                     "Number");
         }
 
@@ -134,9 +128,7 @@ namespace Nato.Cms.App.Web.Controllers
         private void PopulateOriginatorSelectList()
         {
             ViewModel.Originators =
-                new SelectList(
-                    GetRepository<DocumentOwner>().Get().OrderBy(o => o.GetType().Name).ThenBy(o => o.Name), 
-                    "Id", 
+                new SelectList(GetRepository<DocumentOwner>().Get().OrderBy(o => o.GetType().Name).ThenBy(o => o.Name), "Id",
                     "Name");
         }
 
@@ -158,13 +150,12 @@ namespace Nato.Cms.App.Web.Controllers
             var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
             if (propertiesToEagerLoad == string.Empty)
             {
-                retrievedDocuments = GetRepository<TDocument>()
-                    .GetPublished<TDocument>(Group, specification, noTracking: true);
+                retrievedDocuments = GetRepository<TDocument>().GetPublished<TDocument>(Group, specification,noTracking:true);
             }
             else
             {
                 retrievedDocuments = GetRepository<TDocument>()
-                    .GetPublished<TDocument>(Group, specification, propertiesToEagerLoad, true);
+                    .GetPublished<TDocument>(Group, specification,propertiesToEagerLoad,true);
             }
 
             retrievedDocuments = SortResults(retrievedDocuments);
@@ -179,6 +170,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="results"></param>
         protected abstract IEnumerable<TDocument> SortResults(IEnumerable<TDocument> results);
+
 
         /// <summary>
         /// Builds the specification from the view model 
@@ -204,13 +196,10 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 specificationBuilder.AddAnd(p => p.Title.ToLower().Contains(ViewModel.Title.ToLower()));
             }
-
             if (ViewModel.MeetingId != null)
             {
-                specificationBuilder.AddAnd(
-                    p => p.Revisions.FirstOrDefault(r => r.RevisionNumber == 0).Meeting.Id == ViewModel.MeetingId);
+                specificationBuilder.AddAnd(p => p.Revisions.FirstOrDefault(r => r.RevisionNumber == 0).Meeting.Id == ViewModel.MeetingId);
             }
-
             if (ViewModel.OriginatorId != null)
             {
                 specificationBuilder.AddAnd(p => p.Originator.Id == ViewModel.OriginatorId);
@@ -218,5 +207,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         protected abstract void AddConcreteSpecificationsToBuilder(SpecificationBuilder<TDocument> specificationBuilder);
+
     }
 }

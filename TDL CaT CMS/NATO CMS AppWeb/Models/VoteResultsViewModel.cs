@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("Section")]
         public string SectionName { get; set; }
 
-        public Dictionary<int, Section> Votes { get; set; }
+        public Dictionary<int,Section> Votes { get; set; }
 
         public Dictionary<int, string> Nations { get; set; }
 

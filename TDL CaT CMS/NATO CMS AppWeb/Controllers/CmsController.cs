@@ -1,20 +1,20 @@
 using System;
 using System.Linq.Expressions;
-using System.Net;
 using System.Web.Mvc;
-using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.PermissionService;
-using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
-using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.SharePoint;
+using System.Net;
+using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
+using Nato.Cms.Models.Domain.Enums;
 using Group = Nato.Cms.Models.Domain.Group;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -22,12 +22,17 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Base class from which other MVC controllers in the application can inherit from 
     /// </summary>
-    public abstract class CmsController : Controller
+    public abstract class CmsController:Controller
     {
         /// <summary>
         /// Service to write log messages with.
         /// </summary>
         protected readonly ILogger Logger;
+        
+        /// <summary>
+        /// Primary repository the controller uses 
+        /// </summary>
+        protected readonly UnitOfWork UnitOfWork;
 
         /// <summary>
         /// Membership service to use for working with ASP.NET users.
@@ -35,41 +40,14 @@ namespace Nato.Cms.App.Web.Controllers
         protected readonly IMembershipService MembershipService;
 
         /// <summary>
-        /// Service to use for checking permissions on an account.
-        /// </summary>
-        protected readonly PermissionChecker PermissionChecker;
-
-        /// <summary>
         /// Membership service to use for working with ASP.NET profiles.
         /// </summary>
         protected readonly IProfileService ProfileService;
 
         /// <summary>
-        /// Primary repository the controller uses 
+        /// Service to use for checking permissions on an account.
         /// </summary>
-        protected readonly UnitOfWork UnitOfWork;
-
-        /// <summary>
-        /// Standard constructor
-        /// </summary>
-        /// <param name="logger">Service to write log messages with.</param>
-        /// <param name="unitOfWork">Primary controller repository</param>
-        /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
-        /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
-        protected CmsController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
-            IProfileService profileService)
-        {
-            Logger = logger;
-            UnitOfWork = unitOfWork;
-            MembershipService = membershipService;
-            ProfileService = profileService;
-            PermissionChecker = new PermissionChecker(
-                GetRepository<GlobalPermission>(), 
-                GetRepository<AccountPermission>());
-        }
+        protected readonly PermissionChecker PermissionChecker;
 
         /// <summary>
         /// Returns a repository for entity for specified Type
@@ -89,6 +67,22 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var currentUser = SystemUser.GetCurrentUser(MembershipService, ProfileService, UnitOfWork);
             return currentUser;
+        }
+
+        /// <summary>
+        /// Standard constructor
+        /// </summary>
+        /// <param name="logger">Service to write log messages with.</param>
+        /// <param name="unitOfWork">Primary controller repository</param>
+        /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
+        /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
+        protected CmsController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+        {
+            Logger = logger;
+            UnitOfWork = unitOfWork;
+            MembershipService = membershipService;
+            ProfileService = profileService;
+            PermissionChecker = new PermissionChecker(GetRepository<GlobalPermission>(), GetRepository<AccountPermission>());
         }
 
         /// <summary>
@@ -117,9 +111,7 @@ namespace Nato.Cms.App.Web.Controllers
         protected void LogExceptionAndAddToModelStateError(Exception exception)
         {
             var errorId = Logger.LogUnhandledException(exception);
-            ModelState.AddModelError(
-                string.Empty, 
-                "An unknown error occurred. If problems persist contact system support. Error reference: " + errorId);
+            ModelState.AddModelError(string.Empty, "An unknown error occurred. If problems persist contact system support. Error reference: " + errorId);
         }
 
         /// <summary>
@@ -141,10 +133,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="property">Property with error</param>
         /// <param name="message">Validation message for property</param>
-        protected void AddErrorToModelState<T>(Expression<Func<T, object>> property, string message)
+        protected void AddErrorToModelState<T>( Expression<Func<T,object>> property ,string message)
         {
             var fieldName = GetFieldName(property);
-            ModelState.AddModelError(fieldName, message);
+            ModelState.AddModelError(fieldName,message);
         }
 
         /// <summary>
@@ -152,7 +144,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="property">Property with error</param>
         /// <param name="message">Validation message for property</param>
-        protected void AddErrorToModelState<T, TDataType>(Expression<Func<T, TDataType>> property, string message)
+        protected void AddErrorToModelState<T,TDataType>(Expression<Func<T,TDataType>> property, string message)
         {
             var fieldName = GetFieldName(property);
             ModelState.AddModelError(fieldName, message);
@@ -173,7 +165,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 return me.Member.Name;
             }
-
             return null;
         }
 

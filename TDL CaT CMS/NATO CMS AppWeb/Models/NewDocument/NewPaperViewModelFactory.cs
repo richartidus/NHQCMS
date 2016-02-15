@@ -12,15 +12,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     /// </summary>
     public class NewPaperViewModelFactory : NewDocumentViewModelFactoryBase<NewPaperViewModel>
     {
-        /// <summary>
-        /// Factory that builds a new capability team paper document view model
-        /// </summary>
-        /// <param name="unitOfWork">Unit of work to be used by the factory</param>
-        /// <param name="currentUser">User the view is for</param>
-        public NewPaperViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser)
-            : base(unitOfWork, currentUser)
-        {
-        }
 
         /// <summary>
         /// Capability team the paper is for
@@ -33,6 +24,15 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public PaperDocumentType PaperType { get; set; }
 
         /// <summary>
+        /// Factory that builds a new capability team paper document view model
+        /// </summary>
+        /// <param name="unitOfWork">Unit of work to be used by the factory</param>
+        /// <param name="currentUser">User the view is for</param>
+        public NewPaperViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser)
+            : base(unitOfWork, currentUser)
+        { }
+
+        /// <summary>
         /// Builds a new paper view model
         /// </summary>
         /// <returns>View model to be used in </returns>
@@ -40,8 +40,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
             var viewModel = BuildPaperViewModel();
             viewModel.DocumentNumberPrefix = GetDocumentnumberPrefix();
-            viewModel.TemplateTypes =
-                WebEnumHelper.GetSelectListWithOnlyAttributes<TemplateType>(typeof(ShowOnNewPartialAttribute));
+            viewModel.TemplateTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<TemplateType>(typeof(ShowOnNewPartialAttribute));
             return viewModel;
         }
 
@@ -74,5 +73,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
 
             return string.Format("{0}-", numberGenerator.GetNumber());
         }
+
     }
 }

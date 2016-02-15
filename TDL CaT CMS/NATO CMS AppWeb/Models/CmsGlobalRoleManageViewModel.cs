@@ -1,4 +1,7 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Web;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models
@@ -32,7 +35,6 @@ namespace Nato.Cms.App.Web.Models
         /// Database Id of the DirectorUserRoleId
         /// </summary>
         public int ChairmanUserRoleId { get; set; }
-
         /// <summary>
         /// User Id of the Chairman
         /// </summary>
@@ -57,5 +59,6 @@ namespace Nato.Cms.App.Web.Models
         /// Indicates whether the save operation was a success
         /// </summary>
         public bool SaveSuccess { get; set; }
+
     }
 }

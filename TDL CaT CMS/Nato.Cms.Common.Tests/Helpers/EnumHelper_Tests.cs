@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Common.Helpers;
 
@@ -8,12 +10,10 @@ namespace Nato.Cms.Common.Tests.Helpers
     /// <summary>
     /// Attribute for testing inclusion when getting enum values with an attribute.
     /// </summary>
-    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
-    public class TestInclusionAttribute : Attribute
+    [AttributeUsage(System.AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
+    public class TestInclusionAttribute : System.Attribute
     {
-        public TestInclusionAttribute()
-        {
-        }
+        public TestInclusionAttribute() { }
     }
 
     /// <summary>
@@ -27,13 +27,10 @@ namespace Nato.Cms.Common.Tests.Helpers
         /// </summary>
         public enum TestEnum
         {
-            Value1 = 0, 
-
+            Value1 = 0,
             [TestInclusion]
-            Value2 = 1, 
-
-            Value3 = 2, 
-
+            Value2 = 1,
+            Value3 = 2,
             [Display(Name = "This Value Should Have Spaces In It When Displayed")]
             [TestInclusion]
             ThisValueShouldHaveSpacesInItWhenDisplayed = 3
@@ -45,9 +42,7 @@ namespace Nato.Cms.Common.Tests.Helpers
         [TestMethod]
         public void CheckIfAttributeExistsOnValueWhenAttributeDoesNotExist_Test()
         {
-            var attributeCheckResult = EnumHelper.CheckIfAttributeExistsOnValue<TestEnum>(
-                TestEnum.Value1, 
-                typeof(TestInclusionAttribute));
+            var attributeCheckResult = EnumHelper.CheckIfAttributeExistsOnValue<TestEnum>(TestEnum.Value1, typeof(TestInclusionAttribute));
             Assert.IsFalse(attributeCheckResult);
         }
 
@@ -57,9 +52,7 @@ namespace Nato.Cms.Common.Tests.Helpers
         [TestMethod]
         public void CheckIfAttributeExistsOnValueWhenAttributeExists_Test()
         {
-            var attributeCheckResult = EnumHelper.CheckIfAttributeExistsOnValue<TestEnum>(
-                TestEnum.Value2, 
-                typeof(TestInclusionAttribute));
+            var attributeCheckResult = EnumHelper.CheckIfAttributeExistsOnValue<TestEnum>(TestEnum.Value2, typeof(TestInclusionAttribute));
             Assert.IsTrue(attributeCheckResult);
         }
 

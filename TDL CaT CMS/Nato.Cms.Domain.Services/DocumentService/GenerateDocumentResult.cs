@@ -9,6 +9,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
     public class GenerateDocumentResult
     {
         /// <summary>
+        /// The document domain model create
+        /// </summary>
+        public File File { get; private set; }
+
+        /// <summary>
+        /// Document in bytes
+        /// </summary>
+        public Stream DocumentStream { get; private set; }
+
+        /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="file">Document created</param>
@@ -18,15 +28,5 @@ namespace Nato.Cms.Domain.Services.DocumentService
             File = file;
             DocumentStream = documentStream;
         }
-
-        /// <summary>
-        /// The document domain model create
-        /// </summary>
-        public File File { get; private set; }
-
-        /// <summary>
-        /// Document in bytes
-        /// </summary>
-        public Stream DocumentStream { get; private set; }
     }
 }

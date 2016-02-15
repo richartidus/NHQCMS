@@ -1,5 +1,9 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -29,48 +33,20 @@ namespace Nato.Cms.Models.Domain
         private string m_Abbreviation = string.Empty;
 
         /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="name">Name of the document owner</param>
-        /// <param name="abbreviationLength">Length of abbreviation</param>
-        /// <param name="abbreviationLengthType">Whether lenghth of abbreviation is max value or require number</param>
-        /// <param name="abbreviationValidRegex">Regex for validating abbreviation of document owner</param>
-        /// <param name="nameValidRegex">Regex for validating name of document owner</param>
-        /// <param name="id">Database id of the document owner</param>
-        protected DocumentOwner(
-            string name, 
-            ushort abbreviationLength, 
-            AbbreviationLengthType abbreviationLengthType, 
-            string abbreviationValidRegex, 
-            string nameValidRegex, 
-            int id)
-            : base(name, nameValidRegex, id)
-        {
-            m_Abbreviation_Max_Length = abbreviationLength;
-            m_AbbreviationLengthType = abbreviationLengthType;
-            m_AbbreviationValidRegex = abbreviationValidRegex;
-        }
-
-        /// <summary>
         /// Abbreviation of the nation
         /// </summary>
         public string Abbreviation
         {
-            get { return m_Abbreviation; }
+            get
+            {
+                return m_Abbreviation;
+            }
             set
             {
                 value = value.Trim();
 
-                if (
-                    !AbbreviationValid(
-                        value, 
-                        m_Abbreviation_Max_Length, 
-                        m_AbbreviationLengthType, 
-                        m_AbbreviationValidRegex))
-                {
+                if (!AbbreviationValid(value, m_Abbreviation_Max_Length, m_AbbreviationLengthType, m_AbbreviationValidRegex))
                     throw new ArgumentException("Abbreviation");
-                }
-
                 m_Abbreviation = value;
             }
         }
@@ -81,14 +57,10 @@ namespace Nato.Cms.Models.Domain
         /// <param name="abbreviation">Abbreviation to validate</param>
         /// <param name="length">Length abbreviation must be</param>
         /// <returns>Result of check</returns>
-        protected bool AbbreviationValid(
-            string abbreviation, 
-            ushort length, 
-            AbbreviationLengthType lengthType, 
-            string abbreviationRegex)
+        protected bool AbbreviationValid(string abbreviation, ushort length, AbbreviationLengthType lengthType, string abbreviationRegex)
         {
             return AbbreviationCharactersValid(abbreviation, abbreviationRegex)
-                   && AbbreviationLengthValid(abbreviation, length, lengthType);
+                && AbbreviationLengthValid(abbreviation, length, lengthType);
         }
 
         /// <summary>
@@ -120,6 +92,23 @@ namespace Nato.Cms.Models.Domain
             var regEx = new Regex(abbreviationRegex);
             return regEx.IsMatch(abbreviation);
         }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="name">Name of the document owner</param>
+        /// <param name="abbreviationLength">Length of abbreviation</param>
+        /// <param name="abbreviationLengthType">Whether lenghth of abbreviation is max value or require number</param>
+        /// <param name="abbreviationValidRegex">Regex for validating abbreviation of document owner</param>
+        /// <param name="nameValidRegex">Regex for validating name of document owner</param>
+        /// <param name="id">Database id of the document owner</param>
+        protected DocumentOwner(string name, ushort abbreviationLength, AbbreviationLengthType abbreviationLengthType, string abbreviationValidRegex, string nameValidRegex, int id)
+            : base(name, nameValidRegex, id)
+        {
+            m_Abbreviation_Max_Length = abbreviationLength;
+            m_AbbreviationLengthType = abbreviationLengthType;
+            m_AbbreviationValidRegex = abbreviationValidRegex;
+        }
     }
 
     /// <summary>
@@ -130,11 +119,11 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Forces length to be equal to the max abbreviation length.
         /// </summary>
-        Required = 0, 
-
+        Required = 0,
         /// <summary>
         /// Allows length to be shorted than the max abbreviation length.
         /// </summary>
         Max = 1
     }
+
 }

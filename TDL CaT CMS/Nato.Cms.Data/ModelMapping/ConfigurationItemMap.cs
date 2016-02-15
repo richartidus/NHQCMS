@@ -1,5 +1,10 @@
-using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Models.Domain;
+using System;
+using System.Collections.Generic;
+using System.Data.Entity.ModelConfiguration;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace Nato.Cms.Data.ModelMapping
 {
@@ -8,16 +13,17 @@ namespace Nato.Cms.Data.ModelMapping
     /// </summary>
     public class ConfigurationItemMap : EntityTypeConfiguration<ConfigurationItem>
     {
+
         public ConfigurationItemMap()
         {
-            ToTable("ConfigurationItem");
-
-            HasKey(ci => ci.Id);
-
-            Property(ci => ci.Name)
+            this.ToTable("ConfigurationItem");
+            
+            this.HasKey(ci => ci.Id);
+            
+            this.Property(ci => ci.Name)
                 .IsRequired()
                 .HasMaxLength(100);
-            Property(ci => ci.Abbreviation)
+            this.Property(ci => ci.Abbreviation)
                 .IsRequired()
                 .HasMaxLength(10);
 
@@ -25,11 +31,11 @@ namespace Nato.Cms.Data.ModelMapping
             Property(ci => ci.CiOrder).IsRequired();
             Property(ci => ci.Dormant).IsRequired();
 
-            HasRequired(ci => ci.Custodian);
-
-            HasRequired(ci => ci.Group);
-
-            HasMany(ci => ci.Editions);
+            this.HasRequired(ci => ci.Custodian);
+            
+            this.HasRequired(ci => ci.Group);
+            
+            this.HasMany(ci => ci.Editions);
         }
     }
 }

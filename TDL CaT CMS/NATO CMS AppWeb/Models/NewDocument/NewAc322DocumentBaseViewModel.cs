@@ -21,5 +21,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// List of SubTypes
         /// </summary>
         public SelectList SubTypes { get; set; }
+
     }
 }

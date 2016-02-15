@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using DocumentFormat.OpenXml.Presentation;
 
 namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
 {
@@ -8,29 +9,37 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
     /// </summary>
     public abstract class DocumentWriterBase : IDocumentWriter, IDisposable
     {
-        private bool m_Disposed = false;
+
 
         private WordprocessingDocumentFacade m_WordDocumentFacade = default(WordprocessingDocumentFacade);
-
-        protected DocumentWriterBase(string documentName, WordprocessingDocumentFacade document)
-        {
-            WordDocumentFacade = document;
-            DocumentName = documentName;
-        }
 
         /// <summary>
         /// The underlying word document that the writer will write to 
         /// </summary>
         protected WordprocessingDocumentFacade WordDocumentFacade
         {
-            get { return m_WordDocumentFacade; }
-            private set { m_WordDocumentFacade = value; }
+            get
+            {
+                return m_WordDocumentFacade;
+            }
+            private set
+            {
+                m_WordDocumentFacade = value;
+            }
         }
 
         /// <summary>
         /// Name of the document
         /// </summary>
         public string DocumentName { get; private set; }
+
+        private bool m_Disposed = false;
+
+        protected DocumentWriterBase(string documentName, WordprocessingDocumentFacade document)
+        {
+            WordDocumentFacade = document;
+            DocumentName = documentName;
+        }
 
         public virtual void WriteDocument(string saveLocation)
         {
@@ -60,7 +69,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <param name="disposing"></param>
         protected virtual void Dispose(bool disposing)
         {
-            if (!m_Disposed)
+            if (!this.m_Disposed)
             {
                 if (WordDocumentFacade != default(WordprocessingDocumentFacade))
                 {
@@ -68,7 +77,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
                 }
 
                 WordDocumentFacade = null;
-                m_Disposed = true;
+                this.m_Disposed = true;
             }
         }
 

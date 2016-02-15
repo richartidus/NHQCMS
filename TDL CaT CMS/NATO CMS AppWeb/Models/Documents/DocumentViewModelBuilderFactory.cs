@@ -1,9 +1,10 @@
 using System;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
-    internal class DocumentViewModelBuilderFactory
+    class DocumentViewModelBuilderFactory
     {
         /// <summary>
         /// Creates a view builder for the supplied document
@@ -16,17 +17,14 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 return new ChangeProposalDocumentViewModelBuilder();
             }
-
             if (document is Paper)
             {
                 return new PaperDocumentViewModelBuilder();
             }
-
             if (document is CommentSheet)
             {
                 return new CommentSheetDocumentViewModelBuilder();
             }
-
             if (document is Ac322Document)
             {
                 return new Ac322DocumentViewModelBuilder();
@@ -38,5 +36,6 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             throw new NotSupportedException("Supplied document type not supported");
         }
+
     }
 }

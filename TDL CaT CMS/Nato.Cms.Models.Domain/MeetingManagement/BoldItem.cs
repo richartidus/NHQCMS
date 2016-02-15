@@ -1,3 +1,4 @@
+
 namespace Nato.Cms.Models.Domain.MeetingManagement
 {
     /// <summary>
@@ -5,14 +6,9 @@ namespace Nato.Cms.Models.Domain.MeetingManagement
     /// </summary>
     public class BoldItem : DataStoreEntityBase
     {
-        public BoldItem()
-        {
-        }
+        public BoldItem() { }
 
-        public BoldItem(int id)
-            : base(id)
-        {
-        }
+        public BoldItem(int id) : base(id) { }
 
         /// <summary>
         /// The <see cref="Meeting"/> that the item was added at.

@@ -6,6 +6,11 @@ namespace Nato.Cms.SharePoint.ContentTypes
     public abstract class SharePointContentType
     {
         /// <summary>
+        /// The ID of the content type within SharePoint.
+        /// </summary>
+        private string ContentTypeId { get; set; }
+
+        /// <summary>
         /// Create a new SharePointContentType.
         /// </summary>
         /// <param name="contentTypeId">The SharePoint ID of the content type.</param>
@@ -13,10 +18,5 @@ namespace Nato.Cms.SharePoint.ContentTypes
         {
             ContentTypeId = contentTypeId;
         }
-
-        /// <summary>
-        /// The ID of the content type within SharePoint.
-        /// </summary>
-        private string ContentTypeId { get; set; }
     }
 }

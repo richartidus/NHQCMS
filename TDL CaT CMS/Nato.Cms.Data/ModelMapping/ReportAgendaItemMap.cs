@@ -1,10 +1,10 @@
-using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Domain.Repositories.Constants;
 using Nato.Cms.Models.Domain;
+using System.Data.Entity.ModelConfiguration;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    internal class ReportAgendaItemMap : EntityTypeConfiguration<ReportAgendaItem>
+    class ReportAgendaItemMap : EntityTypeConfiguration<ReportAgendaItem>
     {
         public ReportAgendaItemMap()
         {
@@ -21,7 +21,7 @@ namespace Nato.Cms.Data.ModelMapping
             Property(reportAgendaItem => reportAgendaItem.IsDeleted)
                 .IsRequired();
 
-            Ignore(reportAgendaItem => reportAgendaItem.ActionItems);
+            this.Ignore(reportAgendaItem => reportAgendaItem.ActionItems);
         }
     }
 }

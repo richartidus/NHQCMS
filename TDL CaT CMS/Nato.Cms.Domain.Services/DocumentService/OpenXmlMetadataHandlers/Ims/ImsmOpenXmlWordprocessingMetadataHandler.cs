@@ -1,4 +1,5 @@
 using System.IO;
+using DocumentFormat.OpenXml.Packaging;
 using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
@@ -6,17 +7,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
     /// <summary>
     /// Class for working with metadata in an OpenXmlWordprocessing object for an IMSM document.
     /// </summary>
-    internal class ImsmOpenXmlWordprocessingMetadataHandler : ImsOpenXmlWordprocessingMetadataHandler
+    class ImsmOpenXmlWordprocessingMetadataHandler : ImsOpenXmlWordprocessingMetadataHandler
     {
-        /// <summary>
-        /// Creates a new handler to work with properties within an OpenXML word processing document for an IMSM document.
-        /// </summary>
-        /// <param name="wordprocessingDocument">The document containing the properties to work with.</param>
-        public ImsmOpenXmlWordprocessingMetadataHandler(Stream documentStream, File sharePointFile)
-            : base(documentStream, sharePointFile)
-        {
-        }
-
         /// <summary>
         /// The DocumentNumber server property of the document.
         /// </summary>
@@ -88,5 +80,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
             get { return ServerProperties["CopyTo"]; }
             set { ServerProperties["CopyTo"] = value; }
         }
+
+        /// <summary>
+        /// Creates a new handler to work with properties within an OpenXML word processing document for an IMSM document.
+        /// </summary>
+        /// <param name="wordprocessingDocument">The document containing the properties to work with.</param>
+        public ImsmOpenXmlWordprocessingMetadataHandler(Stream documentStream, File sharePointFile)
+            : base(documentStream, sharePointFile) { }
     }
 }

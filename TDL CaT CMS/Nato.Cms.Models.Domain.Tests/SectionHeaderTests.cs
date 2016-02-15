@@ -41,7 +41,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             try
             {
-                sectionHeader.Name = string.Empty; // Same as "" and " ".
+                sectionHeader.Name = String.Empty; // Same as "" and " ".
                 Assert.Fail();
             }
             catch (ArgumentException)

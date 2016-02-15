@@ -5,21 +5,16 @@ using System.IO;
 using System.Linq;
 using System.Xml.Linq;
 using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Presentation;
-using DocumentFormat.OpenXml.Spreadsheet;
-using DocumentFormat.OpenXml.Wordprocessing;
+using DocumentFormat.OpenXml.Drawing;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
-using BlipFill = DocumentFormat.OpenXml.Drawing.BlipFill;
-using Shape = DocumentFormat.OpenXml.Presentation.Shape;
-using ShapeProperties = DocumentFormat.OpenXml.Presentation.ShapeProperties;
-using Tag = DocumentFormat.OpenXml.Wordprocessing.Tag;
-using Text = DocumentFormat.OpenXml.Spreadsheet.Text;
+using Wordprocessing = DocumentFormat.OpenXml.Wordprocessing;
+using Presentation = DocumentFormat.OpenXml.Presentation;
+using Spreadsheet = DocumentFormat.OpenXml.Spreadsheet;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Extensions
 {
-    internal static class OpenXmlExtensions
+    static class OpenXmlExtensions
     {
         /// <summary>
         /// Finds an Custom XML Part in an OpenXML document by its root namespace.
@@ -28,9 +23,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <param name="namespaceUri">The root XML namespace to find.</param>
         /// <returns>Custom XML Part that contains the passed root namespace.</returns>
         /// <exception cref="CustomXmlPartNotFoundException">Thrown if the Custom XML Part cannot be found.</exception>
-        public static CustomXmlPart GetCustomXmlPartByNamespace(
-            this IEnumerable<CustomXmlPart> customXmlParts, 
-            string namespaceUri)
+        public static CustomXmlPart GetCustomXmlPartByNamespace(this IEnumerable<CustomXmlPart> customXmlParts, string namespaceUri)
         {
             foreach (var xmlPart in customXmlParts)
             {
@@ -45,10 +38,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
                 }
             }
 
-            throw new CustomXmlPartNotFoundException(
-                string.Format(
-                    "The root namespace {0} could not be found in any of the passed Custom XML Parts.", 
-                    namespaceUri));
+            throw new CustomXmlPartNotFoundException(string.Format(
+                "The root namespace {0} could not be found in any of the passed Custom XML Parts.", namespaceUri));
         }
 
         /// <summary>
@@ -58,16 +49,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <param name="tagValue">The value of the tag to find.</param>
         /// <returns>SdtBlock containing the tag.</returns>
         /// <exception cref="InvalidOperationException">Thrown if the tag cannot be found or if more than one instance exists.</exception>
-        public static SdtBlock GetBlockContainingContentControlTag(
-            this OpenXmlElement element, 
-            string tagValue)
+        public static Wordprocessing.SdtBlock GetBlockContainingContentControlTag(this OpenXmlElement element, string tagValue)
         {
-            return element.Descendants<SdtBlock>().Single(
-                sdtBlock =>
-                    sdtBlock.Descendants<SdtProperties>().Single(
-                        sdtProperties =>
-                            sdtProperties.GetFirstChild<Tag>().Val == tagValue) !=
-                    null);
+            return element.Descendants<Wordprocessing.SdtBlock>().Single(sdtBlock =>
+                sdtBlock.Descendants<Wordprocessing.SdtProperties>().Single(sdtProperties =>
+                    sdtProperties.GetFirstChild<Wordprocessing.Tag>().Val == tagValue) != null);
         }
 
         /// <summary>
@@ -76,8 +62,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <param name="presentationDocument">The presentation to get the slide master of.</param>
         /// <returns>The slide master.</returns>
         /// <exception cref="InvalidOperationException">Thrown if a slide master does not exist or if more than one slide master exists.</exception>
-        public static SlideMaster GetSingleSlideMaster(
-            this PresentationDocument presentationDocument)
+        public static Presentation.SlideMaster GetSingleSlideMaster(this PresentationDocument presentationDocument)
         {
             return presentationDocument.PresentationPart.SlideMasterParts.Single().SlideMaster;
         }
@@ -88,14 +73,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <param name="presentationDocument">The presentation to get the slide from.</param>
         /// <param name="slidePosition">The position of the slide in the presentation (zero-based index).</param>
         /// <returns>The requested slide.</returns>
-        public static Slide GetSlideByPosition(
-            this PresentationDocument presentationDocument, 
-            int slidePosition)
+        public static Presentation.Slide GetSlideByPosition(this PresentationDocument presentationDocument, int slidePosition)
         {
-            var slideIndex =
-                (SlideId)
-                    presentationDocument.PresentationPart.Presentation.SlideIdList.ElementAt(slidePosition);
-            var slidePart = (SlidePart)presentationDocument.PresentationPart.GetPartById(slideIndex.RelationshipId);
+            var slideIndex = (Presentation.SlideId) presentationDocument.PresentationPart.Presentation.SlideIdList.ElementAt(slidePosition);
+            var slidePart = (SlidePart) presentationDocument.PresentationPart.GetPartById(slideIndex.RelationshipId);
             return slidePart.Slide;
         }
 
@@ -106,13 +87,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <param name="shapeName">The name of the shape to find.</param>
         /// <returns>The requested shape.</returns>
         /// <exception cref="InvalidOperationException">Thrown if the shape cannot be found or if more than one instance exists.</exception>
-        public static Shape GetShapeByName(
-            this OpenXmlPartRootElement slide, 
-            string shapeName)
+        public static Presentation.Shape GetShapeByName(this OpenXmlPartRootElement slide, string shapeName)
         {
-            return slide.Descendants<Shape>().Single(
-                shape =>
-                    shape.NonVisualShapeProperties.NonVisualDrawingProperties.Name == shapeName);
+            return slide.Descendants<Presentation.Shape>().Single(shape =>
+                shape.NonVisualShapeProperties.NonVisualDrawingProperties.Name == shapeName);
         }
 
         /// <summary>
@@ -121,14 +99,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <param name="shape">The shape to set the fill of.</param>
         /// <param name="containingPart">The OpenXML part containing the shape.</param>
         /// <param name="imageStream">The stream of the image to use as the fill.</param>
-        public static void FillUsingImage(
-            this Shape shape, 
-            OpenXmlPart containingPart, 
-            Stream imageStream)
+        public static void FillUsingImage(this Presentation.Shape shape, OpenXmlPart containingPart, Stream imageStream)
         {
             var imagePart = CreateImagePartFromStream(containingPart, imageStream);
 
-            var shapeProperties = shape.GetFirstChild<ShapeProperties>();
+            var shapeProperties = shape.GetFirstChild<Presentation.ShapeProperties>();
             var solidFill = shapeProperties.GetFirstChild<SolidFill>();
 
             var blip = new Blip { Embed = containingPart.GetIdOfPart(imagePart) };
@@ -190,15 +165,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <param name="stringTable">The string table to replace the string in.</param>
         /// <param name="oldValue">The old string value.</param>
         /// <param name="newValue">The new string value.</param>
-        public static void ReplaceString(
-            this SharedStringTable stringTable, 
-            string oldValue, 
-            string newValue)
+        public static void ReplaceString(this Spreadsheet.SharedStringTable stringTable, string oldValue, string newValue)
         {
-            var matchingTexts =
-                stringTable.Descendants<Text>()
-                    .Where(text => text.Text == oldValue)
-                    .ToList();
+            var matchingTexts = stringTable.Descendants<Spreadsheet.Text>().Where(text => text.Text == oldValue).ToList();
 
             if (!matchingTexts.Any())
             {

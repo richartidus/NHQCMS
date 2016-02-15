@@ -15,25 +15,20 @@ namespace Nato.Cms.Models.Domain
 
         public DateTime VoteDate { get; private set; }
 
-        public virtual DocumentVotingLink DocumentVoting { get; set; }
-
-        public virtual Section Section { get; set; }
-
         #region constructors
+        protected VotingHistory() { }
 
-        protected VotingHistory()
-        {
-        }
-
-        public VotingHistory(int docVoteId, int nationId, int sectionId, int id = default(int))
-            : base(id)
+        public VotingHistory(int docVoteId, int nationId, int sectionId, int id = default (int)) : base(id)
         {
             DocumentVotingId = docVoteId;
             NationId = nationId;
             SectionId = sectionId;
             VoteDate = DateTime.UtcNow;
         }
-
         #endregion
+
+        public virtual DocumentVotingLink DocumentVoting { get; set; }
+
+        public virtual Section Section { get; set; }
     }
 }

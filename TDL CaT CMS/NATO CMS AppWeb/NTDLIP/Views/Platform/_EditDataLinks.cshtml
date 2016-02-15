@@ -1,4 +1,6 @@
-@model Nato.Cms.App.Web.NTDLIP.Models.PlatformDetailsViewModel
+@using Nato.Cms.App.Web.NTDLIP.Models
+@using Nato.Cms.App.Web.Models
+@model PlatformDetailsViewModel
 <div class="row">
     <div class="col-md-6">
         <div class="form-group">
@@ -7,10 +9,10 @@
 
                 @{
                     var dataLinksList = Model.DataLinks.Select(m => new SelectListItem()
-                    {
-                        Text = m.DataLinkName, 
-                        Value = m.ImplementationDetail == null ? string.Empty : m.ImplementationDetail.Reference.ToString()
-                    });
+                   {
+                       Text = m.DataLinkName,
+                       Value = m.ImplementationDetail == null ? "" : m.ImplementationDetail.Reference.ToString()
+                   });
                 }
                 @Html.ListBox("Data Links", dataLinksList, new { @class = "form-control input-lg", id = "lstDataLinks" })
                 @Html.EditorFor(m => m.DataLinks)
@@ -21,7 +23,7 @@
         <div class="form-group">
             @Html.LabelFor(m => m.AvailableDataLinkID, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-9">
-                @Html.DropDownListFor(m => m.AvailableDataLinkID, Model.AvailableDataLinks, new { @id = "availableDataLinks", @class = "form-control" })
+                @Html.DropDownListFor(m => m.AvailableDataLinkID, Model.AvailableDataLinks, new {@id = "availableDataLinks", @class = "form-control" })
             </div>
         </div>
     </div>
@@ -49,9 +51,9 @@
             </div>
         </div>
     </div>
-    <div class="col-md-12">
+    <div class="col-md-12" >
         <div class="form-group">
-            @{ Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml"); }
+          @{Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml");}
         </div>
     </div>
     <div class="col-md-7 col-sm-7">

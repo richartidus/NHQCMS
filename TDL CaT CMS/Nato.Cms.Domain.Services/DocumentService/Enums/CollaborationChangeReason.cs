@@ -9,13 +9,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Enums
     public enum CollaborationChangeReason
     {
         [Display(Name = "Time Expired")]
-        TimeExpired = 1, 
+        TimeExpired = 1,
 
         [Display(Name = "Originator Stopped Collaboration")]
-        OriginatorStoppedCollaboration = 2, 
+        OriginatorStoppedCollaboration = 2,
 
         [Display(Name = "New Collaboration")]
-        NewCollaboration = 3, 
+        NewCollaboration = 3,
 
         [Display(Name = "The originator wishes to end collaboration")]
         OriginatorWantsToStopCollaboration = 4

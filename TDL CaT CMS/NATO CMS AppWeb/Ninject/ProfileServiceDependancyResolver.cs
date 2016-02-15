@@ -1,3 +1,4 @@
+using Nato.Cms.App.Web.Services;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Ninject.Modules;
 

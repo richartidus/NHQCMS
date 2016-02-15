@@ -1,6 +1,11 @@
+using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity.Infrastructure.Annotations;
 using System.Data.Entity.ModelConfiguration;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
@@ -18,9 +23,8 @@ namespace Nato.Cms.Data.ModelMapping
             Property(agency => agency.Name)
                 .IsRequired()
                 .HasMaxLength(NatoWorkingStructureEntity.NAME_MAX_LENGTH)
-                .HasColumnAnnotation(
-                    "Index", 
-                    new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }));
+                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }));
+
         }
     }
 }

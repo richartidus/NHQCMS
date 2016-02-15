@@ -3,26 +3,8 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Abstract class that
     /// </summary>
-    public abstract class DocumentType : DataStoreEntityBase
+    public abstract class DocumentType:DataStoreEntityBase
     {
-        /// <summary>
-        /// Constructor for EF
-        /// </summary>
-        protected DocumentType()
-        {
-        }
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="name">Name of the type</param>
-        /// <param name="isDeprecated">Whether document type is deprecated</param>
-        protected DocumentType(string name, bool isDeprecated)
-        {
-            Name = name;
-            IsDeprecated = isDeprecated;
-        }
-
         /// <summary>
         /// Name of the document type
         /// </summary>
@@ -42,5 +24,23 @@ namespace Nato.Cms.Models.Domain
         /// Group type that documents of this type can be submitted to
         /// </summary>
         public GroupType? GroupTypeSubmissibleTo { get; private set; }
+
+        /// <summary>
+        /// Constructor for EF
+        /// </summary>
+        protected DocumentType()
+        {
+        }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="name">Name of the type</param>
+        /// <param name="isDeprecated">Whether document type is deprecated</param>
+        protected DocumentType(string name,bool isDeprecated)
+        {
+            Name = name;
+            IsDeprecated = isDeprecated;
+        }
     }
 }

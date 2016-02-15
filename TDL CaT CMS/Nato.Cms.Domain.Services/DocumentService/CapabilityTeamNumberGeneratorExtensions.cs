@@ -13,8 +13,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="capabilityTeamNumberGenerator">Number generator to set meeting on</param>
         /// <param name="meeting">Meeting document will be submitted to</param>
         /// <returns>This number generator</returns>
-        public static T SetMeeting<T>(this T capabilityTeamNumberGenerator, Meeting meeting)
-            where T : CapabilityTeamDocumentNumberGenerator
+        public static T SetMeeting<T>(this T capabilityTeamNumberGenerator, Meeting meeting) where T:CapabilityTeamDocumentNumberGenerator
         {
             capabilityTeamNumberGenerator.Meeting = meeting;
 
@@ -27,8 +26,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="capabilityTeamNumberGenerator">Number generator to set originator on</param>
         /// <param name="originator">Originator of the document</param>
         /// <returns>This number generator</returns>
-        public static T SetOriginator<T>(this T capabilityTeamNumberGenerator, DocumentOwner originator)
-            where T : CapabilityTeamDocumentNumberGenerator
+        public static T SetOriginator<T>(this T capabilityTeamNumberGenerator, DocumentOwner originator) where T : CapabilityTeamDocumentNumberGenerator
         {
             capabilityTeamNumberGenerator.Originator = originator;
 

@@ -19,19 +19,15 @@ namespace Nato.Cms.Models.Domain.Tests
             var ciEd = new ConfigurationItemEdition(editionName);
             Assert.AreEqual(editionName, ciEd.Name);
         }
-
         /// <summary>
         /// Ensure bad values for name never get assign
         /// </summary>
         [TestMethod]
         public void SetBadNameValuesFail_Test()
         {
-            var badValues = new[] { string.Empty, " " };
+            var badValues = new string[] { "", " " };
             var ciEd = new ConfigurationItemEdition("Ed 2 Original");
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<ConfigurationItemEdition, ArgumentException, string>(
-                ciEd, 
-                badValues, 
-                x => x.Name);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<ConfigurationItemEdition, ArgumentException,string>(ciEd, badValues, x => x.Name);
         }
 
         /// <summary>
@@ -57,7 +53,10 @@ namespace Nato.Cms.Models.Domain.Tests
             ciEd.SetConfigurationItem(ci);
 
             Assert.IsTrue(ci.Editions.Contains(ciEd));
-            Assert.AreEqual(ci, ciEd.ConfigurationItem);
+            Assert.AreEqual(ci,ciEd.ConfigurationItem);
+
+
+
         }
     }
 }

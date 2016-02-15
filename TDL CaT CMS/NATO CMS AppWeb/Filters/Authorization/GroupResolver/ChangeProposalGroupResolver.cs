@@ -6,15 +6,12 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
     /// <summary>
     /// Gets the group from a change proposal group.
     /// </summary>
-    internal class ChangeProposalGroupResolver : BaseGroupResolver
+    class ChangeProposalGroupResolver : BaseGroupResolver
     {
         /// <summary>
         /// Creates a resolver that gets a group from a change proposal group.
         /// </summary>
-        public ChangeProposalGroupResolver(UnitOfWork unitOfWork)
-            : base(unitOfWork)
-        {
-        }
+        public ChangeProposalGroupResolver(UnitOfWork unitOfWork) : base(unitOfWork) { }
 
         /// <summary>
         /// Resolves the group from the passed domain object ID.

@@ -8,9 +8,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
     public class McmDocumentMetadataMapper : BaseDgwmDocumentMetadataMapper<McmDocumentContentType>
     {
         public McmDocumentMetadataMapper(Revision revision, File sharePointFile)
-            : base(revision, new McmDocumentContentType(sharePointFile))
-        {
-        }
+            : base(revision, new McmDocumentContentType(sharePointFile)) { }
 
         protected override void UpdateAdditionalMetadata()
         {
@@ -28,12 +26,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
             ContentTypeInstance.DocumentAnnexes = "Insert annexes here...";
             ContentTypeInstance.DocumentEnclosures = "Insert enclosures here...";
             ContentTypeInstance.CopyTo = "Insert copy to here...";
-            ContentTypeInstance.ActionOfficerName = string.Format(
-                "{0} {1}. {2}, {3}", 
-                mcmDocument.ActionOfficer.NatoRankTitle.Name, 
-                mcmDocument.ActionOfficer.FirstName[0], 
-                mcmDocument.ActionOfficer.LastName, 
-                mcmDocument.ActionOfficer.GetParticipatingEntity().Abbreviation);
+            ContentTypeInstance.ActionOfficerName = string.Format("{0} {1}. {2}, {3}",
+                mcmDocument.ActionOfficer.NatoRankTitle.Name, mcmDocument.ActionOfficer.FirstName[0],
+                mcmDocument.ActionOfficer.LastName, mcmDocument.ActionOfficer.GetParticipatingEntity().Abbreviation);
         }
     }
 }

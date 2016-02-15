@@ -1,4 +1,8 @@
 using Nato.Cms.Models.Domain.Enums;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -15,13 +19,12 @@ namespace Nato.Cms.App.Web.Helpers
         public static bool IsAllowedMultipleUsers(GlobalRole Role)
         {
             var isAllowed = false;
-            switch (Role)
+            switch(Role)
             {
                 case GlobalRole.iHubPublishing:
                     isAllowed = true;
                     break;
             }
-
             return isAllowed;
         }
     }

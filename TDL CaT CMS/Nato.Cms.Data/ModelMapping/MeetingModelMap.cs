@@ -1,5 +1,10 @@
-using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Models.Domain;
+using System;
+using System.Collections.Generic;
+using System.Data.Entity.ModelConfiguration;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace Nato.Cms.Data.ModelMapping
 {
@@ -13,13 +18,16 @@ namespace Nato.Cms.Data.ModelMapping
         /// </summary>
         public MeetingModelMap()
         {
-            ToTable("Meeting");
-            HasKey(meeting => meeting.Id);
+            this.ToTable("Meeting");
+            this.HasKey(meeting => meeting.Id);
 
-            Property(meeting => meeting.Start).IsRequired();
-            Property(meeting => meeting.End).IsRequired();
-            Property(meeting => meeting.Number).IsRequired();
-            HasRequired(meeting => meeting.Group);
+
+            this.Property(meeting => meeting.Start).IsRequired();
+            this.Property(meeting => meeting.End).IsRequired();
+            this.Property(meeting => meeting.Number).IsRequired();
+            this.HasRequired(meeting => meeting.Group);
+
         }
+
     }
 }

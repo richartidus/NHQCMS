@@ -14,15 +14,6 @@ namespace Nato.Cms.SharePoint.ContentTypes.DgwmTypes
             "0x0101002CB337AF6B7D4E628A727A3A36DB9ABD00C63B4B0EBB30488BB8A8BECC83DD8427";
 
         /// <summary>
-        /// Content type for a file that is a revision of an MCM document within SharePoint.
-        /// </summary>
-        /// <param name="sharePointFile">The File within SharePoint that uses the content type.</param>
-        public McmDocumentContentType(File sharePointFile)
-            : base(sharePointFile, CONTENT_TYPE_ID)
-        {
-        }
-
-        /// <summary>
         /// The document number of the document.
         /// </summary>
         public string DocumentNumber
@@ -77,5 +68,11 @@ namespace Nato.Cms.SharePoint.ContentTypes.DgwmTypes
         {
             set { ListItemAllFields["ActionOfficerName"] = value; }
         }
+
+        /// <summary>
+        /// Content type for a file that is a revision of an MCM document within SharePoint.
+        /// </summary>
+        /// <param name="sharePointFile">The File within SharePoint that uses the content type.</param>
+        public McmDocumentContentType(File sharePointFile) : base(sharePointFile, CONTENT_TYPE_ID) { }
     }
 }

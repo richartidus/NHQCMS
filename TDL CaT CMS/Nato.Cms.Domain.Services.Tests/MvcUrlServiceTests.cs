@@ -25,6 +25,7 @@ namespace Nato.Cms.Domain.Services.Tests
             var absoluteUrl = mvcUrlService.GetAbsoluteUrl("Notification", "Open");
 
             Assert.IsFalse(absoluteUrl.Contains(" "));
+
         }
     }
 }

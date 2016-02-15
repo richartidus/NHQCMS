@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Filters.Authorization
@@ -17,14 +18,9 @@ namespace Nato.Cms.App.Web.Filters.Authorization
     public class RequireUserInGroupFilter : AuthorizeAttribute
     {
         /// <summary>
-        /// The source object to resolve the group ID from.
+        /// Unit of Work for database access.
         /// </summary>
-        private readonly GroupIdSource m_groupIdSource;
-
-        /// <summary>
-        /// The name of the property which holds the ID to resolve the group from.
-        /// </summary>
-        private readonly string m_idProperty;
+        private readonly UnitOfWork m_unitOfWork;
 
         /// <summary>
         /// Membership service for ASP.NET membership.
@@ -37,19 +33,24 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         private readonly IProfileService m_profileService;
 
         /// <summary>
-        /// The required role, if any.
-        /// </summary>
-        private readonly Role m_requiredRole;
-
-        /// <summary>
-        /// Unit of Work for database access.
-        /// </summary>
-        private readonly UnitOfWork m_unitOfWork;
-
-        /// <summary>
         /// The ID value to resolve the group from.
         /// </summary>
         private int m_id;
+
+        /// <summary>
+        /// The name of the property which holds the ID to resolve the group from.
+        /// </summary>
+        private readonly string m_idProperty;
+
+        /// <summary>
+        /// The source object to resolve the group ID from.
+        /// </summary>
+        private readonly GroupIdSource m_groupIdSource;
+
+        /// <summary>
+        /// The required role, if any.
+        /// </summary>
+        private readonly Role m_requiredRole;
 
         /// <summary>
         /// Requires a user to be in the passed group.
@@ -60,13 +61,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// <param name="idProperty">The name of the property which holds the ID of the object to get the required group from.</param>
         /// <param name="groupIdSource">The source to resolve the group ID from.</param>
         /// <param name="requiredRole">The required role in the group (if any).</param>
-        public RequireUserInGroupFilter(
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
-            IProfileService profileService, 
-            string idProperty, 
-            GroupIdSource groupIdSource, 
-            Role requiredRole)
+        public RequireUserInGroupFilter(UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService,
+            string idProperty, GroupIdSource groupIdSource, Role requiredRole)
         {
             m_idProperty = idProperty;
             m_groupIdSource = groupIdSource;
@@ -85,9 +81,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             base.OnAuthorization(filterContext);
 
             var currentUser = SystemUser.GetCurrentUser(
-                m_membershipService, 
-                m_profileService, 
-                m_unitOfWork);
+                    m_membershipService, m_profileService, m_unitOfWork);
 
             UpdateIdValue(filterContext);
 
@@ -111,9 +105,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 {
                     var errorAlert = new ErrorAlertView
                     {
-                        Title = "Access Denied", 
-                        Message =
-                            "You are not a member of the required group or do not have the required role to access this page."
+                        Title = "Access Denied",
+                        Message = "You are not a member of the required group or do not have the required role to access this page."
                     };
 
                     filterContext.Result = errorAlert.ErrorViewResult;

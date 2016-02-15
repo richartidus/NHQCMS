@@ -15,14 +15,8 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class NotificationController : CmsController
     {
-        public NotificationController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
-            IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService)
-        {
-        }
+        public NotificationController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Gets the home page of the controller.
@@ -31,11 +25,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index()
         {
             var userEmail = GetCurrentUser().Email;
-            var notifications =
-                GetRepository<Notification>()
-                    .Get()
-                    .Where(x => x.User.Email.ToLower() == userEmail.ToLower())
-                    .OrderByDescending(x => x.Time);
+            var notifications =  GetRepository<Notification>().Get().Where(x => x.User.Email.ToLower() == userEmail.ToLower()).OrderByDescending(x => x.Time);
 
             return View("Index", notifications);
         }
@@ -48,10 +38,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Open(int id)
         {
             ActionResult action;
-            var currentUser =
-                GetRepository<User>()
-                    .Get()
-                    .FirstOrDefault(x => x.Email.ToLower() == Membership.GetUser().Email.ToLower());
+            var currentUser = GetRepository<User>().Get().FirstOrDefault(x => x.Email.ToLower() == Membership.GetUser().Email.ToLower());
 
             var notification = GetRepository<Notification>().Get(id);
 
@@ -73,10 +60,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                     else
                     {
-                        action = RedirectToAction(
-                            notification.Action, 
-                            notification.Controller, 
-                            new { id = notification.ActionId });
+                        action = RedirectToAction(notification.Action, notification.Controller, new { id = notification.ActionId });
                     }
                 }
                 else
@@ -84,7 +68,7 @@ namespace Nato.Cms.App.Web.Controllers
                     action = RedirectToAction("Index", "Notification");
                 }
             }
-
+            
             return action;
         }
 
@@ -96,10 +80,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Delete(int id)
         {
             ActionResult action;
-            var currentUser =
-                GetRepository<User>()
-                    .Get()
-                    .FirstOrDefault(x => x.Email.ToLower() == Membership.GetUser().Email.ToLower());
+            var currentUser = GetRepository<User>().Get().FirstOrDefault(x => x.Email.ToLower() == Membership.GetUser().Email.ToLower());
 
             var notification = GetRepository<Notification>().Get(id);
 
@@ -109,6 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
+
                 GetRepository<Notification>().Delete(notification.Id);
 
                 action = RedirectToAction("Index", "Notification");

@@ -2,11 +2,12 @@ using System;
 using System.IO;
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.SharePoint;
 using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
 {
-    internal class MetadataSyncFactory
+    class MetadataSyncFactory
     {
         /// <summary>
         /// The revision containing metadata to update.
@@ -45,20 +46,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                 {
                     throw new FileFormatException("Wordprocessing cannot process this type of file.");
                 }
-
-                var wordProcessingMetadataSyncFactory = new WordprocessingMetadataSyncFactory(
-                    m_revision, 
-                    localStream, 
-                    m_sharePointFile);
+                var wordProcessingMetadataSyncFactory = new WordprocessingMetadataSyncFactory(m_revision,
+                    localStream, m_sharePointFile);
                 metadataSync = wordProcessingMetadataSyncFactory.GetMetadataSyncForDocumentType();
             }
             catch (Exception exception)
             {
                 if (exception is OpenXmlPackageException || exception is FileFormatException)
                 {
-                    metadataSync =
-                        SharePointMetadataMappers.SharePointMetadataMapperFactory.GetMapperForDocumentType(
-                            m_revision, 
+                    metadataSync = SharePointMetadataMappers.SharePointMetadataMapperFactory.GetMapperForDocumentType(m_revision,
                             m_sharePointFile);
                 }
                 else

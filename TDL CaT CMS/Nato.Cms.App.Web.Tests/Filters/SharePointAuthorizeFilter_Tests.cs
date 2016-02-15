@@ -1,11 +1,11 @@
-using System.Net;
-using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.SharePoint;
+using System.Net;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Tests.Filters
 {
@@ -24,8 +24,10 @@ namespace Nato.Cms.App.Web.Tests.Filters
             var mockContext = GetMockAuthorizationContext(true);
 
             var mockFormsAuthenticationService = new Mock<IFormsAuthenticationService>();
-            mockFormsAuthenticationService.Setup(service => service.SignOut())
-                .Callback(() => { Assert.Fail("SignOut was called!"); });
+            mockFormsAuthenticationService.Setup(service => service.SignOut()).Callback(() =>
+            {
+                Assert.Fail("SignOut was called!");
+            });
 
             var filter = new SharePointAuthorizeFilter(new Mock<ILogger>().Object);
             filter.OnAuthorization(mockContext.Object, mockFormsAuthenticationService.Object);
@@ -42,7 +44,10 @@ namespace Nato.Cms.App.Web.Tests.Filters
             var signoutCalled = false;
 
             var mockFormsAuthenticationService = new Mock<IFormsAuthenticationService>();
-            mockFormsAuthenticationService.Setup(service => service.SignOut()).Callback(() => { signoutCalled = true; });
+            mockFormsAuthenticationService.Setup(service => service.SignOut()).Callback(() =>
+            {
+                signoutCalled = true;
+            });
 
             var filter = new SharePointAuthorizeFilter(new Mock<ILogger>().Object);
             filter.OnAuthorization(mockContext.Object, mockFormsAuthenticationService.Object);
@@ -62,16 +67,16 @@ namespace Nato.Cms.App.Web.Tests.Filters
 
             if (includeSpAuthCookie)
             {
-                mockContext.Setup(ctx => ctx.HttpContext.Session[SharePointHelper.COOKIE_SESSION_VARIABLE])
-                    .Returns(new Cookie());
+                mockContext.Setup(ctx => ctx.HttpContext.Session[SharePointHelper.COOKIE_SESSION_VARIABLE]).Returns(new Cookie());
             }
             else
             {
-                mockContext.Setup(ctx => ctx.HttpContext.Session[SharePointHelper.COOKIE_SESSION_VARIABLE])
-                    .Returns(null);
+                mockContext.Setup(ctx => ctx.HttpContext.Session[SharePointHelper.COOKIE_SESSION_VARIABLE]).Returns(null);
             }
 
             return mockContext;
         }
+
+
     }
 }

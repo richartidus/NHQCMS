@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -12,25 +12,6 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public abstract class Group : DataStoreEntityBase
     {
-        /// <summary>
-        /// Collection of Children for this group
-        /// </summary>
-        private ICollection<Group> m_children = new Collection<Group>();
-
-        /// <summary>
-        /// Member variable behind public property <see cref="FullName"/>
-        /// </summary>
-        private string m_fullName;
-
-        /// <summary>
-        /// Member variable for <see cref="Meetings"/>.
-        /// </summary>
-        private ICollection<Meeting> m_meetings = new Collection<Meeting>();
-
-        /// <summary>
-        /// Member variable for the <see cref="Name"/> property
-        /// </summary>
-        private string m_Name = string.Empty;
 
         /// <summary>
         /// Member variable for this group
@@ -38,36 +19,24 @@ namespace Nato.Cms.Models.Domain
         private Group m_Parent = default(Group);
 
         /// <summary>
-        /// Constructor for EF
+        /// Collection of Children for this group
         /// </summary>
-        protected Group()
-        {
-        }
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="name">Name of the group</param>
-        protected Group(string name)
-            : this(default(int), name)
-        {
-        }
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="id">Id of the object</param>
-        /// <param name="name">Name of the group</param>
-        protected Group(int id, string name)
-            : base(id)
-        {
-            Name = name;
-        }
+        private ICollection<Group> m_children = new Collection<Group>();
 
         /// <summary>
         /// Navigation property to accounts that belong to this group.
         /// </summary>
         public virtual ICollection<Account> Accounts { get; set; }
+
+        /// <summary>
+        /// Member variable for the <see cref="Name"/> property
+        /// </summary>
+        private string m_Name = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="Meetings"/>.
+        /// </summary>
+        private ICollection<Meeting> m_meetings = new Collection<Meeting>();
 
         /// <summary>
         /// Meetings that are run by the group.
@@ -83,22 +52,21 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Name
         {
-            get { return m_Name; }
+            get
+            {
+                return m_Name;
+            }
             set
             {
                 if (value == null)
-                {
                     throw new ArgumentNullException("Name");
-                }
-
                 if (value == string.Empty)
-                {
                     throw new ArgumentException("Name cannot be empty", "Name");
-                }
 
                 value.Trim();
 
                 m_Name = value;
+
             }
         }
 
@@ -107,9 +75,15 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual Group Parent
         {
-            get { return m_Parent; }
+            get
+            {
+                return m_Parent;
+            }
 
-            private set { m_Parent = value; }
+            private set
+            {
+                m_Parent = value;
+            }
         }
 
         /// <summary>
@@ -122,7 +96,10 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual ICollection<Group> Children
         {
-            get { return m_children; }
+            get
+            {
+                return m_children;
+            }
         }
 
         /// <summary>
@@ -141,6 +118,11 @@ namespace Nato.Cms.Models.Domain
         public GroupType GroupType { get; set; }
 
         /// <summary>
+        /// Member variable behind public property <see cref="FullName"/>
+        /// </summary>
+        private string m_fullName;
+
+        /// <summary>
         /// Full name of the group.
         /// </summary>
         public string FullName
@@ -154,6 +136,7 @@ namespace Nato.Cms.Models.Domain
                 }
 
                 m_fullName = value;
+
             }
         }
 
@@ -163,9 +146,145 @@ namespace Nato.Cms.Models.Domain
         public string DocumentPrefix { get; set; }
 
         /// <summary>
+        /// Constructor for EF
+        /// </summary>
+        protected Group()
+        {
+
+        }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="name">Name of the group</param>
+        protected Group(string name) : this(default(int), name) { }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="id">Id of the object</param>
+        /// <param name="name">Name of the group</param>
+        protected Group(int id, string name)
+            : base(id)
+        {
+            this.Name = name;
+        }
+
+        /// <summary>
+        /// Changes the parent of the group
+        /// </summary>
+        /// <param name="parent">New parent</param>
+        public void ChangeParent(Group parent)
+        {
+            if (this.Parent != parent)
+            {
+                if (this.Equals(parent))
+                    throw new ArgumentException("Cannot set parent as self", "parent");
+                else if (parent != null)
+                {
+                    var seenContainers = new List<Group>();
+                    seenContainers.Add(this);
+                    parent.RecursiveParentageCheck(seenContainers);
+                }
+
+                var oldParent = this.Parent;
+                m_Parent = parent;
+
+                if (this.Parent != null)
+                {
+                    this.Parent.AddChild(this);
+                }
+
+                if (oldParent != null)
+                {
+                    oldParent.RemoveChild(this);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Ensures that the hierarchy of containers is not recursive
+        /// </summary>
+        /// <exception cref="CyclicHeirarchException">Thrown when the group encounters itself in the seen groups list</exception>
+        public void RecursiveParentageCheck(ICollection<Group> seenGroups)
+        {
+            //Should not have already seen this group
+            if (seenGroups.Contains(this))
+                throw new CyclicHeirarchyException("Change in group hierarchy would result in a recursive hierarchy");
+
+            //Reached the root on null
+            if (this.Parent == null)
+                return;
+
+            //add this group to seen groups and continue hierarchy traversal
+            seenGroups.Add(this);
+            this.Parent.RecursiveParentageCheck(seenGroups);
+        }
+
+        /// <summary>
+        /// Adds a child group to this group
+        /// </summary>
+        /// <param name="child">Child to add</param>
+        public void AddChild(Group child)
+        {
+            if (child == null)
+                throw new ArgumentNullException("child");
+
+            if (this.Parent != null)
+            {
+                var seenContainers = new List<Group>();
+                seenContainers.Add(child);
+                Parent.RecursiveParentageCheck(seenContainers);
+            }
+
+            if (!m_children.Contains(child))
+                m_children.Add(child);
+
+            if (child.Parent != this)
+            {
+                child.ChangeParent(this);
+            }
+        }
+
+        /// <summary>
+        /// Removes a child from the group
+        /// </summary>
+        /// <param name="child">Child to remove</param>
+        public void RemoveChild(Group child)
+        {
+            if (child == null)
+            {
+                throw new ArgumentException("Child cannot be null", "child");
+            }
+            else if (!Children.Contains(child))
+            {
+                throw new ArgumentException("Group does not contain this child", "child");
+            }
+
+            if (child.Parent == this)
+                child.ChangeParent(null);
+
+            m_children.Remove(child);
+        }
+
+        /// <summary>
         /// Contains the path to the Groups logo
         /// </summary>
         public string GroupLogoLocation { get; set; }
+
+        /// <summary>
+        /// Gets the name of the Group.
+        /// </summary>
+        /// <returns>The group's name.</returns>
+        public override string ToString()
+        {
+            return Name;
+        }
+
+        /// <summary>
+        /// Whether the group is currently accepting new submissions
+        /// </summary>
+        public abstract bool AcceptingNewSubmissions();
 
         /// <summary>
         /// The current meeting for the group.
@@ -191,131 +310,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public bool HasCurrentMeeting
         {
-            get { return GetCurrentMeeting() != null; }
-        }
-
-        /// <summary>
-        /// Changes the parent of the group
-        /// </summary>
-        /// <param name="parent">New parent</param>
-        public void ChangeParent(Group parent)
-        {
-            if (Parent != parent)
+            get
             {
-                if (Equals(parent))
-                {
-                    throw new ArgumentException("Cannot set parent as self", "parent");
-                }
-                else if (parent != null)
-                {
-                    var seenContainers = new List<Group>();
-                    seenContainers.Add(this);
-                    parent.RecursiveParentageCheck(seenContainers);
-                }
-
-                var oldParent = Parent;
-                m_Parent = parent;
-
-                if (Parent != null)
-                {
-                    Parent.AddChild(this);
-                }
-
-                if (oldParent != null)
-                {
-                    oldParent.RemoveChild(this);
-                }
+                return GetCurrentMeeting() != null;
             }
         }
-
-        /// <summary>
-        /// Ensures that the hierarchy of containers is not recursive
-        /// </summary>
-        /// <exception cref="CyclicHeirarchException">Thrown when the group encounters itself in the seen groups list</exception>
-        public void RecursiveParentageCheck(ICollection<Group> seenGroups)
-        {
-            // Should not have already seen this group
-            if (seenGroups.Contains(this))
-            {
-                throw new CyclicHeirarchyException("Change in group hierarchy would result in a recursive hierarchy");
-            }
-
-            // Reached the root on null
-            if (Parent == null)
-            {
-                return;
-            }
-
-            // add this group to seen groups and continue hierarchy traversal
-            seenGroups.Add(this);
-            Parent.RecursiveParentageCheck(seenGroups);
-        }
-
-        /// <summary>
-        /// Adds a child group to this group
-        /// </summary>
-        /// <param name="child">Child to add</param>
-        public void AddChild(Group child)
-        {
-            if (child == null)
-            {
-                throw new ArgumentNullException("child");
-            }
-
-            if (Parent != null)
-            {
-                var seenContainers = new List<Group>();
-                seenContainers.Add(child);
-                Parent.RecursiveParentageCheck(seenContainers);
-            }
-
-            if (!m_children.Contains(child))
-            {
-                m_children.Add(child);
-            }
-
-            if (child.Parent != this)
-            {
-                child.ChangeParent(this);
-            }
-        }
-
-        /// <summary>
-        /// Removes a child from the group
-        /// </summary>
-        /// <param name="child">Child to remove</param>
-        public void RemoveChild(Group child)
-        {
-            if (child == null)
-            {
-                throw new ArgumentException("Child cannot be null", "child");
-            }
-            else if (!Children.Contains(child))
-            {
-                throw new ArgumentException("Group does not contain this child", "child");
-            }
-
-            if (child.Parent == this)
-            {
-                child.ChangeParent(null);
-            }
-
-            m_children.Remove(child);
-        }
-
-        /// <summary>
-        /// Gets the name of the Group.
-        /// </summary>
-        /// <returns>The group's name.</returns>
-        public override string ToString()
-        {
-            return Name;
-        }
-
-        /// <summary>
-        /// Whether the group is currently accepting new submissions
-        /// </summary>
-        public abstract bool AcceptingNewSubmissions();
 
         /// <summary>
         /// Gets the current meeting for the group.
@@ -324,9 +323,9 @@ namespace Nato.Cms.Models.Domain
         private Meeting GetCurrentMeeting()
         {
             return Meetings
-                .Where(meeting => meeting.End >= DateTime.Now.Date && meeting.Status == MeetingStatus.Open)
-                .OrderBy(meeting => meeting.End)
-                .FirstOrDefault();
+                    .Where(meeting => meeting.End >= DateTime.Now.Date && meeting.Status == MeetingStatus.Open)
+                    .OrderBy(meeting => meeting.End)
+                    .FirstOrDefault();
         }
     }
 }

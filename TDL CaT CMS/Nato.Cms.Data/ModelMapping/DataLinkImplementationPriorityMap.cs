@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    internal class DataLinkImplementationPriorityMap : EntityTypeConfiguration<DataLinkImplementationPriority>
+    class DataLinkImplementationPriorityMap:EntityTypeConfiguration<DataLinkImplementationPriority>
     {
         public DataLinkImplementationPriorityMap()
         {

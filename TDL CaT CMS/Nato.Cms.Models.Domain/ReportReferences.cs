@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using Nato.Cms.Models.Domain.MeetingManagement;
 
@@ -9,14 +10,9 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class ReportReference : BoldItem
     {
-        protected ReportReference()
-        {
-        }
+        protected ReportReference() { }
 
-        public ReportReference(int Id = default(int))
-            : base(Id)
-        {
-        }
+        public ReportReference (int Id = default(int)) : base(Id) { }
 
         /// <summary>
         /// Order that the item should appear on the view.

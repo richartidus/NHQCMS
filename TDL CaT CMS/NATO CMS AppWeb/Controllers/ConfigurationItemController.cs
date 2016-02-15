@@ -1,16 +1,17 @@
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Converters;
+using Nato.Cms.Data;
+using Nato.Cms.Models.Domain;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.Converters;
+using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
-using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
-using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -20,14 +21,8 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class ConfigurationItemController : StandardMvcControllerBase<ConfigurationItemViewModel, ConfigurationItem>
     {
-        public ConfigurationItemController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
-            IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService)
-        {
-        }
+        public ConfigurationItemController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Returns view with list of configuration items for the group supplied
@@ -45,7 +40,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var group = GetRepository<CapabilityTeam>().Get(id);
                 ViewBag.GroupName = group.Name;
                 ViewBag.GroupId = group.Id;
-                var configurationItems = GetRepository<ConfigurationItem>().Get()
+                var configurationItems =  GetRepository<ConfigurationItem>().Get()
                     .Where(ci => ci.Group == group).Select(ConvertToViewModel);
                 view = View("Index", configurationItems);
             }
@@ -53,7 +48,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
             }
-
             return view;
         }
 
@@ -79,7 +73,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id")]
         public override ActionResult New(ConfigurationItemViewModel model)
         {
-            return New(model);
+            return base.New(model);
         }
 
         /// <summary>
@@ -88,8 +82,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the configuration ID to update.</param>
         /// <returns>View with form to update the configuration item.</returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.ChangeProposalManageConfigurationItems, "id", 
-            GroupIdSource.ConfigurationItemId)]
+        [RequireGroupPermission(Permission.ChangeProposalManageConfigurationItems, "id", GroupIdSource.ConfigurationItemId)]
         [GroupSideBar("id", GroupIdSource.ConfigurationItemId)]
         public override ActionResult Update(int id)
         {
@@ -97,8 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
-        [RequireGroupPermission(Permission.ChangeProposalManageConfigurationItems, "id", 
-            GroupIdSource.ConfigurationItemId)]
+        [RequireGroupPermission(Permission.ChangeProposalManageConfigurationItems, "id", GroupIdSource.ConfigurationItemId)]
         [GroupSideBar("id", GroupIdSource.ConfigurationItemId)]
         public override ActionResult Update(ConfigurationItemViewModel model)
         {
@@ -110,11 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void AddAvailableCustodiansToViewBag()
         {
-            var custodians =
-                GetRepository<DocumentOwner>()
-                    .Get()
-                    .OrderByDescending(custodian => custodian.GetType().ToString())
-                    .ThenBy(custodian => custodian.Name);
+            var custodians = GetRepository<DocumentOwner>().Get().OrderByDescending(custodian=>custodian.GetType().ToString()).ThenBy(custodian => custodian.Name);
             ViewBag.Custodians = custodians;
         }
 
@@ -141,6 +129,7 @@ namespace Nato.Cms.App.Web.Controllers
             var converter = new ConfigurationItemModelConverter(GetRepository<ConfigurationItemEdition>());
             return converter.ToViewModel(item);
         }
+
 
         protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(ConfigurationItemViewModel model)
         {
@@ -183,5 +172,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return RedirectToAction("Index", new { id = model.GroupId });
         }
+
+     
     }
 }

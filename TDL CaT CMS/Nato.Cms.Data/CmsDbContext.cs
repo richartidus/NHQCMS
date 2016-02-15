@@ -1,8 +1,9 @@
-using System.Data.Entity;
-using System.Data.Entity.ModelConfiguration.Conventions;
 using Nato.Cms.Data.Conventions;
 using Nato.Cms.Data.ModelMapping;
+using System.Data.Entity;
+using System.Data.Entity.ModelConfiguration.Conventions;
 using Nato.Cms.Domain.Repositories.ModelMapping;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data
 {
@@ -15,10 +16,7 @@ namespace Nato.Cms.Data
         /// Constructor
         /// </summary>
         /// <param name="connectionName">Name of the connection in the web.config</param>
-        public CmsDbContext(string connectionName)
-            : base(connectionName)
-        {
-        }
+        public CmsDbContext(string connectionName) : base(connectionName) { }
 
         /// <summary>
         /// Override of the parent OnModelCreating method
@@ -117,5 +115,6 @@ namespace Nato.Cms.Data
             modelBuilder.Conventions.Add(new DateConvention());
             modelBuilder.Conventions.Remove(new PluralizingEntitySetNameConvention());
         }
+
     }
 }

@@ -1,4 +1,8 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Tests.MockModels;
@@ -20,12 +24,14 @@ namespace Nato.Cms.Models.Domain.Tests
             try
             {
                 var workflow = new DgwmWorkflow(null, UserModels.GetValidUser());
-                Assert.Fail(); // If the test has got this far, the argument null exception was not thrown. Fail.
+                Assert.Fail(); //If the test has got this far, the argument null exception was not thrown. Fail.
             }
             catch (ArgumentNullException ex)
             {
                 Assert.AreEqual("document", ex.ParamName);
             }
         }
+
+
     }
 }

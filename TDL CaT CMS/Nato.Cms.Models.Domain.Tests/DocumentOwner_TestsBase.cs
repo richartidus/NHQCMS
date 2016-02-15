@@ -1,5 +1,7 @@
 using System;
 using System.Linq;
+using System.Linq.Expressions;
+using System.Reflection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Nato.Cms.Models.Domain.Tests
@@ -9,9 +11,14 @@ namespace Nato.Cms.Models.Domain.Tests
     /// </summary>
     /// <typeparam name="TDocumentOwner">Type of participating entity to test</typeparam>
     [TestClass]
-    public abstract class DocumentOwner_TestsBase<TDocumentOwner> : NatoWorkingStructureEntity_TestsBase<TDocumentOwner>
-        where TDocumentOwner : DocumentOwner
+    public abstract class DocumentOwner_TestsBase<TDocumentOwner> : NatoWorkingStructureEntity_TestsBase<TDocumentOwner> where TDocumentOwner : DocumentOwner
     {
+
+        /// <summary>
+        /// The specification for document owner type being built
+        /// </summary>
+        private DocumentOwnerSpecification<TDocumentOwner> DocumentOwnerSpecification { get; set; }
+
         /// <summary>
         /// Constructor
         /// </summary>
@@ -21,11 +28,6 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             DocumentOwnerSpecification = specification;
         }
-
-        /// <summary>
-        /// The specification for document owner type being built
-        /// </summary>
-        private DocumentOwnerSpecification<TDocumentOwner> DocumentOwnerSpecification { get; set; }
 
         /// <summary>
         /// Asserts valid abbreviations can be set to the entity
@@ -46,10 +48,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidAbbreviations = DocumentOwnerSpecification.InvalidAbbreviationExamples;
             var participatingEntity = DocumentOwnerSpecification.NatoWorkingStructureExampleFactoryMethod();
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<TDocumentOwner, ArgumentException, string>(
-                participatingEntity, 
-                invalidAbbreviations, 
-                x => x.Abbreviation);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<TDocumentOwner, ArgumentException, string>(participatingEntity, invalidAbbreviations, x => x.Abbreviation);
         }
 
         /// <summary>
@@ -61,5 +60,8 @@ namespace Nato.Cms.Models.Domain.Tests
             var expectedValue = DocumentOwnerSpecification.ValidAbbreviationExamples.First();
             AssertWhiteSpaceTrimmedOnPropertySet_Helper(m => m.Abbreviation, expectedValue);
         }
+
+
+
     }
 }

@@ -18,12 +18,7 @@ namespace Nato.Cms.Domain.Services.Tests.MockModels
         public static SystemUser GetValidSystemUser()
         {
             var mockMembershipService = new Mock<IMembershipService>();
-            return new SystemUser(
-                null, 
-                null, 
-                UserModels.GetValidUser(), 
-                UnitOfWorkMocks.GetValidUnitOfWork(), 
-                mockMembershipService.Object);
+            return new SystemUser(null, null, UserModels.GetValidUser(), UnitOfWorkMocks.GetValidUnitOfWork(), mockMembershipService.Object);
         }
     }
 }

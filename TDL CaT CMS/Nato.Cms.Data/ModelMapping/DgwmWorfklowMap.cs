@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain.DGWMWorkflow;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
-    internal class DgwmWorfklowMap : EntityTypeConfiguration<DgwmWorkflow>
+    class DgwmWorfklowMap : EntityTypeConfiguration<DgwmWorkflow>
     {
         public DgwmWorfklowMap()
         {

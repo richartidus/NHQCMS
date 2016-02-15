@@ -11,7 +11,6 @@ namespace Nato.Cms.App.Web.Models
         private string m_title = string.Empty;
 
         public int Id { get; set; }
-
         [DisplayName("Document Number")]
         public string DocumentNumber { get; set; }
 
@@ -23,7 +22,6 @@ namespace Nato.Cms.App.Web.Models
 
         [DisplayName("Security Classification")]
         public string SecurityClassification { get; set; }
-
         public string Releasability { get; set; }
 
         /// <summary>
@@ -36,8 +34,8 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public string FileRevisionTitle { get; set; }
 
-        public bool IsGroupManager { get; set; }
 
+        public bool IsGroupManager { get; set; }
         public bool IsFromOriginator { get; set; }
 
         /// <summary>
@@ -56,4 +54,6 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public DocumentsDraftViewModel Draft { get; set; }
     }
+
+
 }

@@ -1,16 +1,21 @@
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Users;
+using Nato.Cms.Data;
+
+using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Nato.Cms.App.Web.Models;
+using System.Web;
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Data;
+
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
-using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Helpers
@@ -26,28 +31,20 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="model">The model containing the Request Access form data.</param>
         /// <param name="requestingUser">The User requesting an account.</param>
         /// <returns>The pending account that is created for the user.</returns>
-        public static Account CreateAndStorePendingAccount(
-            RequestAccountViewModel model, 
-            User requestingUser, 
-            UnitOfWork unitOfWork, 
-            bool isSupportStaffRequest = false)
+        public static Account CreateAndStorePendingAccount(RequestAccountViewModel model, User requestingUser, UnitOfWork unitOfWork, bool isSupportStaffRequest = false)
         {
             var requestedGroup = unitOfWork.GetRepository<Group>().Get(model.GroupId);
             var usersNationality = requestingUser.Nationality;
 
-            var pendingStatus = GetPendingStatus(
-                requestedGroup, 
-                usersNationality, 
-                unitOfWork.GetRepository<Account>(), 
-                isSupportStaffRequest);
+            var pendingStatus = GetPendingStatus(requestedGroup, usersNationality, unitOfWork.GetRepository<Account>(), isSupportStaffRequest);
 
             var pendingAccount = new Account
             {
-                User = requestingUser, 
-                Group = requestedGroup, 
-                Status = pendingStatus, 
-                Role = model.UserType, 
-                RecieveEmailNotifications = true, 
+                User = requestingUser,
+                Group = requestedGroup,
+                Status = pendingStatus,
+                Role = model.UserType,
+                RecieveEmailNotifications = true,
                 RequestReason = model.Reason
             };
 
@@ -60,33 +57,17 @@ namespace Nato.Cms.App.Web.Helpers
         /// Sends notifications to users who can approve the passed pending account.
         /// </summary>
         /// <param name="pendingAccount">The pending account that needs to be approved.</param>
-        public static void NotifyApprovalUsers(
-            Account pendingAccount, 
-            IMembershipService membershipService, 
-            IProfileService profileService, 
-            IUrlService urlService, 
-            IMailHandler mailHandler, 
-            UnitOfWork unitOfWork, 
-            bool isSupportStaff = false)
+        public static void NotifyApprovalUsers(Account pendingAccount, IMembershipService membershipService, IProfileService profileService, IUrlService urlService, IMailHandler mailHandler, UnitOfWork unitOfWork, bool isSupportStaff = false)
         {
             var usersToNotify = new List<SystemUser>();
 
             if (isSupportStaff)
             {
-                usersToNotify = GetGroupSupportStaffs(
-                    pendingAccount.Group, 
-                    membershipService, 
-                    profileService, 
-                    unitOfWork);
+                usersToNotify = GetGroupSupportStaffs(pendingAccount.Group, membershipService, profileService, unitOfWork);
             }
             else if (pendingAccount.Status == Account.AccountStatus.AwaitingApproval)
             {
-                usersToNotify = GetGroupNationHoDs(
-                    pendingAccount.Group, 
-                    pendingAccount.User.Nationality, 
-                    membershipService, 
-                    profileService, 
-                    unitOfWork);
+                usersToNotify = GetGroupNationHoDs(pendingAccount.Group, pendingAccount.User.Nationality, membershipService, profileService, unitOfWork);
             }
             else
             {
@@ -98,31 +79,18 @@ namespace Nato.Cms.App.Web.Helpers
                 if (isSupportStaff)
                 {
                     var notificationService = new NotificationService(unitOfWork, mailHandler, urlService);
-                    notificationService.SendNotification(
-                        userToNotify.CmsUser, 
-                        pendingAccount.Group, 
-                        Notification.Categories.Action, 
-                        string.Format(
-                            "A new access request to your support staff group has been submitted by {0} {1}.", 
-                            pendingAccount.User.FirstName, 
-                            pendingAccount.User.LastName), 
-                        "User", 
-                        "Pending");
+                    notificationService.SendNotification(userToNotify.CmsUser,pendingAccount.Group, Notification.Categories.Action,
+                    String.Format("A new access request to your support staff group has been submitted by {0} {1}.",
+                        pendingAccount.User.FirstName, pendingAccount.User.LastName),
+                    "User", "Pending");
                 }
                 else
                 {
                     var notificationService = new NotificationService(unitOfWork, mailHandler, urlService);
-                    notificationService.SendNotification(
-                        userToNotify.CmsUser, 
-                        pendingAccount.Group, 
-                        Notification.Categories.Action, 
-                        string.Format(
-                            "A new access request for the group {0} has been submitted by {1} {2}.", 
-                            pendingAccount.Group.Name, 
-                            pendingAccount.User.FirstName, 
-                            pendingAccount.User.LastName), 
-                        "User", 
-                        "Pending");
+                    notificationService.SendNotification(userToNotify.CmsUser,pendingAccount.Group, Notification.Categories.Action,
+                    String.Format("A new access request for the group {0} has been submitted by {1} {2}.",
+                        pendingAccount.Group.Name, pendingAccount.User.FirstName, pendingAccount.User.LastName),
+                    "User", "Pending");
                 }
             }
         }
@@ -132,23 +100,14 @@ namespace Nato.Cms.App.Web.Helpers
         /// </summary>
         /// <param name="group">The group to get managers for.</param>
         /// <returns>List of SystemUsers for group managers.</returns>
-        private static List<SystemUser> GetGroupManagers(
-            Group group, 
-            IMembershipService membershipService, 
-            IProfileService profileService, 
-            UnitOfWork unitOfWork)
+        private static List<SystemUser> GetGroupManagers(Group group, IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork)
         {
-            var groupManagerAccounts = unitOfWork.GetRepository<Account>().Get().Where(
-                account =>
-                    account.Role == Role.GroupManager
-                    && Equals(account.Group, group)
-                    && account.Status == Account.AccountStatus.Activated);
+            var groupManagerAccounts = unitOfWork.GetRepository<Account>().Get().Where(account =>
+                account.Role == Role.GroupManager
+                && Equals(account.Group, group)
+                && account.Status == Account.AccountStatus.Activated);
 
-            var managerList = ConvertAccountEnumToSystemUserList(
-                groupManagerAccounts, 
-                membershipService, 
-                profileService, 
-                unitOfWork);
+            var managerList = ConvertAccountEnumToSystemUserList(groupManagerAccounts, membershipService, profileService, unitOfWork);
             return managerList;
         }
 
@@ -158,25 +117,15 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="group">The group the nation belongs to.</param>
         /// <param name="nation">The nation the HoDs belong to.</param>
         /// <returns>SystemUser containing the HoD accounts or null if HoD is not found.</returns>
-        private static List<SystemUser> GetGroupNationHoDs(
-            Group group, 
-            Nation nation, 
-            IMembershipService membershipService, 
-            IProfileService profileService, 
-            UnitOfWork unitOfWork)
+        private static List<SystemUser> GetGroupNationHoDs(Group group, Nation nation, IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork)
         {
-            var accountsOfHoD = unitOfWork.GetRepository<Account>().Get().Where(
-                account =>
-                    account.Role == Role.NatoHeadOfDelegation
-                    && Equals(account.Group, group)
-                    && Equals(account.User.Nationality, nation)
-                    && account.Status == Account.AccountStatus.Activated);
+            var accountsOfHoD = unitOfWork.GetRepository<Account>().Get().Where(account =>
+                account.Role == Role.NatoHeadOfDelegation
+                && Equals(account.Group, group)
+                && Equals(account.User.Nationality, nation)
+                && account.Status == Account.AccountStatus.Activated);
 
-            var listOfHoDs = ConvertAccountEnumToSystemUserList(
-                accountsOfHoD, 
-                membershipService, 
-                profileService, 
-                unitOfWork);
+            var listOfHoDs = ConvertAccountEnumToSystemUserList(accountsOfHoD, membershipService, profileService, unitOfWork);
             return listOfHoDs;
         }
 
@@ -185,11 +134,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// </summary>
         /// <param name="group">The group the support staff belongs to.</param>
         /// <returns>SystemUser containing the Support Staff accounts or null if Support Staff accounts are not found.</returns>
-        private static List<SystemUser> GetGroupSupportStaffs(
-            Group group, 
-            IMembershipService membershipService, 
-            IProfileService profileService, 
-            UnitOfWork unitOfWork)
+        private static List<SystemUser> GetGroupSupportStaffs(Group group, IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork)
         {
             if (group.SupportStaffId == null)
             {
@@ -197,30 +142,24 @@ namespace Nato.Cms.App.Web.Helpers
             }
 
             var accountsToNotify = unitOfWork.GetRepository<Account>().Get()
-                .Where(
-                    account =>
-                        account.Status == Account.AccountStatus.Activated
-                        && account.User.AssociatedBody != null
-                        && account.User.AssociatedBody.Id == group.SupportStaffId)
+                .Where(account =>
+                    account.Status == Account.AccountStatus.Activated
+                    && account.User.AssociatedBody != null
+                    && account.User.AssociatedBody.Id == group.SupportStaffId)
                 .Select(account => account.User)
                 .Distinct();
 
             if (!accountsToNotify.Any())
             {
                 accountsToNotify = unitOfWork.GetRepository<Account>().Get()
-                    .Where(
-                        account =>
-                            account.Status == Account.AccountStatus.Activated
-                            && account.User.SuperUser)
+                    .Where(account =>
+                        account.Status == Account.AccountStatus.Activated
+                        && account.User.SuperUser)
                     .Select(account => account.User)
                     .Distinct();
             }
 
-            var listOfSupportStaffs = ConvertUserEnumToSystemUserList(
-                accountsToNotify, 
-                membershipService, 
-                profileService, 
-                unitOfWork);
+            var listOfSupportStaffs = ConvertUserEnumToSystemUserList(accountsToNotify, membershipService, profileService, unitOfWork);
             return listOfSupportStaffs;
         }
 
@@ -230,11 +169,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="group">The group the user is requesting access to.</param>
         /// <param name="nation">The users nationality.</param>
         /// <returns>The users initial account status.</returns>
-        private static Account.AccountStatus GetPendingStatus(
-            Group group, 
-            Nation nation, 
-            GenericRepository<Account> accountRepository, 
-            bool isSupportStaffRequest = false)
+        private static Account.AccountStatus GetPendingStatus(Group group, Nation nation, GenericRepository<Account> accountRepository, bool isSupportStaffRequest = false)
         {
             var pendingStatus = default(Account.AccountStatus);
 
@@ -260,17 +195,13 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="group">The group to look for a HoD in.</param>
         /// <param name="nation">The nation to look for a HoD in.</param>
         /// <returns>True if there is a HoD for the nation in the group, false otherwise.</returns>
-        private static bool CheckGroupForNationHoD(
-            Group group, 
-            Nation nation, 
-            GenericRepository<Account> accountRepository)
+        private static bool CheckGroupForNationHoD(Group group, Nation nation, GenericRepository<Account> accountRepository)
         {
-            var nationHasHodInGroup = accountRepository.Get().Where(
-                account =>
-                    account.Role == Role.NatoHeadOfDelegation
-                    && Equals(account.Group, group)
-                    && Equals(account.User.Nationality, nation)
-                    && account.Status == Account.AccountStatus.Activated).Any();
+            var nationHasHodInGroup = accountRepository.Get().Where(account =>
+                account.Role == Role.NatoHeadOfDelegation
+                && Equals(account.Group, group)
+                && Equals(account.User.Nationality, nation)
+                && account.Status == Account.AccountStatus.Activated).Any();
 
             return nationHasHodInGroup;
         }
@@ -281,10 +212,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="accounts">The accounts to convert.</param>
         /// <returns>List of SystemUser accounts.</returns>
         private static List<SystemUser> ConvertAccountEnumToSystemUserList(
-            IEnumerable<Account> accounts, 
-            IMembershipService membershipService, 
-            IProfileService profileService, 
-            UnitOfWork unitOfWork)
+            IEnumerable<Account> accounts, IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork)
         {
             var userList = new List<SystemUser>();
 
@@ -303,10 +231,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="users">The users to convert.</param>
         /// <returns>List of SystemUser accounts.</returns>
         private static List<SystemUser> ConvertUserEnumToSystemUserList(
-            IEnumerable<User> users, 
-            IMembershipService membershipService, 
-            IProfileService profileService, 
-            UnitOfWork unitOfWork)
+            IEnumerable<User> users, IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork)
         {
             var userList = new List<SystemUser>();
 

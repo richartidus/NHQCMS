@@ -1,27 +1,22 @@
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Models.Domain;
 using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Filters;
-using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.App.Web.Models;
-using Nato.Cms.Common.Logging;
-using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Data;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     public class HomeController : CmsController
     {
-        public HomeController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
-            IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService)
-        {
-        }
+        public HomeController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         [HttpGet]
         public ActionResult Index()
@@ -37,7 +32,6 @@ namespace Nato.Cms.App.Web.Controllers
                 homeModel = HomeGroupModel.CreateInstance();
                 GetRepository<HomeGroupModel>().Save(homeModel);
             }
-
             var viewModel = HomeViewHelper.ConvertToViewModel(homeModel);
 
             viewModel.CollaborationsViewModel = GetCollaborationViewModel();
@@ -70,8 +64,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             return new MyCollaborationViewModel
             {
-                DocumentsAsCollaborators = documentsAsCollaborator, 
-                DocumentsAsOriginators = documentsAsOriginator, 
+                DocumentsAsCollaborators = documentsAsCollaborator,
+                DocumentsAsOriginators = documentsAsOriginator,
                 UsersEmail = GetCurrentUser().Email
             };
         }
@@ -98,7 +92,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = HomeViewHelper.ConvertToViewModel(
                 GetRepository<HomeGroupModel>().Get(
-                    m => m.Group == null).FirstOrDefault());
+                m => m.Group == null).FirstOrDefault());
 
             return View(viewModel);
         }
@@ -115,12 +109,11 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     homeLinksRepo.Save(link);
                 }
-
                 GetRepository<HomeGroupModel>().Save(domainModel);
             }
-
             return RedirectToAction("Index");
         }
+
 
         [HttpGet]
         [RequireSuperUser]
@@ -131,7 +124,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var newLink = new HomeGroupLinkModel()
                 {
-                    DisplayText = linkText, 
+                    DisplayText = linkText,
                     RedirectLink = linkUrl
                 };
                 model.QuickLinks.Add(newLink);
@@ -152,8 +145,8 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-            }
 
+            }
             var domainModel = GetRepository<HomeGroupModel>().Get(m => m.GroupId == null).First();
             var viewModel = HomeViewHelper.ConvertToViewModel(domainModel);
             return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);

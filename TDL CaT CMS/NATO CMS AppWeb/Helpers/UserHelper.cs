@@ -1,5 +1,8 @@
-using System;
 using Nato.Cms.Models.Domain;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -15,8 +18,8 @@ namespace Nato.Cms.App.Web.Helpers
         /// <returns>Full user name of a user</returns>
         public static string GetFullUserName(User user)
         {
-            var returnValue = string.Empty;
-            if (user != null)
+            var returnValue = "";
+            if(user != null)
             {
                 returnValue = string.Format("{0} {1}", user.FirstName, user.LastName);
             }
@@ -24,8 +27,8 @@ namespace Nato.Cms.App.Web.Helpers
             {
                 throw new ArgumentNullException("User", "User cannot be null.");
             }
-
             return returnValue;
         }
+
     }
 }

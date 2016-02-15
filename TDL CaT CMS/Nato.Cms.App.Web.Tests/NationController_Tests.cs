@@ -15,6 +15,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 
+
 namespace Nato.Cms.App.Web.Tests
 {
     /// <summary>
@@ -23,12 +24,14 @@ namespace Nato.Cms.App.Web.Tests
     [TestClass]
     public class NationController_Tests
     {
+
         /// <summary>
         /// Number of times the save method of the sample nation repository has been called
         /// </summary>
         private int m_SampleNationRepositoryCallCount { get; set; }
 
         private Mock<UnitOfWork> mockRepositoryFacade { get; set; }
+
 
         /// <summary>
         /// Initialises sample data for each test
@@ -58,17 +61,17 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         private void PrepareSampleCommunityRepository()
         {
-            // var mockCommunityRepo = new Mock<ICommunityRepository>();
-            // mockCommunityRepo.Setup(m => m.Get(false)).Returns
-            // (
-            // new List<Community>()
-            // {
-            // new Community("NATO"),
-            // new Community("EAPC"),
-            // new Community("PfP")
-            // }
-            // );
-            // mockRepositoryFacade.CommunityRepository = mockCommunityRepo.Object;
+            //var mockCommunityRepo = new Mock<ICommunityRepository>();
+            //mockCommunityRepo.Setup(m => m.Get(false)).Returns
+            //    (
+            //        new List<Community>()
+            //        {
+            //            new Community("NATO"),
+            //            new Community("EAPC"),
+            //            new Community("PfP")
+            //        }
+            //    );
+            //mockRepositoryFacade.CommunityRepository = mockCommunityRepo.Object;
         }
 
         /// <summary>
@@ -77,12 +80,8 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionReturnsNewView_Test()
         {
-            // TODO: Remove this test as can only check the name of the view if the overload where name is specified is used
-            var controller = new NationController(
-                MockObject.Get<ILogger>(), 
-                mockRepositoryFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
-                MockObject.Get<IProfileService>());
+            //TODO: Remove this test as can only check the name of the view if the overload where name is specified is used
+            var controller = new NationController(MockObject.Get<ILogger>(), mockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
             var view = controller.New() as ViewResult;
 
             Assert.IsNotNull(view);
@@ -95,19 +94,14 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionViewEmptyModel_Test()
         {
-            var controller = new NationController(
-                MockObject.Get<ILogger>(), 
-                mockRepositoryFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
-                MockObject.Get<IProfileService>());
+            var controller = new NationController(MockObject.Get<ILogger>(), mockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
             var view = controller.New() as ViewResult;
 
             Assert.IsNotNull(view);
             var model = view.Model as NationViewModel;
 
             Assert.IsNotNull(model);
-            var isEmpty = model.Id == default(int) && model.Name == default(string) &&
-                          model.Abbreviation == default(string) && model.ShortAbbreviation == default(string);
+            var isEmpty = model.Id == default(int) && model.Name == default(string) && model.Abbreviation == default(string) && model.ShortAbbreviation == default(string);
 
             Assert.AreEqual(3, model.Communities.Count());
             Assert.IsTrue(isEmpty);
@@ -119,18 +113,9 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionModelSupplied_Test()
         {
-            var viewModel = new NationViewModel()
-            {
-                Abbreviation = "GBR", 
-                ShortAbbreviation = "UK", 
-                CommunityId = 2, 
-                Name = "United Kingdom"
-            };
-            var controller = new NationController(
-                MockObject.Get<ILogger>(), 
-                mockRepositoryFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
-                MockObject.Get<IProfileService>());
+
+            var viewModel = new NationViewModel() { Abbreviation = "GBR", ShortAbbreviation = "UK", CommunityId = 2, Name = "United Kingdom" };
+            var controller = new NationController(MockObject.Get<ILogger>(), mockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var returnedAction = controller.New(viewModel);
 
@@ -145,17 +130,15 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionFailValidation_Test()
         {
             var viewModel = new NationViewModel();
-            var controller = new NationController(
-                MockObject.Get<ILogger>(), 
-                mockRepositoryFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
-                MockObject.Get<IProfileService>());
+            var controller = new NationController(MockObject.Get<ILogger>(), mockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
             controller.ModelState.AddModelError("test", "test");
             var actionResult = controller.New(viewModel) as ViewResult;
 
             Assert.IsNotNull(actionResult);
             Assert.AreEqual(actionResult.Model, viewModel);
             Assert.AreEqual(0, m_SampleNationRepositoryCallCount);
+
+
         }
 
         /// <summary>
@@ -172,26 +155,18 @@ namespace Nato.Cms.App.Web.Tests
                 (
                     new List<Nation>()
                     {
-                        new Nation("United States") { Abbreviation = "USA", ShortAbbreviation = "US", Community = nato }, 
-                        new Nation("United Kingdom")
-                        {
-                            Abbreviation = "GBR", 
-                            ShortAbbreviation = "UK", 
-                            Community = nato
-                        }, 
-                        new Nation("Germany") { Abbreviation = "DEU", ShortAbbreviation = "DE", Community = nato }, 
-                        new Nation("France") { Abbreviation = "FRA", ShortAbbreviation = "FR", Community = nato }, 
-                        new Nation("Belgium") { Abbreviation = "BEL", ShortAbbreviation = "BE", Community = nato }, 
-                        new Nation("Spain") { Abbreviation = "ESP", ShortAbbreviation = "ES", Community = nato }, 
-                        new Nation("Italy") { Abbreviation = "ITA", ShortAbbreviation = "IT", Community = nato }
+                        new Nation("United States"){Abbreviation="USA",ShortAbbreviation="US",Community=nato},
+                        new Nation("United Kingdom"){Abbreviation="GBR",ShortAbbreviation="UK",Community=nato},
+                        new Nation("Germany"){Abbreviation="DEU",ShortAbbreviation="DE",Community=nato},
+                        new Nation("France"){Abbreviation="FRA",ShortAbbreviation="FR",Community=nato},
+                        new Nation("Belgium"){Abbreviation="BEL",ShortAbbreviation="BE",Community=nato},
+                        new Nation("Spain"){Abbreviation="ESP",ShortAbbreviation="ES",Community=nato},
+                        new Nation("Italy"){Abbreviation="ITA",ShortAbbreviation="IT",Community=nato}
+
                     }
                 );
             mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
-            var controller = new NationController(
-                MockObject.Get<ILogger>(), 
-                mockRepositoryFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
-                MockObject.Get<IProfileService>());
+            var controller = new NationController(MockObject.Get<ILogger>(), mockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
             var view = controller.Index() as ViewResult;
 
             Assert.IsNotNull(view);
@@ -206,14 +181,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdatingNationNotExistRequest()
         {
+
             var mockNationRepo = new Mock<GenericRepository<Nation>>();
             mockNationRepo.Setup(repo => repo.Get(It.IsAny<int>())).Throws<EntityNotFoundException>();
             mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
-            var controller = new NationController(
-                MockObject.Get<ILogger>(), 
-                mockRepositoryFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
-                MockObject.Get<IProfileService>());
+            var controller = new NationController(MockObject.Get<ILogger>(), mockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
 
             Assert.IsNotNull(httpStatusErrorResult);
@@ -226,23 +198,15 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateNation_Test()
         {
-            var viewModel = new NationViewModel()
-            {
-                Id = 1, 
-                Name = "United Kingdom", 
-                Abbreviation = "GBR", 
-                ShortAbbreviation = "GB"
-            };
-            var controller = new NationController(
-                MockObject.Get<ILogger>(), 
-                mockRepositoryFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
-                MockObject.Get<IProfileService>());
+
+            var viewModel = new NationViewModel() { Id = 1, Name = "United Kingdom", Abbreviation = "GBR", ShortAbbreviation = "GB" };
+            var controller = new NationController(MockObject.Get<ILogger>(), mockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var result = controller.Update(viewModel) as RedirectToRouteResult;
 
             Assert.AreEqual(1, m_SampleNationRepositoryCallCount);
             Assert.IsNotNull(result);
+
         }
 
         /// <summary>
@@ -252,11 +216,7 @@ namespace Nato.Cms.App.Web.Tests
         public void UpdateNationModelFailsValidation_Test()
         {
             var viewModel = new NationViewModel();
-            var controller = new NationController(
-                MockObject.Get<ILogger>(), 
-                mockRepositoryFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
-                MockObject.Get<IProfileService>());
+            var controller = new NationController(MockObject.Get<ILogger>(), mockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
             controller.ModelState.AddModelError("test", "test");
 
             var actionResult = controller.Update(viewModel) as ViewResult;
@@ -264,6 +224,7 @@ namespace Nato.Cms.App.Web.Tests
             Assert.AreEqual(0, m_SampleNationRepositoryCallCount);
             Assert.IsNotNull(actionResult);
             Assert.AreEqual(actionResult.Model, viewModel);
+
         }
 
         /// <summary>
@@ -278,16 +239,15 @@ namespace Nato.Cms.App.Web.Tests
                 .Throws<Exception>();
             mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
             var viewModel = new NationViewModel() { Name = "Test", Abbreviation = "TES", ShortAbbreviation = "TE" };
-            var controller = new NationController(
-                MockObject.Get<ILogger>(), 
-                mockRepositoryFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
-                MockObject.Get<IProfileService>());
+            var controller = new NationController(MockObject.Get<ILogger>(), mockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var actionResult = controller.Update(viewModel) as ViewResult;
 
             Assert.IsNotNull(actionResult);
             Assert.AreEqual(actionResult.Model, viewModel);
+
+
         }
+
     }
 }

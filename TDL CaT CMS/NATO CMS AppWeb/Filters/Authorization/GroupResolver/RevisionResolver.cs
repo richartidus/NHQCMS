@@ -6,15 +6,12 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
     /// <summary>
     /// Gets the group from a document revision.
     /// </summary>
-    internal class RevisionResolver : BaseGroupResolver
+    class RevisionResolver : BaseGroupResolver
     {
         /// <summary>
         /// Creates a resolver that gets a group from a document revision.
         /// </summary>
-        public RevisionResolver(UnitOfWork unitOfWork)
-            : base(unitOfWork)
-        {
-        }
+        public RevisionResolver(UnitOfWork unitOfWork) : base(unitOfWork) { }
 
         /// <summary>
         /// Resolves the group from the passed domain object ID.

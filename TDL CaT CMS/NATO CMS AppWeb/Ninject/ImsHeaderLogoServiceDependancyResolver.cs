@@ -18,9 +18,7 @@ namespace Nato.Cms.App.Web.Ninject
             var imsHeaderLogoFolderRelativePath = WebConfigurationManager.AppSettings["ImsHeaderLogoRelativeFolder"];
             var imsHeaderLogoFolderFullPath = HostingEnvironment.MapPath(imsHeaderLogoFolderRelativePath);
 
-            Bind<IImsHeaderLogoService>()
-                .To<ImsHeaderLogoFileSystemService>()
-                .WithConstructorArgument("imsHeaderLogoPath", imsHeaderLogoFolderFullPath);
+            Bind<IImsHeaderLogoService>().To<ImsHeaderLogoFileSystemService>().WithConstructorArgument("imsHeaderLogoPath", imsHeaderLogoFolderFullPath);
         }
     }
 }

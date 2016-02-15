@@ -11,9 +11,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Exceptions
         /// Thrown when a PDF conversion times out on the SharePoint server.
         /// </summary>
         /// <param name="message">Error message for the exception.</param>
-        public PdfConversionTimeoutException(string message)
-            : base(message)
-        {
-        }
+        public PdfConversionTimeoutException(string message) : base(message) { }
     }
 }

@@ -1,36 +1,28 @@
 using System.Xml.Linq;
 using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Interfaces;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 {
     public static class MovementRecordDocumentFactory
     {
+
+
         /// <summary>
         /// Generates a standard AI Status word document
         /// </summary>
         /// <returns></returns>
-        public static MovementRecordWordDocument GenerateStandardWordDocument(
-            XDocument movementRecordReportXml, 
-            Group group, 
-            string releasability, 
-            UnitOfWork unitOfWork, 
-            bool withLinks)
+        public static MovementRecordWordDocument GenerateStandardWordDocument(XDocument movementRecordReportXml, Group group, string releasability, UnitOfWork unitOfWork, bool withLinks)
         {
             string fileName = DetermineWordFileName(movementRecordReportXml, group);
             WordprocessingDocumentFacade document = new WordprocessingDocumentFacade();
-            IMovementRecordSubmissionWriter subWriter =
-                new StandardMovementRecordSubmissionWriter(movementRecordReportXml);
+            IMovementRecordSubmissionWriter subWriter = new StandardMovementRecordSubmissionWriter(movementRecordReportXml);
             IMovementRecordDLCPWriter dlcpWriter = new StandardMovementRecordDLCPWriter(movementRecordReportXml);
             MovementRecordDocumentBodyWriter bodyWriter = new MovementRecordDocumentBodyWriter(subWriter, dlcpWriter);
-            MovementRecordWordDocument returnDocument = new MovementRecordWordDocument(
-                fileName, 
-                releasability, 
-                document, 
-                bodyWriter);
+            MovementRecordWordDocument returnDocument = new MovementRecordWordDocument(fileName, releasability, document, bodyWriter);
             returnDocument.WriteMovementRecord(movementRecordReportXml, unitOfWork, withLinks);
             return returnDocument;
         }
@@ -61,5 +53,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 
             return string.Format(fileName, meetingNumberWithSuperScript);
         }
+
     }
 }

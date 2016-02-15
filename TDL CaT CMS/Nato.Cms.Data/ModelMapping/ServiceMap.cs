@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    internal class ServiceMap : EntityTypeConfiguration<Service>
+    class ServiceMap:EntityTypeConfiguration<Service>
     {
         public ServiceMap()
         {

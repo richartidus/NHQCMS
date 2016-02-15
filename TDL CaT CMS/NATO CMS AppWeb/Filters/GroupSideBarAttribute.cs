@@ -1,8 +1,8 @@
-using System;
-using System.Web.Mvc;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Ninject;
+using System;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Filters
 {
@@ -11,9 +11,16 @@ namespace Nato.Cms.App.Web.Filters
     /// </summary>
     public class GroupSideBarAttribute : ActionFilterAttribute
     {
+        private IKernel m_kernel;
+
         private int m_Id;
 
-        private IKernel m_kernel;
+        /// <summary>
+        /// The name of the property containing the database ID of the group the sidebar is for.
+        /// </summary>
+        public string IdProperty { get; set; }
+
+        public GroupIdSource SourceType { get; set; }
 
         public GroupSideBarAttribute(int id, GroupIdSource sourceType = GroupIdSource.GroupId)
         {
@@ -32,13 +39,6 @@ namespace Nato.Cms.App.Web.Filters
             SourceType = sourceType;
             m_kernel = NinjectHelper.GetDbResolverWithTransientScope();
         }
-
-        /// <summary>
-        /// The name of the property containing the database ID of the group the sidebar is for.
-        /// </summary>
-        public string IdProperty { get; set; }
-
-        public GroupIdSource SourceType { get; set; }
 
         /// <summary>
         /// Gets the ID from the group property and stores it in TempData so navigation controller can use it later.
@@ -95,7 +95,7 @@ namespace Nato.Cms.App.Web.Filters
                     default:
                         throw new NotImplementedException("The passed group source type has not been implemented.");
                 }
-
+                
                 filterContext.Controller.TempData["SideBar_GroupId"] = groupId;
             }
             else

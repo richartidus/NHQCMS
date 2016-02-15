@@ -18,16 +18,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private string m_title = string.Empty;
 
         /// <summary>
-        /// Constructor
-        /// </summary>
-        protected NewDocumentViewModel()
-        {
-            // Start create template as true.
-            CreateTemplate = true;
-            OriginatorsChoice = new ReleasabilityMembersViewModelModal();
-        }
-
-        /// <summary>
         /// The classification of the new working paper.
         /// </summary>
         [Required]
@@ -47,8 +37,14 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         [Required]
         public string Title
         {
-            get { return m_title; }
-            set { m_title = value.Trim(); }
+            get
+            {
+                return m_title;
+            }
+            set
+            {
+                m_title = value.Trim();
+            }
         }
 
         /// <summary>
@@ -89,5 +85,15 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// List of template types to show in the view.
         /// </summary>
         public SelectList TemplateTypes { get; set; }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        protected NewDocumentViewModel()
+        {
+            //Start create template as true.
+            CreateTemplate = true;
+            OriginatorsChoice = new ReleasabilityMembersViewModelModal();
+        }
     }
 }

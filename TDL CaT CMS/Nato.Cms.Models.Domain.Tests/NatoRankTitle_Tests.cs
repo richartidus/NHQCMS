@@ -15,10 +15,10 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidNatoRankTitle_Test()
         {
-            var invalidValues = new[]
+            var invalidValues = new string[]
             {
-                "OR-1!", 
-                "Mr.", 
+                "OR-1!",
+                "Mr.",
                 "Prof."
             };
 
@@ -29,9 +29,7 @@ namespace Nato.Cms.Models.Domain.Tests
                     var natoRankTitle = new NatoRankTitle() { Name = value };
                     Assert.Fail("Exception not thrown on rank: " + value);
                 }
-                catch (ArgumentException)
-                {
-                }
+                catch (ArgumentException) { }
             }
         }
 
@@ -41,15 +39,15 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ValidNatoRankTitle_Test()
         {
-            var validValues = new[]
+            var validValues = new string[]
             {
-                "Mr", 
-                "Mrs", 
-                "OR-1", 
-                "OR-5", 
-                "OR-8", 
-                "WO", 
-                "B1", 
+                "Mr",
+                "Mrs",
+                "OR-1",
+                "OR-5",
+                "OR-8",
+                "WO",
+                "B1",
                 "A7"
             };
 
@@ -67,13 +65,13 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TrimWhiteSpaceOnNatoRankTitle_Test()
         {
             var expectedValue = "OR-1";
-            var untrimmedValues = new[]
-            {
-                " OR-1", 
-                "OR-1 ", 
-                " OR-1 ", 
-                "   OR-1  "
-            };
+            var untrimmedValues = new string[]
+                {
+                    " OR-1",
+                    "OR-1 ",
+                    " OR-1 ",
+                    "   OR-1  "
+                };
 
             foreach (var untrimmedValue in untrimmedValues)
             {

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>

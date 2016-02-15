@@ -1,28 +1,26 @@
+using Nato.Cms.Models.Domain;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity.Infrastructure.Annotations;
 using System.Data.Entity.ModelConfiguration;
-using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
     /// <summary>
     /// Maps the Classification model to the database structure
     /// </summary>
-    internal class ClassificationMap : EntityTypeConfiguration<Classification>
+    class ClassificationMap : EntityTypeConfiguration<Classification>
     {
         public ClassificationMap()
         {
-            ToTable("Classification");
-            HasKey(classification => classification.Id);
+            this.ToTable("Classification");
+            this.HasKey(classification => classification.Id);
 
-            Property(classification => classification.Name)
+            this.Property(classification => classification.Name)
                 .IsRequired()
-                .HasColumnAnnotation(
-                    "Index", 
-                    new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }))
+                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }))
                 .HasMaxLength(60);
 
-            Property(classification => classification.InternetTransmissible)
+            this.Property(classification => classification.InternetTransmissible)
                 .IsRequired();
         }
     }

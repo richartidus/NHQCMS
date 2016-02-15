@@ -1,5 +1,12 @@
-using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Reflection;
+using System.Runtime.Remoting.Messaging;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
@@ -15,38 +22,19 @@ namespace Nato.Cms.Models.Domain.Tests
         public Nation_Tests()
             : base
                 (
-                new DocumentOwnerSpecification<Nation>()
-                {
-                    NatoWorkingStructureExampleFactoryMethod = () => new Nation("Portugal"), 
-                    ValidNameExamples =
-                        new[] { "United States", "United Kingdom", "Germany", "France", "The United States Of America" }, 
-                    InvalidNameExamples =
-                        new[]
-                        {
-                            "!UnitedStates", 
-                            string.Empty, 
-                            " ", 
-                            "1United Kingdom", 
-                            "United>Kingdom", 
-                            "United Kingdom)"
-                        }, 
-                    ValidAbbreviationExamples = new[] { "USA", "GBR", "TUR", "POL" }, 
-                    InvalidAbbreviationExamples = new[]
+                    new DocumentOwnerSpecification<Nation>()
                     {
-                        "!US", 
-                        "US@", 
-                        "U1K", 
-                        "U K", 
-                        " U ", 
-                        "gBr", 
-                        "gbr", // Invalid characters
-                        "US", 
-                        "USAA", 
-                        "U", 
-                        "GBRWER" // lengths are incorrect
-                    }, 
-                }
-                )
+                        NatoWorkingStructureExampleFactoryMethod = () => new Nation("Portugal"),
+                        ValidNameExamples = new[] { "United States", "United Kingdom", "Germany", "France", "The United States Of America" },
+                        InvalidNameExamples = new[] { "!UnitedStates", "", " ", "1United Kingdom", "United>Kingdom", "United Kingdom)" },
+                        ValidAbbreviationExamples = new[] { "USA", "GBR", "TUR", "POL" },
+                        InvalidAbbreviationExamples = new[]
+                        {
+                            "!US", "US@", "U1K", "U K", " U ", "gBr", "gbr", //Invalid characters
+                            "US", "USAA", "U", "GBRWER" //lengths are incorrect
+                        },
+                    }
+            )
         {
         }
 
@@ -69,7 +57,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void SetShortAbbreviation_Test()
         {
-            var shortAbbreviations = new[] { "US", "UK", "DA", "IT" };
+            var shortAbbreviations = new string[] { "US", "UK", "DA", "IT" };
             var nation = new Nation("Test");
             TestHelpers.AssignValidValuesToProperty_TestHelper(nation, shortAbbreviations, x => x.ShortAbbreviation);
         }
@@ -80,12 +68,9 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidShortAbbreviationLength_Test()
         {
-            var invalidShortAbbreviations = new[] { "U", "K", "GBR", "USA" };
+            var invalidShortAbbreviations = new string[] { "U", "K", "GBR", "USA" };
             var nation = new Nation("Test");
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException, string>(
-                nation, 
-                invalidShortAbbreviations, 
-                x => nation.ShortAbbreviation);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException, string>(nation, invalidShortAbbreviations, x => nation.ShortAbbreviation);
         }
 
         /// <summary>
@@ -94,12 +79,9 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void IllgealCharactersShortAbbreviation_Test()
         {
-            var invalidShortAbbreviations = new[] { "U!", " K", "uk", "uK", "1K" };
+            var invalidShortAbbreviations = new string[] { "U!", " K", "uk", "uK", "1K" };
             var nation = new Nation("Test");
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException, string>(
-                nation, 
-                invalidShortAbbreviations, 
-                x => x.ShortAbbreviation);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException, string>(nation, invalidShortAbbreviations, x => x.ShortAbbreviation);
         }
 
         /// <summary>

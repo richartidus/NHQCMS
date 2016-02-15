@@ -1,6 +1,3 @@
-using System.Collections.Generic;
-using System.Linq;
-using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
@@ -12,6 +9,11 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -28,12 +30,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="notificationService">Notification service to use for providing notifications</param>
         /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
         /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
-        public CmsGlobalRoleController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            INotificationService notificationService, 
-            IMembershipService membershipService, 
-            IProfileService profileService)
+        public CmsGlobalRoleController(ILogger logger, UnitOfWork unitOfWork, INotificationService notificationService,
+            IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
         }
@@ -61,15 +59,11 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult DeleteUserFromIHub(int userToDelete)
         {
             var returnView = default(PartialViewResult);
-            var role =
-                GetRepository<CmsGlobalRole>()
-                    .Get(r => r.UserId == userToDelete && r.Role == GlobalRole.iHubPublishing)
-                    .FirstOrDefault();
-            if (role != null)
+            var role = GetRepository<CmsGlobalRole>().Get(r => r.UserId == userToDelete && r.Role == GlobalRole.iHubPublishing).FirstOrDefault();
+            if(role != null)
             {
                 GetRepository<CmsGlobalRole>().Delete(role.Id);
             }
-
             var globalRoles = GetRepository<CmsGlobalRole>().Get();
             var iHubUsers = RetrieveIHubUsers(globalRoles);
             returnView = PartialView("~/Views/CmsGlobalRole/_IHubPublishing.cshtml", iHubUsers);
@@ -88,16 +82,16 @@ namespace Nato.Cms.App.Web.Controllers
             var returnView = default(PartialViewResult);
             var roleRepo = GetRepository<CmsGlobalRole>();
             var user = GetRepository<User>().Get(userToAdd);
-            if (user != null)
+            if(user != null)
             {
                 var globalRoles = roleRepo.Get();
                 var ihubUsers = RetrieveIHubUsers(globalRoles);
-                if (!ihubUsers.Any(u => u.UserId == user.Id))
+                if(!ihubUsers.Any(u => u.UserId == user.Id))
                 {
                     var newRole = new CmsGlobalRole()
                     {
-                        Role = GlobalRole.iHubPublishing, 
-                        User = user, 
+                        Role = GlobalRole.iHubPublishing,
+                        User = user,
                         UserId = user.Id
                     };
                     roleRepo.Save(newRole);
@@ -138,7 +132,7 @@ namespace Nato.Cms.App.Web.Controllers
             var returnViewModel = ConvertRolesToManageViewModel(roleRepo.Get());
             returnViewModel.Users = GetUsersSelectList();
             returnViewModel.SaveSuccess = viewModel.SaveSuccess;
-            ModelState.Clear(); // Needed to return correct user role ids
+            ModelState.Clear(); ///Needed to return correct user role ids
             return View(returnViewModel);
         }
 
@@ -152,6 +146,7 @@ namespace Nato.Cms.App.Web.Controllers
             var globalRoles = GetRepository<CmsGlobalRole>().Get();
             var manageViewModel = new CmsGlobalRoleManageViewModel()
             {
+
             };
             manageViewModel.DeputyDirectoryUserRoleId = RetrieveUserRoleId(GlobalRole.DeputyDirector, globalRoles);
             manageViewModel.DeputyDirectorId = RetrieveIdForRole(GlobalRole.DeputyDirector, globalRoles);
@@ -169,6 +164,7 @@ namespace Nato.Cms.App.Web.Controllers
             return manageViewModel;
         }
 
+
         /// <summary>
         /// Build the Select List for the Users drop down list
         /// </summary>
@@ -177,12 +173,11 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var users = GetRepository<User>().Get()
                 .Where(HasSupportStaff)
-                .Select(
-                    u => new
-                    {
-                        FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation), 
-                        Id = u.Id
-                    });
+                .Select(u => new
+            {
+                FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
+                Id = u.Id
+            });
 
             return new SelectList(users.OrderBy(u => u.FullName), "Id", "Fullname");
         }
@@ -197,13 +192,12 @@ namespace Nato.Cms.App.Web.Controllers
             var users = new List<iHubPublishingUserViewModel>();
             var iHubUsers = roles
                 .Where(r => r.Role == GlobalRole.iHubPublishing)
-                .Select(
-                    r => new iHubPublishingUserViewModel
-                    {
-                        iHubPublishingId = r.Id, 
-                        UserId = r.User.Id, 
-                        UserName = UserHelper.GetFullUserName(r.User), 
-                    });
+                .Select(r => new iHubPublishingUserViewModel
+                {
+                    iHubPublishingId = r.Id,
+                    UserId = r.User.Id,
+                    UserName = UserHelper.GetFullUserName(r.User),
+                });
             return iHubUsers.ToList();
         }
 
@@ -234,7 +228,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 id = userRole.Id;
             }
-
             return id;
         }
 

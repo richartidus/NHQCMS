@@ -9,17 +9,6 @@ namespace Nato.Cms.App.Web.Models
     public class NavBarModel
     {
         /// <summary>
-        /// Constructors
-        /// </summary>
-        public NavBarModel()
-        {
-            Groups = new List<NavBarGroupModel>();
-            UnreadNotifications = new List<Notification>();
-            CurrentUserIsSuperUser = false;
-            CurrentUserIsNatoHqStaff = false;
-        }
-
-        /// <summary>
         /// List of groups to shown in the group management menu drop down
         /// </summary>
         public IEnumerable<NavBarGroupModel> Groups { get; set; }
@@ -43,6 +32,17 @@ namespace Nato.Cms.App.Web.Models
         /// The ID of the current user in the CMS database.
         /// </summary>
         public int CurrentUserId { get; set; }
+
+        /// <summary>
+        /// Constructors
+        /// </summary>
+        public NavBarModel()
+        {
+            Groups = new List<NavBarGroupModel>();
+            UnreadNotifications = new List<Notification>();
+            CurrentUserIsSuperUser = false;
+            CurrentUserIsNatoHqStaff = false;
+        }
     }
 
     /// <summary>
@@ -51,7 +51,6 @@ namespace Nato.Cms.App.Web.Models
     public class NavBarGroupModel
     {
         public int Id { get; set; }
-
         public string Name { get; set; }
     }
 }

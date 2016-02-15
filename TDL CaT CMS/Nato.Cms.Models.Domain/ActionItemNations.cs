@@ -1,4 +1,9 @@
+using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -9,11 +14,13 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         protected ActionItemNations()
         {
+
         }
 
         public ActionItemNations(int Id = default(int))
             : base(Id)
         {
+
         }
 
         /// <summary>

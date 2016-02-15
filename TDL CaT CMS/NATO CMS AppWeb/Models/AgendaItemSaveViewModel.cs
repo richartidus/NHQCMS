@@ -1,3 +1,5 @@
+using System;
+
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
@@ -5,12 +7,12 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class AgendaItemSaveViewModel
     {
-        public int AgendaItemId { get; set; }
+        public Int32 AgendaItemId { get; set; }
 
-        public int SectionHeaderId { get; set; }
+        public Int32 SectionHeaderId { get; set; }
 
-        public string Name { get; set; }
+        public String Name { get; set; }
 
-        public int Position { get; set; }
+        public Int32 Position { get; set; }
     }
 }

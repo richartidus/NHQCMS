@@ -1,11 +1,13 @@
 using System.ComponentModel;
+using System.Web.Mvc;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
     /// <summary>
     /// View model used by views for generating new capability team paper documents
     /// </summary>
-    public class NewPaperViewModel : NewCapabilityTeamDocumentViewModel
+    public class NewPaperViewModel:NewCapabilityTeamDocumentViewModel
     {
         /// <summary>
         /// The document number but without the document title (title is added client-side).

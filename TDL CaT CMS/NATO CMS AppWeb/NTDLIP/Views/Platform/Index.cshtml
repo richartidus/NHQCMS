@@ -1,28 +1,28 @@
-@model Nato.Cms.App.Web.NTDLIP.Models.MainViewModel
+@using System.Web.Mvc.Html
+@using Nato.Cms.App.Web.NTDLIP.Models
+@model MainViewModel
 
 @{ ViewBag.Title = "NTDLIP"; }
 
-<h1>
-    @ViewBag.Title
-    @if (Model.CanManageLists)
-    {
-        <input type="button" class="col-sm-offset-1 btn btn-primary" value="New Platform" onclick="window.location = '@Url.Action("New", "Platform")'"/>
-        <input type="button" class="btn btn-primary" value="Manage Data Links" onclick="window.location = '@Url.Action("Manage", "DataLink")'"/>
+<h1>@ViewBag.Title   
+    @if(Model.CanManageLists)
+    { 
+    <input type="button" class="col-sm-offset-1 btn btn-primary" value="New Platform" onclick="window.location='@Url.Action("New","Platform")'" />
+    <input type="button" class="btn btn-primary" value="Manage Data Links" onclick="window.location='@Url.Action("Manage","DataLink")'" />
     }</h1>
 
 <div class="row">
-    @{ Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml"); }
+    @{Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml");}
 </div>
 <div class="row-fluid">
-    @{ Html.RenderPartial("../../NTDLIP/Views/Shared/_SearchBarPartial", Model.SearchModel); }
-    @{ Html.RenderPartial("../../NTDLIP/Views/Shared/_PlatformDisplayTablePartial", Model.TableModels); }
+    @{Html.RenderPartial("../../NTDLIP/Views/Shared/_SearchBarPartial", Model.SearchModel);}
+    @{Html.RenderPartial("../../NTDLIP/Views/Shared/_PlatformDisplayTablePartial", Model.TableModels);}
 </div>
 <div id="platformModal" class="modal fade">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span></button>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title">View Platform</h4>
             </div>
             <div id="platformDetailsBody" class="modal-body">
@@ -31,13 +31,11 @@
         </div>
     </div>
 </div>
-<
-<div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+<<div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" id="closeConfirmModal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span></button>
+                <button type="button" class="close" data-dismiss="modal" id="closeConfirmModal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title" id="myModalLabel">Confirm Deletion</h4>
             </div>
             <div class="modal-body">
@@ -51,65 +49,67 @@
     </div>
 </div>
 
-@section scripts{
-    @Scripts.Render("~/bundles/DataTables-Generic")
+                @section scripts{
+                    @Scripts.Render("~/bundles/DataTables-Generic")
 
-    <script type="text/javascript">
-        $(document).ready((function() {
-            $(".datepicker").datepicker({ dateFormat: 'yy/mm/dd' });
+                    <script type="text/javascript">
+                        $(document).ready((function () {
+                            $(".datepicker").datepicker({ dateFormat: 'yy/mm/dd' });
 
-            var hashKeyValues = parseParms(getUrlHashValue());
-            if (hashKeyValues.platformId !== undefined) {
-                var postData = { platformId: hashKeyValues.platformId };
-                GetDetailsView(postData);
-            }
-        }));
+                            var hashKeyValues = parseParms(getUrlHashValue());
+                            if (hashKeyValues.platformId !== undefined) {
+                                var postData = { platformId: hashKeyValues.platformId };
+                                GetDetailsView(postData);
+                            }
+                        }));
 
-        function parseParms(str) {
-            /// <summary>Splits a query string into an JavaScript object.</summary>
-            /// <param name="str">The query string to process.</param>
-            /// <returns type="Object">Object containing key values pairs.</returns>
-            /// Taken from: http://stackoverflow.com/questions/23481979/function-to-convert-url-hash-parameters-into-object-key-value-pairs
+                        function parseParms(str) {
+                            /// <summary>Splits a query string into an JavaScript object.</summary>
+                            /// <param name="str">The query string to process.</param>
+                            /// <returns type="Object">Object containing key values pairs.</returns>
+                            /// Taken from: http://stackoverflow.com/questions/23481979/function-to-convert-url-hash-parameters-into-object-key-value-pairs
 
-            var pieces = str.split("&"), data = {}, i, parts;
-            for (i = 0; i < pieces.length; i++) {
-                parts = pieces[i].split("=");
-                if (parts.length < 2) {
-                    parts.push("");
+                            var pieces = str.split("&"), data = {}, i, parts;
+                            for (i = 0; i < pieces.length; i++) {
+                                parts = pieces[i].split("=");
+                                if (parts.length < 2) {
+                                    parts.push("");
+                                }
+                                data[decodeURIComponent(parts[0])] = decodeURIComponent(parts[1]);
+                            }
+                            return data;
+                        }
+
+                        function getUrlHashValue() {
+                            /// <summary>Splits a query string into an JavaScript object.</summary>
+                            /// <returns type="String">Hash value from the URL with the # removed.</returns>
+
+                            return window.location.hash.substring(1);
+                        }
+
+                        $('button').click(function () {
+                            if (this.id === "detailsButton") {
+                                var postData = { platformId: this.value };
+                                GetDetailsView(postData);
+                            }
+
+                        });
+                    
+                        function GetDetailsView(postData) {
+                            $.ajax({
+                                url: '@Url.Action("ViewDetails", "Platform")',
+                                datatype: 'json',
+                                type: "GET",
+                                data: postData,
+                                success: function (returnData) {
+                                    $('#platformDetailsBody').html(returnData);
+                                    $('#platformModal').modal('show');
+                                }
+                            })
+                        };
+
+
+
+
+                    </script>
                 }
-                data[decodeURIComponent(parts[0])] = decodeURIComponent(parts[1]);
-            }
-            return data;
-        }
-
-        function getUrlHashValue() {
-            /// <summary>Splits a query string into an JavaScript object.</summary>
-            /// <returns type="String">Hash value from the URL with the # removed.</returns>
-
-            return window.location.hash.substring(1);
-        }
-
-        $('button').click(function() {
-            if (this.id === "detailsButton") {
-                var postData = { platformId: this.value };
-                GetDetailsView(postData);
-            }
-
-        });
-
-        function GetDetailsView(postData) {
-            $.ajax({
-                url: '@Url.Action("ViewDetails", "Platform")',
-                datatype: 'json',
-                type: "GET",
-                data: postData,
-                success: function(returnData) {
-                    $('#platformDetailsBody').html(returnData);
-                    $('#platformModal').modal('show');
-                }
-            })
-        };
-
-
-    </script>
-}

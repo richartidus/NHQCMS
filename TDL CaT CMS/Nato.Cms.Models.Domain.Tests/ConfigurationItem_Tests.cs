@@ -18,8 +18,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var ciName = "STANAG 5501";
             var ciAbbreviation = "5501";
-            var nation = new Nation("borwell") { Abbreviation = "BOR", ShortAbbreviation = "BO" };
-            var ci = new ConfigurationItem(ciName, ciAbbreviation, nation);
+            var nation = new Nation("borwell"){Abbreviation="BOR",ShortAbbreviation="BO"};
+            var ci = new ConfigurationItem(ciName, ciAbbreviation,nation);
             Assert.AreEqual(ciName, ci.Name);
             Assert.AreEqual(ciAbbreviation, ci.Abbreviation);
             Assert.AreEqual(nation, ci.Custodian);
@@ -44,8 +44,8 @@ namespace Nato.Cms.Models.Domain.Tests
         private static ConfigurationItem CreateConfigurationItem()
         {
             var us = new Nation("United States") { Abbreviation = "USA", ShortAbbreviation = "US" };
-
-            var ci = new ConfigurationItem("STANAG 5501", "5501", us);
+            
+            var ci = new ConfigurationItem("STANAG 5501", "5501",us);
             return ci;
         }
 
@@ -56,11 +56,8 @@ namespace Nato.Cms.Models.Domain.Tests
         public void EnsureBadNameValuesRejected_Test()
         {
             var ci = CreateConfigurationItem();
-            var badNames = new[] { string.Empty, " " };
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<ConfigurationItem, ArgumentException, string>(
-                ci, 
-                badNames, 
-                x => x.Name);
+            var badNames = new string[] { "", " " };
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<ConfigurationItem, ArgumentException,string>(ci, badNames, x => x.Name);
         }
 
         /// <summary>
@@ -70,7 +67,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void EnsureNullNameValueRejected_Test()
         {
             var ci = CreateConfigurationItem();
-            TestHelpers.AssignNullValueFails_TestHelper(ci, x => x.Name);
+            TestHelpers.AssignNullValueFails_TestHelper(ci, x => x.Name);         
         }
 
         /// <summary>
@@ -80,7 +77,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void SetAbbreviationNullFails_Test()
         {
             var ci = CreateConfigurationItem();
-            TestHelpers.AssignNullValueFails_TestHelper(ci, x => x.Abbreviation);
+            TestHelpers.AssignNullValueFails_TestHelper(ci, x => x.Abbreviation); 
         }
 
         /// <summary>
@@ -90,11 +87,8 @@ namespace Nato.Cms.Models.Domain.Tests
         public void BadAbbreviationValuesFail_Test()
         {
             var ci = CreateConfigurationItem();
-            var badValues = new[] { string.Empty, " " };
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<ConfigurationItem, ArgumentException, string>(
-                ci, 
-                badValues, 
-                x => x.Abbreviation);
+            var badValues = new string[] { "", " " };
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<ConfigurationItem, ArgumentException,string>(ci, badValues, x => x.Abbreviation);
         }
 
         /// <summary>
@@ -114,16 +108,16 @@ namespace Nato.Cms.Models.Domain.Tests
         public void AddNullEditionFails_Test()
         {
             var nation = new Mock<Nation>();
-            var configurationItem = new ConfigurationItem("STANAG 5516", "5516", nation.Object);
+            var configurationItem = new ConfigurationItem("STANAG 5516","5516",nation.Object);
 
             try
             {
                 configurationItem.AddEdition(null);
                 Assert.Fail();
             }
-            catch (ArgumentNullException)
+            catch(ArgumentNullException)
             {
-                // pass
+                //pass
             }
         }
 
@@ -135,12 +129,13 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var nation = new Mock<Nation>();
             var edition = new ConfigurationItemEdition("Ed 2 Original");
-            var configurationItem = new ConfigurationItem("STANAG 5516", "5516", nation.Object);
+            var configurationItem = new ConfigurationItem("STANAG 5516","5516",nation.Object);
 
             configurationItem.AddEdition(edition);
 
             Assert.IsTrue(configurationItem.Editions.Contains(edition));
             Assert.AreEqual(configurationItem, edition.ConfigurationItem);
         }
+
     }
 }

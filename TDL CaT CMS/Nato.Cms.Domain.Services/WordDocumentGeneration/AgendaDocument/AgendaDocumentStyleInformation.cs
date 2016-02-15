@@ -11,6 +11,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
         public const string ExistingAgendaItemStyleId = "MeetingActionStyle";
 
+
+
         public const string AgendaStrikeThroughItemStyleId = "AgendaStrikeThroughItemStyle";
 
         public const string ListItemStyleId = "ListItemStyle";
@@ -26,7 +28,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         public const string ActionStrikeThroughItemStyleId = "StrikeThroughActionItemStyle";
 
         public const string IndentedNationStyleId = "IndentedNationStyle";
-
+        
         /// <summary>
         /// The ID for the abstract numbering object for the word document
         /// </summary>
@@ -53,7 +55,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         public const int ReferenceLevelIndex = 2;
 
         public const int ActionItemLevelIndex = 3;
-
+        
         public const string NewAgendaReferenceStyleId = "NewAgendaReferenceStyle";
 
         public const string NewAgendaReferenceStyleLinkId = "NewAgendaReferenceStyleLink";
@@ -62,10 +64,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
         public const string AgendaReferenceStyleLinkId = "AgendaReferenceStyleLink";
 
+
         public const string AgendaReferenceHyperLinkStyleID = "AgendaReferenceHyperLinkStyle";
 
         public const string NewAgendaReferenceHyperLinkStyleID = "NewAgendaReferenceHyperLinkStyle";
 
         public const string NewAgendaItemStyleId = "NewAgendaItemStyle";
+
     }
 }

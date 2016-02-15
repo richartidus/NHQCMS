@@ -5,5 +5,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 {
     public interface IROMReferenceWriter : INatoReportContentWriter<ReportReference>
     {
+         
     }
 }

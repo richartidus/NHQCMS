@@ -10,6 +10,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// </summary>
     public class RecordOfMovementAndRevisionsDataBlockWriter
     {
+
         /// <summary>
         /// Change proposal being processed
         /// </summary>
@@ -68,7 +69,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var section = movementForProposalAtMeeting.Section;
             var revision = GetLatestRevisionAtMeeting(meeting);
 
-            var sectionText = section != null ? section.Name.PadLeft(2, ' ') : string.Empty;
+            var sectionText = section != null ? section.Name.PadLeft(2, ' ') : "";
             m_dataBlock.Add(string.Format("M{0} R{1},{2}", meeting.Number, revision.RevisionNumber, sectionText));
         }
 
@@ -77,9 +78,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="revisionsSubmittedAtMeeting"></param>
         /// <param name="meeting"></param>
-        private void ProcessMeetingWithNewRevisionSubmissions(
-            IEnumerable<Revision> revisionsSubmittedAtMeeting, 
-            Meeting meeting)
+        private void ProcessMeetingWithNewRevisionSubmissions(IEnumerable<Revision> revisionsSubmittedAtMeeting, Meeting meeting)
         {
             foreach (var revision in revisionsSubmittedAtMeeting)
             {
@@ -88,11 +87,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 {
                     var finalMovement = GetFinalMovementForProposalAtMeeting(revision.Meeting);
                     var sectionForRevision = finalMovement.Section;
-                    var sectionText = sectionForRevision != null
-                        ? sectionForRevision.Name.PadLeft(2, ' ')
-                        : string.Empty;
-                    m_dataBlock.Add(
-                        string.Format("M{0} R{1},{2}", meeting.Number, revision.RevisionNumber, sectionText));
+                    var sectionText = sectionForRevision != null ? sectionForRevision.Name.PadLeft(2, ' ') : "";
+                    m_dataBlock.Add(string.Format("M{0} R{1},{2}", meeting.Number, revision.RevisionNumber, sectionText));
                 }
                 else
                 {
@@ -122,9 +118,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns></returns>
         private Movement GetFinalMovementAtMeeting(Meeting meeting)
         {
-            return
-                m_changeProposal.Movements.FirstOrDefault(
-                    movement => movement.Meeting.Equals(meeting) && IsFinalMovementForProposalAtMeeting(movement));
+            return m_changeProposal.Movements.FirstOrDefault(movement => movement.Meeting.Equals(meeting) && IsFinalMovementForProposalAtMeeting(movement));
         }
 
         /// <summary>
@@ -139,6 +133,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             meetingsWithActivity.AddRange(GetMeetingsWhereMovementsWereAgreed());
 
             return meetingsWithActivity.Distinct().OrderBy(m => m.Number);
+
         }
 
         /// <summary>
@@ -174,11 +169,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private bool IsFinalMovementForProposalAtMeeting(Movement movement)
         {
             var finalMovementAtMeeting =
-                m_changeProposal.Movements.Where(
-                    m => m.Meeting.Equals(movement.Meeting) && m.MovedTime >= movement.Meeting.Start)
-                    .OrderByDescending(m => m.Section.MovementOrder)
-                    .ThenByDescending(m => m.MovedTime)
-                    .FirstOrDefault();
+                m_changeProposal.Movements.Where(m => m.Meeting.Equals(movement.Meeting) && m.MovedTime >= movement.Meeting.Start)
+                .OrderByDescending(m => m.Section.MovementOrder)
+                .ThenByDescending(m => m.MovedTime)
+                .FirstOrDefault();
 
             return movement.Equals(finalMovementAtMeeting);
         }
@@ -203,9 +197,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var movement =
                 m_changeProposal.Movements.Where(m => m.Meeting.Equals(meeting) && m.MovedTime >= meeting.Start)
-                    .OrderByDescending(m => m.Section.MovementOrder)
-                    .ThenByDescending(m => m.MovedTime)
-                    .FirstOrDefault();
+                .OrderByDescending(m => m.Section.MovementOrder)
+                .ThenByDescending(m => m.MovedTime)
+                .FirstOrDefault();
 
             return movement;
         }
@@ -224,5 +218,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             return revision.Equals(revisionsSubmittedAtMeeting);
         }
+
     }
 }

@@ -6,7 +6,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     /// <summary>
     /// Maps MCM document to the database
     /// </summary>
-    internal class McmDocumentMap : EntityTypeConfiguration<McmDocument>
+    class McmDocumentMap : EntityTypeConfiguration<McmDocument>
     {
         public McmDocumentMap()
         {

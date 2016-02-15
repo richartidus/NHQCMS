@@ -36,7 +36,7 @@ namespace Nato.Cms.App.Web.Models
         /// Status of the revision
         /// </summary>
         public RevisionStatus Status { get; set; }
-
+    
         /// <summary>
         /// The classification of the document.
         /// </summary>

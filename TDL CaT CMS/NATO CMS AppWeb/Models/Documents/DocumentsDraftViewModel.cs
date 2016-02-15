@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -11,14 +12,6 @@ namespace Nato.Cms.App.Web.Models.Documents
     /// </summary>
     public class DocumentsDraftViewModel
     {
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        public DocumentsDraftViewModel()
-        {
-            Collaborators = new List<CollaboratorViewModel>();
-        }
-
         /// <summary>
         /// ID of the document the draft is within.
         /// </summary>
@@ -76,5 +69,13 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Date the collaboration is set to end
         /// </summary>
         public DateTime CollaborationTargetEndDate { get; set; }
+    
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        public DocumentsDraftViewModel()
+        {
+            Collaborators = new List<CollaboratorViewModel>();
+        }
     }
 }

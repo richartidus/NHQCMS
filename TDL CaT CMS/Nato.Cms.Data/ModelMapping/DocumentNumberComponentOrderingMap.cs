@@ -1,14 +1,14 @@
+using Nato.Cms.Models.Domain;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity.Infrastructure.Annotations;
 using System.Data.Entity.ModelConfiguration;
-using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
     /// <summary>
     /// Contains mapping information between the database and the DocumentNumberComponentOrdering model
     /// </summary>
-    internal class DocumentNumberComponentOrderingMap : EntityTypeConfiguration<DocumentNumberComponentOrdering>
+    class DocumentNumberComponentOrderingMap : EntityTypeConfiguration<DocumentNumberComponentOrdering>
     {
         public DocumentNumberComponentOrderingMap()
         {
@@ -16,9 +16,7 @@ namespace Nato.Cms.Data.ModelMapping
             HasKey(dnco => dnco.Id);
             Property(dnco => dnco.Order)
                 .IsRequired()
-                .HasColumnAnnotation(
-                    "Index", 
-                    new IndexAnnotation(new IndexAttribute("unique_Order") { IsUnique = true })).HasMaxLength(250);
+                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_Order") {IsUnique = true})).HasMaxLength(250);
         }
     }
 }

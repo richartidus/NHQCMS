@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
+using DocumentFormat.OpenXml.Presentation;
 using Nato.Cms.Models.Domain.Interfaces;
 
 namespace Nato.Cms.Models.Domain
@@ -9,28 +10,21 @@ namespace Nato.Cms.Models.Domain
     /// Represents a Section Header (int is the Id passed to the parent class, 
     /// thus we do not need to specify it in this object).
     /// </summary>
-    public class SectionHeader
-        : DataStoreEntityBase, 
-            IAgendaModel
+    public class SectionHeader : DataStoreEntityBase, IAgendaModel
     {
-        /// <summary>
-        /// Member variable for <see cref="Name"/>
-        /// </summary>
-        private string m_Name = string.Empty;
-
         // Constructor used for loading from EF. Cannot be private or lazy loading breaks!
-        protected SectionHeader()
-        {
-        }
+        protected SectionHeader() { }
 
         /// <summary>
         /// Overloaded when we want to update an existing entity in the database.
         /// </summary>
         /// <param name="Id">The Id of the entity that we want to update within the database.</param>
-        public SectionHeader(int Id = default(int))
-            : base(Id)
-        {
-        }
+        public SectionHeader(int Id = default(int)):base(Id) { }
+
+        /// <summary>
+        /// Member variable for <see cref="Name"/>
+        /// </summary>
+        private String m_Name = String.Empty;
 
         [ForeignKey("Meeting")]
         public int MeetingId { get; set; }
@@ -41,32 +35,30 @@ namespace Nato.Cms.Models.Domain
         ///         ArgumentNullException on null values of m_Name.
         ///         ArgumentException on empty string values of m_Name.
         /// </summary>
-        public string Name
+        public String Name
         {
             get
             {
-                return m_Name; // Fetch the private member and return it.
+                return m_Name;             // Fetch the private member and return it.
             }
-
             set
             {
-                if (value == null)
-                {
-                    // Make sure that we are actually being passed a value.
+                if (value == null)         // Make sure that we are actually being passed a value.
                     throw new ArgumentNullException("Section Header Null");
-                }
 
-                if (string.IsNullOrWhiteSpace(value))
-                {
-                    // Check If the string is being accessed without first being set.
+                if (String.IsNullOrWhiteSpace(value)) // Check If the string is being accessed without first being set.
                     throw new ArgumentException("Section Header Blank");
-                }
 
-                value = value.Trim(); // Get rid of the white space from the start and end of the input data.
+                value = value.Trim();      // Get rid of the white space from the start and end of the input data.
 
-                m_Name = value; // If all is good, return the value.
+                m_Name = value;            // If all is good, return the value.
             }
         }
+
+        /// <summary>
+        /// The relative position that the <see cref="Name"/> will appear in the drop down list on the view.
+        /// </summary>
+        public int Position { get; set; }
 
         /// <summary>
         /// A Meeting can have many section headers.
@@ -74,11 +66,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual Meeting Meeting { get; set; }
 
-        public virtual ICollection<AgendaItem> AgendaItems { get; set; }
+        public virtual ICollection<AgendaItem> AgendaItems { get; set; } 
 
-        /// <summary>
-        /// The relative position that the <see cref="Name"/> will appear in the drop down list on the view.
-        /// </summary>
-        public int Position { get; set; }
     }
 }

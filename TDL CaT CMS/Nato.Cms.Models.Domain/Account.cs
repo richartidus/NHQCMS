@@ -1,18 +1,17 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using Nato.Cms.Common;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.Models.Domain
 {
-    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
-    public class ShowOnRequestAccessPageAttribute : Attribute
+    [AttributeUsage(System.AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
+    public class ShowOnRequestAccessPageAttribute : System.Attribute
     {
-        public ShowOnRequestAccessPageAttribute()
-        {
-        }
+        public ShowOnRequestAccessPageAttribute() { }
     }
 
     /// <summary>
@@ -25,42 +24,17 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum AccountStatus
         {
-            [Display(Name = "Awaiting Head of Delegation Approval")]
-            AwaitingApproval = 0, 
-
-            [Display(Name = "Awaiting Manager Activation")]
-            AwaitingActivation = 1, 
-
-            [Display(Name = "Awaiting User Registration")]
-            AwaitingUserCreation = 2, // Used when user needs to create/verify their account via email link
-
-            Activated = 3, 
-
-            Deactivated = 4, 
-
+            [Display(Name="Awaiting Head of Delegation Approval")]
+            AwaitingApproval = 0,
+            [Display(Name="Awaiting Manager Activation")]
+            AwaitingActivation = 1,
+            [Display(Name="Awaiting User Registration")]
+            AwaitingUserCreation = 2, //Used when user needs to create/verify their account via email link
+            Activated = 3,
+            Deactivated = 4,
             [Display(Name = "Awaiting Support Staff Activation")]
-            AwaitingSupportStaffActivation = 6, 
+            AwaitingSupportStaffActivation = 6,
         };
-
-        /// <summary>
-        /// Member variable for <see cref="Activated"/> property.
-        /// </summary>
-        private bool m_activated = false;
-
-        /// <summary>
-        /// Member variable for <see cref="Approved"/> property.
-        /// </summary>
-        private bool m_approved = false;
-
-        /// <summary>
-        /// Member variable for <see cref="RequestReason"/> property.
-        /// </summary>
-        private string m_requestReason = null;
-
-        /// <summary>
-        /// Member variable for <see cref="Role"/> property.
-        /// </summary>
-        private Role m_Role = default(Role);
 
         /// <summary>
         /// Member variable for <see cref="Status"/> property.
@@ -68,20 +42,24 @@ namespace Nato.Cms.Models.Domain
         private AccountStatus m_Status = AccountStatus.Deactivated;
 
         /// <summary>
-        /// Creates a new Account.
+        /// Member variable for <see cref="Role"/> property.
         /// </summary>
-        public Account()
-        {
-        }
+        private Role m_Role = default(Role);
 
         /// <summary>
-        /// Creates a new Account using the passed database id.
+        /// Member variable for <see cref="Approved"/> property.
         /// </summary>
-        /// <param name="id">The database ID for the account.</param>
-        public Account(int id)
-            : base(id)
-        {
-        }
+        private bool m_approved = false;
+
+        /// <summary>
+        /// Member variable for <see cref="Activated"/> property.
+        /// </summary>
+        private bool m_activated = false;
+
+        /// <summary>
+        /// Member variable for <see cref="RequestReason"/> property.
+        /// </summary>
+        private string m_requestReason = null;
 
         /// <summary>
         /// Id of the user the account is for. Used by EF for navigation.
@@ -153,23 +131,35 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string RequestReason
         {
-            get { return m_requestReason; }
+            get
+            {
+                return m_requestReason;
+            }
             set
             {
                 if (!AccountIsRequest() && value != null)
                 {
-                    throw new InvalidStatusException(
-                        "Request reason can only be set on accounts that are pending approval/activation.");
+                    throw new InvalidStatusException("Request reason can only be set on accounts that are pending approval/activation.");
                 }
 
                 if (AccountIsRequest() && string.IsNullOrWhiteSpace(value))
                 {
-                    throw new ArgumentException(
-                        "Request reason cannot be null/whitespace for accounts pending approval/activation.");
+                    throw new ArgumentException("Request reason cannot be null/whitespace for accounts pending approval/activation.");
                 }
 
                 m_requestReason = value.TrimIfNotNull();
             }
+        }
+
+        /// <summary>
+        /// Checks if the account is a request for access.
+        /// </summary>
+        /// <returns>True if the account is non-active and a request, false otherwise.</returns>
+        private bool AccountIsRequest()
+        {
+            return Status == AccountStatus.AwaitingApproval ||
+                   Status == AccountStatus.AwaitingActivation ||
+                   Status == AccountStatus.AwaitingSupportStaffActivation;
         }
 
         /// <summary>
@@ -183,14 +173,14 @@ namespace Nato.Cms.Models.Domain
         public virtual ICollection<AccountPermission> AccountPermissions { get; set; }
 
         /// <summary>
-        /// Checks if the account is a request for access.
+        /// Creates a new Account.
         /// </summary>
-        /// <returns>True if the account is non-active and a request, false otherwise.</returns>
-        private bool AccountIsRequest()
-        {
-            return Status == AccountStatus.AwaitingApproval ||
-                   Status == AccountStatus.AwaitingActivation ||
-                   Status == AccountStatus.AwaitingSupportStaffActivation;
-        }
+        public Account() { }
+
+        /// <summary>
+        /// Creates a new Account using the passed database id.
+        /// </summary>
+        /// <param name="id">The database ID for the account.</param>
+        public Account(int id) : base(id) { }
     }
 }

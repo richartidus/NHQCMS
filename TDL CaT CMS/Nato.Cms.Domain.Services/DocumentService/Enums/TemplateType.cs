@@ -9,13 +9,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Enums
         /// A word document.
         /// </summary>
         [ShowOnNewPartial]
-        Document, 
+        Document,
 
         /// <summary>
         /// A spreadsheet document.
         /// </summary>
         [ShowOnNewPartial]
-        Spreadsheet, 
+        Spreadsheet,
 
         /// <summary>
         /// A presentation document.

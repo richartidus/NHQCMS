@@ -1,8 +1,11 @@
-using System.Collections.Generic;
-using System.Web.Mvc;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Enums;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -61,6 +64,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public bool EditReviewer { get; set; }
 
+
         /// <summary>
         /// The order in the list of review lines
         /// </summary>
@@ -70,6 +74,7 @@ namespace Nato.Cms.App.Web.Models
         /// Boolean value as to whether the increase in order for the line should be allowed
         /// </summary>
         public bool AllowIncreaseOrder { get; set; }
+
 
         /// <summary>
         /// Boolean value as to whether the decrease in order for the line should be allowed

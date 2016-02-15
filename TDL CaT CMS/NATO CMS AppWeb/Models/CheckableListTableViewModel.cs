@@ -29,8 +29,7 @@ namespace Nato.Cms.App.Web.Models
         /// Whether the option is forced to be selected.
         /// Setting this to true also sets the Checked property to true.
         /// </summary>
-        public bool Forced
-        {
+        public bool Forced {
             get { return m_forced; }
             set
             {

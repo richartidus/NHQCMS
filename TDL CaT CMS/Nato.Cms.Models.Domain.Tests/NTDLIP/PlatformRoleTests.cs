@@ -11,9 +11,9 @@ namespace Nato.Cms.Models.Domain.Tests.NTDLIP
         {
             const string name = "test";
 
-            PlatformRole role = new PlatformRole(name, 1);
+            PlatformRole role = new PlatformRole(name,1);
 
-            Assert.AreEqual(name, role.Name);
+            Assert.AreEqual(name,role.Name);
         }
     }
 }

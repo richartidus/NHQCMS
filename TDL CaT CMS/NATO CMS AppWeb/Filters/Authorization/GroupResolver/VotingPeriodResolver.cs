@@ -1,20 +1,22 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
 {
+   
     /// <summary>
     /// Gets the group from a voting period id.
     /// </summary>
-    internal class VotingPeriodResolver : BaseGroupResolver
+    class VotingPeriodResolver : BaseGroupResolver
     {
         /// <summary>
         /// Creates a resolver that gets a group from a report.
         /// </summary>
-        public VotingPeriodResolver(UnitOfWork unitOfWork)
-            : base(unitOfWork)
-        {
-        }
+        public VotingPeriodResolver(UnitOfWork unitOfWork) : base(unitOfWork) { }
 
         /// <summary>
         /// Resolves the group from the passed domain object ID.
@@ -26,5 +28,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
             var votingPeriod = UnitOfWork.GetRepository<VotingPeriod>().Get(sourceObjectId);
             return votingPeriod.Meeting.Group;
         }
+
+
     }
 }

@@ -14,8 +14,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum RankTitle
         {
-            Rank = 0, 
-
+            Rank = 0,
             Title = 1
         }
 
@@ -38,23 +37,6 @@ namespace Nato.Cms.Models.Domain
         /// Member variable for <see cref="RankOrTitle"/> property.
         /// </summary>
         private RankTitle m_RankOrTitle;
-
-        /// <summary>
-        /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
-        /// </summary>
-        public NatoRankTitle()
-        {
-        }
-
-        /// <summary>
-        /// Constructor for NatoRankTitle
-        /// </summary>
-        /// <param name="name">Name of rank or title</param>
-        public NatoRankTitle(string name, int id = default(int))
-            : base(id)
-        {
-            Name = name;
-        }
 
         /// <summary>
         /// The name of the NATO rank or of a Title
@@ -87,8 +69,29 @@ namespace Nato.Cms.Models.Domain
         [DisplayName("Rank / Title")]
         public RankTitle RankOrTitle
         {
-            get { return m_RankOrTitle; }
-            set { m_RankOrTitle = value; }
+            get
+            {
+                return m_RankOrTitle;
+            }
+            set
+            {
+                m_RankOrTitle = value;
+            }
+        }
+
+        /// <summary>
+        /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
+        /// </summary>
+        public NatoRankTitle() { }
+        
+        /// <summary>
+        /// Constructor for NatoRankTitle
+        /// </summary>
+        /// <param name="name">Name of rank or title</param>
+        public NatoRankTitle(string name, int id = default(int))
+            : base(id)
+        {
+            Name = name;
         }
 
         /// <summary>

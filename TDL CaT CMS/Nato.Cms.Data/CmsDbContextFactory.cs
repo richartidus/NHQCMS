@@ -1,11 +1,16 @@
+using System;
+using System.Collections.Generic;
 using System.Data.Entity.Infrastructure;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace Nato.Cms.Data
 {
     /// <summary>
     /// Factory for building the CmsDbcontext Factory
     /// </summary>
-    public class CmsDbContextFactory : IDbContextFactory<CmsDbContext>
+    public class CmsDbContextFactory:IDbContextFactory<CmsDbContext>
     {
         /// <summary>
         /// Standard implementation. Hardwired and only used for building 
@@ -13,7 +18,7 @@ namespace Nato.Cms.Data
         /// <returns></returns>
         public CmsDbContext Create()
         {
-            // TODO: Resolve the hardwiring forced by the migrations
+            //TODO: Resolve the hardwiring forced by the migrations
             return Create("name=CmsContext");
         }
 

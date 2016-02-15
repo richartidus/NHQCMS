@@ -5,10 +5,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// </summary>
     public enum NewExternalImsDocumentType : byte
     {
-        IMSWM = 0, 
-
-        IMSM = 1, 
-
-        MCM = 2, 
+        IMSWM = 0,
+        IMSM = 1,
+        MCM = 2,
     }
 }

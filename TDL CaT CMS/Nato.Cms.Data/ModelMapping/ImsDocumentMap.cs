@@ -3,12 +3,14 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
-    internal class ImsDocumentMap : EntityTypeConfiguration<ImsDocument>
+    class ImsDocumentMap : EntityTypeConfiguration<ImsDocument>
     {
+
         public ImsDocumentMap()
         {
             ToTable("ImsDocument");
             HasKey(cp => cp.Id);
         }
     }
+
 }

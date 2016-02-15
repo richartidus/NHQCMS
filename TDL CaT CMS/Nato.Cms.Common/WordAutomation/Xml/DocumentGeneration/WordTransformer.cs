@@ -8,6 +8,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 
 namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
 {
+
     /// <summary>
     /// Class responsible for producing a Word document through applying an Xlst to an xml file and injecting it into a blank word document
     /// </summary>
@@ -20,11 +21,12 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <param name="xslt_path">The full path of the XSLT to transform with.</param>
         public void Transform(string source_path, string destination_path, string template_path, string xslt_path)
         {
-            // create a file stream and write to it
+            //create a file stream and write to it
             using (FileStream fileStream = new FileStream(destination_path, FileMode.Create))
             {
                 writeTransformationToStream(fileStream, source_path, xslt_path, template_path);
             }
+
         }
 
         /// <summary>
@@ -35,34 +37,23 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <param name="source_path">Path of the source document</param>
         /// <param name="xslt_path">Path of the xlst that will carry out the transformation</param>
         /// <param name="template_path">Path of the template to use</param>
-        public void writeTransformationToStream(
-            Stream stream, 
-            string source_path, 
-            string xslt_path, 
-            string template_path)
+        public void writeTransformationToStream(Stream stream, string source_path, string xslt_path, string template_path)
         {
             XmlDocument xmlDocument = new XmlDocument();
             xmlDocument.Load(source_path);
             writeTransformationToStream(stream, xmlDocument, xslt_path, template_path);
+
         }
 
-        public void writeTransformationToStream(
-            Stream stream, 
-            XDocument document, 
-            string xslt_path, 
-            string template_path)
+        public void writeTransformationToStream(Stream stream, XDocument document, string xslt_path, string template_path)
         {
-            // convert from Xdoc to xmldocument and pass to another overloaded version
+            //convert from Xdoc to xmldocument and pass to another overloaded version
             writeTransformationToStream(stream, document.ToXmlDocument(), xslt_path, template_path);
         }
 
-        public void writeTransformationToStream(
-            Stream stream, 
-            XmlDocument document, 
-            string xslt_path, 
-            string template_path)
+        public void writeTransformationToStream(Stream stream, XmlDocument document, string xslt_path, string template_path)
         {
-            // load the style sheet and continue
+            //load the style sheet and continue
             XPathDocument xmlPathDoc = new XPathDocument(xslt_path);
             XPathNavigator styleSheet = xmlPathDoc.CreateNavigator();
 
@@ -76,28 +67,24 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <param name="document"></param>
         /// <param name="styleSheet"></param>
         /// <param name="template_path"></param>
-        public void writeTransformationToStream(
-            Stream stream, 
-            XmlDocument document, 
-            IXPathNavigable styleSheet, 
-            string template_path)
+        public void writeTransformationToStream(Stream stream, XmlDocument document, IXPathNavigable styleSheet, string template_path)
         {
             Body wordDocumentBody = GenerateWordProcessingDocumentBody(document, styleSheet);
             byte[] sourceBytes = File.ReadAllBytes(template_path);
 
-            // use memory stream to work transformation in memomry
+            //use memory stream to work transformation in memomry
             using (MemoryStream workingMemoryStream = new MemoryStream())
             {
                 workingMemoryStream.Write(sourceBytes, 0, sourceBytes.Length);
 
-                // Load the blank template from the supplied path 
+                //Load the blank template from the supplied path 
                 using (WordprocessingDocument template = WordprocessingDocument.Open(workingMemoryStream, true))
                 {
-                    // set template body to be the same
+                    //set template body to be the same
                     template.MainDocumentPart.Document.Body = wordDocumentBody;
                     template.MainDocumentPart.Document.Save();
 
-                    // write to stream
+                    //write to stream
                     if (stream != null)
                     {
                         workingMemoryStream.WriteTo(stream);
@@ -105,6 +92,8 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
                 }
             }
         }
+
+
 
         /// <summary>
         /// Generares a wordprocessing document body using the supplied parameters
@@ -118,6 +107,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
             XmlDocument xmlDocument = new XmlDocument();
             xmlDocument.Load(xmlDocumentsource);
             return GenerateWordProcessingDocumentBody(xmlDocument, xslt_path);
+
         }
 
         /// <summary>
@@ -132,6 +122,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
             return GenerateWordProcessingDocumentBody(source.ToXmlDocument(), xslt_path);
         }
 
+
         /// <summary>
         /// Produces a WordprocessingDocument object from an XML input as a word processing document.
         /// </summary>
@@ -141,10 +132,10 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <returns>WordprocessingDocument with new content </returns>
         public Body GenerateWordProcessingDocumentBody(XmlDocument source, string xslt_path)
         {
-            // Get the stylesheet
+            //Get the stylesheet
             XPathDocument xmlPathDoc = new XPathDocument(xslt_path);
             XPathNavigator styleSheet = xmlPathDoc.CreateNavigator();
-            return GenerateWordProcessingDocumentBody(source, styleSheet);
+            return this.GenerateWordProcessingDocumentBody(source, styleSheet);
         }
 
         /// <summary>
@@ -155,18 +146,18 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <returns>Word processing document body object that produced from the process</returns>
         public Body GenerateWordProcessingDocumentBody(XmlDocument xmlDocumentSource, IXPathNavigable styleSheet)
         {
-            // word document object to be returned
+            //word document object to be returned
             Body returnWordDocumentBody = default(Body);
 
-            // The writer that will do the writing of the files
+            //The writer that will do the writing of the files
             StringWriter newXML = new StringWriter();
             XmlWriter writer = XmlWriter.Create(newXML);
 
-            // Transformation of the document
+            //Transformation of the document
             XslCompiledTransform transform = new XslCompiledTransform();
             transform.Load(styleSheet, new XsltSettings(true, true), null);
 
-            // Use the writer to transform the documents
+            //Use the writer to transform the documents
             if (writer != null)
             {
                 transform.Transform(xmlDocumentSource, writer);
@@ -181,6 +172,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
             {
                 returnWordDocumentBody = new Body(doc.DocumentElement.InnerXml);
             }
+
 
             return returnWordDocumentBody;
         }

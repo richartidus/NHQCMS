@@ -1,12 +1,14 @@
+using Nato.Cms.Common.Mail;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Nato.Cms.Common.Mail;
+using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using Document = Nato.Cms.Models.Domain.Document;
 
 namespace Nato.Cms.Domain.Services
 {
@@ -16,14 +18,14 @@ namespace Nato.Cms.Domain.Services
     public class NotificationService : INotificationService
     {
         /// <summary>
-        /// Mail handler to use when working with mail messages.
-        /// </summary>
-        private readonly IMailHandler m_mailHandler;
-
-        /// <summary>
         /// Unit of Work to use for database operations.
         /// </summary>
         private readonly UnitOfWork m_unitOfWork;
+
+        /// <summary>
+        /// Mail handler to use when working with mail messages.
+        /// </summary>
+        private readonly IMailHandler m_mailHandler;
 
         /// <summary>
         /// Service to use for generating system URLs.
@@ -44,51 +46,6 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
-        /// Creates a new notification for a single user. Also sends an email if the category is Action.
-        /// </summary>
-        /// <param name="user">The user the notification will appear for.</param>
-        /// <param name="source">Group notification is from</param>
-        /// <param name="category">The category the notification belongs to.</param>
-        /// <param name="message">The content of the notification.</param>
-        /// <param name="controller">The controller the notification is related to. Used in links.</param>
-        /// <param name="action">The action the notification is related to. Used in links.</param>
-        public void SendNotification(
-            User user, 
-            Group source, 
-            Notification.Categories category, 
-            string message, 
-            string controller = null, 
-            string action = null, 
-            int? actionId = null)
-        {
-            var notification = new Notification
-            {
-                Time = DateTime.Now, 
-                User = user, 
-                Message = message, 
-                Action = action, 
-                Controller = controller, 
-                Category = category, 
-                ActionId = actionId
-            };
-
-            m_unitOfWork.GetRepository<Notification>().Save(notification);
-            if (IsRecieveEmailNotificationsOn(user, source))
-            {
-                SendNotificationEmail(notification);
-            }
-        }
-
-        /// <summary>
-        /// Get the object responsible for dealing with sending emails to users within the system
-        /// </summary>
-        /// <returns>Returns a <see cref="IMailHandler"/> for sending emails directly to a user</returns>
-        public IMailHandler GetEmailHandler()
-        {
-            return m_mailHandler;
-        }
-
-        /// <summary>
         /// Sends notifications to relevant users about a check out on a draft revision being discarded.
         /// </summary>
         /// <param name="document">The document where the check out has been discarded.</param>
@@ -100,21 +57,11 @@ namespace Nato.Cms.Domain.Services
             var usersToNotify = GetUsersToNotifyForDraft(draftRevision);
             foreach (var userToNotify in usersToNotify)
             {
-                var notificationMessage =
-                    string.Format(
-                        "The check out on draft document '{0}' has been discarded by {1} {2}.", 
-                        document.Title, 
-                        userDiscardingCheckOut.FirstName, 
-                        userDiscardingCheckOut.LastName);
+                var notificationMessage = string.Format("The check out on draft document '{0}' has been discarded by {1} {2}.",
+                    document.Title, userDiscardingCheckOut.FirstName, userDiscardingCheckOut.LastName);
 
-                SendNotification(
-                    userToNotify, 
-                    document.SubmittedTo(), 
-                    Notification.Categories.Information, 
-                    notificationMessage, 
-                    "Documents", 
-                    "Document", 
-                    document.Id);
+                SendNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
+                    "Documents", "Document", document.Id);
             }
         }
 
@@ -130,20 +77,11 @@ namespace Nato.Cms.Domain.Services
             var usersToNotify = GetUsersToNotifyForDraft(draftRevision);
             foreach (var userToNotify in usersToNotify)
             {
-                var notificationMessage = string.Format(
-                    "Draft document '{0}' has been checked out by {1} {2}.", 
-                    document.Title, 
-                    userCheckingOut.FirstName, 
-                    userCheckingOut.LastName);
+                var notificationMessage = string.Format("Draft document '{0}' has been checked out by {1} {2}.",
+                    document.Title, userCheckingOut.FirstName, userCheckingOut.LastName);
 
-                SendNotification(
-                    userToNotify, 
-                    document.SubmittedTo(), 
-                    Notification.Categories.Information, 
-                    notificationMessage, 
-                    "Documents", 
-                    "Document", 
-                    document.Id);
+                SendNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
+                    "Documents", "Document", document.Id);
             }
         }
 
@@ -159,20 +97,11 @@ namespace Nato.Cms.Domain.Services
             var usersToNotify = GetUsersToNotifyForDraft(draftRevision);
             foreach (var userToNotify in usersToNotify)
             {
-                var notificationMessage = string.Format(
-                    "Draft document '{0}' has been checked in by {1} {2}.", 
-                    document.Title, 
-                    userCheckingIn.FirstName, 
-                    userCheckingIn.LastName);
+                var notificationMessage = string.Format("Draft document '{0}' has been checked in by {1} {2}.",
+                    document.Title, userCheckingIn.FirstName, userCheckingIn.LastName);
 
-                SendNotification(
-                    userToNotify, 
-                    document.SubmittedTo(), 
-                    Notification.Categories.Information, 
-                    notificationMessage, 
-                    "Documents", 
-                    "Document", 
-                    document.Id);
+                SendNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
+                    "Documents", "Document", document.Id);
             }
         }
 
@@ -189,21 +118,11 @@ namespace Nato.Cms.Domain.Services
 
             foreach (var userToNotify in usersToNotify)
             {
-                var notificationMessage =
-                    string.Format(
-                        "{1} {2} has requested that draft document '{0}' should be published.", 
-                        document.Title, 
-                        userRequestingPublish.FirstName, 
-                        userRequestingPublish.LastName);
+                var notificationMessage = string.Format("{1} {2} has requested that draft document '{0}' should be published.",
+                    document.Title, userRequestingPublish.FirstName, userRequestingPublish.LastName);
 
-                SendNotification(
-                    userToNotify, 
-                    document.SubmittedTo(), 
-                    Notification.Categories.Information, 
-                    notificationMessage, 
-                    "Documents", 
-                    "Document", 
-                    document.Id);
+                SendNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
+                    "Documents", "Document", document.Id);
             }
         }
 
@@ -214,26 +133,16 @@ namespace Nato.Cms.Domain.Services
         public void NotifyDraftPublish(Document document)
         {
             var latestRevision = document.GetLatestRevision();
-
+            
             var usersToNotify = GetUsersInGroup(latestRevision);
 
             foreach (var userToNotify in usersToNotify)
             {
-                var notificationMessage = string.Format(
-                    "{0} has published '{1}' ({2}) to the {3} group.", 
-                    document.Originator.Name, 
-                    document.Title, 
-                    document.DocumentNumber, 
-                    latestRevision.Meeting.Group.Name);
+                var notificationMessage = string.Format("{0} has published '{1}' ({2}) to the {3} group.",
+                    document.Originator.Name, document.Title, document.DocumentNumber, latestRevision.Meeting.Group.Name);
 
-                SendNotification(
-                    userToNotify, 
-                    document.SubmittedTo(), 
-                    Notification.Categories.Information, 
-                    notificationMessage, 
-                    "Documents", 
-                    "Document", 
-                    document.Id);
+                SendNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
+                    "Documents", "Document", document.Id);
             }
         }
 
@@ -250,23 +159,11 @@ namespace Nato.Cms.Domain.Services
 
             foreach (var userToNotify in usersToNotify)
             {
-                var notificationMessage =
-                    string.Format(
-                        "{1} {2} has rejected the request to publish the draft document '{0}'. The reason was:" +
-                        Environment.NewLine + "{3}", 
-                        document.Title, 
-                        userRejectingDraft.FirstName, 
-                        userRejectingDraft.LastName, 
-                        reason);
+                var notificationMessage = string.Format("{1} {2} has rejected the request to publish the draft document '{0}'. The reason was:" + Environment.NewLine + "{3}",
+                    document.Title, userRejectingDraft.FirstName, userRejectingDraft.LastName, reason);
 
-                SendNotification(
-                    userToNotify, 
-                    document.SubmittedTo(), 
-                    Notification.Categories.Information, 
-                    notificationMessage, 
-                    "Documents", 
-                    "Document", 
-                    document.Id);
+                SendNotification(userToNotify,document.SubmittedTo(), Notification.Categories.Information, notificationMessage,
+                    "Documents", "Document", document.Id);
             }
         }
 
@@ -279,10 +176,9 @@ namespace Nato.Cms.Domain.Services
         {
             var hodsInGroup = GetHoDsInGroupOfRevision(draftRevision);
 
-            // Filter list down to only users with the same entity as the document's owner.
-            var draftHoDs = hodsInGroup.Where(
-                user =>
-                    user.GetParticipatingEntity().Id == draftRevision.Document.Originator.Id).ToList();
+            //Filter list down to only users with the same entity as the document's owner.
+            var draftHoDs = hodsInGroup.Where(user =>
+                user.GetParticipatingEntity().Id == draftRevision.Document.Originator.Id).ToList();
 
             return draftHoDs;
         }
@@ -307,9 +203,7 @@ namespace Nato.Cms.Domain.Services
             else
             {
                 throw new NotImplementedException(
-                    string.Format(
-                        "Document type {0} does not have notifications implemented.", 
-                        draftRevision.Document.GetType()));
+                    string.Format("Document type {0} does not have notifications implemented.", draftRevision.Document.GetType()));
             }
 
             return notificationUsers;
@@ -322,7 +216,7 @@ namespace Nato.Cms.Domain.Services
         /// <returns>IEnumerable of users to notify.</returns>
         private IEnumerable<User> GetUsersToNotifyForImsDraft(Revision draftRevision)
         {
-            // Filter list down to only users with the same entity as the document's owner.
+            //Filter list down to only users with the same entity as the document's owner.
             var draftUsers = GetDraftCollaborators(draftRevision);
 
             return draftUsers;
@@ -337,12 +231,11 @@ namespace Nato.Cms.Domain.Services
         {
             var usersInGroup = GetUsersInGroup(draftRevision);
 
-            // Filter list down to only users with the same entity as the document's owner.
-            var draftUsers = usersInGroup.Where(
-                user =>
-                    user.GetParticipatingEntity().Id == draftRevision.Document.Originator.Id).ToList();
+            //Filter list down to only users with the same entity as the document's owner.
+            var draftUsers = usersInGroup.Where(user =>
+                user.GetParticipatingEntity().Id == draftRevision.Document.Originator.Id).ToList();
 
-            // Add any draft collaborators on the document.
+            //Add any draft collaborators on the document.
             draftUsers.AddRange(GetDraftCollaborators(draftRevision));
 
             return draftUsers;
@@ -359,8 +252,7 @@ namespace Nato.Cms.Domain.Services
 
             if (draftRevision.ActiveCollaboration != null)
             {
-                collaborators = draftRevision.ActiveCollaboration.Collaborators.Select(
-                    collaborator => collaborator.User);
+                collaborators = draftRevision.ActiveCollaboration.Collaborators.Select(collaborator => collaborator.User);
             }
 
             return collaborators;
@@ -375,12 +267,11 @@ namespace Nato.Cms.Domain.Services
         {
             var associatedGroup = draftRevision.Meeting.Group;
 
-            // Get the users in the group with the correct roles, then ToList so we can use GetParticipatingEntity later.
-            var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(
-                account =>
-                    account.Group.Id == associatedGroup.Id
-                    && account.Status == Account.AccountStatus.Activated
-                    && (account.Role == Role.NatoHeadOfDelegation || account.Role == Role.LimitedHeadOfDelegation))
+            //Get the users in the group with the correct roles, then ToList so we can use GetParticipatingEntity later.
+            var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(account =>
+                account.Group.Id == associatedGroup.Id
+                && account.Status == Account.AccountStatus.Activated
+                && (account.Role == Role.NatoHeadOfDelegation || account.Role == Role.LimitedHeadOfDelegation))
                 .Select(account => account.User).ToList();
 
             return usersInGroup;
@@ -390,14 +281,42 @@ namespace Nato.Cms.Domain.Services
         {
             var associatedGroup = draftRevision.Meeting.Group;
 
-            // Get the users in the group with the correct roles, then ToList so we can use GetParticipatingEntity later.
-            var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(
-                account =>
-                    account.Group.Id == associatedGroup.Id
-                    && account.Status == Account.AccountStatus.Activated)
+            //Get the users in the group with the correct roles, then ToList so we can use GetParticipatingEntity later.
+            var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(account =>
+                account.Group.Id == associatedGroup.Id
+                && account.Status == Account.AccountStatus.Activated)
                 .Select(account => account.User).ToList();
 
             return usersInGroup;
+        }
+
+        /// <summary>
+        /// Creates a new notification for a single user. Also sends an email if the category is Action.
+        /// </summary>
+        /// <param name="user">The user the notification will appear for.</param>
+        /// <param name="source">Group notification is from</param>
+        /// <param name="category">The category the notification belongs to.</param>
+        /// <param name="message">The content of the notification.</param>
+        /// <param name="controller">The controller the notification is related to. Used in links.</param>
+        /// <param name="action">The action the notification is related to. Used in links.</param>
+        public void SendNotification(User user,Group source, Notification.Categories category, string message, string controller = null, string action = null, int? actionId = null)
+        {
+            var notification = new Notification
+            {
+                Time = DateTime.Now,
+                User = user,
+                Message = message,
+                Action = action,
+                Controller = controller,
+                Category = category,
+                ActionId = actionId
+            };
+
+            m_unitOfWork.GetRepository<Notification>().Save(notification);
+            if (IsRecieveEmailNotificationsOn(user, source))
+            {
+                SendNotificationEmail(notification);
+            }
         }
 
         /// <summary>
@@ -424,14 +343,21 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
+        /// Get the object responsible for dealing with sending emails to users within the system
+        /// </summary>
+        /// <returns>Returns a <see cref="IMailHandler"/> for sending emails directly to a user</returns>
+        public IMailHandler GetEmailHandler()
+        {
+            return m_mailHandler;
+        }
+
+        /// <summary>
         /// Sends an email about a notification to the user the notification is for.
         /// </summary>
         /// <param name="notification">The notification to email.</param>
         private void SendNotificationEmail(Notification notification)
         {
-            var email = m_mailHandler.NewMailMessageFromSystem(
-                notification.User.Email, 
-                notification.User.AdditionalEmail);
+            var email = m_mailHandler.NewMailMessageFromSystem(notification.User.Email, notification.User.AdditionalEmail);
             email.Subject = "New CMS Notification";
             email.Body = notification.Message
                          + Environment.NewLine + Environment.NewLine

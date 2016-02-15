@@ -1,14 +1,18 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net;
+using System.Linq.Expressions;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
+
 using Nato.Cms.Models.Domain;
+using System.Net;
+using System.Runtime.CompilerServices;
+
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -18,6 +22,7 @@ namespace Nato.Cms.App.Web.Tests
     [TestClass]
     public class NatoBodyController_Tests
     {
+
         /// <summary>
         /// View model used within tests
         /// </summary>
@@ -27,6 +32,7 @@ namespace Nato.Cms.App.Web.Tests
         /// ACT domain model for use in tests
         /// </summary>
         private NatoBody AlliedCommandTransformationDomainModel { get; set; }
+    
 
         /// <summary>
         /// Contains setup code common to majority of tests
@@ -35,20 +41,18 @@ namespace Nato.Cms.App.Web.Tests
         public void TestSetUp()
         {
             const int alliedCommandTransformationSystemId = 1;
-            const string alliedCommandTransformationSystemName = "Allied Command Transformations";
-            const string alliedCommandTransformationSystemAbbreviation = "ACT";
-
+            const string alliedCommandTransformationSystemName = "Allied Command Transformations",
+                alliedCommandTransformationSystemAbbreviation = "ACT";
+            
             AlliedCommandTransformationViewModel = new NatoBodyViewModel()
             {
-                Id = alliedCommandTransformationSystemId, 
-                Name = alliedCommandTransformationSystemName, 
-                Abbreviation = alliedCommandTransformationSystemAbbreviation, 
+                Id = alliedCommandTransformationSystemId,
+                Name = alliedCommandTransformationSystemName,
+                Abbreviation = alliedCommandTransformationSystemAbbreviation,
             };
 
-            AlliedCommandTransformationDomainModel = new NatoBody(
-                alliedCommandTransformationSystemName
-                , 
-                alliedCommandTransformationSystemId)
+            AlliedCommandTransformationDomainModel = new NatoBody(alliedCommandTransformationSystemName
+                , alliedCommandTransformationSystemId)
             {
                 Abbreviation = alliedCommandTransformationSystemAbbreviation
             };
@@ -60,10 +64,10 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void IndexActionContainsModels_Test()
         {
-            var natoBodies = new[]
+            var natoBodies = new NatoBody[]
             {
-                AlliedCommandTransformationDomainModel, 
-                new NatoBody("Allied Command Operations", 2) { Abbreviation = "ACO" }
+                AlliedCommandTransformationDomainModel,
+                new NatoBody("Allied Command Operations", 2) {Abbreviation = "ACO"}
             };
 
             var repository = new Mock<GenericRepository<NatoBody>>();
@@ -76,6 +80,7 @@ namespace Nato.Cms.App.Web.Tests
             var viewModel = viewResult.Model as IEnumerable<NatoBodyViewModel>;
 
             Assert.AreEqual(2, viewModel.Count());
+
         }
 
         /// <summary>
@@ -84,10 +89,8 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void IndexActionConvertsDomainModel_Test()
         {
-            var natoBodies = new[]
-            {
-                AlliedCommandTransformationDomainModel
-            };
+            var natoBodies = new NatoBody[]
+            {AlliedCommandTransformationDomainModel};
 
             var repository = new Mock<GenericRepository<NatoBody>>();
             repository
@@ -134,6 +137,7 @@ namespace Nato.Cms.App.Web.Tests
             var returnedModel = view.Model as NatoBodyViewModel;
 
             Assert.AreEqual(model, returnedModel);
+
         }
 
         /// <summary>
@@ -154,6 +158,7 @@ namespace Nato.Cms.App.Web.Tests
             var newBody = natoBodies.First();
             Assert.AreEqual(viewModel.Name, newBody.Name);
             Assert.AreEqual(viewModel.Abbreviation, newBody.Abbreviation);
+
         }
 
         /// <summary>
@@ -162,6 +167,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionSuccessRedirectsToIndex_Test()
         {
+
             var repository = new Mock<GenericRepository<NatoBody>>();
             repository.Setup(r => r.Save(It.IsAny<NatoBody>()));
 
@@ -171,6 +177,7 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.IsNotNull(redirectResult);
             Assert.AreEqual(redirectResult.RouteValues["action"], "Index");
+
         }
 
         /// <summary>
@@ -188,6 +195,7 @@ namespace Nato.Cms.App.Web.Tests
             var actionResult = controller.New(AlliedCommandTransformationViewModel) as ViewResult;
 
             Assert.AreEqual(AlliedCommandTransformationViewModel, actionResult.Model);
+
         }
 
         /// <summary>
@@ -202,8 +210,8 @@ namespace Nato.Cms.App.Web.Tests
 
             var natoBodies = new List<NatoBody>
             {
-                new NatoBody(expectedName, expectedId) { Abbreviation = expectedAbbreviation }, 
-                new NatoBody("Allied Command Transformations", 1) { Abbreviation = "ACT" }, 
+                new NatoBody(expectedName, expectedId) {Abbreviation = expectedAbbreviation},
+                new NatoBody("Allied Command Transformations", 1) {Abbreviation = "ACT"},
             };
 
             var repository = new Mock<GenericRepository<NatoBody>>();
@@ -232,7 +240,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var controller = new NatoBodyController(repository.Object);
             var httpStatusErrorResult = controller.Update(2) as HttpStatusCodeResult;
-            Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpStatusErrorResult.StatusCode);
+            Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode) httpStatusErrorResult.StatusCode);
         }
 
         /// <summary>
@@ -248,6 +256,7 @@ namespace Nato.Cms.App.Web.Tests
             var redirectResult = controller.Update(AlliedCommandTransformationViewModel) as RedirectToRouteResult;
 
             Assert.AreEqual("Index", redirectResult.RouteValues["action"]);
+
         }
 
         /// <summary>
@@ -256,6 +265,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateActionValidationFailsReturnsUpdateViewWithModel_Test()
         {
+          
             var controller = new NatoBodyController(null);
             controller.ModelState.AddModelError("Test", "Error");
             var result = controller.Update(AlliedCommandTransformationViewModel) as ViewResult;
@@ -284,12 +294,15 @@ namespace Nato.Cms.App.Web.Tests
             Assert.AreEqual(AlliedCommandTransformationViewModel.Abbreviation, savedDomainModel.Abbreviation);
         }
 
+
         /// <summary>
         /// Ensures that if an exception is throw by the repository that controller handles the problem gracefully
         /// </summary>
         [TestMethod]
         public void UpdateActionRepositoryThrowsExceptionReturnsUpdateViewWithModel_Test()
         {
+          
+
             var repo = new Mock<GenericRepository<NatoBody>>();
             repo.Setup(r => r.Save(It.IsAny<NatoBody>()))
                 .Throws<Exception>();
@@ -305,6 +318,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void HttpGetDeleteActionReturnsDeleteView_Test()
         {
+            
             var repo = new Mock<GenericRepository<NatoBody>>();
             repo.Setup(r => r.Get(AlliedCommandTransformationViewModel.Id))
                 .Returns(AlliedCommandTransformationDomainModel);
@@ -330,9 +344,10 @@ namespace Nato.Cms.App.Web.Tests
 
             var controller = new NatoBodyController(repo.Object);
 
+
             var result = controller.Delete(1) as HttpStatusCodeResult;
 
-            Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)result.StatusCode);
+            Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode) result.StatusCode);
         }
 
         /// <summary>
@@ -350,6 +365,7 @@ namespace Nato.Cms.App.Web.Tests
             var controller = new NatoBodyController(repo.Object);
             var result = controller.Delete(1) as ViewResult;
 
+
             Assert.AreEqual(exceptionErrorMessage, result.ViewBag.ErrorMessage);
         }
 
@@ -362,7 +378,7 @@ namespace Nato.Cms.App.Web.Tests
             var repo = new Mock<GenericRepository<NatoBody>>();
 
             repo.Setup(r => r.Archive(It.IsAny<int>()));
-
+            
             var controller = new NatoBodyController(repo.Object);
             var expectedRedirect = controller.Delete(AlliedCommandTransformationViewModel) as RedirectToRouteResult;
             Assert.AreEqual("Index", expectedRedirect.RouteValues["action"]);
@@ -374,6 +390,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void HttpPostDeleteActionCallsRepository_Test()
         {
+           
             var archivedCalled = false;
 
             var repo = new Mock<GenericRepository<NatoBody>>();
@@ -384,6 +401,7 @@ namespace Nato.Cms.App.Web.Tests
             controller.Delete(AlliedCommandTransformationViewModel);
 
             Assert.IsTrue(archivedCalled);
+
         }
 
         /// <summary>
@@ -394,7 +412,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             const string expectedErrorMessage = "Error Deleting";
             var repo = new Mock<GenericRepository<NatoBody>>();
-            repo.Setup(r => r.Archive(It.IsAny<int>()))
+            repo.Setup((r => r.Archive(It.IsAny<int>())))
                 .Throws(new Exception(expectedErrorMessage));
 
             var controller = new NatoBodyController(repo.Object);
@@ -403,7 +421,7 @@ namespace Nato.Cms.App.Web.Tests
             var returnedErrorMessage =
                 controller.ModelState.Values.FirstOrDefault().Errors.FirstOrDefault().ErrorMessage;
 
-            Assert.AreEqual(returnedErrorMessage, expectedErrorMessage);
+            Assert.AreEqual(returnedErrorMessage,expectedErrorMessage);
         }
 
         /// <summary>
@@ -414,7 +432,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             const string expectedErrorMessage = "Error Deleting";
             var repo = new Mock<GenericRepository<NatoBody>>();
-            repo.Setup(r => r.Archive(It.IsAny<int>()))
+            repo.Setup((r => r.Archive(It.IsAny<int>())))
                 .Throws(new Exception(expectedErrorMessage));
 
             var controller = new NatoBodyController(repo.Object);
@@ -423,5 +441,5 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.AreEqual(AlliedCommandTransformationViewModel, returnedModel);
         }
-    }
+}
 }

@@ -11,9 +11,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Exceptions
         /// Thrown when a revision does not contain a File when one is required.
         /// </summary>
         /// <param name="message">Error message for the exception.</param>
-        public RevisionFileNotFoundException(string message)
-            : base(message)
-        {
-        }
+        public RevisionFileNotFoundException(string message) : base(message) { }
     }
 }

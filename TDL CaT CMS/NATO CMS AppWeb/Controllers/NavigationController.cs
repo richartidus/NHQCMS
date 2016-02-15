@@ -1,8 +1,8 @@
-using System;
-using System.Linq;
-using System.Web.Mvc;
 using System.Web.Security;
 using Nato.Cms.App.Web.Models;
+using System.Linq;
+using System.Web.Mvc;
+using System;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -26,14 +26,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork">Unit of work this controller will use</param>
         /// <param name="membershipService">Membership service to be used</param>
         /// <param name="profileService">Profile service to used</param>
-        public NavigationController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
-            IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService)
-        {
-        }
+        public NavigationController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Returns the navbar
@@ -56,16 +50,10 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var navBarModel = new NavBarModel
                 {
-                    Groups =
-                        groups.Select(group => new NavBarGroupModel { Id = @group.Id, Name = @group.Name })
-                            .OrderBy(x => x.Name), 
-                    UnreadNotifications =
-                        GetRepository<Notification>()
-                            .Get()
-                            .Where(x => x.User.Email.ToLower() == userEmail && x.Read == false)
-                            .OrderByDescending(x => x.Time), 
-                    CurrentUserIsSuperUser = currentUser.SuperUser, 
-                    CurrentUserIsNatoHqStaff = currentUser.CmsUser.IsNatoHqStaff(), 
+                    Groups = groups.Select(group => new NavBarGroupModel { Id = @group.Id, Name = @group.Name }).OrderBy(x => x.Name),
+                    UnreadNotifications = GetRepository<Notification>().Get().Where(x => x.User.Email.ToLower() == userEmail && x.Read == false).OrderByDescending(x => x.Time),
+                    CurrentUserIsSuperUser = currentUser.SuperUser,
+                    CurrentUserIsNatoHqStaff = currentUser.CmsUser.IsNatoHqStaff(),
                     CurrentUserId = currentUser.CmsUser.Id
                 };
 
@@ -104,17 +92,13 @@ namespace Nato.Cms.App.Web.Controllers
         private PartialViewResult BuildSideBarView(int groupId)
         {
             var returnValue = default(PartialViewResult);
-            var group = GetRepository<Group>().Get(groupId);
-            var viewModel = BuildViewModelForGroup(group);
+            var group       = GetRepository<Group>().Get(groupId);
+            var viewModel   = BuildViewModelForGroup(group);
 
             if (group is CapabilityTeam)
-            {
                 returnValue = PartialView("_CapabilityTeamSideBar", viewModel);
-            }
             else
-            {
                 returnValue = PartialView("_NHQC3SSideBar", viewModel);
-            }
 
             return returnValue;
         }
@@ -135,23 +119,21 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (GroupAccountNotFoundException)
             {
-                // User is not in the group (i.e. they are a collaborator). Leave role in group null.
+                //User is not in the group (i.e. they are a collaborator). Leave role in group null.
             }
 
             var viewModel = new SideBarViewModel
             {
-                GroupId = group.Id, 
-                GroupName = group.Name, 
-                GroupLogo = group.GroupLogoLocation, 
-                GroupUserRole = currentUserRoleInGroup, 
-                NtdlipActive = false, 
-                CanCastVotes = CanCurrentUserCanVote(group), 
+                GroupId = group.Id,
+                GroupName = group.Name,
+                GroupLogo = group.GroupLogoLocation,
+                GroupUserRole = currentUserRoleInGroup,
+                NtdlipActive = false,
+                CanCastVotes = CanCurrentUserCanVote(group),
             };
 
             if (group.Id.Equals(3) && viewModel.GroupUserRole != null)
-            {
                 viewModel.NtdlipActive = true;
-            }
 
             return viewModel;
         }
@@ -169,7 +151,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (GroupAccountNotFoundException)
             {
-                // User is not in the group (i.e. they are a collaborator). Leave can vote false.
+                //User is not in the group (i.e. they are a collaborator). Leave can vote false.
             }
 
             return userCanVote;

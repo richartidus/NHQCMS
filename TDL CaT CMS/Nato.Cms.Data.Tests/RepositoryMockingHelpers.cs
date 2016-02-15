@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Text;
+using System.Threading.Tasks;
 using Moq;
 using Nato.Cms.Models.Domain;
 
@@ -26,9 +28,8 @@ namespace Nato.Cms.Data.Tests
             var repository = new Mock<TRepository>();
 
             repository.Setup(repo => repo.Get(false)).Returns(samples);
-            repository.Setup(repo => repo.Get(It.IsAny<Expression<Func<TModel, bool>>>(), false, false))
-                .Returns<Expression<Func<TModel, bool>>, bool, bool>(
-                    (expression, includeArchived, trackChanges) => samples.Where(expression.Compile()));
+            repository.Setup(repo => repo.Get(It.IsAny<Expression<Func<TModel, bool>>>(), false,false))
+                .Returns<Expression<Func<TModel, bool>>, bool,bool>((expression, includeArchived,trackChanges) => samples.Where(expression.Compile()));
 
             foreach (var sample in samples)
             {
@@ -37,5 +38,6 @@ namespace Nato.Cms.Data.Tests
 
             return repository;
         }
+
     }
 }

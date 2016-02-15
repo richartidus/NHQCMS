@@ -24,23 +24,21 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
         private const int HEADER_MAX_WIDTH = 1820;
 
         /// <summary>
-        /// The path to the IMS header logo images on the file system.
-        /// </summary>
-        private readonly string m_imsHeaderLogoPath;
-
-        /// <summary>
         /// Repository to use when accessing IMS Header Logo data.
         /// </summary>
         private readonly GenericRepository<ImsHeaderLogo> m_imsHeaderLogoRepository;
+
+        /// <summary>
+        /// The path to the IMS header logo images on the file system.
+        /// </summary>
+        private readonly string m_imsHeaderLogoPath;
 
         /// <summary>
         /// Creates a new service for working with IMS Header Logos.
         /// </summary>
         /// <param name="imsHeaderLogoRepository">Repository to use when accessing IMS Header Logo data.</param>
         /// <param name="imsHeaderLogoPath">Path to the IMS header logo images on the file system.</param>
-        public ImsHeaderLogoFileSystemService(
-            GenericRepository<ImsHeaderLogo> imsHeaderLogoRepository, 
-            string imsHeaderLogoPath)
+        public ImsHeaderLogoFileSystemService(GenericRepository<ImsHeaderLogo> imsHeaderLogoRepository, string imsHeaderLogoPath)
         {
             m_imsHeaderLogoRepository = imsHeaderLogoRepository;
             m_imsHeaderLogoPath = imsHeaderLogoPath;
@@ -57,6 +55,16 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
         {
             var imageFileLocation = GetLogoImageFilePath(headerLogo.ImageFileName);
             return File.Open(imageFileLocation, FileMode.Open);
+        }
+
+        /// <summary>
+        /// Gets the full path to a logo image.
+        /// </summary>
+        /// <param name="logoImageFileName">The file name of the logo image.</param>
+        /// <returns>The full path for the logo image file name.</returns>
+        private string GetLogoImageFilePath(string logoImageFileName)
+        {
+            return Path.Combine(m_imsHeaderLogoPath, logoImageFileName);
         }
 
         /// <summary>
@@ -108,16 +116,6 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
         {
             m_imsHeaderLogoRepository.Delete(imsHeaderLogo.Id);
             fileSystem.Delete(string.Format("{0}/{1}", m_imsHeaderLogoPath, imsHeaderLogo.ImageFileName));
-        }
-
-        /// <summary>
-        /// Gets the full path to a logo image.
-        /// </summary>
-        /// <param name="logoImageFileName">The file name of the logo image.</param>
-        /// <returns>The full path for the logo image file name.</returns>
-        private string GetLogoImageFilePath(string logoImageFileName)
-        {
-            return Path.Combine(m_imsHeaderLogoPath, logoImageFileName);
         }
 
         /// <summary>
@@ -249,7 +247,6 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
                 targetWidth = maxWidth;
                 targetHeight = originalImage.Height * targetWidth / originalImage.Width;
             }
-
             if (targetHeight > maxHeight)
             {
                 targetHeight = maxHeight;

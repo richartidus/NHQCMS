@@ -10,6 +10,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
     public class Nhqc3sDocumentNumberGenerator
     {
         /// <summary>
+        /// Year document was generated
+        /// </summary>
+        public int Year { get; set; }
+
+        /// <summary>
+        /// Branch the document will be from
+        /// </summary>
+        public Branch Branch { get; set; }
+
+        /// <summary>
         /// Unit of work this class will use to retrieve data
         /// </summary>
         private UnitOfWork m_unitOfWork;
@@ -24,16 +34,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Year document was generated
-        /// </summary>
-        public int Year { get; set; }
-
-        /// <summary>
-        /// Branch the document will be from
-        /// </summary>
-        public Branch Branch { get; set; }
-
-        /// <summary>
         /// Gets document number
         /// </summary>
         /// <returns>Document number</returns>
@@ -41,7 +41,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             const string numberFormat = "NHQC3S({0}){1:D4}-{2}";
 
-            return string.Format(numberFormat, Branch.Name, GetNextSequenceNumber(), Year);
+            return string.Format(numberFormat,Branch.Name, GetNextSequenceNumber(), Year);
         }
 
         /// <summary>
@@ -55,9 +55,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var documentWithHigestSequenceNumber = GetNhqc3sDocumentWithHighestSequenceNumber();
 
             if (documentWithHigestSequenceNumber != null)
-            {
                 nextSequenceNumber = documentWithHigestSequenceNumber.Number + 1;
-            }
 
             return nextSequenceNumber;
         }
@@ -70,9 +68,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var repository = m_unitOfWork.GetRepository<Nhqc3sDocument>();
 
-            var higestDocument = repository.Get(
-                document => document.Year == Year
-                            && document.Branch.Id == Branch.Id)
+            var higestDocument = repository.Get(document => document.Year == Year
+                && document.Branch.Id == Branch.Id)
                 .OrderByDescending(document => document.Number)
                 .FirstOrDefault();
 

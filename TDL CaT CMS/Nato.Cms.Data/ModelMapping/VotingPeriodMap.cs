@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    internal class VotingPeriodMap : EntityTypeConfiguration<VotingPeriod>
+    class VotingPeriodMap : EntityTypeConfiguration<VotingPeriod>
     {
         public VotingPeriodMap()
         {

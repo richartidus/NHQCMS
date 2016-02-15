@@ -17,16 +17,13 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <param name="role">The role to check.</param>
         /// <param name="permission">The permission to check the role has.</param>
         /// <returns>True if permission is assigned to role, false otherwise.</returns>
-        public static bool RolePermissionExists(
-            this GenericRepository<GlobalPermission> globalPermissionRepository, 
-            Role role, 
-            Permission permission)
+        public static bool RolePermissionExists(this GenericRepository<GlobalPermission> globalPermissionRepository,
+            Role role, Permission permission)
         {
             return globalPermissionRepository
-                .Get(
-                    globalPermission =>
-                        globalPermission.Role == role &&
-                        globalPermission.Permission == permission)
+                .Get(globalPermission =>
+                    globalPermission.Role == role &&
+                    globalPermission.Permission == permission)
                 .Any();
         }
     }

@@ -1,3 +1,4 @@
+using Nato.Cms.Models.Domain;
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Models.Domain.Enums;
 
@@ -10,8 +11,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public enum PendingAction
         {
-            Approve, 
-
+            Approve,
             Activate
         }
 

@@ -1,12 +1,12 @@
-using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Models.Domain;
+using System.Data.Entity.ModelConfiguration;
 
 namespace Nato.Cms.Data.ModelMapping
 {
     /// <summary>
     /// Responsible for containing mapping information between Notification entity type and database
     /// </summary>
-    internal class NotificationMap : EntityTypeConfiguration<Notification>
+    class NotificationMap : EntityTypeConfiguration<Notification>
     {
         public NotificationMap()
         {

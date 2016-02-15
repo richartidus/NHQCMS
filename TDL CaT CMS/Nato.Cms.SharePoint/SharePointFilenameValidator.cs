@@ -38,28 +38,9 @@ namespace Nato.Cms.SharePoint
 
             var invalidFilenameEndings = new[]
             {
-                ".files", 
-                "_files", 
-                "-Dateien", 
-                "_fichiers", 
-                "_bestanden", 
-                "_file", 
-                "_archivos", 
-                "-filer", 
-                "_tiedostot", 
-                "_pliki", 
-                "_soubory", 
-                "_elemei", 
-                "_ficheiros", 
-                "_arquivos", 
-                "_dosyalar", 
-                "_datoteke", 
-                "_fitxers", 
-                "_failid", 
-                "_fails", 
-                "_bylos", 
-                "_fajlovi", 
-                "_fitxategiak"
+                ".files", "_files", "-Dateien", "_fichiers", "_bestanden", "_file", "_archivos",
+                "-filer", "_tiedostot", "_pliki", "_soubory", "_elemei", "_ficheiros", "_arquivos",
+                "_dosyalar", "_datoteke", "_fitxers", "_failid", "_fails", "_bylos", "_fajlovi", "_fitxategiak"
             };
 
             foreach (var invalidEnding in invalidFilenameEndings)

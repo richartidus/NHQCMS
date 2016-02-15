@@ -14,15 +14,6 @@ namespace Nato.Cms.SharePoint.ContentTypes.DgwmTypes
             "0x0101002CB337AF6B7D4E628A727A3A36DB9ABD0037514420775B469D96EBAB84E2908AAD";
 
         /// <summary>
-        /// Content type for a file that is a revision of an IMSWM document within SharePoint.
-        /// </summary>
-        /// <param name="sharePointFile">The File within SharePoint that uses the content type.</param>
-        public ImswmDocumentContentType(File sharePointFile)
-            : base(sharePointFile, CONTENT_TYPE_ID)
-        {
-        }
-
-        /// <summary>
         /// The document number of the document.
         /// </summary>
         public string DocumentNumber
@@ -101,5 +92,11 @@ namespace Nato.Cms.SharePoint.ContentTypes.DgwmTypes
         {
             set { ListItemAllFields["CopyTo"] = value; }
         }
+
+        /// <summary>
+        /// Content type for a file that is a revision of an IMSWM document within SharePoint.
+        /// </summary>
+        /// <param name="sharePointFile">The File within SharePoint that uses the content type.</param>
+        public ImswmDocumentContentType(File sharePointFile) : base(sharePointFile, CONTENT_TYPE_ID) { }
     }
 }

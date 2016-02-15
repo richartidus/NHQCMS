@@ -1,3 +1,4 @@
+using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Nato.Cms.Data.Tests
@@ -15,7 +16,7 @@ namespace Nato.Cms.Data.Tests
         public void SpecificationBuilderConstructor_ExpressionSupplied_Test()
         {
             var specificationBuilder = new SpecificationBuilder<int>(i => i <= 10);
-
+            
             var lessThanTenSpecifcation = specificationBuilder.ToSpecification();
             Assert.IsTrue(lessThanTenSpecifcation.IsSatisfiedBy(9));
         }
@@ -28,7 +29,7 @@ namespace Nato.Cms.Data.Tests
         {
             var specificationBuilder = new SpecificationBuilder<string>(s => s.Length == 10);
             specificationBuilder.AddAnd(s => s[0] == 'S');
-
+        
             var stringLengthTenAndBeginsWithS = specificationBuilder.ToSpecification();
 
             var testStringOne = "SteakTasty";
@@ -120,12 +121,14 @@ namespace Nato.Cms.Data.Tests
             var testStringFour = "R";
             var testStringFive = "WigsRNasty";
 
+
             Assert.IsTrue(stringMustBeginWithSOrRAndBeLengthTenTen.IsSatisfiedBy(testStringOne));
             Assert.IsTrue(stringMustBeginWithSOrRAndBeLengthTenTen.IsSatisfiedBy(testStringTwo));
             Assert.IsFalse(stringMustBeginWithSOrRAndBeLengthTenTen.IsSatisfiedBy(testStringThree));
             Assert.IsFalse(stringMustBeginWithSOrRAndBeLengthTenTen.IsSatisfiedBy(testStringFour));
             Assert.IsFalse(stringMustBeginWithSOrRAndBeLengthTenTen.IsSatisfiedBy(testStringFive));
         }
+
 
         /// <summary>
         /// Simple test to ensure And functionality for Specification works
@@ -152,7 +155,7 @@ namespace Nato.Cms.Data.Tests
         public void BuildSpecificationWithAddOrOverload_Test()
         {
             var specificationBuilder = new SpecificationBuilder<string>(s => s.Length == 10);
-            specificationBuilder.AddOr(new Specification<string>(s => s[0] == 'S'));
+            specificationBuilder.AddOr(new Specification<string>(s=> s[0] == 'S'));
 
             var stringLengthTenOrBeginsWithS = specificationBuilder.ToSpecification();
 
@@ -231,5 +234,8 @@ namespace Nato.Cms.Data.Tests
             Assert.IsTrue(stringLengthTenOrBeginsWithS.IsSatisfiedBy(testStringThree));
             Assert.IsFalse(stringLengthTenOrBeginsWithS.IsSatisfiedBy(testStringFour));
         }
+
+
+
     }
 }

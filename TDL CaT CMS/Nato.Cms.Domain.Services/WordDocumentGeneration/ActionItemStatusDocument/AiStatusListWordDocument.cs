@@ -6,20 +6,14 @@ using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItemStatusDocument
 {
-    internal class AiStatusListWordDocument : DocumentWriterBase
+    class AiStatusListWordDocument : DocumentWriterBase
     {
-        private readonly ActionItemDocumentBodyWriter bodyWriter;
-
+        XDocument m_aiReport = default(XDocument);
         private readonly string m_releasability;
 
-        private XDocument m_aiReport = default(XDocument);
+        private readonly ActionItemDocumentBodyWriter bodyWriter;
 
-        public AiStatusListWordDocument(
-            string documentName, 
-            string releasability, 
-            XDocument aiReport, 
-            WordprocessingDocumentFacade wordDocument, 
-            ActionItemDocumentBodyWriter writer)
+        public AiStatusListWordDocument(string documentName, string releasability, XDocument aiReport, WordprocessingDocumentFacade wordDocument, ActionItemDocumentBodyWriter writer)
             : base(documentName, wordDocument)
         {
             m_aiReport = aiReport;
@@ -27,28 +21,18 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItemStatusDocume
             m_releasability = releasability;
         }
 
+
         internal void WriteActionItemReport()
         {
-            // set header and footer
+            //set header and footer
             StandardNatoDocumentFooterCreator footerCreator = new StandardNatoDocumentFooterCreator();
             WordDocumentFacade.AppendFooter(footerCreator.CreateFooter());
             StandardNatoDocumentHeaderCreator headerCreator = new StandardNatoDocumentHeaderCreator();
             WordDocumentFacade.AppendHeader(headerCreator.CreateHeader(m_releasability));
 
-            WordDocumentFacade.AppendStyle(
-                new Style(
-                    new ParagraphProperties()
-                    {
-                        Justification = new Justification() { Val = JustificationValues.Center }
-                    }, 
-                    new RunProperties() { Bold = new Bold() { Val = true }, FontSize = new FontSize() { Val = "48" } })
-                {
-                    StyleId = "header"
-                });
-
-            // Add document information to top of document
-            WordDocumentFacade.AppendParagraph(
-                WordprocessingMLHelper.QuickParagraphCreateWithStyle(DocumentName, "header"));
+            WordDocumentFacade.AppendStyle(new Style(new ParagraphProperties() { Justification = new Justification() { Val = JustificationValues.Center } }, new RunProperties() { Bold = new Bold() { Val = true }, FontSize = new FontSize() { Val = "48" } }) { StyleId = "header" });
+            //Add document information to top of document
+            this.WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(this.DocumentName, "header"));
 
             bodyWriter.WriteDocumentBody(m_aiReport, WordDocumentFacade);
         }

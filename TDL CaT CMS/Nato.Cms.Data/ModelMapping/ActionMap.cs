@@ -1,10 +1,10 @@
-using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Domain.Repositories.Constants;
 using Nato.Cms.Models.Domain;
+using System.Data.Entity.ModelConfiguration;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    internal class ActionMap : EntityTypeConfiguration<AgendaAction>
+    class ActionMap : EntityTypeConfiguration<AgendaAction>
     {
         public ActionMap()
         {

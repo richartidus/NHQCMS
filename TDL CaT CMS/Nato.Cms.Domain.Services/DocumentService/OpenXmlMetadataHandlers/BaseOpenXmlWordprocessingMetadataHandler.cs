@@ -21,6 +21,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
             "http://schemas.microsoft.com/office/2006/metadata/properties";
 
         /// <summary>
+        /// The OpenXML document containing the metadata to update.
+        /// </summary>
+        public WordprocessingDocument WordprocessingDocument { get; private set; }
+
+        /// <summary>
         /// The XmlPart of the document containing the server properties.
         /// </summary>
         private readonly CustomXmlPart m_serverPropertiesPart;
@@ -33,26 +38,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         private Stream m_documentStream;
 
         private File m_sharePointFile;
-
-        /// <summary>
-        /// Creates a new handler to work with properties within an OpenXML word processing document.
-        /// </summary>
-        /// <param name="wordprocessingDocument">The document containing the properties to work with.</param>
-        public BaseOpenXmlWordprocessingMetadataHandler(Stream stream, File file)
-        {
-            m_documentStream = stream;
-            m_sharePointFile = file;
-            WordprocessingDocument = WordprocessingDocument.Open(stream, true);
-            m_serverPropertiesPart = WordprocessingDocument.MainDocumentPart.CustomXmlParts
-                .GetCustomXmlPartByNamespace(OFFICE_SERVER_PROPERTIES_XML_NAMESPACE);
-
-            ServerProperties = new XDocumentElementDictionary(XDocument.Load(m_serverPropertiesPart.GetStream()));
-        }
-
-        /// <summary>
-        /// The OpenXML document containing the metadata to update.
-        /// </summary>
-        public WordprocessingDocument WordprocessingDocument { get; private set; }
 
         /// <summary>
         /// The title of the documents.
@@ -92,6 +77,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         {
             get { return DateTime.Parse(ServerProperties["DocumentDate"]); }
             set { ServerProperties["DocumentDate"] = value.ToString("s") + "Z"; }
+        }
+
+        /// <summary>
+        /// Creates a new handler to work with properties within an OpenXML word processing document.
+        /// </summary>
+        /// <param name="wordprocessingDocument">The document containing the properties to work with.</param>
+        public BaseOpenXmlWordprocessingMetadataHandler(Stream stream, File file)
+        {
+            m_documentStream = stream;
+            m_sharePointFile = file;
+            WordprocessingDocument = WordprocessingDocument.Open(stream, true);
+            m_serverPropertiesPart = WordprocessingDocument.MainDocumentPart.CustomXmlParts
+                .GetCustomXmlPartByNamespace(OFFICE_SERVER_PROPERTIES_XML_NAMESPACE);
+
+            ServerProperties = new XDocumentElementDictionary(XDocument.Load(m_serverPropertiesPart.GetStream()));
         }
 
         /// <summary>

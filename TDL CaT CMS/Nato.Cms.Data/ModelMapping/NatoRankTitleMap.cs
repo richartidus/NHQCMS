@@ -8,18 +8,16 @@ namespace Nato.Cms.Data.ModelMapping
     /// <summary>
     /// Contains mapping information between the database and the NatoRankTitle model
     /// </summary>
-    internal class NatoRankTitleMap : EntityTypeConfiguration<NatoRankTitle>
+    class NatoRankTitleMap : EntityTypeConfiguration<NatoRankTitle>
     {
         public NatoRankTitleMap()
         {
-            ToTable("NatoRankTitle");
-            HasKey(natoRankTitle => natoRankTitle.Id);
+            this.ToTable("NatoRankTitle");
+            this.HasKey(natoRankTitle => natoRankTitle.Id);
 
-            Property(natoRankTitle => natoRankTitle.Name)
+            this.Property(natoRankTitle => natoRankTitle.Name)
                 .IsRequired()
-                .HasColumnAnnotation(
-                    "Index", 
-                    new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }))
+                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }))
                 .HasMaxLength(NatoRankTitle.NAME_MAX_LENGTH);
         }
     }

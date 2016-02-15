@@ -84,6 +84,7 @@ namespace Nato.Cms.Domain.Services.Tests
             SetupMeetingSixteen();
             SetupSectionB();
             SetupSectionC();
+
         }
 
         /// <summary>
@@ -199,18 +200,12 @@ namespace Nato.Cms.Domain.Services.Tests
         {
             var expectedResults = new[]
             {
-                "M12 R0,", 
-                "M12 R1,", 
+                "M12 R0,",
+                "M12 R1,",
             };
 
-            var revisionZeroPublishedToB = new Movement(ChangeProposal, B, MeetingTwelve)
-            {
-                MovedTime = MeetingTwelve.Start.Subtract(new TimeSpan(4, 0, 0, 0))
-            };
-            var revisionOnePublishedToB = new Movement(ChangeProposal, B, MeetingTwelve)
-            {
-                MovedTime = MeetingTwelve.Start.Subtract(new TimeSpan(2, 0, 0, 0))
-            };
+            var revisionZeroPublishedToB = new Movement(ChangeProposal, B, MeetingTwelve) { MovedTime = MeetingTwelve.Start.Subtract(new TimeSpan(4, 0, 0, 0)) };
+            var revisionOnePublishedToB = new Movement(ChangeProposal, B, MeetingTwelve) { MovedTime = MeetingTwelve.Start.Subtract(new TimeSpan(2, 0, 0, 0)) };
             ChangeProposal.Movements.Add(revisionZeroPublishedToB);
             ChangeProposal.Movements.Add(revisionOnePublishedToB);
 
@@ -224,13 +219,12 @@ namespace Nato.Cms.Domain.Services.Tests
         /// Change proposal with a revision 0 prints correctly
         /// </summary>
         [TestMethod]
-        public void
-            WriteDataBlock_ChangeProposalWithRevisionOneRaisingRevisionTwoAtMeetingThirteen_CorrectDataBlockReturned()
+        public void WriteDataBlock_ChangeProposalWithRevisionOneRaisingRevisionTwoAtMeetingThirteen_CorrectDataBlockReturned()
         {
             var expectedResults = new[]
             {
-                "M12 R0,", 
-                "M12 R1, B", 
+                "M12 R0,",
+                "M12 R1, B",
                 "M13 R2,"
             };
 
@@ -248,13 +242,12 @@ namespace Nato.Cms.Domain.Services.Tests
         /// Change proposal with a revision 0 prints correctly
         /// </summary>
         [TestMethod]
-        public void
-            WriteDataBlock_ChangeProposalWithRevisionOneRaisedAtNextMeetingToRevisionZero_CorrectDataBlockReturned()
+        public void WriteDataBlock_ChangeProposalWithRevisionOneRaisedAtNextMeetingToRevisionZero_CorrectDataBlockReturned()
         {
             var expectedResults = new[]
             {
-                "M12 R0, B", 
-                "M13 R1,", 
+                "M12 R0, B",
+                "M13 R1,",
             };
 
             var movedToB = new Movement(ChangeProposal, B, MeetingTwelve) { MovedTime = MeetingTwelve.Start.AddDays(1) };
@@ -274,10 +267,10 @@ namespace Nato.Cms.Domain.Services.Tests
         {
             var expectedResults = new[]
             {
-                "M12 R0, B", 
-                "M13 R1, B", 
-                "M14 R1, B", 
-                "M15 R1, C", 
+                "M12 R0, B",
+                "M13 R1, B",
+                "M14 R1, B",
+                "M15 R1, C",
                 "M16 R2,"
             };
 
@@ -308,6 +301,7 @@ namespace Nato.Cms.Domain.Services.Tests
             AssertDatablockSameAsExpected(expectedResults);
         }
 
+
         /// <summary>
         /// Asserts that the data block produced for the Change proposal matches the expected results
         /// </summary>
@@ -319,5 +313,6 @@ namespace Nato.Cms.Domain.Services.Tests
 
             Assert.IsTrue(expectedResults.SequenceEqual(result));
         }
+
     }
 }

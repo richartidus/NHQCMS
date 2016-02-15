@@ -1,5 +1,9 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain.Exceptions
 {
@@ -13,20 +17,17 @@ namespace Nato.Cms.Models.Domain.Exceptions
         {
         }
 
-        public InvalidStatusException(string message)
-            : base(message)
+        public InvalidStatusException(string message) : base(message)
         {
         }
 
-        public InvalidStatusException(string message, Exception inner)
-            : base(message, inner)
+        public InvalidStatusException(string message, Exception inner) : base(message, inner)
         {
         }
 
         protected InvalidStatusException(
-            SerializationInfo info, 
-            StreamingContext context)
-            : base(info, context)
+            SerializationInfo info,
+            StreamingContext context) : base(info, context)
         {
         }
     }

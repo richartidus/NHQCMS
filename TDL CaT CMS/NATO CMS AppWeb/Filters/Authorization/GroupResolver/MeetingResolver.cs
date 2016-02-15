@@ -6,15 +6,12 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
     /// <summary>
     /// Gets the group from a meeting.
     /// </summary>
-    internal class MeetingResolver : BaseGroupResolver
+    class MeetingResolver : BaseGroupResolver
     {
         /// <summary>
         /// Creates a resolver that gets a group from a meeting.
         /// </summary>
-        public MeetingResolver(UnitOfWork unitOfWork)
-            : base(unitOfWork)
-        {
-        }
+        public MeetingResolver(UnitOfWork unitOfWork) : base(unitOfWork) { }
 
         /// <summary>
         /// Resolves the group from the passed domain object ID.

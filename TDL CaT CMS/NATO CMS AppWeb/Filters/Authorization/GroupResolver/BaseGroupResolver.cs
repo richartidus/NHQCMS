@@ -6,7 +6,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
     /// <summary>
     /// Base class that group resolvers need to inherit from.
     /// </summary>
-    internal abstract class BaseGroupResolver : IGroupResolver
+    abstract class BaseGroupResolver : IGroupResolver
     {
         /// <summary>
         /// Unit of Work to use for database access.

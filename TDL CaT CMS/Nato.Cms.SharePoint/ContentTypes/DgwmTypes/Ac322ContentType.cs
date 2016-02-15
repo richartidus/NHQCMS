@@ -14,15 +14,6 @@ namespace Nato.Cms.SharePoint.ContentTypes.DgwmTypes
             "0x0101002CB337AF6B7D4E628A727A3A36DB9ABD00809CAAD1C4E947A88A59371081FE1876";
 
         /// <summary>
-        /// Content type for a file that is a revision of an AC/322 document within SharePoint.
-        /// </summary>
-        /// <param name="sharePointFile">The File within SharePoint that uses the content type.</param>
-        public Ac322ContentType(File sharePointFile)
-            : base(sharePointFile, CONTENT_TYPE_ID)
-        {
-        }
-
-        /// <summary>
         /// The document number(s) of the document.
         /// </summary>
         public string DocumentNumbers
@@ -85,5 +76,11 @@ namespace Nato.Cms.SharePoint.ContentTypes.DgwmTypes
         {
             set { ListItemAllFields["Ac322DocumentType"] = value; }
         }
+
+        /// <summary>
+        /// Content type for a file that is a revision of an AC/322 document within SharePoint.
+        /// </summary>
+        /// <param name="sharePointFile">The File within SharePoint that uses the content type.</param>
+        public Ac322ContentType(File sharePointFile) : base(sharePointFile, CONTENT_TYPE_ID) { }
     }
 }

@@ -1,18 +1,19 @@
-using System.Collections.Generic;
-using System.Linq;
-using System.Web.Mvc;
 using Nato.Cms.Data;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Helpers
 {
     public class ReleasabilityHelper
     {
-        private GenericRepository<Releasability> m_releasabilityRepository;
-
         private SystemUser m_user;
+        private GenericRepository<Releasability> m_releasabilityRepository;
 
         public ReleasabilityHelper(SystemUser user, GenericRepository<Releasability> releasabilityRepository)
         {
@@ -36,10 +37,10 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="releasabilities">Releasabilities</param>
         /// <returns></returns>
         private SelectList BuildSelectListFromReleasabilities(IEnumerable<Releasability> releasabilities)
-        {
-            return new SelectList(releasabilities.OrderBy(r => r.DisplayName), "Id", "DisplayName");
+        {         
+            return new SelectList(releasabilities.OrderBy(r=>r.DisplayName), "Id", "DisplayName");
         }
-
+        
         /// <summary>
         /// Generate select list of releasabilities for the given document
         /// </summary>
@@ -49,7 +50,7 @@ namespace Nato.Cms.App.Web.Helpers
         {
             var releasabilitiesList = GetReleasabilitiesChoicesForCurrentUser().ToList();
 
-            if (document.Releasability.OriginatorsChoice)
+            if(document.Releasability.OriginatorsChoice)
             {
                 releasabilitiesList.Add(document.Releasability);
             }
@@ -64,10 +65,9 @@ namespace Nato.Cms.App.Web.Helpers
         private IEnumerable<Releasability> GetReleasabilitiesChoicesForCurrentUser()
         {
             var choices = m_releasabilityRepository.GetDisplayableReleasabilities()
-                .Where(
-                    releasability =>
-                        m_user.Nationality.IsInReleasability(releasability) ||
-                        releasability.Id == m_releasabilityRepository.GetOriginatorsChoice().Id);
+                .Where(releasability =>
+                    m_user.Nationality.IsInReleasability(releasability) ||
+                    releasability.Id == m_releasabilityRepository.GetOriginatorsChoice().Id);
 
             return choices;
         }

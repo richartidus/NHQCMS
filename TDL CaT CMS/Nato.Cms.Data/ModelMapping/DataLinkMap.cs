@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    internal class DataLinkMap : EntityTypeConfiguration<DataLink>
+    class DataLinkMap:EntityTypeConfiguration<DataLink>
     {
         public DataLinkMap()
         {

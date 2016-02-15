@@ -1,4 +1,7 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
@@ -12,6 +15,12 @@ namespace Nato.Cms.App.Web.Filters.Authorization
 {
     public class RequireUserIsCurrentUserFromAccount : AuthorizeAttribute
     {
+
+        /// <summary>
+        /// The name of the property containing the database ID of the user the user needs to be.
+        /// </summary>
+        public string UserIdProperty { get; set; }
+
         /// <summary>
         /// Constructor which prepares the attribute.
         /// </summary>
@@ -21,11 +30,6 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             UserIdProperty = userIdProperty;
         }
 
-        /// <summary>
-        /// The name of the property containing the database ID of the user the user needs to be.
-        /// </summary>
-        public string UserIdProperty { get; set; }
-
         public override void OnAuthorization(AuthorizationContext filterContext)
         {
             var accountId =
@@ -33,24 +37,26 @@ namespace Nato.Cms.App.Web.Filters.Authorization
 
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
 
+
             var accountRepository = kernel.Get<UnitOfWork>().GetRepository<Account>();
             var account = accountRepository.Get(accountId);
 
             var currentUser = SystemUser.GetCurrentUser(
-                kernel.Get<IMembershipService>(), 
-                kernel.Get<IProfileService>(), 
-                kernel.Get<UnitOfWork>());
+                kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<UnitOfWork>());
 
             if (currentUser.CmsUser.Id != account.User.Id)
             {
                 var errorAlert = new ErrorAlertView
                 {
-                    Title = "Access Denied", 
+                    Title = "Access Denied",
                     Message = "You do not have permission to view this page."
                 };
 
                 filterContext.Result = errorAlert.ErrorJsonResult;
             }
         }
+
+
+
     }
 }

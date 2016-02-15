@@ -1,21 +1,21 @@
-using System;
-using System.Collections.Generic;
-using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Data;
+using Nato.Cms.Models.Domain;
+using System;
+using System.Web.Mvc;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Data;
-using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using System.Collections.Generic;
+using Nato.Cms.Data.Tests;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -52,10 +52,11 @@ namespace Nato.Cms.App.Web.Tests
             var mockUserRepo = UnitOfWorkMocker.MockUserSetup();
             var mockTransaction = new Mock<ITransaction>();
             mockUserRepo.Setup(repo => repo.BeginTransaction()).Returns(mockTransaction.Object);
-
+            
             mockUserRepo.Setup(userRepo => userRepo.Save(It.IsAny<User>())).Throws(new Exception());
-
+            
             mockUnitOfWork.RegisterMockRepository(mockUserRepo.Object);
+
 
             try
             {
@@ -109,22 +110,22 @@ namespace Nato.Cms.App.Web.Tests
         {
             var model = new AccessRequestViewModel
             {
-                Status = User.Statuses.Industry, 
-                TitleId = 1, 
-                LastName = "Newman", 
-                FirstName = "Ben", 
-                NationId = 1, 
-                Organisation = "borwell Ltd.", 
-                GroupId = 1, 
-                UserType = Role.NatoUser, 
-                Position = "Software Engineer", 
-                Email = "Ben.Newman@borwell.com", 
-                Phone = "441684377980", 
-                AddressLine1 = "Unit 32", 
-                AddressLine2 = "Malvern Hills Science Park", 
-                AddressLine3 = "Geraldine Road", 
-                City = "Malvern", 
-                ZipCode = "WR14 3SZ", 
+                Status = User.Statuses.Industry,
+                TitleId = 1,
+                LastName = "Newman",
+                FirstName = "Ben",
+                NationId = 1,
+                Organisation = "borwell Ltd.",
+                GroupId = 1,
+                UserType = Role.NatoUser,
+                Position = "Software Engineer",
+                Email = "Ben.Newman@borwell.com",
+                Phone = "441684377980",
+                AddressLine1 = "Unit 32",
+                AddressLine2 = "Malvern Hills Science Park",
+                AddressLine3 = "Geraldine Road",
+                City = "Malvern",
+                ZipCode = "WR14 3SZ",
                 CountryId = 1
             };
 
@@ -146,17 +147,11 @@ namespace Nato.Cms.App.Web.Tests
             var mockMailHandler = new Mock<IMailHandler>();
             var mockLogger = new Mock<ILogger>();
 
-            var controller = new RequestAccessController(
-                mockLogger.Object, 
-                mockUnitOfWork.Object, 
-                MockObject.Get<IMembershipService>(), 
-                MockObject.Get<IProfileService>(), 
-                mockUrlService.Object, 
-                mockMailHandler.Object);
+            var controller = new RequestAccessController(mockLogger.Object, mockUnitOfWork.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>(), mockUrlService.Object, mockMailHandler.Object);
 
             return controller;
         }
-
+        
         /// <summary>
         /// Gets a repository with mocked communities.
         /// </summary>

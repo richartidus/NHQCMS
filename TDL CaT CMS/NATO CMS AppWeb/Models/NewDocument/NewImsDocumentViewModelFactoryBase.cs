@@ -12,13 +12,17 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     /// <summary>
     /// Abstract factory that factories building a view for creating new Ims Documents can inherit from
     /// </summary>
-    public class NewImsDocumentViewModelFactoryBase<T> : NewDocumentViewModelFactoryBase<T>
-        where T : NewImsDocumentViewModel, new()
+    public class NewImsDocumentViewModelFactoryBase<T> : NewDocumentViewModelFactoryBase<T> where T : NewImsDocumentViewModel, new()
     {
         /// <summary>
         /// Ims document view model that is currently being built
         /// </summary>
         private T m_viewModelBeingBuilt;
+
+        /// <summary>
+        /// Group that is the source of the document
+        /// </summary>
+        public Group SourceGroup { get; set; }
 
         /// <summary>
         /// Factory that builds a new Ims document view model
@@ -29,11 +33,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             : base(unitOfWork, currentUser)
         {
         }
-
-        /// <summary>
-        /// Group that is the source of the document
-        /// </summary>
-        public Group SourceGroup { get; set; }
 
         /// <summary>
         /// Builds a new document view model
@@ -74,7 +73,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void PopulateTemplateTypes()
         {
             m_viewModelBeingBuilt.TemplateTypes =
-                WebEnumHelper.GetSelectListWithOnlyAttributes<TemplateType>(typeof(ShowOnNewPartialAttribute));
+                WebEnumHelper.GetSelectListWithOnlyAttributes<TemplateType>(typeof (ShowOnNewPartialAttribute));
         }
 
         /// <summary>
@@ -83,19 +82,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void PopulateAvailableActionOfficers()
         {
             var actionOfficers = GetRepository<User>().Get(user => user.AssociatedBody is SupportStaff)
-                .Select(
-                    user =>
-                        new
-                        {
-                            Id = user.Id, 
-                            DisplayName =
-                                string.Format(
-                                    "{0} {1} {2}, {3}", 
-                                    user.NatoRankTitle.Name, 
-                                    user.FirstName, 
-                                    user.LastName, 
-                                    user.Nationality.Abbreviation)
-                        });
+                .Select(user => new { Id = user.Id, DisplayName = string.Format("{0} {1} {2}, {3}", user.NatoRankTitle.Name, user.FirstName, user.LastName, user.Nationality.Abbreviation) });
 
             m_viewModelBeingBuilt.ActionOfficers = new SelectList(actionOfficers, "Id", "DisplayName");
         }
@@ -106,8 +93,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void PopulateValidYears()
         {
             var currentYear = DateTime.UtcNow.Year;
-            var validYears = new[] { currentYear, currentYear - 1, currentYear - 2 };
+            var validYears = new int[3] { currentYear, currentYear - 1, currentYear - 2 };
             m_viewModelBeingBuilt.ValidYears = new SelectList(validYears, currentYear);
         }
+
     }
 }

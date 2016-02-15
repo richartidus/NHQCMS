@@ -61,10 +61,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 m_logger.Warn(exception.Message);
 
-                // Could not update metadata using standard factory, use SharePointMetadataMapper instead.
-                var sharepointMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(
-                    revision, 
-                    sharePointFile);
+                //Could not update metadata using standard factory, use SharePointMetadataMapper instead.
+                var sharepointMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(revision, sharePointFile);
                 sharepointMapper.Sync();
             }
 
@@ -80,7 +78,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="fileType">The type of file that the revision is.</param>
         public SharePointFile SaveDraft(Revision revision, Stream stream, FileType fileType)
         {
-            // Need to take Stream to a type of stream that can be edited so OpenXML can be changed.
+            //Need to take Stream to a type of stream that can be edited so OpenXML can be changed.
             var editableStream = new MemoryStream((int)stream.Length);
 
             stream.CopyTo(editableStream);
@@ -118,10 +116,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 m_logger.Warn(exception.Message);
 
-                // Could not update metadata using standard factory, use SharePointMetadataMapper instead.
-                var sharepointMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(
-                    revision, 
-                    sharePointFile);
+                //Could not update metadata using standard factory, use SharePointMetadataMapper instead.
+                var sharepointMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(revision, sharePointFile);
                 sharepointMapper.Sync();
             }
 
@@ -202,9 +198,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.Load(containerWebs);
             m_context.ExecuteQuery();
 
-            var containerWeb = containerWebs.First(
-                web =>
-                    web.Title == GetOwnerTypeContainerSiteTitle(revision.Document.Originator.GetType()));
+            var containerWeb = containerWebs.First(web =>
+                web.Title == GetOwnerTypeContainerSiteTitle(revision.Document.Originator.GetType()));
 
             m_context.Load(containerWeb, web => web.Webs);
             m_context.ExecuteQuery();
@@ -249,9 +244,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var listCreationInformation = new ListCreationInformation
             {
-                Title = draftsListTitle, 
-                Url = listUrl, 
-                TemplateFeatureId = Guid.Parse(DOCUMENT_REVISION_LIST_FEATURE_ID), 
+                Title = draftsListTitle,
+                Url = listUrl,
+                TemplateFeatureId = Guid.Parse(DOCUMENT_REVISION_LIST_FEATURE_ID),
                 TemplateType = DOCUMENT_REVISION_LIST_TEMPLATE_TYPE
             };
 
@@ -272,12 +267,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 return "Nations";
             }
-
             if (ownerType == typeof(SupportStaff) || ownerType.BaseType == typeof(SupportStaff))
             {
                 return "Support Staffs";
             }
-
             if (ownerType == typeof(NatoBody) || ownerType.BaseType == typeof(NatoBody))
             {
                 return "NATO Bodies";

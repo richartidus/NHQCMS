@@ -8,6 +8,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
     public class AccessRequestValidationResult
     {
         /// <summary>
+        /// Member variable for <see cref="IsValid"/>.
+        /// </summary>
+        private bool m_isValid;
+
+        /// <summary>
         /// Member variable for <see cref="GlobalErrors"/>.
         /// </summary>
         private List<string> m_globalErrors;
@@ -18,9 +23,19 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         private Dictionary<string, string> m_invalidFields;
 
         /// <summary>
-        /// Member variable for <see cref="IsValid"/>.
+        /// Whether the result of the validation is valid or invalid.
         /// </summary>
-        private bool m_isValid;
+        public bool IsValid { get { return m_isValid; } }
+
+        /// <summary>
+        /// Errors that apply to all fields.
+        /// </summary>
+        public List<string> GlobalErrors { get { return m_globalErrors; } }
+
+        /// <summary>
+        /// Errors that apply to a particular field.
+        /// </summary>
+        public Dictionary<string, string> InvalidFields { get { return m_invalidFields; } }
 
         /// <summary>
         /// Creates a new request validation result. Object is created assuming the result was valid.
@@ -30,30 +45,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             m_isValid = true;
             m_globalErrors = new List<string>();
             m_invalidFields = new Dictionary<string, string>();
-        }
-
-        /// <summary>
-        /// Whether the result of the validation is valid or invalid.
-        /// </summary>
-        public bool IsValid
-        {
-            get { return m_isValid; }
-        }
-
-        /// <summary>
-        /// Errors that apply to all fields.
-        /// </summary>
-        public List<string> GlobalErrors
-        {
-            get { return m_globalErrors; }
-        }
-
-        /// <summary>
-        /// Errors that apply to a particular field.
-        /// </summary>
-        public Dictionary<string, string> InvalidFields
-        {
-            get { return m_invalidFields; }
         }
 
         /// <summary>

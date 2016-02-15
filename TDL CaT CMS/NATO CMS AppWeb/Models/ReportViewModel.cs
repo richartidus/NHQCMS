@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>

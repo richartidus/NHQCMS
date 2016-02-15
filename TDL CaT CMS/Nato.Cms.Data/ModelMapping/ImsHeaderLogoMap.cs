@@ -5,7 +5,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
-    internal class ImsHeaderLogoMap : EntityTypeConfiguration<ImsHeaderLogo>
+    class ImsHeaderLogoMap : EntityTypeConfiguration<ImsHeaderLogo>
     {
         /// <summary>
         /// Creates a map for EF between the SQL database and the ImsHeaderLogo domain model.
@@ -18,29 +18,19 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
 
             Property(imsHeaderLogo => imsHeaderLogo.ImsDocumentTypeId)
                 .IsRequired()
-
-                // Creates a unique index across ImsDocumentType and DisplayName.
-                .HasColumnAnnotation(
-                    "Index", 
-                    new IndexAnnotation(
-                        new IndexAttribute("ix_displayname_imsdocumenttype_unique", 1) { IsUnique = true }));
+                //Creates a unique index across ImsDocumentType and DisplayName.
+                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("ix_displayname_imsdocumenttype_unique", 1) { IsUnique = true }));
 
             Property(imsHeaderLogo => imsHeaderLogo.DisplayName)
                 .IsRequired()
                 .HasMaxLength(ImsHeaderLogo.MAX_DISPLAY_NAME_LENGTH)
-
-                // Creates a unique index across ImsDocumentType and DisplayName.
-                .HasColumnAnnotation(
-                    "Index", 
-                    new IndexAnnotation(
-                        new IndexAttribute("ix_displayname_imsdocumenttype_unique", 2) { IsUnique = true }));
+                //Creates a unique index across ImsDocumentType and DisplayName.
+                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("ix_displayname_imsdocumenttype_unique", 2) { IsUnique = true }));
 
             Property(imsHeaderLogo => imsHeaderLogo.ImageFileName)
                 .IsRequired()
                 .HasMaxLength(ImsHeaderLogo.MAX_FILENAME_LENGTH)
-                .HasColumnAnnotation(
-                    "Index", 
-                    new IndexAnnotation(new IndexAttribute("ix_imagefilename_unique", 1) { IsUnique = true }));
+                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("ix_imagefilename_unique", 1) { IsUnique = true }));
         }
     }
 }

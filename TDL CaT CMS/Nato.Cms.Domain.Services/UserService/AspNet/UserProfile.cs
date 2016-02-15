@@ -7,30 +7,8 @@ namespace Nato.Cms.App.Web.Users.AspNet
     /// <summary>
     /// Represents a users profile in ASP.NET Membership.
     /// </summary>
-    public class UserProfile
-        : ProfileBase, 
-            IUserProfile
+    public class UserProfile : ProfileBase, IUserProfile
     {
-        /// <summary>
-        /// Bool if the user needs to change their password at next login. This is only used by Extranet Collaboration Manager.
-        /// </summary>
-        [SettingsAllowAnonymous(false)]
-        public bool ChangePasswordAtNextLogin
-        {
-            get { return Convert.ToBoolean(GetPropertyValue("ChangePasswordAtNextLogin")); }
-            set { SetPropertyValue("ChangePasswordAtNextLogin", value); }
-        }
-
-        /// <summary>
-        /// URL of the users website.
-        /// </summary>
-        [SettingsAllowAnonymous(false)]
-        public string HomeUrl
-        {
-            get { return GetPropertyValue("HomeUrl") as string; }
-            set { SetPropertyValue("HomeUrl", value); }
-        }
-
         /// <summary>
         /// The first name of the user.
         /// </summary>
@@ -82,6 +60,26 @@ namespace Nato.Cms.App.Web.Users.AspNet
         }
 
         /// <summary>
+        /// Bool if the user needs to change their password at next login. This is only used by Extranet Collaboration Manager.
+        /// </summary>
+        [SettingsAllowAnonymous(false)]
+        public bool ChangePasswordAtNextLogin
+        {
+            get { return Convert.ToBoolean(GetPropertyValue("ChangePasswordAtNextLogin")); }
+            set { SetPropertyValue("ChangePasswordAtNextLogin", value); }
+        }
+
+        /// <summary>
+        /// URL of the users website.
+        /// </summary>
+        [SettingsAllowAnonymous(false)]
+        public string HomeUrl
+        {
+            get { return GetPropertyValue("HomeUrl") as string; }
+            set { SetPropertyValue("HomeUrl", value); }
+        }
+
+        /// <summary>
         /// Gets the user profile for the passed username.
         /// </summary>
         /// <param name="username">The username of the profile to get.</param>
@@ -91,4 +89,4 @@ namespace Nato.Cms.App.Web.Users.AspNet
             return Create(username) as UserProfile;
         }
     }
-}
+} 

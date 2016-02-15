@@ -1,4 +1,8 @@
+using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Web;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -7,6 +11,7 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class ConfigurationItemEditionViewModel
     {
+
         /// <summary>
         /// Id of the configuration item
         /// </summary>
@@ -22,5 +27,6 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         public string Name { get; set; }
+
     }
 }

@@ -109,8 +109,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// </summary>
         /// <param name="repository">Repository this extension method will extend</param>
         /// <returns>The document type</returns>
-        public static CapabilityTeamDocumentType GetCommentSheetType(
-            this GenericRepository<CapabilityTeamDocumentType> repository)
+        public static CapabilityTeamDocumentType GetCommentSheetType(this GenericRepository<CapabilityTeamDocumentType> repository)
         {
             return repository.Get(type => type.Name == COMMENT_SHEET).FirstOrDefault();
         }
@@ -120,9 +119,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// </summary>
         /// <param name="repository">Repository this extension method will extend</param>
         /// <returns>The document type</returns>
-        private static PaperDocumentType GetDocumentType(
-            GenericRepository<PaperDocumentType> repository, 
-            string documentTypeName)
+        private static PaperDocumentType GetDocumentType(GenericRepository<PaperDocumentType> repository, string documentTypeName)
         {
             return repository.Get(type => type.Name == documentTypeName).FirstOrDefault();
         }

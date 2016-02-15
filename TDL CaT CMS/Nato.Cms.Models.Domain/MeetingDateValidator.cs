@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -9,14 +11,6 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class MeetingDateValidator
     {
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="existingMeetings">Set of existing meetings this validator will use</param>
-        public MeetingDateValidator(IEnumerable<Meeting> existingMeetings)
-        {
-            m_fullMeetingSet = existingMeetings;
-        }
 
         /// <summary>
         /// The set of meetings to run validation checks against
@@ -29,12 +23,23 @@ namespace Nato.Cms.Models.Domain
         private IEnumerable<Meeting> m_fullMeetingSet { get; set; }
 
         /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="existingMeetings">Set of existing meetings this validator will use</param>
+        public MeetingDateValidator(IEnumerable<Meeting> existingMeetings)
+        {
+            m_fullMeetingSet = existingMeetings;
+
+        }
+
+        /// <summary>
         /// Validates the dates of the meeting against an existing set of meetings for date clashes
         /// </summary>
         /// <exception cref="ArgumentException">Thrown when the meeting dates are invalid</exception>"
         public void Validate(Meeting meeting)
         {
-            if (m_fullMeetingSet.Contains(meeting))
+            
+            if(m_fullMeetingSet.Contains(meeting))
             {
                 m_meetingSetToValidateAgainst = m_fullMeetingSet.Where(m => !m.Equals(meeting));
             }
@@ -42,7 +47,7 @@ namespace Nato.Cms.Models.Domain
             {
                 m_meetingSetToValidateAgainst = m_fullMeetingSet;
             }
-
+            
             CheckForOpenMeetingPeriodProposedDatesClash(meeting);
             CheckForStoredMeetingsProposedDatesClash(meeting.Start, meeting.End);
             CheckForInnerMeeting(meeting);
@@ -54,16 +59,15 @@ namespace Nato.Cms.Models.Domain
         /// <param name="meeting"></param>
         private void CheckForInnerMeeting(Meeting meeting)
         {
+
             var innerMeetings = m_meetingSetToValidateAgainst.Where
-                (
-                    m =>
-                        meeting.Start <= m.Start && meeting.End >= m.End
+                (m=>
+                    meeting.Start <=m.Start && meeting.End >= m.End
                 );
 
             if (innerMeetings.Count() > 0)
-            {
                 throw new ArgumentException("Proposed meeting dates surround another meeting");
-            }
+            
         }
 
         /// <summary>
@@ -74,18 +78,10 @@ namespace Nato.Cms.Models.Domain
         private void CheckForStoredMeetingsProposedDatesClash(DateTime start, DateTime end)
         {
             if (IsDateDuringExistingMeeting(start))
-            {
-                throw new ArgumentException(
-                    "The proposed start date falls within the dates of an existing meeting", 
-                    "start");
-            }
+                throw new ArgumentException("The proposed start date falls within the dates of an existing meeting", "start");
 
             if (IsDateDuringExistingMeeting(end))
-            {
-                throw new ArgumentException(
-                    "The proposed end date falls within the dates of an existing meeting", 
-                    "end");
-            }
+                throw new ArgumentException("The proposed end date falls within the dates of an existing meeting", "end");
         }
 
         /// <summary>
@@ -95,10 +91,10 @@ namespace Nato.Cms.Models.Domain
         /// <returns>Result of check</returns>
         private bool IsDateDuringExistingMeeting(DateTime date)
         {
-            var dateClashes =
-                m_meetingSetToValidateAgainst.Where(meeting => meeting.Start <= date && meeting.End >= date);
+            var dateClashes = m_meetingSetToValidateAgainst.Where(meeting => meeting.Start <= date && meeting.End >= date);
             return dateClashes.Count() > 0;
         }
+
 
         /// <summary>
         /// Determines if the proposed meeting dates fall within the currently active meeting period
@@ -108,28 +104,22 @@ namespace Nato.Cms.Models.Domain
         /// <exception cref="ArugmentException">Thrown if the proposed dates fall within the active meeting</exception>
         private void CheckForOpenMeetingPeriodProposedDatesClash(Meeting meeting)
         {
+
             var lastMeeting = GetLastMeeting();
             var nextMeeting = GetNextMeeting();
 
-            if (!IsEditingOpenMeetingPeriod(meeting))
+            
+            if (!IsEditingOpenMeetingPeriod(meeting)) //if revalidating a meeting in an open meeting period don't carry out check
             {
-                // if revalidating a meeting in an open meeting period don't carry out check
                 if (lastMeeting != default(Meeting) && nextMeeting != default(Meeting))
                 {
                     if (lastMeeting.End <= meeting.Start && meeting.Start <= nextMeeting.End)
-                    {
-                        throw new ArgumentException(
-                            "The proposed start date is during the currently open meeting period", 
-                            "start");
-                    }
+                        throw new ArgumentException("The proposed start date is during the currently open meeting period", "start");
                     else if (lastMeeting.End <= meeting.End && meeting.End <= nextMeeting.End)
-                    {
-                        throw new ArgumentException(
-                            "The proposed end date is during the currently open meeting period", 
-                            "end");
-                    }
+                        throw new ArgumentException("The proposed end date is during the currently open meeting period", "end");
                 }
             }
+
         }
 
         /// <summary>
@@ -140,15 +130,16 @@ namespace Nato.Cms.Models.Domain
         private bool IsEditingOpenMeetingPeriod(Meeting meeting)
         {
             var nextMeeting = m_fullMeetingSet.Where(m => m.Start > DateTime.Now.Date)
-                .OrderBy(m => m.Start)
-                .FirstOrDefault();
-
+               .OrderBy(m => m.Start)
+               .FirstOrDefault();
+            
             var lastMeeting = m_fullMeetingSet.Where(m => m.End < DateTime.Now.Date)
-                .OrderByDescending(m => m.Start)
-                .FirstOrDefault();
+               .OrderByDescending(m => m.Start)
+               .FirstOrDefault();
 
             return meeting.Equals(nextMeeting) || meeting.Equals(lastMeeting);
         }
+
 
         /// <summary>
         /// Gets the next meeting from 
@@ -173,5 +164,6 @@ namespace Nato.Cms.Models.Domain
                 .FirstOrDefault();
             return lastMeeting;
         }
+
     }
 }

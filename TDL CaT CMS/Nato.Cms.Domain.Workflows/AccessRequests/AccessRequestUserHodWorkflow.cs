@@ -22,14 +22,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="urlService">Service for working with URLs.</param>
         /// <param name="mailHandler">Handler to use to send email.</param>
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
-        public AccessRequestUserHodWorkflow(
-            UnitOfWork unitOfWork, 
-            IUrlService urlService, 
-            IMailHandler mailHandler, 
+        public AccessRequestUserHodWorkflow(UnitOfWork unitOfWork, IUrlService urlService, IMailHandler mailHandler,
             Account account = null)
-            : base(unitOfWork, urlService, mailHandler, account)
-        {
-        }
+            : base(unitOfWork, urlService, mailHandler, account) { }
 
         /// <summary>
         /// Stores an access request in the database ready for approval.
@@ -55,12 +50,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             switch (Account.Status)
             {
                 case Account.AccountStatus.AwaitingApproval:
-                    usersToNotify =
-                        GetApprovalAccounts(
-                            GetNatoOrLimitedHod(Account.Role), 
-                            Account.Group.Id, 
-                            User.GetParticipatingEntity().Id)
-                            .Select(account => account.User).ToList();
+                    usersToNotify = GetApprovalAccounts(GetNatoOrLimitedHod(Account.Role), Account.Group.Id, User.GetParticipatingEntity().Id)
+                        .Select(account => account.User).ToList();
                     break;
                 case Account.AccountStatus.AwaitingActivation:
                     usersToNotify = GetApprovalAccounts(Role.GroupManager, Account.Group.Id)
@@ -78,17 +69,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             foreach (var user in usersToNotify)
             {
                 var notificationService = new NotificationService(UnitOfWork, MailHandler, UrlService);
-                notificationService.SendNotification(
-                    user, 
-                    Account.Group, 
-                    Notification.Categories.Action, 
-                    string.Format(
-                        "A new access request for the group {0} has been submitted by {1} {2}.", 
-                        Account.Group.Name, 
-                        User.FirstName, 
-                        User.LastName), 
-                    "User", 
-                    "Pending");
+                notificationService.SendNotification(user,Account.Group, Notification.Categories.Action,
+                    String.Format("A new access request for the group {0} has been submitted by {1} {2}.",
+                        Account.Group.Name, User.FirstName, User.LastName),
+                    "User", "Pending");
             }
         }
 
@@ -101,11 +85,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>List of accounts that meet the passed criteria.</returns>
         private IEnumerable<Account> GetApprovalAccounts(Role userType, int groupId, int? participatingEntityId = null)
         {
-            var accounts = UnitOfWork.GetRepository<Account>().Get(
-                account =>
-                    account.Group.Id == groupId
-                    && account.Role == userType
-                    && account.Status == Account.AccountStatus.Activated);
+            var accounts = UnitOfWork.GetRepository<Account>().Get(account =>
+                account.Group.Id == groupId
+                && account.Role == userType
+                && account.Status == Account.AccountStatus.Activated);
 
             if (userType == Role.NatoHeadOfDelegation || userType == Role.LimitedHeadOfDelegation)
             {
@@ -135,37 +118,26 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             foreach (var userToNotify in usersToNotify)
             {
                 var notificationService = new NotificationService(UnitOfWork, MailHandler, UrlService);
-                notificationService.SendNotification(
-                    userToNotify, 
-                    Account.Group, 
-                    Notification.Categories.Action, 
-                    string.Format(
+                notificationService.SendNotification(userToNotify,Account.Group, Notification.Categories.Action,
+                    String.Format(
                         "A Head of Delegation has approved {0} {1}'s access request for the group {2}. " +
-                        "A manager must now activate or reject the access request.", 
-                        User.FirstName, 
-                        User.LastName, 
-                        Account.Group.Name), 
-                    "User", 
-                    "Pending");
+                        "A manager must now activate or reject the access request.",
+                        User.FirstName, User.LastName, Account.Group.Name),
+                    "User", "Pending");
             }
         }
 
         /// <summary>
         /// Checks if the passed user can approve or activate the request.
         /// </summary>
-        /// <param name="invoker">
-        /// The user performing the action.
-        /// </param>
-        /// <param name="requiredRole">
-        /// The role the invoker needs to have.
-        /// </param>
+        /// <param name="invoker">The user performing the action.</param>
+        /// <param name="requiredRole">The role the invoker needs to have.</param>
+        /// <returns>True if user can perform action, false otherwise.</returns>
         private void CheckInvokerCanPerformAction(User invoker, Role requiredRole)
         {
             var participatingEntityId = GetInvokerRequiredEntityId(requiredRole);
 
-            var hasValidRole = GetApprovalAccounts(
-                requiredRole, 
-                Account.Group.Id, 
+            var hasValidRole = GetApprovalAccounts(requiredRole, Account.Group.Id,
                 participatingEntityId).Select(account => account.User).Contains(invoker);
             if (!hasValidRole)
             {

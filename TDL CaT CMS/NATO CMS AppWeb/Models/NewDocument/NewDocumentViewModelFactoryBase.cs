@@ -8,8 +8,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     /// <summary>
     /// Factory that builds a new document view model
     /// </summary>
-    public abstract class NewDocumentViewModelFactoryBase<T>
-        where T : NewDocumentViewModel, new()
+    public abstract class NewDocumentViewModelFactoryBase<T> where T:NewDocumentViewModel, new()
     {
         /// <summary>
         /// User requesting the view model
@@ -27,6 +26,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         protected T m_viewModelBeingBuilt;
 
         /// <summary>
+        /// Source group from which the document is being generated from
+        /// </summary>
+        public Group SourceGroup { get; set; }
+
+        /// <summary>
         /// Factory that builds a new document view model
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
@@ -36,11 +40,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             m_currentUser = currentUser;
             m_unitOfWork = unitOfWork;
         }
-
-        /// <summary>
-        /// Source group from which the document is being generated from
-        /// </summary>
-        public Group SourceGroup { get; set; }
 
         /// <summary>
         /// Builds a new document view model
@@ -57,5 +56,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
             return m_unitOfWork.GetRepository<TEntity>();
         }
+
     }
 }

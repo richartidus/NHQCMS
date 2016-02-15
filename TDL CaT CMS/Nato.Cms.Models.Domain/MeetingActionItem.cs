@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using Nato.Cms.Models.Domain.MeetingManagement;
 
 namespace Nato.Cms.Models.Domain
@@ -9,11 +12,13 @@ namespace Nato.Cms.Models.Domain
     {
         protected MeetingActionItem()
         {
+
         }
 
         public MeetingActionItem(int Id = default(int))
             : base(Id)
         {
+
         }
 
         /// <summary>
@@ -74,6 +79,7 @@ namespace Nato.Cms.Models.Domain
         public int? AgendaItemId { get; set; }
 
         // FK's:
+
         public virtual ActionItem ActionItem { get; set; }
 
         public virtual Meeting Meeting { get; set; }

@@ -1,21 +1,24 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Web.Mvc;
+using System.Web.Security;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Moq;
 using Nato.Cms.App.Web.Controllers;
-using Nato.Cms.App.Web.Tests.Helpers;
-using Nato.Cms.App.Web.Tests.TestShared;
 using Nato.Cms.Common.Logging;
-using Nato.Cms.Data;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
-using Nato.Cms.Domain.Services.GroupLogoService;
-using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Moq;
+using Nato.Cms.App.Web.Tests.Helpers;
+using Nato.Cms.App.Web.Tests.TestShared;
+using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests.Mocks;
+using Nato.Cms.Domain.Services.GroupLogoService;
+using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Tests;
 
@@ -42,8 +45,7 @@ namespace Nato.Cms.App.Web.Tests
         /// <typeparam name="TEntity">Domain model that exists in the database</typeparam>
         /// <param name="repository">Pipeline to the database</param>
         /// <returns>Returns a <see cref="CollaborationController"/> with Mocked objects.</returns>
-        private CollaborationController GetMockedCollaborationsController<TEntity>(
-            GenericRepository<TEntity> repository)
+        private CollaborationController GetMockedCollaborationsController<TEntity>(GenericRepository<TEntity> repository)
             where TEntity : DataStoreEntityBase
         {
             var mockedDocumentRepository = new Mock<GenericRepository<Document>>();
@@ -65,19 +67,9 @@ namespace Nato.Cms.App.Web.Tests
         {
             var nation = new Nation("UK", 1);
 
-            var document = new ChangeProposal(
-                It.IsAny<string>(), 
-                nation, 
-                It.IsAny<ConfigurationItem>(), 
-                It.IsAny<int>(), 
-                It.IsAny<CapabilityTeamDocumentType>(), 
-                789);
+            var document = new ChangeProposal(It.IsAny<string>(), nation, It.IsAny<ConfigurationItem>(), It.IsAny<int>(), It.IsAny<CapabilityTeamDocumentType>(), 789);
 
-            var meeting = new Meeting(
-                1234, 
-                new DateTime(2015, 1, 2), 
-                new DateTime(2015, 2, 3), 
-                new CapabilityTeam(1, "TDL CaT"));
+            var meeting = new Meeting(1234, new DateTime(2015, 1, 2), new DateTime(2015, 2, 3), new CapabilityTeam(1, "TDL CaT"));
 
             var classification = new Classification("Test Classification", true);
 
@@ -114,12 +106,12 @@ namespace Nato.Cms.App.Web.Tests
                 .Returns(UserMocks.GetMockMembershipUser());
 
             var collaborationController = new CollaborationController(
-                MockObject.Get<ILogger>(), 
-                mockContext.Object, 
-                MockObject.Get<INotificationService>(), 
-                mockMembership.Object, 
-                MockObject.Get<IProfileService>(), 
-                MockObject.Get<IImsHeaderLogoService>(), 
+                MockObject.Get<ILogger>(),
+                mockContext.Object,
+                MockObject.Get<INotificationService>(),
+                mockMembership.Object,
+                MockObject.Get<IProfileService>(),
+                MockObject.Get<IImsHeaderLogoService>(),
                 MockObject.Get<IGroupLogoService>());
             return collaborationController;
         }
@@ -132,11 +124,7 @@ namespace Nato.Cms.App.Web.Tests
         public void EndElapsedCollaborations_HasMethod_DoesNotThrowAnyExceptions()
         {
             MockDocumentCollaborationRepository.Setup(
-                repo =>
-                    repo.Get(
-                        It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), 
-                        It.IsAny<bool>(), 
-                        It.IsAny<bool>()))
+                repo => repo.Get(It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
                 .Throws(new ApplicationException());
 
             var controller = GetMockedCollaborationsController(MockDocumentCollaborationRepository.Object);

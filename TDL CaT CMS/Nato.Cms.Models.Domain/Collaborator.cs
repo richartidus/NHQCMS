@@ -1,15 +1,32 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
     /// Collaborator working on a document
     /// </summary>
-    public class Collaborator : DataStoreEntityBase
+    public class Collaborator:DataStoreEntityBase
     {
+        /// <summary>
+        /// The user participating in the collaboration
+        /// </summary>
+        public virtual User User { get; private set; }
+
+        /// <summary>
+        /// Collaboration rights of the collaborator
+        /// </summary>
+        public CollaborationRight CollaborationRight { get; private set; }
+
         /// <summary>
         /// EF constructor
         /// </summary>
         protected Collaborator()
         {
+            
         }
 
         /// <summary>
@@ -23,14 +40,6 @@ namespace Nato.Cms.Models.Domain
             CollaborationRight = collaborationRight;
         }
 
-        /// <summary>
-        /// The user participating in the collaboration
-        /// </summary>
-        public virtual User User { get; private set; }
 
-        /// <summary>
-        /// Collaboration rights of the collaborator
-        /// </summary>
-        public CollaborationRight CollaborationRight { get; private set; }
     }
 }

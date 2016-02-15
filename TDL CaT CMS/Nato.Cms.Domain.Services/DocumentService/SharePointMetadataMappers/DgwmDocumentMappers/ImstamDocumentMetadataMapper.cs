@@ -8,9 +8,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
     public class ImstamDocumentMetadataMapper : BaseDgwmDocumentMetadataMapper<ImstamDocumentContentType>
     {
         public ImstamDocumentMetadataMapper(Revision revision, File sharePointFile)
-            : base(revision, new ImstamDocumentContentType(sharePointFile))
-        {
-        }
+            : base(revision, new ImstamDocumentContentType(sharePointFile)) { }
 
         protected override void UpdateAdditionalMetadata()
         {
@@ -23,12 +21,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
             }
 
             ContentTypeInstance.DocumentNumber = imstamDocument.DocumentNumber;
-            ContentTypeInstance.ActionOfficerName = string.Format(
-                "{0} {1}. {2}, {3}", 
-                imstamDocument.ActionOfficer.NatoRankTitle.Name, 
-                imstamDocument.ActionOfficer.FirstName[0], 
-                imstamDocument.ActionOfficer.LastName, 
-                imstamDocument.ActionOfficer.GetParticipatingEntity().Abbreviation);
+            ContentTypeInstance.ActionOfficerName = string.Format("{0} {1}. {2}, {3}",
+                imstamDocument.ActionOfficer.NatoRankTitle.Name, imstamDocument.ActionOfficer.FirstName[0],
+                imstamDocument.ActionOfficer.LastName, imstamDocument.ActionOfficer.GetParticipatingEntity().Abbreviation);
             ContentTypeInstance.Addressee = imstamDocument.Addressee;
             ContentTypeInstance.DocumentReferences = "Insert references here...";
             ContentTypeInstance.SignatureBlock = "Insert signature here...";

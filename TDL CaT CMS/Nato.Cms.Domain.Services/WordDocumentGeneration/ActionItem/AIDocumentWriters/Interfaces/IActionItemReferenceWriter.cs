@@ -5,7 +5,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
     public interface IActionItemReferenceWriter
     {
         Style ReferenceStyle();
-
         Paragraph WriteParagraph(string reference);
     }
 }

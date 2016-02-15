@@ -1,10 +1,13 @@
+using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
+using System.Data.Entity.Core;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Text;
+using System.Threading.Tasks;
 using LinqKit;
-using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data
 {
@@ -12,30 +15,22 @@ namespace Nato.Cms.Data
     /// Generic base class for Entity framework repositories
     /// </summary>
     /// <typeparam name="TEntity">Type for Entity repository is for</typeparam>
-    public class GenericRepository<TEntity> : IRepository<TEntity>
-        where TEntity : DataStoreEntityBase
+    public class GenericRepository<TEntity> : IRepository<TEntity> where TEntity : DataStoreEntityBase
     {
-        /// <summary>
-        /// Context to the database
-        /// </summary>
-        protected readonly CmsDbContext context;
-
         /// <summary>
         /// member variable for <see cref="Entities"/>
         /// </summary>
         private readonly IDbSet<TEntity> entities;
 
         /// <summary>
-        /// Whether object has been disposed
+        /// Context to the database
         /// </summary>
-        private bool m_disposed = false;
+        protected readonly CmsDbContext context;
 
         /// <summary>
         /// For unit testing
         /// </summary>
-        protected GenericRepository()
-        {
-        }
+        protected GenericRepository() { }
 
         /// <summary>
         /// Context to be used by the repository
@@ -63,6 +58,20 @@ namespace Nato.Cms.Data
         }
 
         /// <summary>
+        /// Ensures an entity has been retrieved from the database
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="entity"></param>
+        private void EnsureEntityRetrieved(int id, TEntity entity)
+        {
+            if (entity == default(TEntity))
+            {
+                var errorMessage = string.Format("Entity of type {0} with id of {1} not found", typeof(TEntity), id);
+                throw new EntityNotFoundException(errorMessage);
+            }
+        }
+
+        /// <summary>
         /// Returns all entities of type from the database.
         /// </summary>
         /// <param name="includeArchive">Whether results should include archived entities.</param>
@@ -74,7 +83,6 @@ namespace Nato.Cms.Data
             {
                 results = results.Where(entity => entity.Archived == false);
             }
-
             return results.ToList();
         }
 
@@ -85,11 +93,9 @@ namespace Nato.Cms.Data
         /// <param name="includeArchived">Whether to include archived or not</param>
         /// <param name="noTracking">Whether retrieve objects should be tracked by the repository. True = read only</param>
         /// <returns>Entities matching criteria</returns>
-        public virtual IEnumerable<TEntity> Get(
-            Expression<Func<TEntity, bool>> filter, 
-            bool includeArchived = false, 
-            bool noTracking = false)
+        public virtual IEnumerable<TEntity> Get(Expression<Func<TEntity, bool>> filter, bool includeArchived = false, bool noTracking = false)
         {
+
             IQueryable<TEntity> query = entities.AsQueryable();
             query = query.AsExpandable().Where(filter);
 
@@ -115,16 +121,17 @@ namespace Nato.Cms.Data
         /// <param name="noTracking">Whether retrieve objects should be tracked by the repository. True = read only</param>
         /// <returns>Entities matching criteria</returns>
         public virtual IEnumerable<TEntity> Get(
-            Expression<Func<TEntity, bool>> filter, 
-            string includeProperties, 
-            bool includeArchived = false, 
+            Expression<Func<TEntity, bool>> filter,
+            string includeProperties,
+            bool includeArchived = false,
             bool noTracking = false
             )
         {
+
             IQueryable<TEntity> query = entities.AsQueryable();
 
             foreach (var includeProperty in includeProperties.Split
-                (new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+              (new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
             {
                 query = query.Include(includeProperty);
             }
@@ -161,60 +168,6 @@ namespace Nato.Cms.Data
         }
 
         /// <summary>
-        /// Deletes the entity that matches the supplied ID
-        /// </summary>
-        /// <param name="id">ID of the entity to delete</param>
-        /// <exception cref="EntityNotFoundException">Throw when an entity matching the ID is not found</exception>
-        public virtual void Delete(int id)
-        {
-            var entity = Get(id);
-            entities.Remove(entity);
-            context.SaveChanges();
-        }
-
-        /// <summary>
-        /// Marks the object matching the id as archived
-        /// </summary>
-        /// <param name="id"></param>
-        public virtual void Archive(int id)
-        {
-            var entity = Get(id);
-            Archive(entity);
-        }
-
-        /// <summary>
-        /// Begins a new transaction on the database and returns the transactions context.
-        /// </summary>
-        /// <returns>Context for working with the transaction.</returns>
-        public virtual ITransaction BeginTransaction()
-        {
-            return new EntityFrameworkTransaction(context.Database.BeginTransaction());
-        }
-
-        /// <summary>
-        /// Disposes of repository
-        /// </summary>
-        public virtual void Dispose()
-        {
-            Dispose(true);
-            GC.SuppressFinalize(this);
-        }
-
-        /// <summary>
-        /// Ensures an entity has been retrieved from the database
-        /// </summary>
-        /// <param name="id"></param>
-        /// <param name="entity"></param>
-        private void EnsureEntityRetrieved(int id, TEntity entity)
-        {
-            if (entity == default(TEntity))
-            {
-                var errorMessage = string.Format("Entity of type {0} with id of {1} not found", typeof(TEntity), id);
-                throw new EntityNotFoundException(errorMessage);
-            }
-        }
-
-        /// <summary>
         /// Updates the entity in the database
         /// </summary>
         /// <param name="entityToUpdate">Entity to be updated</param>
@@ -237,6 +190,28 @@ namespace Nato.Cms.Data
         }
 
         /// <summary>
+        /// Deletes the entity that matches the supplied ID
+        /// </summary>
+        /// <param name="id">ID of the entity to delete</param>
+        /// <exception cref="EntityNotFoundException">Throw when an entity matching the ID is not found</exception>
+        public virtual void Delete(int id)
+        {
+            var entity = Get(id);
+            entities.Remove(entity);
+            context.SaveChanges();
+        }
+
+        /// <summary>
+        /// Marks the object matching the id as archived
+        /// </summary>
+        /// <param name="id"></param>
+        public virtual void Archive(int id)
+        {
+            var entity = Get(id);
+            Archive(entity);
+        }
+
+        /// <summary>
         /// Archives the supplied entity
         /// </summary>
         /// <param name="entity"></param>
@@ -244,6 +219,29 @@ namespace Nato.Cms.Data
         {
             entity.Archived = true;
             Save(entity);
+        }
+
+        /// <summary>
+        /// Begins a new transaction on the database and returns the transactions context.
+        /// </summary>
+        /// <returns>Context for working with the transaction.</returns>
+        public virtual ITransaction BeginTransaction()
+        {
+            return new EntityFrameworkTransaction(context.Database.BeginTransaction());
+        }
+
+        /// <summary>
+        /// Whether object has been disposed
+        /// </summary>
+        private bool m_disposed = false;
+
+        /// <summary>
+        /// Disposes of repository
+        /// </summary>
+        public virtual void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
         }
 
         /// <summary>
@@ -256,15 +254,14 @@ namespace Nato.Cms.Data
             {
                 if (disposing)
                 {
-                    // managed resources
-                    // TODO: review the disposal of this context.  This context is passed to the repository and so shouldn't being disposing by it. Check there is no negative consequences to removing the call                     
+                    //managed resources
+                    //TODO: review the disposal of this context.  This context is passed to the repository and so shouldn't being disposing by it. Check there is no negative consequences to removing the call                     
                     context.Dispose();
                 }
-
-                // unmanaged resources
+                //unmanaged resources
             }
-
             m_disposed = true;
         }
+
     }
 }

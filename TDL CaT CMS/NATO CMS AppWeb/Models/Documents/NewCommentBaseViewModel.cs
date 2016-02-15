@@ -25,5 +25,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Contains releasability information for the new revision
         /// </summary>
         public EditorForReleasabilityViewModel Releasability { get; set; }
+    
     }
 }

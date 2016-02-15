@@ -1,11 +1,16 @@
+using Nato.Cms.Models.Domain;
+using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity.Infrastructure.Annotations;
 using System.Data.Entity.ModelConfiguration;
-using Nato.Cms.Models.Domain;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
-    internal class CmsGlobalRoleMap : EntityTypeConfiguration<CmsGlobalRole>
+    class CmsGlobalRoleMap : EntityTypeConfiguration<CmsGlobalRole>
     {
         public CmsGlobalRoleMap()
         {
@@ -16,14 +21,11 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
                 .IsOptional();
 
             Property(role => role.Role)
-                .HasColumnAnnotation(
-                    "Index", 
-                    new IndexAnnotation(new IndexAttribute("ix_cmswiderole_user_role_unique", 1) { IsUnique = true }));
+                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("ix_cmswiderole_user_role_unique", 1) { IsUnique = true }));
 
             Property(role => role.UserId)
-                .HasColumnAnnotation(
-                    "Index", 
-                    new IndexAnnotation(new IndexAttribute("ix_cmswiderole_user_role_unique", 2) { IsUnique = true }));
+                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("ix_cmswiderole_user_role_unique", 2) { IsUnique = true }));
+
         }
     }
 }

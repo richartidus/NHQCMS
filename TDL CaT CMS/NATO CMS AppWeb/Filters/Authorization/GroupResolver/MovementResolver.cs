@@ -6,15 +6,12 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
     /// <summary>
     /// Gets the group from a movement.
     /// </summary>
-    internal class MovementResolver : BaseGroupResolver
+    class MovementResolver : BaseGroupResolver
     {
         /// <summary>
         /// Creates a resolver that gets a group from a movement.
         /// </summary>
-        public MovementResolver(UnitOfWork unitOfWork)
-            : base(unitOfWork)
-        {
-        }
+        public MovementResolver(UnitOfWork unitOfWork) : base(unitOfWork) { }
 
         /// <summary>
         /// Resolves the group from the passed domain object ID.
