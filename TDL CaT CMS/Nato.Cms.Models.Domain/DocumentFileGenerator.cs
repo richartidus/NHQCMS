@@ -124,7 +124,7 @@ namespace Nato.Cms.Models.Domain
                 }
             }
 
-            HtmlToPdfConverter converter = new NReco.PdfGenerator.HtmlToPdfConverter();
+            HtmlToPdfConverter converter = new HtmlToPdfConverter();
             byteArray = converter.GeneratePdfFromFile(pdfName.Replace("pdf", "html"), null);
             System.IO.File.WriteAllBytes(pdfName, byteArray);
             return System.IO.File.Exists(pdfName);

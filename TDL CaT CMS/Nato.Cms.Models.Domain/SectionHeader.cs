@@ -45,7 +45,8 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return m_Name; // Fetch the private member and return it.
+                // Fetch the private member and return it.
+                return m_Name;
             }
 
             set

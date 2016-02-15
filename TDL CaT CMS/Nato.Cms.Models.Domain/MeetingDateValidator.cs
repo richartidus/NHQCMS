@@ -55,8 +55,8 @@ namespace Nato.Cms.Models.Domain
         private void CheckForInnerMeeting(Meeting meeting)
         {
             var innerMeetings = m_meetingSetToValidateAgainst.Where(
-                    m =>
-                        meeting.Start <= m.Start && meeting.End >= m.End);
+                m =>
+                    meeting.Start <= m.Start && meeting.End >= m.End);
 
             if (innerMeetings.Count() > 0)
             {
