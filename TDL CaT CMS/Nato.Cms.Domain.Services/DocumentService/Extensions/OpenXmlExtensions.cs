@@ -93,8 +93,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
             int slidePosition)
         {
             var slideIndex =
-                (DocumentFormat.OpenXml.Presentation.SlideId)
-                    presentationDocument.PresentationPart.Presentation.SlideIdList.ElementAt(slidePosition);
+                (SlideId)presentationDocument.PresentationPart.Presentation.SlideIdList.ElementAt(slidePosition);
             var slidePart = (SlidePart)presentationDocument.PresentationPart.GetPartById(slideIndex.RelationshipId);
             return slidePart.Slide;
         }
