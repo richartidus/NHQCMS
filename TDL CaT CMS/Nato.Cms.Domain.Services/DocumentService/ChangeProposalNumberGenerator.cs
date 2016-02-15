@@ -74,8 +74,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Generates Change Proposal numbers
         /// </summary>
         /// <returns>Change Proposal number</returns>
-        public override string GetNumber
-            ()
+        public override string GetNumber()
         {
             var documentRelevancy = GetDocumentRelevancyNumber();
             var nextChangeProposalNumber = GetNextChangeProposalNumber();
