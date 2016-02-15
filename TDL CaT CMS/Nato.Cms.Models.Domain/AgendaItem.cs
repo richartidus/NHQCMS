@@ -75,7 +75,7 @@ namespace Nato.Cms.Models.Domain
         /// it in an object if we want the Save method to update the entity in the database.
         /// </summary>
         /// <param name="Id">The Id of the entity that we want to update within the database.</param>
-        public AgendaItem(int Id = default(Int32))
+        public AgendaItem(int Id = default(int))
             : base(Id)
         {
         }

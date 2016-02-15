@@ -31,7 +31,8 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="number">Meeting number</param>
         /// <param name="id">Id of the meeting</param>
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage",
+        [System.Diagnostics.CodeAnalysis.SuppressMessage(
+            "Microsoft.Usage",
             "CA2214:DoNotCallOverridableMethodsInConstructors",
             Justification = "Supressed warning as property is only virtual due to Entity framework")]
         public Meeting(int number, DateTime start, DateTime end, Group capabilityTeam, int id = default(int))

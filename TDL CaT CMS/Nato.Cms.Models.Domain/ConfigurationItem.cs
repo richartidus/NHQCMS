@@ -143,7 +143,7 @@ namespace Nato.Cms.Models.Domain
         public int GroupId { get; set; }
 
         /// <summary>
-        ///Group that manages this configuration item
+        /// Group that manages this configuration item
         /// </summary>
         public virtual CapabilityTeam Group
         {

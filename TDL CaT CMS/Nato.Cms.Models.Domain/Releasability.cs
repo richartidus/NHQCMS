@@ -33,7 +33,8 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="name">Name of the Releasability</param>
         /// <param name="id">Database ID of the Releasability</param>
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage",
+        [System.Diagnostics.CodeAnalysis.SuppressMessage(
+            "Microsoft.Usage",
             "CA2214:DoNotCallOverridableMethodsInConstructors",
             Justification = "Supressed as warning due to Entity framework")]
         public Releasability(string name, int id = default(int))
