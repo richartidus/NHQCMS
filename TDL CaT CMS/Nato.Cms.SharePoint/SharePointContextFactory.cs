@@ -151,7 +151,7 @@ namespace Nato.Cms.SharePoint
         {
             var webRequestEventArgs = default(WebRequestEventArgs);
             EventHandler<WebRequestEventArgs> webRequestEventHandler =
-                delegate(object sender, WebRequestEventArgs eventArgs) { webRequestEventArgs = eventArgs; };
+                (object sender, WebRequestEventArgs eventArgs) => { webRequestEventArgs = eventArgs; };
 
             m_context.ExecutingWebRequest += webRequestEventHandler;
             m_context.ExecuteQuery();
