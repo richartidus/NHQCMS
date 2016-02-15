@@ -68,7 +68,9 @@ namespace Nato.Cms.App.Web.Tests
             };
 
             var mockContext = UnitOfWorkMocker.MockCommunitySetup();
-            var passedObject = new Community("TemporaryName", "Abbrev"); //Will hold the object passed to repository.Save()
+
+            // Will hold the object passed to repository.Save()
+            var passedObject = new Community("TemporaryName", "Abbrev");
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
 
             // When m_repository.Save is called using a Community object, run the callback.
