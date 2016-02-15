@@ -11,8 +11,7 @@ namespace Nato.Cms.Models.Domain
             int? meetingId, 
             int? classificationId, 
             List<Revision> files, 
-            DateTime? startDate
-            , 
+            DateTime? startDate, 
             DateTime? endDate, 
             List<ChangeProposal> changeProposals, 
             out int maxCount)
