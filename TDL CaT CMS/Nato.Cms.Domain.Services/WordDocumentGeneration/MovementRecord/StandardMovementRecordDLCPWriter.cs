@@ -29,8 +29,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                 new RunProperties()
                 {
                     Bold = new Bold() { Val = true }
-                }
-                ) {
+                })
+                  {
                      StyleId = m_newDlcpStyleId, BasedOn = new BasedOn() { Val = m_dlcpStyleId }
                   };
         }

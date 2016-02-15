@@ -118,8 +118,7 @@ namespace Nato.Cms.Data
             Expression<Func<TEntity, bool>> filter,
             string includeProperties,
             bool includeArchived = false,
-            bool noTracking = false
-            )
+            bool noTracking = false)
         {
             IQueryable<TEntity> query = entities.AsQueryable();
 

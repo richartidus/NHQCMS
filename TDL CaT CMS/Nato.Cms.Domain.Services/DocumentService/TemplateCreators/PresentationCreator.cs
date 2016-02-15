@@ -180,8 +180,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             elementList.Add(
                 new Run(
                     new RunProperties { FontSize = TERTIARY_FONT_SIZE },
-                    new Text(m_creatingUser.Email))
-                );
+                    new Text(m_creatingUser.Email)));
 
             return elementList;
         }

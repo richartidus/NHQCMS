@@ -46,8 +46,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
                 new RunProperties()
                 {
                     Bold = new Bold() { Val = false }
-                }
-                ) {
+                })
+                  {
                      StyleId = m_refStyleId
                   };
         }
@@ -66,8 +66,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
                 new RunProperties()
                 {
                     Bold = new Bold() { Val = true }
-                }
-                ) {
+                })
+                  {
                      StyleId = m_newRefStyleId
                   };
         }

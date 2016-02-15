@@ -129,8 +129,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// <param name="value">The value that the metadata property will be set to.</param>
         /// <param name="targetObject">The object to set the metadata property on.</param>
         /// <param name="targetProperty">The property of the target object to update with the value.</param>
-        protected void SetMetadataProperty<TTarget, TProperty>
-            (TProperty value, TTarget targetObject, Expression<Func<TTarget, TProperty>> targetProperty)
+        protected void SetMetadataProperty<TTarget, TProperty>(
+            TProperty value, TTarget targetObject, Expression<Func<TTarget, TProperty>> targetProperty)
         {
             var targetPropertyExpression = (MemberExpression)targetProperty.Body;
             var targetPropertyInfo = (PropertyInfo)targetPropertyExpression.Member;
@@ -146,8 +146,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// <param name="value">The value that the metadata property will be set to.</param>
         /// <param name="targetObject">The object to set the metadata property on.</param>
         /// <param name="targetProperty">The property of the target object to update with the value.</param>
-        protected void SetMetadataPropertyIfNull<TTarget, TProperty>
-            (TProperty value, TTarget targetObject, Expression<Func<TTarget, TProperty>> targetProperty)
+        protected void SetMetadataPropertyIfNull<TTarget, TProperty>(
+            TProperty value, TTarget targetObject, Expression<Func<TTarget, TProperty>> targetProperty)
         {
             var targetPropertyExpression = (MemberExpression)targetProperty.Body;
             var targetPropertyInfo = (PropertyInfo)targetPropertyExpression.Member;

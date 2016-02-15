@@ -18,9 +18,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
         public HyperlinkedAgendaReferenceWriter(
             Agenda agenda,
             WordprocessingDocumentFacade wordDocument,
-            Dictionary<string, string> AgendaFileResourceLocationInZip)
+            Dictionary<string, string> agendaFileResourceLocationInZip)
         {
-            m_agendaFileResourceLocationsInZip = AgendaFileResourceLocationInZip;
+            m_agendaFileResourceLocationsInZip = agendaFileResourceLocationInZip;
             m_Agenda = agenda;
             m_wordDocument = wordDocument;
         }

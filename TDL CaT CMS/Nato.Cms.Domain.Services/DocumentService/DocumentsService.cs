@@ -356,7 +356,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <typeparam name="TEntity">Type of entity</typeparam>
         /// <returns></returns>
-        private GenericRepository<TEntity> GetRepository<TEntity>() where TEntity : DataStoreEntityBase
+        private GenericRepository<TEntity> GetRepository<TEntity>()
+            where TEntity : DataStoreEntityBase
         {
             return m_unitOfWork.GetRepository<TEntity>();
         }

@@ -94,7 +94,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                         Color = new Color() { Val = "FFFFFF" },
                         Bold = new Bold() { Val = true },
                         FontSize = new FontSize() { Val = "24" }
-                    }) {
+                    })
+                       {
                           StyleId = "slheading"
                        });
             m_Document.AppendStyle(
@@ -108,7 +109,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     new ParagraphProperties()
                     {
                         Justification = new Justification() { Val = JustificationValues.Center }
-                    }) {
+                    })
+                       {
                           StyleId = "green"
                        });
             m_Document.AppendStyle(
@@ -122,7 +124,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     new ParagraphProperties()
                     {
                         Justification = new Justification() { Val = JustificationValues.Center }
-                    }) {
+                    })
+                       {
                           StyleId = "red"
                        });
             TableCell slHeadingCell =
@@ -153,7 +156,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     new ParagraphProperties()
                     {
                         Justification = new Justification() { Val = JustificationValues.Center }
-                    }) {
+                    })
+                       {
                           StyleId = "center"
                        });
 
@@ -204,8 +208,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                                         Width = WordprocessingMLHelper.CentimetreToTwipAsString(6),
                                         Type = TableWidthUnitValues.Dxa
                                     }
-                            }
-                            ));
+                            }));
 
                     // Section last meeting
                     cellsToAdd.Enqueue(
@@ -237,8 +240,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                                     Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.2225),
                                     Type = TableWidthUnitValues.Dxa
                                 }
-                            }
-                            ));
+                            }));
 
                     // DLCP Title
                     cellsToAdd.Enqueue(
@@ -252,8 +254,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                                     Width = WordprocessingMLHelper.CentimetreToTwipAsString(10),
                                     Type = TableWidthUnitValues.Dxa
                                 }
-                            }
-                            ));
+                            }));
 
                     // Online voting Status
                     cellsToAdd.Enqueue(
@@ -311,8 +312,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                                     Width = WordprocessingMLHelper.CentimetreToTwipAsString(8.3),
                                     Type = TableWidthUnitValues.Dxa
                                 }
-                        }
-                        );
+                        });
                     cellsToAdd.Enqueue(commentsCell);
 
                     // Last movement in voting period
@@ -408,8 +408,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                                         Width = WordprocessingMLHelper.CentimetreToTwipAsString(5.5),
                                         Type = TableWidthUnitValues.Dxa
                                     }
-                            }
-                            ));
+                            }));
 
                     // Section last meeting
                     cellsToAdd.Enqueue(
@@ -441,8 +440,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                                         Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.2225),
                                         Type = TableWidthUnitValues.Dxa
                                     }
-                            }
-                            ));
+                            }));
 
                     // DLCP Title
                     if (changeProposal == changeProposals.First())
@@ -548,8 +546,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                                     Width = WordprocessingMLHelper.CentimetreToTwipAsString(8),
                                     Type = TableWidthUnitValues.Dxa
                                 }
-                            }
-                            );
+                            });
                         cellsToAdd.Enqueue(commentsCell);
                     }
                     else
@@ -564,8 +561,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                                     Width = WordprocessingMLHelper.CentimetreToTwipAsString(8),
                                     Type = TableWidthUnitValues.Dxa
                                 }
-                            }
-                            );
+                            });
                         cellsToAdd.Enqueue(commentsCell);
                     }
 
@@ -620,8 +616,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             cellProperties.Append(
                 new TableCellWidth(),
                 new Shading() { Fill = "CCCCCC" },
-                new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }
-                );
+                new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center });
             var style =
                 new Style(
                     new ParagraphProperties()

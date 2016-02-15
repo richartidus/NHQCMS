@@ -89,7 +89,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 
         /// <summary>Writes to the body of the document the agenda.</summary>
         /// <param name="agenda"></param>
-        ///<param name="wordDocument">Word document to write the ai report to</param>
+        /// <param name="wordDocument">Word document to write the ai report to</param>
         public void WriteDocumentBody(
             Agenda agenda,
             IEnumerable<MeetingActionItem> meetingActionItem,
@@ -221,14 +221,12 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
                         true,
                         "rs" + reference.Id.ToString());
 
-                    paragraph = new Paragraph
-                        (
+                    paragraph = new Paragraph(
                         new Hyperlink(
                             new Run(new Text(reference.Revision.Document.Title)))
                         {
                             Id = hlRelationship.Id
-                        }
-                        );
+                        });
 
                     paragraph.ParagraphProperties = new ParagraphProperties();
 
@@ -249,10 +247,8 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
                 }
                 else
                 {
-                    paragraph = new Paragraph
-                        (
-                        new Run(new Text(reference.Revision.DocumentNumberForRevision))
-                        );
+                    paragraph = new Paragraph(
+                        new Run(new Text(reference.Revision.DocumentNumberForRevision)));
 
                     paragraph.ParagraphProperties = new ParagraphProperties();
                     if (reference.ItemWasAddedAtMeeting(m_meeting))
@@ -326,11 +322,9 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
                         var noteTheStatusOf =
                             new Run(new Text("Note the status of ") { Space = SpaceProcessingModeValues.Preserve });
 
-                        paragraph = new Paragraph
-                            (
+                        paragraph = new Paragraph(
                             noteTheStatusOf,
-                            actionItemLink
-                            );
+                            actionItemLink);
 
                         paragraph.ParagraphProperties = new ParagraphProperties();
                         paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId
@@ -340,8 +334,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
                     }
                     else
                     {
-                        paragraph = new Paragraph
-                            (
+                        paragraph = new Paragraph(
                             new Run(
                                 new Text(
                                     "Note the status of " +
@@ -349,9 +342,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
                                     " Action Item " +
                                     actionItem.IntroducedAtMeeting.Number +
                                     "/" +
-                                    actionItem.ActionItem.ActionItemNumber
-                                    ))
-                            );
+                                    actionItem.ActionItem.ActionItemNumber)));
 
                         paragraph.ParagraphProperties = new ParagraphProperties();
 

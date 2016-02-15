@@ -21,6 +21,7 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <CodeAnalysisRuleSet>..\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
+    <DocumentationFile>bin\Debug\Nato.Cms.Domain.Services.XML</DocumentationFile>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -30,6 +31,7 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <CodeAnalysisRuleSet>..\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
+    <DocumentationFile>bin\Release\Nato.Cms.Domain.Services.XML</DocumentationFile>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Staging|AnyCPU'">
     <OutputPath>bin\Staging\</OutputPath>
@@ -39,6 +41,7 @@
     <PlatformTarget>AnyCPU</PlatformTarget>
     <ErrorReport>prompt</ErrorReport>
     <CodeAnalysisRuleSet>..\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
+    <DocumentationFile>bin\Staging\Nato.Cms.Domain.Services.XML</DocumentationFile>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
@@ -109,7 +112,7 @@
     <Compile Include="DocumentService\MetadataSynchronization\IMetadataSync.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\WordprocessingMetadataSyncFactory.cs" />
     <Compile Include="DocumentService\Models\NewAc322Details.cs" />
-    <Compile Include="DocumentService\MetadataSynchronization\BaseWordprocessingMetadataSync.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\BaseMetadataSync.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\Ims\ActionSheetOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\Ims\ImsmOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\Ims\McmOpenXmlWordprocessingMetadataHandler.cs" />
@@ -209,10 +212,9 @@
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentNumberingStyler.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentStyleInformation.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\AgendaDocumentBodyWriterSetUpParameters.cs" />
-    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\HyperlinkedAgendaMeetingActionWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\HyperlinkedAgendaReferenceWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\IAgendaActionItemWriter.cs" />
-    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\IAgendaContentWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\INatoReportContentWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\IAgendaItemWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\IAgendaReferenceWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\IMeetingActionWriter.cs" />

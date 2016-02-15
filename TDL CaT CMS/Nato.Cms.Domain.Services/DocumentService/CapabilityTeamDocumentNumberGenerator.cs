@@ -38,7 +38,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <typeparam name="TEntity">Database entity for document type</typeparam>
         /// <returns>Repository</returns>
-        protected GenericRepository<TEntity> GetRepository<TEntity>() where TEntity : DataStoreEntityBase
+        protected GenericRepository<TEntity> GetRepository<TEntity>()
+            where TEntity : DataStoreEntityBase
         {
             return m_unitOfWork.GetRepository<TEntity>();
         }

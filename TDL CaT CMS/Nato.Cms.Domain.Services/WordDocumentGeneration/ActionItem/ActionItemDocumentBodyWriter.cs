@@ -171,8 +171,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                             {
                                 Justification = new Justification() { Val = JustificationValues.Center }
                             },
-                            new RunProperties() { Bold = new Bold() { Val = true } }
-                            ) {
+                            new RunProperties() { Bold = new Bold() { Val = true } })
+                              {
                                  StyleId = "boldcenter"
                               });
 
@@ -182,8 +182,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                             {
                                 Color = new Color() { Val = "FF0000" },
                                 Caps = new Caps() { Val = true }
-                            }
-                            ) {
+                            })
+                              {
                                  StyleId = "status", BasedOn = new BasedOn() { Val = "boldcenter" }
                               });
 
@@ -360,14 +360,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                     {
                         Justification = new Justification() { Val = JustificationValues.Center }
                     },
-                    new RunProperties() { Bold = new Bold() { Val = true } }
-                    ) {
+                    new RunProperties() { Bold = new Bold() { Val = true } })
+                      {
                          StyleId = "headerRow"
                       });
             m_Document.AppendStyle(
                 new Style(
-                    new RunProperties() { Color = new Color() { Val = "FF0000" } }
-                    ) {
+                    new RunProperties() { Color = new Color() { Val = "FF0000" } })
+                      {
                          StyleId = "headerRowRed", BasedOn = new BasedOn() { Val = "headerRow" }
                       });
 

@@ -119,8 +119,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 document => document.Year == Year
                             && document.SubType == DocumentType
                             && document.TargetSubstructure.Id == TargetSubStructure.Id
-                            && document.Owner.Id == Caveat.Id
-                ).OrderByDescending(document => document.Number)
+                            && document.Owner.Id == Caveat.Id)
+                            .OrderByDescending(document => document.Number)
                 .FirstOrDefault();
             return highestAc322Document;
         }

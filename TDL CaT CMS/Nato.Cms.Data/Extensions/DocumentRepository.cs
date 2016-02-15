@@ -24,12 +24,10 @@ namespace Nato.Cms.Domain.Repositories.Extensions
             var publishedGroupDocuments = repository.Get(
                 document => document.Revisions.FirstOrDefault().Meeting.GroupId == groupId
                             && document.Type.Id == typeId
-                            && document.Revisions.Any()
-                );
+                            && document.Revisions.Any());
             publishedGroupDocuments = publishedGroupDocuments
                 .Where(
-                    document => document.GetPublishedRevisions().Any()
-                );
+                    document => document.GetPublishedRevisions().Any());
 
             return publishedGroupDocuments;
         }

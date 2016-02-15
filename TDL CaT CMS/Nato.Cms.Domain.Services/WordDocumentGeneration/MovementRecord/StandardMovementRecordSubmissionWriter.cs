@@ -30,8 +30,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                         Before = "0",
                         After = "0"
                     }
-                }
-                ) {
+                })
+                  {
                      StyleId = m_subStyleId
                   };
         }
@@ -42,8 +42,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                 new RunProperties()
                 {
                     Bold = new Bold() { Val = true }
-                }
-                ) {
+                })
+                  {
                      StyleId = m_newSubStyleId, BasedOn = new BasedOn() { Val = m_subStyleId }
                   };
         }
