@@ -48,14 +48,14 @@ namespace Nato.Cms.SharePoint
             // https://msdn.microsoft.com/en-us/library/office/ee558830%28v=office.14%29.aspx
             var supportedExtensions = new List<string>
             {
-                ".docx", 
-                ".docm", 
-                ".dotx", 
+                ".docx",
+                ".docm",
+                ".dotx",
                 ".dotm", // Open XML File Format documents
-                ".doc", 
+                ".doc",
                 ".dot", // Word 97-2003 documents
                 ".rtf", // Rich Text Format files
-                ".mht", 
+                ".mht",
                 ".mhtml", // Single File Web Pages
                 ".xml" // Word 2003 XML Documents & Word XML Document
             };

@@ -24,9 +24,9 @@ namespace Nato.Cms.App.Web.Controllers
         private UnitOfWork unitOfWork;
 
         public MeetingDocumentController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -61,7 +61,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var errorView = new ErrorAlertView
                 {
-                    Title = string.Format("No meetings for {0}", group.Name), 
+                    Title = string.Format("No meetings for {0}", group.Name),
                     Message = "There are no meetings associated with this group."
                 };
                 view = errorView.ErrorViewResult;
@@ -185,8 +185,8 @@ namespace Nato.Cms.App.Web.Controllers
                 meetingsViewModel.Add(
                     new MeetingViewModel
                     {
-                        Id = meeting.Id, 
-                        Number = meeting.Number, 
+                        Id = meeting.Id,
+                        Number = meeting.Number,
                         Start = meeting.Start
                     });
             }
@@ -227,12 +227,12 @@ namespace Nato.Cms.App.Web.Controllers
             var releasability = GetAgendaWordDocumentReleasability(id);
 
             AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(
-                document, 
-                releasability, 
+                document,
+                releasability,
                 meetingActionItems);
 
             return new FileStreamResult(
-                wordDoc.GetStream(), 
+                wordDoc.GetStream(),
                 "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
             {
                 FileDownloadName = wordDoc.DocumentName + ".docx"
@@ -251,7 +251,7 @@ namespace Nato.Cms.App.Web.Controllers
             var wordDocument = AgendaDocumentFactory.CreateRecordOfMeetingWordDocument(meeting, unitOfWork);
 
             return new FileStreamResult(
-                wordDocument.GetStream(), 
+                wordDocument.GetStream(),
                 "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
             {
                 FileDownloadName = wordDocument.DocumentName + ".docx"
@@ -307,13 +307,13 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         private static MeetingDocumentViewModel CreateAgendaDocumentViewModel(
-            int meetingNumber, 
-            string group, 
+            int meetingNumber,
+            string group,
             List<HeadingViewModel> headingsViewModel)
         {
             var meetingDocumentViewModel = new MeetingDocumentViewModel
             {
-                DocumentTitle = AddOrdinal(meetingNumber) + " " + group + " Meeting Agenda", 
+                DocumentTitle = AddOrdinal(meetingNumber) + " " + group + " Meeting Agenda",
                 Heading = headingsViewModel
             };
             return meetingDocumentViewModel;
@@ -331,20 +331,20 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         private static void AddAgendaHeadingViewModel(
-            List<HeadingViewModel> headingsViewModel, 
-            SectionHeader heading, 
+            List<HeadingViewModel> headingsViewModel,
+            SectionHeader heading,
             List<SubHeadingViewModel> subHeadingsViewModel)
         {
             headingsViewModel.Add(
                 new HeadingViewModel
                 {
-                    Heading = heading.Name, 
+                    Heading = heading.Name,
                     SubHeading = subHeadingsViewModel
                 });
         }
 
         private void CreateAgendaSubHeading(
-            IEnumerable<AgendaItem> subHeadings, 
+            IEnumerable<AgendaItem> subHeadings,
             List<SubHeadingViewModel> subHeadingsViewModel)
         {
             foreach (var subHeading in subHeadings.OrderBy(s => s.Position))
@@ -361,23 +361,23 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         private static void AddAgendaSubHeading(
-            List<SubHeadingViewModel> subHeadingsViewModel, 
-            AgendaItem subHeading, 
-            List<DocumentReferencesViewModel> referencesViewModel, 
+            List<SubHeadingViewModel> subHeadingsViewModel,
+            AgendaItem subHeading,
+            List<DocumentReferencesViewModel> referencesViewModel,
             List<DocumentActionsViewModel> actionsViewModel)
         {
             subHeadingsViewModel.Add(
                 new SubHeadingViewModel
                 {
-                    SubHeading = subHeading.Name, 
-                    Actions = actionsViewModel, 
-                    References = referencesViewModel, 
+                    SubHeading = subHeading.Name,
+                    Actions = actionsViewModel,
+                    References = referencesViewModel,
                 });
         }
 
         private static void ConvertAgendaActionToViewModel(
-            IEnumerable<AgendaAction> actions, 
-            IEnumerable<MeetingActionItem> meetingActionItems, 
+            IEnumerable<AgendaAction> actions,
+            IEnumerable<MeetingActionItem> meetingActionItems,
             List<DocumentActionsViewModel> actionsViewModel)
         {
             foreach (var action in actions.OrderBy(a => a.Position))
@@ -417,7 +417,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         private static void ConvertAgendaReferenceToViewModel(
-            IEnumerable<AgendaReferences> references, 
+            IEnumerable<AgendaReferences> references,
             List<DocumentReferencesViewModel> referencesViewModel)
         {
             foreach (var reference in references.OrderBy(r => r.Position))
@@ -425,8 +425,8 @@ namespace Nato.Cms.App.Web.Controllers
                 referencesViewModel.Add(
                     new DocumentReferencesViewModel
                     {
-                        Title = reference.Revision.Document.Title, 
-                        RevisionId = reference.Revision.Id, 
+                        Title = reference.Revision.Document.Title,
+                        RevisionId = reference.Revision.Id,
                     });
             }
         }
@@ -456,20 +456,20 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         private static MeetingDocumentViewModel CreateRecordOfMeetingDocument(
-            int meetingNumber, 
-            string group, 
+            int meetingNumber,
+            string group,
             List<HeadingViewModel> headingsViewModel)
         {
             var meetingDocumentViewModel = new MeetingDocumentViewModel
             {
-                DocumentTitle = AddOrdinal(meetingNumber) + " " + group + " Record of Meeting", 
+                DocumentTitle = AddOrdinal(meetingNumber) + " " + group + " Record of Meeting",
                 Heading = headingsViewModel
             };
             return meetingDocumentViewModel;
         }
 
         private void CreateRecordOfMeetingHeading(
-            IEnumerable<ReportSectionHeader> headings, 
+            IEnumerable<ReportSectionHeader> headings,
             List<HeadingViewModel> headingsViewModel)
         {
             foreach (var heading in headings.OrderBy(h => h.Position))
@@ -482,7 +482,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         private void CreateRecordOfMeetingSubHeading(
-            IEnumerable<ReportAgendaItem> subHeadings, 
+            IEnumerable<ReportAgendaItem> subHeadings,
             List<SubHeadingViewModel> subHeadingsViewModel)
         {
             foreach (var subHeading in subHeadings.OrderBy(s => s.Position))
@@ -499,40 +499,40 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         private static void AddRecordOfMeetingHeadingsViewModel(
-            List<HeadingViewModel> headingsViewModel, 
-            ReportSectionHeader heading, 
+            List<HeadingViewModel> headingsViewModel,
+            ReportSectionHeader heading,
             List<SubHeadingViewModel> subHeadingsViewModel)
         {
             headingsViewModel.Add(
                 new HeadingViewModel
                 {
-                    Heading = heading.Name, 
-                    Strike = heading.IsDeleted, 
-                    FreeText = heading.FreeText, 
+                    Heading = heading.Name,
+                    Strike = heading.IsDeleted,
+                    FreeText = heading.FreeText,
                     SubHeading = subHeadingsViewModel
                 });
         }
 
         private static void AddRecordOfMeetingSubHeading(
-            List<SubHeadingViewModel> subHeadingsViewModel, 
-            ReportAgendaItem subHeading, 
-            List<DocumentReferencesViewModel> referencesViewModel, 
+            List<SubHeadingViewModel> subHeadingsViewModel,
+            ReportAgendaItem subHeading,
+            List<DocumentReferencesViewModel> referencesViewModel,
             List<DocumentActionsViewModel> actionsViewModel)
         {
             subHeadingsViewModel.Add(
                 new SubHeadingViewModel
                 {
-                    SubHeading = subHeading.Name, 
-                    Actions = actionsViewModel, 
-                    References = referencesViewModel, 
-                    Strike = subHeading.IsDeleted, 
+                    SubHeading = subHeading.Name,
+                    Actions = actionsViewModel,
+                    References = referencesViewModel,
+                    Strike = subHeading.IsDeleted,
                     FreeText = subHeading.FreeText
                 });
         }
 
         private static void CreateRecordOfMeetingActions(
-            IEnumerable<ReportAction> actions, 
-            IEnumerable<MeetingActionItem> meetingActionItems, 
+            IEnumerable<ReportAction> actions,
+            IEnumerable<MeetingActionItem> meetingActionItems,
             List<DocumentActionsViewModel> actionsViewModel)
         {
             foreach (var action in actions.OrderBy(a => a.Order))
@@ -540,9 +540,9 @@ namespace Nato.Cms.App.Web.Controllers
                 actionsViewModel.Add(
                     new DocumentActionsViewModel
                     {
-                        Title = action.Description, 
-                        Strike = action.IsDeleted, 
-                        FreeText = action.FreeText, 
+                        Title = action.Description,
+                        Strike = action.IsDeleted,
+                        FreeText = action.FreeText,
                         Status = action.Status
                     });
             }
@@ -558,8 +558,8 @@ namespace Nato.Cms.App.Web.Controllers
                             Title =
                                 "New " + actionItem.Meeting.Group.Name + " Action Item: " + "(" +
                                 actionItem.ActionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber +
-                                ")", 
-                            Strike = actionItem.Status == "Discussed" ? true : false, 
+                                ")",
+                            Strike = actionItem.Status == "Discussed" ? true : false,
                             Status = actionItem.Status
                         });
                 }
@@ -571,14 +571,14 @@ namespace Nato.Cms.App.Web.Controllers
                             Title =
                                 "Note the status of " + actionItem.Meeting.Group.Name + " Action Item: " + "(" +
                                 actionItem.ActionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber +
-                                ")", 
+                                ")",
                         });
                 }
             }
         }
 
         private static void CreateRecordOfMeetingReferences(
-            IEnumerable<ReportReference> references, 
+            IEnumerable<ReportReference> references,
             List<DocumentReferencesViewModel> referencesViewModel)
         {
             foreach (var reference in references.OrderBy(r => r.Order))
@@ -586,9 +586,9 @@ namespace Nato.Cms.App.Web.Controllers
                 referencesViewModel.Add(
                     new DocumentReferencesViewModel
                     {
-                        Title = reference.Revision.Document.Title, 
-                        RevisionId = reference.Revision.Id, 
-                        Strike = reference.IsDeleted, 
+                        Title = reference.Revision.Document.Title,
+                        RevisionId = reference.Revision.Id,
+                        Strike = reference.IsDeleted,
                         FreeText = reference.FreeText
                     });
             }

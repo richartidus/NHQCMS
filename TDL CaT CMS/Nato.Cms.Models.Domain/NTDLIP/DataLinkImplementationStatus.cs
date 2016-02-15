@@ -5,9 +5,9 @@ namespace Nato.Cms.Models.Domain.NTDLIP
     /// </summary>
     public enum DataLinkImplementationStatus
     {
-        Green = 1, 
+        Green = 1,
 
-        Yellow = 2, 
+        Yellow = 2,
 
         Red = 3
     }

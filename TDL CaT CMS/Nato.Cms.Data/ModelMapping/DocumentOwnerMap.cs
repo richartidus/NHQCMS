@@ -20,14 +20,14 @@ namespace Nato.Cms.Data.ModelMapping
             Property(entity => entity.Name)
                 .IsRequired()
                 .HasColumnAnnotation(
-                    "Index", 
+                    "Index",
                     new IndexAnnotation(new IndexAttribute("unique_name") { IsUnique = true }))
                 .HasMaxLength(NatoWorkingStructureEntity.NAME_MAX_LENGTH);
 
             Property(entity => entity.Abbreviation)
                 .IsRequired()
                 .HasColumnAnnotation(
-                    "Index", 
+                    "Index",
                     new IndexAnnotation(new IndexAttribute("unique_Abbreviation") { IsUnique = true }))
                 .HasMaxLength(10);
         }

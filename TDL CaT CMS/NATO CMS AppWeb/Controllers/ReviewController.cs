@@ -17,9 +17,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class ReviewController : CmsController
     {
         public ReviewController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -56,7 +56,7 @@ namespace Nato.Cms.App.Web.Controllers
             foreach (var workFlow in dgwmWorkflows)
             {
                 // We only care about the DgwmWorkflow object, but in order to check if the current user is included in a work-flow
-                // we need to check each of the review lines. 
+                // we need to check each of the review lines.
                 // Thus if any of the review lines contains the current user, return the DgwmWorkflow and break.
                 foreach (var reviewLine in workFlow.ReviewerLines)
                 {

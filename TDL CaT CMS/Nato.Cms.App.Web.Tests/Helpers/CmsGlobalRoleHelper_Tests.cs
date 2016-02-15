@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         {
             var expectedValue = false;
             Assert.AreEqual(
-                expectedValue, 
+                expectedValue,
                 CmsGlobalRoleHelper.IsAllowedMultipleUsers(GlobalRole.NationalCoViceChairman));
         }
 

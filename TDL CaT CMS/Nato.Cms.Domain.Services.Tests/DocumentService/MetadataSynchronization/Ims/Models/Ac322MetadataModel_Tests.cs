@@ -76,8 +76,8 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.MetadataSynchronization
             const string PARENT_GROUP_FULLNAME = "Parent Group Full Name";
 
             var expectedGroupNames = string.Format(
-                "{0}\n{1}", 
-                PARENT_GROUP_FULLNAME, 
+                "{0}\n{1}",
+                PARENT_GROUP_FULLNAME,
                 GroupModels.GetValidGroup().FullName);
 
             var groupSubmittedTo = GroupModels.GetValidGroup();
@@ -107,9 +107,9 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.MetadataSynchronization
             var expectedGroupNames = string.Format(
                 "{0}\n" +
                 "{1}\n" +
-                "{2}", 
-                GRANDPARENT_GROUP_FULLNAME, 
-                PARENT_GROUP_FULLNAME, 
+                "{2}",
+                GRANDPARENT_GROUP_FULLNAME,
+                PARENT_GROUP_FULLNAME,
                 GroupModels.GetValidGroup().FullName);
 
             var groupSubmittedTo = GroupModels.GetValidGroup();

@@ -19,14 +19,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             {
                 agendaItemParagraph =
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                        reportSectionHeader.Name.ToUpper(), 
+                        reportSectionHeader.Name.ToUpper(),
                         AgendaDocumentStyleInformation.SectionStrikeThroughHeaderStyleId);
             }
             else
             {
                 agendaItemParagraph =
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                        reportSectionHeader.Name.ToUpper(), 
+                        reportSectionHeader.Name.ToUpper(),
                         AgendaDocumentStyleInformation.SectionHeaderStyleId);
             }
 
@@ -34,7 +34,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             if (!string.IsNullOrEmpty(reportSectionHeader.FreeText))
             {
                 var freeTextParagraphs = reportSectionHeader.FreeText.Split(
-                    new[] { "\n" }, 
+                    new[] { "\n" },
                     StringSplitOptions.None);
 
                 agendaItemParagraphs.Add(

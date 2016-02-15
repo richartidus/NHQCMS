@@ -38,11 +38,11 @@ namespace Nato.Cms.Models.Domain
         /// <param name="type"></param>
         /// <param name="id"></param>
         public ChangeProposal(
-            string longNumber, 
-            DocumentOwner originator, 
-            ConfigurationItem configurationItem, 
-            int number, 
-            CapabilityTeamDocumentType type, 
+            string longNumber,
+            DocumentOwner originator,
+            ConfigurationItem configurationItem,
+            int number,
+            CapabilityTeamDocumentType type,
             int id = default(int))
             : base(longNumber, originator, type, id)
         {
@@ -199,8 +199,8 @@ namespace Nato.Cms.Models.Domain
         /// <param name="changeProposalRevision">The Change Proposal revision the comment sheet is for.</param>
         /// <returns>The latest published comment sheet for the change proposal and passed parameters.</returns>
         public CommentSheet GetLatestCommentSheet(
-            DocumentOwner documentOwner, 
-            Meeting meeting, 
+            DocumentOwner documentOwner,
+            Meeting meeting,
             Revision changeProposalRevision)
         {
             var documentOwnerCommentSheets = CommentSheets
@@ -228,10 +228,10 @@ namespace Nato.Cms.Models.Domain
         /// <param name="documentType">The document type (should always be a comment sheet).</param>
         /// <returns>The created comment sheet revision.</returns>
         public Revision RaiseCommentSheet(
-            DocumentOwner documentOwner, 
-            Meeting meeting, 
-            Classification classification, 
-            Releasability releasability, 
+            DocumentOwner documentOwner,
+            Meeting meeting,
+            Classification classification,
+            Releasability releasability,
             CapabilityTeamDocumentType documentType)
         {
             var currentPublishedRevision = GetLatestRevision();
@@ -245,8 +245,8 @@ namespace Nato.Cms.Models.Domain
             if (latestCommentSheet == null)
             {
                 latestCommentSheet = new CommentSheet(
-                    GetNewCommentSheetNumber(documentOwner, meeting), 
-                    documentOwner, 
+                    GetNewCommentSheetNumber(documentOwner, meeting),
+                    documentOwner,
                     documentType)
                 {
                     Title = Title
@@ -267,9 +267,9 @@ namespace Nato.Cms.Models.Domain
         private string GetNewCommentSheetNumber(DocumentOwner originator, Meeting meetingRaisedAt)
         {
             var commentSheetNumber = string.Format(
-                "{0}-{1}-C-M{2}", 
-                GetLatestRevision().DocumentNumberForRevision, 
-                originator.Abbreviation, 
+                "{0}-{1}-C-M{2}",
+                GetLatestRevision().DocumentNumberForRevision,
+                originator.Abbreviation,
                 meetingRaisedAt.Number);
 
             return commentSheetNumber;

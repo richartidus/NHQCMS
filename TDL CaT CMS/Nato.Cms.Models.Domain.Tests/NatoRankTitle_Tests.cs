@@ -17,8 +17,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidValues = new[]
             {
-                "OR-1!", 
-                "Mr.", 
+                "OR-1!",
+                "Mr.",
                 "Prof."
             };
 
@@ -43,13 +43,13 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                "Mr", 
-                "Mrs", 
-                "OR-1", 
-                "OR-5", 
-                "OR-8", 
-                "WO", 
-                "B1", 
+                "Mr",
+                "Mrs",
+                "OR-1",
+                "OR-5",
+                "OR-8",
+                "WO",
+                "B1",
                 "A7"
             };
 
@@ -69,9 +69,9 @@ namespace Nato.Cms.Models.Domain.Tests
             var expectedValue = "OR-1";
             var untrimmedValues = new[]
             {
-                " OR-1", 
-                "OR-1 ", 
-                " OR-1 ", 
+                " OR-1",
+                "OR-1 ",
+                " OR-1 ",
                 "   OR-1  "
             };
 

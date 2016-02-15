@@ -34,9 +34,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <param name="document">The base document that the ac322 document extension derives from</param>
         /// <param name="imsHeaderLogoService">Service to use when accessing IMS header logos.</param>
         public NewAc322ExtensionViewModelFactory(
-            UnitOfWork unitOfWork, 
-            SystemUser currentUser, 
-            Ac322Document document, 
+            UnitOfWork unitOfWork,
+            SystemUser currentUser,
+            Ac322Document document,
             IImsHeaderLogoService imsHeaderLogoService)
             : base(unitOfWork, currentUser)
         {
@@ -53,7 +53,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public override NewAc322ExtensionViewModel Build()
         {
             var documentViewFactory = new NewDocumentViewModelFactory<NewAc322ExtensionViewModel>(
-                m_unitOfWork, 
+                m_unitOfWork,
                 m_currentUser);
             m_viewModelBeingBuilt = documentViewFactory.Build();
             m_viewModelBeingBuilt.Ac322DocumentId = m_BaseAc322Document.Id;
@@ -114,13 +114,13 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                     user =>
                         new
                         {
-                            Id = user.Id, 
+                            Id = user.Id,
                             DisplayName =
                                 string.Format(
-                                    "{0} {1} {2}, {3}", 
-                                    user.NatoRankTitle.Name, 
-                                    user.FirstName, 
-                                    user.LastName, 
+                                    "{0} {1} {2}, {3}",
+                                    user.NatoRankTitle.Name,
+                                    user.FirstName,
+                                    user.LastName,
                                     user.Nationality.Abbreviation)
                         });
 

@@ -57,8 +57,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                 .Get(configurationItem => configurationItem.Group.Id == Group.Id);
 
             var configurationItemsList = new SelectList(
-                configurationItems.OrderBy(configurationItem => configurationItem.Name), 
-                "Id", 
+                configurationItems.OrderBy(configurationItem => configurationItem.Name),
+                "Id",
                 "Name");
             return configurationItemsList;
         }
@@ -71,8 +71,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
             var existingMlList = new SelectList(
                 GetRepository<MultiDocumentGroup>().Get()
-                    .OrderByDescending(multiDocumentGroup => multiDocumentGroup.Number), 
-                "Id", 
+                    .OrderByDescending(multiDocumentGroup => multiDocumentGroup.Number),
+                "Id",
                 "Number");
             return existingMlList;
         }

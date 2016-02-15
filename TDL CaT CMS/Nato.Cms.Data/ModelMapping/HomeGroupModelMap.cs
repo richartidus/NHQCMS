@@ -14,7 +14,7 @@ namespace Nato.Cms.Data.ModelMapping
             Property(m => m.GroupId)
                 .IsOptional()
                 .HasColumnAnnotation(
-                    "Index", 
+                    "Index",
                     new IndexAnnotation(new IndexAttribute("unique_group") { IsUnique = true }));
 
             HasMany(m => m.QuickLinks)

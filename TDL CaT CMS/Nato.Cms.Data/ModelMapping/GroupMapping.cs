@@ -18,7 +18,7 @@ namespace Nato.Cms.Data.ModelMapping
             Property(group => group.Name)
                 .IsRequired()
                 .HasColumnAnnotation(
-                    "Index", 
+                    "Index",
                     new IndexAnnotation(new IndexAttribute("unique_name") { IsUnique = true }))
                 .HasMaxLength(200);
 

@@ -19,14 +19,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             {
                 agendaItemParagraph =
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                        reportAgendaItem.Name.ToUpper(), 
+                        reportAgendaItem.Name.ToUpper(),
                         AgendaDocumentStyleInformation.AgendaStrikeThroughItemStyleId);
             }
             else
             {
                 agendaItemParagraph =
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                        reportAgendaItem.Name.ToUpper(), 
+                        reportAgendaItem.Name.ToUpper(),
                         AgendaDocumentStyleInformation.AgendaItemStyleId);
             }
 

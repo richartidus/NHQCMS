@@ -55,11 +55,11 @@
     <div class="form-group">
         @Html.LabelFor(model => model.ActionSheetRequired, new { @class = "col-sm-1 control-label" })
         <div class="col-sm-7">
-            @Html.DropDownListFor(model => model.ActionSheetRequired, 
+            @Html.DropDownListFor(model => model.ActionSheetRequired,
                 new SelectList(
                     new[]
                     {
-                        new { Value = "false", Text = "Not Required" }, 
+                        new { Value = "false", Text = "Not Required" },
                         new { Value = "true", Text = "Required" }
                     }, "Value", "Text"
                     ), new { @class = "form-control" })
@@ -69,11 +69,11 @@
     <div class="form-group">
         @Html.LabelFor(model => model.FrenchTranslationRequired, new { @class = "col-sm-1 control-label" })
         <div class="col-sm-7">
-            @Html.DropDownListFor(model => model.FrenchTranslationRequired, 
+            @Html.DropDownListFor(model => model.FrenchTranslationRequired,
                 new SelectList(
                     new[]
                     {
-                        new { Value = "false", Text = "Not Required" }, 
+                        new { Value = "false", Text = "Not Required" },
                         new { Value = "true", Text = "Required" }
                     }, "Value", "Text"
                     ), new { @class = "form-control" })

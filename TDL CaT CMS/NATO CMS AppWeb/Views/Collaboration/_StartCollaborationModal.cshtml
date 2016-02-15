@@ -8,12 +8,12 @@
                 <h4 class="modal-title">New Collaboration Details</h4>
             </div>
 
-            @using (Ajax.BeginForm("Start", "Collaboration", FormMethod.Post, 
+            @using (Ajax.BeginForm("Start", "Collaboration", FormMethod.Post,
                 new AjaxOptions()
                 {
-                    HttpMethod = "post", 
-                    InsertionMode = InsertionMode.Replace, 
-                    UpdateTargetId = "startCollaboration-modalBody", 
+                    HttpMethod = "post",
+                    InsertionMode = InsertionMode.Replace,
+                    UpdateTargetId = "startCollaboration-modalBody",
                     OnSuccess = "closeModalOnSuccess"
                 }))
             {

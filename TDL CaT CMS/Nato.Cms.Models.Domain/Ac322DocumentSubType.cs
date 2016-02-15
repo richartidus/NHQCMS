@@ -9,37 +9,37 @@ namespace Nato.Cms.Models.Domain
     public enum Ac322DocumentSubType
     {
         [ShowOnNewAc322Document]
-        Agenda = 1, 
+        Agenda = 1,
 
         [ShowOnNewAc322Document]
         [Display(Name = "Decision Sheet")]
-        DecisionSheet = 2, 
+        DecisionSheet = 2,
 
         [ShowOnNewAc322Document]
-        Document = 3, 
+        Document = 3,
 
         [ShowOnNewAc322Document]
-        Notice = 4, 
+        Notice = 4,
 
         [ShowOnNewAc322Document]
-        Record = 5, 
+        Record = 5,
 
         [ShowOnNewAc322Document]
         [Display(Name = "Working Paper")]
-        WorkingPaper = 6, 
+        WorkingPaper = 6,
 
         [ShowOnNewAc322ExtendedDocument]
-        Addendum = 7, 
+        Addendum = 7,
 
         [ShowOnNewAc322ExtendedDocument]
-        Corrigendum = 8, 
+        Corrigendum = 8,
 
         [ShowOnNewAc322ExtendedDocument]
-        Modification = 9, 
+        Modification = 9,
 
         [ShowOnNewAc322ExtendedDocument]
         [Display(Name = "Action Sheet")]
-        ActionSheet = 10, 
+        ActionSheet = 10,
 
         [ShowOnNewAc322ExtendedDocument]
         Revision = 11

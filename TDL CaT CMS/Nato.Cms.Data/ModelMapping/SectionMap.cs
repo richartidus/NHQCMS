@@ -14,7 +14,7 @@ namespace Nato.Cms.Data.ModelMapping
             Property(m => m.Name)
                 .IsRequired()
                 .HasColumnAnnotation(
-                    "Index", 
+                    "Index",
                     new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }))
                 .HasMaxLength(1);
             Property(m => m.Active).IsRequired();
@@ -22,7 +22,7 @@ namespace Nato.Cms.Data.ModelMapping
             Property(m => m.MovementOrder)
                 .IsRequired()
                 .HasColumnAnnotation(
-                    "Index", 
+                    "Index",
                     new IndexAnnotation(new IndexAttribute("unique_order") { IsUnique = true }));
         }
     }

@@ -69,8 +69,8 @@ namespace Nato.Cms.Domain.Services.DGWM
         public void AddContributer(User user)
         {
             var newReviewLine = new DgwmWorkflowReviewLine(
-                DgwmReviewerType.Contributor, 
-                DgwmWorkflowReviewLineState.PendingAction, 
+                DgwmReviewerType.Contributor,
+                DgwmWorkflowReviewLineState.PendingAction,
                 user);
             AddReviewLineToWorkflow(newReviewLine);
         }
@@ -139,7 +139,7 @@ namespace Nato.Cms.Domain.Services.DGWM
         }
 
         /// <summary>
-        /// Update the order of the review lines based on the review line provided. Review Lines with an Order property greater than the 
+        /// Update the order of the review lines based on the review line provided. Review Lines with an Order property greater than the
         /// review line provided will have their order increased by 1.
         /// </summary>
         /// <param name="updatedReviewLine">Review Line to re-order the </param>
@@ -157,7 +157,7 @@ namespace Nato.Cms.Domain.Services.DGWM
         }
 
         /// <summary>
-        /// Modify the list of reviewers to associate roles from the Global CMS Roles 
+        /// Modify the list of reviewers to associate roles from the Global CMS Roles
         /// </summary>
         /// <param name="globalRoles">List of global roles to append to list of reviewers</param>
         public void ConstructDefaultReviewersFromGlobalRoles(IEnumerable<CmsGlobalRole> globalRoles)

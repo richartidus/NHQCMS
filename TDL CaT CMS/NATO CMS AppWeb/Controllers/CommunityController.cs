@@ -17,9 +17,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class CommunityController : StandardMvcControllerBase<CommunityViewModel, Community>
     {
         public CommunityController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -35,8 +35,8 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(
                     community => new CommunityViewModel
                     {
-                        Id = community.Id, 
-                        Name = community.Name, 
+                        Id = community.Id,
+                        Name = community.Name,
                         Abbreviation = community.Abbreviation
                     })
                 .OrderBy(community => community.Name);
@@ -133,8 +133,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new CommunityViewModel
             {
-                Id = entity.Id, 
-                Name = entity.Name, 
+                Id = entity.Id,
+                Name = entity.Name,
                 Abbreviation = entity.Abbreviation
             };
 
@@ -161,7 +161,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (isNatoCommunity)
             {
                 ModelState.AddModelError(
-                    string.Empty, 
+                    string.Empty,
                     "This community is required by the system and cannot be deleted.");
                 result = View("Delete", model);
             }

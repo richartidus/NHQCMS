@@ -32,33 +32,33 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
             var meetingSubmittedTo = Revision.Meeting;
 
             SyncMetadataProperty(
-                Revision, 
-                revision => revision.DocumentNumberForRevision, 
-                openXml => openXml.DocumentNumber, 
+                Revision,
+                revision => revision.DocumentNumberForRevision,
+                openXml => openXml.DocumentNumber,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
             SyncMetadataProperty(
-                groupSubmittedTo, 
-                group => group.DocumentPrefix, 
-                openXml => openXml.Group, 
+                groupSubmittedTo,
+                group => group.DocumentPrefix,
+                openXml => openXml.Group,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
             SyncMetadataProperty(
-                meetingSubmittedTo, 
-                meeting => meeting.Number, 
-                openXml => openXml.Meeting, 
+                meetingSubmittedTo,
+                meeting => meeting.Number,
+                openXml => openXml.Meeting,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
             SyncMetadataProperty(
-                documentOriginator, 
-                originator => originator.Abbreviation, 
-                openXml => openXml.Originator, 
+                documentOriginator,
+                originator => originator.Abbreviation,
+                openXml => openXml.Originator,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
             SyncMetadataProperty(
-                Revision, 
-                revision => revision.RevisionNumber, 
-                openXml => openXml.Revision, 
+                Revision,
+                revision => revision.RevisionNumber,
+                openXml => openXml.Revision,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
         }
     }

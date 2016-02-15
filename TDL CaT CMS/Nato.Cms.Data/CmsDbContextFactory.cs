@@ -8,7 +8,7 @@ namespace Nato.Cms.Data
     public class CmsDbContextFactory : IDbContextFactory<CmsDbContext>
     {
         /// <summary>
-        /// Standard implementation. Hardwired and only used for building 
+        /// Standard implementation. Hardwired and only used for building
         /// </summary>
         /// <returns></returns>
         public CmsDbContext Create()

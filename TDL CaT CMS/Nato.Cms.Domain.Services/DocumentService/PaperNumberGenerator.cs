@@ -43,11 +43,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var nextPaperNumber = GetNextPaperSequenceNumber();
             var documentNumberPrefix = string.Format(
-                "{0}-{1}-M{2:00}-{3}{4:00}", 
-                Meeting.Group.DocumentPrefix, 
-                Originator.Abbreviation, 
-                Meeting.Number, 
-                m_paperType.PaperTypeAbbreviaton, 
+                "{0}-{1}-M{2:00}-{3}{4:00}",
+                Meeting.Group.DocumentPrefix,
+                Originator.Abbreviation,
+                Meeting.Number,
+                m_paperType.PaperTypeAbbreviaton,
                 nextPaperNumber);
 
             return documentNumberPrefix;

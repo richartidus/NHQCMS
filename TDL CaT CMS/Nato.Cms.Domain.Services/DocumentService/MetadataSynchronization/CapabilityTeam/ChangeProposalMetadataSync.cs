@@ -30,7 +30,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
         /// <param name="changeProposalRevision">The revision of the .docx document.</param>
         /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
         public ChangeProposalMetadataSync(
-            Revision changeProposalRevision, 
+            Revision changeProposalRevision,
             ChangeProposalOpenXmlWordprocessingMetadataHandler xmlHandler)
             : base(changeProposalRevision, xmlHandler)
         {
@@ -54,34 +54,34 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
             var associatedConfigurationItem = ChangeProposal.ConfigurationItem;
 
             SyncMetadataProperty(
-                associatedConfigurationItem, 
-                configurationItem => configurationItem.Name, 
-                openXml => openXml.ConfigurationItemVersion, 
+                associatedConfigurationItem,
+                configurationItem => configurationItem.Name,
+                openXml => openXml.ConfigurationItemVersion,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
             SyncMetadataProperty(
-                ChangeProposal, 
-                changeProposal => changeProposal.CoordinatedImplementationRequired, 
-                openXml => openXml.CoordinatedImplementation, 
+                ChangeProposal,
+                changeProposal => changeProposal.CoordinatedImplementationRequired,
+                openXml => openXml.CoordinatedImplementation,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
             SyncMetadataProperty(
-                ChangeProposal, 
-                changeProposal => changeProposal.NatoEffectiveDate, 
-                openXml => openXml.NatoEffectiveDate, 
+                ChangeProposal,
+                changeProposal => changeProposal.NatoEffectiveDate,
+                openXml => openXml.NatoEffectiveDate,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
             SetContentControlBlockValue(
-                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument, 
-                "AssociatedCPs", 
+                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument,
+                "AssociatedCPs",
                 GetAssociatedCPsContentBlock(ChangeProposal.ChangeProposalGroup));
             SetContentControlBlockValue(
-                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument, 
-                "Movements", 
+                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument,
+                "Movements",
                 GetMovementsContentBlock());
             SetContentControlRunValue(
-                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument, 
-                "CoordinatedImplementationDisplay", 
+                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument,
+                "CoordinatedImplementationDisplay",
                 GetCoordinatedImplementationContentRun());
         }
 

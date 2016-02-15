@@ -48,11 +48,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="urlService">Service to create system specific URLs.</param>
         /// <param name="mailHandler">Service for sending messages to users.</param>
         public RequestAccessController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
-            IProfileService profileService, 
-            IUrlService urlService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
+            IProfileService profileService,
+            IUrlService urlService,
             IMailHandler mailHandler)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -87,7 +87,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (!ModelState.IsValid || !validationResult.IsValid)
             {
                 ModelState.AddModelError(
-                    string.Empty, 
+                    string.Empty,
                     "One or more fields have errors. Correct them and send the request again.");
                 AddValidationResultErrorsToModelState(validationResult);
 
@@ -100,9 +100,9 @@ namespace Nato.Cms.App.Web.Controllers
                     try
                     {
                         var workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(
-                            model, 
-                            UnitOfWork, 
-                            m_urlService, 
+                            model,
+                            UnitOfWork,
+                            m_urlService,
                             m_mailHandler);
 
                         workflow.CreateRequest(model);
@@ -118,7 +118,7 @@ namespace Nato.Cms.App.Web.Controllers
                         Logger.Fatal(exception.Message);
 
                         ModelState.AddModelError(
-                            string.Empty, 
+                            string.Empty,
                             "Unable to send email. If problems persist contact system support.");
                         AddValidationResultErrorsToModelState(validationResult);
 
@@ -198,8 +198,8 @@ namespace Nato.Cms.App.Web.Controllers
                                     account =>
                                         account.Role == Role.GroupManager &&
                                         account.Status == Account.AccountStatus.Activated))
-                        .OrderBy(group => group.Name), 
-                    "Id", 
+                        .OrderBy(group => group.Name),
+                    "Id",
                     "Name");
             model.UserTypes =
                 WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
@@ -207,14 +207,14 @@ namespace Nato.Cms.App.Web.Controllers
             model.Titles = new SelectList(
                 GetRepository<NatoRankTitle>().Get()
                     .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Title)
-                    .OrderBy(title => title.Name), 
-                "Id", 
+                    .OrderBy(title => title.Name),
+                "Id",
                 "Name");
             model.Ranks = new SelectList(
                 GetRepository<NatoRankTitle>().Get()
                     .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Rank)
-                    .OrderBy(title => title.Name), 
-                "Id", 
+                    .OrderBy(title => title.Name),
+                "Id",
                 "Name");
 
             model.Nations = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
@@ -222,8 +222,8 @@ namespace Nato.Cms.App.Web.Controllers
             model.Organisations = new SelectList(GetOrganisations(), "Id", "Name");
             model.SupportStaffs = new SelectList(
                 GetRepository<SupportStaff>().Get()
-                    .OrderBy(supportStaff => supportStaff.Name), 
-                "Id", 
+                    .OrderBy(supportStaff => supportStaff.Name),
+                "Id",
                 "Name");
 
             model.NatoAgencies = new SelectList(new List<SelectListItem>());
@@ -232,8 +232,8 @@ namespace Nato.Cms.App.Web.Controllers
                 model.NatoAgencies = new SelectList(
                     GetRepository<NatoAgency>()
                         .Get(agency => agency.SeniorNatoBody.Id == model.OrganisationId)
-                        .OrderBy(natoAgency => natoAgency.Name), 
-                    "Id", 
+                        .OrderBy(natoAgency => natoAgency.Name),
+                    "Id",
                     "Name");
             }
 
@@ -272,7 +272,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var errorModel = new ErrorAlertView
                 {
-                    Title = "No Associated Agencies", 
+                    Title = "No Associated Agencies",
                     Description = "No associated agencies could be found for the selected NATO body."
                 };
 
@@ -282,7 +282,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var container = new JsonContainer
                 {
-                    Success = true, 
+                    Success = true,
                     Values = associatedAgencies
                         .Select(agency => new { agency.Id, agency.Name })
                         .OrderBy(agency => agency.Name)

@@ -82,9 +82,9 @@ namespace Nato.Cms.Models.Domain.Tests
             var expectedValue = "Unclassified";
             var untrimmedValues = new[]
             {
-                " Unclassified", 
-                "Unclassified ", 
-                " Unclassified ", 
+                " Unclassified",
+                "Unclassified ",
+                " Unclassified ",
                 "   Unclassified  "
             };
 

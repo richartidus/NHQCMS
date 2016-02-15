@@ -50,9 +50,9 @@ namespace Nato.Cms.SharePoint
         {
             var context = new ClientContext(SharePointHelper.SHAREPOINT_URL)
             {
-                AuthenticationMode = ClientAuthenticationMode.FormsAuthentication, 
+                AuthenticationMode = ClientAuthenticationMode.FormsAuthentication,
                 FormsAuthenticationLoginInfo = new FormsAuthenticationLoginInfo(
-                    SYSTEM_ACCOUNT_LOGINNAME, 
+                    SYSTEM_ACCOUNT_LOGINNAME,
                     SYSTEM_ACCOUNT_PASSWORD)
             };
 
@@ -91,10 +91,10 @@ namespace Nato.Cms.SharePoint
 
                 var webCreationInformation = new WebCreationInformation
                 {
-                    Title = title, 
-                    Description = description, 
-                    WebTemplate = SharePointSiteDefinitions.CONFIGURATION_GROUP_SITE, 
-                    Url = SharePointHelper.GetUrlOfString(title), 
+                    Title = title,
+                    Description = description,
+                    WebTemplate = SharePointSiteDefinitions.CONFIGURATION_GROUP_SITE,
+                    Url = SharePointHelper.GetUrlOfString(title),
                     UseSamePermissionsAsParentSite = true
                 };
 

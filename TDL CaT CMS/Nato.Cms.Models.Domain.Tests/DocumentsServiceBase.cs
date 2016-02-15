@@ -82,7 +82,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             Collaborators = new List<Collaborator>()
             {
-                CreateCollaborator(1, "Simon", "Green", CollaborationRight.Read), 
+                CreateCollaborator(1, "Simon", "Green", CollaborationRight.Read),
             };
         }
 
@@ -126,21 +126,21 @@ namespace Nato.Cms.Models.Domain.Tests
             MockNotificationService.Setup(
                 service =>
                     service.SendNotification(
-                        It.IsAny<User>(), 
-                        It.IsAny<Group>(), 
-                        It.IsAny<Notification.Categories>(), 
-                        It.IsAny<string>(), 
-                        It.IsAny<string>(), 
-                        It.IsAny<string>(), 
+                        It.IsAny<User>(),
+                        It.IsAny<Group>(),
+                        It.IsAny<Notification.Categories>(),
+                        It.IsAny<string>(),
+                        It.IsAny<string>(),
+                        It.IsAny<string>(),
                         It.IsAny<int>()));
 
             var mockLogger = new Mock<ILogger>();
 
             DocumentsService = new DocumentsService(
-                unitOfWorkMock.Object, 
-                MockNotificationService.Object, 
-                mockLogger.Object, 
-                new Mock<IImsHeaderLogoService>().Object, 
+                unitOfWorkMock.Object,
+                MockNotificationService.Object,
+                mockLogger.Object,
+                new Mock<IImsHeaderLogoService>().Object,
                 new Mock<IGroupLogoService>().Object);
         }
 
@@ -156,11 +156,11 @@ namespace Nato.Cms.Models.Domain.Tests
             return new Collaborator(
                 new User(id)
                 {
-                    FirstName = firstName, 
-                    LastName = surname, 
-                    NatoRankTitle = new NatoRankTitle("Mr"), 
+                    FirstName = firstName,
+                    LastName = surname,
+                    NatoRankTitle = new NatoRankTitle("Mr"),
                     Nationality = new Nation("United Kingdom")
-                }, 
+                },
                 right);
         }
 
@@ -174,21 +174,21 @@ namespace Nato.Cms.Models.Domain.Tests
             var releasability = new Releasability("Test Releasability");
             var group = new CapabilityTeam("Test Group");
             var document = new ChangeProposal(
-                It.IsAny<string>(), 
-                It.IsAny<DocumentOwner>(), 
-                It.IsAny<ConfigurationItem>(), 
-                It.IsAny<int>(), 
-                It.IsAny<CapabilityTeamDocumentType>(), 
+                It.IsAny<string>(),
+                It.IsAny<DocumentOwner>(),
+                It.IsAny<ConfigurationItem>(),
+                It.IsAny<int>(),
+                It.IsAny<CapabilityTeamDocumentType>(),
                 1234);
             var revision = new Revision(
-                It.IsAny<int>(), 
+                It.IsAny<int>(),
                 new Meeting(
-                    It.IsAny<int>(), 
-                    new DateTime(2015, 1, 2), 
-                    new DateTime(2015, 3, 4), 
-                    group), 
-                classification, 
-                releasability, 
+                    It.IsAny<int>(),
+                    new DateTime(2015, 1, 2),
+                    new DateTime(2015, 3, 4),
+                    group),
+                classification,
+                releasability,
                 document);
             document.Revisions.Add(revision);
 

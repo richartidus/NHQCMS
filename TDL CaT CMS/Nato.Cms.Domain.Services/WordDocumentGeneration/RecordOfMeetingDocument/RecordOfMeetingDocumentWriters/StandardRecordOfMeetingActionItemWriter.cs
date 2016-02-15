@@ -14,7 +14,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
     internal class StandardRecordOfMeetingActionItemWriter : IROMMeetingActionItemWriter
     {
         public StandardRecordOfMeetingActionItemWriter(
-            WordprocessingDocumentFacade wordDocument, 
+            WordprocessingDocumentFacade wordDocument,
             bool withLinks = false)
         {
             m_WithLinks = withLinks;
@@ -35,7 +35,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 
             returnValue.Add(
                 CreateParagraph(
-                    meetingActionItem.Status == "Discussed", 
+                    meetingActionItem.Status == "Discussed",
                     meetingActionItem.ItemWasAddedAtMeeting(
                         meetingActionItem.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id)));
 
@@ -47,17 +47,17 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             var returnValue = default(Paragraph);
 
             var fileLocationRelativeToDocument = string.Format(
-                @"../../{0}/{1}", 
-                MeetingZipDirectoryStructure.AgendaDirectory_ActionItemList, 
+                @"../../{0}/{1}",
+                MeetingZipDirectoryStructure.AgendaDirectory_ActionItemList,
                 NumberOrdinal.Ordinal(m_meetingActionItem.Meeting.Number) + " " + m_meetingActionItem.Meeting.Group.Name +
                 " " + "Meeting Action Item Status List.docx");
 
             var fileUri = new Uri(
-                string.Format("{0}#{1}", fileLocationRelativeToDocument, m_meetingActionItem.Id), 
+                string.Format("{0}#{1}", fileLocationRelativeToDocument, m_meetingActionItem.Id),
                 UriKind.RelativeOrAbsolute);
             var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(
-                fileUri, 
-                true, 
+                fileUri,
+                true,
                 "ai" + m_meetingActionItem.Id.ToString());
 
             var text =

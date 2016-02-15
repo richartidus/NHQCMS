@@ -62,8 +62,8 @@ namespace Nato.Cms.App.Web.Tests
         {
             var nations = new List<Nation>()
             {
-                new Nation("United States", 0) { Abbreviation = "USA", ShortAbbreviation = "US" }, 
-                new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" }, 
+                new Nation("United States", 0) { Abbreviation = "USA", ShortAbbreviation = "US" },
+                new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" },
                 new Nation("France", 2) { Abbreviation = "FRA", ShortAbbreviation = "FR" }
             };
 
@@ -76,7 +76,7 @@ namespace Nato.Cms.App.Web.Tests
                     nations
                 );
 
-            
+
             unitOfWorkMock.RegisterMockRepository(mockNationRepo.Object);
         }
 
@@ -103,9 +103,9 @@ namespace Nato.Cms.App.Web.Tests
         {
             // TODO: Remove this test as can only check the name of the view if the overload where name is specified is used
             var controller = new ConfigurationItemController(
-                MockObject.Get<ILogger>(), 
-                unitOfWorkMock.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                unitOfWorkMock.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             var view = controller.New(1) as ViewResult;
 
@@ -115,15 +115,15 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Ensure the view is returned with a model appropriate for creating a new nation 
+        /// Ensure the view is returned with a model appropriate for creating a new nation
         /// </summary>
         [TestMethod]
         public void NewActionViewEmptyModel_Test()
         {
             var controller = new ConfigurationItemController(
-                MockObject.Get<ILogger>(), 
-                unitOfWorkMock.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                unitOfWorkMock.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             var view = controller.New(m_SampleGroup.Id) as ViewResult;
 
@@ -139,22 +139,22 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Ensure that the new nation view model is saved to the repository 
+        /// Ensure that the new nation view model is saved to the repository
         /// </summary>
         [TestMethod]
         public void NewActionModelSupplied_Test()
         {
             var viewModel = new ConfigurationItemViewModel
             {
-                Abbreviation = "5516", 
-                CustodianId = m_SampleCustodian.Id, 
-                GroupId = m_SampleGroup.Id, 
+                Abbreviation = "5516",
+                CustodianId = m_SampleCustodian.Id,
+                GroupId = m_SampleGroup.Id,
                 Name = "STANAG 5516"
             };
             var controller = new ConfigurationItemController(
-                MockObject.Get<ILogger>(), 
-                unitOfWorkMock.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                unitOfWorkMock.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             var returnedAction = controller.New(viewModel);
@@ -171,9 +171,9 @@ namespace Nato.Cms.App.Web.Tests
         {
             var viewModel = new ConfigurationItemViewModel();
             var controller = new ConfigurationItemController(
-                MockObject.Get<ILogger>(), 
-                unitOfWorkMock.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                unitOfWorkMock.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             controller.ModelState.AddModelError("test", "test");
             var actionResult = controller.New(viewModel) as ViewResult;
@@ -190,9 +190,9 @@ namespace Nato.Cms.App.Web.Tests
         public void IndexAction_Test()
         {
             var controller = new ConfigurationItemController(
-                MockObject.Get<ILogger>(), 
-                unitOfWorkMock.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                unitOfWorkMock.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             var view = controller.Index(m_SampleGroup.Id) as ViewResult;
 
@@ -210,9 +210,9 @@ namespace Nato.Cms.App.Web.Tests
             mockConfigurationItemRepository.Setup(repo => repo.Get(It.IsAny<int>())).Throws<EntityNotFoundException>();
             unitOfWorkMock.RegisterMockRepository(mockConfigurationItemRepository.Object);
             var controller = new ConfigurationItemController(
-                MockObject.Get<ILogger>(), 
-                unitOfWorkMock.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                unitOfWorkMock.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             var httpStatusErrorResult = controller.Update(m_SampleGroup.Id) as HttpStatusCodeResult;
 
@@ -228,15 +228,15 @@ namespace Nato.Cms.App.Web.Tests
         {
             var viewModel = new ConfigurationItemViewModel()
             {
-                Abbreviation = "5516", 
-                CustodianId = m_SampleCustodian.Id, 
-                GroupId = m_SampleGroup.Id, 
+                Abbreviation = "5516",
+                CustodianId = m_SampleCustodian.Id,
+                GroupId = m_SampleGroup.Id,
                 Name = "STANAG 5516"
             };
             var controller = new ConfigurationItemController(
-                MockObject.Get<ILogger>(), 
-                unitOfWorkMock.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                unitOfWorkMock.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             var result = controller.Update(viewModel) as RedirectToRouteResult;
@@ -253,9 +253,9 @@ namespace Nato.Cms.App.Web.Tests
         {
             var viewModel = new ConfigurationItemViewModel();
             var controller = new ConfigurationItemController(
-                MockObject.Get<ILogger>(), 
-                unitOfWorkMock.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                unitOfWorkMock.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             controller.ModelState.AddModelError("test", "test");
 
@@ -279,15 +279,15 @@ namespace Nato.Cms.App.Web.Tests
             unitOfWorkMock.RegisterMockRepository(mockConfigurationItemRepository.Object);
             var viewModel = new ConfigurationItemViewModel()
             {
-                Abbreviation = "5516", 
-                CustodianId = m_SampleCustodian.Id, 
-                GroupId = m_SampleGroup.Id, 
+                Abbreviation = "5516",
+                CustodianId = m_SampleCustodian.Id,
+                GroupId = m_SampleGroup.Id,
                 Name = "STANAG 5516"
             };
             var controller = new ConfigurationItemController(
-                MockObject.Get<ILogger>(), 
-                unitOfWorkMock.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                unitOfWorkMock.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             var actionResult = controller.Update(viewModel) as ViewResult;

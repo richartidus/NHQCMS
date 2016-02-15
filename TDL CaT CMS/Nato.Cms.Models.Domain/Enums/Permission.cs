@@ -13,19 +13,19 @@ namespace Nato.Cms.Models.Domain.Enums
         /// Calendar: View Calendar
         /// </summary>
         [Display(Name = "Calendar: View Calendar")]
-        CalendarView = 100, 
+        CalendarView = 100,
 
         /// <summary>
         /// Calendar: Edit Calendar
         /// </summary>
         [Display(Name = "Calendar: Edit Calendar")]
-        CalendarEdit = 101, 
+        CalendarEdit = 101,
 
         /// <summary>
         /// Calendar: Access and View Calendar Details (Meta data only)
         /// </summary>
         [Display(Name = "Calendar: Access and View Calendar Details (Meta data only)")]
-        CalendarAccessViewMetadata = 102, 
+        CalendarAccessViewMetadata = 102,
 
         #endregion
 
@@ -35,7 +35,7 @@ namespace Nato.Cms.Models.Domain.Enums
         /// Submissions: View Submission Log
         /// </summary>
         [Display(Name = "Submissions: View Submission Log")]
-        SubmissionsViewLog = 200, 
+        SubmissionsViewLog = 200,
 
         #endregion
 
@@ -45,67 +45,67 @@ namespace Nato.Cms.Models.Domain.Enums
         /// Change Proposals: Change Proposal Search
         /// </summary>
         [Display(Name = "Change Proposals: Change Proposal Search")]
-        ChangeProposalSearch = 300, 
+        ChangeProposalSearch = 300,
 
         /// <summary>
         /// Change Proposals: View Draft Change Proposals
         /// </summary>
         [Display(Name = "Change Proposals: View Draft Change Proposals")]
-        ChangeProposalViewDraft = 301, 
+        ChangeProposalViewDraft = 301,
 
         /// <summary>
         /// Change Proposals: View Published Change Proposals
         /// </summary>
         [Display(Name = "Change Proposals: View Published Change Proposals")]
-        ChangeProposalViewPublished = 302, 
+        ChangeProposalViewPublished = 302,
 
         /// <summary>
         /// Change Proposals: Publish or Reject Change Proposals
         /// </summary>
         [Display(Name = "Change Proposals: Publish or Reject Change Proposals")]
-        ChangeProposalPublishReject = 303, 
+        ChangeProposalPublishReject = 303,
 
         /// <summary>
         /// Change Proposals: Manage Configuration Items
         /// </summary>
         [Display(Name = "Change Proposals: Manage Configuration Items")]
-        ChangeProposalManageConfigurationItems = 304, 
+        ChangeProposalManageConfigurationItems = 304,
 
         /// <summary>
         /// Change Proposals: Manage Movements
         /// </summary>
         [Display(Name = "Change Proposals: Manage Movements")]
-        ChangeProposalManageMovements = 305, 
+        ChangeProposalManageMovements = 305,
 
         /// <summary>
         /// Change Proposals: View Metadata
         /// </summary>
         [Display(Name = "Change Proposals: View Metadata")]
-        ChangeProposalViewMetadata = 306, 
+        ChangeProposalViewMetadata = 306,
 
         /// <summary>
         /// Change Proposals: New Revision
         /// </summary>
         [Display(Name = "Change Proposals: New Revision")]
-        ChangeProposalNewRevision = 307, 
+        ChangeProposalNewRevision = 307,
 
         /// <summary>
         /// Change Proposals: Check Out/In Draft
         /// </summary>
         [Display(Name = "Change Proposals: Check Out/In Draft")]
-        ChangeProposalCheckOutInDraft = 308, 
+        ChangeProposalCheckOutInDraft = 308,
 
         /// <summary>
         /// Change Proposals: Request Publish
         /// </summary>
         [Display(Name = "Change Proposals: Request Publish")]
-        ChangeProposalRequestPublish = 309, 
+        ChangeProposalRequestPublish = 309,
 
         /// <summary>
         /// Change Proposals: Create Change Proposal
         /// </summary>
         [Display(Name = "Change Proposals: Create Change Proposal")]
-        ChangeProposalCreate = 310, 
+        ChangeProposalCreate = 310,
 
         #endregion
 
@@ -115,49 +115,49 @@ namespace Nato.Cms.Models.Domain.Enums
         /// Change Proposal Comment Sheets: Generate New Comment Sheets
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: Generate New Comment Sheets")]
-        ChangeProposalCommentSheetGenerate = 400, 
+        ChangeProposalCommentSheetGenerate = 400,
 
         /// <summary>
         /// Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets")]
-        ChangeProposalCommentSheetPublishReject = 401, 
+        ChangeProposalCommentSheetPublishReject = 401,
 
         /// <summary>
         /// Change Proposal Comment Sheets: View Metadata
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: View Metadata")]
-        ChangeProposalCommentSheetViewMetadata = 402, 
+        ChangeProposalCommentSheetViewMetadata = 402,
 
         /// <summary>
         /// Change Proposal Comment Sheets: Raise New Revision
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: Raise New Revision")]
-        ChangeProposalCommentSheetNewRevision = 403, 
+        ChangeProposalCommentSheetNewRevision = 403,
 
         /// <summary>
         /// Change Proposal Comment Sheets: Check Out/In Draft
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: Check Out/In Draft")]
-        ChangeProposalCommentSheetCheckOutInDraft = 404, 
+        ChangeProposalCommentSheetCheckOutInDraft = 404,
 
         /// <summary>
         /// Change Proposal Comment Sheets: View Drafts
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: View Drafts")]
-        ChangeProposalCommentSheetViewDraft = 405, 
+        ChangeProposalCommentSheetViewDraft = 405,
 
         /// <summary>
         /// Change Proposal Comment Sheets: View Published Revisions
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: View Published Revisions")]
-        ChangeProposalCommentSheetViewPublished = 406, 
+        ChangeProposalCommentSheetViewPublished = 406,
 
         /// <summary>
         /// Change Proposal Comment Sheets: Request Publish
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: Request Publish")]
-        ChangeProposalCommentSheetRequestPublish = 407, 
+        ChangeProposalCommentSheetRequestPublish = 407,
 
         #endregion
 
@@ -167,73 +167,73 @@ namespace Nato.Cms.Models.Domain.Enums
         /// Documents: Document Search
         /// </summary>
         [Display(Name = "Documents: Document Search")]
-        DocumentsSearch = 500, 
+        DocumentsSearch = 500,
 
         /// <summary>
         /// Documents: View Draft Documents
         /// </summary>
         [Display(Name = "Documents: View Draft Documents")]
-        DocumentsViewDraftDocuments = 501, 
+        DocumentsViewDraftDocuments = 501,
 
         /// <summary>
         /// Documents: View Published Documents
         /// </summary>
         [Display(Name = "Documents: View Published Documents")]
-        DocumentsViewPublishedDocuments = 502, 
+        DocumentsViewPublishedDocuments = 502,
 
         /// <summary>
         /// Documents: Create/Edit Draft Documents
         /// </summary>
         [Display(Name = "Documents: Create/Edit Draft Documents")]
-        DocumentsCreateDraftDocuments = 503, 
+        DocumentsCreateDraftDocuments = 503,
 
         /// <summary>
         /// Documents: Publish or Reject Documents
         /// </summary>
         [Display(Name = "Documents: Publish or Reject Documents")]
-        DocumentsPublishReject = 504, 
+        DocumentsPublishReject = 504,
 
         /// <summary>
         /// Documents: View Agenda
         /// </summary>
         [Display(Name = "Documents: View Agenda")]
-        DocumentsViewAgenda = 505, 
+        DocumentsViewAgenda = 505,
 
         /// <summary>
         /// Documents: View Change Proposal Movement Record
         /// </summary>
         [Display(Name = "Documents: View Change Proposal Movement Record")]
-        DocumentsViewChangeProposalMovementRecord = 506, 
+        DocumentsViewChangeProposalMovementRecord = 506,
 
         /// <summary>
         /// Documents: View Action Item Status List
         /// </summary>
         [Display(Name = "Documents: View Action Item Status List")]
-        DocumentsViewActionItemStatusList = 507, 
+        DocumentsViewActionItemStatusList = 507,
 
         /// <summary>
         /// Documents: View Metadata
         /// </summary>
         [Display(Name = "Documents: View Metadata")]
-        DocumentsViewMetadata = 508, 
+        DocumentsViewMetadata = 508,
 
         /// <summary>
         /// Documents: Raise New Revision
         /// </summary>
         [Display(Name = "Documents: Raise New Revision")]
-        DocumentsRaiseNewRevision = 509, 
+        DocumentsRaiseNewRevision = 509,
 
         /// <summary>
         /// Documents: Check Out/In Draft
         /// </summary>
         [Display(Name = "Documents: Check Out/In Draft")]
-        DocumentsCheckOutInDraft = 510, 
+        DocumentsCheckOutInDraft = 510,
 
         /// <summary>
         /// Documents: Request Publish
         /// </summary>
         [Display(Name = "Documents: Request Publish")]
-        DocumentsRequestPublish = 511, 
+        DocumentsRequestPublish = 511,
 
         #endregion
 
@@ -243,19 +243,19 @@ namespace Nato.Cms.Models.Domain.Enums
         /// Voting: Manage Voting Periods
         /// </summary>
         [Display(Name = "Voting: Manage Voting Periods")]
-        VotingManagePeriods = 600, 
+        VotingManagePeriods = 600,
 
         /// <summary>
         /// Voting: Vote on Change Proposals
         /// </summary>
         [Display(Name = "Voting: Vote on Change Proposals")]
-        VotingVoteOnChangeProposals = 601, 
+        VotingVoteOnChangeProposals = 601,
 
         /// <summary>
         /// Voting: View Voting Results
         /// </summary>
         [Display(Name = "Voting: View Voting Results")]
-        VotingViewResults = 602, 
+        VotingViewResults = 602,
 
         #endregion
 
@@ -265,13 +265,13 @@ namespace Nato.Cms.Models.Domain.Enums
         /// NTDLIP: View/export NTDLIP
         /// </summary>
         [Display(Name = "NTDLIP: View/export NTDLIP")]
-        NtdlipViewExport = 700, 
+        NtdlipViewExport = 700,
 
         /// <summary>
         /// NTDLIP: List Management
         /// </summary>
         [Display(Name = "NTDLIP: List Management")]
-        NtdlipListManagement = 701, 
+        NtdlipListManagement = 701,
 
         #endregion
 
@@ -281,13 +281,13 @@ namespace Nato.Cms.Models.Domain.Enums
         /// Meetings: Meeting Management
         /// </summary>
         [Display(Name = "Meetings: Meeting Management")]
-        MeetingsManage = 900, 
+        MeetingsManage = 900,
 
         /// <summary>
         /// Meetings: Respond to Action Items
         /// </summary>
         [Display(Name = "Meetings: Respond to Action Items")]
-        MeetingsActionItemResponse = 901, 
+        MeetingsActionItemResponse = 901,
 
         #endregion
 
@@ -297,7 +297,7 @@ namespace Nato.Cms.Models.Domain.Enums
         /// Groups: Manage Group
         /// </summary>
         [Display(Name = "Groups: Manage Group")]
-        GroupsManage = 1000, 
+        GroupsManage = 1000,
 
         #endregion
 
@@ -307,37 +307,37 @@ namespace Nato.Cms.Models.Domain.Enums
         /// DGWM: Create DGWM Document
         /// </summary>
         [Display(Name = "DGWM: Create Document")]
-        CreateDgwmDocument = 1100, 
+        CreateDgwmDocument = 1100,
 
         /// <summary>
         /// DGWM: View Published document Metadata
         /// </summary>
         [Display(Name = "DGWM: View Published DGWM Document Metadata")]
-        ViewPublishedDgwmDocumentMetadata = 1101, 
+        ViewPublishedDgwmDocumentMetadata = 1101,
 
         /// <summary>
         /// DGWM: Create New DGWM Document Revision
         /// </summary>
         [Display(Name = "DGWM: New DGWM Document Revision")]
-        NewDgwmDocumentRevision = 1102, 
+        NewDgwmDocumentRevision = 1102,
 
         /// <summary>
         /// DGWM: Check in/out DGWM Document Draft
         /// </summary>
         [Display(Name = "DGWM: Check out/in draft DGWM document")]
-        CheckOutInDgwmDraft = 1103, 
+        CheckOutInDgwmDraft = 1103,
 
         /// <summary>
         /// DGWM: View Draft DGWM Document
         /// </summary>
         [Display(Name = "DGWM: View Draft DGWM Document")]
-        ViewDgwmDraft = 1104, 
+        ViewDgwmDraft = 1104,
 
         /// <summary>
         /// DGWM: View Published DGWM Document Revision
         /// </summary>
         [Display(Name = "DGWM: View Published DGWM Document Revision")]
-        ViewPublishedDgwmDocumentRevision = 1105, 
+        ViewPublishedDgwmDocumentRevision = 1105,
 
         #endregion
     }

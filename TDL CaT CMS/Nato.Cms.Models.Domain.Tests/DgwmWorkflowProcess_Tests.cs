@@ -22,34 +22,34 @@ namespace Nato.Cms.Models.Domain.Tests
         private ImsDocument GetDocument(int id)
         {
             var newDocument = new Ac322Document(
-                It.IsAny<int>(), 
-                It.IsAny<int>(), 
-                It.IsAny<Ac322DocumentSubType>(), 
-                It.IsAny<Community>(), 
-                It.IsAny<Group>(), 
-                It.IsAny<User>(), 
-                It.IsAny<string>(), 
-                It.IsAny<DocumentOwner>(), 
-                It.IsAny<DocumentType>(), 
+                It.IsAny<int>(),
+                It.IsAny<int>(),
+                It.IsAny<Ac322DocumentSubType>(),
+                It.IsAny<Community>(),
+                It.IsAny<Group>(),
+                It.IsAny<User>(),
+                It.IsAny<string>(),
+                It.IsAny<DocumentOwner>(),
+                It.IsAny<DocumentType>(),
                 1234
                 );
 
             var meeting = new Meeting(
-                It.IsAny<int>(), 
-                DateTime.UtcNow, 
-                DateTime.UtcNow.AddDays(1), 
+                It.IsAny<int>(),
+                DateTime.UtcNow,
+                DateTime.UtcNow.AddDays(1),
                 new CapabilityTeam("test"));
 
             var revision = newDocument.NewRevision(
-                new Classification("Test Classification", true), 
+                new Classification("Test Classification", true),
                 new Releasability("Test Releasability"));
 
             revision = new Revision(
-                It.IsAny<int>(), 
-                meeting, 
-                new Classification("test", true), 
-                new Releasability("Test Releasability"), 
-                It.IsAny<Document>(), 
+                It.IsAny<int>(),
+                meeting,
+                new Classification("test", true),
+                new Releasability("Test Releasability"),
+                It.IsAny<Document>(),
                 It.IsAny<int>());
 
             revision.SetToApproved(DateTime.UtcNow);
@@ -165,7 +165,7 @@ namespace Nato.Cms.Models.Domain.Tests
             var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser());
             var globalRoles = new List<CmsGlobalRole>()
             {
-                new CmsGlobalRole(99999) { Role = GlobalRole.Director }, 
+                new CmsGlobalRole(99999) { Role = GlobalRole.Director },
                 new CmsGlobalRole(92349234) { Role = GlobalRole.NationalCoViceChairman }
             };
             try
@@ -189,7 +189,7 @@ namespace Nato.Cms.Models.Domain.Tests
             var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser());
             var globalRoles = new List<CmsGlobalRole>()
             {
-                new CmsGlobalRole(99999) { Role = GlobalRole.DeputyDirector }, 
+                new CmsGlobalRole(99999) { Role = GlobalRole.DeputyDirector },
                 new CmsGlobalRole(92349234) { Role = GlobalRole.NationalCoViceChairman }
             };
             try
@@ -213,7 +213,7 @@ namespace Nato.Cms.Models.Domain.Tests
             var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser());
             var globalRoles = new List<CmsGlobalRole>()
             {
-                new CmsGlobalRole(99999) { Role = GlobalRole.DeputyDirector }, 
+                new CmsGlobalRole(99999) { Role = GlobalRole.DeputyDirector },
                 new CmsGlobalRole(92349234) { Role = GlobalRole.Director }
             };
             try
@@ -237,11 +237,11 @@ namespace Nato.Cms.Models.Domain.Tests
             var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser());
             var globalRoles = new List<CmsGlobalRole>()
             {
-                new CmsGlobalRole(99999) { Role = GlobalRole.DeputyDirector, UserId = UserModels.GetValidUser().Id }, 
-                new CmsGlobalRole(92349234) { Role = GlobalRole.Director, UserId = UserModels.GetValidUser().Id }, 
+                new CmsGlobalRole(99999) { Role = GlobalRole.DeputyDirector, UserId = UserModels.GetValidUser().Id },
+                new CmsGlobalRole(92349234) { Role = GlobalRole.Director, UserId = UserModels.GetValidUser().Id },
                 new CmsGlobalRole(29349234)
                 {
-                    Role = GlobalRole.NationalCoViceChairman, 
+                    Role = GlobalRole.NationalCoViceChairman,
                     UserId = UserModels.GetValidUser().Id
                 }
             };
@@ -279,12 +279,12 @@ namespace Nato.Cms.Models.Domain.Tests
             mockNotificationSerivce.Setup(
                 notificationService => notificationService
                     .SendNotification(
-                        It.IsAny<User>(), 
-                        It.IsAny<Group>(), 
-                        Notification.Categories.Action, 
-                        It.IsAny<string>(), 
-                        It.IsAny<string>(), 
-                        It.IsAny<string>(), 
+                        It.IsAny<User>(),
+                        It.IsAny<Group>(),
+                        Notification.Categories.Action,
+                        It.IsAny<string>(),
+                        It.IsAny<string>(),
+                        It.IsAny<string>(),
                         It.IsAny<int>()));
             return mockNotificationSerivce;
         }

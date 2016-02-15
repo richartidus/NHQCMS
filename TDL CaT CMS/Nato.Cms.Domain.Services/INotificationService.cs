@@ -9,7 +9,7 @@ namespace Nato.Cms.Domain.Services
     public interface INotificationService
     {
         /// <summary>
-        /// Sends notification to user 
+        /// Sends notification to user
         /// </summary>
         /// <param name="user">User to send notification to</param>
         /// <param name="source">Group notification is from</param>
@@ -19,12 +19,12 @@ namespace Nato.Cms.Domain.Services
         /// <param name="action">Controller action</param>
         /// <param name="actionId">Action id</param>
         void SendNotification(
-            User user, 
-            Group source, 
-            Notification.Categories category, 
-            string message, 
-            string controller = null, 
-            string action = null, 
+            User user,
+            Group source,
+            Notification.Categories category,
+            string message,
+            string controller = null,
+            string action = null,
             int? actionId = null);
 
         /// <summary>

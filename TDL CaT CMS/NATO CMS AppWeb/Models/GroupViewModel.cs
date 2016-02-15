@@ -5,7 +5,7 @@ using Nato.Cms.Models.Domain;
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
-    /// Basic view model for the Group 
+    /// Basic view model for the Group
     /// </summary>
     public class GroupViewModel
     {

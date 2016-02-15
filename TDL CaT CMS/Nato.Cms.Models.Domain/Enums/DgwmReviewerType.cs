@@ -7,35 +7,35 @@ namespace Nato.Cms.Models.Domain.Enums
     /// </summary>
     public enum DgwmReviewerType
     {
-        Originator = 0, 
+        Originator = 0,
 
         [Display(Name = "Action Officer")]
-        ActionOfficer = 1, 
+        ActionOfficer = 1,
 
         [Display(Name = "Staff Assistant")]
-        StaffAssistant = 2, 
+        StaffAssistant = 2,
 
-        Contributor = 3, 
+        Contributor = 3,
 
         [Display(Name = "Group Secretary")]
-        GroupSecretary = 4, 
+        GroupSecretary = 4,
 
         [Display(Name = "Branch Head")]
-        BranchHead = 5, 
+        BranchHead = 5,
 
         [Display(Name = "C3B Secretary")]
-        C3BSecretary = 6, 
+        C3BSecretary = 6,
 
         [Display(Name = "Group Chairman")]
-        GroupChairman = 7, 
+        GroupChairman = 7,
 
         [Display(Name = "Deputy Director")]
-        DeputyDirector = 8, 
+        DeputyDirector = 8,
 
         [Display(Name = "National Co Vice Chairman")]
-        NationalCoViceChairman = 9, 
+        NationalCoViceChairman = 9,
 
-        Director = 10, 
+        Director = 10,
 
         [Display(Name = "iHub Publishing")]
         IHubPublishing = 11

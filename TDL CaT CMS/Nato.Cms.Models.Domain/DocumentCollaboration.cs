@@ -17,7 +17,7 @@ namespace Nato.Cms.Models.Domain
 
         /// <summary>
         /// Constructor
-        /// </summary>  
+        /// </summary>
         /// <param name="endDate">End date of the collaboration</param>
         /// <param name="revision">Revision of document to be collaborated on</param>
         /// <param name="collaborators">Collaborators working on the document</param>

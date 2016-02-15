@@ -15,7 +15,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum NatoOrganisations
         {
-            NHQC3S = -1, 
+            NHQC3S = -1,
 
             Other = 0
         }
@@ -25,9 +25,9 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum Statuses
         {
-            National = 1, 
+            National = 1,
 
-            NATO = 2, 
+            NATO = 2,
 
             Industry = 3
         }
@@ -37,7 +37,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum SubStatuses
         {
-            Military = 0, 
+            Military = 0,
 
             Civilian = 1
         }

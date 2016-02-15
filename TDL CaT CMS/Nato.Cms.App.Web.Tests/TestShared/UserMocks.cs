@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// <param name="includeUserInGroup">Whether the mock group should include a mock account.</param>
         /// <returns>Mock group repository containing a mocked group.</returns>
         public static Mock<GenericRepository<Group>> GetMockGroupRepoWithGroup(
-            bool includeUserInGroup, 
+            bool includeUserInGroup,
             Role accountRole = Role.Administrator)
         {
             var mockGroup = GetMockGroup();
@@ -84,8 +84,8 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         {
             var mockNation = new Nation("United Kingdom", 1)
             {
-                Abbreviation = "GBR", 
-                ShortAbbreviation = "UK", 
+                Abbreviation = "GBR",
+                ShortAbbreviation = "UK",
                 Community = GetMockCommunity()
             };
 
@@ -100,18 +100,18 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         {
             var mockUser = new User(1)
             {
-                LastName = "Smith", 
-                FirstName = "John", 
-                NatoRankTitle = GetMockNatoRankTitle(), 
-                Nationality = GetMockNation(), 
-                Status = User.Statuses.Industry, 
-                Email = "john@smith.com", 
-                AspNetMembershipId = new Guid(MOCK_USER_GUID), 
-                AddressLine2 = "1A", 
-                AddressLine3 = "Main Street", 
-                City = "Johnsville", 
-                State = "Johnshire", 
-                ZipCode = "AB12 3CD", 
+                LastName = "Smith",
+                FirstName = "John",
+                NatoRankTitle = GetMockNatoRankTitle(),
+                Nationality = GetMockNation(),
+                Status = User.Statuses.Industry,
+                Email = "john@smith.com",
+                AspNetMembershipId = new Guid(MOCK_USER_GUID),
+                AddressLine2 = "1A",
+                AddressLine3 = "Main Street",
+                City = "Johnsville",
+                State = "Johnshire",
+                ZipCode = "AB12 3CD",
                 Country = GetMockNation()
             };
 
@@ -126,9 +126,9 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         {
             var mockAccount = new Account(1)
             {
-                User = GetMockUser(), 
-                Approved = true, 
-                Activated = true, 
+                User = GetMockUser(),
+                Approved = true,
+                Activated = true,
                 Role = mockRole
             };
 

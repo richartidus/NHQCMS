@@ -83,7 +83,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         public string Comment { get; set; }
 
         /// <summary>
-        /// Start date of the platform 
+        /// Start date of the platform
         /// </summary>
         public DateTime? StartDate { get; set; }
 

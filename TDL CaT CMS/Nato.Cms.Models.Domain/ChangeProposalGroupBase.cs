@@ -5,7 +5,7 @@ using System.Linq;
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Base class from which change proposal document groups can inherit from 
+    /// Base class from which change proposal document groups can inherit from
     /// </summary>
     public abstract class ChangeProposalGroupBase : DataStoreEntityBase
     {
@@ -97,18 +97,18 @@ namespace Nato.Cms.Models.Domain
         /// <param name="documentType">The document type (should always be a comment sheet).</param>
         /// <returns>The created comment sheet revision.</returns>
         public Revision RaiseCommentSheet(
-            DocumentOwner documentOwner, 
-            Meeting meeting, 
-            Classification classification, 
-            Releasability releasability, 
+            DocumentOwner documentOwner,
+            Meeting meeting,
+            Classification classification,
+            Releasability releasability,
             CapabilityTeamDocumentType documentType)
         {
             var latestCommentSheet = GetLatestCommentSheet(documentOwner, meeting);
             if (latestCommentSheet == null)
             {
                 latestCommentSheet = new CommentSheet(
-                    GetNewCommentSheetNumber(documentOwner, meeting), 
-                    documentOwner, 
+                    GetNewCommentSheetNumber(documentOwner, meeting),
+                    documentOwner,
                     documentType)
                 {
                     Title = LatestTitle
@@ -153,9 +153,9 @@ namespace Nato.Cms.Models.Domain
         private string GetNewCommentSheetNumber(DocumentOwner originator, Meeting meetingRaisedAt)
         {
             var commentSheetNumber = string.Format(
-                "{0}-{1}-C-M{2}", 
-                DocumentNumberPrefix, 
-                originator.Abbreviation, 
+                "{0}-{1}-C-M{2}",
+                DocumentNumberPrefix,
+                originator.Abbreviation,
                 meetingRaisedAt.Number);
 
             return commentSheetNumber;

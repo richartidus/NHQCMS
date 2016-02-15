@@ -28,9 +28,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="repository">Mocked item from one of the Repository Interfaces.</param>
         public ReportController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -64,8 +64,8 @@ namespace Nato.Cms.App.Web.Controllers
             var meetingId = report.MeetingId;
             var viewModel = new ReportViewModel
             {
-                Id = id, 
-                GroupId = groupId, 
+                Id = id,
+                GroupId = groupId,
                 MeetingId = meetingId
             };
             return View(viewModel);
@@ -202,7 +202,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Saves the agenda item, also passes back the Id of the newly created Agenda Item 
+        /// Saves the agenda item, also passes back the Id of the newly created Agenda Item
         /// So that the list can be updated to the item that was just added.
         /// </summary>
         /// <param name="reportAgendaItemViewModel"></param>
@@ -240,7 +240,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         /// <summary>
         /// Based on a Report Id, return that given Report from the Database with the associated
-        /// Report Section Headers. The Report Section Headers can be accessed using the 
+        /// Report Section Headers. The Report Section Headers can be accessed using the
         /// <see cref="GetReportSectionHeaders()"/> on the Report.
         /// </summary>
         /// <param name="reportId">The known Id of the report you want to return from the Database.</param>
@@ -278,10 +278,10 @@ namespace Nato.Cms.App.Web.Controllers
                     reportSectionHeaderViewModel.Add(
                         new ReportSectionHeaderViewModel
                         {
-                            Id = sectionheader.Id, 
-                            Name = sectionheader.Name, 
-                            Position = sectionheader.Position, 
-                            IsDeleted = sectionheader.IsDeleted, 
+                            Id = sectionheader.Id,
+                            Name = sectionheader.Name,
+                            Position = sectionheader.Position,
+                            IsDeleted = sectionheader.IsDeleted,
                             NextAgenda = sectionheader.AddToNextAgenda
                         }
                         );
@@ -316,8 +316,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var sectionHeader = new ReportSectionHeader(reportSectionHeaderViewModel.Id)
             {
-                Name = reportSectionHeaderViewModel.Name, 
-                Position = reportSectionHeaderViewModel.Position, 
+                Name = reportSectionHeaderViewModel.Name,
+                Position = reportSectionHeaderViewModel.Position,
                 ReportId = reportSectionHeaderViewModel.ReportId
             };
             return sectionHeader;
@@ -332,8 +332,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var agendaItem = new ReportAgendaItem(reportAgendaItemViewModel.Id)
             {
-                Name = reportAgendaItemViewModel.Name, 
-                Position = reportAgendaItemViewModel.Position, 
+                Name = reportAgendaItemViewModel.Name,
+                Position = reportAgendaItemViewModel.Position,
                 ReportSectionHeaderId = reportAgendaItemViewModel.SectionHeaderId
             };
             return agendaItem;
@@ -390,11 +390,11 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var viewModel = new ReportAgendaItemViewModel
                 {
-                    Id = agendaItem.Id, 
-                    Name = agendaItem.Name, 
-                    Position = agendaItem.Position, 
-                    SectionHeaderId = agendaItem.ReportSectionHeaderId, 
-                    IsDeleted = agendaItem.IsDeleted, 
+                    Id = agendaItem.Id,
+                    Name = agendaItem.Name,
+                    Position = agendaItem.Position,
+                    SectionHeaderId = agendaItem.ReportSectionHeaderId,
+                    IsDeleted = agendaItem.IsDeleted,
                     NextAgenda = agendaItem.AddToNextAgenda
                 };
                 reportAgendaItemViewModel.Add(viewModel);
@@ -436,12 +436,12 @@ namespace Nato.Cms.App.Web.Controllers
                 returnable.Add(
                     new ReportReferencesViewModel
                     {
-                        RevisionId = reference.RevisionId, 
-                        Order = reference.Order, 
-                        Group = reference.Revision.Meeting.Group.Name, 
-                        Type = reference.Revision.Document.Type.Name, 
-                        RevisionName = reference.Revision.File.Name, 
-                        Id = reference.Id, 
+                        RevisionId = reference.RevisionId,
+                        Order = reference.Order,
+                        Group = reference.Revision.Meeting.Group.Name,
+                        Type = reference.Revision.Document.Type.Name,
+                        RevisionName = reference.Revision.File.Name,
+                        Id = reference.Id,
                         IsDeleted = reference.IsDeleted
                     });
             }
@@ -502,9 +502,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             var reportReference = new ReportReference
             {
-                ReportAgendaItemId = viewModel.AgendaId, 
-                Order = viewModel.Order, 
-                RevisionId = viewModel.RevisionId, 
+                ReportAgendaItemId = viewModel.AgendaId,
+                Order = viewModel.Order,
+                RevisionId = viewModel.RevisionId,
                 IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
             };
             return reportReference;
@@ -539,11 +539,11 @@ namespace Nato.Cms.App.Web.Controllers
                 returnable.Add(
                     new ReportActionsViewModel
                     {
-                        Id = action.Id, 
-                        Description = action.Description, 
-                        Order = action.Order, 
-                        IsDeleted = action.IsDeleted, 
-                        Status = action.Status, 
+                        Id = action.Id,
+                        Description = action.Description,
+                        Order = action.Order,
+                        IsDeleted = action.IsDeleted,
+                        Status = action.Status,
                         NextAgenda = action.AddToNextAgenda
                     });
             }
@@ -595,11 +595,11 @@ namespace Nato.Cms.App.Web.Controllers
 
             var reportActionDomainModel = new ReportAction(viewModel.Id)
             {
-                Order = viewModel.Order, 
-                Description = viewModel.Description, 
-                ReportAgendaItemId = viewModel.ReportAgendaItemId, 
-                Status = "NotDiscussed", 
-                AddToNextAgenda = true, 
+                Order = viewModel.Order,
+                Description = viewModel.Description,
+                ReportAgendaItemId = viewModel.ReportAgendaItemId,
+                Status = "NotDiscussed",
+                AddToNextAgenda = true,
                 IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
             };
             return reportActionDomainModel;
@@ -1035,7 +1035,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Ensures that when the Section Header is marked for un-deletion, that the 
+        /// Ensures that when the Section Header is marked for un-deletion, that the
         /// child elements are not changed (may not want to change the child elements and
         /// these can be manually changed anyway).
         /// </summary>
@@ -1063,7 +1063,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Given the Id of a Meeting Action Item/Report Section header, set the bit to 
+        /// Given the Id of a Meeting Action Item/Report Section header, set the bit to
         /// ensure that this item is moved over to the next Agenda.
         /// </summary>
         /// <param name="id">The Id of the Section Header to set the bit for.</param>
@@ -1090,7 +1090,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Given the Id of a Meeting Action Item/Report Agenda Item, set the bit to 
+        /// Given the Id of a Meeting Action Item/Report Agenda Item, set the bit to
         /// ensure that this item is moved over to the next Agenda.
         /// </summary>
         /// <param name="id">The Id of the Section Header to set the bit for.</param>
@@ -1114,7 +1114,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Given the Id of a Meeting Action Item/Report Action, set the bit to 
+        /// Given the Id of a Meeting Action Item/Report Action, set the bit to
         /// ensure that this item is moved over to the next Agenda.
         /// </summary>
         /// <param name="id">The Id of the Section Header to set the bit for.</param>

@@ -25,9 +25,9 @@ namespace Nato.Cms.App.Web.Controllers
         private bool m_disposed;
 
         public NationController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -36,18 +36,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Default action.
         /// </summary>
-        /// <returns>Returns view with all nations</returns>      
+        /// <returns>Returns view with all nations</returns>
         public ActionResult Index()
         {
             var nations = GetRepository<Nation>().Get(true)
                 .Select(
                     nation => new NationViewModel
                     {
-                        Id = nation.Id, 
-                        Name = nation.Name, 
-                        Abbreviation = nation.Abbreviation, 
-                        ShortAbbreviation = nation.ShortAbbreviation, 
-                        CommunityName = nation.Community.Name, 
+                        Id = nation.Id,
+                        Name = nation.Name,
+                        Abbreviation = nation.Abbreviation,
+                        ShortAbbreviation = nation.ShortAbbreviation,
+                        CommunityName = nation.Community.Name,
                         IsArchived = nation.Archived
                     }).OrderBy(nation => nation.Name);
 
@@ -87,10 +87,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var model = new NationViewModel
             {
-                Id = nation.Id, 
-                Name = nation.Name, 
-                Abbreviation = nation.Abbreviation, 
-                ShortAbbreviation = nation.ShortAbbreviation, 
+                Id = nation.Id,
+                Name = nation.Name,
+                Abbreviation = nation.Abbreviation,
+                ShortAbbreviation = nation.ShortAbbreviation,
                 CommunityId = nation.CommunityId
             };
 
@@ -107,8 +107,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var nation = new Nation(model.Name, model.Id)
             {
-                Abbreviation = model.Abbreviation, 
-                ShortAbbreviation = model.ShortAbbreviation, 
+                Abbreviation = model.Abbreviation,
+                ShortAbbreviation = model.ShortAbbreviation,
                 CommunityId = model.CommunityId
             };
 
@@ -237,7 +237,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 throw new ArgumentException(
                     string.Format(
-                        "Nation {0} already exists", 
+                        "Nation {0} already exists",
                         nationAlreadyExistsByName.Name));
             }
 
@@ -245,8 +245,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 throw new ArgumentException(
                     string.Format(
-                        "The abbreviation {0} is already in use by the nation {1}", 
-                        nationAlreadyExistsByAbbreviation.Abbreviation, 
+                        "The abbreviation {0} is already in use by the nation {1}",
+                        nationAlreadyExistsByAbbreviation.Abbreviation,
                         nationAlreadyExistsByAbbreviation.Name));
             }
 
@@ -254,8 +254,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 throw new ArgumentException(
                     string.Format(
-                        "The short abbreviation {0} is already in use by the nation {1}", 
-                        nationAlreadyExistsByShortAbbreviation.ShortAbbreviation, 
+                        "The short abbreviation {0} is already in use by the nation {1}",
+                        nationAlreadyExistsByShortAbbreviation.ShortAbbreviation,
                         nationAlreadyExistsByShortAbbreviation.Name));
             }
         }

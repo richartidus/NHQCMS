@@ -27,9 +27,9 @@ namespace Nato.Cms.App.Web.Controllers
         private MySubmissionsViewModel Model = new MySubmissionsViewModel();
 
         public MySubmissionsController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {

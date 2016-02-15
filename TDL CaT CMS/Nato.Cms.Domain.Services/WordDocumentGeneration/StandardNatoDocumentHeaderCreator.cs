@@ -20,13 +20,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         /// <returns>Header part that was appended.</returns>
         public Header CreateHeader(string releasability)
         {
-            // create a new header for the document,create header and then return      
+            // create a new header for the document,create header and then return
             var header = CreateDocumentHeader(releasability);
             return header;
         }
 
         /// <summary>
-        /// Creates the header document 
+        /// Creates the header document
         /// </summary>
         /// <returns></returns>
         private Header CreateDocumentHeader(string releasability)

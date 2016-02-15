@@ -18,15 +18,15 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new MeetingViewModel
             {
-                Id = meeting.Id, 
-                Number = meeting.Number, 
-                HostId = meeting.HostId, 
-                HostName = meeting.Host.Name, 
-                Start = meeting.Start, 
-                End = meeting.End, 
-                GroupId = meeting.Group.Id, 
-                Location = meeting.Location, 
-                MeetingState = meeting.Status, 
+                Id = meeting.Id,
+                Number = meeting.Number,
+                HostId = meeting.HostId,
+                HostName = meeting.Host.Name,
+                Start = meeting.Start,
+                End = meeting.End,
+                GroupId = meeting.Group.Id,
+                Location = meeting.Location,
+                MeetingState = meeting.Status,
                 HasRecordOfMeeting = report.Any()
             };
 

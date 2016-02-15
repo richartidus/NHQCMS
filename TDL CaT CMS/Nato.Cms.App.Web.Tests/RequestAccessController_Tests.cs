@@ -109,22 +109,22 @@ namespace Nato.Cms.App.Web.Tests
         {
             var model = new AccessRequestViewModel
             {
-                Status = User.Statuses.Industry, 
-                TitleId = 1, 
-                LastName = "Newman", 
-                FirstName = "Ben", 
-                NationId = 1, 
-                Organisation = "borwell Ltd.", 
-                GroupId = 1, 
-                UserType = Role.NatoUser, 
-                Position = "Software Engineer", 
-                Email = "Ben.Newman@borwell.com", 
-                Phone = "441684377980", 
-                AddressLine1 = "Unit 32", 
-                AddressLine2 = "Malvern Hills Science Park", 
-                AddressLine3 = "Geraldine Road", 
-                City = "Malvern", 
-                ZipCode = "WR14 3SZ", 
+                Status = User.Statuses.Industry,
+                TitleId = 1,
+                LastName = "Newman",
+                FirstName = "Ben",
+                NationId = 1,
+                Organisation = "borwell Ltd.",
+                GroupId = 1,
+                UserType = Role.NatoUser,
+                Position = "Software Engineer",
+                Email = "Ben.Newman@borwell.com",
+                Phone = "441684377980",
+                AddressLine1 = "Unit 32",
+                AddressLine2 = "Malvern Hills Science Park",
+                AddressLine3 = "Geraldine Road",
+                City = "Malvern",
+                ZipCode = "WR14 3SZ",
                 CountryId = 1
             };
 
@@ -147,11 +147,11 @@ namespace Nato.Cms.App.Web.Tests
             var mockLogger = new Mock<ILogger>();
 
             var controller = new RequestAccessController(
-                mockLogger.Object, 
-                mockUnitOfWork.Object, 
-                MockObject.Get<IMembershipService>(), 
-                MockObject.Get<IProfileService>(), 
-                mockUrlService.Object, 
+                mockLogger.Object,
+                mockUnitOfWork.Object,
+                MockObject.Get<IMembershipService>(),
+                MockObject.Get<IProfileService>(),
+                mockUrlService.Object,
                 mockMailHandler.Object);
 
             return controller;

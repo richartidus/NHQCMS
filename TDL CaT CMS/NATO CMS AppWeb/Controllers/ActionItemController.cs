@@ -25,9 +25,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// Constructor with simple repository pattern.
         /// </summary>
         public ActionItemController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Controllers
                 returnable.Add(
                     new DocumentOwnerViewModel
                     {
-                        Abbreviation = documentOwner.Abbreviation, 
+                        Abbreviation = documentOwner.Abbreviation,
                         Id = documentOwner.Id
                     });
             }
@@ -62,8 +62,8 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Saves a new Meeting Action Item with a new Action Item, or carries forward a 
-        /// previous meetings Action Item with either the same Meeting Action Item or 
+        /// Saves a new Meeting Action Item with a new Action Item, or carries forward a
+        /// previous meetings Action Item with either the same Meeting Action Item or
         /// new/updated Meeting Action Item.
         /// <see cref="MeetingActionItem"/> and <see cref="ActionItem"/> in the database.
         /// </summary>
@@ -71,7 +71,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// If the action item number is null, the <see cref="MeetingActionItem"/> is new,
         /// the <see cref="NextMeetingActionItemNumber"/> will be automatically incremented
         /// based on the previous Meeting Action Item data.
-        /// If the action item number is NOT null, then the actionItem is fetched from the 
+        /// If the action item number is NOT null, then the actionItem is fetched from the
         /// Database as the Meeting Action Item should belong to the existing Action Item.
         /// </param>
         /// <returns>A <see cref="SaveResultViewModel"/> that reflects the progress of the action in JSON format.</returns>
@@ -260,8 +260,8 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         private void EditActionItem(
-            ActionItemViewModel viewModel, 
-            SaveResultViewModel returnable, 
+            ActionItemViewModel viewModel,
+            SaveResultViewModel returnable,
             MeetingActionItem meetingActionItem)
         {
             viewModel.Deadline = viewModel.Deadline;
@@ -279,8 +279,8 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             nationItem = new ActionItemNations()
                             {
-                                NationId = nation.Id, 
-                                IsIncluded = nation.IsIncluded, 
+                                NationId = nation.Id,
+                                IsIncluded = nation.IsIncluded,
                                 MeetingActionItemId = meetingActionItem.Id
                             };
                         }
@@ -299,8 +299,8 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         private void EditActionItemRecordOfMeeting(
-            ActionItemViewModel viewModel, 
-            SaveResultViewModel returnable, 
+            ActionItemViewModel viewModel,
+            SaveResultViewModel returnable,
             MeetingActionItem meetingActionItem)
         {
             meetingActionItem.Deadline = meetingActionItem.Deadline.AddDays(1).AddSeconds(-1);
@@ -319,8 +319,8 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             nationItem = new ActionItemNations()
                             {
-                                NationId = nation.Id, 
-                                IsIncluded = nation.IsIncluded, 
+                                NationId = nation.Id,
+                                IsIncluded = nation.IsIncluded,
                                 MeetingActionItemId = meetingActionItem.Id
                             };
                         }
@@ -402,8 +402,8 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         private static void PopulateActionItemViewModel(
-            ActionItemViewModel returnable, 
-            MeetingActionItem meetingActionItem, 
+            ActionItemViewModel returnable,
+            MeetingActionItem meetingActionItem,
             List<DocumentOwnerViewModel> nationsViewModel)
         {
             returnable.Id = meetingActionItem.Id;
@@ -427,8 +427,8 @@ namespace Nato.Cms.App.Web.Controllers
                 nationsViewModel.Add(
                     new DocumentOwnerViewModel
                     {
-                        Abbreviation = nation.DocumentOwner.Abbreviation, 
-                        Id = nation.Id, 
+                        Abbreviation = nation.DocumentOwner.Abbreviation,
+                        Id = nation.Id,
                         IsIncluded = nation.IsIncluded
                     }
                     );
@@ -513,16 +513,16 @@ namespace Nato.Cms.App.Web.Controllers
 
             var meetingActionItem = new MeetingActionItem
             {
-                ActionItemId = actionItem.Id, 
-                Deadline = Convert.ToDateTime(viewModel.Deadline), 
-                Description = viewModel.ActionDescription, 
-                SilenceProcedure = viewModel.SilenceProcedure, 
-                MeetingId = viewModel.MeetingId, 
-                All = viewModel.All, 
-                ReportAgendaItemId = viewModel.AgendaItemId, 
-                CarryOver = true, 
-                Status = "NotDiscussed", 
-                OpenClosed = viewModel.OpenClosed, 
+                ActionItemId = actionItem.Id,
+                Deadline = Convert.ToDateTime(viewModel.Deadline),
+                Description = viewModel.ActionDescription,
+                SilenceProcedure = viewModel.SilenceProcedure,
+                MeetingId = viewModel.MeetingId,
+                All = viewModel.All,
+                ReportAgendaItemId = viewModel.AgendaItemId,
+                CarryOver = true,
+                Status = "NotDiscussed",
+                OpenClosed = viewModel.OpenClosed,
                 IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
             };
             meetingActionItem.Deadline = meetingActionItem.Deadline.AddDays(1).AddSeconds(-1);
@@ -531,7 +531,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Links up the nations that are associated with the particular Meeting Action Item. 
+        /// Links up the nations that are associated with the particular Meeting Action Item.
         /// </summary>
         /// <param name="viewModel">Contains the list of all the nations and whether they are included or not.</param>
         /// <param name="meetingActionItem">Takes the Id of this.</param>
@@ -543,9 +543,9 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var actionItemNation = new ActionItemNations
                     {
-                        IsIncluded = nation.IsIncluded, 
-                        NationId = nation.Id, 
-                        MeetingActionItemId = meetingActionItem.Id, 
+                        IsIncluded = nation.IsIncluded,
+                        NationId = nation.Id,
+                        MeetingActionItemId = meetingActionItem.Id,
                     };
                     GetRepository<ActionItemNations>().Save(actionItemNation);
                 }
@@ -641,7 +641,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingActionItemNations"></param>
         /// <returns></returns>
         private static List<ActionItemViewModel> FormulateActionItemViewModel(
-            IEnumerable<MeetingActionItem> meetingActionItems, 
+            IEnumerable<MeetingActionItem> meetingActionItems,
             IEnumerable<ActionItemNations> meetingActionItemNations)
         {
             var response = new List<ActionItemViewModel>();
@@ -663,23 +663,23 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="nationsViewModel"></param>
         /// <returns></returns>
         private static ActionItemViewModel CreateActionItemViewModel(
-            MeetingActionItem meetingActionItem, 
+            MeetingActionItem meetingActionItem,
             List<DocumentOwnerViewModel> nationsViewModel)
         {
             var actionItemViewModel = new ActionItemViewModel
             {
-                Id = meetingActionItem.Id, 
-                ActionItemId = meetingActionItem.ActionItemId, 
-                MeetingId = meetingActionItem.ActionItem.MeetingId, 
-                ActionItemNumber = meetingActionItem.ActionItem.ActionItemNumber, 
-                ActionDescription = meetingActionItem.Description, 
-                Deadline = Convert.ToDateTime(meetingActionItem.Deadline).ToShortDateString(), 
-                Nations = nationsViewModel, 
-                SilenceProcedure = meetingActionItem.SilenceProcedure, 
-                MeetingNumber = meetingActionItem.ActionItem.Meeting.Number, 
-                All = meetingActionItem.All, 
-                Status = meetingActionItem.Status, 
-                OpenClosed = meetingActionItem.OpenClosed, 
+                Id = meetingActionItem.Id,
+                ActionItemId = meetingActionItem.ActionItemId,
+                MeetingId = meetingActionItem.ActionItem.MeetingId,
+                ActionItemNumber = meetingActionItem.ActionItem.ActionItemNumber,
+                ActionDescription = meetingActionItem.Description,
+                Deadline = Convert.ToDateTime(meetingActionItem.Deadline).ToShortDateString(),
+                Nations = nationsViewModel,
+                SilenceProcedure = meetingActionItem.SilenceProcedure,
+                MeetingNumber = meetingActionItem.ActionItem.Meeting.Number,
+                All = meetingActionItem.All,
+                Status = meetingActionItem.Status,
+                OpenClosed = meetingActionItem.OpenClosed,
                 Checked = meetingActionItem.CarryOver ? "checked" : string.Empty
             };
             return actionItemViewModel;
@@ -692,7 +692,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingActionItem"></param>
         /// <returns></returns>
         private static IEnumerable<ActionItemNations> GetNationsBasedOnMeetingActionItemId(
-            IEnumerable<ActionItemNations> meetingActionItemNations, 
+            IEnumerable<ActionItemNations> meetingActionItemNations,
             MeetingActionItem meetingActionItem)
         {
             var nations = meetingActionItemNations
@@ -712,8 +712,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var nationViewModel = new DocumentOwnerViewModel
                 {
-                    Id = nation.NationId, 
-                    IsIncluded = nation.IsIncluded, 
+                    Id = nation.NationId,
+                    IsIncluded = nation.IsIncluded,
                     Abbreviation = nation.DocumentOwner.Abbreviation
                 };
                 nationsViewModel.Add(nationViewModel);

@@ -38,7 +38,7 @@ namespace Nato.Cms.Domain.Services.Tests
         {
             var imsHeaderLogo = new ImsHeaderLogo(Id)
             {
-                DisplayName = "Test IMS Header Logo", 
+                DisplayName = "Test IMS Header Logo",
                 ImageFileName = "test.jpg"
             };
 

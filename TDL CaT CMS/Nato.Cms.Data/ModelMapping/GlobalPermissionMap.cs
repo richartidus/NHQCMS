@@ -16,11 +16,11 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             // Create index to ensure that permission can only be assigned to a role once.
             Property(globalPermission => globalPermission.Role)
                 .HasColumnAnnotation(
-                    "Index", 
+                    "Index",
                     new IndexAnnotation(new IndexAttribute("ix_role_permission_unique", 1) { IsUnique = true }));
             Property(globalPermission => globalPermission.Permission)
                 .HasColumnAnnotation(
-                    "Index", 
+                    "Index",
                     new IndexAnnotation(new IndexAttribute("ix_role_permission_unique", 2) { IsUnique = true }));
         }
     }

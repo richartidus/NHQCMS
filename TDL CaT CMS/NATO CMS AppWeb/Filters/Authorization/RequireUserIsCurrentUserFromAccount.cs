@@ -37,15 +37,15 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             var account = accountRepository.Get(accountId);
 
             var currentUser = SystemUser.GetCurrentUser(
-                kernel.Get<IMembershipService>(), 
-                kernel.Get<IProfileService>(), 
+                kernel.Get<IMembershipService>(),
+                kernel.Get<IProfileService>(),
                 kernel.Get<UnitOfWork>());
 
             if (currentUser.CmsUser.Id != account.User.Id)
             {
                 var errorAlert = new ErrorAlertView
                 {
-                    Title = "Access Denied", 
+                    Title = "Access Denied",
                     Message = "You do not have permission to view this page."
                 };
 

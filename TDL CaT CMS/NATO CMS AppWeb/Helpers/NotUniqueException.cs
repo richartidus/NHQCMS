@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Helpers
         }
 
         protected NotUniqueException(
-            SerializationInfo info, 
+            SerializationInfo info,
             StreamingContext context)
             : base(info, context)
         {

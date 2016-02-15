@@ -29,10 +29,10 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly string m_serverPath;
 
         public LogoController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
-            IProfileService profileService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
+            IProfileService profileService,
             string serverPath = "")
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -53,8 +53,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var errorAlertView = new ErrorAlertView
             {
-                Message = "Logo Upload Failed", 
-                Title = "Failed to save the Groups logo", 
+                Message = "Logo Upload Failed",
+                Title = "Failed to save the Groups logo",
                 Description =
                     "Please check that the file is under 2 Megabytes. If the problem persists, please contact your administrator"
             };

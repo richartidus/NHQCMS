@@ -31,7 +31,7 @@ namespace Nato.Cms.Models.Domain
 
         /// <summary>
         /// The name of the Section Header(s) as visible in the drop down menu on the view.
-        /// Throws: 
+        /// Throws:
         ///         ArgumentNullException on null values of m_Name.
         ///         ArgumentException on empty string values of m_Name.
         /// </summary>

@@ -19,9 +19,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class CloseMeetingController : CmsController
     {
         public CloseMeetingController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -41,9 +41,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var viewModel = new CloseMeetingViewModel
                 {
-                    Error = new List<string>(), 
-                    Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id), 
-                    EndDate = DateTime.Today.ToShortDateString(), 
+                    Error = new List<string>(),
+                    Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id),
+                    EndDate = DateTime.Today.ToShortDateString(),
                     VotingPeriod = GetRepository<VotingPeriod>().Get().FirstOrDefault(vp => vp.Meeting.Id == id)
                 };
                 returnable = View(viewModel);
@@ -99,9 +99,9 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             votingPeriodViewModel = new VotingPeriodViewModel
                             {
-                                MeetingId = newMeeting.Id, 
-                                EndDate = DateTime.Parse(viewModel.VotingPeriodEndDate), 
-                                StartDate = DateTime.Parse(viewModel.VotingPeriodStartDate), 
+                                MeetingId = newMeeting.Id,
+                                EndDate = DateTime.Parse(viewModel.VotingPeriodEndDate),
+                                StartDate = DateTime.Parse(viewModel.VotingPeriodStartDate),
                                 VotingAssociationEndDate = DateTime.Parse(viewModel.DocumentVotingAssociationStopDate)
                             };
                             viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(votingPeriodViewModel);
@@ -117,13 +117,13 @@ namespace Nato.Cms.App.Web.Controllers
                         ModelState.AddModelError(string.Empty, ex.Message + " " + errorMessage + logId);
                         var rebuiltViewModel = new CloseMeetingViewModel
                         {
-                            Error = new List<string>(), 
-                            Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.Meeting.Id), 
-                            EndDate = DateTime.Today.ToShortDateString(), 
+                            Error = new List<string>(),
+                            Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.Meeting.Id),
+                            EndDate = DateTime.Today.ToShortDateString(),
                             VotingPeriod =
                                 GetRepository<VotingPeriod>()
                                     .Get()
-                                    .FirstOrDefault(vp => vp.Meeting.Id == viewModel.Meeting.Id), 
+                                    .FirstOrDefault(vp => vp.Meeting.Id == viewModel.Meeting.Id),
                             ChangeProposalsWithNoMovementsThisMeeting =
                                 GetListOfChangeProposalsWithNoMovements(viewModel.Meeting)
                         };
@@ -160,8 +160,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var sectionHeader = new SectionHeader
                 {
-                    MeetingId = nextMeeting.Id, 
-                    Name = reportSectionHeader.Name, 
+                    MeetingId = nextMeeting.Id,
+                    Name = reportSectionHeader.Name,
                     Position = reportSectionHeader.Position
                 };
                 GetRepository<SectionHeader>().Save(sectionHeader);
@@ -171,8 +171,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var agendaItem = new AgendaItem
                     {
-                        SectionHeaderId = sectionHeader.Id, 
-                        Name = reportAgendaItem.Name, 
+                        SectionHeaderId = sectionHeader.Id,
+                        Name = reportAgendaItem.Name,
                         Position = reportAgendaItem.Position
                     };
                     GetRepository<AgendaItem>().Save(agendaItem);
@@ -182,9 +182,9 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         var agendaReference = new AgendaReferences
                         {
-                            AgendaItemId = agendaItem.Id, 
-                            Position = reference.Order, 
-                            RevisionId = reference.RevisionId, 
+                            AgendaItemId = agendaItem.Id,
+                            Position = reference.Order,
+                            RevisionId = reference.RevisionId,
                             IntroducedAtMeeting = reference.IntroducedAtMeeting
                         };
                         GetRepository<AgendaReferences>().Save(agendaReference);
@@ -195,9 +195,9 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         var agendaAction = new AgendaAction
                         {
-                            Agenda_Item_Id = agendaItem.Id, 
-                            Position = action.Order, 
-                            Description = action.Description, 
+                            Agenda_Item_Id = agendaItem.Id,
+                            Position = action.Order,
+                            Description = action.Description,
                             IntroducedAtMeeting = action.IntroducedAtMeeting
                         };
                         GetRepository<AgendaAction>().Save(agendaAction);
@@ -211,22 +211,22 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         var actionItem = new MeetingActionItem
                         {
-                            AgendaItemId = agendaItem.Id, 
-                            Deadline = recordOfMeetingActionItem.Deadline, 
-                            Description = recordOfMeetingActionItem.Description, 
-                            SilenceProcedure = recordOfMeetingActionItem.SilenceProcedure, 
-                            ActionItemId = recordOfMeetingActionItem.ActionItemId, 
-                            MeetingId = nextMeeting.Id, 
-                            All = recordOfMeetingActionItem.All, 
-                            Status = recordOfMeetingActionItem.Status, 
-                            CarryOver = recordOfMeetingActionItem.CarryOver, 
-                            OpenClosed = recordOfMeetingActionItem.OpenClosed, 
+                            AgendaItemId = agendaItem.Id,
+                            Deadline = recordOfMeetingActionItem.Deadline,
+                            Description = recordOfMeetingActionItem.Description,
+                            SilenceProcedure = recordOfMeetingActionItem.SilenceProcedure,
+                            ActionItemId = recordOfMeetingActionItem.ActionItemId,
+                            MeetingId = nextMeeting.Id,
+                            All = recordOfMeetingActionItem.All,
+                            Status = recordOfMeetingActionItem.Status,
+                            CarryOver = recordOfMeetingActionItem.CarryOver,
+                            OpenClosed = recordOfMeetingActionItem.OpenClosed,
                             IntroducedAtMeeting = recordOfMeetingActionItem.IntroducedAtMeeting
                         };
                         GetRepository<MeetingActionItem>().Save(actionItem);
                         var agendaNationsHelper = new AgendaNationsHelper(UnitOfWork);
                         agendaNationsHelper.CarryOverRecordOfMeetingActionItemsNations(
-                            recordOfMeetingActionItem, 
+                            recordOfMeetingActionItem,
                             actionItem);
                     }
                 }
@@ -396,9 +396,9 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             var newVotingPeriod = new VotingPeriod(
-                dates.StartDate, 
-                dates.EndDate, 
-                dates.VotingAssociationEndDate, 
+                dates.StartDate,
+                dates.EndDate,
+                dates.VotingAssociationEndDate,
                 dates.MeetingId);
 
             newVotingPeriod.ActivatePeriod();
@@ -417,9 +417,9 @@ namespace Nato.Cms.App.Web.Controllers
                 voteableChangeProposal.Select(
                     cp =>
                         new DocumentVotingLink(
-                            cp.GetLatestRevision().Id, 
-                            votingPeriod.Id, 
-                            votingPeriod.PeriodStart, 
+                            cp.GetLatestRevision().Id,
+                            votingPeriod.Id,
+                            votingPeriod.PeriodStart,
                             votingPeriod.PeriodEnd));
             GetRepository<DocumentVotingLink>().Save(documentVotingLinks);
         }

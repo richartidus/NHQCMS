@@ -27,12 +27,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                 {
                     SpacingBetweenLines = new SpacingBetweenLines()
                     {
-                        Before = "0", 
+                        Before = "0",
                         After = "0"
                     }
                 }
                 ) {
-                     StyleId = m_subStyleId 
+                     StyleId = m_subStyleId
                   };
         }
 
@@ -44,7 +44,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     Bold = new Bold() { Val = true }
                 }
                 ) {
-                     StyleId = m_newSubStyleId, BasedOn = new BasedOn() { Val = m_subStyleId } 
+                     StyleId = m_newSubStyleId, BasedOn = new BasedOn() { Val = m_subStyleId }
                   };
         }
 
@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                         {
                             var paragraphText = submission.Element("DocumentNumber").Value;
                             var paragraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                                paragraphText, 
+                                paragraphText,
                                 m_subStyleId);
                             paragraph.ParagraphProperties = new ParagraphProperties()
                             {

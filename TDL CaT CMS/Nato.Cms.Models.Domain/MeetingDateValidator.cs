@@ -65,7 +65,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Check that 
+        /// Check that
         /// </summary>
         /// <param name="start">Start date of proposed meeting</param>
         /// <param name="end">End date of proposed meeting</param>
@@ -74,14 +74,14 @@ namespace Nato.Cms.Models.Domain
             if (IsDateDuringExistingMeeting(start))
             {
                 throw new ArgumentException(
-                    "The proposed start date falls within the dates of an existing meeting", 
+                    "The proposed start date falls within the dates of an existing meeting",
                     "start");
             }
 
             if (IsDateDuringExistingMeeting(end))
             {
                 throw new ArgumentException(
-                    "The proposed end date falls within the dates of an existing meeting", 
+                    "The proposed end date falls within the dates of an existing meeting",
                     "end");
             }
         }
@@ -117,13 +117,13 @@ namespace Nato.Cms.Models.Domain
                     if (lastMeeting.End <= meeting.Start && meeting.Start <= nextMeeting.End)
                     {
                         throw new ArgumentException(
-                            "The proposed start date is during the currently open meeting period", 
+                            "The proposed start date is during the currently open meeting period",
                             "start");
                     }
                     else if (lastMeeting.End <= meeting.End && meeting.End <= nextMeeting.End)
                     {
                         throw new ArgumentException(
-                            "The proposed end date is during the currently open meeting period", 
+                            "The proposed end date is during the currently open meeting period",
                             "end");
                     }
                 }
@@ -149,7 +149,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Gets the next meeting from 
+        /// Gets the next meeting from
         /// </summary>
         /// <returns>Next Meeting</returns>
         private Meeting GetNextMeeting()
@@ -161,7 +161,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Get last meeting 
+        /// Get last meeting
         /// </summary>
         /// <returns>Last Meeting</returns>
         private Meeting GetLastMeeting()

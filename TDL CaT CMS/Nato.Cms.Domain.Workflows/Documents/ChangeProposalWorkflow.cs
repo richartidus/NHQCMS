@@ -27,9 +27,9 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// <param name="logger">Logger to use for writing log messages.</param>
         /// <param name="changeProposal">The document the work flow is operating on.</param>
         public ChangeProposalWorkflow(
-            ClientContext sharePointContext, 
-            UnitOfWork unitOfWork, 
-            ILogger logger, 
+            ClientContext sharePointContext,
+            UnitOfWork unitOfWork,
+            ILogger logger,
             ChangeProposal changeProposal)
             : base(sharePointContext, unitOfWork, logger, changeProposal)
         {
@@ -73,9 +73,9 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// Given a published Revision, return the Voting Period for the Meeting that it was submitted to.
         /// </summary>
         /// <param name="publishedRevision">
-        /// The current meeting that is open is the Meeting that the revision is published at. 
+        /// The current meeting that is open is the Meeting that the revision is published at.
         /// A Meeting has a Voting Period which contains the Voting Association Date.
-        /// This is used to determine whether the published Revision should be added to the 
+        /// This is used to determine whether the published Revision should be added to the
         /// Meeting's Active Voting Period.
         /// </param>
         /// <returns>The whole voting period object.</returns>
@@ -116,8 +116,8 @@ namespace Nato.Cms.Domain.Workflows.Documents
             if (activeVotingPeriod != null)
             {
                 var votingLink = new DocumentVotingLink(
-                    publishedRevision.Id, 
-                    activeVotingPeriod.Id, 
+                    publishedRevision.Id,
+                    activeVotingPeriod.Id,
                     activeVotingPeriod.PeriodEnd);
                 UnitOfWork.GetRepository<DocumentVotingLink>().Save(votingLink);
             }

@@ -27,16 +27,16 @@ namespace Nato.Cms.Models.Domain
         /// <param name="number">Sequence number for the document</param>
         /// <param name="relatedDocument">The related document, for use by extended ac322 documents</param>
         public Ac322Document(
-            int year, 
-            int number, 
-            Ac322DocumentSubType subType, 
-            Community owner, 
-            Group targetSubstructure, 
-            User originatingUser, 
-            string documentNumberBase, 
-            DocumentOwner originator, 
-            DocumentType type, 
-            int id = default(int), 
+            int year,
+            int number,
+            Ac322DocumentSubType subType,
+            Community owner,
+            Group targetSubstructure,
+            User originatingUser,
+            string documentNumberBase,
+            DocumentOwner originator,
+            DocumentType type,
+            int id = default(int),
             Ac322Document relatedDocument = null)
             : base(year, targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
         {

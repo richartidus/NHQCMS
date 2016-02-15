@@ -11,11 +11,11 @@ namespace Nato.Cms.App.Web.Models
 
     public enum ReportSectionType
     {
-        Report_Section_Header, 
+        Report_Section_Header,
 
-        Report_Agenda_Item, 
+        Report_Agenda_Item,
 
-        Report_Reference, 
+        Report_Reference,
 
         Report_Action
     }

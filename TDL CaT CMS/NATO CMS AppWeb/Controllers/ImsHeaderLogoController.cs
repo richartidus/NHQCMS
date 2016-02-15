@@ -32,10 +32,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="profileService">Service to use when working with ASP.NET profiles.</param>
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         public ImsHeaderLogoController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
-            IProfileService profileService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
+            IProfileService profileService,
             IImsHeaderLogoService imsHeaderLogoService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -61,7 +61,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult DeleteModal(int id)
         {
             return PartialView(
-                "_DeleteHeaderLogoModal", 
+                "_DeleteHeaderLogoModal",
                 new DeleteHeaderLogoViewModel(GetRepository<ImsHeaderLogo>().Get(id)));
         }
 
@@ -110,7 +110,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 m_imsHeaderLogoService.CreateImsHeaderLogo(
-                    submittedModel.ConvertToDomainModel(UnitOfWork), 
+                    submittedModel.ConvertToDomainModel(UnitOfWork),
                     submittedModel.HeaderLogoFile.InputStream);
                 result = RedirectToAction("Index");
             }
@@ -135,13 +135,13 @@ namespace Nato.Cms.App.Web.Controllers
             if (exceptionThrown is ImsHeaderLogoImageException)
             {
                 AddErrorToModelState<ImsHeaderLogoViewModel>(
-                    viewModel => viewModel.HeaderLogoFile, 
+                    viewModel => viewModel.HeaderLogoFile,
                     exceptionThrown.Message);
             }
             else if (exceptionThrown is NotUniqueException)
             {
                 AddErrorToModelState<ImsHeaderLogoViewModel>(
-                    viewModel => viewModel.DisplayName, 
+                    viewModel => viewModel.DisplayName,
                     "The display name is not unique.");
             }
 

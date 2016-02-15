@@ -20,21 +20,21 @@ namespace Nato.Cms.App.Web.Helpers
                 var parser = new BBCodeParser(
                     new[]
                     {
-                        new BBTag("b", "<b>", "</b>"), 
-                        new BBTag("br", "<br/>", string.Empty), 
-                        new BBTag("i", "<span style=\"font-style:italic;\">", "</span>"), 
-                        new BBTag("u", "<span style=\"text-decoration:underline;\">", "</span>"), 
-                        new BBTag("code", "<pre class=\"prettyprint\">", "</pre>"), 
-                        new BBTag("img", "<img src=\"${content}\" />", string.Empty, false, true), 
-                        new BBTag("quote", "<blockquote>", "</blockquote>"), 
-                        new BBTag("list", "<ul>", "</ul>"), 
-                        new BBTag("*", "<li>", "</li>", true, false), 
+                        new BBTag("b", "<b>", "</b>"),
+                        new BBTag("br", "<br/>", string.Empty),
+                        new BBTag("i", "<span style=\"font-style:italic;\">", "</span>"),
+                        new BBTag("u", "<span style=\"text-decoration:underline;\">", "</span>"),
+                        new BBTag("code", "<pre class=\"prettyprint\">", "</pre>"),
+                        new BBTag("img", "<img src=\"${content}\" />", string.Empty, false, true),
+                        new BBTag("quote", "<blockquote>", "</blockquote>"),
+                        new BBTag("list", "<ul>", "</ul>"),
+                        new BBTag("*", "<li>", "</li>", true, false),
                         new BBTag(
-                            "url", 
-                            "<a href=\"${href}\">", 
-                            "</a>", 
-                            new BBAttribute("href", string.Empty), 
-                            new BBAttribute("href", "href")), 
+                            "url",
+                            "<a href=\"${href}\">",
+                            "</a>",
+                            new BBAttribute("href", string.Empty),
+                            new BBAttribute("href", "href")),
                     });
 
                 parsedCode = parser.ToHtml(bbCode);
@@ -47,11 +47,11 @@ namespace Nato.Cms.App.Web.Helpers
         {
             var viewModel = new HomeGroupViewModel()
             {
-                Id = homeModel.Id, 
-                GroupId = homeModel.GroupId, 
-                GroupName = (homeModel.Group == null) ? string.Empty : homeModel.Group.Name, 
-                WelcomeMessage = homeModel.WelcomeMessage, 
-                WelcomeMessageHeader = homeModel.WelcomeMessageHeader, 
+                Id = homeModel.Id,
+                GroupId = homeModel.GroupId,
+                GroupName = (homeModel.Group == null) ? string.Empty : homeModel.Group.Name,
+                WelcomeMessage = homeModel.WelcomeMessage,
+                WelcomeMessageHeader = homeModel.WelcomeMessageHeader,
                 IsCapabilityTeam = homeModel.Group is CapabilityTeam
             };
 
@@ -60,9 +60,9 @@ namespace Nato.Cms.App.Web.Helpers
                 viewModel.QuickLinks.Add(
                     new HomeGroupLinkViewModel()
                     {
-                        Id = link.Id, 
-                        RedirectLink = link.RedirectLink, 
-                        DisplayText = link.DisplayText, 
+                        Id = link.Id,
+                        RedirectLink = link.RedirectLink,
+                        DisplayText = link.DisplayText,
                         GroupID = homeModel.GroupId
                     });
             }

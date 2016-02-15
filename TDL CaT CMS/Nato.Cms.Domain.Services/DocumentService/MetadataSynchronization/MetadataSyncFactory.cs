@@ -47,8 +47,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                 }
 
                 var wordProcessingMetadataSyncFactory = new WordprocessingMetadataSyncFactory(
-                    m_revision, 
-                    localStream, 
+                    m_revision,
+                    localStream,
                     m_sharePointFile);
                 metadataSync = wordProcessingMetadataSyncFactory.GetMetadataSyncForDocumentType();
             }
@@ -58,7 +58,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                 {
                     metadataSync =
                         SharePointMetadataMappers.SharePointMetadataMapperFactory.GetMapperForDocumentType(
-                            m_revision, 
+                            m_revision,
                             m_sharePointFile);
                 }
                 else

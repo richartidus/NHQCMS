@@ -42,8 +42,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var badValues = new[]
             {
-                DateTime.MinValue, 
-                DateTime.MaxValue, 
+                DateTime.MinValue,
+                DateTime.MaxValue,
                 new DateTime(2014, 06, 21) // invalid as it is after end date
             };
 
@@ -70,8 +70,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var badValues = new[]
             {
-                DateTime.MinValue, 
-                DateTime.MaxValue, 
+                DateTime.MinValue,
+                DateTime.MaxValue,
                 new DateTime(2014, 06, 14) // invalid as it is before start date
             };
 

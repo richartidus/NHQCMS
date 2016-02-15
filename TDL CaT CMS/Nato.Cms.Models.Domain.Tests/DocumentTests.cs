@@ -36,7 +36,7 @@ namespace Nato.Cms.Models.Domain.Tests
         private Releasability Releasability { get; set; }
 
         /// <summary>
-        /// Initializes default data used through out tests 
+        /// Initializes default data used through out tests
         /// </summary>
         [TestInitialize]
         public void TestInitialize()
@@ -97,7 +97,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Creates information paper 
+        /// Creates information paper
         /// </summary>
         /// <returns>New information paper</returns>
         private static Paper CreateInformationPaper()
@@ -190,27 +190,27 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TestRelatedDocumentAc322()
         {
             var baseAc322Document = new Ac322Document(
-                DateTime.UtcNow.Year, 
-                1, 
-                Ac322DocumentSubType.Document, 
-                new Community("Test Community", "TCOM", 0), 
-                new NhqGroup(1, "Test Group"), 
-                new User(44), 
-                "FF", 
-                new Nation("Test Nation", 2), 
+                DateTime.UtcNow.Year,
+                1,
+                Ac322DocumentSubType.Document,
+                new Community("Test Community", "TCOM", 0),
+                new NhqGroup(1, "Test Group"),
+                new User(44),
+                "FF",
+                new Nation("Test Nation", 2),
                 new ImsDocumentType("Type"));
 
             var ac322Document = new Ac322Document(
-                DateTime.UtcNow.Year, 
-                2, 
-                Ac322DocumentSubType.Document, 
-                new Community("Test Community", "TCOM", 0), 
-                new NhqGroup(1, "Test Group"), 
-                new User(44), 
-                "FF", 
-                new Nation("Test Nation", 2), 
-                new ImsDocumentType("Type"), 
-                0, 
+                DateTime.UtcNow.Year,
+                2,
+                Ac322DocumentSubType.Document,
+                new Community("Test Community", "TCOM", 0),
+                new NhqGroup(1, "Test Group"),
+                new User(44),
+                "FF",
+                new Nation("Test Nation", 2),
+                new ImsDocumentType("Type"),
+                0,
                 baseAc322Document);
             Assert.AreEqual(baseAc322Document, ac322Document.RelatedDocument);
         }
@@ -222,14 +222,14 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TestBaseDocumentAc322()
         {
             var baseAc322Document = new Ac322Document(
-                DateTime.UtcNow.Year, 
-                1, 
-                Ac322DocumentSubType.Document, 
-                new Community("Test Community", "TCOM", 0), 
-                new NhqGroup(1, "Test Group"), 
-                new User(44), 
-                "FF", 
-                new Nation("Test Nation", 2), 
+                DateTime.UtcNow.Year,
+                1,
+                Ac322DocumentSubType.Document,
+                new Community("Test Community", "TCOM", 0),
+                new NhqGroup(1, "Test Group"),
+                new User(44),
+                "FF",
+                new Nation("Test Nation", 2),
                 new ImsDocumentType("Type"));
 
             Assert.IsNull(baseAc322Document.RelatedDocument);

@@ -37,8 +37,8 @@ namespace Nato.Cms.Data
         /// <param name="includeArchived">Whether to include archived or not</param>
         /// <returns>Entities matching criteria</returns>
         IEnumerable<TEntity> Get(
-            Expression<Func<TEntity, bool>> filter, 
-            bool includeArchived = false, 
+            Expression<Func<TEntity, bool>> filter,
+            bool includeArchived = false,
             bool noTracking = false);
 
         /// <summary>
@@ -50,9 +50,9 @@ namespace Nato.Cms.Data
         /// <param name="includeArchived">Included archived objects of this type</param>
         /// <returns>Entities matching criteria</returns>
         IEnumerable<TEntity> Get(
-            Expression<Func<TEntity, bool>> filter, 
-            string includeProperties, 
-            bool noTracking = false, 
+            Expression<Func<TEntity, bool>> filter,
+            string includeProperties,
+            bool noTracking = false,
             bool includeArchived = false);
 
         /// <summary>

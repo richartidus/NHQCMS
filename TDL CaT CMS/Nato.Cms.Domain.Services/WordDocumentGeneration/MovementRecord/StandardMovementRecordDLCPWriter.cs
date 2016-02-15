@@ -31,7 +31,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     Bold = new Bold() { Val = true }
                 }
                 ) {
-                     StyleId = m_newDlcpStyleId, BasedOn = new BasedOn() { Val = m_dlcpStyleId } 
+                     StyleId = m_newDlcpStyleId, BasedOn = new BasedOn() { Val = m_dlcpStyleId }
                   };
         }
 
@@ -43,21 +43,21 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                 {
                     return
                         WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                            dlcp.Element("ChangeProposalNumber").Value, 
+                            dlcp.Element("ChangeProposalNumber").Value,
                             m_newDlcpStyleId);
                 }
                 else
                 {
                     return
                         WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                            dlcp.Element("ChangeProposalNumber").Value, 
+                            dlcp.Element("ChangeProposalNumber").Value,
                             m_dlcpStyleId);
                 }
             }
             else
             {
                 return WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                    dlcp.Element("ChangeProposalNumber").Value, 
+                    dlcp.Element("ChangeProposalNumber").Value,
                     m_dlcpStyleId);
             }
         }

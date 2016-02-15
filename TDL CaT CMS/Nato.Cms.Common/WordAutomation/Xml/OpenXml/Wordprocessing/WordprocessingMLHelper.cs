@@ -46,7 +46,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing
         /// <returns>TWIP value as as string</returns>
         public static string CentimetreToTwipAsString(double centimetre)
         {
-            // There are 567 TWIPs to a centimetre     
+            // There are 567 TWIPs to a centimetre
             return CentimetreToTwip(centimetre).ToString();
         }
 

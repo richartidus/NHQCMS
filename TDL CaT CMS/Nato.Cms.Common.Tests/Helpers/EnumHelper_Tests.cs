@@ -27,12 +27,12 @@ namespace Nato.Cms.Common.Tests.Helpers
         /// </summary>
         public enum TestEnum
         {
-            Value1 = 0, 
+            Value1 = 0,
 
             [TestInclusion]
-            Value2 = 1, 
+            Value2 = 1,
 
-            Value3 = 2, 
+            Value3 = 2,
 
             [Display(Name = "This Value Should Have Spaces In It When Displayed")]
             [TestInclusion]
@@ -46,7 +46,7 @@ namespace Nato.Cms.Common.Tests.Helpers
         public void CheckIfAttributeExistsOnValueWhenAttributeDoesNotExist_Test()
         {
             var attributeCheckResult = EnumHelper.CheckIfAttributeExistsOnValue<TestEnum>(
-                TestEnum.Value1, 
+                TestEnum.Value1,
                 typeof(TestInclusionAttribute));
             Assert.IsFalse(attributeCheckResult);
         }
@@ -58,7 +58,7 @@ namespace Nato.Cms.Common.Tests.Helpers
         public void CheckIfAttributeExistsOnValueWhenAttributeExists_Test()
         {
             var attributeCheckResult = EnumHelper.CheckIfAttributeExistsOnValue<TestEnum>(
-                TestEnum.Value2, 
+                TestEnum.Value2,
                 typeof(TestInclusionAttribute));
             Assert.IsTrue(attributeCheckResult);
         }

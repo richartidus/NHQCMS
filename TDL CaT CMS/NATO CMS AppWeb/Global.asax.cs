@@ -51,31 +51,31 @@ namespace Nato.Cms.App.Web
             kernal.BindFilter<RequireUserInGroupFilter>(FilterScope.Action, 0)
                 .WhenActionMethodHas<RequireUserInGroupAttribute>()
                 .WithConstructorArgumentFromActionAttribute<RequireUserInGroupAttribute>(
-                    "idProperty", 
+                    "idProperty",
                     attribute => attribute.IdProperty)
                 .WithConstructorArgumentFromActionAttribute<RequireUserInGroupAttribute>(
-                    "groupIdSource", 
+                    "groupIdSource",
                     attribute => attribute.GroupIdSource)
                 .WithConstructorArgumentFromActionAttribute<RequireUserInGroupAttribute>(
-                    "requiredRole", 
+                    "requiredRole",
                     attribute => attribute.RequiredRole);
 
             kernal.BindFilter<RequireGroupPermissionFilter>(FilterScope.Action, 0)
                 .WhenActionMethodHas<RequireGroupPermissionAttribute>()
                 .WithConstructorArgumentFromActionAttribute<RequireGroupPermissionAttribute>(
-                    "requiredPermission", 
+                    "requiredPermission",
                     attribute => attribute.RequiredPermission)
                 .WithConstructorArgumentFromActionAttribute<RequireGroupPermissionAttribute>(
-                    "idProperty", 
+                    "idProperty",
                     attribute => attribute.IdProperty)
                 .WithConstructorArgumentFromActionAttribute<RequireGroupPermissionAttribute>(
-                    "groupIdSource", 
+                    "groupIdSource",
                     attribute => attribute.GroupIdSource);
 
             kernal.BindFilter<RequireTdlCatPermissionFilter>(FilterScope.Action, 0)
                 .WhenActionMethodHas<RequireTdlCatPermissionAttribute>()
                 .WithConstructorArgumentFromActionAttribute<RequireTdlCatPermissionAttribute>(
-                    "requiredPermission", 
+                    "requiredPermission",
                     attribute => attribute.RequiredPermission);
 
             return kernal;

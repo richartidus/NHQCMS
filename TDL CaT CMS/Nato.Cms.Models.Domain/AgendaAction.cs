@@ -5,7 +5,7 @@ using Nato.Cms.Models.Domain.MeetingManagement;
 namespace Nato.Cms.Models.Domain
 {
     public class AgendaAction
-        : BoldItem, 
+        : BoldItem,
             IAgendaModel
     {
         protected AgendaAction()

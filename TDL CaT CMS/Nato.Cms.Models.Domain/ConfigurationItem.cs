@@ -143,7 +143,7 @@ namespace Nato.Cms.Models.Domain
         public int GroupId { get; set; }
 
         /// <summary>
-        ///Group that manages this configuration item 
+        ///Group that manages this configuration item
         /// </summary>
         public virtual CapabilityTeam Group
         {
@@ -196,7 +196,7 @@ namespace Nato.Cms.Models.Domain
             if (capabilityTeam == null)
             {
                 throw new ArgumentNullException(
-                    "Configuration item must be managed by a Capability Team", 
+                    "Configuration item must be managed by a Capability Team",
                     "capabilityTeam");
             }
 

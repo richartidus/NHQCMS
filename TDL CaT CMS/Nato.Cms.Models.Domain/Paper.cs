@@ -15,9 +15,9 @@ namespace Nato.Cms.Models.Domain
         /// <param name="type">Type of paper</param>
         /// <param name="id">Database id of paper</param>
         public Paper(
-            string documentNumberBase, 
-            DocumentOwner originator, 
-            PaperDocumentType type, 
+            string documentNumberBase,
+            DocumentOwner originator,
+            PaperDocumentType type,
             int id = default(int))
             : base(documentNumberBase, originator, type, id)
         {

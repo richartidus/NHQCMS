@@ -108,8 +108,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var account = new Account
             {
-                Role = Role.NatoHeadOfDelegation, 
-                Group = new CapabilityTeam("Test group") { SupportStaff = new SupportStaff("Test Support Staff") }, 
+                Role = Role.NatoHeadOfDelegation,
+                Group = new CapabilityTeam("Test group") { SupportStaff = new SupportStaff("Test Support Staff") },
                 User = new User { Status = User.Statuses.Industry }
             };
 
@@ -141,9 +141,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var mailHandler = new Mock<IMailHandler>().Object;
 
             return AccessRequestFactory.GetWorkflowForAccount(
-                account, 
-                UnitOfWorkMocker.MockUnitOfWork().Object, 
-                mockUrlService, 
+                account,
+                UnitOfWorkMocker.MockUnitOfWork().Object,
+                mockUrlService,
                 mailHandler);
         }
 
@@ -172,17 +172,17 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var model = new AccessRequest
             {
-                LastName = "Newman", 
-                FirstName = "Ben", 
-                NationId = 1, 
-                Position = "Software Engineer", 
-                Email = "Ben.Newman@borwell.com", 
-                Phone = "441684377980", 
-                AddressLine1 = "Unit 32", 
-                AddressLine2 = "Malvern Hills Science Park", 
-                AddressLine3 = "Geraldine Road", 
-                City = "Malvern", 
-                ZipCode = "WR14 3SZ", 
+                LastName = "Newman",
+                FirstName = "Ben",
+                NationId = 1,
+                Position = "Software Engineer",
+                Email = "Ben.Newman@borwell.com",
+                Phone = "441684377980",
+                AddressLine1 = "Unit 32",
+                AddressLine2 = "Malvern Hills Science Park",
+                AddressLine3 = "Geraldine Road",
+                City = "Malvern",
+                ZipCode = "WR14 3SZ",
                 CountryId = 1
             };
 

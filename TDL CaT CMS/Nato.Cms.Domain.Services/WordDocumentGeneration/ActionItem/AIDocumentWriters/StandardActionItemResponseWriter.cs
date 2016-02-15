@@ -39,16 +39,16 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
                 {
                     SpacingBetweenLines = new SpacingBetweenLines()
                     {
-                        Before = "0", 
+                        Before = "0",
                         After = "0"
                     }
-                }, 
+                },
                 new RunProperties()
                 {
                     Bold = new Bold() { Val = false }
                 }
                 ) {
-                     StyleId = m_refStyleId 
+                     StyleId = m_refStyleId
                   };
         }
 
@@ -59,25 +59,25 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
                 {
                     SpacingBetweenLines = new SpacingBetweenLines()
                     {
-                        Before = "0", 
+                        Before = "0",
                         After = "0"
                     }
-                }, 
+                },
                 new RunProperties()
                 {
                     Bold = new Bold() { Val = true }
                 }
                 ) {
-                     StyleId = m_newRefStyleId 
+                     StyleId = m_newRefStyleId
                   };
         }
 
         public List<Paragraph> WriteParagraph(
-            IEnumerable<XElement> responses, 
-            UnitOfWork unitOfWork, 
-            WordprocessingDocumentFacade wordDocument, 
-            DocumentSharePointConnector sharePoint, 
-            SystemUser currentUser, 
+            IEnumerable<XElement> responses,
+            UnitOfWork unitOfWork,
+            WordprocessingDocumentFacade wordDocument,
+            DocumentSharePointConnector sharePoint,
+            SystemUser currentUser,
             bool withLinks = false)
         {
             m_wordDocument = wordDocument;
@@ -127,15 +127,15 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
             string directory = FileLocationHelper.DetermineDocumentType(actionItemResponse, currentMeeting);
 
             var fileLocationRelativeToDocument = string.Format(
-                @"../../{0}/{1}", 
-                directory, 
+                @"../../{0}/{1}",
+                directory,
                 actionItemResponse.Revision.File.FullFileName);
             var fileUri = new Uri(
-                string.Format("{0}#{1}", fileLocationRelativeToDocument, actionItemResponse.Id), 
+                string.Format("{0}#{1}", fileLocationRelativeToDocument, actionItemResponse.Id),
                 UriKind.RelativeOrAbsolute);
             var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(
-                fileUri, 
-                true, 
+                fileUri,
+                true,
                 "rr" + actionItemResponse.Id.ToString());
 
             var text = new Text(actionItemResponse.Revision.DocumentNumberForRevision);

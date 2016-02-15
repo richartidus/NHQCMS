@@ -74,10 +74,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private string GenerateDocumentNumberForFormat(string format)
         {
             return string.Format(
-                format, 
-                TargetSubStructure.DocumentPrefix, 
-                GetDocumentTypeAbbreviation(), 
-                Year, 
+                format,
+                TargetSubStructure.DocumentPrefix,
+                GetDocumentTypeAbbreviation(),
+                Year,
                 GetNextSequenceNumber());
         }
 

@@ -30,7 +30,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Ensure that the equals method takes references into account 
+        /// Ensure that the equals method takes references into account
         /// </summary>
         [TestMethod]
         public void ReferenceEqualityCheck_Test()

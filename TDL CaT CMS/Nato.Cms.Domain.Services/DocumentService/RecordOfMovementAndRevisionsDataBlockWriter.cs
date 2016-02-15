@@ -5,7 +5,7 @@ using Nato.Cms.Models.Domain;
 namespace Nato.Cms.Domain.Services.DocumentService
 {
     /// <summary>
-    /// Responsible for taking a Change Proposal and returning a list of strings that represent the a line in the 
+    /// Responsible for taking a Change Proposal and returning a list of strings that represent the a line in the
     /// Record Of Movements and Revisions block that appears in word
     /// </summary>
     public class RecordOfMovementAndRevisionsDataBlockWriter
@@ -78,7 +78,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="revisionsSubmittedAtMeeting"></param>
         /// <param name="meeting"></param>
         private void ProcessMeetingWithNewRevisionSubmissions(
-            IEnumerable<Revision> revisionsSubmittedAtMeeting, 
+            IEnumerable<Revision> revisionsSubmittedAtMeeting,
             Meeting meeting)
         {
             foreach (var revision in revisionsSubmittedAtMeeting)

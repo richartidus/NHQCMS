@@ -40,8 +40,8 @@ namespace Nato.Cms.App.Web.Models
         {
             var domainModel = new HomeGroupModel(Id)
             {
-                GroupId = GroupId, 
-                WelcomeMessage = WelcomeMessage, 
+                GroupId = GroupId,
+                WelcomeMessage = WelcomeMessage,
                 WelcomeMessageHeader = WelcomeMessageHeader
             };
 
@@ -50,9 +50,9 @@ namespace Nato.Cms.App.Web.Models
                 domainModel.QuickLinks.Add(
                     new HomeGroupLinkModel(link.Id)
                     {
-                        RedirectLink = link.RedirectLink, 
-                        DisplayText = link.DisplayText, 
-                        HomeGroupModelID = Id, 
+                        RedirectLink = link.RedirectLink,
+                        DisplayText = link.DisplayText,
+                        HomeGroupModelID = Id,
                     });
             }
 

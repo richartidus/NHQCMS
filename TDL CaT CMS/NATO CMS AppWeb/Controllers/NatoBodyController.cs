@@ -43,7 +43,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns a view for setting 
+        /// Returns a view for setting
         /// </summary>
         /// <returns>View for creating new </returns>
         [HttpGet]
@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var natoBody = new NatoBody(model.Name, model.Id)
                     {
-                       Abbreviation = model.Abbreviation 
+                       Abbreviation = model.Abbreviation
                     };
                     m_documentOwnerRepository.Save(natoBody);
                     view = RedirectToAction("Index");
@@ -103,9 +103,9 @@ namespace Nato.Cms.App.Web.Controllers
                 var natoBody = m_documentOwnerRepository.Get(id);
                 var viewModel = new NatoBodyViewModel()
                 {
-                    Id = natoBody.Id, 
-                    Name = natoBody.Name, 
-                    Abbreviation = natoBody.Abbreviation, 
+                    Id = natoBody.Id,
+                    Name = natoBody.Name,
+                    Abbreviation = natoBody.Abbreviation,
                 };
                 view = View(viewModel);
             }
@@ -164,9 +164,9 @@ namespace Nato.Cms.App.Web.Controllers
                 var natoBody = m_documentOwnerRepository.Get(id);
                 var viewModel = new NatoBodyViewModel()
                 {
-                    Id = natoBody.Id, 
-                    Name = natoBody.Name, 
-                    Abbreviation = natoBody.Abbreviation, 
+                    Id = natoBody.Id,
+                    Name = natoBody.Name,
+                    Abbreviation = natoBody.Abbreviation,
                 };
 
                 returnView = View(viewModel);
@@ -179,9 +179,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var errorMessage = new ErrorAlertView()
                 {
-                    Description = "There was an error deleting the NATO body", 
-                    Message = ex.Message, 
-                    Title = "Delete Error", 
+                    Description = "There was an error deleting the NATO body",
+                    Message = ex.Message,
+                    Title = "Delete Error",
                 };
 
                 returnView = errorMessage.ErrorViewResult;

@@ -32,9 +32,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         /// <param name="ac322Revision">The revision of the .docx document.</param>
         /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
         public Ac322MetadataSync(
-            Revision ac322Revision, 
-            Ac322OpenXmlWordprocessingMetadataHandler xmlHandler, 
-            IImsHeaderLogoService headerLogoService, 
+            Revision ac322Revision,
+            Ac322OpenXmlWordprocessingMetadataHandler xmlHandler,
+            IImsHeaderLogoService headerLogoService,
             ImsHeaderLogo headerLogo)
             : base(ac322Revision, xmlHandler)
         {
@@ -57,41 +57,41 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         protected override void SyncAdditionalMetadata()
         {
             SetMetadataProperty(
-                GetAc322DocumentTypeValue(), 
-                OpenXmlWordprocessingMetadataHandler, 
+                GetAc322DocumentTypeValue(),
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.Ac322DocumentType);
 
             SyncMetadataProperty(
-                Revision, 
-                revision => revision.DocumentNumberForRevision, 
-                openXml => openXml.DocumentNumbers, 
+                Revision,
+                revision => revision.DocumentNumberForRevision,
+                openXml => openXml.DocumentNumbers,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
             SyncMetadataProperty(
-                m_metadataModel, 
-                substructure => substructure.Ac322GroupIdentification, 
-                openXml => openXml.GroupIdentification, 
+                m_metadataModel,
+                substructure => substructure.Ac322GroupIdentification,
+                openXml => openXml.GroupIdentification,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
             SyncMetadataProperty(
-                Ac322Document, 
-                ac322Document => ac322Document.Title, 
-                openXml => openXml.DocumentSubject, 
+                Ac322Document,
+                ac322Document => ac322Document.Title,
+                openXml => openXml.DocumentSubject,
                 MetadataSourcePriority.PrioritiseDocumentProperty);
 
             SetMetadataPropertyIfNull(
-                "Note by the Secretary", 
-                OpenXmlWordprocessingMetadataHandler, 
+                "Note by the Secretary",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.SignatureHeader);
 
             SetMetadataPropertyIfNull(
-                "English", 
-                OpenXmlWordprocessingMetadataHandler, 
+                "English",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.OriginalLanguage);
 
             SetMetadataPropertyIfNull(
-                "Insert signature here...", 
-                OpenXmlWordprocessingMetadataHandler, 
+                "Insert signature here...",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.SignatureBlock);
 
             SetActionOfficerMetadata();
@@ -131,15 +131,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         {
             var actionOfficer = Ac322Document.ActionOfficer;
             var formattedActionOfficerName = string.Format(
-                "{0} {1}. {2}, {3}", 
-                actionOfficer.NatoRankTitle.Name, 
-                actionOfficer.FirstName[0], 
-                actionOfficer.LastName, 
+                "{0} {1}. {2}, {3}",
+                actionOfficer.NatoRankTitle.Name,
+                actionOfficer.FirstName[0],
+                actionOfficer.LastName,
                 actionOfficer.GetParticipatingEntity().Abbreviation);
 
             SetMetadataProperty(
-                formattedActionOfficerName, 
-                OpenXmlWordprocessingMetadataHandler, 
+                formattedActionOfficerName,
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.ActionOfficerName);
 
             if (m_headerLogo != null)

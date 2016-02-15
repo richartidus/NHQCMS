@@ -22,8 +22,8 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <param name="permissionChecker">Permission checker service to use.</param>
         /// <param name="user">The user interacting with the document.</param>
         public ImsDocumentPermissionService(
-            UnitOfWork unitOfWork, 
-            IPermissionChecker permissionChecker, 
+            UnitOfWork unitOfWork,
+            IPermissionChecker permissionChecker,
             SystemUser user)
             : base(permissionChecker, user)
         {
@@ -67,7 +67,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                 canViewDraft = documentWithDraft.UserCanWorkWithDrafts(User.CmsUser)
                                &&
                                HasDocumentPermissionFromProperty(
-                                   documentWithDraft, 
+                                   documentWithDraft,
                                    document => document.ViewDraftPermission);
             }
 

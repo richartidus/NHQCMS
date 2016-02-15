@@ -84,8 +84,8 @@ namespace Nato.Cms.App.Web.Tests
                     {
                         new Account
                         {
-                            User = new User(1), 
-                            Group = group, 
+                            User = new User(1),
+                            Group = group,
                             Status = Account.AccountStatus.Activated
                         }
                     });
@@ -113,10 +113,10 @@ namespace Nato.Cms.App.Web.Tests
             unitOfWorkMock.RegisterMockRepository(mockAccount.Object);
 
             var controller = new LogoController(
-                MockObject.Get<ILogger>(), 
-                unitOfWorkMock.Object, 
-                MockPermissionObjectsHelper.GetMockMembershipService().Object, 
-                MockObject.Get<IProfileService>(), 
+                MockObject.Get<ILogger>(),
+                unitOfWorkMock.Object,
+                MockPermissionObjectsHelper.GetMockMembershipService().Object,
+                MockObject.Get<IProfileService>(),
                 "http://www.example.com/");
 
             return controller;
@@ -178,9 +178,9 @@ namespace Nato.Cms.App.Web.Tests
 
             var listOfAcceptableFileTypes = new List<string>
             {
-                "image/gif", 
-                "image/jpeg", 
-                "image/pjpeg", 
+                "image/gif",
+                "image/jpeg",
+                "image/pjpeg",
                 "image/png"
             };
 
@@ -191,10 +191,10 @@ namespace Nato.Cms.App.Web.Tests
                 var controllerResult = GetController(GetMockedAccount()).Save(viewModel) as RedirectToRouteResult;
 
                 Assert.AreEqual(
-                    "Edit", 
+                    "Edit",
                     controllerResult.RouteValues.Values.FirstOrDefault(value => ReferenceEquals(value, "Edit")));
                 Assert.AreEqual(
-                    "Group", 
+                    "Group",
                     controllerResult.RouteValues.Values.FirstOrDefault(value => ReferenceEquals(value, "Group")));
             }
 

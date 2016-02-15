@@ -39,7 +39,7 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
         /// <param name="imsHeaderLogoRepository">Repository to use when accessing IMS Header Logo data.</param>
         /// <param name="imsHeaderLogoPath">Path to the IMS header logo images on the file system.</param>
         public ImsHeaderLogoFileSystemService(
-            GenericRepository<ImsHeaderLogo> imsHeaderLogoRepository, 
+            GenericRepository<ImsHeaderLogo> imsHeaderLogoRepository,
             string imsHeaderLogoPath)
         {
             m_imsHeaderLogoRepository = imsHeaderLogoRepository;

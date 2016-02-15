@@ -17,12 +17,12 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
 
             Property(role => role.Role)
                 .HasColumnAnnotation(
-                    "Index", 
+                    "Index",
                     new IndexAnnotation(new IndexAttribute("ix_cmswiderole_user_role_unique", 1) { IsUnique = true }));
 
             Property(role => role.UserId)
                 .HasColumnAnnotation(
-                    "Index", 
+                    "Index",
                     new IndexAnnotation(new IndexAttribute("ix_cmswiderole_user_role_unique", 2) { IsUnique = true }));
         }
     }

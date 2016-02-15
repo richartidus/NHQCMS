@@ -14,14 +14,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
     {
         public Footer CreateFooter()
         {
-            // Create the footer part that footer will be contained and then creater footer and attach            
+            // Create the footer part that footer will be contained and then creater footer and attach
             var footer = CreateDocumentFooter();
             return footer;
         }
 
         public Footer CreateFooter(Paragraph paragraph)
         {
-            // Create the footer part that footer will be contained and then creater footer and attach            
+            // Create the footer part that footer will be contained and then creater footer and attach
             var footer = CreateDocumentFooter();
             footer.InsertAt(paragraph, 0);
             return footer;

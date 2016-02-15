@@ -47,11 +47,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="mailHandler">Service to use for sending emails</param>
         /// <param name="notificationService">Service to use for creating notifications</param>
         public DocumentReviewController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
-            IProfileService profileService, 
-            IMailHandler mailHandler, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
+            IProfileService profileService,
+            IMailHandler mailHandler,
             INotificationService notificationService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -141,19 +141,19 @@ namespace Nato.Cms.App.Web.Controllers
             if (NoGlobalRoles())
             {
                 returnResult = GenerateErrorView(
-                    "Global Roles Not Configured", 
+                    "Global Roles Not Configured",
                     "Global CMS Roles have not been configured. Please make sure that the Director, Deputy Director and National Co Vice Chairman roles have users associated.");
             }
             else if (DocumentCheckedOutToUser(document))
             {
                 returnResult = GenerateErrorView(
-                    "Error Starting Review", 
+                    "Error Starting Review",
                     "An Error occurred starting the work flow process. The document is currently checked out to you. Please discard or check in the document.");
             }
             else if (DocumentNotInDraft(document))
             {
                 returnResult = GenerateErrorView(
-                    "Error Starting Review", 
+                    "Error Starting Review",
                     "An error occurred starting the work flow process. The document is not in draft.");
             }
             else
@@ -192,7 +192,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     transaction.Rollback();
                     returnResult = GenerateErrorView(
-                        "Error Starting Review", 
+                        "Error Starting Review",
                         "An error occurred starting the work flow process.");
                 }
             }
@@ -249,7 +249,7 @@ namespace Nato.Cms.App.Web.Controllers
                 if (CurrentUserIsReviewerOfWorkflowProcess(workflowProcess))
                 {
                     var documentIsInState = WorkflowIsInState(
-                        workflowProcess.Workflow.Id, 
+                        workflowProcess.Workflow.Id,
                         DgwmWorkflowState.ConfirmingLines);
 
                     if (documentIsInState)
@@ -319,7 +319,7 @@ namespace Nato.Cms.App.Web.Controllers
                 if (CurrentUserIsReviewerOfWorkflowProcess(workflowProcess))
                 {
                     var workflowIsInState = WorkflowIsInState(
-                        workflowProcess.Workflow.Id, 
+                        workflowProcess.Workflow.Id,
                         DgwmWorkflowState.UnderReview);
                     if (workflowIsInState)
                     {
@@ -352,7 +352,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Post action for the editing of review lines. User will be 
+        /// Post action for the editing of review lines. User will be
         /// </summary>
         /// <param name="viewModel"></param>
         /// <returns></returns>
@@ -398,7 +398,7 @@ namespace Nato.Cms.App.Web.Controllers
                 // Validation to guarantee at least two users are selected
                 viewModel = ConvertToProcessViewModel(workflowProcess, true, true);
                 ModelState.AddModelError(
-                    "No Reviewers", 
+                    "No Reviewers",
                     "Please select an additional reviewer to allow review process.");
                 returnResult = View("ConfirmReviewLines", viewModel);
             }
@@ -444,15 +444,15 @@ namespace Nato.Cms.App.Web.Controllers
             var contributerUser = GetRepository<User>().Get(contributer.Id);
 
             var contributerMessage = string.Format(
-                "You have been added as a Contributer for document {0} by {1}.", 
-                document.DocumentNumber, 
+                "You have been added as a Contributer for document {0} by {1}.",
+                document.DocumentNumber,
                 UserHelper.GetFullUserName(GetCurrentUser().CmsUser));
             SendEmailAndNotification(contributerMessage, contributerUser, workflow);
 
             var OriginatorMessage = string.Format(
-                "{0} has been added by {1} as a Contributer for document {2}.", 
-                UserHelper.GetFullUserName(contributerUser), 
-                UserHelper.GetFullUserName(GetCurrentUser().CmsUser), 
+                "{0} has been added by {1} as a Contributer for document {2}.",
+                UserHelper.GetFullUserName(contributerUser),
+                UserHelper.GetFullUserName(GetCurrentUser().CmsUser),
                 document.DocumentNumber);
             SendEmailAndNotification(OriginatorMessage, originatorUser, workflow);
         }
@@ -469,16 +469,16 @@ namespace Nato.Cms.App.Web.Controllers
             if (workflow.State != DgwmWorkflowState.Closed)
             {
                 SendEmailAndNotification(
-                    string.Format("New activity on the workflow review for document {0}", document.DocumentNumber), 
-                    originatorUser, 
+                    string.Format("New activity on the workflow review for document {0}", document.DocumentNumber),
+                    originatorUser,
                     workflowFromDb);
 
                 if (workflow.State != DgwmWorkflowState.iHubPublishing)
                 {
                     var currentReviewerFromRepo = GetRepository<User>().Get(workflowFromDb.GetCurrentReviewer().Value);
                     SendEmailAndNotification(
-                        string.Format("Document {0} is ready for your approval", document.DocumentNumber), 
-                        currentReviewerFromRepo, 
+                        string.Format("Document {0} is ready for your approval", document.DocumentNumber),
+                        currentReviewerFromRepo,
                         workflowFromDb);
                 }
                 else
@@ -486,8 +486,8 @@ namespace Nato.Cms.App.Web.Controllers
                     foreach (var user in GetIHubUsers())
                     {
                         SendEmailAndNotification(
-                            string.Format("Document {0} is ready for your approval.", document.DocumentNumber), 
-                            user, 
+                            string.Format("Document {0} is ready for your approval.", document.DocumentNumber),
+                            user,
                             workflowFromDb);
                     }
                 }
@@ -496,18 +496,18 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 SendEmailAndNotification(
                     string.Format(
-                        "The review workflow has finished and is now closed for document {0}", 
-                        document.DocumentNumber), 
-                    originatorUser, 
+                        "The review workflow has finished and is now closed for document {0}",
+                        document.DocumentNumber),
+                    originatorUser,
                     workflowFromDb);
 
                 foreach (var user in GetIHubUsers())
                 {
                     SendEmailAndNotification(
                         string.Format(
-                            "The review workflow has finished and is now closed for document {0}", 
-                            document.DocumentNumber), 
-                        user, 
+                            "The review workflow has finished and is now closed for document {0}",
+                            document.DocumentNumber),
+                        user,
                         workflowFromDb);
                 }
             }
@@ -532,12 +532,12 @@ namespace Nato.Cms.App.Web.Controllers
         private void SendEmailAndNotification(string message, User user, DgwmWorkflow workflow)
         {
             m_notificationService.SendNotification(
-                user, 
-                workflow.GetGroup(), 
-                Notification.Categories.Action, 
-                message, 
-                "DocumentReview", 
-                "Manage", 
+                user,
+                workflow.GetGroup(),
+                Notification.Categories.Action,
+                message,
+                "DocumentReview",
+                "Manage",
                 workflow.Id
                 );
         }
@@ -551,9 +551,9 @@ namespace Nato.Cms.App.Web.Controllers
             var returnModel = default(DgwmWorkflowProcessViewModel);
             var workflowProcess = GetWorkflowProcess(id);
             var documentWorkflowFactory = DocumentWorkflowFactory.GetDocumentWorkflow(
-                GetSharePointContext(), 
-                UnitOfWork, 
-                Logger, 
+                GetSharePointContext(),
+                UnitOfWork,
+                Logger,
                 workflowProcess.Workflow.Document);
             try
             {
@@ -562,7 +562,7 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);
                 returnModel.Message = new ProcessViewModelMessage(
-                    MessageType.Success, 
+                    MessageType.Success,
                     "Successfully published document.");
                 try
                 {
@@ -572,7 +572,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     returnModel = ConvertToProcessViewModel(domainModel, false, false);
                     returnModel.Message = new ProcessViewModelMessage(
-                        MessageType.Error, 
+                        MessageType.Error,
                         "Error sending mail. Document has been successfully published.");
                 }
             }
@@ -581,10 +581,10 @@ namespace Nato.Cms.App.Web.Controllers
                 var errorReference = Logger.LogUnhandledException(ex);
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);
                 returnModel.Message = new ProcessViewModelMessage(
-                    MessageType.Error, 
+                    MessageType.Error,
                     string.Format(
                         "Error publishing document. Please contact your system administrator. Error Reference - {0}"
-                        , 
+                        ,
                         errorReference));
             }
 
@@ -637,14 +637,14 @@ namespace Nato.Cms.App.Web.Controllers
                         UserIsIniHub() && domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing)
                     {
                         var helper = new SharePointDocumentHelper(
-                            domainModel.Workflow.Document, 
-                            UnitOfWork, 
+                            domainModel.Workflow.Document,
+                            UnitOfWork,
                             GetSharePointContext());
                         if (
                             !helper.DocumentIsCheckedOutToUser(
-                                MembershipService, 
-                                ProfileService, 
-                                Logger, 
+                                MembershipService,
+                                ProfileService,
+                                Logger,
                                 GetCurrentUser().CmsUser))
                         {
                             switch (viewModel.Decision)
@@ -665,7 +665,7 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             returnModel = ConvertToProcessViewModel(domainModel, false, false);
                             returnModel.Message = new ProcessViewModelMessage(
-                                MessageType.Error, 
+                                MessageType.Error,
                                 "Cannot progress workflow - Please discard or check in the document.");
                         }
                     }
@@ -695,7 +695,7 @@ namespace Nato.Cms.App.Web.Controllers
                 repo.Save(domainModel.Workflow);
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);
                 returnModel.Message = new ProcessViewModelMessage(
-                    MessageType.Success, 
+                    MessageType.Success,
                     "Successfully approved.");
                 try
                 {
@@ -705,7 +705,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     returnModel = ConvertToProcessViewModel(domainModel, false, false);
                     returnModel.Message = new ProcessViewModelMessage(
-                        MessageType.Error, 
+                        MessageType.Error,
                         "Error sending mail. Document has been successfully approved.");
                 }
             }
@@ -714,10 +714,10 @@ namespace Nato.Cms.App.Web.Controllers
                 var errorReference = Logger.LogUnhandledException(ex);
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);
                 returnModel.Message = new ProcessViewModelMessage(
-                    MessageType.Error, 
+                    MessageType.Error,
                     string.Format(
                         "Error publishing document. Please contact your system administrator. Error Reference - {0}"
-                        , 
+                        ,
                         errorReference));
             }
 
@@ -753,7 +753,7 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             returnModel = ConvertToProcessViewModel(domainModel, false, false);
                             returnModel.Message = new ProcessViewModelMessage(
-                                MessageType.Error, 
+                                MessageType.Error,
                                 "Error sending mail. Document has been successfully rejected.");
                         }
                     }
@@ -762,9 +762,9 @@ namespace Nato.Cms.App.Web.Controllers
                         var errorReference = Logger.LogUnhandledException(ex);
                         returnModel = ConvertToProcessViewModel(domainModel, false, false);
                         returnModel.Message = new ProcessViewModelMessage(
-                            MessageType.Error, 
+                            MessageType.Error,
                             string.Format(
-                                "Error publishing document. Please contact your system administrator. Error Reference - {0}", 
+                                "Error publishing document. Please contact your system administrator. Error Reference - {0}",
                                 errorReference));
                     }
                 }
@@ -797,8 +797,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="editAllReviewers">Boolean value as to whether the model should allow the editing of all users</param>
         /// <returns>View model, derived from the workflow process provided</returns>
         private DgwmWorkflowProcessViewModel ConvertToProcessViewModel(
-            DgwmWorkflowProcess process, 
-            bool editView, 
+            DgwmWorkflowProcess process,
+            bool editView,
             bool editAllReviewers)
         {
             var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
@@ -1025,7 +1025,7 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
                     NotifyNewContributerAndOriginator(workflowProcess.Workflow, contributerToAdd);
                     returnMessage = new ProcessViewModelMessage(
-                        MessageType.Success, 
+                        MessageType.Success,
                         "Contributer added successfully.");
                 }
             }
@@ -1033,9 +1033,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var reference = Logger.LogUnhandledException(ex);
                 returnMessage = new ProcessViewModelMessage(
-                    MessageType.Error, 
+                    MessageType.Error,
                     string.Format(
-                        "An error occured adding a contributer. Please contact your system admininstrator. Error Reference - {0}", 
+                        "An error occured adding a contributer. Please contact your system admininstrator. Error Reference - {0}",
                         ex.Message));
             }
 
@@ -1090,7 +1090,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(
                     u => new
                     {
-                        FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation), 
+                        FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
                         Id = u.Id
                     });
 
@@ -1111,7 +1111,7 @@ namespace Nato.Cms.App.Web.Controllers
             var workFlow =
                 GetRepository<DgwmWorkflow>().Get(w => w.ReviewerLines.Any(r => r.Id == reviewLine.Id)).FirstOrDefault();
 
-            // Check if the user is part of the iHubPublishing 
+            // Check if the user is part of the iHubPublishing
             var userCanAddComment = false;
             var currentUserId = GetCurrentUser().CmsUser.Id;
             if (reviewLine.ReviewerType == DgwmReviewerType.IHubPublishing)
@@ -1243,14 +1243,14 @@ namespace Nato.Cms.App.Web.Controllers
         private bool DocumentCheckedOutToUser(Document document)
         {
             var documentHelper = new SharePointDocumentHelper(
-                document, 
-                UnitOfWork, 
+                document,
+                UnitOfWork,
                 GetSharePointContext());
 
             return documentHelper.DocumentIsCheckedOutToUser(
-                MembershipService, 
-                ProfileService, 
-                Logger, 
+                MembershipService,
+                ProfileService,
+                Logger,
                 GetCurrentUser().CmsUser);
         }
 
@@ -1269,7 +1269,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns a boolean value as to whether the contributer is a valid user within the Workflow Review module
         /// </summary>
         /// <param name="contributer">Contributer to determine whether is allowed within the Workflow Review model</param>
-        /// <returns>Boolean value as to whether the contributer is a valid user within the Workflow Review model</returns>  
+        /// <returns>Boolean value as to whether the contributer is a valid user within the Workflow Review model</returns>
         private bool ContributerIsValid(User contributer)
         {
             return GetPossibleReviewers().Where(m => m.Value == contributer.Id.ToString()).Count() > 0;

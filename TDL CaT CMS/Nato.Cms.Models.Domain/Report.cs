@@ -33,7 +33,7 @@ namespace Nato.Cms.Models.Domain
         public virtual Meeting Meeting { get; set; }
 
         /// <summary>
-        /// A meeting can have many Section Headers. This is also needed for the 
+        /// A meeting can have many Section Headers. This is also needed for the
         /// <see cref="GetSectionHeaderBasedOnMeeting"/> method.
         /// </summary>
         public virtual ICollection<ReportSectionHeader> ReportSectionHeaders { get; set; }

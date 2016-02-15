@@ -25,7 +25,7 @@ namespace Nato.Cms.Models.Domain.Exceptions
         }
 
         protected CannotCommentOnDraftException(
-            SerializationInfo info, 
+            SerializationInfo info,
             StreamingContext context)
             : base(info, context)
         {

@@ -17,7 +17,7 @@ namespace Nato.Cms.Data.ModelMapping
             Property(dnco => dnco.Order)
                 .IsRequired()
                 .HasColumnAnnotation(
-                    "Index", 
+                    "Index",
                     new IndexAnnotation(new IndexAttribute("unique_Order") { IsUnique = true })).HasMaxLength(250);
         }
     }

@@ -68,7 +68,7 @@ namespace Nato.Cms.App.Web.Helpers
             {
                 var jsonContainer = new JsonContainer
                 {
-                    Success = false, 
+                    Success = false,
                     ErrorMessage = string.Format("{0}\n{1}\n{2}", Title, Message, Description)
                 };
 

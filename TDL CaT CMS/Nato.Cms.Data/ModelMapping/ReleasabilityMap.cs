@@ -18,7 +18,7 @@ namespace Nato.Cms.Data.ModelMapping
             Property(releasability => releasability.Name)
                 .IsRequired()
                 .HasColumnAnnotation(
-                    "Index", 
+                    "Index",
                     new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }))
                 .HasMaxLength(60);
         }

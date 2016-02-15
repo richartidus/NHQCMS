@@ -23,9 +23,9 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         /// <param name="priority">Priority of the implementation</param>
         /// <param name="id">Id of the implementation detail</param>
         public DataLinkImplementationDetail(
-            Platform platform, 
-            DataLink dataLink, 
-            DataLinkImplementationPriority priority, 
+            Platform platform,
+            DataLink dataLink,
+            DataLinkImplementationPriority priority,
             int id = default(int))
             : base(id)
         {
@@ -44,8 +44,8 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         /// <param name="priority">Priority of the implementation</param>
         /// <param name="id">Id of the implementation detail</param>
         public DataLinkImplementationDetail(
-            DataLink dataLink, 
-            DataLinkImplementationPriority priority, 
+            DataLink dataLink,
+            DataLinkImplementationPriority priority,
             int id = default(int))
             : base(id)
         {

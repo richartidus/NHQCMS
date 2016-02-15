@@ -23,40 +23,40 @@ namespace Nato.Cms.App.Web.Tests.AspNetMembership
             {
                 new
                 {
-                    Password = "TestPassword", 
+                    Password = "TestPassword",
                     User =
                         new User
                         {
-                            Email = "Ben.Newman@borwell.com", 
-                            FirstName = "Ben", 
-                            LastName = "Newman", 
-                            Organisation = "borwell Ltd.", 
+                            Email = "Ben.Newman@borwell.com",
+                            FirstName = "Ben",
+                            LastName = "Newman",
+                            Organisation = "borwell Ltd.",
                             Position = "Junior Software Engineer"
                         }
-                }, 
+                },
                 new
                 {
-                    Password = "TestPassword", 
+                    Password = "TestPassword",
                     User =
                         new User
                         {
-                            Email = "Jack.Madderson@borwell.com", 
-                            FirstName = "Jack", 
-                            LastName = "Madderson", 
-                            Organisation = "borwell Ltd.", 
+                            Email = "Jack.Madderson@borwell.com",
+                            FirstName = "Jack",
+                            LastName = "Madderson",
+                            Organisation = "borwell Ltd.",
                             Position = "Software Engineer"
                         }
-                }, 
+                },
                 new
                 {
-                    Password = "TestPassword", 
+                    Password = "TestPassword",
                     User =
                         new User
                         {
-                            Email = "simon@borwell.com", 
-                            FirstName = "Simon", 
-                            LastName = "Green", 
-                            Organisation = "borwell Ltd.", 
+                            Email = "simon@borwell.com",
+                            FirstName = "Simon",
+                            LastName = "Green",
+                            Organisation = "borwell Ltd.",
                             Position = "Software Engineer"
                         }
                 }
@@ -65,9 +65,9 @@ namespace Nato.Cms.App.Web.Tests.AspNetMembership
             foreach (var test in testValues)
             {
                 MembershipUserHelper.CreateMembershipUser(
-                    test.Password, 
-                    test.User, 
-                    GetMembershipService().Object, 
+                    test.Password,
+                    test.User,
+                    GetMembershipService().Object,
                     GetProfileService().Object);
             }
         }

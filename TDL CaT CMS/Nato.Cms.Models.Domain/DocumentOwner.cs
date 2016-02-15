@@ -38,11 +38,11 @@ namespace Nato.Cms.Models.Domain
         /// <param name="nameValidRegex">Regex for validating name of document owner</param>
         /// <param name="id">Database id of the document owner</param>
         protected DocumentOwner(
-            string name, 
-            ushort abbreviationLength, 
-            AbbreviationLengthType abbreviationLengthType, 
-            string abbreviationValidRegex, 
-            string nameValidRegex, 
+            string name,
+            ushort abbreviationLength,
+            AbbreviationLengthType abbreviationLengthType,
+            string abbreviationValidRegex,
+            string nameValidRegex,
             int id)
             : base(name, nameValidRegex, id)
         {
@@ -63,9 +63,9 @@ namespace Nato.Cms.Models.Domain
 
                 if (
                     !AbbreviationValid(
-                        value, 
-                        m_Abbreviation_Max_Length, 
-                        m_AbbreviationLengthType, 
+                        value,
+                        m_Abbreviation_Max_Length,
+                        m_AbbreviationLengthType,
                         m_AbbreviationValidRegex))
                 {
                     throw new ArgumentException("Abbreviation");
@@ -82,9 +82,9 @@ namespace Nato.Cms.Models.Domain
         /// <param name="length">Length abbreviation must be</param>
         /// <returns>Result of check</returns>
         protected bool AbbreviationValid(
-            string abbreviation, 
-            ushort length, 
-            AbbreviationLengthType lengthType, 
+            string abbreviation,
+            ushort length,
+            AbbreviationLengthType lengthType,
             string abbreviationRegex)
         {
             return AbbreviationCharactersValid(abbreviation, abbreviationRegex)
@@ -130,7 +130,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Forces length to be equal to the max abbreviation length.
         /// </summary>
-        Required = 0, 
+        Required = 0,
 
         /// <summary>
         /// Allows length to be shorted than the max abbreviation length.

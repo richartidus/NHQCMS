@@ -5,7 +5,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Enums
     /// </summary>
     public enum ChangeProposalExistingMultiLink
     {
-        New = 1, 
+        New = 1,
 
         Existing = 2
     }

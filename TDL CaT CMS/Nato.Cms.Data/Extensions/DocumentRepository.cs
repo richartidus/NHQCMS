@@ -6,7 +6,7 @@ using Nato.Cms.Models.Domain;
 namespace Nato.Cms.Domain.Repositories.Extensions
 {
     /// <summary>
-    /// Extendsions methods targeting <see cref="GenericRepositories"/> of type <see cref="Document"/> 
+    /// Extendsions methods targeting <see cref="GenericRepositories"/> of type <see cref="Document"/>
     /// </summary>
     public static class DocumentRepository
     {
@@ -17,8 +17,8 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <param name="type"></param>
         /// <returns></returns>
         public static IEnumerable<Document> GetAllPublishedDocumentsOfTypeForGroup(
-            this GenericRepository<Document> repository, 
-            int groupId, 
+            this GenericRepository<Document> repository,
+            int groupId,
             int typeId)
         {
             var publishedGroupDocuments = repository.Get(
@@ -45,10 +45,10 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <param name="noTracking">Whether the changes to the retrieved objects should be tracked</param>
         /// <returns></returns>
         public static IEnumerable<TDocument> GetPublished<TDocument>(
-            this GenericRepository<TDocument> repository, 
-            Group group, 
-            SpecificationBuilder<TDocument> specificationBuilder = null, 
-            string includeProperties = null, 
+            this GenericRepository<TDocument> repository,
+            Group group,
+            SpecificationBuilder<TDocument> specificationBuilder = null,
+            string includeProperties = null,
             bool noTracking = false) where TDocument : Document
         {
             if (specificationBuilder == null)

@@ -10,24 +10,24 @@ namespace Nato.Cms.Models.Domain.Enums
         // TODO: Remove None option once new permission attribute has been implemented.
         None = -1, // Used in auth filters for no specific role required to access action.
 
-        Administrator = 0, 
+        Administrator = 0,
 
         [Display(Name = "Group Manager")]
-        GroupManager = 1, 
+        GroupManager = 1,
 
         [ShowOnRequestAccessPage]
         [Display(Name = "Head of Delegation")]
-        NatoHeadOfDelegation = 2, 
+        NatoHeadOfDelegation = 2,
 
         [ShowOnRequestAccessPage]
         [Display(Name = "User")]
-        NatoUser = 3, 
+        NatoUser = 3,
 
         [Display(Name = "Limited Head of Delegation")]
-        LimitedHeadOfDelegation = 4, 
+        LimitedHeadOfDelegation = 4,
 
         [Display(Name = "Limited User")]
-        LimitedUser = 5, 
+        LimitedUser = 5,
 
         [Display(Name = "Industry")]
         Industry = 6

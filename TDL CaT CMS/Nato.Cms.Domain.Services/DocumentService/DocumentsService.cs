@@ -67,10 +67,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         public DocumentsService(
-            UnitOfWork unitOfWork, 
-            INotificationService notificationService, 
-            ILogger logger, 
-            IImsHeaderLogoService imsHeaderLogoService, 
+            UnitOfWork unitOfWork,
+            INotificationService notificationService,
+            ILogger logger,
+            IImsHeaderLogoService imsHeaderLogoService,
             IGroupLogoService groupLogoService)
         {
             m_collaborationMailSender = new CollaborationMailSender(notificationService);
@@ -105,8 +105,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private Paper BuildDomainModel(PaperDocumentType paperType)
         {
             var documentNumber = CreatePaperNumber(
-                m_documentModel.Meeting, 
-                m_documentModel.Author.GetParticipatingEntity(), 
+                m_documentModel.Meeting,
+                m_documentModel.Author.GetParticipatingEntity(),
                 paperType);
 
             var informationPaper = new Paper(documentNumber, m_documentModel.Author.GetParticipatingEntity(), paperType)
@@ -114,8 +114,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 Title = m_documentModel.Title
             };
             informationPaper.NewRevision(
-                m_documentModel.Meeting, 
-                m_documentModel.Classification, 
+                m_documentModel.Meeting,
+                m_documentModel.Classification,
                 m_documentModel.Releasability);
             return informationPaper;
         }
@@ -200,9 +200,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="contentTypeId">SharePoint Content type</param>
         /// <returns></returns>
         private int GenerateNewPaper(
-            PaperDocumentType type, 
-            DocumentModel newDocumentDetails, 
-            ClientContext sharePointContext, 
+            PaperDocumentType type,
+            DocumentModel newDocumentDetails,
+            ClientContext sharePointContext,
             string contentTypeId)
         {
             m_documentModel = newDocumentDetails;
@@ -218,11 +218,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             revision.AttachFile(file);
 
             var templateCreatorFactory = new TemplateCreatorFactory(
-                sharePointContext, 
-                contentTypeId, 
-                newDocumentDetails, 
-                revision, 
-                m_imsHeaderLogoService, 
+                sharePointContext,
+                contentTypeId,
+                newDocumentDetails,
+                revision,
+                m_imsHeaderLogoService,
                 m_groupLogoService);
             var paperCreator = templateCreatorFactory.GetTemplateCreatorForDocumentType();
 
@@ -269,7 +269,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="sharePointContext">SharePoint Context to manipulate SharePoint with</param>
         /// <returns>New Change Proposal</returns>
         public ChangeProposal GenerateNewChangeProposal(
-            ChangeProposalModel changeProposalDetails, 
+            ChangeProposalModel changeProposalDetails,
             ClientContext sharePointContext)
         {
             var changeProposal = GenerateChangeProposal(changeProposalDetails);
@@ -286,8 +286,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, m_logger);
             sharePointDraftCreator.SaveDraft(
-                revision, 
-                changeProposalCreator.GenerateStream(), 
+                revision,
+                changeProposalCreator.GenerateStream(),
                 GetRepository<FileType>().GetDocx());
 
             return changeProposal;
@@ -313,15 +313,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var cpNumber = documentNumberGenerator.GetNextChangeProposalNumber();
 
             var changeProposal = new ChangeProposal(
-                cpLongNumber, 
-                changeProposalDetails.Author.GetParticipatingEntity(), 
-                changeProposalDetails.ConfigurationItem, 
-                cpNumber, 
+                cpLongNumber,
+                changeProposalDetails.Author.GetParticipatingEntity(),
+                changeProposalDetails.ConfigurationItem,
+                cpNumber,
                 changeProposalType);
 
             changeProposal.NewRevision(
-                changeProposalDetails.Meeting, 
-                changeProposalDetails.Classification, 
+                changeProposalDetails.Meeting,
+                changeProposalDetails.Classification,
                 changeProposalDetails.Releasability);
 
             changeProposal.CoordinatedImplementationRequired = changeProposalDetails.CoordinatedImplementation;
@@ -340,7 +340,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     var nextDocumentGroupNumber =
                         documentNumberGenerator.GetNextMultiLinkNumber();
                     var newDocumentGroup = new MultiDocumentGroup(
-                        changeProposalDetails.Meeting.Group, 
+                        changeProposalDetails.Meeting.Group,
                         nextDocumentGroupNumber);
                     changeProposal.ChangeProposalGroup = newDocumentGroup;
                 }
@@ -369,9 +369,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="collaborators">People to collaborate on document</param>
         /// <returns>Created collaboration document</returns>
         public DocumentCollaboration StartCollaboration(
-            DateTime endDate, 
-            Revision revision, 
-            IEnumerable<Collaborator> collaborators, 
+            DateTime endDate,
+            Revision revision,
+            IEnumerable<Collaborator> collaborators,
             SystemUser user)
         {
             ValidateStartCollaborationParameters(endDate, revision, collaborators);
@@ -436,14 +436,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 catch (SmtpException exception)
                 {
                     HandleException(
-                        "An error occured whilst sending mail. Collaboration has been successfully ended.", 
+                        "An error occured whilst sending mail. Collaboration has been successfully ended.",
                         exception);
                 }
                 catch (Exception exception)
                 {
                     transaction.Rollback();
                     HandleException(
-                        string.Format("An error occurred while ending collaboration {0}.", documentCollaboration.Id), 
+                        string.Format("An error occurred while ending collaboration {0}.", documentCollaboration.Id),
                         exception);
                 }
             }
@@ -453,8 +453,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Send a message to a collaborator that the originator wishes to end the collaboration
         /// </summary>
         public void NotifyIntensionToStopCollabotation(
-            DocumentCollaboration documentCollaboration, 
-            CollaborationChangeReason reason, 
+            DocumentCollaboration documentCollaboration,
+            CollaborationChangeReason reason,
             User userCheckedOutTo)
         {
             m_collaborationMailSender
@@ -472,8 +472,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="collaborators"></param>
         /// <returns></returns>
         private static DocumentCollaboration CreateCollaboration(
-            DateTime endDate, 
-            Revision revision, 
+            DateTime endDate,
+            Revision revision,
             IEnumerable<Collaborator> collaborators)
         {
             var collaboration = new DocumentCollaboration(endDate, revision);
@@ -488,7 +488,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="collaborators"></param>
         /// <param name="collaboration"></param>
         private static void AddCollaboratorsToCollaboration(
-            IEnumerable<Collaborator> collaborators, 
+            IEnumerable<Collaborator> collaborators,
             DocumentCollaboration collaboration)
         {
             foreach (var collaborator in collaborators)
@@ -529,7 +529,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Helper function to handle exceptions thrown during system actions.  Logs the error in the database and returns and application exception message to be shown to the user 
+        /// Helper function to handle exceptions thrown during system actions.  Logs the error in the database and returns and application exception message to be shown to the user
         /// </summary>
         /// <param name="applicationExceptionMessage"></param>
         /// <param name="causeOfError"></param>
@@ -548,8 +548,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="revision">Revision to be validated</param>
         /// <param name="collaborators">Collaborators to be validated</param>
         private static void ValidateStartCollaborationParameters(
-            DateTime endDate, 
-            Revision revision, 
+            DateTime endDate,
+            Revision revision,
             IEnumerable<Collaborator> collaborators)
         {
             if (endDate.Date < DateTime.UtcNow.Date)
@@ -596,21 +596,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="sharePointContext">Context to use when working with SharePoint.</param>
         /// <returns>ID of the comment sheet the comment sheet revision belongs to.</returns>
         public int RaiseCommentSheet(
-            ChangeProposal changeProposal, 
-            User raisingUser, 
-            Classification classification, 
-            Releasability releasability, 
+            ChangeProposal changeProposal,
+            User raisingUser,
+            Classification classification,
+            Releasability releasability,
             ClientContext sharePointContext)
         {
             var commentSheetType = GetRepository<CapabilityTeamDocumentType>().GetCommentSheetType();
 
             return GenerateNewCommentSheet(
-                commentSheetType, 
-                changeProposal, 
-                raisingUser, 
-                classification, 
-                releasability, 
-                sharePointContext, 
+                commentSheetType,
+                changeProposal,
+                raisingUser,
+                classification,
+                releasability,
+                sharePointContext,
                 CommentSheetContentType.CONTENT_TYPE_ID);
         }
 
@@ -626,21 +626,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="contentTypeId">The SharePoint content type for a comment sheet.</param>
         /// <returns>ID of the comment sheet the comment sheet revision belongs to.</returns>
         private int GenerateNewCommentSheet(
-            CapabilityTeamDocumentType commentSheetType, 
-            ChangeProposal changeProposal, 
-            User raisingUser, 
-            Classification classification, 
-            Releasability releasability, 
-            ClientContext sharePointContext, 
+            CapabilityTeamDocumentType commentSheetType,
+            ChangeProposal changeProposal,
+            User raisingUser,
+            Classification classification,
+            Releasability releasability,
+            ClientContext sharePointContext,
             string contentTypeId)
         {
             var group = changeProposal.SubmittedTo() as CapabilityTeam;
 
             var commentSheetRevision = changeProposal.RaiseCommentSheet(
-                raisingUser.GetParticipatingEntity(), 
-                group.CurrentMeeting, 
-                classification, 
-                releasability, 
+                raisingUser.GetParticipatingEntity(),
+                group.CurrentMeeting,
+                classification,
+                releasability,
                 commentSheetType);
 
             GetRepository<ChangeProposal>().Save(changeProposal);
@@ -674,21 +674,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="sharePointContext">Context to use when working with SharePoint.</param>
         /// <returns>ID of the comment sheet the comment sheet revision belongs to.</returns>
         public int RaiseMultiLinkCommentSheet(
-            ChangeProposalGroupBase multiGroupBase, 
-            User raisingUser, 
-            Classification classification, 
-            Releasability releasability, 
+            ChangeProposalGroupBase multiGroupBase,
+            User raisingUser,
+            Classification classification,
+            Releasability releasability,
             ClientContext sharePointContext)
         {
             var commentSheetType = GetRepository<CapabilityTeamDocumentType>().GetCommentSheetType();
 
             return GenerateNewMultiLinkCommentSheet(
-                commentSheetType, 
-                multiGroupBase, 
-                raisingUser, 
-                classification, 
-                releasability, 
-                sharePointContext, 
+                commentSheetType,
+                multiGroupBase,
+                raisingUser,
+                classification,
+                releasability,
+                sharePointContext,
                 CommentSheetContentType.CONTENT_TYPE_ID);
         }
 
@@ -705,19 +705,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="contentTypeId">The SharePoint content type for a comment sheet.</param>
         /// <returns>ID of the comment sheet the comment sheet revision belongs to.</returns>
         private int GenerateNewMultiLinkCommentSheet(
-            CapabilityTeamDocumentType commentSheetType, 
-            ChangeProposalGroupBase multiGroupBase, 
-            User raisingUser, 
-            Classification classification, 
-            Releasability releasability, 
-            ClientContext sharePointContext, 
+            CapabilityTeamDocumentType commentSheetType,
+            ChangeProposalGroupBase multiGroupBase,
+            User raisingUser,
+            Classification classification,
+            Releasability releasability,
+            ClientContext sharePointContext,
             string contentTypeId)
         {
             var commentSheetRevision = multiGroupBase.RaiseCommentSheet(
-                raisingUser.GetParticipatingEntity(), 
-                multiGroupBase.Group.CurrentMeeting, 
-                classification, 
-                releasability, 
+                raisingUser.GetParticipatingEntity(),
+                multiGroupBase.Group.CurrentMeeting,
+                classification,
+                releasability,
                 commentSheetType);
 
             GetRepository<ChangeProposalGroupBase>().Save(multiGroupBase);
@@ -760,17 +760,17 @@ namespace Nato.Cms.Domain.Services.DocumentService
             if (details.TemplateType == null || details.TemplateType == TemplateType.Document)
             {
                 paperCreator = new Ac322DocumentCreator(
-                    sharePointContext, 
-                    Ac322ContentType.CONTENT_TYPE_ID, 
-                    details, 
-                    revision, 
+                    sharePointContext,
+                    Ac322ContentType.CONTENT_TYPE_ID,
+                    details,
+                    revision,
                     m_imsHeaderLogoService);
             }
             else if (details.TemplateType == TemplateType.Spreadsheet)
             {
                 paperCreator = new SpreadsheetCreator(
-                    sharePointContext, 
-                    Ac322SpreadsheetContentType.CONTENT_TYPE_ID, 
+                    sharePointContext,
+                    Ac322SpreadsheetContentType.CONTENT_TYPE_ID,
                     revision);
             }
             else
@@ -795,9 +795,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var documentNumberGenerator = new Ac322DocumentNumberGenerator(m_unitOfWork)
             {
-                Caveat = details.Community, 
-                DocumentType = details.SubType, 
-                TargetSubStructure = details.TargetSubstructure, 
+                Caveat = details.Community,
+                DocumentType = details.SubType,
+                TargetSubStructure = details.TargetSubstructure,
                 Year = details.Year
             };
 
@@ -807,24 +807,24 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var sequenceNumber = documentNumberGenerator.GetNextSequenceNumber();
 
             var ac322Document = new Ac322Document(
-                details.Year, 
-                sequenceNumber, 
-                details.SubType, 
-                details.Community, 
-                details.TargetSubstructure, 
-                details.DocumentCreator, 
-                documentNumber, 
-                details.DocumentCreator.GetParticipatingEntity(), 
+                details.Year,
+                sequenceNumber,
+                details.SubType,
+                details.Community,
+                details.TargetSubstructure,
+                details.DocumentCreator,
+                documentNumber,
+                details.DocumentCreator.GetParticipatingEntity(),
                 ac322DocumentType)
             {
-                Title = details.Title, 
-                SourceSubstructure = details.SourceSubstructure, 
-                ActionOfficer = details.ActionOfficer, 
-                EndOfCommentOrSilence = details.EndOfCommentOrSilence, 
-                FrenchTranslationRequired = details.FrenchTranslationRequired, 
-                Remarks = details.Remarks, 
-                Addressee = details.Addressee, 
-                ActionType = details.ActionType, 
+                Title = details.Title,
+                SourceSubstructure = details.SourceSubstructure,
+                ActionOfficer = details.ActionOfficer,
+                EndOfCommentOrSilence = details.EndOfCommentOrSilence,
+                FrenchTranslationRequired = details.FrenchTranslationRequired,
+                Remarks = details.Remarks,
+                Addressee = details.Addressee,
+                ActionType = details.ActionType,
                 ActionSheetRequired = details.ActionSheetRequired
             };
 
@@ -854,21 +854,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var nhqc3sGroup = GetNhqc3sGroup();
 
             var imstamDocument = new ImstamDocument(
-                sequenceNumber, 
-                details.Year, 
-                nhqc3sGroup, 
-                details.DocumentCreator, 
-                documentNumber, 
-                details.DocumentCreator.GetParticipatingEntity(), 
+                sequenceNumber,
+                details.Year,
+                nhqc3sGroup,
+                details.DocumentCreator,
+                documentNumber,
+                details.DocumentCreator.GetParticipatingEntity(),
                 imstamDocumentType)
             {
-                Title = details.Title, 
-                ActionOfficer = details.ActionOfficer, 
-                EndOfCommentOrSilence = details.EndOfCommentOrSilence, 
-                FrenchTranslationRequired = details.FrenchTranslationRequired, 
-                Remarks = details.Remarks, 
-                Addressee = details.Addressee, 
-                ActionType = details.ActionType, 
+                Title = details.Title,
+                ActionOfficer = details.ActionOfficer,
+                EndOfCommentOrSilence = details.EndOfCommentOrSilence,
+                FrenchTranslationRequired = details.FrenchTranslationRequired,
+                Remarks = details.Remarks,
+                Addressee = details.Addressee,
+                ActionType = details.ActionType,
                 ActionSheetRequired = details.ActionSheetRequired
             };
 
@@ -909,16 +909,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
             revision.AttachFile(file);
 
             var paperCreator = new WordprocessingCreator(
-                sharePointContext, 
-                ImstamDocumentContentType.CONTENT_TYPE_ID, 
+                sharePointContext,
+                ImstamDocumentContentType.CONTENT_TYPE_ID,
                 revision);
 
             GetRepository<ImstamDocument>().Save(imstamDocument);
 
             var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, m_logger);
             sharePointDraftCreator.SaveDraft(
-                revision, 
-                paperCreator.GenerateStream(), 
+                revision,
+                paperCreator.GenerateStream(),
                 GetRepository<FileType>().GetDocx());
 
             return imstamDocument;
@@ -931,8 +931,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="sharePointContext">The sharepoint context to access the sharepoint system</param>
         /// <returns>New AC322 Extension document, from either a template or a duplicate file</returns>
         public Ac322Document GenerateNewAc322Extension(
-            NewAc322ExtensionDetails details, 
-            ClientContext sharePointContext, 
+            NewAc322ExtensionDetails details,
+            ClientContext sharePointContext,
             SystemUser currentUser)
         {
             var document = default(Ac322Document);
@@ -949,8 +949,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         private Ac322Document GenerateDuplicateAc322Extension(
-            NewAc322ExtensionDetails details, 
-            ClientContext sharePointContext, 
+            NewAc322ExtensionDetails details,
+            ClientContext sharePointContext,
             SystemUser currentUser)
         {
             var returnDocument = default(Ac322Document);
@@ -978,8 +978,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     var escapedFilename =
                         SharePointFilenameValidator.GetValidSharePointFilename(revision.DocumentNumberForRevision);
                     var file = new File(
-                        escapedFilename, 
-                        fileType, 
+                        escapedFilename,
+                        fileType,
                         details.DocumentCreator);
                     revision.AttachFile(file);
 
@@ -988,8 +988,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                     var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, m_logger);
                     sharePointDraftCreator.SaveDraft(
-                        revision, 
-                        stream, 
+                        revision,
+                        stream,
                         GetRepository<FileType>().GetDocx());
 
                     transaction.Commit();
@@ -1012,7 +1012,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="sharePointContext">The sharepoint context to access the sharepoint system</param>
         /// <returns>New Ac322 Extension document from the details provided</returns>
         private Ac322Document GenerateNewAc322ExtensionFromTemplate(
-            NewAc322ExtensionDetails details, 
+            NewAc322ExtensionDetails details,
             ClientContext sharePointContext)
         {
             var returnDocument = default(Ac322Document);
@@ -1036,17 +1036,17 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 if (ac322Document.SubType == Ac322DocumentSubType.ActionSheet)
                 {
                     paperCreator = new WordprocessingCreator(
-                        sharePointContext, 
-                        ActionSheetContentType.CONTENT_TYPE_ID, 
+                        sharePointContext,
+                        ActionSheetContentType.CONTENT_TYPE_ID,
                         revision);
                 }
                 else
                 {
                     paperCreator = new Ac322DocumentCreator(
-                        sharePointContext, 
-                        Ac322ContentType.CONTENT_TYPE_ID, 
-                        details, 
-                        revision, 
+                        sharePointContext,
+                        Ac322ContentType.CONTENT_TYPE_ID,
+                        details,
+                        revision,
                         m_imsHeaderLogoService);
                 }
 
@@ -1055,8 +1055,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                 var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, m_logger);
                 sharePointDraftCreator.SaveDraft(
-                    revision, 
-                    paperCreator.GenerateStream(), 
+                    revision,
+                    paperCreator.GenerateStream(),
                     GetRepository<FileType>().GetDocx());
 
                 transaction.Commit();
@@ -1115,7 +1115,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="documentDetails"></param>
         /// <returns></returns>
@@ -1155,29 +1155,29 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 case NewExternalImsDocumentType.IMSM:
                     imsDocument = new ImsmDocument(
-                        details.Year, 
-                        nhqc3sGroup, 
-                        details.DocumentCreator, 
-                        details.DocumentNumber, 
-                        details.DocumentCreator.GetParticipatingEntity(), 
+                        details.Year,
+                        nhqc3sGroup,
+                        details.DocumentCreator,
+                        details.DocumentNumber,
+                        details.DocumentCreator.GetParticipatingEntity(),
                         documentTypeRepository.GetImsmDocumentType());
                     break;
                 case NewExternalImsDocumentType.IMSWM:
                     imsDocument = new ImswmDocument(
-                        details.Year, 
-                        nhqc3sGroup, 
-                        details.DocumentCreator, 
-                        details.DocumentNumber, 
-                        details.DocumentCreator.GetParticipatingEntity(), 
+                        details.Year,
+                        nhqc3sGroup,
+                        details.DocumentCreator,
+                        details.DocumentNumber,
+                        details.DocumentCreator.GetParticipatingEntity(),
                         documentTypeRepository.GetImswmDocumentType());
                     break;
                 case NewExternalImsDocumentType.MCM:
                     imsDocument = new McmDocument(
-                        details.Year, 
-                        nhqc3sGroup, 
-                        details.DocumentCreator, 
-                        details.DocumentNumber, 
-                        details.DocumentCreator.GetParticipatingEntity(), 
+                        details.Year,
+                        nhqc3sGroup,
+                        details.DocumentCreator,
+                        details.DocumentNumber,
+                        details.DocumentCreator.GetParticipatingEntity(),
                         documentTypeRepository.GetMcmDocumentType());
                     break;
             }
@@ -1192,7 +1192,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="sharePointContext">SharePoint context to use in store document to SharePoint</param>
         /// <returns>New Ims document</returns>
         public ImsDocument GenerateNewExternalImsDocument(
-            NewExternalImsDocumentDetails details, 
+            NewExternalImsDocumentDetails details,
             ClientContext sharePointContext)
         {
             var imsDocument = GenerateNewExternalImsDocument(details);
@@ -1212,8 +1212,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, m_logger);
             sharePointDraftCreator.SaveDraft(
-                revision, 
-                paperCreator.GenerateStream(), 
+                revision,
+                paperCreator.GenerateStream(),
                 GetRepository<FileType>().GetDocx());
 
             return imsDocument;
@@ -1257,7 +1257,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var documentNumberGenerator = new Nhqc3sDocumentNumberGenerator(m_unitOfWork)
             {
-                Year = details.Year, 
+                Year = details.Year,
                 Branch = details.Branch
             };
 
@@ -1268,22 +1268,22 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var nhqc3sGroup = GetNhqc3sGroup();
 
             var nhqc3sDocument = new Nhqc3sDocument(
-                details.Branch, 
-                sequenceNumber, 
-                details.Year, 
-                nhqc3sGroup, 
-                details.DocumentCreator, 
-                documentNumber, 
-                details.DocumentCreator.GetParticipatingEntity(), 
+                details.Branch,
+                sequenceNumber,
+                details.Year,
+                nhqc3sGroup,
+                details.DocumentCreator,
+                documentNumber,
+                details.DocumentCreator.GetParticipatingEntity(),
                 nhqc3SDocumentType)
             {
-                Title = details.Title, 
-                ActionOfficer = details.ActionOfficer, 
-                EndOfCommentOrSilence = details.EndOfCommentOrSilence, 
-                FrenchTranslationRequired = details.FrenchTranslationRequired, 
-                Remarks = details.Remarks, 
-                Addressee = details.Addressee, 
-                ActionType = details.ActionType, 
+                Title = details.Title,
+                ActionOfficer = details.ActionOfficer,
+                EndOfCommentOrSilence = details.EndOfCommentOrSilence,
+                FrenchTranslationRequired = details.FrenchTranslationRequired,
+                Remarks = details.Remarks,
+                Addressee = details.Addressee,
+                ActionType = details.ActionType,
                 ActionSheetRequired = details.ActionSheetRequired
             };
 
@@ -1316,15 +1316,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
             if (details.TemplateType == null || details.TemplateType == TemplateType.Document)
             {
                 paperCreator = new WordprocessingCreator(
-                    sharePointContext, 
-                    Nhqc3sDocumentContentType.CONTENT_TYPE_ID, 
+                    sharePointContext,
+                    Nhqc3sDocumentContentType.CONTENT_TYPE_ID,
                     revision);
             }
             else if (details.TemplateType == TemplateType.Spreadsheet)
             {
                 paperCreator = new SpreadsheetCreator(
-                    sharePointContext, 
-                    Nhqc3sDocumentSpreadsheetContentType.CONTENT_TYPE_ID, 
+                    sharePointContext,
+                    Nhqc3sDocumentSpreadsheetContentType.CONTENT_TYPE_ID,
                     revision);
             }
             else
@@ -1344,35 +1344,35 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var documentNumberGenerator = new Ac322ExtensionNumberGenerator(m_unitOfWork)
             {
-                BaseDocument = baseDocument, 
-                DocumentType = details.SubType, 
+                BaseDocument = baseDocument,
+                DocumentType = details.SubType,
             };
 
             var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322DocumentType();
             var documentNumber = documentNumberGenerator.GetNumber();
 
             var ac322Document = new Ac322Document(
-                details.Year, 
-                0, 
-                details.SubType, 
-                details.Community, 
-                details.TargetSubstructure, 
-                details.DocumentCreator, 
-                documentNumber, 
-                details.DocumentCreator.GetParticipatingEntity(), 
-                ac322DocumentType, 
-                default(int), 
+                details.Year,
+                0,
+                details.SubType,
+                details.Community,
+                details.TargetSubstructure,
+                details.DocumentCreator,
+                documentNumber,
+                details.DocumentCreator.GetParticipatingEntity(),
+                ac322DocumentType,
+                default(int),
                 baseDocument)
             {
-                Title = details.Title, 
-                SourceSubstructure = details.SourceSubstructure, 
-                ActionOfficer = details.ActionOfficer, 
-                EndOfCommentOrSilence = details.EndOfCommentOrSilence, 
-                FrenchTranslationRequired = details.FrenchTranslationRequired, 
-                Remarks = details.Remarks, 
-                Addressee = details.Addressee, 
-                ActionType = details.ActionType, 
-                ActionSheetRequired = details.ActionSheetRequired, 
+                Title = details.Title,
+                SourceSubstructure = details.SourceSubstructure,
+                ActionOfficer = details.ActionOfficer,
+                EndOfCommentOrSilence = details.EndOfCommentOrSilence,
+                FrenchTranslationRequired = details.FrenchTranslationRequired,
+                Remarks = details.Remarks,
+                Addressee = details.Addressee,
+                ActionType = details.ActionType,
+                ActionSheetRequired = details.ActionSheetRequired,
             };
 
             return ac322Document;
@@ -1389,9 +1389,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
             newDocumentDetails.TemplateType = TemplateType.Presentation;
 
             return GenerateNewPaper(
-                presentationType, 
-                newDocumentDetails, 
-                sharePointContext, 
+                presentationType,
+                newDocumentDetails,
+                sharePointContext,
                 PresentationContentType.CONTENT_TYPE_ID);
         }
 

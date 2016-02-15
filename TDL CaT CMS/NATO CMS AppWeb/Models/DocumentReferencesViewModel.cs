@@ -4,7 +4,7 @@ namespace Nato.Cms.App.Web.Models
     {
         /// <summary>
         /// Revision id of the document
-        /// </summary>        
+        /// </summary>
         public int RevisionId { get; set; }
 
         public string Title { get; set; }

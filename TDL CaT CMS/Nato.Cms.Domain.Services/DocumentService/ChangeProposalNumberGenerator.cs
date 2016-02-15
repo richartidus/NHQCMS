@@ -80,12 +80,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var nextChangeProposalNumber = GetNextChangeProposalNumber();
 
             var documentNumber = string.Format(
-                "{0}-{1}-{2:D3}-{3}-{4}-M{5:D2}", 
-                m_configurationItem.Group.DocumentPrefix, 
-                documentRelevancy, 
-                nextChangeProposalNumber, 
-                m_configurationItem.Abbreviation, 
-                Originator.Abbreviation, 
+                "{0}-{1}-{2:D3}-{3}-{4}-M{5:D2}",
+                m_configurationItem.Group.DocumentPrefix,
+                documentRelevancy,
+                nextChangeProposalNumber,
+                m_configurationItem.Abbreviation,
+                Originator.Abbreviation,
                 Meeting.Number);
 
             return documentNumber;

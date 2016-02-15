@@ -23,9 +23,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="mailHandler">Handler to use to send email.</param>
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
         public AccessRequestUserHodWorkflow(
-            UnitOfWork unitOfWork, 
-            IUrlService urlService, 
-            IMailHandler mailHandler, 
+            UnitOfWork unitOfWork,
+            IUrlService urlService,
+            IMailHandler mailHandler,
             Account account = null)
             : base(unitOfWork, urlService, mailHandler, account)
         {
@@ -57,8 +57,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 case Account.AccountStatus.AwaitingApproval:
                     usersToNotify =
                         GetApprovalAccounts(
-                            GetNatoOrLimitedHod(Account.Role), 
-                            Account.Group.Id, 
+                            GetNatoOrLimitedHod(Account.Role),
+                            Account.Group.Id,
                             User.GetParticipatingEntity().Id)
                             .Select(account => account.User).ToList();
                     break;
@@ -79,15 +79,15 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 var notificationService = new NotificationService(UnitOfWork, MailHandler, UrlService);
                 notificationService.SendNotification(
-                    user, 
-                    Account.Group, 
-                    Notification.Categories.Action, 
+                    user,
+                    Account.Group,
+                    Notification.Categories.Action,
                     string.Format(
-                        "A new access request for the group {0} has been submitted by {1} {2}.", 
-                        Account.Group.Name, 
-                        User.FirstName, 
-                        User.LastName), 
-                    "User", 
+                        "A new access request for the group {0} has been submitted by {1} {2}.",
+                        Account.Group.Name,
+                        User.FirstName,
+                        User.LastName),
+                    "User",
                     "Pending");
             }
         }
@@ -136,16 +136,16 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 var notificationService = new NotificationService(UnitOfWork, MailHandler, UrlService);
                 notificationService.SendNotification(
-                    userToNotify, 
-                    Account.Group, 
-                    Notification.Categories.Action, 
+                    userToNotify,
+                    Account.Group,
+                    Notification.Categories.Action,
                     string.Format(
                         "A Head of Delegation has approved {0} {1}'s access request for the group {2}. " +
-                        "A manager must now activate or reject the access request.", 
-                        User.FirstName, 
-                        User.LastName, 
-                        Account.Group.Name), 
-                    "User", 
+                        "A manager must now activate or reject the access request.",
+                        User.FirstName,
+                        User.LastName,
+                        Account.Group.Name),
+                    "User",
                     "Pending");
             }
         }
@@ -164,8 +164,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             var participatingEntityId = GetInvokerRequiredEntityId(requiredRole);
 
             var hasValidRole = GetApprovalAccounts(
-                requiredRole, 
-                Account.Group.Id, 
+                requiredRole,
+                Account.Group.Id,
                 participatingEntityId).Select(account => account.User).Contains(invoker);
             if (!hasValidRole)
             {

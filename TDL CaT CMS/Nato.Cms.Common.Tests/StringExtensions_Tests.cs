@@ -24,9 +24,9 @@ namespace Nato.Cms.Common.Tests
 
             var goodValues = new[]
             {
-                "INTERNET", 
-                "Things", 
-                "ThIngS", 
+                "INTERNET",
+                "Things",
+                "ThIngS",
                 "of"
             };
 
@@ -46,10 +46,10 @@ namespace Nato.Cms.Common.Tests
         {
             var testValues = new[]
             {
-                " ", 
-                "\n", 
-                "      ", 
-                "\t", 
+                " ",
+                "\n",
+                "      ",
+                "\t",
                 "\n\t  \n\n \r\n"
             };
 
@@ -67,10 +67,10 @@ namespace Nato.Cms.Common.Tests
         {
             var testValues = new[]
             {
-                "This should be allowed.", 
-                " Should also be allowed. ", 
-                "Should", 
-                "be, ", 
+                "This should be allowed.",
+                " Should also be allowed. ",
+                "Should",
+                "be, ",
                 " good."
             };
 
@@ -99,9 +99,9 @@ namespace Nato.Cms.Common.Tests
 
             var untrimmedValues = new[]
             {
-                "     Sample value.      ", 
-                "\nSample value.", 
-                "\r\t\nSample value.\r", 
+                "     Sample value.      ",
+                "\nSample value.",
+                "\r\t\nSample value.\r",
                 "      Sample value."
             };
 

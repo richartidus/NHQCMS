@@ -77,31 +77,31 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
             else if (m_revision.Document is ImstamDocument)
             {
                 imsMetadataSync = new ImstamMetadataSync(
-                    m_revision, 
+                    m_revision,
                     new ImstamOpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile));
             }
             else if (m_revision.Document is Nhqc3sDocument)
             {
                 imsMetadataSync = new Nhqc3sMetadataSync(
-                    m_revision, 
+                    m_revision,
                     new Nhqc3sOpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile));
             }
             else if (m_revision.Document is ImswmDocument)
             {
                 imsMetadataSync = new ImswmMetadataSync(
-                    m_revision, 
+                    m_revision,
                     new ImswmOpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile));
             }
             else if (m_revision.Document is ImsmDocument)
             {
                 imsMetadataSync = new ImsmMetadataSync(
-                    m_revision, 
+                    m_revision,
                     new ImsmOpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile));
             }
             else if (m_revision.Document is McmDocument)
             {
                 imsMetadataSync = new McmMetadataSync(
-                    m_revision, 
+                    m_revision,
                     new McmOpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile));
             }
             else
@@ -130,15 +130,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
             if (ac322Document.SubType == Ac322DocumentSubType.ActionSheet)
             {
                 ac322MetadataSync = new ActionSheetMetadataSync(
-                    m_revision, 
+                    m_revision,
                     new ActionSheetOpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile));
             }
             else
             {
                 ac322MetadataSync = new Ac322MetadataSync(
-                    m_revision, 
-                    new Ac322OpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile), 
-                    null, 
+                    m_revision,
+                    new Ac322OpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile),
+                    null,
                     null);
             }
 
@@ -156,14 +156,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
             if (m_revision.Document is ChangeProposal)
             {
                 capabilityTeamMetadataSync = new ChangeProposalMetadataSync(
-                    m_revision, 
+                    m_revision,
                     new ChangeProposalOpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile));
             }
             else if (m_revision.Document is CapabilityTeamDocument)
             {
                 capabilityTeamMetadataSync = new CapabilityTeamMetadataSync
                     <CapabilityTeamOpenXmlWordprocessingMetadataHandler>(
-                    m_revision, 
+                    m_revision,
                     new CapabilityTeamOpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile));
             }
             else

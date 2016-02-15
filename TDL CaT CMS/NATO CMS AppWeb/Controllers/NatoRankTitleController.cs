@@ -21,9 +21,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class NatoRankTitleController : CmsController
     {
         public NatoRankTitleController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Default action.
         /// </summary>
-        /// <returns>Returns view with all NATO Ranks and Titles</returns>      
+        /// <returns>Returns view with all NATO Ranks and Titles</returns>
         public ActionResult Index()
         {
             var ranks = GetRepository<NatoRankTitle>().Get().OrderBy(natoRankTitle => natoRankTitle.Name);
@@ -157,7 +157,7 @@ namespace Nato.Cms.App.Web.Controllers
                         throw new NotUniqueException(
                             string.Format(
                                 "The name \"{0}\" already exists but has been deleted. " +
-                                "To re-create it create a new Rank / Title with the same name.", 
+                                "To re-create it create a new Rank / Title with the same name.",
                                 model.Name));
                     }
 
@@ -254,8 +254,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var model = new NatoRankTitleViewModel
             {
-                Id = domainModel.Id, 
-                Name = domainModel.Name, 
+                Id = domainModel.Id,
+                Name = domainModel.Name,
                 RankOrTitle = domainModel.RankOrTitle
             };
 

@@ -17,7 +17,7 @@ using Nato.Cms.Models.Domain;
 namespace Nato.Cms.App.Web.Tests
 {
     /// <summary>
-    /// Tests for <see cref="ReleasabilityController"/> 
+    /// Tests for <see cref="ReleasabilityController"/>
     /// </summary>
     [TestClass]
     public class ReleasabilityController_Tests
@@ -31,9 +31,9 @@ namespace Nato.Cms.App.Web.Tests
             var mockContext = UnitOfWorkMocker.MockUnitOfWork();
             mockContext.RegisterMockRepository(new Mock<GenericRepository<Releasability>>().Object);
             var controller = new ReleasabilityController(
-                MockObject.Get<ILogger>(), 
-                mockContext.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockContext.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             var view = controller.Index() as ViewResult;
 
@@ -62,9 +62,9 @@ namespace Nato.Cms.App.Web.Tests
             mockContext.RegisterMockRepository(mockNationsRepo.Object);
 
             var controller = new ReleasabilityController(
-                MockObject.Get<ILogger>(), 
-                mockContext.Object, 
-                UnitOfWorkMocker.MockMembershipService().Object, 
+                MockObject.Get<ILogger>(),
+                mockContext.Object,
+                UnitOfWorkMocker.MockMembershipService().Object,
                 MockObject.Get<IProfileService>());
             var view = controller.New() as ViewResult;
 
@@ -79,7 +79,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var testViewModels = new[]
             {
-                new ReleasabilityViewModel() { Name = "EAPC" }, 
+                new ReleasabilityViewModel() { Name = "EAPC" },
                 new ReleasabilityViewModel() { Name = "PfP" }
             };
 
@@ -100,9 +100,9 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.RegisterMockRepository(mockReleasabilityContext.Object);
 
             var controller = new ReleasabilityController(
-                MockObject.Get<ILogger>(), 
-                mockFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             foreach (var model in testViewModels)
             {
@@ -123,24 +123,24 @@ namespace Nato.Cms.App.Web.Tests
             {
                 new ReleasabilityViewModel()
                 {
-                    Name = "EAPC", 
+                    Name = "EAPC",
                     Members =
                     {
                         CommunitiesList = new List<CheckableListTableViewModel>()
                         {
-                            new CheckableListTableViewModel() { Id = 1, Label = "EAPC", Checked = true }, 
+                            new CheckableListTableViewModel() { Id = 1, Label = "EAPC", Checked = true },
                             new CheckableListTableViewModel() { Id = 2, Label = "Full NATO" }
                         }
                     }
-                }, 
+                },
                 new ReleasabilityViewModel()
                 {
-                    Name = "PfP", 
+                    Name = "PfP",
                     Members =
                     {
                         CommunitiesList = new List<CheckableListTableViewModel>()
                         {
-                            new CheckableListTableViewModel() { Id = 1, Label = "PfP" }, 
+                            new CheckableListTableViewModel() { Id = 1, Label = "PfP" },
                             new CheckableListTableViewModel() { Id = 2, Label = "Full NATO", Checked = true }
                         }
                     }
@@ -164,9 +164,9 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.RegisterMockRepository(mockCommunityContext.Object);
             mockFacade.RegisterMockRepository(mockReleasabilityContext.Object);
             var controller = new ReleasabilityController(
-                MockObject.Get<ILogger>(), 
-                mockFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             foreach (var model in testViewModels)
@@ -187,36 +187,36 @@ namespace Nato.Cms.App.Web.Tests
             {
                 new ReleasabilityViewModel()
                 {
-                    Name = "EAPC", 
+                    Name = "EAPC",
                     Members =
                     {
                         NationsList = new List<LinkedCheckableListTableViewModel>()
                         {
-                            new LinkedCheckableListTableViewModel() { Id = 1, Label = "United Kingdom", LinkedId = 2 }, 
+                            new LinkedCheckableListTableViewModel() { Id = 1, Label = "United Kingdom", LinkedId = 2 },
                             new LinkedCheckableListTableViewModel()
                             {
-                                Id = 2, 
-                                Label = "Belgium", 
-                                LinkedId = 1, 
+                                Id = 2,
+                                Label = "Belgium",
+                                LinkedId = 1,
                                 Checked = true
                             }
                         }
                     }
-                }, 
+                },
                 new ReleasabilityViewModel()
                 {
-                    Name = "PfP", 
+                    Name = "PfP",
                     Members =
                     {
                         NationsList = new List<LinkedCheckableListTableViewModel>()
                         {
                             new LinkedCheckableListTableViewModel()
                             {
-                                Id = 1, 
-                                Label = "United Kingdom", 
-                                LinkedId = 2, 
+                                Id = 1,
+                                Label = "United Kingdom",
+                                LinkedId = 2,
                                 Checked = true
-                            }, 
+                            },
                             new LinkedCheckableListTableViewModel() { Id = 2, Label = "Belgium", LinkedId = 1 }
                         }
                     }
@@ -238,9 +238,9 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.RegisterMockRepository(mockNationContext.Object);
             mockFacade.RegisterMockRepository(mockReleasabilityContext.Object);
             var controller = new ReleasabilityController(
-                MockObject.Get<ILogger>(), 
-                mockFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             foreach (var model in testViewModels)
             {
@@ -260,58 +260,58 @@ namespace Nato.Cms.App.Web.Tests
             {
                 new ReleasabilityViewModel()
                 {
-                    Id = 1, 
-                    Name = "EAPC", 
+                    Id = 1,
+                    Name = "EAPC",
                     Members =
                     {
                         CommunitiesList = new List<CheckableListTableViewModel>()
                         {
-                            new CheckableListTableViewModel() { Id = 1, Label = "PfP" }, 
+                            new CheckableListTableViewModel() { Id = 1, Label = "PfP" },
                             new CheckableListTableViewModel() { Id = 2, Label = "Full NATO", Checked = true }
-                        }, 
+                        },
                         NationsList = new List<LinkedCheckableListTableViewModel>()
                         {
                             new LinkedCheckableListTableViewModel()
                             {
-                                Id = 1, 
-                                Label = "United Kingdom", 
-                                LinkedId = 2, 
+                                Id = 1,
+                                Label = "United Kingdom",
+                                LinkedId = 2,
                                 Checked = true
-                            }, 
+                            },
                             new LinkedCheckableListTableViewModel() { Id = 2, Label = "Belgium", LinkedId = 1 }
                         }
                     }
-                }, 
+                },
                 new ReleasabilityViewModel()
                 {
-                    Id = 2, 
-                    Name = "PfP", 
+                    Id = 2,
+                    Name = "PfP",
                     Members =
                     {
                         CommunitiesList = new List<CheckableListTableViewModel>()
                         {
-                            new CheckableListTableViewModel() { Id = 1, Label = "PfP", Checked = true }, 
+                            new CheckableListTableViewModel() { Id = 1, Label = "PfP", Checked = true },
                             new CheckableListTableViewModel() { Id = 2, Label = "Full NATO", Checked = true }
-                        }, 
+                        },
                         NationsList = new List<LinkedCheckableListTableViewModel>()
                         {
                             new LinkedCheckableListTableViewModel()
                             {
-                                Id = 1, 
-                                Label = "United Kingdom", 
-                                LinkedId = 2, 
+                                Id = 1,
+                                Label = "United Kingdom",
+                                LinkedId = 2,
                                 Checked = true
-                            }, 
+                            },
                             new LinkedCheckableListTableViewModel()
                             {
-                                Id = 2, 
-                                Label = "Belgium", 
-                                LinkedId = 1, 
+                                Id = 2,
+                                Label = "Belgium",
+                                LinkedId = 1,
                                 Checked = true
                             }
                         }
                     }
-                }, 
+                },
             };
 
             var mockReleasabilityContext = new Mock<GenericRepository<Releasability>>();
@@ -336,9 +336,9 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.RegisterMockRepository(mockReleasabilityContext.Object);
             mockFacade.RegisterMockRepository(mockCommunityContext.Object);
             var controller = new ReleasabilityController(
-                MockObject.Get<ILogger>(), 
-                mockFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             foreach (var model in testViewModels)
             {

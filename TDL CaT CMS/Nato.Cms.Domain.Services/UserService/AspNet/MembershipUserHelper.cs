@@ -17,10 +17,10 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet
         /// </summary>
         /// <returns>MembershipUser object representing the new user.</returns>
         public static MembershipUser CreateUser(
-            User cmsUser, 
-            string password, 
-            GenericRepository<User> userRepository, 
-            IMembershipService membershipService, 
+            User cmsUser,
+            string password,
+            GenericRepository<User> userRepository,
+            IMembershipService membershipService,
             IProfileService profileService)
         {
             var membershipUser = CreateMembershipUser(password, cmsUser, membershipService, profileService);
@@ -48,9 +48,9 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet
         /// <param name="profileService">The service to use to work with ASP.NET profiles.</param>
         /// <returns>MembershipUser of the new user, or null on creation failure.</returns>
         public static MembershipUser CreateMembershipUser(
-            string password, 
-            User model, 
-            IMembershipService membershipService, 
+            string password,
+            User model,
+            IMembershipService membershipService,
             IProfileService profileService)
         {
             var membershipUser = membershipService.CreateUser(model.Email, password, model.Email);

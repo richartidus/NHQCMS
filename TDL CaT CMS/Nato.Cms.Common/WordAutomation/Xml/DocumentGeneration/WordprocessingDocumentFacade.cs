@@ -42,10 +42,10 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         private void PrepareWordDocument()
         {
             m_wordMldocument = WordprocessingDocument.Create(
-                m_documentMemoryStream, 
+                m_documentMemoryStream,
                 WordprocessingDocumentType.Document);
 
-            // Add a main document part to the word document and get reference to the object created 
+            // Add a main document part to the word document and get reference to the object created
             MainDocumentPart mainDocumentPart = m_wordMldocument.AddMainDocumentPart();
             mainDocumentPart.Document = new Document();
             mainDocumentPart.Document.AppendChild<SectionProperties>(new SectionProperties());
@@ -56,7 +56,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
                 "StyleDefinitions");
             styleDefinitions.Styles = new Styles();
 
-            // set up numbering for 
+            // set up numbering for
             var numberingDefinitions =
                 m_wordMldocument.MainDocumentPart.AddNewPart<NumberingDefinitionsPart>("NumberingDefinitions");
             numberingDefinitions.Numbering = new Numbering();
@@ -188,8 +188,8 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <param name="hyperLinkID">Hyper Link ID</param>
         /// <returns>The hyperlink relationship made</returns>
         public HyperlinkRelationship AddHyperLinkRelationshipToDocument(
-            Uri targetLocation, 
-            bool isExternal, 
+            Uri targetLocation,
+            bool isExternal,
             string hyperLinkID)
         {
             return m_wordMldocument.MainDocumentPart.AddHyperlinkRelationship(targetLocation, isExternal, hyperLinkID);
@@ -223,9 +223,9 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
             }
 
             string fullSaveLocation = string.Format(
-                @"{0}{1}.{2}", 
-                targetDirectory, 
-                documentName, 
+                @"{0}{1}.{2}",
+                targetDirectory,
+                documentName,
                 m_wordProcessingExtension);
             return fullSaveLocation;
         }
@@ -234,8 +234,8 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// Sets the whole document to landscape
         /// </summary>
         public void SetDocumentPageProperties(
-            uint width = 16838, 
-            uint height = 11906, 
+            uint width = 16838,
+            uint height = 11906,
             PageOrientationValues orientation = PageOrientationValues.Portrait)
         {
             MainDocumentPart mainDocumentPart = m_wordMldocument.MainDocumentPart;

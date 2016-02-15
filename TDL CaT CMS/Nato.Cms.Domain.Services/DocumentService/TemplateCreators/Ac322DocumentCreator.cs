@@ -31,10 +31,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <param name="imsHeaderLogoService">Service to use for IMS header logos.</param>
         /// <param name="headerLogo">The header logo to use on the template.</param>
         public Ac322DocumentCreator(
-            ClientContext sharePointContext, 
-            string contentTypeId, 
-            NewAc322Details documentModel, 
-            Revision unpublishedRevision, 
+            ClientContext sharePointContext,
+            string contentTypeId,
+            NewAc322Details documentModel,
+            Revision unpublishedRevision,
             IImsHeaderLogoService imsHeaderLogoService)
             : base(sharePointContext, contentTypeId, unpublishedRevision)
         {
@@ -51,9 +51,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             var templateStream = GetTemplate();
 
             var openXmlMetadataHandler = new Ac322MetadataSync(
-                m_unpublishedRevision, 
-                new Ac322OpenXmlWordprocessingMetadataHandler(templateStream, null), 
-                m_imsHeaderLogoService, 
+                m_unpublishedRevision,
+                new Ac322OpenXmlWordprocessingMetadataHandler(templateStream, null),
+                m_imsHeaderLogoService,
                 m_headerLogo);
             openXmlMetadataHandler.Sync();
 

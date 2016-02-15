@@ -72,9 +72,9 @@ namespace Nato.Cms.App.Web.Filters
             var controllerName = routeData.Values["controller"];
             var actionName = routeData.Values["action"];
             var message = string.Format(
-                "Controller: {0} | Action: {1} | Method: {2}", 
-                controllerName, 
-                actionName, 
+                "Controller: {0} | Action: {1} | Method: {2}",
+                controllerName,
+                actionName,
                 eventName);
             m_logger.Log(message, LogEntry.LogType.Trace);
         }

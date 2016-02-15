@@ -17,9 +17,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class MovementsController : CmsController
     {
         public MovementsController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -38,8 +38,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             var meetings =
                 new SelectList(
-                    GetRepository<Meeting>().Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End), 
-                    "Id", 
+                    GetRepository<Meeting>().Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End),
+                    "Id",
                     "Number");
             var sections = BuildSectionSelectList();
 
@@ -47,10 +47,10 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 viewModel = new MovementHistoryViewModel
                 {
-                    Sections = sections, 
-                    ChangeProposalId = changeProposal.Id, 
-                    ChangeProposalName = changeProposal.DocumentNumber, 
-                    Meetings = meetings, 
+                    Sections = sections,
+                    ChangeProposalId = changeProposal.Id,
+                    ChangeProposalName = changeProposal.DocumentNumber,
+                    Meetings = meetings,
                 };
             }
             else
@@ -78,11 +78,11 @@ namespace Nato.Cms.App.Web.Controllers
 
                 viewModel = new MovementViewModel()
                 {
-                    Id = movement.Id, 
-                    Date = movement.MovedTime, 
-                    Meeting = movement.Meeting.Number, 
-                    Section = movement.Section.Name, 
-                    ChangeProposalNumber = movement.ChangeProposal.DocumentNumber, 
+                    Id = movement.Id,
+                    Date = movement.MovedTime,
+                    Meeting = movement.Meeting.Number,
+                    Section = movement.Section.Name,
+                    ChangeProposalNumber = movement.ChangeProposal.DocumentNumber,
                     ChangeProposalId = movement.ChangeProposal.Id
                 };
             }

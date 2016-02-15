@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                 .Select(
                     u => new
                     {
-                        FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation), 
+                        FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
                         Id = u.Id
                     });
 
@@ -58,10 +58,10 @@ namespace Nato.Cms.App.Web.Models.Converters
                     {
                         FullName =
                             string.Format(
-                                "{0} {1}, {2}", 
-                                r.User.FirstName, 
-                                r.User.LastName, 
-                                r.User.Nationality.Abbreviation), 
+                                "{0} {1}, {2}",
+                                r.User.FirstName,
+                                r.User.LastName,
+                                r.User.Nationality.Abbreviation),
                         Id = r.UserId
                     });
 
@@ -72,10 +72,10 @@ namespace Nato.Cms.App.Web.Models.Converters
                     {
                         FullName =
                             string.Format(
-                                "{0} {1}, {2}", 
-                                r.User.FirstName, 
-                                r.User.LastName, 
-                                r.User.Nationality.Abbreviation), 
+                                "{0} {1}, {2}",
+                                r.User.FirstName,
+                                r.User.LastName,
+                                r.User.Nationality.Abbreviation),
                         Id = r.UserId
                     });
 
@@ -86,28 +86,28 @@ namespace Nato.Cms.App.Web.Models.Converters
                     {
                         FullName =
                             string.Format(
-                                "{0} {1}, {2}", 
-                                r.User.FirstName, 
-                                r.User.LastName, 
-                                r.User.Nationality.Abbreviation), 
+                                "{0} {1}, {2}",
+                                r.User.FirstName,
+                                r.User.LastName,
+                                r.User.Nationality.Abbreviation),
                         Id = r.UserId
                     });
 
             var viewModel = new DgwmWorkflowReviewLineViewModel()
             {
-                ReviewLineID = domainModel.Id, 
-                ReviewLineState = GetReviewLineStateForViewModel(domainModel), 
-                Order = domainModel.Order, 
-                ReviewerType = domainModel.ReviewerType, 
-                ReviewerName = domainModel.Reviewer == null ? string.Empty : UserHelper.GetFullUserName(domainModel.Reviewer), 
-                ReviewerID = (domainModel.ReviewerId != null) ? domainModel.ReviewerId : null, 
-                Reviewers = new SelectList(reviewerUsers.OrderBy(u => u.FullName), "Id", "Fullname"), 
-                Director = new SelectList(directorUser, "Id", "Fullname"), 
-                DeputyDirector = new SelectList(deputyDirectorUser, "Id", "Fullname"), 
-                NationalCoViceChairman = new SelectList(nationalViceChairmanUser, "Id", "Fullname"), 
-                AllowIncreaseOrder = true, 
-                AllowDecreaseOrder = true, 
-                Comments = domainModel.Comments == null ? new List<DgwmWorkflowComment>() : domainModel.Comments, 
+                ReviewLineID = domainModel.Id,
+                ReviewLineState = GetReviewLineStateForViewModel(domainModel),
+                Order = domainModel.Order,
+                ReviewerType = domainModel.ReviewerType,
+                ReviewerName = domainModel.Reviewer == null ? string.Empty : UserHelper.GetFullUserName(domainModel.Reviewer),
+                ReviewerID = (domainModel.ReviewerId != null) ? domainModel.ReviewerId : null,
+                Reviewers = new SelectList(reviewerUsers.OrderBy(u => u.FullName), "Id", "Fullname"),
+                Director = new SelectList(directorUser, "Id", "Fullname"),
+                DeputyDirector = new SelectList(deputyDirectorUser, "Id", "Fullname"),
+                NationalCoViceChairman = new SelectList(nationalViceChairmanUser, "Id", "Fullname"),
+                AllowIncreaseOrder = true,
+                AllowDecreaseOrder = true,
+                Comments = domainModel.Comments == null ? new List<DgwmWorkflowComment>() : domainModel.Comments,
                 CanEditComments = isActiveReviewer
             };
 
@@ -151,7 +151,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <param name="domainModels">Domain models, to be converted to view models</param>
         /// <returns>A list of view models, derived from a list of domain models</returns>
         public IEnumerable<DgwmWorkflowReviewLineViewModel> ToViewModels(
-            IEnumerable<DgwmWorkflowReviewLine> domainModels, 
+            IEnumerable<DgwmWorkflowReviewLine> domainModels,
             bool isActiveReviewer)
         {
             return domainModels.Select(m => ToViewModel(m, isActiveReviewer)).OrderBy(l => l.Order).ToList();

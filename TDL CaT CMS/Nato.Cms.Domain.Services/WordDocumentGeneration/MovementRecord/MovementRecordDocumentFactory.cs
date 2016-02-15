@@ -14,10 +14,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
         /// </summary>
         /// <returns></returns>
         public static MovementRecordWordDocument GenerateStandardWordDocument(
-            XDocument movementRecordReportXml, 
-            Group group, 
-            string releasability, 
-            UnitOfWork unitOfWork, 
+            XDocument movementRecordReportXml,
+            Group group,
+            string releasability,
+            UnitOfWork unitOfWork,
             bool withLinks)
         {
             string fileName = DetermineWordFileName(movementRecordReportXml, group);
@@ -27,9 +27,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             IMovementRecordDLCPWriter dlcpWriter = new StandardMovementRecordDLCPWriter(movementRecordReportXml);
             MovementRecordDocumentBodyWriter bodyWriter = new MovementRecordDocumentBodyWriter(subWriter, dlcpWriter);
             MovementRecordWordDocument returnDocument = new MovementRecordWordDocument(
-                fileName, 
-                releasability, 
-                document, 
+                fileName,
+                releasability,
+                document,
                 bodyWriter);
             returnDocument.WriteMovementRecord(movementRecordReportXml, unitOfWork, withLinks);
             return returnDocument;

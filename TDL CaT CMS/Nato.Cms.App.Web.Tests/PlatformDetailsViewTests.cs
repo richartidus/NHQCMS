@@ -30,9 +30,9 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
 
             var mockMembershipService = UserMocks.GetMockMembershipService();
             controller = new PlatformController(
-                MockObject.Get<ILogger>(), 
-                mockUnitOfWork.Object, 
-                mockMembershipService.Object, 
+                MockObject.Get<ILogger>(),
+                mockUnitOfWork.Object,
+                mockMembershipService.Object,
                 MockObject.Get<IProfileService>());
         }
 
@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
         }
 
         /// <summary>
-        /// Test that viewing a Platform returns a view and a model. 
+        /// Test that viewing a Platform returns a view and a model.
         /// </summary>
         [TestMethod]
         public void PlatformExists()
@@ -91,7 +91,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
         }
 
         /// <summary>
-        /// Test that a plat form can have a null retirement date, with the expected behaviour being that the retirement year 
+        /// Test that a plat form can have a null retirement date, with the expected behaviour being that the retirement year
         /// is provided a null value.
         /// </summary>
         [TestMethod]
@@ -138,9 +138,9 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
             var mockLogger = new Mock<ILogger>();
 
             var platformController = new PlatformController(
-                mockLogger.Object, 
-                mockUnitOfWork.Object, 
-                mockMembershipService.Object, 
+                mockLogger.Object,
+                mockUnitOfWork.Object,
+                mockMembershipService.Object,
                 mockProfile.Object);
             return platformController;
         }

@@ -8,19 +8,19 @@ namespace Nato.Cms.Models.Domain.Enums
     public enum GlobalRole
     {
         [Display(Name = "Deputy Director")]
-        DeputyDirector = 0, 
+        DeputyDirector = 0,
 
         /// <summary>
         /// Only one user can be associated to this role
         /// </summary>
         [Display(Name = "National Co Vice Chairman")]
-        NationalCoViceChairman = 1, 
+        NationalCoViceChairman = 1,
 
         /// <summary>
         /// Only one user can be associated to this role
         /// </summary>
         [Display(Name = "Director")]
-        Director = 2, 
+        Director = 2,
 
         /// <summary>
         /// Allows multiple users to have the role

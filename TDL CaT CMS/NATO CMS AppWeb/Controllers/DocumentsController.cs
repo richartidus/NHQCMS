@@ -85,28 +85,28 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         public DocumentsController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
-            IProfileService profileService, 
-            IMailHandler mailHandler, 
-            IUrlService urlService, 
-            INotificationService notificationService, 
-            IImsHeaderLogoService imsHeaderLogoService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
+            IProfileService profileService,
+            IMailHandler mailHandler,
+            IUrlService urlService,
+            INotificationService notificationService,
+            IImsHeaderLogoService imsHeaderLogoService,
             IGroupLogoService groupLogoService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
             m_mailHandler = mailHandler;
             m_urlService = urlService;
             m_documentsService = new DocumentsService(
-                UnitOfWork, 
-                notificationService, 
-                Logger, 
-                imsHeaderLogoService, 
+                UnitOfWork,
+                notificationService,
+                Logger,
+                imsHeaderLogoService,
                 groupLogoService);
             m_documentPermissionServiceFactory = new DocumentPermissionServiceFactory(
-                unitOfWork, 
-                PermissionChecker, 
+                unitOfWork,
+                PermissionChecker,
                 GetCurrentUser());
             m_collaborationMailBuilder = new CollaborationMailSender(notificationService);
             m_imsHeaderLogoService = imsHeaderLogoService;
@@ -129,12 +129,12 @@ namespace Nato.Cms.App.Web.Controllers
             var builderFactory = new DocumentViewModelBuilderFactory();
             var builder = builderFactory.GetBuilder(requestedDocument);
             var viewModel = builder.Build(
-                requestedDocument, 
-                GetCurrentUser(), 
-                GetSharePointContext(), 
-                MembershipService, 
-                ProfileService, 
-                UnitOfWork, 
+                requestedDocument,
+                GetCurrentUser(),
+                GetSharePointContext(),
+                MembershipService,
+                ProfileService,
+                UnitOfWork,
                 Logger);
             if (requestedDocument is ImsDocument
                 && requestedDocument.GetUnpublishedRevision() != null
@@ -143,9 +143,9 @@ namespace Nato.Cms.App.Web.Controllers
                 var documentHelper = new SharePointDocumentHelper(requestedDocument, UnitOfWork, GetSharePointContext());
                 var model = (ImsDocumentViewModelBase)viewModel;
                 model.IsCheckedOutToUser = documentHelper.DocumentIsCheckedOutToUser(
-                    MembershipService, 
-                    ProfileService, 
-                    Logger, 
+                    MembershipService,
+                    ProfileService,
+                    Logger,
                     GetCurrentUser().CmsUser);
                 result = View(builder.ViewName, model);
             }
@@ -176,14 +176,14 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     throw new UnPublishedRevisionException(
                         string.Format(
-                            "Document revision is currently unpublished. Document Id - {0}", 
+                            "Document revision is currently unpublished. Document Id - {0}",
                             document.DocumentNumber));
                 }
 
                 var viewModelFactory = new NewAc322ExtensionViewModelFactory(
-                    UnitOfWork, 
-                    GetCurrentUser(), 
-                    document, 
+                    UnitOfWork,
+                    GetCurrentUser(),
+                    document,
                     m_imsHeaderLogoService);
                 var viewModel = viewModelFactory.Build();
                 return View("Extension", viewModel);
@@ -256,7 +256,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var documentPermissionService =
                     m_documentPermissionServiceFactory.GetServiceForDocument(documentBeingRevised);
                 documentPermissionService.RequiresDocumentPermissionFromProperty(
-                    documentBeingRevised, 
+                    documentBeingRevised,
                     document => document.NewRevisionPermission);
 
                 var group = documentBeingRevised.SubmittedTo() as CapabilityTeam;
@@ -265,8 +265,8 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var viewModel = new NewRevisionViewModel
                 {
-                    DocumentId = documentBeingRevised.Id, 
-                    ClassificationId = documentBeingRevised.Classification.Id, 
+                    DocumentId = documentBeingRevised.Id,
+                    ClassificationId = documentBeingRevised.Classification.Id,
                 };
                 PopulateNewRevisionViewModelCommonFields(viewModel, documentBeingRevised);
 
@@ -276,7 +276,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var errorView = new ErrorAlertView
                 {
-                    Title = "Document Not Revisable", 
+                    Title = "Document Not Revisable",
                     Message = "The document already has a document in the draft/pending process."
                 };
                 result = errorView.ErrorViewResult;
@@ -285,7 +285,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var errorView = new ErrorAlertView
                 {
-                    Title = "No Current Meeting", 
+                    Title = "No Current Meeting",
                     Message = "The group this document belongs to does not have a current meeting."
                 };
                 result = errorView.ErrorViewResult;
@@ -310,14 +310,14 @@ namespace Nato.Cms.App.Web.Controllers
             releasabilityViewModel.ReleasabilityId = document.Releasability.Id;
 
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(), 
+                GetRepository<Community>(),
                 GetRepository<Nation>());
             var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
             {
                 Members =
                     releasabilityMembersHelper.PopulateCommunityNations(
-                        new ReleasabilityMembersViewModel(), 
-                        GetRepository<Community>().GetNatoCommunity(), 
+                        new ReleasabilityMembersViewModel(),
+                        GetRepository<Community>().GetNatoCommunity(),
                         GetCurrentUser().Nationality)
             };
 
@@ -349,7 +349,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var documentPermissionService =
                     m_documentPermissionServiceFactory.GetServiceForDocument(documentBeingRevised);
                 documentPermissionService.RequiresDocumentPermissionFromProperty(
-                    documentBeingRevised, 
+                    documentBeingRevised,
                     document => document.NewRevisionPermission);
 
                 if (!ModelState.IsValid)
@@ -360,9 +360,9 @@ namespace Nato.Cms.App.Web.Controllers
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
                 var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
                 var documentRevisioner = new DocumentRevisioner(
-                    documentBeingRevised, 
-                    UnitOfWork, 
-                    GetSharePointContext(), 
+                    documentBeingRevised,
+                    UnitOfWork,
+                    GetSharePointContext(),
                     Logger);
                 documentRevisioner.NewRevisionAtCurrentMeeting(classification, releasability, GetCurrentUser());
 
@@ -372,7 +372,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var errorView = new ErrorAlertView
                 {
-                    Title = "Unable to Revise Document", 
+                    Title = "Unable to Revise Document",
                     Message = exception.Message
                 };
                 result = errorView.ErrorViewResult;
@@ -410,7 +410,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Generates a new releasability 
+        /// Generates a new releasability
         /// </summary>
         /// <param name="releasabilityInformation"></param>
         /// <returns>The releasability saved in the database</returns>
@@ -418,7 +418,7 @@ namespace Nato.Cms.App.Web.Controllers
             EditorForReleasabilityViewModel releasabilityInformation)
         {
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(), 
+                GetRepository<Community>(),
                 GetRepository<Nation>());
             var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
                 .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(
@@ -445,7 +445,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var documentPermissionService = m_documentPermissionServiceFactory.GetServiceForDocument(changeProposal);
                 documentPermissionService.RequiresDocumentPermission(
-                    changeProposal, 
+                    changeProposal,
                     Permission.ChangeProposalCommentSheetGenerate);
 
                 if (!changeProposal.SubmittedTo().AcceptingNewSubmissions())
@@ -455,8 +455,8 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var viewModel = new NewCommentViewModel
                 {
-                    DocumentId = changeProposal.Id, 
-                    ClassificationId = changeProposal.Classification.Id, 
+                    DocumentId = changeProposal.Id,
+                    ClassificationId = changeProposal.Classification.Id,
                 };
                 PopulateNewCommentViewModelFields(viewModel, changeProposal);
 
@@ -470,7 +470,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var errorAlertView = new ErrorAlertView
                 {
-                    Title = "No current meeting", 
+                    Title = "No current meeting",
                     Message = "Cannot create a new comment sheet when the group does not have an active meeting."
                 };
                 result = errorAlertView.ErrorViewResult;
@@ -498,7 +498,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var documentPermissionService = m_documentPermissionServiceFactory.GetServiceForDocument(changeProposal);
                 documentPermissionService.RequiresDocumentPermission(
-                    changeProposal, 
+                    changeProposal,
                     Permission.ChangeProposalCommentSheetGenerate);
 
                 if (!ModelState.IsValid)
@@ -510,10 +510,10 @@ namespace Nato.Cms.App.Web.Controllers
                 var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
 
                 var commentSheetId = m_documentsService.RaiseCommentSheet(
-                    changeProposal, 
-                    GetCurrentUser().CmsUser, 
-                    classification, 
-                    releasability, 
+                    changeProposal,
+                    GetCurrentUser().CmsUser,
+                    classification,
+                    releasability,
                     GetSharePointContext());
 
                 result = RedirectToAction("Document", new { id = commentSheetId });
@@ -555,7 +555,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var documentPermissionService = m_documentPermissionServiceFactory
                     .GetServiceForDocument(changeProposalGroup.ChangeProposals.First());
                 documentPermissionService.RequiresDocumentPermission(
-                    changeProposalGroup.ChangeProposals.First(), 
+                    changeProposalGroup.ChangeProposals.First(),
                     Permission.ChangeProposalCommentSheetGenerate);
 
                 if (!changeProposalGroup.ChangeProposals.First().SubmittedTo().AcceptingNewSubmissions())
@@ -565,9 +565,9 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var viewModel = new NewMultiLinkCommentViewModel
                 {
-                    MultiLinkGroupId = changeProposalGroup.Id, 
-                    MultiLinkGroupNumber = changeProposalGroup.DocumentNumberPrefix, 
-                    ClassificationId = changeProposalGroup.ChangeProposals.First().Classification.Id, 
+                    MultiLinkGroupId = changeProposalGroup.Id,
+                    MultiLinkGroupNumber = changeProposalGroup.DocumentNumberPrefix,
+                    ClassificationId = changeProposalGroup.ChangeProposals.First().Classification.Id,
                 };
                 PopulateNewMultiLinkCommentViewModelFields(viewModel, changeProposalGroup);
 
@@ -581,7 +581,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var errorAlertView = new ErrorAlertView
                 {
-                    Title = "No current meeting", 
+                    Title = "No current meeting",
                     Message = "Cannot create a new comment sheet when the group does not have an active meeting."
                 };
                 result = errorAlertView.ErrorViewResult;
@@ -610,7 +610,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var documentPermissionService = m_documentPermissionServiceFactory
                     .GetServiceForDocument(changeProposalGroup.ChangeProposals.First());
                 documentPermissionService.RequiresDocumentPermission(
-                    changeProposalGroup.ChangeProposals.First(), 
+                    changeProposalGroup.ChangeProposals.First(),
                     Permission.ChangeProposalCommentSheetGenerate);
 
                 if (!ModelState.IsValid)
@@ -622,10 +622,10 @@ namespace Nato.Cms.App.Web.Controllers
                 var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
 
                 var commentSheetId = m_documentsService.RaiseMultiLinkCommentSheet(
-                    changeProposalGroup, 
-                    GetCurrentUser().CmsUser, 
-                    classification, 
-                    releasability, 
+                    changeProposalGroup,
+                    GetCurrentUser().CmsUser,
+                    classification,
+                    releasability,
                     GetSharePointContext());
 
                 result = RedirectToAction("Document", new { id = commentSheetId });
@@ -667,13 +667,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">The view model to populate.</param>
         /// <param name="group">The group to use to populate multi link properties.</param>
         private void PopulateNewMultiLinkCommentViewModelFields(
-            NewMultiLinkCommentViewModel model, 
+            NewMultiLinkCommentViewModel model,
             ChangeProposalGroupBase group)
         {
             model.MultiLinkGroupId = group.Id;
             model.MultiLinkGroupNumber = group.DocumentNumberPrefix;
 
-            // TODO: This assumes that all the change proposals in a group will have the same 
+            // TODO: This assumes that all the change proposals in a group will have the same
             PopulateNewCommentBaseViewModelFields(model, group.ChangeProposals.First());
         }
 
@@ -708,8 +708,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var classificationsList = new SelectList(
                 GetRepository<Classification>().Get()
-                    .OrderBy(classification => classification.Name), 
-                "Id", 
+                    .OrderBy(classification => classification.Name),
+                "Id",
                 "Name");
             return classificationsList;
         }
@@ -750,8 +750,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var currentUser = GetCurrentUser();
 
                 var documentSharePointConnector = new DocumentSharePointConnector(
-                    GetSharePointContext(), 
-                    UnitOfWork, 
+                    GetSharePointContext(),
+                    UnitOfWork,
                     Logger);
                 documentSharePointConnector.DraftCheckOut(documentCheckingOut, currentUser);
 
@@ -767,7 +767,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var errorView = new ErrorAlertView
                     {
-                        Title = "Document Not Checked Out", 
+                        Title = "Document Not Checked Out",
                         Message = "The draft cannot be checked out as it has already been checked out."
                     };
                     result = errorView.ErrorViewResult;
@@ -814,8 +814,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var currentUser = GetCurrentUser();
 
                 var documentSharePointConnector = new DocumentSharePointConnector(
-                    GetSharePointContext(), 
-                    UnitOfWork, 
+                    GetSharePointContext(),
+                    UnitOfWork,
                     Logger);
                 documentSharePointConnector.DraftDiscardCheckOut(documentDiscarding, GetCurrentUser());
 
@@ -886,8 +886,8 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 var documentSharePointConnector = new DocumentSharePointConnector(
-                    GetSharePointContext(), 
-                    UnitOfWork, 
+                    GetSharePointContext(),
+                    UnitOfWork,
                     Logger);
                 var documentStream = documentSharePointConnector.GetDraftStream(revision, GetCurrentUser());
 
@@ -916,12 +916,12 @@ namespace Nato.Cms.App.Web.Controllers
                 var documentPermissionService =
                     m_documentPermissionServiceFactory.GetServiceForDocument(revision.Document);
                 documentPermissionService.RequiresDocumentPermissionFromProperty(
-                    revision.Document, 
+                    revision.Document,
                     document => document.ViewPublishedRevisionPermission);
 
                 var documentSharePointConnector = new DocumentSharePointConnector(
-                    GetSharePointContext(), 
-                    UnitOfWork, 
+                    GetSharePointContext(),
+                    UnitOfWork,
                     Logger);
                 var documentStream = documentSharePointConnector.GetRevisionStream(revision, GetCurrentUser());
 
@@ -941,7 +941,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var errorView = new ErrorAlertView
                 {
-                    Title = "Electronic Copy Not Found", 
+                    Title = "Electronic Copy Not Found",
                     Message = "The electronic copy of the requested document could not be found."
                 };
                 result = errorView.ErrorViewResult;
@@ -1031,13 +1031,13 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 var documentSharePointConnector = new DocumentSharePointConnector(
-                    GetSharePointContext(), 
-                    UnitOfWork, 
+                    GetSharePointContext(),
+                    UnitOfWork,
                     Logger);
                 documentSharePointConnector.CheckInDraft(
-                    documentCheckingIn.Draft, 
-                    model.UploadedFile, 
-                    model.CheckInMessage, 
+                    documentCheckingIn.Draft,
+                    model.UploadedFile,
+                    model.CheckInMessage,
                     GetCurrentUser());
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
@@ -1053,7 +1053,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var errorView = new ErrorAlertView
                     {
-                        Title = "Document Not Checked In", 
+                        Title = "Document Not Checked In",
                         Message = "The draft cannot be checked in as it has already been checked in."
                     };
                     result = errorView.ErrorViewResult;
@@ -1074,7 +1074,7 @@ namespace Nato.Cms.App.Web.Controllers
             catch (InvalidFileTypeException)
             {
                 AddErrorToModelState<CheckInViewModel>(
-                    viewModel => viewModel.UploadedFile, 
+                    viewModel => viewModel.UploadedFile,
                     "Uploaded file is in an invalid format.");
                 result = View("CheckIn", model);
             }
@@ -1093,12 +1093,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="draftRevisions">Draft revisions to use in the table.</param>
         /// <returns>View model containing passed draft revisions.</returns>
         private UnpublishedDocumentListViewModel GetDocumentDraftListViewModel(
-            Group group, 
+            Group group,
             IEnumerable<Revision> draftRevisions)
         {
             var viewModel = new UnpublishedDocumentListViewModel
             {
-                Group = group.Name, 
+                Group = group.Name,
                 UnpublishedDocuments = ConvertRevisionsToDocumentDraftViewModels(draftRevisions)
             };
 
@@ -1116,12 +1116,12 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModels = draftRevisions.Select(
                 revision => new UnpublishedDocumentListItemViewModel
                 {
-                    DocumentId = revision.Document.Id, 
-                    Title = revision.Document.Title, 
-                    DocumentNumber = revision.DocumentNumberForRevision, 
-                    Classification = revision.Classification.Name, 
-                    Owner = revision.Document.Originator.Abbreviation, 
-                    Type = revision.Document.Type.Name, 
+                    DocumentId = revision.Document.Id,
+                    Title = revision.Document.Title,
+                    DocumentNumber = revision.DocumentNumberForRevision,
+                    Classification = revision.Classification.Name,
+                    Owner = revision.Document.Originator.Abbreviation,
+                    Type = revision.Document.Type.Name,
                     Status = revision.Status
                 });
 
@@ -1158,7 +1158,7 @@ namespace Nato.Cms.App.Web.Controllers
             var documentPermissionService =
                 m_documentPermissionServiceFactory.GetServiceForDocument(draftRevision.Document);
             documentPermissionService.RequiresDocumentPermissionFromProperty(
-                draftRevision.Document, 
+                draftRevision.Document,
                 document => document.RequestPublishPermission);
 
             draftRevision.SetToApprovalPending();
@@ -1182,13 +1182,13 @@ namespace Nato.Cms.App.Web.Controllers
 
             var documentPermissionService = m_documentPermissionServiceFactory.GetServiceForDocument(documentPublishing);
             documentPermissionService.RequiresDocumentPermissionFromProperty(
-                documentPublishing, 
+                documentPublishing,
                 document => document.PublishRejectPermission);
 
             var documentWorkflow = DocumentWorkflowFactory.GetDocumentWorkflow(
-                GetSharePointContext(), 
-                UnitOfWork, 
-                Logger, 
+                GetSharePointContext(),
+                UnitOfWork,
+                Logger,
                 documentPublishing);
             documentWorkflow.Publish();
 
@@ -1224,7 +1224,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var documentPermissionService =
                         m_documentPermissionServiceFactory.GetServiceForDocument(draftToReject.Document);
                     documentPermissionService.RequiresDocumentPermissionFromProperty(
-                        draftToReject.Document, 
+                        draftToReject.Document,
                         document => document.PublishRejectPermission);
 
                     draftToReject.SetToDraft();
@@ -1247,7 +1247,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     var errorId = Logger.LogUnhandledException(exception);
                     ModelState.AddModelError(
-                        string.Empty, 
+                        string.Empty,
                         "An unknown error occurred. If problems persist contact system support. Error reference: " +
                         errorId);
 

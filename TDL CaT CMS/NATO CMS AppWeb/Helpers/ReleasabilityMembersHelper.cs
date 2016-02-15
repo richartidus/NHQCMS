@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="communityRepository">Repository to use for community data.</param>
         /// <param name="nationRepository">Repository to use for nation data.</param>
         public ReleasabilityMembersHelper(
-            GenericRepository<Community> communityRepository, 
+            GenericRepository<Community> communityRepository,
             GenericRepository<Nation> nationRepository)
         {
             m_communityRepository = communityRepository;
@@ -44,15 +44,15 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="forcedNation">The nation to force, if any.</param>
         /// <returns>Passed view model with properties filled.</returns>
         public ReleasabilityMembersViewModel PopulateCommunityNations(
-            ReleasabilityMembersViewModel viewModel, 
-            Community forcedCommunity = null, 
+            ReleasabilityMembersViewModel viewModel,
+            Community forcedCommunity = null,
             Nation forcedNation = null)
         {
             var communities = m_communityRepository.Get()
                 .OrderBy(community => community.Name)
                 .ToList();
             viewModel.CommunitiesList = CheckableListTableHelpers.EntitiesToCheckableList(
-                communities, 
+                communities,
                 community => community.Name);
             if (forcedCommunity != null)
             {
@@ -63,8 +63,8 @@ namespace Nato.Cms.App.Web.Helpers
                 .OrderBy(nation => nation.Name)
                 .ToList();
             viewModel.NationsList = CheckableListTableHelpers.EntitiesToLinkedCheckableList(
-                nations, 
-                nation => nation.Name, 
+                nations,
+                nation => nation.Name,
                 nation => nation.Community);
             if (forcedNation != null)
             {
@@ -100,7 +100,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="releasability">The releasability to add communities to.</param>
         /// <param name="communitiesViewModel">The view model containing the communities to add to the releasability.</param>
         public void AddCheckedCommunitiesToReleasability(
-            Releasability releasability, 
+            Releasability releasability,
             List<CheckableListTableViewModel> communitiesViewModel)
         {
             foreach (var community in communitiesViewModel)
@@ -119,7 +119,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="releasability">The releasability to add nations to.</param>
         /// <param name="nationsViewModel">The view model containing the nations to add to the releasability.</param>
         public void AddCheckedNationsToReleasability(
-            Releasability releasability, 
+            Releasability releasability,
             List<LinkedCheckableListTableViewModel> nationsViewModel)
         {
             foreach (var nation in nationsViewModel)

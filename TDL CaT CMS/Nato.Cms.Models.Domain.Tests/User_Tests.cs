@@ -17,10 +17,10 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                "Smith", 
-                "Mathieson", 
-                "Matheison", 
-                "Borwell", 
+                "Smith",
+                "Mathieson",
+                "Matheison",
+                "Borwell",
                 "Dumbledore"
             };
 
@@ -38,9 +38,9 @@ namespace Nato.Cms.Models.Domain.Tests
             const string expectedValue = "Smith";
             var untrimmedValues = new[]
             {
-                " Smith", 
-                "Smith ", 
-                " Smith ", 
+                " Smith",
+                "Smith ",
+                " Smith ",
                 "   Smith  "
             };
 
@@ -59,9 +59,9 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                "John", 
-                "Jack", 
-                "Geoff", 
+                "John",
+                "Jack",
+                "Geoff",
                 "Fred"
             };
 
@@ -79,9 +79,9 @@ namespace Nato.Cms.Models.Domain.Tests
             const string expectedValue = "John";
             var untrimmedValues = new[]
             {
-                " John", 
-                "John ", 
-                " John ", 
+                " John",
+                "John ",
+                " John ",
                 "   John  "
             };
 
@@ -100,10 +100,10 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                "borwell", 
-                "Dell", 
-                "TP-Link", 
-                "Cisco", 
+                "borwell",
+                "Dell",
+                "TP-Link",
+                "Cisco",
                 "NATO"
             };
 
@@ -121,9 +121,9 @@ namespace Nato.Cms.Models.Domain.Tests
             const string expectedValue = "NATO";
             var untrimmedValues = new[]
             {
-                " NATO", 
-                "NATO ", 
-                " NATO ", 
+                " NATO",
+                "NATO ",
+                " NATO ",
                 "   NATO  "
             };
 
@@ -142,9 +142,9 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                "Software Engineer", 
-                "Corporal", 
-                "Manager", 
+                "Software Engineer",
+                "Corporal",
+                "Manager",
                 "CEO"
             };
 
@@ -162,9 +162,9 @@ namespace Nato.Cms.Models.Domain.Tests
             const string expectedValue = "Engineer";
             var untrimmedValues = new[]
             {
-                " Engineer", 
-                "Engineer ", 
-                " Engineer ", 
+                " Engineer",
+                "Engineer ",
+                " Engineer ",
                 "   Engineer  "
             };
 
@@ -183,18 +183,18 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidValues = new[]
             {
-                "some@really_£wrong.email.address.com.net", 
-                "A.b.c.d", 
-                "Invalid", 
-                "almost@valid..com", 
+                "some@really_£wrong.email.address.com.net",
+                "A.b.c.d",
+                "Invalid",
+                "almost@valid..com",
                 "not!£@right.com"
             };
 
             var user = new User();
 
             TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(
-                user, 
-                invalidValues, 
+                user,
+                invalidValues,
                 x => x.Email);
         }
 
@@ -206,9 +206,9 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                "Ben.Newman@borwell.com", 
-                "test@example.com", 
-                "An+Email+address@thatsvalid.com", 
+                "Ben.Newman@borwell.com",
+                "test@example.com",
+                "An+Email+address@thatsvalid.com",
                 "unusual@tld.ninja"
             };
 
@@ -226,9 +226,9 @@ namespace Nato.Cms.Models.Domain.Tests
             const string expectedValue = "test@example.com";
             var untrimmedValues = new[]
             {
-                " test@example.com", 
-                "test@example.com ", 
-                " test@example.com ", 
+                " test@example.com",
+                "test@example.com ",
+                " test@example.com ",
                 "   test@example.com  "
             };
 
@@ -247,18 +247,18 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidValues = new[]
             {
-                "some@really_£wrong.email.address.com.net", 
-                "A.b.c.d", 
-                "Invalid", 
-                "almost@valid..com", 
+                "some@really_£wrong.email.address.com.net",
+                "A.b.c.d",
+                "Invalid",
+                "almost@valid..com",
                 "not!£@right.com"
             };
 
             var user = new User();
 
             TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(
-                user, 
-                invalidValues, 
+                user,
+                invalidValues,
                 x => x.AdditionalEmail);
         }
 
@@ -270,9 +270,9 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                "Ben.Newman@borwell.com", 
-                "test@example.com", 
-                "An+Email+address@thatsvalid.com", 
+                "Ben.Newman@borwell.com",
+                "test@example.com",
+                "An+Email+address@thatsvalid.com",
                 "unusual@tld.ninja"
             };
 
@@ -290,9 +290,9 @@ namespace Nato.Cms.Models.Domain.Tests
             const string expectedValue = "test@example.com";
             var untrimmedValues = new[]
             {
-                " test@example.com", 
-                "test@example.com ", 
-                " test@example.com ", 
+                " test@example.com",
+                "test@example.com ",
+                " test@example.com ",
                 "   test@example.com  "
             };
 
@@ -311,16 +311,16 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidValues = new[]
             {
-                "+g49ae4g98r8e4ga", 
-                "+44.2452456444", 
+                "+g49ae4g98r8e4ga",
+                "+44.2452456444",
                 "+1-555-444-5487"
             };
 
             var user = new User();
 
             TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(
-                user, 
-                invalidValues, 
+                user,
+                invalidValues,
                 x => x.Phone);
         }
 
@@ -332,9 +332,9 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                "441684377980", 
-                "14564561231", 
-                "9541231234", 
+                "441684377980",
+                "14564561231",
+                "9541231234",
                 "78946564864"
             };
 
@@ -352,9 +352,9 @@ namespace Nato.Cms.Models.Domain.Tests
             const string expectedValue = "441684377980";
             var untrimmedValues = new[]
             {
-                " 441684377980", 
-                "441684377980 ", 
-                " 441684377980 ", 
+                " 441684377980",
+                "441684377980 ",
+                " 441684377980 ",
                 "   441684377980  "
             };
 
@@ -373,16 +373,16 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidValues = new[]
             {
-                "+g49ae4g98r8e4ga", 
-                "+44.2452456444", 
+                "+g49ae4g98r8e4ga",
+                "+44.2452456444",
                 "+1-555-444-5487"
             };
 
             var user = new User();
 
             TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(
-                user, 
-                invalidValues, 
+                user,
+                invalidValues,
                 x => x.Fax);
         }
 
@@ -394,9 +394,9 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                "441684377980", 
-                "14564561231", 
-                "9541231234", 
+                "441684377980",
+                "14564561231",
+                "9541231234",
                 "78946564864"
             };
 
@@ -414,9 +414,9 @@ namespace Nato.Cms.Models.Domain.Tests
             const string expectedValue = "441684377980";
             var untrimmedValues = new[]
             {
-                " 441684377980", 
-                "441684377980 ", 
-                " 441684377980 ", 
+                " 441684377980",
+                "441684377980 ",
+                " 441684377980 ",
                 "   441684377980  "
             };
 
@@ -435,7 +435,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                "NATO HQ", 
+                "NATO HQ",
                 "Unit 32"
             };
 
@@ -453,9 +453,9 @@ namespace Nato.Cms.Models.Domain.Tests
             const string expectedValue = "NATO HQ";
             var untrimmedValues = new[]
             {
-                " NATO HQ", 
-                "NATO HQ ", 
-                " NATO HQ ", 
+                " NATO HQ",
+                "NATO HQ ",
+                " NATO HQ ",
                 "   NATO HQ  "
             };
 
@@ -474,7 +474,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                "1", 
+                "1",
                 "10"
             };
 
@@ -492,9 +492,9 @@ namespace Nato.Cms.Models.Domain.Tests
             const string expectedValue = "5";
             var untrimmedValues = new[]
             {
-                " 5", 
-                "5 ", 
-                " 5 ", 
+                " 5",
+                "5 ",
+                " 5 ",
                 "   5  "
             };
 
@@ -513,7 +513,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                "Geraldine Road", 
+                "Geraldine Road",
                 "High Street"
             };
 
@@ -531,9 +531,9 @@ namespace Nato.Cms.Models.Domain.Tests
             const string expectedValue = "High Street";
             var untrimmedValues = new[]
             {
-                " High Street", 
-                "High Street ", 
-                " High Street ", 
+                " High Street",
+                "High Street ",
+                " High Street ",
                 "   High Street  "
             };
 
@@ -552,8 +552,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                "WR10 1AB", 
-                "456781", 
+                "WR10 1AB",
+                "456781",
                 "GL3 4AV"
             };
 
@@ -571,9 +571,9 @@ namespace Nato.Cms.Models.Domain.Tests
             const string expectedValue = "AB12 3CD";
             var untrimmedValues = new[]
             {
-                " AB12 3CD", 
-                "AB12 3CD ", 
-                " AB12 3CD ", 
+                " AB12 3CD",
+                "AB12 3CD ",
+                " AB12 3CD ",
                 "   AB12 3CD  "
             };
 
@@ -592,8 +592,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                "Worcestershire", 
-                "New York", 
+                "Worcestershire",
+                "New York",
                 "Gloucestershire"
             };
 
@@ -611,9 +611,9 @@ namespace Nato.Cms.Models.Domain.Tests
             const string expectedValue = "Worcestershire";
             var untrimmedValues = new[]
             {
-                " Worcestershire", 
-                "Worcestershire ", 
-                " Worcestershire ", 
+                " Worcestershire",
+                "Worcestershire ",
+                " Worcestershire ",
                 "   Worcestershire  "
             };
 

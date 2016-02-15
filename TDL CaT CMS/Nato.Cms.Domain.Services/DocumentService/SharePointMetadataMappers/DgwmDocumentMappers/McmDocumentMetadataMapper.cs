@@ -29,10 +29,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
             ContentTypeInstance.DocumentEnclosures = "Insert enclosures here...";
             ContentTypeInstance.CopyTo = "Insert copy to here...";
             ContentTypeInstance.ActionOfficerName = string.Format(
-                "{0} {1}. {2}, {3}", 
-                mcmDocument.ActionOfficer.NatoRankTitle.Name, 
-                mcmDocument.ActionOfficer.FirstName[0], 
-                mcmDocument.ActionOfficer.LastName, 
+                "{0} {1}. {2}, {3}",
+                mcmDocument.ActionOfficer.NatoRankTitle.Name,
+                mcmDocument.ActionOfficer.FirstName[0],
+                mcmDocument.ActionOfficer.LastName,
                 mcmDocument.ActionOfficer.GetParticipatingEntity().Abbreviation);
         }
     }

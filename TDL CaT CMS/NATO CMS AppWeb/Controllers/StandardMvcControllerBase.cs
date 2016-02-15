@@ -31,9 +31,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
         /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
         protected StandardMvcControllerBase(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {

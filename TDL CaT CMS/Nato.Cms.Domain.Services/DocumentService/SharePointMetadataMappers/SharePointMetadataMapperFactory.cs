@@ -27,32 +27,32 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers
             {
                 case "Working Paper":
                     mapper = new PaperMetadataMapper<WorkingPaperContentType>(
-                        revision, 
+                        revision,
                         new WorkingPaperContentType(sharePointFile));
                     break;
                 case "Information Paper":
                     mapper = new PaperMetadataMapper<InformationPaperContentType>(
-                        revision, 
+                        revision,
                         new InformationPaperContentType(sharePointFile));
                     break;
                 case "Comment Sheet":
                     mapper = new PaperMetadataMapper<CommentSheetContentType>(
-                        revision, 
+                        revision,
                         new CommentSheetContentType(sharePointFile));
                     break;
                 case "Document":
                     mapper = new PaperMetadataMapper<DocumentPaperContentType>(
-                        revision, 
+                        revision,
                         new DocumentPaperContentType(sharePointFile));
                     break;
                 case "Note":
                     mapper = new PaperMetadataMapper<NoteDocumentContentType>(
-                        revision, 
+                        revision,
                         new NoteDocumentContentType(sharePointFile));
                     break;
                 case "Presentation":
                     mapper = new PaperMetadataMapper<PresentationContentType>(
-                        revision, 
+                        revision,
                         new PresentationContentType(sharePointFile));
                     break;
                 case "Change Proposal":
@@ -82,7 +82,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers
                 default:
                     throw new NotImplementedException(
                         string.Format(
-                            "A SharePoint metadata mapper for document type '{0}' is not implemented.", 
+                            "A SharePoint metadata mapper for document type '{0}' is not implemented.",
                             revision.Document.Type.Name));
             }
 

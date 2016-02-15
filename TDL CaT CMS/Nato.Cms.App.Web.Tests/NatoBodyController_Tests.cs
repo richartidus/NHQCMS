@@ -40,14 +40,14 @@ namespace Nato.Cms.App.Web.Tests
 
             AlliedCommandTransformationViewModel = new NatoBodyViewModel()
             {
-                Id = alliedCommandTransformationSystemId, 
-                Name = alliedCommandTransformationSystemName, 
-                Abbreviation = alliedCommandTransformationSystemAbbreviation, 
+                Id = alliedCommandTransformationSystemId,
+                Name = alliedCommandTransformationSystemName,
+                Abbreviation = alliedCommandTransformationSystemAbbreviation,
             };
 
             AlliedCommandTransformationDomainModel = new NatoBody(
                 alliedCommandTransformationSystemName
-                , 
+                ,
                 alliedCommandTransformationSystemId)
             {
                 Abbreviation = alliedCommandTransformationSystemAbbreviation
@@ -55,14 +55,14 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Ensures that the controller returns a view containing a model with correct number of 
+        /// Ensures that the controller returns a view containing a model with correct number of
         /// </summary>
         [TestMethod]
         public void IndexActionContainsModels_Test()
         {
             var natoBodies = new[]
             {
-                AlliedCommandTransformationDomainModel, 
+                AlliedCommandTransformationDomainModel,
                 new NatoBody("Allied Command Operations", 2) { Abbreviation = "ACO" }
             };
 
@@ -86,7 +86,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var natoBodies = new[]
             {
-               AlliedCommandTransformationDomainModel 
+               AlliedCommandTransformationDomainModel
             };
 
             var repository = new Mock<GenericRepository<NatoBody>>();
@@ -202,8 +202,8 @@ namespace Nato.Cms.App.Web.Tests
 
             var natoBodies = new List<NatoBody>
             {
-                new NatoBody(expectedName, expectedId) { Abbreviation = expectedAbbreviation }, 
-                new NatoBody("Allied Command Transformations", 1) { Abbreviation = "ACT" }, 
+                new NatoBody(expectedName, expectedId) { Abbreviation = expectedAbbreviation },
+                new NatoBody("Allied Command Transformations", 1) { Abbreviation = "ACT" },
             };
 
             var repository = new Mock<GenericRepository<NatoBody>>();

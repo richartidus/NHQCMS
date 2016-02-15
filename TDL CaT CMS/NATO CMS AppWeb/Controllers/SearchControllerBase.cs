@@ -21,9 +21,9 @@ namespace Nato.Cms.App.Web.Controllers
         where TDocument : Document
     {
         protected SearchControllerBase(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -56,7 +56,7 @@ namespace Nato.Cms.App.Web.Controllers
         protected abstract void PermissionCheck(int groupId);
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <returns></returns>
         [GroupSideBar("groupId")]
@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Sets the group propoerty of the object to the supplied id 
+        /// Sets the group propoerty of the object to the supplied id
         /// </summary>
         /// <param name="groupId"></param>
         private void SetGroup(int groupId)
@@ -123,8 +123,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ViewModel.Meetings =
                 new SelectList(
-                    GetRepository<Meeting>().Get(m => m.Group.Id == Group.Id).OrderByDescending(m => m.End), 
-                    "Id", 
+                    GetRepository<Meeting>().Get(m => m.Group.Id == Group.Id).OrderByDescending(m => m.End),
+                    "Id",
                     "Number");
         }
 
@@ -135,13 +135,13 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ViewModel.Originators =
                 new SelectList(
-                    GetRepository<DocumentOwner>().Get().OrderBy(o => o.GetType().Name).ThenBy(o => o.Name), 
-                    "Id", 
+                    GetRepository<DocumentOwner>().Get().OrderBy(o => o.GetType().Name).ThenBy(o => o.Name),
+                    "Id",
                     "Name");
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <returns></returns>
         public JsonResult GetResults(TViewModel criteria)
@@ -181,7 +181,7 @@ namespace Nato.Cms.App.Web.Controllers
         protected abstract IEnumerable<TDocument> SortResults(IEnumerable<TDocument> results);
 
         /// <summary>
-        /// Builds the specification from the view model 
+        /// Builds the specification from the view model
         /// </summary>
         /// <returns></returns>
         protected SpecificationBuilder<TDocument> BuildSearchSpecificationFromViewModel()

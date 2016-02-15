@@ -29,9 +29,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService"></param>
         /// <param name="profileService"></param>
         public ProposalSearchController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -78,12 +78,12 @@ namespace Nato.Cms.App.Web.Controllers
         protected override void PopulateConcreteViewModelSpecificProperties()
         {
             ViewModel.ConfigurationItems = new SelectList(
-                GetRepository<ConfigurationItem>().Get(c => c.Group.Id == Group.Id).OrderBy(c => c.CiOrder), 
-                "Id", 
+                GetRepository<ConfigurationItem>().Get(c => c.Group.Id == Group.Id).OrderBy(c => c.CiOrder),
+                "Id",
                 "Name");
             ViewModel.Sections = new SelectList(
-                GetRepository<Section>().Get().OrderBy(s => s.MovementOrder), 
-                "Id", 
+                GetRepository<Section>().Get().OrderBy(s => s.MovementOrder),
+                "Id",
                 "Name");
             ViewModel.ChangeProposalTypeId = GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType().Id;
         }
@@ -100,14 +100,14 @@ namespace Nato.Cms.App.Web.Controllers
 
             return new ChangeProposalSearchHitViewModel()
             {
-                Id = document.Id, 
-                ChangeProposalNumber = document.DocumentNumber, 
-                Title = document.Title, 
-                Section = currentSection != null ? currentSection.Name : "-", 
-                DateSubmitted = latestRevision.ApprovedDate, 
-                SubmittingNation = document.Originator.Abbreviation, 
-                MeetingSubmittedAtId = latestRevision.Meeting.Id, 
-                MeetingNumber = latestRevision.Meeting.Number, 
+                Id = document.Id,
+                ChangeProposalNumber = document.DocumentNumber,
+                Title = document.Title,
+                Section = currentSection != null ? currentSection.Name : "-",
+                DateSubmitted = latestRevision.ApprovedDate,
+                SubmittingNation = document.Originator.Abbreviation,
+                MeetingSubmittedAtId = latestRevision.Meeting.Id,
+                MeetingNumber = latestRevision.Meeting.Number,
                 Classification = latestRevision.Classification.Name
             };
         }

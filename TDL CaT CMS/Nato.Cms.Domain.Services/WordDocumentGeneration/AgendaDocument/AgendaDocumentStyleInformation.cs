@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         public const int SectionHeaderLevelIndex = 0;
 
         /// <summary>
-        /// The level at which the agenda items appear in the numbered list 
+        /// The level at which the agenda items appear in the numbered list
         /// </summary>
         public const int AgendaItemLevelIndex = 1;
 

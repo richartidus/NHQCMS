@@ -17,9 +17,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class SubmissionsController : CmsController
     {
         public SubmissionsController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -61,7 +61,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Shows all the documents that are under Draft for that particular user 
+        /// Shows all the documents that are under Draft for that particular user
         /// </summary>
         /// <returns>View, with all the documents in a model</returns>
         public ActionResult DraftSubmissions()

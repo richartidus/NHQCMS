@@ -8,23 +8,23 @@ namespace Nato.Cms.App.Web.Models.Documents.Enums
     [Flags]
     public enum DocumentDraftButtons
     {
-        None = 0, 
+        None = 0,
 
-        CheckIn = 1, 
+        CheckIn = 1,
 
-        View = 2, 
+        View = 2,
 
-        CheckOut = 4, 
+        CheckOut = 4,
 
-        Publish = 8, 
+        Publish = 8,
 
-        RequestPublish = 16, 
+        RequestPublish = 16,
 
-        StartCollaboration = 32, 
+        StartCollaboration = 32,
 
-        Reject = 64, 
+        Reject = 64,
 
-        DiscardCheckOut = 128, 
+        DiscardCheckOut = 128,
 
         Edit = 256
     }

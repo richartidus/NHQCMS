@@ -6,11 +6,11 @@ using Nato.Cms.Models.Domain.Interfaces;
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Represents a Section Header (int is the Id passed to the parent class, 
+    /// Represents a Section Header (int is the Id passed to the parent class,
     /// thus we do not need to specify it in this object).
     /// </summary>
     public class SectionHeader
-        : DataStoreEntityBase, 
+        : DataStoreEntityBase,
             IAgendaModel
     {
         /// <summary>
@@ -37,7 +37,7 @@ namespace Nato.Cms.Models.Domain
 
         /// <summary>
         /// The name of the Section Header(s) as visible in the drop down menu on the view.
-        /// Throws: 
+        /// Throws:
         ///         ArgumentNullException on null values of m_Name.
         ///         ArgumentException on empty string values of m_Name.
         /// </summary>

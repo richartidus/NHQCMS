@@ -15,28 +15,28 @@ namespace Nato.Cms.Models.Domain.Tests
             : base(
                 new DocumentOwnerSpecification<SupportStaff>()
                 {
-                    NatoWorkingStructureExampleFactoryMethod = () => new SupportStaff("CaP/2 Nav/Ident Support Staff"), 
+                    NatoWorkingStructureExampleFactoryMethod = () => new SupportStaff("CaP/2 Nav/Ident Support Staff"),
                     ValidNameExamples =
                         new[]
                         {
-                            "C3S Support Staff", 
-                            "MC3 Support Staff", 
-                            "NPMA-NPAG Support Staff", 
-                            "CaP/1 CIS Support Staff", 
+                            "C3S Support Staff",
+                            "MC3 Support Staff",
+                            "NPMA-NPAG Support Staff",
+                            "CaP/1 CIS Support Staff",
                             "CaP/4 IA & Cyber Defense Support Staff"
-                        }, 
+                        },
                     InvalidNameExamples =
                         new[]
                         {
-                            "!C3S Support Staff", 
-                            string.Empty, 
-                            " ", 
-                            "LOS<Comms>CaT<Support>Staff", 
+                            "!C3S Support Staff",
+                            string.Empty,
+                            " ",
+                            "LOS<Comms>CaT<Support>Staff",
                             "CaP/2 Nav/Ident Support Staff)"
-                        }, 
-                    ValidAbbreviationExamples = new[] { "C3S", "MCS", "TWS", "C4S" }, 
+                        },
+                    ValidAbbreviationExamples = new[] { "C3S", "MCS", "TWS", "C4S" },
                     InvalidAbbreviationExamples =
-                        new[] { "C3SC3S", "MCSMCSMCS", "TWSTWSTWSTWS", "C4SC4SC", "!C3S", "a@", "e?", "DL." }, 
+                        new[] { "C3SC3S", "MCSMCSMCS", "TWSTWSTWSTWS", "C4SC4SC", "!C3S", "a@", "e?", "DL." },
                 }
                 )
         {

@@ -35,7 +35,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         private WordprocessingDocumentFacade m_wordDocument;
 
         public RecordOfMeetingDocumentBodyWriter(
-            RecordOfMeetingDocumentBodyWriterSetUpParameters setUpParameters, 
+            RecordOfMeetingDocumentBodyWriterSetUpParameters setUpParameters,
             UnitOfWork unitOfWork)
         {
             m_sectionHeaderWriter = setUpParameters.RecordOfMeetingSectionHeaderWriter;
@@ -65,7 +65,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 
             m_wordDocument.SetDocumentPageProperties();
             m_wordDocument.SetDocumentPageMargins(
-                Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)), 
+                Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)),
                 Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)));
         }
 

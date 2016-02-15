@@ -5,7 +5,7 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public enum DocumentRelevancy : byte
     {
-        SingleDocument = 0, 
+        SingleDocument = 0,
 
         MultipleDocument = 1
     }

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Responsible for representing a Nation within the Domain model 
+    /// Responsible for representing a Nation within the Domain model
     /// </summary>
     public class Nation : DocumentOwner
     {
@@ -58,11 +58,11 @@ namespace Nato.Cms.Models.Domain
         /// <param name="id">database id of the nation</param>
         public Nation(string name, int id = default(int))
             : base(
-                name, 
-                ABBREVIATION_LENGTH, 
-                ABBREVIATION_LENGTH_TYPE, 
-                VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, 
-                VALID_NAME_CHARACTERS_REGULAR_EXPRESSION, 
+                name,
+                ABBREVIATION_LENGTH,
+                ABBREVIATION_LENGTH_TYPE,
+                VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION,
+                VALID_NAME_CHARACTERS_REGULAR_EXPRESSION,
                 id)
         {
         }
@@ -79,9 +79,9 @@ namespace Nato.Cms.Models.Domain
                 value = value.Trim();
                 if (
                     !AbbreviationValid(
-                        value, 
-                        SHORT_ABBREVIATION_LENGTH, 
-                        ABBREVIATION_LENGTH_TYPE, 
+                        value,
+                        SHORT_ABBREVIATION_LENGTH,
+                        ABBREVIATION_LENGTH_TYPE,
                         VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION))
                 {
                     throw new ArgumentException("ShortAbbreviation");

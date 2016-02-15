@@ -17,9 +17,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class ClassificationController : StandardMvcControllerBase<ClassificationViewModel, Classification>
     {
         public ClassificationController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -35,8 +35,8 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(
                     classification => new ClassificationViewModel
                     {
-                        Id = classification.Id, 
-                        Name = classification.Name, 
+                        Id = classification.Id,
+                        Name = classification.Name,
                         InternetTransmissible = classification.InternetTransmissible
                     })
                 .OrderBy(classification => classification.Name);
@@ -133,8 +133,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new ClassificationViewModel
             {
-                Id = entity.Id, 
-                Name = entity.Name, 
+                Id = entity.Id,
+                Name = entity.Name,
                 InternetTransmissible = entity.InternetTransmissible
             };
 

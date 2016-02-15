@@ -45,47 +45,47 @@ namespace Nato.Cms.App.Web.Tests
             var Ac322Documents = new List<ImsDocument>
             {
                 new Ac322Document(
-                    2015, 
-                    1234, 
-                    Ac322DocumentSubType.Notice, 
-                    new Community("test community", "tc", 456), 
-                    It.IsAny<Group>(), 
-                    GetMockedUser().FirstOrDefault(), 
+                    2015,
+                    1234,
+                    Ac322DocumentSubType.Notice,
+                    new Community("test community", "tc", 456),
+                    It.IsAny<Group>(),
+                    GetMockedUser().FirstOrDefault(),
 
-                    // Make sure the user is the one used in the test 
-                    "test document number base", 
-                    It.IsAny<DocumentOwner>(), 
-                    It.IsAny<DocumentType>(), 
+                    // Make sure the user is the one used in the test
+                    "test document number base",
+                    It.IsAny<DocumentOwner>(),
+                    It.IsAny<DocumentType>(),
                     123 // Id of the document
-                    ), 
+                    ),
                 new Ac322Document(
-                    2015, 
-                    1234, 
-                    Ac322DocumentSubType.Notice, 
-                    new Community("test community", "tc", 456), 
-                    It.IsAny<Group>(), 
-                    GetMockedUser().FirstOrDefault(), 
+                    2015,
+                    1234,
+                    Ac322DocumentSubType.Notice,
+                    new Community("test community", "tc", 456),
+                    It.IsAny<Group>(),
+                    GetMockedUser().FirstOrDefault(),
 
-                    // Make sure the user is the one used in the test 
-                    "test document number base", 
-                    It.IsAny<DocumentOwner>(), 
-                    It.IsAny<DocumentType>(), 
+                    // Make sure the user is the one used in the test
+                    "test document number base",
+                    It.IsAny<DocumentOwner>(),
+                    It.IsAny<DocumentType>(),
                     456 // Id of the document
-                    ), 
+                    ),
                 new Ac322Document(
 
                     // This document should not appear in any of the test!
-                    2015, 
-                    1234, 
-                    Ac322DocumentSubType.Notice, 
-                    new Community("test community", "tc", 456), 
-                    It.IsAny<Group>(), 
-                    GetMockedUser().FirstOrDefault(), 
+                    2015,
+                    1234,
+                    Ac322DocumentSubType.Notice,
+                    new Community("test community", "tc", 456),
+                    It.IsAny<Group>(),
+                    GetMockedUser().FirstOrDefault(),
 
-                    // Make sure the user is the one used in the test 
-                    "test document number base", 
-                    It.IsAny<DocumentOwner>(), 
-                    It.IsAny<DocumentType>(), 
+                    // Make sure the user is the one used in the test
+                    "test document number base",
+                    It.IsAny<DocumentOwner>(),
+                    It.IsAny<DocumentType>(),
                     789 // Id of the document
                     )
             };
@@ -94,7 +94,7 @@ namespace Nato.Cms.App.Web.Tests
             foreach (var document in Ac322Documents)
             {
                 var revision = document.NewRevision(
-                    new Classification("test classification", true), 
+                    new Classification("test classification", true),
                     new Releasability("Test Releasability"));
 
                 if (document.Id == 123)
@@ -147,14 +147,14 @@ namespace Nato.Cms.App.Web.Tests
             unitOfWork.RegisterMockRepository(mockUserRepository.Object);
 
             return new SubmissionsController(
-                It.IsAny<ILogger>(), 
-                unitOfWork.Object, 
-                mockMembershipService.Object, 
+                It.IsAny<ILogger>(),
+                unitOfWork.Object,
+                mockMembershipService.Object,
                 MockObject.Get<IProfileService>());
         }
 
         /// <summary>
-        /// Ensure that the draft revision in the <see cref="GetDocumentsForUser()"/> list for user <see cref="GetMockedUser()"/> is returned 
+        /// Ensure that the draft revision in the <see cref="GetDocumentsForUser()"/> list for user <see cref="GetMockedUser()"/> is returned
         /// </summary>
         [TestMethod]
         public void DraftSubmissions_ReturnsDraftDocumentsForUser_ListContainsCorrectDocument()
@@ -169,7 +169,7 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Ensure that the Approval Pending (under review) revision in the <see cref="GetDocumentsForUser()"/> list for user <see cref="GetMockedUser()"/> is returned 
+        /// Ensure that the Approval Pending (under review) revision in the <see cref="GetDocumentsForUser()"/> list for user <see cref="GetMockedUser()"/> is returned
         /// </summary>
         [TestMethod]
         public void DraftSubmissions_ReturnsDocumentsUnderReview_ListContainsCorrectDocument()

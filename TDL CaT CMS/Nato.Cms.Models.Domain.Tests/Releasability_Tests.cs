@@ -66,9 +66,9 @@ namespace Nato.Cms.Models.Domain.Tests
             var expectedValue = "Releasable to EAPC";
             var untrimmedValues = new[]
             {
-                " Releasable to EAPC", 
-                "Releasable to EAPC ", 
-                " Releasable to EAPC ", 
+                " Releasable to EAPC",
+                "Releasable to EAPC ",
+                " Releasable to EAPC ",
                 "   Releasable to EAPC  "
             };
 

@@ -23,12 +23,12 @@ namespace Nato.Cms.Models.Domain
         /// <param name="year">Year document was generated</param>
         /// <param name="targetSubstructure">Group document is being submitted to</param>
         public ImswmDocument(
-            int year, 
-            Group targetSubstructure, 
-            User originatingUser, 
-            string documentNumberBase, 
-            DocumentOwner originator, 
-            DocumentType type, 
+            int year,
+            Group targetSubstructure,
+            User originatingUser,
+            string documentNumberBase,
+            DocumentOwner originator,
+            DocumentType type,
             int id = default(int))
             : base(year, targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
         {

@@ -17,7 +17,7 @@ namespace Nato.Cms.Data.ModelMapping
             Property(nation => nation.ShortAbbreviation)
                 .IsRequired()
                 .HasColumnAnnotation(
-                    "Index", 
+                    "Index",
                     new IndexAnnotation(new IndexAttribute("unique_ShortAbbreviation") { IsUnique = true }))
                 .HasMaxLength(Nation.SHORT_ABBREVIATION_LENGTH);
         }

@@ -17,13 +17,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
             if (meetingAction.ItemWasAddedAtMeeting(meetingAction.Agenda_Item.Section_Header.Meeting.Id))
             {
                 meetingActionParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                    meetingAction.Description, 
+                    meetingAction.Description,
                     AgendaDocumentStyleInformation.NewAgendaItemStyleId);
             }
             else
             {
                 meetingActionParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                    meetingAction.Description, 
+                    meetingAction.Description,
                     AgendaDocumentStyleInformation.ExistingAgendaItemStyleId);
             }
 

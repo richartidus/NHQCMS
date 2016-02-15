@@ -33,34 +33,34 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         protected override void SyncAdditionalMetadata()
         {
             SyncMetadataProperty(
-                Revision, 
-                revision => revision.DocumentNumberForRevision, 
-                openXml => openXml.DocumentNumber, 
+                Revision,
+                revision => revision.DocumentNumberForRevision,
+                openXml => openXml.DocumentNumber,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
             SetMetadataPropertyIfNull(
-                "Insert document references here...", 
-                OpenXmlWordprocessingMetadataHandler, 
+                "Insert document references here...",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.DocumentReferences);
 
             SetMetadataPropertyIfNull(
-                "Insert signature here...", 
-                OpenXmlWordprocessingMetadataHandler, 
+                "Insert signature here...",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.SignatureBlock);
 
             SetMetadataPropertyIfNull(
-                "Insert document annexes here...", 
-                OpenXmlWordprocessingMetadataHandler, 
+                "Insert document annexes here...",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.DocumentAnnexes);
 
             SetMetadataPropertyIfNull(
-                "Insert document enclosures here...", 
-                OpenXmlWordprocessingMetadataHandler, 
+                "Insert document enclosures here...",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.DocumentEnclosures);
 
             SetMetadataPropertyIfNull(
-                "Insert Copy To here...", 
-                OpenXmlWordprocessingMetadataHandler, 
+                "Insert Copy To here...",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.CopyTo);
 
             SetActionOfficerMetadata();
@@ -73,15 +73,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         {
             var actionOfficer = McmDocument.ActionOfficer;
             var formattedActionOfficerName = string.Format(
-                "{0} {1}. {2}, {3}", 
-                actionOfficer.NatoRankTitle.Name, 
-                actionOfficer.FirstName[0], 
-                actionOfficer.LastName, 
+                "{0} {1}. {2}, {3}",
+                actionOfficer.NatoRankTitle.Name,
+                actionOfficer.FirstName[0],
+                actionOfficer.LastName,
                 actionOfficer.GetParticipatingEntity().Abbreviation);
 
             SetMetadataProperty(
-                formattedActionOfficerName, 
-                OpenXmlWordprocessingMetadataHandler, 
+                formattedActionOfficerName,
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.ActionOfficerName);
         }
     }

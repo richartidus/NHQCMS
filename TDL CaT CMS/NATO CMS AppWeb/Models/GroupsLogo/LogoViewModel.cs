@@ -21,9 +21,9 @@ namespace Nato.Cms.App.Web.Models.GroupsLogo
         /// </summary>
         internal Dictionary<string, string> m_listOfAcceptableFileTypes = new Dictionary<string, string>
         {
-            { "image/gif", ".gif" }, 
-            { "image/jpeg", ".jpg" }, 
-            { "image/pjpeg", ".jpeg" }, 
+            { "image/gif", ".gif" },
+            { "image/jpeg", ".jpg" },
+            { "image/pjpeg", ".jpeg" },
             { "image/png", ".png" }
         };
 

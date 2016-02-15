@@ -41,19 +41,19 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <param name="isActiveReviewer">Depicts whether the currently logged in user is the active reviewer </param>
         /// <returns>View model derived from the domain model</returns>
         public DgwmWorkflowProcessViewModel ToViewModel(
-            DgwmWorkflowProcess domainModel, 
-            bool isEditing, 
+            DgwmWorkflowProcess domainModel,
+            bool isEditing,
             bool isActiveReviewer)
         {
             var converter = new DgwmWorkflowReviewLineConverter(m_unitOfWork);
 
             var viewModel = new DgwmWorkflowProcessViewModel()
             {
-                DocumentId = domainModel.Workflow.Document.Id, 
-                WorkFlowId = domainModel.Workflow.Id, 
-                ReviewLines = converter.ToViewModels(domainModel.Workflow.ReviewerLines, isActiveReviewer).ToList(), 
-                IsEditing = isEditing, 
-                IsActiveReviewer = isActiveReviewer, 
+                DocumentId = domainModel.Workflow.Document.Id,
+                WorkFlowId = domainModel.Workflow.Id,
+                ReviewLines = converter.ToViewModels(domainModel.Workflow.ReviewerLines, isActiveReviewer).ToList(),
+                IsEditing = isEditing,
+                IsActiveReviewer = isActiveReviewer,
                 State = domainModel.Workflow.State
             };
             var currentViewLine = domainModel.GetCurrentViewLine();
@@ -78,7 +78,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <param name="currentViewLine">The current view line within the workflow</param>
         /// <returns>Select list of previous reviewers for a reviewer that rejects the document</returns>
         private SelectList GetReturnReviewersSelectList(
-            IEnumerable<DgwmWorkflowReviewLineViewModel> reviewLines, 
+            IEnumerable<DgwmWorkflowReviewLineViewModel> reviewLines,
             DgwmWorkflowReviewLine currentViewLine)
         {
             var returnReviewers = reviewLines
@@ -89,9 +89,9 @@ namespace Nato.Cms.App.Web.Models.Converters
                     {
                         FullName =
                             string.Format(
-                                "{0}, {1}", 
-                                rl.ReviewerName, 
-                                EnumHelper.GetValueDisplayName<DgwmReviewerType>(rl.ReviewerType)), 
+                                "{0}, {1}",
+                                rl.ReviewerName,
+                                EnumHelper.GetValueDisplayName<DgwmReviewerType>(rl.ReviewerType)),
                         Id = rl.ReviewLineID
                     });
             var selectlist = new SelectList(returnReviewers.OrderBy(u => u.FullName), "Id", "FullName");

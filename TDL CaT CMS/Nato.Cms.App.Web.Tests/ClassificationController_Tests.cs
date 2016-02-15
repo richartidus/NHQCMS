@@ -13,7 +13,7 @@ using Nato.Cms.Models.Domain;
 namespace Nato.Cms.App.Web.Tests
 {
     /// <summary>
-    /// Tests for <see cref="ClassificationController"/> 
+    /// Tests for <see cref="ClassificationController"/>
     /// </summary>
     [TestClass]
     public class ClassificationController_Tests
@@ -28,9 +28,9 @@ namespace Nato.Cms.App.Web.Tests
             mockContext.RegisterMockRepository(new Mock<GenericRepository<Classification>>().Object);
 
             var controller = new ClassificationController(
-                MockObject.Get<ILogger>(), 
-                mockContext.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockContext.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             var view = controller.Index() as ViewResult;
 
@@ -46,9 +46,9 @@ namespace Nato.Cms.App.Web.Tests
             var mockContext = UnitOfWorkMocker.MockUnitOfWork();
             mockContext.RegisterMockRepository(new Mock<GenericRepository<Classification>>().Object);
             var controller = new ClassificationController(
-                MockObject.Get<ILogger>(), 
-                mockContext.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockContext.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             var view = controller.New() as ViewResult;
 
@@ -63,7 +63,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var testViewModels = new[]
             {
-                new ClassificationViewModel() { Name = "EAPC" }, 
+                new ClassificationViewModel() { Name = "EAPC" },
                 new ClassificationViewModel() { Name = "PfP" }
             };
 
@@ -79,9 +79,9 @@ namespace Nato.Cms.App.Web.Tests
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
             mockFacade.RegisterMockRepository(mockContext.Object);
             var controller = new ClassificationController(
-                MockObject.Get<ILogger>(), 
-                mockFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             foreach (var model in testViewModels)
             {
@@ -100,7 +100,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var testViewModels = new[]
             {
-                new ClassificationViewModel() { Id = 1, Name = "EAPC" }, 
+                new ClassificationViewModel() { Id = 1, Name = "EAPC" },
                 new ClassificationViewModel() { Id = 2, Name = "PfP" }
             };
 
@@ -116,9 +116,9 @@ namespace Nato.Cms.App.Web.Tests
                 .Callback<Classification>(passedToMethod => passedObject = passedToMethod);
             mockFacade.RegisterMockRepository(mockContext.Object);
             var controller = new ClassificationController(
-                MockObject.Get<ILogger>(), 
-                mockFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             foreach (var model in testViewModels)
             {

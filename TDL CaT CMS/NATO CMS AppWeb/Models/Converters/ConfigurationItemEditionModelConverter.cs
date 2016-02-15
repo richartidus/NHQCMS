@@ -16,8 +16,8 @@ namespace Nato.Cms.App.Web.Models.Converters
         {
             var viewModel = new ConfigurationItemEditionViewModel()
             {
-                Id = edition.Id, 
-                Name = edition.Name, 
+                Id = edition.Id,
+                Name = edition.Name,
                 ConfigurationItemId = edition.ConfigurationItem.Id
             };
             return viewModel;

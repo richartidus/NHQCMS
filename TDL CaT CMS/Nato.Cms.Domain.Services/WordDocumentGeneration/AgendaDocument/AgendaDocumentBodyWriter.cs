@@ -47,13 +47,13 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 
         /*
          *   Writes AgendaDocument with the following Format:
-         *   
+         *
          *   1. SectionHeader
          *       1.1 AgendaItem
          *  References:
          *          a)
          *          b)
-         *   Actions: 
+         *   Actions:
          *          a)
          *          b)
          *   Action Items:
@@ -91,8 +91,8 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
         /// <param name="agenda"></param>
         ///<param name="wordDocument">Word document to write the ai report to</param>
         public void WriteDocumentBody(
-            Agenda agenda, 
-            IEnumerable<MeetingActionItem> meetingActionItem, 
+            Agenda agenda,
+            IEnumerable<MeetingActionItem> meetingActionItem,
             WordprocessingDocumentFacade wordDocument)
         {
             m_meeting = agenda.Meeting;
@@ -108,7 +108,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 
             m_wordDocument.SetDocumentPageProperties();
             m_wordDocument.SetDocumentPageMargins(
-                Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(2)), 
+                Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(2)),
                 Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(2)));
         }
 
@@ -209,16 +209,16 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
                 {
                     var fileLocationRelativeToDocument =
                         string.Format(
-                            @"../../{0}/{1}", 
-                            MeetingZipDirectoryStructure.ReferenceDirectory, 
+                            @"../../{0}/{1}",
+                            MeetingZipDirectoryStructure.ReferenceDirectory,
                             reference.Revision.File.FullFileName);
 
                     var fileUri = new Uri(
-                        string.Format("{0}#{1}", fileLocationRelativeToDocument, reference.Id), 
+                        string.Format("{0}#{1}", fileLocationRelativeToDocument, reference.Id),
                         UriKind.RelativeOrAbsolute);
                     var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(
-                        fileUri, 
-                        true, 
+                        fileUri,
+                        true,
                         "rs" + reference.Id.ToString());
 
                     paragraph = new Paragraph
@@ -287,17 +287,17 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
                     {
                         var fileLocationRelativeToDocument =
                             string.Format(
-                                @"../../{0}/{1}", 
-                                MeetingZipDirectoryStructure.AgendaDirectory_ActionItemList, 
+                                @"../../{0}/{1}",
+                                MeetingZipDirectoryStructure.AgendaDirectory_ActionItemList,
                                 NumberOrdinal.Ordinal(actionItem.Meeting.Number) + " " + actionItem.Meeting.Group.Name +
                                 " " + "Meeting Action Item Status List.docx");
 
                         var fileUri = new Uri(
-                            string.Format("{0}#{1}", fileLocationRelativeToDocument, actionItem.Id), 
+                            string.Format("{0}#{1}", fileLocationRelativeToDocument, actionItem.Id),
                             UriKind.RelativeOrAbsolute);
                         var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(
-                            fileUri, 
-                            true, 
+                            fileUri,
+                            true,
                             "ai" + actionItem.Id.ToString());
 
                         var hyperlinkText =
@@ -320,7 +320,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 
                         var actionItemLink = new Hyperlink(actionHyperlinkRun)
                         {
-                            Id = hlRelationship.Id, 
+                            Id = hlRelationship.Id,
                         };
 
                         var noteTheStatusOf =
@@ -328,7 +328,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 
                         paragraph = new Paragraph
                             (
-                            noteTheStatusOf, 
+                            noteTheStatusOf,
                             actionItemLink
                             );
 
@@ -370,7 +370,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
                         {
                             var includedNation =
                                 WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                                    "- " + nation.DocumentOwner.Abbreviation, 
+                                    "- " + nation.DocumentOwner.Abbreviation,
                                     AgendaDocumentStyleInformation.IndentedNationStyleId);
                             agendaItemParagraphs.Add(includedNation);
                         }
@@ -387,7 +387,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
                         var deadLine =
                             WordprocessingMLHelper.QuickParagraphCreateWithStyle(
                                 "- " + NumberOrdinal.Ordinal(meetingDeadline.Number) + " " + meetingDeadline.Group.Name +
-                                " Meeting", 
+                                " Meeting",
                                 AgendaDocumentStyleInformation.IndentedNationStyleId);
                         agendaItemParagraphs.Add(deadLine);
                     }

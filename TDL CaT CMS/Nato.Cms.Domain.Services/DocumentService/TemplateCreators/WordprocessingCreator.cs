@@ -18,8 +18,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <param name="sharePointContext">The SharePoint context to use in SharePoint operations.</param>
         /// <param name="sharePointContentTypeId">The Content Type of the document within SharePoint.</param>
         public WordprocessingCreator(
-            ClientContext sharePointContext, 
-            string sharePointContentTypeId, 
+            ClientContext sharePointContext,
+            string sharePointContentTypeId,
             Revision unpublishedRevision)
             : base(sharePointContext, sharePointContentTypeId)
         {

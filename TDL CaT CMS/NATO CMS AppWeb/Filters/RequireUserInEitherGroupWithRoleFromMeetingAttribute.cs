@@ -23,8 +23,8 @@ namespace Nato.Cms.App.Web.Filters
         /// <param name="meetingIdProperty">The name of the property containing the ID of the meeting containing the group.</param>
         /// <param name="role">The role the user needs to access the page.</param>
         public RequireUserInEitherGroupWithRoleFromMeetingAttribute(
-            string meetingIdProperty, 
-            Role firstRole, 
+            string meetingIdProperty,
+            Role firstRole,
             Role secondRole)
         {
             MeetingIdProperty = meetingIdProperty;
@@ -57,8 +57,8 @@ namespace Nato.Cms.App.Web.Filters
             var meetingRepository = kernel.Get<GenericRepository<Meeting>>();
 
             var currentUser = SystemUser.GetCurrentUser(
-                kernel.Get<IMembershipService>(), 
-                kernel.Get<IProfileService>(), 
+                kernel.Get<IMembershipService>(),
+                kernel.Get<IProfileService>(),
                 kernel.Get<UnitOfWork>());
             var meeting = meetingRepository.Get(meetingId);
 
@@ -76,7 +76,7 @@ namespace Nato.Cms.App.Web.Filters
             {
                 var errorAlert = new ErrorAlertView
                 {
-                    Title = "Access Denied", 
+                    Title = "Access Denied",
                     Message = "You do not have the required role in the group."
                 };
 

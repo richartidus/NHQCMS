@@ -24,13 +24,13 @@ namespace Nato.Cms.Models.Domain
         /// <param name="targetSubstructure">Group document is being submitted to</param>
         /// <param name="sequentialNumber">Sequential number of the document</param>
         public ImstamDocument(
-            int sequentialNumber, 
-            int year, 
-            Group targetSubstructure, 
-            User originatingUser, 
-            string documentNumberBase, 
-            DocumentOwner originator, 
-            DocumentType type, 
+            int sequentialNumber,
+            int year,
+            Group targetSubstructure,
+            User originatingUser,
+            string documentNumberBase,
+            DocumentOwner originator,
+            DocumentType type,
             int id = default(int))
             : base(year, targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
         {

@@ -58,7 +58,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
             if (!ReleasabilityIsNone(Revision))
             {
                 ContentTypeInstance.Releasability = string.Format(
-                    RELEASABILITY_FORMAT_STRING, 
+                    RELEASABILITY_FORMAT_STRING,
                     Revision.Releasability.DisplayName);
             }
         }
@@ -76,8 +76,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
         private static bool ReleasabilityIsNone(Revision revision)
         {
             return string.Equals(
-                revision.Releasability.DisplayName, 
-                Releasability.NONE_RELEASABILITY_NAME, 
+                revision.Releasability.DisplayName,
+                Releasability.NONE_RELEASABILITY_NAME,
                 StringComparison.OrdinalIgnoreCase);
         }
 

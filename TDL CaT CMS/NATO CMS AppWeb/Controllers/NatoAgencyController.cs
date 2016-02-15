@@ -31,7 +31,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="controller"></param>
         public NatoAgencyController(
-            GenericRepository<NatoAgency> agencyRepository, 
+            GenericRepository<NatoAgency> agencyRepository,
             GenericRepository<DocumentOwner> documentOwner)
         {
             m_AgencyRepository = agencyRepository;
@@ -63,10 +63,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return new NatoAgencyViewModel()
             {
-                Id = agency.Id, 
-                Name = agency.Name, 
-                SeniorBodyId = agency.SeniorNatoBody.Id, 
-                SeniorBodyName = agency.SeniorNatoBody.Name, 
+                Id = agency.Id,
+                Name = agency.Name,
+                SeniorBodyId = agency.SeniorNatoBody.Id,
+                SeniorBodyName = agency.SeniorNatoBody.Name,
             };
         }
 
@@ -219,8 +219,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var agency = m_AgencyRepository.Get(id);
                 var model = new NatoAgencyViewModel()
                 {
-                    Id = agency.Id, 
-                    Name = agency.Name, 
+                    Id = agency.Id,
+                    Name = agency.Name,
                 };
                 view = View(model);
             }
@@ -239,7 +239,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>

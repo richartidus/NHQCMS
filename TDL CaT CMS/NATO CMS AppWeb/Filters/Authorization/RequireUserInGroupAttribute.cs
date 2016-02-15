@@ -21,8 +21,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         public readonly Role RequiredRole;
 
         public RequireUserInGroupAttribute(
-            string idProperty, 
-            GroupIdSource groupIdSource = GroupIdSource.GroupId, 
+            string idProperty,
+            GroupIdSource groupIdSource = GroupIdSource.GroupId,
             Role requiredRole = Role.None)
         {
             IdProperty = idProperty;

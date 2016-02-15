@@ -105,7 +105,7 @@ namespace Nato.Cms.App.Web.Models
         }
 
         /// <summary>
-        /// Identify any review lines for a user and add them to the return list 
+        /// Identify any review lines for a user and add them to the return list
         /// </summary>
         /// <param name="documentReviewLines">Review lines in a work flow</param>
         private void FindDocumentsCurrentReviewState(ICollection<DgwmWorkflowReviewLine> documentReviewLines)

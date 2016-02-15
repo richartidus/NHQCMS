@@ -42,9 +42,9 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// <param name="logger">Logger to use for writing log messages.</param>
         /// <param name="document">The document the work flow is operating on.</param>
         public BaseDocumentWorkflow(
-            ClientContext sharePointContext, 
-            UnitOfWork unitOfWork, 
-            ILogger logger, 
+            ClientContext sharePointContext,
+            UnitOfWork unitOfWork,
+            ILogger logger,
             Document document)
         {
             m_sharePointContext = sharePointContext;

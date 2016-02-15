@@ -24,9 +24,9 @@ namespace Nato.Cms.App.Web.Controllers
         private VotingPeriod m_VotingPeriod;
 
         public VotingController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -39,9 +39,9 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<DocumentVotingLink>().Get(r => r.Revision.Id == revisionId).FirstOrDefault();
             var viewModel = new EditVotingRevisionViewModel
             {
-                DateTime = documentVotingLink.VotingEnded, 
-                RevisionId = GetRepository<Revision>().Get(revisionId).Id, 
-                GroupId = groupId, 
+                DateTime = documentVotingLink.VotingEnded,
+                RevisionId = GetRepository<Revision>().Get(revisionId).Id,
+                GroupId = groupId,
                 DocumentName = documentVotingLink.Revision.DocumentNumberForRevision
             };
             return View(viewModel);
@@ -90,11 +90,11 @@ namespace Nato.Cms.App.Web.Controllers
             Group group = GetRepository<CapabilityTeam>().Get(groupId);
             VotingPeriodIndexViewModel model = new VotingPeriodIndexViewModel
             {
-                GroupName = group.Name, 
+                GroupName = group.Name,
                 Meeting = GetRepository<Meeting>().Get(group)
                     .Where(m => m.Status == MeetingStatus.Open || m.Status == MeetingStatus.Closed)
                     .OrderByDescending(m => m.Id)
-                    .FirstOrDefault(), 
+                    .FirstOrDefault(),
                 GroupId = group.Id
             };
 
@@ -118,8 +118,8 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<VotingPeriod>().Get(group).OrderByDescending(p => p.Id).ToList();
                 VotingResultsViewModel model = new VotingResultsViewModel
                 {
-                    GroupName = group.Name, 
-                    GroupId = group.Id, 
+                    GroupName = group.Name,
+                    GroupId = group.Id,
                     Periods = periods.Select(ConvertToVotingPeriodViewModel).ToList()
                 };
                 model.Results = new List<VoteResultsViewModel>
@@ -176,8 +176,8 @@ namespace Nato.Cms.App.Web.Controllers
             Group group = GetRepository<CapabilityTeam>().Get(groupId);
             ActiveVotingPeriodViewModel model = new ActiveVotingPeriodViewModel
             {
-                GroupId = groupId, 
-                GroupName = group.Name, 
+                GroupId = groupId,
+                GroupName = group.Name,
                 NationName = m_EnitityUserRepresents.Name
             };
             if (UsersEntityCanVote())
@@ -192,7 +192,7 @@ namespace Nato.Cms.App.Web.Controllers
                         GetDocumentVotingPeriodsRequiringvotes(activePeriod.First());
 
                     model.Documents = documentVotingPeriodsRequiringvotes.ToDictionary(
-                        k => k.Revision.Id, 
+                        k => k.Revision.Id,
                         ConvertToDocumentData);
                     model.VotedMovementIds = model.Documents.Keys.ToDictionary(k => k, v => 0);
                 }
@@ -338,18 +338,18 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// If there are no Change Proposals, then an error is returned to the user stating that there 
+        /// If there are no Change Proposals, then an error is returned to the user stating that there
         /// is nothing to vote on.
-        /// 
-        /// Else If no votes were casted, then an error is returned to the user stating that You must cast 
+        ///
+        /// Else If no votes were casted, then an error is returned to the user stating that You must cast
         /// at least 1 vote to continue.
-        /// 
-        /// If one or more Change Proposals were voted on, then any Change Proposals and related 
+        ///
+        /// If one or more Change Proposals were voted on, then any Change Proposals and related
         /// Documents are removed from the model.
         /// </summary>
         /// <param name="model">Any voted on Change Proposals and documents.</param>
         /// <returns>
-        /// To the <see cref="ConfirmVotes"/> page if successful, 
+        /// To the <see cref="ConfirmVotes"/> page if successful,
         /// otherwise back to the <see cref="ActiveVotingPeriodIndex"/> page with errors.
         /// </returns>
         [HttpPost]
@@ -415,7 +415,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         /// <summary>
         /// If no votes were casted, then the appropriate error is attached to the model state,
-        /// the views model is rebuilt and the view is as such that the user is returned to the 
+        /// the views model is rebuilt and the view is as such that the user is returned to the
         /// page they came from.
         /// </summary>
         /// <param name="model">The model sent from the user containing the Group Id.</param>
@@ -514,7 +514,7 @@ namespace Nato.Cms.App.Web.Controllers
                 periodDocuments.Add(
                     new VotingPeriodDocumentsViewModel
                     {
-                        Documents = documents, 
+                        Documents = documents,
                         VotingPeriod = ConvertToVotingPeriodViewModel(period)
                     });
             }
@@ -528,12 +528,12 @@ namespace Nato.Cms.App.Web.Controllers
             var proposalNumber = dvl.Revision.DocumentNumberForRevision;
             return new RevisionVotingPeriodViewModel()
             {
-                Id = dvl.Revision.Id, 
-                DocumentId = dvl.Revision.Document.Id, 
-                ChangeProposalNumber = proposalNumber, 
-                RevisionNumber = dvl.Revision.RevisionNumber, 
-                VotingStarted = dvl.VotingStarted, 
-                VotingEnded = dvl.VotingEnded, 
+                Id = dvl.Revision.Id,
+                DocumentId = dvl.Revision.Document.Id,
+                ChangeProposalNumber = proposalNumber,
+                RevisionNumber = dvl.Revision.RevisionNumber,
+                VotingStarted = dvl.VotingStarted,
+                VotingEnded = dvl.VotingEnded,
             };
         }
 
@@ -610,13 +610,13 @@ namespace Nato.Cms.App.Web.Controllers
         {
             VotingPeriodViewModel model = new VotingPeriodViewModel
             {
-                StartDate = votePeriod.PeriodStart, 
-                EndDate = votePeriod.PeriodEnd, 
-                Status = votePeriod.Active ? "Active" : "Closed", 
-                Id = votePeriod.Id, 
-                MeetingId = votePeriod.MeetingId, 
-                MeetingNumber = votePeriod.Meeting.Number, 
-                GroupId = votePeriod.Meeting.Group.Id, 
+                StartDate = votePeriod.PeriodStart,
+                EndDate = votePeriod.PeriodEnd,
+                Status = votePeriod.Active ? "Active" : "Closed",
+                Id = votePeriod.Id,
+                MeetingId = votePeriod.MeetingId,
+                MeetingNumber = votePeriod.Meeting.Number,
+                GroupId = votePeriod.Meeting.Group.Id,
                 VotingAssociationEndDate = votePeriod.VotingAssociationDate
             };
 
@@ -655,15 +655,15 @@ namespace Nato.Cms.App.Web.Controllers
 
             VotingDocumentData data = new VotingDocumentData
             {
-                RevisionId = revisionBeingVotedOn.Id, 
-                ChangeProposalId = revisionBeingVotedOn.Document.Id, 
-                Section = currentSection.Name, 
-                Name = revisionBeingVotedOn.DocumentNumberForRevision, 
-                MoveOrder = sectionUserCanVoteFrom.MovementOrder, 
-                SectionVotedTo = sectionVotedTo, 
-                DocumentTitle = revisionBeingVotedOn.Document.Title, 
-                TimeRemaining = documentVotingLink.VotingEnded.Subtract(DateTime.UtcNow), 
-                HasVotedOnBefore = latestVoteByUsersEntityOnDocument != null, 
+                RevisionId = revisionBeingVotedOn.Id,
+                ChangeProposalId = revisionBeingVotedOn.Document.Id,
+                Section = currentSection.Name,
+                Name = revisionBeingVotedOn.DocumentNumberForRevision,
+                MoveOrder = sectionUserCanVoteFrom.MovementOrder,
+                SectionVotedTo = sectionVotedTo,
+                DocumentTitle = revisionBeingVotedOn.Document.Title,
+                TimeRemaining = documentVotingLink.VotingEnded.Subtract(DateTime.UtcNow),
+                HasVotedOnBefore = latestVoteByUsersEntityOnDocument != null,
             };
 
             return data;
@@ -673,9 +673,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return new MovementData
             {
-                Id = move.Id, 
-                Name = move.Name, 
-                AllowVote = move.AllowVote, 
+                Id = move.Id,
+                Name = move.Name,
+                AllowVote = move.AllowVote,
                 MoveOrder = move.MovementOrder
             };
         }
@@ -690,14 +690,14 @@ namespace Nato.Cms.App.Web.Controllers
 
             return new SuggestedVotingItemsViewModel
             {
-                Name = string.IsNullOrEmpty(fileType) ? doc.File.Name : doc.File.Name.Replace(fileType, string.Empty), 
-                DocId = doc.Id, 
+                Name = string.IsNullOrEmpty(fileType) ? doc.File.Name : doc.File.Name.Replace(fileType, string.Empty),
+                DocId = doc.Id,
                 AddToVotes = false
             };
         }
 
         private VoteResultsViewModel ConvertToVoteResultsViewModel(
-            int documentVotingLinkId, 
+            int documentVotingLinkId,
             Dictionary<int, string> nations)
         {
             VoteResultsViewModel result = new VoteResultsViewModel();

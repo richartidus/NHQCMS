@@ -40,7 +40,7 @@ namespace Nato.Cms.Domain.Repositories
         }
 
         /// <summary>
-        /// Returns a repository to work with 
+        /// Returns a repository to work with
         /// </summary>
         /// <typeparam name="TEntity">Entity repository is for</typeparam>
         /// <returns>Repository for use with this entity</returns>

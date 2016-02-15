@@ -48,12 +48,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// Group controller constructor
         /// </summary>
         public GroupController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
-            IProfileService profileService, 
-            IUrlService urlService, 
-            IMailHandler mailHandler, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
+            IProfileService profileService,
+            IUrlService urlService,
+            IMailHandler mailHandler,
             INotificationService notificationService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -128,9 +128,9 @@ namespace Nato.Cms.App.Web.Controllers
                         GetRepository<Group>().Save(group);
 
                         SharePointAdmin.CreateGroupSite(
-                            model.Name, 
+                            model.Name,
                             string.Format(
-                                "Site for the {0} group within the NATO CMS application.", 
+                                "Site for the {0} group within the NATO CMS application.",
                                 group.Name));
 
                         transaction.Commit();
@@ -144,7 +144,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                         // TODO: Add handling of exceptions instead of catching all.
                         ModelState.AddModelError(
-                            string.Empty, 
+                            string.Empty,
                             "An unknown error occurred. If problems persist contact system support. Error reference: "
                             + errorReference);
 
@@ -218,10 +218,10 @@ namespace Nato.Cms.App.Web.Controllers
                         if (model.ExistingName != group.Name)
                         {
                             SharePointAdmin.RenameGroupSite(
-                                model.ExistingName, 
-                                group.Name, 
+                                model.ExistingName,
+                                group.Name,
                                 string.Format(
-                                    "Site for the {0} group within the NATO CMS application.", 
+                                    "Site for the {0} group within the NATO CMS application.",
                                     group.Name));
                         }
 
@@ -238,7 +238,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                         // TODO: Add handling of exceptions instead of catching all. On uncaught exceptions don't show user exception message.
                         ModelState.AddModelError(
-                            string.Empty, 
+                            string.Empty,
                             "An unknown error occurred. If problems persist contact system support. Error reference: "
                             + errorReference);
 
@@ -293,7 +293,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (model.GroupType != GroupType.None && string.IsNullOrEmpty(model.DocumentPrefix))
             {
                 AddErrorToModelState<GroupViewModel>(
-                    m => m.DocumentPrefix, 
+                    m => m.DocumentPrefix,
                     "Only groups with no group type can have no document prefix");
             }
         }
@@ -310,14 +310,14 @@ namespace Nato.Cms.App.Web.Controllers
                 if (model.GroupType == GroupType.CATLevel)
                 {
                     AddErrorToModelState<GroupViewModel, GroupType>(
-                        m => m.GroupType, 
+                        m => m.GroupType,
                         "System does not support conversion to Capability Team");
                 }
 
                 if (currentModelType == GroupType.CATLevel)
                 {
                     AddErrorToModelState<GroupViewModel, GroupType>(
-                        m => m.GroupType, 
+                        m => m.GroupType,
                         "System does not support conversion from Capability Team to another type");
                 }
             }
@@ -332,15 +332,15 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewGroup = new GroupViewModel
             {
-                Id = group.Id, 
-                Name = group.Name, 
-                ParentId = group.Parent != null ? (int?)group.Parent.Id : null, 
-                ParentName = group.Parent != null ? group.Parent.Name : string.Empty, 
-                DocumentPrefix = @group.DocumentPrefix ?? string.Empty, 
-                GroupType = group.GroupType, 
-                ExistingName = group.Name, 
-                SupportStaffName = group.SupportStaff.Name, 
-                SupportStaffId = group.SupportStaff.Id, 
+                Id = group.Id,
+                Name = group.Name,
+                ParentId = group.Parent != null ? (int?)group.Parent.Id : null,
+                ParentName = group.Parent != null ? group.Parent.Name : string.Empty,
+                DocumentPrefix = @group.DocumentPrefix ?? string.Empty,
+                GroupType = group.GroupType,
+                ExistingName = group.Name,
+                SupportStaffName = group.SupportStaff.Name,
+                SupportStaffId = group.SupportStaff.Id,
                 FullName = group.FullName ?? string.Empty
             };
 
@@ -383,7 +383,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 group = new CapabilityTeam(viewModel.Id, viewModel.Name)
                 {
-                    GroupType = viewModel.GroupType, 
+                    GroupType = viewModel.GroupType,
                     DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
                 };
             }
@@ -391,7 +391,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 group = new NhqGroup(viewModel.Id, viewModel.Name)
                 {
-                    GroupType = viewModel.GroupType, 
+                    GroupType = viewModel.GroupType,
                     DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
                 };
             }
@@ -490,7 +490,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var newLink = new HomeGroupLinkModel()
                 {
-                    DisplayText = linkText, 
+                    DisplayText = linkText,
                     RedirectLink = linkUrl
                 };
                 model.QuickLinks.Add(newLink);
@@ -604,15 +604,15 @@ namespace Nato.Cms.App.Web.Controllers
 
             var participantViewModel = new ParticipantsViewModel
             {
-                UserId = user.Id, 
-                Nation = user.Nationality.Name, 
-                Status = user.Status.ToString(), 
-                Name = string.Format("{0} {1} {2}", user.NatoRankTitle.Name, user.FirstName, user.LastName), 
-                GroupPosition = EnumHelper.GetValueDisplayName<Role>(groupPosition), 
-                Email = user.Email, 
-                Phone = user.Phone, 
-                Organisation = user.Organisation, 
-                Position = user.Position, 
+                UserId = user.Id,
+                Nation = user.Nationality.Name,
+                Status = user.Status.ToString(),
+                Name = string.Format("{0} {1} {2}", user.NatoRankTitle.Name, user.FirstName, user.LastName),
+                GroupPosition = EnumHelper.GetValueDisplayName<Role>(groupPosition),
+                Email = user.Email,
+                Phone = user.Phone,
+                Organisation = user.Organisation,
+                Position = user.Position,
                 AccountId = account.Id
             };
 
@@ -636,7 +636,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var user = account.User;
                 viewModel = new RemoveParticipantViewModel()
                 {
-                    AccountId = account.Id, 
+                    AccountId = account.Id,
                     UserDisplayName =
                         string.Format("{0} {1} {2}", user.NatoRankTitle.Name, user.FirstName, user.LastName)
                 };
@@ -644,13 +644,13 @@ namespace Nato.Cms.App.Web.Controllers
             catch (EntityNotFoundException entityNotFoundException)
             {
                 HandleRemoveParticipantExceptionHelper(
-                    entityNotFoundException, 
+                    entityNotFoundException,
                     "Participant not found. They may have already been removed.  Refresh the list and try again.");
             }
             catch (Exception exception)
             {
                 HandleRemoveParticipantExceptionHelper(
-                    exception, 
+                    exception,
                     "Error preparing the remove user from group modal. Please try again");
             }
 
@@ -684,12 +684,12 @@ namespace Nato.Cms.App.Web.Controllers
                     accountRepository.Delete(account.Id);
                     var notificationMessage =
                         string.Format(
-                            "You have been removed from the group: {0}. Please contact the group manager if this has been done in error.", 
+                            "You have been removed from the group: {0}. Please contact the group manager if this has been done in error.",
                             group.Name);
                     m_notificationService.SendNotification(
-                        user, 
-                        group, 
-                        Notification.Categories.Information, 
+                        user,
+                        group,
+                        Notification.Categories.Information,
                         notificationMessage);
                     transaction.Commit();
                     actionResult = Json(new { success = true });
@@ -698,19 +698,19 @@ namespace Nato.Cms.App.Web.Controllers
             catch (SmtpException smtpException)
             {
                 HandleRemoveParticipantExceptionHelper(
-                    smtpException, 
+                    smtpException,
                     "Unable to send email to participant.  If the problem persists contact system support.");
             }
             catch (EntityNotFoundException entityNotFoundException)
             {
                 HandleRemoveParticipantExceptionHelper(
-                    entityNotFoundException, 
+                    entityNotFoundException,
                     "Participant not found. They may already have been removed.  Refresh the page and try again.  If the problem persists please contact system support with the error reference:");
             }
             catch (Exception exception)
             {
                 HandleRemoveParticipantExceptionHelper(
-                    exception, 
+                    exception,
                     "Error when moving participant. Please contact system support with error reference:");
             }
 
@@ -745,8 +745,8 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(
                     group => new JoinGroupListViewModel
                     {
-                        Id = group.Id, 
-                        Name = group.Name, 
+                        Id = group.Id,
+                        Name = group.Name,
                         UserStatusInGroup =
                             GetAccountStatus(
                                 group.Accounts.FirstOrDefault(account => account.User.Equals(currentUser.CmsUser)))
@@ -773,14 +773,14 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     throw new GroupAccountExistsException(
                         string.Format(
-                            "Group {0} already contains an account for the current user.", 
+                            "Group {0} already contains an account for the current user.",
                             group.Name));
                 }
 
                 var viewModel = new RequestAccountViewModel
                 {
-                    GroupId = group.Id, 
-                    GroupName = group.Name, 
+                    GroupId = group.Id,
+                    GroupName = group.Name,
                     UserTypes =
                         WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute))
                 };
@@ -794,8 +794,8 @@ namespace Nato.Cms.App.Web.Controllers
             catch (GroupAccountExistsException)
             {
                 result = GetErrorAlertView(
-                    "Group Account Exists", 
-                    "You already have an account for this group.", 
+                    "Group Account Exists",
+                    "You already have an account for this group.",
                     string.Empty);
             }
 
@@ -827,18 +827,18 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         throw new GroupAccountExistsException(
                             string.Format(
-                                "Group {0} already contains an account for the current user.", 
+                                "Group {0} already contains an account for the current user.",
                                 group.Name));
                     }
 
                     var currentUser = GetCurrentUser();
                     var newAccount = AccountHelper.CreateAndStorePendingAccount(model, currentUser.CmsUser, UnitOfWork);
                     AccountHelper.NotifyApprovalUsers(
-                        newAccount, 
-                        MembershipService, 
-                        ProfileService, 
-                        m_urlService, 
-                        m_mailHandler, 
+                        newAccount,
+                        MembershipService,
+                        ProfileService,
+                        m_urlService,
+                        m_mailHandler,
                         UnitOfWork);
 
                     result = RedirectToAction("JoinList");
@@ -846,15 +846,15 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (EntityNotFoundException)
                 {
                     result = GetErrorAlertView(
-                        "Group Not Found", 
-                        "The requested group could not be found.", 
+                        "Group Not Found",
+                        "The requested group could not be found.",
                         string.Empty);
                 }
                 catch (GroupAccountExistsException)
                 {
                     result = GetErrorAlertView(
-                        "Group Account Exists", 
-                        "You already have an account for this group.", 
+                        "Group Account Exists",
+                        "You already have an account for this group.",
                         string.Empty);
                 }
             }
@@ -901,8 +901,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var error = new ErrorAlertView
             {
-                Title = title, 
-                Message = message, 
+                Title = title,
+                Message = message,
                 Description = description
             };
 

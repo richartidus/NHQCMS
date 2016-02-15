@@ -10,7 +10,7 @@ namespace Nato.Cms.App.Web.Models.Converters
     public class ConfigurationItemModelConverter
     {
         /// <summary>
-        /// Model converter for configuration item edition 
+        /// Model converter for configuration item edition
         /// </summary>
         private ConfigurationItemEditionModelConverter m_configurationItemEditionConverter =
             new ConfigurationItemEditionModelConverter();
@@ -32,11 +32,11 @@ namespace Nato.Cms.App.Web.Models.Converters
         {
             var viewModel = new ConfigurationItemViewModel()
             {
-                Id = domainModel.Id, 
-                Name = domainModel.Name, 
-                Abbreviation = domainModel.Abbreviation, 
-                CustodianId = domainModel.Custodian.Id, 
-                GroupId = domainModel.Group.Id, 
+                Id = domainModel.Id,
+                Name = domainModel.Name,
+                Abbreviation = domainModel.Abbreviation,
+                CustodianId = domainModel.Custodian.Id,
+                GroupId = domainModel.Group.Id,
                 CustodianName = domainModel.Custodian.Name
             };
 

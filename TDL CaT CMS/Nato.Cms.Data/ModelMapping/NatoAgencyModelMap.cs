@@ -19,7 +19,7 @@ namespace Nato.Cms.Data.ModelMapping
                 .IsRequired()
                 .HasMaxLength(NatoWorkingStructureEntity.NAME_MAX_LENGTH)
                 .HasColumnAnnotation(
-                    "Index", 
+                    "Index",
                     new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }));
         }
     }

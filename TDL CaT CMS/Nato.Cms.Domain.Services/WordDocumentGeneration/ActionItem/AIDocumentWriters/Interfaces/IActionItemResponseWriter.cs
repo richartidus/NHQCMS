@@ -15,11 +15,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
         Style NewResponseStyle();
 
         List<Paragraph> WriteParagraph(
-            IEnumerable<XElement> responses, 
-            UnitOfWork unitOfWork, 
-            WordprocessingDocumentFacade wordDocument, 
-            DocumentSharePointConnector sharePoint, 
-            SystemUser currentUser, 
+            IEnumerable<XElement> responses,
+            UnitOfWork unitOfWork,
+            WordprocessingDocumentFacade wordDocument,
+            DocumentSharePointConnector sharePoint,
+            SystemUser currentUser,
             bool withLinks = false);
     }
 }

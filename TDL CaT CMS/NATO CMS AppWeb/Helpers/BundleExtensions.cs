@@ -11,7 +11,7 @@ namespace Nato.Cms.App.Web.Helpers
     {
         /// <summary>
         /// Applies the CssRewriteUrlTransform to every path in the array.
-        /// </summary>      
+        /// </summary>
         public static Bundle IncludeWithCssRewriteUrlTransform(this Bundle bundle, params string[] virtualPaths)
         {
             // Ensure we add CssRewriteUrlTransform to turn relative paths (to images, etc.) in the CSS files into absolute paths.

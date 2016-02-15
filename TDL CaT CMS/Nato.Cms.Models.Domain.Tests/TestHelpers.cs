@@ -20,15 +20,15 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <param name="values">Series of values to test</param>
         /// <example>
         /// Invocation example:
-        /// 
+        ///
         /// var person = new Person();
         /// var validValues = string[]{"Robert","Gareth","Simon"};
         /// AssignValidValuesToProperty_TestHelper(person,validValues,x=>x.FirstName);
-        /// 
+        ///
         /// </example>
         public static void AssignValidValuesToProperty_TestHelper<TPropertyHolder>(
-            TPropertyHolder propertyHolder, 
-            IEnumerable<string> values, 
+            TPropertyHolder propertyHolder,
+            IEnumerable<string> values,
             Expression<Func<TPropertyHolder, string>> property)
         {
             foreach (var value in values)
@@ -50,15 +50,15 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <param name="property">Property as expression</param>
         /// <example>
         /// Invocation example:
-        /// 
+        ///
         /// var person = new Person();
         /// var invalidValues = string[]{"!Robert","1Gareth","_Simon"};
         /// AssignInvalidValuesToProperty_TestHelper<Person,ArgumentException>person,invalidValues,x=>x.FirstName);
-        /// 
+        ///
         /// </example>
         public static void AssignInvalidValuesToProperty_TestHelper<TPropertyHolder, TException, TValues>(
-            TPropertyHolder propertyHolder, 
-            IEnumerable<TValues> values, 
+            TPropertyHolder propertyHolder,
+            IEnumerable<TValues> values,
             Expression<Func<TPropertyHolder, TValues>> property) where TException : Exception
         {
             foreach (var value in values)
@@ -75,7 +75,7 @@ namespace Nato.Cms.Models.Domain.Tests
                     // The exception to check for is inner exception of exception thrown by reflection
                     if (exception.InnerException.GetType() != typeof(TException))
                     {
-                        // Not correct exception throw 
+                        // Not correct exception throw
                         throw;
                     }
 
@@ -85,13 +85,13 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Helper class that attempts to set the 
+        /// Helper class that attempts to set the
         /// </summary>
         /// <typeparam name="TPropertyHolder"></typeparam>
         /// <param name="propertyHolder"></param>
         /// <param name="property"></param>
         public static void AssignNullValueFails_TestHelper<TPropertyHolder, TProperty>(
-            TPropertyHolder propertyHolder, 
+            TPropertyHolder propertyHolder,
             Expression<Func<TPropertyHolder, TProperty>> property)
         {
             try
@@ -106,7 +106,7 @@ namespace Nato.Cms.Models.Domain.Tests
                 // The exception to check for is inner exception of exception thrown by reflection
                 if (exception.InnerException.GetType() != typeof(ArgumentNullException))
                 {
-                    // Not correct exception throw 
+                    // Not correct exception throw
                     throw;
                 }
 

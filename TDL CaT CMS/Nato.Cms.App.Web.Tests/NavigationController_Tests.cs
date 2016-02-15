@@ -31,9 +31,9 @@ namespace Nato.Cms.App.Web.Tests
             var mockMembershipService = new Mock<IMembershipService>();
             var mockProfileService = new Mock<IProfileService>();
             var controller = new NavigationController(
-                MockObject.Get<ILogger>(), 
-                UnitOfWorkMocker.MockUnitOfWork().Object, 
-                mockMembershipService.Object, 
+                MockObject.Get<ILogger>(),
+                UnitOfWorkMocker.MockUnitOfWork().Object,
+                mockMembershipService.Object,
                 mockProfileService.Object);
 
             var result = controller.SideBar() as PartialViewResult;
@@ -52,9 +52,9 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockFacade = SetUpRepositoryFacadeForNtdlipActiveTest();
             var controller = new NavigationController(
-                MockObject.Get<ILogger>(), 
-                mockFacade, 
-                mockMembership, 
+                MockObject.Get<ILogger>(),
+                mockFacade,
+                mockMembership,
                 mockProfile);
             controller.TempData.Add("SideBar_GroupId", 3);
             var result = controller.SideBar();
@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             CapabilityTeam sampleGroup = new CapabilityTeam(3, "TDL CaT")
             {
-                DocumentPrefix = "TDL", 
+                DocumentPrefix = "TDL",
                 GroupType = GroupType.CATLevel
             };
             var groupRepo = new Mock<GenericRepository<Group>>();
@@ -82,11 +82,11 @@ namespace Nato.Cms.App.Web.Tests
 
             Account account = new Account
             {
-                Group = sampleGroup, 
-                Role = Role.GroupManager, 
-                User = UnitOfWorkMocker.MockUserSetup().Object.Get(1), 
-                Approved = true, 
-                Activated = true, 
+                Group = sampleGroup,
+                Role = Role.GroupManager,
+                User = UnitOfWorkMocker.MockUserSetup().Object.Get(1),
+                Approved = true,
+                Activated = true,
                 Status = Account.AccountStatus.Activated
             };
             var accRepo =

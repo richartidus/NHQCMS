@@ -21,9 +21,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class ReleasabilityController : StandardMvcControllerBase<ReleasabilityViewModel, Releasability>
     {
         public ReleasabilityController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -39,7 +39,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(
                     releasability => new ReleasabilityViewModel
                     {
-                        Id = releasability.Id, 
+                        Id = releasability.Id,
                         Name = releasability.Name
                     })
                 .OrderBy(releasability => releasability.Name);
@@ -56,7 +56,7 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = new ReleasabilityViewModel();
 
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(), 
+                GetRepository<Community>(),
                 GetRepository<Nation>());
             viewModel.Members = releasabilityMembersHelper.PopulateCommunityNations(viewModel.Members);
 
@@ -184,15 +184,15 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var releasability = new Releasability(viewModel.Name, viewModel.Id)
             {
-                Communities = new List<Community>(), 
+                Communities = new List<Community>(),
                 Nations = new List<Nation>()
             };
 
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(), 
+                GetRepository<Community>(),
                 GetRepository<Nation>());
             releasabilityMembersHelper.AddCheckedCommunitiesToReleasability(
-                releasability, 
+                releasability,
                 viewModel.Members.CommunitiesList);
             releasabilityMembersHelper.AddCheckedNationsToReleasability(releasability, viewModel.Members.NationsList);
 
@@ -207,13 +207,13 @@ namespace Nato.Cms.App.Web.Controllers
         protected override ReleasabilityViewModel ConvertToViewModel(Releasability entity)
         {
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(), 
+                GetRepository<Community>(),
                 GetRepository<Nation>());
 
             var model = new ReleasabilityViewModel
             {
-                Id = entity.Id, 
-                Name = entity.Name, 
+                Id = entity.Id,
+                Name = entity.Name,
                 Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel())
             };
 

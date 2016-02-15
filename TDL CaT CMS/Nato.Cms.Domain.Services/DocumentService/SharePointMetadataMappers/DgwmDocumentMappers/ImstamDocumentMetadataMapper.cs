@@ -24,10 +24,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
 
             ContentTypeInstance.DocumentNumber = imstamDocument.DocumentNumber;
             ContentTypeInstance.ActionOfficerName = string.Format(
-                "{0} {1}. {2}, {3}", 
-                imstamDocument.ActionOfficer.NatoRankTitle.Name, 
-                imstamDocument.ActionOfficer.FirstName[0], 
-                imstamDocument.ActionOfficer.LastName, 
+                "{0} {1}. {2}, {3}",
+                imstamDocument.ActionOfficer.NatoRankTitle.Name,
+                imstamDocument.ActionOfficer.FirstName[0],
+                imstamDocument.ActionOfficer.LastName,
                 imstamDocument.ActionOfficer.GetParticipatingEntity().Abbreviation);
             ContentTypeInstance.Addressee = imstamDocument.Addressee;
             ContentTypeInstance.DocumentReferences = "Insert references here...";

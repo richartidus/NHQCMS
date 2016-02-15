@@ -17,12 +17,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
         /// </summary>
         /// <returns></returns>
         public static AiStatusListWordDocument GenerateStandardWordDocument(
-            XDocument actionItemReportXml, 
-            Group group, 
-            string releasability, 
-            DocumentSharePointConnector sharePoint, 
-            SystemUser currentUser, 
-            UnitOfWork unitOfWork = default(UnitOfWork), 
+            XDocument actionItemReportXml,
+            Group group,
+            string releasability,
+            DocumentSharePointConnector sharePoint,
+            SystemUser currentUser,
+            UnitOfWork unitOfWork = default(UnitOfWork),
             bool withLinks = false)
         {
             string reportName = DetermineWordFileName(actionItemReportXml, group);
@@ -30,17 +30,17 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
             IActionItemReferenceWriter refWriter = new StandardActionItemReferenceWriter();
             IActionItemResponseWriter resWriter = new StandardActionItemResponseWriter(actionItemReportXml);
             ActionItemDocumentBodyWriter bodyWriter = new ActionItemDocumentBodyWriter(
-                refWriter, 
-                resWriter, 
-                unitOfWork, 
-                sharePoint, 
-                currentUser, 
+                refWriter,
+                resWriter,
+                unitOfWork,
+                sharePoint,
+                currentUser,
                 withLinks);
             AiStatusListWordDocument aiReport = new AiStatusListWordDocument(
-                reportName, 
-                releasability, 
-                actionItemReportXml, 
-                wordDocument, 
+                reportName,
+                releasability,
+                actionItemReportXml,
+                wordDocument,
                 bodyWriter);
             aiReport.WriteActionItemReport();
             return aiReport;

@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 
             returnValue.Add(
                 CreateParagraph(
-                    reportReference.IsDeleted, 
+                    reportReference.IsDeleted,
                     reportReference.ItemWasAddedAtMeeting(
                         reportReference.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id)));
 
@@ -54,7 +54,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                 returnValue.Add(
                     WordprocessingMLHelper.QuickParagraphCreate(
                         string.Format(
-                            "The {0}:", 
+                            "The {0}:",
                             reportReference.ReportAgendaItem.Report_Section_Header.Report.Meeting.Group.Name)));
 
                 foreach (var paragraph in freeTextParagraphs)
@@ -81,15 +81,15 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             var returnValue = default(Paragraph);
 
             var fileLocationRelativeToDocument = string.Format(
-                @"../../{0}/{1}", 
-                MeetingZipDirectoryStructure.ReferenceDirectory, 
+                @"../../{0}/{1}",
+                MeetingZipDirectoryStructure.ReferenceDirectory,
                 m_reportReference.Revision.File.FullFileName);
             var fileUri = new Uri(
-                string.Format("{0}#{1}", fileLocationRelativeToDocument, m_reportReference.Id), 
+                string.Format("{0}#{1}", fileLocationRelativeToDocument, m_reportReference.Id),
                 UriKind.RelativeOrAbsolute);
             var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(
-                fileUri, 
-                true, 
+                fileUri,
+                true,
                 "rs" + m_reportReference.Id.ToString());
 
             var text = new Text(m_reportReference.Revision.DocumentNumberForRevision);

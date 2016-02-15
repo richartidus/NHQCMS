@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.Filters
         /// <param name="filterContext">The context the authorization is running within.</param>
         /// <param name="formsAuthenticationService">The FormsAuthenticationService to use when working with FormsAuthentication.</param>
         public void OnAuthorization(
-            AuthorizationContext filterContext, 
+            AuthorizationContext filterContext,
             IFormsAuthenticationService formsAuthenticationService)
         {
             m_logger.Trace("Entering OnAuthorization.");

@@ -8,7 +8,7 @@ namespace Nato.Cms.Models.Domain
     /// Model for the References in the Meeting Management Module.
     /// </summary>
     public class AgendaReferences
-        : BoldItem, 
+        : BoldItem,
             IAgendaModel
     {
         /// <summary>

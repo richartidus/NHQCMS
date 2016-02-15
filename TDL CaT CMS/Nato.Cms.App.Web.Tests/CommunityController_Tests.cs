@@ -12,7 +12,7 @@ using Nato.Cms.Models.Domain;
 namespace Nato.Cms.App.Web.Tests
 {
     /// <summary>
-    /// Tests for <see cref="CommunityController"/> 
+    /// Tests for <see cref="CommunityController"/>
     /// </summary>
     [TestClass]
     public class CommunityController_Tests
@@ -26,9 +26,9 @@ namespace Nato.Cms.App.Web.Tests
             var mockContext = UnitOfWorkMocker.MockUnitOfWork();
 
             var controller = new CommunityController(
-                MockObject.Get<ILogger>(), 
-                mockContext.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockContext.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             var view = controller.Index() as ViewResult;
 
@@ -45,9 +45,9 @@ namespace Nato.Cms.App.Web.Tests
             var mockContext = UnitOfWorkMocker.MockUnitOfWork();
 
             var controller = new CommunityController(
-                MockObject.Get<ILogger>(), 
-                mockContext.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockContext.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             var view = controller.New() as ViewResult;
 
@@ -63,7 +63,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var testViewModels = new[]
             {
-                new CommunityViewModel { Name = "European Atlantic Partnership Council", Abbreviation = "EAPC" }, 
+                new CommunityViewModel { Name = "European Atlantic Partnership Council", Abbreviation = "EAPC" },
                 new CommunityViewModel { Name = "Partnership for Peace", Abbreviation = "PfP" }
             };
 
@@ -81,9 +81,9 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.RegisterMockRepository(mockContext.Object);
 
             var controller = new CommunityController(
-                MockObject.Get<ILogger>(), 
-                mockFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             foreach (var model in testViewModels)
             {
@@ -102,7 +102,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var testViewModels = new[]
             {
-                new CommunityViewModel { Name = "European Atlantic Partnership Council", Abbreviation = "EAPC" }, 
+                new CommunityViewModel { Name = "European Atlantic Partnership Council", Abbreviation = "EAPC" },
                 new CommunityViewModel { Name = "Partnership for Peace", Abbreviation = "PfP" }
             };
 
@@ -118,9 +118,9 @@ namespace Nato.Cms.App.Web.Tests
                 .Callback<Community>(passedToMethod => passedObject = passedToMethod);
             mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
             var controller = new CommunityController(
-                MockObject.Get<ILogger>(), 
-                mockUnitOfWork.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockUnitOfWork.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             foreach (var model in testViewModels)
             {

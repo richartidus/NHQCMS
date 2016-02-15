@@ -20,7 +20,7 @@ using Group = Nato.Cms.Models.Domain.Group;
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
-    /// Base class from which other MVC controllers in the application can inherit from 
+    /// Base class from which other MVC controllers in the application can inherit from
     /// </summary>
     public abstract class CmsController : Controller
     {
@@ -45,7 +45,7 @@ namespace Nato.Cms.App.Web.Controllers
         protected readonly IProfileService ProfileService;
 
         /// <summary>
-        /// Primary repository the controller uses 
+        /// Primary repository the controller uses
         /// </summary>
         protected readonly UnitOfWork UnitOfWork;
 
@@ -57,9 +57,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
         /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
         protected CmsController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
         {
             Logger = logger;
@@ -67,7 +67,7 @@ namespace Nato.Cms.App.Web.Controllers
             MembershipService = membershipService;
             ProfileService = profileService;
             PermissionChecker = new PermissionChecker(
-                GetRepository<GlobalPermission>(), 
+                GetRepository<GlobalPermission>(),
                 GetRepository<AccountPermission>());
         }
 
@@ -118,7 +118,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var errorId = Logger.LogUnhandledException(exception);
             ModelState.AddModelError(
-                string.Empty, 
+                string.Empty,
                 "An unknown error occurred. If problems persist contact system support. Error reference: " + errorId);
         }
 

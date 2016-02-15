@@ -12,7 +12,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum Categories
         {
-            Action = 0, 
+            Action = 0,
 
             Information = 1
         }

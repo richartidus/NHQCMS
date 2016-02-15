@@ -23,9 +23,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="mailHandler">Handler to use to send email.</param>
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
         public AccessRequestNhqc3sWorkflow(
-            UnitOfWork unitOfWork, 
-            IUrlService urlService, 
-            IMailHandler mailHandler, 
+            UnitOfWork unitOfWork,
+            IUrlService urlService,
+            IMailHandler mailHandler,
             Account account = null)
             : base(unitOfWork, urlService, mailHandler, account)
         {
@@ -68,15 +68,15 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 var notificationService = new NotificationService(UnitOfWork, MailHandler, UrlService);
                 notificationService.SendNotification(
-                    user, 
-                    Account.Group, 
-                    Notification.Categories.Action, 
+                    user,
+                    Account.Group,
+                    Notification.Categories.Action,
                     string.Format(
-                        "A new access request to the support staff group {0} has been submitted by {1} {2}.", 
-                        Account.Group.SupportStaff.Name, 
-                        User.FirstName, 
-                        User.LastName), 
-                    "User", 
+                        "A new access request to the support staff group {0} has been submitted by {1} {2}.",
+                        Account.Group.SupportStaff.Name,
+                        User.FirstName,
+                        User.LastName),
+                    "User",
                     "Pending");
             }
         }
@@ -208,11 +208,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 var account = new Account
                 {
-                    User = User, 
-                    Group = group, 
-                    Role = Role.GroupManager, 
-                    Status = Account.AccountStatus.AwaitingSupportStaffActivation, 
-                    RecieveEmailNotifications = true, 
+                    User = User,
+                    Group = group,
+                    Role = Role.GroupManager,
+                    Status = Account.AccountStatus.AwaitingSupportStaffActivation,
+                    RecieveEmailNotifications = true,
                     Approved = true
                 };
                 supportStaffGroupAccounts.Add(account);

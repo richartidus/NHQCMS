@@ -7,7 +7,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
     /// Base implementation of the <see cref="IDocumentWriter"/> interface that other classes can inherit without reimplementing the basics
     /// </summary>
     public abstract class DocumentWriterBase
-        : IDocumentWriter, 
+        : IDocumentWriter,
             IDisposable
     {
         private bool m_Disposed = false;
@@ -21,7 +21,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         }
 
         /// <summary>
-        /// The underlying word document that the writer will write to 
+        /// The underlying word document that the writer will write to
         /// </summary>
         protected WordprocessingDocumentFacade WordDocumentFacade
         {

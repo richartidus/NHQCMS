@@ -49,9 +49,9 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="logger">The Logger, used to log messages </param>
         /// <returns></returns>
         public bool DocumentIsCheckedOutToUser(
-            IMembershipService membershipService, 
-            IProfileService profileService, 
-            ILogger logger, 
+            IMembershipService membershipService,
+            IProfileService profileService,
+            ILogger logger,
             User user)
         {
             var returnValue = false;
@@ -66,10 +66,10 @@ namespace Nato.Cms.App.Web.Helpers
                     m_sharePointContext.Load(checkedOutUser);
                     m_sharePointContext.ExecuteQuery();
                     var userCheckedOutTo = SystemUser.GetUserBySharePointUser(
-                        checkedOutUser, 
-                        membershipService, 
-                        profileService, 
-                        m_unitOfWork, 
+                        checkedOutUser,
+                        membershipService,
+                        profileService,
+                        m_unitOfWork,
                         logger);
                     returnValue = userCheckedOutTo != null && userCheckedOutTo.CmsUser.Id == user.Id;
                 }

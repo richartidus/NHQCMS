@@ -25,7 +25,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
         private XDocument m_movementRecordXmlReport = default(XDocument);
 
         public MovementRecordDocumentBodyWriter(
-            IMovementRecordSubmissionWriter submissionWriter, 
+            IMovementRecordSubmissionWriter submissionWriter,
             IMovementRecordDLCPWriter dlcpWriter)
         {
             m_submissionWriter = submissionWriter;
@@ -33,9 +33,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
         }
 
         public void WriteDocumentBody(
-            XDocument movementRecordXml, 
-            WordprocessingDocumentFacade wordDocument, 
-            UnitOfWork unitOfWork, 
+            XDocument movementRecordXml,
+            WordprocessingDocumentFacade wordDocument,
+            UnitOfWork unitOfWork,
             bool withLinks)
         {
             m_movementRecordXmlReport = movementRecordXml;
@@ -54,7 +54,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 
             m_Document.SetDocumentPageProperties(orientation: PageOrientationValues.Landscape);
             m_Document.SetDocumentPageMargins(
-                Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)), 
+                Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)),
                 Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)));
             var documentRoot = movementRecordXml.Root;
 
@@ -64,12 +64,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             documentTable.Append(tableProps);
 
             TableGrid tableGrid = new TableGrid(
-                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(6) }, 
-                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635) }, 
-                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.2225) }, 
-                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(10) }, 
-                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635) }, 
-                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(8.5) }, 
+                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(6) },
+                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635) },
+                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.2225) },
+                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(10) },
+                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635) },
+                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(8.5) },
                 new GridColumn());
             documentTable.Append(tableGrid);
 
@@ -88,42 +88,42 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             TableRow slHeading = new TableRow();
             m_Document.AppendStyle(
                 new Style(
-                    new ParagraphProperties() { SpacingBetweenLines = new SpacingBetweenLines() { Before = "200" } }, 
+                    new ParagraphProperties() { SpacingBetweenLines = new SpacingBetweenLines() { Before = "200" } },
                     new RunProperties()
                     {
-                        Color = new Color() { Val = "FFFFFF" }, 
-                        Bold = new Bold() { Val = true }, 
+                        Color = new Color() { Val = "FFFFFF" },
+                        Bold = new Bold() { Val = true },
                         FontSize = new FontSize() { Val = "24" }
                     }) {
-                          StyleId = "slheading" 
+                          StyleId = "slheading"
                        });
             m_Document.AppendStyle(
                 new Style(
                     new RunProperties()
                     {
-                        Color = new Color() { Val = "00FF00" }, 
-                        Bold = new Bold() { Val = true }, 
+                        Color = new Color() { Val = "00FF00" },
+                        Bold = new Bold() { Val = true },
                         Italic = new Italic() { Val = true }
-                    }, 
+                    },
                     new ParagraphProperties()
                     {
                         Justification = new Justification() { Val = JustificationValues.Center }
                     }) {
-                          StyleId = "green" 
+                          StyleId = "green"
                        });
             m_Document.AppendStyle(
                 new Style(
                     new RunProperties()
                     {
-                        Color = new Color() { Val = "FF0000" }, 
-                        Bold = new Bold() { Val = true }, 
+                        Color = new Color() { Val = "FF0000" },
+                        Bold = new Bold() { Val = true },
                         Italic = new Italic() { Val = true }
-                    }, 
+                    },
                     new ParagraphProperties()
                     {
                         Justification = new Justification() { Val = JustificationValues.Center }
                     }) {
-                          StyleId = "red" 
+                          StyleId = "red"
                        });
             TableCell slHeadingCell =
                 new TableCell(
@@ -132,8 +132,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     TableCellProperties =
                         new TableCellProperties()
                         {
-                            Shading = new Shading() { Fill = "CCCCCC" }, 
-                            GridSpan = new GridSpan() { Val = 9 }, 
+                            Shading = new Shading() { Fill = "CCCCCC" },
+                            GridSpan = new GridSpan() { Val = 9 },
                             TableCellVerticalAlignment =
                                 new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }
                         }
@@ -143,7 +143,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 
             m_Document.AppendStyle(
                 new Style(
-                    new ParagraphProperties() { SpacingBetweenLines = new SpacingBetweenLines() { Before = "200" } }, 
+                    new ParagraphProperties() { SpacingBetweenLines = new SpacingBetweenLines() { Before = "200" } },
                     new RunProperties() { Bold = new Bold() { Val = true }, FontSize = new FontSize() { Val = "24" } })
                 {
                     StyleId = "cititle"
@@ -154,7 +154,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     {
                         Justification = new Justification() { Val = JustificationValues.Center }
                     }) {
-                          StyleId = "center" 
+                          StyleId = "center"
                        });
 
             foreach (var singleDocument in singleDocuments)
@@ -164,7 +164,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                 TableCell ciDetailCell =
                     new TableCell(
                         WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                            singleDocument.Element("DocumentStandardName").Value, 
+                            singleDocument.Element("DocumentStandardName").Value,
                             "cititle"))
                     {
                         TableCellProperties =
@@ -195,13 +195,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                             movementRecordParagraphWriter.ChangeProposal(changeProposalRevision)
                                 .WithLinks(withLinks)
                                 .WordDocument(wordDocument)
-                                .GetParagraph(), 
+                                .GetParagraph(),
                             new TableCellProperties()
                             {
                                 TableCellWidth =
                                     new TableCellWidth()
                                     {
-                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(6), 
+                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(6),
                                         Type = TableWidthUnitValues.Dxa
                                     }
                             }
@@ -211,17 +211,17 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     cellsToAdd.Enqueue(
                         new TableCell(
                             WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                                changeProposal.Element("SectionAtLastMeeting").Value, 
-                                "center"), 
+                                changeProposal.Element("SectionAtLastMeeting").Value,
+                                "center"),
                             new TableCellProperties()
                             {
-                                Shading = new Shading() { Fill = "CCCCCC" }, 
+                                Shading = new Shading() { Fill = "CCCCCC" },
                                 TableCellWidth =
                                     new TableCellWidth()
                                     {
-                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635), 
+                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635),
                                         Type = TableWidthUnitValues.Dxa
-                                    }, 
+                                    },
                                 TableCellVerticalAlignment =
                                     new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }
                             }));
@@ -229,12 +229,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     // Last Action
                     cellsToAdd.Enqueue(
                         new TableCell(
-                            WordprocessingMLHelper.QuickParagraphCreate(changeProposal.Element("LastAction").Value), 
+                            WordprocessingMLHelper.QuickParagraphCreate(changeProposal.Element("LastAction").Value),
                             new TableCellProperties()
                             {
                                 TableCellWidth = new TableCellWidth()
                                 {
-                                    Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.2225), 
+                                    Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.2225),
                                     Type = TableWidthUnitValues.Dxa
                                 }
                             }
@@ -244,12 +244,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     cellsToAdd.Enqueue(
                         new TableCell(
                             WordprocessingMLHelper.QuickParagraphCreate(
-                                changeProposal.Element("ChangeProposalTitle").Value), 
+                                changeProposal.Element("ChangeProposalTitle").Value),
                             new TableCellProperties()
                             {
                                 TableCellWidth = new TableCellWidth()
                                 {
-                                    Width = WordprocessingMLHelper.CentimetreToTwipAsString(10), 
+                                    Width = WordprocessingMLHelper.CentimetreToTwipAsString(10),
                                     Type = TableWidthUnitValues.Dxa
                                 }
                             }
@@ -259,22 +259,22 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     cellsToAdd.Enqueue(
                         new TableCell(
                             WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                                changeProposal.Element("OnlineVotingStatus").Value, 
-                                changeProposal.Element("OnlineVotingStatus").Value == "F" ? "green" : "red"), 
+                                changeProposal.Element("OnlineVotingStatus").Value,
+                                changeProposal.Element("OnlineVotingStatus").Value == "F" ? "green" : "red"),
                             new TableCellProperties()
                             {
-                                Shading = new Shading() { Fill = "CCCCCC" }, 
+                                Shading = new Shading() { Fill = "CCCCCC" },
                                 TableCellVerticalAlignment =
-                                    new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }, 
+                                    new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center },
                                 TableCellWidth =
                                     new TableCellWidth()
                                     {
-                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635), 
+                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635),
                                         Type = TableWidthUnitValues.Dxa
                                     }
                             }));
 
-                    // Comment sheets               
+                    // Comment sheets
                     var commentSheets = changeProposal.Elements("CommentSheet")
                         .OrderBy(csElement => csElement.Element("MeetingSubmitted").Attribute("MeetingId").Value)
                         .ThenBy(csElement => csElement.Element("Originator").Value);
@@ -308,7 +308,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                             TableCellWidth =
                                 new TableCellWidth()
                                 {
-                                    Width = WordprocessingMLHelper.CentimetreToTwipAsString(8.3), 
+                                    Width = WordprocessingMLHelper.CentimetreToTwipAsString(8.3),
                                     Type = TableWidthUnitValues.Dxa
                                 }
                         }
@@ -319,16 +319,16 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     cellsToAdd.Enqueue(
                         new TableCell(
                             WordprocessingMLHelper.QuickParagraphCreate(
-                                changeProposal.Element("LastMovementInMeetingPeriod").Value), 
+                                changeProposal.Element("LastMovementInMeetingPeriod").Value),
                             new TableCellProperties()
                             {
-                                Shading = new Shading() { Fill = "CCCCCC" }, 
+                                Shading = new Shading() { Fill = "CCCCCC" },
                                 TableCellVerticalAlignment =
-                                    new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }, 
+                                    new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center },
                                 TableCellWidth =
                                     new TableCellWidth()
                                     {
-                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635), 
+                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635),
                                         Type = TableWidthUnitValues.Dxa
                                     }
                             }));
@@ -358,7 +358,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     TableCellProperties =
                         new TableCellProperties()
                         {
-                            Shading = new Shading() { Fill = "CCCCCC" }, 
+                            Shading = new Shading() { Fill = "CCCCCC" },
                             GridSpan = new GridSpan() { Val = 9 }
                         }
                 };
@@ -372,7 +372,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                 TableCell mlGroupCell =
                     new TableCell(
                         WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                            "ML" + multiDocument.Element("MultiLinkNumber").Value, 
+                            "ML" + multiDocument.Element("MultiLinkNumber").Value,
                             "cititle"))
                     {
                         TableCellProperties =
@@ -399,13 +399,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                             movementRecordParagraphWriter.ChangeProposal(changeProposalRevision)
                                 .WithLinks(withLinks)
                                 .WordDocument(wordDocument)
-                                .GetParagraph(), 
+                                .GetParagraph(),
                             new TableCellProperties()
                             {
                                 TableCellWidth =
                                     new TableCellWidth()
                                     {
-                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(5.5), 
+                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(5.5),
                                         Type = TableWidthUnitValues.Dxa
                                     }
                             }
@@ -415,16 +415,16 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     cellsToAdd.Enqueue(
                         new TableCell(
                             WordprocessingMLHelper.QuickParagraphCreate(
-                                changeProposal.Element("SectionAtLastMeeting").Value), 
+                                changeProposal.Element("SectionAtLastMeeting").Value),
                             new TableCellProperties()
                             {
-                                Shading = new Shading() { Fill = "CCCCCC" }, 
+                                Shading = new Shading() { Fill = "CCCCCC" },
                                 TableCellVerticalAlignment =
-                                    new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }, 
+                                    new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center },
                                 TableCellWidth =
                                     new TableCellWidth()
                                     {
-                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635), 
+                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635),
                                         Type = TableWidthUnitValues.Dxa
                                     }
                             }));
@@ -432,13 +432,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     // Last Action
                     cellsToAdd.Enqueue(
                         new TableCell(
-                            WordprocessingMLHelper.QuickParagraphCreate(changeProposal.Element("LastAction").Value), 
+                            WordprocessingMLHelper.QuickParagraphCreate(changeProposal.Element("LastAction").Value),
                             new TableCellProperties()
                             {
                                 TableCellWidth =
                                     new TableCellWidth()
                                     {
-                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.2225), 
+                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.2225),
                                         Type = TableWidthUnitValues.Dxa
                                     }
                             }
@@ -450,15 +450,15 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                         cellsToAdd.Enqueue(
                             new TableCell(
                                 WordprocessingMLHelper.QuickParagraphCreate(
-                                    changeProposal.Element("ChangeProposalTitle").Value), 
+                                    changeProposal.Element("ChangeProposalTitle").Value),
                                 new TableCellProperties()
                                 {
-                                    VerticalMerge = new VerticalMerge() { Val = MergedCellValues.Restart }, 
+                                    VerticalMerge = new VerticalMerge() { Val = MergedCellValues.Restart },
                                     TableCellVerticalAlignment =
-                                        new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }, 
+                                        new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center },
                                     TableCellWidth = new TableCellWidth()
                                     {
-                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(10), 
+                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(10),
                                         Type = TableWidthUnitValues.Dxa
                                     }
                                 }));
@@ -467,15 +467,15 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     {
                         cellsToAdd.Enqueue(
                             new TableCell(
-                                WordprocessingMLHelper.QuickParagraphCreate(string.Empty), 
+                                WordprocessingMLHelper.QuickParagraphCreate(string.Empty),
                                 new TableCellProperties()
                                 {
-                                    VerticalMerge = new VerticalMerge() { Val = MergedCellValues.Continue }, 
+                                    VerticalMerge = new VerticalMerge() { Val = MergedCellValues.Continue },
                                     TableCellVerticalAlignment =
-                                        new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }, 
+                                        new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center },
                                     TableCellWidth = new TableCellWidth()
                                     {
-                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(10), 
+                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(10),
                                         Type = TableWidthUnitValues.Dxa
                                     }
                                 }));
@@ -485,17 +485,17 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     cellsToAdd.Enqueue(
                         new TableCell(
                             WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                                changeProposal.Element("OnlineVotingStatus").Value, 
-                                changeProposal.Element("OnlineVotingStatus").Value == "F" ? "green" : "red"), 
+                                changeProposal.Element("OnlineVotingStatus").Value,
+                                changeProposal.Element("OnlineVotingStatus").Value == "F" ? "green" : "red"),
                             new TableCellProperties()
                             {
-                                Shading = new Shading() { Fill = "CCCCCC" }, 
+                                Shading = new Shading() { Fill = "CCCCCC" },
                                 TableCellVerticalAlignment =
-                                    new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }, 
+                                    new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center },
                                 TableCellWidth =
                                     new TableCellWidth()
                                     {
-                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635), 
+                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635),
                                         Type = TableWidthUnitValues.Dxa
                                     }
                             }));
@@ -542,10 +542,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                         commentsCell.Append(
                             new TableCellProperties()
                             {
-                                VerticalMerge = new VerticalMerge() { Val = MergedCellValues.Restart }, 
+                                VerticalMerge = new VerticalMerge() { Val = MergedCellValues.Restart },
                                 TableCellWidth = new TableCellWidth()
                                 {
-                                    Width = WordprocessingMLHelper.CentimetreToTwipAsString(8), 
+                                    Width = WordprocessingMLHelper.CentimetreToTwipAsString(8),
                                     Type = TableWidthUnitValues.Dxa
                                 }
                             }
@@ -558,10 +558,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                         commentsCell.Append(
                             new TableCellProperties()
                             {
-                                VerticalMerge = new VerticalMerge() { Val = MergedCellValues.Continue }, 
+                                VerticalMerge = new VerticalMerge() { Val = MergedCellValues.Continue },
                                 TableCellWidth = new TableCellWidth()
                                 {
-                                    Width = WordprocessingMLHelper.CentimetreToTwipAsString(8), 
+                                    Width = WordprocessingMLHelper.CentimetreToTwipAsString(8),
                                     Type = TableWidthUnitValues.Dxa
                                 }
                             }
@@ -573,16 +573,16 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     cellsToAdd.Enqueue(
                         new TableCell(
                             WordprocessingMLHelper.QuickParagraphCreate(
-                                changeProposal.Element("LastMovementInMeetingPeriod").Value), 
+                                changeProposal.Element("LastMovementInMeetingPeriod").Value),
                             new TableCellProperties()
                             {
-                                Shading = new Shading() { Fill = "CCCCCC" }, 
+                                Shading = new Shading() { Fill = "CCCCCC" },
                                 TableCellVerticalAlignment =
-                                    new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }, 
+                                    new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center },
                                 TableCellWidth =
                                     new TableCellWidth()
                                     {
-                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635), 
+                                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635),
                                         Type = TableWidthUnitValues.Dxa
                                     }
                             }));
@@ -618,8 +618,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 
             var cellProperties = new TableCellProperties(dlcpInformationCellBorder());
             cellProperties.Append(
-                new TableCellWidth(), 
-                new Shading() { Fill = "CCCCCC" }, 
+                new TableCellWidth(),
+                new Shading() { Fill = "CCCCCC" },
                 new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }
                 );
             var style =
@@ -627,7 +627,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     new ParagraphProperties()
                     {
                         Justification = new Justification() { Val = JustificationValues.Center }
-                    }, 
+                    },
                     new RunProperties() { Bold = new Bold() { Val = true }, FontSize = new FontSize() { Val = "24" } })
                 {
                     StyleId = "99"
@@ -637,47 +637,47 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             cellProperties.GetFirstChild<TableCellWidth>().Width = WordprocessingMLHelper.CentimetreToTwipAsString(5.5);
             headerCells.Enqueue(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("CP No", "99"), 
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("CP No", "99"),
                     cellProperties.CloneNode(true)));
 
             cellProperties.GetFirstChild<TableCellWidth>().Width = WordprocessingMLHelper.CentimetreToTwipAsString(
                 0.635);
             headerCells.Enqueue(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("LM", "99"), 
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("LM", "99"),
                     cellProperties.CloneNode(true)));
 
             cellProperties.GetFirstChild<TableCellWidth>().Width =
                 WordprocessingMLHelper.CentimetreToTwipAsString(2.2225);
             headerCells.Enqueue(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Last Action", "99"), 
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Last Action", "99"),
                     cellProperties.CloneNode(true)));
 
             cellProperties.GetFirstChild<TableCellWidth>().Width = WordprocessingMLHelper.CentimetreToTwipAsString(10);
             headerCells.Enqueue(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("CP Title", "99"), 
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("CP Title", "99"),
                     cellProperties.CloneNode(true)));
 
             cellProperties.GetFirstChild<TableCellWidth>().Width = WordprocessingMLHelper.CentimetreToTwipAsString(
                 0.635);
             headerCells.Enqueue(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("OLV", "99"), 
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("OLV", "99"),
                     cellProperties.CloneNode(true)));
 
             cellProperties.GetFirstChild<TableCellWidth>().Width = WordprocessingMLHelper.CentimetreToTwipAsString(8);
             headerCells.Enqueue(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Submissions", "99"), 
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Submissions", "99"),
                     cellProperties.CloneNode(true)));
 
             cellProperties.GetFirstChild<TableCellWidth>().Width = WordprocessingMLHelper.CentimetreToTwipAsString(
                 0.635);
             headerCells.Enqueue(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Sec", "99"), 
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Sec", "99"),
                     cellProperties.CloneNode(true)));
 
             while (headerCells.Count > 0)

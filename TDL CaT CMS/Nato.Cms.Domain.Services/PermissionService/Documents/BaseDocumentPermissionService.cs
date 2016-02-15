@@ -44,7 +44,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <param name="permissionToCheck">The document property containing the required permission.</param>
         /// <returns>True if the user has the permission, false otherwise.</returns>
         public bool HasDocumentPermissionFromProperty(
-            Document document, 
+            Document document,
             Expression<Func<Document, Permission>> permissionToCheck)
         {
             var requiredPermission = permissionToCheck.Compile()(document);
@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         public bool HasDocumentPermission(Document document, Permission requiredPermission)
         {
             return m_permissionChecker.HasPermission(
-                GetUserGroupAccountForDocument(document), 
+                GetUserGroupAccountForDocument(document),
                 requiredPermission);
         }
 
@@ -70,7 +70,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <param name="document">The document the user is attempting to view.</param>
         /// <param name="permissionToCheck">The document property containing the required permission.</param>
         public void RequiresDocumentPermissionFromProperty(
-            Document document, 
+            Document document,
             Expression<Func<Document, Permission>> permissionToCheck)
         {
             var requiredPermission = permissionToCheck.Compile()(document);
@@ -78,10 +78,10 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             {
                 throw new MissingPermissionException(
                     string.Format(
-                        "User ID '{0}' does not have the permission '{1}' for document '{2}' ({3}).", 
-                        User.CmsUser.Id, 
-                        EnumHelper.GetValueDisplayName<Permission>(requiredPermission), 
-                        document.Id, 
+                        "User ID '{0}' does not have the permission '{1}' for document '{2}' ({3}).",
+                        User.CmsUser.Id,
+                        EnumHelper.GetValueDisplayName<Permission>(requiredPermission),
+                        document.Id,
                         document.Type.Name));
             }
         }
@@ -97,10 +97,10 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             {
                 throw new MissingPermissionException(
                     string.Format(
-                        "User ID '{0}' does not have the permission '{1}' for document '{2}' ({3}).", 
-                        User.CmsUser.Id, 
-                        EnumHelper.GetValueDisplayName<Permission>(requiredPermission), 
-                        document.Id, 
+                        "User ID '{0}' does not have the permission '{1}' for document '{2}' ({3}).",
+                        User.CmsUser.Id,
+                        EnumHelper.GetValueDisplayName<Permission>(requiredPermission),
+                        document.Id,
                         document.Type.Name));
             }
         }
@@ -120,9 +120,9 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             {
                 throw new MissingPermissionException(
                     string.Format(
-                        "User ID '{0}' does not have the correct permission or participating entity to view metadata for document '{1}' ({2}).", 
-                        User.CmsUser.Id, 
-                        documentBeingViewed.Id, 
+                        "User ID '{0}' does not have the correct permission or participating entity to view metadata for document '{1}' ({2}).",
+                        User.CmsUser.Id,
+                        documentBeingViewed.Id,
                         documentBeingViewed.Type.Name));
             }
         }

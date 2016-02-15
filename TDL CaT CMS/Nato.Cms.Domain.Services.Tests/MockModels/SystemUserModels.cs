@@ -19,10 +19,10 @@ namespace Nato.Cms.Domain.Services.Tests.MockModels
         {
             var mockMembershipService = new Mock<IMembershipService>();
             return new SystemUser(
-                null, 
-                null, 
-                UserModels.GetValidUser(), 
-                UnitOfWorkMocks.GetValidUnitOfWork(), 
+                null,
+                null,
+                UserModels.GetValidUser(),
+                UnitOfWorkMocks.GetValidUnitOfWork(),
                 mockMembershipService.Object);
         }
     }

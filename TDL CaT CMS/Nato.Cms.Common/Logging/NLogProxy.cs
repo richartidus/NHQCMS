@@ -72,10 +72,10 @@ namespace Nato.Cms.Common.Logging
         {
             var logEventInfo = new LogEventInfo
             {
-                TimeStamp = GetCurrentTimeIfNull(entry.Time), 
-                Level = LogTypeToNLogLevel(entry.Level), 
-                LoggerName = logger.Name, 
-                Message = entry.Message, 
+                TimeStamp = GetCurrentTimeIfNull(entry.Time),
+                Level = LogTypeToNLogLevel(entry.Level),
+                LoggerName = logger.Name,
+                Message = entry.Message,
             };
 
             logEventInfo.Properties["ErrorReference"] = entry.ErrorReference;

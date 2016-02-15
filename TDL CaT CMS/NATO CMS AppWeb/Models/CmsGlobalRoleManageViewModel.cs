@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Models
         public int DirectorUserRoleId { get; set; }
 
         /// <summary>
-        /// Id of the Director User 
+        /// Id of the Director User
         /// </summary>
         public int? DirectorUserId { get; set; }
 

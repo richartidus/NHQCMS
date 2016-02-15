@@ -12,17 +12,17 @@ namespace Nato.Cms.Common.Logging
         /// </summary>
         public enum LogType
         {
-            Off = 0, 
+            Off = 0,
 
-            Fatal = 1, 
+            Fatal = 1,
 
-            Error = 2, 
+            Error = 2,
 
-            Warn = 3, 
+            Warn = 3,
 
-            Info = 4, 
+            Info = 4,
 
-            Debug = 5, 
+            Debug = 5,
 
             Trace = 6
         }

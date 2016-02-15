@@ -23,9 +23,9 @@ namespace Nato.Cms.Models.Domain
         /// <param name="type">Type of document</param>
         /// <param name="id">Id of the document</param>
         protected CapabilityTeamDocument(
-            string documentNumberBase, 
-            DocumentOwner originator, 
-            DocumentType type, 
+            string documentNumberBase,
+            DocumentOwner originator,
+            DocumentType type,
             int id = default(int))
             : base(documentNumberBase, originator, type, id)
         {

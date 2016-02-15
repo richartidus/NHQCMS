@@ -102,7 +102,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             return this;
         }
 
-        // TODO: Refactor this 
+        // TODO: Refactor this
         public Paragraph GetParagraph()
         {
             var returnValue = default(Paragraph);
@@ -157,7 +157,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             {
                 var actionItemLink = new Hyperlink(run)
                 {
-                    Id = hlRelationship.Id, 
+                    Id = hlRelationship.Id,
                 };
 
                 var referenceLink = new Hyperlink(actionItemLink)
@@ -201,8 +201,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                 }
 
                 returnValue = string.Format(
-                    @"../../{0}/{1}", 
-                    documentLocation, 
+                    @"../../{0}/{1}",
+                    documentLocation,
                     m_changeProposalRevision.File.FullFileName);
             }
 
@@ -210,8 +210,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             if (m_commentSheetRevision != null && m_commentSheetRevision.File != null)
             {
                 returnValue = string.Format(
-                    @"../../{0}/{1}", 
-                    MeetingZipDirectoryStructure.SubmissionDirectory_Dcs, 
+                    @"../../{0}/{1}",
+                    MeetingZipDirectoryStructure.SubmissionDirectory_Dcs,
                     m_commentSheetRevision.File.FullFileName);
             }
 

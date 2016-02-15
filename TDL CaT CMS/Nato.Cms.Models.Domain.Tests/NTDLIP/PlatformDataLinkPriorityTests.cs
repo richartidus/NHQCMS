@@ -14,13 +14,13 @@ namespace Nato.Cms.Models.Domain.Tests.NTDLIP
             Platform platform = new Platform("F-16", nation, service, 1);
             DataLink dataLink = new DataLink("test", null, 1);
             DataLinkImplementationPriority dataLinkImplementationPriority = new DataLinkImplementationPriority(
-                "test", 
+                "test",
                 1);
 
             DataLinkImplementationDetail test = new DataLinkImplementationDetail(
-                platform, 
-                dataLink, 
-                dataLinkImplementationPriority, 
+                platform,
+                dataLink,
+                dataLinkImplementationPriority,
                 1);
 
             Assert.AreEqual(test.Platform, platform);

@@ -10,9 +10,9 @@ namespace Nato.Cms.Models.Domain
     public enum CollaborationRight
     {
         [Display(Name = "Read only")]
-        Read = 0, 
+        Read = 0,
 
         [Display(Name = "Read/Write")]
-        ReadWrite = 1, 
+        ReadWrite = 1,
     }
 }

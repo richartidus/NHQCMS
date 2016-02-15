@@ -31,7 +31,7 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// <param name="globalPermissionRepository">Repository containing GlobalPermission models.</param>
         /// <param name="accountPermissionRepository">Repository containing AccountPermission models.</param>
         public PermissionChecker(
-            GenericRepository<GlobalPermission> globalPermissionRepository, 
+            GenericRepository<GlobalPermission> globalPermissionRepository,
             GenericRepository<AccountPermission> accountPermissionRepository)
         {
             m_globalPermissionRepository = globalPermissionRepository;
@@ -64,9 +64,9 @@ namespace Nato.Cms.Domain.Services.PermissionService
             {
                 throw new MissingPermissionException(
                     string.Format(
-                        "Account ID: {0} (Role '{1}') does not have the required permission '{2}'.", 
-                        account.Id, 
-                        EnumHelper.GetValueDisplayName<Role>(account.Role), 
+                        "Account ID: {0} (Role '{1}') does not have the required permission '{2}'.",
+                        account.Id,
+                        EnumHelper.GetValueDisplayName<Role>(account.Role),
                         EnumHelper.GetValueDisplayName<Permission>(permission)));
             }
         }

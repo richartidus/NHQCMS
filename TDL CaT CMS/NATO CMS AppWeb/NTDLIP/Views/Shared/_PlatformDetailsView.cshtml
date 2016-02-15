@@ -82,7 +82,7 @@
                 <div class="col-sm-9">
                     @Html.ListBoxFor(m => m.DataLinks, Model.DataLinks.Select(m => new SelectListItem()
                     {
-                        Text = m.DataLinkName, 
+                        Text = m.DataLinkName,
                         Value = m.DataLinkID.ToString()
                     }), new { @class = "form-control input-lg", id = "DataLinks" })
                 </div>
@@ -151,5 +151,5 @@
 
 
 
-    
+
 

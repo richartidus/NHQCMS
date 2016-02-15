@@ -23,11 +23,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         private readonly UnitOfWork m_unitOfWork;
 
         public RecordOfMeetingWordDocument(
-            UnitOfWork unitOfWork, 
-            Meeting meeting, 
-            string documentName, 
-            IWordDocumentStyler styler, 
-            RecordOfMeetingDocumentBodyWriter documentBodyWriter, 
+            UnitOfWork unitOfWork,
+            Meeting meeting,
+            string documentName,
+            IWordDocumentStyler styler,
+            RecordOfMeetingDocumentBodyWriter documentBodyWriter,
             WordprocessingDocumentFacade wordDocument)
             : base(documentName, wordDocument)
         {
@@ -85,7 +85,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             /*      An example of the introduction text that was added to the hand craft documents
                         CONSULTATION, COMMAND AND CONTROL BOARD (C3B)
                 COMMUNICATION AND INFORMATION SERVICES CAPABILITY PANEL (CIS CaP)
-                
+
                         TACTICAL DATA LINK CAPABILITY TEAM (TDL CaT)
                                 5th TDL CaT Meeting
                                 Draft Agenda Chg 2
@@ -113,22 +113,22 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             if (m_meeting.Start.Month == m_meeting.End.Month)
             {
                 meetingDatesAndLocation = string.Format(
-                    "({0:D2} - {1:D2} {2} {3}, {4})", 
-                    m_meeting.Start.Day, 
-                    m_meeting.End.Day, 
-                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.Start.Month), 
-                    m_meeting.Start.Year, 
+                    "({0:D2} - {1:D2} {2} {3}, {4})",
+                    m_meeting.Start.Day,
+                    m_meeting.End.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.Start.Month),
+                    m_meeting.Start.Year,
                     m_meeting.Location);
             }
             else
             {
                 meetingDatesAndLocation = string.Format(
-                    "({0:D2} {1} - {2:D2} {3} {4}, {5})", 
-                    m_meeting.Start.Day, 
-                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.Start.Month), 
-                    m_meeting.End.Day, 
-                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.End.Month), 
-                    m_meeting.Start.Year, 
+                    "({0:D2} {1} - {2:D2} {3} {4}, {5})",
+                    m_meeting.Start.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.Start.Month),
+                    m_meeting.End.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.End.Month),
+                    m_meeting.Start.Year,
                     m_meeting.Location);
             }
 

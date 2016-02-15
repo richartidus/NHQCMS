@@ -54,7 +54,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Creates a configuration item 
+        /// Creates a configuration item
         /// </summary>
         /// <param name="id"></param>
         /// <param name="name"></param>

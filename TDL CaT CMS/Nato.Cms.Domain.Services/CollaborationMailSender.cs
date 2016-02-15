@@ -94,12 +94,12 @@ namespace Nato.Cms.Domain.Services
         {
             DetermineSetNotificationMessage();
             m_notificationService.SendNotification(
-                user, 
-                m_documentCollaboration.Revision.Document.SubmittedTo(), 
-                Notification.Categories.Action, 
-                m_notificationMessage, 
-                "Documents", 
-                "Document", 
+                user,
+                m_documentCollaboration.Revision.Document.SubmittedTo(),
+                Notification.Categories.Action,
+                m_notificationMessage,
+                "Documents",
+                "Document",
                 m_documentCollaboration.Revision.Document.Id);
         }
 
@@ -218,7 +218,7 @@ namespace Nato.Cms.Domain.Services
             var fieldInfo = right.GetType().GetField(right.ToString());
 
             var descriptionAttributes = fieldInfo.GetCustomAttributes(
-                typeof(DisplayAttribute), 
+                typeof(DisplayAttribute),
                 false) as DisplayAttribute[];
 
             if (descriptionAttributes == null)
@@ -236,8 +236,8 @@ namespace Nato.Cms.Domain.Services
         private string CollaborationEnded()
         {
             return string.Format(
-                @"Collaboration on document: {0} has ended. Collaboration on document has ended for the following reason: {1}", 
-                m_documentCollaboration.Revision.Document.DocumentNumber, 
+                @"Collaboration on document: {0} has ended. Collaboration on document has ended for the following reason: {1}",
+                m_documentCollaboration.Revision.Document.DocumentNumber,
                 m_changeReasonDisplayName);
         }
 
@@ -248,8 +248,8 @@ namespace Nato.Cms.Domain.Services
         private string OriginatorWantsToEndCollaboration()
         {
             return string.Format(
-                @"{0} on document: {1}. Please either check in your edited copy or discard your checkout.", 
-                m_changeReasonDisplayName, 
+                @"{0} on document: {1}. Please either check in your edited copy or discard your checkout.",
+                m_changeReasonDisplayName,
                 m_documentCollaboration.Revision.Document.DocumentNumber);
         }
 
@@ -260,9 +260,9 @@ namespace Nato.Cms.Domain.Services
         private string CollaborationStarted()
         {
             return string.Format(
-                @"You've been invited to collaborate on document: {0}. Collaboration on this document will end on the {1}. You have been allocated {2} access to the document.", 
-                m_documentCollaboration.Revision.Document.DocumentNumber, 
-                m_documentCollaboration.TargetEndDate.ToLongDateString(), 
+                @"You've been invited to collaborate on document: {0}. Collaboration on this document will end on the {1}. You have been allocated {2} access to the document.",
+                m_documentCollaboration.Revision.Document.DocumentNumber,
+                m_documentCollaboration.TargetEndDate.ToLongDateString(),
                 GetDisplayTextForCollaborationRight(m_collaborator.CollaborationRight));
         }
 
@@ -273,7 +273,7 @@ namespace Nato.Cms.Domain.Services
         private string CollaborationActioned()
         {
             return string.Format(
-                "Collaboration on document: {0} has been actioned by the collaborator.", 
+                "Collaboration on document: {0} has been actioned by the collaborator.",
                 m_documentCollaboration.Revision.Document.DocumentNumber);
         }
 

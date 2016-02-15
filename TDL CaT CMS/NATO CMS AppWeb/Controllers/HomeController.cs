@@ -15,9 +15,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class HomeController : CmsController
     {
         public HomeController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -70,8 +70,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             return new MyCollaborationViewModel
             {
-                DocumentsAsCollaborators = documentsAsCollaborator, 
-                DocumentsAsOriginators = documentsAsOriginator, 
+                DocumentsAsCollaborators = documentsAsCollaborator,
+                DocumentsAsOriginators = documentsAsOriginator,
                 UsersEmail = GetCurrentUser().Email
             };
         }
@@ -131,7 +131,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var newLink = new HomeGroupLinkModel()
                 {
-                    DisplayText = linkText, 
+                    DisplayText = linkText,
                     RedirectLink = linkUrl
                 };
                 model.QuickLinks.Add(newLink);

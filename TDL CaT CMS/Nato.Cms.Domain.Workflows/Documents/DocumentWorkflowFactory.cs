@@ -19,9 +19,9 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// <param name="document">The document the work flow is for.</param>
         /// <returns>Work flow for the passed document.</returns>
         public static IDocumentWorkflow GetDocumentWorkflow(
-            ClientContext sharePointContext, 
-            UnitOfWork unitOfWork, 
-            ILogger logger, 
+            ClientContext sharePointContext,
+            UnitOfWork unitOfWork,
+            ILogger logger,
             Document document)
         {
             var documentType = document.GetType().BaseType;

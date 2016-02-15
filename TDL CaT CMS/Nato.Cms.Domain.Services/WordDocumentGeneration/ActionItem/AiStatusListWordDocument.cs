@@ -7,8 +7,8 @@ using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 {
     public class AiStatusListWordDocument
-        : DocumentWriterBase, 
-            IDocumentWriter, 
+        : DocumentWriterBase,
+            IDocumentWriter,
             IDisposable
     {
         private readonly ActionItemDocumentBodyWriter bodyWriter;
@@ -18,10 +18,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
         private XDocument m_aiReport = default(XDocument);
 
         public AiStatusListWordDocument(
-            string documentName, 
-            string releasability, 
-            XDocument aiReport, 
-            WordprocessingDocumentFacade wordDocument, 
+            string documentName,
+            string releasability,
+            XDocument aiReport,
+            WordprocessingDocumentFacade wordDocument,
             ActionItemDocumentBodyWriter writer)
             : base(documentName, wordDocument)
         {
@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                     new ParagraphProperties()
                     {
                         Justification = new Justification() { Val = JustificationValues.Center }
-                    }, 
+                    },
                     new RunProperties() { Bold = new Bold() { Val = true }, FontSize = new FontSize() { Val = "48" } })
                 {
                     StyleId = "header"

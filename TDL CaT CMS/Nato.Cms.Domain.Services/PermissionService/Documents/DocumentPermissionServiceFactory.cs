@@ -31,8 +31,8 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <param name="permissionChecker">The permission checker the services will use.</param>
         /// <param name="systemUser">The user to check the permissions against.</param>
         public DocumentPermissionServiceFactory(
-            UnitOfWork unitOfWork, 
-            IPermissionChecker permissionChecker, 
+            UnitOfWork unitOfWork,
+            IPermissionChecker permissionChecker,
             SystemUser systemUser)
         {
             m_permissionChecker = permissionChecker;
@@ -52,21 +52,21 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             if (document is CapabilityTeamDocument)
             {
                 documentPermissionService = new CapabilityTeamDocumentPermissionService(
-                    m_permissionChecker, 
+                    m_permissionChecker,
                     m_systemUser);
             }
             else if (document is ImsDocument)
             {
                 documentPermissionService = new ImsDocumentPermissionService(
-                    m_unitOfWork, 
-                    m_permissionChecker, 
+                    m_unitOfWork,
+                    m_permissionChecker,
                     m_systemUser);
             }
             else
             {
                 throw new NotImplementedException(
                     string.Format(
-                        "Document type '{0}' does not have a permission service implemented.", 
+                        "Document type '{0}' does not have a permission service implemented.",
                         document.GetType().FullName));
             }
 

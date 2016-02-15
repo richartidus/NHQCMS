@@ -31,49 +31,49 @@ namespace Nato.Cms.Models.Domain.Tests
             var meetings = new List<Meeting>()
             {
                 new Meeting(
-                    9, 
-                    DateTime.ParseExact("16/06/2014", "dd/MM/yyyy", null), 
-                    DateTime.ParseExact("19/06/2014", "dd/MM/yyyy", null), 
-                    TdlCaT), 
+                    9,
+                    DateTime.ParseExact("16/06/2014", "dd/MM/yyyy", null),
+                    DateTime.ParseExact("19/06/2014", "dd/MM/yyyy", null),
+                    TdlCaT),
                 new Meeting(
-                    8, 
-                    DateTime.ParseExact("17/03/2014", "dd/MM/yyyy", null), 
-                    DateTime.ParseExact("20/03/2014", "dd/MM/yyyy", null), 
-                    TdlCaT), 
+                    8,
+                    DateTime.ParseExact("17/03/2014", "dd/MM/yyyy", null),
+                    DateTime.ParseExact("20/03/2014", "dd/MM/yyyy", null),
+                    TdlCaT),
                 new Meeting(
-                    7, 
-                    DateTime.ParseExact("28/10/2013", "dd/MM/yyyy", null), 
-                    DateTime.ParseExact("31/10/2013", "dd/MM/yyyy", null), 
-                    TdlCaT), 
+                    7,
+                    DateTime.ParseExact("28/10/2013", "dd/MM/yyyy", null),
+                    DateTime.ParseExact("31/10/2013", "dd/MM/yyyy", null),
+                    TdlCaT),
                 new Meeting(
-                    6, 
-                    DateTime.ParseExact("03/06/2013", "dd/MM/yyyy", null), 
-                    DateTime.ParseExact("07/06/2013", "dd/MM/yyyy", null), 
-                    TdlCaT), 
+                    6,
+                    DateTime.ParseExact("03/06/2013", "dd/MM/yyyy", null),
+                    DateTime.ParseExact("07/06/2013", "dd/MM/yyyy", null),
+                    TdlCaT),
                 new Meeting(
-                    5, 
-                    DateTime.ParseExact("18/02/2013", "dd/MM/yyyy", null), 
-                    DateTime.ParseExact("21/02/2013", "dd/MM/yyyy", null), 
-                    TdlCaT), 
+                    5,
+                    DateTime.ParseExact("18/02/2013", "dd/MM/yyyy", null),
+                    DateTime.ParseExact("21/02/2013", "dd/MM/yyyy", null),
+                    TdlCaT),
                 new Meeting(
-                    4, 
-                    DateTime.ParseExact("05/11/2012", "dd/MM/yyyy", null), 
-                    DateTime.ParseExact("09/11/2012", "dd/MM/yyyy", null), 
-                    TdlCaT), 
+                    4,
+                    DateTime.ParseExact("05/11/2012", "dd/MM/yyyy", null),
+                    DateTime.ParseExact("09/11/2012", "dd/MM/yyyy", null),
+                    TdlCaT),
                 new Meeting(
-                    3, 
-                    DateTime.ParseExact("11/06/2012", "dd/MM/yyyy", null), 
-                    DateTime.ParseExact("15/06/2012", "dd/MM/yyyy", null), 
-                    TdlCaT), 
+                    3,
+                    DateTime.ParseExact("11/06/2012", "dd/MM/yyyy", null),
+                    DateTime.ParseExact("15/06/2012", "dd/MM/yyyy", null),
+                    TdlCaT),
                 new Meeting(
-                    2, 
-                    DateTime.ParseExact("06/02/2012", "dd/MM/yyyy", null), 
-                    DateTime.ParseExact("09/02/2012", "dd/MM/yyyy", null), 
-                    TdlCaT), 
+                    2,
+                    DateTime.ParseExact("06/02/2012", "dd/MM/yyyy", null),
+                    DateTime.ParseExact("09/02/2012", "dd/MM/yyyy", null),
+                    TdlCaT),
                 new Meeting(
-                    1, 
-                    DateTime.ParseExact("17/10/2011", "dd/MM/yyyy", null), 
-                    DateTime.ParseExact("20/10/2011", "dd/MM/yyyy", null), 
+                    1,
+                    DateTime.ParseExact("17/10/2011", "dd/MM/yyyy", null),
+                    DateTime.ParseExact("20/10/2011", "dd/MM/yyyy", null),
                     TdlCaT)
             };
 
@@ -362,9 +362,9 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <param name="newMeetingStart">New meeting start</param>
         /// <param name="newMeetingFinish">New meeting end</param>
         private static void AssertMeetingCreateFails_TestHelper(
-            CapabilityTeam group, 
-            List<Meeting> existingMeetings, 
-            DateTime newMeetingStart, 
+            CapabilityTeam group,
+            List<Meeting> existingMeetings,
+            DateTime newMeetingStart,
             DateTime newMeetingFinish)
         {
             try
@@ -402,9 +402,9 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <param name="group">Group that new meeting will belong to</param>
         /// <param name="existingMeetings">Set of existing meetings to use</param>
         private void AssertMeetingCreatedSuccessfully_TestHelper(
-            int meetingNumber, 
-            string startDate, 
-            string endDate, 
+            int meetingNumber,
+            string startDate,
+            string endDate,
             IEnumerable<Meeting> existingMeetings)
         {
             var start = DateTime.ParseExact(startDate, "dd/MM/yyyy", null);
@@ -421,9 +421,9 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <param name="endDate"></param>
         /// <param name="existingMeetings"></param>
         private void AssertMeetingCreatedSuccessfully_TestHelper(
-            int meetingNumber, 
-            DateTime startDate, 
-            DateTime endDate, 
+            int meetingNumber,
+            DateTime startDate,
+            DateTime endDate,
             IEnumerable<Meeting> existingMeetings)
         {
             var validator = new MeetingDateValidator(existingMeetings);
@@ -444,9 +444,9 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <param name="newMeetingStart">New meeting start</param>
         /// <param name="newMeetingFinish">New meeting end</param>
         private static void AssertMeetingCreateFails_TestHelper(
-            CapabilityTeam group, 
-            List<Meeting> existingMeetings, 
-            string newMeetingStart, 
+            CapabilityTeam group,
+            List<Meeting> existingMeetings,
+            string newMeetingStart,
             string newMeetingFinish)
         {
             var start = DateTime.ParseExact(newMeetingStart, "dd/MM/yyyy", null);

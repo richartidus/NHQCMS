@@ -14,9 +14,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class AgreeAgendaController : CmsController
     {
         public AgreeAgendaController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {

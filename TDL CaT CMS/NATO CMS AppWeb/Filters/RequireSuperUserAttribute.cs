@@ -18,15 +18,15 @@ namespace Nato.Cms.App.Web.Filters
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
 
             var currentUser = SystemUser.GetCurrentUser(
-                kernel.Get<IMembershipService>(), 
-                kernel.Get<IProfileService>(), 
+                kernel.Get<IMembershipService>(),
+                kernel.Get<IProfileService>(),
                 kernel.Get<UnitOfWork>());
 
             if (!currentUser.SuperUser)
             {
                 var errorAlert = new ErrorAlertView
                 {
-                    Title = "Access Denied", 
+                    Title = "Access Denied",
                     Message = "You do not have the correct permissions to access to this page."
                 };
 

@@ -41,9 +41,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService">The service to use for working with ASP.NET membership.</param>
         /// <param name="profileService">The service to use for working with ASP.NET profiles.</param>
         public PermissionController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -106,7 +106,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var row = new MatrixTableRowEditorModel
                 {
-                    Label = EnumHelper.GetValueDisplayName<Permission>(permission), 
+                    Label = EnumHelper.GetValueDisplayName<Permission>(permission),
                     Columns = GetGlobalPermissionsMatrixColumnsForRow(permission, roleColumns)
                 };
                 permissionRows.Add(row);
@@ -122,14 +122,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="roleColumns">The roles (columns) that the permission can be assigned to.</param>
         /// <returns>List of selectable permissions/role assignments for the role.</returns>
         private List<MatrixTableItemEditorModel> GetGlobalPermissionsMatrixColumnsForRow(
-            Permission permission, 
+            Permission permission,
             Dictionary<int, string> roleColumns)
         {
             return roleColumns
                 .Select(
                     role => new MatrixTableItemEditorModel
                     {
-                       ColumnId = role.Key, RowId = (int)permission 
+                       ColumnId = role.Key, RowId = (int)permission
                     })
                 .ToList();
         }
@@ -143,7 +143,7 @@ namespace Nato.Cms.App.Web.Controllers
             return Enum.GetValues(typeof(Role))
                 .Cast<Role>()
                 .ToDictionary(
-                    role => (int)role, 
+                    role => (int)role,
                     role => EnumHelper.GetValueDisplayName<Role>(role));
         }
 
@@ -218,7 +218,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="account">The account the view model is for.</param>
         /// <returns>Populated view model.</returns>
         private AccountPermissionsMatrixViewModel PopulateAccountPermissionsMatrixViewModel(
-            AccountPermissionsMatrixViewModel viewModel, 
+            AccountPermissionsMatrixViewModel viewModel,
             Account account)
         {
             viewModel.AccountId = account.Id;

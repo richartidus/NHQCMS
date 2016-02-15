@@ -29,10 +29,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
         /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
         public CmsGlobalRoleController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            INotificationService notificationService, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            INotificationService notificationService,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -96,8 +96,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var newRole = new CmsGlobalRole()
                     {
-                        Role = GlobalRole.iHubPublishing, 
-                        User = user, 
+                        Role = GlobalRole.iHubPublishing,
+                        User = user,
                         UserId = user.Id
                     };
                     roleRepo.Save(newRole);
@@ -180,7 +180,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(
                     u => new
                     {
-                        FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation), 
+                        FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
                         Id = u.Id
                     });
 
@@ -200,9 +200,9 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(
                     r => new iHubPublishingUserViewModel
                     {
-                        iHubPublishingId = r.Id, 
-                        UserId = r.User.Id, 
-                        UserName = UserHelper.GetFullUserName(r.User), 
+                        iHubPublishingId = r.Id,
+                        UserId = r.User.Id,
+                        UserName = UserHelper.GetFullUserName(r.User),
                     });
             return iHubUsers.ToList();
         }

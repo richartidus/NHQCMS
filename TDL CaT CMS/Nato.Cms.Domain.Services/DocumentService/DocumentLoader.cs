@@ -54,7 +54,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_unitOfWork = unitOfWork;
             m_logger = logger;
             m_permissionChecker = new PermissionChecker(
-                unitOfWork.GetRepository<GlobalPermission>(), 
+                unitOfWork.GetRepository<GlobalPermission>(),
                 unitOfWork.GetRepository<AccountPermission>());
         }
 
@@ -74,8 +74,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                      revision.Status == RevisionStatus.UnderCollaboration));
 
             unpublishedRevisions = FilterUnpublishedRevisionsForRole(
-                unpublishedRevisions, 
-                user.GetRoleInGroup(group), 
+                unpublishedRevisions,
+                user.GetRoleInGroup(group),
                 user.ParticipatingEntity.Id);
             unpublishedRevisions = FilterUnpublishedRevisionByPermission(unpublishedRevisions, user, group);
 
@@ -90,8 +90,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="group">The group the documents belong to.</param>
         /// <returns>List of revisions without revisions that the user cannot view.</returns>
         private IEnumerable<Revision> FilterUnpublishedRevisionByPermission(
-            IEnumerable<Revision> unpublishedRevisions, 
-            SystemUser user, 
+            IEnumerable<Revision> unpublishedRevisions,
+            SystemUser user,
             CmsGroup group)
         {
             var groupAccount = user.GetAccountForGroup(group);
@@ -109,8 +109,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="participatingEntityId">Database ID of the users participating entity.</param>
         /// <returns>Filtered list depending on the users role in the group and the participating entity they belong to.</returns>
         private IEnumerable<Revision> FilterUnpublishedRevisionsForRole(
-            IEnumerable<Revision> unfilteredRevisions, 
-            Role role, 
+            IEnumerable<Revision> unfilteredRevisions,
+            Role role,
             int participatingEntityId)
         {
             switch (role)
@@ -150,12 +150,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var documentOwner = revision.Document.Originator;
 
             var fileUrl = string.Format(
-                "{0}/{1}/{2}/{3}/{4}", 
-                m_context.Web.ServerRelativeUrl, 
+                "{0}/{1}/{2}/{3}/{4}",
+                m_context.Web.ServerRelativeUrl,
                 SharePointHelper.GetUrlOfString(
-                    SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType())), 
-                SharePointHelper.GetUrlOfString(documentOwner.Name), 
-                SharePointHelper.GetUrlOfString(SharePointDraftCreator.GetDraftListTitle(revision)), 
+                    SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType())),
+                SharePointHelper.GetUrlOfString(documentOwner.Name),
+                SharePointHelper.GetUrlOfString(SharePointDraftCreator.GetDraftListTitle(revision)),
                 SharePointFilenameValidator.GetValidSharePointFilename(revision.File.FullFileName));
             m_logger.Trace("File URL is: " + fileUrl);
             var file = m_context.Web.GetFileByServerRelativeUrl(fileUrl);

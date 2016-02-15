@@ -36,7 +36,7 @@ namespace Nato.Cms.App.Web.Tests
         private int m_CiEditionRepositorySaveCallCount { get; set; }
 
         /// <summary>
-        /// Initilises the sample data for 
+        /// Initilises the sample data for
         /// </summary>
         [TestInitialize]
         public void Initalise()
@@ -76,16 +76,16 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Ensure the view is returned with a model appropriate for creating a new nation 
+        /// Ensure the view is returned with a model appropriate for creating a new nation
         /// </summary>
         [TestMethod]
         public void NewActionViewEmptyModel_Test()
         {
-            // Arrange                        
+            // Arrange
             var controller = new ConfigurationItemEditionController(
-                MockObject.Get<ILogger>(), 
-                mockUnitOfWork.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockUnitOfWork.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             // act
@@ -99,20 +99,20 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Ensure that the new ci edition view model is saved to the repository 
+        /// Ensure that the new ci edition view model is saved to the repository
         /// </summary>
         [TestMethod]
         public void NewActionModelSupplied_Test()
         {
             var viewModel = new ConfigurationItemEditionViewModel()
             {
-                Name = "STANAG 5516", 
+                Name = "STANAG 5516",
                 ConfigurationItemId = m_SampleConfigurationItem.Id
             };
             var controller = new ConfigurationItemEditionController(
-                MockObject.Get<ILogger>(), 
-                mockUnitOfWork.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockUnitOfWork.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             var returnedAction = controller.New(viewModel);
@@ -129,9 +129,9 @@ namespace Nato.Cms.App.Web.Tests
         {
             var viewModel = new ConfigurationItemEditionViewModel() { };
             var controller = new ConfigurationItemEditionController(
-                MockObject.Get<ILogger>(), 
-                mockUnitOfWork.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockUnitOfWork.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             controller.ModelState.AddModelError("test", "test");
             var actionResult = controller.New(viewModel) as ViewResult;
@@ -150,9 +150,9 @@ namespace Nato.Cms.App.Web.Tests
             mockCiEditionRepo.Setup(repo => repo.Get(It.IsAny<int>())).Throws<EntityNotFoundException>();
             mockUnitOfWork.RegisterMockRepository(mockCiEditionRepo.Object);
             var controller = new ConfigurationItemEditionController(
-                MockObject.Get<ILogger>(), 
-                mockUnitOfWork.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockUnitOfWork.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
             Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpStatusErrorResult.StatusCode);
@@ -166,13 +166,13 @@ namespace Nato.Cms.App.Web.Tests
         {
             var viewModel = new ConfigurationItemEditionViewModel()
             {
-                Name = "Edition 1", 
+                Name = "Edition 1",
                 ConfigurationItemId = m_SampleConfigurationItem.Id
             };
             var controller = new ConfigurationItemEditionController(
-                MockObject.Get<ILogger>(), 
-                mockUnitOfWork.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockUnitOfWork.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             var result = controller.Update(viewModel) as RedirectToRouteResult;
@@ -189,9 +189,9 @@ namespace Nato.Cms.App.Web.Tests
         {
             var viewModel = new ConfigurationItemEditionViewModel();
             var controller = new ConfigurationItemEditionController(
-                MockObject.Get<ILogger>(), 
-                mockUnitOfWork.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockUnitOfWork.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             controller.ModelState.AddModelError("test", "test");
 
@@ -213,14 +213,14 @@ namespace Nato.Cms.App.Web.Tests
             mockUnitOfWork.RegisterMockRepository(mockCIEditionRepo.Object);
             var viewModel = new ConfigurationItemEditionViewModel()
             {
-                Id = 1, 
-                ConfigurationItemId = 1, 
+                Id = 1,
+                ConfigurationItemId = 1,
                 Name = "Edition 3"
             };
             var controller = new ConfigurationItemEditionController(
-                MockObject.Get<ILogger>(), 
-                mockUnitOfWork.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockUnitOfWork.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             var actionResult = controller.Update(viewModel) as ViewResult;

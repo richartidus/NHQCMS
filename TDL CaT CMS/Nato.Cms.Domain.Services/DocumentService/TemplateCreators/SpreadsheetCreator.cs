@@ -28,8 +28,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <param name="sharePointContentTypeId">The Content Type ID for the template being created.</param>
         /// <param name="unpublishedRevision">The revision containing data to use in the template.</param>
         public SpreadsheetCreator(
-            ClientContext sharePointContext, 
-            string sharePointContentTypeId, 
+            ClientContext sharePointContext,
+            string sharePointContentTypeId,
             Revision unpublishedRevision)
             : base(sharePointContext, sharePointContentTypeId)
         {
@@ -54,8 +54,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 
                 var header = headerFooter.GetFirstChild<OddHeader>();
                 header.Text = string.Format(
-                    "&C&\"Arial,Bold\"&12{0}\n{1}", 
-                    m_unpublishedRevision.Classification.Name.ToUpper(), 
+                    "&C&\"Arial,Bold\"&12{0}\n{1}",
+                    m_unpublishedRevision.Classification.Name.ToUpper(),
                     GetReleasability());
 
                 var footer = headerFooter.GetFirstChild<OddFooter>();
@@ -63,21 +63,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
                 if (imsDocument == null)
                 {
                     footer.Text = string.Format(
-                        "&C&\"Arial,Regular\"&12Page &P of &N\n{0}", 
+                        "&C&\"Arial,Regular\"&12Page &P of &N\n{0}",
                         m_unpublishedRevision.Classification.Name.ToUpper());
                 }
                 else
                 {
                     var formattedActionOfficerName = string.Format(
-                        "{0} {1}. {2}, {3}", 
-                        imsDocument.ActionOfficer.NatoRankTitle.Name, 
-                        imsDocument.ActionOfficer.FirstName[0], 
-                        imsDocument.ActionOfficer.LastName, 
+                        "{0} {1}. {2}, {3}",
+                        imsDocument.ActionOfficer.NatoRankTitle.Name,
+                        imsDocument.ActionOfficer.FirstName[0],
+                        imsDocument.ActionOfficer.LastName,
                         imsDocument.ActionOfficer.GetParticipatingEntity().Abbreviation);
                     footer.Text =
                         string.Format(
-                            "&C&\"Arial,Regular\"&12Page &P of &N\n{0}&RAction Officer: {1}\nOriginal: English", 
-                            m_unpublishedRevision.Classification.Name.ToUpper(), 
+                            "&C&\"Arial,Regular\"&12Page &P of &N\n{0}&RAction Officer: {1}\nOriginal: English",
+                            m_unpublishedRevision.Classification.Name.ToUpper(),
                             formattedActionOfficerName);
                 }
 
@@ -99,7 +99,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             if (!ReleasabilityIsNone(m_unpublishedRevision))
             {
                 releasability = string.Format(
-                    RELEASABILITY_FORMAT_STRING, 
+                    RELEASABILITY_FORMAT_STRING,
                     m_unpublishedRevision.Releasability.DisplayName);
             }
 
@@ -114,8 +114,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         private static bool ReleasabilityIsNone(Revision revision)
         {
             return string.Equals(
-                revision.Releasability.DisplayName, 
-                Releasability.NONE_RELEASABILITY_NAME, 
+                revision.Releasability.DisplayName,
+                Releasability.NONE_RELEASABILITY_NAME,
                 StringComparison.OrdinalIgnoreCase);
         }
     }

@@ -23,18 +23,18 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
             }
 
             ContentTypeInstance.ActionOfficerName = string.Format(
-                "{0} {1}. {2}, {3}", 
-                ac322Document.ActionOfficer.NatoRankTitle.Name, 
-                ac322Document.ActionOfficer.FirstName[0], 
-                ac322Document.ActionOfficer.LastName, 
+                "{0} {1}. {2}, {3}",
+                ac322Document.ActionOfficer.NatoRankTitle.Name,
+                ac322Document.ActionOfficer.FirstName[0],
+                ac322Document.ActionOfficer.LastName,
                 ac322Document.ActionOfficer.GetParticipatingEntity().Abbreviation);
             ContentTypeInstance.SignatureBlock = "Insert signature here...";
 
             ContentTypeInstance.Originator = string.Format(
-                "{0} {1}. {2}, {3}", 
-                ac322Document.ActionOfficer.NatoRankTitle.Name, 
-                ac322Document.ActionOfficer.FirstName[0], 
-                ac322Document.ActionOfficer.LastName, 
+                "{0} {1}. {2}, {3}",
+                ac322Document.ActionOfficer.NatoRankTitle.Name,
+                ac322Document.ActionOfficer.FirstName[0],
+                ac322Document.ActionOfficer.LastName,
                 ac322Document.ActionOfficer.GetParticipatingEntity().Abbreviation);
 
             ContentTypeInstance.Addressee = ac322Document.Addressee;

@@ -17,8 +17,8 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <param name="group">The group to the account is for.</param>
         /// <returns>True if permission is assigned to account, false otherwise.</returns>
         public static Account Get(
-            this GenericRepository<Account> accountRepository, 
-            User user, 
+            this GenericRepository<Account> accountRepository,
+            User user,
             Group group)
         {
             var groupAccount = accountRepository
@@ -32,8 +32,8 @@ namespace Nato.Cms.Domain.Repositories.Extensions
             {
                 throw new EntityNotFoundException(
                     string.Format(
-                        "Account for User ID: {0} | Group ID: {1} could not be found.", 
-                        user.Id, 
+                        "Account for User ID: {0} | Group ID: {1} could not be found.",
+                        user.Id,
                         group.Id));
             }
 

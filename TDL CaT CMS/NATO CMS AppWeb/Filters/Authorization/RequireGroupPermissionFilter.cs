@@ -53,9 +53,9 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// <param name="groupIdSource">The source to resolve the group ID from.</param>
         /// <param name="requiredPermission">The permission the users group account requires.</param>
         public RequireGroupPermissionFilter(
-            ILogger logger, 
-            string idProperty, 
-            GroupIdSource groupIdSource, 
+            ILogger logger,
+            string idProperty,
+            GroupIdSource groupIdSource,
             Permission requiredPermission)
         {
             m_idProperty = idProperty;
@@ -77,8 +77,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             var unitOfWork = kernel.Get<UnitOfWork>();
 
             var currentUser = SystemUser.GetCurrentUser(
-                kernel.Get<IMembershipService>(), 
-                kernel.Get<IProfileService>(), 
+                kernel.Get<IMembershipService>(),
+                kernel.Get<IProfileService>(),
                 kernel.Get<UnitOfWork>());
 
             UpdateIdValue(filterContext);
@@ -92,7 +92,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
 
                 var account = currentUser.GetAccountForGroup(group);
                 var roleChecker = new PermissionChecker(
-                    unitOfWork.GetRepository<GlobalPermission>(), 
+                    unitOfWork.GetRepository<GlobalPermission>(),
                     unitOfWork.GetRepository<AccountPermission>());
                 roleChecker.RequirePermission(account, m_requiredPermission);
             }
@@ -128,7 +128,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         {
             var errorAlert = new ErrorAlertView
             {
-                Title = "Access Denied", 
+                Title = "Access Denied",
                 Message = "You do not have the required permission(s) to view this page."
             };
 

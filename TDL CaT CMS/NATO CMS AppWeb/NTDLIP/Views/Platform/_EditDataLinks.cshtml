@@ -8,7 +8,7 @@
                 @{
                     var dataLinksList = Model.DataLinks.Select(m => new SelectListItem()
                     {
-                        Text = m.DataLinkName, 
+                        Text = m.DataLinkName,
                         Value = m.ImplementationDetail == null ? string.Empty : m.ImplementationDetail.Reference.ToString()
                     });
                 }

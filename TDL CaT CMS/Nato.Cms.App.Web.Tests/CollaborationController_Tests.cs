@@ -66,17 +66,17 @@ namespace Nato.Cms.App.Web.Tests
             var nation = new Nation("UK", 1);
 
             var document = new ChangeProposal(
-                It.IsAny<string>(), 
-                nation, 
-                It.IsAny<ConfigurationItem>(), 
-                It.IsAny<int>(), 
-                It.IsAny<CapabilityTeamDocumentType>(), 
+                It.IsAny<string>(),
+                nation,
+                It.IsAny<ConfigurationItem>(),
+                It.IsAny<int>(),
+                It.IsAny<CapabilityTeamDocumentType>(),
                 789);
 
             var meeting = new Meeting(
-                1234, 
-                new DateTime(2015, 1, 2), 
-                new DateTime(2015, 2, 3), 
+                1234,
+                new DateTime(2015, 1, 2),
+                new DateTime(2015, 2, 3),
                 new CapabilityTeam(1, "TDL CaT"));
 
             var classification = new Classification("Test Classification", true);
@@ -114,12 +114,12 @@ namespace Nato.Cms.App.Web.Tests
                 .Returns(UserMocks.GetMockMembershipUser());
 
             var collaborationController = new CollaborationController(
-                MockObject.Get<ILogger>(), 
-                mockContext.Object, 
-                MockObject.Get<INotificationService>(), 
-                mockMembership.Object, 
-                MockObject.Get<IProfileService>(), 
-                MockObject.Get<IImsHeaderLogoService>(), 
+                MockObject.Get<ILogger>(),
+                mockContext.Object,
+                MockObject.Get<INotificationService>(),
+                mockMembership.Object,
+                MockObject.Get<IProfileService>(),
+                MockObject.Get<IImsHeaderLogoService>(),
                 MockObject.Get<IGroupLogoService>());
             return collaborationController;
         }
@@ -134,8 +134,8 @@ namespace Nato.Cms.App.Web.Tests
             MockDocumentCollaborationRepository.Setup(
                 repo =>
                     repo.Get(
-                        It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), 
-                        It.IsAny<bool>(), 
+                        It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(),
+                        It.IsAny<bool>(),
                         It.IsAny<bool>()))
                 .Throws(new ApplicationException());
 
@@ -205,7 +205,7 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Ensure that if the problem is within the document service, that the exception is handled to 
+        /// Ensure that if the problem is within the document service, that the exception is handled to
         /// return an error page rather than the document page
         /// </summary>
         [TestMethod]

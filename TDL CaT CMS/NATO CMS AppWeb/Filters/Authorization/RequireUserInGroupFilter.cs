@@ -61,11 +61,11 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// <param name="groupIdSource">The source to resolve the group ID from.</param>
         /// <param name="requiredRole">The required role in the group (if any).</param>
         public RequireUserInGroupFilter(
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
-            IProfileService profileService, 
-            string idProperty, 
-            GroupIdSource groupIdSource, 
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
+            IProfileService profileService,
+            string idProperty,
+            GroupIdSource groupIdSource,
             Role requiredRole)
         {
             m_idProperty = idProperty;
@@ -85,8 +85,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             base.OnAuthorization(filterContext);
 
             var currentUser = SystemUser.GetCurrentUser(
-                m_membershipService, 
-                m_profileService, 
+                m_membershipService,
+                m_profileService,
                 m_unitOfWork);
 
             UpdateIdValue(filterContext);
@@ -111,7 +111,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 {
                     var errorAlert = new ErrorAlertView
                     {
-                        Title = "Access Denied", 
+                        Title = "Access Denied",
                         Message =
                             "You are not a member of the required group or do not have the required role to access this page."
                     };

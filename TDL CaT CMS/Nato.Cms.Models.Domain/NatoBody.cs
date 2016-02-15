@@ -32,11 +32,11 @@ namespace Nato.Cms.Models.Domain
         /// <param name="id">Database Id</param>
         public NatoBody(string name, int id = default(int))
             : base(
-                name, 
-                ABBREVIATION_LENGTH, 
-                ABBREVIATION_LENGTH_TYPE, 
-                VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, 
-                VALID_NAME_CHARACTERS_REGULAR_EXPRESSION, 
+                name,
+                ABBREVIATION_LENGTH,
+                ABBREVIATION_LENGTH_TYPE,
+                VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION,
+                VALID_NAME_CHARACTERS_REGULAR_EXPRESSION,
                 id)
         {
         }

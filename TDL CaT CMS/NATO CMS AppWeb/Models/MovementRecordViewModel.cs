@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Models
         public Meeting Meeting { get; set; }
 
         /// <summary>
-        /// Select list containing meetings 
+        /// Select list containing meetings
         /// </summary>
         public SelectList Meetings { get; set; }
 

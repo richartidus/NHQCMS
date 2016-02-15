@@ -30,9 +30,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// Part constructed (membershipService and profileService) by Ninject.
         /// </summary>
         public ActionItemStatusController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -67,11 +67,11 @@ namespace Nato.Cms.App.Web.Controllers
             var groupsViewModel = GenerateGroupViewModel();
             var viewModel = new RespondActionItemViewModel
             {
-                ActionItem = actionItem, 
-                DocumentTypes = documentTypeViewModel, 
-                Groups = groupsViewModel, 
+                ActionItem = actionItem,
+                DocumentTypes = documentTypeViewModel,
+                Groups = groupsViewModel,
                 CurrentGroup =
-                    GetRepository<MeetingActionItem>().Get(mai => mai.Id == id).FirstOrDefault().Meeting.GroupId, 
+                    GetRepository<MeetingActionItem>().Get(mai => mai.Id == id).FirstOrDefault().Meeting.GroupId,
             };
             return View("Respond", viewModel);
         }
@@ -163,7 +163,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Public method for retrieving a list of outstanding Action Items. 
+        /// Public method for retrieving a list of outstanding Action Items.
         /// Created for accessing in other controllers
         /// </summary>
         /// <param name="id">The Meeting Id to retrieve action items for</param>
@@ -263,8 +263,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 actionItemResponse = new ActionItemNations
                 {
-                    IsIncluded = false, 
-                    NationId = user.CmsUser.GetParticipatingEntity().Id, 
+                    IsIncluded = false,
+                    NationId = user.CmsUser.GetParticipatingEntity().Id,
                     MeetingActionItemId = id
                 };
             }
@@ -292,9 +292,9 @@ namespace Nato.Cms.App.Web.Controllers
             var group = GetRepository<MeetingActionItem>().Get(viewModel.ActionItemId).Meeting.Group;
             var response = new ActionItemResponse
             {
-                UserId = GetCurrentLogedInUser().CmsUser.Id, 
-                MeetingActionItemId = viewModel.ActionItemId, 
-                RevisionId = viewModel.RevisionId, 
+                UserId = GetCurrentLogedInUser().CmsUser.Id,
+                MeetingActionItemId = viewModel.ActionItemId,
+                RevisionId = viewModel.RevisionId,
                 IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
             };
             GetRepository<ActionItemResponse>().Save(response);
@@ -366,8 +366,8 @@ namespace Nato.Cms.App.Web.Controllers
                         documentsViewModel.Add(
                             new DocumentViewModel
                             {
-                                FileRevisionId = latestRevision.Id, 
-                                FileRevisionTitle = document.Title, 
+                                FileRevisionId = latestRevision.Id,
+                                FileRevisionTitle = document.Title,
                             });
                     }
                 }
@@ -383,7 +383,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="actionItemsForMeeting">The list of Action Items.</param>
         /// <returns>Model to be passed though to the Index view.</returns>
         private ActionItemListViewModel CreateActionItemListViewModel(
-            IEnumerable<MeetingActionItem> actionItemsForMeeting, 
+            IEnumerable<MeetingActionItem> actionItemsForMeeting,
             Meeting meeting)
         {
             var minimumMeetingDate = new DateTime(2011, 10, 16);
@@ -392,10 +392,10 @@ namespace Nato.Cms.App.Web.Controllers
             var group = GetRepository<Group>().Get(meeting.Group.Id);
             var actionItemListViewModel = new ActionItemListViewModel
             {
-                ActionItems = actionItems.OrderByDescending(a => a.MeetingNumber), 
-                MeetingsWithOpenActionItems = meetingsWithOpenActionItems, 
-                Meetings = meetings, 
-                IsHeadOfDelegation = IsHeadOfDelegation, 
+                ActionItems = actionItems.OrderByDescending(a => a.MeetingNumber),
+                MeetingsWithOpenActionItems = meetingsWithOpenActionItems,
+                Meetings = meetings,
+                IsHeadOfDelegation = IsHeadOfDelegation,
                 MeetingBeingViewed = meeting
             };
             return actionItemListViewModel;
@@ -436,8 +436,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var revisionItem = new RevisionViewModel
                 {
-                    Id = item.Id, 
-                    FileName = item.Revision.File.FullFileName, 
+                    Id = item.Id,
+                    FileName = item.Revision.File.FullFileName,
                     AddedAtThisMeeting = item.ItemWasAddedAtMeeting(meeting)
                 };
 
@@ -466,19 +466,19 @@ namespace Nato.Cms.App.Web.Controllers
                 var excludedNations = PopulateNationsViewModel(actionItemNations.Where(ain => ain.IsIncluded == false));
                 var actionItemStatus = new MeetingActionItemStatusListViewModel
                 {
-                    Id = meetingActionItem.Id, 
-                    ActionItemDescription = meetingActionItem.Description, 
-                    ActionItemNumber = meetingActionItem.ActionItem.ActionItemNumber, 
-                    CanRespond = IsEligibleForResponding(meetingActionItem, includedNations, excludedNations), 
-                    Deadline = meetingActionItem.Deadline.ToShortDateString(), 
-                    ExemptActionees = excludedNations.ToList(), 
-                    IncludedActionees = includedNations.ToList(), 
-                    MeetingNumber = meetingActionItem.ActionItem.Meeting.Number, 
-                    SilenceProcedure = meetingActionItem.SilenceProcedure, 
-                    NationsAndSCs = meetingActionItem.All, 
-                    DocumentNames = GetDocumentsSubmittedForActionItem(meetingActionItem.ActionItem.Id), 
-                    MeetingActionItemRaisedAt = meetingActionItem.ActionItem.Meeting, 
-                    OpenClosed = meetingActionItem.OpenClosed, 
+                    Id = meetingActionItem.Id,
+                    ActionItemDescription = meetingActionItem.Description,
+                    ActionItemNumber = meetingActionItem.ActionItem.ActionItemNumber,
+                    CanRespond = IsEligibleForResponding(meetingActionItem, includedNations, excludedNations),
+                    Deadline = meetingActionItem.Deadline.ToShortDateString(),
+                    ExemptActionees = excludedNations.ToList(),
+                    IncludedActionees = includedNations.ToList(),
+                    MeetingNumber = meetingActionItem.ActionItem.Meeting.Number,
+                    SilenceProcedure = meetingActionItem.SilenceProcedure,
+                    NationsAndSCs = meetingActionItem.All,
+                    DocumentNames = GetDocumentsSubmittedForActionItem(meetingActionItem.ActionItem.Id),
+                    MeetingActionItemRaisedAt = meetingActionItem.ActionItem.Meeting,
+                    OpenClosed = meetingActionItem.OpenClosed,
                 };
                 KeepTrackOfMeetingsWithOpenActionItems(meetingActionItem.ActionItem.Meeting);
                 actionItemResponseViewModel.Add(actionItemStatus);
@@ -532,8 +532,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>True if </returns>
         private bool IsEligibleForResponding(
-            MeetingActionItem actionItem, 
-            IEnumerable<NationViewModel> includedNations, 
+            MeetingActionItem actionItem,
+            IEnumerable<NationViewModel> includedNations,
             IEnumerable<NationViewModel> excludedNations)
         {
             var targetGroup = actionItem.Meeting.Group;
@@ -551,8 +551,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="item">Action Item that the nation is requesting access to</param>
         /// <returns>Boolean value as to whether included nations can view the document, and excluded cannot.</returns>
         private bool UserNationCanView(
-            IEnumerable<NationViewModel> includedNations, 
-            IEnumerable<NationViewModel> excludedNations, 
+            IEnumerable<NationViewModel> includedNations,
+            IEnumerable<NationViewModel> excludedNations,
             MeetingActionItem item)
         {
             bool IsEligibleForResponding = false;
@@ -632,7 +632,7 @@ namespace Nato.Cms.App.Web.Controllers
                     nationsViewModel.Add(
                         new NationViewModel
                         {
-                            Abbreviation = nation.DocumentOwner.Abbreviation, 
+                            Abbreviation = nation.DocumentOwner.Abbreviation,
                             Id = nation.DocumentOwner.Id
                         });
                 }
@@ -677,8 +677,8 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<Meeting>()
                     .Get(m => m.Group.Id == groupId)
                     .Where(m => m.Start > minimumMeetingDate)
-                    .OrderByDescending(m => m.Number), 
-                "Id", 
+                    .OrderByDescending(m => m.Number),
+                "Id",
                 "Number");
             return meetings;
         }

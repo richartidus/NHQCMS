@@ -12,8 +12,8 @@ using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 {
     public class AgendaWordDocument
-        : DocumentWriterBase, 
-            IDocumentWriter, 
+        : DocumentWriterBase,
+            IDocumentWriter,
             IDisposable
     {
         private readonly string m_releasability;
@@ -27,12 +27,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private IEnumerable<MeetingActionItem> m_meetingActionItem = default(IEnumerable<MeetingActionItem>);
 
         internal AgendaWordDocument(
-            Agenda agenda, 
-            string releasability, 
-            IEnumerable<MeetingActionItem> meetingActionItem, 
-            string documentName, 
-            IWordDocumentStyler documentStyler, 
-            AgendaDocumentBodyWriter documentBodyWriter, 
+            Agenda agenda,
+            string releasability,
+            IEnumerable<MeetingActionItem> meetingActionItem,
+            string documentName,
+            IWordDocumentStyler documentStyler,
+            AgendaDocumentBodyWriter documentBodyWriter,
             WordprocessingDocumentFacade wordDocument)
             : base(documentName, wordDocument)
         {
@@ -112,7 +112,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             /*      An example of the introduction text that was added to the hand craft documents
                         CONSULTATION, COMMAND AND CONTROL BOARD (C3B)
                 COMMUNICATION AND INFORMATION SERVICES CAPABILITY PANEL (CIS CaP)
-                
+
                       TACTICAL DATA LINK CAPABILITY TEAM (TDL CaT)
                                 5th TDL CaT Meeting
                                     Draft Agenda
@@ -125,22 +125,22 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             if (m_Agenda.Meeting.Start.Month == m_Agenda.Meeting.End.Month)
             {
                 meetingDatesAndLocation = string.Format(
-                    "({0:D2} - {1:D2} {2} {3}, {4})", 
-                    m_Agenda.Meeting.Start.Day, 
-                    m_Agenda.Meeting.End.Day, 
-                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_Agenda.Meeting.Start.Month), 
-                    m_Agenda.Meeting.Start.Year, 
+                    "({0:D2} - {1:D2} {2} {3}, {4})",
+                    m_Agenda.Meeting.Start.Day,
+                    m_Agenda.Meeting.End.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_Agenda.Meeting.Start.Month),
+                    m_Agenda.Meeting.Start.Year,
                     m_Agenda.Meeting.Location);
             }
             else
             {
                 meetingDatesAndLocation = string.Format(
-                    "({0:D2} {1} - {2:D2} {3} {4}, {5})", 
-                    m_Agenda.Meeting.Start.Day, 
-                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_Agenda.Meeting.Start.Month), 
-                    m_Agenda.Meeting.End.Day, 
-                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_Agenda.Meeting.End.Month), 
-                    m_Agenda.Meeting.Start.Year, 
+                    "({0:D2} {1} - {2:D2} {3} {4}, {5})",
+                    m_Agenda.Meeting.Start.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_Agenda.Meeting.Start.Month),
+                    m_Agenda.Meeting.End.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_Agenda.Meeting.End.Month),
+                    m_Agenda.Meeting.Start.Year,
                     m_Agenda.Meeting.Location);
             }
 

@@ -36,20 +36,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         public CollaborationController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            INotificationService notificationService, 
-            IMembershipService membershipService, 
-            IProfileService profileService, 
-            IImsHeaderLogoService imsHeaderLogoService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            INotificationService notificationService,
+            IMembershipService membershipService,
+            IProfileService profileService,
+            IImsHeaderLogoService imsHeaderLogoService,
             IGroupLogoService groupLogoService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
             DocumentsService = new DocumentsService(
-                unitOfWork, 
-                notificationService, 
-                logger, 
-                imsHeaderLogoService, 
+                unitOfWork,
+                notificationService,
+                logger,
+                imsHeaderLogoService,
                 groupLogoService);
         }
 
@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var viewModel = new StartCollaborationViewModel()
             {
-                DocumentId = id, 
+                DocumentId = id,
                 EndDate = DateTime.UtcNow.Date
             };
             return PartialView("_StartCollaborationModal", viewModel);
@@ -100,9 +100,9 @@ namespace Nato.Cms.App.Web.Controllers
                         try
                         {
                             DocumentsService.StartCollaboration(
-                                model.EndDate, 
-                                document.GetUnpublishedRevision(), 
-                                ConvertCollaboratorViewModels(model.Collaborators), 
+                                model.EndDate,
+                                document.GetUnpublishedRevision(),
+                                ConvertCollaboratorViewModels(model.Collaborators),
                                 GetCurrentUser());
                             returnAction = Json(new { success = true });
                         }
@@ -114,14 +114,14 @@ namespace Nato.Cms.App.Web.Controllers
                     else
                     {
                         ModelState.AddModelError(
-                            string.Empty, 
+                            string.Empty,
                             "Document does not have a draft revision.  Cannot start collaboration");
                     }
                 }
                 else
                 {
                     ModelState.AddModelError(
-                        string.Empty, 
+                        string.Empty,
                         "You don't have permission to start collaboration on this document");
                 }
             }
@@ -195,9 +195,9 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(
                     u => new
                     {
-                        id = u.Id, 
-                        title = u.NatoRankTitle.Name, 
-                        name = string.Format("{0} {1}", u.FirstName, u.LastName), 
+                        id = u.Id,
+                        title = u.NatoRankTitle.Name,
+                        name = string.Format("{0} {1}", u.FirstName, u.LastName),
                         nation = u.Nationality.Abbreviation
                     });
 
@@ -301,14 +301,14 @@ namespace Nato.Cms.App.Web.Controllers
 
             var model = new CollaboratorViewModel()
             {
-                UserId = user.Id, 
+                UserId = user.Id,
                 DisplayName =
                     string.Format(
-                        "{0} {1} {2}, {3}", 
-                        user.NatoRankTitle.Name, 
-                        user.FirstName, 
-                        user.LastName, 
-                        user.Nationality.Abbreviation), 
+                        "{0} {1} {2}, {3}",
+                        user.NatoRankTitle.Name,
+                        user.FirstName,
+                        user.LastName,
+                        user.Nationality.Abbreviation),
                 CollaborationRight = collaborationRight
             };
             return PartialView("_CollaboratorRow", model);
@@ -444,8 +444,8 @@ namespace Nato.Cms.App.Web.Controllers
         private void DiscardCheckout(Document document)
         {
             var documentSharePointConnector = new DocumentSharePointConnector(
-                GetSharePointContext(), 
-                UnitOfWork, 
+                GetSharePointContext(),
+                UnitOfWork,
                 Logger);
             documentSharePointConnector.ForceDiscardCheckout(document, GetCurrentUser());
         }
@@ -461,7 +461,7 @@ namespace Nato.Cms.App.Web.Controllers
             foreach (var documentCollaboration in documentCollaborations)
             {
                 DocumentsService.EndCollaboration(
-                    documentCollaboration, 
+                    documentCollaboration,
                     CollaborationChangeReason.OriginatorStoppedCollaboration);
             }
         }
@@ -483,15 +483,15 @@ namespace Nato.Cms.App.Web.Controllers
                 sharePointContext.Load(sharePointFile, file => file.CheckedOutByUser);
                 sharePointContext.ExecuteQuery();
                 var systemUser = SystemUser.GetUserBySharePointUser(
-                    sharePointFile.CheckedOutByUser, 
-                    MembershipService, 
-                    ProfileService, 
-                    UnitOfWork, 
+                    sharePointFile.CheckedOutByUser,
+                    MembershipService,
+                    ProfileService,
+                    UnitOfWork,
                     Logger);
 
                 DocumentsService.NotifyIntensionToStopCollabotation(
-                    documentCollaboration, 
-                    CollaborationChangeReason.OriginatorWantsToStopCollaboration, 
+                    documentCollaboration,
+                    CollaborationChangeReason.OriginatorWantsToStopCollaboration,
                     systemUser.CmsUser);
             }
         }

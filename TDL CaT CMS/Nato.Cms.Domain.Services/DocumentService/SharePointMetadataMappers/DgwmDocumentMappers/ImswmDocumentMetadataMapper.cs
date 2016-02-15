@@ -25,10 +25,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
             ContentTypeInstance.DocumentNumber = imswmDocument.DocumentNumber;
             ContentTypeInstance.SilenceProcedure = GetSilenceProcedure(imswmDocument);
             ContentTypeInstance.ActionOfficerName = string.Format(
-                "{0} {1}. {2}, {3}", 
-                imswmDocument.ActionOfficer.NatoRankTitle.Name, 
-                imswmDocument.ActionOfficer.FirstName[0], 
-                imswmDocument.ActionOfficer.LastName, 
+                "{0} {1}. {2}, {3}",
+                imswmDocument.ActionOfficer.NatoRankTitle.Name,
+                imswmDocument.ActionOfficer.FirstName[0],
+                imswmDocument.ActionOfficer.LastName,
                 imswmDocument.ActionOfficer.GetParticipatingEntity().Abbreviation);
             ContentTypeInstance.DowngradeInstructions = "Insert downgrade instructions here...";
             ContentTypeInstance.Addressee = string.IsNullOrWhiteSpace(imswmDocument.Addressee)

@@ -41,8 +41,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// Responsible for building the view that will be returned to generate a document
         /// </summary>
         public DocumentGenerationPartialViewConfigurationFactory(
-            UnitOfWork unitOfWork, 
-            SystemUser currentUser, 
+            UnitOfWork unitOfWork,
+            SystemUser currentUser,
             IImsHeaderLogoService imsHeaderLogoService)
         {
             m_unitOfWork = unitOfWork;
@@ -71,17 +71,17 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             {
                 case "Working Paper":
                     result = NewPaper(
-                        "_NewWorkingPaperPartial", 
+                        "_NewWorkingPaperPartial",
                         GetRepository<PaperDocumentType>().GetWorkingPaperType());
                     break;
                 case "Information Paper":
                     result = NewPaper(
-                        "_NewInformationPaperPartial", 
+                        "_NewInformationPaperPartial",
                         GetRepository<PaperDocumentType>().GetInformationPaperType());
                     break;
                 case "Presentation":
                     result = NewPaper(
-                        "_NewPresentationPartial", 
+                        "_NewPresentationPartial",
                         GetRepository<PaperDocumentType>().GetPresentationType());
                     break;
                 case "Change Proposal":
@@ -121,8 +121,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             return new ViewConfiguration()
             {
-                ViewName = "_NewNhqc3sDocumentPartial", 
-                Model = GetNewNhqc3sDocumentViewModel(), 
+                ViewName = "_NewNhqc3sDocumentPartial",
+                Model = GetNewNhqc3sDocumentViewModel(),
                 Permission = Permission.CreateDgwmDocument
             };
         }
@@ -134,9 +134,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         private NewNhqc3sDocumentViewModel GetNewNhqc3sDocumentViewModel()
         {
             var viewModelFactory = new NewNhqc3sDocumentViewModelFactory(
-                m_unitOfWork, 
+                m_unitOfWork,
                 m_currentUser) {
-                                  SourceGroup = m_Group 
+                                  SourceGroup = m_Group
                                };
 
             return viewModelFactory.Build();
@@ -151,8 +151,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             return new ViewConfiguration()
             {
-                ViewName = "_NewExternalImsDocumentPartial", 
-                Model = GetExternalImsDocumentViewModel(newDocumentType), 
+                ViewName = "_NewExternalImsDocumentPartial",
+                Model = GetExternalImsDocumentViewModel(newDocumentType),
                 Permission = Permission.CreateDgwmDocument
             };
         }
@@ -165,9 +165,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             NewExternalImsDocumentType newDocumentType)
         {
             var viewModelFactory = new NewImsDocumentViewModelFactoryBase<NewExternalImsDocumentViewModel>(
-                m_unitOfWork, 
+                m_unitOfWork,
                 m_currentUser) {
-                                  SourceGroup = m_Group 
+                                  SourceGroup = m_Group
                                };
 
             var viewModel = viewModelFactory.Build();
@@ -184,8 +184,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             return new ViewConfiguration()
             {
-                ViewName = "_NewImstamPartial", 
-                Model = GetNewImsDocumentViewModel(), 
+                ViewName = "_NewImstamPartial",
+                Model = GetNewImsDocumentViewModel(),
                 Permission = Permission.CreateDgwmDocument
             };
         }
@@ -197,9 +197,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         private NewImsDocumentViewModel GetNewImsDocumentViewModel()
         {
             var viewModelFactory = new NewImsDocumentViewModelFactoryBase<NewImsDocumentViewModel>(
-                m_unitOfWork, 
+                m_unitOfWork,
                 m_currentUser) {
-                                  SourceGroup = m_Group 
+                                  SourceGroup = m_Group
                                };
 
             return viewModelFactory.Build();
@@ -228,8 +228,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             return new ViewConfiguration()
             {
-                ViewName = "_NewAc322Partial", 
-                Model = GetNewAc322DocumentviewModel(), 
+                ViewName = "_NewAc322Partial",
+                Model = GetNewAc322DocumentviewModel(),
                 Permission = Permission.CreateDgwmDocument
             };
         }
@@ -241,8 +241,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         private NewAc322DocumentViewModel GetNewAc322DocumentviewModel()
         {
             var viewModelFactory = new NewAc322DocumentViewModelFactory(
-                m_unitOfWork, 
-                m_currentUser, 
+                m_unitOfWork,
+                m_currentUser,
                 m_imsHeaderLogoService)
             {
                 SourceGroup = m_Group
@@ -274,8 +274,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             var viewConfiguration = new ViewConfiguration()
             {
-                Model = GetPaperViewModel(paperType), 
-                ViewName = paperPartialName, 
+                Model = GetPaperViewModel(paperType),
+                ViewName = paperPartialName,
                 Permission = Permission.DocumentsCreateDraftDocuments
             };
 
@@ -291,7 +291,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             var viewModelFactory = new NewPaperViewModelFactory(m_unitOfWork, m_currentUser)
             {
-                CapabilityTeam = m_Group, 
+                CapabilityTeam = m_Group,
                 PaperType = paperType
             };
 
@@ -308,8 +308,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             var viewConfiguration = new ViewConfiguration()
             {
-                ViewName = "_NewChangeProposalPartial", 
-                Model = GetNewChangeProposalViewModel(), 
+                ViewName = "_NewChangeProposalPartial",
+                Model = GetNewChangeProposalViewModel(),
                 Permission = Permission.ChangeProposalCreate
             };
 

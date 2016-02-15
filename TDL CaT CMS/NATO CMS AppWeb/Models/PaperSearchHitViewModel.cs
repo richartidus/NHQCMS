@@ -4,7 +4,7 @@ using Nato.Cms.App.Web.Models.Documents;
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
-    /// Contains display data on a paper that matched the search criteria 
+    /// Contains display data on a paper that matched the search criteria
     /// </summary>
     public class PaperSearchHitViewModel : DocumentSearchBaseViewModel
     {

@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var supportStaff = new SupportStaffViewModel
             {
-                Name = "Data Link Support Staff", 
+                Name = "Data Link Support Staff",
                 Abbreviation = "DLSS"
             };
 
@@ -100,7 +100,7 @@ namespace Nato.Cms.App.Web.Tests
             participatingEntityRepo.Setup(repo => repo.Save(It.IsAny<SupportStaff>())).Throws(dbUpdateException);
             var supportStaff = new SupportStaffViewModel
             {
-                Name = "Data Link Support Staff", 
+                Name = "Data Link Support Staff",
                 Abbreviation = "DLSS"
             };
 
@@ -157,8 +157,8 @@ namespace Nato.Cms.App.Web.Tests
 
             var supportStaff = new SupportStaffViewModel
             {
-                Id = expectedId, 
-                Name = "Data Link Support Staff", 
+                Id = expectedId,
+                Name = "Data Link Support Staff",
                 Abbreviation = "DLSS"
             };
 
@@ -200,8 +200,8 @@ namespace Nato.Cms.App.Web.Tests
             participatingEntityRepo.Setup(repo => repo.Save(It.IsAny<SupportStaff>())).Throws(dbUpdateException);
             var supportStaff = new SupportStaffViewModel
             {
-                Id = 1, 
-                Name = "Data Link Support Staff", 
+                Id = 1,
+                Name = "Data Link Support Staff",
                 Abbreviation = "DLSS"
             };
 
@@ -221,9 +221,9 @@ namespace Nato.Cms.App.Web.Tests
             var repositoryMocker = UnitOfWorkMocker.MockUnitOfWork();
             repositoryMocker.RegisterMockRepository(UnitOfWorkMocker.MockSupportStaffSetup().Object);
             var controller = new SupportStaffController(
-                MockObject.Get<ILogger>(), 
-                repositoryMocker.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                repositoryMocker.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             return controller;
@@ -242,9 +242,9 @@ namespace Nato.Cms.App.Web.Tests
 
             repositoryMocker.RegisterMockRepository(participatingRepo.Object);
             var controller = new SupportStaffController(
-                MockObject.Get<ILogger>(), 
-                repositoryMocker.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                repositoryMocker.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             return controller;

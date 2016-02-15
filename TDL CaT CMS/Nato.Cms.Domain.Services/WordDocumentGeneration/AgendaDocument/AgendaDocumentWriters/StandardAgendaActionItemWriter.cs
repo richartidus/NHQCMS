@@ -21,7 +21,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDoc
                 " Action Item " +
                 actionItem.IntroducedAtMeeting.Number +
                 "/" +
-                actionItem.ActionItem.ActionItemNumber, 
+                actionItem.ActionItem.ActionItemNumber,
                 AgendaDocumentStyleInformation.ExistingAgendaItemStyleId);
 
             // Add Actionees (nations) to each of the meeting action items
@@ -32,7 +32,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDoc
                 {
                     var includedNation =
                         WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                            "- " + nation.DocumentOwner.Abbreviation, 
+                            "- " + nation.DocumentOwner.Abbreviation,
                             AgendaDocumentStyleInformation.IndentedNationStyleId);
                     agendaItemParagraphs.Add(includedNation);
                 }
@@ -49,7 +49,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDoc
                 var deadLine =
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle(
                         "- " + NumberOrdinal.Ordinal(meetingDeadline.Number) + " " + meetingDeadline.Group.Name +
-                        " Meeting", 
+                        " Meeting",
                         AgendaDocumentStyleInformation.IndentedNationStyleId);
                 agendaItemParagraphs.Add(deadLine);
             }

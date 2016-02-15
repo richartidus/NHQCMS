@@ -26,7 +26,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
             var mockAccountPermissionRepository = MockAccountPermissionRepository(new List<AccountPermission>());
 
             var permissionChecker = new PermissionChecker(
-                mockGlobalPermissionRepository, 
+                mockGlobalPermissionRepository,
                 mockAccountPermissionRepository);
             try
             {
@@ -57,7 +57,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
             var mockAccountPermissionRepository = MockAccountPermissionRepository(new List<AccountPermission>());
 
             var permissionChecker = new PermissionChecker(
-                mockGlobalPermissionRepository, 
+                mockGlobalPermissionRepository,
                 mockAccountPermissionRepository);
             permissionChecker.RequirePermission(testAccount, TEST_PERMISSION);
         }
@@ -79,7 +79,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
                 });
 
             var permissionChecker = new PermissionChecker(
-                mockGlobalPermissionRepository, 
+                mockGlobalPermissionRepository,
                 mockAccountPermissionRepository);
             permissionChecker.RequirePermission(testAccount, TEST_PERMISSION);
         }
@@ -102,7 +102,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
             var testAccount = new Account { Role = TEST_ROLE };
 
             var permissionChecker = new PermissionChecker(
-                mockGlobalPermissionRepository, 
+                mockGlobalPermissionRepository,
                 mockAccountPermissionRepository);
 
             Assert.IsTrue(permissionChecker.HasPermission(testAccount, TEST_PERMISSION));
@@ -119,7 +119,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
             var testAccount = new Account();
 
             var permissionChecker = new PermissionChecker(
-                mockGlobalPermissionRepository, 
+                mockGlobalPermissionRepository,
                 mockAccountPermissionRepository);
 
             Assert.IsFalse(permissionChecker.HasPermission(testAccount, Permission.ChangeProposalPublishReject));

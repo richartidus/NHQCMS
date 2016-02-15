@@ -120,17 +120,17 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         {
             var reviewLines = new List<DgwmWorkflowReviewLine>()
             {
-                new DgwmWorkflowReviewLine(DgwmReviewerType.Originator, DgwmWorkflowReviewLineState.Approved, user), 
-                new DgwmWorkflowReviewLine(DgwmReviewerType.ActionOfficer), 
-                new DgwmWorkflowReviewLine(DgwmReviewerType.StaffAssistant), 
-                new DgwmWorkflowReviewLine(DgwmReviewerType.Contributor), 
-                new DgwmWorkflowReviewLine(DgwmReviewerType.GroupSecretary), 
-                new DgwmWorkflowReviewLine(DgwmReviewerType.BranchHead), 
-                new DgwmWorkflowReviewLine(DgwmReviewerType.C3BSecretary), 
-                new DgwmWorkflowReviewLine(DgwmReviewerType.GroupChairman), 
-                new DgwmWorkflowReviewLine(DgwmReviewerType.DeputyDirector), 
-                new DgwmWorkflowReviewLine(DgwmReviewerType.NationalCoViceChairman), 
-                new DgwmWorkflowReviewLine(DgwmReviewerType.Director), 
+                new DgwmWorkflowReviewLine(DgwmReviewerType.Originator, DgwmWorkflowReviewLineState.Approved, user),
+                new DgwmWorkflowReviewLine(DgwmReviewerType.ActionOfficer),
+                new DgwmWorkflowReviewLine(DgwmReviewerType.StaffAssistant),
+                new DgwmWorkflowReviewLine(DgwmReviewerType.Contributor),
+                new DgwmWorkflowReviewLine(DgwmReviewerType.GroupSecretary),
+                new DgwmWorkflowReviewLine(DgwmReviewerType.BranchHead),
+                new DgwmWorkflowReviewLine(DgwmReviewerType.C3BSecretary),
+                new DgwmWorkflowReviewLine(DgwmReviewerType.GroupChairman),
+                new DgwmWorkflowReviewLine(DgwmReviewerType.DeputyDirector),
+                new DgwmWorkflowReviewLine(DgwmReviewerType.NationalCoViceChairman),
+                new DgwmWorkflowReviewLine(DgwmReviewerType.Director),
                 new DgwmWorkflowReviewLine(DgwmReviewerType.IHubPublishing)
             };
 

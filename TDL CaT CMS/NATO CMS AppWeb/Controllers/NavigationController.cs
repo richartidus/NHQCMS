@@ -27,9 +27,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService">Membership service to be used</param>
         /// <param name="profileService">Profile service to used</param>
         public NavigationController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -58,14 +58,14 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Groups =
                         groups.Select(group => new NavBarGroupModel { Id = @group.Id, Name = @group.Name })
-                            .OrderBy(x => x.Name), 
+                            .OrderBy(x => x.Name),
                     UnreadNotifications =
                         GetRepository<Notification>()
                             .Get()
                             .Where(x => x.User.Email.ToLower() == userEmail && x.Read == false)
-                            .OrderByDescending(x => x.Time), 
-                    CurrentUserIsSuperUser = currentUser.SuperUser, 
-                    CurrentUserIsNatoHqStaff = currentUser.CmsUser.IsNatoHqStaff(), 
+                            .OrderByDescending(x => x.Time),
+                    CurrentUserIsSuperUser = currentUser.SuperUser,
+                    CurrentUserIsNatoHqStaff = currentUser.CmsUser.IsNatoHqStaff(),
                     CurrentUserId = currentUser.CmsUser.Id
                 };
 
@@ -140,12 +140,12 @@ namespace Nato.Cms.App.Web.Controllers
 
             var viewModel = new SideBarViewModel
             {
-                GroupId = group.Id, 
-                GroupName = group.Name, 
-                GroupLogo = group.GroupLogoLocation, 
-                GroupUserRole = currentUserRoleInGroup, 
-                NtdlipActive = false, 
-                CanCastVotes = CanCurrentUserCanVote(group), 
+                GroupId = group.Id,
+                GroupName = group.Name,
+                GroupLogo = group.GroupLogoLocation,
+                GroupUserRole = currentUserRoleInGroup,
+                NtdlipActive = false,
+                CanCastVotes = CanCurrentUserCanVote(group),
             };
 
             if (group.Id.Equals(3) && viewModel.GroupUserRole != null)

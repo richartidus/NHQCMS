@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Models
     }
 
     /// <summary>
-    /// Model for the nav bar 
+    /// Model for the nav bar
     /// </summary>
     public class NavBarGroupModel
     {

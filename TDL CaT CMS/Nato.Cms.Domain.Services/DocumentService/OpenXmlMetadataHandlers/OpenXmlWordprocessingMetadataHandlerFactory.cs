@@ -17,8 +17,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// <param name="wordprocessingDocument">The OpenXml Word Processing document to update the metadata of.</param>
         /// <returns>Handle for the passed document initialised with the OpenXml document.</returns>
         public static BaseOpenXmlWordprocessingMetadataHandler GetHandlerForDocumentType(
-            Document document, 
-            Stream stream, 
+            Document document,
+            Stream stream,
             File file)
         {
             var handler = default(BaseOpenXmlWordprocessingMetadataHandler);

@@ -32,17 +32,17 @@ namespace Nato.Cms.Data.Migrations.Operation
                 // 3. Rename the existing column (so that we can re-create the foreign key relationships later)
                 Generate(
                     new RenameColumnOperation(
-                        operation.PrincipalTable, 
-                        operation.PrincipalColumn, 
+                        operation.PrincipalTable,
+                        operation.PrincipalColumn,
                         tempPrincipalColumnName));
 
                 // 4. Add the new primary key column with the new identity setting
                 Generate(
                     new AddColumnOperation(
-                        operation.PrincipalTable, 
+                        operation.PrincipalTable,
                         new ColumnBuilder().Int(
-                            name: operation.PrincipalColumn, 
-                            nullable: false, 
+                            name: operation.PrincipalColumn,
+                            nullable: false,
                             identity: operation.Change == IdentityChange.SwitchIdentityOn)));
 
                 var objectNameBracketer = new SqlServerObjectIdentifierBracketer();
@@ -50,7 +50,7 @@ namespace Nato.Cms.Data.Migrations.Operation
                 // 5. Update existing data so that previous foreign key relationships remain
                 if (operation.Change == IdentityChange.SwitchIdentityOn)
                 {
-                    // If the new column is an identity column we need to update all 
+                    // If the new column is an identity column we need to update all
                     // foreign key columns with the new values
                     foreach (var item in operation.DependentColumns)
                     {
@@ -67,7 +67,7 @@ namespace Nato.Cms.Data.Migrations.Operation
                 }
                 else
                 {
-                    // If the new column doesn’t have identity on then we can copy the old 
+                    // If the new column doesn’t have identity on then we can copy the old
                     // values from the previous identity column
                     Generate(
                         new SqlOperation(
@@ -78,16 +78,16 @@ namespace Nato.Cms.Data.Migrations.Operation
                 // 6. Drop old primary key column
                 Generate(
                     new DropColumnOperation(
-                        operation.PrincipalTable, 
+                        operation.PrincipalTable,
                         tempPrincipalColumnName));
 
                 // 7. Add primary key constraint
                 Generate(
                     new AddPrimaryKeyOperation
                     {
-                        Table = operation.PrincipalTable, 
+                        Table = operation.PrincipalTable,
                         Columns = {
-                                     operation.PrincipalColumn 
+                                     operation.PrincipalColumn
                                   }
                     });
 
@@ -107,13 +107,13 @@ namespace Nato.Cms.Data.Migrations.Operation
                 Generate(
                     new AddForeignKeyOperation
                     {
-                        DependentTable = item.DependentTable, 
+                        DependentTable = item.DependentTable,
                         DependentColumns = {
-                                              item.ForeignKeyColumn 
-                                           }, 
-                        PrincipalTable = operation.PrincipalTable, 
+                                              item.ForeignKeyColumn
+                                           },
+                        PrincipalTable = operation.PrincipalTable,
                         PrincipalColumns = {
-                                              operation.PrincipalColumn 
+                                              operation.PrincipalColumn
                                            }
                     });
             }
@@ -130,10 +130,10 @@ namespace Nato.Cms.Data.Migrations.Operation
                 Generate(
                     new DropForeignKeyOperation
                     {
-                        DependentTable = item.DependentTable, 
-                        PrincipalTable = operation.PrincipalTable, 
+                        DependentTable = item.DependentTable,
+                        PrincipalTable = operation.PrincipalTable,
                         DependentColumns = {
-                                              item.ForeignKeyColumn 
+                                              item.ForeignKeyColumn
                                            }
                     });
             }

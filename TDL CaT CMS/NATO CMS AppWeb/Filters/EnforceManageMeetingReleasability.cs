@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Filters
         private string MeetingId { get; set; }
 
         /// <summary>
-        /// If the Agenda had a releasability, and the user is not in that releasability, then the method sets the 
+        /// If the Agenda had a releasability, and the user is not in that releasability, then the method sets the
         /// contexts result to the error alert.
         /// </summary>
         /// <param name="filterContext">The action that is currently executing.</param>
@@ -71,16 +71,16 @@ namespace Nato.Cms.App.Web.Filters
         /// Checks that the requested document is accessible to a given user.
         /// </summary>
         private void CheckUserIsInReleasability(
-            AuthorizationContext filterContext, 
-            SystemUser user, 
+            AuthorizationContext filterContext,
+            SystemUser user,
             Releasability releasability)
         {
             if (!user.Nationality.IsInReleasability(releasability))
             {
                 var errorAlert = new ErrorAlertView
                 {
-                    Title = "You do not have permission to access this document.", 
-                    Message = "You cannot access this document.", 
+                    Title = "You do not have permission to access this document.",
+                    Message = "You cannot access this document.",
                     Description = "Access has been restricted based on your account information."
                 };
                 filterContext.Result = errorAlert.ErrorViewResult;

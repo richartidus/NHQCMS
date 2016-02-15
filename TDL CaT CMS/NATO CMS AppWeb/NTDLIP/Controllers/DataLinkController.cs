@@ -20,9 +20,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
     public class DataLinkController : CmsController
     {
         public DataLinkController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -48,7 +48,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             }
 
             return View(
-                "../../NTDLIP/Views/DataLink/Manage", 
+                "../../NTDLIP/Views/DataLink/Manage",
                 dataViewModels
                 );
         }
@@ -180,7 +180,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             var viewModel = new DataLinkViewModel()
             {
-                DataLinkID = dataLink.Id, 
+                DataLinkID = dataLink.Id,
                 DataLinkName = dataLink.Name
             };
 

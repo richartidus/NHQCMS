@@ -29,7 +29,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <returns>Custom XML Part that contains the passed root namespace.</returns>
         /// <exception cref="CustomXmlPartNotFoundException">Thrown if the Custom XML Part cannot be found.</exception>
         public static CustomXmlPart GetCustomXmlPartByNamespace(
-            this IEnumerable<CustomXmlPart> customXmlParts, 
+            this IEnumerable<CustomXmlPart> customXmlParts,
             string namespaceUri)
         {
             foreach (var xmlPart in customXmlParts)
@@ -47,7 +47,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
 
             throw new CustomXmlPartNotFoundException(
                 string.Format(
-                    "The root namespace {0} could not be found in any of the passed Custom XML Parts.", 
+                    "The root namespace {0} could not be found in any of the passed Custom XML Parts.",
                     namespaceUri));
         }
 
@@ -59,7 +59,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <returns>SdtBlock containing the tag.</returns>
         /// <exception cref="InvalidOperationException">Thrown if the tag cannot be found or if more than one instance exists.</exception>
         public static SdtBlock GetBlockContainingContentControlTag(
-            this OpenXmlElement element, 
+            this OpenXmlElement element,
             string tagValue)
         {
             return element.Descendants<SdtBlock>().Single(
@@ -89,7 +89,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <param name="slidePosition">The position of the slide in the presentation (zero-based index).</param>
         /// <returns>The requested slide.</returns>
         public static Slide GetSlideByPosition(
-            this PresentationDocument presentationDocument, 
+            this PresentationDocument presentationDocument,
             int slidePosition)
         {
             var slideIndex =
@@ -106,7 +106,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <returns>The requested shape.</returns>
         /// <exception cref="InvalidOperationException">Thrown if the shape cannot be found or if more than one instance exists.</exception>
         public static Shape GetShapeByName(
-            this OpenXmlPartRootElement slide, 
+            this OpenXmlPartRootElement slide,
             string shapeName)
         {
             return slide.Descendants<Shape>().Single(
@@ -121,8 +121,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <param name="containingPart">The OpenXML part containing the shape.</param>
         /// <param name="imageStream">The stream of the image to use as the fill.</param>
         public static void FillUsingImage(
-            this Shape shape, 
-            OpenXmlPart containingPart, 
+            this Shape shape,
+            OpenXmlPart containingPart,
             Stream imageStream)
         {
             var imagePart = CreateImagePartFromStream(containingPart, imageStream);
@@ -190,8 +190,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <param name="oldValue">The old string value.</param>
         /// <param name="newValue">The new string value.</param>
         public static void ReplaceString(
-            this SharedStringTable stringTable, 
-            string oldValue, 
+            this SharedStringTable stringTable,
+            string oldValue,
             string newValue)
         {
             var matchingTexts =

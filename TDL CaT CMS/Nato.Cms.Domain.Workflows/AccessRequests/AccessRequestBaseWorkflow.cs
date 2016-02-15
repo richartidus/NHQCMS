@@ -47,9 +47,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="mailHandler">Handler to use to send email.</param>
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
         protected AccessRequestBaseWorkflow(
-            UnitOfWork unitOfWork, 
-            IUrlService urlService, 
-            IMailHandler mailHandler, 
+            UnitOfWork unitOfWork,
+            IUrlService urlService,
+            IMailHandler mailHandler,
             Account account = null)
         {
             UnitOfWork = unitOfWork;
@@ -102,27 +102,27 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             var userModel = new User
             {
-                Status = (User.Statuses)request.Status, 
-                SubStatus = GetSubStatus(request), 
-                NatoRankTitle = rankOrTitle, 
-                LastName = request.LastName, 
-                FirstName = request.FirstName, 
-                Nationality = nationality, 
-                AssociatedBody = GetAssociatedBodyFromRequest(request), 
-                NatoAgency = GetNatoAgency(request.NatoAgencyId), 
-                Organisation = GetOrganisation(request), 
-                Position = request.Position, 
-                Email = request.Email, 
-                AdditionalEmail = request.AdditionalEmail, 
-                NsnDsn = request.NsnDsn, 
-                Phone = request.Phone, 
-                Fax = request.Fax, 
-                AddressLine1 = request.AddressLine1, 
-                AddressLine2 = request.AddressLine2, 
-                AddressLine3 = request.AddressLine3, 
-                City = request.City, 
-                State = request.State, 
-                ZipCode = request.ZipCode, 
+                Status = (User.Statuses)request.Status,
+                SubStatus = GetSubStatus(request),
+                NatoRankTitle = rankOrTitle,
+                LastName = request.LastName,
+                FirstName = request.FirstName,
+                Nationality = nationality,
+                AssociatedBody = GetAssociatedBodyFromRequest(request),
+                NatoAgency = GetNatoAgency(request.NatoAgencyId),
+                Organisation = GetOrganisation(request),
+                Position = request.Position,
+                Email = request.Email,
+                AdditionalEmail = request.AdditionalEmail,
+                NsnDsn = request.NsnDsn,
+                Phone = request.Phone,
+                Fax = request.Fax,
+                AddressLine1 = request.AddressLine1,
+                AddressLine2 = request.AddressLine2,
+                AddressLine3 = request.AddressLine3,
+                City = request.City,
+                State = request.State,
+                ZipCode = request.ZipCode,
                 Country = country
             };
 
@@ -266,11 +266,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             var account = new Account
             {
-                User = User, 
-                Group = requestedGroup, 
-                Role = GetRole(request), 
-                Status = GetPendingStatus(request, requestedGroup, User.GetParticipatingEntity()), 
-                RequestReason = request.Reason, 
+                User = User,
+                Group = requestedGroup,
+                Role = GetRole(request),
+                Status = GetPendingStatus(request, requestedGroup, User.GetParticipatingEntity()),
+                RequestReason = request.Reason,
                 RecieveEmailNotifications = true
             };
 
@@ -369,8 +369,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="participatingEntity">The entity of the user the account is for.</param>
         /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
         private Account.AccountStatus GetPendingStatus(
-            IAccessRequest request, 
-            Group group, 
+            IAccessRequest request,
+            Group group,
             DocumentOwner participatingEntity)
         {
             var status = Account.AccountStatus.AwaitingApproval;
@@ -434,14 +434,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var notificationService = new NotificationService(UnitOfWork, MailHandler, UrlService);
             notificationService.SendNotification(
-                User, 
-                Account.Group, 
-                Notification.Categories.Information, 
+                User,
+                Account.Group,
+                Notification.Categories.Information,
                 string.Format(
                     "Your request for access to the {0} group has been activated. " +
-                    "You can now access the group in the CMS.", 
-                    Account.Group.Name), 
-                "Group", 
+                    "You can now access the group in the CMS.",
+                    Account.Group.Name),
+                "Group",
                 "Index/" + Account.GroupId);
 
             Account.Status = Account.AccountStatus.Activated;
@@ -457,15 +457,15 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             User.CreationToken = creationToken;
 
             var creationLink = UrlService.GetAbsoluteUrl(
-                "User", 
-                "CreateFromEmailVerification", 
+                "User",
+                "CreateFromEmailVerification",
                 new { token = creationToken });
             var email = MailHandler.NewMailMessageFromSystem(User.Email, User.AdditionalEmail);
             email.Subject = "Activate CMS Account";
             email.Body = string.Format(
                 "Your request for access to the {0} group has been activated. " +
-                "You can finish creating your account using the following link: {1}", 
-                Account.Group.Name, 
+                "You can finish creating your account using the following link: {1}",
+                Account.Group.Name,
                 creationLink
                 );
             MailHandler.SendMessage(email);

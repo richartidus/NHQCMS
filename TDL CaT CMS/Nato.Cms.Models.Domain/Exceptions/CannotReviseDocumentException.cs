@@ -6,7 +6,7 @@ namespace Nato.Cms.Models.Domain.Exceptions
     /// Exception thrown when a document cannot be revised
     /// </summary>
     /// <remarks>
-    /// This exception does not have any custom properties, 
+    /// This exception does not have any custom properties,
     /// thus it does not implement ISerializable.
     /// </remarks>
     [Serializable]

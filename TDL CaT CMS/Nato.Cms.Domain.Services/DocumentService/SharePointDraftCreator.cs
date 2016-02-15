@@ -63,7 +63,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                 // Could not update metadata using standard factory, use SharePointMetadataMapper instead.
                 var sharepointMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(
-                    revision, 
+                    revision,
                     sharePointFile);
                 sharepointMapper.Sync();
             }
@@ -120,7 +120,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                 // Could not update metadata using standard factory, use SharePointMetadataMapper instead.
                 var sharepointMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(
-                    revision, 
+                    revision,
                     sharePointFile);
                 sharepointMapper.Sync();
             }
@@ -249,9 +249,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var listCreationInformation = new ListCreationInformation
             {
-                Title = draftsListTitle, 
-                Url = listUrl, 
-                TemplateFeatureId = Guid.Parse(DOCUMENT_REVISION_LIST_FEATURE_ID), 
+                Title = draftsListTitle,
+                Url = listUrl,
+                TemplateFeatureId = Guid.Parse(DOCUMENT_REVISION_LIST_FEATURE_ID),
                 TemplateType = DOCUMENT_REVISION_LIST_TEMPLATE_TYPE
             };
 

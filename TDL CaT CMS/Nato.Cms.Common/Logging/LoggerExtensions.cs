@@ -77,7 +77,7 @@ namespace Nato.Cms.Common.Logging
         {
             var entry = new LogEntry()
             {
-                Message = message, 
+                Message = message,
                 Level = level.ToString()
             };
 
@@ -95,8 +95,8 @@ namespace Nato.Cms.Common.Logging
         {
             var entry = new LogEntry()
             {
-                Message = message, 
-                Level = level.ToString(), 
+                Message = message,
+                Level = level.ToString(),
                 ErrorReference = reference
             };
 
@@ -112,8 +112,8 @@ namespace Nato.Cms.Common.Logging
         public static Guid LogUnhandledException(this ILogger logger, Exception unhandledException)
         {
             var logMessage = string.Format(
-                "Uncaught exception | {0}\n{1}", 
-                unhandledException.Message, 
+                "Uncaught exception | {0}\n{1}",
+                unhandledException.Message,
                 unhandledException.StackTrace ?? "Null stack trace");
             var errorId = Guid.NewGuid();
 

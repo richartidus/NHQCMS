@@ -28,16 +28,16 @@ namespace Nato.Cms.Domain.Services.Tests
         public void StartCollaboration_DocumentCollaborationTargetEndDateCorrect_TargetEndDateTimeSetToEndOfDay()
         {
             var systemUser = new SystemUser(
-                It.IsAny<MembershipUser>(), 
-                It.IsAny<IUserProfile>(), 
-                It.IsAny<User>(), 
-                It.IsAny<UnitOfWork>(), 
+                It.IsAny<MembershipUser>(),
+                It.IsAny<IUserProfile>(),
+                It.IsAny<User>(),
+                It.IsAny<UnitOfWork>(),
                 It.IsAny<IMembershipService>());
 
             var collaboration = DocumentsService.StartCollaboration(
-                EndDateForCollaboration, 
-                Revision, 
-                Collaborators, 
+                EndDateForCollaboration,
+                Revision,
+                Collaborators,
                 systemUser);
 
             Assert.AreEqual(EndDateForCollaboration, collaboration.TargetEndDate);
@@ -50,16 +50,16 @@ namespace Nato.Cms.Domain.Services.Tests
         public void StartCollaboration_DocumentCollaborationDocumentSet_RevisionSetToProvidedDocument()
         {
             var systemUser = new SystemUser(
-                It.IsAny<MembershipUser>(), 
-                It.IsAny<IUserProfile>(), 
-                It.IsAny<User>(), 
-                It.IsAny<UnitOfWork>(), 
+                It.IsAny<MembershipUser>(),
+                It.IsAny<IUserProfile>(),
+                It.IsAny<User>(),
+                It.IsAny<UnitOfWork>(),
                 It.IsAny<IMembershipService>());
 
             var collaboration = DocumentsService.StartCollaboration(
-                EndDateForCollaboration, 
-                Revision, 
-                Collaborators, 
+                EndDateForCollaboration,
+                Revision,
+                Collaborators,
                 systemUser);
 
             Assert.AreEqual(Revision, collaboration.Revision);
@@ -72,16 +72,16 @@ namespace Nato.Cms.Domain.Services.Tests
         public void StartCollaboration_EnsureRevisionStateChanged_RevisionStateChangedToUnderCollaboration()
         {
             var systemUser = new SystemUser(
-                It.IsAny<MembershipUser>(), 
-                It.IsAny<IUserProfile>(), 
-                It.IsAny<User>(), 
-                It.IsAny<UnitOfWork>(), 
+                It.IsAny<MembershipUser>(),
+                It.IsAny<IUserProfile>(),
+                It.IsAny<User>(),
+                It.IsAny<UnitOfWork>(),
                 It.IsAny<IMembershipService>());
 
             var collaboration = DocumentsService.StartCollaboration(
-                EndDateForCollaboration, 
-                Revision, 
-                Collaborators, 
+                EndDateForCollaboration,
+                Revision,
+                Collaborators,
                 systemUser);
 
             Assert.AreEqual(RevisionStatus.UnderCollaboration, collaboration.Revision.Status);
@@ -96,9 +96,9 @@ namespace Nato.Cms.Domain.Services.Tests
             try
             {
                 DocumentsService.StartCollaboration(
-                    EndDateForCollaboration, 
-                    null, 
-                    Collaborators, 
+                    EndDateForCollaboration,
+                    null,
+                    Collaborators,
                     It.IsAny<SystemUser>());
             }
             catch (ArgumentNullException ex)
@@ -117,10 +117,10 @@ namespace Nato.Cms.Domain.Services.Tests
         public void StartCollaboration_EnsureCollaborationSaved_DocumentCollaborationRepositorySaveCalled()
         {
             var systemUser = new SystemUser(
-                It.IsAny<MembershipUser>(), 
-                It.IsAny<IUserProfile>(), 
-                It.IsAny<User>(), 
-                It.IsAny<UnitOfWork>(), 
+                It.IsAny<MembershipUser>(),
+                It.IsAny<IUserProfile>(),
+                It.IsAny<User>(),
+                It.IsAny<UnitOfWork>(),
                 It.IsAny<IMembershipService>());
 
             bool saveMethodCalled = false;
@@ -162,9 +162,9 @@ namespace Nato.Cms.Domain.Services.Tests
             try
             {
                 DocumentsService.StartCollaboration(
-                    EndDateForCollaboration, 
-                    Revision, 
-                    collaborators, 
+                    EndDateForCollaboration,
+                    Revision,
+                    collaborators,
                     It.IsAny<SystemUser>());
             }
             catch (ArgumentException ex)
@@ -204,15 +204,15 @@ namespace Nato.Cms.Domain.Services.Tests
         public void StartCollaboration_CollaboratorsAddedToCollaboration_ReturnedCollaborationContainsCollaborators()
         {
             var systemUser = new SystemUser(
-                It.IsAny<MembershipUser>(), 
-                It.IsAny<IUserProfile>(), 
-                It.IsAny<User>(), 
-                It.IsAny<UnitOfWork>(), 
+                It.IsAny<MembershipUser>(),
+                It.IsAny<IUserProfile>(),
+                It.IsAny<User>(),
+                It.IsAny<UnitOfWork>(),
                 It.IsAny<IMembershipService>());
             var collaboration = DocumentsService.StartCollaboration(
-                EndDateForCollaboration, 
-                Revision, 
-                Collaborators, 
+                EndDateForCollaboration,
+                Revision,
+                Collaborators,
                 systemUser);
 
             foreach (var collaborator in Collaborators)
@@ -232,9 +232,9 @@ namespace Nato.Cms.Domain.Services.Tests
             try
             {
                 DocumentsService.StartCollaboration(
-                    EndDateForCollaboration, 
-                    Revision, 
-                    badCollaboratorList, 
+                    EndDateForCollaboration,
+                    Revision,
+                    badCollaboratorList,
                     It.IsAny<SystemUser>());
             }
             catch (ArgumentException ex)
@@ -253,10 +253,10 @@ namespace Nato.Cms.Domain.Services.Tests
         public void StartCollaboration_NotificationSentToCollaborator_CorrectCallToSendNotificationMade()
         {
             var systemUser = new SystemUser(
-                It.IsAny<MembershipUser>(), 
-                It.IsAny<IUserProfile>(), 
-                It.IsAny<User>(), 
-                It.IsAny<UnitOfWork>(), 
+                It.IsAny<MembershipUser>(),
+                It.IsAny<IUserProfile>(),
+                It.IsAny<User>(),
+                It.IsAny<UnitOfWork>(),
                 It.IsAny<IMembershipService>());
 
             var collaborator = Collaborators.First();
@@ -264,19 +264,19 @@ namespace Nato.Cms.Domain.Services.Tests
 
             string messageContent =
                 string.Format(
-                    @"You've been invited to collaborate on document: {0}. Collaboration on this document will end on the {1}. You have been allocated Read only access to the document.", 
-                    Revision.Document.DocumentNumber, 
+                    @"You've been invited to collaborate on document: {0}. Collaboration on this document will end on the {1}. You have been allocated Read only access to the document.",
+                    Revision.Document.DocumentNumber,
                     EndDateForCollaboration.ToLongDateString());
 
             MockNotificationService.Setup(
                 service =>
                     service.SendNotification(
-                        collaborator.User, 
-                        Revision.Meeting.Group, 
-                        Notification.Categories.Action, 
-                        messageContent, 
-                        "Documents", 
-                        "Document", 
+                        collaborator.User,
+                        Revision.Meeting.Group,
+                        Notification.Categories.Action,
+                        messageContent,
+                        "Documents",
+                        "Document",
                         Revision.Document.Id))
                 .Callback(() => sendNotificationCollaboratorCalled = true);
 
@@ -298,20 +298,20 @@ namespace Nato.Cms.Domain.Services.Tests
             MockNotificationService.Setup(
                 service =>
                     service.SendNotification(
-                        It.IsAny<User>(), 
-                        It.IsAny<Group>(), 
-                        It.IsAny<Notification.Categories>(), 
-                        It.IsAny<string>(), 
-                        It.IsAny<string>(), 
-                        It.IsAny<string>(), 
+                        It.IsAny<User>(),
+                        It.IsAny<Group>(),
+                        It.IsAny<Notification.Categories>(),
+                        It.IsAny<string>(),
+                        It.IsAny<string>(),
+                        It.IsAny<string>(),
                         It.IsAny<int>()))
                 .Callback(() => notificationCallCount++);
 
             var systemUser = new SystemUser(
-                It.IsAny<MembershipUser>(), 
-                It.IsAny<IUserProfile>(), 
-                It.IsAny<User>(), 
-                It.IsAny<UnitOfWork>(), 
+                It.IsAny<MembershipUser>(),
+                It.IsAny<IUserProfile>(),
+                It.IsAny<User>(),
+                It.IsAny<UnitOfWork>(),
                 It.IsAny<IMembershipService>());
             DocumentsService.StartCollaboration(EndDateForCollaboration, Revision, Collaborators, systemUser);
 
@@ -330,8 +330,8 @@ namespace Nato.Cms.Domain.Services.Tests
             MockDocumentCollaborationRepository.Setup(
                 repo =>
                     repo.Get(
-                        It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), 
-                        It.IsAny<bool>(), 
+                        It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(),
+                        It.IsAny<bool>(),
                         It.IsAny<bool>()))
                 .Returns(expiredCollaborations);
 
@@ -353,8 +353,8 @@ namespace Nato.Cms.Domain.Services.Tests
             MockDocumentCollaborationRepository.Setup(
                 repo =>
                     repo.Get(
-                        It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), 
-                        It.IsAny<bool>(), 
+                        It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(),
+                        It.IsAny<bool>(),
                         It.IsAny<bool>()))
                 .Returns(expiredCollaborations);
 
@@ -378,20 +378,20 @@ namespace Nato.Cms.Domain.Services.Tests
             MockDocumentCollaborationRepository.Setup(
                 repo =>
                     repo.Get(
-                        It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), 
-                        It.IsAny<bool>(), 
+                        It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(),
+                        It.IsAny<bool>(),
                         It.IsAny<bool>()))
                 .Returns(expiredCollaborations);
 
             MockNotificationService.Setup(
                 service =>
                     service.SendNotification(
-                        It.IsAny<User>(), 
-                        It.IsAny<Group>(), 
-                        It.IsAny<Notification.Categories>(), 
-                        It.IsAny<string>(), 
-                        It.IsAny<string>(), 
-                        It.IsAny<string>(), 
+                        It.IsAny<User>(),
+                        It.IsAny<Group>(),
+                        It.IsAny<Notification.Categories>(),
+                        It.IsAny<string>(),
+                        It.IsAny<string>(),
+                        It.IsAny<string>(),
                         It.IsAny<int>()))
                 .Callback(() => sendNotificationCollaboratorCalled = true);
 
@@ -413,20 +413,20 @@ namespace Nato.Cms.Domain.Services.Tests
             MockDocumentCollaborationRepository.Setup(
                 repo =>
                     repo.Get(
-                        It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(), 
-                        It.IsAny<bool>(), 
+                        It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(),
+                        It.IsAny<bool>(),
                         It.IsAny<bool>()))
                 .Returns(expiredCollaborations);
 
             MockNotificationService.Setup(
                 service =>
                     service.SendNotification(
-                        It.IsAny<User>(), 
-                        It.IsAny<Group>(), 
-                        It.IsAny<Notification.Categories>(), 
-                        It.IsAny<string>(), 
-                        It.IsAny<string>(), 
-                        It.IsAny<string>(), 
+                        It.IsAny<User>(),
+                        It.IsAny<Group>(),
+                        It.IsAny<Notification.Categories>(),
+                        It.IsAny<string>(),
+                        It.IsAny<string>(),
+                        It.IsAny<string>(),
                         It.IsAny<int>()))
                 .Callback(() => sendNotificationCollaboratorCalled++);
 

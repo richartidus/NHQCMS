@@ -34,11 +34,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
         private bool m_withLinks = false;
 
         public ActionItemDocumentBodyWriter(
-            IActionItemReferenceWriter referenceWriter, 
-            IActionItemResponseWriter responseWriter, 
-            UnitOfWork unitOfWork, 
-            DocumentSharePointConnector sharePoint, 
-            SystemUser currentUser, 
+            IActionItemReferenceWriter referenceWriter,
+            IActionItemResponseWriter responseWriter,
+            UnitOfWork unitOfWork,
+            DocumentSharePointConnector sharePoint,
+            SystemUser currentUser,
             bool withLinks = false)
         {
             m_referenceWriter = referenceWriter;
@@ -50,7 +50,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="actionItemXml"></param>
         /// <param name="wordDocument"></param>
@@ -62,7 +62,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 
             m_Document.SetDocumentPageProperties(orientation: PageOrientationValues.Landscape);
             m_Document.SetDocumentPageMargins(
-                Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)), 
+                Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)),
                 Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)));
 
             // Determine what meetings are in the report. Order by logic flawed as meetingID may not be sequential i.e Id =7122 Number = 02, Id = 7121 Number = 01.  However cannot order by MeetingRaisedNumber as this could contain text if a mistake was made
@@ -73,7 +73,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                 select
                     new MeetingDetails
                     {
-                        MeetingID = int.Parse(actionItem.Element("MeetingRaised").Value), 
+                        MeetingID = int.Parse(actionItem.Element("MeetingRaised").Value),
                         MeetingNumber = actionItem.Element("MeetingRaisedNumber").Value
                     })
                 .Distinct();
@@ -90,12 +90,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
             documentTable.Append(tableProps);
 
             TableGrid tableGrid = new TableGrid(
-                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(1) }, 
-                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(6) }, 
-                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.75) }, 
-                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.75) }, 
-                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.5) }, 
-                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(7) }, 
+                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(1) },
+                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(6) },
+                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.75) },
+                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.75) },
+                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.5) },
+                new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(7) },
                 new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(1.25) });
             documentTable.Append(tableGrid);
 
@@ -112,7 +112,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                 TableRow meetingRow = new TableRow();
                 m_Document.AppendStyle(
                     new Style(
-                        new ParagraphProperties() { SpacingBetweenLines = new SpacingBetweenLines() { Before = "200" } }, 
+                        new ParagraphProperties() { SpacingBetweenLines = new SpacingBetweenLines() { Before = "200" } },
                         new RunProperties() { Color = new Color() { Val = "CCCCCC" }, Bold = new Bold() { Val = true } })
                     {
                         StyleId = "maHeader"
@@ -120,7 +120,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                 TableCell meetingDetailCell =
                     new TableCell(
                         WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                            string.Format("Meeting {0} Action Items", meetingDetails.MeetingNumber), 
+                            string.Format("Meeting {0} Action Items", meetingDetails.MeetingNumber),
                             "maHeader"))
                     {
                         TableCellProperties =
@@ -141,7 +141,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 
                     // Gets a hyperlinked action item number paragraph
                     var actionItemNumber = CreateReferenceParagraph(
-                        matchedAI.Element("Reference").Value, 
+                        matchedAI.Element("Reference").Value,
                         m_unitOfWork.GetRepository<MeetingActionItem>().Get(int.Parse(matchedAI.Element("Id").Value)));
 
                     // cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(matchedAI.Element("Reference").Value)) { TableCellProperties = new TableCellProperties() { TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center } } });
@@ -158,7 +158,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 
                     cellsToAdd.Enqueue(
                         new TableCell(
-                            WordprocessingMLHelper.QuickParagraphCreate(matchedAI.Element("Description").Value), 
+                            WordprocessingMLHelper.QuickParagraphCreate(matchedAI.Element("Description").Value),
                             new TableCellProperties()
                             {
                                 TableCellVerticalAlignment =
@@ -170,21 +170,21 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                             new ParagraphProperties()
                             {
                                 Justification = new Justification() { Val = JustificationValues.Center }
-                            }, 
+                            },
                             new RunProperties() { Bold = new Bold() { Val = true } }
                             ) {
-                                 StyleId = "boldcenter" 
+                                 StyleId = "boldcenter"
                               });
 
                     m_Document.AppendStyle(
                         new Style(
                             new RunProperties()
                             {
-                                Color = new Color() { Val = "FF0000" }, 
+                                Color = new Color() { Val = "FF0000" },
                                 Caps = new Caps() { Val = true }
                             }
                             ) {
-                                 StyleId = "status", BasedOn = new BasedOn() { Val = "boldcenter" } 
+                                 StyleId = "status", BasedOn = new BasedOn() { Val = "boldcenter" }
                               });
 
                     var cellprops = new TableCellProperties()
@@ -198,14 +198,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                         Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.75)
                     };
 
-                    // linq query extract the nation values from the actionees 
+                    // linq query extract the nation values from the actionees
                     var actionees =
                         (from actionee in matchedAI.Element("Actionees").Elements() select actionee.Value).ToArray();
                     cellsToAdd.Enqueue(
                         new TableCell(
                             WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                                string.Join(", ", actionees), 
-                                "boldcenter"), 
+                                string.Join(", ", actionees),
+                                "boldcenter"),
                             actioneeProps));
 
                     var exemptProps = cellprops.CloneNode(true) as TableCellProperties;
@@ -220,8 +220,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                     cellsToAdd.Enqueue(
                         new TableCell(
                             WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                                string.Join(", ", exemptions), 
-                                "boldcenter"), 
+                                string.Join(", ", exemptions),
+                                "boldcenter"),
                             exemptProps));
 
                     var dateProps = cellprops.CloneNode(true) as TableCellProperties;
@@ -237,8 +237,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                                 "\n" +
                                 (bool.Parse(matchedAI.Element("SilenceProcedure").Value)
                                     ? "Silence Procedure"
-                                    : string.Empty), 
-                                "boldcenter"), 
+                                    : string.Empty),
+                                "boldcenter"),
                             dateProps));
 
                     // linq query to extract the exemptions needed
@@ -247,11 +247,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                     TableCell responsesCell =
                         new TableCell(
                             m_responseWriter.WriteParagraph(
-                                matchedAI.Element("RecievedResponses").Elements(), 
-                                m_unitOfWork, 
-                                m_Document, 
-                                m_sharePointConnector, 
-                                m_currentUser, 
+                                matchedAI.Element("RecievedResponses").Elements(),
+                                m_unitOfWork,
+                                m_Document,
+                                m_sharePointConnector,
+                                m_currentUser,
                                 m_withLinks));
                     cellsToAdd.Enqueue(responsesCell);
 
@@ -264,8 +264,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                     cellsToAdd.Enqueue(
                         new TableCell(
                             WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                                matchedAI.Element("Status").Value, 
-                                "status"), 
+                                matchedAI.Element("Status").Value,
+                                "status"),
                             statusprops));
 
                     foreach (var cell in cellsToAdd)
@@ -296,17 +296,17 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
             var returnValue = default(Paragraph);
 
             var fileLocationRelativeToDocument = string.Format(
-                @"../../{0}/{1}", 
-                MeetingZipDirectoryStructure.AgendaDirectory_Record, 
+                @"../../{0}/{1}",
+                MeetingZipDirectoryStructure.AgendaDirectory_Record,
                 NumberOrdinal.Ordinal(actionItem.Meeting.Number) + " " + actionItem.Meeting.Group.Name + " " +
                 "Meeting Agenda.docx");
 
             var fileUri = new Uri(
-                string.Format("{0}#{1}", fileLocationRelativeToDocument, actionItem.Id), 
+                string.Format("{0}#{1}", fileLocationRelativeToDocument, actionItem.Id),
                 UriKind.RelativeOrAbsolute);
             var hlRelationship = m_Document.AddHyperLinkRelationshipToDocument(
-                fileUri, 
-                true, 
+                fileUri,
+                true,
                 "rs" + actionItem.Id.ToString());
 
             var referenceHyperlinkRun = new Run();
@@ -329,7 +329,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
             {
                 var reference = new Hyperlink(referenceHyperlinkRun)
                 {
-                    Id = hlRelationship.Id, 
+                    Id = hlRelationship.Id,
                 };
                 returnValue = new Paragraph(reference);
             }
@@ -359,53 +359,53 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                     new ParagraphProperties()
                     {
                         Justification = new Justification() { Val = JustificationValues.Center }
-                    }, 
+                    },
                     new RunProperties() { Bold = new Bold() { Val = true } }
                     ) {
-                         StyleId = "headerRow" 
+                         StyleId = "headerRow"
                       });
             m_Document.AppendStyle(
                 new Style(
                     new RunProperties() { Color = new Color() { Val = "FF0000" } }
                     ) {
-                         StyleId = "headerRowRed", BasedOn = new BasedOn() { Val = "headerRow" } 
+                         StyleId = "headerRowRed", BasedOn = new BasedOn() { Val = "headerRow" }
                       });
 
             var props =
                 new TableCellProperties(cellBorder())
                 {
-                    Shading = new Shading() { Fill = "CCCCCC" }, 
+                    Shading = new Shading() { Fill = "CCCCCC" },
                     TableCellVerticalAlignment =
                         new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }
                 };
 
             headerCells.Enqueue(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("AI No", "headerRowRed"), 
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("AI No", "headerRowRed"),
                     props.CloneNode(true)));
             headerCells.Enqueue(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Action Item Description", "headerRow"), 
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Action Item Description", "headerRow"),
                     props.CloneNode(true)));
             headerCells.Enqueue(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Actionees", "headerRow"), 
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Actionees", "headerRow"),
                     props.CloneNode(true)));
             headerCells.Enqueue(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Exemptions", "headerRow"), 
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Exemptions", "headerRow"),
                     props.CloneNode(true)));
             headerCells.Enqueue(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Deadline", "headerRow"), 
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Deadline", "headerRow"),
                     props.CloneNode(true)));
             headerCells.Enqueue(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Responses Received", "headerRow"), 
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Responses Received", "headerRow"),
                     props.CloneNode(true)));
             headerCells.Enqueue(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("STATUS", "headerRowRed"), 
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("STATUS", "headerRowRed"),
                     props.CloneNode(true)));
 
             while (headerCells.Count > 0)

@@ -18,8 +18,8 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <param name="permission">The permission to check the account has.</param>
         /// <returns>True if permission is assigned to account, false otherwise.</returns>
         public static bool AccountPermissionExists(
-            this GenericRepository<AccountPermission> accountPermissionRepository, 
-            Account account, 
+            this GenericRepository<AccountPermission> accountPermissionRepository,
+            Account account,
             Permission permission)
         {
             return accountPermissionRepository

@@ -63,9 +63,9 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidValues = new[]
             {
-                " ", 
-                "\t", 
-                "\n", 
+                " ",
+                "\t",
+                "\n",
                 " \t \n \r "
             };
 
@@ -94,8 +94,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                "A valid reason.", 
-                " Yet another valid reason. ", 
+                "A valid reason.",
+                " Yet another valid reason. ",
                 "Still valid.\n"
             };
 

@@ -21,14 +21,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                 {
                     returnValue.Add(
                         WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                            reportAction.Description, 
+                            reportAction.Description,
                             AgendaDocumentStyleInformation.NewActionStrikeThroughItemStyleId));
                 }
                 else
                 {
                     returnValue.Add(
                         WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                            reportAction.Description, 
+                            reportAction.Description,
                             AgendaDocumentStyleInformation.ActionStrikeThroughItemStyleId));
                 }
             }
@@ -40,14 +40,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                 {
                     returnValue.Add(
                         WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                            reportAction.Description, 
+                            reportAction.Description,
                             AgendaDocumentStyleInformation.NewAgendaItemStyleId));
                 }
                 else
                 {
                     returnValue.Add(
                         WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                            reportAction.Description, 
+                            reportAction.Description,
                             AgendaDocumentStyleInformation.ExistingAgendaItemStyleId));
                 }
             }
@@ -59,7 +59,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                 returnValue.Add(
                     WordprocessingMLHelper.QuickParagraphCreate(
                         string.Format(
-                            "The {0}:", 
+                            "The {0}:",
                             reportAction.ReportAgendaItem.Report_Section_Header.Report.Meeting.Group.Name)));
 
                 foreach (var paragraph in freeTextParagraphs)

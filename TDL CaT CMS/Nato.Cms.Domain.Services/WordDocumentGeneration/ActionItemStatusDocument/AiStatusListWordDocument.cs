@@ -15,10 +15,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItemStatusDocume
         private XDocument m_aiReport = default(XDocument);
 
         public AiStatusListWordDocument(
-            string documentName, 
-            string releasability, 
-            XDocument aiReport, 
-            WordprocessingDocumentFacade wordDocument, 
+            string documentName,
+            string releasability,
+            XDocument aiReport,
+            WordprocessingDocumentFacade wordDocument,
             ActionItemDocumentBodyWriter writer)
             : base(documentName, wordDocument)
         {
@@ -40,7 +40,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItemStatusDocume
                     new ParagraphProperties()
                     {
                         Justification = new Justification() { Val = JustificationValues.Center }
-                    }, 
+                    },
                     new RunProperties() { Bold = new Bold() { Val = true }, FontSize = new FontSize() { Val = "48" } })
                 {
                     StyleId = "header"

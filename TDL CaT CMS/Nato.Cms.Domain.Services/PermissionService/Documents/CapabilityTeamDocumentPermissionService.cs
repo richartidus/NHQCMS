@@ -42,7 +42,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             bool canEdit = documentWithDraft.UserCanWorkWithDrafts(User.CmsUser)
                            &&
                            HasDocumentPermissionFromProperty(
-                               documentWithDraft, 
+                               documentWithDraft,
                                document => document.CheckOutInDraftPermission);
             return canEdit;
         }

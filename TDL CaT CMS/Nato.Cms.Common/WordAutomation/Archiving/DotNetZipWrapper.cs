@@ -8,7 +8,7 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
     /// Facade for the DotNetZip file so that it can implement the Borwell IZipFile interface
     /// </summary>
     public class DotNetZipWrapper
-        : IZipFile, 
+        : IZipFile,
             IDisposable
     {
         /// <summary>
@@ -41,7 +41,7 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
         public bool IsDisposed { get; private set; }
 
         /// <summary>
-        /// Creates a directory in the zip file 
+        /// Creates a directory in the zip file
         /// </summary>
         /// <param name="">Name of directory to create</param>
         public void CreateDirectory(string directory)
@@ -79,7 +79,7 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
         }
 
         /// <summary>
-        /// Saves the file at the specified location 
+        /// Saves the file at the specified location
         /// </summary>
         /// <param name="zipFileDestination">Location to save the file</param>
         public void Save(string zipFileDestination)

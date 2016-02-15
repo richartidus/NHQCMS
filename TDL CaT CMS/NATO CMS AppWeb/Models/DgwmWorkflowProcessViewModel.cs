@@ -11,7 +11,7 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public enum MessageType
     {
-        Error = 1, 
+        Error = 1,
 
         Success = 2
     }

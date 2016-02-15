@@ -15,8 +15,8 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// <param name="reviewerType">The type of reviewer that is reviewing the workflow</param>
         /// <param name="reviewLineState">The current state of the workflow</param>
         public DgwmWorkflowReviewLine(
-            DgwmReviewerType reviewerType, 
-            DgwmWorkflowReviewLineState reviewLineState = DgwmWorkflowReviewLineState.PendingAction, 
+            DgwmReviewerType reviewerType,
+            DgwmWorkflowReviewLineState reviewLineState = DgwmWorkflowReviewLineState.PendingAction,
             User reviewer = null)
         {
             if (reviewer != null)

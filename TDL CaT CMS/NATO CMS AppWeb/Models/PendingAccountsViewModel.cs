@@ -14,8 +14,8 @@ namespace Nato.Cms.App.Web.Models
         public List<Account> PendingSupportStaffApprovals;
 
         public PendingAccountsViewModel(
-            List<Account> pendingHoDApprovals, 
-            List<Account> pendingManagerApprovals, 
+            List<Account> pendingHoDApprovals,
+            List<Account> pendingManagerApprovals,
             List<Account> pendingSupportStaffApprovals)
         {
             PendingHoDApprovals = pendingHoDApprovals;

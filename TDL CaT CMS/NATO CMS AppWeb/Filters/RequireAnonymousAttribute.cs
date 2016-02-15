@@ -15,8 +15,8 @@ namespace Nato.Cms.App.Web.Filters
             {
                 var errorAlert = new ErrorAlertView
                 {
-                    Title = "Requires Logout", 
-                    Message = "This page cannot be accessed while logged in.", 
+                    Title = "Requires Logout",
+                    Message = "This page cannot be accessed while logged in.",
                     Description = "Try logging out before accessing this page."
                 };
 

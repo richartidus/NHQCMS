@@ -35,9 +35,9 @@ namespace Nato.Cms.App.Web.Controllers
         private List<Revision> m_RevisionsSubmittedDuringMeeting = new List<Revision>();
 
         public SubmissionLogController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -98,10 +98,10 @@ namespace Nato.Cms.App.Web.Controllers
             // build up view model and return to view
             var viewModel = new MeetingLogViewModel
             {
-                DocumentRevisions = BuildMeetingLogViewModel(), 
-                DocumentType = GetRepository<DocumentType>().Get(), 
-                GroupName = m_meeting.Group.Name, 
-                MeetingNumber = m_meeting.Number, 
+                DocumentRevisions = BuildMeetingLogViewModel(),
+                DocumentType = GetRepository<DocumentType>().Get(),
+                GroupName = m_meeting.Group.Name,
+                MeetingNumber = m_meeting.Number,
                 OtherMeetings = GetOtherMeetings()
             };
 
@@ -150,7 +150,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Creates a meeting log view model.
         /// If the date already exists, then add the revision to the date.
-        /// Else, create a new <see cref="MeetingLogRevisionsForDate"/> 
+        /// Else, create a new <see cref="MeetingLogRevisionsForDate"/>
         /// </summary>
         /// <returns>View-model.</returns>
         private List<MeetingLogRevisionsForDate> BuildMeetingLogViewModel()
@@ -170,7 +170,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         var newSubmissionLogDate = new MeetingLogRevisionsForDate
                         {
-                            DateTime = revision.ApprovedDate.Value, 
+                            DateTime = revision.ApprovedDate.Value,
                         };
                         newSubmissionLogDate.Revisions.Add(revision);
                         viewModel.Add(newSubmissionLogDate);

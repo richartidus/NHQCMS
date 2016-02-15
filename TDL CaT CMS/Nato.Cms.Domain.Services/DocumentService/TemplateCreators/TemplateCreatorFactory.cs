@@ -54,11 +54,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         public TemplateCreatorFactory(
-            ClientContext sharePointContext, 
-            string contentTypeId, 
-            DocumentModel documentModel, 
-            Revision unpublishedRevision, 
-            IImsHeaderLogoService imsHeaderLogoService, 
+            ClientContext sharePointContext,
+            string contentTypeId,
+            DocumentModel documentModel,
+            Revision unpublishedRevision,
+            IImsHeaderLogoService imsHeaderLogoService,
             IGroupLogoService groupLogoService)
         {
             m_sharePointContext = sharePointContext;
@@ -88,26 +88,26 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
                 if (m_documentModel.TemplateType == null || m_documentModel.TemplateType == TemplateType.Document)
                 {
                     templateCreator = new Ac322DocumentCreator(
-                        m_sharePointContext, 
-                        Ac322ContentType.CONTENT_TYPE_ID, 
-                        ac322Model, 
-                        m_unpublishedRevision, 
+                        m_sharePointContext,
+                        Ac322ContentType.CONTENT_TYPE_ID,
+                        ac322Model,
+                        m_unpublishedRevision,
                         m_imsHeaderLogoService);
                 }
                 else if (m_documentModel.TemplateType == TemplateType.Spreadsheet)
                 {
                     templateCreator = new SpreadsheetCreator(
-                        m_sharePointContext, 
-                        m_contentTypeId, 
+                        m_sharePointContext,
+                        m_contentTypeId,
                         m_unpublishedRevision);
                 }
             }
             else if (m_documentModel is PresentationModel)
             {
                 templateCreator = new PresentationCreator(
-                    m_sharePointContext, 
-                    m_unpublishedRevision, 
-                    m_groupLogoService, 
+                    m_sharePointContext,
+                    m_unpublishedRevision,
+                    m_groupLogoService,
                     m_documentModel.Author);
             }
             else if (m_documentModel.TemplateType == null || m_documentModel.TemplateType == TemplateType.Document)

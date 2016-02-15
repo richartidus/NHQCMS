@@ -9,7 +9,7 @@ function ApplyDatatableStyling() {
         paging: false,
         searching: false,
         columnDefs: [
-            { "targets": "dt-no-sort", "orderable": false }           
+            { "targets": "dt-no-sort", "orderable": false }
         ]
     });
 }

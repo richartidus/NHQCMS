@@ -99,7 +99,7 @@ namespace Nato.Cms.Data.Tests
 
     /// <summary>
     /// Mocker for the SqlException class. Taken from: https://gist.github.com/timabell/672719c63364c497377f.
-    /// 
+    ///
     /// Workaround completely test-unfriendly sql error classes.
     /// Copy-paste from http://stackoverflow.com/a/1387030/10245
     /// Adjusted with updates in comments
@@ -117,13 +117,13 @@ namespace Nato.Cms.Data.Tests
         {
             var collection = Construct<SqlErrorCollection>(0);
             var error = Construct<SqlError>(
-                1, 
-                errorNumber, 
-                (byte)2, 
-                (byte)3, 
-                "server name", 
-                "This is a Mock-SqlException", 
-                "proc", 
+                1,
+                errorNumber,
+                (byte)2,
+                (byte)3,
+                "server name",
+                "This is a Mock-SqlException",
+                "proc",
                 100);
 
             typeof(SqlErrorCollection)
@@ -132,11 +132,11 @@ namespace Nato.Cms.Data.Tests
 
             var e = typeof(SqlException)
                 .GetMethod(
-                    "CreateException", 
-                    BindingFlags.NonPublic | BindingFlags.Static, 
-                    null, 
-                    CallingConventions.ExplicitThis, 
-                    new[] { typeof(SqlErrorCollection), typeof(string) }, 
+                    "CreateException",
+                    BindingFlags.NonPublic | BindingFlags.Static,
+                    null,
+                    CallingConventions.ExplicitThis,
+                    new[] { typeof(SqlErrorCollection), typeof(string) },
                     new ParameterModifier[] { })
                 .Invoke(null, new object[] { collection, "7.0.0" }) as SqlException;
 

@@ -19,8 +19,8 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="ex">Expression to the property the error is for.</param>
         /// <param name="message">The error message.</param>
         public static void AddModelError<TModel, TProperty>(
-            this ModelStateDictionary modelState, 
-            Expression<Func<TModel, TProperty>> ex, 
+            this ModelStateDictionary modelState,
+            Expression<Func<TModel, TProperty>> ex,
             string message
             )
         {

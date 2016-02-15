@@ -5,23 +5,23 @@ namespace Nato.Cms.Models.Domain.Enums
     /// </summary>
     public enum SectionCode
     {
-        B, 
+        B,
 
-        C, 
+        C,
 
-        D, 
+        D,
 
-        E, 
+        E,
 
-        F, 
+        F,
 
-        G, 
+        G,
 
-        H, 
+        H,
 
-        I, 
+        I,
 
-        U, 
+        U,
 
         W
     }

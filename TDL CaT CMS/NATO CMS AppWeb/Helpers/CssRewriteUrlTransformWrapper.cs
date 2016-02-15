@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Helpers
         {
             return
                 new CssRewriteUrlTransform().Process(
-                    "~" + VirtualPathUtility.ToAbsolute(includedVirtualPath).Replace(" ", "%20"), 
+                    "~" + VirtualPathUtility.ToAbsolute(includedVirtualPath).Replace(" ", "%20"),
                     input);
         }
     }

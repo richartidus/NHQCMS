@@ -28,7 +28,7 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
 
         public const string AgendaDirectory_MovementRecord = AgendaDirectory + @"\04 Movement Record";
 
-        // Submission Directories        
+        // Submission Directories
         public const string SubmissionDirectory_SlDlcps = SubmissionDirectory + @"\01 Single Link (SL) DLCPs";
 
         public const string SubmissionDirectory_MLDlcps = SubmissionDirectory + @"\02 Multi Link (ML) DLCPs";

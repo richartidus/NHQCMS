@@ -55,7 +55,7 @@ namespace Nato.Cms.Data.Migrations.Operation
         /// <summary>
         /// Switches Identity on for column
         /// </summary>
-        SwitchIdentityOn, 
+        SwitchIdentityOn,
 
         /// <summary>
         /// Switches identity off for column

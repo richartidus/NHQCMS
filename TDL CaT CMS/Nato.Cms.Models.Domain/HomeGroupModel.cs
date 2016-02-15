@@ -20,7 +20,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The id of the group owner of the Home page. 
+        /// The id of the group owner of the Home page.
         /// Null is assumed as the Home page for the application
         /// </summary>
         public int? GroupId { get; set; }
@@ -57,9 +57,9 @@ namespace Nato.Cms.Models.Domain
         {
             var newModel = new HomeGroupModel()
             {
-                WelcomeMessageHeader = "Welcome", 
-                WelcomeMessage = "Welcome to the landing page", 
-                Group = (group == null) ? null : group, 
+                WelcomeMessageHeader = "Welcome",
+                WelcomeMessage = "Welcome to the landing page",
+                Group = (group == null) ? null : group,
                 QuickLinks = new List<HomeGroupLinkModel>()
             };
 

@@ -56,25 +56,25 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                 var assignedClassification = Revision.Classification;
 
                 SyncMetadataProperty(
-                    associatedDocument, 
-                    document => document.Title, 
-                    openXml => openXml.Title, 
+                    associatedDocument,
+                    document => document.Title,
+                    openXml => openXml.Title,
                     MetadataSourcePriority.PrioritiseDocumentProperty);
 
                 SyncMetadataProperty(
-                    assignedClassification, 
-                    classification => classification.Name, 
-                    openXml => openXml.Classification, 
+                    assignedClassification,
+                    classification => classification.Name,
+                    openXml => openXml.Classification,
                     MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
                 SetMetadataProperty(
-                    Revision.ApprovedDate ?? DateTime.UtcNow, 
-                    OpenXmlWordprocessingMetadataHandler, 
+                    Revision.ApprovedDate ?? DateTime.UtcNow,
+                    OpenXmlWordprocessingMetadataHandler,
                     openXml => openXml.DocumentDate);
 
                 SetMetadataProperty(
-                    GetReleasability(), 
-                    OpenXmlWordprocessingMetadataHandler, 
+                    GetReleasability(),
+                    OpenXmlWordprocessingMetadataHandler,
                     openXml => openXml.Releasability);
 
                 SyncAdditionalMetadata();
@@ -111,8 +111,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         private static bool ReleasabilityIsNone(Revision revision)
         {
             return string.Equals(
-                revision.Releasability.DisplayName, 
-                Releasability.NONE_RELEASABILITY_NAME, 
+                revision.Releasability.DisplayName,
+                Releasability.NONE_RELEASABILITY_NAME,
                 StringComparison.OrdinalIgnoreCase);
         }
 
@@ -169,9 +169,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// <param name="openXmlProperty">The metadata property within the OpenXML document.</param>
         /// <param name="sourcePriority">Whether to prioritise the CMS or OpenXML metadata.</param>
         protected void SyncMetadataProperty<TCmsModel, TProperty>(
-            TCmsModel cmsModel, 
-            Expression<Func<TCmsModel, TProperty>> cmsProperty, 
-            Expression<Func<TMetadataHandler, TProperty>> openXmlProperty, 
+            TCmsModel cmsModel,
+            Expression<Func<TCmsModel, TProperty>> cmsProperty,
+            Expression<Func<TMetadataHandler, TProperty>> openXmlProperty,
             MetadataSourcePriority sourcePriority)
         {
             var cmsPropertyExpression = (MemberExpression)cmsProperty.Body;
@@ -233,8 +233,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// <param name="controlTag">The Tag property of the content control to change.</param>
         /// <param name="newContent">The new SdtContentBlock to use for the content control.</param>
         protected static void SetContentControlBlockValue(
-            WordprocessingDocument document, 
-            string controlTag, 
+            WordprocessingDocument document,
+            string controlTag,
             SdtContentBlock newContent)
         {
             var sdtBlocks = document.MainDocumentPart.Document.Descendants<SdtBlock>();
@@ -252,8 +252,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// <param name="controlTag">The Tag property of the content control to change.</param>
         /// <param name="newContent">The new SdtContentRun to use for the content control.</param>
         protected static void SetContentControlRunValue(
-            WordprocessingDocument document, 
-            string controlTag, 
+            WordprocessingDocument document,
+            string controlTag,
             SdtContentRun newContent)
         {
             var sdtRuns = document.MainDocumentPart.Document.Descendants<SdtRun>();

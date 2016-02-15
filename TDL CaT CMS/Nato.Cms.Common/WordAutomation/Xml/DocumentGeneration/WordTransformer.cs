@@ -36,9 +36,9 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <param name="xslt_path">Path of the xlst that will carry out the transformation</param>
         /// <param name="template_path">Path of the template to use</param>
         public void writeTransformationToStream(
-            Stream stream, 
-            string source_path, 
-            string xslt_path, 
+            Stream stream,
+            string source_path,
+            string xslt_path,
             string template_path)
         {
             XmlDocument xmlDocument = new XmlDocument();
@@ -47,9 +47,9 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         }
 
         public void writeTransformationToStream(
-            Stream stream, 
-            XDocument document, 
-            string xslt_path, 
+            Stream stream,
+            XDocument document,
+            string xslt_path,
             string template_path)
         {
             // convert from Xdoc to xmldocument and pass to another overloaded version
@@ -57,9 +57,9 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         }
 
         public void writeTransformationToStream(
-            Stream stream, 
-            XmlDocument document, 
-            string xslt_path, 
+            Stream stream,
+            XmlDocument document,
+            string xslt_path,
             string template_path)
         {
             // load the style sheet and continue
@@ -77,9 +77,9 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <param name="styleSheet"></param>
         /// <param name="template_path"></param>
         public void writeTransformationToStream(
-            Stream stream, 
-            XmlDocument document, 
-            IXPathNavigable styleSheet, 
+            Stream stream,
+            XmlDocument document,
+            IXPathNavigable styleSheet,
             string template_path)
         {
             Body wordDocumentBody = GenerateWordProcessingDocumentBody(document, styleSheet);
@@ -90,7 +90,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
             {
                 workingMemoryStream.Write(sourceBytes, 0, sourceBytes.Length);
 
-                // Load the blank template from the supplied path 
+                // Load the blank template from the supplied path
                 using (WordprocessingDocument template = WordprocessingDocument.Open(workingMemoryStream, true))
                 {
                     // set template body to be the same

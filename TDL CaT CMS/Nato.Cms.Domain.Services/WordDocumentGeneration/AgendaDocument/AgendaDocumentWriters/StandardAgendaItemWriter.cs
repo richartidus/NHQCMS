@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
             List<Paragraph> agendaItemParagraphs = new List<Paragraph>();
             Paragraph agendaItemParagraph =
                 WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                    agendaItem.Name.ToUpper(), 
+                    agendaItem.Name.ToUpper(),
                     AgendaDocumentStyleInformation.AgendaItemStyleId);
             agendaItemParagraphs.Add(agendaItemParagraph);
             return agendaItemParagraphs;

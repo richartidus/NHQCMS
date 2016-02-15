@@ -46,11 +46,11 @@ namespace Nato.Cms.Models.Domain
         /// <param name="document">Document </param>
         /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
         public Revision(
-            int revisionNumber, 
-            Meeting meeting, 
-            Classification classification, 
-            Releasability releasability, 
-            Document document, 
+            int revisionNumber,
+            Meeting meeting,
+            Classification classification,
+            Releasability releasability,
+            Document document,
             int id = default(int))
             : base(id)
         {
@@ -79,17 +79,17 @@ namespace Nato.Cms.Models.Domain
         /// <param name="document">Document this revision is for</param>
         /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
         public Revision(
-            int revisionNumber, 
-            Classification classification, 
-            Releasability releasability, 
-            Document document, 
+            int revisionNumber,
+            Classification classification,
+            Releasability releasability,
+            Document document,
             int id = default(int))
             : base(id)
         {
             if (document is CapabilityTeamDocument)
             {
                 throw new ArgumentException(
-                    "Capability team document revisions must be submitted at a meeting", 
+                    "Capability team document revisions must be submitted at a meeting",
                     "document");
             }
 

@@ -27,8 +27,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <param name="currentUser">The user attempting to view the generate document page</param>
         /// <param name="imsHeaderLogoService">Service to use when accessing IMS header logos.</param>
         public NewAc322DocumentViewModelFactory(
-            UnitOfWork unitOfWork, 
-            SystemUser currentUser, 
+            UnitOfWork unitOfWork,
+            SystemUser currentUser,
             IImsHeaderLogoService imsHeaderLogoService)
             : base(unitOfWork, currentUser)
         {
@@ -53,9 +53,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void SetupViewModel()
         {
             var documentViewFactory = new NewImsDocumentViewModelFactoryBase<NewAc322DocumentViewModel>(
-                m_unitOfWork, 
+                m_unitOfWork,
                 m_currentUser) {
-                                  SourceGroup = SourceGroup 
+                                  SourceGroup = SourceGroup
                                };
 
             var viewModel = documentViewFactory.Build();

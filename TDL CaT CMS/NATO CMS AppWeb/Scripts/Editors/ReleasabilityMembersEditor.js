@@ -28,7 +28,7 @@ function ReleasabilityMembersEditor(editor) {
 
     this.addEventHandlers = function () {
         /// <summary>Attaches event handlers to the editor.</summary>
-        
+
         $(m_editor).find(".community-table :checkbox").click(this.onCommunityClick);
     }
 

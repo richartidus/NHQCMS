@@ -44,8 +44,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var unitOfWork = kernel.Get<UnitOfWork>();
             var currentUser = SystemUser.GetCurrentUser(
-                kernel.Get<IMembershipService>(), 
-                kernel.Get<IProfileService>(), 
+                kernel.Get<IMembershipService>(),
+                kernel.Get<IProfileService>(),
                 kernel.Get<UnitOfWork>());
 
             var groupResolverFactory = new GroupResolverFactory(unitOfWork);
@@ -68,7 +68,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 {
                     var errorAlert = new ErrorAlertView
                     {
-                        Title = "Access Denied", 
+                        Title = "Access Denied",
                         Message =
                             "You are not a member of the required group or do not have the required role to access this page."
                     };

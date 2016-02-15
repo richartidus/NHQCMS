@@ -16,8 +16,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
         private WordprocessingDocumentFacade m_wordDocument = default(WordprocessingDocumentFacade);
 
         public HyperlinkedAgendaReferenceWriter(
-            Agenda agenda, 
-            WordprocessingDocumentFacade wordDocument, 
+            Agenda agenda,
+            WordprocessingDocumentFacade wordDocument,
             Dictionary<string, string> AgendaFileResourceLocationInZip)
         {
             m_agendaFileResourceLocationsInZip = AgendaFileResourceLocationInZip;
@@ -79,14 +79,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
             {
                 referenceParagraph =
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                        reference.Revision.Document.Title, 
+                        reference.Revision.Document.Title,
                         AgendaDocumentStyleInformation.NewAgendaReferenceStyleId);
             }
             else
             {
                 referenceParagraph =
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                        reference.Revision.Document.Title, 
+                        reference.Revision.Document.Title,
                         AgendaDocumentStyleInformation.AgendaReferenceStyleId);
             }
 

@@ -25,7 +25,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Specification that this class will test the working structure 
+        /// Specification that this class will test the working structure
         /// </summary>
         private NatoWorkingStructureSpecification<TNatoWorkingStructure> WorkingStructureSpecification { get; set; }
 
@@ -49,8 +49,8 @@ namespace Nato.Cms.Models.Domain.Tests
             var invalidNames = WorkingStructureSpecification.InvalidNameExamples;
             var particiaptingEntity = WorkingStructureSpecification.NatoWorkingStructureExampleFactoryMethod();
             TestHelpers.AssignInvalidValuesToProperty_TestHelper<TNatoWorkingStructure, ArgumentException, string>(
-                particiaptingEntity, 
-                invalidNames, 
+                particiaptingEntity,
+                invalidNames,
                 x => x.Name);
         }
 
@@ -70,14 +70,14 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <param name="propertyExpression">Property to assign untrimmed values to</param>
         /// <param name="expectedValue">The expected value</param>
         protected void AssertWhiteSpaceTrimmedOnPropertySet_Helper(
-            Expression<Func<TNatoWorkingStructure, string>> propertyExpression, 
+            Expression<Func<TNatoWorkingStructure, string>> propertyExpression,
             string expectedValue)
         {
             var untrimmedValues = new[]
             {
-                string.Format(" {0}", expectedValue), 
-                string.Format("{0} ", expectedValue), 
-                string.Format(" {0} ", expectedValue), 
+                string.Format(" {0}", expectedValue),
+                string.Format("{0} ", expectedValue),
+                string.Format(" {0} ", expectedValue),
                 string.Format("   {0}  ", expectedValue)
             };
 

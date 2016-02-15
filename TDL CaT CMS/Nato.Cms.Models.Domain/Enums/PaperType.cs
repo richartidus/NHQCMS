@@ -6,31 +6,31 @@ namespace Nato.Cms.App.Web.Models.Documents.Enums
     /// </summary>
     public enum PaperType
     {
-        Undefined = 0, 
+        Undefined = 0,
 
-        WorkingPaper = 1, 
+        WorkingPaper = 1,
 
-        InformationPaper = 2, 
+        InformationPaper = 2,
 
-        Document = 3, 
+        Document = 3,
 
-        Note = 4, 
+        Note = 4,
 
-        Presentation = 5, 
+        Presentation = 5,
 
-        ChangeProposal = 6, 
+        ChangeProposal = 6,
 
-        CommentSheet = 7, 
+        CommentSheet = 7,
 
-        AC322 = 8, 
+        AC322 = 8,
 
-        IMSTAM = 9, 
+        IMSTAM = 9,
 
-        NHQC3S = 10, 
+        NHQC3S = 10,
 
-        IMSWM = 11, 
+        IMSWM = 11,
 
-        IMSM = 12, 
+        IMSM = 12,
 
         MCM = 13
     }

@@ -59,33 +59,33 @@ namespace Nato.Cms.App.Web.Tests
         {
             // valid document
             var imsDocument = new Ac322Document(
-                2015, 
-                1234, 
-                Ac322DocumentSubType.Notice, 
-                new Community("test community", "tc", 789), 
-                It.IsAny<Group>(), 
-                GetMockedUser().FirstOrDefault(), 
+                2015,
+                1234,
+                Ac322DocumentSubType.Notice,
+                new Community("test community", "tc", 789),
+                It.IsAny<Group>(),
+                GetMockedUser().FirstOrDefault(),
 
-                // Make sure the user is the one used in the test 
-                "test document number base", 
-                It.IsAny<DocumentOwner>(), 
-                It.IsAny<DocumentType>(), 
+                // Make sure the user is the one used in the test
+                "test document number base",
+                It.IsAny<DocumentOwner>(),
+                It.IsAny<DocumentType>(),
                 456 // Id of the document
                 );
 
             // invalid document
             var unrelatedImsDocument = new Ac322Document(
-                2015, 
-                1234, 
-                Ac322DocumentSubType.Notice, 
-                new Community("test community", "tc", 789), 
-                It.IsAny<Group>(), 
-                GetMockedUser().FirstOrDefault(), 
+                2015,
+                1234,
+                Ac322DocumentSubType.Notice,
+                new Community("test community", "tc", 789),
+                It.IsAny<Group>(),
+                GetMockedUser().FirstOrDefault(),
 
-                // Make sure the user is the one used in the test 
-                "test document number base", 
-                It.IsAny<DocumentOwner>(), 
-                It.IsAny<DocumentType>(), 
+                // Make sure the user is the one used in the test
+                "test document number base",
+                It.IsAny<DocumentOwner>(),
+                It.IsAny<DocumentType>(),
                 123 // Id of the document
                 );
 
@@ -98,10 +98,10 @@ namespace Nato.Cms.App.Web.Tests
             var dgwmWorkflows = new List<DgwmWorkflow>
             {
                 // Valid state (should always show up)
-                new DgwmWorkflow(imsDocument, GetMockedUser().FirstOrDefault()), 
+                new DgwmWorkflow(imsDocument, GetMockedUser().FirstOrDefault()),
 
                 // State for different user (should never show up)
-                new DgwmWorkflow(unrelatedImsDocument, GetUnrelatedUser().FirstOrDefault()), 
+                new DgwmWorkflow(unrelatedImsDocument, GetUnrelatedUser().FirstOrDefault()),
 
                 // Closed state (should never show up)
                 dgwmClosedWorkFlow
@@ -141,9 +141,9 @@ namespace Nato.Cms.App.Web.Tests
             unitOfWork.RegisterMockRepository(mockCmsGlobalRoles.Object);
 
             return new ReviewController(
-                It.IsAny<ILogger>(), 
-                unitOfWork.Object, 
-                mockMembershipService.Object, 
+                It.IsAny<ILogger>(),
+                unitOfWork.Object,
+                mockMembershipService.Object,
                 MockObject.Get<IProfileService>());
         }
 

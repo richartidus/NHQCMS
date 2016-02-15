@@ -52,15 +52,15 @@ namespace Nato.Cms.App.Web.Models.Documents
                     cp =>
                         new MultiDocumentComponentsViewModel()
                         {
-                            Id = cp.Id, 
+                            Id = cp.Id,
                             ChangeProposalNumberLongNumber = cp.DocumentNumber
                         }
                 );
 
             m_changeProposalView.MultiDocumentGroup = new MultiDocumentViewModel
             {
-                Id = m_changePropsal.ChangeProposalGroup.Id, 
-                Comments = mlCommments, 
+                Id = m_changePropsal.ChangeProposalGroup.Id,
+                Comments = mlCommments,
                 Components = mlComponents
             };
         }
@@ -94,9 +94,9 @@ namespace Nato.Cms.App.Web.Models.Documents
                     .Select(
                         movement => new MovementViewModel()
                         {
-                            Id = movement.Id, 
-                            Section = movement.Section.Name, 
-                            Date = movement.MovedTime, 
+                            Id = movement.Id,
+                            Section = movement.Section.Name,
+                            Date = movement.MovedTime,
                             Meeting = movement.Meeting.Number
                         }).ToList();
             return movements;
@@ -112,15 +112,15 @@ namespace Nato.Cms.App.Web.Models.Documents
                 {
                     var commentViewModel = new CommentSheetViewModel()
                     {
-                        Id = comment.Id, 
-                        MeetingNumber = comment.GetUnpublishedRevision().Meeting.Number, 
-                        Originator = comment.Originator.Abbreviation, 
+                        Id = comment.Id,
+                        MeetingNumber = comment.GetUnpublishedRevision().Meeting.Number,
+                        Originator = comment.Originator.Abbreviation,
                         AcceptedDate =
-                            comment.GetLatestRevision() != null ? comment.GetLatestRevision().ApprovedDate : null, 
+                            comment.GetLatestRevision() != null ? comment.GetLatestRevision().ApprovedDate : null,
 
-                        // should so approved date of latest published revision. However, if a comment that never been published show blank 
-                        Title = comment.DocumentNumber, 
-                        LatestRevision = comment.GetUnpublishedRevision(), 
+                        // should so approved date of latest published revision. However, if a comment that never been published show blank
+                        Title = comment.DocumentNumber,
+                        LatestRevision = comment.GetUnpublishedRevision(),
                         LatestPublishedRevison = comment.GetLatestRevision()
                     };
 
@@ -136,12 +136,12 @@ namespace Nato.Cms.App.Web.Models.Documents
                 {
                     var commentViewModel = new CommentSheetViewModel()
                     {
-                        Id = comment.Id, 
-                        MeetingNumber = comment.GetLatestRevision().Meeting.Number, 
-                        Originator = comment.Originator.Abbreviation, 
-                        AcceptedDate = comment.GetLatestRevision().ApprovedDate, 
-                        Title = comment.DocumentNumber, 
-                        LatestRevision = comment.GetLatestRevision(), 
+                        Id = comment.Id,
+                        MeetingNumber = comment.GetLatestRevision().Meeting.Number,
+                        Originator = comment.Originator.Abbreviation,
+                        AcceptedDate = comment.GetLatestRevision().ApprovedDate,
+                        Title = comment.DocumentNumber,
+                        LatestRevision = comment.GetLatestRevision(),
                         LatestPublishedRevison = comment.GetLatestRevision()
                     };
 

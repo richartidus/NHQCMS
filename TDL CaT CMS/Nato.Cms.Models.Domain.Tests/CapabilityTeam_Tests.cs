@@ -169,7 +169,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Ensure that attempts to create a recursive heirarchy fails when 
+        /// Ensure that attempts to create a recursive heirarchy fails when
         /// </summary>
         [TestMethod]
         public void EnsureRecursiveHeirarchFailsOnAddingChild_Test()
@@ -345,17 +345,17 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var group = new CapabilityTeam("TDL CaT");
             var testCurrentMeeting = new Meeting(
-                3, 
-                DateTime.Now.Subtract(TimeSpan.FromDays(7)), 
-                DateTime.Now.AddDays(7), 
+                3,
+                DateTime.Now.Subtract(TimeSpan.FromDays(7)),
+                DateTime.Now.AddDays(7),
                 group) {
-                          Status = MeetingStatus.Open 
+                          Status = MeetingStatus.Open
                        };
 
             var testMeetings = new List<Meeting>
             {
                 new Meeting(1, new DateTime(2000, 1, 1), new DateTime(2000, 1, 8), group), // Old meeting
-                testCurrentMeeting, 
+                testCurrentMeeting,
                 new Meeting(2, new DateTime(2002, 6, 12), new DateTime(2002, 6, 26), group) // Old meeting
             };
             group.Meetings = testMeetings;

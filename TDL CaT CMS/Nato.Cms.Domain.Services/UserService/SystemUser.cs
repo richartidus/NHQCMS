@@ -55,10 +55,10 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="cmsUser">The internal CMS account to use for the user.</param>
         /// <param name="unitOfWork">The unit of work to use for database operations.</param>
         public SystemUser(
-            MembershipUser membershipUser, 
-            IUserProfile profile, 
-            User cmsUser, 
-            UnitOfWork unitOfWork, 
+            MembershipUser membershipUser,
+            IUserProfile profile,
+            User cmsUser,
+            UnitOfWork unitOfWork,
             IMembershipService membershipService)
         {
             m_membershipUser = membershipUser;
@@ -252,17 +252,17 @@ namespace Nato.Cms.Domain.Services.UserService
         /// Creation token is also cleared and any accounts awaiting user creation are changed to Activated.
         /// </summary>
         public void CreateMembershipUser(
-            string password, 
-            IMembershipService membershipService, 
+            string password,
+            IMembershipService membershipService,
             IProfileService profileService)
         {
             if (m_membershipUser == null)
             {
                 m_membershipUser = MembershipUserHelper.CreateUser(
-                    m_cmsUser, 
-                    password, 
-                    m_unitOfWork.GetRepository<User>(), 
-                    membershipService, 
+                    m_cmsUser,
+                    password,
+                    m_unitOfWork.GetRepository<User>(),
+                    membershipService,
                     profileService);
             }
 
@@ -308,8 +308,8 @@ namespace Nato.Cms.Domain.Services.UserService
             {
                 throw new GroupAccountNotFoundException(
                     string.Format(
-                        "User ID '{0}' does not have an account for the group '{1}'.", 
-                        CmsUser.Id, 
+                        "User ID '{0}' does not have an account for the group '{1}'.",
+                        CmsUser.Id,
                         group.Name));
             }
         }
@@ -383,9 +383,9 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="unitOfWork">The unit of work to use for database operations.</param>
         /// <returns>SystemUser for the user if found, null otherwise.</returns>
         public static SystemUser GetByUser(
-            User user, 
-            IMembershipService membershipService, 
-            IProfileService profileService, 
+            User user,
+            IMembershipService membershipService,
+            IProfileService profileService,
             UnitOfWork unitOfWork)
         {
             var membershipUser = default(MembershipUser);
@@ -413,9 +413,9 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="unitOfWork">The unit of work to use for database operations.</param>
         /// <returns>SystemUser for the user if the creation token exists, null otherwise.</returns>
         public static SystemUser GetByCreationToken(
-            string creationToken, 
-            IMembershipService membershipService, 
-            IProfileService profileService, 
+            string creationToken,
+            IMembershipService membershipService,
+            IProfileService profileService,
             UnitOfWork unitOfWork)
         {
             var cmsUser =
@@ -432,8 +432,8 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="unitOfWork">The unit of work to use for database operations.</param>
         /// <returns>SystemUser for the currently logged in user.</returns>
         public static SystemUser GetCurrentUser(
-            IMembershipService membershipService, 
-            IProfileService profileService, 
+            IMembershipService membershipService,
+            IProfileService profileService,
             UnitOfWork unitOfWork)
         {
             var currentMembershipUser = GetCurrentMembershipUser(membershipService);
@@ -447,10 +447,10 @@ namespace Nato.Cms.Domain.Services.UserService
             }
 
             var currentUser = new SystemUser(
-                currentMembershipUser, 
-                currentProfile, 
-                currentCmsUser, 
-                unitOfWork, 
+                currentMembershipUser,
+                currentProfile,
+                currentCmsUser,
+                unitOfWork,
                 membershipService);
             return currentUser;
         }
@@ -464,9 +464,9 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="unitOfWork">The unit of work to use for database operations.</param>
         /// <returns>SystemUser for the passed CMS user id.</returns>
         public static SystemUser GetUserByCmsId(
-            int id, 
-            IMembershipService membershipService, 
-            IProfileService profileService, 
+            int id,
+            IMembershipService membershipService,
+            IProfileService profileService,
             UnitOfWork unitOfWork)
         {
             var user = unitOfWork.GetRepository<User>().Get(id);
@@ -489,10 +489,10 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <returns>SystemUser for the passed SharePoint user.</returns>
         /// <exception cref="EntityNotFoundException">Thrown if user does not exist in the CMS database.</exception>
         public static SystemUser GetUserBySharePointUser(
-            SpUser sharePointUser, 
-            IMembershipService membershipService, 
-            IProfileService profileService, 
-            UnitOfWork unitOfWork, 
+            SpUser sharePointUser,
+            IMembershipService membershipService,
+            IProfileService profileService,
+            UnitOfWork unitOfWork,
             ILogger logger)
         {
             logger.Trace("Getting SystemUser for SharePoint/Extranet user: " + sharePointUser.UserId.NameId);
@@ -539,7 +539,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="membershipUser">The MembershipUser to get the profile of.</param>
         /// <returns>UserProfile for the passed user.</returns>
         private static UserProfile GetProfileForMembershipUser(
-            IProfileService profileService, 
+            IProfileService profileService,
             MembershipUser membershipUser)
         {
             var profile = profileService.GetUserProfile(membershipUser.UserName);
@@ -571,10 +571,10 @@ namespace Nato.Cms.Domain.Services.UserService
         {
             var propertyKeys = new[]
             {
-                new { CmsKey = "FirstName", ProfileKey = "FirstName" }, 
-                new { CmsKey = "LastName", ProfileKey = "LastName" }, 
-                new { CmsKey = "Organisation", ProfileKey = "CompanyName" }, 
-                new { CmsKey = "Position", ProfileKey = "JobTitle" }, 
+                new { CmsKey = "FirstName", ProfileKey = "FirstName" },
+                new { CmsKey = "LastName", ProfileKey = "LastName" },
+                new { CmsKey = "Organisation", ProfileKey = "CompanyName" },
+                new { CmsKey = "Position", ProfileKey = "JobTitle" },
                 new { CmsKey = "Phone", ProfileKey = "PhoneNumber" }
             };
 

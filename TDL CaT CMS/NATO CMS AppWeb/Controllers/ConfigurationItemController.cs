@@ -21,9 +21,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class ConfigurationItemController : StandardMvcControllerBase<ConfigurationItemViewModel, ConfigurationItem>
     {
         public ConfigurationItemController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -88,7 +88,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the configuration ID to update.</param>
         /// <returns>View with form to update the configuration item.</returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.ChangeProposalManageConfigurationItems, "id", 
+        [RequireGroupPermission(Permission.ChangeProposalManageConfigurationItems, "id",
             GroupIdSource.ConfigurationItemId)]
         [GroupSideBar("id", GroupIdSource.ConfigurationItemId)]
         public override ActionResult Update(int id)
@@ -97,7 +97,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
-        [RequireGroupPermission(Permission.ChangeProposalManageConfigurationItems, "id", 
+        [RequireGroupPermission(Permission.ChangeProposalManageConfigurationItems, "id",
             GroupIdSource.ConfigurationItemId)]
         [GroupSideBar("id", GroupIdSource.ConfigurationItemId)]
         public override ActionResult Update(ConfigurationItemViewModel model)

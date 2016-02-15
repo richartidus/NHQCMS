@@ -71,9 +71,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 {
                     _mAbbreviationCount = extensionDocumentsOfType.Count() + 1;
                     returnNumber = string.Format(
-                        "{0}-{1}{2}", 
-                        BaseDocument.DocumentNumber, 
-                        _mAbbreviation, 
+                        "{0}-{1}{2}",
+                        BaseDocument.DocumentNumber,
+                        _mAbbreviation,
                         _mAbbreviationCount);
                 }
                 else
@@ -86,9 +86,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         throw new UnPublishedRevisionException(
                             string.Format(
                                 "An extension document of type '{0}' is currently unpublished for the document '{1}'." +
-                                " Please publish the document '{2}' to create another extension of this type. ", 
-                                DocumentType, 
-                                BaseDocument.DocumentNumber, 
+                                " Please publish the document '{2}' to create another extension of this type. ",
+                                DocumentType,
+                                BaseDocument.DocumentNumber,
                                 unpublishedDocument.DocumentNumber));
                     }
                 }

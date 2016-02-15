@@ -27,13 +27,13 @@ namespace Nato.Cms.App.Web.Tests
             var aco = new NatoBody("Allied Command Operations", 1);
             SampleAgencies = new List<NatoAgency>()
             {
-                new NatoAgency("International Staff", aco, 1), 
-                new NatoAgency("International Military Staff", aco, 2), 
-                new NatoAgency("NHQC3 Staff", aco, 3), 
-                new NatoAgency("HQ JFC Brunssum", aco, 4), 
-                new NatoAgency("HQ JFC Naples", aco, 5), 
-                new NatoAgency("HQ Allied Air Command", aco, 6), 
-                new NatoAgency("HQ Allied Land Command", aco, 7), 
+                new NatoAgency("International Staff", aco, 1),
+                new NatoAgency("International Military Staff", aco, 2),
+                new NatoAgency("NHQC3 Staff", aco, 3),
+                new NatoAgency("HQ JFC Brunssum", aco, 4),
+                new NatoAgency("HQ JFC Naples", aco, 5),
+                new NatoAgency("HQ Allied Air Command", aco, 6),
+                new NatoAgency("HQ Allied Land Command", aco, 7),
             };
         }
 
@@ -63,7 +63,7 @@ namespace Nato.Cms.App.Web.Tests
 
         /// <summary>
         /// Ensure that the view model proerties are updated correctly
-        /// </summary> 
+        /// </summary>
         [TestMethod]
         public void NatoAgencyIndexAction_ViewModelPropertiesPopulated()
         {
@@ -77,7 +77,7 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         private static void AssertViewModelPropertiesMatchDomainModel(
-            NatoAgency domainModel, 
+            NatoAgency domainModel,
             NatoAgencyViewModel agencyViewModel)
         {
             Assert.AreEqual(domainModel.Id, agencyViewModel.Id);
@@ -101,7 +101,7 @@ namespace Nato.Cms.App.Web.Tests
             var controller = new NatoAgencyController(repo.Object, documentOwnerRepo.Object);
             RetrieveModelFromControllerAction<IEnumerable<NatoAgencyViewModel>>(() => controller.Index());
             Assert.AreEqual(
-                exception.Message, 
+                exception.Message,
                 controller.ModelState.Values.FirstOrDefault().Errors.FirstOrDefault().ErrorMessage);
         }
 
@@ -135,7 +135,7 @@ namespace Nato.Cms.App.Web.Tests
 
             RetrieveModelFromControllerAction<NatoAgencyViewModel>(() => controller.Update(0));
             Assert.AreEqual(
-                exception.Message, 
+                exception.Message,
                 controller.ModelState.Values.FirstOrDefault().Errors.FirstOrDefault().ErrorMessage);
         }
 
@@ -154,7 +154,7 @@ namespace Nato.Cms.App.Web.Tests
                 .Returns(
                     new List<NatoBody>()
                     {
-                        new NatoBody("Allied Command Operations", 1), 
+                        new NatoBody("Allied Command Operations", 1),
                         new NatoBody("Allied Command Transformations", 2)
                     }
                 );

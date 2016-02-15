@@ -15,7 +15,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <param name="permissionToCheck">The document property containing the required permission.</param>
         /// <returns>True if the user has the permission, false otherwise.</returns>
         bool HasDocumentPermissionFromProperty(
-            Document document, 
+            Document document,
             Expression<Func<Document, Permission>> permissionToCheck);
 
         /// <summary>
@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <param name="document">The document the user is attempting to view.</param>
         /// <param name="permissionToCheck">The document property containing the required permission.</param>
         void RequiresDocumentPermissionFromProperty(
-            Document document, 
+            Document document,
             Expression<Func<Document, Permission>> permissionToCheck);
 
         /// <summary>

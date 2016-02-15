@@ -15,9 +15,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         private readonly string m_releasability;
 
         public MovementRecordWordDocument(
-            string documentName, 
-            string releasability, 
-            WordprocessingDocumentFacade document, 
+            string documentName,
+            string releasability,
+            WordprocessingDocumentFacade document,
             MovementRecordDocumentBodyWriter bodyWriter)
             : base(documentName, document)
         {
@@ -37,7 +37,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                     new ParagraphProperties()
                     {
                         Justification = new Justification() { Val = JustificationValues.Center }
-                    }, 
+                    },
                     new RunProperties() { Bold = new Bold() { Val = true }, FontSize = new FontSize() { Val = "48" } })
                 {
                     StyleId = "header"
@@ -52,14 +52,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                     new ParagraphProperties()
                     {
                         Justification = new Justification() { Val = JustificationValues.Center }
-                    }, 
+                    },
                     new RunProperties() { Bold = new Bold() { Val = true }, FontSize = new FontSize() { Val = "36" } })
                 {
                     StyleId = "asofHeading"
                 });
             WordDocumentFacade.AppendParagraph(
                 WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                    string.Format("{0}", DateTime.Now.ToString("dd MMMM yyyy")), 
+                    string.Format("{0}", DateTime.Now.ToString("dd MMMM yyyy")),
                     "asofHeading"));
 
             // Write the main document body

@@ -55,10 +55,10 @@ namespace Nato.Cms.App.Web.Tests
             mockMembershipService.Setup(set => set.GetUser()).Returns(mockMembershipUser.Object);
 
             var meetingToUpdate = new Meeting(
-                1, 
-                DateTime.Parse("17/10/2011"), 
-                DateTime.Parse("20/10/2011"), 
-                m_SampleGroup, 
+                1,
+                DateTime.Parse("17/10/2011"),
+                DateTime.Parse("20/10/2011"),
+                m_SampleGroup,
                 1);
             meetingToUpdate.Status = Cms.Models.Domain.Enums.MeetingStatus.Open;
 
@@ -74,7 +74,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var agendaReleasability = new AgendaReleasability()
             {
-                Meeting = meetingToUpdate, 
+                Meeting = meetingToUpdate,
                 Releasability = originatorsChoice
             };
 
@@ -84,9 +84,9 @@ namespace Nato.Cms.App.Web.Tests
                 .Returns(new List<AgendaReleasability> { agendaReleasability });
 
             var votingPeriod = new VotingPeriod(
-                It.IsAny<DateTime>(), 
-                It.IsAny<DateTime>(), 
-                It.IsAny<DateTime>(), 
+                It.IsAny<DateTime>(),
+                It.IsAny<DateTime>(),
+                It.IsAny<DateTime>(),
                 It.IsAny<int>());
             votingPeriod.Meeting = meetingToUpdate;
 
@@ -120,9 +120,9 @@ namespace Nato.Cms.App.Web.Tests
             MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
 
             return new MeetingController(
-                MockObject.Get<ILogger>(), 
-                MockRepositoryFacade.Object, 
-                mockMembershipService.Object, 
+                MockObject.Get<ILogger>(),
+                MockRepositoryFacade.Object,
+                mockMembershipService.Object,
                 MockObject.Get<IProfileService>());
         }
 
@@ -138,7 +138,7 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Prepares the sample meeting repository 
+        /// Prepares the sample meeting repository
         /// </summary>
         private void PrepareMeetingRepository()
         {
@@ -178,15 +178,15 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Ensure that the new meeting view model is saved to the repository 
+        /// Ensure that the new meeting view model is saved to the repository
         /// </summary>
         [TestMethod]
         public void NewActionModelSupplied_Test()
         {
             var viewModel = new MeetingViewModel()
             {
-                GroupId = m_SampleGroup.Id, 
-                Start = DateTime.Parse("13/10/2014"), 
+                GroupId = m_SampleGroup.Id,
+                Start = DateTime.Parse("13/10/2014"),
                 End = DateTime.Parse("17/10/2014")
             };
 
@@ -229,9 +229,9 @@ namespace Nato.Cms.App.Web.Tests
             groupRepo.Setup(gr => gr.Get(It.IsAny<int>())).Returns(new NhqGroup(1, "Test"));
             MockRepositoryFacade.RegisterMockRepository(groupRepo.Object);
             var controller = new MeetingController(
-                MockObject.Get<ILogger>(), 
-                MockRepositoryFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                MockRepositoryFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             var view = controller.Index(1) as ViewResult;
 
@@ -252,9 +252,9 @@ namespace Nato.Cms.App.Web.Tests
             mockMeetingRepo.Setup(repo => repo.Get(It.IsAny<int>())).Throws<EntityNotFoundException>();
             MockRepositoryFacade.RegisterMockRepository(mockMeetingRepo.Object);
             var controller = new MeetingController(
-                MockObject.Get<ILogger>(), 
-                MockRepositoryFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                MockRepositoryFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
 
@@ -275,9 +275,9 @@ namespace Nato.Cms.App.Web.Tests
 
             var viewModel = new MeetingViewModel()
             {
-                GroupId = m_SampleGroup.Id, 
-                Start = DateTime.Parse("13/10/2014"), 
-                End = DateTime.Parse("17/10/2014"), 
+                GroupId = m_SampleGroup.Id,
+                Start = DateTime.Parse("13/10/2014"),
+                End = DateTime.Parse("17/10/2014"),
                 Id = 1
             };
 
@@ -296,11 +296,11 @@ namespace Nato.Cms.App.Web.Tests
         {
             var viewModel = new MeetingViewModel
             {
-                HostId = m_sampleHostNation.Id, 
-                GroupId = m_SampleGroup.Id, 
-                Start = DateTime.Parse("17/10/2011"), 
-                End = DateTime.Parse("20/10/2011"), 
-                Location = "Spain", 
+                HostId = m_sampleHostNation.Id,
+                GroupId = m_SampleGroup.Id,
+                Start = DateTime.Parse("17/10/2011"),
+                End = DateTime.Parse("20/10/2011"),
+                Location = "Spain",
                 Id = 1
             };
             var mockMeetingRepo = new Mock<GenericRepository<Meeting>>();
@@ -322,11 +322,11 @@ namespace Nato.Cms.App.Web.Tests
         {
             var viewModel = new MeetingViewModel
             {
-                HostId = m_sampleHostNation.Id, 
-                GroupId = m_SampleGroup.Id, 
-                Start = DateTime.Parse("17/10/2011"), 
-                End = DateTime.Parse("20/10/2011"), 
-                Location = "Spain", 
+                HostId = m_sampleHostNation.Id,
+                GroupId = m_SampleGroup.Id,
+                Start = DateTime.Parse("17/10/2011"),
+                End = DateTime.Parse("20/10/2011"),
+                Location = "Spain",
                 Id = 1
             };
 

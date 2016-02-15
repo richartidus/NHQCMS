@@ -43,9 +43,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void SetupViewModel()
         {
             var documentViewFactory = new NewImsDocumentViewModelFactoryBase<NewNhqc3sDocumentViewModel>(
-                m_unitOfWork, 
+                m_unitOfWork,
                 m_currentUser) {
-                                  SourceGroup = SourceGroup 
+                                  SourceGroup = SourceGroup
                                };
 
             var viewModel = documentViewFactory.Build();

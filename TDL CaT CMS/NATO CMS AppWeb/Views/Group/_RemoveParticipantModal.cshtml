@@ -7,12 +7,12 @@
                     <span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title">Confirm Participant Removal</h4>
             </div>
-            @using (Ajax.BeginForm("RemoveParticipant", "Group", FormMethod.Post, 
+            @using (Ajax.BeginForm("RemoveParticipant", "Group", FormMethod.Post,
                 new AjaxOptions()
                 {
-                    HttpMethod = "post", 
-                    InsertionMode = InsertionMode.Replace, 
-                    UpdateTargetId = "removeParticipant-modalBody", 
+                    HttpMethod = "post",
+                    InsertionMode = InsertionMode.Replace,
+                    UpdateTargetId = "removeParticipant-modalBody",
                     OnSuccess = "closeModalOnSuccess"
                 }))
             {

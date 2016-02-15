@@ -29,7 +29,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
         /// <summary>
         /// Asserts valid abbreviations can be set to the entity
-        /// </summary>  
+        /// </summary>
         [TestMethod]
         public void AssertValidAbbreviationValuesAccepted_Test()
         {
@@ -47,8 +47,8 @@ namespace Nato.Cms.Models.Domain.Tests
             var invalidAbbreviations = DocumentOwnerSpecification.InvalidAbbreviationExamples;
             var participatingEntity = DocumentOwnerSpecification.NatoWorkingStructureExampleFactoryMethod();
             TestHelpers.AssignInvalidValuesToProperty_TestHelper<TDocumentOwner, ArgumentException, string>(
-                participatingEntity, 
-                invalidAbbreviations, 
+                participatingEntity,
+                invalidAbbreviations,
                 x => x.Abbreviation);
         }
 

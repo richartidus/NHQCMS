@@ -33,50 +33,50 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         protected override void SyncAdditionalMetadata()
         {
             SyncMetadataProperty(
-                Revision, 
-                revision => revision.DocumentNumberForRevision, 
-                openXml => openXml.DocumentNumber, 
+                Revision,
+                revision => revision.DocumentNumberForRevision,
+                openXml => openXml.DocumentNumber,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
             SetMetadataPropertyIfNull(
-                "Insert Document To here...", 
-                OpenXmlWordprocessingMetadataHandler, 
+                "Insert Document To here...",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.DocumentTo);
 
             SetMetadataPropertyIfNull(
-                "Insert Document From here...", 
-                OpenXmlWordprocessingMetadataHandler, 
+                "Insert Document From here...",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.DocumentFrom);
 
             SyncMetadataProperty(
-                Nhqc3sDocument, 
-                ac322Document => ac322Document.Title, 
-                openXml => openXml.DocumentSubject, 
+                Nhqc3sDocument,
+                ac322Document => ac322Document.Title,
+                openXml => openXml.DocumentSubject,
                 MetadataSourcePriority.PrioritiseDocumentProperty);
 
             SetMetadataPropertyIfNull(
-                "Insert document references here...", 
-                OpenXmlWordprocessingMetadataHandler, 
+                "Insert document references here...",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.DocumentReferences);
 
             SetMetadataPropertyIfNull(
-                "Insert signature here...", 
-                OpenXmlWordprocessingMetadataHandler, 
+                "Insert signature here...",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.SignatureBlock);
 
             SetMetadataPropertyIfNull(
-                "Insert document enclosures here...", 
-                OpenXmlWordprocessingMetadataHandler, 
+                "Insert document enclosures here...",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.DocumentEnclosures);
 
             SetMetadataPropertyIfNull(
-                "Insert document attachments here...", 
-                OpenXmlWordprocessingMetadataHandler, 
+                "Insert document attachments here...",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.DocumentAttachments);
 
             SetMetadataPropertyIfNull(
-                "Insert Copy To here...", 
-                OpenXmlWordprocessingMetadataHandler, 
+                "Insert Copy To here...",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.CopyTo);
         }
     }

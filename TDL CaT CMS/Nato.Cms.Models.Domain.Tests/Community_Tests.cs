@@ -44,9 +44,9 @@ namespace Nato.Cms.Models.Domain.Tests
             var expectedValue = "EAPC";
             var testValues = new[]
             {
-                " EAPC ", 
-                " EAPC", 
-                "EAPC ", 
+                " EAPC ",
+                " EAPC",
+                "EAPC ",
                 "  EAPC "
             };
 
@@ -65,8 +65,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var testStrings = new[]
             {
-                string.Empty, 
-                string.Empty, 
+                string.Empty,
+                string.Empty,
                 "      "
             };
 
@@ -103,9 +103,9 @@ namespace Nato.Cms.Models.Domain.Tests
             const string EXPECTED_ABBREVIATION = "EAPC";
             var testValues = new[]
             {
-                " EAPC ", 
-                " EAPC", 
-                "EAPC ", 
+                " EAPC ",
+                " EAPC",
+                "EAPC ",
                 "  EAPC "
             };
 
@@ -124,8 +124,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidAbbreviations = new[]
             {
-                "Far Too Long", 
-                "TOOOOOO LONG", 
+                "Far Too Long",
+                "TOOOOOO LONG",
                 "Wayyyyyyyy to long."
             };
 
@@ -151,8 +151,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var emptyStrings = new[]
             {
-                string.Empty, 
-                string.Empty, 
+                string.Empty,
+                string.Empty,
                 "      "
             };
 

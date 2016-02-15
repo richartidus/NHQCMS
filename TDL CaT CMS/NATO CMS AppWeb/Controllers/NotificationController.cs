@@ -16,9 +16,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class NotificationController : CmsController
     {
         public NotificationController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -74,8 +74,8 @@ namespace Nato.Cms.App.Web.Controllers
                     else
                     {
                         action = RedirectToAction(
-                            notification.Action, 
-                            notification.Controller, 
+                            notification.Action,
+                            notification.Controller,
                             new { id = notification.ActionId });
                     }
                 }

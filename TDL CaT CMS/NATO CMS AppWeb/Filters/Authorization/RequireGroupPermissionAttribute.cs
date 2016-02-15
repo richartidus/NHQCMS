@@ -30,8 +30,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// <param name="idProperty">The name of the property which holds the ID to resolve the group from.</param>
         /// <param name="groupIdSource">The type of source object to resolve the group ID from.</param>
         public RequireGroupPermissionAttribute(
-            Permission requiredPermission, 
-            string idProperty, 
+            Permission requiredPermission,
+            string idProperty,
             GroupIdSource groupIdSource = GroupIdSource.GroupId)
         {
             RequiredPermission = requiredPermission;

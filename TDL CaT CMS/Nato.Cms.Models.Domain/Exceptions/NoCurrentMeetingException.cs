@@ -24,7 +24,7 @@ namespace Nato.Cms.Models.Domain.Exceptions
         }
 
         protected NoCurrentMeetingException(
-            SerializationInfo info, 
+            SerializationInfo info,
             StreamingContext context)
             : base(info, context)
         {

@@ -200,8 +200,8 @@ namespace Nato.Cms.Domain.Services.Tests
         {
             var expectedResults = new[]
             {
-                "M12 R0,", 
-                "M12 R1,", 
+                "M12 R0,",
+                "M12 R1,",
             };
 
             var revisionZeroPublishedToB = new Movement(ChangeProposal, B, MeetingTwelve)
@@ -230,8 +230,8 @@ namespace Nato.Cms.Domain.Services.Tests
         {
             var expectedResults = new[]
             {
-                "M12 R0,", 
-                "M12 R1, B", 
+                "M12 R0,",
+                "M12 R1, B",
                 "M13 R2,"
             };
 
@@ -254,8 +254,8 @@ namespace Nato.Cms.Domain.Services.Tests
         {
             var expectedResults = new[]
             {
-                "M12 R0, B", 
-                "M13 R1,", 
+                "M12 R0, B",
+                "M13 R1,",
             };
 
             var movedToB = new Movement(ChangeProposal, B, MeetingTwelve) { MovedTime = MeetingTwelve.Start.AddDays(1) };
@@ -275,10 +275,10 @@ namespace Nato.Cms.Domain.Services.Tests
         {
             var expectedResults = new[]
             {
-                "M12 R0, B", 
-                "M13 R1, B", 
-                "M14 R1, B", 
-                "M15 R1, C", 
+                "M12 R0, B",
+                "M13 R1, B",
+                "M14 R1, B",
+                "M15 R1, C",
                 "M16 R2,"
             };
 

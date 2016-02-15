@@ -45,17 +45,17 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockCookie = new Cookie()
             {
-                Name = "FedAuth", 
+                Name = "FedAuth",
                 Value =
-                    "77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48U1A+MCMuZnxleHR8bWFkZGVyc29uajAxLDAjLmZ8ZXh0fG1hZGRlcnNvbmowMSwxMzA2MzYzMTAwNjc2NTAxODAsVHJ1ZSx0NW1RbytsUWRGcHl4RjRBUkRnME9RbWtKbFFEbXFpMnVycTZ5dGt5REp3QmJzL2lWaHRwQXVFSm1TcnR3T0w1YVBrczJ5c2svMDBHUDFldVFWRTVNVU05NHo0bUsyR3orN2ZrQjZRUW9YUkpJN09zdXpSaUs2dlBmVzlydTVGRFpuajRjSzUwN0pEbnkxajAxVHI5a0tBRy83MUVTY2hWdlNvOHVJQ3hkcmxmallERTJiTEJKWUZ0ZkZ0M3JoTlJQNno1dHdkT0t4aE9qNmc3b1NraGxPZm41Q2EyVlJwbXJrNWlJRzBySUZ2RWpEZFZpUFFBWUpNZEMwbDBoTWlBSkF0aUg5OFhqUHQ0Y3BPbTJPRStyWk10em1uZXE2cG1PeUV0d1dNVEY3UmFtaEdZWjB5RC83SFBvalR5cTBtUlBpTWl2SUw3YXRKVjU3ZHkzL1JNY0E9PSxodHRwczovL3Nwc3J2LWJuOjgzL192dGlfYmluL2F1dGhlbnRpY2F0aW9uLmFzbXg8L1NQPg==", 
+                    "77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48U1A+MCMuZnxleHR8bWFkZGVyc29uajAxLDAjLmZ8ZXh0fG1hZGRlcnNvbmowMSwxMzA2MzYzMTAwNjc2NTAxODAsVHJ1ZSx0NW1RbytsUWRGcHl4RjRBUkRnME9RbWtKbFFEbXFpMnVycTZ5dGt5REp3QmJzL2lWaHRwQXVFSm1TcnR3T0w1YVBrczJ5c2svMDBHUDFldVFWRTVNVU05NHo0bUsyR3orN2ZrQjZRUW9YUkpJN09zdXpSaUs2dlBmVzlydTVGRFpuajRjSzUwN0pEbnkxajAxVHI5a0tBRy83MUVTY2hWdlNvOHVJQ3hkcmxmallERTJiTEJKWUZ0ZkZ0M3JoTlJQNno1dHdkT0t4aE9qNmc3b1NraGxPZm41Q2EyVlJwbXJrNWlJRzBySUZ2RWpEZFZpUFFBWUpNZEMwbDBoTWlBSkF0aUg5OFhqUHQ0Y3BPbTJPRStyWk10em1uZXE2cG1PeUV0d1dNVEY3UmFtaEdZWjB5RC83SFBvalR5cTBtUlBpTWl2SUw3YXRKVjU3ZHkzL1JNY0E9PSxodHRwczovL3Nwc3J2LWJuOjgzL192dGlfYmluL2F1dGhlbnRpY2F0aW9uLmFzbXg8L1NQPg==",
                 Domain = "spsrv-bn"
             };
 
             mockHttpContext.Setup(c => c.Session[SharePointHelper.COOKIE_SESSION_VARIABLE]).Returns(mockCookie);
 
             ControllerContext controllerContext = new ControllerContext(
-                mockHttpContext.Object, 
-                new RouteData(), 
+                mockHttpContext.Object,
+                new RouteData(),
                 new Mock<ControllerBase>().Object);
 
             return controllerContext;
@@ -76,9 +76,9 @@ namespace Nato.Cms.App.Web.Tests
             _profileService = new Mock<IProfileService>().Object;
 
             _controller = new VotingController(
-                MockObject.Get<ILogger>(), 
-                unitOfWork.Object, 
-                _membershipService, 
+                MockObject.Get<ILogger>(),
+                unitOfWork.Object,
+                _membershipService,
                 _profileService)
             {
                 ControllerContext = MockControllerContext()
@@ -93,7 +93,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var model = new ActiveVotingPeriodViewModel
             {
-                VotedMovementIds = new Dictionary<int, int>(), 
+                VotedMovementIds = new Dictionary<int, int>(),
                 Documents = new Dictionary<int, VotingDocumentData>()
             };
 
@@ -138,9 +138,9 @@ namespace Nato.Cms.App.Web.Tests
             mockUnitOfWork.RegisterMockRepository(groupRepo.Object);
 
             var controller = new VotingController(
-                MockObject.Get<ILogger>(), 
-                mockUnitOfWork.Object, 
-                _membershipService, 
+                MockObject.Get<ILogger>(),
+                mockUnitOfWork.Object,
+                _membershipService,
                 _profileService);
             var httpResult = controller.VotingResults(4000) as HttpStatusCodeResult;
 

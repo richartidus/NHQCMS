@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Tests
     public class ReportController_Tests
     {
         /// <summary>
-        /// There should be a method that returns a JSON representation of all the 
+        /// There should be a method that returns a JSON representation of all the
         /// sections for a given report.
         /// </summary>
         [TestMethod]
@@ -40,8 +40,8 @@ namespace Nato.Cms.App.Web.Tests
             {
                 new ReportSectionHeader(2)
                 {
-                    ReportId = 1, 
-                    Name = "Section Header", 
+                    ReportId = 1,
+                    Name = "Section Header",
                     Position = 2
                 }
             };
@@ -60,9 +60,9 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.RegisterMockRepository(mockReportRepository.Object);
             mockFacade.RegisterMockRepository(mockReportSectionHeader.Object);
             var controller = new ReportController(
-                MockObject.Get<ILogger>(), 
-                mockFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             var actual = json.Serialize(controller.GetReportSectionHeaders(reportViewModel).Data);
@@ -85,9 +85,9 @@ namespace Nato.Cms.App.Web.Tests
             var expected = "[]";
             var reportViewModel = new ReportViewModel { Id = 123456789 };
             var controller = new ReportController(
-                MockObject.Get<ILogger>(), 
-                mockFacade, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockFacade,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             var actual = json.Serialize(controller.GetReportSectionHeaders(reportViewModel).Data);
@@ -104,16 +104,16 @@ namespace Nato.Cms.App.Web.Tests
             var json = new JavaScriptSerializer();
             var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
             {
-                Name = "Example View Model", 
-                Position = 1, 
+                Name = "Example View Model",
+                Position = 1,
                 ReportId = 2
             };
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
             var expected = "{\"Success\":true,\"Id\":0,\"ExceptionMessage\":null}";
             var controller = new ReportController(
-                MockObject.Get<ILogger>(), 
-                mockFacade, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockFacade,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
@@ -122,7 +122,7 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Checks that if a null section header is passed into the system, that the system 
+        /// Checks that if a null section header is passed into the system, that the system
         /// catches the Exception thrown by the model validation logic and returns the correct Exception Message.
         /// </summary>
         [TestMethod]
@@ -131,15 +131,15 @@ namespace Nato.Cms.App.Web.Tests
             var json = new JavaScriptSerializer();
             var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
             {
-                Position = 1, 
+                Position = 1,
                 ReportId = 2
             };
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
             var expected = "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be null\"}";
             var controller = new ReportController(
-                MockObject.Get<ILogger>(), 
-                mockFacade, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockFacade,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
@@ -156,16 +156,16 @@ namespace Nato.Cms.App.Web.Tests
             var json = new JavaScriptSerializer();
             var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
             {
-                Name = " ", 
-                Position = 1, 
+                Name = " ",
+                Position = 1,
                 ReportId = 2
             };
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
             var expected = "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be white space\"}";
             var controller = new ReportController(
-                MockObject.Get<ILogger>(), 
-                mockFacade, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockFacade,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
@@ -184,8 +184,8 @@ namespace Nato.Cms.App.Web.Tests
             {
                 // There are 257 "i" here...
                 Name =
-                    "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii", 
-                Position = 1, 
+                    "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+                Position = 1,
                 ReportId = 2
             };
 
@@ -196,9 +196,9 @@ namespace Nato.Cms.App.Web.Tests
             var expected =
                 "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be greater than 256 characters\"}";
             var controller = new ReportController(
-                MockObject.Get<ILogger>(), 
-                mockFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
@@ -207,7 +207,7 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// The system should accept Names that are longer than 256 providing that the extra length 
+        /// The system should accept Names that are longer than 256 providing that the extra length
         /// is the white space at the start and end which is trimmed off.
         /// </summary>
         [TestMethod]
@@ -218,8 +218,8 @@ namespace Nato.Cms.App.Web.Tests
             {
                 // There are 255 i's here but with 3 spaces at the start and end.
                 Name =
-                    "   iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii   ", 
-                Position = 1, 
+                    "   iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii   ",
+                Position = 1,
                 ReportId = 2
             };
 
@@ -229,9 +229,9 @@ namespace Nato.Cms.App.Web.Tests
 
             var expected = "{\"Success\":true,\"Id\":0,\"ExceptionMessage\":null}";
             var controller = new ReportController(
-                MockObject.Get<ILogger>(), 
-                mockFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
@@ -251,8 +251,8 @@ namespace Nato.Cms.App.Web.Tests
             {
                 new ReportAgendaItem(3)
                 {
-                    ReportSectionHeaderId = 2, 
-                    Position = 1, 
+                    ReportSectionHeaderId = 2,
+                    Position = 1,
                     Name = "Agenda Item"
                 }
             };
@@ -260,8 +260,8 @@ namespace Nato.Cms.App.Web.Tests
             {
                 new ReportSectionHeader(2)
                 {
-                    Name = "Section Header", 
-                    Position = 2, 
+                    Name = "Section Header",
+                    Position = 2,
                 }
             };
 
@@ -281,9 +281,9 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.RegisterMockRepository(mockReportSectionHeader.Object);
             mockFacade.RegisterMockRepository(mockReportAgendaItems.Object);
             var controller = new ReportController(
-                MockObject.Get<ILogger>(), 
-                mockFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             var actual = json.Serialize(controller.GetAgendaItems(reportSectionHeaderViewModel).Data);

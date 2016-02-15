@@ -19,9 +19,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class SupportStaffController : CmsController
     {
         public SupportStaffController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -72,7 +72,7 @@ namespace Nato.Cms.App.Web.Controllers
                     if (SqlErrorHandler.CheckForUniqueError(ex))
                     {
                         ModelState.AddModelError(
-                            string.Empty, 
+                            string.Empty,
                             "One or more fields contain a value that is already used within the system.");
                         result = View("New", viewModel);
                     }
@@ -137,7 +137,7 @@ namespace Nato.Cms.App.Web.Controllers
                     if (SqlErrorHandler.CheckForUniqueError(ex))
                     {
                         ModelState.AddModelError(
-                            string.Empty, 
+                            string.Empty,
                             "One or more fields contain a value that is already in use by another Support Staff group.");
                         result = View("Update", viewModel);
                     }
@@ -179,8 +179,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new SupportStaffViewModel
             {
-                Id = domainModel.Id, 
-                Name = domainModel.Name, 
+                Id = domainModel.Id,
+                Name = domainModel.Name,
                 Abbreviation = domainModel.Abbreviation
             };
 

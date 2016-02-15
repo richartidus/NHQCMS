@@ -18,7 +18,7 @@ using Nato.Cms.Models.Domain;
 namespace Nato.Cms.App.Web.Tests
 {
     /// <summary>
-    /// Tests for the <see cref="NationController"/> 
+    /// Tests for the <see cref="NationController"/>
     /// </summary>
     [TestClass]
     public class NationController_Tests
@@ -79,9 +79,9 @@ namespace Nato.Cms.App.Web.Tests
         {
             // TODO: Remove this test as can only check the name of the view if the overload where name is specified is used
             var controller = new NationController(
-                MockObject.Get<ILogger>(), 
-                mockRepositoryFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockRepositoryFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             var view = controller.New() as ViewResult;
 
@@ -90,15 +90,15 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Ensure the view is returned with a model appropriate for creating a new nation 
+        /// Ensure the view is returned with a model appropriate for creating a new nation
         /// </summary>
         [TestMethod]
         public void NewActionViewEmptyModel_Test()
         {
             var controller = new NationController(
-                MockObject.Get<ILogger>(), 
-                mockRepositoryFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockRepositoryFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             var view = controller.New() as ViewResult;
 
@@ -114,22 +114,22 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Ensure that the new nation view model is saved to the repository 
+        /// Ensure that the new nation view model is saved to the repository
         /// </summary>
         [TestMethod]
         public void NewActionModelSupplied_Test()
         {
             var viewModel = new NationViewModel()
             {
-                Abbreviation = "GBR", 
-                ShortAbbreviation = "UK", 
-                CommunityId = 2, 
+                Abbreviation = "GBR",
+                ShortAbbreviation = "UK",
+                CommunityId = 2,
                 Name = "United Kingdom"
             };
             var controller = new NationController(
-                MockObject.Get<ILogger>(), 
-                mockRepositoryFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockRepositoryFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             var returnedAction = controller.New(viewModel);
@@ -146,9 +146,9 @@ namespace Nato.Cms.App.Web.Tests
         {
             var viewModel = new NationViewModel();
             var controller = new NationController(
-                MockObject.Get<ILogger>(), 
-                mockRepositoryFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockRepositoryFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             controller.ModelState.AddModelError("test", "test");
             var actionResult = controller.New(viewModel) as ViewResult;
@@ -172,25 +172,25 @@ namespace Nato.Cms.App.Web.Tests
                 (
                     new List<Nation>()
                     {
-                        new Nation("United States") { Abbreviation = "USA", ShortAbbreviation = "US", Community = nato }, 
+                        new Nation("United States") { Abbreviation = "USA", ShortAbbreviation = "US", Community = nato },
                         new Nation("United Kingdom")
                         {
-                            Abbreviation = "GBR", 
-                            ShortAbbreviation = "UK", 
+                            Abbreviation = "GBR",
+                            ShortAbbreviation = "UK",
                             Community = nato
-                        }, 
-                        new Nation("Germany") { Abbreviation = "DEU", ShortAbbreviation = "DE", Community = nato }, 
-                        new Nation("France") { Abbreviation = "FRA", ShortAbbreviation = "FR", Community = nato }, 
-                        new Nation("Belgium") { Abbreviation = "BEL", ShortAbbreviation = "BE", Community = nato }, 
-                        new Nation("Spain") { Abbreviation = "ESP", ShortAbbreviation = "ES", Community = nato }, 
+                        },
+                        new Nation("Germany") { Abbreviation = "DEU", ShortAbbreviation = "DE", Community = nato },
+                        new Nation("France") { Abbreviation = "FRA", ShortAbbreviation = "FR", Community = nato },
+                        new Nation("Belgium") { Abbreviation = "BEL", ShortAbbreviation = "BE", Community = nato },
+                        new Nation("Spain") { Abbreviation = "ESP", ShortAbbreviation = "ES", Community = nato },
                         new Nation("Italy") { Abbreviation = "ITA", ShortAbbreviation = "IT", Community = nato }
                     }
                 );
             mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
             var controller = new NationController(
-                MockObject.Get<ILogger>(), 
-                mockRepositoryFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockRepositoryFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             var view = controller.Index() as ViewResult;
 
@@ -210,9 +210,9 @@ namespace Nato.Cms.App.Web.Tests
             mockNationRepo.Setup(repo => repo.Get(It.IsAny<int>())).Throws<EntityNotFoundException>();
             mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
             var controller = new NationController(
-                MockObject.Get<ILogger>(), 
-                mockRepositoryFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockRepositoryFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
 
@@ -228,15 +228,15 @@ namespace Nato.Cms.App.Web.Tests
         {
             var viewModel = new NationViewModel()
             {
-                Id = 1, 
-                Name = "United Kingdom", 
-                Abbreviation = "GBR", 
+                Id = 1,
+                Name = "United Kingdom",
+                Abbreviation = "GBR",
                 ShortAbbreviation = "GB"
             };
             var controller = new NationController(
-                MockObject.Get<ILogger>(), 
-                mockRepositoryFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockRepositoryFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             var result = controller.Update(viewModel) as RedirectToRouteResult;
@@ -253,9 +253,9 @@ namespace Nato.Cms.App.Web.Tests
         {
             var viewModel = new NationViewModel();
             var controller = new NationController(
-                MockObject.Get<ILogger>(), 
-                mockRepositoryFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockRepositoryFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
             controller.ModelState.AddModelError("test", "test");
 
@@ -279,9 +279,9 @@ namespace Nato.Cms.App.Web.Tests
             mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
             var viewModel = new NationViewModel() { Name = "Test", Abbreviation = "TES", ShortAbbreviation = "TE" };
             var controller = new NationController(
-                MockObject.Get<ILogger>(), 
-                mockRepositoryFacade.Object, 
-                MockObject.Get<IMembershipService>(), 
+                MockObject.Get<ILogger>(),
+                mockRepositoryFacade.Object,
+                MockObject.Get<IMembershipService>(),
                 MockObject.Get<IProfileService>());
 
             var actionResult = controller.Update(viewModel) as ViewResult;

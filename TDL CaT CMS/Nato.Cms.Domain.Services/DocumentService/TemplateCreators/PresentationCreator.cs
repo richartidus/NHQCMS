@@ -55,9 +55,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <param name="groupLogoService">Service to use when accessing group logos.</param>
         /// <param name="creatingUser">User creating the template.</param>
         public PresentationCreator(
-            ClientContext sharePointContext, 
-            Revision revision, 
-            IGroupLogoService groupLogoService, 
+            ClientContext sharePointContext,
+            Revision revision,
+            IGroupLogoService groupLogoService,
             User creatingUser)
             : base(sharePointContext, PresentationContentType.CONTENT_TYPE_ID)
         {
@@ -179,7 +179,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 
             elementList.Add(
                 new Run(
-                    new RunProperties { FontSize = TERTIARY_FONT_SIZE }, 
+                    new RunProperties { FontSize = TERTIARY_FONT_SIZE },
                     new Text(m_creatingUser.Email))
                 );
 
@@ -193,7 +193,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         private Run GetAuthorsEntityRun()
         {
             return new Run(
-                new RunProperties { FontSize = SECONDARY_FONT_SIZE }, 
+                new RunProperties { FontSize = SECONDARY_FONT_SIZE },
                 new Text(GetAuthorsFormattedEntity()));
         }
 
@@ -204,8 +204,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         private string GetAuthorsFormattedEntity()
         {
             return string.Format(
-                "{0} / {1}", 
-                m_unpublishedRevision.Document.SubmittedTo().Name, 
+                "{0} / {1}",
+                m_unpublishedRevision.Document.SubmittedTo().Name,
                 m_creatingUser.GetParticipatingEntity().Name);
         }
 
@@ -225,10 +225,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         private string GetsAuthorsFormattedName()
         {
             return string.Format(
-                "{0} ({1}) {2} {3}", 
-                m_creatingUser.NatoRankTitle.Name, 
-                m_creatingUser.Nationality.Abbreviation, 
-                m_creatingUser.FirstName, 
+                "{0} ({1}) {2} {3}",
+                m_creatingUser.NatoRankTitle.Name,
+                m_creatingUser.Nationality.Abbreviation,
+                m_creatingUser.FirstName,
                 m_creatingUser.LastName);
         }
 

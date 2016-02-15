@@ -546,10 +546,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var account = new Account(10)
             {
-                User = new User { Nationality = AccessRequestTestShared.GetSampleNation() }, 
-                Group = AccessRequestTestShared.GetSampleGroups()[0], 
-                Status = Account.AccountStatus.AwaitingApproval, 
-                Approved = false, 
+                User = new User { Nationality = AccessRequestTestShared.GetSampleNation() },
+                Group = AccessRequestTestShared.GetSampleGroups()[0],
+                Status = Account.AccountStatus.AwaitingApproval,
+                Approved = false,
                 Role = Role.NatoUser
             };
 
@@ -566,11 +566,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             {
                 User = new User
                 {
-                    Nationality = AccessRequestTestShared.GetSampleNation(), 
+                    Nationality = AccessRequestTestShared.GetSampleNation(),
                     Email = "test@email.com"
-                }, 
-                Group = AccessRequestTestShared.GetSampleGroups()[0], 
-                Status = Account.AccountStatus.AwaitingActivation, 
+                },
+                Group = AccessRequestTestShared.GetSampleGroups()[0],
+                Status = Account.AccountStatus.AwaitingActivation,
                 Approved = true
             };
 
@@ -606,18 +606,18 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             mockUnitOfWork.RegisterMockRepository(mockNotificationRepo.Object);
 
             var workflow = new AccessRequestUserHodWorkflow(
-                mockUnitOfWork.Object, 
-                mockUrlService.Object, 
-                mockMailHandler.Object, 
+                mockUnitOfWork.Object,
+                mockUrlService.Object,
+                mockMailHandler.Object,
                 account);
 
             var workflowTestObject = new WorkflowWithMockedRepos
             {
-                MockRankTitleRepo = mockRankTitleRepo, 
-                MockNationRepo = mockNationRepo, 
-                MockUserRepo = mockUserRepo, 
-                MockAccountRepo = mockAccountRepo, 
-                MockMailHandler = mockMailHandler, 
+                MockRankTitleRepo = mockRankTitleRepo,
+                MockNationRepo = mockNationRepo,
+                MockUserRepo = mockUserRepo,
+                MockAccountRepo = mockAccountRepo,
+                MockMailHandler = mockMailHandler,
                 Workflow = workflow
             };
 

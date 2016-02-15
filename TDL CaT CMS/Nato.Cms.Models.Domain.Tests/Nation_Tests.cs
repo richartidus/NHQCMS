@@ -17,26 +17,26 @@ namespace Nato.Cms.Models.Domain.Tests
                 (
                 new DocumentOwnerSpecification<Nation>()
                 {
-                    NatoWorkingStructureExampleFactoryMethod = () => new Nation("Portugal"), 
+                    NatoWorkingStructureExampleFactoryMethod = () => new Nation("Portugal"),
                     ValidNameExamples =
-                        new[] { "United States", "United Kingdom", "Germany", "France", "The United States Of America" }, 
+                        new[] { "United States", "United Kingdom", "Germany", "France", "The United States Of America" },
                     InvalidNameExamples =
-                        new[] { "!UnitedStates", string.Empty, " ", "1United Kingdom", "United>Kingdom", "United Kingdom)" }, 
-                    ValidAbbreviationExamples = new[] { "USA", "GBR", "TUR", "POL" }, 
+                        new[] { "!UnitedStates", string.Empty, " ", "1United Kingdom", "United>Kingdom", "United Kingdom)" },
+                    ValidAbbreviationExamples = new[] { "USA", "GBR", "TUR", "POL" },
                     InvalidAbbreviationExamples = new[]
                     {
-                        "!US", 
-                        "US@", 
-                        "U1K", 
-                        "U K", 
-                        " U ", 
-                        "gBr", 
+                        "!US",
+                        "US@",
+                        "U1K",
+                        "U K",
+                        " U ",
+                        "gBr",
                         "gbr", // Invalid characters
-                        "US", 
-                        "USAA", 
-                        "U", 
+                        "US",
+                        "USAA",
+                        "U",
                         "GBRWER" // lengths are incorrect
-                    }, 
+                    },
                 }
                 )
         {
@@ -75,13 +75,13 @@ namespace Nato.Cms.Models.Domain.Tests
             var invalidShortAbbreviations = new[] { "U", "K", "GBR", "USA" };
             var nation = new Nation("Test");
             TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException, string>(
-                nation, 
-                invalidShortAbbreviations, 
+                nation,
+                invalidShortAbbreviations,
                 x => nation.ShortAbbreviation);
         }
 
         /// <summary>
-        /// Ensure setting illegal characters for short abbreviation fails 
+        /// Ensure setting illegal characters for short abbreviation fails
         /// </summary>
         [TestMethod]
         public void IllgealCharactersShortAbbreviation_Test()
@@ -89,8 +89,8 @@ namespace Nato.Cms.Models.Domain.Tests
             var invalidShortAbbreviations = new[] { "U!", " K", "uk", "uK", "1K" };
             var nation = new Nation("Test");
             TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException, string>(
-                nation, 
-                invalidShortAbbreviations, 
+                nation,
+                invalidShortAbbreviations,
                 x => x.ShortAbbreviation);
         }
 

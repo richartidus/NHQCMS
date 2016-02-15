@@ -14,7 +14,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum RankTitle
         {
-            Rank = 0, 
+            Rank = 0,
 
             Title = 1
         }

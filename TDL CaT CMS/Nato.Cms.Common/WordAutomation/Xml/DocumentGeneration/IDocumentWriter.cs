@@ -3,7 +3,7 @@ using System.IO;
 namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
 {
     /// <summary>
-    /// Implementators of this interface can 
+    /// Implementators of this interface can
     /// </summary>
     public interface IDocumentWriter
     {

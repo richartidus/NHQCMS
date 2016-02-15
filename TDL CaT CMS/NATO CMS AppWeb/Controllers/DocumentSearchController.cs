@@ -27,9 +27,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService">Membership service the controller will use.</param>
         /// <param name="profileService">Profile service the controller will use.</param>
         public DocumentSearchController(
-            ILogger logger, 
-            UnitOfWork unitOfWork, 
-            IMembershipService membershipService, 
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
@@ -75,8 +75,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ViewModel.Types =
                 new SelectList(
-                    GetRepository<DocumentType>().Get().Where(t => t.GetType() == typeof(PaperDocumentType)), 
-                    "Id", 
+                    GetRepository<DocumentType>().Get().Where(t => t.GetType() == typeof(PaperDocumentType)),
+                    "Id",
                     "Name");
         }
 
@@ -89,16 +89,16 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return new PaperSearchHitViewModel()
             {
-                Id = paper.Id, 
-                DocumentNumber = paper.DocumentNumber, 
+                Id = paper.Id,
+                DocumentNumber = paper.DocumentNumber,
                 DateSubmitted =
                     paper.GetLatestRevision().ApprovedDate != null
                         ? paper.GetLatestRevision().ApprovedDate.Value.Date
-                        : DateTime.MinValue, 
-                DocumentType = paper.Type.Name, 
-                MeetingNumber = paper.GetLatestRevision().Meeting.Number, 
-                MeetingSubmittedAtId = paper.GetLatestRevision().Meeting.Id, 
-                SubmittingNation = paper.Originator.Abbreviation, 
+                        : DateTime.MinValue,
+                DocumentType = paper.Type.Name,
+                MeetingNumber = paper.GetLatestRevision().Meeting.Number,
+                MeetingSubmittedAtId = paper.GetLatestRevision().Meeting.Id,
+                SubmittingNation = paper.Originator.Abbreviation,
                 Classification = paper.GetLatestRevision().Classification.Name
             };
         }

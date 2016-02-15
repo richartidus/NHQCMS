@@ -28,13 +28,13 @@ namespace Nato.Cms.App.Web.Helpers
         public UnitOfWork UnitOfWork { get; private set; }
 
         /// <summary>
-        /// Carry over the Associated (Except and Included) Nations for a Record of Meeting Action, 
+        /// Carry over the Associated (Except and Included) Nations for a Record of Meeting Action,
         /// Using the old Meeting Action Item and the new Meeting Action Item
         /// </summary>
         /// <param name="oldMeetingActionItem">Old Meeting Action Item, containing a reference to the old Nations associated</param>
         /// <param name="newMeetingActionItem">New Meeting Action Item, used for providing an ID to the new Nation association</param>
         public void CarryOverRecordOfMeetingActionItemsNations(
-            MeetingActionItem oldMeetingActionItem, 
+            MeetingActionItem oldMeetingActionItem,
             MeetingActionItem newMeetingActionItem)
         {
             var actionItemNationsRepo = UnitOfWork.GetRepository<ActionItemNations>();
@@ -44,9 +44,9 @@ namespace Nato.Cms.App.Web.Helpers
             {
                 var actionItemNation = new ActionItemNations
                 {
-                    IsIncluded = nation.IsIncluded, 
-                    NationId = nation.NationId, 
-                    MeetingActionItemId = newMeetingActionItem.Id, 
+                    IsIncluded = nation.IsIncluded,
+                    NationId = nation.NationId,
+                    MeetingActionItemId = newMeetingActionItem.Id,
                 };
                 actionItemNationsRepo.Save(actionItemNation);
             }

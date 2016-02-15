@@ -17,7 +17,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <param name="includeArchive"></param>
         /// <returns></returns>
         public static IEnumerable<TDocumentOwner> Get<TDocumentOwner>(
-            this GenericRepository<DocumentOwner> repository, 
+            this GenericRepository<DocumentOwner> repository,
             bool includeArchive = false)
             where TDocumentOwner : DocumentOwner
         {

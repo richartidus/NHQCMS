@@ -79,7 +79,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_unitOfWork = unitOfWork;
             m_logger = logger;
             m_permissionChecker = new PermissionChecker(
-                m_unitOfWork.GetRepository<GlobalPermission>(), 
+                m_unitOfWork.GetRepository<GlobalPermission>(),
                 m_unitOfWork.GetRepository<AccountPermission>());
         }
 
@@ -91,9 +91,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private Web OpenGroupWeb(Group group)
         {
             var groupWebUrl = string.Format(
-                "{0}/{1}/{2}", 
-                GetServerRelativeUrl(), 
-                GROUPS_CONTAINER_WEB_URL, 
+                "{0}/{1}/{2}",
+                GetServerRelativeUrl(),
+                GROUPS_CONTAINER_WEB_URL,
                 SharePointHelper.GetUrlOfString(group.Name));
 
             m_logger.Debug("Opening group Web using URL: " + groupWebUrl);
@@ -113,9 +113,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var ownerTypeWebUrl = SharePointHelper.GetUrlOfString(ownerTypeWebTitle);
 
             var ownerWebUrl = string.Format(
-                "{0}/{1}/{2}", 
-                GetServerRelativeUrl(), 
-                ownerTypeWebUrl, 
+                "{0}/{1}/{2}",
+                GetServerRelativeUrl(),
+                ownerTypeWebUrl,
                 SharePointHelper.GetUrlOfString(documentOwner.Name));
 
             m_logger.Debug("Opening document owner Web using URL: " + ownerWebUrl);
@@ -153,9 +153,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(revision.File.FullFileName);
 
             var revisionUrl = string.Format(
-                "{0}/{1}/{2}", 
-                groupWeb.ServerRelativeUrl, 
-                PUBLISHED_REVISIONS_LIBRARY_URL, 
+                "{0}/{1}/{2}",
+                groupWeb.ServerRelativeUrl,
+                PUBLISHED_REVISIONS_LIBRARY_URL,
                 fileNameUrl);
 
             m_logger.Debug("Generated published file URL: " + revisionUrl);
@@ -191,9 +191,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(draftFileName);
 
             var revisionUrl = string.Format(
-                "{0}/{1}/{2}", 
-                documentOwnerWeb.ServerRelativeUrl, 
-                groupDraftLibraryUrl, 
+                "{0}/{1}/{2}",
+                documentOwnerWeb.ServerRelativeUrl,
+                groupDraftLibraryUrl,
                 fileNameUrl);
 
             m_logger.Debug("Generated draft file URL: " + revisionUrl);
@@ -212,8 +212,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var libraryList =
                 documentOwnerWeb.GetList(
                     string.Format(
-                        "{0}/{1}", 
-                        documentOwnerWeb.ServerRelativeUrl, 
+                        "{0}/{1}",
+                        documentOwnerWeb.ServerRelativeUrl,
                         libraryUrl));
 
             m_context.Load(libraryList, list => list.RootFolder.Files);
@@ -296,8 +296,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
 
             if (string.Equals(
-                checkedOutToSpUser.UserId.NameId, 
-                user.UserName, 
+                checkedOutToSpUser.UserId.NameId,
+                user.UserName,
                 StringComparison.CurrentCultureIgnoreCase))
             {
                 checkedOutToUser = true;
@@ -328,8 +328,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var revision = GetDraftRevision(document);
 
             var documentPermissionFactory = new DocumentPermissionServiceFactory(
-                m_unitOfWork, 
-                m_permissionChecker, 
+                m_unitOfWork,
+                m_permissionChecker,
                 user);
             var documentPermissionService = documentPermissionFactory.GetServiceForDocument(document);
 
@@ -437,9 +437,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="checkInComment">Comment to check the file in with.</param>
         /// <param name="author">The user performing the check in.</param>
         public void CheckInDraft(
-            Revision draftRevision, 
-            HttpPostedFileBase postedFile, 
-            string checkInComment, 
+            Revision draftRevision,
+            HttpPostedFileBase postedFile,
+            string checkInComment,
             SystemUser author)
         {
             var fileType = m_unitOfWork.GetRepository<FileType>()
@@ -457,10 +457,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="checkInComment">Comment to check the file in with.</param>
         /// <param name="author">The user performing the check in.</param>
         public void CheckInDraft(
-            Revision draftRevision, 
-            FileType fileType, 
-            Stream fileStream, 
-            string checkInComment, 
+            Revision draftRevision,
+            FileType fileType,
+            Stream fileStream,
+            string checkInComment,
             SystemUser author)
         {
             try
@@ -498,10 +498,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="checkInComment">Comment to check in with.</param>
         /// <param name="author">User performing the check in.</param>
         private void CheckInDraftAndCreateFileModel(
-            Revision draftRevision, 
-            FileType fileType, 
-            Stream fileStream, 
-            string checkInComment, 
+            Revision draftRevision,
+            FileType fileType,
+            Stream fileStream,
+            string checkInComment,
             SystemUser author)
         {
             CheckInNewDraftFile(draftRevision, fileStream, fileType, checkInComment);
@@ -511,9 +511,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         private void CheckInNewDraftFile(
-            Revision draftRevision, 
-            Stream fileStream, 
-            FileType fileType, 
+            Revision draftRevision,
+            Stream fileStream,
+            FileType fileType,
             string checkInComment)
         {
             var sharePointDraftCreator = new SharePointDraftCreator(m_context, m_logger);
@@ -521,9 +521,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         private void CheckInExistingDraftFile(
-            SharePointFile file, 
-            Revision draftRevision, 
-            Stream fileStream, 
+            SharePointFile file,
+            Revision draftRevision,
+            Stream fileStream,
             string checkInComment)
         {
             // Need to take Stream to a type of stream that can be edited so OpenXML can be changed.
@@ -575,8 +575,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public Stream GetDraftStream(Revision draftRevision, SystemUser userRequesting)
         {
             var documentPermissionFactory = new DocumentPermissionServiceFactory(
-                m_unitOfWork, 
-                m_permissionChecker, 
+                m_unitOfWork,
+                m_permissionChecker,
                 userRequesting);
             var documentPermissionService = documentPermissionFactory.GetServiceForDocument(draftRevision.Document);
             documentPermissionService.CanViewDraft(draftRevision.Document);
@@ -600,12 +600,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public Stream GetRevisionStream(Revision revision, SystemUser userRequesting)
         {
             var documentPermissionFactory = new DocumentPermissionServiceFactory(
-                m_unitOfWork, 
-                m_permissionChecker, 
+                m_unitOfWork,
+                m_permissionChecker,
                 userRequesting);
             var documentPermissionService = documentPermissionFactory.GetServiceForDocument(revision.Document);
             documentPermissionService.HasDocumentPermission(
-                revision.Document, 
+                revision.Document,
                 Permission.DocumentsViewPublishedDocuments);
 
             var file = GetPublishedRevisionFile(revision);
@@ -754,11 +754,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 throw new PublishedPdfNotFoundException(
                     string.Format(
-                        "Could not find a published PDF for revision ID {0} ({1}). The list '{2}' in SharePoint web '{3}' does not contain a file named '{4}'.", 
-                        revision.Id, 
-                        revision.DocumentNumberForRevision, 
-                        publishedList.Title, 
-                        publishedList.ParentWebUrl, 
+                        "Could not find a published PDF for revision ID {0} ({1}). The list '{2}' in SharePoint web '{3}' does not contain a file named '{4}'.",
+                        revision.Id,
+                        revision.DocumentNumberForRevision,
+                        publishedList.Title,
+                        publishedList.ParentWebUrl,
                         pdfFileName));
             }
 

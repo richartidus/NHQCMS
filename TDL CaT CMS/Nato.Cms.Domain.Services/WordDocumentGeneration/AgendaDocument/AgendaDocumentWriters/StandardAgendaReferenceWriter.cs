@@ -16,14 +16,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
             {
                 referenceParagraph =
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                        reference.Revision.Document.Title, 
+                        reference.Revision.Document.Title,
                         AgendaDocumentStyleInformation.NewAgendaReferenceStyleId);
             }
             else
             {
                 referenceParagraph =
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                        reference.Revision.Document.Title, 
+                        reference.Revision.Document.Title,
                         AgendaDocumentStyleInformation.AgendaReferenceStyleId);
             }
 

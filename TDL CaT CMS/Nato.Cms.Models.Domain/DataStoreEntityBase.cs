@@ -6,7 +6,7 @@ namespace Nato.Cms.Models.Domain
 {
     /// <summary>
     /// Base class that standard database object can interact with
-    /// </summary>    
+    /// </summary>
     public abstract class DataStoreEntityBase : IDataStoreEntity
     {
         /// <summary>

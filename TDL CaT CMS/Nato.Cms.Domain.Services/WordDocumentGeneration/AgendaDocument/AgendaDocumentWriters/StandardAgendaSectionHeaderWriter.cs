@@ -14,7 +14,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
             var section = header.Name.ToUpper();
             sectionHeaderParagraph.Add(
                 WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                    section, 
+                    section,
                     AgendaDocumentStyleInformation.SectionHeaderStyleId));
             return sectionHeaderParagraph;
         }

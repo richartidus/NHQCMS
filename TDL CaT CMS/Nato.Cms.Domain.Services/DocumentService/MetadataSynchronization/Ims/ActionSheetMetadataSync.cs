@@ -15,7 +15,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         /// <param name="ac322Revision">The revision of the .docx document.</param>
         /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
         public ActionSheetMetadataSync(
-            Revision ac322Revision, 
+            Revision ac322Revision,
             ActionSheetOpenXmlWordprocessingMetadataHandler xmlHandler)
             : base(ac322Revision, xmlHandler)
         {
@@ -37,37 +37,37 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
             var documentOriginator = Ac322Document.Originator;
 
             SetMetadataPropertyIfNull(
-                "Insert signature here...", 
-                OpenXmlWordprocessingMetadataHandler, 
+                "Insert signature here...",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.SignatureBlock);
 
             SetActionOfficerMetadata();
 
             SyncMetadataProperty(
-                documentOriginator, 
-                originator => originator.Name, 
-                openXml => openXml.Originator, 
+                documentOriginator,
+                originator => originator.Name,
+                openXml => openXml.Originator,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
             SyncMetadataProperty(
-                Ac322Document, 
-                document => document.Addressee, 
-                openXml => openXml.Addressee, 
+                Ac322Document,
+                document => document.Addressee,
+                openXml => openXml.Addressee,
                 MetadataSourcePriority.PrioritiseDocumentProperty);
 
             SetMetadataPropertyIfNull(
-                "Insert Seen By here...", 
-                OpenXmlWordprocessingMetadataHandler, 
+                "Insert Seen By here...",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.SeenBy);
 
             SetMetadataPropertyIfNull(
-                "Insert Concurrence By here...", 
-                OpenXmlWordprocessingMetadataHandler, 
+                "Insert Concurrence By here...",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.ConcurrenceBy);
 
             SetMetadataPropertyIfNull(
-                "Insert Input From here...", 
-                OpenXmlWordprocessingMetadataHandler, 
+                "Insert Input From here...",
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.InputFrom);
         }
 
@@ -78,15 +78,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         {
             var actionOfficer = Ac322Document.ActionOfficer;
             var formattedActionOfficerName = string.Format(
-                "{0} {1}. {2}, {3}", 
-                actionOfficer.NatoRankTitle.Name, 
-                actionOfficer.FirstName[0], 
-                actionOfficer.LastName, 
+                "{0} {1}. {2}, {3}",
+                actionOfficer.NatoRankTitle.Name,
+                actionOfficer.FirstName[0],
+                actionOfficer.LastName,
                 actionOfficer.GetParticipatingEntity().Abbreviation);
 
             SetMetadataProperty(
-                formattedActionOfficerName, 
-                OpenXmlWordprocessingMetadataHandler, 
+                formattedActionOfficerName,
+                OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.ActionOfficerName);
         }
     }

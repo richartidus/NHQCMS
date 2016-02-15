@@ -6,14 +6,14 @@ namespace Nato.Cms.Models.Domain
     public static class DocumentFilter
     {
         public static IEnumerable<Revision> FilterDocumentsList(
-            int? docTypeId, 
-            int? configItemId, 
-            int? meetingId, 
-            int? classificationId, 
-            List<Revision> files, 
-            DateTime? startDate, 
-            DateTime? endDate, 
-            List<ChangeProposal> changeProposals, 
+            int? docTypeId,
+            int? configItemId,
+            int? meetingId,
+            int? classificationId,
+            List<Revision> files,
+            DateTime? startDate,
+            DateTime? endDate,
+            List<ChangeProposal> changeProposals,
             out int maxCount)
         {
             // List<Revision> tempfiles;

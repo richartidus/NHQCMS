@@ -4,7 +4,7 @@ using Nato.Cms.Models.Domain;
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
     /// <summary>
-    /// Contains 
+    /// Contains
     /// </summary>
     public class DocumentCollaborationMap : EntityTypeConfiguration<DocumentCollaboration>
     {

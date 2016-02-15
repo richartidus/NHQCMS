@@ -35,9 +35,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
             var viewModel = new T
             {
-                Classifications = GetClassificationsSelectList(), 
-                Releasabilities = GetReleasabilitiesSelectList(), 
-                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(), 
+                Classifications = GetClassificationsSelectList(),
+                Releasabilities = GetReleasabilitiesSelectList(),
+                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
                 OriginatorsChoice = GetOriginatorsChoiceModal()
             };
 
@@ -51,14 +51,14 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private ReleasabilityMembersViewModelModal GetOriginatorsChoiceModal()
         {
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(), 
+                GetRepository<Community>(),
                 GetRepository<Nation>());
             var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
             {
                 Members =
                     releasabilityMembersHelper.PopulateCommunityNations(
-                        new ReleasabilityMembersViewModel(), 
-                        GetRepository<Community>().GetNatoCommunity(), 
+                        new ReleasabilityMembersViewModel(),
+                        GetRepository<Community>().GetNatoCommunity(),
                         m_currentUser.Nationality)
             };
             return originatorsChoiceViewModelModal;
@@ -82,8 +82,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
             var classificationsList = new SelectList(
                 GetRepository<Classification>().Get()
-                    .OrderBy(classification => classification.Name), 
-                "Id", 
+                    .OrderBy(classification => classification.Name),
+                "Id",
                 "Name");
             return classificationsList;
         }

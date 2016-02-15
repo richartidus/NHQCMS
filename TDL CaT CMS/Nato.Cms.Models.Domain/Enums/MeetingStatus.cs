@@ -5,10 +5,10 @@ namespace Nato.Cms.Models.Domain.Enums
     /// </summary>
     public enum MeetingStatus
     {
-        Closed = 0, 
+        Closed = 0,
 
-        Planned = 1, 
+        Planned = 1,
 
-        Open = 2, 
+        Open = 2,
     }
 }

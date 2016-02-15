@@ -86,8 +86,8 @@ namespace Nato.Cms.Data
         /// <param name="noTracking">Whether retrieve objects should be tracked by the repository. True = read only</param>
         /// <returns>Entities matching criteria</returns>
         public virtual IEnumerable<TEntity> Get(
-            Expression<Func<TEntity, bool>> filter, 
-            bool includeArchived = false, 
+            Expression<Func<TEntity, bool>> filter,
+            bool includeArchived = false,
             bool noTracking = false)
         {
             IQueryable<TEntity> query = entities.AsQueryable();
@@ -115,9 +115,9 @@ namespace Nato.Cms.Data
         /// <param name="noTracking">Whether retrieve objects should be tracked by the repository. True = read only</param>
         /// <returns>Entities matching criteria</returns>
         public virtual IEnumerable<TEntity> Get(
-            Expression<Func<TEntity, bool>> filter, 
-            string includeProperties, 
-            bool includeArchived = false, 
+            Expression<Func<TEntity, bool>> filter,
+            string includeProperties,
+            bool includeArchived = false,
             bool noTracking = false
             )
         {
@@ -257,7 +257,7 @@ namespace Nato.Cms.Data
                 if (disposing)
                 {
                     // managed resources
-                    // TODO: review the disposal of this context.  This context is passed to the repository and so shouldn't being disposing by it. Check there is no negative consequences to removing the call                     
+                    // TODO: review the disposal of this context.  This context is passed to the repository and so shouldn't being disposing by it. Check there is no negative consequences to removing the call
                     context.Dispose();
                 }
 

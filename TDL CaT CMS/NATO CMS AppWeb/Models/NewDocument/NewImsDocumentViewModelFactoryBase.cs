@@ -87,13 +87,13 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                     user =>
                         new
                         {
-                            Id = user.Id, 
+                            Id = user.Id,
                             DisplayName =
                                 string.Format(
-                                    "{0} {1} {2}, {3}", 
-                                    user.NatoRankTitle.Name, 
-                                    user.FirstName, 
-                                    user.LastName, 
+                                    "{0} {1} {2}, {3}",
+                                    user.NatoRankTitle.Name,
+                                    user.FirstName,
+                                    user.LastName,
                                     user.Nationality.Abbreviation)
                         });
 

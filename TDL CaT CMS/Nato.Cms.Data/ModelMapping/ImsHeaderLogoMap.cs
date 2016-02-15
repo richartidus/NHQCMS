@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
 
                 // Creates a unique index across ImsDocumentType and DisplayName.
                 .HasColumnAnnotation(
-                    "Index", 
+                    "Index",
                     new IndexAnnotation(
                         new IndexAttribute("ix_displayname_imsdocumenttype_unique", 1) { IsUnique = true }));
 
@@ -31,7 +31,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
 
                 // Creates a unique index across ImsDocumentType and DisplayName.
                 .HasColumnAnnotation(
-                    "Index", 
+                    "Index",
                     new IndexAnnotation(
                         new IndexAttribute("ix_displayname_imsdocumenttype_unique", 2) { IsUnique = true }));
 
@@ -39,7 +39,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
                 .IsRequired()
                 .HasMaxLength(ImsHeaderLogo.MAX_FILENAME_LENGTH)
                 .HasColumnAnnotation(
-                    "Index", 
+                    "Index",
                     new IndexAnnotation(new IndexAttribute("ix_imagefilename_unique", 1) { IsUnique = true }));
         }
     }
