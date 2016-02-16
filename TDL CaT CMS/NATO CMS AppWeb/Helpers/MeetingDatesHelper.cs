@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Helpers
             var daysToAlterBy = ((int)DayOfWeek.Friday - (int)votingEndDate.DayOfWeek) % 7;
             if (daysToAlterBy >= 0)
             {
-                daysToAlterBy = -7 - daysToAlterBy * -1;
+                daysToAlterBy = -7 - (daysToAlterBy * -1);
             }
 
             return votingEndDate.AddDays(daysToAlterBy);

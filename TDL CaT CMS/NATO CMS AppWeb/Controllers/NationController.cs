@@ -78,11 +78,11 @@ namespace Nato.Cms.App.Web.Controllers
             GetRepository<Nation>().Save(nationToReinstate);
         }
 
-        ///<summary>
-        ///convert to NationViewModel
-        ///</summary>
-        ///<param name="nation"></param>
-        ///<returns></returns>
+        /// <summary>
+        /// convert to NationViewModel
+        /// </summary>
+        /// <param name="nation"></param>
+        /// <returns></returns>
         protected NationViewModel ConvertToViewModel(Nation nation)
         {
             var model = new NationViewModel

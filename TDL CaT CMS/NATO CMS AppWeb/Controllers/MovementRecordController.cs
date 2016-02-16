@@ -148,8 +148,7 @@ namespace Nato.Cms.App.Web.Controllers
                         new XElement("OnlineVotingStatus", singleDocument.OnlineVotingStatus),
                         new XElement("LastMovementInMeetingPeriod", singleDocument.LastMovementInMeetingPeriod),
                         new XElement("ConfigurationItemName", singleDocument.ChangeProposal.ConfigurationItem.Name),
-                        new XElement("Id", cpRevision.Id)
-                        );
+                        new XElement("Id", cpRevision.Id));
                     AddCommentSheetsToElement(singleDocument.ChangeProposal.CommentSheets, meeting, changeProposal);
                     singleDocumentChangeProposal.Add(changeProposal);
                 }
@@ -181,8 +180,7 @@ namespace Nato.Cms.App.Web.Controllers
                         new XElement("LastMovementInMeetingPeriod", mdChangeProposal.LastMovementInMeetingPeriod),
                         new XElement("ConfigurationItemName", mdChangeProposal.ChangeProposal.ConfigurationItem.Name),
                         new XElement("MultiDocumentNumber", mdChangeProposal.ChangeProposal.ChangeProposalGroup.Number),
-                        new XElement("Id", cpRevision.Id)
-                        );
+                        new XElement("Id", cpRevision.Id));
 
                     AddCommentSheetsToElement(mdChangeProposal.ChangeProposal.CommentSheets, meeting, changeProposal);
                     multiDocumentChangeProposal.Add(changeProposal);
@@ -222,10 +220,8 @@ namespace Nato.Cms.App.Web.Controllers
                             new XElement("DocumentNumber", revision.DocumentNumberForRevision),
                             new XAttribute("RevisionId", revision.Id),
                             new XElement(
-                                "MeetingSubmitted"
-                                ,
-                                new XAttribute("MeetingId", revision.Meeting.Id)
-                                ,
+                                "MeetingSubmitted",
+                                new XAttribute("MeetingId", revision.Meeting.Id),
                                 new XElement("Number", revision.Meeting.Number)),
                             new XElement("Originator", revision.Document.Originator.Abbreviation)));
                 }

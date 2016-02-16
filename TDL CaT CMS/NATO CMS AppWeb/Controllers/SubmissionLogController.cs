@@ -54,8 +54,7 @@ namespace Nato.Cms.App.Web.Controllers
             var latestMeetingForGroup = GetRepository<Meeting>()
                 .Get(
                     m =>
-                        m.Group.Id == id
-                        && m.Status == MeetingStatus.Open
+                        (m.Group.Id == id && m.Status == MeetingStatus.Open)
                         || m.Status == MeetingStatus.Closed)
                 .OrderByDescending(m => m.End)
                 .FirstOrDefault();

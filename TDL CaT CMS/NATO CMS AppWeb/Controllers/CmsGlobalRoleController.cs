@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
         }
 
-        ///<summary>
+        /// <summary>
         /// Returns a view for managing the cms-wide roles within the system
         /// </summary>
         /// <returns>A view for managing the cms-wide roles within the system</returns>

@@ -9,7 +9,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     /// </summary>
     public class NewAc322DocumentViewModel : NewAc322DocumentBaseViewModel
     {
-        ///<summary>
+        /// <summary>
         /// Id of the Community that owns this document
         /// </summary>
         [Required]

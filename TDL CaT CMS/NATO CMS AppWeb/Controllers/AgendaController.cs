@@ -147,8 +147,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireGroupPermission(Permission.MeetingsManage, "Section_Header_Meeting_Id", GroupIdSource.MeetingId)]
         public JsonResult SaveSectionHeader(AgendaViewModel saveSectionHeader)
         {
-            var success = default(Boolean);
-            var exception = default(String);
+            var success = default(bool);
+            var exception = default(string);
             var newSectionHeader = default(SectionHeader);
 
             try
@@ -179,8 +179,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireGroupPermission(Permission.MeetingsManage, "Section_Header_Id", GroupIdSource.SectionHeaderId)]
         public JsonResult UpdateSectionHeader(AgendaViewModel saveSectionHeader)
         {
-            var success = default(Boolean);
-            var exception = default(String);
+            var success = default(bool);
+            var exception = default(string);
             var newSectionHeader = default(SectionHeader);
 
             try
@@ -252,8 +252,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireGroupPermission(Permission.MeetingsManage, "SectionHeaderId", GroupIdSource.SectionHeaderId)]
         public JsonResult SaveAgendaItem(AgendaItemSaveViewModel newAgendaItem)
         {
-            var success = default(Boolean);
-            var exception = default(String);
+            var success = default(bool);
+            var exception = default(string);
 
             var agendaItem = new AgendaItem
             {
@@ -349,8 +349,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireGroupPermission(Permission.MeetingsManage, "AgendaItemId", GroupIdSource.AgendaItemId)]
         public JsonResult UpdateAgendaItems(AgendaItemSaveViewModel updatedAgendaItem)
         {
-            var success = default(Boolean);
-            var exception = default(String);
+            var success = default(bool);
+            var exception = default(string);
             var newSectionHeader = default(AgendaItem);
 
             try
@@ -389,8 +389,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.SectionHeaderId)]
         public JsonResult DeleteSectionHeader(int Id)
         {
-            var success = default(Boolean);
-            var exception = default(String);
+            var success = default(bool);
+            var exception = default(string);
 
             try
             {
@@ -416,8 +416,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.AgendaItemId)]
         public JsonResult DeleteAgendaItem(int Id)
         {
-            var success = default(Boolean);
-            var exception = default(String);
+            var success = default(bool);
+            var exception = default(string);
 
             try
             {
@@ -494,8 +494,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireGroupPermission(Permission.MeetingsManage, "Agenda_Item_Id", GroupIdSource.AgendaItemId)]
         public JsonResult SaveAction(AgendaActionViewModel postData)
         {
-            var success = default(Boolean);
-            var exception = default(String);
+            var success = default(bool);
+            var exception = default(string);
             var agendaAction = default(AgendaAction);
 
             try
@@ -638,9 +638,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        // return repository.FileBaseRepository.Get<FileRevision>(file => file.Meeting.GroupId == groupId);
-        // var documentsWithMatchingType = repository.DocumentRepository
-        // return repository.DocumentRepository
         /// Save a Reference to an Agenda Item.
         ///     Exceptions: Throws ArgumentException on RevisionName for string.IsNullOrWhiteSpace.
         /// </summary>

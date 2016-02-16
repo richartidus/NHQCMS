@@ -338,7 +338,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// </summary>
         /// <typeparam name="TEntity">Entity type repository to be used with</typeparam>
         /// <returns>Generic repository</returns>
-        private GenericRepository<TEntity> GetRepository<TEntity>() where TEntity : DataStoreEntityBase
+        private GenericRepository<TEntity> GetRepository<TEntity>()
+            where TEntity : DataStoreEntityBase
         {
             return m_unitOfWork.GetRepository<TEntity>();
         }

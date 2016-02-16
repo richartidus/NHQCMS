@@ -54,8 +54,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                         {
                             Id = cp.Id,
                             ChangeProposalNumberLongNumber = cp.DocumentNumber
-                        }
-                );
+                        });
 
             m_changeProposalView.MultiDocumentGroup = new MultiDocumentViewModel
             {

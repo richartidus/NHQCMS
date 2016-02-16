@@ -462,7 +462,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <returns>View for creating a new platform</returns>
         [HttpGet]
-        [TdlCatGroupSideBar()]
+        [TdlCatGroupSideBar]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult New()
         {
@@ -596,7 +596,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Partial View or HTTP Not Found</returns>
         [HttpGet]
         [RequireTdlCatPermission(Permission.NtdlipViewExport)]
-        [TdlCatGroupSideBar()]
+        [TdlCatGroupSideBar]
         public ActionResult ViewDetails(int platformId)
         {
             ActionResult result;
@@ -686,7 +686,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireTdlCatPermission(Permission.NtdlipViewExport)]
-        [TdlCatGroupSideBar()]
+        [TdlCatGroupSideBar]
         public ActionResult Index(SearchBarViewModel model)
         {
             var actionResult = default(ActionResult);
@@ -1052,8 +1052,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                         p.Role.Name.ToLower().Contains(searchTextLowered) ||
                         p.Version.ToLower().Contains(searchTextLowered) ||
                         p.Name.ToLower().Contains(searchTextLowered) ||
-                        p.Comment.ToLower().Contains(searchTextLowered)
-                    );
+                        p.Comment.ToLower().Contains(searchTextLowered));
             }
 
             if (model.DataLinkServiceFrom != null)

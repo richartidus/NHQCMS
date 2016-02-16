@@ -75,7 +75,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns a repository for entity for specified Type
         /// </summary>
         /// <returns></returns>
-        protected GenericRepository<T> GetRepository<T>() where T : DataStoreEntityBase
+        protected GenericRepository<T> GetRepository<T>()
+            where T : DataStoreEntityBase
         {
             var repository = UnitOfWork.GetRepository<T>();
             return repository;

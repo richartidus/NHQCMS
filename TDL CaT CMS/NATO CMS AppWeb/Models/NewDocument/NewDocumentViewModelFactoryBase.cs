@@ -53,7 +53,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <typeparam name="TEntity">Entity type repository to be used with</typeparam>
         /// <returns>Generic repository</returns>
-        protected GenericRepository<TEntity> GetRepository<TEntity>() where TEntity : DataStoreEntityBase
+        protected GenericRepository<TEntity> GetRepository<TEntity>()
+            where TEntity : DataStoreEntityBase
         {
             return m_unitOfWork.GetRepository<TEntity>();
         }

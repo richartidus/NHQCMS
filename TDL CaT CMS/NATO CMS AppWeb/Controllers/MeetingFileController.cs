@@ -454,8 +454,7 @@ namespace Nato.Cms.App.Web.Controllers
                 new XElement("Deadline", meetingActionItem.Deadline.ToString("dd-MMM-yyyy")),
                 new XElement("SilenceProcedure", meetingActionItem.SilenceProcedure),
                 new XElement("MeetingRaisedNumber", meetingActionItem.ActionItem.Meeting.Number),
-                new XElement("Status", meetingActionItem.OpenClosed ? "Open" : "Closed")
-                );
+                new XElement("Status", meetingActionItem.OpenClosed ? "Open" : "Closed"));
 
             XElement Actionees = new XElement("Actionees");
             XElement exemptElement = new XElement("Exemptions");

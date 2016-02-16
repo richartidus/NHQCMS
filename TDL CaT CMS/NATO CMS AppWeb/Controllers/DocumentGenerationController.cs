@@ -212,7 +212,9 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
-        [RequireGroupPermission(Permission.ChangeProposalCreate, "ConfigurationItemId",
+        [RequireGroupPermission(
+            Permission.ChangeProposalCreate,
+            "ConfigurationItemId",
             GroupIdSource.ConfigurationItemId)]
         public JsonResult GetNewChangeProposalNumber(ChangeProposalJsonDocumentNumberRequest request)
         {
@@ -304,7 +306,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing a form to generate a new change proposal.</returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.ChangeProposalCreate, "ConfigurationItemId",
+        [RequireGroupPermission(
+            Permission.ChangeProposalCreate,
+            "ConfigurationItemId",
             GroupIdSource.ConfigurationItemId)]
         [ValidateAntiForgeryToken]
         public ActionResult NewChangeProposal(NewChangeProposalViewModel model)
@@ -502,7 +506,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <typeparam name="T"></typeparam>
         /// <param name="model"></param>
         /// <returns></returns>
-        private T CreateNewImsDetailsFromModel<T>(NewImsDocumentViewModel model) where T : NewImsDetails, new()
+        private T CreateNewImsDetailsFromModel<T>(NewImsDocumentViewModel model)
+            where T : NewImsDetails, new()
         {
             var details = new T()
             {
@@ -765,7 +770,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>JSON object with results stored in the Values parameter.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireGroupPermission(Permission.ChangeProposalCreate, "configurationItemId",
+        [RequireGroupPermission(
+            Permission.ChangeProposalCreate,
+            "configurationItemId",
             GroupIdSource.ConfigurationItemId)]
         public JsonResult GetConfigurationItemEditions(int configurationItemId)
         {

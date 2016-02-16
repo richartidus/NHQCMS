@@ -231,8 +231,7 @@ namespace Nato.Cms.App.Web.Controllers
                                             && account.User.AssociatedBody != null
                                             && acc.User.AssociatedBody.Id == account.User.AssociatedBody.Id)
                                     .Select(acc => acc.User.AssociatedBody.Id)
-                                    .Any()
-                        ));
+                                    .Any()));
             }
 
             return pendingSupportStaffApprovals;

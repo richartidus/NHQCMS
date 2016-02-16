@@ -118,9 +118,9 @@ namespace Nato.Cms.App.Web.Models
         /// The users NATO / National Communications Network number.
         /// </summary>
         [MaxLength(User.PHONE_MAX_LENGTH)]
-        [RegularExpression(CommonRegex.ALPHA_NUMERIC_HYPHEN_SPACE_REGULAR_EXPRESSION,
-            ErrorMessage =
-                "NATO / National Communications Network can only contain numbers, letters, hyphens and spaces.")]
+        [RegularExpression(
+            CommonRegex.ALPHA_NUMERIC_HYPHEN_SPACE_REGULAR_EXPRESSION,
+            ErrorMessage = "NATO / National Communications Network can only contain numbers, letters, hyphens and spaces.")]
         [DisplayName("NATO / National Communications Network")]
         public string NsnDsn { get; set; }
 
@@ -129,20 +129,18 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [MaxLength(User.PHONE_MAX_LENGTH)]
-        [RegularExpression(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION,
-            ErrorMessage =
-                "Phone number is only allowed in international format omitting (+). Format is: (country code)(area code)(number) without spaces."
-            )]
+        [RegularExpression(
+            CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION,
+            ErrorMessage = "Phone number is only allowed in international format omitting (+). Format is: (country code)(area code)(number) without spaces.")]
         public string Phone { get; set; }
 
         /// <summary>
         /// The users Fax number.
         /// </summary>
         [MaxLength(User.PHONE_MAX_LENGTH)]
-        [RegularExpression(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION,
-            ErrorMessage =
-                "Fax number is only allowed in international format omitting (+). Format is: (country code)(area code)(number) without spaces."
-            )]
+        [RegularExpression(
+            CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION,
+            ErrorMessage = "Fax number is only allowed in international format omitting (+). Format is: (country code)(area code)(number) without spaces.")]
         public string Fax { get; set; }
 
         /// <summary>

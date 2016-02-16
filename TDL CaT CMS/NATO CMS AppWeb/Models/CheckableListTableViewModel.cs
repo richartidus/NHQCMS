@@ -31,7 +31,11 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public bool Forced
         {
-            get { return m_forced; }
+            get
+            {
+                return m_forced;
+            }
+
             set
             {
                 if (value)

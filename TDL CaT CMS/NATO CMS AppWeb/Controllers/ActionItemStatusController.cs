@@ -81,8 +81,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="filter">A specific group and type.</param>
         /// <returns>List of documents based on the filter.</returns>
-        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "ActionItemId", GroupIdSource.MeetingActionItemId
-            )]
+        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "ActionItemId", GroupIdSource.MeetingActionItemId)]
         public JsonResult GetDocumentsBasedOnGroupAndType(FilterDocumentsViewModel filter)
         {
             return Json(GenerateDocumentViewModel(filter), JsonRequestBehavior.AllowGet);
@@ -193,8 +192,7 @@ namespace Nato.Cms.App.Web.Controllers
             return actionItemListViewModel;
         }
 
-        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "ActionItemId", GroupIdSource.MeetingActionItemId
-            )]
+        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "ActionItemId", GroupIdSource.MeetingActionItemId)]
         public JsonResult AddResponse(AddResponseViewModel viewModel)
         {
             var response = new SaveResultViewModel();

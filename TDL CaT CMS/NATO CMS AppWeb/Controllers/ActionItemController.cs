@@ -430,8 +430,7 @@ namespace Nato.Cms.App.Web.Controllers
                         Abbreviation = nation.DocumentOwner.Abbreviation,
                         Id = nation.Id,
                         IsIncluded = nation.IsIncluded
-                    }
-                    );
+                    });
             }
 
             return nationsViewModel;

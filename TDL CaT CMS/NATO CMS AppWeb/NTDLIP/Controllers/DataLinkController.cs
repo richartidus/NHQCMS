@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <returns>View for managing data links</returns>
         [HttpGet]
-        [TdlCatGroupSideBar()]
+        [TdlCatGroupSideBar]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult Manage()
         {
@@ -49,8 +49,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             return View(
                 "../../NTDLIP/Views/DataLink/Manage",
-                dataViewModels
-                );
+                dataViewModels);
         }
 
         /// <summary>
@@ -60,7 +59,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns></returns>
         [HttpGet]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
-        [TdlCatGroupSideBar()]
+        [TdlCatGroupSideBar]
         public ActionResult Edit(int dataLinkId)
         {
             var dataLinkRepo = GetRepository<DataLink>();
@@ -94,7 +93,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="dataLinkId">Data link to display confirmation page for</param>
         /// <returns>Delete view for data link</returns>
         [HttpGet]
-        [TdlCatGroupSideBar()]
+        [TdlCatGroupSideBar]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
         public ActionResult Delete(int dataLinkId)
         {
@@ -126,7 +125,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>View for the adding of a new data link</returns>
         [HttpGet]
         [RequireTdlCatPermission(Permission.NtdlipListManagement)]
-        [TdlCatGroupSideBar()]
+        [TdlCatGroupSideBar]
         public ActionResult Add()
         {
             var model = NewDataLinkViewModel();

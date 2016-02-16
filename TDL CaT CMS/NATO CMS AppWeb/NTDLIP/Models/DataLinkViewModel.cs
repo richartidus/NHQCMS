@@ -11,7 +11,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public int DataLinkID { get; set; }
 
         [DisplayName("Name")]
-        [Required()]
+        [Required]
         public string DataLinkName { get; set; }
 
         [DisplayName("Category Name")]

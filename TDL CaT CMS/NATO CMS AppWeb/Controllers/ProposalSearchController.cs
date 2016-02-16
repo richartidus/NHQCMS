@@ -142,8 +142,7 @@ namespace Nato.Cms.App.Web.Controllers
                 specificationBuilder.AddAnd(
                     cp =>
                         cp.Number == ViewModel.ChangeProposalNumber ||
-                        cp.ChangeProposalGroup.Number == ViewModel.ChangeProposalNumber
-                    );
+                        cp.ChangeProposalGroup.Number == ViewModel.ChangeProposalNumber);
             }
 
             if (ViewModel.ConfigurationItemId != null)

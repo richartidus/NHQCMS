@@ -538,8 +538,7 @@ namespace Nato.Cms.App.Web.Controllers
                 message,
                 "DocumentReview",
                 "Manage",
-                workflow.Id
-                );
+                workflow.Id);
         }
 
         /// <summary>
@@ -583,8 +582,7 @@ namespace Nato.Cms.App.Web.Controllers
                 returnModel.Message = new ProcessViewModelMessage(
                     MessageType.Error,
                     string.Format(
-                        "Error publishing document. Please contact your system administrator. Error Reference - {0}"
-                        ,
+                        "Error publishing document. Please contact your system administrator. Error Reference - {0}",
                         errorReference));
             }
 
@@ -634,7 +632,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var currentUser = GetCurrentUser().CmsUser;
                     if (currentLine.ReviewerId == currentUser.Id ||
-                        UserIsIniHub() && domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing)
+                        (UserIsIniHub() && domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing))
                     {
                         var helper = new SharePointDocumentHelper(
                             domainModel.Workflow.Document,
@@ -716,8 +714,7 @@ namespace Nato.Cms.App.Web.Controllers
                 returnModel.Message = new ProcessViewModelMessage(
                     MessageType.Error,
                     string.Format(
-                        "Error publishing document. Please contact your system administrator. Error Reference - {0}"
-                        ,
+                        "Error publishing document. Please contact your system administrator. Error Reference - {0}",
                         errorReference));
             }
 

@@ -83,7 +83,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             // Do nothing, leave currentMeeting null.
-
             return currentMeeting;
         }
 

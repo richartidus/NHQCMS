@@ -283,8 +283,7 @@ namespace Nato.Cms.App.Web.Controllers
                             Position = sectionheader.Position,
                             IsDeleted = sectionheader.IsDeleted,
                             NextAgenda = sectionheader.AddToNextAgenda
-                        }
-                        );
+                        });
                 }
 
                 reportSectionHeaderViewModel = OrderSectionHeaders(reportSectionHeaderViewModel);

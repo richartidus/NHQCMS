@@ -18,7 +18,8 @@ namespace Nato.Cms.App.Web.Helpers
         /// <typeparam name="T">The enum to be converted.</typeparam>
         /// <param name="helper">The instance of the HtmlHelper.</param>
         /// <returns>String with a script tag containing the JavaScript variable.</returns>
-        public static HtmlString GetEnums<T>(this HtmlHelper helper) where T : struct
+        public static HtmlString GetEnums<T>(this HtmlHelper helper)
+            where T : struct
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("<script type=\"text/javascript\">");
