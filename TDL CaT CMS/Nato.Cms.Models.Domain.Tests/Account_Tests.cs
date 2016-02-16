@@ -82,7 +82,8 @@ namespace Nato.Cms.Models.Domain.Tests
                 catch (ArgumentException)
                 {
                 }
- // Expected exception
+
+                // Expected exception
             }
         }
 

@@ -348,9 +348,10 @@ namespace Nato.Cms.Models.Domain.Tests
                 3,
                 DateTime.Now.Subtract(TimeSpan.FromDays(7)),
                 DateTime.Now.AddDays(7),
-                group) {
-                          Status = MeetingStatus.Open
-                       };
+                group)
+            {
+                Status = MeetingStatus.Open
+            };
 
             var testMeetings = new List<Meeting>
             {
@@ -386,7 +387,8 @@ namespace Nato.Cms.Models.Domain.Tests
             catch (NoCurrentMeetingException)
             {
             }
- // Expected.
+
+            // Expected.
 
             Assert.IsNull(returnedMeeting);
         }

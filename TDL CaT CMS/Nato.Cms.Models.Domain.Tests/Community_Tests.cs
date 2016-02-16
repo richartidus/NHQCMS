@@ -139,7 +139,8 @@ namespace Nato.Cms.Models.Domain.Tests
                 catch (ArgumentException)
                 {
                 }
- // This exception is expected.
+
+                // This exception is expected.
             }
         }
 
@@ -166,7 +167,8 @@ namespace Nato.Cms.Models.Domain.Tests
                 catch (ArgumentException)
                 {
                 }
- // This exception is expected.
+
+                // This exception is expected.
             }
         }
     }

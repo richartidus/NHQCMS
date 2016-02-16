@@ -21,7 +21,15 @@ namespace Nato.Cms.Models.Domain.Tests
                     ValidNameExamples =
                         new[] { "United States", "United Kingdom", "Germany", "France", "The United States Of America" },
                     InvalidNameExamples =
-                        new[] { "!UnitedStates", string.Empty, " ", "1United Kingdom", "United>Kingdom", "United Kingdom)" },
+                        new[]
+                        {
+                            "!UnitedStates",
+                            string.Empty,
+                            " ",
+                            "1United Kingdom",
+                            "United>Kingdom",
+                            "United Kingdom)"
+                        },
                     ValidAbbreviationExamples = new[] { "USA", "GBR", "TUR", "POL" },
                     InvalidAbbreviationExamples = new[]
                     {
