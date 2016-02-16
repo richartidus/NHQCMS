@@ -47,7 +47,8 @@ namespace Nato.Cms.Domain.Repositories.Extensions
             Group group,
             SpecificationBuilder<TDocument> specificationBuilder = null,
             string includeProperties = null,
-            bool noTracking = false) where TDocument : Document
+            bool noTracking = false)
+            where TDocument : Document
         {
             if (specificationBuilder == null)
             {
