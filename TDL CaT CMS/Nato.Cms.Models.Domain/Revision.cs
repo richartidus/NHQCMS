@@ -136,7 +136,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual Classification Classification
         {
-            get { return m_classification; }
+            get
+            {
+                return m_classification;
+            }
+
             set
             {
                 if (value == null)
@@ -153,7 +157,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual Releasability Releasability
         {
-            get { return m_releasability; }
+            get
+            {
+                return m_releasability;
+            }
+
             set
             {
                 if (value == null)
@@ -209,7 +217,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual Meeting Meeting
         {
-            get { return m_meeting; }
+            get
+            {
+                return m_meeting;
+            }
+
             set
             {
                 if (value == null && Document is CapabilityTeamDocument)

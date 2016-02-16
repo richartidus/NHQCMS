@@ -93,7 +93,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Message
         {
-            get { return m_Message; }
+            get
+            {
+                return m_Message;
+            }
+
             set
             {
                 value = value.Trim();
@@ -112,7 +116,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Controller
         {
-            get { return m_Controller; }
+            get
+            {
+                return m_Controller;
+            }
+
             set
             {
                 if (!string.IsNullOrEmpty(value))
@@ -129,7 +137,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Action
         {
-            get { return m_Action; }
+            get
+            {
+                return m_Action;
+            }
+
             set
             {
                 if (!string.IsNullOrEmpty(value))

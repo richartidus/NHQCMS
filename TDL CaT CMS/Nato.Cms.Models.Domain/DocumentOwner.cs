@@ -56,7 +56,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Abbreviation
         {
-            get { return m_Abbreviation; }
+            get
+            {
+                return m_Abbreviation;
+            }
+
             set
             {
                 value = value.Trim();

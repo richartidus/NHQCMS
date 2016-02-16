@@ -54,7 +54,10 @@ namespace Nato.Cms.Models.Domain
         [DataType(DataType.Date)]
         public DateTime Start
         {
-            get { return m_StartDate; }
+            get
+            {
+                return m_StartDate;
+            }
 
             protected set
             {
@@ -73,7 +76,11 @@ namespace Nato.Cms.Models.Domain
         [DataType(DataType.Date)]
         public DateTime End
         {
-            get { return m_EndDate; }
+            get
+            {
+                return m_EndDate;
+            }
+
             protected set
             {
                 if (value == DateTime.MinValue || value == DateTime.MaxValue)

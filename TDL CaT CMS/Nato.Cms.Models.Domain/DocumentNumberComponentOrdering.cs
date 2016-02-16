@@ -21,7 +21,11 @@ namespace Nato.Cms.Models.Domain
 
         public List<string> OrderList
         {
-            get { return Order.Split('|').ToList(); }
+            get
+            {
+                return Order.Split('|').ToList();
+            }
+
             set
             {
                 StringBuilder builder = new StringBuilder();

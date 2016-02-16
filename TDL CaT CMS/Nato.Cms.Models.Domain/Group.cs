@@ -83,7 +83,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Name
         {
-            get { return m_Name; }
+            get
+            {
+                return m_Name;
+            }
+
             set
             {
                 if (value == null)
@@ -145,7 +149,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string FullName
         {
-            get { return m_fullName; }
+            get
+            {
+                return m_fullName;
+            }
+
             set
             {
                 if (value != null)

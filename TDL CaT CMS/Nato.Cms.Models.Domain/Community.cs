@@ -48,7 +48,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Name
         {
-            get { return m_name; }
+            get
+            {
+                return m_name;
+            }
+
             set
             {
                 value = value.Trim();
@@ -67,7 +71,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Abbreviation
         {
-            get { return m_abbreviation; }
+            get
+            {
+                return m_abbreviation;
+            }
+
             set
             {
                 value = value.Trim();

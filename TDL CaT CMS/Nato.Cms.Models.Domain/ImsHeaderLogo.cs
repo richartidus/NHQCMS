@@ -47,7 +47,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string DisplayName
         {
-            get { return m_displayName; }
+            get
+            {
+                return m_displayName;
+            }
+
             set
             {
                 value = value.Trim();
@@ -72,7 +76,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string ImageFileName
         {
-            get { return m_imageFileName; }
+            get
+            {
+                return m_imageFileName;
+            }
+
             set
             {
                 // Don't trim ImageFileName, filenames can start/end with whitespace.

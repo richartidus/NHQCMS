@@ -42,7 +42,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual NatoBody SeniorNatoBody
         {
-            get { return m_seniorNatoBody; }
+            get
+            {
+                return m_seniorNatoBody;
+            }
+
             set
             {
                 if (value == null)

@@ -61,7 +61,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual User Author
         {
-            get { return m_author; }
+            get
+            {
+                return m_author;
+            }
+
             private set
             {
                 if (value == null)

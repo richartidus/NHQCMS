@@ -109,7 +109,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public AccountStatus Status
         {
-            get { return m_Status; }
+            get
+            {
+                return m_Status;
+            }
+
             set
             {
                 m_Status = value;
@@ -153,7 +157,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string RequestReason
         {
-            get { return m_requestReason; }
+            get
+            {
+                return m_requestReason;
+            }
+
             set
             {
                 if (!AccountIsRequest() && value != null)

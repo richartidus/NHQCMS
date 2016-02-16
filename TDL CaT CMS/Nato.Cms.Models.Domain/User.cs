@@ -214,7 +214,11 @@ namespace Nato.Cms.Models.Domain
         [DisplayName("Last Name")]
         public string LastName
         {
-            get { return m_LastName; }
+            get
+            {
+                return m_LastName;
+            }
+
             set
             {
                 value = value.Trim();
@@ -239,7 +243,11 @@ namespace Nato.Cms.Models.Domain
         [DisplayName("First Name")]
         public string FirstName
         {
-            get { return m_FirstName; }
+            get
+            {
+                return m_FirstName;
+            }
+
             set
             {
                 value = value.Trim();
@@ -281,7 +289,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Organisation
         {
-            get { return m_Organisation; }
+            get
+            {
+                return m_Organisation;
+            }
+
             set
             {
                 value = value.Trim();
@@ -305,7 +317,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Position
         {
-            get { return m_Position; }
+            get
+            {
+                return m_Position;
+            }
+
             set
             {
                 value = value.Trim();
@@ -329,7 +345,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Email
         {
-            get { return m_Email; }
+            get
+            {
+                return m_Email;
+            }
+
             set
             {
                 value = value.Trim();
@@ -354,7 +374,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string AdditionalEmail
         {
-            get { return m_AdditionalEmail; }
+            get
+            {
+                return m_AdditionalEmail;
+            }
+
             set
             {
                 if (!string.IsNullOrEmpty(value))
@@ -380,7 +404,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Phone
         {
-            get { return m_Phone; }
+            get
+            {
+                return m_Phone;
+            }
+
             set
             {
                 value = value.Trim();
@@ -420,7 +448,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string NsnDsn
         {
-            get { return m_NsnDsn; }
+            get
+            {
+                return m_NsnDsn;
+            }
+
             set
             {
                 if (!string.IsNullOrEmpty(value))
@@ -454,7 +486,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Fax
         {
-            get { return m_Fax; }
+            get
+            {
+                return m_Fax;
+            }
+
             set
             {
                 if (!string.IsNullOrEmpty(value))
@@ -488,7 +524,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string AddressLine1
         {
-            get { return m_AddressLine1; }
+            get
+            {
+                return m_AddressLine1;
+            }
+
             set
             {
                 if (!string.IsNullOrEmpty(value))
@@ -515,7 +555,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string AddressLine2
         {
-            get { return m_AddressLine2; }
+            get
+            {
+                return m_AddressLine2;
+            }
+
             set
             {
                 if (!string.IsNullOrEmpty(value))
@@ -542,7 +586,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string AddressLine3
         {
-            get { return m_AddressLine3; }
+            get
+            {
+                return m_AddressLine3;
+            }
+
             set
             {
                 if (!string.IsNullOrEmpty(value))
@@ -569,7 +617,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string City
         {
-            get { return m_City; }
+            get
+            {
+                return m_City;
+            }
+
             set
             {
                 value = value.Trim();
@@ -593,7 +645,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string State
         {
-            get { return m_State; }
+            get
+            {
+                return m_State;
+            }
+
             set
             {
                 if (!string.IsNullOrEmpty(value))
@@ -619,7 +675,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string ZipCode
         {
-            get { return m_ZipCode; }
+            get
+            {
+                return m_ZipCode;
+            }
+
             set
             {
                 value = value.Trim();

@@ -70,7 +70,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Name
         {
-            get { return m_Name; }
+            get
+            {
+                return m_Name;
+            }
+
             set
             {
                 if (value == null)
@@ -94,7 +98,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Abbreviation
         {
-            get { return m_Abbreviation; }
+            get
+            {
+                return m_Abbreviation;
+            }
+
             set
             {
                 if (value == null)
@@ -123,7 +131,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual DocumentOwner Custodian
         {
-            get { return m_Custodian; }
+            get
+            {
+                return m_Custodian;
+            }
+
             private set
             {
                 if (value == null)
