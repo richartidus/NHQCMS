@@ -200,8 +200,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public static Mock<GenericRepository<NatoRankTitle>> GetPreparedMockNatoRankTitleRepository()
         {
             var mockRankTitleRepo =
-                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoRankTitle>, NatoRankTitle>
-                    (GetSampleRankTitles());
+                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoRankTitle>, NatoRankTitle>(
+                    GetSampleRankTitles());
             return mockRankTitleRepo;
         }
 

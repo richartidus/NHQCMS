@@ -15,7 +15,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         /// <param name="repository"></param>
         public static Mock<UnitOfWork> RegisterMockRepository<TEntity>(
             this Mock<UnitOfWork> unitOfWorkMock,
-            GenericRepository<TEntity> repository) where TEntity : DataStoreEntityBase
+            GenericRepository<TEntity> repository)
+            where TEntity : DataStoreEntityBase
         {
             unitOfWorkMock.Setup(uow => uow.GetRepository<TEntity>())
                 .Returns(repository);
