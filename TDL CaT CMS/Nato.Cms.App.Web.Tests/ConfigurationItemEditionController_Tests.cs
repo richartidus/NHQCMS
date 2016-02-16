@@ -57,8 +57,8 @@ namespace Nato.Cms.App.Web.Tests
             var mockCiEditionRepo = new Mock<GenericRepository<ConfigurationItemEdition>>();
 
             mockCiEditionRepo.Setup(repo => repo.Save(It.IsAny<ConfigurationItemEdition>()))
-                .Callback<ConfigurationItemEdition>
-                (n => m_CiEditionRepositorySaveCallCount++);
+                .Callback<ConfigurationItemEdition>(
+                    n => m_CiEditionRepositorySaveCallCount++);
 
             mockUnitOfWork.RegisterMockRepository(mockCiEditionRepo.Object);
         }

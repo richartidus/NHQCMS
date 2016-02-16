@@ -68,13 +68,10 @@ namespace Nato.Cms.App.Web.Tests
             };
 
             var mockNationRepo =
-                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<DocumentOwner>, DocumentOwner>
-                    (nations);
+                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<DocumentOwner>, DocumentOwner>(
+                    nations);
             mockNationRepo.Setup(r => r.Get(false))
-                .Returns
-                (
-                    nations
-                );
+                .Returns(nations);
 
             unitOfWorkMock.RegisterMockRepository(mockNationRepo.Object);
         }
@@ -88,8 +85,8 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockConfigurationItemEdition = UnitOfWorkMocker.MockConfigItemSetup();
             mockConfigurationItemEdition.Setup(repo => repo.Save(It.IsAny<ConfigurationItem>()))
-                .Callback<ConfigurationItem>
-                (n => m_SampleConfiugrationItemRepositoryCallCount++);
+                .Callback<ConfigurationItem>(
+                    n => m_SampleConfiugrationItemRepositoryCallCount++);
 
             unitOfWorkMock.RegisterMockRepository(mockConfigurationItemEdition.Object);
         }

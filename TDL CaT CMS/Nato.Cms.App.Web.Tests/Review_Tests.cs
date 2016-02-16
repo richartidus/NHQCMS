@@ -64,14 +64,11 @@ namespace Nato.Cms.App.Web.Tests
                 Ac322DocumentSubType.Notice,
                 new Community("test community", "tc", 789),
                 It.IsAny<Group>(),
-                GetMockedUser().FirstOrDefault(),
-
-                // Make sure the user is the one used in the test
+                GetMockedUser().FirstOrDefault(), // Make sure the user is the one used in the test
                 "test document number base",
                 It.IsAny<DocumentOwner>(),
                 It.IsAny<DocumentType>(),
-                456 // Id of the document
-                );
+                456); // Id of the document
 
             // invalid document
             var unrelatedImsDocument = new Ac322Document(
@@ -80,14 +77,11 @@ namespace Nato.Cms.App.Web.Tests
                 Ac322DocumentSubType.Notice,
                 new Community("test community", "tc", 789),
                 It.IsAny<Group>(),
-                GetMockedUser().FirstOrDefault(),
-
-                // Make sure the user is the one used in the test
+                GetMockedUser().FirstOrDefault(), // Make sure the user is the one used in the test
                 "test document number base",
                 It.IsAny<DocumentOwner>(),
                 It.IsAny<DocumentType>(),
-                123 // Id of the document
-                );
+                123); // Id of the document
 
             // Use the correct user as users are not being tested here
             var dgwmClosedWorkFlow = new DgwmWorkflow(imsDocument, GetMockedUser().FirstOrDefault());

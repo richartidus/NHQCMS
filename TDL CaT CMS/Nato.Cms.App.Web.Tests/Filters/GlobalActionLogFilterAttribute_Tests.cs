@@ -170,7 +170,8 @@ namespace Nato.Cms.App.Web.Tests.Filters
         /// </summary>
         /// <typeparam name="T">The type of context to mock.</typeparam>
         /// <returns>Moq object with context containing route data.</returns>
-        private Mock<T> GetMockedContext<T>() where T : ControllerContext
+        private Mock<T> GetMockedContext<T>()
+            where T : ControllerContext
         {
             var mockContext = new Mock<T>() { DefaultValue = DefaultValue.Mock };
             mockContext.Object.RouteData.Values["controller"] = SAMPLE_CONTROLLER_NAME;

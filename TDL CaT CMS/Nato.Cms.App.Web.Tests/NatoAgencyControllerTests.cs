@@ -156,8 +156,7 @@ namespace Nato.Cms.App.Web.Tests
                     {
                         new NatoBody("Allied Command Operations", 1),
                         new NatoBody("Allied Command Transformations", 2)
-                    }
-                );
+                    });
 
             var controller = new NatoAgencyController(agencyRepo.Object, documentOwnerRepo.Object);
 

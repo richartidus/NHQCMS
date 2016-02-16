@@ -46,8 +46,7 @@ namespace Nato.Cms.App.Web.Tests
             };
 
             AlliedCommandTransformationDomainModel = new NatoBody(
-                alliedCommandTransformationSystemName
-                ,
+                alliedCommandTransformationSystemName,
                 alliedCommandTransformationSystemId)
             {
                 Abbreviation = alliedCommandTransformationSystemAbbreviation

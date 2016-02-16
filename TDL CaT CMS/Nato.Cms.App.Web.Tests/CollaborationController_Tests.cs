@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Tests
     {
         private bool callback;
 
-        [TestInitialize()]
+        [TestInitialize]
         public void Initialize()
         {
             callback = false;

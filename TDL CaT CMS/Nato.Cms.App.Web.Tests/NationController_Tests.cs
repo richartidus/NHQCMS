@@ -48,8 +48,8 @@ namespace Nato.Cms.App.Web.Tests
         {
             m_SampleNationRepositoryCallCount = 0;
             var mockNationRepo = new Mock<GenericRepository<Nation>>();
-            mockNationRepo.Setup(repo => repo.Save(It.IsAny<Nation>())).Callback<Nation>
-                (n => m_SampleNationRepositoryCallCount++);
+            mockNationRepo.Setup(repo => repo.Save(It.IsAny<Nation>())).Callback<Nation>(
+                n => m_SampleNationRepositoryCallCount++);
             mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
         }
 
@@ -168,8 +168,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var nato = new Community("North Atlantic Treaty Organisation", "NATO");
 
-            mockNationRepo.Setup(m => m.Get(true)).Returns
-                (
+            mockNationRepo.Setup(m => m.Get(true)).Returns(
                     new List<Nation>()
                     {
                         new Nation("United States") { Abbreviation = "USA", ShortAbbreviation = "US", Community = nato },
@@ -184,8 +183,7 @@ namespace Nato.Cms.App.Web.Tests
                         new Nation("Belgium") { Abbreviation = "BEL", ShortAbbreviation = "BE", Community = nato },
                         new Nation("Spain") { Abbreviation = "ESP", ShortAbbreviation = "ES", Community = nato },
                         new Nation("Italy") { Abbreviation = "ITA", ShortAbbreviation = "IT", Community = nato }
-                    }
-                );
+                    });
             mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
             var controller = new NationController(
                 MockObject.Get<ILogger>(),
