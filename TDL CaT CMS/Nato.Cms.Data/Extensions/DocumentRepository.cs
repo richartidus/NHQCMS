@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
     public static class DocumentRepository
     {
         /// <summary>
-        ///Returns publisehd documents of specified type for a given group
+        /// Returns publisehd documents of specified type for a given group
         /// </summary>
         /// <param name="group"></param>
         /// <param name="type"></param>

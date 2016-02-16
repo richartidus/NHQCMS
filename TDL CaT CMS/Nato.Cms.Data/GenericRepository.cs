@@ -123,7 +123,8 @@ namespace Nato.Cms.Data
             IQueryable<TEntity> query = entities.AsQueryable();
 
             foreach (var includeProperty in includeProperties.Split(
-                new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+                new[] { ',' },
+                StringSplitOptions.RemoveEmptyEntries))
             {
                 query = query.Include(includeProperty);
             }

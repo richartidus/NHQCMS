@@ -7,7 +7,7 @@ namespace Nato.Cms.Data.Migrations.Operation
     /// <summary>
     /// Sql generator for the Identity change operation
     /// </summary>
-    ///<remarks>Taken from http://romiller.com/2013/04/30/ef6-switching-identity-onoff-with-a-custom-migration-operation/ </remarks>
+    /// <remarks>Taken from http://romiller.com/2013/04/30/ef6-switching-identity-onoff-with-a-custom-migration-operation/ </remarks>
     internal class IdentityChangeMigrationSqlGenerator : SqlServerMigrationSqlGenerator
     {
         /// <summary>
@@ -86,9 +86,10 @@ namespace Nato.Cms.Data.Migrations.Operation
                     new AddPrimaryKeyOperation
                     {
                         Table = operation.PrincipalTable,
-                        Columns = {
-                                     operation.PrincipalColumn
-                                  }
+                        Columns =
+                        {
+                            operation.PrincipalColumn
+                        }
                     });
 
                 // 8. Add back foreign key constraints
@@ -108,13 +109,15 @@ namespace Nato.Cms.Data.Migrations.Operation
                     new AddForeignKeyOperation
                     {
                         DependentTable = item.DependentTable,
-                        DependentColumns = {
-                                              item.ForeignKeyColumn
-                                           },
+                        DependentColumns =
+                        {
+                            item.ForeignKeyColumn
+                        },
                         PrincipalTable = operation.PrincipalTable,
-                        PrincipalColumns = {
-                                              operation.PrincipalColumn
-                                           }
+                        PrincipalColumns =
+                        {
+                            operation.PrincipalColumn
+                        }
                     });
             }
         }
@@ -132,9 +135,10 @@ namespace Nato.Cms.Data.Migrations.Operation
                     {
                         DependentTable = item.DependentTable,
                         PrincipalTable = operation.PrincipalTable,
-                        DependentColumns = {
-                                              item.ForeignKeyColumn
-                                           }
+                        DependentColumns =
+                        {
+                            item.ForeignKeyColumn
+                        }
                     });
             }
         }
