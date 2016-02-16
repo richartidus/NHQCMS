@@ -86,7 +86,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var natoBodies = new[]
             {
-               AlliedCommandTransformationDomainModel
+                AlliedCommandTransformationDomainModel
             };
 
             var repository = new Mock<GenericRepository<NatoBody>>();

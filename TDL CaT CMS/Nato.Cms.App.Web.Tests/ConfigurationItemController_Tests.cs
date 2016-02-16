@@ -76,7 +76,6 @@ namespace Nato.Cms.App.Web.Tests
                     nations
                 );
 
-
             unitOfWorkMock.RegisterMockRepository(mockNationRepo.Object);
         }
 

@@ -108,7 +108,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
             var passedObject = new Classification("TemporaryName", false);
 
-                // Will hold the object passed to repository.Save()
+            // Will hold the object passed to repository.Save()
 
             // When m_repository.Save is called using a Classification object, run the callback.
             // Callback captures parameter passed to m_repository.Save and stores it in local variable.

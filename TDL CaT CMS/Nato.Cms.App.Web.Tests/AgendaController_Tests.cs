@@ -120,7 +120,7 @@ namespace Nato.Cms.App.Web.Tests
             Assert.AreEqual(expected, result);
             Assert.AreNotEqual(nonOrdered, result);
 
-                // Because this shouldn't be ordered - checks the test data is not in order.
+            // Because this shouldn't be ordered - checks the test data is not in order.
         }
 
         /// <summary>
