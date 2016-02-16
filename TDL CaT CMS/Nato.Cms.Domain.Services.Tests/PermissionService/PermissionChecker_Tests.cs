@@ -36,7 +36,8 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
             catch (MissingPermissionException)
             {
             }
- // Expected exception
+
+            // Expected exception
         }
 
         /// <summary>
