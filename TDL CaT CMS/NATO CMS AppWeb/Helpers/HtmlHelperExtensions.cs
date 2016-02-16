@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <returns>String with a script tag containing the JavaScript variable.</returns>
         public static HtmlString GetEnums<T>(this HtmlHelper helper) where T : struct
         {
-            StringBuilder sb = new System.Text.StringBuilder();
+            StringBuilder sb = new StringBuilder();
             sb.AppendLine("<script type=\"text/javascript\">");
             sb.AppendLine("if(!window.Enum) Enum = {};");
             var enumeration = Activator.CreateInstance(typeof(T));

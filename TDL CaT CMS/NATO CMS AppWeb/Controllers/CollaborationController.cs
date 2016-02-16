@@ -256,7 +256,7 @@ namespace Nato.Cms.App.Web.Controllers
                     u => !u.GetParticipatingEntity().Equals(revision.Document.Originator)
                          || u.Accounts.Count(a => a.Group.Id == revision.Meeting.Group.Id) == 0);
 
-                // filter out users who would already be able to collaborate (they are from same nation and in the group)
+            // filter out users who would already be able to collaborate (they are from same nation and in the group)
             return elgiblieUsers;
         }
 
@@ -341,7 +341,8 @@ namespace Nato.Cms.App.Web.Controllers
                 catch
                 {
                 }
- // If the logging fails, silently fail
+
+                // If the logging fails, silently fail
             }
         }
 
@@ -403,7 +404,8 @@ namespace Nato.Cms.App.Web.Controllers
                 catch
                 {
                 }
- // If the logging fails, silently fail
+
+                // If the logging fails, silently fail
             }
 
             return RedirectToAction("Document", "Documents", new { id });
@@ -431,7 +433,8 @@ namespace Nato.Cms.App.Web.Controllers
                 catch
                 {
                 }
- // If the logging fails, silently fail
+
+                // If the logging fails, silently fail
             }
 
             return RedirectToAction("Document", "Documents", new { id });

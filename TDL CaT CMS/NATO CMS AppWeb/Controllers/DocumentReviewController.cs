@@ -412,7 +412,7 @@ namespace Nato.Cms.App.Web.Controllers
                     defaultActiveReviewer = GetDefaultActiveReviewer(tempModel);
                     workflowProcess.AssignActiveReviewer(defaultActiveReviewer.ReviewLineID);
 
-                        // Assigns next active reviewer
+                    // Assigns next active reviewer
                     repo.Save(workflowProcess.Workflow);
                     transaction.Commit();
                     NotifyReviewerAndOriginator(workflowProcess.Workflow);

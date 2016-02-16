@@ -81,7 +81,8 @@ namespace Nato.Cms.App.Web.Controllers
             catch (NoCurrentMeetingException)
             {
             }
- // Do nothing, leave currentMeeting null.
+
+            // Do nothing, leave currentMeeting null.
 
             return currentMeeting;
         }

@@ -1,5 +1,3 @@
-using System;
-
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>

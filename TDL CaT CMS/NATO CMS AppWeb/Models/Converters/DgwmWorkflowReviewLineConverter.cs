@@ -99,7 +99,8 @@ namespace Nato.Cms.App.Web.Models.Converters
                 ReviewLineState = GetReviewLineStateForViewModel(domainModel),
                 Order = domainModel.Order,
                 ReviewerType = domainModel.ReviewerType,
-                ReviewerName = domainModel.Reviewer == null ? string.Empty : UserHelper.GetFullUserName(domainModel.Reviewer),
+                ReviewerName =
+                    domainModel.Reviewer == null ? string.Empty : UserHelper.GetFullUserName(domainModel.Reviewer),
                 ReviewerID = (domainModel.ReviewerId != null) ? domainModel.ReviewerId : null,
                 Reviewers = new SelectList(reviewerUsers.OrderBy(u => u.FullName), "Id", "Fullname"),
                 Director = new SelectList(directorUser, "Id", "Fullname"),

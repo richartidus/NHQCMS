@@ -145,7 +145,6 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
                             {
                                 commentSheets.AddRange(cp.ChangeProposal.CommentSheets);
                             }
-
                         }
 
                         @foreach (var commentSheet in commentSheets.Where(cs => cs.GetLatestRevision() != null).OrderBy(cs => cs.GetLatestRevision().Meeting.End).ThenBy(cs => cs.Originator.Name).ToList())

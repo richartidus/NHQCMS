@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var natoBody = new NatoBody(model.Name, model.Id)
                     {
-                       Abbreviation = model.Abbreviation
+                        Abbreviation = model.Abbreviation
                     };
                     m_documentOwnerRepository.Save(natoBody);
                     view = RedirectToAction("Index");

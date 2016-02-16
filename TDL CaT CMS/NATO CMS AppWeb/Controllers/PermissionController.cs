@@ -129,7 +129,8 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(
                     role => new MatrixTableItemEditorModel
                     {
-                       ColumnId = role.Key, RowId = (int)permission
+                        ColumnId = role.Key,
+                        RowId = (int)permission
                     })
                 .ToList();
         }

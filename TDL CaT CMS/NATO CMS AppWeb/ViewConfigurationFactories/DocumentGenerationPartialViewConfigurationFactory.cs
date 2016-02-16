@@ -135,9 +135,10 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             var viewModelFactory = new NewNhqc3sDocumentViewModelFactory(
                 m_unitOfWork,
-                m_currentUser) {
-                                  SourceGroup = m_Group
-                               };
+                m_currentUser)
+            {
+                SourceGroup = m_Group
+            };
 
             return viewModelFactory.Build();
         }
@@ -166,9 +167,10 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             var viewModelFactory = new NewImsDocumentViewModelFactoryBase<NewExternalImsDocumentViewModel>(
                 m_unitOfWork,
-                m_currentUser) {
-                                  SourceGroup = m_Group
-                               };
+                m_currentUser)
+            {
+                SourceGroup = m_Group
+            };
 
             var viewModel = viewModelFactory.Build();
             viewModel.NewDocumentType = newDocumentType;
@@ -198,9 +200,10 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             var viewModelFactory = new NewImsDocumentViewModelFactoryBase<NewImsDocumentViewModel>(
                 m_unitOfWork,
-                m_currentUser) {
-                                  SourceGroup = m_Group
-                               };
+                m_currentUser)
+            {
+                SourceGroup = m_Group
+            };
 
             return viewModelFactory.Build();
         }

@@ -72,7 +72,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                         Service = p.Service != null ? p.Service.Name : string.Empty,
                         Version = p.Version ?? string.Empty,
                         Role = p.Role != null ? p.Role.Name : string.Empty,
-                        RetirementYear = p.RetirementDate.HasValue ? p.RetirementDate.Value.ToString("yyyy") : string.Empty
+                        RetirementYear =
+                            p.RetirementDate.HasValue ? p.RetirementDate.Value.ToString("yyyy") : string.Empty
                     }).OrderBy(p => p.Nation).ToList();
         }
 
@@ -739,7 +740,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             AppendContentDispositionToHttpResponse();
             const string contentType = "text/csv";
             return File(filedata, contentType);
-
         }
 
         /// <summary>
@@ -783,7 +783,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                             Platform = platform.Name,
                             Version = platform.Version,
                             RetirementYear =
-                                platform.RetirementDate != null ? platform.RetirementDate.Value.Year.ToString() : string.Empty,
+                                platform.RetirementDate != null
+                                    ? platform.RetirementDate.Value.Year.ToString()
+                                    : string.Empty,
                             SourceReleaseYear = platform.SourceReleaseDate.Year,
                             Comment = platform.Comment,
                             DataLink = dataLinkImplementationDetail.DataLink.Name,

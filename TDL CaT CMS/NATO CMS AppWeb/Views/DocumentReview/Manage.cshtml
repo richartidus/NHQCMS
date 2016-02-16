@@ -1,6 +1,6 @@
 @using Nato.Cms.App.Web.Models
 @using Nato.Cms.Models.Domain.Enums
-@model DgwmWorkflowProcessViewModel
+@model Nato.Cms.App.Web.Models.DgwmWorkflowProcessViewModel
 @{
     ViewBag.Title = "Document Review Workflow";
 }
@@ -121,7 +121,6 @@
                                     {
                                         dropDownListOptions.Add(DgwmWorkflowReviewLineState.Rejected);
                                     }
-
                                 }
 
                                 @Html.DropDownList("ReviewChoice", new SelectList(dropDownListOptions), new { @class = "form-control", @id = "reviewChoice" })

@@ -1,5 +1,5 @@
 @using Nato.Cms.App.Web.Models
-@model ActiveVotingPeriodViewModel
+@model Nato.Cms.App.Web.Models.ActiveVotingPeriodViewModel
 
 @{
     ViewBag.Title = string.Format("Confirm votes from {0} in {1}", Model.NationName, Model.GroupName);
@@ -60,7 +60,6 @@
                                         {
                                             <span></span>
                                         }
-
                                     }
                                 </td>
                             }
@@ -71,7 +70,6 @@
                             </td>
                         </tr>
                     }
-
                 }
             </table>
             <div class="form-group">
