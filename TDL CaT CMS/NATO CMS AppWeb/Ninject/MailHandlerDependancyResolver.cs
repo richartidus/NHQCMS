@@ -1,4 +1,4 @@
-using System.Web.Configuration;
+﻿using System.Web.Configuration;
 using Nato.Cms.Common.Mail;
 using Ninject.Modules;
 

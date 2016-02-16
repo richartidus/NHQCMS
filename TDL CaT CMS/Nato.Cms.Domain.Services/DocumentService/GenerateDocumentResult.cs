@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using File = Nato.Cms.Models.Domain.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService

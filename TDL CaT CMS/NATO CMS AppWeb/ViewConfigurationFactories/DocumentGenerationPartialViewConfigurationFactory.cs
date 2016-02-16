@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;

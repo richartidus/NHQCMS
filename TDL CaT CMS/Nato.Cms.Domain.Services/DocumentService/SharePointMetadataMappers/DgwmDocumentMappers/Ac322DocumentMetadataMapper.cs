@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;

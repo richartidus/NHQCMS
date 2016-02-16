@@ -1,4 +1,4 @@
-using Nato.Cms.Domain.Services.UserService;
+﻿using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents

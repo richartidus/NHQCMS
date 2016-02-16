@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 
 namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration

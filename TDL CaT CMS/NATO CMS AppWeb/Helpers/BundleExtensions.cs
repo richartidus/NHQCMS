@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using System.Web.Optimization;
 
 namespace Nato.Cms.App.Web.Helpers

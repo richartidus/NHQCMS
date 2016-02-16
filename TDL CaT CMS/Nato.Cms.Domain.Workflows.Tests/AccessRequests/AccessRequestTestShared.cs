@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Net.Mail;
 using Moq;
 using Nato.Cms.Common.Mail;

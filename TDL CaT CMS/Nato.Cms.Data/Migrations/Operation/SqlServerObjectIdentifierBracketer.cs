@@ -1,4 +1,4 @@
-namespace Nato.Cms.Data.Migrations.Operation
+﻿namespace Nato.Cms.Data.Migrations.Operation
 {
     /// <summary>
     /// Adds square brackets to sql server object names

@@ -1,4 +1,4 @@
-using DocumentFormat.OpenXml.Wordprocessing;
+﻿using DocumentFormat.OpenXml.Wordprocessing;
 
 namespace Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing
 {

@@ -1,4 +1,4 @@
-using Nato.Cms.Models.Domain;
+﻿using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 
 namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.CapabilityTeamDocumentMappers

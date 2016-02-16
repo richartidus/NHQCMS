@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Tests.MockModels;

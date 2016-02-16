@@ -1,4 +1,4 @@
-using DocumentFormat.OpenXml.Wordprocessing;
+﻿using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument

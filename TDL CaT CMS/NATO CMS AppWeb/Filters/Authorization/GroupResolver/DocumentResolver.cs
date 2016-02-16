@@ -1,4 +1,4 @@
-using Nato.Cms.Domain.Repositories;
+﻿using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver

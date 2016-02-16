@@ -1,4 +1,4 @@
-namespace Nato.Cms.SharePoint.ContentTypes
+﻿namespace Nato.Cms.SharePoint.ContentTypes
 {
     /// <summary>
     /// Base content type properties that all SharePoint content types must contain.

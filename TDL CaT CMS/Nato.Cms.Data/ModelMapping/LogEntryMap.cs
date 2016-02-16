@@ -1,4 +1,4 @@
-using System.Data.Entity.ModelConfiguration;
+﻿using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Common.Logging;
 
 namespace Nato.Cms.Data.ModelMapping

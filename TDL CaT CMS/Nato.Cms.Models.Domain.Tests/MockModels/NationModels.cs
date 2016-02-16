@@ -1,4 +1,4 @@
-namespace Nato.Cms.Models.Domain.Tests.MockModels
+﻿namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
     /// <summary>
     /// Mocked nation models for using in tests.

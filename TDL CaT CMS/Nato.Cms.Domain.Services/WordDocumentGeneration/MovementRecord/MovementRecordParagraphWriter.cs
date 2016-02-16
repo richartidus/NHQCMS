@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;

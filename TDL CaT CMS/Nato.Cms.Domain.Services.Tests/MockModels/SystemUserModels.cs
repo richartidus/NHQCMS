@@ -1,4 +1,4 @@
-using Moq;
+﻿using Moq;
 using Nato.Cms.Domain.Repositories.Tests.Mocks;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;

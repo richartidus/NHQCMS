@@ -1,4 +1,4 @@
-"use strict";
+﻿"use strict";
 function MatrixTableEditor(editor) {
     /// <summary>Functions needed for the ReleasabilityMembersViewModel editors.</summary>
     /// <param name="editor">The matrix editor to enabled JavaScript on.</param>

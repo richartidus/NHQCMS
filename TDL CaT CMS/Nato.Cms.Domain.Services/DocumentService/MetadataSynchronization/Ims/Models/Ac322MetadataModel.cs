@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims.Models

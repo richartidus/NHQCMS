@@ -1,4 +1,4 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Data.Migrations.Operation;
 
 namespace Nato.Cms.Data.Tests

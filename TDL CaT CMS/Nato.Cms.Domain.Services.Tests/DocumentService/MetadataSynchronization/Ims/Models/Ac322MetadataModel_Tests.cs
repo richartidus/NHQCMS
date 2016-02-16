@@ -1,4 +1,4 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims.Models;
 using Nato.Cms.Models.Domain;

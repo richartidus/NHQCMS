@@ -1,4 +1,4 @@
-namespace Nato.Cms.Models.Domain.NTDLIP
+﻿namespace Nato.Cms.Models.Domain.NTDLIP
 {
     /// <summary>
     /// Status of platform data link implementation

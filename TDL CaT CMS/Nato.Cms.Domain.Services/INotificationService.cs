@@ -1,4 +1,4 @@
-using Nato.Cms.Common.Mail;
+﻿using Nato.Cms.Common.Mail;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services

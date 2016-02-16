@@ -1,4 +1,4 @@
-namespace Nato.Cms.App.Web.Models
+﻿namespace Nato.Cms.App.Web.Models
 {
     public class DocumentOwnerViewModel
     {

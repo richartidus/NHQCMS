@@ -1,4 +1,4 @@
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+﻿using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Ninject.Modules;
 
 namespace Nato.Cms.App.Web.Ninject

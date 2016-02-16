@@ -1,4 +1,4 @@
-namespace Nato.Cms.App.Web.Models.NewDocument
+﻿namespace Nato.Cms.App.Web.Models.NewDocument
 {
     /// <summary>
     /// Contains Json request data to generate a new Nhqc3s number

@@ -1,4 +1,4 @@
-namespace Nato.Cms.App.Web.Filters
+﻿namespace Nato.Cms.App.Web.Filters
 {
     /// <summary>
     /// Sources a group can be resolved from.

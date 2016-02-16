@@ -1,4 +1,4 @@
-using CodeKicker.BBCode;
+﻿using CodeKicker.BBCode;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Models.Domain;
 

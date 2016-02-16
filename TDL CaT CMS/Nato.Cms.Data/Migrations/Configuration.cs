@@ -1,4 +1,4 @@
-using System.Data.Entity.Migrations;
+﻿using System.Data.Entity.Migrations;
 using Nato.Cms.Data.Migrations.Operation;
 
 namespace Nato.Cms.Data.Migrations

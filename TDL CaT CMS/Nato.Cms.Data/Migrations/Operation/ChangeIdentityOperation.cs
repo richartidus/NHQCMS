@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Data.Entity.Migrations.Model;
 
 namespace Nato.Cms.Data.Migrations.Operation

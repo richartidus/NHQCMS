@@ -1,4 +1,4 @@
-namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
+﻿namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 {
     /// <summary>Static class Constaining important style information</summary>
     public static class AgendaDocumentStyleInformation

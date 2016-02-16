@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;

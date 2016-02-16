@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Runtime.Serialization;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Exceptions

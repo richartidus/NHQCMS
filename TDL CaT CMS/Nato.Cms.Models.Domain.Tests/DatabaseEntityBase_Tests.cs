@@ -1,4 +1,4 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Models.Domain.Tests.Mocks;
 
 namespace Nato.Cms.Models.Domain.Tests

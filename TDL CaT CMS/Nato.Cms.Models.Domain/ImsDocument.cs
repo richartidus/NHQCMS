@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using Nato.Cms.Models.Domain.Enums;
 

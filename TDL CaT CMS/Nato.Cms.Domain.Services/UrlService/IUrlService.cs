@@ -1,4 +1,4 @@
-namespace Nato.Cms.Domain.Services.UrlService
+﻿namespace Nato.Cms.Domain.Services.UrlService
 {
     public interface IUrlService
     {

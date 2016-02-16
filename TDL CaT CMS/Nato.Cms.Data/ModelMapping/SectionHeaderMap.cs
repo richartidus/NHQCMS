@@ -1,4 +1,4 @@
-using System.Data.Entity.ModelConfiguration;
+﻿using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Domain.Repositories.Constants;
 using Nato.Cms.Models.Domain;
 

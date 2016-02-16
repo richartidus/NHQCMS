@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Services.DGWM;
 using Nato.Cms.Models.Domain;

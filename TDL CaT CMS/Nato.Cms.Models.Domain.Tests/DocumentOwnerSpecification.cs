@@ -1,4 +1,4 @@
-namespace Nato.Cms.Models.Domain.Tests
+﻿namespace Nato.Cms.Models.Domain.Tests
 {
     /// <summary>
     /// Contains the specification for document owner entity type used by the document owner entity test class base.

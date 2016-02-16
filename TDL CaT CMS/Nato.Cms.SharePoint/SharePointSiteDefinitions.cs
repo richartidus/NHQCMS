@@ -1,4 +1,4 @@
-namespace Nato.Cms.SharePoint
+﻿namespace Nato.Cms.SharePoint
 {
     /// <summary>
     /// Contains the names of the site template definitions created by the CmsSharePointIntegration project.

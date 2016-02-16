@@ -1,4 +1,4 @@
-namespace Nato.Cms.App.Web.Models.Editors.MatrixTable
+﻿namespace Nato.Cms.App.Web.Models.Editors.MatrixTable
 {
     /// <summary>
     /// Represents a single check box cell within a checkable matrix table.

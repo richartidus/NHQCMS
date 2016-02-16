@@ -1,4 +1,4 @@
-namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
+﻿namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
 {
     public interface ITransformer
     {

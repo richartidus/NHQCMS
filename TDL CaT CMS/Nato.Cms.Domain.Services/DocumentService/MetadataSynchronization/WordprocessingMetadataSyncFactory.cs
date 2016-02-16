@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.CapabilityTeam;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims;

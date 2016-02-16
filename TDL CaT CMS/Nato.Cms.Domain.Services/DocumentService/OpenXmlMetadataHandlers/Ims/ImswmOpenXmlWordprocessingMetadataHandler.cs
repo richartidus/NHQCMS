@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims

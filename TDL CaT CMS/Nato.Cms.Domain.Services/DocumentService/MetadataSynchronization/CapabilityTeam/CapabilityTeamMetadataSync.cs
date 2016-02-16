@@ -1,4 +1,4 @@
-using Nato.Cms.Domain.Services.DocumentService.Enums;
+﻿using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam;
 using Nato.Cms.Models.Domain;
 

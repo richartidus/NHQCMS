@@ -1,4 +1,4 @@
-"use strict";
+﻿"use strict";
 function ReleasabilityMembersEditor(editor) {
     /// <summary>Functions needed for the ReleasabilityMembersViewModel editors.</summary>
 

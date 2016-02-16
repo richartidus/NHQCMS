@@ -1,4 +1,4 @@
-using System.Xml.Linq;
+﻿using System.Xml.Linq;
 using DocumentFormat.OpenXml.Wordprocessing;
 
 namespace Nato.Cms.Models.Domain.Interfaces

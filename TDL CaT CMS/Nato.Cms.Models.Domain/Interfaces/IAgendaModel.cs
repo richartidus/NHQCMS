@@ -1,4 +1,4 @@
-namespace Nato.Cms.Models.Domain.Interfaces
+﻿namespace Nato.Cms.Models.Domain.Interfaces
 {
     /// <summary>
     /// Used on the Agenda and Record of Meeting. Ensures that the Position is referenced the same

@@ -1,4 +1,4 @@
-using System.Web.Mvc;
+﻿using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Data;

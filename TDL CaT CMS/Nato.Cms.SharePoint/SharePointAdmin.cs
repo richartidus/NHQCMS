@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using System.Web.Configuration;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.SharePoint.Extensions;

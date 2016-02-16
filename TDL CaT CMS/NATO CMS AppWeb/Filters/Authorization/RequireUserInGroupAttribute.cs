@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Filters.Authorization

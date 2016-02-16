@@ -1,4 +1,4 @@
-namespace Nato.Cms.Domain.Services.DocumentService
+﻿namespace Nato.Cms.Domain.Services.DocumentService
 {
     /// <summary>
     /// Enum that will be used to track what type of external IMS document is being generated

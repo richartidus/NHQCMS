@@ -1,4 +1,4 @@
-namespace Nato.Cms.SharePoint
+﻿namespace Nato.Cms.SharePoint
 {
     public static class SharePointErrorCode
     {

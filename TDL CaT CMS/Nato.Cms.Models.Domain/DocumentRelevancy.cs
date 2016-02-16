@@ -1,4 +1,4 @@
-namespace Nato.Cms.Models.Domain
+﻿namespace Nato.Cms.Models.Domain
 {
     /// <summary>
     /// document relevancy types supported by CMS

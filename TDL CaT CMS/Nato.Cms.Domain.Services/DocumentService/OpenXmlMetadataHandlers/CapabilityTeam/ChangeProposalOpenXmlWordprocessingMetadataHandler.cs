@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using File = Microsoft.SharePoint.Client.File;
 

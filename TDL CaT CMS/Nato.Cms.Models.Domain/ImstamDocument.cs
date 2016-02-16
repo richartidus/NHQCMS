@@ -1,4 +1,4 @@
-namespace Nato.Cms.Models.Domain
+﻿namespace Nato.Cms.Models.Domain
 {
     /// <summary>
     /// Represents an IMSTAM document in the CMS

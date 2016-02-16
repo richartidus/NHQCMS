@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam;
 using Nato.Cms.Models.Domain;
 using File = Microsoft.SharePoint.Client.File;

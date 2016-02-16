@@ -1,4 +1,4 @@
-namespace Nato.Cms.Domain.Services.PermissionService.Exceptions
+﻿namespace Nato.Cms.Domain.Services.PermissionService.Exceptions
 {
     /// <summary>
     /// Exception for when an accounts role does not have the required permission.

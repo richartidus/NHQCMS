@@ -1,4 +1,4 @@
-namespace Nato.Cms.App.Web.Models.Documents
+﻿namespace Nato.Cms.App.Web.Models.Documents
 {
     /// <summary>
     /// Model builder for displaying standard IMS documents

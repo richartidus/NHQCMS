@@ -1,4 +1,4 @@
-namespace Nato.Cms.Models.Domain.MeetingManagement
+﻿namespace Nato.Cms.Models.Domain.MeetingManagement
 {
     /// <summary>
     /// A Model should extend this if showing what meeting the Model was added at is important.

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;

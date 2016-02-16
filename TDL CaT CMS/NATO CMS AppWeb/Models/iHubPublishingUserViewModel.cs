@@ -1,4 +1,4 @@
-namespace Nato.Cms.App.Web.Models
+﻿namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
     /// Class representing a single user who holds the iHubPublishing role

@@ -1,4 +1,4 @@
-namespace Nato.Cms.Models.Domain.NTDLIP
+﻿namespace Nato.Cms.Models.Domain.NTDLIP
 {
     /// <summary>
     /// Represents a Military service

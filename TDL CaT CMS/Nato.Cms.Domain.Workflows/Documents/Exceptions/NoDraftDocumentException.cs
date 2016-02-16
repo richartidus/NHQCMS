@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace Nato.Cms.Domain.Workflows.Documents.Exceptions
 {

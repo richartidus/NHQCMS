@@ -1,4 +1,4 @@
-namespace Nato.Cms.App.Web.Models
+﻿namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
     /// View model most IMS documents will used to be displayed to the user

@@ -1,4 +1,4 @@
-namespace Nato.Cms.Domain.Services.DocumentService.Extensions
+﻿namespace Nato.Cms.Domain.Services.DocumentService.Extensions
 {
     /// <summary>
     /// Extensions methods for strings.

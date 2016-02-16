@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models

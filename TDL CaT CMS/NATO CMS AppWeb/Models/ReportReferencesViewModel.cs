@@ -1,4 +1,4 @@
-namespace Nato.Cms.App.Web.Models
+﻿namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
     /// This View-Model is used when transferring data from one model to another.

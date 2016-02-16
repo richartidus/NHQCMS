@@ -1,4 +1,4 @@
-using System.Web.Configuration;
+﻿using System.Web.Configuration;
 using System.Web.Hosting;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Ninject.Modules;

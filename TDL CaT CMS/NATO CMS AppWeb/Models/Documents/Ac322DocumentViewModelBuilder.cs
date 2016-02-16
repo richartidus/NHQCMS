@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.Documents

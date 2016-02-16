@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Microsoft.SharePoint.Client;
 
 namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes

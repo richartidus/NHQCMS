@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;

@@ -1,4 +1,4 @@
-namespace Nato.Cms.Domain.Services.PermissionService.Exceptions
+﻿namespace Nato.Cms.Domain.Services.PermissionService.Exceptions
 {
     /// <summary>
     /// Exception for when a user does not meet the originator requirements of a document.

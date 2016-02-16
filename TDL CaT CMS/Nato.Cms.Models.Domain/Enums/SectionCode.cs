@@ -1,4 +1,4 @@
-namespace Nato.Cms.Models.Domain.Enums
+﻿namespace Nato.Cms.Models.Domain.Enums
 {
     /// <summary>
     /// Sections a document can belong to.

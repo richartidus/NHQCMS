@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 

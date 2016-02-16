@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 

@@ -1,4 +1,4 @@
-using System.Xml;
+﻿using System.Xml;
 using System.Xml.Linq;
 
 namespace Nato.Cms.Common.WordAutomation.Xml

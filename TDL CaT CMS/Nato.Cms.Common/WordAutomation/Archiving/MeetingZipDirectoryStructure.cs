@@ -1,4 +1,4 @@
-namespace Nato.Cms.Common.WordAutomation.Archiving
+﻿namespace Nato.Cms.Common.WordAutomation.Archiving
 {
     /// <summary>
     /// Static class containing direcory names for the meeting zip folder

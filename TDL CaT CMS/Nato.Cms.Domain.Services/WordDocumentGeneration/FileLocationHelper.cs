@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.Common.WordAutomation.Archiving;

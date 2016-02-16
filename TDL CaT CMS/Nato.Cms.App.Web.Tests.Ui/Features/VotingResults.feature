@@ -1,4 +1,4 @@
-Feature: VotingResults
+﻿Feature: VotingResults
 	As a user
 	I want to be able to view the Results of Voting Periods
 

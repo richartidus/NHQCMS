@@ -1,4 +1,4 @@
-namespace Nato.Cms.Domain.Repositories.Constants
+﻿namespace Nato.Cms.Domain.Repositories.Constants
 {
     /// <summary>
     /// Constants for the Meeting Management

@@ -1,4 +1,4 @@
-using System.Data.Entity.Infrastructure;
+﻿using System.Data.Entity.Infrastructure;
 using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;

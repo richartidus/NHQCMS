@@ -1,4 +1,4 @@
-using System.Data.Entity;
+﻿using System.Data.Entity;
 using System.Data.Entity.ModelConfiguration.Conventions;
 using Nato.Cms.Data.Conventions;
 using Nato.Cms.Data.ModelMapping;

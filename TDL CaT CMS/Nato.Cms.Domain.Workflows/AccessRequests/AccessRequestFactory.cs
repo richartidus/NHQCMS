@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;

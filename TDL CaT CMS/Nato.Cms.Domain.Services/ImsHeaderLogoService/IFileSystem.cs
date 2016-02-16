@@ -1,4 +1,4 @@
-namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
+﻿namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
 {
     /// <summary>
     /// The IMS Header Logo service requires a Delete method for removing headers from the file system

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Web.Profile;
 using Nato.Cms.Domain.Services.UserService.AspNet;
 

@@ -1,4 +1,4 @@
-namespace Nato.Cms.App.Web.Services
+﻿namespace Nato.Cms.App.Web.Services
 {
     public interface IFormsAuthenticationService
     {

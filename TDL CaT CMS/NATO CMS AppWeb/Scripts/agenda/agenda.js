@@ -1,4 +1,4 @@
-/// <reference path="agenda.js" />
+﻿/// <reference path="agenda.js" />
 ///
 // JavaScript file for the Agenda Manager.
 //

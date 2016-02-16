@@ -1,4 +1,4 @@
-namespace Nato.Cms.Models.Domain.Enums
+﻿namespace Nato.Cms.Models.Domain.Enums
 {
     /// <summary>
     /// The various states of the Meeting.

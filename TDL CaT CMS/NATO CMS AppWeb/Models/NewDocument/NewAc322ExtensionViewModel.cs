@@ -1,4 +1,4 @@
-namespace Nato.Cms.App.Web.Models.NewDocument
+﻿namespace Nato.Cms.App.Web.Models.NewDocument
 {
     /// <summary>
     /// View model to be used when generating a new AC322 document
