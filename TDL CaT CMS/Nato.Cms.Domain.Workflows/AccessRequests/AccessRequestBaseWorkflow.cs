@@ -466,8 +466,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 "Your request for access to the {0} group has been activated. " +
                 "You can finish creating your account using the following link: {1}",
                 Account.Group.Name,
-                creationLink
-                );
+                creationLink);
             MailHandler.SendMessage(email);
 
             Account.Status = Account.AccountStatus.AwaitingUserCreation;
