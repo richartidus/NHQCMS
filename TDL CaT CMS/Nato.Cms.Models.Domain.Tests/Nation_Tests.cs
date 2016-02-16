@@ -44,9 +44,8 @@ namespace Nato.Cms.Models.Domain.Tests
                         "USAA",
                         "U",
                         "GBRWER" // lengths are incorrect
-                    },
-                }
-                )
+                    }
+                })
         {
         }
 

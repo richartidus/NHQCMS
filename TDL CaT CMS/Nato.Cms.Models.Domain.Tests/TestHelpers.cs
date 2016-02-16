@@ -59,7 +59,8 @@ namespace Nato.Cms.Models.Domain.Tests
         public static void AssignInvalidValuesToProperty_TestHelper<TPropertyHolder, TException, TValues>(
             TPropertyHolder propertyHolder,
             IEnumerable<TValues> values,
-            Expression<Func<TPropertyHolder, TValues>> property) where TException : Exception
+            Expression<Func<TPropertyHolder, TValues>> property)
+            where TException : Exception
         {
             foreach (var value in values)
             {

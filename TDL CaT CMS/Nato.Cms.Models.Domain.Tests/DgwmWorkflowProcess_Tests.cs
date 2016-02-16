@@ -31,8 +31,7 @@ namespace Nato.Cms.Models.Domain.Tests
                 It.IsAny<string>(),
                 It.IsAny<DocumentOwner>(),
                 It.IsAny<DocumentType>(),
-                1234
-                );
+                1234);
 
             var meeting = new Meeting(
                 It.IsAny<int>(),

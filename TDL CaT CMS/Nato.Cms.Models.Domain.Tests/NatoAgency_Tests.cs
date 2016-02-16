@@ -57,9 +57,8 @@ namespace Nato.Cms.Models.Domain.Tests
                     {
                         "NATO %HQ",
                         "Intern!ation Military Staff",
-                    },
-                }
-                )
+                    }
+                })
         {
         }
     }

@@ -389,7 +389,6 @@ namespace Nato.Cms.Models.Domain.Tests
             }
 
             // Expected.
-
             Assert.IsNull(returnedMeeting);
         }
     }

@@ -20,8 +20,7 @@ namespace Nato.Cms.Models.Domain.Tests
                     InvalidNameExamples = new[] { "Allied Command Tr!nsformation", " " },
                     ValidAbbreviationExamples = new[] { "ACO", "ACT" },
                     InvalidAbbreviationExamples = new[] { "ACOO", "AC", "A", "AC!", "A1T" },
-                }
-                )
+                })
         {
         }
     }

@@ -37,8 +37,7 @@ namespace Nato.Cms.Models.Domain.Tests
                     ValidAbbreviationExamples = new[] { "C3S", "MCS", "TWS", "C4S" },
                     InvalidAbbreviationExamples =
                         new[] { "C3SC3S", "MCSMCSMCS", "TWSTWSTWSTWS", "C4SC4SC", "!C3S", "a@", "e?", "DL." },
-                }
-                )
+                })
         {
         }
 

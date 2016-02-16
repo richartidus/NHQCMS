@@ -24,7 +24,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <summary>
         /// Sets up data for each test
         /// </summary>
-        [TestInitialize()]
+        [TestInitialize]
         public void Initialize()
         {
             TdlCaT = new CapabilityTeam("TDL CaT");
