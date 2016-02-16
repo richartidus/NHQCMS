@@ -67,7 +67,6 @@ namespace Nato.Cms.Models.Domain
         {
         }
 
-        /// </summary>
         /// <summary>
         /// Shortened abbreviation of the the nations name
         /// </summary>
