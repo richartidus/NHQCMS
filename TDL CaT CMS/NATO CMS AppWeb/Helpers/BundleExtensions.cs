@@ -18,7 +18,10 @@ namespace Nato.Cms.App.Web.Helpers
             // Otherwise, you end up with 404s as the bundle paths will cause the relative paths to be off and not reach the static files.
             if (virtualPaths.Any())
             {
-                virtualPaths.ToList().ForEach(path => { bundle.Include(path, new CssRewriteUrlTransformWrapper()); });
+                virtualPaths.ToList().ForEach(path =>
+                {
+                    bundle.Include(path, new CssRewriteUrlTransformWrapper());
+                });
             }
 
             return bundle;

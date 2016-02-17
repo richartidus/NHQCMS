@@ -91,8 +91,7 @@ namespace Nato.Cms.App.Web.Filters
         /// <returns>True if the user has the cookie, false otherwise.</returns>
         private bool UserHasSharePointCookie(AuthorizationContext filterContext)
         {
-            var userHasSharePointCookie = filterContext.HttpContext.Session[SharePointHelper.COOKIE_SESSION_VARIABLE] !=
-                                          null;
+            var userHasSharePointCookie = filterContext.HttpContext.Session[SharePointHelper.COOKIE_SESSION_VARIABLE] != null;
 
             if (userHasSharePointCookie)
             {

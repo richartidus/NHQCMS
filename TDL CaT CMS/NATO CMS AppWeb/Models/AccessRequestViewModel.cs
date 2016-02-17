@@ -13,13 +13,13 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class AccessRequestViewModel : IAccessRequest
     {
+        #region Properties
+
         /// <summary>
         /// All nations that are a part of NATO.
         /// Used in JavaScript to filter Nationality select lists.
         /// </summary>
         public IEnumerable<Nation> NatoNations { get; set; }
-
-        #region Properties
 
         /// <summary>
         /// The ID of the group the user is requesting an account in.
