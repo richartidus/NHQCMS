@@ -1,4 +1,6 @@
-﻿using Nato.Cms.Common.Logging;
+﻿using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
@@ -24,6 +26,18 @@ namespace Nato.Cms.App.Web.Controllers
                 IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
+        }
+
+        /// <summary>
+        /// Allow a use to reset their password given an email address.
+        /// </summary>
+        /// <returns>Form to reset the password.</returns>
+        [HttpGet]
+        [AllowAnonymous]
+        [RequireAnonymous]
+        public ActionResult Index()
+        {
+            return View();
         }
     }
 }
