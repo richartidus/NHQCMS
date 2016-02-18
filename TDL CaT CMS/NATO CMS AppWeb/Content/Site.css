@@ -66,6 +66,12 @@ textarea {
 }
 /* /// End request access styles /// */
 
+/* /// Reset Password styles /// */
+.reset-password-form input {
+    min-width: 100%;
+}
+/* /// End reset password styles /// */
+
 /* /// Notification styles /// */
 .notification-table a {
     height: 100%;
