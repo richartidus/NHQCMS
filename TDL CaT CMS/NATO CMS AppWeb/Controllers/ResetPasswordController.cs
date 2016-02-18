@@ -41,18 +41,23 @@ namespace Nato.Cms.App.Web.Controllers
             return View();
         }
 
+        /// <summary>
+        /// Password reset form from the user.
+        /// </summary>
+        /// <param name="viewModel">Data from the view including the email address.</param>
+        /// <returns>To the success page if successful, else to the password reset form.</returns>
         [HttpPost]
         [AllowAnonymous]
         [RequireAnonymous]
         public ActionResult Index(ResetPasswordViewModel viewModel)
         {
+            var returnValue = View();
             if (ModelState.IsValid)
             {
-                return View("Success");
+                returnValue = View("Success");
             }
 
-            return View();
-
+            return returnValue;
         }
     }
 }
