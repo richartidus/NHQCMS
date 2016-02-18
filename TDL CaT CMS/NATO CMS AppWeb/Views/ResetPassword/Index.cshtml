@@ -1,11 +1,37 @@
 ﻿@{
-    ViewBag.Title = "Reset Password";
+    ViewBag.Title = "Forgot Password";
 }
 
-<div class="col-md-offset-4 col-md-4">
-    <h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    <div class="col-md-4 col-md-offset-4">
+        <h2>@ViewBag.Title</h2>
+        <div class="panel panel-default">
+            @using (Html.BeginForm())
+            {
+                <div class="panel-body">
+                    @*@Html.HiddenFor(model => model.GroupId)*@
+                    @Html.ValidationSummary(true, null, new {@class = "alert alert-danger"})
 
-    <input/>
+                    <p>Please provide your email address. We will send you an email containing further instructions.</p>
+
+                    @*<div class="form-group">
+                            @Html.LabelFor(model => model.UserType)
+                            @Html.DropDownListFor(model => model.UserType, Model.UserTypes, string.Empty, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.UserType)
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Reason)
+                            @Html.TextAreaFor(model => model.Reason, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.Reason)
+                        </div>*@
+                </div>
+                <div class="panel-footer text-right">
+                    <button class="btn btn-primary" type="submit">Send Password Reset Email</button>
+                </div>
+            }
+        </div>
+    </div>
 </div>
 
 @section Scripts {
