@@ -19,7 +19,7 @@
                     <div class="form-group">
                         @Html.LabelFor(model => model.Email, new { @class = "col-md-2 control-label" })
                         <div class="col-md-10">
-                            @Html.TextBoxFor(model => model.Email, new { @class = "form-control", autofocus = "autofocus" })
+                            @Html.TextBoxFor(model => model.Email, new { @class = "form-control", autofocus = "autofocus", placeholder = "Enter your email address" })
                             @Html.ValidationMessageFor(model => model.Email)
                         </div>
                     </div>
