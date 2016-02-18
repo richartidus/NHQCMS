@@ -34,6 +34,10 @@ textarea {
 .login-form .alert {
     font-weight: bold;
 }
+
+.login-form a.btn {
+    margin-right: 5px;
+}
 /* /// End login styles /// */
 
 /* /// Request access styles /// */

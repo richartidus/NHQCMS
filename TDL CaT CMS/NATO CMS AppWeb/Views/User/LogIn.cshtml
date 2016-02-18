@@ -9,7 +9,7 @@
     {
         <h2>Request Access</h2>
         <div class="alert alert-success" role="alert">
-            <strong>Your request has been received.</strong><br/>
+            <strong>Your request has been received.</strong><br />
             You will receive your credentials once your request has been approved and activated.
         </div>
         <a href="javascript:location.reload();" class="btn btn-primary">Close</a>
@@ -20,7 +20,7 @@
         if (ViewBag.CreateAccountSuccess != null)
         {
             <div class="alert alert-success" role="alert">
-                <strong>Your account has been created.</strong><br/>
+                <strong>Your account has been created.</strong><br />
                 You can now log in using your credentials below.
             </div>
         }
@@ -43,7 +43,9 @@
             </div>
 
             @Html.ActionLink("Request Access", "Index", new { controller = "RequestAccess" }, new { @class = "btn btn-default" })
-            <button class="btn btn-primary pull-right" type="submit">Log In <span class="glyphicon glyphicon-log-in" style="padding-left: 5px;"></span></button>
+            @Html.ActionLink("Reset Password", "Index", new { controller = "ResetPassword" }, new { @class = "btn btn-default" })
+
+            <button class="btn btn-primary pull-right" type="submit">Log In <span class="glyphicon glyphicon-log-in" style="padding-left: 5px;"></span></button><br /><br />
         }
     }
 </div>
@@ -52,7 +54,7 @@
     @Scripts.Render("~/bundles/jqueryval")
 
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             if ($("#UserName").val() === "") {
                 $("#UserName").focus();
             } else {
