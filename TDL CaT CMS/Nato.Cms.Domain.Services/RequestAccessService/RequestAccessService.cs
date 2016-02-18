@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.RequestAccessService
     /// <summary>
     /// Service for working with the requesting of access the system.
     /// </summary>
-    public class RequestAccesService
+    public class RequestAccessService
     {
         /// <summary>
         /// Unit of work to retrieve entities from.
@@ -19,10 +19,10 @@ namespace Nato.Cms.Domain.Services.RequestAccessService
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
-        /// Creates a new instance of the Request Access Service.
+        /// Initializes a new instance of the <see cref="RequestAccessService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to retrieve entities from.</param>
-        public RequestAccesService(UnitOfWork unitOfWork)
+        public RequestAccessService(UnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
         }
