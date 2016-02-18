@@ -39,23 +39,17 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
         [TestMethod]
         public void SendPasswordResetEmail_GivenEmailAddress_CheckUserIsFetchedFromDatabase()
         {
-            var mockLogger = new Mock<ILogger>();
-            var mockUnitOfWork = new Mock<GenericRepository<User>>();
             var listOfUsers = new List<User>
             {
                 new User { Email = "example@example.com" }
             };
-            mockUnitOfWork.Setup(unitOfWork => unitOfWork
-                .Get(It.IsAny<Expression<Func<User, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
-                .Returns(listOfUsers);
-            var key = Guid.NewGuid();
-            var expireTime = DateTime.UtcNow;
-            MockRepositoryFacade.RegisterMockRepository(mockUnitOfWork.Object);
-            var userPasswordReset = new UserPasswordReset(mockLogger.Object, MockRepositoryFacade.Object);
+            var mockUserRepository = GetMockUserRepository(listOfUsers);
+            MockRepositoryFacade.RegisterMockRepository(mockUserRepository.Object);
+            var userPasswordReset = new UserPasswordReset(MockRepositoryFacade.Object);
 
-            userPasswordReset.SendPasswordResetEmail("example@example.com", key, expireTime);
+            userPasswordReset.SendPasswordResetEmail("example@example.com", Guid.NewGuid(), DateTime.UtcNow);
 
-            mockUnitOfWork.Verify(
+            mockUserRepository.Verify(
                 unitOfWork =>
                     unitOfWork.Get(It.IsAny<Expression<Func<User, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()));
         }
@@ -66,21 +60,13 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
         [TestMethod]
         public void SendPasswordResetEmail_GivenInvalidEmailAddress_ThrowsUserNotFoundException()
         {
-            var mockLogger = new Mock<ILogger>();
-            var mockUnitOfWork = new Mock<GenericRepository<User>>();
-            var listOfUsers = new List<User>();
-            mockUnitOfWork
-                .Setup(unitOfWork => unitOfWork
-                    .Get(It.IsAny<Expression<Func<User, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
-                .Returns(listOfUsers);
-            var key = Guid.NewGuid();
-            var expireTime = DateTime.UtcNow;
-            MockRepositoryFacade.RegisterMockRepository(mockUnitOfWork.Object);
-            var userPasswordReset = new UserPasswordReset(mockLogger.Object, MockRepositoryFacade.Object);
+            var mockUserRepository = GetMockUserRepository(new List<User>());
+            MockRepositoryFacade.RegisterMockRepository(mockUserRepository.Object);
+            var userPasswordReset = new UserPasswordReset(MockRepositoryFacade.Object);
 
             try
             {
-                userPasswordReset.SendPasswordResetEmail("example@example.com", key, expireTime);
+                userPasswordReset.SendPasswordResetEmail("example@example.com", Guid.NewGuid(), DateTime.UtcNow);
 
                 Assert.Fail("UserNotFoundException was not thrown!");
             }
@@ -88,6 +74,22 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
             {
                 // Nothing to do here, expected behavior was observed.
             }
+        }
+
+        /// <summary>
+        /// Mock a User Repository with a list of users.
+        /// </summary>
+        /// <param name="listOfUsers">The list of users that the repository should return.</param>
+        /// <returns>The mock unit of work for a User.</returns>
+        private static Mock<GenericRepository<User>> GetMockUserRepository(IEnumerable<User> listOfUsers)
+        {
+            var mockUnitOfWork = new Mock<GenericRepository<User>>();
+            mockUnitOfWork
+                .Setup(unitOfWork => unitOfWork
+                    .Get(It.IsAny<Expression<Func<User, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
+                .Returns(listOfUsers);
+
+            return mockUnitOfWork;
         }
     }
 }

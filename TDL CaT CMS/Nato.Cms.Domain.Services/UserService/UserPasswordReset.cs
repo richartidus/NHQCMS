@@ -13,11 +13,6 @@ namespace Nato.Cms.Domain.Services.UserService
     public class UserPasswordReset
     {
         /// <summary>
-        /// Access to the <see cref="ILogger"/>.
-        /// </summary>
-        private readonly ILogger _logger;
-
-        /// <summary>
         /// Access to the <see cref="UnitOfWork"/>.
         /// </summary>
         private readonly UnitOfWork _unitOfWork;
@@ -28,10 +23,8 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="logger">Logger to write log messages.</param>
         /// <param name="unitOfWork">Pipeline to the database.</param>
         public UserPasswordReset(
-            ILogger logger,
             UnitOfWork unitOfWork)
         {
-            _logger = logger;
             _unitOfWork = unitOfWork;
         }
 
@@ -39,6 +32,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// Send a password reset Email to a given email address.
         /// </summary>
         /// <param name="email">The email address to send the password to.</param>
+        /// <exception cref="UserNotFoundException">If an email does not relate to any users.</exception>
         public void SendPasswordResetEmail(string email, Guid key, DateTime logTime)
         {
             // check if user exists
